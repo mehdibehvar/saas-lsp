@@ -24,10 +24,7 @@ use League\Fractal\Resource\Collection;
 
 class BrandTransformer extends BaseTransformer
 {
-    protected array $availableIncludes = [
-        'attachments',
-        'contactInfos',
-    ];
+    protected array $availableIncludes = [];
 
     protected array $defaultIncludes = [
         'attachments',

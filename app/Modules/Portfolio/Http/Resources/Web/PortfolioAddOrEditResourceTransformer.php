@@ -10,10 +10,10 @@ use Illuminate\Support\Carbon;
 
 class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
 {
-    private Collection $categories;
-
-    private Collection $tags;
-    private Collection $brands;
+    private ?Collection $categories = null;
+    private ?Collection $tags = null;
+    private ?Collection $brands = null;
+    private ?Collection $attributes = null;
 
     public function transform(): array
     {
@@ -26,6 +26,10 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
             'tags' => [
                 'all' => $this->getTags(),
                 'portfolio-tags-ids' =>  $this->resource->tags->pluck('id')->toArray(),
+            ],
+            'attributes' => [
+                'all' => $this->getAttributes(),
+                'portfolio-attributes-ids' => $this->resource->attributes->pluck('id')->toArray(),
             ],
             'brands' => $this->getBrands(),
             'statuses' => PortfolioStatus::cases(),
@@ -42,12 +46,12 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
         return $portfolio;
     }
 
-    public function getCategories(): Collection
+    public function getCategories(): ?Collection
     {
         return $this->categories;
     }
 
-    public function setCategories(Collection $categories): self
+    public function setCategories(?Collection $categories = null): self
     {
         $this->categories = $categories;
 
@@ -59,14 +63,14 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
         return $this->tags;
     }
 
-    public function setTags(Collection $tags): self
+    public function setTags(?Collection $tags = null): self
     {
         $this->tags = $tags;
 
         return $this;
     }
 
-    public function setBrands(Collection $brands): self
+    public function setBrands(?Collection $brands = null): self
     {
         $this->brands = $brands;
 
@@ -76,5 +80,17 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
     public function getBrands(): Collection
     {
         return $this->brands;
+    }
+
+    public function setAttributes(?Collection $attributes = null): self
+    {
+        $this->attributes = $attributes;
+
+        return $this;
+    }
+
+    public function getAttributes(): ?Collection
+    {
+        return $this->attributes;
     }
 }

@@ -15,11 +15,15 @@
 
             <div class="list-col lg">
                 <span class="subtitle">{{ $portfolio->status->toPersian() }}</span>
-                <span class="subtitle">{{ $portfolio->progress_percent }}</span>
+                @include('Component::progress-circle', [
+                    'class' => 'd-none d-sm-flex',
+                    'percent' => $portfolio->progress_percent
+                ])
             </div>
         </div>
         <a href="{{ route('portfolio.edit', $portfolio->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
         <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+           data-method="DELETE"
            data-modal='{"action":"{{ route('portfolio.portfolio.delete', $portfolio->id) }}","header":"حذف پروژه","message":"آیا قصد دارید این پروژه را حذف کنید؟","btn":"حذف"}'></a>
     </div>
 </div>

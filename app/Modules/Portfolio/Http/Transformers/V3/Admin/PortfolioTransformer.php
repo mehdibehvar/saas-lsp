@@ -2,6 +2,9 @@
 
 namespace App\Modules\Portfolio\Http\Transformers\V3\Admin;
 
+use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
+use App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer;
+use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -10,52 +13,51 @@ use App\Modules\Portfolio\Entities\Portfolio;
 class PortfolioTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-	];
+        'categories',
+        'tags',
+        'mainCategory',
+        'attributes'
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'status',
-		'name',
-		'start_date',
-		'end_date',
-		'url',
-		'description',
-		'thumbnail_uri',
-		'video_uri',
-		'progress_percent',
-		'brand_id',
-	];*/
+    protected array $defaultIncludes = [
+        'brand',
+    ];
 
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'status',
-		'name',
-		'start_date',
-		'end_date',
-		'url',
-		'description',
-		'thumbnail_uri',
-		'video_uri',
-		'progress_percent',
-		'brand_id',
-	];*/
+    public function includeBrand(Portfolio $portfolio): Item
+    {
+        $brand = $portfolio->brand;
 
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'status',
-		'name',
-		'start_date',
-		'end_date',
-		'url',
-		'description',
-		'thumbnail_uri',
-		'video_uri',
-		'progress_percent',
-		'brand_id',
-	];*/
+        return $this->item($brand, new BrandTransformer($this->request), 'brand');
+    }
 
 
+    public function includeCategories(Portfolio $portfolio): Collection
+    {
+        $categories = $portfolio->categories;
+
+        return $this->collection($categories, new TermTransformer($this->request), 'categories');
+    }
+
+    public function includeMainCategory(Portfolio $portfolio)
+    {
+        $category = $portfolio->mainCategory;
+        return is_null($category)
+            ? $this->null() :
+            $this->item($category, new TermTransformer($this->request), 'mainCategory');
+    }
+
+    public function includeTags(Portfolio $portfolio): Collection
+    {
+        $tags = $portfolio->tags;
+
+        return $this->collection($tags, new TermTransformer($this->request), 'tags');
+    }
+
+
+    public function includeAttributes(Portfolio $portfolio): Collection
+    {
+        $tags = $portfolio->attributes;
+
+        return $this->collection($tags, new AttributeTransformer($this->request));
+    }
 }

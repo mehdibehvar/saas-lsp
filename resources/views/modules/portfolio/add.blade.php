@@ -93,6 +93,16 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-sm-12">
+                            <div class="input-group">
+                                <label>ویژگی ها</label>
+                                <select name="attributes[]" class="select2" multiple>
+                                    @foreach($transformer['attributes']['all'] as $attribute)
+                                        <option value="{{ $attribute->id }}">{{ $attribute->name_fa }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

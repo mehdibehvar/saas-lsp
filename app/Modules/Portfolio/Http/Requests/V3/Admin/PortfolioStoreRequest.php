@@ -24,6 +24,7 @@ class PortfolioStoreRequest extends BaseRequest
             'main_category' => 'required|numeric',
             'categories' => 'required|array',
             'tags' => 'required|array',
+            'attributes' => 'nullable|array'
         ];
     }
 }

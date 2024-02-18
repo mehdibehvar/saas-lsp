@@ -1,4 +1,4 @@
-<form method="DELETE" action="" class="modal sm" id="action-modal"
+<form method="POST" action="" class="modal sm" id="action-modal"
       data-jsc="ajax-form" data-after-success="refresh" style="display: none;">
     @csrf
     <input type="hidden" name="_method" value="POST">

@@ -13,9 +13,7 @@ class BrandContactInfoTransformer extends BaseTransformer
 		'brand',
 	];
 
-    protected array $defaultIncludes = [
-        'brand'
-    ];
+    protected array $defaultIncludes = [];
 
     public function includeBrand(BrandContactInfo $brandContactInfo): Item
     {

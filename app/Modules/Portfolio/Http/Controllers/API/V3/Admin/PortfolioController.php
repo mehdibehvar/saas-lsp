@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Admin;
 
+use App\Core\Attribute\Repositories\AttributeRepository;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseAdminAPIController;
@@ -20,6 +21,7 @@ class PortfolioController extends BaseAdminAPIController
     public function __construct(
         private PortfolioRepository $portfolioRepository,
         private PortfolioTransformer $portfolioTransformer,
+        private AttributeRepository $attributeRepository,
         private TermRepository $termRepository
     ) {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
@@ -57,7 +59,7 @@ class PortfolioController extends BaseAdminAPIController
         $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
 
         try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attributeRepository);
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
@@ -72,7 +74,7 @@ class PortfolioController extends BaseAdminAPIController
         $portfolioServiceDTO->setPortfolioId($portfolioId);
 
         try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attributeRepository);
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());

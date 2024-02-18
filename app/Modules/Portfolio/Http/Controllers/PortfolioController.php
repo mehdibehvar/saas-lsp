@@ -2,6 +2,8 @@
 
 namespace App\Modules\Portfolio\Http\Controllers;
 
+use App\Core\Attribute\Entities\Attribute;
+use App\Core\Attribute\Enums\AttributeEntity;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Enums\TermType;
@@ -35,16 +37,18 @@ class PortfolioController extends Controller
 
     public function addOrEdit(Request $request, Portfolio $portfolio)
     {
-        $portfolio->load(['categories', 'tags']);
+        $portfolio->load(['categories', 'tags', 'attributes']);
 
         $terms = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
         $categories = $terms->where('type', TermType::Category->value);
         $tags       = $terms->where('type', TermType::Tag->value);
         $brands     = $this->brandRepository->all(['id', 'name_fa']);
+        $attributes = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
         $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
             ->setCategories($categories)
             ->setTags($tags)
             ->setBrands($brands)
+            ->setAttributes($attributes)
             ->transform();
 
         if ($request->is('*/edit')) {

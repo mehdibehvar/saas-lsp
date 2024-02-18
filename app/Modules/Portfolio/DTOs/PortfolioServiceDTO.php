@@ -15,6 +15,7 @@ class PortfolioServiceDTO
     private int $mainCategory;
     private array $categories;
     private array $tags;
+    private array $attributes;
     private PortfolioStatus $status;
     private int $brandId;
     private int $progressPercent;
@@ -33,6 +34,7 @@ class PortfolioServiceDTO
         $self->mainCategory = $request->get('main_category');
         $self->categories = $request->get('categories');
         $self->tags = $request->get('tags');
+        $self->attributes = $request->get('attributes', []);
         $self->status = PortfolioStatus::tryFrom($request->get('status'));
         $self->brandId = $request->get('brand_id');
         $self->thumbnail = $request->get('thumbnail');
@@ -194,6 +196,18 @@ class PortfolioServiceDTO
     public function setPortfolioId(int $portfolioId): self
     {
         $this->portfolioId = $portfolioId;
+
+        return $this;
+    }
+
+    public function getAttributes(): array
+    {
+        return $this->attributes;
+    }
+
+    public function setAttributes(array $attributes): self
+    {
+        $this->attributes = $attributes;
 
         return $this;
     }
