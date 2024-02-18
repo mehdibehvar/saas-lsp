@@ -26,9 +26,8 @@ enum EmailTheme: string
     public function getView(): string
     {
         return match ($this) {
-            self::Simple   => 'vendor.notifications.email',
-            self::Common   => 'emails.common',
-            self::Advanced => 'emails.advanced',
+            self::Simple => 'vendor.notifications.email',
+            self::Common, self::Advanced => 'emails.normal',
         };
     }
 
