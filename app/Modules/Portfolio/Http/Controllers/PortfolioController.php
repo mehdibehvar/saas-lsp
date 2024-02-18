@@ -30,9 +30,16 @@ class PortfolioController extends Controller
         $portfolios = (new PortfolioFilter())
             ->with(['brand', 'mainCategory'])
             ->search($request->get('s'))
+            ->byCategory($request->get('category'))
+            ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'));
 
-        return WebResponse::view('modules.portfolio.list', compact('portfolios'));
+        $categories = $this->termRepository
+            ->where('type', TermType::Category->value)
+            ->orderBy('id', 'DESC')
+            ->all(['id', 'name_fa', 'type']);
+
+        return WebResponse::view('modules.portfolio.list', compact('portfolios', 'categories'));
     }
 
     public function addOrEdit(Request $request, Portfolio $portfolio)

@@ -44,7 +44,7 @@ class PortfolioService
         );
 
         if($this->portfolioServiceDTO->getAttributes()){
-            $this->attributeRepository->sync($portfolio->id,'portfolio', $this->portfolioServiceDTO->getAttributes());
+            $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
         }
 
         $thumbnail = $this->saveThumbnail($portfolio);

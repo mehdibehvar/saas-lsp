@@ -8,26 +8,40 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                <div class="col-lg-2 col-sm-6 right">
-                    @include('Component::search-box', ['parent_class' => 'col-12','input_class' => ''])
+            <div class="header row flex-column-reverse flex-md-row">
+                <div class="col-md-8 d-none d-md-inline filter-content">
+                    <form class="row g-1" action="{{ request()->url() }}" method="get">
+                        <div class="col-sm-4">
+                            <input type="text" name="s" placeholder="جستجو کنید..."
+                                   value="{{ request()->get('s') }}">
+                        </div>
+
+                        <div class="col-sm-3 col-5">
+                            <select name="category" class="select2">
+                                <option value="">انتخاب کنید ...</option>
+                                @foreach($categories as $category)
+                                    <option value="{{ $category->id }}" {{ request()->get('category') == $category->id ? 'selected' : '' }}>{{ $category->name_fa }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="col-2 d-flex justify-content-md-start justify-content-end">
+                            <button class="sm si-filter-2"></button>
+                        </div>
+                    </form>
                 </div>
 
-                <div class="col-lg-2 col-sm-6 right">
-                    <select name="" id="">
-                        <option value=""></option>
-                    </select>
+                <div class="col-md-4 ltr me-auto d-flex">
+                    <a href="{{ route('portfolio.add') }}" class="btn btn-success sm m-1">
+                        <i class="si-plus-r"></i>
+                        افزودن پروژه
+                    </a>
+
+                    <a href="{{ route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success sm m-1">
+                        <i class="si-plus-r"></i>
+                        افزودن ویژگی
+                    </a>
                 </div>
-
-                <a href="{{ route('portfolio.add') }}" class="btn btn-success left sm ml-5">
-                    <i class="si-plus-r"></i>
-                    افزودن پروژه
-                </a>
-
-                <a href="{{ route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success left sm">
-                    <i class="si-plus-r"></i>
-                    افزودن ویژگی
-                </a>
             </div>
             <div class="content">
                 @forelse($portfolios as $portfolio)

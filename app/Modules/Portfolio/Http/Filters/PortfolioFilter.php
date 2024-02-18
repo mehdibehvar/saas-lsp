@@ -4,6 +4,7 @@ namespace App\Modules\Portfolio\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
 use App\Modules\Portfolio\Entities\Portfolio;
+use Illuminate\Database\Eloquent\Builder;
 
 class PortfolioFilter  extends EntityFilter
 {
@@ -18,6 +19,16 @@ class PortfolioFilter  extends EntityFilter
             $query->where('name', 'LIKE', "%$keyword%");
         });
 
+        return $this;
+    }
+
+    public function byCategory(int $category = null): static
+    {
+        if (!empty($category) and !is_null($category)) {
+            $this->query->whereHas('terms', function (Builder $query) use ($category) {
+                $query->where('term_id', $category);
+            });
+        }
         return $this;
     }
 }
