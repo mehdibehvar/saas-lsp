@@ -12,6 +12,7 @@ enum AttributeEntity: string
     case ShopProduct = 'shop_product';
     case RsFile = 'rs_file';
     case CmsPost = 'cms_post';
+    case Portfolio = 'portfolio';
 
     public function toPersian()
     {
@@ -19,6 +20,7 @@ enum AttributeEntity: string
             self::ShopProduct => 'محصول فروشگاهی',
             self::RsFile => 'فایل املاک',
             self::CmsPost => 'مقالات',
+            self::Portfolio => 'پروژه ها',
         };
     }
 }

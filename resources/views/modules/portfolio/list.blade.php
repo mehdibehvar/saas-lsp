@@ -19,9 +19,14 @@
                     </select>
                 </div>
 
-                <a href="{{ route('portfolio.add') }}" class="btn btn-success left sm">
+                <a href="{{ route('portfolio.add') }}" class="btn btn-success left sm ml-5">
                     <i class="si-plus-r"></i>
                     افزودن پروژه
+                </a>
+
+                <a href="{{ route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success left sm">
+                    <i class="si-plus-r"></i>
+                    افزودن ویژگی
                 </a>
             </div>
             <div class="content">

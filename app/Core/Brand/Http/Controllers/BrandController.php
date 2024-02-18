@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -31,7 +31,8 @@ class BrandController extends Controller
     public function __construct(
         private BrandRepository $brandRepository,
         private BrandContactInfoRepository $contactInfoRepo
-    ) {}
+    ) {
+    }
 
     public function list(Request $request)
     {
@@ -39,12 +40,11 @@ class BrandController extends Controller
             ->with(['contactInfos'])
             ->search($request->get('s'))
             ->latest()
-            ->paginate()
-        ;
+            ->paginate();
 
         return WebResponse::view(
             'modules.core.brand.list',
-            get_defined_vars()
+            compact('brands'),
         );
     }
 

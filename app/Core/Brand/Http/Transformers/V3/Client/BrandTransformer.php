@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,26 +26,25 @@ class BrandTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
         'attachments',
-        'contactInfos'
+        'contactInfos',
     ];
 
-//    protected array $defaultIncludes = [
-//        'attachments',
-//        'contactInfos'
-//    ];
-//
-//
-//    public function includeAttachments(Brand $brand): Collection
-//    {
-//        $attachments = $brand->attachments;
-//
-//        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
-//    }
-//
-//    public function includeContactInfos(Brand $brand): Collection
-//    {
-//        $contactInfos = $brand->contactInfos;
-//
-//        return $this->collection($contactInfos, new BrandContactInfoTransformer($this->request), 'contactInfos');
-//    }
+    protected array $defaultIncludes = [
+        'attachments',
+        'contactInfos',
+    ];
+
+    public function includeAttachments(Brand $brand): Collection
+    {
+        $attachments = $brand->attachments;
+
+        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeContactInfos(Brand $brand): Collection
+    {
+        $contactInfos = $brand->contactInfos;
+
+        return $this->collection($contactInfos, new BrandContactInfoTransformer($this->request), 'contactInfos');
+    }
 }

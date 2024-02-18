@@ -1,22 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Client;
 
-use App\Core\General\Contracts\Exceptions\BusinessException;
-use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseClientAPIController;
-use App\Modules\Portfolio\DTOs\PortfolioServiceDTO;
-use App\Modules\Portfolio\Repositories\PortfolioRepository;
-use App\Modules\Portfolio\Http\Transformers\V3\Client\PortfolioTransformer;
 use App\Modules\Portfolio\Http\Requests\V3\Client\PortfolioStoreRequest;
 use App\Modules\Portfolio\Http\Requests\V3\Client\PortfolioUpdateRequest;
-use App\Modules\Portfolio\Services\PortfolioService;
+use App\Modules\Portfolio\Http\Transformers\V3\Client\PortfolioTransformer;
+use App\Modules\Portfolio\Repositories\PortfolioRepository;
 use Illuminate\Http\JsonResponse;
 
 class PortfolioController extends BaseClientAPIController
 {
-    public function __construct(private PortfolioRepository $portfolioRepository, private PortfolioTransformer $portfolioTransformer, private TermRepository $termRepository)
-    {
+    public function __construct(
+        private PortfolioRepository $portfolioRepository,
+        private PortfolioTransformer $portfolioTransformer
+    ) {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
     }
 
@@ -49,36 +49,21 @@ class PortfolioController extends BaseClientAPIController
 
     public function store(PortfolioStoreRequest $request): JsonResponse
     {
-        $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
-
-        try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
-            $model = $portfolioService->save();
-        }catch (BusinessException $businessException){
-            return $this->response->unprocessableEntity($businessException->getMessage());
-        }
+        $model = $this->repository->create($request->validated());
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, PortfolioUpdateRequest $request): JsonResponse
+    public function update(int $portfolioId, PortfolioUpdateRequest $request): JsonResponse
     {
-        $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
-        $portfolioServiceDTO->setPortfolioId($id);
-
-        try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
-            $model = $portfolioService->save();
-        }catch (BusinessException $businessException){
-            return $this->response->unprocessableEntity($businessException->getMessage());
-        }
+        $model = $this->repository->update($request->validated(), $portfolioId);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(int $portfolioId): JsonResponse
     {
-        $this->repository->delete($id);
+        $this->repository->delete($portfolioId);
 
         return $this->response->success();
     }

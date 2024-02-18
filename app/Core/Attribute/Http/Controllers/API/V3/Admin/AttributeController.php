@@ -1,19 +1,28 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\Attribute\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Attribute\Repositories\AttributeRepository;
-use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
+use App\Core\Attribute\DTOs\AttributeSaveServiceDTO;
 use App\Core\Attribute\Http\Requests\V3\Admin\AttributeStoreRequest;
 use App\Core\Attribute\Http\Requests\V3\Admin\AttributeUpdateRequest;
+use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
+use App\Core\Attribute\Repositories\AttributeRepository;
+use App\Core\Attribute\Services\AttributeSaveService;
+use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\Term\Repositories\TermRepository;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
 class AttributeController extends BaseAdminAPIController
 {
-    public function __construct()
-    {
-        parent::__construct(resolve(AttributeRepository::class), resolve(AttributeTransformer::class));
+    public function __construct(
+        private AttributeRepository $attributeRepository,
+        private AttributeTransformer $attributeTransformer,
+        private TermRepository $termRepository
+    ) {
+        parent::__construct($this->attributeRepository, $this->attributeTransformer);
     }
 
     /* // in base controller we have index method
@@ -45,21 +54,36 @@ class AttributeController extends BaseAdminAPIController
 
     public function store(AttributeStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $serviceDto = AttributeSaveServiceDTO::fromRequest($request);
+
+        try {
+            $attributeService = new AttributeSaveService($serviceDto, $this->attributeRepository, $this->termRepository);
+            $model = $attributeService->save();
+        } catch (BusinessException $exception) {
+            return $this->response->unprocessableEntity($exception->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, AttributeUpdateRequest $request): JsonResponse
+    public function update(int $attributeId, AttributeUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $serviceDto = AttributeSaveServiceDTO::fromRequest($request);
+        $serviceDto->setAttributeId($attributeId);
+
+        try {
+            $attributeService = new AttributeSaveService($serviceDto, $this->attributeRepository, $this->termRepository);
+            $model = $attributeService->save();
+        } catch (BusinessException $exception) {
+            return $this->response->unprocessableEntity($exception->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(int $attributeId): JsonResponse
     {
-        $this->repository->delete($id);
+        $this->repository->delete($attributeId);
 
         return $this->response->success();
     }

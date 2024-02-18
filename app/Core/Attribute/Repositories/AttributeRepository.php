@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,26 +18,28 @@ declare(strict_types = 1);
 namespace App\Core\Attribute\Repositories;
 
 use App\Core\Attribute\Entities\Attribute;
-use App\Repositories\BaseRepository;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Repositories\TermRepository;
+use App\Repositories\BaseRepository;
 
 class AttributeRepository extends BaseRepository
 {
     protected $termRepository;
 
     protected $fieldSearchable = [
-        'id'                    => '=',
-        'name_fa'               => 'like',
-        'is_filterable'         => 'like',
-        'is_active'             => 'like',
-        'is_important'          => 'like',
+        'id' => '=',
+        'name_fa' => 'like',
+        'is_filterable' => 'like',
+        'is_active' => 'like',
+        'is_important' => 'like',
         'is_effective_in_price' => 'like',
     ];
 
     public function __construct(TermRepository $termRepository)
     {
         $this->termRepository = $termRepository;
+
+        parent::__construct(app());
     }
 
     public function model()
@@ -51,14 +53,13 @@ class AttributeRepository extends BaseRepository
             ->with('values')
             ->where('is_effective_in_price', $isEffectiveInPrice)
             ->where('is_active', $isActive)
-            ->get()
-        ;
+            ->get();
 
         // Recursively get attributes from parent categories
         if ($category->parent_id) {
-            $parentCategory   = $this->termRepository->find($category->parent_id);
+            $parentCategory = $this->termRepository->find($category->parent_id);
             $parentAttributes = $this->getAllAttributesForCategory($parentCategory, $isEffectiveInPrice, $isActive);
-            $attributes       = $attributes->concat($parentAttributes);
+            $attributes = $attributes->concat($parentAttributes);
         }
 
         return $attributes;

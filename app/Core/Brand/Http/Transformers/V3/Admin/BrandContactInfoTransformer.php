@@ -1,44 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\Brand\Http\Transformers\V3\Admin;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\Brand\Entities\BrandContactInfo;
+use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class BrandContactInfoTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'brand',
-	];
+        'brand',
+    ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'type',
-		'title',
-		'order',
-		'brand_id',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'type',
-		'title',
-		'order',
-		'brand_id',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'type',
-		'title',
-		'order',
-		'brand_id',
-	];*/
+    protected array $defaultIncludes = [
+        'brand',
+    ];
 
     public function includeBrand(BrandContactInfo $brandContactInfo): Item
     {
@@ -46,5 +25,4 @@ class BrandContactInfoTransformer extends BaseTransformer
 
         return $this->item($brand, new BrandTransformer($this->request), 'brand');
     }
-
 }

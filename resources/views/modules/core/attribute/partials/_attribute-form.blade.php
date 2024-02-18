@@ -1,6 +1,11 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.attribute.save')}}">
+        @isset($attribute)
+          action="{{route('core.attribute.attribute.update', $attribute->id)}}"
+        @else
+          action="{{route('core.attribute.attribute.store')}}"
+        @endisset
+>
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
@@ -23,9 +28,9 @@
         <div class="input-group">
             <label>دسته‌بندی</label>
             <select name="categories[]" multiple class="select2">
-                @foreach($categories as $category)
+                @foreach($transformer['categories'] as $category)
                     <option value="{{ $category->id }}"
-                            @if(isset($attribute) && in_array($category->id,$attribute->categories()->get()->pluck('id')->toArray()) || request('category_id') == $category->id) selected="selected" @endif>{{ $category->name_fa }}</option>
+                            @if(isset($attribute) && in_array($category->id,$attribute->categories->pluck('id')->toArray()) || request('category_id') == $category->id) selected="selected" @endif>{{ $category->name_fa }}</option>
                 @endforeach
             </select>
         </div>
@@ -33,8 +38,8 @@
     <div class="col-lg-4">
         <div class="input-group">
             <label>نوع</label>
-            <select name="type" id="" class="select-js-type">
-                @foreach($attributeTypes as $type => $persianNameType)
+            <select name="attribute_type" id="" class="select-js-type">
+                @foreach($transformer['attribute-types']['persian-list'] as $type => $persianNameType)
                     <option value="{{ $type }}"
                             @if(isset($attribute) && $attribute->type === $type) selected @endif
                     >{{ $persianNameType }}</option>
@@ -49,13 +54,13 @@
         </div>
     </div>
     @if(request()->has('entity'))
-        <input type="hidden" name="entity" value="{{request()->get('entity')}}">
+        <input type="hidden" name="attribute_entity" value="{{request()->get('entity')}}">
     @else
         <div class="col-lg-4">
             <div class="input-group">
                 <label>موجودیت</label>
-                <select name="entity" id="" class="select-js-type">
-                    @foreach($attributeEntities as $entity => $persianNameEntity)
+                <select name="attribute_entity" id="" class="select-js-type">
+                    @foreach($transformer['attribute-entities']['persian-list'] as $entity => $persianNameEntity)
                         <option value="{{ $entity }}"
                                 @if(isset($attribute) && $attribute->entity === $entity) selected @endif
                         >{{ $persianNameEntity }}</option>
@@ -65,13 +70,13 @@
         </div>
     @endif
     @if(request()->has('template'))
-        <input type="hidden" name="template" value="{{request()->get('template')}}">
+        <input type="hidden" name="attribute_template" value="{{request()->get('template')}}">
     @else
         <div class="col-lg-4">
             <div class="input-group">
                 <label>قالب</label>
-                <select name="template" id="" class="select-js-type">
-                    @foreach($attributeTemplates as $template => $persianNameTemplate)
+                <select name="attribute_template" id="" class="select-js-type">
+                    @foreach($transformer['attribute-templates']['persian-list'] as $template => $persianNameTemplate)
                         <option value="{{ $template }}"
                                 @if(isset($attribute) && $attribute->template === $template) selected @endif
                         >{{ $persianNameTemplate }}</option>
@@ -96,14 +101,14 @@
         </label>
     </div>
     @if(request()->has('template') && request()->get('template') == 'additive')
-        <input type="hidden" name="is_effective_in_price" value="0">
+        <input type="hidden" name="is_effective_at_price" value="0">
     @else
         <div class="col-lg-4 col-12">
             <label>
-                <input type="hidden" name="is_effective_in_price" value="0"/>
+                <input type="hidden" name="is_effective_at_price" value="0"/>
                 <input class="switch" type="checkbox"
                        value="1"
-                       name="is_effective_in_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
+                       name="is_effective_at_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
                 موثر در قیمت گذاری
             </label>
         </div>

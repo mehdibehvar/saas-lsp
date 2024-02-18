@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Core\Attribute\Enums;
+declare(strict_types=1);
 
+namespace App\Core\Attribute\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
 
@@ -12,8 +13,7 @@ enum AttributeTemplate: string
     case Attribute = 'attribute';
     case Additive = 'additive';
 
-
-    public function toPersian()
+    public function toPersian(): string
     {
         return match ($this) {
             self::Attribute => 'ویژگی',
