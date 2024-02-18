@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Portfolio\Services;
 
 use App\Core\Attachment\Entities\Attachment;
@@ -18,14 +33,11 @@ class PortfolioService
         private PortfolioRepository $portfolioRepository,
         private TermRepository $termRepository,
         private AttributeRepository $attributeRepository
-    )
-    {
-
-    }
+    ) {}
 
     public function save(): Portfolio
     {
-        if($this->portfolioServiceDTO->getPortfolioId()){
+        if ($this->portfolioServiceDTO->getPortfolioId()) {
             return $this->update();
         }
 
@@ -34,7 +46,7 @@ class PortfolioService
 
     private function create(): Portfolio
     {
-        $data = $this->prepareData();
+        $data      = $this->prepareData();
         $portfolio = $this->portfolioRepository->create($data);
         $this->termRepository->syncTerms(
             $portfolio,
@@ -43,7 +55,7 @@ class PortfolioService
             $this->portfolioServiceDTO->getMainCategory()
         );
 
-        if($this->portfolioServiceDTO->getAttributes()){
+        if ($this->portfolioServiceDTO->getAttributes()) {
             $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
         }
 
@@ -52,15 +64,15 @@ class PortfolioService
 
         return $this->portfolioRepository->update([
             'thumbnail_uri' => $thumbnail->url,
-            'video_uri' => $mainVideo->url,
+            'video_uri'     => $mainVideo->url,
         ], $portfolio->id);
     }
 
     private function update(): Portfolio
     {
         $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
-        if(!$portfolio){
-           throw PortfolioApplicationException::portfolioNotFound();
+        if (!$portfolio) {
+            throw PortfolioApplicationException::portfolioNotFound();
         }
 
         $this->termRepository->syncTerms(
@@ -69,39 +81,37 @@ class PortfolioService
             $this->portfolioServiceDTO->getCategories(),
             $this->portfolioServiceDTO->getMainCategory()
         );
-        if($this->portfolioServiceDTO->getAttributes()){
+        if ($this->portfolioServiceDTO->getAttributes()) {
             $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
         }
 
-        $data = $this->prepareData($portfolio);
+        $data      = $this->prepareData($portfolio);
         $thumbnail = $this->saveThumbnail($portfolio);
         $mainVideo = $this->saveMainVideo($portfolio);
 
         $data['thumbnail_uri'] = $thumbnail?->url ?? $portfolio->thumbnail_uri;
-        $data['video_uri'] = $mainVideo?->url ?? $portfolio->video_uri;
+        $data['video_uri']     = $mainVideo?->url ?? $portfolio->video_uri;
 
-        $portfolio = $this->portfolioRepository->update($data, $portfolio->id);
-
-        return $portfolio;
+        return $this->portfolioRepository->update($data, $portfolio->id);
     }
 
     private function prepareData(Portfolio $portfolio = null): array
     {
         return [
-            'status' => $this->portfolioServiceDTO->getStatus() ?? $portfolio?->status,
-            'name' => $this->portfolioServiceDTO->getName() ?? $portfolio?->name,
-            'start_date' => $this->portfolioServiceDTO->getStartDate() ?? $portfolio?->start_date,
-            'end_date' => $this->portfolioServiceDTO->getEndDate() ?? $portfolio?->end_date,
-            'url' => $this->portfolioServiceDTO->getUrl() ?? $portfolio?->url,
-            'description' => $this->portfolioServiceDTO->getDescription() ?? $portfolio?->description,
+            'status'           => $this->portfolioServiceDTO->getStatus()                    ?? $portfolio?->status,
+            'name'             => $this->portfolioServiceDTO->getName()                        ?? $portfolio?->name,
+            'start_date'       => $this->portfolioServiceDTO->getStartDate()             ?? $portfolio?->start_date,
+            'end_date'         => $this->portfolioServiceDTO->getEndDate()                 ?? $portfolio?->end_date,
+            'url'              => $this->portfolioServiceDTO->getUrl()                          ?? $portfolio?->url,
+            'description'      => $this->portfolioServiceDTO->getDescription()          ?? $portfolio?->description,
             'progress_percent' => $this->portfolioServiceDTO->getProgressPercent() ?? $portfolio?->progress_percent,
-            'brand_id' => $this->portfolioServiceDTO->getBrandId() ?? $portfolio?->brand_id,
+            'brand_id'         => $this->portfolioServiceDTO->getBrandId()                 ?? $portfolio?->brand_id,
         ];
     }
 
     private function saveThumbnail(Portfolio $portfolio): ?Attachment
     {
-        if(!$this->portfolioServiceDTO->getThumbnail()){
+        if (!$this->portfolioServiceDTO->getThumbnail()) {
             return null;
         }
 
@@ -114,7 +124,7 @@ class PortfolioService
 
     private function saveMainVideo(Portfolio $portfolio): ?Attachment
     {
-        if(!$this->portfolioServiceDTO->getVideo()){
+        if (!$this->portfolioServiceDTO->getVideo()) {
             return null;
         }
 

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Portfolio\DTOs;
 
 use App\Modules\Portfolio\Enums\PortfolioStatus;
@@ -8,38 +23,52 @@ use Illuminate\Http\Request;
 class PortfolioServiceDTO
 {
     private string $name;
+
     private string $url;
+
     private string $startDate;
+
     private string $endDate;
+
     private string $description;
+
     private int $mainCategory;
+
     private array $categories;
+
     private array $tags;
+
     private array $attributes;
+
     private PortfolioStatus $status;
+
     private int $brandId;
+
     private int $progressPercent;
+
     private ?string $thumbnail = null;
+
     private ?string $video = null;
+
     private ?int $portfolioId = null;
 
     public static function fromRequest(Request $request): self
     {
-        $self = new self();
-        $self->name = $request->get('name');
-        $self->url = $request->get('url');
-        $self->startDate =$request->get('start_date');
-        $self->endDate = $request->get('end_date');
-        $self->description = $request->get('description');
-        $self->mainCategory = $request->get('main_category');
-        $self->categories = $request->get('categories');
-        $self->tags = $request->get('tags');
-        $self->attributes = $request->get('attributes', []);
-        $self->status = PortfolioStatus::tryFrom($request->get('status'));
-        $self->brandId = $request->get('brand_id');
-        $self->thumbnail = $request->get('thumbnail');
-        $self->video = $request->get('video');
-        $self->progressPercent = (int)$request->get('progress_percent');
+        $self                  = new self();
+        $self->name            = $request->get('name');
+        $self->url             = $request->get('url');
+        $self->startDate       = $request->get('start_date');
+        $self->endDate         = $request->get('end_date');
+        $self->description     = $request->get('description');
+        $self->mainCategory    = $request->get('main_category');
+        $self->categories      = $request->get('categories');
+        $self->tags            = $request->get('tags');
+        $self->attributes      = $request->get('attributes', []);
+        $self->status          = PortfolioStatus::tryFrom($request->get('status'));
+        $self->brandId         = $request->get('brand_id');
+        $self->thumbnail       = $request->get('thumbnail');
+        $self->video           = $request->get('video');
+        $self->progressPercent = (int) $request->get('progress_percent');
 
         return $self;
     }

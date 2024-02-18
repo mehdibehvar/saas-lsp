@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Brand\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Brand\Repositories\BrandContactInfoRepository;
-use App\Core\Brand\Http\Transformers\V3\Admin\BrandContactInfoTransformer;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandContactInfoStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandContactInfoUpdateRequest;
+use App\Core\Brand\Http\Transformers\V3\Admin\BrandContactInfoTransformer;
+use App\Core\Brand\Repositories\BrandContactInfoRepository;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
 class BrandContactInfoController extends BaseAdminAPIController
@@ -50,16 +65,16 @@ class BrandContactInfoController extends BaseAdminAPIController
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, BrandContactInfoUpdateRequest $request): JsonResponse
+    public function update(int $contactInfoId, BrandContactInfoUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $model = $this->repository->update($request->validated(), $contactInfoId);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(int $contactInfoId): JsonResponse
     {
-        $this->repository->delete($id);
+        $this->repository->delete($contactInfoId);
 
         return $this->response->success();
     }

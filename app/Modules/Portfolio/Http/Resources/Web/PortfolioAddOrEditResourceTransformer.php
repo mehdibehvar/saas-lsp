@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Portfolio\Http\Resources\Web;
 
 use App\Http\Resources\BaseResourceTransformer;
@@ -11,27 +26,30 @@ use Illuminate\Support\Carbon;
 class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
 {
     private ?Collection $categories = null;
+
     private ?Collection $tags = null;
+
     private ?Collection $brands = null;
+
     private ?Collection $attributes = null;
 
     public function transform(): array
     {
         return [
-            'portfolio' => $this->portfolio(),
+            'portfolio'  => $this->portfolio(),
             'categories' => [
-                'all' => $this->getCategories(),
+                'all'                      => $this->getCategories(),
                 'portfolio-categories-ids' => $this->resource->categories->pluck('id')->toArray(),
             ],
             'tags' => [
-                'all' => $this->getTags(),
-                'portfolio-tags-ids' =>  $this->resource->tags->pluck('id')->toArray(),
+                'all'                => $this->getTags(),
+                'portfolio-tags-ids' => $this->resource->tags->pluck('id')->toArray(),
             ],
             'attributes' => [
-                'all' => $this->getAttributes(),
+                'all'                      => $this->getAttributes(),
                 'portfolio-attributes-ids' => $this->resource->attributes->pluck('id')->toArray(),
             ],
-            'brands' => $this->getBrands(),
+            'brands'   => $this->getBrands(),
             'statuses' => PortfolioStatus::cases(),
         ];
     }
@@ -41,7 +59,7 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
         $portfolio = $this->resource;
 
         $portfolio->start_date = Carbon::parse($portfolio->start_date)->format('Y-m-d');
-        $portfolio->end_date = Carbon::parse($portfolio->end_date)->format('Y-m-d');
+        $portfolio->end_date   = Carbon::parse($portfolio->end_date)->format('Y-m-d');
 
         return $portfolio;
     }

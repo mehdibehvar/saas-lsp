@@ -52,16 +52,16 @@ class BrandContactInfoController extends BaseClientAPIController
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function update(int $id, BrandContactInfoUpdateRequest $request): JsonResponse
+    public function update(int $contactInfoId, BrandContactInfoUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $model = $this->repository->update($request->validated(), $contactInfoId);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function delete(int $id): JsonResponse
+    public function delete(int $contactInfoId): JsonResponse
     {
-        $this->repository->delete($id);
+        $this->repository->delete($contactInfoId);
 
         return $this->response->success();
     }

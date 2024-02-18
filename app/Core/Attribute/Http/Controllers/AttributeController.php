@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\Attribute\Http\Controllers;
 
@@ -24,7 +37,8 @@ class AttributeController extends Controller
             ->byTemplate($request->get('template'))
             ->with($request->get('with', []))
             ->latest()
-            ->paginate();
+            ->paginate()
+        ;
 
         if ($request->ajax()) {
             return JsonResponse::success('', [
@@ -37,7 +51,8 @@ class AttributeController extends Controller
             ->where('type', TermType::Category->value)
             ->where('module', TermModule::Shop->value)
             ->latest()
-            ->get();
+            ->get()
+        ;
 
         $transformer = new AttributeListResourceTransformer($request, $attributes);
         $transformer = $transformer->setCategories($categories)->transform();

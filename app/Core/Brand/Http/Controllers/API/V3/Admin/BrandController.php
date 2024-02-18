@@ -1,25 +1,40 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Brand\Http\Controllers\API\V3\Admin;
 
 use App\Core\Brand\DTOs\BrandServiceDTO;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest;
+use App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Brand\Repositories\BrandRepository;
-use App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
 class BrandController extends BaseAdminAPIController
 {
     public function __construct(
-        private BrandRepository                                              $brandRepository,
-        private BrandTransformer                                             $brandTransformer,
-        private BrandContactInfoRepository                                   $contactInfoRepo,
+        private BrandRepository $brandRepository,
+        private BrandTransformer $brandTransformer,
+        private BrandContactInfoRepository $contactInfoRepo,
     ) {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
@@ -64,6 +79,7 @@ class BrandController extends BaseAdminAPIController
             DB::commit();
         } catch (BusinessException $businessException) {
             DB::rollBack();
+
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
@@ -86,6 +102,7 @@ class BrandController extends BaseAdminAPIController
             DB::commit();
         } catch (BusinessException $businessException) {
             DB::rollBack();
+
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 

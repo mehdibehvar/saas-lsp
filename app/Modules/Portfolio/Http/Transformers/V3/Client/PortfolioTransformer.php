@@ -1,14 +1,29 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Portfolio\Http\Transformers\V3\Client;
 
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
+use App\Modules\Portfolio\Entities\Portfolio;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\Portfolio\Entities\Portfolio;
 
 class PortfolioTransformer extends BaseTransformer
 {
@@ -40,7 +55,8 @@ class PortfolioTransformer extends BaseTransformer
     public function includeMainCategory(Portfolio $portfolio)
     {
         $category = $portfolio->mainCategory;
-        return is_null($category)
+
+        return null === $category
             ? $this->null() :
             $this->item($category, new TermTransformer($this->request), 'mainCategory');
     }

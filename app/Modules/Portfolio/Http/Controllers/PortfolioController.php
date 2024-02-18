@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Portfolio\Http\Controllers;
 
 use App\Core\Attribute\Entities\Attribute;
@@ -21,9 +36,7 @@ class PortfolioController extends Controller
         private PortfolioRepository $portfolioRepository,
         private BrandRepository $brandRepository,
         private TermRepository $termRepository
-    )
-    {
-    }
+    ) {}
 
     public function list(Request $request)
     {
@@ -32,12 +45,14 @@ class PortfolioController extends Controller
             ->search($request->get('s'))
             ->byCategory($request->get('category'))
             ->orderByDesc('id')
-            ->paginate(config('pagination.default_per_page'));
+            ->paginate(config('pagination.default_per_page'))
+        ;
 
         $categories = $this->termRepository
             ->where('type', TermType::Category->value)
             ->orderBy('id', 'DESC')
-            ->all(['id', 'name_fa', 'type']);
+            ->all(['id', 'name_fa', 'type'])
+        ;
 
         return WebResponse::view('modules.portfolio.list', compact('portfolios', 'categories'));
     }
@@ -46,17 +61,18 @@ class PortfolioController extends Controller
     {
         $portfolio->load(['categories', 'tags', 'attributes']);
 
-        $terms = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
-        $categories = $terms->where('type', TermType::Category->value);
-        $tags       = $terms->where('type', TermType::Tag->value);
-        $brands     = $this->brandRepository->all(['id', 'name_fa']);
-        $attributes = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
+        $terms       = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
+        $categories  = $terms->where('type', TermType::Category->value);
+        $tags        = $terms->where('type', TermType::Tag->value);
+        $brands      = $this->brandRepository->all(['id', 'name_fa']);
+        $attributes  = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
         $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
             ->setCategories($categories)
             ->setTags($tags)
             ->setBrands($brands)
             ->setAttributes($attributes)
-            ->transform();
+            ->transform()
+        ;
 
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.portfolio.edit', compact('transformer'));

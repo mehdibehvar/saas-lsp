@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\Attribute\Http\Resources\Web;
 
@@ -17,18 +30,18 @@ class AttributeListResourceTransformer extends BaseResourceTransformer
     public function transform(): array
     {
         return [
-            'attributes' => $this->resource,
+            'attributes'      => $this->resource,
             'attribute-types' => [
                 'persian-list' => AttributeType::persianList(),
-                'cases' => AttributeType::cases(),
+                'cases'        => AttributeType::cases(),
             ],
             'attribute-entities' => [
                 'persian-list' => AttributeEntity::persianList(),
-                'cases' => AttributeEntity::cases(),
+                'cases'        => AttributeEntity::cases(),
             ],
             'attribute-templates' => [
                 'persian-list' => AttributeTemplate::persianList(),
-                'cases' => AttributeTemplate::cases(),
+                'cases'        => AttributeTemplate::cases(),
             ],
             'categories' => $this->getCategories(),
             'page-title' => [
@@ -54,7 +67,7 @@ class AttributeListResourceTransformer extends BaseResourceTransformer
     {
         $requestTemplate = $this->request->get('template', AttributeTemplate::Attribute);
 
-        return $requestTemplate === AttributeTemplate::Additive
+        return AttributeTemplate::Additive === $requestTemplate
             ? AttributeTemplate::Attribute->toPersian()
             : AttributeTemplate::Additive->toPersian();
     }

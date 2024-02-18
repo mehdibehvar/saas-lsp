@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Attribute\DTOs;
 
 use App\Core\Attribute\Enums\AttributeEntity;
@@ -10,35 +25,46 @@ use Illuminate\Http\Request;
 class AttributeSaveServiceDTO
 {
     private string $nameFa;
-    private string $nameEn;
-    private int $sortOrder;
-    private array $categories;
-    private AttributeType $attributeType;
-    private AttributeEntity $attributeEntity;
-    private AttributeTemplate $attributeTemplate;
-    private bool $isFilterable = false;
-    private bool $isActive  = false;
-    private bool $isImportant = false;
-    private bool $isEffectiveAtPrice = false;
-    private ?string $icon= null;
-    private ?int $attributeId = null;
 
+    private string $nameEn;
+
+    private int $sortOrder;
+
+    private array $categories;
+
+    private AttributeType $attributeType;
+
+    private AttributeEntity $attributeEntity;
+
+    private AttributeTemplate $attributeTemplate;
+
+    private bool $isFilterable = false;
+
+    private bool $isActive = false;
+
+    private bool $isImportant = false;
+
+    private bool $isEffectiveAtPrice = false;
+
+    private ?string $icon = null;
+
+    private ?int $attributeId = null;
 
     public static function fromRequest(Request $request): self
     {
-        $self = new self();
-        $self->nameFa = $request->get('name_fa');
-        $self->nameEn = $request->get('name_en');
-        $self->isFilterable = $request->get('is_filterable', false);
-        $self->isActive = $request->get('is_active', false);
-        $self->isImportant = $request->get('is_important', false);
+        $self                     = new self();
+        $self->nameFa             = $request->get('name_fa');
+        $self->nameEn             = $request->get('name_en');
+        $self->isFilterable       = $request->get('is_filterable', false);
+        $self->isActive           = $request->get('is_active', false);
+        $self->isImportant        = $request->get('is_important', false);
         $self->isEffectiveAtPrice = $request->get('is_effective_at_price', false);
-        $self->sortOrder = $request->get('sort_order');
-        $self->icon = $request->get('icon');
-        $self->categories = $request->get('categories');
-        $self->attributeType = AttributeType::from($request->get('attribute_type'));
-        $self->attributeEntity = AttributeEntity::from($request->get('attribute_entity'));
-        $self->attributeTemplate = AttributeTemplate::from($request->get('attribute_template'));
+        $self->sortOrder          = $request->get('sort_order');
+        $self->icon               = $request->get('icon');
+        $self->categories         = $request->get('categories');
+        $self->attributeType      = AttributeType::from($request->get('attribute_type'));
+        $self->attributeEntity    = AttributeEntity::from($request->get('attribute_entity'));
+        $self->attributeTemplate  = AttributeTemplate::from($request->get('attribute_template'));
 
         return $self;
     }
