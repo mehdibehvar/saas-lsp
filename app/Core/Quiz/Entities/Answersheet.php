@@ -2,7 +2,6 @@
 
 namespace App\Core\Quiz\Entities;
 
-use App\Core\General\Utilities\DateTime;
 use App\Core\Quiz\Database\Factories\AnswersheetFactory;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
@@ -129,20 +128,6 @@ class Answersheet extends BaseModel
     {
         return new Attribute(
             get: fn () => Carbon::parse($this->ends_at)->diffInMinutes(Carbon::parse($this->starts_at))
-        );
-    }
-
-    public function startsAtInPersian(): Attribute
-    {
-        return new Attribute(
-            get: fn () => DateTime::toPersianDate($this->starts_at, '%d %B %Y، H:i')
-        );
-    }
-
-    public function endsAtInPersian(): Attribute
-    {
-        return new Attribute(
-            get: fn () => $this->ends_at ? DateTime::toPersianDate($this->ends_at, '%d %B %Y، H:i') : null
         );
     }
 

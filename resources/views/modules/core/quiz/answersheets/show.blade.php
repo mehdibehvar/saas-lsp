@@ -29,22 +29,28 @@
                 <form action="{{route('core.quiz.answersheet.update',$answersheet->id)}}" method="post"
                       data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
-                    <div class="justify-content-between align-items-baseline">
-                        <div class="mt-2">
-                            <div class="textarea">
-                                <label for="">توضیحات</label>
-                                <textarea style="height:100px" name="note" class="input p-2" id="" cols="30"
-                                          rows="30">{{$answersheet->note}}</textarea>
-                            </div>
-                            <div class="col-6">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="">توضیحات</label>
+                            <textarea name="note" class="editor" placeholder="متن سوال">
+                                {!! $answersheet->note ?? '' !!}
+                            </textarea>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="input-group">
                                 <label for="">نمره</label>
-                                <input name="point" type="number" class="input" value="{{$answersheet->score ?? $answersheet->answers->sum('point')}}">
+                                <select name="point" type="number">
+                                    @for($i = 0; $i <= $answersheet->answers->sum('point'); $i++)
+                                        <option value="{{ $i }}" {{ $i === $answersheet->point ? 'selected' : '' }}>{{ $i }}</option>
+                                    @endfor
+                                </select>
                             </div>
-                            <div class="col-6 mt-5">
-                                <button type="submit" class="btn btn-primary">
-                                    ثبت
-                                </button>
-                            </div>
+                        </div>
+                        <div class="col-6">
+                            <button type="submit" class="btn btn-primary">
+                                ثبت
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -72,18 +78,31 @@
                             وضعیت
                             <span class="info {{$answersheet->status->toClass()}}">{{$answersheet->status->toPersian()}}</span>
                         </span>
+                        <span class="d-flex justify-content-between">
                             <span>
-                            <i class="si-calendar-note-r"></i> تاریخ شروع
-                            <span dir="ltr" class="info">{{$answersheet?->starts_at_in_persian}}</span>
+                                <i class="si-calendar-note-r"></i> تاریخ شروع
+                            </span>
+                            <span class="d-block info text-secondary">
+                                <span class="fa-number d-block">{{ nice_date($answersheet->starts_at) }}</span>
+                                <span class="fa-number d-block">ساعت {{ nice_date($answersheet->starts_at, 'h:i') }}</span>
+                            </span>
                         </span>
+                        <span class="d-flex justify-content-between">
                             <span>
-                            <i class="si-calendar-note-r"></i>
-                            تاریخ پایان
-                            <span dir="ltr" class="info">{{$answersheet?->ends_at_in_persian}}</span>
+                                <i class="si-calendar-note-r"></i>                            تاریخ پایان
+                            </span>
+                            <span class="d-block info text-secondary">
+                                <span class="fa-number d-block">{{ nice_date($answersheet->ends_at) }}</span>
+                                <span class="fa-number d-block">ساعت {{ nice_date($answersheet->ends_at, 'h:i') }}</span>
+                            </span>
                         </span>
                     </div>
                 </div>
             </section>
         </section>
     </div>
+@endsection
+
+@section('footer')
+    @include('Script::ckeditor')
 @endsection
