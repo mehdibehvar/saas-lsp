@@ -193,14 +193,14 @@ class Question extends BaseModel
     public function question(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 
     public function answerDescription(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 }
