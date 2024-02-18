@@ -12,16 +12,16 @@ class RepositoryAnswer implements AnswerContract
     {
         $host = parse_url($answer, PHP_URL_HOST);
 
-        if ($question->payload['allowed_repos'] !== $host) {
+        if (! in_array($host, $question->payload['allowed_repos'])) {
             throw QuizExceptions::invalidRepositoryHost();
         }
 
         return true;
     }
 
-    public function normalizeAnswer(mixed $answer): ?string
+    public function normalizeAnswer(mixed $answer): array
     {
-        return $answer;
+        return [$answer];
     }
 
     public function action(Answer $answer, mixed $data): void

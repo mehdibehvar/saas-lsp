@@ -40,20 +40,20 @@ class FileAnswer implements AnswerContract
         return true;
     }
 
-    public function normalizeAnswer(mixed $answer): ?string
+    public function normalizeAnswer(mixed $answer): array
     {
         $fileData = json_decode($answer, true);
 
-        return $fileData['url'] ?? null;
+        return $fileData['url'] ? [$fileData['url']] : [];
     }
 
     public function action(Answer $answer, mixed $data): void
     {
         $data = json_decode($data, true);
 
+        $answer->attachments()->forceDelete();
+
         $attachmentData = [
-            'entity_type' => $answer->getMorphClass(),
-            'entity_id' => $answer->id,
             'url' => $data['uri'],
             'size' => $data['size'] ?? 0,
             'duration' => $data['duration'],
