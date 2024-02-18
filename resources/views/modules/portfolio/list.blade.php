@@ -37,7 +37,7 @@
                         افزودن پروژه
                     </a>
 
-                    <a href="{{ route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success sm m-1">
+                    <a href="{{ route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success sm m-1" target="_blank">
                         <i class="si-plus-r"></i>
                         افزودن ویژگی
                     </a>

@@ -143,7 +143,7 @@ return [
         ["icon" => "si-gear-2-r", "title" => "تنظیمات", "url" => route('core.setting', ['module' => 'messenger', 'menu' => 'messenger']), 'min_access' => RoleLevel::Manager],
     ],
     "portfolio" => [
-        ["icon" => "si-comment-dots-r", "title" => "پروژه ها", "url" => route('portfolio.list'), 'min_access' => RoleLevel::Reader],
+        ["icon" => "si-devices-r", "title" => "نمونه کارها", "url" => route('portfolio.list'), 'min_access' => RoleLevel::Reader],
     ],
     "platform" => [
         ["icon" => "si-chart-line-r", "title" => "تنظیمات پروژه", "url" => route('core.setting', ['module' => 'platform', 'menu' => 'platform']), 'min_access' => RoleLevel::Editor],
