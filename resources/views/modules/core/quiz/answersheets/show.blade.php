@@ -59,15 +59,28 @@
         <section class="sm parent">
             <section>
                 <div class="header">
+                    <span class="title">پاسخ داده شده</span>
+                </div>
+                <div class="content">
+                    <div class="list inline p-sm">
+                        <div class="header">
+                            <div class="avatar-info xxl">
+                                <img class="avatar ms-2" alt="{{ $answersheet->user->full_name }}"
+                                     src="{{ $answersheet->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
+                            </div>
+                            <span class="title lg d-flex flex-column">
+                                <span>{{ $answersheet->user->full_name }}</span>
+                                <a href="tel:{{ $answersheet->user->mobile }}"
+                                   class="subtitle pt-1 fs-16">{{ to_persian($answersheet->user->mobile) }}</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header">
                     <span class="title">اطلاعات آزمون</span>
                 </div>
                 <div class="content">
                     <div class="list inline p-sm">
-                        <span>
-                            <i class="si-user"></i>
-                            کاربر پاسخ دهنده
-                            <span class="info">{{$answersheet->user->full_name}}</span>
-                        </span>
                         <span>
                             <i class="si-list-ordered-r"></i>
                             تعداد سوالات
