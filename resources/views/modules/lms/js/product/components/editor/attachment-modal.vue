@@ -161,7 +161,6 @@ export default {
                 const {loaded, total} = progressEvent;
                 let percent = Math.floor((loaded * 100) / total);
                 if (percent <= 100) {
-                    console.log(`${loaded} bytes of ${total} bytes. ${percent}%`);
                     this.uploadPercent = percent;
                 }
             };
@@ -221,7 +220,6 @@ export default {
                     }
                 });
             }, res => {
-                console.log(res)
                 self.uploadPercent = 0;
                 if (res.response.status === 422) {
                     let messages = res.response.data.data;

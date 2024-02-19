@@ -2,15 +2,19 @@
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Quiz\Database\Factories\AnswerFactory;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Qirolab\Laravel\Reactions\Contracts\ReactableInterface;
+use Qirolab\Laravel\Reactions\Traits\Reactable;
 
 /**
  * @property-read integer $id
@@ -33,9 +37,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Quiz $quiz
  * @property HasMany $logs
  */
-class Answer extends BaseModel
+class Answer extends BaseModel implements ReactableInterface
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
+    use Reactable;
+    use HasAttachment;
 
     protected $table = 'quiz_answers';
 
@@ -46,8 +53,22 @@ class Answer extends BaseModel
         'status' => AnswerStatus::class,
     ];
 
+    protected $appends = [
+        'show_answer'
+    ];
+
     private const MIN_PERCENT_CORRECT = 80;
     private const MIN_PERCENT_SEMI_CORRECT = 40;
+
+    public static function reactionOptions(): array
+    {
+        return [
+            'like' => [
+                'aggression'      => false,
+                'aggression_type' => 'count',
+            ],
+        ];
+    }
 
     protected static function newFactory()
     {
@@ -123,5 +144,39 @@ class Answer extends BaseModel
     public function logs(): HasMany
     {
         return $this->hasMany(AnswerLog::class, 'answer_id');
+    }
+
+    public function showAnswer(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->question && isset($this->question->payload['correct_answer_display_time']) &&
+                $this->question->do_shared &&
+                Carbon::parse($this->created_at)
+                    ->addSeconds($this->question->payload['correct_answer_display_time'])
+                    ->isPast(),
+        );
+    }
+
+    public function answer(): Attribute
+    {
+        return Attribute::make(
+            get: function (string|null $value = null) {
+                if (! $value) {
+                    return [];
+                }
+                $answer = [];
+                foreach (json_decode($value, true) as $item) {
+                    $answer[] = html_anti_xss($item);
+                }
+                return $answer;
+            },
+        );
+    }
+
+    public function correctedAnswer(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+        );
     }
 }

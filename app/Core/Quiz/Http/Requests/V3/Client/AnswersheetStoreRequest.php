@@ -8,13 +8,8 @@ class AnswersheetStoreRequest extends BaseRequest
 {
     public function rules()
     {
-        return [];
-        /*return [
-		'id' => 'required',
-		'quiz_id' => 'required',
-		'user_id' => 'required',
-		'status' => 'required',
-		'is_time_up' => 'required',
-	];*/
+        return [
+            'quiz_id' => 'required',
+        ];
     }
 }

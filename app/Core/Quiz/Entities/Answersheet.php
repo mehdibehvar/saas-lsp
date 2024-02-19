@@ -8,6 +8,7 @@ use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -121,5 +122,19 @@ class Answersheet extends BaseModel
     public function answers(): HasMany
     {
         return $this->hasMany(Answer::class, 'answersheet_id');
+    }
+
+    public function duration(): Attribute
+    {
+        return new Attribute(
+            get: fn () => Carbon::parse($this->ends_at)->diffInMinutes(Carbon::parse($this->starts_at))
+        );
+    }
+
+    public function note(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+        );
     }
 }

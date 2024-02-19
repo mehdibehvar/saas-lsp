@@ -7,6 +7,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 
@@ -66,5 +67,28 @@ class AnswerLog extends BaseModel
     public function relatedAnswer(): BelongsTo
     {
         return $this->belongsTo(Answer::class, 'answer_id');
+    }
+
+    public function answer(): Attribute
+    {
+        return Attribute::make(
+            get: function (string|null $value = null) {
+                if (! $value) {
+                    return [];
+                }
+                $answer = [];
+                foreach (json_decode($value, true) as $item) {
+                    $answer[] = html_anti_xss($item);
+                }
+                return $answer;
+            },
+        );
+    }
+
+    public function correctedAnswer(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+        );
     }
 }

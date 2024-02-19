@@ -13,7 +13,7 @@ class AnswerValidator extends EntityValidator
         $answer = request()->route('answer');
 
         return [
-            'answers' => 'required',
+//            'answers' => 'required',
             'corrected_answer' => 'nullable|string',
             'point' => 'nullable|numeric|min:0|max:'.($answer->question->max_point ?? 10)
         ];

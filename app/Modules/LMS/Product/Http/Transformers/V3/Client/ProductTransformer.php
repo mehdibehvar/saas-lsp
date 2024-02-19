@@ -20,7 +20,6 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\AssessmentTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
@@ -33,7 +32,6 @@ class ProductTransformer extends BaseTransformer
     protected array $availableIncludes = [
         'publishedItems',
         'terms',
-        'assessment',
         'items',
         'enrollments',
         'comments',
@@ -124,13 +122,6 @@ class ProductTransformer extends BaseTransformer
         $terms = $product->terms;
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
-    }
-
-    public function includeAssessment(Product $product): Item
-    {
-        $assessment = $product->assessment;
-
-        return $this->item($assessment, new AssessmentTransformer($this->request), 'assessment');
     }
 
     public function includeItems(Product $product): Collection

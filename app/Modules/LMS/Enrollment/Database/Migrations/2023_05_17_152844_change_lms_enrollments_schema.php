@@ -12,10 +12,6 @@ return new class extends Migration {
      */
     public function up()
     {
-        Schema::table('lms_assessments', function (Blueprint $table) {
-            $table->dropForeign('lms_assessments_subscription_id_foreign');
-        });
-
         Schema::dropIfExists('lms_subscriptions');
     }
 

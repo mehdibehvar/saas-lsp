@@ -18,8 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\FormFieldTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\QuestionTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
@@ -48,8 +46,6 @@ class ProductItemTransformer extends BaseTransformer
         'parent',
         'log',
         'rootItem',
-        'kataQuestion',
-        'fields',
         'children',
         'publishedChildren',
         'attachments',
@@ -155,20 +151,6 @@ class ProductItemTransformer extends BaseTransformer
         $rootItem = $productItem->rootItem;
 
         return $this->item($rootItem, new self($this->request), 'rootItem');
-    }
-
-    public function includeKataQuestion(ProductItem $productItem): Item
-    {
-        $kataQuestion = $productItem->kataQuestion;
-
-        return $this->item($kataQuestion, new QuestionTransformer($this->request), 'kataQuestion');
-    }
-
-    public function includeFields(ProductItem $productItem): Collection
-    {
-        $fields = $productItem->fields;
-
-        return $this->collection($fields, new FormFieldTransformer($this->request), 'fields');
     }
 
     public function includeChildren(ProductItem $productItem): Collection
