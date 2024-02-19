@@ -9,6 +9,7 @@ use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Http\Filters\QuizFilter;
+use App\Core\Quiz\Http\Transformers\QuizTransformer;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
@@ -26,6 +27,8 @@ class QuizController
             ->with('entity.product')
             ->withCount(['questions', 'answersheets'])
             ->paginate();
+
+        $quizzes = QuizTransformer::collection($request, $quizzes);
 
         return WebResponse::view(
             'modules.core.quiz.list',
