@@ -43,6 +43,7 @@ class OrderController extends Controller
             ])
             ->byPaymentStatus($request)
             ->byCustomStatus($request)
+            ->byProductIds($request)
             ->whereNotIn('id', $request->get('nti'))
             ->orderByDesc('updated_at')
             ->paginate();

@@ -9,19 +9,19 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="{{ route('shop.order.list', ['csi'=> ['start','middle']]) }}"
+                <a href="{{ route('shop.order.list', ['csi'=> ['start','middle'],'pids'=>request('pids')]) }}"
                    class="item {{is_array(request('csi')) && !array_diff(request('csi',['start','middle']),['start','middle']) ? 'active':''}}">
                     <div class="text">
                         <span class="title">سفارشات فعال ({{$orders->total()}})</span>
                     </div>
                 </a>
-                <a href="{{ route('shop.order.list', ['csi'=> 'success']) }}"
+                <a href="{{ route('shop.order.list', ['csi'=> 'success','pids'=>request('pids')]) }}"
                    class="item {{request('csi') == 'success' ? 'active':''}}">
                     <div class="text">
                         <span class="title">موفق</span>
                     </div>
                 </a>
-                <a href="{{ route('shop.order.list', ['csi'=> 'failed']) }}"
+                <a href="{{ route('shop.order.list', ['csi'=> 'failed','pids'=>request('pids')]) }}"
                    class="item {{request('csi') == 'failed' ? 'active':''}}">
                     <div class="text">
                         <span class="title">ناموفق</span>
