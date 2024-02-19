@@ -29,9 +29,10 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     protected string $mailSubject = 'کد یکبار مصرف';
 
+    protected EmailTheme $theme = EmailTheme::Default;
+
     public function __construct(
-        protected string $token,
-        protected EmailTheme $theme = EmailTheme::Simple
+        protected string $token
     ) {
     }
 
@@ -49,6 +50,9 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     public function getTemplate(): string
     {
-        return 'Otp notification \n <p>code: <strong>{{token}}</strong></p>';
+        return sprintf(
+            '%s: <span style="font-weight: bold;font-size:18px;font-family:Roboto !important">{{token}}</span>',
+            'کدیکبار مصرف'
+        );
     }
 }

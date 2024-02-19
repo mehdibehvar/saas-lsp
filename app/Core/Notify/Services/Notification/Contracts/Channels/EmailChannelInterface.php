@@ -21,5 +21,5 @@ use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
 
 interface EmailChannelInterface
 {
-    public function sendEmail(string $email, EmailTemplateAbstract $template);
+    public function sendEmail(string $email, EmailTemplateAbstract $template, string $recipientName = '');
 }
