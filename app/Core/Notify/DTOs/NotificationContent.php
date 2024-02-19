@@ -10,7 +10,7 @@ class NotificationContent implements Arrayable
 {
     private ?string $subject;
 
-    private EmailTheme $mailTheme = EmailTheme::Simple;
+    private EmailTheme $mailTheme = EmailTheme::Default;
 
     private ?string $mailContent;
 

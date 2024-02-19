@@ -19,6 +19,7 @@ namespace App\Core\Notify\Enums;
 
 enum EmailTheme: string
 {
+    case Default   = 'default';
     case Simple   = 'simple';
     case Common   = 'common';
     case Advanced = 'advanced';
@@ -27,13 +28,14 @@ enum EmailTheme: string
     {
         return match ($this) {
             self::Simple => 'vendor.notifications.email',
-            self::Common, self::Advanced => 'emails.normal',
+            self::Default, self::Common, self::Advanced => 'emails.normal',
         };
     }
 
     public function toPersian(): string
     {
         return match ($this) {
+            self::Default   => 'پیشفرض',
             self::Simple   => 'ساده',
             self::Common   => 'معمولی',
             self::Advanced => 'پیشرفته',

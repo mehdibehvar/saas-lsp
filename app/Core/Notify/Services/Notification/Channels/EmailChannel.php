@@ -38,7 +38,7 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
         BaseNotificationTemplate               $template
     ): bool {
         if ($notification instanceof NotificationUser) {
-            return $this->sendEmail($notification->user->email, $template);
+            return $this->sendEmail($notification->user->email, $template, $notification->user->display_name);
         }
 
         $email = $notification->getEmail();
@@ -48,10 +48,10 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
         return $this->sendEmail($email, $template);
     }
 
-    public function sendEmail(string $email, EmailTemplateAbstract $template): bool
+    public function sendEmail(string $email, EmailTemplateAbstract $template, string $recipientName = ''): bool
     {
         $mailable = new Mailable($template);
-        Mail::to($email)->send($mailable);
+        Mail::to([['name' => $recipientName, 'email' => $email]])->send($mailable);
 
         return true;
     }

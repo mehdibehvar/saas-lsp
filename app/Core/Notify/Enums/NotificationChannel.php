@@ -91,11 +91,12 @@ enum NotificationChannel: string
         NotificationContent $content
     ): BaseNotificationTemplate {
         $template = match ($this) {
-            self::INAPP    => new GeneralInAppNotificationTemplate(),
-            self::EMAIL    => (new GeneralEmailNotificationTemplate($content->getMailTheme()))
+            self::INAPP    => new GeneralInAppNotificationTemplate,
+            self::EMAIL    => (new GeneralEmailNotificationTemplate)
+                ->setTheme($content->getMailTheme())
                 ->setMailSubject($content->getSubject()),
-            self::SMS      => new GeneralSMSNotificationTemplate(),
-            self::TELEGRAM => new GeneralTelegramNotificationTemplate(),
+            self::SMS      => new GeneralSMSNotificationTemplate,
+            self::TELEGRAM => new GeneralTelegramNotificationTemplate,
         };
         $template->addMessage(config('app.locale'), $content->getChannelMessage($this));
 

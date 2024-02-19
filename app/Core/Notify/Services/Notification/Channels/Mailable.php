@@ -64,7 +64,7 @@ class Mailable extends BaseMailable
         );
 
         return new Content(
-            markdown: $this->template->getTheme()->getView(),
+            view: $this->template->getTheme()->getView(),
             with: [
                 'level'      => null,
                 'introLines' => $lines,

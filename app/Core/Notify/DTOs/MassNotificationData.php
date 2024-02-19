@@ -4,11 +4,24 @@ namespace App\Core\Notify\DTOs;
 
 class MassNotificationData
 {
+    private ?RejectFor $rejectFor = null;
+    private ?NotificationTiming $timing = null;
+
     public function __construct(
-        private readonly SendToDto           $sendTo,
-        private readonly ?RejectFor          $rejectFor = null,
-        private readonly ?NotificationTiming $timing = null,
+        private readonly SendToDto $sendTo
     ) {
+    }
+
+    public function setRejectFor(?RejectFor $rejectFor): self
+    {
+        $this->rejectFor = $rejectFor;
+        return $this;
+    }
+
+    public function setTiming(?NotificationTiming $timing): self
+    {
+        $this->timing = $timing;
+        return $this;
     }
 
     public function getSendTo(): SendToDto

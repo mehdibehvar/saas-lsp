@@ -21,10 +21,19 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class SendToDto implements Arrayable
 {
-    public function __construct(
-        public ?array $batches = [],
-        public ?array $userIds = [],
-    ) {
+    public ?array $batches = [];
+    public ?array $userIds = [];
+
+    public function setBatches(?array $batches): self
+    {
+        $this->batches = $batches;
+        return $this;
+    }
+
+    public function setUserIds(?array $userIds): self
+    {
+        $this->userIds = $userIds;
+        return $this;
     }
 
     public function toArray()

@@ -96,9 +96,11 @@
         p {
             font-family: Vazir;
             text-align: right;
+            font-family: "Roboto", sans-serif;
         }
 
-        .content p {
+        .content * {
+            font-family: Vazir !important;
             text-align: right !important;
         }
 
@@ -179,31 +181,8 @@
 <!-- Fallback force center content -->
 <div style="text-align: center !important;">
 
-    <!-- Email not displaying correctly -->
-    <table align="center" style="text-align: center; vertical-align: middle; width: 600px; max-width: 600px;"
-           width="600">
-        <tbody>
-        <tr>
-            <td style="width: 596px; vertical-align: middle;" width="596">
-
-                <p
-                    style="font-size: 11px; line-height: 20px; font-family: Vazir, 'Helvetica', Arial, sans-serif; font-weight: 400; text-decoration: none; color: #000000;">
-                    ایمیل رو به درستی نمیبینید؟
-                    <a class="link" style="text-decoration: underline;" target="none">
-                        <u>
-                            اینجا کلیک کنید
-                        </u>
-                    </a>
-                </p>
-
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <!-- Email not displaying correctly -->
-
     <!-- Start container for logo -->
-    @if(!empty($logo = setting('logo_url')))
+    @if(!empty($logo = setting('png_logo_url')))
         <table align="center" width="600"
                style="vertical-align: top; width: 600px; max-width: 600px; background-color: #ffffff;">
             <tbody>

@@ -26,9 +26,12 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
 
     protected array $attachments;
 
-    public function __construct(
-        protected EmailTheme $theme = EmailTheme::Simple
-    ) {
+    protected EmailTheme $theme = EmailTheme::Default;
+
+    public function setTheme(EmailTheme $theme): self
+    {
+        $this->theme = $theme;
+        return $this;
     }
 
     public function setAttachments(array $attachmentPaths): self

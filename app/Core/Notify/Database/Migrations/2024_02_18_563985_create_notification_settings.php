@@ -15,7 +15,6 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Migrations\Migration;
