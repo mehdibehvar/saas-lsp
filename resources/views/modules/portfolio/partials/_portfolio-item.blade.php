@@ -5,7 +5,7 @@
 
             <div class="list-col lg">
                 <span class="title">{{ $portfolio->name }}</span>
-                <span class="subtitle">{{ $portfolio->brand->name_fa }}، {{ $portfolio->main_category_title }}</span>
+                <span class="subtitle">{{ $portfolio->brand?->name_fa }}، {{ $portfolio->main_category_title }}</span>
             </div>
 
             <div class="list-col lg">

@@ -42,11 +42,11 @@ class AttributeFilter extends EntityFilter
     public function byEntity(?string $entityType = null, ?int $entityId = null): static
     {
         $this->query->when($entityType, function ($query) use ($entityType): void {
-            $this->query->where('entity', $entityType);
+            $query->where('entity', $entityType);
         });
 
         $this->query->when($entityId, function ($query) use ($entityId): void {
-            $this->query->where('entity_id', $entityId);
+            $query->where('entity_id', $entityId);
         });
 
         return $this;

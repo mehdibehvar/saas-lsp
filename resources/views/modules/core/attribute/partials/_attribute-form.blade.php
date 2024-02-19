@@ -1,17 +1,18 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-        @isset($attribute)
+        @if(!is_null($attribute))
           action="{{route('core.attribute.attribute.update', $attribute->id)}}"
         @else
           action="{{route('core.attribute.attribute.store')}}"
-        @endisset
+        @endif
 >
     @csrf
     <input type="hidden" name="backurl"
            value="{{ route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
-    @isset($attribute)
+    @if(!is_null($attribute))
+        @method('PUT')
         <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
-    @endisset
+    @endif
     <div class="col-lg-4 col-12">
         <div class="input-group">
             <label>نام فارسی</label>
@@ -93,7 +94,7 @@
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_filterable" value="0"/>
+            <input type="hidden" name="is_filterable"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_filterable" {{ isset($attribute) && $attribute->is_filterable ? 'checked' : '' }}>
@@ -105,7 +106,7 @@
     @else
         <div class="col-lg-4 col-12">
             <label>
-                <input type="hidden" name="is_effective_at_price" value="0"/>
+                <input type="hidden" name="is_effective_at_price"/>
                 <input class="switch" type="checkbox"
                        value="1"
                        name="is_effective_at_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
@@ -115,7 +116,7 @@
     @endif
     <div class="col-lg-4 col-12">
         <label>
-            <input type="hidden" name="is_important" value="0"/>
+            <input type="hidden" name="is_important"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_important" {{ isset($attribute) && $attribute->is_important ? 'checked' : '' }}>
@@ -124,7 +125,7 @@
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_active" value="0"/>
+            <input type="hidden" name="is_active"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_active" {{ isset($attribute) && $attribute->is_active ? 'checked' : '' }}>

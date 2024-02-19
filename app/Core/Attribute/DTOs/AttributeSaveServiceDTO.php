@@ -55,11 +55,11 @@ class AttributeSaveServiceDTO
         $self                     = new self();
         $self->nameFa             = $request->get('name_fa');
         $self->nameEn             = $request->get('name_en');
-        $self->isFilterable       = $request->get('is_filterable', false);
-        $self->isActive           = $request->get('is_active', false);
-        $self->isImportant        = $request->get('is_important', false);
-        $self->isEffectiveAtPrice = $request->get('is_effective_at_price', false);
-        $self->sortOrder          = $request->get('sort_order');
+        $self->isFilterable       = (bool)$request->get('is_filterable', false);
+        $self->isActive           = (bool)$request->get('is_active', false);
+        $self->isImportant        = (bool)$request->get('is_important', false);
+        $self->isEffectiveAtPrice = (bool)$request->get('is_effective_at_price', false);
+        $self->sortOrder          = (int)$request->get('sort_order');
         $self->icon               = $request->get('icon');
         $self->categories         = $request->get('categories');
         $self->attributeType      = AttributeType::from($request->get('attribute_type'));

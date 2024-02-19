@@ -60,12 +60,12 @@ class PortfolioServiceDTO
         $self->startDate       = $request->get('start_date');
         $self->endDate         = $request->get('end_date');
         $self->description     = $request->get('description');
-        $self->mainCategory    = $request->get('main_category');
+        $self->mainCategory    = (int)$request->get('main_category');
         $self->categories      = $request->get('categories');
         $self->tags            = $request->get('tags');
         $self->attributes      = $request->get('attributes', []);
-        $self->status          = PortfolioStatus::tryFrom($request->get('status'));
-        $self->brandId         = $request->get('brand_id');
+        $self->status          = PortfolioStatus::tryFrom((int)$request->get('status'));
+        $self->brandId         = (int)$request->get('brand_id');
         $self->thumbnail       = $request->get('thumbnail');
         $self->video           = $request->get('video');
         $self->progressPercent = (int) $request->get('progress_percent');
