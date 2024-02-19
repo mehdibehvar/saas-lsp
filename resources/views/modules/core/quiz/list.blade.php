@@ -37,11 +37,8 @@
                 </div>
 
                 <div class="col-lg-2 col-sm-6 me-auto">
-                    <a href="{{ route('core.quiz.manager', ['entity_type' => request('entity_type')]) }}"
-                       class="btn btn-success sm">
-                        <i class="si-plus-r"></i>
-                        افزودن پرسش
-                    </a>                </div>
+                    <span class="fa-number">تعداد مورد یافت شده: ({{ $quizzes->total() }})</span>
+                </div>
             </div>
 
             <div class="content">

@@ -4,13 +4,13 @@
             <x-user-info :user="$answersheet->user"></x-user-info>
 
             <div class="list-col lg">
-                <span class="title">{{$answersheet->duration}} دقیقه/ {{$answersheet->point}} امتیاز</span>
+                <span class="title fa-number">{{$answersheet->duration}} دقیقه/ {{$answersheet->point}} امتیاز</span>
                 <small class="subtitle">{{$answersheet->quiz->entity->product->title . ' > ' .$answersheet->quiz->entity->title}}</small>
             </div>
 
             <div class="list-col lg">
                 <span class="title {{ $answersheet->status->toClass() }}">{{ $answersheet->status->toPersian() }}</span>
-                <small class="subtitle">تعداد سوالات: {{$answersheet->quiz->questions_count}}</small>
+                <small class="subtitle fa-number">تعداد سوالات: {{$answersheet->quiz->questions_count}}</small>
             </div>
         </div>
 
