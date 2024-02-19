@@ -114,12 +114,12 @@
                                                             <i class="icon sm si-play-circle me-4 ms-2 text-secondary-70" v-if="item.type == 2"></i>
                                                             <i class="icon sm si-mic me-4 ms-2 text-secondary-70" v-else-if="item.type == 3"></i>
                                                             <i class="icon sm si-note-text me-4 ms-2 text-secondary-70" v-else-if="item.type == 4"></i>
-                                                            <i class="icon sm si-question me-4 ms-2 text-secondary-70" v-else-if="item.type == 5"></i>
-                                                            <i class="icon sm si-elements-2 me-4 ms-2 text-secondary-70" v-else-if="item.type == 7"></i>
+                                                            <i class="icon sm si-list-unordered-3 me-4 ms-2 text-secondary-70" v-else-if="item.type == 5"></i>
+                                                            <i class="icon sm si-comment-2-question me-4 ms-2 text-secondary-70" v-else-if="item.type == 7"></i>
                                                             <span class="fw-600">{{ item.title }}</span>
                                                             <a @click="openQuestionItem(item)"
                                                                class="btn sm ms-3 ha-show me-auto">
-                                                                <i class="si-question"></i>
+                                                                <i class="si-question-r"></i>
                                                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                                                             </a>
                                                           <a @click="openAnswersheetItem(item)"
