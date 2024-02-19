@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\Portfolio\Services;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attribute\Repositories\AttributeRepository;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\DTOs\PortfolioServiceDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
@@ -32,7 +31,6 @@ class PortfolioService
         private PortfolioServiceDTO $portfolioServiceDTO,
         private PortfolioRepository $portfolioRepository,
         private TermRepository $termRepository,
-        private AttributeRepository $attributeRepository
     ) {}
 
     public function save(): Portfolio

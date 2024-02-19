@@ -19,7 +19,7 @@
                         <div class="col-sm-3 col-5">
                             <select name="category" class="select2">
                                 <option value="">انتخاب کنید ...</option>
-                                @foreach($categories as $category)
+                                @foreach($transformer['categories'] as $category)
                                     <option value="{{ $category->id }}" {{ request()->get('category') == $category->id ? 'selected' : '' }}>{{ $category->name_fa }}</option>
                                 @endforeach
                             </select>
@@ -44,7 +44,7 @@
                 </div>
             </div>
             <div class="content">
-                @forelse($portfolios as $portfolio)
+                @forelse($transformer['portfolios'] as $portfolio)
                     @relativeInclude('partials._portfolio-item', ['portfolio' => $portfolio])
                 @empty
                     <div class="padding-x">
@@ -54,7 +54,7 @@
             </div>
             <div class="row row-fix-m">
                 <div class="col-12 pt-4">
-                    {{ $portfolios->appends(request()->all())->links('Component::pagination') }}
+                    {{ $transformer['portfolios']->appends(request()->all())->links('Component::pagination') }}
                 </div>
             </div>
         </section>

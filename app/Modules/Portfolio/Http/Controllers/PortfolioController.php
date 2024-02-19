@@ -26,6 +26,7 @@ use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Http\Filters\PortfolioFilter;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
+use App\Modules\Portfolio\Http\Resources\Web\PortfolioListResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -41,9 +42,17 @@ class PortfolioController extends Controller
     public function list(Request $request)
     {
         $portfolios = (new PortfolioFilter())
-            ->with(['brand', 'mainCategory'])
+            ->with([
+                'brand',
+                'categories' => static function ($query): void {
+                    $query
+                        ->withPivot(['is_main', 'term_type'])
+                        ->wherePivot('is_main', '=', true)
+                    ;
+                },
+            ])
             ->search($request->get('s'))
-            ->byCategory($request->get('category'))
+            ->byCategory((int) $request->get('category'))
             ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'))
         ;
@@ -54,7 +63,13 @@ class PortfolioController extends Controller
             ->all(['id', 'name_fa', 'type'])
         ;
 
-        return WebResponse::view('modules.portfolio.list', compact('portfolios', 'categories'));
+        $transformer = new PortfolioListResourceTransformer($request, $portfolios);
+        $transformer = $transformer
+            ->setCategories($categories)
+            ->transform()
+        ;
+
+        return WebResponse::view('modules.portfolio.list', compact('transformer'));
     }
 
     public function addOrEdit(Request $request, Portfolio $portfolio)
