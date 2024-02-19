@@ -3,52 +3,51 @@
 namespace App\Core\BPMS\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\WorkflowVariable;
 
 class WorkflowVariableTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'workflow',
-		'state',
-	];
+        'workflow',
+        'state',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'workflow_id',
-		'name_en',
-		'name_fa',
-		'validation',
-		'type',
-		'is_key',
-		'display_in_client_form',
-	];*/
+        'id',
+        'workflow_id',
+        'name_en',
+        'name_fa',
+        'validation',
+        'type',
+        'is_key',
+        'display_in_client_form',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'workflow_id',
-		'name_en',
-		'name_fa',
-		'validation',
-		'type',
-		'is_key',
-		'display_in_client_form',
-	];*/
+        'id',
+        'workflow_id',
+        'name_en',
+        'name_fa',
+        'validation',
+        'type',
+        'is_key',
+        'display_in_client_form',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'workflow_id',
-		'name_en',
-		'name_fa',
-		'validation',
-		'type',
-		'is_key',
-		'display_in_client_form',
-	];*/
+        'id',
+        'workflow_id',
+        'name_en',
+        'name_fa',
+        'validation',
+        'type',
+        'is_key',
+        'display_in_client_form',
+    ];*/
 
     public function includeWorkflow(WorkflowVariable $workflowVariable): Item
     {

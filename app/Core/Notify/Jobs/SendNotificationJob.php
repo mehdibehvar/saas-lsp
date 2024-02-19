@@ -18,11 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Jobs;
 
 use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\NotificationStatus;
+use App\Core\Notify\Enums\NotificationUserStatus;
 use App\Core\Notify\Exceptions\NotifStatusInvalidForSendException;
-use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Services\Notifications\NotificationSender;
-use App\Core\Notify\Services\Notifications\StatusManager;
+use App\Core\Notify\Services\Notification\NotificationSender;
+use App\Core\Notify\Services\Notification\StatusUpdater;
+use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -37,12 +37,8 @@ class SendNotificationJob implements ShouldQueue
     use Queueable;
     use SerializesModels;
 
-    /**
-     * Create a new job instance.
-     */
     public function __construct(
-        private readonly NotificationUser $notificationUser,
-        private readonly BaseNotificationTemplate $template
+        private readonly NotificationUser $notifyUser,
     ) {
         $this->onQueue('send-notification');
     }
@@ -58,25 +54,25 @@ class SendNotificationJob implements ShouldQueue
             throw new NotifStatusInvalidForSendException();
         }
 
-        $statusManager = app(StatusManager::class);
-
+        $statusUpdater = app(StatusUpdater::class);
         try {
-            $template = $this->template->setUser($this->notificationUser->user);
-            NotificationSender::channel($this->notificationUser->notification->type->name)
-                ->send($this->notificationUser, $template)
+            $template = $this->notifyUser->template;
+            $template = $template->setUser($this->notifyUser->user);
+            NotificationSender::channel($this->notifyUser->item->channel->value)
+                ->send($this->notifyUser, $template)
             ;
-            $statusManager->setSendStatus($this->notificationUser->id);
-        } catch (\Exception $exception) {
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
-            $statusManager->setFailedStatus($this->notificationUser->id, $exception->getMessage());
+            $statusUpdater->toSent($this->notifyUser->id);
+        } catch (Exception $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            $statusUpdater->toFailed($this->notifyUser->id, $e->getMessage());
         }
     }
 
     public function isStatusValid(): bool
     {
         return \in_array(
-            $this->notificationUser->status,
-            [NotificationStatus::TRYING_TO_SEND, NotificationStatus::QUEUED, NotificationStatus::INIT],
+            $this->notifyUser->status,
+            [NotificationUserStatus::TRYING_TO_SEND, NotificationUserStatus::QUEUED, NotificationUserStatus::INIT],
             true
         );
     }

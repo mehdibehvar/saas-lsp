@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,9 +30,10 @@ use App\Core\BPMS\Policies\StatePolicy;
 use App\Core\BPMS\Policies\TaskPolicy;
 use App\Core\BPMS\Policies\WorkflowPolicy;
 use App\Core\Notify\Entities\LaravelNotification;
-use App\Core\Notify\Entities\NotificationMessage;
-use App\Core\Notify\Policies\NotificationInstantPolicy;
-use App\Core\Notify\Policies\NotificationMessagePolicy;
+use App\Core\Notify\Entities\MassNotification;
+use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Policies\MassNotificationPolicy;
+use App\Core\Notify\Policies\EventNotificationPolicy;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Policies\PersonaPolicy;
 use App\Core\Platform\Entities\Theme;
@@ -60,24 +61,24 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 class CorePoliciesServiceProvider extends AuthServiceProvider
 {
     protected $policies = [
-        User::class                => UserPolicy::class,
-        Persona::class             => PersonaPolicy::class,
-        Attachment::class          => AttachmentPolicy::class,
-        Event::class               => EventPolicy::class,
-        NotificationMessage::class => NotificationMessagePolicy::class,
-        LaravelNotification::class => NotificationInstantPolicy::class,
-        Announcement::class        => AnnouncementPolicy::class,
-        Theme::class               => ThemePolicy::class,
-        Quiz::class                => QuizPolicy::class,
-        Question::class            => QuestionPolicy::class,
-        Answer::class              => AnswerPolicy::class,
-        Icon::class                => IconPolicy::class,
-        QuickbarLink::class        => QuickbarLinkPolicy::class,
-        Workflow::class            => WorkflowPolicy::class,
-        Task::class                => TaskPolicy::class,
-        Followup::class            => FollowupPolicy::class,
-        WorkflowState::class       => StatePolicy::class,
-        ShortLink::class           => ShortLinkPolicy::class,
+        User::class => UserPolicy::class,
+        Persona::class => PersonaPolicy::class,
+        Attachment::class => AttachmentPolicy::class,
+        Event::class => EventPolicy::class,
+        EventNotification::class => EventNotificationPolicy::class,
+        MassNotification::class => MassNotificationPolicy::class,
+        Announcement::class => AnnouncementPolicy::class,
+        Theme::class => ThemePolicy::class,
+        Quiz::class => QuizPolicy::class,
+        Question::class => QuestionPolicy::class,
+        Answer::class => AnswerPolicy::class,
+        Icon::class => IconPolicy::class,
+        QuickbarLink::class => QuickbarLinkPolicy::class,
+        Workflow::class => WorkflowPolicy::class,
+        Task::class => TaskPolicy::class,
+        Followup::class => FollowupPolicy::class,
+        WorkflowState::class => StatePolicy::class,
+        ShortLink::class => ShortLinkPolicy::class,
     ];
 
     public function boot(): void

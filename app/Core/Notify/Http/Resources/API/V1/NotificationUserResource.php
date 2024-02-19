@@ -21,6 +21,7 @@ use App\Core\Notify\Entities\NotificationUser;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use JsonSerializable;
 
 /**
  * @property NotificationUser $resource
@@ -32,18 +33,12 @@ class NotificationUserResource extends JsonResource
      *
      * @param Request $request
      */
-    public function toArray($request): array|Arrayable|\JsonSerializable
+    public function toArray($request): array|Arrayable|JsonSerializable
     {
         return [
             'id'                   => $this->resource->id,
-            'title'                => $this->resource->notification_title,
-            'subject'              => $this->resource->notification_subject,
-            'message'              => $this->resource->notification_message,
-            'type'                 => $this->resource->notification_type->name,
             'status'               => $this->resource->status->name,
             'status_in_locale'     => $this->resource->status->locale(),
-            'visibility'           => $this->resource->notification_visibility->name,
-            'visibility_in_locale' => $this->resource->notification_visibility->locale(),
             'send_at_in_jalali'    => $this->when(null !== $this->resource->send_at, function () {
                 return verta($this->resource->send_at);
             }),

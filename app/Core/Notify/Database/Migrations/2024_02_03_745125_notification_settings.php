@@ -29,7 +29,7 @@ return new class() extends Migration {
             'type' => SettingType::CheckBox,
             'title' => 'چنل های فعال',
             'options' => NotificationChannel::items(),
-            'value' => json_encode(['mail']),
+            'value' => json_encode(['email']),
         ]);
     }
 

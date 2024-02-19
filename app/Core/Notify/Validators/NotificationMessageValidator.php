@@ -17,30 +17,20 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Validators;
 
-use App\Core\General\Contracts\EntityValidator;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
-class NotificationMessageValidator extends EntityValidator
+class NotificationMessageValidator extends NotificationContentValidator
 {
     public function rules(): array
     {
         $entityType = $this->get('entity_type');
 
-        // TODO: require content message if channels
-        return [
-            'entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
+        return array_merge(parent::rules(), [
+            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
             'entity_id' => "nullable|numeric|exists:{$entityType},id",
             'event' => 'required|exists:core_events,id',
             'user_id_column' => 'required|string|max:128',
-            'title' => 'required|string|max:2048',
-            'channels' => 'required|array',
-            'channels.*' => 'string|in:'.implode(',', array_column(NotificationChannel::cases(), 'value')),
-            'content_sms' => 'nullable|string',
-            'content_mail' => 'nullable|string',
-            'content_app' => 'nullable|string',
-            'content_telegram' => 'nullable|string',
             'is_active' => 'nullable|in:on',
-        ];
+        ]);
     }
 }

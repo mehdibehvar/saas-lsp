@@ -20,7 +20,7 @@ namespace App\Core\BPMS\Entities;
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\Notify\Traits\HasNotificationMessage;
+use App\Core\Notify\Traits\HasEventNotification;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -55,7 +55,7 @@ class WorkflowState extends BaseModel
 {
     use HasAutoAction;
     use HasFactory;
-    use HasNotificationMessage;
+    use HasEventNotification;
     use SoftDeletes;
 
     protected $table = 'bpms_workflow_states';

@@ -20,14 +20,11 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class() extends Migration {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('notify_notifications', static function (Blueprint $table): void {
             $table->id();
-            $table->bigInteger('notification_template_id')->unsigned();
+            $table->unsignedBigInteger('notification_template_id');
             $table->string('title');
             $table->string('subject')->nullable();
             $table->tinyInteger('type')
@@ -62,9 +59,6 @@ return new class() extends Migration {
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('notify_notifications');
