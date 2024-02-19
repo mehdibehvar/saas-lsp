@@ -1,4 +1,5 @@
 import {select2Standard, select2Template} from "../configs/select2-config";
+import {initCkeditorMini} from "../plugins/ckeditor/ckeditor";
 
 const updateSelectType = (_this, mode = 'normal') => {
     let all = _this.parent().parent().find('select,.input'),
@@ -19,11 +20,11 @@ const updateSelectType = (_this, mode = 'normal') => {
 
 const updateToPrimaryMode = (data) => {
     let _this = data.tag,
-        form = _this.closest('form');
+        testSubmit = _this.find('.test-submit');
 
-    $('#test-submit').removeClass('spinner-left');
-    form
-        .attr('action', _this.data('primary_action'))
+    testSubmit.removeClass('spinner-left');
+    _this
+        .attr('action', testSubmit.data('primary_action'))
         .attr('data-after-success', 'refresh')
         .removeAttr('data-fn');
 };
@@ -36,6 +37,7 @@ const showMassEditForm = (data) => {
     $(target).trigger('change');
     select2Standard();
     select2Template();
+    initCkeditorMini();
     $(target).toggleClass('d-block');
 };
 
@@ -45,10 +47,9 @@ $(function () {
         updateSelectType($(this));
     });
 
-    $(document).on('click', '#test-submit', function () {
+    $(document).on('click', '.test-submit', function () {
         let _this = $(this),
             form = _this.closest('form');
-
         _this.addClass('spinner-left');
 
         form

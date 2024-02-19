@@ -18,8 +18,7 @@
                 <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <div class="input-group">
                         <label>عنوان ایمیل</label>
-                        <input type="text" name="payload[mail_title]"
-                               value="{{ $notification->mail_title ?? null }}">
+                        <input type="text" name="payload[mail_title]" value="{{ $notification->mail_title ?? null }}">
                     </div>
                 </div>
                 <div class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
@@ -27,7 +26,7 @@
                         <label>قالب ایمیل</label>
                         <select class="select2" name="payload[mail_theme]">
                             @foreach($mailThemes['data'] as $theme)
-                                <option {{ isset($notification->payload['mail_theme']) && $notification->payload['mail_theme'] === $theme['value'] ? 'selected' : '' }}
+                                <option {{ isset($notification->mail_theme) && $notification->mail_theme === $theme['value'] ? 'selected' : '' }}
                                     value="{{ $theme['value'] }}">{{ $theme['to_persian'] }}</option>
                             @endforeach
                         </select>

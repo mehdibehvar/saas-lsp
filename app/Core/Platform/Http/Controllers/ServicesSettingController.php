@@ -13,6 +13,7 @@ class ServicesSettingController extends Controller
     {
         $notificationSettingKeys = [
             'notification_channels',
+            'email_theme_banner',
         ];
         $smsSettingKeys = [
             '_env_sms_provider',
