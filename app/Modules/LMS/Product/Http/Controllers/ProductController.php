@@ -327,6 +327,10 @@ class ProductController extends Controller
 
         $seo['title'] = $request->get('seo_title');
         $seo['description'] = $request->get('seo_description');
+        if(empty($meta['intro_video']) && !empty($meta['demo_video_urls'])){
+            $meta['intro_video']['url'] = $meta['demo_video_urls'][0];
+            $meta['intro_video']['title'] = sprintf("معرفی %s", $product->title);
+        }
 
         $product->meta = $meta;
         $product->seo = $seo;
