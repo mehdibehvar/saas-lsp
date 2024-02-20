@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
 use App\Core\User\Facades\UserService;
+use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
@@ -41,11 +42,22 @@ class ProductController extends BaseClientAPIController
         parent::__construct($repository, $transformer);
     }
 
-    public function show(int $itemId, Request $request): JsonResponse
+    public function show(int|string $slug, Request $request): JsonResponse
     {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
+        $model = $this->repository
+            ->findByField('slug', $slug)
+            ->where('is_on_sale', true)
+            ->first();
+
+        if(!$model){
+            return $this->response->notFound();
+        }
+
         $enrollment = $this->enrollmentRepository
             ->where('user_id', UserService::userId())
-            ->where('entity_id', $itemId)
+            ->where('entity_id', $model->id)
             ->where('entity_type', (new Product())->getMorphClass())
             ->withCount('completedEnrollmentLogs')
             ->first();
@@ -68,6 +80,6 @@ class ProductController extends BaseClientAPIController
             $this->transformer->pushKeyValue('enrollment', $enrollment, $enrollmentTransformer);
         }
 
-        return parent::show($itemId, $request);
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 }

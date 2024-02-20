@@ -83,6 +83,7 @@ export const forClientsInputs = [
     'resources/assets/css/clients/hook/landing/style.scss',
     'resources/assets/css/clients/hook/shortcode-native/style.scss',
     'resources/assets/js/plugins/ckeditor/ckeditor.css',
+    'resources/assets/css/clients/mini-landing/style.css',
     // Ckeditor - for clients (Temporary)
     'resources/assets/js/clients-pageEditor.js',
     'resources/assets/js/clients-base.js',
@@ -91,4 +92,5 @@ export const forClientsInputs = [
     'resources/assets/js/clients/hook/shortcode.js',
     'resources/assets/js/clients/hook/shortcode-inline.js',
     'resources/assets/js/clients/hook/shortcode-form-login.js',
+    'resources/assets/js/clients/mini-landing/scripts.js',
 ]

@@ -46,6 +46,11 @@ class ProductTransformer extends BaseTransformer
         'publishedItemsExceptChapterAndHeading',
     ];
 
+    protected array $additionalFields = [
+        'landing_logo'
+    ];
+
+
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformMany = [
     'id',
@@ -173,5 +178,10 @@ class ProductTransformer extends BaseTransformer
         $attachments = $product->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function addLandingLogo(): ?string
+    {
+        return setting('logo_url');
     }
 }
