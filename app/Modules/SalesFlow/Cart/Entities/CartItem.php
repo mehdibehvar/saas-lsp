@@ -6,6 +6,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
+use App\Modules\Shop\Entities\Variant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,9 +28,13 @@ use RuntimeException;
  * @property int $quantity
  * @property Carbon $created_at
  * @property Carbon $updated_at
- * @property Cart $cart
- * @property Coupon $coupon
- * @property BaseModel $entity
+ *
+ * Relations
+ * @property-read MorphTo|BaseModel $entity
+ * @property-read MorphTo|Variant $variant
+ * @property-read BelongsTo|Cart $cart
+ * @property-read BelongsTo|Coupon $coupon
+ * @property-read HasOne|Additive $additive
  */
 class CartItem extends BaseModel
 {
@@ -39,71 +44,9 @@ class CartItem extends BaseModel
 
     protected $guarded = ['id'];
 
-    public static function newItem(
-        Cart $cart,
-        BaseModel $entity,
-        ?Coupon $coupon = null,
-        ?BaseModel $variant = null,
-        $quantity = 1
-    ): self {
-        $item = self::query()
-            ->where('cart_id', '=', $cart->id)
-            ->where('entity_type', '=', $entity->getMorphClass())
-            ->where('entity_id', '=', $entity->id)
-            ->when(
-                $variant,
-                fn ($query) => $query->where('variant_type', '=', $variant->getMorphClass())->where('variant_id', '=', $variant->id)
-            )
-            ->first();
-        if ($item) {
-            return $item;
-        }
-
-        $item = new self();
-        $item->cart_id = $cart->id;
-        if ($coupon && CouponUtility::doesCouponBelongToEntity($coupon, $entity)) {
-            $item->coupon_id = $coupon->id;
-        }
-        if ($entity->getMorphClass() === 'shop_products' && $variant) {
-            $item->variant_type = $variant->getMorphClass();
-            $item->variant_id = $variant->id;
-            $price = $variant->price_percent ?? $variant->price;
-        } else {
-            $price = $entity->price ?? $entity->payload['price'];
-        }
-        $item->entity_type = $entity->getMorphClass();
-        $item->entity_id = $entity->id;
-        $item->price = $price;
-        $item->final_price = $item->calculateFinalPrice();
-        $item->quantity = $quantity;
-        $item->save();
-
-        return $item;
-    }
-
-    public function entity(): MorphTo
+    protected static function newFactory(): CartItemFactory
     {
-        return $this->morphTo('entity')->withTrashed();
-    }
-
-    public function variant(): MorphTo
-    {
-        return $this->morphTo()->withTrashed();
-    }
-
-    public function cart(): BelongsTo
-    {
-        return $this->belongsTo(Cart::class, 'cart_id');
-    }
-
-    public function coupon(): BelongsTo
-    {
-        return $this->belongsTo(Coupon::class, 'coupon_id');
-    }
-
-    public function additive(): HasOne
-    {
-        return $this->hasOne(Additive::class);
+        return CartItemFactory::new();
     }
 
     public function calculateFinalPrice(): float|int
@@ -137,8 +80,28 @@ class CartItem extends BaseModel
         return (float) max(floor($this->price - (($this->price * $percent) / 100)), 0);
     }
 
-    protected static function newFactory(): CartItemFactory
+    public function entity(): MorphTo
     {
-        return CartItemFactory::new();
+        return $this->morphTo('entity')->withTrashed();
+    }
+
+    public function variant(): MorphTo
+    {
+        return $this->morphTo()->withTrashed();
+    }
+
+    public function cart(): BelongsTo
+    {
+        return $this->belongsTo(Cart::class, 'cart_id');
+    }
+
+    public function coupon(): BelongsTo
+    {
+        return $this->belongsTo(Coupon::class, 'coupon_id');
+    }
+
+    public function additive(): HasOne
+    {
+        return $this->hasOne(Additive::class);
     }
 }

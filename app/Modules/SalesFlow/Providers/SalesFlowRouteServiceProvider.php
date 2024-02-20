@@ -2,11 +2,14 @@
 
 namespace App\Modules\SalesFlow\Providers;
 
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
 class SalesFlowRouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'Payment' => ['v3'],
+    ];
 
     public function boot()
     {
