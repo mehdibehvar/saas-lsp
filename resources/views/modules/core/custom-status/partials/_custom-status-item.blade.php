@@ -21,7 +21,7 @@
                     <div
                         class="list-col md fs-14 fw-700 text-secondary">
                         <span class="text-secondary-20">تعداد سفارشات: </span>
-                        <a href="{{route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
+                        <a class="text-primary" href="{{route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
                             آیتم </a>
                     </div>
                 @endif

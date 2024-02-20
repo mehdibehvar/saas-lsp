@@ -21,7 +21,7 @@
                     <div
                         class="list-col md fs-14 fw-700 text-secondary">
                         <span class="text-secondary-20">تعداد آیتم ها : </span>
-                        <a href="{{$term->relation_children_link}}">
+                        <a class="text-primary" href="{{$term->relation_children_link}}">
                             {{ $term->relation_children_count }}
                             آیتم </a>
                     </div>
