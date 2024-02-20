@@ -207,5 +207,32 @@ class ProjectSettingsSeeder extends Seeder
             'options' => ['0' => 'خیر', '1' => 'بله'],
             'value' => "1",
         ]);
+
+        Setting::query()->firstOrCreate(['key' => 'bottom_of_head_script'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::TextArea,
+            'title' => 'اسکریپت پایین تگ head',
+            'value' => ''
+        ]);
+
+        Setting::query()->firstOrCreate(['key' => 'top_of_body_script'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::TextArea,
+            'title' => 'اسکریپت بالا تگ body',
+            'value' => ''
+        ]);
+
+        Setting::query()->firstOrCreate(['key' => 'bottom_of_body_script'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::TextArea,
+            'title' => 'اسکریپت پایین تگ body',
+            'value' => ''
+        ]);
+
+
     }
 }
+
