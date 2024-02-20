@@ -19,10 +19,11 @@ namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
 use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\HookDownload;
 
 class HookSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data      = [];
         $hookTable = (new Hook())->getTable();
@@ -38,5 +39,33 @@ class HookSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $hookTable = (new HookDownload)->getTable();
+        $data   = [];
+        $result = HookDownload::query()
+            ->select(['id as key', 'title_fa as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$hookTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    public function findUserIds(array $ids): array
+    {
+        return HookDownload::query()
+            ->select(['user_id'])
+            ->whereIn('hook_id', $ids)
+            ->distinct()
+            ->pluck('user_id')
+            ->toArray()
+        ;
     }
 }

@@ -10,50 +10,50 @@ use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowVariableTransformer;
 use App\Core\AutoAction\Http\Transformers\V3\Admin\AutoActionTransformer;
-use App\Core\Notify\Http\Transformers\V3\Admin\NotificationMessageTransformer;
+use App\Core\Notify\Http\Transformers\V3\Admin\EventNotificationTransformer;
 
 class WorkflowStateTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'workflow',
-		'tasks',
-		'variables',
-		'autoActions',
-		'notificationMessages',
-	];
+        'workflow',
+        'tasks',
+        'variables',
+        'autoActions',
+        'eventNotifications',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'workflow_id',
-		'position',
-		'name_en',
-		'name_fa',
-		'is_active',
-		'order',
-	];*/
+        'id',
+        'workflow_id',
+        'position',
+        'name_en',
+        'name_fa',
+        'is_active',
+        'order',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'workflow_id',
-		'position',
-		'name_en',
-		'name_fa',
-		'is_active',
-		'order',
-	];*/
+        'id',
+        'workflow_id',
+        'position',
+        'name_en',
+        'name_fa',
+        'is_active',
+        'order',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'workflow_id',
-		'position',
-		'name_en',
-		'name_fa',
-		'is_active',
-		'order',
-	];*/
+        'id',
+        'workflow_id',
+        'position',
+        'name_en',
+        'name_fa',
+        'is_active',
+        'order',
+    ];*/
 
     public function includeWorkflow(WorkflowState $workflowState): Item
     {
@@ -61,29 +61,37 @@ class WorkflowStateTransformer extends BaseTransformer
 
         return $this->item($workflow, new WorkflowTransformer($this->request), 'workflow');
     }
-    public function includeTasks(WorkflowState $workflowState): Collection
+
+    public function includeTasks(WorkflowState $workflowState): Collection
     {
         $tasks = $workflowState->tasks;
 
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
     }
-    public function includeVariables(WorkflowState $workflowState): Collection
+
+    public function includeVariables(WorkflowState $workflowState): Collection
     {
         $variables = $workflowState->variables;
 
         return $this->collection($variables, new WorkflowVariableTransformer($this->request), 'variables');
     }
-    public function includeAutoActions(WorkflowState $workflowState): Collection
+
+    public function includeAutoActions(WorkflowState $workflowState): Collection
     {
         $autoActions = $workflowState->autoActions;
 
         return $this->collection($autoActions, new AutoActionTransformer($this->request), 'autoActions');
     }
-    public function includeNotificationMessages(WorkflowState $workflowState): Collection
-    {
-        $notificationMessages = $workflowState->notificationMessages;
 
-        return $this->collection($notificationMessages, new NotificationMessageTransformer($this->request), 'notificationMessages');
+    public function includeEventNotifications(WorkflowState $workflowState): Collection
+    {
+        $eventNotifications = $workflowState->eventNotifications;
+
+        return $this->collection(
+            $eventNotifications,
+            new EventNotificationTransformer($this->request),
+            'eventNotifications'
+        );
     }
 
 }

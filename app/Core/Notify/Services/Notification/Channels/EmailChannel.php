@@ -1,0 +1,58 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Notify\Services\Notification\Channels;
+
+use App\Core\General\Utilities\CustomValidator;
+use App\Core\Notify\DTOs\AnonymousNotification;
+use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notification\Contracts\Channels\EmailChannelInterface;
+use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
+use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
+use Exception;
+use Illuminate\Support\Facades\Mail;
+use InvalidArgumentException;
+
+class EmailChannel implements NotificationChannelInterface, EmailChannelInterface
+{
+    /**
+     * @throws Exception
+     */
+    public function send(
+        AnonymousNotification|NotificationUser $notification,
+        BaseNotificationTemplate               $template
+    ): bool {
+        if ($notification instanceof NotificationUser) {
+            return $this->sendEmail($notification->user->email, $template, $notification->user->display_name);
+        }
+
+        $email = $notification->getEmail();
+        if (!CustomValidator::isEmailValid($email)) {
+            throw new InvalidArgumentException('The email entered is not valid');
+        }
+        return $this->sendEmail($email, $template);
+    }
+
+    public function sendEmail(string $email, EmailTemplateAbstract $template, string $recipientName = ''): bool
+    {
+        $mailable = new Mailable($template);
+        Mail::to([['name' => $recipientName, 'email' => $email]])->send($mailable);
+
+        return true;
+    }
+}

@@ -20,7 +20,7 @@ class LikesLogCast implements CastsAttributes
     }
 
     /**
-     * @throws \Modules\Support\Exceptions\TopicException
+     * @throws TopicException
      */
     public function set($model, $key, $value, $attributes)
     {

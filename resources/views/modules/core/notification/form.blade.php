@@ -1,9 +1,9 @@
 @extends('layouts.base')
-@php($title = isset($notificationMessage) ? 'ویرایش' : 'افزودن')
+@php($title = isset($eventNotificationConfig) ? 'ویرایش' : 'افزودن')
 @section('title', $title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.notificationMessage.list') => 'نوتیفیکیشن‌ها', $title])
+        @slot('items', [route('core.eventNotification.list') => 'نوتیفیکیشن‌ها', $title])
     @endcomponent
 @endsection
 @section('content')
@@ -13,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ isset($notificationMessage) ? ('ویرایش ' . $notificationMessage->name) : 'افزودن نوتیفیکیشن‌' }}</span>
+                        <span class="title">{{ isset($eventNotificationConfig) ? ('ویرایش ' . $eventNotificationConfig->name) : 'افزودن نوتیفیکیشن‌' }}</span>
                     </div>
                 </div>
             </div>

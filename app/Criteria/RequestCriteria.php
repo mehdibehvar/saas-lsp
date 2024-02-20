@@ -42,9 +42,12 @@ class RequestCriteria extends \Prettus\Repository\Criteria\RequestCriteria
             return Str::camel($i);
         })->filter()->values()->toArray();
 
-        $withsCount = $this->transformer->getDefaultWithCounts();
+        $defaultWithsCount = $this->transformer->getDefaultWithCounts();
+        $withsCount        = explode(',', $this->request->get('withCount', ''));
+        $withsCount        = array_filter(array_unique(array_merge($defaultWithsCount, $withsCount)));
+        $this->request->query->set('withCount', '');
 
-        $model = $repository->with($withItems)->withCount($withsCount)->getModel();
+        $model = $repository->withCount($withsCount)->with($withItems)->getModel();
 
         return parent::apply($model, $repository);
     }

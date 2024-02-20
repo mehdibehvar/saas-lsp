@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,10 +19,28 @@ namespace App\Core\General\Services\CustomSelect\Contracts;
 
 abstract class BaseSelector implements Selector
 {
-    public function __construct(
-        protected string $prefix,
-        protected string $keySeparator,
-        protected string $valueSeparator
-    ) {
+    protected string $prefix;
+    protected string $keySeparator;
+    protected string $valueSeparator;
+
+    public function __construct()
+    {
+    }
+
+    public function setPrefix(string $prefix): self
+    {
+        $this->prefix = $prefix;
+        return $this;
+    }
+
+    public function setKeySeparator(string $keySeparator): self
+    {
+        $this->keySeparator = $keySeparator;
+        return $this;
+    }
+    public function setValueSeparator(string $valueSeparator): self
+    {
+        $this->valueSeparator = $valueSeparator;
+        return $this;
     }
 }

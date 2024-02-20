@@ -19,10 +19,12 @@ namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\Access\Entities\Role;
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Core\User\Entities\User;
+use Illuminate\Database\Eloquent\Builder;
 
 class RoleSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data      = [];
         $roleTable = (new Role())->getTable();
@@ -38,5 +40,38 @@ class RoleSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $roleTable = (new Role)->getTable();
+        $data   = [];
+        $result = Role::query()
+            ->select(['id as key', 'name_en as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$roleTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    public function findUserIds(array $ids): array
+    {
+        return User::query()
+            ->select(['id'])
+            ->whereHas('employee', static function (Builder $query) use ($ids): void {
+                $query->whereHas('position', static function (Builder $query) use ($ids): void {
+                    $jsonPositionIds = json_encode($ids);
+                    $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
+                });
+            })
+            ->distinct()
+            ->pluck('id')
+            ->toArray()
+        ;
     }
 }

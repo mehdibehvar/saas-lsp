@@ -52,7 +52,6 @@ class LMSServiceProvider extends ServiceProvider
     {
         $configs = [
             'product' => 'Product/Config/config.php',
-            'assessment' => 'Assessment/Config/config.php',
             'enrollment' => 'Enrollment/Config/config.php',
             'faculty' => 'Faculty/Config/config.php',
             'qc' => 'QC/Config/config.php',
@@ -119,7 +118,6 @@ class LMSServiceProvider extends ServiceProvider
     {
         $migrations = [
             'Product/Database/Migrations',
-            'Assessment/Database/Migrations',
             'Enrollment/Database/Migrations',
             'Faculty/Database/Migrations',
             'QC/Database/Migrations',

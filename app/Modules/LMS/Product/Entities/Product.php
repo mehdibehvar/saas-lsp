@@ -25,7 +25,6 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -41,7 +40,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -611,11 +609,6 @@ class Product extends BaseModel
         return $this->morphToMany(Term::class, 'entity', 'termmables')
             ->withPivot(['is_main', 'term_type'])
         ;
-    }
-
-    public function assessment(): HasOne
-    {
-        return $this->hasOne(Assessment::class, 'product_id');
     }
 
     public function items(): HasMany

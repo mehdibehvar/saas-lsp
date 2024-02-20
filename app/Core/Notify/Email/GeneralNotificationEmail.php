@@ -32,7 +32,9 @@ class GeneralNotificationEmail extends Mailable
     public function __construct(
         private readonly string $message,
         private readonly string $mailSubject
-    ) {}
+    ) {
+
+    }
 
     /**
      * Build the message.

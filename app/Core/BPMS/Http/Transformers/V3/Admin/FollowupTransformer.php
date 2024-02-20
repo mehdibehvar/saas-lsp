@@ -3,7 +3,6 @@
 namespace App\Core\BPMS\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
@@ -11,33 +10,33 @@ use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 class FollowupTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'creator',
-		'referTo',
-		'task',
-		'currentState',
-		'nextState',
-	];
+        'creator',
+        'referTo',
+        'task',
+        'currentState',
+        'nextState',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'task_id',
-		'type',
-	];*/
+        'id',
+        'task_id',
+        'type',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'task_id',
-		'type',
-	];*/
+        'id',
+        'task_id',
+        'type',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'task_id',
-		'type',
-	];*/
+        'id',
+        'task_id',
+        'type',
+    ];*/
 
     public function includeCreator(Followup $followup): Item
     {

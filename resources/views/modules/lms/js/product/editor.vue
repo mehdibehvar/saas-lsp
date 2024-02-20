@@ -114,14 +114,20 @@
                                                             <i class="icon sm si-play-circle me-4 ms-2 text-secondary-70" v-if="item.type == 2"></i>
                                                             <i class="icon sm si-mic me-4 ms-2 text-secondary-70" v-else-if="item.type == 3"></i>
                                                             <i class="icon sm si-note-text me-4 ms-2 text-secondary-70" v-else-if="item.type == 4"></i>
-                                                            <i class="icon sm si-question me-4 ms-2 text-secondary-70" v-else-if="item.type == 5"></i>
-                                                            <i class="icon sm si-elements-2 me-4 ms-2 text-secondary-70" v-else-if="item.type == 7"></i>
+                                                            <i class="icon sm si-list-unordered-3 me-4 ms-2 text-secondary-70" v-else-if="item.type == 5"></i>
+                                                            <i class="icon sm si-comment-2-question me-4 ms-2 text-secondary-70" v-else-if="item.type == 7"></i>
                                                             <span class="fw-600">{{ item.title }}</span>
                                                             <a @click="openQuestionItem(item)"
                                                                class="btn sm ms-3 ha-show me-auto">
-                                                                <i class="si-question"></i>
+                                                                <i class="si-question-r"></i>
                                                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                                                             </a>
+                                                          <a @click="openAnswersheetItem(item)"
+                                                             v-if="item.type === fields.items_type['Kata']"
+                                                             class="btn sm ms-3 ha-show">
+                                                            <i class="si-book-queue-r"></i>
+                                                            <span class="d-none d-lg-inline-flex">پاسخ‌نامه‌ها</span>
+                                                          </a>
                                                             <a @click="showModalAttachment(item)"
                                                                class="btn sm ms-3 ha-show">
                                                                 <i class="si-export-r"></i>
@@ -198,7 +204,7 @@
                         <button @click="showModal('kata')"
                                 class="btn-secondary w-100">
                             <i class="si-tv-r icon"></i>
-                            افزودن آزمون پایانی
+                          ارزیابی چند مرحله‌ای
                         </button>
                     </div>
                     <div class="col-12 d-flex align-items-center mt-md-4">
@@ -483,12 +489,21 @@ export default {
         },
         openQuestionItem(item) {
             let self = this;
-            let url = `/core/quiz/manager?et=ProductItem&ei=${item.id}`;
-            if (item.type === self.fields.items_type['Quiz'] || item.type === self.fields.items_type['Kata']) {
-                url += '&is_wrapper=1'
-            } else {
-                url += '&is_wrapper=0';
+            let quiz_type = 'hybrid'
+            let is_wrapper = 1
+            if (item.type === self.fields.items_type['Quiz']) {
+              quiz_type = 'multi_choice'
+              is_wrapper = 0
             }
+            if (item.type === self.fields.items_type['Kata']) {
+              quiz_type = 'descriptive'
+              is_wrapper = 1
+            }
+            let url = `/core/quiz/manager?entity_type=lms_product_items&entity_id=${item.id}&type=${quiz_type}&is_wrapper=${is_wrapper}`;
+            window.open(url);
+        },
+        openAnswersheetItem(item) {
+            let url = `/core/quiz/answersheet/list?entity_type=lms_product_items&entity_id=${item.id}`;
             window.open(url);
         },
         openChapterBox(wrapperItem) {

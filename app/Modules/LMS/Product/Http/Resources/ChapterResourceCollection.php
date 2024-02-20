@@ -35,6 +35,7 @@ class ChapterResourceCollection extends JsonResource
             'product_id'              => $this->product_id,
             'type'                    => $this->type,
             'type_en'                 => strtolower($this->type->name),
+            'type_fa'                 => $this->type->toPersian(),
             'title'                   => $this->title,
             'description'             => $this->description,
             'is_demo'                 => $this->is_demo,

@@ -2,74 +2,57 @@
 
 namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 
+use App\Core\Quiz\Exceptions\QuizExceptions;
+use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
+use App\Core\Quiz\Services\QuestionService;
+use App\Core\User\Facades\UserService;
+use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
-use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
-use App\Core\Quiz\Http\Requests\V3\Client\AnswerUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AnswerController extends BaseClientAPIController
 {
-    public function __construct()
+    public function __construct(AnswerRepository $repository, AnswerTransformer $transformer)
     {
-        parent::__construct(resolve(AnswerRepository::class), resolve(AnswerTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
-    }
-    */
+        $answer = $this->repository
+            ->pushCriteria(new RequestCriteria($this->transformer, $request))
+            ->where('user_id', UserService::userId())
+            ->first();
 
-    /* // in base controller we have keyValList method
-       // If you want to overwrite keyValList method un-comment it:
-    public function keyValList(string $field, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::keyValList($field, $request);
-    }
-    */
+        if (! $answer) {
+            return $this->response->forbidden('after answer the question, can view answer list.');
+        }
 
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
+        $this->repository->newQuery()
+            ->pushCriteria(new RequestCriteria($this->transformer, $request))
+            ->whereNot('user_id', UserService::userId());
+
+        $collection = $this->repository->paginate($request->get('per_page'));
+
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
     }
-    */
 
     public function store(AnswerStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        try {
+            $model = resolve(QuestionService::class)->answer(
+                UserService::user(),
+                $request->quiz_id,
+                $request->question_id,
+                $request->answer
+            );
+        } catch (QuizExceptions $exception) {
+            return $this->response->failed($exception->getMessage());
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
-
-    public function update(int $id, AnswerUpdateRequest $request): JsonResponse
-    {
-        $model = $this->repository->update($request->validated(), $id);
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
-    }
-
-    public function delete(int $id): JsonResponse
-    {
-        $this->repository->delete($id);
-
-        return $this->response->success();
-    }
-
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
-    }
-    */
 }

@@ -22,6 +22,14 @@ class AnswerTransformer extends BaseTransformer
 		'logs',
 	];
 
+    protected array $defaultIncludes = [
+        'user'
+    ];
+
+    protected array $defaultWithCounts = [
+        'reactions'
+    ];
+
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
 		'id',
@@ -61,25 +69,29 @@ class AnswerTransformer extends BaseTransformer
 
         return $this->item($question, new QuestionTransformer($this->request), 'question');
     }
-    public function includeUser(Answer $answer): Item
+
+    public function includeUser(Answer $answer): Item
     {
         $user = $answer->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeQuiz(Answer $answer): Item
+
+    public function includeQuiz(Answer $answer): Item
     {
         $quiz = $answer->quiz;
 
         return $this->item($quiz, new QuizTransformer($this->request), 'quiz');
     }
-    public function includeAnswersheet(Answer $answer): Item
+
+    public function includeAnswersheet(Answer $answer): Item
     {
         $answersheet = $answer->answersheet;
 
         return $this->item($answersheet, new AnswersheetTransformer($this->request), 'answersheet');
     }
-    public function includeLogs(Answer $answer): Collection
+
+    public function includeLogs(Answer $answer): Collection
     {
         $logs = $answer->logs;
 
