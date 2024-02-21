@@ -62,7 +62,7 @@ class CartController extends Controller
             DB::commit();
         } catch (CartBuilderExceptions|CouponApplierException $e) {
             DB::rollBack();
-            return JsonResponse::unprocessableEntity($e->message());
+            return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
         return JsonResponse::success(

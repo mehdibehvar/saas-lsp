@@ -10,9 +10,12 @@ use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartCreated;
+use App\Modules\SalesFlow\Cart\Repositories\CartItemRepository;
+use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
+use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use App\Modules\Shop\Entities\Product;
 use Illuminate\Support\Facades\Gate;
@@ -20,7 +23,9 @@ use Illuminate\Support\Facades\Gate;
 class CartBuilder
 {
     public function __construct(
-        private readonly CartData $cartData
+        private readonly CartData $cartData,
+        private readonly CartRepository $cartRepository,
+        private readonly CartItemRepository $cartItemRepository,
     ) {
     }
 
@@ -36,8 +41,8 @@ class CartBuilder
         }
 
         $user = $this->cartData->getUser();
-        $cart = $this->getCart();
-        $cartItem = $this->getCartItem($cart);
+        $cart = $this->findOrCreateCart();
+        $cartItem = $this->findOrCreateCartItem($cart);
         event(new AddedItemToCart($cart, $cartItem, $user));
         $this->storeAdditive($cartItem->id);
         $this->applyCouponIfExists($cart, $user);
@@ -45,13 +50,13 @@ class CartBuilder
         return new CartBuilderResponse($cart, $cartItem);
     }
 
-    private function getCart(): Cart
+    private function findOrCreateCart(): Cart
     {
         $cart = $this->findCart();
         if (null !== $cart) {
             return $cart;
         }
-        $cart = $this->storeCart();
+        $cart = $this->createCart();
         event(new CartCreated($cart, $this->cartData->getUser()));
 
         return $cart;
@@ -59,32 +64,31 @@ class CartBuilder
 
     private function findCart(): ?Cart
     {
-        return Cart::query()
-            ->where('user_id', '=', $this->cartData->getUser()->id)
+        return $this->cartRepository
+            ->where('user_id', $this->cartData->getUser()->id)
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->first();
     }
 
-    private function storeCart(): Cart
+    private function createCart(): Cart
     {
-        $cart = new Cart;
-        $cart->user_id = $this->cartData->getUser()->id;
-        $cart->ip = $this->cartData->getUserIp();
-        $cart->status = CartStatus::DRAFT;
-        $cart->source_device = RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB;
-        $cart->save();
-
-        return $cart;
+        return $this->cartRepository
+            ->create([
+                'user_id' => $this->cartData->getUser()->id,
+                'ip' => $this->cartData->getUserIp(),
+                'status' => CartStatus::DRAFT,
+                'source_device' => RequestUserAgent::isMobile() ? CartSourceDevice::APP : CartSourceDevice::WEB,
+            ]);
     }
 
-    private function getCartItem(Cart $cart): CartItem
+    private function findOrCreateCartItem(Cart $cart): CartItem
     {
         $item = $this->findCartItem($cart);
         if (null !== $item) {
             return $item;
         }
 
-        return $this->storeCartItem($cart);
+        return $this->createCartItem($cart);
     }
 
     private function findCartItem(Cart $cart): ?CartItem
@@ -92,41 +96,43 @@ class CartBuilder
         $entity = $this->cartData->getEntity();
         $variant = $this->cartData->getVariant();
 
-        return CartItem::query()
-            ->where('cart_id', '=', $cart->id)
-            ->where('entity_type', '=', $entity->getMorphClass())
-            ->where('entity_id', '=', $entity->getKey())
-            ->when(
-                null !== $variant,
-                fn ($query) => $query
-                    ->where('variant_type', '=', $variant->getMorphClass())
-                    ->where('variant_id', '=', $variant->getKey())
-            )
-            ->first();
+        $query = $this->cartItemRepository
+            ->where('cart_id', $cart->id)
+            ->where('entity_type', $entity->getMorphClass())
+            ->where('entity_id', $entity->getKey());
+
+        if (null !== $variant) {
+            $query->where('variant_type', '=', $variant->getMorphClass())
+                ->where('variant_id', '=', $variant->getKey());
+        }
+
+        return $query->first();
     }
 
-    private function storeCartItem(Cart $cart): CartItem
+    private function createCartItem(Cart $cart): CartItem
     {
         $entity = $this->cartData->getEntity();
         $variant = $this->cartData->getVariant();
 
-        $item = new CartItem;
-        $item->cart_id = $cart->id;
         if ($entity instanceof Product && null !== $variant) {
-            $item->variant_type = $variant->getMorphClass();
-            $item->variant_id = $variant->getKey();
+            $variantType = $variant->getMorphClass();
+            $variantId = $variant->getKey();
             $price = $variant->price_percent ?? $variant->getAttribute('price');
         } else {
             $price = $entity->getAttribute('price') ?? $entity->payload['price'];
         }
-        $item->entity_type = $entity->getMorphClass();
-        $item->entity_id = $entity->getKey();
-        $item->price = $price;
-        $item->final_price = $item->calculateFinalPrice();
-        $item->quantity = $this->cartData->getQuantity();
-        $item->save();
 
-        return $item;
+        return $this->cartItemRepository
+            ->create([
+                'cart_id' => $cart->id,
+                'entity_type' => $entity->getMorphClass(),
+                'entity_id' => $entity->getKey(),
+                'price' => $price,
+                'final_price' => CartItemPriceUtility::calculateFinalPrice($price, $cart),
+                'quantity' => $this->cartData->getQuantity(),
+                'variant_type' => $variantType ?? null,
+                'variant_id' => $variantId ?? null,
+            ]);
     }
 
     private function storeAdditive(int $cartItemId): void

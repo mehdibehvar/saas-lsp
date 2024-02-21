@@ -4,16 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
-use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Modules\Shop\Entities\Variant;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
-use RuntimeException;
 
 /**
  * @property-read int $id
@@ -47,37 +45,6 @@ class CartItem extends BaseModel
     protected static function newFactory(): CartItemFactory
     {
         return CartItemFactory::new();
-    }
-
-    public function calculateFinalPrice(): float|int
-    {
-        if ($this->coupon) {
-            return CouponUtility::applyOnPrice(
-                $this->price,
-                $this->coupon->type,
-                $this->coupon->value
-            );
-        }
-
-        $cart = $this->cart;
-        if (! $cart) {
-            throw new RuntimeException("The cart item with id '{$this->id}' is not connected to any cart!");
-        }
-        $cartCoupon = $cart->coupon;
-        if (! $cartCoupon) {
-            return (float) $this->price;
-        }
-
-        // When have coupon for cart.
-        if ($cartCoupon->type->isPercent()) {
-            // When coupon type is percent.
-            return (float) max(floor($this->price - (($this->price * $cartCoupon->value) / 100)), 0);
-        }
-
-        // When coupon type is amount.
-        $percent = ($cart->coupon->value * 100) / $cart->total_price;
-
-        return (float) max(floor($this->price - (($this->price * $percent) / 100)), 0);
     }
 
     public function entity(): MorphTo
