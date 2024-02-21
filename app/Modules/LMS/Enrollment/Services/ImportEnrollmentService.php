@@ -71,7 +71,7 @@ class ImportEnrollmentService
     {
         $pureEnrollments = $this->pureEnrollments;
         foreach ($pureEnrollments as $enrollment) {
-            $enrollment['user'] = $this->getUser($enrollment['email'], $enrollment['mobile']);
+            $enrollment['user'] = $this->getUser($enrollment['email'], $enrollment['mobile']) ?? $enrollment['email'] ?? $enrollment['mobile'];
             $enrollment['entity'] = $this->getEntity($enrollment['course_id']);
             $enrollments[] = $enrollment;
         }

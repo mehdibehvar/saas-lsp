@@ -140,7 +140,7 @@ class WidgetTableSeeder extends Seeder
 
         Widget::query()->updateOrCreate(['slug' => 'user-insight'], [
             'title' => 'فعالیت کاربر',
-            'required_modules' => [],
+            'required_modules' => ['lms', 'enrollment', 'support', 'comment'],
             'order' => 2,
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/user-dashboard.png')],
@@ -151,7 +151,7 @@ class WidgetTableSeeder extends Seeder
 
         Widget::query()->updateOrCreate(['slug' => 'lms-user-course'], [
             'title' => 'دوره های من',
-            'required_modules' => [],
+            'required_modules' => ['lms', 'enrollment'],
             'order' => 2,
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/my-course.png')],
