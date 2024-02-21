@@ -17,8 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 
-use App\Core\Brand\Http\Requests\V3\Client\BrandStoreRequest;
-use App\Core\Brand\Http\Requests\V3\Client\BrandUpdateRequest;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Http\Controllers\BaseClientAPIController;
@@ -57,27 +55,6 @@ class BrandController extends BaseClientAPIController
        // $response = parent::show($id, $request);
     }
     */
-
-//    public function store(BrandStoreRequest $request): JsonResponse
-//    {
-//        $model = $this->repository->create($request->validated());
-//
-//        return $this->response->success($this->transformer->transformOne($model)->toArray());
-//    }
-//
-//    public function update(int $id, BrandUpdateRequest $request): JsonResponse
-//    {
-//        $model = $this->repository->update($request->validated(), $id);
-//
-//        return $this->response->success($this->transformer->transformOne($model)->toArray());
-//    }
-//
-//    public function delete(int $id): JsonResponse
-//    {
-//        $this->repository->delete($id);
-//
-//        return $this->response->success();
-//    }
 
     /* // in base controller we have signal method
        // If you want to overwrite signal method un-comment it:

@@ -12,25 +12,6 @@
                 </select>
             </div>
         </div>
-        <div class="col-6">
-            <div class="input-group">
-                <label  for="">
-                    <span  class="d-none d-sm-flex">لینک</span>
-                </label>
-                <input  name="url" id="feature" class="text-center ltr feature-value" placeholder="..."
-                        autocomplete="off">
-            </div>
-        </div>
-
-        <div class="col-6">
-            <div class="input-group">
-                <label  for="">
-                    <span  class="d-none d-sm-flex">نام کاربری</span>
-                </label>
-                <input  name="username" id="feature" class="text-center ltr " placeholder="..."
-                        autocomplete="off">
-            </div>
-        </div>
 
         <div class="col-6">
             <div class="input-group">
@@ -38,9 +19,20 @@
                     <span  class="d-none d-sm-flex">ترتیب قرارگیری</span>
                 </label>
                 <input  name="order" id="feature" class="text-center ltr " placeholder="..."
-                         autocomplete="off">
+                        autocomplete="off">
             </div>
         </div>
+
+        <div class="col-12">
+            <div class="input-group">
+                <label  for="">
+                    <span  class="d-none d-sm-flex">مقدار</span>
+                </label>
+                <input  name="value" id="feature" class="text-center ltr " placeholder="..."
+                        autocomplete="off">
+            </div>
+        </div>
+
 
         <div class="col-12">
             <div class="input-group">

@@ -17,9 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Services;
 
+use App\Core\Attachment\DTOs\UploadedFileDTO;
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Term\Repositories\TermRepository;
-use App\Modules\Portfolio\DTOs\PortfolioServiceDTO;
+use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Exceptions\Business\PortfolioApplicationException;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
@@ -27,10 +29,13 @@ use Illuminate\Database\Eloquent\Collection;
 
 class PortfolioService
 {
+    private ?int $userId = null;
+
     public function __construct(
-        private PortfolioServiceDTO $portfolioServiceDTO,
+        private PortfolioUpdateOrCreateDTO $portfolioServiceDTO,
         private PortfolioRepository $portfolioRepository,
         private TermRepository $termRepository,
+        private AttachmentRepository $attachmentRepository
     ) {}
 
     public function save(): Portfolio
@@ -40,6 +45,18 @@ class PortfolioService
         }
 
         return $this->create();
+    }
+
+    public function setUserId(int $userId): self
+    {
+        $this->userId = $userId;
+
+        return $this;
+    }
+
+    public function getUserId(): ?int
+    {
+        return $this->userId;
     }
 
     private function create(): Portfolio
@@ -113,11 +130,14 @@ class PortfolioService
             return null;
         }
 
-        $fileData                = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
-        $fileData['entity_type'] = $portfolio->getMorphClass();
-        $fileData['entity_id']   = $portfolio->getKey();
+        $fileData     = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
+        $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
+        $uploadedFile
+            ->setEntityType($portfolio->getMorphClass())
+            ->setEntityId($portfolio->getKey())
+        ;
 
-        return Attachment::createOrUpdate($fileData);
+        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
     }
 
     private function saveMainVideo(Portfolio $portfolio): ?Attachment
@@ -126,11 +146,14 @@ class PortfolioService
             return null;
         }
 
-        $fileData                = json_decode($this->portfolioServiceDTO->getVideo(), true);
-        $fileData['entity_type'] = $portfolio->getMorphClass();
-        $fileData['entity_id']   = $portfolio->getKey();
+        $fileData     = json_decode($this->portfolioServiceDTO->getVideo(), true);
+        $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
+        $uploadedFile
+            ->setEntityType($portfolio->getMorphClass())
+            ->setEntityId($portfolio->getKey())
+        ;
 
-        return Attachment::createOrUpdate($fileData);
+        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
     }
 
     private function saveGallery(Portfolio $portfolio): Collection

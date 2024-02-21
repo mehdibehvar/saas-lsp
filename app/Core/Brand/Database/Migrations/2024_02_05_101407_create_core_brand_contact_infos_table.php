@@ -29,10 +29,10 @@ return new class() extends Migration {
             $table->id();
             $table->unsignedTinyInteger('type');
             $table->string('title');
+            $table->string('value');
             $table->mediumText('description')->nullable();
-            $table->string('url')->nullable();
-            $table->string('username')->nullable();
             $table->unsignedTinyInteger('order');
+            $table->unsignedBigInteger('brand_id');
             $table->softDeletes();
             $table->timestamps();
         });

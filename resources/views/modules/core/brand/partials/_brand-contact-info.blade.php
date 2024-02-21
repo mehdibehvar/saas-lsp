@@ -9,8 +9,8 @@
                         <i class="icon {{ $info->type->icon() }}"> </i>
                         <span>{{ $info->title }}</span>
                         <span>{{ $info->description }}</span>
-                        <span>{{ $info->url }}</span>
-                        <span>{{ $info->username }}</span>
+                        <span>{{ $info->value }}</span>
+                        <span>{{ $info->type->link($info->value) }}</span>
                     </label>
                 </div>
             @endforeach

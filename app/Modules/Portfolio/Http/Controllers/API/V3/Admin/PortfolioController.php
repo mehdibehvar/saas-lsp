@@ -17,10 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Admin;
 
+use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\Term\Repositories\TermRepository;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\Portfolio\DTOs\PortfolioServiceDTO;
+use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Http\Requests\V3\Admin\PortfolioStoreRequest;
 use App\Modules\Portfolio\Http\Requests\V3\Admin\PortfolioUpdateRequest;
 use App\Modules\Portfolio\Http\Transformers\V3\Admin\PortfolioTransformer;
@@ -33,7 +35,8 @@ class PortfolioController extends BaseAdminAPIController
     public function __construct(
         private PortfolioRepository $portfolioRepository,
         private PortfolioTransformer $portfolioTransformer,
-        private TermRepository $termRepository
+        private TermRepository $termRepository,
+        private AttachmentRepository $attachmentRepository
     ) {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
     }
@@ -67,11 +70,12 @@ class PortfolioController extends BaseAdminAPIController
 
     public function store(PortfolioStoreRequest $request): JsonResponse
     {
-        $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
+        $portfolioServiceDTO = PortfolioUpdateOrCreateDTO::fromRequest($request);
 
         try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
-            $model            = $portfolioService->save();
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
+            $portfolioService->setUserId(UserService::userId());
+            $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
@@ -81,12 +85,13 @@ class PortfolioController extends BaseAdminAPIController
 
     public function update(int $portfolioId, PortfolioUpdateRequest $request): JsonResponse
     {
-        $portfolioServiceDTO = PortfolioServiceDTO::fromRequest($request);
+        $portfolioServiceDTO = PortfolioUpdateOrCreateDTO::fromRequest($request);
         $portfolioServiceDTO->setPortfolioId($portfolioId);
 
         try {
-            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository);
-            $model            = $portfolioService->save();
+            $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
+            $portfolioService->setUserId(UserService::userId());
+            $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }

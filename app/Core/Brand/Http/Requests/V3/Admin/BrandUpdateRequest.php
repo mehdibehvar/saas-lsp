@@ -36,6 +36,7 @@ class BrandUpdateRequest extends BaseRequest
             'order'       => 'required|int',
             'description' => 'nullable|string|min:10',
             'logo'        => 'nullable',
+            'is_main'     => 'nullable',
         ];
     }
 }

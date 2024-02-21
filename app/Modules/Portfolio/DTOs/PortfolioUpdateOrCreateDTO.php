@@ -20,7 +20,7 @@ namespace App\Modules\Portfolio\DTOs;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Http\Request;
 
-class PortfolioServiceDTO
+class PortfolioUpdateOrCreateDTO
 {
     private string $name;
 

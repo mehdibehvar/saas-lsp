@@ -17,7 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Admin;
 
-use App\Core\Brand\DTOs\BrandServiceDTO;
+use App\Core\Attachment\Repositories\AttachmentRepository;
+use App\Core\Brand\DTOs\BrandUpdateOrCreateDTO;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest;
 use App\Core\Brand\Http\Transformers\V3\Admin\BrandTransformer;
@@ -25,6 +26,7 @@ use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +37,7 @@ class BrandController extends BaseAdminAPIController
         private BrandRepository $brandRepository,
         private BrandTransformer $brandTransformer,
         private BrandContactInfoRepository $contactInfoRepo,
+        private AttachmentRepository $attachmentRepository
     ) {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
@@ -68,12 +71,13 @@ class BrandController extends BaseAdminAPIController
 
     public function store(BrandStoreRequest $request): JsonResponse
     {
-        $brandServiceDto = BrandServiceDTO::fromRequest($request);
+        $brandServiceDto = BrandUpdateOrCreateDTO::fromRequest($request);
 
         try {
             DB::beginTransaction();
 
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
+            $brandService->setUserId(UserService::userId());
             $model        = $brandService->save();
 
             DB::commit();
@@ -90,13 +94,14 @@ class BrandController extends BaseAdminAPIController
     {
         $brand = $this->brandRepository->find($brandId);
 
-        $brandServiceDto = BrandServiceDTO::fromRequest($request);
+        $brandServiceDto = BrandUpdateOrCreateDTO::fromRequest($request);
         $brandServiceDto->setBrandId($brand->id);
 
         try {
             DB::beginTransaction();
 
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
+            $brandService->setUserId(UserService::userId());
             $model        = $brandService->save();
 
             DB::commit();

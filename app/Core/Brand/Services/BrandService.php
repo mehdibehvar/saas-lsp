@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Services;
 
+use App\Core\Attachment\DTOs\UploadedFileDTO;
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Brand\DTOs\BrandServiceDTO;
+use App\Core\Attachment\Repositories\AttachmentRepository;
+use App\Core\Brand\DTOs\BrandUpdateOrCreateDTO;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Exceptions\Business\BrandApplicationException;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
@@ -26,10 +28,13 @@ use App\Core\Brand\Repositories\BrandRepository;
 
 class BrandService
 {
+    private ?int $userId = null;
+
     public function __construct(
-        private BrandServiceDTO $brandServiceDTO,
+        private BrandUpdateOrCreateDTO $brandServiceDTO,
         private BrandRepository $brandRepository,
         private BrandContactInfoRepository $contactInfoRepo,
+        private AttachmentRepository $attachmentRepository,
     ) {}
 
     public function save(): Brand
@@ -39,6 +44,18 @@ class BrandService
         }
 
         return $this->create();
+    }
+
+    public function setUserId(int $userId): self
+    {
+        $this->userId = $userId;
+
+        return $this;
+    }
+
+    public function getUserId(): ?int
+    {
+        return $this->userId;
     }
 
     private function create(): Brand
@@ -66,7 +83,6 @@ class BrandService
         $brand = $this->findBrand();
 
         $this->validateSlug();
-        $this->validateMainBrand();
         $this->validateOrder();
 
         $brandData = $this->prepareData($brand);
@@ -89,11 +105,19 @@ class BrandService
             return null;
         }
 
-        $fileData                = json_decode($this->brandServiceDTO->getLogo(), true);
-        $fileData['entity_type'] = $brand->getMorphClass();
-        $fileData['entity_id']   = $brand->getKey();
+        if (!$this->getUserId()) {
+            throw BrandApplicationException::userIdIsRequired();
+        }
 
-        return Attachment::createOrUpdate($fileData, $brand->name_en);
+        $fileData     = json_decode($this->brandServiceDTO->getLogo(), true);
+        $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
+        $uploadedFile
+            ->setTitle($brand->name_en)
+            ->setEntityType($brand->getMorphClass())
+            ->setEntityId($brand->getKey())
+        ;
+
+        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
     }
 
     private function prepareData(Brand $brand = null): array
@@ -117,16 +141,18 @@ class BrandService
     {
         return $this->brandRepository
             ->findByField('slug', $slug)
-            ->where('id','!=', $this->brandServiceDTO->getBrandId())
-            ->isNotEmpty();
+            ->where('id', '!=', $this->brandServiceDTO->getBrandId())
+            ->isNotEmpty()
+        ;
     }
 
     private function checkIfBrandWithSameOrderExists(int $order): bool
     {
         return $this->brandRepository
             ->findByField('order', $order)
-            ->where('id','!=', $this->brandServiceDTO->getBrandId())
-            ->isNotEmpty();
+            ->where('id', '!=', $this->brandServiceDTO->getBrandId())
+            ->isNotEmpty()
+        ;
     }
 
     private function findBrand(): Brand
@@ -150,13 +176,6 @@ class BrandService
         }
     }
 
-    private function validateMainBrand(): void
-    {
-        if ($this->brandServiceDTO->isMain() && $this->checkIfIsMainBrandExists()) {
-            throw BrandApplicationException::onlyOneBrandCanBeMain();
-        }
-    }
-
     private function validateOrder(): void
     {
         if ($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())) {
@@ -171,13 +190,13 @@ class BrandService
         $oldContactInfos = $contactInfos->whereNotNull('id')->all();
         $newContactInfos = $contactInfos->whereNull('id')->all();
 
-        foreach ($oldContactInfos as $item){
-            $id = $item['id'];
+        foreach ($oldContactInfos as $item) {
+            $brandContactId = $item['id'];
             unset($item['id']);
-            $this->contactInfoRepo->update($item, $id);
+            $this->contactInfoRepo->update($item, $brandContactId);
         }
 
-        foreach ($newContactInfos as $item){
+        foreach ($newContactInfos as $item) {
             $item['brand_id'] = $brand->id;
             $this->contactInfoRepo->create($item);
         }

@@ -40,7 +40,7 @@ class AttributeStoreRequest extends BaseRequest
             'is_effective_at_price' => 'nullable|boolean',
             'sort_order'            => 'required|integer',
             'icon'                  => 'nullable|string',
-            'categories'            => 'required|array',
+            'categories'            => 'nullable|array',
             'categories.*'          => 'exists:core_terms,id',
             'attribute_type'        => ['required', Rule::in($validFilterType)],
             'attribute_entity'      => ['required', Rule::in($validFilterEntity)],

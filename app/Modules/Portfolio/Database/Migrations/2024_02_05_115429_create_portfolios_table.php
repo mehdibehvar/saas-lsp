@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -25,10 +26,13 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        Schema::create('portfolios', static function (Blueprint $table): void {
+        Schema::create('portfolio_projects', static function (Blueprint $table): void {
             $table->id();
 
-            $table->unsignedTinyInteger('status');
+            $table->unsignedTinyInteger('status')
+                ->comment('وضعیت پروژه که شامل شروع نشده، در حال انجام، تکمیل شده و لغو شده')
+                ->default(PortfolioStatus::NotStartedYet->value)
+            ;
             $table->string('name');
             $table->dateTime('start_date')->nullable();
             $table->dateTime('end_date')->nullable();
@@ -48,6 +52,6 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('portfolios');
+        Schema::dropIfExists('portfolio_projects');
     }
 };

@@ -23,7 +23,6 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
@@ -53,28 +52,16 @@ class Portfolio extends BaseModel
     use HasTerm;
     use SoftDeletes;
 
-    public $table = 'portfolios';
+    public $table = 'portfolio_projects';
 
-    public $guarded = [];
+    public $guarded = [
+        'id',
+    ];
 
     public $casts = [
         'status'           => PortfolioStatus::class,
         'progress_percent' => 'int',
     ];
-
-    public function startDateFa(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => to_persian(verta($this->attributes['start_date'])->format('%d %B Y')),
-        );
-    }
-
-    public function endDateFa(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => to_persian(verta($this->attributes['end_date'])->format('%d %B Y')),
-        );
-    }
 
     public function brand(): BelongsTo
     {

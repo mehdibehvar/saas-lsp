@@ -29,6 +29,8 @@ class BrandApplicationException extends BusinessException
 
     private const BRAND_WITH_SAME_ORDER_EXISTS = 'ترتیب قرار گیری تکراری است';
 
+    private const USER_ID_IS_REQUIRED = 'آیدی کاربر اجباری است';
+
     public static function brandNotFound(): self
     {
         return new self(self::BRAND_NOT_FOUND);
@@ -47,5 +49,10 @@ class BrandApplicationException extends BusinessException
     public static function brandWithSameOrderExists(): self
     {
         return new self(self::BRAND_WITH_SAME_ORDER_EXISTS);
+    }
+
+    public static function userIdIsRequired(): self
+    {
+        return new self(self::USER_ID_IS_REQUIRED);
     }
 }

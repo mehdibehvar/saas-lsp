@@ -49,6 +49,8 @@ class PortfolioListResourceTransformer extends BaseResourceTransformer
     {
         foreach ($this->resource->items() as $portfolio) {
             $portfolio->main_category_title = $portfolio->categories->first()?->name_fa;
+            $portfolio->start_date_fa       = to_persian(verta($portfolio->start_date)->format('%d %B Y'));
+            $portfolio->end_date_fa         = to_persian(verta($portfolio->end_date)->format('%d %B Y'));
         }
 
         return $this->resource;

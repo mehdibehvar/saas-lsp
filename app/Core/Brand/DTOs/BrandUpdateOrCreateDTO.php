@@ -20,7 +20,7 @@ namespace App\Core\Brand\DTOs;
 use App\Core\Brand\Enums\ContactInfoType;
 use Illuminate\Http\Request;
 
-class BrandServiceDTO
+class BrandUpdateOrCreateDTO
 {
     private string $nameFa;
 
@@ -43,11 +43,10 @@ class BrandServiceDTO
     public static function fromRequest(Request $request): self
     {
         $self = new self();
-
         $self->nameFa           = $request->get('name_fa');
         $self->nameEn           = $request->get('name_en');
         $self->slug             = $request->get('slug');
-        $self->isMain           = true === (bool) $request->get('is_main');
+        $self->isMain           = (bool) $request->get('isMain');
         $self->description      = $request->get('description');
         $self->order            = (int) $request->get('order');
         $self->logo             = $request->get('logo');
@@ -177,8 +176,7 @@ class BrandServiceDTO
                 'type'        => $type->value,
                 'title'       => $type->toPersian(),
                 'description' => $item['description'],
-                'url'         => $item['url'],
-                'username'    => $item['username'],
+                'value'       => $item['value'],
                 'order'       => (int) $item['order'],
             ];
 

@@ -24,7 +24,6 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\Entities\Portfolio;
-use App\Modules\Portfolio\Http\Filters\PortfolioFilter;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioListResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
@@ -41,21 +40,28 @@ class PortfolioController extends Controller
 
     public function list(Request $request)
     {
-        $portfolios = (new PortfolioFilter())
-            ->with([
-                'brand',
-                'categories' => static function ($query): void {
-                    $query
-                        ->withPivot(['is_main', 'term_type'])
-                        ->wherePivot('is_main', '=', true)
-                    ;
-                },
-            ])
-            ->search($request->get('s'))
-            ->byCategory((int) $request->get('category'))
-            ->orderByDesc('id')
-            ->paginate(config('pagination.default_per_page'))
-        ;
+        $query = $this->portfolioRepository->with([
+            'brand',
+            'categories' => static function ($query): void {
+                $query
+                    ->withPivot(['is_main', 'term_type'])
+                    ->wherePivot('is_main', '=', true)
+                ;
+            },
+        ]);
+
+        if ($request->get('s')) {
+            $query->where('name', "%{$request->get('s')}%", 'LIKE');
+        }
+
+        if ((int) $request->get('category')) {
+            $categoryId = (int) $request->get('category');
+            $query->whereHas('terms', static function ($query) use ($categoryId): void {
+                $query->where('term_id', $categoryId);
+            });
+        }
+
+        $portfolios = $query->orderBy('id', 'desc')->paginate(config('pagination.default_per_page'));
 
         $categories = $this->termRepository
             ->where('type', TermType::Category->value)

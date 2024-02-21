@@ -29,9 +29,6 @@ class PortfolioRepository extends BaseRepository
         'start_date'       => 'like',
         'end_date'         => 'like',
         'url'              => 'like',
-        'description'      => 'like',
-        'thumbnail_uri'    => 'like',
-        'video_uri'        => 'like',
         'progress_percent' => 'like',
         'brand_id'         => '=',
     ];

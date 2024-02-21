@@ -26,12 +26,9 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('core_brand_contact_infos', static function (Blueprint $table): void {
-            $table->unsignedBigInteger('brand_id')->after('order');
-
             $table->foreign('brand_id')
                 ->references('id')
                 ->on('core_brands')
-                ->cascadeOnDelete()
             ;
         });
     }
@@ -43,10 +40,6 @@ return new class() extends Migration {
     {
         Schema::table('core_brand_contact_infos', static function (Blueprint $table): void {
             $table->dropForeign([
-                'brand_id',
-            ]);
-
-            $table->dropColumn([
                 'brand_id',
             ]);
         });

@@ -25,29 +25,30 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int $id
+ * @property int             $id
  * @property ContactInfoType $type
- * @property string $title
- * @property string $description
- * @property string $url
- * @property string $username
- * @property int $order
- * @property int $brand_id
- *
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property string          $title
+ * @property string          $description
+ * @property string          $url
+ * @property string          $username
+ * @property int             $order
+ * @property int             $brand_id
+ * @property Carbon          $created_at
+ * @property Carbon          $updated_at
  * */
 class BrandContactInfo extends BaseModel
 {
     use HasFactory;
     use SoftDeletes;
 
-    protected $table = 'core_brand_contact_infos';
-
-    protected $guarded = [];
-
     public $casts = [
         'type' => ContactInfoType::class,
+    ];
+
+    protected $table = 'core_brand_contact_infos';
+
+    protected $guarded = [
+        'id',
     ];
 
     public function brand(): BelongsTo

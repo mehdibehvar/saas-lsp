@@ -65,20 +65,38 @@ enum ContactInfoType: int
 
     public function icon(): ?string
     {
-        return match ($this){
+        return match ($this) {
             self::Mobile => 'si-smartphone',
-            default => null,
+            default      => null,
         };
     }
 
     public static function fromName(string $name): ?self
     {
         foreach (self::cases() as $item) {
-            if($name === $item->name){
+            if ($name === $item->name) {
                 return $item;
             }
         }
 
         return null;
+    }
+
+    public function link($value): ?string
+    {
+        return match ($this) {
+            self::Instagram => sprintf('https://www.instagram.com/%s', $value),
+            self::Telegram  => sprintf('https://t.me/%s', $value),
+            self::X         => sprintf('https://twitter.com/%s', $value),
+            self::Twitch    => sprintf('https://twitch.tv/%s', $value),
+            self::Youtube   => sprintf('https://www.youtube.com/%s', $value),
+            self::LinkedIn  => sprintf('https://www.linkedin.com/in/%s', $value),
+            self::Reddit    => sprintf('https://www.reddit.com/r/%s', $value),
+            self::TikTok    => sprintf('https://www.tiktok.com/%s', $value),
+            self::Facebook  => sprintf('https://www.facebook.com/%s', $value),
+            self::Pinterest => sprintf('https://www.pinterest.com/%s', $value),
+            self::Medium    => sprintf('https://medium.com/%s', $value),
+            default         => null,
+        };
     }
 }

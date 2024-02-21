@@ -25,7 +25,7 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        Schema::table('portfolios', static function (Blueprint $table): void {
+        Schema::table('portfolio_projects', static function (Blueprint $table): void {
             $table->unsignedBigInteger('brand_id')->after('progress_percent');
 
             $table->foreign('brand_id')
@@ -41,7 +41,7 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        Schema::table('portfolios', static function (Blueprint $table): void {
+        Schema::table('portfolio_projects', static function (Blueprint $table): void {
             $table->dropForeign([
                 'brand_id',
             ]);
