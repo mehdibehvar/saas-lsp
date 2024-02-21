@@ -29,7 +29,7 @@ class ArvanCloudStreamer implements VideoStreamProviderInterface
 {
     public function apiKey(): string
     {
-        return config('services.video_streaming.api_key');
+        return setting('_env_video_streaming_api_key');
     }
 
     public function request(string $httpVerb, string $uri, array $data = []): Response

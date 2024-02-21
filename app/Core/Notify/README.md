@@ -2,19 +2,24 @@
 Pay attention to the code below
 
 ```php
-use App\Core\Notify\DTOs\NotificationDto;use App\Core\Notify\Enums\NotificationType;use App\Core\Notify\Services\Notifications\NotificationCreator;
+use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\Services\Notification\NotificationCreator;
 
-$notificationDto = (new NotificationDto($templateNotification))
-    ->setTitle('The title of your notification')
+/**
+ * @var array<string> $channels 
+ * @see \App\Core\Notify\Enums\NotificationChannel::class 
+ */
+$channels = [];
+$content = (new NotificationContent($channels, 'The title of your notification'))
     ->setSubject('The subject of your notification')
-    ->setType(NotificationType::INAPP->name)
-    ->setUsers([$user->id]);
-
+    ->setMailTheme('The Email theme of your email notification')
+    ->setMailContent('Email message')
+    ->setSmsContent('SMS message')
+    ->setAppContent('INAPP message')
+    ->setTelegramContent('Telegram message')
+;
+/** @var array<int> $userIds */
+$userIds = [];
 resolve(NotificationCreator::class)
-    ->create($notificationDto);
+    ->handle(new NotificationData($content, $userIds));
 ```
-### Notes
-- به همین راحتی می تونید اطلاعیه های خودتون رو ارسال کنید فقط دقت داشته باشید که برای هر channel باید این فرآیند رو تکرار کنید.
-- فرق بین title و subject رو من این جور فهمیدم که title یه عنوان برای خود اطلاعیه است که تو سیستم برای متمایز کردن اطلاعیه ها استفاده میشه اما subject عنوانی هست که برای نمایش به کاربر استفاده میشه
-
-

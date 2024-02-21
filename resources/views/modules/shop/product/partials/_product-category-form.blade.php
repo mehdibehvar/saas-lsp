@@ -21,5 +21,3 @@
     style="display: none;"
     >ایجاد دسته‌بندی </a>
 </div>
-
-

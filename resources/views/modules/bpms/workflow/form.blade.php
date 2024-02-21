@@ -9,8 +9,8 @@
 @section('content')
     <div class="dash-content">
         <section data-jsc="tabs">
+            @php($tab = request('tab'))
             @relativeInclude('partials._workflow-header')
-
             @relativeInclude('partials.info._index')
             @relativeInclude('partials.variable._index')
             @relativeInclude('partials.state._index')

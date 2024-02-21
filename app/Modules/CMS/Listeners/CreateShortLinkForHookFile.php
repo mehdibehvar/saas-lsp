@@ -24,14 +24,12 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Modules\CMS\Entities\Hook;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Storage;
 
 class CreateShortLinkForHookFile implements ShouldQueue
 {
     public function __construct(
         private readonly LinkShortener $shortener
-    ) {
-    }
+    ) {}
 
     public function handle(BusinessEvent $event): void
     {
@@ -39,32 +37,73 @@ class CreateShortLinkForHookFile implements ShouldQueue
             return;
         }
 
-        /** @var Hook $hook * */
-        $hook = $event->hook;
+        $hook            = $event->hook;
+        $downloadBaseUrl = route('cms.hook.download', $hook->id);
+        $downloadUrl     = sprintf('%s?utm_campaign=%s', $downloadBaseUrl, $hook?->downloadShortUrl?->slug);
+        $shortLink       = ShortLink::query()
+            ->where('entity_type', $hook->getMorphClass())
+            ->where('entity_id', $hook->id)
+            ->where('url', $downloadUrl)
+            ->first()
+        ;
 
-        $defaultDomain   = DomainUtility::getDefault();
-        $url             = route('cms.hook.download', $hook->id);
-        $shortLinkExists = ShortLink::query()->where('url', $url)->first();
-        if ($shortLinkExists) {
-            if(!$hook->download_short_url){
-                $hook->update([
-                    'download_short_url' => $shortLinkExists->short_url,
-                ]);
-            }
+        if ($shortLink) {
             return;
         }
 
-        $data = (new LinkData($url))
+        if ($this->updateExistingShortLink($downloadBaseUrl, $hook)) {
+            return;
+        }
+
+        $this->createNewShortLink($downloadBaseUrl, $hook);
+    }
+
+    private function prepareData(string $downloadUrl, Hook $hook, ?ShortLink $shortLink = null): LinkData
+    {
+        $defaultDomain = DomainUtility::getDefault();
+
+        $data = (new LinkData($downloadUrl))
             ->setEntityType($hook->getMorphClass())
             ->setEntityId($hook->getKey())
             ->setDomainId($defaultDomain?->id)
         ;
 
-        $shortLink = $this->shortener->createAndSkipDuplicateSlug($data);
-        if(!$shortLink){
-           return;
+        if ($shortLink) {
+            $data->setSlug($shortLink->slug);
         }
+
+        return $data;
+    }
+
+    private function updateExistingShortLink(string $downloadBaseUrl, Hook $hook): bool
+    {
+        $shortLink = ShortLink::query()
+            ->where('entity_type', $hook->getMorphClass())
+            ->where('entity_id', $hook->id)
+            ->where('url', 'LIKE', "%{$downloadBaseUrl}%")
+            ->first()
+        ;
+
+        if(!$shortLink){
+            return false;
+        }
+
+        $data = $this->prepareData($downloadBaseUrl, $hook, $shortLink);
+        $this->shortener->update($shortLink, $data);
         $hook->update([
+            'download_short_url' => $shortLink->short_url,
+        ]);
+
+        return true;
+    }
+
+    private function createNewShortLink(string $downloadBaseUrl, Hook $hook): bool
+    {
+        $data = $this->prepareData($downloadBaseUrl, $hook);
+
+        $shortLink = $this->shortener->create($data);
+
+        return $hook->update([
             'download_short_url' => $shortLink->short_url,
         ]);
     }

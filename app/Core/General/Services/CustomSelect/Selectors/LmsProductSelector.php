@@ -18,11 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 
 class LmsProductSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data            = [];
         $lmsProductTable = (new Product())->getTable();
@@ -38,5 +39,36 @@ class LmsProductSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $courseTable = (new Product)->getTable();
+        $data   = [];
+        $result = Product::query()
+            ->select(['id as key', 'title as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$courseTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    public function findUserIds(array $ids): array
+    {
+        $lmsProductTable = (new Product)->getTable();
+
+        return Enrollment::query()
+            ->select(['user_id'])
+            ->where('entity_type', '=', $lmsProductTable)
+            ->whereIn('entity_id', $ids)
+            ->distinct()
+            ->pluck('user_id')
+            ->toArray()
+        ;
     }
 }

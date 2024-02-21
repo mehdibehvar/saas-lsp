@@ -3,7 +3,7 @@
 namespace App\Core\BPMS\Services\Timeline;
 
 use App\Core\BPMS\Services\Timeline\Contract\Timeline;
-use http\Exception\InvalidArgumentException;
+use InvalidArgumentException;
 
 class TimelineService implements Timeline
 {

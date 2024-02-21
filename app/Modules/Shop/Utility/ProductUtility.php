@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Utility;
 
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Modules\Shop\Entities\Product;
 use App\Modules\Shop\Entities\Variant;
@@ -80,9 +81,23 @@ class ProductUtility
             if (null !== $value) {
                 $data[$key] = [
                     'value_id' => $value,
+                    'template'=> AttributeTemplate::Attribute->value,
                 ];
             }
         }
         $product->attributes()->sync($data);
+    }
+
+    public static function syncAdditives(Product $product, Request $request): void
+    {
+        $data = [];
+        foreach ($request->get('additives') as $key => $value) {
+            if (null !== $value && (is_array($value) && count($value)>0)) {
+                $data[$key] = [
+                    'template'=> AttributeTemplate::Additive->value,
+                ];
+            }
+        }
+        $product->additives()->sync($data);
     }
 }

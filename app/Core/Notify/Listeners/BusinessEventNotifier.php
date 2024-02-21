@@ -18,12 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Notify\DTOs\EmailTheme;
-use App\Core\Notify\DTOs\NotificationDto;
-use App\Core\Notify\Entities\NotificationMessage;
-use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\Notifications\NotificationCreator;
-use App\Core\Notify\Utilities\NotificationChecker;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
+use App\Core\Notify\Jobs\PrepareNotificationJob;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Entities\User;
@@ -40,24 +40,23 @@ class BusinessEventNotifier implements ShouldQueue
     use Dispatchable;
     use Queueable;
 
-    public function handle(BusinessEvent $notificationEvent): void
+    public function handle(BusinessEvent $businessEvent): void
     {
-        $currentEvent = BusinessEventUtil::getEvent(\get_class($notificationEvent));
-        if (null === $currentEvent || !BusinessEventUtil::validateEntityVarName($notificationEvent)) {
+        $currentEvent = BusinessEventUtil::getEvent(\get_class($businessEvent));
+        if (null === $currentEvent || !BusinessEventUtil::validateEntityVarName($businessEvent)) {
             return;
         }
 
-        $eventEntity          = BusinessEventUtil::getEntity($notificationEvent);
-        $notificationMessages = $this->getNotifications($currentEvent, $eventEntity);
-
-        $this->validateNotifications($notificationMessages, $notificationEvent, $currentEvent);
+        $eventEntity        = BusinessEventUtil::getEntity($businessEvent);
+        $eventNotifications = $this->getNotifications($currentEvent, $eventEntity);
+        $this->validateNotifications($eventNotifications, $businessEvent, $currentEvent);
     }
 
     private function getNotifications(
         Event $currentEvent,
         null|BaseModel|Model $eventEntity
     ): Collection {
-        return NotificationMessage::query()
+        return EventNotification::query()
             ->where('event_id', '=', $currentEvent->id)
             ->where(static function (Builder $query) use ($eventEntity): void {
                 $query->whereNull('entity_type')
@@ -76,16 +75,16 @@ class BusinessEventNotifier implements ShouldQueue
     }
 
     private function validateNotifications(
-        Collection $notificationMessages,
+        Collection    $eventNotifications,
         BusinessEvent $notificationEvent,
-        Event $currentEvent
+        Event         $currentEvent
     ): void {
-        /** @var NotificationMessage $notificationMessage */
-        foreach ($notificationMessages as $notificationMessage) {
+        /** @var EventNotification $eventNotification */
+        foreach ($eventNotifications as $eventNotification) {
             $targetUser = BusinessEventUtil::getTargetUser(
                 $notificationEvent,
                 $currentEvent,
-                $notificationMessage->user_id_column
+                $eventNotification->user_id_column
             );
             if (null === $targetUser) {
                 continue;
@@ -93,69 +92,32 @@ class BusinessEventNotifier implements ShouldQueue
 
             $result = BusinessEventUtil::areRequireConditionTrue(
                 $notificationEvent,
-                $notificationMessage->condition
+                $eventNotification->condition
             );
             if (!$result) {
                 continue;
             }
 
-            $this->createNotifications(
-                $targetUser,
-                $notificationMessage,
-                $this->getMessages($notificationEvent, $notificationMessage),
-            );
+            $this->sendNotifications($targetUser, $eventNotification, $notificationEvent);
         }
     }
 
-    private function createNotifications(
-        User $user,
-        NotificationMessage $notificationMessage,
-        array $messages,
+    private function sendNotifications(
+        User              $user,
+        EventNotification $eventNotification,
+        BusinessEvent     $event,
     ): void {
-        foreach ($notificationMessage->channels as $channel) {
-            if (!isset($messages[$channel])) {
-                continue;
-            }
-            $notificationChannel = NotificationChannel::from($channel);
-            if (!NotificationChecker::isPossibleToSendNotification($notificationChannel, $user)) {
-                continue;
-            }
-            $theme    = $notificationMessage->payload['mail_theme'] ?? null;
-            $template = $notificationChannel->getNotificationTemplate(EmailTheme::from($theme));
-            $template->setMessages([
-                config('app.locale') => $messages[$channel],
-            ]);
-            $notificationDto = (new NotificationDto($template))
-                ->setTitle($notificationMessage->title)
-                ->setSubject($notificationMessage->mailTitle)
-                ->setType($notificationChannel->getNotificationType()->name)
-                ->setUsers([$user->id])
-            ;
-
-            resolve(NotificationCreator::class)
-                ->create($notificationDto)
-            ;
+        $notification = NotificationContentTransformer::make(request(), $eventNotification->notification);
+        $content = (new NotificationContent($notification->channels, $notification->title))
+            ->setAppContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_app))
+            ->setMailContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_mail))
+            ->setSmsContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_sms))
+            ->setTelegramContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_telegram))
+            ->setSubject(BusinessEventUtil::applyCustomVariables($event, $notification->subject))
+            ->setMailTheme($notification->mail_theme);
+        $notificationData = new NotificationData($content, [$user->id], NotificationType::EventBase);
+        foreach ($eventNotification->notification->items as $notificationItem) {
+            PrepareNotificationJob::dispatch($eventNotification->notification, $notificationItem, $notificationData);
         }
-    }
-
-    private function getMessages(
-        BusinessEvent $notificationEvent,
-        NotificationMessage $notificationMessage
-    ): array {
-        $messages = [];
-        foreach ($notificationMessage->channels as $channel) {
-            $notificationChannel = NotificationChannel::from($channel);
-
-            $message = match ($notificationChannel) {
-                NotificationChannel::MAIL     => $notificationMessage->content_mail,
-                NotificationChannel::SMS      => $notificationMessage->content_sms,
-                NotificationChannel::APP      => $notificationMessage->content_app,
-                NotificationChannel::TELEGRAM => $notificationMessage->content_telegram,
-            };
-
-            $messages[$channel] = BusinessEventUtil::applyCustomVariables($notificationEvent, $message);
-        }
-
-        return $messages;
     }
 }

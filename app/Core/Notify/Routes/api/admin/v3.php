@@ -5,7 +5,7 @@ use App\Core\Notify\Http\Controllers\API\V3\Admin\UserTelegramController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\LaravelNotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationTemplateController;
-use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationMessageController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('notification-user')->name('notification-user.')->middleware('auth:api')->group(function () {
@@ -54,11 +54,11 @@ Route::prefix('notification-template')->name('notification-template.')->middlewa
     Route::delete('/{id}', [NotificationTemplateController::class, 'delete'])->name('delete');
 });
 Route::prefix('notification-message')->name('notification-message.')->middleware('auth:api')->group(function () {
-    Route::get('/', [NotificationMessageController::class, 'index'])->name('index');
-    Route::get('/{id}', [NotificationMessageController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [NotificationMessageController::class, 'keyValList'])->name('keyValList');
-    Route::patch('/{id}', [NotificationMessageController::class, 'signal'])->name('signal');
-    Route::post('/', [NotificationMessageController::class, 'store'])->name('store');
-    Route::put('/{id}', [NotificationMessageController::class, 'update'])->name('update');
-    Route::delete('/{id}', [NotificationMessageController::class, 'delete'])->name('delete');
+    Route::get('/', [EventNotificationController::class, 'index'])->name('index');
+    Route::get('/{id}', [EventNotificationController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{filed}', [EventNotificationController::class, 'keyValList'])->name('keyValList');
+    Route::patch('/{id}', [EventNotificationController::class, 'signal'])->name('signal');
+    Route::post('/', [EventNotificationController::class, 'store'])->name('store');
+    Route::put('/{id}', [EventNotificationController::class, 'update'])->name('update');
+    Route::delete('/{id}', [EventNotificationController::class, 'delete'])->name('delete');
 });

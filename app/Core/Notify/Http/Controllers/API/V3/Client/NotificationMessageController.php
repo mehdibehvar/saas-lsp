@@ -5,7 +5,7 @@ namespace App\Core\Notify\Http\Controllers\API\V3\Client;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Notify\Repositories\NotificationMessageRepository;
 use App\Core\Notify\Http\Transformers\V3\Client\NotificationMessageTransformer;
-use App\Core\Notify\Http\Requests\V3\Client\NotificationMessageStoreRequest;
+use App\Core\Notify\Http\Requests\V3\Client\EventNotificationStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Client\NotificationMessageUpdateRequest;
 use Illuminate\Http\JsonResponse;
 
@@ -43,7 +43,7 @@ class NotificationMessageController extends BaseClientAPIController
     }
     */
 
-    public function store(NotificationMessageStoreRequest $request): JsonResponse
+    public function store(EventNotificationStoreRequest $request): JsonResponse
     {
         $model = $this->repository->create($request->validated());
 

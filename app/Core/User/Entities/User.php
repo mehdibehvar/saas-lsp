@@ -40,7 +40,6 @@ use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
@@ -376,11 +375,6 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'creator_id');
-    }
-
-    public function assessments(): HasMany
-    {
-        return $this->hasMany(Assessment::class);
     }
 
     public function enrollments(): HasMany

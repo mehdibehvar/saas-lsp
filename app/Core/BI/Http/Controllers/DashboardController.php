@@ -6,6 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\BI\Services\WidgetService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\Entities\Setting;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\BI\Entities\Dashboard;

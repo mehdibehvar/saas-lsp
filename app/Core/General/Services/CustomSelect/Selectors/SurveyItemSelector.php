@@ -23,7 +23,7 @@ use App\Modules\Survey\Enums\SurveyItemType;
 
 class SurveyItemSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data            = [];
         $surveyItemTable = (new SurveyItem())->getTable();
@@ -40,5 +40,28 @@ class SurveyItemSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $surveyItemTable = (new SurveyItem)->getTable();
+        $data   = [];
+        $result = SurveyItem::query()
+            ->select(['id as key', 'title as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$surveyItemTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    public function findUserIds(array $userIds): array
+    {
+        // TODO: Implement findUserIds() method.
+        return [];
     }
 }

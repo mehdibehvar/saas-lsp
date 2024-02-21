@@ -4,7 +4,7 @@
     data-after-success="refresh">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id]) }}">
+           value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
     <input type="hidden" name="type" value="{{ $type->value }}">
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
@@ -66,7 +66,7 @@
                 <div class="{{ isset($question) ? 'col-sm-8' : 'col-sm-9' }} col-12 d-flex align-items-center">
                     <div class="row justify-content-end me-auto w-100">
                         @if($type != \App\Core\Quiz\Enums\QuestionType::Likert)
-                            <div class="col-lg-4 col-12 difficulty-level {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
+                            <div class="col-lg-5 col-12 difficulty-level {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
                                 <div class="input-group">
                                     <label style="min-width: auto">سختی سوال</label>
                                     <select name="difficulty_level">

@@ -18,8 +18,8 @@ declare(strict_types = 1);
 namespace App\Core\Authentication\NotificationTemplates;
 
 use App\Core\Notify\Enums\NotificationTemplateType;
-use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Contracts\SMSTemplateInterface;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
 
 class SmsOTPTemplate extends BaseNotificationTemplate implements SMSTemplateInterface
 {
@@ -27,11 +27,9 @@ class SmsOTPTemplate extends BaseNotificationTemplate implements SMSTemplateInte
 
     protected null|string $templateIdentifier = null;
 
-    protected array $messages = [];
-
     public function __construct(
-        private string $token,
-        private ?string $appSignature
+        private readonly string  $token,
+        private readonly ?string $appSignature
     ) {
         $this->templateIdentifier = config('services.sms.pattern');
     }

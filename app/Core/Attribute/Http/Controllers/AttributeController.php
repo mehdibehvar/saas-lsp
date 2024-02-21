@@ -4,6 +4,7 @@ namespace App\Core\Attribute\Http\Controllers;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Attribute\Enums\AttributeType;
 use App\Core\Attribute\Validators\CreateOrUpdateAttributeValidator;
 use App\Core\Attribute\Http\Filters\AttributeFilter;
@@ -24,6 +25,7 @@ class AttributeController extends Controller
             ->search($request->get('s'))
             ->byEntity($request->get('entity'))
             ->byCategoryId($request->get('category_id'))
+            ->byTemplate($request->get('template'))
             ->with(['categories', 'values'])
             ->latest()
             ->paginate();
@@ -42,7 +44,9 @@ class AttributeController extends Controller
             ->get();
         $attributeTypes = AttributeType::persianList();
         $attributeEntities = AttributeEntity::persianList();
+        $attributeTemplates = AttributeTemplate::persianList();
         $category = $categories->where('id', request()->get('category_id'))->first();
+        $pageTitle = $request->get('template',AttributeTemplate::Attribute->value) == AttributeTemplate::Additive->value ? 'افزودنی' :'ویژگی';
 
         return WebResponse::view(
             'modules.core.attribute.list',

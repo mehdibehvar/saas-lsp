@@ -23,13 +23,13 @@ use App\Core\User\Entities\User;
 class NotificationChecker
 {
     public static function isPossibleToSendNotification(
-        NotificationChannel $notificationChannel,
-        User $user
+        NotificationChannel $channel,
+        User                $user
     ): bool {
-        if ($notificationChannel->needsMobile() && $user->hasMobile()) {
+        if ($channel->needsMobile() && $user->hasMobile()) {
             return true;
         }
 
-        return $notificationChannel->isMail() && $user->hasEmail();
+        return $channel->isEmail() && $user->hasEmail();
     }
 }

@@ -34,11 +34,11 @@ return [
         'sender'  => env('KAVENEGAR_SENDER'),
     ],
     'variables' => [
-        '{{user.mobile}}' => fn (User $user) => $user->mobile,
-        '{{user.email}}' => fn (User $user) => $user->email,
-        '{{user.username}}' => fn (User $user) => $user->username,
-        '{{user.slug}}' => fn (User $user) => $user->slug,
-        '{{user.real_name}}' => fn (User $user) => $user->real_name,
-        '{{user.display_name}}' => fn (User $user) => $user->display_name,
+        '#user.mobile#' => fn (User $user) => $user->mobile,
+        '#user.email#' => fn (User $user) => $user->email,
+        '#user.username#' => fn (User $user) => $user->username,
+        '#user.slug#' => fn (User $user) => $user->slug,
+        '#user.real_name#' => fn (User $user) => $user->real_name,
+        '#user.display_name#' => fn (User $user) => $user->display_name,
     ],
 ];

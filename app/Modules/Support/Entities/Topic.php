@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -28,7 +28,10 @@ use App\Modules\Support\Database\Factories\TopicFactory;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use Cviebrock\EloquentSluggable\Sluggable;
+use HTMLPurifier;
+use HTMLPurifier_Config;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -174,7 +177,7 @@ class Topic extends BaseModel implements HasAttachmentContract
 
     public function reply(User $replier, string $content, ?Attachment $attachment = null): Reply
     {
-        return Reply::new($this, $replier, $content, $attachment);
+        return Reply::new ($this, $replier, $content, $attachment);
     }
 
     // Relations
@@ -228,8 +231,15 @@ class Topic extends BaseModel implements HasAttachmentContract
         ;
     }
 
+    protected function content(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anti_xss($value),
+        );
+    }
+
     protected static function newFactory()
     {
-        return TopicFactory::new();
+        return TopicFactory::new ();
     }
 }

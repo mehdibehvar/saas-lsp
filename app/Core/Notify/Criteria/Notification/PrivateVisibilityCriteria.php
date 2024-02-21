@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Criteria\Notification;
 
 use App\Core\Notify\Enums\NotificationVisibility;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\BaseModel;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
@@ -27,10 +27,10 @@ class PrivateVisibilityCriteria implements CriteriaInterface
     /**
      * Apply criteria in query repository.
      *
-     * @param Builder $model
+     * @param BaseModel $model
      */
-    public function apply($model, RepositoryInterface $repository): Builder
+    public function apply($model, RepositoryInterface $repository): mixed
     {
-        return $model->whereRelation('notification', 'visibility', NotificationVisibility::PRIVATE->value);
+        return $model->whereRelation('notification', 'visibility', NotificationVisibility::PRIVATE);
     }
 }

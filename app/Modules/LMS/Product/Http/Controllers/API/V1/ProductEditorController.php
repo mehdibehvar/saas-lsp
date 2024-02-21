@@ -5,7 +5,6 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Http\Controllers\Controller;
-use App\Modules\LMS\Assessment\Enums\CertificationAssessmentSteps;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -14,7 +13,6 @@ use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
 use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
-use App\Modules\LMS\Product\Validators\ProductItem\AddAssessmentValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -23,7 +21,6 @@ class ProductEditorController extends Controller
     public function rich(Request $request, Product $product)
     {
         $allItems = $this->getAllItemsAsFlat($product, [], false, ['attachments']);
-        $assessment = $this->getAssessment($product);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
             ProductItemType::Video->toPersian() => ProductItemType::Video->value,
@@ -32,10 +29,7 @@ class ProductEditorController extends Controller
             ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
             ProductItemType::Quiz->toPersian() => ProductItemType::Quiz->value,
         ];
-        $allItems['assessment'] = $assessment;
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
-        $allItems['assessment_types'] = CertificationAssessmentSteps::allExceptCertification();
-        $allItems['assessment_types_in_persian'] = CertificationAssessmentSteps::englishNameWithPersianValue();
         $allItems['storage_api_key'] = generateStorageJWTToken(auth()->id());
 
         return JsonResponse::success('', $allItems);
@@ -197,76 +191,6 @@ class ProductEditorController extends Controller
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
-        return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
-    }
-
-    /**
-     * @OA\Post(
-     *     path="/api/v1/lms/product/{product:id}/assessment",
-     *     summary="Adds a new chapter",
-     *     tags={"Product"},
-     *     @OA\RequestBody(
-     *         @OA\MediaType(
-     *             mediaType="application/json",
-     *             @OA\Schema(
-     *                 @OA\Property(
-     *                     property="type",
-     *                     type="int"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="title",
-     *                     type="string"
-     *                 ),
-     *                 @OA\Property(
-     *                     property="description",
-     *                     type="string"
-     *                 ),
-     *                 example={"type": "10|11", "title": "New episode", "description": "This is a new assessment"}
-     *             )
-     *         )
-     *     ),
-     *     @OA\Response(
-     *         response=201,
-     *         description="OK",
-     *         @OA\JsonContent(
-     *             @OA\Examples(example="result", value={"success": true, "message": "با موفقیت ایجاد گردید", "data": ""}, summary="An result object."),
-     *         )
-     *     )
-     * )
-     */
-    public function addAssessment(Request $request, Product $product)
-    {
-        $addAssessmentValidator = AddAssessmentValidator::fromRequest($request->all());
-        if ($addAssessmentValidator->hasErrors() or $addAssessmentValidator->hasCustomError()) {
-            return JsonResponse::badRequest($addAssessmentValidator->errorsForApi()[0]);
-        }
-
-        $finialAssessmentChapterExists = ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->first();
-        if ($addAssessmentValidator->get('type') == ProductItemType::Assessment->value and $finialAssessmentChapterExists) {
-            return JsonResponse::forbidden('سرفصل آزمون پایانی وجود دارد');
-        }
-
-        $orderValue = $product->items->max('order') + 1;
-        $type = $addAssessmentValidator->get('type');
-
-        $params = [
-            'type' => $type,
-            'title' => $addAssessmentValidator->get('title'),
-            'order' => $orderValue,
-            'creator_id' => $request->user()->id,
-            'description' => $addAssessmentValidator->get('description'),
-            'is_wrapper' => 1,
-        ];
-
-        $productItem = $product->items()->create($params);
-        if ($productItem) {
-            $this->addDefaultAssessmentItems($request, $product, $productItem, $type);
-
-            $data = $productItem->toArray();
-            $data['items'] = $productItem->items()->get()->toArray();
-            return JsonResponse::successfullyCreated('با موفقیت ایجاد گردید', $data);
-        }
-
         return JsonResponse::serviceUnavailable('خطایی در ایجاد بخش اتفاق افتاده است');
     }
 
@@ -567,29 +491,5 @@ class ProductEditorController extends Controller
             }
             $item->attachments_count = $attachmentsCount;
         })->toArray();
-    }
-
-    private function getAssessment(Product $product): array
-    {
-        return [
-            'final_assessment_exists' => ProductItem::where('product_id', $product->id)->whereIn('type', [ProductItemType::Assessment, ProductItemType::Contest])->count()
-        ];
-    }
-
-    private function addDefaultAssessmentItems(Request $request, Product $product, ProductItem $chapter, $type)
-    {
-        if (!in_array($type, [ProductItemType::Assessment->value, ProductItemType::Contest->value])) {
-            return;
-        }
-
-        foreach ($request->get('certification_items') as $selectedItem) {
-            $request->request->add([
-                'type' => CertificationAssessmentSteps::toProductItem($selectedItem),
-                'title' => CertificationAssessmentSteps::from($selectedItem)->toPersian(),
-                'chapter_id' => $chapter->id
-            ]);
-
-            $this->addItem($request, $product);
-        }
     }
 }

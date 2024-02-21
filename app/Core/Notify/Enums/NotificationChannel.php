@@ -17,19 +17,22 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Enums;
 
-use App\Core\Notify\DTOs\EmailTheme;
-use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralEmailNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralInAppNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralSMSNotificationTemplate;
-use App\Core\Notify\Services\Notifications\Templates\GeneralTelegramNotificationTemplate;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralTelegramNotificationTemplate;
 
 enum NotificationChannel: string
 {
-    case SMS      = 'sms';
-    case MAIL     = 'mail';
+    case INAPP = 'inapp';
+
     case TELEGRAM = 'telegram';
-    case APP      = 'app';
+
+    case SMS = 'sms';
+
+    case EMAIL = 'email';
 
     public static function items(): array
     {
@@ -51,7 +54,7 @@ enum NotificationChannel: string
             }
         }
 
-        return $channels;
+        return array_reverse($channels);
     }
 
     public function isSms(): bool
@@ -59,14 +62,9 @@ enum NotificationChannel: string
         return self::SMS === $this;
     }
 
-    public function isMail(): bool
+    public function isEmail(): bool
     {
-        return self::MAIL === $this;
-    }
-
-    public function needsMobile(): bool
-    {
-        return $this->isSms() || $this->isTelegram();
+        return self::EMAIL === $this;
     }
 
     public function isTelegram(): bool
@@ -74,33 +72,34 @@ enum NotificationChannel: string
         return self::TELEGRAM === $this;
     }
 
+    public function needsMobile(): bool
+    {
+        return $this->isSms() || $this->isTelegram();
+    }
+
     public function toPersian(): string
     {
         return match ($this) {
-            self::APP      => 'درون برنامه',
-            self::MAIL     => 'ایمیل',
-            self::SMS      => 'پیامک',
+            self::INAPP => 'درون برنامه ای',
             self::TELEGRAM => 'تلگرام',
+            self::SMS => 'پیامک',
+            self::EMAIL => 'ایمیل',
         };
     }
 
-    public function getNotificationTemplate(EmailTheme $emailTheme = null): BaseNotificationTemplate
-    {
-        return match ($this) {
-            self::APP      => new GeneralInAppNotificationTemplate(),
-            self::MAIL     => new GeneralEmailNotificationTemplate($emailTheme),
-            self::SMS      => new GeneralSMSNotificationTemplate(),
-            self::TELEGRAM => new GeneralTelegramNotificationTemplate(),
+    public function getDefaultTemplate(
+        NotificationContent $content
+    ): BaseNotificationTemplate {
+        $template = match ($this) {
+            self::INAPP    => new GeneralInAppNotificationTemplate,
+            self::EMAIL    => (new GeneralEmailNotificationTemplate)
+                ->setTheme($content->getMailTheme())
+                ->setMailSubject($content->getSubject()),
+            self::SMS      => new GeneralSMSNotificationTemplate,
+            self::TELEGRAM => new GeneralTelegramNotificationTemplate,
         };
-    }
+        $template->addMessage(config('app.locale'), $content->getChannelMessage($this));
 
-    public function getNotificationType(): NotificationType
-    {
-        return match ($this) {
-            self::APP      => NotificationType::INAPP,
-            self::MAIL     => NotificationType::EMAIL,
-            self::SMS      => NotificationType::SMS,
-            self::TELEGRAM => NotificationType::TELEGRAM,
-        };
+        return $template;
     }
 }

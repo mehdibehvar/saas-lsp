@@ -74,6 +74,11 @@ class Quiz extends BaseModel
         return $this->hasMany(Question::class, 'quiz_id');
     }
 
+    public function answers(): HasMany
+    {
+        return $this->hasMany(Answer::class, 'quiz_id');
+    }
+
     public function answersheets(): HasMany
     {
         return $this->hasMany(Answersheet::class, 'quiz_id');

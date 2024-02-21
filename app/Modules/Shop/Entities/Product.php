@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\Term\Entities\Term;
 use App\Models\BaseModel;
@@ -87,8 +88,15 @@ class Product extends BaseModel
     public function attributes()
     {
         return $this->morphToMany(Attribute::class, 'entity', 'core_entity_attribute_values')->withPivot([
-            'value_id',
-        ]);
+            'value_id', 'template'
+        ])->wherePivot('template', AttributeTemplate::Attribute->value);
+    }
+
+    public function additives()
+    {
+        return $this->morphToMany(Attribute::class, 'entity', 'core_entity_attribute_values')
+            ->withPivot('template', 'value_id')
+            ->wherePivot('template', AttributeTemplate::Additive->value);
     }
 
     public function variants()
@@ -107,6 +115,7 @@ class Product extends BaseModel
             return $query->where('status', CartStatus::PAID);
         });
     }
+
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
         if (empty($searchKey)) {
@@ -122,9 +131,7 @@ class Product extends BaseModel
                     ->orWhere('title_fa', 'LIKE', "%{$searchKey}%")
                     ->orWhere('title_en', 'LIKE', "%{$searchKey}%")
                     ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('long_description', 'LIKE', "%{$searchKey}%")
-                ;
-            })
-        ;
+                    ->orWhere('long_description', 'LIKE', "%{$searchKey}%");
+            });
     }
 }
