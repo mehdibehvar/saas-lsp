@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('shop/order')->as('shop.order.')->group(static function (): void {
     Route::get('list', [OrderController::class, 'list'])->name('list');
+    Route::post('{order}/tracking-code', [OrderController::class,'updateTrackingCode'])->name('tracking-code');
     Route::post('{order}', [OrderController::class, 'update'])->name('update');
 });
 
