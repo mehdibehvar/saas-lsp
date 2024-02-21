@@ -25,7 +25,7 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        $panelUrl = Setting::query()->where('key', 'client_url')->first()->value;
+        $panelUrl = Setting::query()->where('key', 'client_url')->first('value');
 
         Setting::query()->updateOrCreate([
             'key' => 'hook_url_variabled',

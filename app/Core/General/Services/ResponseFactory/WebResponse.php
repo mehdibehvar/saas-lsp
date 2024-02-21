@@ -19,6 +19,7 @@ namespace App\Core\General\Services\ResponseFactory;
 
 use Illuminate\Http\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Route;
 
 class WebResponse
 {
@@ -37,18 +38,17 @@ class WebResponse
         array $with = [],
         int $statusCode = Response::HTTP_FOUND
     ): RedirectResponse {
-        if (is_valid_url($toRoute)) {
-            return redirect()
-                ->to($toRoute)
-                ->setStatusCode($statusCode)
-            ;
-        }
 
+        if(Route::has( $toRoute)) {
+            return redirect()
+                ->route($toRoute)
+                ->setStatusCode($statusCode)
+                ->with($with);
+        }
+        
         return redirect()
-            ->route($toRoute)
-            ->setStatusCode($statusCode)
-            ->with($with)
-        ;
+            ->to($toRoute)
+            ->setStatusCode($statusCode);
     }
 
     public static function redirectBack(int $statusCode = null): RedirectResponse
