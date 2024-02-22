@@ -21,7 +21,6 @@ use App\Core\Attribute\DTOs\AttributeSaveServiceDTO;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Exceptions\Business\AttributeApplicationException;
 use App\Core\Attribute\Repositories\AttributeRepository;
-use App\Core\Term\Entities\Term;
 use App\Core\Term\Repositories\TermRepository;
 
 class AttributeSaveService
@@ -94,23 +93,19 @@ class AttributeSaveService
             return false;
         }
 
-        foreach ($this->serviceDTO->getCategories() as $categoryId) {
-            $categoryName = Term::query()->find($categoryId)->name_fa;
+        $query = $this->attributeRepository
+            ->where('is_effective_in_price', true)
+            ->where('entity', $this->serviceDTO->getAttributeEntity()->value)
+        ;
 
-            $existingAttrCount = Attribute::query()
-                ->where('is_effective_in_price', true)
-                ->whereHas('categories', static function ($q) use ($categoryId): void {
-                    $q->where('term_id', $categoryId);
-                })
-                ->when($this->serviceDTO->getAttributeId(), function ($query): void {
-                    $query->where('id', '!=', $this->serviceDTO->getAttributeId());
-                })
-                ->count()
-            ;
+        if ($this->serviceDTO->getAttributeId()) {
+            $query->where('id', $this->serviceDTO->getAttributeId(), '!=');
+        }
 
-            if ($existingAttrCount > 0) {
-                throw AttributeApplicationException::effectiveAtPriceOfCategoryExists($categoryName);
-            }
+        $existingAttrCount = $query->count();
+
+        if ($existingAttrCount > 0) {
+            throw AttributeApplicationException::effectiveAtPriceOfEntityExists($this->serviceDTO->getAttributeEntity()->toPersian());
         }
 
         return false;
