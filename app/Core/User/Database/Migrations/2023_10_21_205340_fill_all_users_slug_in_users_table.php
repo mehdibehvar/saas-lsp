@@ -4,6 +4,8 @@ use App\Core\User\Entities\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
+use \App\Core\User\Services\UserSlugService;
 
 return new class extends Migration
 {
@@ -17,26 +19,21 @@ return new class extends Migration
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 
-        $userSlugService = new \App\Core\User\Services\UserSlugService();
+         $userSlugService = new UserSlugService();
 
-        User::query()
+         DB::table('users')->whereNull('slug')->orderBy('id')->chunkById(100, function ($users){
+                    # simple progress :)
+                    echo "-";
+                    foreach ($users as $user) {
+                        $user->update([
+                            'slug' => $userSlugService->make($user),
+                        ]);
+                    }
+                });
+        
+        if (DB::table('users')
             ->whereNull('slug')
-            ->orderBy('id')
-            ->chunk(100, function ($users) use ($userSlugService) {
-                # simple progress :)
-                echo "-";
-                foreach ($users as $user) {
-                    $user->update([
-                        'slug' => $userSlugService->make($user),
-                    ]);
-                }
-            });
-
-        if (
-            User::query()
-            ->whereNull('slug')
-            ->exists()
-        ) {
+            ->exists()) {
             return $this->up();
         }
     }
