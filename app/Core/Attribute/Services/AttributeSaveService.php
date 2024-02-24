@@ -33,7 +33,7 @@ class AttributeSaveService
 
     public function save(): Attribute
     {
-        $this->checkEffectiveInPriceInCategory();
+        $this->checkEffectiveInPrice();
 
         if ($this->serviceDTO->getAttributeId()) {
             return $this->update();
@@ -87,7 +87,7 @@ class AttributeSaveService
         ];
     }
 
-    private function checkEffectiveInPriceInCategory(): bool
+    private function checkEffectiveInPrice(): bool
     {
         if (!$this->serviceDTO->isEffectiveAtPrice()) {
             return false;
