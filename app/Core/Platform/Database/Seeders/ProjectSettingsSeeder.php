@@ -77,6 +77,14 @@ class ProjectSettingsSeeder extends Seeder
             'payload' => ['is_ltr' => 1],
             'value' => config('filesystems.disks.uploader.url'),
         ]);
+        Setting::query()->firstOrCreate(['key' => 'default_image_url'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::File,
+            'title' => 'آدرس تصویر پیشفرض',
+            'payload' => ['icon' => 'si-image'],
+            'value' => Vite::asset('resources/assets/img/thumbnail.png'),
+        ]);
         Setting::query()->firstOrCreate(['key' => 'site_description'], [
             'module' => 'platform',
             'hidden' => 1,

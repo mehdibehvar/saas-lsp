@@ -23,6 +23,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Shop\Entities\Order;
 use App\Modules\Shop\Http\Filters\OrderFilter;
 use App\Modules\Shop\Http\Resources\OrderResourceTransformer;
+use App\Modules\Shop\Validators\UpdateTrackingCodeValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -43,6 +44,7 @@ class OrderController extends Controller
             ])
             ->byPaymentStatus($request)
             ->byCustomStatus($request)
+            ->byProductIds($request)
             ->whereNotIn('id', $request->get('nti'))
             ->orderByDesc('updated_at')
             ->paginate();
@@ -69,6 +71,13 @@ class OrderController extends Controller
         }
         $order->save();
 
+        return JsonResponse::success('با موفقیت به روز شد.');
+    }
+
+    public function updateTrackingCode(Order $order, Request $request)
+    {
+        $validator = UpdateTrackingCodeValidator::validateOrFail($request->all());
+        $order->update($validator->validated());
         return JsonResponse::success('با موفقیت به روز شد.');
     }
 }
