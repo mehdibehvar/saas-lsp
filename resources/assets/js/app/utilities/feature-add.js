@@ -79,7 +79,6 @@ const handleSubmit=async (url,method,formPayload)=>{
         if (response.status) {
             toast('با موفقیت انجام شد','success')
             endLoading(saveBtn)
-            window.location.href="/core/brand/list"
         } else {
             endLoading(saveBtn)
             toast(response.message.text,'danger')
@@ -96,7 +95,7 @@ $(function () {
     const method = addFeatureForm.attr("method");
     const featuresContent = $("#features-content");
     let formData = {};
-    
+
     addFeatureForm.on("submit", async function (e) {
         e.preventDefault();
         const inputs = addFeatureForm.find('input[class="ordinary"]');

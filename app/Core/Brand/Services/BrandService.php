@@ -62,12 +62,18 @@ class BrandService
     {
         $this->validateSlug();
         $this->validateOrder();
+        $this->validateBrandInfoOrders($this->brandServiceDTO->getBrandContactInfo());
 
         $data  = $this->prepareData();
         $brand = $this->brandRepository->create($data);
-        $logo  = $this->saveLogo($brand);
+        if ($brand->is_main) {
+            $this->updateOtherBrandIsMainToFalse($brand);
+        }
+        $logo = $this->saveLogo($brand);
         if ($logo) {
-            $brand = $this->brandRepository->update([
+            $brand = $this->brandRepository
+                ->newQuery()
+                ->update([
                 'logo' => $logo->url,
             ], $brand->id);
         }
@@ -84,12 +90,18 @@ class BrandService
 
         $this->validateSlug();
         $this->validateOrder();
+        $this->validateBrandInfoOrders($this->brandServiceDTO->getBrandContactInfo());
 
         $brandData = $this->prepareData($brand);
-        $this->brandRepository->update($brandData, $brand->id);
+        $brand     = $this->brandRepository->update($brandData, $brand->id);
+        if ($brand->is_main) {
+            $this->updateOtherBrandIsMainToFalse($brand);
+        }
         $logo = $this->saveLogo($brand);
         if ($logo) {
-            $brand = $this->brandRepository->update([
+            $brand = $this->brandRepository
+                ->newQuery()
+                ->update([
                 'logo' => $logo->url,
             ], $brand->id);
         }
@@ -123,18 +135,30 @@ class BrandService
     private function prepareData(Brand $brand = null): array
     {
         return [
-            'name_fa'     => $this->brandServiceDTO->getNameFa()          ?? $brand?->name_fa,
-            'name_en'     => $this->brandServiceDTO->getNameEn()          ?? $brand?->name_en,
-            'slug'        => $this->brandServiceDTO->getSlug()               ?? $brand?->slug,
+            'name_fa'     => $this->brandServiceDTO->getNameFa()      ?? $brand?->name_fa,
+            'name_en'     => $this->brandServiceDTO->getNameEn()      ?? $brand?->name_en,
+            'slug'        => $this->brandServiceDTO->getSlug()        ?? $brand?->slug,
             'description' => $this->brandServiceDTO->getDescription() ?? $brand?->descriptipn,
-            'is_main'     => $this->brandServiceDTO->isMain()             ?? $brand?->is_main,
-            'order'       => $this->brandServiceDTO->getOrder()             ?? $brand?->order,
+            'is_main'     => $this->brandServiceDTO->isMain()         ?? $brand?->is_main,
+            'order'       => $this->brandServiceDTO->getOrder()       ?? $brand?->order,
         ];
     }
 
-    private function checkIfIsMainBrandExists(): bool
+    private function updateOtherBrandIsMainToFalse(Brand $brand): bool
     {
-        return $this->brandRepository->findByField('is_main', true)->isNotEmpty();
+        if (!$brand->is_main) {
+            return false;
+        }
+
+        $this->brandRepository
+            ->newQuery()
+            ->where('id', $brand->id, '!=')
+            ->updateAll([
+                'is_main' => 0,
+            ])
+        ;
+
+        return true;
     }
 
     private function checkIfSlugExists(string $slug): bool
@@ -180,6 +204,14 @@ class BrandService
     {
         if ($this->checkIfBrandWithSameOrderExists($this->brandServiceDTO->getOrder())) {
             throw BrandApplicationException::brandWithSameOrderExists();
+        }
+    }
+
+    private function validateBrandInfoOrders(array $contactInfos): void
+    {
+        $duplicateOrders = collect($contactInfos)->pluck('order')->duplicates()->isNotEmpty();
+        if ($duplicateOrders) {
+            throw BrandApplicationException::brandInfosWithDuplicateOrdersAreNotAllowed();
         }
     }
 
