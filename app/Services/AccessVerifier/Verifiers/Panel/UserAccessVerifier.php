@@ -34,6 +34,7 @@ class UserAccessVerifier extends BaseVerifier
         'redirect.dashboard',
         'dashboard.screen',
         'dashboard.pin',
+        'dashboard.widget',
         // Enrollment
         'me.enrollment.list',
         // User profile
@@ -43,6 +44,7 @@ class UserAccessVerifier extends BaseVerifier
         'course.chapter',
         'course.start',
         'course.item',
+        'course.resume',
         'course.complete-item',
     ];
 

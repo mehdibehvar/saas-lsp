@@ -1,11 +1,12 @@
-<div class="list-row">
+<div class="nestable">
+    <div class="list-row sm grid">
     <div class="content">
         <div class="scrollable">
             <img src="{{ !empty($product->icon_multi_color) ? $product->icon_multi_color : Vite::asset('resources/assets/img/logo-icon.svg') }}" alt="{{ $product->title }}" data-tooltip="آیدی: {{ to_persian($product->id) }}" class="avatar lg border-radius-0">
             <div class="list-col lg">
                 <small class="subtitle">{{ $product->main_teacher?->real_name }} ({{ $product->type->toPersian() }})
                 </small>
-                <span class="title">{{ $product->title }}</span>
+                <span class="title">{{ $product->title }} ({{ to_persian(floor(($product->meta['attachment_duration_sum'] ?? 0) / 3600)) }} ساعت)</span>
             </div>
             <div class="separator"></div>
             <div class="list-col sm">
@@ -39,4 +40,5 @@
         <a target="_blank" href="{{ route('lms.product.editor', $product->slug) }}"
            class="row-icon btn-circle sm si-fat-rows"></a>
     </div>
+</div>
 </div>

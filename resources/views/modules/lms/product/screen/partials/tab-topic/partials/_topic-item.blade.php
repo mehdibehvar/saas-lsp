@@ -10,23 +10,23 @@
             <div class="list-col full">
                 <span class="title md">{{ $topic->title }}</span>
                 <small class="subtitle">
-                    <img class="avatar sm d-none d-sm-inline" title="{{ $topic['creator']['display_name'] != null ? $topic['creator']['display_name'] : $topic['creator']['real_name'] }}"
+                    <img class="avatar sm d-none d-sm-inline" title="{{ $topic['creator']['full_name'] }}"
                          src="{{ $topic['creator']['avatar_url'] }}">
-                    {{ $topic['creator']['display_name'] != null ? $topic['creator']['display_name'] : $topic['creator']['real_name'] }}
+                    {{ $topic['creator']['full_name'] }}
                 </small>
 
 
             </div>
         </div>
         @if($topic['resolved_by'] != null)
-            <span class="subtitle d-none d-lg-flex" title="{{ $topic['resolver']['display_name'] != null ? 'حل شده توسط '.$topic['resolver']['display_name'] : 'حل شده توسط '.$topic['resolver']['real_name'] }}">
-            {{ $topic['resolver']['display_name'] != null ? 'حل شده توسط '.$topic['resolver']['display_name'] : 'حل شده توسط '.$topic['resolver']['real_name'] }}<img class="avatar sm left"
-                                    src="{{ $topic['resolver']['avatar_url'] }}" title="{{ $topic['resolver']['display_name'] != null ? $topic['resolver']['display_name'] : $topic['resolver']['real_name'] }}">
+            <span class="subtitle d-none d-lg-flex" title="حل شده توسط {{ $topic['resolver']['full_name'] }}">
+            حل شده توسط {{ $topic['resolver']['full_name'] }}<img class="avatar sm left"
+                                    src="{{ $topic['resolver']['avatar_url'] }}" title="{{ $topic['resolver']['full_name'] }}">
         </span>
         @elseif($topic['lastReplier'] != null)
-            <span class="subtitle d-none d-lg-flex" title="{{ !is_null($topic['lastReplier']?->display_name) ? 'آخرین پاسخ توسط '.$topic['lastReplier']?->display_name : 'آخرین پاسخ توسط '.($topic['lastReplier']->real_name ?? '') }}">
-            {{ !is_null($topic['lastReplier']?->display_name ?? null) ? 'آخرین پاسخ توسط '.$topic['resolver']?->display_name : 'آخرین پاسخ توسط '.$topic['lastReplier']?->real_name }}
-                <img class="avatar sm left" src="{{ $topic['lastReplier']->avatar_url }}" title="{{ $topic['lastReplier']?->display_name != null ? $topic['lastReplier']->display_name : $topic['lastReplier']->real_name }}">
+            <span class="subtitle d-none d-lg-flex" title="آخرین پاسخ توسط {{ $topic['lastReplier']?->full_name }}">
+            آخرین پاسخ توسط {{ $topic['lastReplier']?->full_name }}
+                <img class="avatar sm left" src="{{ $topic['lastReplier']->avatar_url }}" title="{{ $topic['lastReplier']?->full_name }}">
         </span>
 
 

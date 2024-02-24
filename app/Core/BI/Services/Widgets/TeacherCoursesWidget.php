@@ -35,7 +35,7 @@ class TeacherCoursesWidget extends BaseWidget implements WidgetTabable
                 ),
                 TableActionEnum::Redirect->redirectColumn(
                     'si-play',
-                    $product->chapters_url,
+                    route('course.chapters', $product->slug),
                     'مشاهده دوره'
                 )
             ];
