@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Commands;
 
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -45,7 +46,11 @@ class UpdateFinalPriceOfCartItems extends Command
 
                     /** @var CartItem $item */
                     foreach ($results as $item) {
-                        $item->final_price = $item->calculateFinalPrice();
+                        $item->final_price = CartItemPriceUtility::calculateFinalPrice(
+                            $item->price,
+                            $item->cart,
+                            $item->coupon
+                        );
                         $item->save();
 
                         $this->progressBar->advance();

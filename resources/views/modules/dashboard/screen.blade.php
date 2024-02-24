@@ -51,7 +51,7 @@
             </div>
         </div>
     </div>
-   
+
     @include('Script::swiper')
     @include("Script::vue-template")
     @include('Script::date-picker')

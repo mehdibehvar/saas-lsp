@@ -2,13 +2,9 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\AdditiveTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class CartItemTransformer extends BaseTransformer
 {
