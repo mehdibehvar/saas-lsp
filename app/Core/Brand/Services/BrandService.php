@@ -153,7 +153,7 @@ class BrandService
         $this->brandRepository
             ->newQuery()
             ->where('id', $brand->id, '!=')
-            ->updateMany([
+            ->updateAll([
                 'is_main' => 0,
             ])
         ;

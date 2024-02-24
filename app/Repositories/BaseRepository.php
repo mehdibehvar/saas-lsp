@@ -120,12 +120,12 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function updateMany(array $attributes): self
+    public function updateAll(array $attributes): int
     {
         $this->applyCriteria();
-        $this->model->update($attributes);
+        $this->applyScope();
 
-        return $this;
+        return (int)$this->model->update($attributes);
     }
 
     public function with($relations)
