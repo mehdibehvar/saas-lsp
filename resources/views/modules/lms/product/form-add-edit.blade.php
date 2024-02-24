@@ -26,6 +26,7 @@
                 @if ($productTransformer['isEdit'])
                     <input type="hidden" name="product_id" value="{{ $productTransformer['product']['id'] }}">
                 @endif
+                <input type="hidden" name="backurl">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">

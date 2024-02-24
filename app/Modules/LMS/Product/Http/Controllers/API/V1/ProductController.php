@@ -373,7 +373,7 @@ class ProductController extends Controller
                 $product = $productSaveService->save();
                 $product->terms()->sync($this->terms);
                 $product->userFaculty()->sync($productInfo->getTeachers());
-                return JsonResponse::success('با موفقیت انجام شد');
+                return JsonResponse::success('با موفقیت انجام شد', ['backUrl'  => route('lms.product.edit', $product->id)]);
             });
         } catch (\Exception $exception) {
             Integration::captureUnhandledException($exception);
