@@ -258,7 +258,7 @@ class PayFlowManager
     private function getCallbackUrl(): string
     {
         return route(
-            'payment.callback',
+            'payment.verify',
             [
                 'payment' => $this->payment->id,
                 'hash' => $this->hasher->makeHash($this->payment),

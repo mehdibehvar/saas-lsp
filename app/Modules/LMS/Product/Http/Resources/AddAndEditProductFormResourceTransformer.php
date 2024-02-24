@@ -27,6 +27,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
     private Collection $interviewers;
     private Collection $teachers;
     private Collection $communities;
+    private Collection $products;
 
     public function __construct(
         protected Request $request,
@@ -61,7 +62,8 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'teachers' => $this->teachers,
             'communities' => $this->communities,
             'streaming_config' => $this->streamingServiceConfig(),
-            'page_title' => $this->product->id ? 'ویرایش محصول' : 'افزودن محصول'
+            'page_title' => $this->product->id ? 'ویرایش محصول' : 'افزودن محصول',
+            'products' => $this->products
         ];
     }
 
@@ -113,6 +115,11 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
     public function setCommunities(Collection $communities): void
     {
         $this->communities = $communities;
+    }
+
+    public function setProducts(Collection $products): void
+    {
+        $this->products = $products;
     }
 
     private function streamingServiceConfig(): array

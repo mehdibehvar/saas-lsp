@@ -41,4 +41,13 @@ class EnrolledLMSProduct extends BaseBusinessEvent
             ],
         ];
     }
+
+    public static function customVariables(): array
+    {
+        return [
+            'product.title' => static function (self $event) {
+                return $event->product->title;
+            },
+        ];
+    }
 }

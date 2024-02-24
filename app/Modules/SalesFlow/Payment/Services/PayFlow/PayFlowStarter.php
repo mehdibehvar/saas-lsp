@@ -14,9 +14,8 @@ use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 
 class PayFlowStarter
 {
-    public function __construct(
-        private Cart $cart
-    ) {
+    public function __construct(private readonly Cart $cart)
+    {
     }
 
     /**

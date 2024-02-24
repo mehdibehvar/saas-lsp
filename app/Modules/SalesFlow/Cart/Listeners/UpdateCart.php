@@ -6,6 +6,7 @@ namespace App\Modules\SalesFlow\Cart\Listeners;
 
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 use App\Modules\SalesFlow\Cart\Utilities\CartPriceUtility;
 
 class UpdateCart
@@ -23,7 +24,11 @@ class UpdateCart
 
         /** @var CartItem $item */
         foreach ($items as $item) {
-            $item->final_price = $item->calculateFinalPrice();
+            $item->final_price = CartItemPriceUtility::calculateFinalPrice(
+                $item->price,
+                $item->cart,
+                $item->coupon
+            );
             $item->save();
         }
 

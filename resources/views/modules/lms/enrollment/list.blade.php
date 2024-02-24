@@ -41,7 +41,7 @@
                     <button class="btn-circle sm si-filter-2 filter-btn d-inline-flex d-md-none ms-auto"></button>
                 </div>
             </div>
-            <div class="content">
+            <div class="content padding-x">
                 @foreach($enrollments as $enrollment)
                     @relativeInclude('partials._enrollment-item')
                 @endforeach
@@ -102,8 +102,7 @@
                     data: function (params) {
                         return {
                             product_search_keyword: params.term,
-                            product_item_search_keyword: params.term,
-                            product_item_type: 1,
+                            without_chapters: true,
                             per_page: 20,
                         };
                     },

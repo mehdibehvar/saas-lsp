@@ -11,6 +11,9 @@
                 @csrf
                 @method('put')
 
+                @if($startItemTransformer['nextItemLink'])
+                    <input type="hidden" name="backurl" value="{{ $startItemTransformer['nextItemLink'] }}">
+                @endif
             </form>
             <button class="btn-outline-primary sm show-video-screen-side-overlay">
                 تکمیل جلسه
@@ -19,15 +22,15 @@
         @endif
     </div>
     <div class="col-7 d-flex justify-content-end">
-        @if(!is_null($startItemTransformer['prevItem']))
-            <a href="{{ route('course.item',[$startItemTransformer['product']->slug,$startItemTransformer['chapter']->id,$startItemTransformer['prevItem']->id]) }}"
+        @if($startItemTransformer['prevItemLink'])
+            <a href="{{ $startItemTransformer['prevItemLink'] }}"
                class="btn sm transparent light pe-0 ps-2 ps-sm-4" data-tooltip="{{ $startItemTransformer['prevItem']->title }}">
                 <i class="si-chevron-right-r"></i>
                 جلسه قبل
             </a>
         @endif
-        @if(!is_null($startItemTransformer['nextItem']))
-            <a href="{{ route('course.item',[$startItemTransformer['product']->slug,$startItemTransformer['chapter']->id,$startItemTransformer['nextItem']->id]) }}"
+        @if($startItemTransformer['nextItemLink'])
+            <a href="{{ $startItemTransformer['nextItemLink'] }}"
                class="btn sm transparent light ps-0 pe-2 pe-sm-4" data-tooltip="{{ $startItemTransformer['nextItem']->title }}">
                 جلسه بعد
                 <i class="si-chevron-left-r"></i>

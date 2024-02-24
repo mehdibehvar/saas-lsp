@@ -22,7 +22,7 @@
                         <span class="text-secondary-50">
                         {{number_format($product->variants()->min('price_percent'))}} تومان تا {{number_format($product->variants()->max('price_percent'))}} تومان</span>
                     @endif
-                    <a target="_blank"
+                    <a target="_blank" class="text-primary"
                        href="{{route('shop.order.list',['csi'=> ['start','middle'],"pids"=>$product->id])}}">{{ $product->cart_items_paid_count }}
                         فروش</a>
                 </div>

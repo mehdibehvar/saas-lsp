@@ -10,12 +10,12 @@ use Illuminate\Support\Str;
 class ProductSearchService
 {
     private ProductsFilter $productsFilter;
-    private ProductItemsFilter $productItemsFilter;
+//    private ProductItemsFilter $productItemsFilter;
 
     public function __construct(private Request $request)
     {
         $this->productsFilter = new ProductsFilter();
-        $this->productItemsFilter = new ProductItemsFilter();
+//        $this->productItemsFilter = new ProductItemsFilter();
     }
 
     public function result(): array
