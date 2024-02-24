@@ -507,7 +507,7 @@
     }
 
     &-enrollment {
-        background: var(--primary-5);
+        background: var(--primary-7);
         border: solid 1px var(--primary-20);
         border-radius: calc(var(--base-gutter) * .5);
         display: -webkit-flex;
@@ -561,7 +561,7 @@
                     position: absolute;
                     content: '';
                     inset: 0;
-                    background: var(--primary);
+                    background: var(--theme);
                     mix-blend-mode: color;
                     z-index: 2;
                 }

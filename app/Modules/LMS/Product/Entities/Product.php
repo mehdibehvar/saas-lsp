@@ -534,16 +534,6 @@ class Product extends BaseModel
         return (int) ($this->meta['attachment_duration_sum'] ?? 0);
     }
 
-    public function getScreenUrlAttribute(): string
-    {
-        return route('course.start', $this->slug);
-    }
-
-    public function getChaptersUrlAttribute(): string
-    {
-        return route('course.chapters', $this->slug);
-    }
-
     public function getCategoryAttribute()
     {
         return $this->terms->where('id', $this->attributes['category_id'] ?? null)->first() ?? null;

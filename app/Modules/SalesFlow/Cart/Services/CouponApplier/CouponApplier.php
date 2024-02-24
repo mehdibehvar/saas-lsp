@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Gate;
 class CouponApplier
 {
     public function __construct(
-        private Cart            $cart,
+        private readonly Cart   $cart,
         private readonly string $couponLabel,
         private readonly User   $user,
     ) {

@@ -33,7 +33,7 @@
 
     <div class="col-xxl-4 col-sm-12" v-if="data.courses && data.courses.length">
       <a :href="data.more_course_url"
-         class="card-add-section secondary flex-xxl-column justify-content-center">
+         class="card-add-section flex-xxl-column justify-content-center">
         <i class="si-playlist-play"></i>
         <span class="title fa-number">مشاهده همه</span>
       </a>

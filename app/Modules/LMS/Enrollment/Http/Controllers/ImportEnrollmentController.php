@@ -19,6 +19,7 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
@@ -54,6 +55,10 @@ class ImportEnrollmentController extends Controller
         $errors         = [];
         foreach ($enrollments as $enr) {
             try {
+                if (! $enr['user'] instanceof User) {
+                    $errors[] = sprintf('کاربر %s پیدا نشد.', $enr['user']);
+                    continue;
+                }
                 $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
                     ->setPayAmount((int) $enr['price'])
                     ->setForceFree($enr['isFree'])

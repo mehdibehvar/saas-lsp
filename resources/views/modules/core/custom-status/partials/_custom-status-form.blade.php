@@ -62,6 +62,7 @@
             <label>کامنت پیشفرض</label>
             <textarea name="default_comment" id="" cols="2" rows="2">{{$customStatus->default_comment??''}}</textarea>
         </div>
+        @if(request('et') === 'shop_orders')
         <div class="table-responsive table-bordered">
             <table class="text-center hover-focus header-sm">
                 <thead>
@@ -73,23 +74,24 @@
                 <tbody>
                 <tr>
                     <td class="text-end">شناسه سفارش</td>
-                    <td><code>#order.hashid#</code></td>
+                    <td class="cursor-pointer" data-jsc="copy" data-value="#order.hashid#" ><code>#order.hashid#</code></td>
                 </tr>
                 <tr>
                     <td class="text-end">نام کاربری کاربر</td>
-                    <td><code>#order.username#</code></td>
+                    <td class="cursor-pointer" data-jsc="copy" data-value="#order.username#"><code>#order.username#</code></td>
                 </tr>
                 <tr>
                     <td class="text-end">مبلغ خرید</td>
-                    <td><code>#order.pay_amount#</code></td>
+                    <td class="cursor-pointer" data-jsc="copy" data-value="#order.pay_amount#"><code>#order.pay_amount#</code></td>
                 </tr>
                 <tr>
                     <td class="text-end">تاریخ خرید</td>
-                    <td><code>#order.date#</code></td>
+                    <td class="cursor-pointer" data-jsc="copy" data-value="#order.date#"><code>#order.date#</code></td>
                 </tr>
                 </tbody>
             </table>
         </div>
+        @endif
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره
