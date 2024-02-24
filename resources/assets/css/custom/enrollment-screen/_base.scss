@@ -1,7 +1,4 @@
 .section-enrollment-screen{
-    > section {
-        min-height: calc(100vh - var(--navbar-height) - var(--base-gutter));
-    }
     .section-chapters{
         max-height: calc(100vh - var(--navbar-height) - var(--base-gutter));
         min-width: 400px !important;

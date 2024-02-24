@@ -440,9 +440,9 @@ class ProductItem extends BaseModel
         return $this->hasMany(Note::class, 'item_id');
     }
 
-    public function topics(): HasMany
+    public function topics(): MorphMany
     {
-        return $this->hasMany(Topic::class);
+        return $this->morphMany(Topic::class, 'entity');
     }
 
     public function reviews(): MorphMany

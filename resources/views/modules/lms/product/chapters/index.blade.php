@@ -1,5 +1,12 @@
 @extends('layouts.base')
 @section('title', 'دوره متخصص php')
+@section('breadcrumb')
+    @component('Component::breadcrumbs')
+        @slot('items', [
+        route('me.enrollment.list') => 'دوره‌های من'
+        ])
+    @endcomponent
+@endsection
 @section('content')
     <div class="dash-content section-enrollment-chapters p-stable">
         <section class="parent p-stable">
@@ -11,6 +18,9 @@
                         <small class="subtitle">{{ $product->main_teacher->full_name }}</small>
                     @endif
                 </div>
+                <a href="{{ route('course.resume', $product) }}" class="btn sm">
+                    ادامه دوره
+                </a>
                 <div class="divider">
                     <div class="text">
                         <span class="title">{{ to_persian($product->chapters_count) }}</span>
@@ -28,8 +38,8 @@
             </section>
             <section class="no-header">
                 <div class="content padding">
-                    @foreach($chapters as $chapter)
-                        <a href="{{ route('course.item',[$product->slug ,$chapter->id, $chapter->firstItemOfChapter()?->id ?? 0]) }}"
+                    @foreach($product->publishedChapters as $chapter)
+                        <a href="{{ route('course.chapter', [$product->slug, 'chapterId' => $chapter->id]) }}"
                            class="list-row grid">
                             <div class="content">
                                 <div class="scrollable">
@@ -39,7 +49,7 @@
                                         <small class="subtitle">
                                         <span class="subtitle">
                                             <i class="si-play-circle-r"></i>
-                                            {{ to_persian($chapter->items_count).' جلسه' }}</span>
+                                            {{ to_persian($chapter->published_items_count).' جلسه' }}</span>
                                             <span class="me-4 subtitle">
                                             <i class="si-clock-r"></i>
                                             {{ (to_persian(convert_seconds_to_hour($chapter->attachment_duration_sum))).' ساعت' }}</span>
@@ -47,16 +57,15 @@
                                     </div>
                                 </div>
                                     <?php
-                                    $progressPercent = $chaptersLog[$chapter->id]?->progress_percent ?? 0;
+                                    $progressPercent = $chapter->log?->progress_percent ?? 0;
                                     $progressBg = '';
                                     if ($progressPercent > 70) {
                                         $progressBg = 'bg-success';
                                     }
                                     ?>
                                 <span class="progress sm d-none" style="width: 70px;">
-                                            <span class="{{ $progressBg }}"
-                                                  style="width: {{ $progressPercent }}%"></span>
-                                        </span>
+                                    <span class="{{ $progressBg }}" style="width: {{ $progressPercent }}%"></span>
+                                </span>
                                 <button class="btn-circle si-chevron-left-r btn-white sm me-2"></button>
                             </div>
                         </a>
