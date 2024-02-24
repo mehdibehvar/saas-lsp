@@ -3,6 +3,7 @@
 namespace App\Modules\CMS\Services;
 
 use App\Modules\CMS\Entities\Hook;
+use Illuminate\Support\Facades\Storage;
 
 class HookCacheDownloadFileService
 {
@@ -15,9 +16,13 @@ class HookCacheDownloadFileService
         $this->expireDays = (int)setting('hook_file_expire_days');
     }
 
-    public function create()
+    public function create(): string
     {
+        if($this->cacheDownloadFileExists()){
+            $this->removeCacheDownloadFile();
+        }
 
+        return $this->createCacheDownloadFile();
     }
 
     public function update()
@@ -51,6 +56,21 @@ class HookCacheDownloadFileService
 
     private function cacheDownloadFileExists(): bool
     {
-        sprintf("%s/%s/%s", $this->cacheFilePath, $this->hook->slug, $this->hook->file);
+        return Storage::exists($this->fullHookCachePath());
+    }
+
+    private function removeCacheDownloadFile(): bool
+    {
+        return Storage::delete($this->fullHookCachePath());
+    }
+
+    private function fullHookCachePath(): string
+    {
+        return sprintf("%s/%s/%s", $this->cacheFilePath, $this->hook->slug, $this->hook->file);
+    }
+
+    private function createCacheDownloadFile()
+    {
+
     }
 }
