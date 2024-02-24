@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -45,7 +45,8 @@ abstract class BaseRepository extends BaseRepo
             ->allowedFilters([...$this->filters])
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
-            ->allowedIncludes($this->includes);
+            ->allowedIncludes($this->includes)
+        ;
     }
 
     public function queryWithAppliesAndWithoutFilters(): QueryBuilder
@@ -56,7 +57,7 @@ abstract class BaseRepository extends BaseRepo
         return QueryBuilder::for($this->model);
     }
 
-    public function findById(int $id): BaseModel|Model|null
+    public function findById(int $id): null|BaseModel|Model
     {
         return $this->queryWithAppliesAndWithoutFilters()->find($id);
     }
@@ -119,6 +120,14 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
+    public function updateMany(array $attributes): self
+    {
+        $this->applyCriteria();
+        $this->model->update($attributes);
+
+        return $this;
+    }
+
     public function with($relations)
     {
         if (empty($relations)) {
@@ -142,8 +151,8 @@ abstract class BaseRepository extends BaseRepo
 
         foreach ($relations as $relation) {
             if (str($relation)->contains('.')) {
-                $with = str($relation)->beforeLast('.')->value();
-                $withCount = str($relation)->afterLast('.')->value();
+                $with        = str($relation)->beforeLast('.')->value();
+                $withCount   = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
                     $with => static fn ($query) => $query->withCount($withCount),
                 ]);

@@ -18,7 +18,7 @@
                 <label  for="">
                     <span  class="d-none d-sm-flex">ترتیب قرارگیری</span>
                 </label>
-                <input  name="order" id="feature" class="text-center ltr " placeholder="..."
+                <input  type="number" name="order" id="feature" class="text-center ltr " placeholder="..."
                         autocomplete="off">
             </div>
         </div>

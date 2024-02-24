@@ -1,6 +1,8 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
+            <img src="{{ storage_url($brand->logo) }}" alt="{{ $brand->logo }}" data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
+
             <div class="list-col lg">
                 <span class="title">{{ $brand->name_fa }}</span>
                 <span class="subtitle">{{ $brand->name_en }}</span>
