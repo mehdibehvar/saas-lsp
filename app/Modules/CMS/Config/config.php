@@ -49,4 +49,5 @@ return [
     'cms-audio-allowed-extensions'   => ['mp3', 'm4a', 'flac', 'wav', 'wma', 'aac', 'ogg'],
     'cms-video-allowed-extensions'   => ['mp4', 'mkv', 'mov', 'wmv', 'avi', 'webm', 'flv'],
     'cms-image-allowed-extensions'   => ['jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp', 'tiff'],
+    'hook-download-file-cache-path'  => storage_path('app/modules/hook-cache-files/'),
 ];
