@@ -7,7 +7,9 @@ namespace App\Modules\SalesFlow\Cart\Policies;
 use App\Models\BaseModel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
+use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -28,7 +30,8 @@ class CartPolicy
 
     public function add(User $user, BaseModel $entity): AccessResponse
     {
-        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products'], true) && CartItem::query()
+        $morphs = [(new HLMSCourse)->getMorphClass(), (new LMSProduct)->getMorphClass()];
+        if (in_array($entity->getMorphClass(), $morphs, true) && CartItem::query()
             ->whereHas('cart', function (Builder $query) use ($user) {
                 $query->where('user_id', '=', $user->id)
                     ->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT, CartStatus::PAID]);
@@ -39,7 +42,7 @@ class CartPolicy
             return AccessResponse::deny('این محصول در سبد شما وجود دارد یا قبلا توسط شما خریداری شده است.');
         }
 
-        if (in_array($entity->getMorphClass(), ['hlms_courses', 'lms_products'], true) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
+        if (in_array($entity->getMorphClass(), $morphs, true) && Enrollment::haveAlreadyEnrolled($entity, $user)) {
             return AccessResponse::deny('شما قبلا در این دوره ثبت نام کرده اید.');
         }
 

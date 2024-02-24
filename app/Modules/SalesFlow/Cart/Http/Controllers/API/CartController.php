@@ -8,21 +8,20 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
-use App\Modules\SalesFlow\Cart\Entities\Additive;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
-use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\API\V1\CartScreenResource;
-use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
+use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder;
+use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
+use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
-use App\Modules\SalesFlow\Cart\Utilities\CartInitiator;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use App\Modules\SalesFlow\Cart\Validators\CartValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
 {
@@ -46,46 +45,31 @@ class CartController extends Controller
 
     public function addItem(Request $request)
     {
-        $validator = AddToCartValidator::fromRequest($request->all());
-        if ($validator->hasErrors() or $validator->hasCustomError()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
+        $validator = AddToCartValidator::validateOrFail($request->all());
         $user = UserService::user();
-        $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
+        $entity = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
+        $variant = EntitiesMap::getEntity($validator->get('variant_type'), $validator->get('variant_id'));
+        $cartData = (new CartData($entity, $user, $request->ip()))
+            ->setQuantity($validator->get('quantity', 1))
+            ->setCouponLabel($validator->get('coupon'))
+            ->setVariant($variant)
+            ->setAdditive($validator->get('additive'))
+        ;
 
-        $response = Gate::inspect('add', [Cart::class, $entity]);
-        if ($response->denied()) {
-            return JsonResponse::unprocessableEntity($response->message());
-        }
-        $variant = EntitiesMap::getEntity($request->get('variant_type'), $request->get('variant_id'));
-
-        $cart = CartInitiator::init($user, $request->ip());
-        $cartItem = CartItem::newItem($cart, $entity, null, $variant, $request->get('quantity', 1));
-        event(new AddedItemToCart($cart, $cartItem, $user));
-
-        if ($request->filled('additive')) {
-            Additive::query()->updateOrCreate([
-                'cart_item_id' => $cartItem->id,
-            ], [
-                'data' => $request->get('additive'),
-            ]);
-        }
-
-        $message = 'آیتم مورد نظر به سبد افزوده شد.';
-        if ($request->filled('coupon')) {
-            try {
-                (new CouponApplier($cart, $request->get('coupon'), $user))->apply();
-            } catch (CouponApplierException $e) {
-                $message = $e->getMessage();
-            }
+        DB::beginTransaction();
+        try {
+            $response = resolve(CartBuilder::class, compact('cartData'))->build();
+            DB::commit();
+        } catch (CartBuilderExceptions|CouponApplierException $e) {
+            DB::rollBack();
+            return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
         return JsonResponse::success(
-            $message,
+            'آیتم مورد نظر به سبد افزوده شد.',
             [
-                'cart_id' => $cart->getKey(),
-                'cart_item' => $cartItem->getKey(),
+                'cart_id' => $response->getCart()->getKey(),
+                'cart_item' => $response->getCartItem()->getKey(),
             ]
         );
     }

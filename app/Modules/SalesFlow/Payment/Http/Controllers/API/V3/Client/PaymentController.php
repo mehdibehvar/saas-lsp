@@ -2,18 +2,31 @@
 
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Client;
 
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
+use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
+use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
+use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\AddToCartRequest;
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\PaymentStoreRequest;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\PaymentUpdateRequest;
+use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
+use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Cookie;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class PaymentController extends BaseClientAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(PaymentRepository::class), resolve(PaymentTransformer::class));
+        parent::__construct(
+            resolve(PaymentRepository::class),
+            resolve(PaymentTransformer::class)
+        );
     }
 
     /* // in base controller we have index method
@@ -72,4 +85,36 @@ class PaymentController extends BaseClientAPIController
        // $response = parent::signal($id, $type);
     }
     */
+
+    /**
+     * GET
+     * api/client/v3/salesflow/payment/quick/pay/?entity_type=lms_products&entity_id=72
+     */
+    public function qPay(AddToCartRequest $request, PayHasher $hasher)
+    {
+        $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
+        $cartData = (new CartData($entity, UserService::user(), $request->ip()))
+            ->setQuantity($request->get('quantity', 1))
+            ->setCouponLabel($request->get('coupon'))
+        ;
+        $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
+        Cookie::queue('payment_back_url', $backUrl, 60 * 24);
+
+        try {
+            $payment = resolve(QuickPay::class)->handle($cartData, $backUrl, $request->ip());
+        } catch (CartBuilderExceptions|CouponApplierException $e) {
+            return $this->response->failed($e->getMessage(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $link = route(
+            'payment.pay',
+            [
+                'payment' => $payment->id,
+                'hash' => $hasher->makeHash($payment),
+            ]
+        );
+        $payment_id = $payment->id;
+
+        return $this->response->success(compact('link', 'payment_id'));
+    }
 }

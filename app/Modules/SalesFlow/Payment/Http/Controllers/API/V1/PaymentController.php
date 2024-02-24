@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\SalesFlow\Payment\Http\Controllers\API;
+namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
@@ -19,15 +19,11 @@ class PaymentController
 {
     public function requestLink(Cart $cart, Request $request, PayHasher $hasher): \Illuminate\Http\JsonResponse
     {
-        $payment = (new PayFlowStarter($cart))
-            ->init(
-                $request->ip(),
-                $request->redirect_url,
-                $request->gateway
-            );
+        $payment = resolve(PayFlowStarter::class, compact('cart'))
+            ->init($request->ip(), $request->redirect_url, $request->gateway);
 
         $link = route(
-            'payment.redirect',
+            'payment.pay',
             [
                 'payment' => $payment->id,
                 'hash' => $hasher->makeHash($payment),
