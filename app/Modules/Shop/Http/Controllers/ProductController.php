@@ -41,6 +41,7 @@ class ProductController extends Controller
             ->select()
             ->search($request->get('s'))
             ->byCategory($request)
+            ->byHasInventory($request)
             ->whereNotIn('id', $request->get('nti'))
             ->with(['category', 'variants', 'images.attachment'])
             ->withCount('cartItemsPaid')

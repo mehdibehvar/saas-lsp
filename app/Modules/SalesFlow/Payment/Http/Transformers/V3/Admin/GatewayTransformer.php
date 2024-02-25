@@ -2,11 +2,9 @@
 
 namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin;
 
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
-use App\Modules\SalesFlow\Payment\Entities\Gateway;
-use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\PaymentTransformer;
 
 class GatewayTransformer extends BaseTransformer
 {

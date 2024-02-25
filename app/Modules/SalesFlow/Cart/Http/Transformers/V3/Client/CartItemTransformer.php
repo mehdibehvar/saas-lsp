@@ -2,50 +2,46 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\AdditiveTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class CartItemTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'entity',
-		'variant',
-		'cart',
-		'coupon',
-		'additive',
-	];
+        'entity',
+        'variant',
+        'cart',
+        'coupon',
+        'additive',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'cart_id',
-		'price',
-		'final_price',
-		'quantity',
-	];*/
+        'id',
+        'cart_id',
+        'price',
+        'final_price',
+        'quantity',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'cart_id',
-		'price',
-		'final_price',
-		'quantity',
-	];*/
+        'id',
+        'cart_id',
+        'price',
+        'final_price',
+        'quantity',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'cart_id',
-		'price',
-		'final_price',
-		'quantity',
-	];*/
+        'id',
+        'cart_id',
+        'price',
+        'final_price',
+        'quantity',
+    ];*/
 
     public function includeEntity(CartItem $cartItem): Item
     {

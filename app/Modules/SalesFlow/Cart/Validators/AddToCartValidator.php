@@ -17,6 +17,8 @@ class AddToCartValidator extends EntityValidator
             'variant_type' => 'nullable|string|in:shop_product_variants',
             'variant_id' => "nullable|numeric|exists:shop_product_variants,id",
             'coupon' => 'nullable|string|exists:salesflow_coupons,label',
+            'quantity' => 'nullable|numeric',
+            'additive' => 'nullable|array',
         ];
     }
 }

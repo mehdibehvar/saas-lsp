@@ -122,6 +122,8 @@ class ProductController extends Controller
 
         $communities = Community::all();
 
+        $products = Product::all(['id', 'title']);
+
         $productTransformer = new AddAndEditProductFormResourceTransformer($request, $product);
         $productTransformer->setProductSuperTypeSetting($productSuperTypeSetting);
         $productTransformer->setCategories($categories);
@@ -133,6 +135,7 @@ class ProductController extends Controller
         $productTransformer->setInterviewers($interviewers);
         $productTransformer->setTeachers($teachers);
         $productTransformer->setCommunities($communities);
+        $productTransformer->setProducts($products);
 
         $productTransformer = $productTransformer->transform();
 

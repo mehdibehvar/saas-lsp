@@ -179,12 +179,12 @@
     align="center">
 
 <!-- Fallback force center content -->
-<div style="text-align: center !important;">
+<div style="text-align: center; text-align: -webkit-center;">
 
     <!-- Start container for logo -->
     @if(!empty($logo = setting('png_logo_url')))
         <table align="center" width="600"
-               style="vertical-align: top; width: 600px; max-width: 600px; background-color: #ffffff;">
+               style="vertical-align: top; width: 100%; max-width: 600px; background-color: #ffffff;">
             <tbody>
             <tr>
                 <td style="width: 596px;vertical-align: top;padding: 15px 0;text-align:center" width="596">
@@ -202,14 +202,14 @@
 
     <!-- Hero image -->
     @if(!empty($banner = setting('email_theme_banner')))
-        <img style="width: 600px; max-width: 600px; max-height: 350px; text-align: center;"
+        <img style="width: 100%; max-width: 600px; max-height: 350px; text-align: center;"
              alt="Hero image" src="{{ $banner }}" align="center" width="600">
     @endif
     <!-- Hero image -->
 
     <!-- Start single column section -->
     <table align="center"
-           style="text-align: right; vertical-align: top; width: 600px; max-width: 600px; background-color: #ffffff;"
+           style="text-align: right; vertical-align: top; width: 100%; max-width: 600px; background-color: #ffffff;"
            width="600">
         <tbody>
         <tr>
@@ -268,7 +268,7 @@
 
     <!-- Start footer -->
     <table align="center"
-           style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; background-color: {{ setting('primary_color', '#2978a0') }};"
+           style="text-align: center; vertical-align: top; width: 100%; max-width: 600px; background-color: {{ setting('primary_color', '#2978a0') }};"
            width="600">
         <tbody>
         <tr>
@@ -303,7 +303,7 @@
     <!-- End footer -->
 
     <!-- Start unsubscribe section -->
-    <table align="center" style="text-align: center; vertical-align: top; width: 600px; max-width: 600px;"
+    <table align="center" style="text-align: center; vertical-align: top; width: 100%; max-width: 600px;"
            width="600">
         <tbody>
         <tr>

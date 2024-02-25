@@ -73,7 +73,7 @@ class ProductDTO
         $updateProduct->communityId = $data['community_id'] ?? null;
 
         foreach ($data['faculty_id'] ?? [] as $key => $facultyId) {
-            if (!$facultyId) {
+            if (! $facultyId) {
                 continue;
             }
             $updateProduct->teachers[$facultyId] = [
@@ -145,13 +145,8 @@ class ProductDTO
     public function getGiftProducts(): array
     {
         $items = [];
-        foreach ($this->giftProducts as $item) {
-            [$id, $type] = explode('-', $item);
-            if ($type == 'product') {
-                $items['products'][] = $id;
-            } elseif ($type == 'product_item') {
-                $items['product_items'][] = $id;
-            }
+        foreach ($this->giftProducts as $id) {
+            $items['products'][] = $id;
         }
 
         return $items;

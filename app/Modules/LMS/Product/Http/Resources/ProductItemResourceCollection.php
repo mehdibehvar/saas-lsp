@@ -50,8 +50,6 @@ class ProductItemResourceCollection extends JsonResource
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'main_video'              => $this->getMainVideo(),
             'other_attachments'       => $this->getAttachmentsWithout(AttachmentType::MAIN_VIDEO),
-            'chapter_url'             => $this->chapter_url,
-            'item_url'                => $this->item_url,
             'watch_item_link'         => route('course.item', [$this->product->slug, $this->parent_id, $this->id]),
             'locked'                  => $this->locked,
         ];

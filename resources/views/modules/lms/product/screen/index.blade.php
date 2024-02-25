@@ -2,7 +2,10 @@
 @section('title', 'دوره‌های من')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('me.enrollment.list') => 'دوره‌های من','دوره'])
+        @slot('items', [
+        route('me.enrollment.list') => 'دوره‌های من',
+        route('course.chapters', $startItemTransformer['product']) => "دوره {$startItemTransformer['product']->title}"
+        ])
     @endcomponent
 @endsection
 @section('content')
@@ -22,8 +25,14 @@
                         <span class="title">نظرات</span>
                     </div>
                     <div class="tab p-0 ps-2 d-flex d-xl-none">
-                        <button class="btn-circle sm si-menu-r"
-                                onclick="toggleClass(this, '.section-chapters', 'show')"></button>
+                        <a href="{{ route('course.chapters', [$startItemTransformer['product']]) }}"
+                            class="title">
+                            سرفصل‌ها
+                        </a>
+                        <button class="btn-circle" style="font-size: smaller"
+                                onclick="toggleClass(this, '.section-chapters', 'show')">
+                            جلسات
+                        </button>
                     </div>
                 </div>
                 @relativeInclude('partials.tab-video.index')

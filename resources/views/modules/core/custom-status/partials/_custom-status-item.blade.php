@@ -3,8 +3,11 @@
         <div class="content">
             <div class="scrollable">
                 <div class="list-col md d-flex">
-                    <div class="title fw-700">
-                        <span>
+                    <div class="title fw-700 position-relative">
+                        @if($customStatus->color !==null)
+                            <span class="position-absolute" style="width:5px;height:100%;background-color:{{$customStatus->color}}"></span>
+                        @endif
+                        <span class="mx-3">
                             <div class="md">{{ $customStatus->name_fa }}</div>
                             <small class="subtitle">{{ $customStatus->name_en }}</small>
                         </span>
@@ -21,7 +24,8 @@
                     <div
                         class="list-col md fs-14 fw-700 text-secondary">
                         <span class="text-secondary-20">تعداد سفارشات: </span>
-                        <a href="{{route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
+                        <a class="text-primary"
+                           href="{{route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
                             آیتم </a>
                     </div>
                 @endif
