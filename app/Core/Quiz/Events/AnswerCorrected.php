@@ -7,7 +7,7 @@ use App\Core\User\Entities\User;
 
 class AnswerCorrected
 {
-    public function __construct(public User $user, public Answer $answer)
+    public function __construct(public Answer $answer, public ?User $corrector = null)
     {
     }
 }

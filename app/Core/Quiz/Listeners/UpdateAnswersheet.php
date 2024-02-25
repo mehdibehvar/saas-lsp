@@ -2,28 +2,18 @@
 
 namespace App\Core\Quiz\Listeners;
 
-use App\Core\Quiz\Entities\Answer;
-use App\Core\User\Entities\User;
+use App\Core\Quiz\Services\AnswersheetService;
 
 class UpdateAnswersheet
 {
     public function handle($event)
     {
-        /** @var Answer $answer */
-        $answer = $event->answer;
-        /** @var User $corrector */
-        $corrector = $event->user;
+        $answersheet = $event->answer->answersheet;
+        $corrector = null;
+        if (property_exists($event, 'corrector')) {
+            $corrector = $event->corrector;
+        }
 
-        $answersheet = $answer->answersheet;
-        $answersheet->loadSum('answers', 'point');
-        if (!$answersheet->corrected_by) {
-            $answersheet->corrected_by = $corrector->getKey();
-        }
-        if (!$answersheet->corrected_at) {
-            $answersheet->corrected_at = now();
-        }
-        $answersheet->setStatusAfterCorrection();
-        $answersheet->point = $answersheet->answers_sum_point ?? 0;
-        $answersheet->save();
+        resolve(AnswersheetService::class)->update($answersheet, $corrector);
     }
 }

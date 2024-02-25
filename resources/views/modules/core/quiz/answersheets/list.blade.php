@@ -4,7 +4,7 @@
     @component('Component::breadcrumbs')
         @slot('items', [
             route('core.quiz.list')=>'پرسشنامه‌ها',
-            'لیست پاسخنامه'
+            "پاسخنامه {$title}"
         ])
     @endcomponent
 @endsection

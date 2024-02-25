@@ -12,11 +12,7 @@
         <div class="col-6">
             <div class="input-group">
                 <label for="">نمره</label>
-                <select name="point" type="number">
-                    @for($i = 0; $i <= $question->max_point; $i++)
-                        <option value="{{ $i }}" {{ $i === $answer->point ? 'selected' : '' }}>{{ $i }}</option>
-                    @endfor
-                </select>
+                <input type="number" name="point" value="{{ $answer->point ?? $question->max_point }}">
             </div>
         </div>
         <div class="col-6">

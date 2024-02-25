@@ -21,8 +21,11 @@ class QuizTransformer extends BaseResourceTransformer
                 'is_wrapper' => $this->is_wrapper
             ]),
             'answersheets_count' => $this->answersheets_count,
+            'answersheets_no_correction_count' => $this->answersheets_no_correction_count,
             'answersheet_page_link' => route('core.quiz.answersheet.list', ['quiz_id' => $this->id,]),
             'type_in_persian' => $this->type->toPersian(),
+            'questions_sum_max_point' => $this->max_point ?? 0,
+            'answersheets_avg_point' => $this->answersheets_sum_point ? $this->answersheets_sum_point / $this->answersheets_count : 0,
         ];
     }
 
