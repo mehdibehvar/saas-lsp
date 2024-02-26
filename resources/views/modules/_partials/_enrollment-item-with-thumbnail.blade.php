@@ -1,7 +1,7 @@
 <div class="card-enrollment h-100"
      style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
-    <div class="thumbnail mb-2 mb-sm-2 mb-md-0 {{ empty($enrollment->entity->meta['banner_url']) ? 'theme' : '' }}">
-        <img src="{{ !empty($enrollment->entity->meta['banner_url']) ? $enrollment->entity->meta['banner_url'] : Vite::asset('resources/assets/img/thumbnail.png') }}" alt="{{ $enrollment->entity->title }}">
+    <div class="thumbnail mb-2 mb-sm-2 mb-md-0 {{ empty($enrollment->entity->banner_url) ? 'theme' : '' }}">
+        <img src="{{ !empty($enrollment->entity->banner_url) ? $enrollment->entity->banner_url : Vite::asset('resources/assets/img/thumbnail.png') }}" alt="{{ $enrollment->entity->title }}">
         <div class="header">
             <div class="text">
                 <span class="title">{{ $enrollment->entity->title }}</span>
