@@ -64,6 +64,12 @@ class ThemeController extends BaseClientAPIController
         return $this->response->success();
     }
 
+    public  function current():JsonResponse
+    {
+        $model = $this->repository->where('is_current', true)->first();
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
     /* // in base controller we have signal method
        // If you want to overwrite signal method un-comment it:
     public function signal(int $id, string $type): JsonResponse
