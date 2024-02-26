@@ -25,6 +25,8 @@ use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
+use App\Transformers\DateTimeTransformer;
+use App\Transformers\DurationTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
@@ -47,9 +49,12 @@ class ProductTransformer extends BaseTransformer
     ];
 
     protected array $additionalFields = [
-        'landing_logo'
+        'landing_logo',
     ];
 
+    protected array $fieldsTransformer = [
+        'attachment_duration_sum' => DurationTransformer::class,
+    ];
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformMany = [
