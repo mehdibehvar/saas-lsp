@@ -39,7 +39,7 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
                 (int) $enrollment->progress_percent,
                 route('course.chapters', $enrollment->entity->slug),
                 route('course.resume', $enrollment->entity->slug),
-                empty($enrollment->entity->meta['banner_url']) ? null : $enrollment->entity->meta['banner_url'],
+                empty($enrollment->entity->banner_url) ? null : $enrollment->entity->banner_url,
                 Vite::asset('resources/assets/img/thumbnail.png')
             );
         }
