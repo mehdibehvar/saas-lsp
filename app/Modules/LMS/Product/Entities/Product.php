@@ -114,7 +114,8 @@ class Product extends BaseModel
     protected $guarded = [];
 
     protected $appends = [
-        'attachment_duration_sum'
+        'attachment_duration_sum',
+        'banner_url'
     ];
 
     protected $fillable = [
@@ -127,8 +128,6 @@ class Product extends BaseModel
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'seo', 'community_id', 'creator_id',
     ];
-
-    protected $appends = ['banner_url'];
 
     public static function getOnSaleProducts($type = 'all'): Collection
     {
