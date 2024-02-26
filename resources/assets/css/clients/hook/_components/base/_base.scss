@@ -8,6 +8,11 @@
     align-items: center;
     .#{$subClass}brand-icon{
         width: 130px;
+        text-align: center;
+        img, svg {
+            min-width: 100px;
+            max-width: 130px;
+        }
     }
     .#{$subClass}t-h1{
         margin-top: 28px;
