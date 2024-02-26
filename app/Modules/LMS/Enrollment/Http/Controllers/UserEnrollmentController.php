@@ -4,24 +4,22 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Http\Resources\FreeProductForEmployeeResourceTransformer;
 use App\Modules\LMS\Enrollment\Http\Resources\StartItemTransformerResourceCollection;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Modules\LMS\QC\DTOs\ReviewDTO;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
@@ -53,7 +51,7 @@ class UserEnrollmentController
             ->get();
 
         $employee = Employee::findByUserId(UserService::userId());
-        if (!$employee) {
+        if (! $employee) {
             $freeProductsForCurrentUser = null;
 
             return WebResponse::view('modules.me.enrollment.list.index', compact('enrollments', 'freeProductsForCurrentUser'));
@@ -71,7 +69,12 @@ class UserEnrollmentController
             ->where(function (Builder $query) use ($enrollments) {
                 $query->whereNotIn('id', $enrollments->pluck('entity_id')->toArray());
             })
+            ->with(['mainTeacherFaculty'])
             ->get();
+
+        foreach ($freeProductsForCurrentUser as $product) {
+            $product->main_teacher = $product->mainTeacherFaculty->first();
+        }
 
         $freeProductsForCurrentUser = FreeProductForEmployeeResourceTransformer::collection($request, $freeProductsForCurrentUser);
 
@@ -81,19 +84,37 @@ class UserEnrollmentController
     public function start(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if (!$enrollment) {
-            return redirect()->route('me.enrollment.list');
-        }
-        $item = $this->getLastVisitedItem($enrollment);
-        if (is_null($item['item_id']) && is_null($item['chapter_id'])) {
+        if (! $enrollment) {
             return redirect()->route('me.enrollment.list');
         }
 
-        return redirect()->route('course.item', [$product->slug, $item['chapter_id'], $item['item_id']]);
+        $chapterService = (new ProductItemNavigationService());
+        $chapter = $chapterService->firstChapterOfProduct($product);
+        $course = $chapterService->firstCourseOfChapter($chapter);
+
+        return redirect()->route('course.item', [$product->slug, $chapter['id'], $course['id']]);
+    }
+
+    public function resume(Request $request, Product $product)
+    {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (! $enrollment) {
+            return redirect()->route('me.enrollment.list');
+        }
+
+        $chapterService = (new ProductItemNavigationService());
+        $course = $chapterService->resumeCourse($enrollment, UserService::user());
+
+        return redirect()->route('course.item', [$product->slug, $course['parent_id'], $course['id']]);
     }
 
     public function chapters(Request $request, Product $product)
     {
+        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        if (! $enrollment) {
+            return redirect()->route('me.enrollment.list');
+        }
+
         $product->loadCount([
             'items as chapters_count' => function ($query) {
                 $query->where('type', ProductItemType::Chapter)
@@ -103,73 +124,59 @@ class UserEnrollmentController
                 $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                     ->whereNotNull('published_at');
             }
-        ])->load(['mainTeacherFaculty']);
+        ])->load([
+            'mainTeacherFaculty',
+            'publishedItems' => fn ($query) => $query
+                ->where('type', ProductItemType::Chapter)
+                ->with('log')
+                ->withCount(['publishedItems'])
+                ->orderBy('order')
+        ]);
+
         $product->main_teacher = $product->mainTeacherFaculty->first();
+        $product->publishedChapters = $product->publishedItems;
 
-        $chapters = ProductItem::query()
-            ->withCount(['items'])
-            ->where('product_id', $product->id)
-            ->where('type', ProductItemType::Chapter)
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->get();
-
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if (!$enrollment) {
-            return redirect()->route('me.enrollment.list');
-        }
-
-        $chaptersLog = EnrollmentLog::query()
-            ->whereIn('product_item_id', $chapters->pluck('id')->toArray())
-            ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', UserService::userId())
-            ->get()
-            ->keyBy('product_item_id');
-
-        return WebResponse::view(
-            'modules.lms.product.chapters.index',
-            compact('product', 'chapters', 'chaptersLog')
-        );
+        return WebResponse::view('modules.lms.product.chapters.index', compact('product'));
     }
 
     public function startChapter(Request $request, Product $product, $chapterId)
     {
         $chapter = ProductItem::query()->findOrFail($chapterId);
 
-        return redirect()->route('course.item', [$product->slug, $chapterId, $chapter->firstItemOfChapter()?->id]);
+        $chapterService = (new ProductItemNavigationService());
+        $item = $chapterService->firstCourseOfChapter($chapter);
+
+        return redirect()->route('course.item', [$product->slug, $chapterId, $item?->id]);
     }
 
     public function startItem(Request $request, Product $product, $chapterId, $itemId)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $user = UserService::user();
+        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
 
-        if (!$enrollment) {
-            abort(403);
+        if (! $enrollment) {
+            abort(403, 'شما به این دوره دسترسی ندارید');
         }
 
-        $chapterItems = ProductItem::query()
-            ->with(['attachments', 'log'])
-            ->where('parent_id', $chapterId)
+        $chapter = ProductItem::query()
             ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->get();
-        $chapterItemsLogCount = EnrollmentLog::query()
-            ->where('user_id', UserService::userId())
-            ->where('enrollment_id', $enrollment->id)
-            ->whereIn('product_item_id', $chapterItems->pluck('id')->toArray())
-            ->whereNull('progress_percent')
-            ->count();
+            ->with([
+                'publishedItems' => fn ($query) => $query
+                    ->with([
+                        'log' => fn ($query) => $query->whereNotNull('completed_at'),
+                        'publishedItems'
+                    ])
+                    ->orderBy('order'),
+                'log' => fn ($query) => $query->whereNotNull('progress_percent')
+            ])
+            ->findOrFail($chapterId);
 
-        $chapter = ProductItem::query()->whereNotNull('published_at')->findOrFail($chapterId);
-        $userChapterLog = EnrollmentLog::query()
-            ->where('user_id', UserService::userId())
-            ->where('enrollment_id', $enrollment->id)
-            ->where('product_item_id', $chapter->id)
-            ->whereNotNull('progress_percent')
-            ->first();
+        $productItemLockService = new ProductItemLockService($enrollment);
 
-        $nextChapter = $chapter->next();
-        $prevChapter = $chapter->prev();
+        $item = $chapter->publishedItems->where('id', $itemId)->first();
+        if ($productItemLockService->isLock($item)) {
+            abort(403, 'شما به کل محتوای دوره دسترسی ندارید');
+        }
 
         $eagerCount = ['reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)];
         foreach (ReviewRate::cases() as $case) {
@@ -178,63 +185,37 @@ class UserEnrollmentController
                 ->where('status', ReviewStatus::PublicReview)
                 ->where('rate', $case);
         }
-        $item = ProductItem::with([
+
+        $item->load([
             'attachments',
-            'log',
-            'reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)
-        ])
-            ->withCount($eagerCount)
-            ->whereNotNull('published_at')
-            ->findOrFail($itemId);
-        $nextItem = $item->next();
-        $prevItem = $item->prev();
+            'reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->orderByDesc('id'),
+            'topics' => fn ($query) => $query->with(['lastReplier', 'resolver', 'creator'])->orderByDesc('id')
+        ])->loadCount($eagerCount);
 
-        if ($nextItem) {
-            $nextItem->is_lock = (new ProductItemLockService($enrollment))->isLock($nextItem);
-        }
-
-        $topics = Topic::query()
-            ->with(['lastReplier', 'resolver', 'creator'])
-            ->where('entity_type', 'lms_product_items')
-            ->where('entity_id', $item->id)
-            ->orderByDesc('id')
-            ->get();
+        $chapterService = (new ProductItemNavigationService($productItemLockService));
+        $nextChapter = $chapterService->nextChapter($chapter, $user);
+        $prevChapter = $chapterService->prevChapter($chapter, $user);
+        $nextItem = $chapterService->nextCourse($item, $user);
+        $prevItem = $chapterService->prevCourse($item, $user);
 
         $enrollmentLogDto = new EnrollmentLogDTO(
             $product,
             $item,
-            UserService::user(),
+            $user,
             $request->ip(),
             EnrollmentLogType::Visited,
         );
         $this->enrollmentLogService->log($enrollmentLogDto);
-        $user = UserService::user();
 
-        $startItemTransformer = new StartItemTransformerResourceCollection($request, $item);
+        $startItemTransformer = new StartItemTransformerResourceCollection($request, $item, $chapter);
         $startItemTransformer
             ->setEnrollment($enrollment)
             ->setProduct($product)
-            ->setChapterItems($chapterItems)
-            ->setChapterItemsLogCount($chapterItemsLogCount)
-            ->setChapter($chapter)
-            ->setTopics($topics)
-            ->setUser($user);
-
-        if ($nextChapter) {
-            $startItemTransformer->setNextChapter($nextChapter);
-        }
-        if ($prevChapter) {
-            $startItemTransformer->setPrevChapter($prevChapter);
-        }
-        if ($nextItem) {
-            $startItemTransformer->setNextItem($nextItem);
-        }
-        if ($prevItem) {
-            $startItemTransformer->setPrevItem($prevItem);
-        }
-        if($userChapterLog){
-            $startItemTransformer->setUserChapterLog($userChapterLog);
-        }
+            ->setUser($user)
+            ->setNextChapter($nextChapter)
+            ->setPrevChapter($prevChapter)
+            ->setNextItem($nextItem)
+            ->setPrevItem($prevItem);
 
         $startItemTransformer = $startItemTransformer->transform();
 
@@ -243,9 +224,14 @@ class UserEnrollmentController
 
     public function completeItem(Request $request, Product $product, $itemId)
     {
-        /** @var ProductItem $productItem */
-        $productItem = ProductItem::query()->find($itemId);
         $user = UserService::user();
+        $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
+
+        if (! $enrollment) {
+            return JsonResponse::forbidden('شما به این قسمت دسترسی ندارید',);
+        }
+
+        $productItem = ProductItem::query()->find($itemId);
 
         $enrollmentLogDto = new EnrollmentLogDTO(
             $product,
@@ -266,18 +252,7 @@ class UserEnrollmentController
             resolve(ReviewRepository::class)->createReview($dto);
         }
 
-        $chapter = ProductItem::query()
-            ->where('id', $productItem->parent_id)
-            ->first();
-        $nextItem = $productItem->next();
-        if ($nextItem === null || $nextItem->parent_id != $chapter->id) {
-            $chapter = $chapter->next();
-        }
-
-        return JsonResponse::success(
-            'نظر شما با موفقیت ثبت شد',
-            ['backUrl' => route('course.item', [$product->slug, $chapter->id, $nextItem->id])]
-        );
+        return JsonResponse::success('نظر شما با موفقیت ثبت شد');
     }
 
     public function stats(Request $request)
@@ -301,7 +276,7 @@ class UserEnrollmentController
         }
 
         $employee = Employee::findByUserId(UserService::userId());
-        if (!$employee) {
+        if (! $employee) {
             return JsonResponse::forbidden('شما کارمند سازمان نیستید');
         }
 
@@ -313,7 +288,7 @@ class UserEnrollmentController
         $enrollmentService = new EnrollmentService($product, UserService::user(), EnrollmentType::Product);
         $enrolled = $enrollmentService->save();
 
-        if (!$enrolled) {
+        if (! $enrolled) {
             return JsonResponse::badRequest('لطفا مجدد تلاش کنید');
         }
 
@@ -332,52 +307,5 @@ class UserEnrollmentController
         return JsonResponse::success('ثبت نام انجام شد', [
             'backUrl' => route('course.chapters', $product->slug)
         ]);
-    }
-
-    private function addProgressPercentToChapter($chapter, $enrollment)
-    {
-        $chapterItemsLog = collect();
-        foreach ($chapter->items as $item) {
-            $log = EnrollmentLog::where('user_id', UserService::userId())
-                ->where('product_item_id', $item->id)
-                ->where('enrollment_id', $enrollment->id)
-                ->first();
-
-            if (!is_null($log)) {
-                $chapterItemsLog->push($log);
-            }
-        }
-        $chapter->progress_percent = PercentageCalculation::part($chapterItemsLog->count())->whole($chapter->items->count())->calculate();
-
-        return $chapter;
-    }
-
-    private function getLastVisitedItem(Enrollment $enrollment)
-    {
-        $lastVisitedItem = EnrollmentLog::query()
-            ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', $enrollment->user_id)
-            ->whereNull('progress_percent')
-            ->orderByDesc('id')
-            ->first();
-
-        if ($lastVisitedItem) {
-            return [
-                'item_id' => $lastVisitedItem->product_item_id,
-                'chapter_id' => ProductItem::find($lastVisitedItem->product_item_id)->parent_id,
-            ];
-        }
-
-        $lastVisitedItem = ProductItem::query()
-            ->where('product_id', $enrollment->entity->id)
-            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
-            ->whereNotNull('published_at')
-            ->orderBy('order')
-            ->first();
-
-        return [
-            'item_id' => $lastVisitedItem?->id,
-            'chapter_id' => $lastVisitedItem?->parent_id,
-        ];
     }
 }

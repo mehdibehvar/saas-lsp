@@ -3,6 +3,8 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
+
 
 return new class extends Migration
 {
@@ -14,7 +16,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('lms_products', function (Blueprint $table) {
-            \App\Modules\LMS\Product\Entities\Product::query()
+            DB::table('lms_products')
                 ->where('use_streaming', 0)
                 ->whereNotNull('stream_id')
                 ->whereNotNull('stream_service')

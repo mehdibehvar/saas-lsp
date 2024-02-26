@@ -26,6 +26,7 @@
                 @if ($productTransformer['isEdit'])
                     <input type="hidden" name="product_id" value="{{ $productTransformer['product']['id'] }}">
                 @endif
+                <input type="hidden" name="backurl">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
@@ -73,9 +74,13 @@
                                 <div class="col-6 mb-4">
                                     <div class="input-group">
                                         <label>محصول های پیش نیاز (به ترتیب)</label>
-                                        <select id="select-course-list" class="select2" 
-                                        data-ajax-url={{ route('api.lms.product.search') }}
-                                        name="pre_reqs[]" multiple></select>
+                                        <select class="select2" name="pre_reqs[]" multiple="multiple">
+                                            @foreach ($productTransformer['products'] as $product)
+                                                <option value="{{ $product->id }}"
+                                                        {{ in_array($product->id, $productTransformer['product']['pre_reqs']) ? 'selected' : '' }}>
+                                                    {{ $product->title }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 @if (!$productTransformer['communities']->isEmpty())
@@ -96,12 +101,13 @@
                                 <div class="col-12 mb-4">
                                     <div class="input-group">
                                         <label>محصول های هدیه</label>
-                                        <select id="gift-courses" class="select2" 
-                                        data-ajax-url={{ route('api.lms.product.search') }}
-                                        
-                                        name="gift_products[]"
-                                            data-default-ids="[{{ $productTransformer['product']['gift_products_ids'] }}]"
-                                            multiple></select>
+                                        <select class="select2" name="gift_products[]" multiple="multiple">
+                                            @foreach ($productTransformer['products'] as $product)
+                                                <option value="{{ $product->id }}"
+                                                        {{ in_array($product->id, $productTransformer['product']['gift_products']['products'] ?? []) ? 'selected' : '' }}>
+                                                    {{ $product->title }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-12">

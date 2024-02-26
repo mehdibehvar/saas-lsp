@@ -27,8 +27,8 @@ class GloballyRouteAccessor extends BaseVerifier
 
     private array $globalRoutes = [
         // SalesFlow
-        'payment.redirect',
-        'payment.callback',
+        'payment.pay',
+        'payment.verify',
         // Auth
         'auth.login.form',
         'auth.pre.login',

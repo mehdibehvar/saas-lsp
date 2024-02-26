@@ -1,65 +1,63 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Brand\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Filters\BrandFilter;
-use App\Core\Brand\Validators\CreateOrUpdateBrandValidator;
-use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Brand\Repositories\BrandContactInfoRepository;
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class BrandController extends Controller
 {
+    public function __construct(
+        private BrandRepository $brandRepository,
+        private BrandContactInfoRepository $contactInfoRepo
+    ) {
+    }
+
     public function list(Request $request)
     {
-        $brands = (new BrandFilter)
-            ->select(['*'])
+        $brands = (new BrandFilter())
+            ->with(['contactInfos'])
             ->search($request->get('s'))
             ->latest()
             ->paginate();
 
-        if ($request->ajax()){
-            return JsonResponse::json('',200,[
-                'brands'=> $brands,
-            ]);
-        }
-
         return WebResponse::view(
             'modules.core.brand.list',
-            get_defined_vars()
+            compact('brands'),
         );
     }
 
-    public function save(Request $request)
+    public function addOrEdit(Request $request, Brand $brand)
     {
-        $storeBrandValidator = CreateOrUpdateBrandValidator::validateOrFail($request->all());
-        $brandItem = $storeBrandValidator->validated();
-        if ($request->filled('brand_id')) {
-            $brand = Brand::find($request->get('brand_id'));
-            $brand->update($brandItem);
-        } else {
-            $brand = Brand::create($brandItem);
+        $contactTypes = ContactInfoType::cases();
+
+        if ($request->is('*/edit')) {
+            $contactInfos = $this->contactInfoRepo->where('brand_id', $brand->id)->get();
+
+            return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes', 'contactInfos'));
         }
 
-        $fileData = json_decode($storeBrandValidator->get('logo'), true);
-        if ($fileData) {
-            $fileData['entity_type'] = 'core_brands';
-            $fileData['entity_id'] = $brand->getKey();
-            $logo = Attachment::createOrUpdate($fileData, $brand->name_en);
-            $brand->logo = $logo->url ?? null;
-            $brand->save();
-        }
-        return JsonResponse::success('برند با موفقیت ذخیره شد.');
-    }
-
-
-    public function delete($id)
-    {
-        $brand = Brand::find($id);
-        $brand->delete();
-        return JsonResponse::success('برند با موفقیت حذف شد.');
+        return WebResponse::view('modules.core.brand.add', compact('contactTypes'));
     }
 }

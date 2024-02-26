@@ -24,7 +24,7 @@
                     <select class="select2 sm"></select>
                 </div>
             </div>
-            <div class="content">
+            <div class="content padding-x">
                 @foreach($products as $product)
                     @relativeInclude('partials._product-item')
                 @endforeach

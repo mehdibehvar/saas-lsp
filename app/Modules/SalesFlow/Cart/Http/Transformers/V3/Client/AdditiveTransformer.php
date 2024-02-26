@@ -2,11 +2,9 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\Additive;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartItemTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class AdditiveTransformer extends BaseTransformer
 {

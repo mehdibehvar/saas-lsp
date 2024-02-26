@@ -60,11 +60,25 @@ class OrderFilter extends EntityFilter
         if ($request->filled('csi')) {
             $this->query->whereHas('status', function ($q) use ($request) {
                 $customStatusId = $request->get('csi');
-                if (is_array($customStatusId))
-                {
-                    return $q->whereIn('position',$customStatusId);
+                if (is_array($customStatusId)) {
+                    return $q->whereIn('position', $customStatusId);
                 }
-                return $q->where('position',$customStatusId);
+                return $q->where('position', $customStatusId);
+            });
+        }
+
+        return $this;
+    }
+
+    public function byProductIds(Request $request): static
+    {
+        if ($request->filled('pids')) {
+            $this->query->whereHas('cart.items', function ($q) use ($request) {
+                $productIds = $request->get('pids');
+                if (is_array($productIds)) {
+                    return $q->whereIn('entity_id', $productIds);
+                }
+                return $q->where('entity_id', $productIds);
             });
         }
 

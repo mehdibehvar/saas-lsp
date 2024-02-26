@@ -31,6 +31,7 @@ Route::prefix('me/enrollment')->name('me.enrollment.')->group(static function ()
 
 Route::prefix('course')->name('course.')->group(static function (): void {
     Route::get('{product:slug}/start', [UserEnrollmentController::class, 'start'])->name('start');
+    Route::get('{product:slug}/resume', [UserEnrollmentController::class, 'resume'])->name('resume');
     Route::get('{product:slug}/c-{chapterId}/start', [UserEnrollmentController::class, 'startChapter'])->name('chapter');
     Route::get('{product:slug}/c-{chapterId}/i-{itemId}', [UserEnrollmentController::class, 'startItem'])->name('item');
     Route::put('{product:slug}/{itemId}/complete', [UserEnrollmentController::class, 'completeItem'])->name('complete-item');

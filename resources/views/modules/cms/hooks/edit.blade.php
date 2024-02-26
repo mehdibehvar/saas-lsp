@@ -38,7 +38,7 @@
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
                                 <input type="text" name="title_fa" value="{{ $transformer['hook']->title_fa }}"
-                                       placeholder="عنوان خوا را بنویسید...">
+                                       placeholder="عنوان فارسی را بنویسید...">
                             </div>
                         </div>
                         <div class="col-12">
