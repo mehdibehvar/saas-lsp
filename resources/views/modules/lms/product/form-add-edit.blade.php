@@ -77,7 +77,7 @@
                                         <select class="select2" name="pre_reqs[]" multiple="multiple">
                                             @foreach ($productTransformer['products'] as $product)
                                                 <option value="{{ $product->id }}"
-                                                        {{ in_array($product->id, $productTransformer['product']['pre_reqs']) ? 'selected' : '' }}>
+                                                        {{ in_array($product->id, $productTransformer['product']['pre_reqs'] ?? []) ? 'selected' : '' }}>
                                                     {{ $product->title }}</option>
                                             @endforeach
                                         </select>
