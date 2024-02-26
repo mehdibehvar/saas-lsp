@@ -34,6 +34,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -111,6 +112,10 @@ class Product extends BaseModel
     protected $dates = ['starts_at', 'sale_starts_at'];
 
     protected $guarded = [];
+
+    protected $appends = [
+        'attachment_duration_sum'
+    ];
 
     protected $fillable = [
         'type', 'supertype', 'age_range', 'support_type', 'slug',
@@ -306,6 +311,15 @@ class Product extends BaseModel
     }
 
     // Accessors
+
+    public function attachmentDurationSum(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => $this->meta['attachment_duration_sum'] ?? null,
+            set: fn($value) => $this->meta['attachment_duration_sum'] = $value,
+        );
+    }
+
     public function getPersonasDetailAttribute(): array
     {
         $personaIds = $this->persona_ids ?? [];
