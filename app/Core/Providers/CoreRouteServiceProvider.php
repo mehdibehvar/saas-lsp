@@ -24,10 +24,10 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 class CoreRouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'User' => ['v3'],
         'Quiz' => ['v3'],
         'Brand' => ['v3'],
         'Attribute' => ['v3'],
+        'Platform' => ['v3'],
     ];
 
     public function map(): void
