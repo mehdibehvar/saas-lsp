@@ -174,7 +174,7 @@ class UserEnrollmentController
         $productItemLockService = new ProductItemLockService($enrollment);
 
         $item = $chapter->publishedItems->where('id', $itemId)->first();
-        if ($productItemLockService->isLock($item)) {
+        if (! $item || $productItemLockService->isLock($item)) {
             abort(403, 'شما به کل محتوای دوره دسترسی ندارید');
         }
 

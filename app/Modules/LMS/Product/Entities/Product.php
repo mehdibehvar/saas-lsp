@@ -123,6 +123,8 @@ class Product extends BaseModel
         'seo', 'community_id', 'creator_id',
     ];
 
+    protected $appends = ['banner_url'];
+
     public static function getOnSaleProducts($type = 'all'): Collection
     {
         return self::query()
