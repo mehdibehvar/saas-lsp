@@ -322,13 +322,6 @@ class Product extends BaseModel
         );
     }
 
-    public function meta(): Attribute
-    {
-        return Attribute::make(
-            get: fn() => json_decode($this->attributes['meta'] ?? '', true) ?? []
-        );
-    }
-
     public function getPersonasDetailAttribute(): array
     {
         $personaIds = $this->persona_ids ?? [];
