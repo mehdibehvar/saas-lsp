@@ -43,9 +43,9 @@ class HookSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $hookTable = (new HookDownload)->getTable();
+        $hookTable = (new Hook)->getTable();
         $data   = [];
-        $result = HookDownload::query()
+        $result = Hook::query()
             ->select(['id as key', 'title_fa as value'])
             ->whereIn('id', $defaults)
             ->pluck('value', 'key')
