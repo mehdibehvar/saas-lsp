@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\ProductItemSortService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Exception;
 use Illuminate\Http\Request;
@@ -113,6 +114,7 @@ class ProductItemController extends Controller
         }
 
         $productItem->remove();
+        resolve(ProductItemSortService::class)->sort($productItem->product);
 //        Enrollment::updateMainItemsCount($productItem->product);
 
         return JsonResponse::success('جلسه حذف شد', [
@@ -135,6 +137,7 @@ class ProductItemController extends Controller
     {
         try {
             $productItem->togglePublish();
+            resolve(ProductItemSortService::class)->sort($productItem->product);
         } catch (BusinessException $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         } catch (Exception $exception) {

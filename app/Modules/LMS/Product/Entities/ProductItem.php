@@ -209,7 +209,7 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
-        if ($this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
+        if (!$this->isPublished() && $this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
