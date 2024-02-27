@@ -73,7 +73,7 @@ class ShopRouteServiceProvider extends ServiceProvider
         ;
 
         Route::prefix('api/admin/v3/shop/')
-     //       ->middleware('api')
+            ->middleware('api')
             ->name('shop.api.admin.v3.')
             ->group(module_path('Shop', '/Routes/api/admin/v3.php'))
         ;
