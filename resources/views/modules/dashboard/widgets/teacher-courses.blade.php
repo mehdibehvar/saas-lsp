@@ -26,7 +26,7 @@
                             </a>
                         </td>
                         <td>
-                            <a href="{{ $product->chapters_url }}" target="_blank" class="btn-light-primary sm">
+                            <a href="{{ route('course.chapters', $product->slug) }}" target="_blank" class="btn-light-primary sm">
                                 <i class="si-play fs-18"></i>
                             </a>
                         </td>

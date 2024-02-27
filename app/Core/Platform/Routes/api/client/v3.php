@@ -14,6 +14,7 @@ Route::prefix('theme')->name('theme.')->group(function () {
     Route::get('/', [ThemeController::class, 'index'])->name('index');
     Route::get('/{id}', [ThemeController::class, 'show'])->name('show');
     Route::patch('/{id}', [ThemeController::class, 'signal'])->name('signal')->middleware('auth:api');
+    Route::get('/active/current', [ThemeController::class, 'current'])->name('current');
 });
 Route::prefix('platform')->name('platform.')->group(function () {
     Route::get('/', [PlatformController::class, 'index'])->name('index');

@@ -51,8 +51,6 @@ class ProductsWithDemoItemResourceCollection extends JsonResource
             'items_count' => $this->published_items_count_without_chapters_and_headings,
             'category' => $this?->category,
             'terms' => $this->terms,
-            'screen_url' => $this->screen_url,
-            'chapters_url' => $this->chapters_url,
             'color' => $this->color ,
             'icon_multi_color' => $this->icon_multi_color,
             'icon_single_color' => $this->icon_single_color,

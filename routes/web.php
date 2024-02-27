@@ -70,4 +70,3 @@ Route::get('/lsp-public-routes', function() {
 
     return view('status.public_routes');
 })->middleware('auth:api')->name('status');
-

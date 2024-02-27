@@ -1,7 +1,7 @@
 <?php
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
-use App\Modules\SalesFlow\Payment\Http\Controllers\API\PaymentController;
+use App\Modules\SalesFlow\Payment\Http\Controllers\API\V1\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('payment')

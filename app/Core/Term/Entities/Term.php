@@ -8,6 +8,7 @@ use App\Core\Term\Utilities\TermUtility;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\ProductStatus;
 use App\Models\BaseModel;
@@ -54,6 +55,11 @@ class Term extends BaseModel
     public function hooks(): MorphToMany
     {
         return $this->morphedByMany(Hook::class, 'entity', 'termmables');
+    }
+
+    public function portfolios(): MorphToMany
+    {
+        return $this->morphedByMany(Portfolio::class, 'entity', 'termmables');
     }
 
     public function products(): MorphToMany
