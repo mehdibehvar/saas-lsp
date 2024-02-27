@@ -75,7 +75,7 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
         </div>
         <div class="col-12 mt-3">
             <div
-                v-for="(variant, index) in variants"
+                v-for="(variant, index) in variants.data"
                 class="list-row sm grid"
             >
                 <div

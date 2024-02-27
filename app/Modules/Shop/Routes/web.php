@@ -28,7 +28,6 @@ Route::prefix('shop/order')->as('shop.order.')->group(static function (): void {
 Route::prefix('shop/product')->as('shop.product.')->group(static function (): void {
     Route::get('list', [ProductController::class, 'list'])->name('list');
     Route::get('add', [ProductController::class, 'add'])->name('add');
-    Route::get('new-add-product', [ProductController::class, 'addNewProduct'])->name('new-add-product');
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
     Route::post('{product}/delete', [ProductController::class, 'delete'])->name('delete');

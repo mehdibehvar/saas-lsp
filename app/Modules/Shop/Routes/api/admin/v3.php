@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -14,3 +14,11 @@ declare(strict_types = 1);
  *
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
+
+use App\Modules\Shop\Http\Controllers\API\V3\Admin\ProductController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('product')->name('product.')->group(static function (): void {
+    Route::get('/create', [ProductController::class, 'create'])->name('create');
+    Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
+});

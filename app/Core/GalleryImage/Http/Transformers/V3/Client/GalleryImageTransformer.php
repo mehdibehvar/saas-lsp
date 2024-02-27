@@ -11,8 +11,11 @@ class GalleryImageTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'entity',
-		'attachment',
 	];
+
+    protected array $defaultIncludes = [
+      'attachment'
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [

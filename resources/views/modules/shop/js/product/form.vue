@@ -1,537 +1,583 @@
-<template>
-    <section>
-        <ConfirmDialog/>
-        <v-loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true" :background-color="'#fff'"
-                   :color="'#1a77f3'"/>
-        <div class="header px-1 card-info sticky-header d-flex justify-content-between">
-            <div class="item active">
-                <i class="icon si-box"></i>
-                <div class="text">
-                    <span v-if="actionForm==='create'" class="title">افزودن محصول</span>
-                    <span v-else class="title">ویرایش محصول</span>
-                </div>
-            </div>
-            <div class="mx-4">
-                <button @click="save()" class="btn-primary w-100">ذخیره و ارسال</button>
-            </div>
-        </div>
-        <div class="content padding">
-            <div class="row justify-content-center">
-                <div class="col-lg-10 padding-y">
-                    <div class="row align-items-center">
-                        <div class="col-6">
-                            <template v-if="actionForm === 'update'">
-                                <div class="input-group">
-                                    <label>دسته بندی</label>
-                                    <AutoComplete option-label="name_fa" v-model="fields.category"
-                                                  :suggestions="categories"
-                                                  @item-select="selectCategory"
-                                                  @complete="searchCategory"/>
-                                </div>
-                            </template>
-                            <template v-else>
-                                <span> دسته بندی : {{ fields.category.name_fa }}</span>
-                            </template>
-                        </div>
-                        <div class="col-6">
-                            <div class="input-group">
-                                <label>وضعیت محصول</label>
-                                <Dropdown v-model="fields.status" :options="statuses" option-label="label"
-                                          option-value="value"
-                                />
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="input-group">
-                                <label>عنوان فارسی</label>
-                                <input type="text" v-model="fields.title_fa">
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="input-group ltr">
-                                <label>English Title</label>
-                                <input type="text" v-model="fields.title_en" class="ltr">
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="input-group">
-                                <label>برند</label>
-                                <AutoComplete option-label="name_fa" v-model="fields.brand" :suggestions="brands"
-                                              @complete="searchBrand"/>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="input-group ltr">
-                                <label>Slug</label>
-                                <input type="text" v-model="fields.slug" class="ltr" name="slug">
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <label>توضیحات کوتاه محصول</label>
-                            <ckeditor :config="editorConfig" :editor="editor"
-                                      v-model="fields.short_description"></ckeditor>
-                        </div>
-                        <div class="col-12">
-                            <label>توضیحات کامل محصول</label>
-                            <ckeditor :editor="editor" :config="editorConfig"
-                                      v-model="fields.long_description"></ckeditor>
-                        </div>
-                        <div class="row">
-                            <template v-if="attributes.length">
-                                <div class="col-6">
-                                    <div class="row">
-                                        <div class="col-12 mt-2">
-                                            <span><b>ویژگی های محصول</b></span>
-                                        </div>
-                                        <div v-for="(attribute,index) in attributes" class="col-12">
-                                            <div class="d-flex align-items-center gap-4">
-                                                <div>
-                                                    <span>{{ attribute.name_fa }}</span>
-                                                </div>
-                                                <div>
-                                                    <div class="input-group" style="width:250px">
-                                                        <Dropdown dir="rtl" optionValue="id"
-                                                                  :options="attribute.values"
-                                                                  v-model="fields.attributes[attribute.id]"
-                                                                  optionLabel="value_fa"
-                                                                  showClear
-                                                                  class="w-100"/>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-                            <template v-if="additives.length">
-                                <div class="col-6">
-                                    <div class="row">
-                                        <div class="col-12 mt-3">
-                                            <span><b>افزودنی های محصول</b></span>
-                                        </div>
-                                        <div class="d-flex align-items-center gap-4">
-                                            <div v-for="additive in additives" :key="additive.id" class="d-flex align-items-center">
-                                                <Checkbox v-model="fields.additives[additive.id]"
-                                                           :inputId="additive.id" name="additive" :value="additive.id" />
-                                                <label class="mx-2" :for="additive.id">{{ additive.name_fa }}</label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
-                        <div class="col-12 mt-5">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div class="d-flex align-items-center gap-2">
-                                    <span><b>قیمت ها</b></span>
-                                </div>
-                                <div class="d-flex gap-2">
-                                    <button @click="createVariant"
-                                            v-if="effectiveAttribute.values && effectiveAttribute.values.length"
-                                            class="w-100 btn-primary">
-                                        افزودن قیمت بر اساس {{ effectiveAttribute?.name_fa }}
-                                    </button>
-                                    <a class="w-100 btn-primary" v-else
-                                       target="_blank"
-                                       :href="'/core/attribute/list?entity=shop_product&category_id='+this.categoryId+'&menu=shop'">
-                                        افزودن ویژگی
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="col-12 mt-3">
-                                <div v-for="(variant,index) in fields.variants" class="list-row sm grid ">
-                                    <div class="d-flex justify-content-between align-items-center px-2 py-1">
-                                        <div class="d-flex align-items-center justify-items-center gap-2">
-                                            <div style="width:20px;height:20px;border-radius:50%"
-                                                 :style="{backgroundColor:variant.value.color_code}"></div>
-                                            <span>{{ variant.value.value_fa }}</span>
-                                        </div>
-                                        <div class="d-flex gap-2 ">
-                                            <span> قیمت اصلی : {{ number_format(variant.price) }} تومان</span>
-                                            |
-                                            <span>قیمت با تخفیف : {{
-                                                    number_format(variant.price_percent)
-                                                }} تومان</span>
-                                        </div>
-                                        <div class="d-flex justify-items-center gap-2">
-                                            <button class="btn" @click="editVariant(variant,index)"><i
-                                                class="si si-edit-r"></i></button>
-                                            <button class="btn" @click="deleteVariant(index)"><i
-                                                class="si si-trash-r"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 mt-5">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div>
-                                    <span><b>گالری تصاویر محصول</b></span>
-                                </div>
-                                <div class="d-flex gap-2">
-                                    <input type="file" accept="image/*" class="d-none" name="file" id="file-input">
-                                    <label class="btn-outline-primary w-100" for="file-input" id="file-label">
-                                        <i class="si-plus-r"></i> انتخاب فایل
-                                    </label>
-                                    <button @click="uploadImage()" class="btn-primary w-100">آپلود تصویر جدید
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="row mt-2">
-                                <div class="col-md-12">
-                                    <div class="progress">
-                                        <div class="progress-bar" style="--bg:var(--primary)"
-                                             :style="{width:uploadPercent + '%'}" v-if="uploadPercent>0">
-                                            % {{ uploadPercent }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mt-3">
-                                <div v-for="(image,index) in fields.gallery_images" class="col-lg-3">
-                                    <img :src="storage_action_url() + '/s/'+image.attachment.url" alt=""
-                                         class="w-100 h-100">
-                                    <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
-                                        <button @click="deleteImage(index)" class="btn"><i class="si si-trash"></i>
-                                        </button>
-                                        <button @click="selectPrimaryImage(index)" class="btn"
-                                                :class="{'btn-primary': image.is_main}"><i
-                                            class="si si-target"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12 mt-5">
-                            <div class="d-flex align-items-center gap-3">
-                                <div>
-                                    <span><b>محصولات پیشنهادی</b></span>
-                                </div>
-                                <div>
-                                    <AutoComplete placeholder="جستجو در بین محصولات" option-label="title_fa"
-                                                  v-model="selectedRecommendProduct" :suggestions="recommendProducts"
-                                                  @complete="searchRecommendProduct"/>
-                                </div>
-                                <div>
-                                    <button @click="addRecommendProduct" class="btn-outline-primary w-100">
-                                        <i class="si si-plus-r"></i>
-                                        افزودن
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div v-for="(product,index) in fields.recommended_products" class="list-row sm grid">
-                                <div class="d-flex justify-content-between align-items-center px-2">
-                                    <div><img src="https://fakeimg.pl/50x50" alt=""></div>
-                                    <div class="d-flex gap-2 ">
-                                        <span>{{ product.title_fa }} </span>
-                                        |
-                                        <span>{{ product.category?.name_fa }}</span>
-                                    </div>
-                                    <div><span>2.500.000 تومان</span></div>
-                                    <div>
-                                        <button class="btn" @click="deleteRecommendProduct(index)"><i
-                                            class="si si-trash-r"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 mt-4 me-auto">
-                            <button @click="save()" class="btn-primary w-100">ذخیره و ارسال</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <cp-variant-modal ref="variant-modal"/>
-</template>
-
-<script>
-import Loading from 'vue-loading-overlay';
-import 'vue-loading-overlay/dist/vue-loading.css';
-import Dropdown from 'primevue/dropdown';
-import AutoComplete from "primevue/autocomplete";
-import variantModal from "./components/variant-modal.vue";
-import ConfirmDialog from "primevue/confirmdialog";
-import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+<script setup>
+import Loading from "vue-loading-overlay";
+import "vue-loading-overlay/dist/vue-loading.css";
+import Dropdown from "primevue/dropdown";
 import Checkbox from 'primevue/checkbox';
+import AutoComplete from "primevue/autocomplete";
+import VariantModal from "./components/VariantModal.vue";
+import AddPrice from "./components/AddPrice.vue";
+import SuggestedProducts from "./components/SuggestedProducts.vue";
+import ConfirmDialog from "primevue/confirmdialog";
+import {useConfirm} from "primevue/useconfirm";
+import ImageGallery from "./components/ImageGallery.vue";
 
-export default {
+import {
+    editor,
+    editorConfig,
+    textEditorConfig,
+} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+
+import {ref, onMounted, defineComponent} from "vue";
+import axios from "axios";
+
+defineComponent({
     components: {
         Dropdown,
+        Loading,
         AutoComplete,
         ConfirmDialog,
         Checkbox,
-        'cp-variant-modal': variantModal,
-        'v-loading': Loading,
+        VariantModal,
+        ImageGallery,
+        SuggestedProducts,
+        AddPrice,
     },
-    props: {
-        actionForm: String,
-        statuses: Array,
-        storageApiKey: String,
-        productId: Number,
+});
+const props = defineProps({
+    actionForm: String,
+    statuses: Array,
+    productId: Number,
+});
+const confirm = useConfirm();
+const authToken = ref("");
+const categoryId = ref(null);
+const isLoading = ref(false);
+const categories = ref([]);
+const attributes = ref([]);
+const additives = ref([]);
+const storageApiKey = ref("");
+const effectiveAttribute = ref({});
+const brands = ref([]);
+const uploadPercent = ref(0);
+const fields = ref({
+    title_fa: "",
+    title_en: "",
+    brand: "",
+    category: "",
+    slug: "",
+    short_description: "",
+    long_description: {
+        full : {}
     },
-    data() {
-        return {
-            editor,
-            editorConfig,
-            isLoading: false,
-            categoryId: null,
-            categories: [],
-            attributes: [],
-            additives: [],
-            effectiveAttribute: {},
-            brands: [],
-            recommendProducts: [],
-            selectedRecommendProduct: null,
-            uploadPercent: 0,
-            fields: {
-                title_fa: '',
-                title_en: '',
-                brand: '',
-                category: '',
-                slug: '',
-                short_description: '',
-                long_description: '',
-                status: '',
-                attributes: [],
-                gallery_images: [],
-                recommended_products: [],
-                variants: [],
-                additives: [],
-            }
-        }
-    },
-    mounted() {
-        let self = this;
-        if (this.$props.actionForm === 'update') {
-            self.isLoading = true;
-            axios.get(route('shop.product.edit', this.$props.productId)).then(res => {
-                let data = res.data.data;
-                self.isLoading = false;
-                self.fields = data.product;
-                self.attributes = data.attributes;
-                self.effectiveAttribute = data.effective_attribute;
-                self.additives = data.additives;
-                self.isLoading = false;
-            });
-        } else {
-            self.isLoading = true;
-            let searchParams = new URLSearchParams(window.location.search);
-            this.categoryId = searchParams.get('category_id');
-            axios.get(route('shop.product.add', {category_id: this.categoryId})).then(res => {
-                let data = res.data.data;
-                self.isLoading = false;
-                self.fields.category = data.category;
-                self.attributes = data.attributes;
-                self.effectiveAttribute = data.effective_attribute;
-                self.additives = data.additives;
-                self.fields.status = self.$props.statuses[0].value;
-            }, res => {
-                self.isLoading = false;
-            });
-        }
-    },
-    methods: {
-        save() {
-            let self = this;
-            self.isLoading = true;
-            // updating...
-            if (this.$props.actionForm === 'update') {
-                self.fields.product_id = this.$props.productId;
-            }
-            axios.post(route('shop.product.save'), {...self.fields}).then((res) => {
-                this.toast.success(res.data.message);
-                self.isLoading = false;
-                if (this.$props.actionForm === 'create') {
-                    //window.location.href = route('shop.product.list');
-                }
-            }).catch((res) => {
-                this.isLoading = false;
-                if (res.response.status === 422) {
-                    this.toast.error(res.response.data.message);
-                } else {
-                    this.toast.error('خطایی رخ داده است');
-                }
-            })
-        },
-        // Search Entities
-        searchCategory(event) {
-            let self = this;
-            axios.get(route('core.term.list', {
-                type: 'category',
-                module: 'shop',
-                s: event.query
-            })).then(res => {
-                self.categories = res.data.data.terms;
-            });
-        },
-        selectCategory() {
-            let self = this;
-            self.isLoading = true;
-            axios.get(route('core.attribute.list', {
-                entity: 'shop_product',
-                category_id: self.fields.category.id
-            })).then(res => {
-                self.isLoading = false;
-                self.attributes = res.data.data.attributes;
-            }, res => {
-                self.isLoading = false;
-            });
-        },
-        searchBrand(event) {
-            let self = this;
-            axios.get(route('core.brand.list', {
-                s: event.query
-            })).then(res => {
-                self.brands = res.data.data.brands.data;
-            });
-        },
-        // Recommend Product Management
-        searchRecommendProduct(event) {
-            let self = this;
-            let nti = [];
-            self.fields.recommended_products.forEach((item) => {
-                nti.push(item.id);
-            })
-            axios.get(route('shop.product.list', {
-                s: event.query,
-                category_id: this.fields.category.id,
-                nti: nti,
-            })).then(res => {
-                self.recommendProducts = res.data.data.products;
-            });
-        },
-        addRecommendProduct() {
-            if (!this.selectedRecommendProduct) {
-                return;
-            }
-            this.fields.recommended_products.push(this.selectedRecommendProduct);
-            this.selectedRecommendProduct = null;
-        },
-        deleteRecommendProduct(index) {
-            this.fields.recommended_products.splice(index, 1);
-        },
-        // Image Management
-        uploadImage() {
-            let self = this;
-            const onUploadProgress = (progressEvent) => {
-                const {loaded, total} = progressEvent;
-                let percent = Math.floor((loaded * 100) / total);
-                if (percent <= 100) {
-                    self.uploadPercent = percent;
-                }
-            };
-            const file = document.getElementById("file-input").files[0];
-            const formData = new FormData();
-            let uploadUrl = self.storage_action_url() + '/process.php';
-            formData.append("file", file);
-            formData.append("api_key", this.$props.storageApiKey);
-            axios.post(uploadUrl, formData, {
-                transformRequest: (data, headers) => {
-                    if (headers.common !== undefined) {
-                        delete headers.common['X-Requested-With'];
-                    } else {
-                        delete headers['X-Requested-With']
-                    }
+    status: "",
+    attributes: [],
+    gallery_images: [],
+    // recommended_products: [],
+    variants: [],
+    additives: [],
+});
 
-                    return data;
-                },
-                headers: {
-                    "Content-Type": "multipart/form-data",
-                },
-                onUploadProgress,
-            }).then(res => {
-                axios.post(route('shop.product.images'), {
-                    file: res.data.data.data
-                }).then(res => {
-                    self.uploadPercent = 0;
-                    self.fields.gallery_images.push(res.data.data);
-                }, res => {
-                    self.uploadPercent = 0;
-                });
-            });
-        },
-        selectPrimaryImage(index) {
-            this.fields.gallery_images.forEach(image => {
-                image.is_main = false;
-            });
-            this.fields.gallery_images[index].is_main = true;
-        },
-        deleteImage(index) {
-            this.$confirm.require({
-                message: 'آیا از حذف این تصویر مطمئنید ؟',
-                header: 'تاییدیه حذف',
-                acceptLabel: 'بلی',
-                rejectLabel: 'نه',
-                accept: () => {
-                    this.fields.gallery_images.splice(index, 1);
-                },
-            });
-        },
-        // Variant Management
-        createVariant() {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].show(attribute);
-        },
-        editVariant(variant, index) {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
-        },
-        deleteVariant(index) {
-            this.$confirm.require({
-                message: `آیا از حذف این قیمت بر اساس ${this.effectiveAttribute.name_fa} مطمئنید ؟`,
-                header: 'تاییدیه حذف',
-                acceptLabel: 'بلی',
-                rejectLabel: 'نه',
-                accept: () => {
-                    this.fields.variants.splice(index, 1);
-                },
-            });
+const variantModalRef = ref(null);
 
-        },
-        storage_action_url() {
-            return $('link#storage_url').attr('href');
-        },
-        number_format(number, decimals, dec_point, thousands_sep) {
-            // Strip all characters but numerical ones.
-            number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
-            var n = !isFinite(+number) ? 0 : +number,
-                prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
-                sep = (typeof thousands_sep === 'undefined') ? ',' : thousands_sep,
-                dec = (typeof dec_point === 'undefined') ? '.' : dec_point,
-                s = '',
-                toFixedFix = function (n, prec) {
-                    var k = Math.pow(10, prec);
-                    return '' + Math.round(n * k) / k;
-                };
-            // Fix for IE parseFloat(0.55).toFixed(0) = 0;
-            s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
-            if (s[0].length > 3) {
-                s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
-            }
-            if ((s[1] || '').length < prec) {
-                s[1] = s[1] || '';
-                s[1] += new Array(prec - s[1].length + 1).join('0');
-            }
-            return s.join(dec);
-        }
+onMounted(() => {
+    authToken.value = $cookies.get("token");
+    if (props.actionForm === "update") {
+        isLoading.value = true;
+        axios
+            .get(route('shop.api.admin.v3.product.edit', props.productId))
+            .then((res) => {
+                const data = res.data.result;
+                isLoading.value = false;
+                fields.value = data.product;
+                attributes.value = data.attributes.core_attributes;
+                effectiveAttribute.value = data.effective_attribute;
+                additives.value = data.additives.core_attributes;
+                storageApiKey.value = data.storage_api_key;
+                isLoading.value = false;
+            })
+            .catch((error) => {
+                isLoading.value = false;
+                console.log(error);
+            });
+    } else {
+        isLoading.value = true;
+        const searchParams = new URLSearchParams(window.location.search);
+        categoryId.value = searchParams.get("category_id");
+        axios
+            .get(route('shop.api.admin.v3.product.create'), {params: {category_id: categoryId.value}})
+            .then((res) => {
+                const data = res.data.result;
+                isLoading.value = false;
+                fields.value.category = data.category;
+                attributes.value = data.attributes.core_attributes;
+                effectiveAttribute.value = data.effective_attribute;
+                additives.value = data.additives.core_attributes;
+                storageApiKey.value = data.storage_api_key;
+                fields.value.status = props.statuses[0].value;
+            })
+            .catch((error) => {
+                isLoading.value = false;
+                toast("خطایی رخ داده است", "danger");
+                console.log(error);
+            });
     }
-}
+});
+const save = () => {
+    isLoading.value = true;
+    if (props.actionForm === "update") {
+        fields.value.product_id = props.productId;
+    }
+    axios
+        .post(route('shop.product.save'), {...self.fields})
+        .then((res) => {
+            toast(res.data.message, "success");
+            isLoading.value = false;
+            if (props.actionForm === "create") {
+                window.location.href = route('shop.product.list');
+            }
+        })
+        .catch((error) => {
+            isLoading.value = false;
+            if (error.response?.status === 422) {
+                toast(error.response.data.message, "danger");
+            } else {
+                toast("خطایی رخ داده است", "danger");
+            }
+        });
+};
+const searchCategory = async (event) => {
+    try {
+        const res = await axios.get(route('core.term.list', {
+            type: 'category',
+            module: 'shop',
+            s: event.query
+        }));
+        categories.value = res.data.data.terms.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+const selectCategory = async () => {
+    try {
+        isLoading.value = true;
+        const res = await axios.get(route('core.attribute.list', {
+            entity: 'shop_product',
+            category_id: self.fields.category.id
+        }));
+        attributes.value = res.data.data.attributes.data;
+    } catch (error) {
+        console.error(error);
+    } finally {
+        isLoading.value = false;
+    }
+};
+const searchBrand = (event) => {
+    axios
+        .get(route('core.brand.list', {
+            s: event.query
+        }))
+        .then((res) => {
+            brands.value = res.data.data.brands.data;
+        })
+        .catch((error) => {
+            console.error(error);
+        });
+};
+
+const handleAddRecProduct = (selectedRecommendProduct) => {
+    if (!selectedRecommendProduct.value) {
+        return;
+    } else {
+        fields.value.recommended_products.push(selectedRecommendProduct.value);
+        selectedRecommendProduct.value = null;
+    }
+};
+
+const handleDeleteRecommendProduct = (index) => {
+    fields.value.recommended_products.splice(index, 1);
+};
+
+const handleUploadImage = async () => {
+    const onUploadProgress = (progressEvent) => {
+        const {loaded, total} = progressEvent;
+        let percent = Math.floor((loaded * 100) / total);
+        if (percent <= 100) {
+            uploadPercent.value = percent;
+        }
+    };
+
+    const file = document.getElementById("file-input").files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("api_key", storageApiKey);
+    try {
+        const uploadUrl = storage_action_url() + "/process.php";
+        const res = await axios.post(uploadUrl, formData, {
+            transformRequest: (data, headers) => {
+                if (headers.common != undefined) {
+                    delete headers.common["X-Requested-With"];
+                } else {
+                    delete headers["X-Requested-With"];
+                }
+
+                return data;
+            },
+            headers: {
+                "Content-Type": "multipart/form-data",
+            },
+            onUploadProgress,
+        });
+
+        const imageRes = await axios.post(route('shop.product.images'), {
+            file: res.data.data.data
+        });
+        uploadPercent.value = 0;
+        fields.value.gallery_images.push(imageRes.data.data);
+    } catch (error) {
+        uploadPercent.value = 0;
+        toast(error.message ? error.message : "error", "danger");
+        console.error(error.message);
+    }
+};
+
+const handleSelectPrimaryImage = (index) => {
+    fields.value.gallery_images.forEach((image) => {
+        image.is_main = false;
+    });
+    fields.value.gallery_images[index].is_main = true;
+};
+
+const handleDeleteImage = (index) => {
+    const confirmOptions = {
+        message: "آیا از حذف این تصویر مطمئنید ؟",
+        header: "تاییدیه حذف",
+        acceptLabel: "بلی",
+        rejectLabel: "نه",
+        accept: () => {
+            fields.value.gallery_images.splice(index, 1);
+        },
+    };
+
+    confirm.require(confirmOptions);
+};
+
+const handleDeleteVariant = (index) => {
+    const confirmOptions = {
+        message: `آیا از حذف این قیمت بر اساس ${effectiveAttribute.value.name_fa} مطمئنید ؟`,
+        header: "تاییدیه حذف",
+        acceptLabel: "بلی",
+        rejectLabel: "نه",
+        accept: () => {
+            fields.value.variants.splice(index, 1);
+        },
+    };
+
+    confirm.require(confirmOptions);
+};
+const handleEditVariant = (variant, index) => {
+    const attribute = effectiveAttribute.value;
+    variantModalRef.value.forceRender();
+    variantModalRef.value.assignEditFields(variant, index, attribute);
+};
+const handleCreateVariant = () => {
+    const attribute = effectiveAttribute.value;
+    variantModalRef.value.forceRender();
+    variantModalRef.value.show(attribute);
+};
+
+const storage_action_url = () => $("link#storage_url").attr("href");
+
+const handleVariantStored = (variantData) => {
+    fields.value.variants.push(variantData);
+};
+const handleVariantUpdate = ({index, data}) => {
+    fields.value.variants[index] = data;
+};
 </script>
 
-<style>
+<template>
+    <div class="dash-content">
+        <ConfirmDialog/>
+        <Loading
+            v-model:active="isLoading"
+            :can-cancel="false"
+            :is-full-page="true"
+            :backgroundColor="'primary-50'"
+            :color="'#1a77f3'"
+        />
+        <div class="dash-content p-stable d-flex flex-column flex-xl-row">
+            <section class="parent min-h-fit">
+                <div class="header p-0 card-info responsive-md">
+                    <div class="item active">
+                        <i class="icon si-box"></i>
+                        <div class="text">
+                            <span v-if="actionForm === 'create'" class="title"
+                            >افزودن محصول</span
+                            >
+                            <span v-else class="title">ویرایش محصول</span>
+                        </div>
+                    </div>
+                    <div class="item py-0 me-auto padding-s">
+                        <button @click="save()" class="btn-success btn sm">
+                            <i class="si-diskette d-none d-sm-flex"></i>
+                            ذخیره و ارسال
+                        </button>
+                    </div>
+                </div>
+                <div class="content padding">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-lg-10 padding-y">
+                            <div class="row align-items-center">
+                                <div class="col-12 col-sm-6">
+                                    <div class="input-group">
+                                        <label>عنوان فارسی</label>
+                                        <input
+                                            type="text"
+                                            v-model="fields.title_fa"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="input-group ltr">
+                                        <label>English Title</label>
+                                        <input
+                                            type="text"
+                                            v-model="fields.title_en"
+                                            class="ltr"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <AutoComplete
+                                        option-label="name_fa"
+                                        v-model="fields.brand"
+                                        :suggestions="brands"
+                                        @complete="searchBrand"
+                                        placeholder="جستجوی برند..."
+                                    />
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <div class="input-group ltr">
+                                        <label>Slug</label>
+                                        <input
+                                            type="text"
+                                            v-model="fields.slug"
+                                            class="ltr"
+                                            name="slug"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="col-12 vue-text-editor">
+                                    <label class="my-2 fw-700"
+                                    >توضیحات کوتاه محصول</label
+                                    >
+                                    <ckeditor
+                                        dir="rtl"
+                                        :editor="editor"
+                                        v-model="fields.short_description"
+                                        :config="textEditorConfig"
+                                        placeholder="توضیحات کوتاه قلاب را وارد کنید"
+                                    ></ckeditor>
+                                </div>
+                                <div class="col-12 vue-full-editor">
+                                    <label class="my-2 fw-700"
+                                    >توضیحات کامل محصول</label
+                                    >
+                                    <ckeditor
+                                        :editor="editor"
+                                        :config="editorConfig"
+                                        v-model="fields.long_description.full"
+                                    ></ckeditor>
+                                </div>
+                                <AddPrice
+                                    :categoryId="categoryId"
+                                    :variants="fields.variants"
+                                    :effectiveAttribute="effectiveAttribute"
+                                    @deleteVariant="handleDeleteVariant"
+                                    @editVariant="handleEditVariant"
+                                    @createVariant="handleCreateVariant"
+                                />
+                                <ImageGallery
+                                    :galleryImage="fields.gallery_images.data"
+                                    :uploadPercent="uploadPercent"
+                                    :storageActionUrl="storage_action_url"
+                                    @selectPrimaryImage="
+                                        handleSelectPrimaryImage
+                                    "
+                                    @deleteImage="handleDeleteImage"
+                                    @uploadImage="handleUploadImage"
+                                />
+                                <!--                                <SuggestedProducts
+                                                                    @addRecommendProduct="handleAddRecProduct"
+                                                                    @deleteRecommendProduct="
+                                                                        handleDeleteRecommendProduct
+                                                                    "
+                                                                    :categoryId="fields.category.id"
+                                                                    :recProducts="fields.recommended_products"
+                                                                    :authToken="authToken"
+                                                                />-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="parent radius sm min-h-fit full--xl">
+                <section class="simple ps-2 py-2 gap-4">
+                    <div v-if="actionForm === 'update'" class="">
+                        <label class="title flex-shrink-0">دسته بندی</label>
+                        <AutoComplete
+                            option-label="name_fa"
+                            v-model="fields.category"
+                            :suggestions="categories"
+                            @item-select="selectCategory"
+                            @complete="searchCategory"
+                            placeholder="جستجو..."
+                        />
+                    </div>
+                    <label class="title flex-shrink-0" v-else>
+                        دسته بندی : {{ fields.category.name_fa }}</label
+                    >
+                </section>
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">وضعیت محصول:</span>
+                        <span
+                            class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"
+                        ></span>
+                    </div>
+                    <div
+                        class="content collapse-content padding-x padding-bottom"
+                    >
+                        <div class="row">
+                            <div class="col-12">
+                                <Dropdown
+                                    v-model="fields.status"
+                                    :options="statuses"
+                                    optionLabel="label"
+                                    optionValue="value"
+                                    class="w-100 p-2"
+                                    placeholder="وضعیت را انتخاب کنید..."
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">ویژگی های محصول:</span>
+                        <span
+                            class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"
+                        ></span>
+                    </div>
+                    <div
+                        class="content collapse-content padding-x padding-bottom"
+                    >
+                        <div class="row" v-if="attributes.length">
+                            <div
+                                v-for="(attribute, index) in attributes"
+                                class="col-12"
+                            >
+                                <label>{{ attribute.name_fa }}:</label>
+
+                                <Dropdown
+                                    dir="rtl"
+                                    :options="attribute.values.values"
+                                    v-model="fields.attributes[attribute.id]"
+                                    optionValue="id"
+                                    optionLabel="value_fa"
+                                    class="w-100 p-2"
+                                    placeholder="ویژگی را انتخاب کنید..."
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section v-if="additives.length" class="collapse">
+                    <div class="header">
+                        <span class="title">افزودنی های محصول:</span>
+                        <span
+                            class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"
+                        ></span>
+                    </div>
+                    <div
+                        class="content collapse-content padding-x padding-bottom"
+                    >
+                        <div class="d-flex align-items-center gap-4">
+                            <div v-for="additive in additives" :key="additive.id" class="d-flex align-items-center">
+                                <Checkbox v-model="fields.additives[additive.id]"
+                                          :inputId="additive.id" name="additive" :value="additive.id"/>
+                                <label class="mx-2" :for="additive.id">{{ additive.name_fa }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+
+        <VariantModal
+            ref="variantModalRef"
+            @variantStored="handleVariantStored"
+            @variantUpdate="handleVariantUpdate"
+        />
+    </div>
+</template>
+
+<style lang="scss">
+[class^="p-"] {
+    font-family: 'iransansxv', 'tahoma', sans-serif !important;
+}
+
+.p-autocomplete {
+    width: 100%;
+}
+
 .input-group span.p-dropdown-label.p-inputtext {
     margin-top: -9px !important;
 }
-.p-dropdown .p-dropdown-clear-icon {
-    right: unset !important;
-    left: 3rem !important;
+
+.vue-text-editor .ck-content {
+    min-height: 150px;
 }
-.ck-content {
-    height: 200px;
+
+.vue-full-editor .ck-content {
+    min-height: 190px;
+}
+
+.p-dropdown-label {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 30px;
+}
+
+.p-dropdown-item {
+    padding: 5px 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.variant-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.variant-disk {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+.seperator {
+    width: 100%;
+    height: 1px;
+    background: var(--secondary);
+    opacity: 0.5;
+}
+
+.p-dialog {
+    .p-dialog-footer {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .p-dialog-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 }
 </style>
