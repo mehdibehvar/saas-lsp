@@ -216,6 +216,14 @@ class ProjectSettingsSeeder extends Seeder
             'value' => "1",
         ]);
 
+        Setting::query()->firstOrCreate(['key' => 'top_of_head_script'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::TextArea,
+            'title' => 'اسکریپت بالای تگ head',
+            'value' => ''
+        ]);
+
         Setting::query()->firstOrCreate(['key' => 'bottom_of_head_script'], [
             'module' => 'platform',
             'hidden' => 1,
@@ -239,7 +247,6 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'اسکریپت پایین تگ body',
             'value' => ''
         ]);
-
 
     }
 }
