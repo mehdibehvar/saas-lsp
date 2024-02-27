@@ -32,6 +32,8 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
+use App\Modules\Marketing\Campaign\Entities\HasCustomRelations;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -45,6 +47,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -90,6 +93,7 @@ class Product extends BaseModel
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use HasCustomRelations;
 
     public $table = 'lms_products';
 
@@ -672,5 +676,13 @@ class Product extends BaseModel
     {
         return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher)
             ->where('lms_product_faculty.is_main', true);
+    }
+
+    public function coupons()
+    {
+//        return $this->custom(Coupon::class, function ($relation){
+//            $relation->getQuery()
+//                ->join('salesflow_coupons', 'lms_products.id', 'IN', 'salesflow_coupons->applicable_entities->lms_products');
+//        });
     }
 }
