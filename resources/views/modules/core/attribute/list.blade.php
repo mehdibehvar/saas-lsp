@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', "$pageTitle ها")
+@section('title', $transformer['page-title']['header'])
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('shop.product.list')=>'محصولات',"$pageTitle ها"])
+        @slot('items', [route('shop.product.list')=>'محصولات',$transformer['page-title']['header']])
     @endcomponent
 @endsection
 @section('content')
@@ -12,36 +12,29 @@
                 <a class="item active">
                     <i class="icon si-filter-2"></i>
                     <div class="text">
-                        <span class="title">
-                            {{$pageTitle}}های
-                            {{ $category->name_fa }}
-                        </span>
+                        <span class="title">{{ $transformer['page-title']['header'] }}</span>
                     </div>
                 </a>
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
                 <div class="col-lg-2 col-sm-2 col-2 px-2">
                     <a class="btn-success w-100 sm" href="#" data-jsc="modal#createCommunity">
                         <i class="icon si-plus-square-r"></i>
-                        افزودن {{$pageTitle}}
+                        افزودن {{$transformer['page-title']['common']}}
                         </a>
                 </div>
             </div>
             <div class="content">
                 <div class="padding-x">
-                    @if($attributes->count() > 0)
-                        @foreach($attributes as $attribute)
-                            @relativeInclude('partials._attribute-item', ['attribute' => $attribute])
-                        @endforeach
-                    @else
-                    <span class="mt-5">
-                        آیتمی یافت نشد!
-                    </span>
-                    @endif
+                    @forelse($transformer['attributes'] as $attribute)
+                        @relativeInclude('partials._attribute-item', ['attribute' => $attribute])
+                    @empty
+                        <span class="mt-5">آیتمی یافت نشد!</span>
+                    @endforelse
                 </div>
             </div>
             <div class="row row-fix-m">
                 <div class="col-12 pt-4">
-                    {{ $attributes->appends(request()->all())->links('Component::pagination') }}
+                    {{ $transformer['attributes']->appends(request()->all())->links('Component::pagination') }}
                 </div>
             </div>
         </section>
