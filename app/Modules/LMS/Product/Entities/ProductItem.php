@@ -202,7 +202,7 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
-        if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->count() <= 0) {
+        if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->whereNot('id', $this->id)->count() <= 0) {
             $this->parent->update(['published_at' => null]);
         }
 
