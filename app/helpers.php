@@ -49,6 +49,11 @@ if (!function_exists('build_full_url')) {
         }
 
         $path = ltrim($path, '/');
+
+        if (str_contains($path, $baseUrl)) {
+            return $path;
+        }
+
         return $baseUrl . $path;
     }
 }
