@@ -7,7 +7,7 @@ return new class extends OneTimeOperation
     /**
      * Determine if the operation is being processed asyncronously.
      */
-    protected bool $async = true;
+    protected bool $async = false;
 
     /**
      * The queue that the job will be dispatched to.

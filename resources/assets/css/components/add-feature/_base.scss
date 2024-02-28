@@ -1,0 +1,21 @@
+#features-content{
+gap: 8px;
+
+}
+
+.feature-item{
+    position: relative;
+    margin-top: 12px;
+    border: solid 1px var(--input-border);
+    border-radius: 5px;
+    padding: 8px;
+    border: solid 1px var(--input-border);
+    border-radius: 5px;
+    .delete-feature {
+        position: absolute;
+        left: -24px;
+        z-index: 10;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}

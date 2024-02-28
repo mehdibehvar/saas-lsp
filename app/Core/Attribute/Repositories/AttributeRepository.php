@@ -18,9 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Attribute\Repositories;
 
 use App\Core\Attribute\Entities\Attribute;
-use App\Repositories\BaseRepository;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Repositories\TermRepository;
+use App\Repositories\BaseRepository;
 
 class AttributeRepository extends BaseRepository
 {
@@ -38,6 +38,8 @@ class AttributeRepository extends BaseRepository
     public function __construct(TermRepository $termRepository)
     {
         $this->termRepository = $termRepository;
+
+        parent::__construct(app());
     }
 
     public function model()
