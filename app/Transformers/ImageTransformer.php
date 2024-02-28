@@ -19,12 +19,13 @@ class ImageTransformer extends BaseTransformer
 
     private function fromPath($model)
     {
-        $info = @getimagesize($model);
+        $url = storage_url($model);
+        $info = @getimagesize($url);
         $this->setMain(
             [
                 'id'     => null,
-                'path'   => preg_replace('#^.+://[^/]+#', '', $model),
-                'url'    => $model,
+                'path'   => preg_replace('#^.+://[^/]+#', '', $url),
+                'url'    => $url,
                 'width'  => $info[0] ?? 0,
                 'height' => $info[1] ?? 0,
             ]
@@ -35,13 +36,14 @@ class ImageTransformer extends BaseTransformer
 
     private function fromModel($model)
     {
-        $info = @getimagesize($model->url);
+        $url = storage_url($model->url);
+        $info = @getimagesize($url);
 
         $this->setMain(
             [
                 'id'     => $model->id,
-                'path'   => preg_replace('#^.+://[^/]+#', '', $model->url),
-                'url'    => $model->url,
+                'path'   => preg_replace('#^.+://[^/]+#', '', $url),
+                'url'    => $url,
                 'width'  => $info[0] ?? 0,
                 'height' => $info[1] ?? 0,
             ]
