@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
+use App\Core\Attachment\Entities\Attachment;
 use App\Modules\LMS\Product\DTOs\ProductItemAttachmentServiceDTO;
 use App\Modules\LMS\Product\Http\Resources\AttachmentResourceCollection;
 use App\Modules\LMS\Product\Services\ProductItemAttachmentService;
@@ -141,7 +142,16 @@ class ProductItemAttachmentController extends Controller
         }
 
         $attachmentId = $request->get('attachment_id');
-        $productItem->removeAttachment($attachmentId);
+        try {
+            $attachment = Attachment::query()->findOrFail($attachmentId);
+            if ($attachment->isMainVideo()) {
+                $productItem->togglePublish();
+            }
+            $productItem->attachments()->where('attachment_id', $attachmentId)->delete();
+            $productItem->attachments()->detach([$attachmentId]);
+        }catch (Exception $exception) {
+            return JsonResponse::error('خطایی رخ داده است');
+        }
 
         return JsonResponse::success('فایل ضمیمه با موفقیت حذف شد');
     }
