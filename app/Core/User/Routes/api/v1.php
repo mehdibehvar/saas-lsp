@@ -30,9 +30,9 @@ Route::prefix('user')->middleware('auth:sanctum')->group(static function (): voi
     Route::get('enrollments', [EnrollmentController::class, 'getEnrollments']);
     Route::get('chapter-enrollments', [ChapterEnrollmentController::class, 'getUserChapterEnrollments']);
     Route::get('stats', [UserInformationController::class, 'getStats']);
-    Route::put('resume-banner', [UserActionController::class, 'uploadResumeBanner']);
+//    Route::put('resume-banner', [UserActionController::class, 'uploadResumeBanner']);
     Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
-    Route::put('upload-profile-image', [UserActionController::class, 'uploadProfileImage']);
+//    Route::put('upload-profile-image', [UserActionController::class, 'uploadProfileImage']);
 
     Route::put('send-otp-for-mobile-number', [UserActionController::class, 'sendOtpForMobileNumber']);
     Route::put('verify-mobile-verification-code', [UserActionController::class, 'verifyCodeForUpdatingMobileNumber']);
