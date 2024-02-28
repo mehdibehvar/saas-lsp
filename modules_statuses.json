@@ -21,5 +21,6 @@
     "HLMS": true,
     "Messenger": true,
     "Calendar": true,
-    "TaskManager": true
+    "TaskManager": true,
+    "Portfolio": true
 }
