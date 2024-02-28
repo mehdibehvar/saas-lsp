@@ -27,17 +27,20 @@ $(function() {
         if (data && data.btn !== undefined) {
             modal.find('button').html(data.btn);
         }
+        if (data && data.method !== undefined) {
+            modal.find('input[name=_method]').val(data.method);
+        }
     });
 
     $(document).on('open-modal', '.modal', function (e) {
         Utils.closeAllModals();
         $(this).css('display', 'flex');
     });
-    
+
     $(document).on('click', '.modal .close', function () {
         Utils.closeAllModals();
     });
-    
+
     $(document).on('keydown', function (e) {
         if (e.key === "Escape") {
             // close in press Escape
