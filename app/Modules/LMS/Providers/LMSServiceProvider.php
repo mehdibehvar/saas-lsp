@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Providers;
 
+use App\Modules\LMS\Product\Commands\ProductItemSortCommand;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
@@ -28,6 +29,10 @@ class LMSServiceProvider extends ServiceProvider
         $this->registerConfig();
 //        $this->registerViews();
         $this->loadMigrations();
+
+        $this->commands([
+            ProductItemSortCommand::class,
+        ]);
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Product/OneTimeOperations'));
     }

@@ -19,7 +19,8 @@ class ImageTransformer extends BaseTransformer
 
     private function fromPath($model)
     {
-        $info = @getimagesize($model);
+        $url = storage_url($model);
+        $info = @getimagesize($url);
         $this->setMain(
             [
                 'id'     => null,
@@ -35,7 +36,8 @@ class ImageTransformer extends BaseTransformer
 
     private function fromModel($model)
     {
-        $info = @getimagesize($model->url);
+        $url = storage_url($model->url);
+        $info = @getimagesize($url);
 
         $this->setMain(
             [

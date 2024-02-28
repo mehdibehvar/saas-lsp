@@ -1,41 +1,55 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Brand\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\Location\Entities\City;
-use App\Core\Location\Entities\Country;
-use App\Core\Location\Entities\Province;
-use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property int $id
+ * @property string $slug
+ * @property string $name_fa
+ * @property string $name_en
+ * @property string $logo
+ * @property string $description
+ * @property bool $is_main
+ * @property int $order
+ *
+ * @property Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * */
 class Brand extends BaseModel
 {
-    use HasFactory, HasAttachment;
+    use HasAttachment;
+    use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'core_brands';
-    protected $perPage = 20;
+
     protected $guarded = [];
 
-    public function user(): BelongsTo
+    public function contactInfos(): HasMany
     {
-        return $this->belongsTo(User::class);
-    }
-
-    public function country(): BelongsTo
-    {
-        return $this->belongsTo(Country::class);
-    }
-
-    public function province(): BelongsTo
-    {
-        return $this->belongsTo(Province::class);
-    }
-
-    public function city(): BelongsTo
-    {
-        return $this->belongsTo(City::class);
+        return $this->hasMany(BrandContactInfo::class);
     }
 }

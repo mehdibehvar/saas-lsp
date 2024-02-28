@@ -1,26 +1,19 @@
-<div class="nestable">
-    <div class="list-row sm grid">
-        <div class="content nestable-collapse-toggle">
-            <div class="scrollable">
-                <div class="list-col sm d-flex">
-                    <div class="title d-flex flex-column justify-content-start">
-                        <span>{{$brand->name_fa}}</span>
-                        <span class="clearfix">
-                            <small class="subtitle">{{ $brand->name_en }}</small>
-                        </span>
-                    </div>
-                </div>
-            </div>
-            <div class="d-flex align-items-center">
-                <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
-                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('core.brand.delete', $brand->id) }}","header":"حذف جامعه","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
+<div class="list-row">
+    <div class="content">
+        <div class="scrollable">
+            <img src="{{ storage_url($brand->logo) }}" alt="{{ $brand->logo }}" data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
+
+            <div class="list-col lg">
+                <span class="title">{{ $brand->name_fa }}</span>
+                <span class="subtitle">{{ $brand->name_en }}</span>
             </div>
         </div>
-        <div class="footer edit-form" style="display: none;">
-            <div class="mt-3">
-                @relativeInclude('_brand-form', ['brand' => $brand])
-            </div>
-        </div>
+        <a href="{{ route('core.brand.edit', $brand->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <span class="row-icon btn-circle sm si-info"
+              data-jsc="footer.collapse-contact-info" data-tooltip="اطلاعات برند"></span>
+        <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+           data-modal='{"action":"{{ route('core.brand.brand.delete', $brand->id) }}","method": "delete","header":"حذف برند","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
     </div>
+
+    @relativeInclude('_brand-contact-info')
 </div>
