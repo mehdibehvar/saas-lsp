@@ -74,21 +74,10 @@ class ProductItem extends BaseModel
         ])->find($item_id);
     }
 
-    public static function getActiveItems()
-    {
-
-    }
-
     /*Functions*/
     public function hasMainVideo(): bool
     {
         return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->count() > 0;
-    }
-
-    public function removeAttachment(int $attachmentId)
-    {
-        $this->attachments()->where('attachment_id', $attachmentId)->delete();
-        $this->attachments()->detach([$attachmentId]);
     }
 
     public function attachmentPayload(): array
@@ -209,8 +198,12 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
-        if ($this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
+        if (!$this->isPublished() && $this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
+        }
+
+        if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->whereNot('id', $this->id)->count() <= 0) {
+            $this->parent->update(['published_at' => null]);
         }
 
         if (!$this->isPublished()) {

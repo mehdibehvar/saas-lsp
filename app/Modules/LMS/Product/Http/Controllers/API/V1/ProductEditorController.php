@@ -9,6 +9,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Http\Filters\ProductItemsFilter;
+use App\Modules\LMS\Product\Services\ProductItemSortService;
 use App\Modules\LMS\Product\Validators\Product\AddChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
 use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
@@ -215,14 +216,7 @@ class ProductEditorController extends Controller
             return JsonResponse::unprocessableEntity($updateOrdersValidator->errorsForApi()[0]);
         }
 
-        foreach ($updateOrdersValidator->get('items') as $position => $productItemId) {
-            ProductItem::where('id', $productItemId)
-                ->where('product_id', $product->id)
-                ->first()
-                ->update([
-                    'order' => intval($position) + 1
-                ]);
-        }
+        resolve(ProductItemSortService::class)->sort($product, $request->get('items', []));
 
         return JsonResponse::success('مرتب سازی انجام شد');
     }
