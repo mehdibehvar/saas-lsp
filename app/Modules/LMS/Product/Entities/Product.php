@@ -693,10 +693,25 @@ class Product extends BaseModel
 
     public function primaryCampaign()
     {
-        return $this->coupons()
-            ->where("owner_type", '=', (new Campaign())->getMorphClass())
-            ->where('available_count', '>', 0)
-            ->orderByDesc('id')
-            ->first();
+        return $this->custom(Coupon::class, function ($relation){
+            $now           = now();
+
+            $relation
+                ->select([
+                    'salesflow_coupons.*',
+                ])
+                ->join('lms_products', function ($join) {
+                    $join->whereRaw("JSON_CONTAINS(salesflow_coupons.applicable_entities->'$.lms_products', '\"{$this->id}\"')");
+                })
+                ->join('marketing_campaigns', 'salesflow_coupons.owner_id', '=', 'marketing_campaigns.id')
+                ->where('salesflow_coupons.owner_type', (new Campaign())->getMorphClass())
+                ->where('salesflow_coupons.available_count', '>', 0)
+                ->orderByDesc("salesflow_coupons.value")
+                ->where("marketing_campaigns.is_active", '=', true)
+                ->whereDate("marketing_campaigns.starts_at", '<=', $now)
+                ->whereDate("marketing_campaigns.ends_at", '>=', $now)
+                ->orderBy("marketing_campaigns.ends_at", 'ASC')
+                ->first();
+        });
     }
 }

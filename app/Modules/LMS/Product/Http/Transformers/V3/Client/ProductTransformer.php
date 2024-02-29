@@ -22,6 +22,8 @@ use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DateTimeTransformer;
@@ -40,6 +42,7 @@ class ProductTransformer extends BaseTransformer
         'publishedDemoItems',
         'community',
         'attachments',
+        'primaryCampaign',
     ];
 
     protected array $defaultWithCounts = [
@@ -174,6 +177,13 @@ class ProductTransformer extends BaseTransformer
         $attachments = $product->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includePrimaryCampaign(Product $product): Item
+    {
+        $primaryCampaign = $product->primaryCampaign;
+
+        return $this->item($primaryCampaign, new CouponTransformer($this->request), 'primaryCampaign');
     }
 
     public function addLandingLogo(): ?string
