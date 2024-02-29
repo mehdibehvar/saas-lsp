@@ -3,26 +3,17 @@
 namespace App\Modules\CMS\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Modules\CMS\Services\HookCacheDownloadFileService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
-class CacheHookDownloadFile implements ShouldQueue
+class CreateHookFileCache implements ShouldQueue
 {
-    public function __construct()
-    {
-
-    }
-
     public function handle(BusinessEvent $event)
     {
         $hook = $event->hook;
 
-        if($this->hookCacheDownloadFileExists()){
+        $hookCacheFileService = new HookCacheDownloadFileService($hook);
 
-        }
-    }
-
-    private function hookCacheDownloadFileExists()
-    {
-
+        $hookCacheFileService->create();
     }
 }

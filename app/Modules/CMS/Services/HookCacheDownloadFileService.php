@@ -1,76 +1,116 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Services;
 
 use App\Modules\CMS\Entities\Hook;
-use Illuminate\Support\Facades\Storage;
+use GuzzleHttp\Client;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
+use Symfony\Component\HttpFoundation\Response;
 
 class HookCacheDownloadFileService
 {
-    private string $cacheFilePath;
+    private string $cacheDirectoryPath;
+
     private int $expireDays;
 
-    public function __construct(private readonly Hook $hook)
-    {
-        $this->cacheFilePath = config('cms.hook-download-file-cache-path');
-        $this->expireDays = (int)setting('hook_file_expire_days');
+    public function __construct(
+        private readonly Hook $hook
+    ) {
+        $this->cacheDirectoryPath = config('cms.hook_download_directory_cache_path');
+        $this->expireDays = (int) setting('hook_file_expire_days');
     }
 
     public function create(): string
     {
-        if($this->cacheDownloadFileExists()){
+        if ($this->cacheDownloadFileExists()) {
+            return $this->fullHookFileCachePath();
+        }
+
+        $this->createCacheDownloadFile();
+
+        return $this->fullHookFileCachePath();
+    }
+
+    public function update(): string
+    {
+        if ($this->cacheDownloadFileExists()) {
             $this->removeCacheDownloadFile();
         }
 
-        return $this->createCacheDownloadFile();
+        $this->createCacheDownloadFile();
+
+        return $this->fullHookFileCachePath();
     }
 
-    public function update()
+    public function cacheDownloadFileExists(): bool
     {
-
+        return file_exists($this->fullHookFileCachePath()) && Cache::get($this->cacheFileKey());
     }
 
-    public function getCacheFilePath(): string
+    public function removeCacheDownloadFile(): bool
     {
-        return $this->cacheFilePath;
+        if ($this->cacheDownloadFileExists()) {
+            unlink($this->fullHookFileCachePath());
+
+            Cache::delete($this->cacheFileKey());
+
+            return true;
+        }
+
+        return true;
     }
 
-    public function setCacheFilePath(string $cacheFilePath): self
+    public function fullHookFileCachePath(): string
     {
-        $this->cacheFilePath = $cacheFilePath;
-
-        return $this;
+        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, basename($this->hook->file));
     }
 
-    public function getExpireDays(): int
+    private function createCacheDownloadFile(): bool
     {
-        return $this->expireDays;
+        $this->makeCacheDirectory();
+        $hookFileUrl = storage_url($this->hook->file);
+        $guzzleClient = new Client();
+
+        $response = $guzzleClient->get($hookFileUrl, [
+            'sink' => $this->fullHookFileCachePath(),
+        ]);
+
+        if ($response->getStatusCode() !== Response::HTTP_OK) {
+            return false;
+        }
+
+        Cache::put($this->cacheFileKey(), $this->fullHookFileCachePath(), Carbon::now()->addDays($this->expireDays));
+
+        return true;
     }
 
-    public function setExpireDays(int $expireDays): self
+    private function makeCacheDirectory(): bool
     {
-        $this->expireDays = $expireDays;
+        if (! is_dir(\dirname($this->fullHookFileCachePath()))) {
+            mkdir(\dirname($this->fullHookFileCachePath()), 0o777, true);
+        }
 
-        return $this;
+        return true;
     }
 
-    private function cacheDownloadFileExists(): bool
+    private function cacheFileKey(): string
     {
-        return Storage::exists($this->fullHookCachePath());
-    }
-
-    private function removeCacheDownloadFile(): bool
-    {
-        return Storage::delete($this->fullHookCachePath());
-    }
-
-    private function fullHookCachePath(): string
-    {
-        return sprintf("%s/%s/%s", $this->cacheFilePath, $this->hook->slug, $this->hook->file);
-    }
-
-    private function createCacheDownloadFile()
-    {
-
+        return sprintf('hook_%s_cache_file', $this->hook->id);
     }
 }
