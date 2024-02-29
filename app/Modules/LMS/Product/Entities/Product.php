@@ -17,22 +17,23 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\General\Relations\HasCustomRelations;
 use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
-use App\Modules\Marketing\Campaign\Entities\HasCustomRelations;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
@@ -47,7 +48,6 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -680,9 +680,23 @@ class Product extends BaseModel
 
     public function coupons()
     {
-//        return $this->custom(Coupon::class, function ($relation){
-//            $relation->getQuery()
-//                ->join('salesflow_coupons', 'lms_products.id', 'IN', 'salesflow_coupons->applicable_entities->lms_products');
-//        });
+        return $this->custom(Coupon::class, function ($relation){
+            $relation
+                ->select([
+                    'salesflow_coupons.*',
+                ])
+                ->join('lms_products', function ($join) {
+                    $join->whereRaw("JSON_CONTAINS(salesflow_coupons.applicable_entities->'$.lms_products', '\"{$this->id}\"')");
+                });
+        });
+    }
+
+    public function primaryCampaign()
+    {
+        return $this->coupons()
+            ->where("owner_type", '=', (new Campaign())->getMorphClass())
+            ->where('available_count', '>', 0)
+            ->orderByDesc('id')
+            ->first();
     }
 }

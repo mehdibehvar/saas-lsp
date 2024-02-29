@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Marketing\Campaign\Entities;
+namespace App\Core\General\Relations;
 
 use Closure;
 
