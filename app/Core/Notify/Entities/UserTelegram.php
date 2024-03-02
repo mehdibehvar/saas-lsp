@@ -42,6 +42,13 @@ class UserTelegram extends BaseModel
         'username' => EncryptCast::class,
     ];
 
+    public array $protectedFields = [
+        'first_name',
+        'last_name',
+        'mobile',
+        'username',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

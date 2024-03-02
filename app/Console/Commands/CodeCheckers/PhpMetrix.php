@@ -59,7 +59,7 @@ final class PhpMetrix extends Command
         // @mkdir(public_path('status/metrix'), 0775, true);
         // file_put_contents(public_path('status/metrix/index.html'), $baseTemplate);
         $command = ['echo', $baseTemplate, ' > ', public_path('status/metrix/index.html')];
-        $process = new Process($command);
+        $process = new Process($command, null, null, null, 1000000000000);
         $process->run();
         if (!$process->isSuccessful()) {
             throw new ProcessFailedException($process);
@@ -72,14 +72,14 @@ final class PhpMetrix extends Command
             $command1   = ['mkdir', '-p', $publicPath . 'all'];
             $command2   = ['mkdir', '-p', $publicPath . 'classes'];
 
-            $process = new Process($command1);
+            $process = new Process($command1, null, null, null, 1000000000000);
             $process->run();
 
             if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);
             }
 
-            $process = new Process($command2);
+            $process = new Process($command2, null, null, null, 1000000000000);
             $process->run();
 
             if (!$process->isSuccessful()) {
@@ -87,7 +87,7 @@ final class PhpMetrix extends Command
             }
 
             $command = ['php', base_path('vendor/bin/phpmetrics'), '--report-html=' . $publicPath . 'all', $dir];
-            $process = new Process($command);
+            $process = new Process($command, null, null, null, 1000000000000);
             $process->run();
             if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);
@@ -95,7 +95,7 @@ final class PhpMetrix extends Command
 
             $linkTemplate = "'<ol><a href=\"{$publicURL}\">{$dirTitle}</a></ol>'";
             $command      = ['echo', $linkTemplate, ' >> ', public_path('status/metrix/index.html')];
-            $process      = new Process($command);
+            $process      = new Process($command, null, null, null, 1000000000000);
             $process->run();
             if (!$process->isSuccessful()) {
                 throw new ProcessFailedException($process);

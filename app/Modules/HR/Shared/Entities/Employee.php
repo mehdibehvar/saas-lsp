@@ -6,13 +6,13 @@ use App\Core\Access\Entities\Role;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
+use App\Modules\HR\Shared\Database\factories\EmployeeFactory;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Illuminate\Database\Eloquent\Builder;
-use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Modules\HR\Shared\Database\factories\EmployeeFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Collection;
 
@@ -27,17 +27,24 @@ class Employee extends BaseModel
     public $table = 'hr_employees';
 
     protected $casts = [
-        'infos' => 'array',
-        'contract_type' => EmployeeContractType::class,
+        'infos'           => 'array',
+        'contract_type'   => EmployeeContractType::class,
         'other_positions' => 'array',
-        'status' => EmployeeStatus::class,
+        'status'          => EmployeeStatus::class,
     ];
 
     protected $guarded = [];
 
+    public array $protectedFields = [
+        'infos',
+        'full_name',
+        'salary',
+        'description'
+    ];
+
     public static function newFactory(): EmployeeFactory
     {
-        return EmployeeFactory::new();
+        return EmployeeFactory::new ();
     }
 
     public static function managers()
@@ -48,11 +55,10 @@ class Employee extends BaseModel
             ->toArray();
 
         $rolesManagement = json_encode($rolesManagement);
-        $positionIds = Position::query()
+        $positionIds     = Position::query()
             ->whereNotNull('roles')
             ->whereRaw("JSON_OVERLAPS(roles, '{$rolesManagement}')")
             ->pluck('id');
-
 
         return self::active()
             ->where(function (Builder $query) use ($positionIds) {
@@ -116,9 +122,9 @@ class Employee extends BaseModel
 
     public function allPositions(): \Illuminate\Database\Eloquent\Collection
     {
-        $positionId = $this->position_id;
+        $positionId        = $this->position_id;
         $otherPositionsIds = $this->other_positions ?? [];
-        $allPositions = array_merge([$positionId], $otherPositionsIds);
+        $allPositions      = array_merge([$positionId], $otherPositionsIds);
         return Position::query()->findMany($allPositions);
     }
 
