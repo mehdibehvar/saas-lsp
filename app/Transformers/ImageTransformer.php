@@ -24,8 +24,8 @@ class ImageTransformer extends BaseTransformer
         $this->setMain(
             [
                 'id'     => null,
-                'path'   => preg_replace('#^.+://[^/]+#', '', $url),
-                'url'    => $url,
+                'path'   => preg_replace('#^.+://[^/]+#', '', $model),
+                'url'    => storage_url($model),
                 'width'  => $info[0] ?? 0,
                 'height' => $info[1] ?? 0,
             ]
@@ -42,8 +42,8 @@ class ImageTransformer extends BaseTransformer
         $this->setMain(
             [
                 'id'     => $model->id,
-                'path'   => preg_replace('#^.+://[^/]+#', '', $url),
-                'url'    => $url,
+                'path'   => preg_replace('#^.+://[^/]+#', '', $model->url),
+                'url'    => storage_url($model->url),
                 'width'  => $info[0] ?? 0,
                 'height' => $info[1] ?? 0,
             ]
