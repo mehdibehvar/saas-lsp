@@ -129,8 +129,6 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
     public const SYSTEM_ID = 7;
 
-    public $timestamps = false;
-
     protected $guarded = [];
 
     protected $primaryKey = 'id';
@@ -147,6 +145,20 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         'last_active_at' => 'datetime',
         'created_at'     => 'datetime',
         'meta'           => 'array',
+    ];
+
+    public array $protectedFields = [
+        'email',
+        'username',
+        'national_code',
+        'password',
+        'mobile',
+        'slug',
+        'real_name',
+        'display_name',
+        'birth_date',
+        'avatar_url',
+        'remember_token',
     ];
 
     protected $appends = [

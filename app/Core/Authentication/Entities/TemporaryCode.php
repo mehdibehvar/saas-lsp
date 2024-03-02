@@ -39,6 +39,10 @@ class TemporaryCode extends BaseModel
         'code' => 'string',
     ];
 
+    public array $protectedFields = [
+        'value',
+    ];
+
     public static function newFactory(): TemporaryCodeFactory
     {
         return TemporaryCodeFactory::new();

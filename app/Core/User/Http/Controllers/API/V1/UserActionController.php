@@ -53,47 +53,47 @@ class UserActionController
         return JsonResponse::success('اطلاعات کابر بروزرسانی شد');
     }
 
-    public function uploadResumeBanner(Request $request)
-    {
-        $validator = UploadResumeValidator::validateOrFail($request->all());
-        $user      = UserService::user();
+//    public function uploadResumeBanner(Request $request)
+//    {
+//        $validator = UploadResumeValidator::validateOrFail($request->all());
+//        $user      = UserService::user();
+//
+//        $attachment = null;
+//        if ($validator->get('attachment_id')) {
+//            $attachment = Attachment::query()->find($validator->get('attachment_id'));
+//        }
+//
+//        $fileData   = json_decode($validator->get('file'), true);
+//        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
+//
+//        if (!$validator->get('attachment_id')) {
+//            $user->attachments()->save($attachment);
+//        }
+//        $user->addResumeBanner($attachment)->save();
+//
+//        return JsonResponse::success('ذخیره شد');
+//    }
 
-        $attachment = null;
-        if ($validator->get('attachment_id')) {
-            $attachment = Attachment::query()->find($validator->get('attachment_id'));
-        }
-
-        $fileData   = json_decode($validator->get('file'), true);
-        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
-
-        if (!$validator->get('attachment_id')) {
-            $user->attachments()->save($attachment);
-        }
-        $user->addResumeBanner($attachment)->save();
-
-        return JsonResponse::success('ذخیره شد');
-    }
-
-    public function uploadProfileImage(Request $request)
-    {
-        $validator = UploadProfileImageValidator::validateOrFail($request->all());
-        $user      = UserService::user();
-
-        $attachment = null;
-        if ($validator->get('attachment_id')) {
-            $attachment = Attachment::query()->find($validator->get('attachment_id'));
-        }
-
-        $fileData   = json_decode($validator->get('file'), true);
-        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
-
-        if (!$validator->get('attachment_id')) {
-            $user->attachments()->save($attachment);
-        }
-        $user->addProfileImage($attachment)->save();
-
-        return JsonResponse::success('ذخیره شد');
-    }
+//    public function uploadProfileImage(Request $request)
+//    {
+//        $validator = UploadProfileImageValidator::validateOrFail($request->all());
+//        $user      = UserService::user();
+//
+//        $attachment = null;
+//        if ($validator->get('attachment_id')) {
+//            $attachment = Attachment::query()->find($validator->get('attachment_id'));
+//        }
+//
+//        $fileData   = json_decode($validator->get('file'), true);
+//        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
+//
+//        if (!$validator->get('attachment_id')) {
+//            $user->attachments()->save($attachment);
+//        }
+//        $user->addProfileImage($attachment)->save();
+//
+//        return JsonResponse::success('ذخیره شد');
+//    }
 
     public function sendOtpForMobileNumber(Request $request)
     {

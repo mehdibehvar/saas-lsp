@@ -36,6 +36,11 @@ class Comment extends BaseModel
         'meta' => 'array'
     ];
 
+    public array $protectedFields = [
+        'author_email',
+        'author_name',
+    ];
+
     protected static function newFactory()
     {
         return CommentFactory::new();

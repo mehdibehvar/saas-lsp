@@ -35,6 +35,12 @@ class HookDownload extends BaseModel
         'referrers' => 'array',
     ];
 
+    public array $protectedFields = [
+        'mobile',
+        'email',
+        'name',
+    ];
+
     public function referrers(): Attribute
     {
         return new Attribute(
