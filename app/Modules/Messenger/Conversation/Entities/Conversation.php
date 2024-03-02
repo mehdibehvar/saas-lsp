@@ -27,6 +27,11 @@ class Conversation extends BaseModel
         'expired_at' => 'datetime',
     ];
 
+    public array $protectedFields = [
+        'name',
+        'image',
+    ];
+
     protected static function newFactory()
     {
         return ConversationFactory::new();

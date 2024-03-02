@@ -26,6 +26,12 @@ class Message extends BaseModel implements ReactableInterface, ReportableInterfa
 
     protected $perPage = 15;
 
+    public array $protectedFields = [
+        'content',
+        'caption',
+        'meta',
+    ];
+
     public static function reactionOptions(): array
     {
         return [];

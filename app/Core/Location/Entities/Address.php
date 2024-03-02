@@ -15,6 +15,12 @@ class Address extends BaseModel
     protected $perPage = 20;
     protected $guarded = [];
 
+    public array $protectedFields = [
+        'receiver_name',
+        'receiver_mobile',
+        'address',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

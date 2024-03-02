@@ -42,6 +42,10 @@ class Order extends BaseModel
         'payload'         => 'array',
     ];
 
+    public array $protectedFields = [
+        'address',
+    ];
+
     public function payment()
     {
         return $this->belongsTo(Payment::class);

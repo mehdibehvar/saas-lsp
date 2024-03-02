@@ -31,6 +31,15 @@ class Resume extends BaseModel
         'social_info' => 'array',
     ];
 
+    public array $protectedFields = [
+        'avatar_url',
+        'banner_url',
+        'full_name',
+        'education',
+        'contact_info',
+        'description'
+    ];
+
     public static function findByUserId(int $id): ?self
     {
         return self::query()->where('user_id', $id)->first();

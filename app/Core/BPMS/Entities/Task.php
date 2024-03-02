@@ -95,8 +95,17 @@ class Task extends BaseModel
     ];
 
     protected $dates = [
-        'paid_at', 'last_followup_date', 'next_followup_date',
-        'must_done_at', 'finalized_at',
+        'paid_at',
+        'last_followup_date',
+        'next_followup_date',
+        'must_done_at',
+        'finalized_at',
+    ];
+
+    public array $protectedFields = [
+        'mobile',
+        'email',
+        'full_name',
     ];
 
     /**
