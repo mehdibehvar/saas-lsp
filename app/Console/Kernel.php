@@ -19,6 +19,7 @@ namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
 use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
+use App\Modules\CMS\Console\CreateHookCacheFile;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
 use App\Modules\LMS\Enrollment\Commands\MigrateChapterEnrollmentsToEnrollmentsTable;
@@ -74,6 +75,7 @@ class Kernel extends ConsoleKernel
         UpdateCommentsStarts::class,
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
         SetCommunityIdForTopicsCommand::class,
+        CreateHookCacheFile::class,
     ];
 
     /**

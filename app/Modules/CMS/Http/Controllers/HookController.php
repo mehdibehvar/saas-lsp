@@ -133,6 +133,7 @@ class HookController extends Controller
             ]);
         }
 
+        $hookCacheFileService->create();
         $fileName = basename($hook->file);
 
         return response()->streamDownload(static function () use ($hook): void {
