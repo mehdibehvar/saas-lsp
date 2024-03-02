@@ -4,10 +4,10 @@
             <div class="header text-primary">
                 <i class="icon si-plus-square"></i>
                 <span v-if="state.actionForm === 'create'" class="truncate"
-                    >افزودن قیمت بر اساس {{ state.attribute?.name_fa }}</span
+                >افزودن قیمت بر اساس {{ state.attribute?.name_fa }}</span
                 >
                 <span v-else class="truncate"
-                    >ویرایش قیمت بر اساس {{ state.attribute?.name_fa }}</span
+                >ویرایش قیمت بر اساس {{ state.attribute?.name_fa }}</span
                 >
                 <i class="close si-cross-r" @click="hideModal"></i>
             </div>
@@ -35,7 +35,7 @@
                         <div class="input-group">
                             <label>قیمت اصلی</label>
                             <vue-number
-                                v-model="state.fields.price"
+                                v-model="state.fields.price.main"
                                 v-bind="numberFormatConfig"
                             ></vue-number>
                         </div>
@@ -44,7 +44,7 @@
                         <div class="input-group">
                             <label>قیمت با تخفیف</label>
                             <vue-number
-                                v-model="state.fields.price_percent"
+                                v-model="state.fields.price_percent.main"
                                 v-bind="numberFormatConfig"
                             ></vue-number>
                         </div>
@@ -99,7 +99,7 @@ import {
     defineExpose,
     nextTick,
 } from "vue";
-import { component as VueNumber } from "@coders-tm/vue-number-format";
+import {component as VueNumber} from "@coders-tm/vue-number-format";
 
 const numberFormatConfig = ref({
     precision: 0,
@@ -112,8 +112,12 @@ const state = reactive({
     fields: {
         attribute_id: "",
         attribute_value_id: "",
-        price: 0,
-        price_percent: 0,
+        price: {
+            main: 0,
+        },
+        price_percent: {
+            main: 0,
+        },
         min_buy: 1,
         max_buy: 1,
         inventory: 1,
@@ -131,7 +135,7 @@ const store = () => {
         );
         emit("variantStored", data);
     } else {
-        emit("variantUpdate", { index: state.currentIndex, data });
+        emit("variantUpdate", {index: state.currentIndex, data});
     }
 
     modal.style.display = "none";
@@ -178,8 +182,12 @@ const initialState = () => ({
     fields: {
         attribute_id: "",
         attribute_value_id: "",
-        price: 0,
-        price_percent: 0,
+        price: {
+            main: 0,
+        },
+        price_percent: {
+            main: 0,
+        },
         min_buy: 1,
         max_buy: 1,
         inventory: 1,
@@ -191,5 +199,5 @@ onMounted(() => {
     const modal = document.getElementById("variant-modal");
     modal.style.display = "none";
 });
-defineExpose({ forceRender, show, assignEditFields });
+defineExpose({forceRender, show, assignEditFields});
 </script>

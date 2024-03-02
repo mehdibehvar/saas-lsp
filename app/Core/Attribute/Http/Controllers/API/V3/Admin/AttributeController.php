@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,23 +18,29 @@ declare(strict_types = 1);
 namespace App\Core\Attribute\Http\Controllers\API\V3\Admin;
 
 use App\Core\Attribute\DTOs\AttributeSaveServiceDTO;
+use App\Core\Attribute\Entities\Attribute;
+use App\Core\Attribute\Enums\AttributeTemplate;
+use App\Core\Attribute\Http\Requests\V3\Admin\AttributeForTermRequest;
 use App\Core\Attribute\Http\Requests\V3\Admin\AttributeStoreRequest;
 use App\Core\Attribute\Http\Requests\V3\Admin\AttributeUpdateRequest;
 use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
 use App\Core\Attribute\Repositories\AttributeRepository;
 use App\Core\Attribute\Services\AttributeSaveService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\Term\Entities\Term;
 use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AttributeController extends BaseAdminAPIController
 {
     public function __construct(
-        private AttributeRepository $attributeRepository,
+        private AttributeRepository  $attributeRepository,
         private AttributeTransformer $attributeTransformer,
-        private TermRepository $termRepository
-    ) {
+        private TermRepository       $termRepository
+    )
+    {
         parent::__construct($this->attributeRepository, $this->attributeTransformer);
     }
 
@@ -71,7 +77,7 @@ class AttributeController extends BaseAdminAPIController
 
         try {
             $attributeService = new AttributeSaveService($serviceDto, $this->attributeRepository, $this->termRepository);
-            $model            = $attributeService->save();
+            $model = $attributeService->save();
         } catch (BusinessException $exception) {
             return $this->response->unprocessableEntity($exception->getMessage());
         }
@@ -86,7 +92,7 @@ class AttributeController extends BaseAdminAPIController
 
         try {
             $attributeService = new AttributeSaveService($serviceDto, $this->attributeRepository, $this->termRepository);
-            $model            = $attributeService->save();
+            $model = $attributeService->save();
         } catch (BusinessException $exception) {
             return $this->response->unprocessableEntity($exception->getMessage());
         }
@@ -99,6 +105,21 @@ class AttributeController extends BaseAdminAPIController
         $this->repository->delete($attributeId);
 
         return $this->response->success();
+    }
+
+    public function allAttribute($termId, AttributeForTermRequest $request): JsonResponse
+    {
+        $term = $this->termRepository->find($termId);
+        $attributes = $this->attributeRepository
+            ->getAllAttributesForCategory(
+                $term,
+                isEffectiveInPrice: (bool) $request->get('is_effective_in_price', true),
+                isActive: (bool)$request->get('is_active', true),
+                template: $request->get('template', AttributeTemplate::Attribute->value),
+            );
+
+
+        return $this->response->success($this->transformer->transformMany($attributes)->toArray());
     }
 
     /* // in base controller we have signal method

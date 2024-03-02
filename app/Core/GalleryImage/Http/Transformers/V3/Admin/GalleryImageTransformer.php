@@ -11,10 +11,12 @@ use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 class GalleryImageTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'entity',
-		'attachment',
-	];
+        'entity',
+    ];
 
+    protected array $defaultIncludes = [
+        'attachment'
+    ];
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
 		'id',

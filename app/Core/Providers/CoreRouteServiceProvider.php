@@ -28,6 +28,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Brand' => ['v3'],
         'Attribute' => ['v3'],
         'Platform' => ['v3'],
+        'Term'=> ['v3']
     ];
 
     public function map(): void

@@ -58,8 +58,8 @@ class ProductUtility
             $data = [
                 'attribute_id'       => $variant['attribute_id'],
                 'attribute_value_id' => $variant['attribute_value_id'],
-                'price'              => $variant['price'],
-                'price_percent'      => $variant['price_percent'],
+                'price'              => $variant['price']['main'],
+                'price_percent'      => $variant['price_percent']['main'],
                 'min_buy'            => $variant['min_buy'],
                 'max_buy'            => $variant['max_buy'],
                 'inventory'          => $variant['inventory'],

@@ -7,7 +7,10 @@
 @endsection
 @section('content')
     <div class="dash-content" id="app">
-        <v-shop-product-form action-form="create" :statuses='@json($statuses)'></v-shop-product-form>
+        <v-shop-product-form action-form="create"
+                             :statuses='@json($statuses)'
+                             :storage-api-key='@json($storageApiKey)'
+        ></v-shop-product-form>
     </div>
 @endsection
 @section('footer')

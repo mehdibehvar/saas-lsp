@@ -43,8 +43,8 @@ class ResponseBuilder
      */
     public function __construct(Request $request)
     {
-        $this->response     = new JsonResponse();
-        $this->request      = $request;
+        $this->response = new JsonResponse();
+        $this->request = $request;
     }
 
     /**
@@ -54,7 +54,16 @@ class ResponseBuilder
      */
     public function setResult(?array $result = null): self
     {
+        $meta = null;
+        if (isset($result['meta'])) {
+            $meta = $result['meta'];
+            unset($result['meta']);
+        }
         $this->data['result'] = $result;
+
+        if ($meta !== null) {
+            $this->data['meta'] = $meta;
+        }
 
         return $this;
     }
@@ -121,7 +130,7 @@ class ResponseBuilder
      */
     public function setStatusCode(int $statusCode, ?string $text = null): self
     {
-        if($statusCode < 200 || $statusCode >= 300) {
+        if ($statusCode < 200 || $statusCode >= 300) {
             $this->setStatus(false);
         }
 

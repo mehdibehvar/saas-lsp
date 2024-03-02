@@ -6,8 +6,6 @@ const props = defineProps({
     categoryId:String
 });
 const emit = defineEmits(["deleteVariant", "editVariant", "createVariant"]);
-
-
 const deleteVariant=(index)=>{
     emit("deleteVariant",index);
 }
@@ -17,33 +15,7 @@ const createVariant=()=>{
 const editVariant=(variant,index)=>{
     emit("editVariant",variant,index);
 }
-const number_format = (number, decimals, dec_point, thousands_sep) => {
-    number = (number + "").replace(/[^0-9+\-Ee.]/g, "");
-    const n = !isFinite(+number) ? 0 : +number;
-    const prec = !isFinite(+decimals) ? 0 : Math.abs(decimals);
-    const sep = typeof thousands_sep === "undefined" ? "," : thousands_sep;
-    const dec = typeof dec_point === "undefined" ? "." : dec_point;
-
-    const toFixedFix = (n, prec) => {
-        const k = Math.pow(10, prec);
-        return "" + Math.round(n * k) / k;
-    };
-
-    let s = (prec ? toFixedFix(n, prec) : "" + Math.round(n)).split(".");
-
-    if (s[0].length > 3) {
-        s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);
-    }
-
-    if ((s[1] || "").length < prec) {
-        s[1] = s[1] || "";
-        s[1] += new Array(prec - s[1].length + 1).join("0");
-    }
-
-    return s.join(dec);
-};
 </script>
-
 <template>
     <div class="col-12 mt-5">
         <div class="d-flex align-items-center justify-content-between">
@@ -75,7 +47,7 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
         </div>
         <div class="col-12 mt-3">
             <div
-                v-for="(variant, index) in variants.data"
+                v-for="(variant, index) in variants"
                 class="list-row sm grid"
             >
                 <div
@@ -93,14 +65,14 @@ const number_format = (number, decimals, dec_point, thousands_sep) => {
                     <div class="d-flex flex-column gap-1">
                         <span>
                             قیمت اصلی :
-                            {{ number_format(variant.price) }}
-                            تومان</span
+                            {{ variant.price.human }}
+                            </span
                         >
                         <div class="seperator"></div>
                         <span
                             >قیمت با تخفیف :
-                            {{ number_format(variant.price_percent) }}
-                            تومان</span
+                            {{ variant.price_percent.human }}
+                            </span
                         >
                     </div>
                     <div class="d-flex flex-column justify-items-center gap-1">

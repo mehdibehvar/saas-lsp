@@ -62,7 +62,9 @@ class ProductController extends Controller
     {
         Term::findOrFail($request->get('category_id'));
         $statuses = ProductStatus::persianListWithLabelValues();
-        return WebResponse::view('modules.shop.product.form-add', compact('statuses'));
+        $storageApiKey = generateStorageJWTToken(auth()->id());
+
+        return WebResponse::view('modules.shop.product.form-add', compact('statuses','storageApiKey'));
     }
 
     public function save(Request $request)
@@ -87,8 +89,9 @@ class ProductController extends Controller
     public function edit(Product $product, Request $request)
     {
         $statuses = ProductStatus::persianListWithLabelValues();
+        $storageApiKey = generateStorageJWTToken(auth()->id());
 
-        return WebResponse::view('modules.shop.product.form-edit', compact('statuses','product'));
+        return WebResponse::view('modules.shop.product.form-edit', compact('statuses', 'product', 'storageApiKey'));
     }
 
     public function delete(Product $product)

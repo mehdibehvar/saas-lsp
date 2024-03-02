@@ -19,6 +19,5 @@ use App\Modules\Shop\Http\Controllers\API\V3\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('product')->name('product.')->group(static function (): void {
-    Route::get('/create', [ProductController::class, 'create'])->name('create');
-    Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
+    Route::get('/{id}', [ProductController::class, 'show'])->name('show');
 });

@@ -33,7 +33,7 @@ class CreateOrUpdateProductDTO
 
     private ?string $shortDescription;
 
-    private ?string $longDescription;
+    private ?array $longDescription;
 
     private ?array $recommendedProducts;
 
@@ -51,7 +51,7 @@ class CreateOrUpdateProductDTO
             $data['brand']['id']                                                                              ?? null;
         $productDTO->shortDescription    = $data['short_description']                                         ?? null;
         $productDTO->longDescription     = $data['long_description']                                          ?? null;
-        $productDTO->recommendedProducts = self::filterRecommendedProducts($data['recommended_products'])     ?? null;
+        //$productDTO->recommendedProducts = self::filterRecommendedProducts($data['recommended_products'])     ?? null;
 
         return $productDTO;
     }
@@ -67,7 +67,7 @@ class CreateOrUpdateProductDTO
             'category_id'          => $this->getCategoryId(),
             'short_description'    => $this->getShortDescription(),
             'long_description'     => $this->getLongDescription(),
-            'recommended_products' => $this->getRecommendedProducts(),
+            //'recommended_products' => $this->getRecommendedProducts(),
         ];
     }
 
@@ -82,7 +82,7 @@ class CreateOrUpdateProductDTO
             'category_id'          => $this->getCategoryId(),
             'short_description'    => $this->getShortDescription(),
             'long_description'     => $this->getLongDescription(),
-            'recommended_products' => $this->getRecommendedProducts(),
+          //  'recommended_products' => $this->getRecommendedProducts(),
         ];
     }
 
@@ -128,7 +128,7 @@ class CreateOrUpdateProductDTO
 
     public function getLongDescription(): ?string
     {
-        return $this->longDescription;
+        return $this->longDescription['full'];
     }
 
     public static function filterRecommendedProducts(mixed $recommendedProducts): ?array

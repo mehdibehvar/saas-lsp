@@ -35,6 +35,7 @@ defineComponent({
 });
 const props = defineProps({
     actionForm: String,
+    storageApiKey: String,
     statuses: Array,
     productId: Number,
 });
@@ -45,7 +46,6 @@ const isLoading = ref(false);
 const categories = ref([]);
 const attributes = ref([]);
 const additives = ref([]);
-const storageApiKey = ref("");
 const effectiveAttribute = ref({});
 const brands = ref([]);
 const uploadPercent = ref(0);
@@ -55,9 +55,10 @@ const fields = ref({
     brand: "",
     category: "",
     slug: "",
+    category_id: '',
     short_description: "",
     long_description: {
-        full : {}
+        full: {}
     },
     status: "",
     attributes: [],
@@ -69,47 +70,25 @@ const fields = ref({
 
 const variantModalRef = ref(null);
 
-onMounted(() => {
+onMounted(async () => {
     authToken.value = $cookies.get("token");
     if (props.actionForm === "update") {
         isLoading.value = true;
-        axios
-            .get(route('shop.api.admin.v3.product.edit', props.productId))
-            .then((res) => {
-                const data = res.data.result;
-                isLoading.value = false;
-                fields.value = data.product;
-                attributes.value = data.attributes.core_attributes;
-                effectiveAttribute.value = data.effective_attribute;
-                additives.value = data.additives.core_attributes;
-                storageApiKey.value = data.storage_api_key;
-                isLoading.value = false;
-            })
-            .catch((error) => {
-                isLoading.value = false;
-                console.log(error);
-            });
+        fields.value = await getProduct();
+        attributes.value = await getAttributes(fields.value.category_id, false, 'attribute');
+        effectiveAttribute.value = (await getAttributes(fields.value.category_id, true, 'attribute'))[0];
+        additives.value = await getAttributes(fields.value.category_id, false, 'additive');
+        isLoading.value = false;
     } else {
         isLoading.value = true;
         const searchParams = new URLSearchParams(window.location.search);
         categoryId.value = searchParams.get("category_id");
-        axios
-            .get(route('shop.api.admin.v3.product.create'), {params: {category_id: categoryId.value}})
-            .then((res) => {
-                const data = res.data.result;
-                isLoading.value = false;
-                fields.value.category = data.category;
-                attributes.value = data.attributes.core_attributes;
-                effectiveAttribute.value = data.effective_attribute;
-                additives.value = data.additives.core_attributes;
-                storageApiKey.value = data.storage_api_key;
-                fields.value.status = props.statuses[0].value;
-            })
-            .catch((error) => {
-                isLoading.value = false;
-                toast("خطایی رخ داده است", "danger");
-                console.log(error);
-            });
+        await getCategory();
+        attributes.value = await getAttributes(categoryId.value, false, 'attribute');
+        effectiveAttribute.value = (await getAttributes(categoryId.value, true, 'attribute'))[0];
+        additives.value = await getAttributes(categoryId.value, false, 'additive');
+        fields.value.status = props.statuses[0].value;
+        isLoading.value = false;
     }
 });
 const save = () => {
@@ -118,7 +97,7 @@ const save = () => {
         fields.value.product_id = props.productId;
     }
     axios
-        .post(route('shop.product.save'), {...self.fields})
+        .post(route('shop.product.save'), {...fields.value})
         .then((res) => {
             toast(res.data.message, "success");
             isLoading.value = false;
@@ -137,12 +116,10 @@ const save = () => {
 };
 const searchCategory = async (event) => {
     try {
-        const res = await axios.get(route('core.term.list', {
-            type: 'category',
-            module: 'shop',
-            s: event.query
+        const res = await axios.get(route('core.term.api.admin.v3.term.index', {
+            search: 'type:category;module:shop;title_fa:' + event.query,
         }));
-        categories.value = res.data.data.terms.data;
+        categories.value = res.data.result;
     } catch (error) {
         console.log(error);
     }
@@ -152,7 +129,7 @@ const selectCategory = async () => {
         isLoading.value = true;
         const res = await axios.get(route('core.attribute.list', {
             entity: 'shop_product',
-            category_id: self.fields.category.id
+            category_id: fields.value.category.id
         }));
         attributes.value = res.data.data.attributes.data;
     } catch (error) {
@@ -173,6 +150,71 @@ const searchBrand = (event) => {
             console.error(error);
         });
 };
+const getCategory = async () => {
+    try {
+        const res = await axios.get(route('core.term.api.admin.v3.term.show', {id: categoryId.value}));
+        fields.value.category = res.data.result;
+    } catch (error) {
+        console.log(error);
+    }
+}
+const getAttributes = async (categoryId, isEffectiveInPrice, template) => {
+    try {
+        const res = await axios.get(route('core.attribute.api.admin.v3.attribute.all-attribute', {
+            term_id: categoryId,
+            is_effective_in_price: isEffectiveInPrice,
+            template: template
+        }));
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+    }
+}
+const getProduct = async () => {
+    try {
+        const res = await axios.get(route('shop.api.admin.v3.product.show', {
+            id: props.productId,
+        }));
+        let product = res.data.result;
+        let attributes = product.attributes = res.data.result.attributes.map(function (attribute) {
+            return {
+                'attribute_id': attribute.id,
+                'value_id': attribute.value.id
+            }
+        });
+        let additives = product.additives = res.data.result.additives.map(function (attribute) {
+            return {
+                'attribute_id': attribute.id,
+            }
+        });
+        let additiveValues = [];
+        let values = [];
+        attributes.forEach(function (attribute) {
+            values[attribute['attribute_id']] = attribute['value_id'];
+        });
+        additives.forEach(function (additive) {
+            additiveValues[additive['attribute_id']] = [additive['attribute_id']];
+        });
+        product.attributes = Object.entries(values)
+            .filter(([key, value]) => value !== undefined)
+            .reduce((obj, [key, value]) => {
+                obj[key] = value;
+                return obj;
+            }, {});
+        ;
+        product.additives = Object.entries(additiveValues)
+            .filter(([key, value]) => value !== undefined)
+            .reduce((obj, [key, value]) => {
+                obj[key] = value;
+                return obj;
+            }, {});
+        ;
+        console.log(product);
+        return product;
+    } catch (error) {
+        console.log(error);
+    }
+}
 
 const handleAddRecProduct = (selectedRecommendProduct) => {
     if (!selectedRecommendProduct.value) {
@@ -199,7 +241,7 @@ const handleUploadImage = async () => {
     const file = document.getElementById("file-input").files[0];
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("api_key", storageApiKey);
+    formData.append("api_key", props.storageApiKey);
     try {
         const uploadUrl = storage_action_url() + "/process.php";
         const res = await axios.post(uploadUrl, formData, {
@@ -388,7 +430,7 @@ const handleVariantUpdate = ({index, data}) => {
                                     @createVariant="handleCreateVariant"
                                 />
                                 <ImageGallery
-                                    :galleryImage="fields.gallery_images.data"
+                                    :galleryImage="fields.gallery_images"
                                     :uploadPercent="uploadPercent"
                                     :storageActionUrl="storage_action_url"
                                     @selectPrimaryImage="
@@ -473,7 +515,7 @@ const handleVariantUpdate = ({index, data}) => {
 
                                 <Dropdown
                                     dir="rtl"
-                                    :options="attribute.values.values"
+                                    :options="attribute.values"
                                     v-model="fields.attributes[attribute.id]"
                                     optionValue="id"
                                     optionLabel="value_fa"

@@ -17,9 +17,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Shop\Http\Transformers\V3\Admin;
 
-use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
-use App\Core\GalleryImage\Http\Transformers\V3\Client\GalleryImageTransformer;
-use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
+use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
+use App\Core\GalleryImage\Http\Transformers\V3\Admin\GalleryImageTransformer;
+use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\Organization\Http\Transformers\V3\Client\BrandTransformer;
 use App\Modules\Shop\Entities\Product;
 use App\Modules\Shop\Http\Transformers\V3\Client\VariantTransformer;
@@ -41,6 +41,8 @@ class ProductTransformer extends BaseTransformer
         'brand',
         'gallery_images',
         'variants',
+        'attributes',
+        'additives',
     ];
 
     public function includeCategory(Product $product): Item
@@ -61,6 +63,13 @@ class ProductTransformer extends BaseTransformer
         $tags = $product->attributes;
 
         return $this->collection($tags, new AttributeTransformer($this->request));
+    }
+
+    public function includeAdditives(Product $product): Collection
+    {
+        $additives = $product->additives;
+
+        return $this->collection($additives, new AttributeTransformer($this->request));
     }
 
     public function includeVariants(Product $product): Collection
