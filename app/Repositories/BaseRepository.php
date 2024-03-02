@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,6 @@ use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
 use App\Models\BaseModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -46,7 +45,8 @@ abstract class BaseRepository extends BaseRepo
             ->allowedFilters([...$this->filters])
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
-            ->allowedIncludes($this->includes);
+            ->allowedIncludes($this->includes)
+        ;
     }
 
     public function queryWithAppliesAndWithoutFilters(): QueryBuilder
@@ -57,7 +57,7 @@ abstract class BaseRepository extends BaseRepo
         return QueryBuilder::for($this->model);
     }
 
-    public function findById(int $id): BaseModel|Model|null
+    public function findById(int $id): null|BaseModel|Model
     {
         return $this->queryWithAppliesAndWithoutFilters()->find($id);
     }
@@ -104,11 +104,28 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function whereIn(string $column, array $values, bool $not = false): self
+    public function whereIn(string $column, array $values): self
     {
+        $not = false;
         $this->pushCriteria(resolve(WhereInCriteria::class, compact('column', 'values', 'not')));
 
         return $this;
+    }
+
+    public function whereNotIn(string $column, array $values): self
+    {
+        $not = true;
+        $this->pushCriteria(resolve(WhereInCriteria::class, compact('column', 'values', 'not')));
+
+        return $this;
+    }
+
+    public function updateAll(array $attributes): int
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+
+        return (int)$this->model->update($attributes);
     }
 
     public function with($relations)
@@ -134,8 +151,8 @@ abstract class BaseRepository extends BaseRepo
 
         foreach ($relations as $relation) {
             if (str($relation)->contains('.')) {
-                $with = str($relation)->beforeLast('.')->value();
-                $withCount = str($relation)->afterLast('.')->value();
+                $with        = str($relation)->beforeLast('.')->value();
+                $withCount   = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
                     $with => static fn ($query) => $query->withCount($withCount),
                 ]);

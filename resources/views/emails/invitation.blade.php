@@ -166,10 +166,10 @@
     align="center">
 
 <!-- Fallback force center content -->
-<div style="text-align: center;">
+<div style="text-align: center; text-align: -webkit-center">
 
     <!-- Email not displaying correctly -->
-    <table align="center" style="text-align: center; vertical-align: middle; width: 600px; max-width: 600px;"
+    <table align="center" style="text-align: center; vertical-align: middle; width: 100%; max-width: 600px;"
            width="600">
         <tbody>
         <tr>
@@ -193,7 +193,7 @@
 
     <!-- Start container for logo -->
     <table align="center"
-           style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; background-color: #ffffff;"
+           style="text-align: center; vertical-align: top; width: 100%; max-width: 600px; background-color: #ffffff;"
            width="600">
         <tbody>
         <tr>
@@ -211,7 +211,7 @@
     <!-- End container for logo -->
 
     <!-- Hero image -->
-    <img style="width: 600px; max-width: 600px; max-height: 350px; text-align: center;" alt="Hero image"
+    <img style="width: 100%; max-width: 100%; max-height: 350px; text-align: center;" alt="Hero image"
          @if(isset($banner))
              src="{{$banner}}"
          @else
@@ -222,7 +222,7 @@
 
     <!-- Start single column section -->
     <table align="center"
-           style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; background-color: #ffffff;"
+           style="text-align: center; vertical-align: top; width: 100%; max-width: 600px; background-color: #ffffff;"
            width="600">
         <tbody>
         <tr>
@@ -289,7 +289,7 @@
 
     <!-- Start footer -->
     <table align="center"
-           style="text-align: center; vertical-align: top; width: 600px; max-width: 600px; background-color: {{ setting('primary_color', '#2978a0') }};"
+           style="text-align: center; vertical-align: top; width: 100%; max-width: 600px; background-color: {{ setting('primary_color', '#2978a0') }};"
            width="600">
         <tbody>
         <tr>
@@ -320,7 +320,7 @@
     <!-- End footer -->
 
     <!-- Start unsubscribe section -->
-    <table align="center" style="text-align: center; vertical-align: top; width: 600px; max-width: 600px;"
+    <table align="center" style="text-align: center; vertical-align: top; width: 100%; max-width: 600px;"
            width="600">
         <tbody>
         <tr>

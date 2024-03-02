@@ -16,7 +16,12 @@ class QuestionTransformer extends BaseTransformer
 		'quiz',
 		'answers',
 		'attachments',
+        'currentUserAnswer'
 	];
+
+    protected array $defaultIncludes = [
+        'attachments'
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
@@ -51,13 +56,25 @@ class QuestionTransformer extends BaseTransformer
 
         return $this->item($quiz, new QuizTransformer($this->request), 'quiz');
     }
-    public function includeAnswers(Question $question): Collection
+
+    public function includeAnswers(Question $question): Collection
     {
         $answers = $question->answers;
 
         return $this->collection($answers, new AnswerTransformer($this->request), 'answers');
     }
-    public function includeAttachments(Question $question): Collection
+
+    public function includeCurrentUserAnswer(Question $question): ?Item
+    {
+        $answers = $question->currentUserAnswer;
+        if (!$answers) {
+            return null;
+        }
+
+        return $this->item($answers, new AnswerTransformer($this->request), 'currentUserAnswer');
+    }
+
+    public function includeAttachments(Question $question): Collection
     {
         $attachments = $question->attachments;
 

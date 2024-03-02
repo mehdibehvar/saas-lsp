@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,6 +23,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Shop\Entities\Order;
 use App\Modules\Shop\Http\Filters\OrderFilter;
 use App\Modules\Shop\Http\Resources\OrderResourceTransformer;
+use App\Modules\Shop\Validators\UpdateTrackingCodeValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -31,10 +32,8 @@ class OrderController extends Controller
     public function list(Request $request)
     {
         $orders = (new OrderFilter())
-            ->select(['*'])
+            ->select()
             ->search($request->get('s'))
-            ->byPaymentStatus($request)
-            ->whereNotIn('id', $request->get('nti'))
             ->with([
                 'user',
                 'cart.items.entity',
@@ -43,12 +42,13 @@ class OrderController extends Controller
                 'payment.gateway',
                 'status',
             ])
-            ->latest()
-            ->paginate()
-        ;
-
+            ->byPaymentStatus($request)
+            ->byCustomStatus($request)
+            ->byProductIds($request)
+            ->whereNotIn('id', $request->get('nti'))
+            ->orderByDesc('updated_at')
+            ->paginate();
         $statuses = CustomStatus::query()->where('entity_type', 'shop_orders')->get();
-
         $orders = OrderResourceTransformer::collection($request, $orders);
 
         return WebResponse::view('modules.shop.order.list', compact('orders', 'statuses'));
@@ -56,11 +56,28 @@ class OrderController extends Controller
 
     public function update(Order $order, Request $request)
     {
-        $order->update([
-            'current_status_id'      => $request->current_status_id,
-            'shipment_tracking_code' => $request->shipment_tracking_code,
-        ]);
+        $order->current_status_id = $request->current_status_id;
+        $order->shipment_tracking_code = $request->shipment_tracking_code;
 
+        if ($order->isDirty('current_status_id')) {
+            $status = $order->status;
+            $statusLogs = $order->status_logs ?? [];
+            $statusLogs[] = [
+                'id' => $status->id,
+                'value' => $status->name_fa,
+                'comment' => $request->get('comment'),
+            ];
+            $order->status_logs = collect($statusLogs)->unique('id')->toArray();
+        }
+        $order->save();
+
+        return JsonResponse::success('با موفقیت به روز شد.');
+    }
+
+    public function updateTrackingCode(Order $order, Request $request)
+    {
+        $validator = UpdateTrackingCodeValidator::validateOrFail($request->all());
+        $order->update($validator->validated());
         return JsonResponse::success('با موفقیت به روز شد.');
     }
 }

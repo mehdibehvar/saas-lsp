@@ -31,8 +31,6 @@ class RouteServiceProvider extends ServiceProvider
 
     protected $productNamesapce = 'modules\LMS\Product\Http\Controllers';
 
-    protected $assessmentNamespace = 'modules\LMS\Assessment\Http\Controllers';
-
     protected $enrollmentNamespace = 'modules\LMS\Enrollment\Http\Controllers';
 
     protected $facultyNamespace = 'modules\LMS\Faculty\Http\Controllers';
@@ -43,6 +41,7 @@ class RouteServiceProvider extends ServiceProvider
         'Product' => ['v3'],
         'Enrollment' => ['v3'],
         'QC' => ['v3'],
+        'Faculty' => ['v3'],
     ];
 
     /**
@@ -75,11 +74,6 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
             ->namespace($this->productNamesapce)
             ->group(module_path('LMS', 'Product/Routes/web.php'))
-        ;
-
-        Route::middleware('web')
-            ->namespace($this->assessmentNamespace)
-            ->group(module_path('LMS', 'Assessment/Routes/web.php'))
         ;
 
         Route::middleware('web')
@@ -120,12 +114,6 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('api')
             ->namespace($this->productNamesapce)
             ->group(module_path('LMS', 'Product/Routes/api/v1/career_path.php'))
-        ;
-
-        Route::prefix('api')
-            ->middleware('api')
-            ->namespace($this->assessmentNamespace)
-            ->group(module_path('LMS', 'Assessment/Routes/api/v1.php'))
         ;
 
         Route::prefix('api')

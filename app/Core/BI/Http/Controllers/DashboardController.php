@@ -3,13 +3,13 @@
 namespace App\Core\BI\Http\Controllers;
 
 use App\Core\Access\Enums\RoleLevel;
+use App\Core\BI\Entities\Dashboard;
+use App\Core\BI\Entities\Widget;
 use App\Core\BI\Services\WidgetService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Core\BI\Entities\Dashboard;
-use App\Core\BI\Entities\Widget;
 use Illuminate\Database\QueryException;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Log;

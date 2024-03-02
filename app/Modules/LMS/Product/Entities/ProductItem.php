@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Assessment\Entities\Kata\Question as KataQuestion;
-use App\Modules\LMS\Assessment\Entities\Quiz\Question as QuizQuestion;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\QC\Entities\Review;
@@ -22,7 +20,6 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Modules\LMS\Assessment\Entities\Form\FormField;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 
 /**
@@ -77,21 +74,10 @@ class ProductItem extends BaseModel
         ])->find($item_id);
     }
 
-    public static function getActiveItems()
-    {
-
-    }
-
     /*Functions*/
     public function hasMainVideo(): bool
     {
         return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->count() > 0;
-    }
-
-    public function removeAttachment(int $attachmentId)
-    {
-        $this->attachments()->where('attachment_id', $attachmentId)->delete();
-        $this->attachments()->detach([$attachmentId]);
     }
 
     public function attachmentPayload(): array
@@ -212,8 +198,12 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
-        if ($this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
+        if (!$this->isPublished() && $this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
+        }
+
+        if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->whereNot('id', $this->id)->count() <= 0) {
+            $this->parent->update(['published_at' => null]);
         }
 
         if (!$this->isPublished()) {
@@ -258,11 +248,6 @@ class ProductItem extends BaseModel
     {
         $this->items()->delete();
         $this->delete();
-    }
-
-    public function haveKataQuestion(): bool
-    {
-        return $this->kataQuestion()->exists();
     }
 
     public function setGiftsAttribute($value)
@@ -448,9 +433,9 @@ class ProductItem extends BaseModel
         return $this->hasMany(Note::class, 'item_id');
     }
 
-    public function topics(): HasMany
+    public function topics(): MorphMany
     {
-        return $this->hasMany(Topic::class);
+        return $this->morphMany(Topic::class, 'entity');
     }
 
     public function reviews(): MorphMany
@@ -489,28 +474,6 @@ class ProductItem extends BaseModel
     public function rootItem(): BelongsTo
     {
         return $this->belongsTo(ProductItem::class, 'root_item');
-    }
-
-    public function kataQuestion(): HasOne
-    {
-        return $this->hasOne(KataQuestion::class, 'product_item_id');
-    }
-
-    public function quizQuestions()
-    {
-        $quizProductItem = self::where('parent_id', $this->id)
-            ->orWhere('id', $this->id)
-            ->where('type', ProductItemType::Quiz)
-            ->orderBy('order', 'asc')
-            ->pluck('id')
-            ->toArray();
-
-        return QuizQuestion::whereIn('product_item_id', $quizProductItem);
-    }
-
-    public function fields(): HasMany
-    {
-        return $this->hasMany(FormField::class, 'item_id');
     }
 
     public function children(): HasMany

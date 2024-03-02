@@ -15,17 +15,21 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\LMSController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductItemController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductTypeController;
 use Illuminate\Support\Facades\Route;
 
+Route::prefix('stat')->name('stat.')->group(static function (): void {
+    Route::get('/', [LMSController::class, 'stat'])->name('stat');
+});
 Route::prefix('product-type')->name('product-type.')->group(static function (): void {
     Route::get('/', [ProductTypeController::class, 'index'])->name('index');
 });
 Route::prefix('product')->name('product.')->group(static function (): void {
     Route::get('/', [ProductController::class, 'index'])->name('index');
-    Route::get('/{id}', [ProductController::class, 'show'])->name('show');
+    Route::get('/{slug}', [ProductController::class, 'show'])->name('show');
 });
 Route::prefix('product-item')->name('product-item.')->group(static function (): void {
     Route::get('/', [ProductItemController::class, 'index'])->name('index');

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -40,6 +40,8 @@ use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
+use App\Core\ShortLink\Console\UpdateShortLink;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\CMS\Services\HookFileHashMakerService;
@@ -104,11 +106,13 @@ class CoreServiceProvider extends ServiceProvider
             FetchTaskUserId::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
+            UpdateShortLink::class,
+            UpdateHookDownloadFileShortLink::class,
         ]);
         Blade::components([
-            'current-theme'              => CurrentTheme::class,
-            'theme-changer'              => ThemeChanger::class,
-            'quickbar-links'             => QuickbarLinks::class,
+            'current-theme' => CurrentTheme::class,
+            'theme-changer' => ThemeChanger::class,
+            'quickbar-links' => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
         ]);
     }
@@ -121,13 +125,14 @@ class CoreServiceProvider extends ServiceProvider
     private function registerConfigs(): void
     {
         $configs = [
-            'user'       => 'User/Config/user.php',
+            'user' => 'User/Config/user.php',
             'attachment' => 'Attachment/Config/attachment.php',
-            'superType'  => 'SuperType/Config/super_type.php',
-            'platform'   => 'Platform/Config/config.php',
+            'superType' => 'SuperType/Config/super_type.php',
+            'platform' => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'shortLink'  => 'ShortLink/Config/shortLink.php',
-            'workflow'   => 'BPMS/Config/workflow.php',
+            'shortLink' => 'ShortLink/Config/shortLink.php',
+            'workflow' => 'BPMS/Config/workflow.php',
+            'streaming' => 'General/Services/VideoStream/Config/streaming.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);

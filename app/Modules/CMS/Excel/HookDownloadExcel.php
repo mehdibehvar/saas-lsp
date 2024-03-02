@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Excel;
 
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;
+use Illuminate\Support\Str;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -29,50 +30,58 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
 class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize, WithTitle, WithStyles
 {
+    private array $columns = [
+        'id',
+        'hook_id',
+        'user_id',
+        'new_user',
+        'name',
+        'email',
+        'mobile',
+        'count',
+        'referrers',
+        'created_at',
+        'updated_at',
+    ];
+
+    private array $persianColumns = [
+        'id'         => 'آیدی',
+        'hook_id'    => 'شناسه قلاب',
+        'user_id'    => 'آیدی کاربر',
+        'new_user'   => 'به واسطه این هوک عضو شده است',
+        'name'       => 'نام',
+        'email'      => 'ایمیل',
+        'mobile'     => 'شماره موبایل',
+        'count'      => 'تعداد دانلود',
+        'referrers'  => 'لاگ دانلود ها',
+        'created_at' => 'زمان اولین دانلود',
+        'updated_at' => 'زمان آخرین دانلود',
+    ];
+
     public function __construct(
         private Hook $hook
-    ) {
-    }
+    ) {}
 
     public function collection()
     {
         return HookDownload::query()
             ->with(['hook'])
             ->where('hook_id', $this->hook->id)
-            ->get()
+            ->get($this->getColumns())
             ->map(function ($hookDownload) {
-                return [
-                    'id'         => $hookDownload->id,
-                    'hook_slug'  => $hookDownload->hook->slug,
-                    'user_id'    => $hookDownload->user_id,
-                    'new_user'   => 1 === $hookDownload->new_user ? 'بله' : 'خیر',
-                    'name'       => $hookDownload->name,
-                    'email'      => $hookDownload->email,
-                    'mobile'     => $hookDownload->mobile,
-                    'count'      => $hookDownload->count,
-                    'referrers'  => $this->formatReferrers($hookDownload->referrers),
-                    'created_at' => verta($hookDownload->created_at)->format('%d %B Y ساعت H:i'),
-                    'updated_at' => verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i'),
-                ];
+                return $this->generateHookDownloadData($hookDownload);
             })
         ;
     }
 
     public function headings(): array
     {
-        return [
-            'آیدی',
-            'اسلاگ هوک',
-            'آیدی کاربر',
-            'به واسطه این هوک عضو شده است',
-            'نام',
-            'ایمیل',
-            'شماره موبایل',
-            'تعداد دانلود',
-            'لاگ دانلود ها',
-            'زمان اولین دانلود',
-            'زمان آخرین دانلود',
-        ];
+        $heading = [];
+        foreach ($this->getColumns() as $column) {
+            $heading[] = $this->persianColumns[$column];
+        }
+
+        return $heading;
     }
 
     public function styles(Worksheet $sheet)
@@ -107,13 +116,61 @@ class HookDownloadExcel implements FromCollection, WithHeadings, ShouldAutoSize,
         return 'لاگ دانلود هوک';
     }
 
-    private function formatReferrers(array $referrers): string
+    public function setColumns(array $columns): self
     {
+        $this->columns = $columns;
+
+        return $this;
+    }
+
+    public function getColumns(): array
+    {
+        return $this->columns;
+    }
+
+    /*
+     * If columns of the given collection needs to be edited, like created at that
+     * should be converted to persian format, this method will look up
+     * for a method named exactly like the column name in this class
+     * and will pass the value to the method to convert it, but if there is not any
+     * method for the column, the actual value of the column will be returned.
+     * */
+    public function generateHookDownloadData(HookDownload $hookDownload): array
+    {
+        $data = [];
+
+        foreach ($this->getColumns() as $column) {
+            $data[$column] = method_exists($this, Str::camel($column))
+                ? $this->{Str::camel($column)}($hookDownload)
+                : $hookDownload->{$column};
+        }
+
+        return $data;
+    }
+
+    private function referrers(HookDownload $hookDownload): string
+    {
+        $referrers          = $hookDownload->referrers;
         $formattedReferrers = '';
         foreach ($referrers as $referrer) {
             $formattedReferrers .= sprintf("page: %s\ndate: %s\n-------\n", $referrer['page'], $referrer['date']);
         }
 
         return $formattedReferrers;
+    }
+
+    private function newUser(HookDownload $hookDownload): string
+    {
+        return 1 === $hookDownload->new_user ? 'بله' : 'خیر';
+    }
+
+    private function createdAt(HookDownload $hookDownload): string
+    {
+        return verta($hookDownload->created_at)->format('%d %B Y ساعت H:i');
+    }
+
+    private function updatedAt(HookDownload $hookDownload): string
+    {
+        return verta($hookDownload->updated_at)->format('%d %B Y ساعت H:i');
     }
 }

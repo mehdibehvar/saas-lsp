@@ -22,7 +22,6 @@ export const appJsInputs = [
     'resources/assets/js/charts/aggregate-sales-statistics.js',
     'resources/assets/js/configs/just-validate.js',
     'resources/assets/js/page-editor.js',
-    'resources/assets/js/configs/simplebar.js',
     'resources/assets/js/validations.js',
     'resources/assets/js/helpers.js',
     'resources/assets/js/auth.js',
@@ -35,7 +34,9 @@ export const pagesInputs = [
     'resources/assets/js/pages/notif-global-form.js',
     'resources/assets/js/pages/platform-icon.js',
     'resources/assets/js/pages/quiz-form.js',
-    'resources/assets/js/pages/notification-instant-form.js',
+    'resources/assets/js/pages/mass-notification-form.js',
+    'resources/assets/js/pages/shop-order-form.js',
+    'resources/assets/js/pages/shop-product-list.js',
     'resources/assets/js/pages/lms/lms-add-faculty.js',
 ];
 
@@ -82,6 +83,7 @@ export const forClientsInputs = [
     'resources/assets/css/clients/hook/landing/style.scss',
     'resources/assets/css/clients/hook/shortcode-native/style.scss',
     'resources/assets/js/plugins/ckeditor/ckeditor.css',
+    'resources/assets/css/clients/mini-landing/style.css',
     // Ckeditor - for clients (Temporary)
     'resources/assets/js/clients-pageEditor.js',
     'resources/assets/js/clients-base.js',
@@ -90,4 +92,5 @@ export const forClientsInputs = [
     'resources/assets/js/clients/hook/shortcode.js',
     'resources/assets/js/clients/hook/shortcode-inline.js',
     'resources/assets/js/clients/hook/shortcode-form-login.js',
+    'resources/assets/js/clients/mini-landing/scripts.js',
 ]

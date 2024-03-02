@@ -8,17 +8,14 @@ use League\Fractal\Resource\Item;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Http\Transformers\V3\Admin\EmployeeTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Admin\AssessmentTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
 use App\Modules\CMS\Http\Transformers\V3\Admin\PostTransformer;
 use App\Core\Location\Http\Transformers\V3\Admin\AddressTransformer;
 use App\Modules\Calendar\Http\Transformers\V3\Admin\OccasionTransformer;
-use App\Core\User\Http\Transformers\V3\Admin\ResumeTransformer;
 use App\Core\Bank\Http\Transformers\V3\Admin\BankAccountTransformer;
 use App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTransformer;
 use App\Modules\Messenger\Message\Http\Transformers\V3\Admin\MessageTransformer;
-use App\Core\User\Http\Transformers\V3\Admin\UserSettingTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\ReplyTransformer;
 use App\Core\Notify\Http\Transformers\V3\Admin\LaravelNotificationTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
@@ -29,7 +26,6 @@ class UserTransformer extends BaseTransformer
     protected array $availableIncludes = [
 		'employee',
 		'products',
-		'assessments',
 		'enrollments',
 		'notes',
 		'posts',
@@ -96,13 +92,6 @@ class UserTransformer extends BaseTransformer
         $products = $user->products;
 
         return $this->collection($products, new ProductTransformer($this->request), 'products');
-    }
-
-    public function includeAssessments(User $user): Collection
-    {
-        $assessments = $user->assessments;
-
-        return $this->collection($assessments, new AssessmentTransformer($this->request), 'assessments');
     }
 
     public function includeEnrollments(User $user): Collection

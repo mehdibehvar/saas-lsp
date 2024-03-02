@@ -32,7 +32,7 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input type="text" name="title_fa" placeholder="عنوان خوا را بنویسید...">
+                                <input type="text" name="title_fa" placeholder="عنوان فارسی را بنویسید...">
                             </div>
                         </div>
                         <div class="col-12">

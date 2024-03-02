@@ -68,35 +68,58 @@
                         </div>
                         <div class="col-12">
                             <label>توضیحات کوتاه محصول</label>
-                            <ckeditor :config="editorConfig" :editor="editor" v-model="fields.short_description"></ckeditor>
+                            <ckeditor :config="editorConfig" :editor="editor"
+                                      v-model="fields.short_description"></ckeditor>
                         </div>
                         <div class="col-12">
                             <label>توضیحات کامل محصول</label>
                             <ckeditor :editor="editor" :config="editorConfig"
                                       v-model="fields.long_description"></ckeditor>
                         </div>
-                        <div class="col-12 mt-2">
-                            <span><b>ویژگی های محصول</b></span>
-                        </div>
-                        <template v-if="attributes.length">
-                            <div v-for="(attribute,index) in attributes" class="col-12">
-                                <div class="d-flex align-items-center gap-4">
-                                    <div>
-                                        <span>{{ attribute.name_fa }}</span>
-                                    </div>
-                                    <div>
-                                        <div class="input-group" style="width:250px">
-                                            <Dropdown dir="rtl" optionValue="id"
-                                                      :options="attribute.values"
-                                                      v-model="fields.attributes[attribute.id]"
-                                                      optionLabel="value_fa"
-                                                      showClear
-                                                      class="w-100"/>
+                        <div class="row">
+                            <template v-if="attributes.length">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-12 mt-2">
+                                            <span><b>ویژگی های محصول</b></span>
+                                        </div>
+                                        <div v-for="(attribute,index) in attributes" class="col-12">
+                                            <div class="d-flex align-items-center gap-4">
+                                                <div>
+                                                    <span>{{ attribute.name_fa }}</span>
+                                                </div>
+                                                <div>
+                                                    <div class="input-group" style="width:250px">
+                                                        <Dropdown dir="rtl" optionValue="id"
+                                                                  :options="attribute.values"
+                                                                  v-model="fields.attributes[attribute.id]"
+                                                                  optionLabel="value_fa"
+                                                                  showClear
+                                                                  class="w-100"/>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </template>
+                            </template>
+                            <template v-if="additives.length">
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-12 mt-3">
+                                            <span><b>افزودنی های محصول</b></span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-4">
+                                            <div v-for="additive in additives" :key="additive.id" class="d-flex align-items-center">
+                                                <Checkbox v-model="fields.additives[additive.id]"
+                                                           :inputId="additive.id" name="additive" :value="additive.id" />
+                                                <label class="mx-2" :for="additive.id">{{ additive.name_fa }}</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
                         <div class="col-12 mt-5">
                             <div class="d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center gap-2">
@@ -232,12 +255,14 @@ import AutoComplete from "primevue/autocomplete";
 import variantModal from "./components/variant-modal.vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+import Checkbox from 'primevue/checkbox';
 
 export default {
     components: {
         Dropdown,
         AutoComplete,
         ConfirmDialog,
+        Checkbox,
         'cp-variant-modal': variantModal,
         'v-loading': Loading,
     },
@@ -251,11 +276,11 @@ export default {
         return {
             editor,
             editorConfig,
-            authToken: '',
-            categoryId: null,
             isLoading: false,
+            categoryId: null,
             categories: [],
             attributes: [],
+            additives: [],
             effectiveAttribute: {},
             brands: [],
             recommendProducts: [],
@@ -274,36 +299,39 @@ export default {
                 gallery_images: [],
                 recommended_products: [],
                 variants: [],
+                additives: [],
             }
         }
     },
     mounted() {
         let self = this;
-        self.authToken = this.$cookies.get('token');
         if (this.$props.actionForm === 'update') {
             self.isLoading = true;
-            axios.get(`/shop/product/${this.$props.productId}/edit`).then(res => {
+            axios.get(route('shop.product.edit', this.$props.productId)).then(res => {
+                let data = res.data.data;
                 self.isLoading = false;
-                self.fields = res.data.data.product;
-                self.attributes = res.data.data.attributes;
-                self.effectiveAttribute = res.data.data.effective_attribute;
+                self.fields = data.product;
+                self.attributes = data.attributes;
+                self.effectiveAttribute = data.effective_attribute;
+                self.additives = data.additives;
                 self.isLoading = false;
             });
         } else {
             self.isLoading = true;
             let searchParams = new URLSearchParams(window.location.search);
             this.categoryId = searchParams.get('category_id');
-            axios.get(`/shop/product/add?category_id=${this.categoryId}`).then(res => {
+            axios.get(route('shop.product.add', {category_id: this.categoryId})).then(res => {
+                let data = res.data.data;
                 self.isLoading = false;
-                self.fields.category = res.data.data.category;
-                self.attributes = res.data.data.attributes;
-                self.effectiveAttribute = res.data.data.effective_attribute;
+                self.fields.category = data.category;
+                self.attributes = data.attributes;
+                self.effectiveAttribute = data.effective_attribute;
+                self.additives = data.additives;
                 self.fields.status = self.$props.statuses[0].value;
             }, res => {
                 self.isLoading = false;
             });
         }
-
     },
     methods: {
         save() {
@@ -313,11 +341,11 @@ export default {
             if (this.$props.actionForm === 'update') {
                 self.fields.product_id = this.$props.productId;
             }
-            axios.post(`/shop/product/save`, {...self.fields}).then((res) => {
-                this.toast.success(res.data.message)
+            axios.post(route('shop.product.save'), {...self.fields}).then((res) => {
+                this.toast.success(res.data.message);
                 self.isLoading = false;
                 if (this.$props.actionForm === 'create') {
-                    window.location.href = '/shop/product/list'
+                    //window.location.href = route('shop.product.list');
                 }
             }).catch((res) => {
                 this.isLoading = false;
@@ -328,55 +356,51 @@ export default {
                 }
             })
         },
+        // Search Entities
         searchCategory(event) {
             let self = this;
-            axios.get(`/core/term/list?type=category&module=shop&s=${event.query}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.categories = res.data.data.terms.data;
-            }, res => {
+            axios.get(route('core.term.list', {
+                type: 'category',
+                module: 'shop',
+                s: event.query
+            })).then(res => {
+                self.categories = res.data.data.terms;
             });
         },
         selectCategory() {
             let self = this;
             self.isLoading = true;
-            axios.get(`/core/attribute/list?entity=shop_product&category_id=${self.fields.category.id}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
+            axios.get(route('core.attribute.list', {
+                entity: 'shop_product',
+                category_id: self.fields.category.id
+            })).then(res => {
                 self.isLoading = false;
-                self.attributes = res.data.data.attributes.data;
+                self.attributes = res.data.data.attributes;
             }, res => {
                 self.isLoading = false;
             });
         },
         searchBrand(event) {
             let self = this;
-            axios.get(`/core/brand/list?s=${event.query}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
+            axios.get(route('core.brand.list', {
+                s: event.query
+            })).then(res => {
                 self.brands = res.data.data.brands.data;
-            }, res => {
             });
         },
+        // Recommend Product Management
         searchRecommendProduct(event) {
             let self = this;
-            let nti = '';
+            let nti = [];
             self.fields.recommended_products.forEach((item) => {
-                nti += `nti[]=${item.id}&`;
+                nti.push(item.id);
             })
-            axios.get(`/shop/product/list?s=${event.query}&category_id=${this.fields.category.id}&${nti}`, {
-                headers: {
-                    'Authorization': `Bearer ${self.authToken}`
-                }
-            }).then(res => {
-                self.recommendProducts = res.data.data.products.data;
-            }, res => {
+            axios.get(route('shop.product.list', {
+                s: event.query,
+                category_id: this.fields.category.id,
+                nti: nti,
+            })).then(res => {
+                self.recommendProducts = res.data.data.products;
             });
         },
         addRecommendProduct() {
@@ -389,6 +413,7 @@ export default {
         deleteRecommendProduct(index) {
             this.fields.recommended_products.splice(index, 1);
         },
+        // Image Management
         uploadImage() {
             let self = this;
             const onUploadProgress = (progressEvent) => {
@@ -405,7 +430,7 @@ export default {
             formData.append("api_key", this.$props.storageApiKey);
             axios.post(uploadUrl, formData, {
                 transformRequest: (data, headers) => {
-                    if (headers.common != undefined) {
+                    if (headers.common !== undefined) {
                         delete headers.common['X-Requested-With'];
                     } else {
                         delete headers['X-Requested-With']
@@ -418,7 +443,7 @@ export default {
                 },
                 onUploadProgress,
             }).then(res => {
-                axios.post('/shop/product/images', {
+                axios.post(route('shop.product.images'), {
                     file: res.data.data.data
                 }).then(res => {
                     self.uploadPercent = 0;
@@ -445,6 +470,17 @@ export default {
                 },
             });
         },
+        // Variant Management
+        createVariant() {
+            let attribute = this.effectiveAttribute;
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].show(attribute);
+        },
+        editVariant(variant, index) {
+            let attribute = this.effectiveAttribute;
+            this.$refs['variant-modal'].forceRender();
+            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
+        },
         deleteVariant(index) {
             this.$confirm.require({
                 message: `آیا از حذف این قیمت بر اساس ${this.effectiveAttribute.name_fa} مطمئنید ؟`,
@@ -456,16 +492,6 @@ export default {
                 },
             });
 
-        },
-        createVariant() {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].show(attribute);
-        },
-        editVariant(variant, index) {
-            let attribute = this.effectiveAttribute;
-            this.$refs['variant-modal'].forceRender();
-            this.$refs['variant-modal'].assignEditFields(variant, index, attribute);
         },
         storage_action_url() {
             return $('link#storage_url').attr('href');
@@ -498,10 +524,6 @@ export default {
 </script>
 
 <style>
-.input-group span.p-dropdown-label.p-inputtext {
-    margin-top: -9px !important;
-}
-
 .p-dropdown .p-dropdown-clear-icon {
     right: unset !important;
     left: 3rem !important;
@@ -510,5 +532,4 @@ export default {
 .ck-content {
     height: 200px;
 }
-
 </style>

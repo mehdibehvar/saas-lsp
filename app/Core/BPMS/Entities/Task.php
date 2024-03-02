@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -351,5 +352,13 @@ class Task extends BaseModel
                             ->where('last_followup_date', '>', $date);
                     });
             });
+    }
+
+
+    protected function description(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => html_anti_xss($value),
+        );
     }
 }

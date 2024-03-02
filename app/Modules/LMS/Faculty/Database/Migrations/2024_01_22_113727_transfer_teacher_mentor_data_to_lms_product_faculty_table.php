@@ -1,6 +1,5 @@
 <?php
 
-use App\Modules\LMS\Faculty\Enums\Level;
 use App\Modules\LMS\Faculty\Enums\FacultyLevel;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use Illuminate\Database\Migrations\Migration;
@@ -42,12 +41,16 @@ return new class extends Migration
             if ($user) {
                 $faculty = DB::table('lms_faculty')->where('user_id', $user->id)->first();
                 if (! $faculty) {
-                    $level = Level::SENIOR;
+                    $level = 'Senior';
                     Log::channel('stderr')->info("teacher with user_id: {$user->id} doesnt level exist for product: {$product->id}");
                 } else {
-                    $level = Level::tryFrom($faculty->level);
+                    $level = [
+                        1 => 'Junior',
+                        2 => 'Medior',
+                        3 => 'Senior',
+                    ][$faculty->level];
                 }
-                $level = str($level->name)->lower()->ucfirst()->value();
+                $level = str($level)->lower()->ucfirst()->value();
                 DB::table('lms_product_faculty')->insert([
                     'product_id' => $product->id,
                     'user_id' => $user->id,
@@ -72,12 +75,16 @@ return new class extends Migration
             if ($user) {
                 $faculty = DB::table('lms_faculty')->where('user_id', $user->id)->first();
                 if (! $faculty) {
-                    $level = Level::SENIOR;
-                    Log::channel('stderr')->info("mentor with user_id: {$user->id} doesnt level exist for product: {$product->id}");
+                    $level = 'Senior';
+                    Log::channel('stderr')->info("teacher with user_id: {$user->id} doesnt level exist for product: {$product->id}");
                 } else {
-                    $level = Level::tryFrom($faculty->level);
+                    $level = [
+                        1 => 'Junior',
+                        2 => 'Medior',
+                        3 => 'Senior',
+                    ][$faculty->level];
                 }
-                $level = str($level->name)->lower()->ucfirst()->value();
+                $level = str($level)->lower()->ucfirst()->value();
                 DB::table('lms_product_faculty')->insert([
                     'product_id' => $product->id,
                     'user_id' => $user->id,

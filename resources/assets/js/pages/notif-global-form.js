@@ -3,16 +3,18 @@ const updateInputChannel = (elm) => {
         return;
     }
 
-    let _this = $(elm);
+    let _this = $(elm),
+        parent = _this.closest('.messages');
     if (elm.checked == true) {
-        $('.' + _this.val()).removeClass('d-none');
+        parent.find('.' + _this.val()).removeClass('d-none');
     } else {
-        $('.' + _this.val()).addClass('d-none');
+        parent.find('.' + _this.val()).addClass('d-none');
     }
 };
 
 $(function () {
-    updateInputChannel(document.querySelector('.channels input[type=checkbox]:checked'))
+    document.querySelectorAll('.channels input[type=checkbox]:checked')
+        .forEach(elm => updateInputChannel(elm))
     $(document).on('change', '.channels input[type=checkbox]', function () {
         updateInputChannel(this);
     });

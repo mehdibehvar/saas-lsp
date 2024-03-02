@@ -5,7 +5,7 @@ import '../../../node_modules/apexcharts/dist/apexcharts.js';
 import './app/removeSnniper.js';
 
 import './configs/select2-config.js';
-import './configs/simplebar.js';
 
+import './app/utilities/feature-add.js'
 
 import.meta.glob(['../img/**', '../fonts/**']);

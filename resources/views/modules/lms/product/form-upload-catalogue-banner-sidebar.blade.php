@@ -263,7 +263,7 @@
                     <span class="t-title d-block mt-2">
                             انتقال جلسات ویدیویی به
                             <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
-                            ({{ to_persian($uploadedVideosCountToStreamService) }} از {{ to_persian($mainVideosCount) }} جلسه در کاویمو آپلود شده‌اند)
+                            ({{ to_persian($uploadedVideosCountToStreamService) }} از {{ to_persian($mainVideosCount) }} جلسه آپلود شده‌اند)
                         </span>
 
                     <form action="{{ route('lms.product.upload-to-stream-service', $product->id) }}" method="post"

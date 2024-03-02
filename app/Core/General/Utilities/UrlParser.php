@@ -3,7 +3,6 @@
 namespace App\Core\General\Utilities;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\BaseModel;
 use stdClass;
 
 class UrlParser

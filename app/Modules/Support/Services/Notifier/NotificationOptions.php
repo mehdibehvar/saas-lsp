@@ -49,7 +49,7 @@ class NotificationOptions
         }
 
         if (!$this->empty('email')) {
-            $channels[] = 'mail';
+            $channels[] = 'email';
         }
 
         return $channels;

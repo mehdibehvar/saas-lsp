@@ -25,7 +25,7 @@
                         }, 120000);</script>
                 @endif
             @else
-                <video id="video-js" class="video-js w-100" controls preload="auto" data-setup='{}'>
+                <video id="video-js" class="video-js w-100 vjs-16-9" controls preload="auto">
                     <source src="{{ str_replace('/dev', '', $attachment->full_url) }}" type="video/mp4" />
                     <p class="vjs-no-js">
                         To view this video please enable JavaScript, and consider upgrading to a

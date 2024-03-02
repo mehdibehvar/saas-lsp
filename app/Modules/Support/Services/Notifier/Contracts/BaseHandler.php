@@ -17,18 +17,21 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Services\Notifier\Contracts;
 
+use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\Notify\DTOs\NotificationDto;
-use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Services\Notifications\NotificationCreator;
-use App\Core\Notify\Utilities\NotificationChecker;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\NotificationTiming;
+use App\Core\Notify\Enums\TimingType;
+use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Services\Notifier\NotificationOptions;
 use Carbon\Carbon;
+use Closure;
 use Illuminate\Database\Eloquent\Collection;
 
 abstract class BaseHandler
@@ -43,6 +46,24 @@ abstract class BaseHandler
 
     abstract public function send(): bool;
 
+    public function getSmsMessage(): string
+    {
+        return TextVariableInjector::inject(
+            $this->customVariables(),
+            $this->topic,
+            (string)$this->options->get('sms_content')
+        );
+    }
+
+    public function getEmailMessage(): string
+    {
+        return TextVariableInjector::inject(
+            $this->customVariables(),
+            $this->topic,
+            (string)$this->options->get('email_content')
+        );
+    }
+
     public function getProduct(): ?Product
     {
         if ($this->topic->entity instanceof Product) {
@@ -52,7 +73,7 @@ abstract class BaseHandler
         return $this->topic->entity->product;
     }
 
-    protected function sendDelayedNotification(User $user, Carbon $sendAt, \Closure $condition): void
+    protected function sendDelayedNotification(User $user, Carbon $sendAt, Closure $condition): void
     {
         $notificationHandler = $this;
         dispatch(static function () use ($notificationHandler, $user, $condition): void {
@@ -64,26 +85,26 @@ abstract class BaseHandler
         })->delay($sendAt);
     }
 
-    protected function createNotifications(?User $user): void
+    protected function createNotifications(?User $user, ?Carbon $sendAt = null): void
     {
         if ($user === null) {
             return;
         }
-        foreach ($this->options->channels() as $channel) {
-            $notificationChannel = NotificationChannel::from($channel);
-            if (! NotificationChecker::isPossibleToSendNotification($notificationChannel, $user)) {
-                continue;
-            }
-            $this->createNotification($notificationChannel, $user);
-        }
+        $content = (new NotificationContent($this->options->channels(), $this->getNotificationTitle()))
+            ->setSubject($this->options->get('email_title', 'اطلاع رسانی'))
+            ->setMailContent($this->getEmailMessage())
+            ->setSmsContent($this->getSmsMessage());
+        $notificationData = (new NotificationData($content, [$user->id], NotificationType::Support))
+            ->setTiming(NotificationTiming::resolved(TimingType::SpecialDate, $sendAt));
+        resolve(NotificationCreator::class)
+            ->handle($notificationData);
     }
 
     protected function getMainTeacher(): ?User
     {
-        if (! $this->needSendNotifyForMainTeacher()) {
+        if (!$this->ifNeedSendNotificationForMainTeacher()) {
             return null;
         }
-
         $product = $this->getProduct();
 
         return $product->mainTeacherFaculty()->first();
@@ -92,10 +113,9 @@ abstract class BaseHandler
     protected function getMentors(): Collection
     {
         $mentorCount = $this->options->get('mentor_count', 1);
-        if (! $this->needSendNotifyForMentors($mentorCount)) {
+        if (!$this->ifNeedSendNotificationForMentors($mentorCount)) {
             return new Collection();
         }
-
         $product = $this->getProduct();
 
         return $product->mentorFaculty()
@@ -105,28 +125,11 @@ abstract class BaseHandler
             ->get();
     }
 
-    private function createNotification(NotificationChannel $notificationChannel, User $user): void
-    {
-        $templateNotification = $notificationChannel->getNotificationTemplate();
-        $templateNotification->setMessages([
-            config('app.locale') => $this->getMessage($notificationChannel),
-        ]);
-        $notificationDto = (new NotificationDto($templateNotification))
-            ->setTitle($this->getNotifyTitle())
-            ->setSubject($this->options->get('email_title', 'اطلاع رسانی'))
-            ->setType($notificationChannel->getNotificationType()->name)
-            ->setUsers([$user->id]);
-
-        resolve(NotificationCreator::class)
-            ->create($notificationDto);
-    }
-
-    private function needSendNotifyForMentors(mixed $mentorCount): bool
+    private function ifNeedSendNotificationForMentors(mixed $mentorCount): bool
     {
         if ($this->options->empty('send_to_mentors')) {
             return false;
         }
-
         if ($mentorCount <= 0) {
             return false;
         }
@@ -135,33 +138,13 @@ abstract class BaseHandler
             || $this->topic->entity instanceof ProductItem;
     }
 
-    private function needSendNotifyForMainTeacher(): bool
+    private function ifNeedSendNotificationForMainTeacher(): bool
     {
-        return ! $this->options->empty('send_to_teachers')
+        return !$this->options->empty('send_to_teachers')
             && ($this->topic->entity instanceof Product || $this->topic->entity instanceof ProductItem);
     }
 
-    /**
-     * @throws \RuntimeException
-     */
-    private function getMessage(NotificationChannel $channel): string
-    {
-        $message = match ($channel) {
-            NotificationChannel::MAIL => $this->options->get('email_content'),
-            NotificationChannel::SMS => $this->options->get('sms_content'),
-            NotificationChannel::TELEGRAM, NotificationChannel::APP => throw new \RuntimeException(
-                'Invalid channel for Support notifier!'
-            ),
-        };
-
-        if ($message === null) {
-            throw new \RuntimeException('The content message is empty!');
-        }
-
-        return $this->compileMessage($message);
-    }
-
-    private function getNotifyTitle(): string
+    private function getNotificationTitle(): string
     {
         return match ($this->keyOption) {
             'topics' => 'ایجاد تاپیک جدید',
@@ -171,28 +154,16 @@ abstract class BaseHandler
         };
     }
 
-    private function compileMessage($message)
-    {
-        foreach ($this->customVariables() as $key => $callback) {
-            if (! \is_callable($callback)) {
-                continue;
-            }
-            $message = str_replace("#{$key}#", (string) $callback($this->topic), $message);
-        }
-
-        return $message;
-    }
-
     private function customVariables(): array
     {
         return [
-            'topic.title' => static function (Topic $topic) {
+            '#topic.title#' => static function (Topic $topic) {
                 return $topic->title;
             },
-            'topic.creator.display_name' => static function (Topic $topic) {
+            '#topic.creator.display_name#' => static function (Topic $topic) {
                 return $topic->creator->display_name;
             },
-            'topic.url' => static function (Topic $topic) {
+            '#topic.url#' => static function (Topic $topic) {
                 return UrlParser::parse($topic, setting('support_topic_url_variabled'));
             },
         ];

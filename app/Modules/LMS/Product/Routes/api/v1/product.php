@@ -11,7 +11,6 @@ Route::prefix('lms/product')->middleware('auth:sanctum')->name('api.lms.product.
     Route::post('{product:id}/chapter', [ProductEditorController::class, 'addChapter'])->name('chapter.add');
     Route::post('{product:id}/item', [ProductEditorController::class, 'addItem'])->name('item.add');
     Route::put('{product:id}/sort', [ProductEditorController::class, 'sort'])->name('sort');
-    Route::post('{product:id}/assessment', [ProductEditorController::class, 'addAssessment'])->name('assessment.add');
     Route::get('{product:id}/search-chapters', [ProductEditorController::class, 'searchThroughTheChapters'])->name('chapter.search');
     Route::post('{product:id}/import-chapter', [ProductEditorController::class, 'importChapter'])->name('chapter.import');
     Route::get('{product:id}/chapter/{id}/stats', [ProductController::class, 'chapterStats']);

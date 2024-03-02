@@ -63,7 +63,7 @@ class PayFlowManager
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage() :
                 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
-            $this->updateToUnpaid(PaymentErrorCode::PAY_FAILED, $e->getMessage());
+            $this->storeError(PaymentErrorCode::PAY_FAILED, $e->getMessage());
             event(new PaymentFailed($this->payment, $user));
 
             return new PaymentTransferObject(
@@ -80,10 +80,6 @@ class PayFlowManager
         $user = $this->payment->cart->user;
         $redirectUrl = $this->getRedirectUrl();
 
-        if ($this->payment->status->isPaid()) {
-            return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.');
-        }
-
         if (! $this->hasher->isHashValid($hash, $this->payment)) {
             return $this->handleInvalidHash($redirectUrl);
         }
@@ -93,6 +89,14 @@ class PayFlowManager
         }
 
         DB::beginTransaction();
+        $this->payment = Payment::query()
+            ->lockForUpdate()
+            ->find($this->payment->id);
+        if ($this->payment->status->isPaid()) {
+            DB::commit();
+
+            return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.');
+        }
         try {
             $this->updateToPaid($this->verifyPayRequest(), $params);
             event(new PaymentPaid($this->payment, $user));
@@ -107,13 +111,23 @@ class PayFlowManager
                 $this->payment->source_device
             );
         } catch (Exception $e) {
+            if (str_contains(strtolower($e->getMessage()), 'verified')
+                // For the wrong response of Zibal gateway.
+                || str_contains(strtolower($e->getMessage()), 'verifed')) {
+                return new PaymentTransferObject(
+                    $redirectUrl,
+                    PaymentTransferObject::SUCCESS,
+                    'پرداخت با موفقیت انجام شد.',
+                    $this->payment->source_device
+                );
+            }
             DB::rollBack();
 
             if (! $e instanceof InvalidPaymentException) {
                 Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             }
 
-            $this->updateToUnpaid(PaymentErrorCode::VERIFY_FAILED, $e->getMessage(), $params);
+            $this->storeError(PaymentErrorCode::VERIFY_FAILED, $e->getMessage(), $params);
             event(new PaymentFailed($this->payment, $user));
 
             $message = $e instanceof InvalidPaymentException ? $e->getMessage() :
@@ -151,7 +165,7 @@ class PayFlowManager
 
     private function handleInvalidHash(string $redirectUrl): PaymentTransferObject
     {
-        $this->updateToUnpaid(PaymentErrorCode::HASH_FAILED);
+        $this->storeError(PaymentErrorCode::HASH_FAILED);
         event(new PaymentFailed($this->payment, $this->payment->cart->user));
 
         return new PaymentTransferObject(
@@ -212,7 +226,7 @@ class PayFlowManager
 
     private function handleConflictPrice(string $redirectUrl): PaymentTransferObject
     {
-        $this->updateToUnpaid(PaymentErrorCode::PRICE_FAILED);
+        $this->storeError(PaymentErrorCode::PRICE_FAILED);
         event(new PaymentFailed($this->payment, $this->payment->cart->user));
 
         return new PaymentTransferObject(
@@ -244,7 +258,7 @@ class PayFlowManager
     private function getCallbackUrl(): string
     {
         return route(
-            'payment.callback',
+            'payment.verify',
             [
                 'payment' => $this->payment->id,
                 'hash' => $this->hasher->makeHash($this->payment),
@@ -252,14 +266,11 @@ class PayFlowManager
         );
     }
 
-    private function updateToUnpaid(PaymentErrorCode $errorCode, string $errorMessage = null, array $params = []): void
+    private function storeError(PaymentErrorCode $errorCode, string $errorMessage = null, array $params = []): void
     {
-        $this->payment->ref_id = null;
         $this->payment->params = $params;
         $this->payment->addErrorMessage($errorMessage ?? $errorCode->toPersian());
         $this->payment->error_code = $errorCode;
-        $this->payment->verified_at = null;
-        $this->payment->status = PaymentStatus::UNPAID;
         $this->payment->save();
     }
 

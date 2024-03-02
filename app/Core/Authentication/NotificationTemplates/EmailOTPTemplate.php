@@ -17,14 +17,19 @@ declare(strict_types = 1);
 
 namespace App\Core\Authentication\NotificationTemplates;
 
+use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationTemplateType;
-use App\Core\Notify\Services\Notifications\Contracts\EmailTemplateAbstract;
+use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
 
 class EmailOTPTemplate extends EmailTemplateAbstract
 {
     protected const TEMPLATE_NAME = 'OTPTemplate';
 
     protected null|string $templateIdentifier = null;
+
+    protected string $mailSubject = 'کد یکبار مصرف';
+
+    protected EmailTheme $theme = EmailTheme::Default;
 
     public function __construct(
         protected string $token
@@ -45,6 +50,9 @@ class EmailOTPTemplate extends EmailTemplateAbstract
 
     public function getTemplate(): string
     {
-        return 'Otp notification \n <p>code: <strong>{{token}}</strong></p>';
+        return sprintf(
+            '%s: <span style="font-weight: bold;font-size:18px;font-family:Roboto !important">{{token}}</span>',
+            'کدیکبار مصرف'
+        );
     }
 }

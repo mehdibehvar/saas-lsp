@@ -19,5 +19,9 @@ namespace App\Core\General\Services\CustomSelect\Contracts;
 
 interface Selector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array;
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array;
+
+    public function getDefaultItems(array $defaults): array;
+
+    public function findUserIds(array $userIds): array;
 }

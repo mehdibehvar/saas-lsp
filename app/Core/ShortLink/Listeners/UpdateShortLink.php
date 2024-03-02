@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,7 +27,6 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\EntitiesUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Exceptions\LSPInvalidData;
-use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
 use App\Modules\HLMS\Events\CourseUpdated;
@@ -41,9 +40,7 @@ class UpdateShortLink implements ShouldQueue
 
     public function __construct(
         private readonly LinkShortener $shortener
-    )
-    {
-    }
+    ) {}
 
     public function handle(BusinessEvent $event): void
     {
@@ -53,16 +50,17 @@ class UpdateShortLink implements ShouldQueue
 
         $this->validateEvent($event);
 
-        $entity = BusinessEventUtil::getEntity($event);
+        $entity    = BusinessEventUtil::getEntity($event);
         $shortLink = EntitiesUtility::findShortLink($entity);
         // If there is no link for the entity, the process terminates.
         if (!$shortLink) {
             return;
         }
-        $url = EventsUtility::getUrl($event);
+        $url = EventsUtility::getUrl($entity);
         // If the url of the entity has not changed, the process terminates.
         if ($shortLink->url === $url) {
             $this->addEntityToShortLink($entity, $shortLink);
+
             return;
         }
 
@@ -90,7 +88,8 @@ class UpdateShortLink implements ShouldQueue
     {
         return (new LinkData($url))
             ->setEntityId($entity->getKey())
-            ->setEntityType($entity->getMorphClass());
+            ->setEntityType($entity->getMorphClass())
+        ;
     }
 
     private function validateEvent($event): void

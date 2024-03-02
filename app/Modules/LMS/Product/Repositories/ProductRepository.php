@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Repositories;
 
+use App\Modules\LMS\Product\Criterias\SumDurationCriteria;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Repositories\BaseRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 class ProductRepository extends BaseRepository
 {
@@ -46,5 +48,15 @@ class ProductRepository extends BaseRepository
     public function model()
     {
         return Product::class;
+    }
+
+    public function getProductDurationSumByProductTypes(array $types): Collection
+    {
+        return $this->newQuery()
+            ->where('is_on_sale', true)
+            ->whereIn('type', $types)
+            ->pushCriteria(resolve(SumDurationCriteria::class))
+            ->get()
+        ;
     }
 }

@@ -47,6 +47,10 @@ class HookController extends BaseClientAPIController
             ->where('status', HookStatus::Published)
             ->first();
 
+        if(!$model){
+            return $this->response->notFound();
+        }
+
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 

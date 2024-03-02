@@ -1,7 +1,13 @@
 version: '3'
-name: ${CONTAINER_NAME}
+# name: ${CONTAINER_NAME}
 services:
     app:
+        build:
+            args:
+                user: "${UID}:${GID}"
+                uid: ${UID}
+            context: ./
+            dockerfile: Dockerfile
         image: lsp_base_image:latest
         container_name: ${CONTAINER_NAME}_app
         restart: unless-stopped

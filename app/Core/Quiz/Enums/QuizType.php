@@ -8,7 +8,7 @@ enum QuizType: string
     case MultiChoice = 'multi_choice';
     case Descriptive = 'descriptive';
 
-    public function toPersian()
+    public function toPersian(): string
     {
         return match ($this) {
             self::MultiChoice => 'چند گزینه ای',

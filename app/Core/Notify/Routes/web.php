@@ -15,62 +15,80 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Entities\NotificationMessage;
-use App\Core\Notify\Http\Controllers\NotificationInstantController;
-use App\Core\Notify\Http\Controllers\NotificationMessageController;
+use App\Core\Notify\Entities\MassNotification;
+use App\Core\Notify\Entities\EventNotification;
+use App\Core\Notify\Http\Controllers\MassNotificationController;
+use App\Core\Notify\Http\Controllers\EventNotificationController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('core/notification-templates')
-    ->name('core.notificationMessage.')
+Route::prefix('core/event-notifications')
+    ->name('core.eventNotification.')
     ->group(static function (): void {
-        Route::get('list', [NotificationMessageController::class, 'list'])
-            ->can('viewAny', NotificationMessage::class)
+        Route::get('list', [EventNotificationController::class, 'list'])
+            ->can('viewAny', EventNotification::class)
             ->name('list')
         ;
 
-        Route::get('add', [NotificationMessageController::class, 'add'])
-            ->can('create', NotificationMessage::class)
+        Route::get('add', [EventNotificationController::class, 'add'])
+            ->can('create', EventNotification::class)
             ->name('add')
         ;
 
-        Route::post('add', [NotificationMessageController::class, 'createOrUpdate'])
-            ->can('create', NotificationMessage::class)
+        Route::post('add', [EventNotificationController::class, 'createOrUpdate'])
+            ->can('create', EventNotification::class)
             ->name('store')
         ;
 
-        Route::post('update-form', [NotificationMessageController::class, 'updateForm'])
-            ->can('create', NotificationMessage::class)
+        Route::post('update-form', [EventNotificationController::class, 'updateForm'])
+            ->can('create', EventNotification::class)
             ->name('updateForm')
         ;
 
-        Route::get('{notificationMessage}/edit', [NotificationMessageController::class, 'edit'])
-            ->can('update', 'notificationMessage')
+        Route::get('{eventNotification}/edit', [EventNotificationController::class, 'edit'])
+            ->can('update', 'eventNotification')
             ->name('edit')
         ;
 
-        Route::post('{notificationMessage}/edit', [NotificationMessageController::class, 'createOrUpdate'])
-            ->can('update', 'notificationMessage')
+        Route::post('{eventNotification}/edit', [EventNotificationController::class, 'createOrUpdate'])
+            ->can('update', 'eventNotification')
             ->name('update')
         ;
 
-        Route::post('{notificationMessage}/delete', [NotificationMessageController::class, 'delete'])
-            ->can('delete', 'notificationMessage')
+        Route::post('{eventNotification}/delete', [EventNotificationController::class, 'delete'])
+            ->can('delete', 'eventNotification')
             ->name('delete')
         ;
     })
 ;
 
-Route::prefix('core/notification-instant')
-    ->name('core.notification-instant.')
+Route::prefix('core/mass-notifications')
+    ->name('core.mass-notifications.')
     ->group(static function (): void {
-        Route::get('add', [NotificationInstantController::class, 'add'])
+        Route::get('add', [MassNotificationController::class, 'add'])
+            ->can('create', MassNotification::class)
             ->name('add')
         ;
 
-        Route::post('send', [NotificationInstantController::class, 'send'])
-            ->name('send')
+        Route::post('add', [MassNotificationController::class, 'createOrUpdate'])
+            ->can('create', MassNotification::class)
+            ->name('store')
         ;
 
-        Route::get('get-for-select/entities', [NotificationInstantController::class, 'getForSelect'])
-            ->name('getForSelect');
+        Route::get('{massNotification}/edit', [MassNotificationController::class, 'editForm'])
+            ->can('update', 'massNotification')
+            ->name('edit')
+        ;
+
+        Route::post('{massNotification}/edit', [MassNotificationController::class, 'createOrUpdate'])
+            ->can('update', 'massNotification')
+            ->name('update')
+        ;
+
+        Route::post('test/send', [MassNotificationController::class, 'testSend'])
+            ->name('testSend')
+        ;
+
+        Route::get('get-for-select/entities', [MassNotificationController::class, 'getForSelect'])
+            ->name('getForSelect')
+        ;
     });

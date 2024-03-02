@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Entities\NotificationTemplate;
-use App\Core\Notify\Services\Notifications\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Repositories\BaseRepository;
 
 class NotificationTemplateRepository extends BaseRepository

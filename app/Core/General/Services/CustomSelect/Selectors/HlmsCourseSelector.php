@@ -22,10 +22,10 @@ use App\Modules\HLMS\Entities\Course;
 
 class HlmsCourseSelector extends BaseSelector
 {
-    public function getItems(int $perPage, ?string $searchKey = null): array
+    public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data        = [];
-        $courseTable = (new Course())->getTable();
+        $courseTable = (new Course)->getTable();
         $result      = Course::search($searchKey)
             ->select(['id', 'name_fa as title'])
             ->paginate($perPage)
@@ -38,5 +38,28 @@ class HlmsCourseSelector extends BaseSelector
         }
 
         return $data;
+    }
+
+    public function getDefaultItems(array $defaults): array
+    {
+        $courseTable = (new Course)->getTable();
+        $data   = [];
+        $result = Course::query()
+            ->select(['id as key', 'name_fa as value'])
+            ->whereIn('id', $defaults)
+            ->pluck('value', 'key')
+            ->toArray();
+
+        foreach ($result as $key => $value) {
+            $data["{$courseTable}{$this->keySeparator}{$key}"] = "{$this->prefix}{$this->valueSeparator}{$value}";
+        }
+
+        return $data;
+    }
+
+    // TODO: implement findUserIds method.
+    public function findUserIds(array $userIds): array
+    {
+        return [];
     }
 }

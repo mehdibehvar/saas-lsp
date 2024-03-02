@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -39,10 +39,8 @@ class OrderFilter extends EntityFilter
                         ->orWhere('email', 'like', "%{$searchKey}%")
                         ->orWhere('display_name', 'like', "%{$searchKey}%")
                         ->orWhere('real_name', 'like', "%{$searchKey}%")
-                        ->orWhere('slug', 'like', "%{$searchKey}%")
-                    ;
-                })
-            ;
+                        ->orWhere('slug', 'like', "%{$searchKey}%");
+                });
         });
 
         return $this;
@@ -52,6 +50,36 @@ class OrderFilter extends EntityFilter
     {
         if ($request->filled('payment_status')) {
             $this->query->where('payment_status', $request->get('payment_status'));
+        }
+
+        return $this;
+    }
+
+    public function byCustomStatus(Request $request): static
+    {
+        if ($request->filled('csi')) {
+            $this->query->whereHas('status', function ($q) use ($request) {
+                $customStatusId = $request->get('csi');
+                if (is_array($customStatusId)) {
+                    return $q->whereIn('position', $customStatusId);
+                }
+                return $q->where('position', $customStatusId);
+            });
+        }
+
+        return $this;
+    }
+
+    public function byProductIds(Request $request): static
+    {
+        if ($request->filled('pids')) {
+            $this->query->whereHas('cart.items', function ($q) use ($request) {
+                $productIds = $request->get('pids');
+                if (is_array($productIds)) {
+                    return $q->whereIn('entity_id', $productIds);
+                }
+                return $q->where('entity_id', $productIds);
+            });
         }
 
         return $this;

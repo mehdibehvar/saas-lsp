@@ -8,7 +8,7 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @property-read Payment $payment
+ * @property-read Payment $resource
  */
 class PaymentResource extends JsonResource
 {

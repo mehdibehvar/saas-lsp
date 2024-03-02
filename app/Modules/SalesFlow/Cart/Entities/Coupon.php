@@ -35,7 +35,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 /**
@@ -84,9 +83,26 @@ class Coupon extends BaseModel
 
     protected $dates = ['expires_at'];
 
-    public static function newLabel(): string
+    public static function newLabel(string $prefix = '', ?int $maxLabelLen = null, $tryTimes = 0): string
     {
-        return strtolower(Str::random(8));
+        if (null === $maxLabelLen) {
+            $maxLabelLen = config('coupon.max_label_len');
+        }
+        $strLen = max($maxLabelLen - strlen($prefix), 2);
+        $label = $prefix . strtolower(Str::random($strLen));
+        if (self::query()
+            ->where('label', '=', $label)
+            ->exists()) {
+            if ($tryTimes > 3) {
+                ++$maxLabelLen;
+                $tryTimes = 0;
+            } else {
+                ++$tryTimes;
+            }
+            return self::newLabel($prefix, $maxLabelLen, $tryTimes);
+        }
+
+        return $label;
     }
 
     public function prepareCoupon(CouponData $couponData)
@@ -179,6 +195,14 @@ class Coupon extends BaseModel
     public function items(): HasMany
     {
         return $this->hasMany(CartItem::class, 'coupon_id');
+    }
+
+    public function paidItems(): HasMany
+    {
+        return $this->items()
+            ->whereHas('cart', function (Builder $query) {
+                $query->where('status', CartStatus::PAID);
+            });
     }
 
     public function ownerEntity(): MorphTo

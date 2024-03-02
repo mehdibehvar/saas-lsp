@@ -25,7 +25,6 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -35,13 +34,13 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -113,6 +112,11 @@ class Product extends BaseModel
     protected $dates = ['starts_at', 'sale_starts_at'];
 
     protected $guarded = [];
+
+    protected $appends = [
+        'attachment_duration_sum',
+        'banner_url'
+    ];
 
     protected $fillable = [
         'type', 'supertype', 'age_range', 'support_type', 'slug',
@@ -308,6 +312,15 @@ class Product extends BaseModel
     }
 
     // Accessors
+
+    public function attachmentDurationSum(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => $this->meta['attachment_duration_sum'] ?? null,
+            set: fn($value) => $this->meta['attachment_duration_sum'] = $value,
+        );
+    }
+
     public function getPersonasDetailAttribute(): array
     {
         $personaIds = $this->persona_ids ?? [];
@@ -536,16 +549,6 @@ class Product extends BaseModel
         return (int) ($this->meta['attachment_duration_sum'] ?? 0);
     }
 
-    public function getScreenUrlAttribute(): string
-    {
-        return route('course.start', $this->slug);
-    }
-
-    public function getChaptersUrlAttribute(): string
-    {
-        return route('course.chapters', $this->slug);
-    }
-
     public function getCategoryAttribute()
     {
         return $this->terms->where('id', $this->attributes['category_id'] ?? null)->first() ?? null;
@@ -611,11 +614,6 @@ class Product extends BaseModel
         return $this->morphToMany(Term::class, 'entity', 'termmables')
             ->withPivot(['is_main', 'term_type'])
         ;
-    }
-
-    public function assessment(): HasOne
-    {
-        return $this->hasOne(Assessment::class, 'product_id');
     }
 
     public function items(): HasMany

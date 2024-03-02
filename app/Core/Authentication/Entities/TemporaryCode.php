@@ -30,9 +30,14 @@ class TemporaryCode extends BaseModel
 
     protected $guarded = ['id'];
 
-    protected $dates = ['expires_at'];
+    protected $dates = [
+        'expires_at',
+    ];
 
-    protected $casts = ['type' => TemporaryCodeTypes::class];
+    protected $casts = [
+        'type' => TemporaryCodeTypes::class,
+        'code' => 'string',
+    ];
 
     public array $protectedFields = [
         'value',

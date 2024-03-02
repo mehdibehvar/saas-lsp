@@ -4,18 +4,19 @@
             <div class="scrollable">
                 <div class="list-col lg">
                     <div class="d-flex">
-                        <span class="text-primary ms-2">{{ implode(', ', $notification->channels) }}:</span><span>{{ $notification->title }}</span>
+                        <span class="text-primary ms-2">{{ implode(', ', $eventNotification->notification->channels) }}:</span>
+                        <span>{{ $eventNotification->title }}</span>
                     </div>
                 </div>
             </div>
 
-            <div class="list-col sm {{ $notification->is_active ? 'text-success' : 'text-danger' }}">
-                {{ $notification->is_active ? 'فعال' : 'غیرفعال' }}
+            <div class="list-col sm {{ $eventNotification->is_active ? 'text-success' : 'text-danger' }}">
+                {{ $eventNotification->is_active ? 'فعال' : 'غیرفعال' }}
             </div>
 
             <span data-jsc="footer.edit-notification" class="row-icon btn-circle sm si-edit-3"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.notificationMessage.delete', $notification->id) }}","backurl":"{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ route('core.eventNotification.delete', $eventNotification->id) }}","backurl":"{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
         </div>
 
         <div class="footer edit-notification">

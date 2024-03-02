@@ -19,6 +19,7 @@ namespace App\Providers;
 
 use App\Core\Platform\Entities\Platform;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -50,7 +51,11 @@ class AppServiceProvider extends ServiceProvider
         //            'lms_products' => Product::class,
         //            'lms_product_items' => ProductItem::class,
         //        ]);
-        Vite::macro('image', static function (string $asset) {
+
+        #######################################################################
+        # WARNING: never put static here! macro can not access static function
+        #######################################################################
+        Vite::macro('image', function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {
@@ -72,6 +77,10 @@ class AppServiceProvider extends ServiceProvider
                 ]);
             });
         }
+
+        $trans = Carbon::getTranslator();
+        $trans->addResource('array', require base_path('resources/lang/fa/carbon.php'), 'fa');
+        $trans->setLocale('fa');
 
         // issue: https://github.com/laravel/framework/pull/39210
         // solution: https://github.com/Sy-Dante/laravel-eloquent-with-not-overwritten

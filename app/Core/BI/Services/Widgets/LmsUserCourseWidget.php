@@ -35,10 +35,10 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
         foreach ($enrollments as $enrollment) {
             $course->addCourse(
                 $enrollment->entity->title,
-                ! empty($enrollment->entity->color) ? $enrollment->entity->color : ColorEnum::Primary->toVarName(),
+                ! empty($enrollment->entity->meta['color']) ? $enrollment->entity->meta['color'] : ColorEnum::Primary->toVarName(),
                 (int) $enrollment->progress_percent,
-                $enrollment->entity->chapters_url,
-                $enrollment->entity->screen_url,
+                route('course.chapters', $enrollment->entity->slug),
+                route('course.resume', $enrollment->entity->slug),
                 empty($enrollment->entity->banner_url) ? null : $enrollment->entity->banner_url,
                 Vite::asset('resources/assets/img/thumbnail.png')
             );

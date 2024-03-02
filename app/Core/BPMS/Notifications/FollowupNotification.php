@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Notifications;
 
 use App\Core\BPMS\Entities\Followup;
+use App\Core\General\Utilities\TextVariableInjector;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -26,12 +27,21 @@ class FollowupNotification extends Notification implements ShouldQueue
 
     public function toMail($notifiable)
     {
-        $content = $this->compileMessage($this->followup->payload['content']);
+        $content = TextVariableInjector::inject(
+            $this->getCustomVariables(),
+            $this->followup,
+            $this->followup->payload['content']
+        );
+        $title = TextVariableInjector::inject(
+            $this->getCustomVariables(),
+            $this->followup,
+            $this->followup->payload['email_title']
+        );
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
         return (new MailMessage())
             ->from(config('mail.from.address'), config('mail.from.name'))
-            ->subject($this->compileMessage($this->followup->payload['email_title']))
+            ->subject($title)
             ->markdown('vendor.notifications.email', [
                 'level' => null,
                 'introLines' => $lines,
@@ -44,7 +54,11 @@ class FollowupNotification extends Notification implements ShouldQueue
         return [
             'pattern' => '',
             'to' => [$notifiable->mobile ?? $this->followup->task->mobile],
-            'message' => $this->compileMessage($this->followup->payload['content']),
+            'message' => TextVariableInjector::inject(
+                $this->getCustomVariables(),
+                $this->followup,
+                $this->followup->payload['content']
+            ),
             'data' => [
                 '%token' => '',
                 '%token2' => '',
@@ -54,29 +68,21 @@ class FollowupNotification extends Notification implements ShouldQueue
         ];
     }
 
-    private function compileMessage($message)
+    private function getCustomVariables(): array
     {
-        $customVariableKeys = [
-            'user.id' => function (Followup $followup) {
+        return [
+            '#user.id#' => function (Followup $followup) {
                 return $followup->task->user?->id;
             },
-            'user.display_name' => function (Followup $followup) {
+            '#user.display_name#' => function (Followup $followup) {
                 return $followup->task->username;
             },
-            'user.email' => function (Followup $followup) {
+            '#user.email#' => function (Followup $followup) {
                 return $followup->task->email;
             },
-            'user.mobile' => function (Followup $followup) {
+            '#user.mobile#' => function (Followup $followup) {
                 return $followup->task->mobile;
             },
         ];
-        foreach ($customVariableKeys as $key => $callback) {
-            if (! is_callable($callback)) {
-                continue;
-            }
-            $message = str_replace("#{$key}#", (string) $callback($this->followup), $message);
-        }
-
-        return $message;
     }
 }
