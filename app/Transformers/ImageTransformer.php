@@ -14,34 +14,27 @@ class ImageTransformer extends BaseTransformer
 
     public function transform($model): array | Collection | null
     {
-        return is_string($model) ? $this->fromPath($model) : $this->fromModel($model);
+        if (is_string($model)) {
+            $url = $model;
+        } else {
+            $url = $model->url;
+        }
+
+        $parsedUrl = parse_url($url);
+
+        if (! isset($parsedUrl['scheme']) && ! isset($parsedUrl['host'])) {
+            $url = storage_url($url);
+        }
+
+        return $this->transformUrl($url);
     }
 
-    private function fromPath($model)
+    private function transformUrl($url)
     {
-        $url = storage_url($model);
         $info = @getimagesize($url);
         $this->setMain(
             [
                 'id'     => null,
-                'path'   => preg_replace('#^.+://[^/]+#', '', $url),
-                'url'    => $url,
-                'width'  => $info[0] ?? 0,
-                'height' => $info[1] ?? 0,
-            ]
-        );
-
-        return $this->data;
-    }
-
-    private function fromModel($model)
-    {
-        $url = storage_url($model->url);
-        $info = @getimagesize($url);
-
-        $this->setMain(
-            [
-                'id'     => $model->id,
                 'path'   => preg_replace('#^.+://[^/]+#', '', $url),
                 'url'    => $url,
                 'width'  => $info[0] ?? 0,
