@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -57,27 +57,27 @@ use App\Providers\EventServiceProvider;
 class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        AnswerCorrected::class => [UpdateAnswersheet::class],
-        RateIsGiven::class => [ApplyRateToEntityType::class],
-        TaskUpdated::class => [RegisterChangesTaskFollowup::class],
-        PostCreated::class => [CreateShortLink::class],
-        PostUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
-        ProductCreated::class => [CreateShortLink::class],
-        ProductUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
-        CourseCreated::class => [CreateShortLink::class],
-        CourseUpdated::class => [CreateShortLink::class, UpdateShortLink::class],
-        TopicCreated::class => [CreateShortLink::class],
-        SalesFlowCompleted::class => [RegisterTaskPaymentInfo::class],
-        HookCreated::class => [CreateShortLink::class, CreateShortLinkForHookFile::class, CreateHookFileCache::class],
-        HookUpdated::class => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class, UpdateHookFileCache::class],
+        AnswerCorrected::class     => [UpdateAnswersheet::class],
+        RateIsGiven::class         => [ApplyRateToEntityType::class],
+        TaskUpdated::class         => [RegisterChangesTaskFollowup::class],
+        PostCreated::class         => [CreateShortLink::class],
+        PostUpdated::class         => [CreateShortLink::class, UpdateShortLink::class],
+        ProductCreated::class      => [CreateShortLink::class],
+        ProductUpdated::class      => [CreateShortLink::class, UpdateShortLink::class],
+        CourseCreated::class       => [CreateShortLink::class],
+        CourseUpdated::class       => [CreateShortLink::class, UpdateShortLink::class],
+        TopicCreated::class        => [CreateShortLink::class],
+        SalesFlowCompleted::class  => [RegisterTaskPaymentInfo::class],
+        HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class, CreateHookFileCache::class],
+        HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class, UpdateHookFileCache::class],
         HookDownloadCreated::class => [SendDownloadHookFile::class],
     ];
 
     protected $observers = [
-        User::class => [UserObserver::class],
-        Answer::class => [AnswerObserver::class],
+        User::class     => [UserObserver::class],
+        Answer::class   => [AnswerObserver::class],
         Question::class => [QuestionObserver::class],
         Followup::class => [FollowupObserver::class],
-        Task::class => [TaskObserver::class],
+        Task::class     => [TaskObserver::class],
     ];
 }
