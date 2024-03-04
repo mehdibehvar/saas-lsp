@@ -160,7 +160,7 @@ const getCategory = async () => {
 }
 const getAttributes = async (categoryId, isEffectiveInPrice, template) => {
     try {
-        const res = await axios.get(route('core.attribute.api.admin.v3.attribute.all-attribute', {
+        const res = await axios.get(route('core.attribute.api.admin.v3.attribute.all', {
             term_id: categoryId,
             is_effective_in_price: isEffectiveInPrice,
             template: template

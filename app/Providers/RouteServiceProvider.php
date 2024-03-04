@@ -61,7 +61,7 @@ class RouteServiceProvider extends ServiceProvider
                 foreach (['admin', 'client'] as $side) {
                     list($dir, $routeName) = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
                     Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
-                      //  ->middleware('api')
+                        ->middleware('api')
                         ->name($routeName."api.$side.$version.")
                         ->group($dir);
                 }

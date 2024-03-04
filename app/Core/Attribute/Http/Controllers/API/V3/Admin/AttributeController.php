@@ -107,7 +107,7 @@ class AttributeController extends BaseAdminAPIController
         return $this->response->success();
     }
 
-    public function allAttribute($termId, AttributeForTermRequest $request): JsonResponse
+    public function getAllAttributesForEntity($termId, AttributeForTermRequest $request): JsonResponse
     {
         $term = $this->termRepository->find($termId);
         $attributes = $this->attributeRepository
