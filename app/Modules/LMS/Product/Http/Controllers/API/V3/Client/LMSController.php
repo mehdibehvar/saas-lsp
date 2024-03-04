@@ -23,6 +23,8 @@ use App\Modules\LMS\Product\Criterias\GroupByTypeAndCountCriteria;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\LMSStatTransformer;
 use App\Modules\LMS\Product\Repositories\ProductItemRepository;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
+use App\Core\User\Repositories\UserRepository;
+use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -32,6 +34,8 @@ class LMSController extends BaseClientAPIController
         ProductRepository $productRepository,
         private ProductItemRepository $productItemRepository,
         private ProductFacultyRepository $productFacultyRepository,
+        private UserRepository $userRepository,
+        private EnrollmentRepository $enrollmentRepository,
         LMSStatTransformer $transformer,
     ) {
         parent::__construct($productRepository, $transformer);
@@ -53,6 +57,10 @@ class LMSController extends BaseClientAPIController
 
         $faculty = $this->productFacultyRepository->getFacultyCountByProductTypes($productTypes);
 
-        return $this->response->success($this->transformer->transformer($products, $items, $productDurations, $faculty));
+        $users = $this->userRepository->all();
+
+        $students = $this->enrollmentRepository->all();
+
+        return $this->response->success($this->transformer->transformer($products, $items, $productDurations, $faculty, $users, $students));
     }
 }
