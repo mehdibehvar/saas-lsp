@@ -20,7 +20,6 @@ namespace App\Modules\LMS\Product\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Relations\HasCustomRelations;
-use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -48,6 +47,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Facades\Vite;
 
 /**

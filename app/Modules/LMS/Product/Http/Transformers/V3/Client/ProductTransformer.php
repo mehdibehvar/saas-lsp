@@ -22,11 +22,9 @@ use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
-use App\Transformers\DateTimeTransformer;
 use App\Transformers\DurationTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -42,7 +40,6 @@ class ProductTransformer extends BaseTransformer
         'publishedDemoItems',
         'community',
         'attachments',
-        'primaryCampaign',
     ];
 
     protected array $defaultWithCounts = [
@@ -57,71 +54,9 @@ class ProductTransformer extends BaseTransformer
         'attachment_duration_sum' => DurationTransformer::class,
     ];
 
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformMany = [
-    'id',
-    'type',
-    'age_range',
-    'support_type',
-    'slug',
-    'title',
-    'starts_at',
-    'category_id',
-    'pre_reqs',
-    'tags',
-    'estimated_time',
-    'price',
-    'max_discount_percent',
-    'status',
-    'is_on_sale',
-    'required_interview',
-    'use_streaming',
-    'creator_id',
-    ];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-    'id',
-    'type',
-    'age_range',
-    'support_type',
-    'slug',
-    'title',
-    'starts_at',
-    'category_id',
-    'pre_reqs',
-    'tags',
-    'estimated_time',
-    'price',
-    'max_discount_percent',
-    'status',
-    'is_on_sale',
-    'required_interview',
-    'use_streaming',
-    'creator_id',
-    ];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-    'id',
-    'type',
-    'age_range',
-    'support_type',
-    'slug',
-    'title',
-    'starts_at',
-    'category_id',
-    'pre_reqs',
-    'tags',
-    'estimated_time',
-    'price',
-    'max_discount_percent',
-    'status',
-    'is_on_sale',
-    'required_interview',
-    'use_streaming',
-    'creator_id',
-    ];*/
+    protected array $defaultIncludes = [
+        'primaryCampaign',
+    ];
 
     public function includePublishedItems(Product $product): Collection
     {
