@@ -81,7 +81,7 @@ class ProductUtility
             if (null !== $value) {
                 $data[$key] = [
                     'value_id' => $value,
-                    'template'=> AttributeTemplate::Attribute->value,
+                    'template' => AttributeTemplate::Attribute->value,
                 ];
             }
         }
@@ -92,7 +92,7 @@ class ProductUtility
     {
         $data = [];
         foreach ($request->get('additives') as $key => $value) {
-            if (null !== $value && (is_array($value) && count($value)>0)) {
+            if (null !== $value && (\is_array($value) && \count($value)>0)) {
                 $data[$key] = [
                     'template'=> AttributeTemplate::Additive->value,
                 ];

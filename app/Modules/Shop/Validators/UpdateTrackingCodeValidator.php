@@ -18,8 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Modules\Shop\Enums\ProductStatus;
-use Illuminate\Validation\Rule;
 
 class UpdateTrackingCodeValidator extends EntityValidator
 {

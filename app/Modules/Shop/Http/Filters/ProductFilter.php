@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -72,7 +72,7 @@ class ProductFilter extends EntityFilter
     public function byCategory(Request $request): static
     {
         if ($request->filled('category')) {
-            $categoryId = (int)$request->get('category');
+            $categoryId        = (int) $request->get('category');
             $categoryParentIds = Term::select(['id'])->whereParentId($categoryId)->get()->pluck('id')->toArray();
             $this->query->whereIn('category_id', [
                 $categoryId,
@@ -87,9 +87,10 @@ class ProductFilter extends EntityFilter
     {
         if ($request->filled('has_inventory')) {
             $hasInventory = $request->get('has_inventory') ? '> 0' : '= 0';
-            $this->query->whereHas('variants', function ($q) use ($hasInventory) {
+            $this->query->whereHas('variants', static function ($q) use ($hasInventory): void {
                 $q->select(\DB::raw('SUM(inventory) as sum_inventory'))
-                    ->havingRaw('sum_inventory ' . $hasInventory);
+                    ->havingRaw('sum_inventory ' . $hasInventory)
+                ;
             });
         }
 
@@ -121,9 +122,9 @@ class ProductFilter extends EntityFilter
     public function bySort($request): static
     {
         $sortOptions = [
-            'newest' => fn() => $this->query->orderBy('created_at', 'desc'),
-            'expensive' => fn() => $this->sortByPrice('desc', 'MAX', 'max_price'),
-            'inexpensive' => fn() => $this->sortByPrice('asc', 'MIN', 'min_price'),
+            'newest'      => fn () => $this->query->orderBy('created_at', 'desc'),
+            'expensive'   => fn () => $this->sortByPrice('desc', 'MAX', 'max_price'),
+            'inexpensive' => fn () => $this->sortByPrice('asc', 'MIN', 'min_price'),
         ];
 
         $sortBy = $request->get('sort_by');
@@ -141,6 +142,7 @@ class ProductFilter extends EntityFilter
             ->select('shop_products.*')
             ->selectRaw("{$function}(shop_product_variants.price_percent) as {$alias}")
             ->groupBy('shop_products.id')
-            ->orderBy($alias, $order);
+            ->orderBy($alias, $order)
+        ;
     }
 }
