@@ -25,7 +25,10 @@ class AnswersheetController
             [$entityType, $entityId] = str($request->product_id)->explode(',')->toArray();
         }
 
-        $title = DynamicRepo::getTitle($entityType, $entityId);
+        $title = '';
+        if ($entityType) {
+            $title = DynamicRepo::getTitle($entityType, $entityId);
+        }
 
         if ($entityType === 'lms_product_items' && isset($entity)) {
             $productTitle = DynamicRepo::getTitle('lms_products', $entity->product_id);
