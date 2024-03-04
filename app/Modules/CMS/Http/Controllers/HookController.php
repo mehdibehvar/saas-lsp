@@ -33,7 +33,7 @@ use App\Modules\CMS\Http\Filters\HookFilter;
 use App\Modules\CMS\Http\Requests\Web\ExportLogRequest;
 use App\Modules\CMS\Http\Resources\Web\HookAddOrEditResourceTransformer;
 use App\Modules\CMS\Http\Resources\Web\HookListResourceTransformerCollection;
-use App\Modules\CMS\Services\HookCacheDownloadFileService;
+use App\Modules\CMS\Services\HookFileCacheManager;
 use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\HookService;
 use App\Modules\CMS\Services\HookSparkChartGeneratorService;
@@ -121,14 +121,14 @@ class HookController extends Controller
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
-        $hookCacheFileService = new HookCacheDownloadFileService($hook);
+        $hookCacheFileService = new HookFileCacheManager($hook);
         if($hookCacheFileService->cacheDownloadFileExists()){
-            $fileName = basename($hookCacheFileService->fullHookFileCachePath());
+            $fileName = basename($hookCacheFileService->fullPath());
 
             return response()->streamDownload(static function () use ($hookCacheFileService): void {
-                echo $hookCacheFileService->fullHookFileCachePath();
+                echo $hookCacheFileService->fullPath();
             }, $fileName, [
-                'Content-Type' => pathinfo($hookCacheFileService->fullHookFileCachePath())['extension'],
+                'Content-Type' => pathinfo($hookCacheFileService->fullPath())['extension'],
                 'Content-Disposition' => 'attachment; filename="'.$fileName.'"',
             ]);
         }

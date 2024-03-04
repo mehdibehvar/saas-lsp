@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 
-class HookCacheDownloadFileService
+class HookFileCacheManager
 {
     private string $cacheDirectoryPath;
 
@@ -39,12 +39,12 @@ class HookCacheDownloadFileService
     public function create(): string
     {
         if ($this->cacheDownloadFileExists()) {
-            return $this->fullHookFileCachePath();
+            return $this->fullPath();
         }
 
         $this->createCacheDownloadFile();
 
-        return $this->fullHookFileCachePath();
+        return $this->fullPath();
     }
 
     public function update(): string
@@ -55,18 +55,18 @@ class HookCacheDownloadFileService
 
         $this->createCacheDownloadFile();
 
-        return $this->fullHookFileCachePath();
+        return $this->fullPath();
     }
 
     public function cacheDownloadFileExists(): bool
     {
-        return file_exists($this->fullHookFileCachePath()) && Cache::get($this->cacheFileKey());
+        return file_exists($this->fullPath()) && Cache::get($this->cacheFileKey());
     }
 
     public function removeCacheDownloadFile(): bool
     {
         if ($this->cacheDownloadFileExists()) {
-            unlink($this->fullHookFileCachePath());
+            unlink($this->fullPath());
 
             Cache::delete($this->cacheFileKey());
 
@@ -76,7 +76,7 @@ class HookCacheDownloadFileService
         return true;
     }
 
-    public function fullHookFileCachePath(): string
+    public function fullPath(): string
     {
         return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, basename($this->hook->file));
     }
@@ -88,22 +88,22 @@ class HookCacheDownloadFileService
         $guzzleClient = new Client();
 
         $response = $guzzleClient->get($hookFileUrl, [
-            'sink' => $this->fullHookFileCachePath(),
+            'sink' => $this->fullPath(),
         ]);
 
         if ($response->getStatusCode() !== Response::HTTP_OK) {
             return false;
         }
 
-        Cache::put($this->cacheFileKey(), $this->fullHookFileCachePath(), Carbon::now()->addDays($this->expireDays));
+        Cache::put($this->cacheFileKey(), $this->fullPath(), Carbon::now()->addDays($this->expireDays));
 
         return true;
     }
 
     private function makeCacheDirectory(): bool
     {
-        if (! is_dir(\dirname($this->fullHookFileCachePath()))) {
-            mkdir(\dirname($this->fullHookFileCachePath()), 0o777, true);
+        if (! is_dir(\dirname($this->fullPath()))) {
+            mkdir(\dirname($this->fullPath()), 0o777, true);
         }
 
         return true;

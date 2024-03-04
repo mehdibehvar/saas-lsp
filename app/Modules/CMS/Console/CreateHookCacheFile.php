@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Console;
 
 use App\Modules\CMS\Entities\Hook;
-use App\Modules\CMS\Services\HookCacheDownloadFileService;
+use App\Modules\CMS\Services\HookFileCacheManager;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -46,7 +46,7 @@ class CreateHookCacheFile extends Command
     {
         Hook::query()->orderBy('id')->chunkById(10, static function ($hooks) use ($progressBar): void {
             foreach ($hooks as $hook) {
-                $hookCacheFileService = new HookCacheDownloadFileService($hook);
+                $hookCacheFileService = new HookFileCacheManager($hook);
                 $hookCacheFileService->create();
 
                 $progressBar->advance();
