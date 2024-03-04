@@ -18,7 +18,7 @@ class AnswersheetTransformer extends BaseResourceTransformer
             'status_in_persian' => $this->status->toPersian(),
             'status_class' => $this->status->toClass(),
             'duration' => $this->getDuration(),
-            'point' => $this->point,
+            'point' => $this->point ?? 0,
         ];
     }
 
