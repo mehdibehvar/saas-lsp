@@ -29,6 +29,7 @@ use App\Core\Comment\Listeners\ApplyRateToEntityType;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Events\AnswerCorrected;
+use App\Core\Quiz\Events\AnswerStored;
 use App\Core\Quiz\Listeners\UpdateAnswersheet;
 use App\Core\Quiz\Observers\AnswerObserver;
 use App\Core\Quiz\Observers\QuestionObserver;
@@ -56,6 +57,7 @@ class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
         AnswerCorrected::class     => [UpdateAnswersheet::class],
+        AnswerStored::class        => [UpdateAnswersheet::class],
         RateIsGiven::class         => [ApplyRateToEntityType::class],
         TaskUpdated::class         => [RegisterChangesTaskFollowup::class],
         PostCreated::class         => [CreateShortLink::class],

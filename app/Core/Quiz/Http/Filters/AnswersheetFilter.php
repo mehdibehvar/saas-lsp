@@ -59,4 +59,13 @@ class AnswersheetFilter extends EntityFilter
 
         return $this;
     }
+
+    public function orderByFieldValue(string $column, array $values, string $sort = 'DESC'): static
+    {
+        $values = implode(',', array_map(fn ($item) => "'{$item->value}'" , $values));
+
+        $this->query->orderByRaw("FIELD($column , $values) $sort");
+
+        return $this;
+    }
 }

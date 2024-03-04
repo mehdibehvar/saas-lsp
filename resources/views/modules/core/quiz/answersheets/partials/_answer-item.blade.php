@@ -2,7 +2,7 @@
     <div class="justify-content-between align-items-baseline">
         <h3 class="question fw-700 fs-20 mt-4 mb-3 pt-3 d-flex justify-content-between">
             <span class="d-flex fa-number">
-                {!! '('.++$index.')'. $question->question .' ('. $question->max_point .' نمره)' !!}
+                {!! ++$index.'-'. $question->question .' ('. $question->max_point .' نمره)' !!}
             </span>
 
             @if($answer)

@@ -14,8 +14,8 @@ enum AnswersheetStatus: string
     public function toPersian(): string
     {
         return match ($this) {
-            self::Inprogress => 'در انتظار بررسی',
-            self::AwaitingCorrection => 'در حال تصحیح',
+            self::Inprogress => 'در حال پاسخگویی',
+            self::AwaitingCorrection => 'در انتظار تصحیح',
             self::Failed => 'رد شده',
             self::Passed => 'قبول شده',
             self::Canceled => 'کنسل شده',

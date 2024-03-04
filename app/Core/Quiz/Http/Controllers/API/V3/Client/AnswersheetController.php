@@ -2,7 +2,7 @@
 
 namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 
-use App\Core\Quiz\Services\QuestionService;
+use App\Core\Quiz\Services\AnswersheetService;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
@@ -19,7 +19,7 @@ class AnswersheetController extends BaseClientAPIController
 
     public function store(AnswersheetStoreRequest $request): JsonResponse
     {
-        $model = resolve(QuestionService::class)->answersheet(UserService::user(), $request->quiz_id, now());
+        $model = resolve(AnswersheetService::class)->updateOrCreate(UserService::user(), $request->quiz_id, now());
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

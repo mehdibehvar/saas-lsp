@@ -4,17 +4,17 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Http\Filters\QuizFilter;
 use App\Core\Quiz\Http\Transformers\QuizTransformer;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
 use App\Core\User\Facades\UserService;
+use App\Helpers\DynamicRepo;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class QuizController
 {
@@ -25,7 +25,12 @@ class QuizController
             ->type($request->type)
             ->product($request->product_id)
             ->with('entity.product')
-            ->withCount(['questions', 'answersheets'])
+            ->withCount([
+                'questions',
+                'answersheets',
+                'answersheets as answersheets_no_correction_count' => fn ($query) => $query->where('status', AnswersheetStatus::AwaitingCorrection),
+            ])
+            ->withSum('answersheets', 'point')
             ->paginate();
 
         $quizzes = QuizTransformer::collection($request, $quizzes);
@@ -45,16 +50,11 @@ class QuizController
         $entityType = $data['entity_type'];
         $entityId = $data['entity_id'] ?? null;
 
-        if ($entityId) {
-            $entity = DB::table($entityType)->find($entityId);
-            $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
-        }else {
-            $title = EntitiesMap::toPersian($entityType);
-        }
+        $title = DynamicRepo::getTitle($entityType, $entityId);
 
         if ($entityType === 'lms_product_items' && isset($entity)) {
-            $product = DB::table('lms_products')->find($entity->product_id);
-            $title = $product->title.' ('.$title.')';
+            $productTitle = DynamicRepo::getTitle('lms_products', $entity->product_id);
+            $title = $productTitle.' ('.$title.')';
         }
 
         $quiz = Quiz::query()

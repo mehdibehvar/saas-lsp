@@ -40,11 +40,7 @@
                         <div class="col-6">
                             <div class="input-group">
                                 <label for="">نمره</label>
-                                <select name="point" type="number">
-                                    @for($i = 0; $i <= $answersheet->answers->sum('point'); $i++)
-                                        <option value="{{ $i }}" {{ $i === $answersheet->point ? 'selected' : '' }}>{{ $i }}</option>
-                                    @endfor
-                                </select>
+                                <input type="number" name="point" value="{{ $answersheet->point ?? $answersheet->answers->sum('point') }}">
                             </div>
                         </div>
                         <div class="col-6">
