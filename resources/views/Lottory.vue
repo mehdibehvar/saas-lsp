@@ -1,6 +1,6 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
-import CongratulatoryMessage from './CongratulatoryMessage.vue';
+// import CongratulatoryMessage from './CongratulatoryMessage.vue';
 
 const prize = ref('');
 const result = ref(null);
@@ -48,11 +48,11 @@ const prizeList = computed(() => {
     return prizeListOrigin.value.slice(0, prizeNumber.value);
 })
 const onClickRotate = () => {
+    selectedIndex.value = null;
     if (rolling.value) {
         return;
     }
     result.value = Math.floor(Math.random() * prizeList.value.length);
-    console.log(result.value);
     roll(result.value);
 },
     roll = (result) => {
@@ -61,7 +61,7 @@ const onClickRotate = () => {
         setTimeout(() => {
             rolling.value = false;
             prize.value = prizeList.value[result].name;
-            selectedIndex.value=result;
+            selectedIndex.value = result;
         }, 4000);
     };
 watch(prizeNumber, () => {
@@ -72,6 +72,9 @@ watch(prizeNumber, () => {
     }, 0);
 
 })
+// const handleReset=(val)=>{
+//     prize.value=val;
+// }
 </script>
 
 <template>
@@ -93,7 +96,7 @@ watch(prizeNumber, () => {
                         <div class="prize-item" :class="[index === selectedIndex ? 'selected' : 'not-selected']"
                             :style="`transform: rotate(${(360 / prizeList.length) * index}deg)`">
                             <div class="prize-name">
-                               <span class="text"> {{ item.name }}</span>
+                                <span class="text"> {{ item.name }}</span>
                             </div>
                             <div class="prize-icon">
                                 <img class="" :src="item.icon">
@@ -107,7 +110,7 @@ watch(prizeNumber, () => {
             <span v-if="prize" class="title">جایزه شما:</span>
             <span class="text">{{ prize }}</span>
         </div>
-        <CongratulatoryMessage v-if="prize" :prize="prize" />
+        <!-- <CongratulatoryMessage v-if="prize" :prize="prize" :resetPrize="handleReset"/> -->
     </main>
 
 </template>
@@ -206,7 +209,8 @@ watch(prizeNumber, () => {
 
                     .prize-name {
                         padding: 16px 0;
-                        .text{
+
+                        .text {
                             transition: all 0.4s ease-in-out;
                             border: none;
                             text-align: center;
@@ -222,14 +226,14 @@ watch(prizeNumber, () => {
 
                     &.selected {
                         .prize-name {
-                           .text{
-                            padding: 10px;
-                            background: var(--success-90);
-                            color: var(--pink);
-                            font-weight: 900;
-                            border-radius: 50%;
+                            .text {
+                                padding: 10px;
+                                background: var(--success-90);
+                                color: var(--pink);
+                                font-weight: 900;
+                                border-radius: 50%;
 
-                           }
+                            }
                         }
                     }
                 }
@@ -244,8 +248,12 @@ watch(prizeNumber, () => {
         padding: 24px;
         gap: 12px;
 
+        .title {
+            font-weight: 600;
+        }
+
         .text {
-            color: var(--succuss);
+            color: var(--pink);
             font-size: 18px;
             font-weight: 600;
         }
