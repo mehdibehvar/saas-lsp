@@ -8,13 +8,13 @@
 @section('content')
     <div class="dash-content" id="app">
         <v-shop-product-form action-form="update"
-                             :statuses='@json($statuses)'
                              :product-id='@json($product->id)'
-                             :storage-api-key='@json($storageApiKey)'
+                             :statuses='@json($statuses)'
         ></v-shop-product-form>
     </div>
 @endsection
 @section('footer')
+    @include("Component::global-variables")
     @include('Script::init-ckeditor')
     @include('Script::date-picker')
     @include("Script::vue-template")
