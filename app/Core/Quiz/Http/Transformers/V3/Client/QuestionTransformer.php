@@ -66,12 +66,12 @@ class QuestionTransformer extends BaseTransformer
 
     public function includeCurrentUserAnswer(Question $question): ?Item
     {
-        $answers = $question->currentUserAnswer;
-        if (!$answers) {
+        $answer = $question->currentUserAnswer;
+        if (!$answer) {
             return null;
         }
 
-        return $this->item($answers, new AnswerTransformer($this->request), 'currentUserAnswer');
+        return $this->item($answer, new AnswerTransformer($this->request), 'currentUserAnswer');
     }
 
     public function includeAttachments(Question $question): Collection

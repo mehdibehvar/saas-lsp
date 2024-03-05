@@ -1,9 +1,9 @@
 <form action="{{ route('core.quiz.answer.correction', $answer) }}" method="post" enctype="multipart/form-data"
-      data-jsc="ajax-form" data-after-success="refresh">
+      data-jsc="ajax-form">
     @csrf
     <div class="row">
         <div class="col-12">
-            <label for="">توضیحات</label>
+            <label for="">راهنمایی شما برای این سوال</label>
             <textarea name="corrected_answer" class="editor" placeholder="توضیحات">
                 {!! $answer->corrected_answer ?? '' !!}
             </textarea>
@@ -12,7 +12,7 @@
         <div class="col-6">
             <div class="input-group">
                 <label for="">نمره</label>
-                <input type="number" name="point" value="{{ $answer->point ?? $question->max_point }}">
+                <input type="number" name="point" value="{{ $answer->point }}" max="{{ $question->max_point }}">
             </div>
         </div>
         <div class="col-6">

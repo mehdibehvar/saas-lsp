@@ -6,7 +6,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Resources\BaseResourceTransformer;
 use Carbon\Carbon;
 
-class AnswersheetTransformer extends BaseResourceTransformer
+class AnswersheetListTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {

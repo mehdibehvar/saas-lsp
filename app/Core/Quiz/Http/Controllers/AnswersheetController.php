@@ -7,7 +7,8 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Http\Filters\AnswersheetFilter;
-use App\Core\Quiz\Http\Transformers\AnswersheetTransformer;
+use App\Core\Quiz\Http\Transformers\AnswersheetListTransformer;
+use App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer;
 use App\Core\Quiz\Services\AnswersheetService;
 use App\Core\Quiz\Validators\AnswersheetValidator;
 use App\Core\User\Facades\UserService;
@@ -54,7 +55,7 @@ class AnswersheetController
             ])
             ->paginate();
 
-        $answersheets = AnswersheetTransformer::collection($request, $answersheets);
+        $answersheets = AnswersheetListTransformer::collection($request, $answersheets);
 
         return WebResponse::view(
             'modules.core.quiz.answersheets.list',
@@ -78,6 +79,8 @@ class AnswersheetController
             ])
             ->firstOrFail();
 
+        $answersheet = (new AnswersheetShowTransformer($request, $answersheet))->resolve();
+
         return WebResponse::view(
             'modules.core.quiz.answersheets.show',
             compact('answersheet')
@@ -87,10 +90,10 @@ class AnswersheetController
     public function update(int $id, Request $request)
     {
         $validator = AnswersheetValidator::validateOrFail($request->all());
-        $data = $validator->only(['note', 'point']);
+        $data = $validator->only(['note']);
         $answersheet = Answersheet::query()->findOrFail($id);
 
-        resolve(AnswersheetService::class)->update($answersheet, UserService::user(), $data['point'], $data['note']);
+        resolve(AnswersheetService::class)->update($answersheet, UserService::user(), note: $data['note']);
 
         return JsonResponse::success('پاسخ نامه مورد نظر بروزرسانی شد.', ['backUrl' => route('core.quiz.answersheet.next', $answersheet->quiz_id)]);
     }
