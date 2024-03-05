@@ -33,7 +33,7 @@ class LMSStatTransformer extends BaseTransformer
         parent::__construct($request);
     }
 
-    public function transformer($products, $items, $productDurations, $faculty, $usersCount, $studentsCount): null|array|Collection
+    public function transformer($products, $items, $productDurations, $faculty, $usersCount, $studentsCount,$registeredStudentsCount): null|array|Collection
     {
         $data = [];
 
@@ -70,7 +70,9 @@ class LMSStatTransformer extends BaseTransformer
                 'teacher_count' => $teacherCount,
                 'mentor_count' => $mentorCount,
                 'user_count' =>  $usersCount,
-                'student_count'=> $studentsCount
+                'student_count'=> $studentsCount,
+                'registered_studnet_count'=> $registeredStudentsCount,
+
             ];
         }
 
@@ -100,7 +102,8 @@ class LMSStatTransformer extends BaseTransformer
             'teacher_count' => $teacherCount,
             'mentor_count' => $mentorCount,
             'user_count' =>  $usersCount,
-            'student_count'=> $studentsCount
+            'student_count'=> $studentsCount,
+            'registered_studnet_count'=> $registeredStudentsCount,
         ];
 
         return parent::transform($data);
