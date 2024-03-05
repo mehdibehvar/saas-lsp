@@ -55,7 +55,7 @@ class ResponseBuilder
     public function setResult(?array $result = null): self
     {
         $meta = null;
-        if (isset($result['meta'])) {
+        if (isset($result['meta']['pagination'])) {
             $meta = $result['meta'];
             unset($result['meta']);
         }

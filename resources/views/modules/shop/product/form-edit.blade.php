@@ -10,11 +10,11 @@
         <v-shop-product-form action-form="update"
                              :product-id='@json($product->id)'
                              :statuses='@json($statuses)'
-                             :storage-api-key='@json($storageApiKey)'
         ></v-shop-product-form>
     </div>
 @endsection
 @section('footer')
+    @include("Component::global-variables")
     @include('Script::init-ckeditor')
     @include('Script::date-picker')
     @include("Script::vue-template")

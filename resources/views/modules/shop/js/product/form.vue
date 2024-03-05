@@ -35,7 +35,6 @@ defineComponent({
 });
 const props = defineProps({
     actionForm: String,
-    storageApiKey: String,
     statuses: Array,
     productId: Number,
 });
@@ -208,8 +207,6 @@ const getProduct = async () => {
                 obj[key] = value;
                 return obj;
             }, {});
-        ;
-        console.log(product);
         return product;
     } catch (error) {
         console.log(error);
@@ -241,7 +238,7 @@ const handleUploadImage = async () => {
     const file = document.getElementById("file-input").files[0];
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("api_key", props.storageApiKey);
+    formData.append("api_key", window.storage_api_key);
     try {
         const uploadUrl = storage_action_url() + "/process.php";
         const res = await axios.post(uploadUrl, formData, {
