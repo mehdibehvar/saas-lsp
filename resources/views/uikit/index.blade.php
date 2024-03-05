@@ -17,6 +17,7 @@
                 @relativeInclude('partials.gallery')
                 @relativeInclude('partials.select2')
                 @relativeInclude('partials.disabletimer')
+                @relativeInclude('partials.lucky-wheel')
             </section>
         </div>
     </div>
@@ -24,4 +25,5 @@
 
 @section('footer')
     @include('Script::uikit-just-validate')
+    @include("Script::vue-template")
 @endsection
