@@ -17,7 +17,6 @@
                 @relativeInclude('partials.gallery')
                 @relativeInclude('partials.select2')
                 @relativeInclude('partials.disabletimer')
-                @relativeInclude('partials.lucky-wheel')
             </section>
         </div>
     </div>

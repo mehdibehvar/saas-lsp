@@ -112,7 +112,6 @@ watch(prizeNumber, () => {
         </div>
         <!-- <CongratulatoryMessage v-if="prize" :prize="prize" :resetPrize="handleReset"/> -->
     </main>
-
 </template>
 
 <style scoped lang="scss">
