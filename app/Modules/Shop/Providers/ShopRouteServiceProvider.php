@@ -17,11 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Providers;
 
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
 class ShopRouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'Shop' => ['v3'],
+    ];
     /**
      * Called before routes are registered.
      *
@@ -64,18 +67,6 @@ class ShopRouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(module_path('Shop', '/Routes/api/v1.php'))
-        ;
-
-        Route::prefix('api/client/v3/shop/')
-            ->middleware('api')
-            ->name('shop.')
-            ->group(module_path('Shop', '/Routes/api/client/v3.php'))
-        ;
-
-        Route::prefix('api/admin/v3/shop/')
-            ->middleware('api')
-            ->name('shop.api.admin.v3.')
-            ->group(module_path('Shop', '/Routes/api/admin/v3.php'))
         ;
     }
 }
