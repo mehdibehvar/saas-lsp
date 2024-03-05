@@ -53,4 +53,11 @@ class QuizFilter extends EntityFilter
 
         return $this;
     }
+
+    public function withSum(string $relation, string $column): self
+    {
+        $this->query->withSum($relation, $column);
+
+        return $this;
+    }
 }

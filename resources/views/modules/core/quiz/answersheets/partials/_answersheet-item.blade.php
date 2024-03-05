@@ -1,20 +1,35 @@
-<div class="list-row">
-    <div class="content">
-        <div class="scrollable">
-            <x-user-info :user="$answersheet->user"></x-user-info>
+<div class="nestable padding-x">
+    <div class="list-row sm grid">
+        <div class="content">
+            <div class="scrollable">
+                <x-user-info :user="$answersheet->user"></x-user-info>
 
-            <div class="list-col lg">
-                <span class="title fa-number">{{$answersheet->duration}} دقیقه/ {{$answersheet->point}} امتیاز</span>
-                <small class="subtitle">{{$answersheet->quiz->entity->product->title . ' > ' .$answersheet->quiz->entity->title}}</small>
+                <div class="separator"></div>
+
+                <div class="list-col lg">
+                    <span class="title">{{ $answersheet->entity_title }}</span>
+                    <small class="subtitle">{{ $answersheet->entity_subtitle }}</small>
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="list-col">
+                    <span class="badge-{{ str($answersheet->status_class)->between('-', '-') }}-light">{{ $answersheet->status_in_persian }}</span>
+                    <small class="d-flex justify-content-around">
+                        <span class="badge-primary-light ltr">
+                            <i class="si-star-r"></i>
+                            <span class="fa-number">{{ $answersheet->point }}</span>
+                        </span>
+                        <span class="badge-primary-light ltr">
+                            <i class="si-clock-r"></i>
+                            <span class="fa-number">{{ $answersheet->duration }}</span>
+                        </span>
+                    </small>
+                </div>
             </div>
 
-            <div class="list-col lg">
-                <span class="title {{ $answersheet->status->toClass() }}">{{ $answersheet->status->toPersian() }}</span>
-                <small class="subtitle fa-number">تعداد سوالات: {{$answersheet->quiz->questions_count}}</small>
-            </div>
+            <a target="_blank" href="{{ route('core.quiz.answersheet.show', $answersheet->id) }}"
+               class="row-icon btn-circle sm si-list-unordered-4-r" data-tooltip="بررسی پاسخنامه"></a>
         </div>
-
-        <a target="_blank" href="{{ route('core.quiz.answersheet.show', $answersheet) }}"
-           class="row-icon btn-circle sm si-info" title="نمایش فرم"></a>
     </div>
 </div>
