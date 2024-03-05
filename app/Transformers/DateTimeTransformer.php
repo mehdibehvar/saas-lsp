@@ -20,6 +20,9 @@ class DateTimeTransformer extends BaseTransformer {
 
     public function transform($date): array|Collection
     {
+        if(is_string($date)) {
+            $date = Carbon::parse($date);
+        }
         if(!($date instanceof Carbon)) {
             throw new Exception('Invalid data type `'.gettype($date).'` in '. __CLASS__.' transform method');
         }

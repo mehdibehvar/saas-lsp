@@ -20,8 +20,7 @@
             </div>
             <div class="content padding-x">
                 @foreach($answersheet->quiz->questions as $index => $question)
-                    @php($answer = $answersheet->answers->where('question_id', $question->id)->first())
-                    @relativeInclude('partials._answer-item', ['answer' => $answer])
+                    @relativeInclude('partials._answer-item', ['answer' => $question->answer])
                     <hr class="line-separator">
                 @endforeach
 
@@ -31,21 +30,16 @@
                     @csrf
                     <div class="row">
                         <div class="col-12">
-                            <label for="">توضیحات</label>
+                            <label for="">توضیحات تکمیلی شما به دانشجو در خصوص این تمرین</label>
                             <textarea name="note" class="editor" placeholder="متن سوال">
-                                {!! $answersheet->note ?? '' !!}
-                            </textarea>
+                        {!! $answersheet->note ?? '' !!}
+                    </textarea>
                         </div>
 
-                        <div class="col-6">
-                            <div class="input-group">
-                                <label for="">نمره</label>
-                                <input type="number" name="point" value="{{ $answersheet->point ?? $answersheet->answers->sum('point') }}">
-                            </div>
-                        </div>
-                        <div class="col-6">
+                        <div class="col-12 d-flex justify-content-end">
                             <button type="submit" class="btn btn-primary">
-                                ثبت
+                                ثبت نهایی
+                                <i class="si-chevrons-left-r"></i>
                             </button>
                         </div>
                     </div>
@@ -80,12 +74,12 @@
                         <span>
                             <i class="si-list-ordered-r"></i>
                             تعداد سوالات
-                            <span class="info">{{$answersheet->quiz->questions->count()}}</span>
+                            <span class="info fa-number">{{$answersheet->quiz->questions->count()}}</span>
                         </span>
                         <span>
                             <i class="si-award-r"></i>
                             وضعیت
-                            <span class="info {{$answersheet->status->toClass()}}">{{$answersheet->status->toPersian()}}</span>
+                            <span class="info {{$answersheet->status_class}}">{{$answersheet->status_in_persian}}</span>
                         </span>
                         <span class="d-flex justify-content-between">
                             <span>
