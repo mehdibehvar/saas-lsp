@@ -2,8 +2,10 @@
 
 namespace App\Core\Quiz\Http\Filters;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\Quiz\Entities\Answersheet;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 
 class AnswersheetFilter extends EntityFilter
@@ -62,9 +64,27 @@ class AnswersheetFilter extends EntityFilter
 
     public function orderByFieldValue(string $column, array $values, string $sort = 'DESC'): static
     {
-        $values = implode(',', array_map(fn ($item) => "'{$item->value}'" , $values));
+        $values = implode(',', array_map(fn ($item) => "'{$item->value}'", $values));
 
         $this->query->orderByRaw("FIELD($column , $values) $sort");
+
+        return $this;
+    }
+
+    public function accessMine(User $user): static
+    {
+        if (has_min_access(RoleLevel::Editor, 'quiz', $user)) {
+            return $this;
+        }
+        $this->query->whereHas('quiz', fn ($query) => $query
+            ->whereHasMorph('entity', ['lms_product_items'], fn ($query) => $query
+                ->whereHas('product', fn ($query) => $query
+                    ->whereHas('userFaculty', fn ($query) => $query
+                        ->where('users.id', $user->id)
+                    )
+                )
+            )
+        );
 
         return $this;
     }
