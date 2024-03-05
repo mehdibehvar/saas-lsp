@@ -57,9 +57,9 @@ class LMSController extends BaseClientAPIController
 
         $faculty = $this->productFacultyRepository->getFacultyCountByProductTypes($productTypes);
 
-        $users = $this->userRepository->all();
+        $users = $this->userRepository->count();
 
-        $students = $this->enrollmentRepository->all();
+        $students = $this->enrollmentRepository->count();
 
         return $this->response->success($this->transformer->transformer($products, $items, $productDurations, $faculty, $users, $students));
     }

@@ -99,8 +99,8 @@ class LMSStatTransformer extends BaseTransformer
             'product_duration_sum' => $this->durationTransformer->transform($productDurationSum),
             'teacher_count' => $teacherCount,
             'mentor_count' => $mentorCount,
-            'user_count' =>  $users->count(),
-            'student_count'=> $students->count()
+            'user_count' =>  $users,
+            'student_count'=> $students
         ];
 
         return parent::transform($data);
