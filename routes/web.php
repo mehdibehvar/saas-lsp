@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::view('ckeditor', 'ckeditor');
-Route::view('lottory', 'lottory');
+Route::view('lottory/{slug}', 'lottory');
 Route::view('uikit', 'uikit.index');
 Route::view('charts', 'charts');
 
