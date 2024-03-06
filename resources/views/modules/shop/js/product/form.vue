@@ -240,7 +240,7 @@ const handleUploadImage = async () => {
     formData.append("file", file);
     formData.append("api_key", window.storage_api_key);
     try {
-        const uploadUrl = storage_action_url() + "/process.php";
+        const uploadUrl = $("link#storage_url").attr("href") + "/process.php";
         const res = await axios.post(uploadUrl, formData, {
             transformRequest: (data, headers) => {
                 if (headers.common != undefined) {
@@ -264,8 +264,8 @@ const handleUploadImage = async () => {
         fields.value.gallery_images.push(imageRes.data.data);
     } catch (error) {
         uploadPercent.value = 0;
-        toast(error.message ? error.message : "error", "danger");
-        console.error(error.message);
+        let message =error.response.data.data.message;
+        toast(message ? message : "خطایی رخ داده است", "danger");
     }
 };
 
