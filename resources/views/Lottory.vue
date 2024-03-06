@@ -1,7 +1,7 @@
 <script setup>
-import { ref, watch, computed } from 'vue'
-// import CongratulatoryMessage from './CongratulatoryMessage.vue';
-
+import { ref, watch, computed, onMounted } from 'vue'
+import Cookies from 'js-cookie';
+const isParticipated = ref(false);
 const prize = ref('');
 const result = ref(null);
 const selectedIndex = ref(null);
@@ -14,7 +14,7 @@ const prizeListOrigin = ref([
     {
         icon: "https://picsum.photos/40?random=1",
         name: "کیک تولد",
-      
+
     },
     {
         icon: "https://picsum.photos/40?random=6",
@@ -39,7 +39,7 @@ const prizeListOrigin = ref([
     {
         icon: "https://picsum.photos/40?random=5",
         name: "موچی",
-        accepted:true
+        accepted: true
 
     },
     {
@@ -47,19 +47,29 @@ const prizeListOrigin = ref([
         name: "رول باقلوا"
     }
 ]);
+const lottorySlug = ref('madamcake');
+
 const prizeList = computed(() => {
-    return prizeListOrigin.value.slice(0, prizeNumber.value);
+    return prizeListOrigin.value;
 })
 const acceptedIndex = computed(() => {
-    return prizeListOrigin.value.findIndex((item)=>item.accepted);
+    return prizeListOrigin.value.findIndex((item) => item.accepted);
+})
+const checkParticipated = computed(() => {
+    const userLottoryCookie = Cookies.get('userLottory') ? JSON.parse(Cookies.get('userLottory')) : null;
+    return (userLottoryCookie && userLottoryCookie.lottorySlug == lottorySlug.value) ? userLottoryCookie.participated : false;
 })
 const onClickRotate = () => {
     selectedIndex.value = null;
     if (rolling.value) {
         return;
     }
+    if (isParticipated.value) {
+        toast(`شما قبلا در این قرعه کشی شرکت نموداید و جایزه شما (${prize.value}) بوده است.`)
+        return
+    }
     // result.value = Math.floor(Math.random() * prizeList.value.length);
-    result.value=acceptedIndex.value;
+    result.value = acceptedIndex.value;
     roll(result.value);
 },
     roll = (result) => {
@@ -69,6 +79,12 @@ const onClickRotate = () => {
             rolling.value = false;
             prize.value = prizeList.value[result].name;
             selectedIndex.value = result;
+            isParticipated.value = true;
+            Cookies.set('userLottory', JSON.stringify({
+                prizeName: prize.value,
+                lottorySlug: lottorySlug.value,
+                participated: true
+            }))
         }, 4000);
     };
 watch(prizeNumber, () => {
@@ -79,20 +95,29 @@ watch(prizeNumber, () => {
     }, 0);
 
 })
-// const handleReset=(val)=>{
-//     prize.value=val;
-// }
+onMounted(() => {
+    const url = new URL(window.location.href);
+    const parts = url.pathname.split('/');
+    const slug = parts[parts.length - 1];
+    lottorySlug.value = slug;
+    isParticipated.value = checkParticipated.value;
+    prize.value = Cookies.get('userLottory') ? JSON.parse(Cookies.get('userLottory')).prizeName : '';
+
+})
 </script>
 
 <template>
     <main class="lottory-container">
-        <div class="setting">
+  <div class="header">
+    <h3>گردونه شانس</h3>
+  </div>
+        <!-- <div class="setting">
             <span>تعداد جوایز: {{ prizeNumber }}</span>
             <button type="button" @click="!rolling && prizeNumber < maxPrizeNumber && (prizeNumber++)"
                 :disabled="rolling || prizeNumber === maxPrizeNumber">افزایش</button>
             <button type="button" @click="!rolling && prizeNumber > 2 && (prizeNumber--)"
                 :disabled="rolling || prizeNumber === 2">کاهش</button>
-        </div>
+        </div> -->
         <div class="wheel-wrapper">
             <div class="wheel-pointer" @click="onClickRotate">
                 شروع
@@ -113,11 +138,10 @@ watch(prizeNumber, () => {
                 </div>
             </div>
         </div>
-        <div class="display-result">
-            <span v-if="prize" class="title">جایزه شما:</span>
+        <div v-if="isParticipated" class="display-result">
+            <span  class="title">جایزه شما:</span>
             <span class="text">{{ prize }}</span>
         </div>
-        <!-- <CongratulatoryMessage v-if="prize" :prize="prize" :resetPrize="handleReset"/> -->
     </main>
 </template>
 
