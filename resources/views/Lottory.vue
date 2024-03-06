@@ -1,7 +1,6 @@
 <script setup>
 import { ref, watch, computed, onMounted } from 'vue'
 import Cookies from 'js-cookie';
-// import CongratulatoryMessage from './CongratulatoryMessage.vue';
 const isParticipated = ref(false);
 const prize = ref('');
 const result = ref(null);
@@ -51,7 +50,7 @@ const prizeListOrigin = ref([
 const lottorySlug = ref('madamcake');
 
 const prizeList = computed(() => {
-    return prizeListOrigin.value.slice(0, prizeNumber.value);
+    return prizeListOrigin.value;
 })
 const acceptedIndex = computed(() => {
     return prizeListOrigin.value.findIndex((item) => item.accepted);
@@ -109,14 +108,16 @@ onMounted(() => {
 
 <template>
     <main class="lottory-container">
-
-        <div class="setting">
+  <div class="header">
+    <h3>گردونه شانس</h3>
+  </div>
+        <!-- <div class="setting">
             <span>تعداد جوایز: {{ prizeNumber }}</span>
             <button type="button" @click="!rolling && prizeNumber < maxPrizeNumber && (prizeNumber++)"
                 :disabled="rolling || prizeNumber === maxPrizeNumber">افزایش</button>
             <button type="button" @click="!rolling && prizeNumber > 2 && (prizeNumber--)"
                 :disabled="rolling || prizeNumber === 2">کاهش</button>
-        </div>
+        </div> -->
         <div class="wheel-wrapper">
             <div class="wheel-pointer" @click="onClickRotate">
                 شروع
@@ -141,7 +142,6 @@ onMounted(() => {
             <span  class="title">جایزه شما:</span>
             <span class="text">{{ prize }}</span>
         </div>
-        <!-- <CongratulatoryMessage v-if="prize" :prize="prize" :resetPrize="handleReset"/> -->
     </main>
 </template>
 
