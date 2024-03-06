@@ -108,9 +108,9 @@ onMounted(() => {
 
 <template>
     <main class="lottory-container">
-  <div class="header">
-    <h3>گردونه شانس</h3>
-  </div>
+        <div class="header">
+            <h3>گردونه شانس</h3>
+        </div>
         <!-- <div class="setting">
             <span>تعداد جوایز: {{ prizeNumber }}</span>
             <button type="button" @click="!rolling && prizeNumber < maxPrizeNumber && (prizeNumber++)"
@@ -138,9 +138,14 @@ onMounted(() => {
                 </div>
             </div>
         </div>
-        <div v-if="isParticipated" class="display-result">
-            <span  class="title">جایزه شما:</span>
-            <span class="text">{{ prize }}</span>
+        <div>
+            <div v-if="isParticipated" class="display-result">
+                <span class="title">جایزه شما:</span>
+                <span class="text">{{ prize }}</span>
+            </div>
+            <div v-else class="display-result">
+                <span class="title">با زدن دکمه شروع در بخت آزمایی شرکت کن.</span>
+            </div>
         </div>
     </main>
 </template>
