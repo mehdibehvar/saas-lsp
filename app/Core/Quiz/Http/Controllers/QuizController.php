@@ -8,6 +8,7 @@ use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;
+use App\Core\Quiz\Http\Filters\QuestionFilter;
 use App\Core\Quiz\Http\Filters\QuizFilter;
 use App\Core\Quiz\Http\Transformers\QuizTransformer;
 use App\Core\Quiz\Validators\QuizManagerValidator;
@@ -67,9 +68,11 @@ class QuizController
                     'type' => $data['type'] ?? QuizType::Hybrid->value,
                 ]
             );
-        $questions = Question::query()
-            ->with('attachments')
+
+        $questions = (new QuestionFilter())
             ->where('quiz_id', '=', $quiz->id)
+            ->accessMine(UserService::user())
+            ->with('attachments')
             ->latest()
             ->get();
 
