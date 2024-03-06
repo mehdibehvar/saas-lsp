@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -29,16 +29,16 @@ Route::prefix('auth')->name('api.auth.')->group(static function (): void {
 
     Route::post('login', [AuthController::class, 'login'])
         ->name('login')
-        ->middleware('guest')
+        ->middleware('guest', 'throttle:10,1')
     ;
 
     Route::post('register', [AuthController::class, 'register'])
         ->name('register')
-        ->middleware('guest')
+        ->middleware('guest', 'throttle:10,1')
     ;
 
     Route::post('login-or-register', [AuthController::class, 'loginOrRegister'])
-        ->name('loginOrRegister')
+        ->name('loginOrRegister', 'throttle:10,1')
         ->middleware('guest')
     ;
 
@@ -48,28 +48,34 @@ Route::prefix('auth')->name('api.auth.')->group(static function (): void {
     ;
 });
 
-Route::prefix('auth')->name('api.auth.')->group(static function (): void {
-    Route::post('reset-password/verify', [PasswordResetController::class, 'verifyRequest'])
-        ->name('reset-password.verify')
-        ->middleware('guest')
-    ;
+Route::prefix('auth')
+    ->middleware('throttle:5,1')
+    ->name('api.auth.')
+    ->group(static function (): void {
+        Route::post('reset-password/verify', [PasswordResetController::class, 'verifyRequest'])
+            ->name('reset-password.verify')
+            ->middleware('guest')
+        ;
 
-    Route::post('reset-password', [PasswordResetController::class, 'reset'])
-        ->name('reset-password.reset')
-        ->middleware('auth:sanctum')
-    ;
-});
+        Route::post('reset-password', [PasswordResetController::class, 'reset'])
+            ->name('reset-password.reset')
+            ->middleware('auth:sanctum')
+        ;
+    });
 
-Route::prefix('auth')->name('api.auth.')->group(static function (): void {
-    Route::post('send/verification-code', [VerificationController::class, 'send'])
-        ->name('send.verification.code')
-    ;
+Route::prefix('auth')
+    ->middleware('throttle:5,1')
+    ->name('api.auth.')
+    ->group(static function (): void {
+        Route::post('send/verification-code', [VerificationController::class, 'send'])
+            ->name('send.verification.code')
+        ;
 
-    Route::post('verification-fields/verify', [VerificationController::class, 'verify'])
-        ->name('verify.verification.code')
-        ->middleware('auth:sanctum')
-    ;
-});
+        Route::post('verification-fields/verify', [VerificationController::class, 'verify'])
+            ->name('verify.verification.code')
+            ->middleware('auth:sanctum')
+        ;
+    });
 
 Route::prefix('auth')->group(static function (): void {
     Route::post('mobile/update', [UserInformationController::class, 'mobileUpdate'])
