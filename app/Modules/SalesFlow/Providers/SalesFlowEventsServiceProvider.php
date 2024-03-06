@@ -15,8 +15,10 @@ use App\Modules\SalesFlow\Cart\Listeners\UpdateCart;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCartToDraft;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCartToPaid;
 use App\Modules\SalesFlow\Cart\Listeners\UpdateCouponAvailableCount;
+use App\Modules\SalesFlow\Payment\Events\GatewayResponseReceived;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
+use App\Modules\SalesFlow\Payment\Listeners\StoreGatewayResponses;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 
 class SalesFlowEventsServiceProvider extends EventServiceProvider
@@ -29,5 +31,6 @@ class SalesFlowEventsServiceProvider extends EventServiceProvider
         PaymentPaid::class => [UpdateCartToPaid::class],
         PaymentFailed::class => [UpdateCartToDraft::class, IncrementCartTryPayCount::class],
         CartPaid::class => [UpdateCouponAvailableCount::class, EnrolledCartItemsAfterCartPaid::class],
+        GatewayResponseReceived::class => [StoreGatewayResponses::class],
     ];
 }
