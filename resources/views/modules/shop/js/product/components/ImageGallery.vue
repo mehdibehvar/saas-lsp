@@ -1,15 +1,18 @@
 <script setup>
-import { defineEmits, defineProps } from "vue";
+import { defineEmits, defineProps,ref, onMounted } from "vue";
 const props = defineProps({
     galleryImage: Array,
     uploadPercent: Number,
-    storageActionUrl:Function
 });
 const emit = defineEmits(["uploadImage","selectPrimaryImage","deleteImage"]);
-
+let storage_action_url = ref("");
+onMounted(()=>{
+    storage_action_url.value = $("link#storage_url").attr("href");
+});
 const uploadImage = () => {
     emit("uploadImage");
 };
+
 const selectPrimaryImage=(index)=>{
     emit("selectPrimaryImage",index);
 }
@@ -68,7 +71,7 @@ const deleteImage=(index)=>{
                 class="col-lg-3"
             >
                 <img
-                    :src="storageActionUrl + '/s/' + image.attachment.url"
+                    :src="storage_action_url + '/s/' + image.attachment.url"
                     alt=""
                     class="w-100 h-100"
                 />
