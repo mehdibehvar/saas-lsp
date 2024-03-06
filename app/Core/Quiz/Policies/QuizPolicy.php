@@ -20,7 +20,10 @@ class QuizPolicy extends Policy
 
     public function manage(User $user)
     {
-        if ($this->hasAccessByRole($user, RoleLevel::Editor)) {
+        if (
+            $this->hasAccessByRole($user, RoleLevel::Editor) ||
+            has_min_access(RoleLevel::Editor, 'lms', $user)
+        ) {
             return AccessResponse::allow();
         }
 
