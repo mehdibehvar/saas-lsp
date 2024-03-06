@@ -43,7 +43,7 @@ class FakeProtectedData extends Command
         'message'      => 'realText',
         'msg'          => 'realText',
         'txt'          => 'realText',
-        'mobile'       => 'phoneNumber',
+        'mobile'       => 'mobileNumber',
         'password'     => 'shuffleString',
         'token'        => 'shuffleString',
         'pass'         => 'shuffleString',
@@ -61,6 +61,8 @@ class FakeProtectedData extends Command
         'picture_uri'  => 'imageUrl',
     ];
 
+    private array $dataMapper = [];
+
     /**
      * Execute the console command.
      *
@@ -69,7 +71,7 @@ class FakeProtectedData extends Command
     public function handle()
     {
         $this->fakerFa = \Faker\Factory::create('fa_IR');
-
+        
         $dangrousFields = $this->getDangerousFields();
         $checked        = $this->checkEntities($dangrousFields);
 
@@ -145,7 +147,7 @@ class FakeProtectedData extends Command
 
                 $tableUniques = $this->getUniqueFields($table);
 
-                $model->chunkById(100, function ($models) use ($model, $tableUniques, $table, $protected) {
+                $model->chunkById(100, function ($models) use ($tableUniques, $table, $protected) {
                     echo '-';
                     foreach ($models as $data) {
                         foreach ($protected[$table] as $pfield) {
@@ -155,9 +157,11 @@ class FakeProtectedData extends Command
                                 $pfield,
                                 $data->$pfield
                             );
+
+                            $this->dataMapper[$pfield] = $data->$pfield;
                         }
 
-                        $data->update();
+                        $data->save();
                     }
                 });
             }
@@ -216,6 +220,14 @@ class FakeProtectedData extends Command
             return $value;
         }
 
+        $isUnique = in_array($pfield, $tableUniques);
+        if(
+            !$isUnique
+            && isset($this->dataMapper[$pfield])
+        ) {
+            return $this->dataMapper[$pfield];
+        }
+
         if (isset($this->nameMapper[$pfield])) {
             $fakerMethod = $this->nameMapper[$pfield];
         } else {
@@ -237,7 +249,6 @@ class FakeProtectedData extends Command
             };
         }
 
-        $isUnique = in_array($pfield, $tableUniques);
         if (!is_null($fakerMethod)) {
             if ($isUnique) {
                 return $this->getUnique(
@@ -251,7 +262,7 @@ class FakeProtectedData extends Command
             if ($fakerMethod == 'shuffleString') {
                 return $this->fakerFa->shuffleString((string) $value);
             }
-
+            
             return $this->fakerFa->$fakerMethod();
         }
 
