@@ -67,8 +67,8 @@ class AttributeListResourceTransformer extends BaseResourceTransformer
     {
         $requestTemplate = $this->request->get('template', AttributeTemplate::Attribute);
 
-        return AttributeTemplate::Additive === $requestTemplate
-            ? AttributeTemplate::Attribute->toPersian()
-            : AttributeTemplate::Additive->toPersian();
+        return AttributeTemplate::Additive->value === $requestTemplate
+            ? AttributeTemplate::Additive->toPersian()
+            : AttributeTemplate::Attribute->toPersian();
     }
 }
