@@ -42,7 +42,7 @@ class AnswerController
         $answer->point = $data['point'] ?? ($answer->status->isCorrect() ? $question->max_point : null);
         $answer->save();
 
-        event(new AnswerCorrected(UserService::user(), $answer));
+        event(new AnswerCorrected($answer, UserService::user()));
 
         return JsonResponse::success('پاسخ مورد نظر بروزرسانی شد.');
     }

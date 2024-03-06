@@ -5,9 +5,14 @@ namespace App\Core\Quiz\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Answersheet;
+use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Http\Filters\AnswersheetFilter;
+use App\Core\Quiz\Http\Transformers\AnswersheetListTransformer;
+use App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer;
+use App\Core\Quiz\Services\AnswersheetService;
 use App\Core\Quiz\Validators\AnswersheetValidator;
 use App\Core\User\Facades\UserService;
+use App\Helpers\DynamicRepo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 
@@ -15,11 +20,29 @@ class AnswersheetController
 {
     public function list(Request $request)
     {
+        $entityType = $request->entity_type;
+        $entityId = $request->entity_id;
+        if ($request->product_id) {
+            [$entityType, $entityId] = str($request->product_id)->explode(',')->toArray();
+        }
+
+        $title = '';
+        if ($entityType) {
+            $title = DynamicRepo::getTitle($entityType, $entityId);
+        }
+
+        if ($entityType === 'lms_product_items' && isset($entity)) {
+            $productTitle = DynamicRepo::getTitle('lms_products', $entity->product_id);
+            $title = $productTitle.' ('.$title.')';
+        }
+
         $answersheets = (new AnswersheetFilter())
             ->quizId($request->quiz_id)
             ->userId($request->user_id)
             ->product($request->product_id)
-            ->entity($request->entity_type, $request->entity_id)
+            ->entity($entityType, $entityId)
+            ->orderByFieldValue('status', [AnswersheetStatus::AwaitingCorrection])
+            ->orderBy('id')
             ->with([
                 'quiz' => fn ($query) => $query
                     ->withCount('questions')
@@ -32,9 +55,11 @@ class AnswersheetController
             ])
             ->paginate();
 
+        $answersheets = AnswersheetListTransformer::collection($request, $answersheets);
+
         return WebResponse::view(
             'modules.core.quiz.answersheets.list',
-            compact('answersheets')
+            compact('answersheets', 'title')
         );
     }
 
@@ -44,16 +69,17 @@ class AnswersheetController
             ->where('id', '=', $id)
             ->with([
                 'quiz' => fn ($query) => $query
-                    ->with('questions')
                     ->with(['entity' => function (MorphTo $morphTo) {
                         $morphTo->morphWith([
                             'lms_product_items' => ['product'],
                         ]);
-                    }]),
+                    }, 'questions']),
                 'user',
                 'answers'
             ])
             ->firstOrFail();
+
+        $answersheet = (new AnswersheetShowTransformer($request, $answersheet))->resolve();
 
         return WebResponse::view(
             'modules.core.quiz.answersheets.show',
@@ -64,15 +90,26 @@ class AnswersheetController
     public function update(int $id, Request $request)
     {
         $validator = AnswersheetValidator::validateOrFail($request->all());
-        $data = $validator->only(['note', 'point']);
+        $data = $validator->only(['note']);
         $answersheet = Answersheet::query()->findOrFail($id);
 
-        $answersheet->corrected_by = UserService::userId();
-        $answersheet->note = $data['note'] ?? null;
-        $answersheet->setStatusAfterCorrection();
-        $answersheet->point = $data['point'];
-        $answersheet->save();
+        resolve(AnswersheetService::class)->update($answersheet, UserService::user(), note: $data['note']);
 
-        return JsonResponse::success('پاسخ نامه مورد نظر بروزرسانی شد.');
+        return JsonResponse::success('پاسخ نامه مورد نظر بروزرسانی شد.', ['backUrl' => route('core.quiz.answersheet.next', $answersheet->quiz_id)]);
+    }
+
+    public function next(int $quizId)
+    {
+        $answersheet = Answersheet::query()
+            ->where('quiz_id', $quizId)
+            ->where('status', AnswersheetStatus::AwaitingCorrection)
+            ->first();
+
+        $backUrl = route('core.quiz.answersheet.list');
+        if ($answersheet) {
+            $backUrl = route('core.quiz.answersheet.show', $answersheet->id);
+        }
+
+        return WebResponse::redirect($backUrl);
     }
 }

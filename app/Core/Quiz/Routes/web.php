@@ -64,6 +64,10 @@ Route::prefix('core/quiz/answersheet')
         Route::post('{id}', [AnswersheetController::class, 'update'])
             ->can('update', Answersheet::class)
             ->name('update');
+
+        Route::get('next/{quiz_id}', [AnswersheetController::class, 'next'])
+            ->can('view', Answersheet::class)
+            ->name('next');
     });
 
 // Manage user answer in panel

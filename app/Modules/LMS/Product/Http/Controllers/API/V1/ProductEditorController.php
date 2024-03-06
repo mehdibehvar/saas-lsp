@@ -79,9 +79,10 @@ class ProductEditorController extends Controller
 
         $chapter = ProductItem::find($addItemValidator->get('chapter_id'));
         if (in_array($chapter->type, [ProductItemType::Contest, ProductItemType::Assessment])) {
-            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
-            if ($nextItemOrder > 0) {
-                $nextItemOrder += 1;
+            $nextItem = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
+            $nextItemOrder = $chapter->order + 1;
+            if ($nextItem) {
+                $nextItemOrder = $nextItem->order + 1;
             }
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
@@ -94,9 +95,10 @@ class ProductEditorController extends Controller
                 'order' => $nextItemOrder,
             ]);
         } else {
-            $nextItemOrder = ProductItem::where('parent_id', $chapter->id)->count();
-            if ($nextItemOrder > 0) {
-                $nextItemOrder += 1;
+            $nextItem = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
+            $nextItemOrder = $chapter->order + 1;
+            if ($nextItem) {
+                $nextItemOrder = $nextItem->order + 1;
             }
             $productItem = new ProductItem([
                 'type' => ProductItemType::from($addItemValidator->get('type')),
