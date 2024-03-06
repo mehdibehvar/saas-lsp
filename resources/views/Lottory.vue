@@ -13,7 +13,8 @@ const maxPrizeNumber = ref(8);
 const prizeListOrigin = ref([
     {
         icon: "https://picsum.photos/40?random=1",
-        name: "کیک تولد"
+        name: "کیک تولد",
+      
     },
     {
         icon: "https://picsum.photos/40?random=6",
@@ -37,7 +38,9 @@ const prizeListOrigin = ref([
     },
     {
         icon: "https://picsum.photos/40?random=5",
-        name: "موچی"
+        name: "موچی",
+        accepted:true
+
     },
     {
         icon: "https://picsum.photos/40?random=6",
@@ -47,12 +50,16 @@ const prizeListOrigin = ref([
 const prizeList = computed(() => {
     return prizeListOrigin.value.slice(0, prizeNumber.value);
 })
+const acceptedIndex = computed(() => {
+    return prizeListOrigin.value.findIndex((item)=>item.accepted);
+})
 const onClickRotate = () => {
     selectedIndex.value = null;
     if (rolling.value) {
         return;
     }
-    result.value = Math.floor(Math.random() * prizeList.value.length);
+    // result.value = Math.floor(Math.random() * prizeList.value.length);
+    result.value=acceptedIndex.value;
     roll(result.value);
 },
     roll = (result) => {
