@@ -24,6 +24,7 @@ class QuizController
             ->entityType($request->entity_type)
             ->type($request->type)
             ->product($request->product_id)
+            ->accessMine(UserService::user())
             ->with('entity.product')
             ->withCount([
                 'questions',

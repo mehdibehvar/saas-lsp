@@ -2,8 +2,10 @@
 
 namespace App\Core\Quiz\Http\Filters;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Contracts\EntityFilter;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 
 class QuizFilter extends EntityFilter
@@ -57,6 +59,22 @@ class QuizFilter extends EntityFilter
     public function withSum(string $relation, string $column): self
     {
         $this->query->withSum($relation, $column);
+
+        return $this;
+    }
+
+    public function accessMine(User $user): static
+    {
+        if (has_min_access(RoleLevel::Editor, 'quiz', $user)) {
+            return $this;
+        }
+        $this->query->whereHasMorph('entity', ['lms_product_items'], fn ($query) => $query
+            ->whereHas('product', fn ($query) => $query
+                ->whereHas('userFaculty', fn ($query) => $query
+                    ->where('users.id', $user->id)
+                )
+            )
+        );
 
         return $this;
     }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
@@ -34,11 +35,11 @@ Route::prefix('core/quiz/question')
             ->name('getForSelect');
 
         Route::post('{quiz}/add', [QuestionController::class, 'createOrUpdate'])
-            ->can('create', Question::class)
+            ->can('create', Question::class.',quiz')
             ->name('store');
 
         Route::post('{quiz}/{question}/update', [QuestionController::class, 'createOrUpdate'])
-            ->can('update', 'question')
+            ->can('update', Question::class.',quiz')
             ->name('update');
 
 /*        Route::post('{question}/toggle/status', [QuestionController::class, 'toggleStatus'])
@@ -58,11 +59,11 @@ Route::prefix('core/quiz/answersheet')
             ->name('list');
 
         Route::get('{id}', [AnswersheetController::class, 'show'])
-            ->can('view', Answersheet::class)
+            ->can('view', Answersheet::class.',id')
             ->name('show');
 
         Route::post('{id}', [AnswersheetController::class, 'update'])
-            ->can('update', Answersheet::class)
+            ->can('update', Answersheet::class.',id')
             ->name('update');
 
         Route::get('next/{quiz_id}', [AnswersheetController::class, 'next'])
@@ -75,7 +76,7 @@ Route::prefix('core/quiz/answer')
     ->name('core.quiz.answer.')
     ->group(function () {
         Route::get('list', [AnswerController::class, 'list'])
-            ->can('viewAny', Question::class)
+            ->can('viewAny', Answer::class)
             ->name('list');
 
         Route::post('{answer}/correcting', [AnswerController::class, 'correction'])

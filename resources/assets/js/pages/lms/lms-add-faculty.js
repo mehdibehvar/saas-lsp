@@ -1,6 +1,7 @@
 import {  select2Base } from "../../configs/select2-config";
 
 $(function () {
+    select2Base($('.user-faculty'),'users')
 const facultyTemplate=$("#faculty-template");
 const facultiesContent=$("#faculty-content");
 

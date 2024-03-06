@@ -17,6 +17,7 @@ class AnswerController
     {
         $answers = (new AnswerFilter())
             ->quizType($request->quiz_type)
+            ->accessMine(UserService::user())
             ->with(['quiz.entity.product', 'user', 'question'])
             ->paginate();
 

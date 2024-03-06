@@ -2,31 +2,71 @@
 
 namespace App\Core\Quiz\Policies;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\Quiz\Entities\Question;
+use App\Core\Quiz\Entities\Quiz;
 use App\Core\User\Entities\User;
 
-// TODO: develop QuestionPolicy.
-class QuestionPolicy
+class QuestionPolicy extends Policy
 {
-    // AccessResponse::deny('message', 'routeName');
-    public function viewAny(User $user): AccessResponse
+    public function viewAny(User $user)
     {
-        return AccessResponse::allow();
+        if ($this->hasAccessByRole($user, RoleLevel::Reader)) {
+            return AccessResponse::allow();
+        }
+
+        return AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function create(User $user): AccessResponse
+    public function create(User $user, Quiz $quiz)
     {
-        return AccessResponse::allow();
+        if (
+            $quiz->entity_type === 'lms_product_items' &&
+            $quiz->entity?->product &&
+            $this->hasAccessByFaculty($user, $quiz->entity->product)
+        ) {
+            return AccessResponse::allow();
+        }
+
+        if ($this->hasAccessByRole($user, RoleLevel::Editor)) {
+            return AccessResponse::allow();
+        }
+
+        return AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function update(User $user, Question $question): AccessResponse
+    public function update(User $user, Quiz $quiz)
     {
-        return AccessResponse::allow();
+        if (
+            $quiz->entity_type === 'lms_product_items' &&
+            $quiz->entity?->product &&
+            $this->hasAccessByFaculty($user, $quiz->entity->product)
+        ) {
+            return AccessResponse::allow();
+        }
+
+        if ($this->hasAccessByRole($user, RoleLevel::Editor)) {
+            return AccessResponse::allow();
+        }
+
+        return AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function delete(User $user, Question $question): AccessResponse
+    public function delete(User $user, Question $question)
     {
-        return AccessResponse::allow();
+        if (
+            $question->quiz->entity_type === 'lms_product_items' &&
+            $question->quiz->entity?->product &&
+            $this->hasAccessByFaculty($user, $question->quiz->entity->product)
+        ) {
+            return AccessResponse::allow();
+        }
+
+        if ($this->hasAccessByRole($user, RoleLevel::Editor)) {
+            return AccessResponse::allow();
+        }
+
+        return AccessResponse::deny(self::forbiddenMessage);
     }
 }
