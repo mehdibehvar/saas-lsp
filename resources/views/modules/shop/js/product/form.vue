@@ -314,7 +314,6 @@ const handleCreateVariant = () => {
     variantModalRef.value.show(attribute);
 };
 
-const storage_action_url = () => $("link#storage_url").attr("href");
 
 const handleVariantStored = (variantData) => {
     fields.value.variants.push(variantData);
@@ -429,7 +428,6 @@ const handleVariantUpdate = ({index, data}) => {
                                 <ImageGallery
                                     :galleryImage="fields.gallery_images"
                                     :uploadPercent="uploadPercent"
-                                    :storageActionUrl="storage_action_url"
                                     @selectPrimaryImage="
                                         handleSelectPrimaryImage
                                     "
