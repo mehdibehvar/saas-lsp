@@ -24,4 +24,5 @@
 
 @section('footer')
     @include('Script::uikit-just-validate')
+    @include("Script::vue-template")
 @endsection
