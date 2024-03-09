@@ -146,4 +146,9 @@ abstract class EntityFilter
     {
         return $this->query->firstOrFail($columns);
     }
+
+    public function first(array $columns = ['*']): BaseModel
+    {
+        return $this->query->first($columns);
+    }
 }

@@ -41,6 +41,7 @@ class AnswersheetController
             ->userId($request->user_id)
             ->product($request->product_id)
             ->entity($entityType, $entityId)
+            ->accessMine(UserService::user())
             ->orderByFieldValue('status', [AnswersheetStatus::AwaitingCorrection])
             ->orderBy('id')
             ->with([
@@ -100,9 +101,10 @@ class AnswersheetController
 
     public function next(int $quizId)
     {
-        $answersheet = Answersheet::query()
-            ->where('quiz_id', $quizId)
-            ->where('status', AnswersheetStatus::AwaitingCorrection)
+        $answersheet = (new AnswersheetFilter())
+            ->where('quiz_id', '=',$quizId)
+            ->where('status', '=',AnswersheetStatus::AwaitingCorrection)
+            ->accessMine(UserService::user())
             ->first();
 
         $backUrl = route('core.quiz.answersheet.list');
