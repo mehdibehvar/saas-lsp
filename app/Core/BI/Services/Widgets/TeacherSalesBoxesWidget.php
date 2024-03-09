@@ -35,7 +35,7 @@ class TeacherSalesBoxesWidget extends BaseWidget
 
     public function card(): Card
     {
-        $productIds = $this->getProductIds($this->request->course);
+        $productIds = $this->getProductIds((int) $this->request->course);
 
         list($accountDocumentCount, $accountProductCount) = $this->getAccountDocumentCount($productIds);
 
