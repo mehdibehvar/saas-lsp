@@ -113,7 +113,12 @@ export const Utils = {
                 window[fnName](({"tag": ajaxForm.form, "response": response.responseJSON ?? null}));
             }
             if (response.responseJSON && ajaxForm.form.data('without-toast') != true) {
-                Utils.dumpErrors(response.responseJSON.message)
+                // This condition is used to display errors in API version 3.
+                Utils.dumpErrors(
+                    ajaxForm.form[0] && ajaxForm.form[0].action.includes("v3")
+                        ? response.responseJSON.errors[0]
+                    : response.responseJSON.message
+                )
                 if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                     console.log(response.responseJSON)
                 }
