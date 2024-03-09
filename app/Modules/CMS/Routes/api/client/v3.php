@@ -33,5 +33,5 @@ Route::prefix('hook')->name('hook.')->group(static function (): void {
 });
 
 Route::prefix('hook-download')->name('hook-download.')->group(static function (): void {
-    Route::post('/{id}/store', [HookDownloadController::class, 'store'])->name('store');
+    Route::post('/{id}', [HookDownloadController::class, 'store'])->name('store');
 });
