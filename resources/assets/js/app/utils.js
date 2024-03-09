@@ -115,9 +115,7 @@ export const Utils = {
             if (response.responseJSON && ajaxForm.form.data('without-toast') != true) {
                 // This condition is used to display errors in API version 3.
                 if (ajaxForm.form[0] && ajaxForm.form[0].action.includes("v3")) {
-                    const errors = response.responseJSON.errors;
-                    const message = Object.values(errors).map(error => `${error.message}`).join('<br>');
-                    Utils.dumpErrors(message);
+                    Utils.dumpErrors(Object.values(response.responseJSON.errors).map(error => `${error.message}`).join('<br>'));
                 } else {
                     Utils.dumpErrors(
                         response.responseJSON.message
