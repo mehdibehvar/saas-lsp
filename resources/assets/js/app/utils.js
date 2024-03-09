@@ -114,11 +114,18 @@ export const Utils = {
             }
             if (response.responseJSON && ajaxForm.form.data('without-toast') != true) {
                 // This condition is used to display errors in API version 3.
-                Utils.dumpErrors(
-                    ajaxForm.form[0] && ajaxForm.form[0].action.includes("v3")
-                        ? response.responseJSON.errors[0]
-                    : response.responseJSON.message
-                )
+                if (ajaxForm.form[0] && ajaxForm.form[0].action.includes("v3")) {
+                    const errors = response.responseJSON.errors;
+                    let message = '';
+                    Object.keys(errors).forEach(function (index) {
+                        message+= errors[index].message + '<br>';
+                    });
+                    Utils.dumpErrors(message);
+                } else {
+                    Utils.dumpErrors(
+                        response.responseJSON.message
+                    )
+                }
                 if (ajaxForm.form.is('[data-echo]') && ajaxForm.form.attr('data-echo') === 1) {
                     console.log(response.responseJSON)
                 }
