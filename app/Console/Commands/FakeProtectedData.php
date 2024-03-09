@@ -159,7 +159,15 @@ class FakeProtectedData extends Command
                                 $before
                             );
 
-                            $this->dataMapper[$before] = $data->$pfield;
+                            if(
+                                !is_bool($before)
+                                && !is_array($before)
+                                && !is_object($before)
+                                && $before !== null
+                                && strlen($before) < 400
+                            ){
+                                $this->dataMapper[$before] = $data->$pfield;
+                            }
                         }
 
                         $data->save();
