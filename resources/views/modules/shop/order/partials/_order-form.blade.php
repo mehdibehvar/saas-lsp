@@ -70,16 +70,20 @@
         <form action="{{ route('shop.order.tracking-code', $order->id) }}" method="post" class="row mt-4"
               data-jsc="ajax-form" data-after-success="refresh">
             @csrf
-            <div class="input-group">
-                <label style="min-width: auto;">
-                    <span>شماره پیگیری</span>
-                </label>
-                <input {{$order->shipment_tracking_code !== null ? 'disabled':''}}
-                       value="{{$order->shipment_tracking_code}}" name="shipment_tracking_code">
-            </div>
+
             @if($order->shipment_tracking_code === null)
                 <div class="col-12">
-                    <div class="row">
+                    <div class="row me-auto">
+                        <div class="col-5"></div>
+                        <div class="col-4">
+                            <div class="input-group">
+                                <label style="min-width: auto;">
+                                    <span>شماره پیگیری</span>
+                                </label>
+                                <input {{$order->shipment_tracking_code !== null ? 'disabled':''}}
+                                       value="{{$order->shipment_tracking_code}}" name="shipment_tracking_code">
+                            </div>
+                        </div>
                         <div class="col-3 me-auto">
                             <button class="btn-primary w-100 me-1">ثبت کد پیگیری</button>
                         </div>
