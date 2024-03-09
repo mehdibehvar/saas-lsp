@@ -32,6 +32,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -49,8 +50,6 @@ use Illuminate\Support\Str;
  * @property int                  $limit_per_user
  * @property int                  $owner_id
  * @property string               $owner_type
- * @property array                $applicable_users
- * @property CouponEntitiesObject $applicable_entities
  * @property CouponEntitiesObject $must_have_entities
  * @property bool                 $is_grouped
  * @property bool                 $apply_separately_to_all
@@ -115,8 +114,8 @@ class Coupon extends BaseModel
         $this->available_count         = $couponData->availableCount;
         $this->min_cart_price          = $couponData->minCartPrice;
         $this->expires_at              = $couponData->expiresAt;
-        $this->applicable_users        = $couponData->applicableUsers;
-        $this->applicable_entities     = $couponData->applicableEntities;
+        // $this->applicable_users        = $couponData->applicableUsers;
+        // $this->applicable_entities     = $couponData->applicableEntities;
         $this->must_have_entities      = $couponData->mustHaveEntities;
         $this->apply_separately_to_all = $couponData->applySeparatelyToAll;
         $this->limit_per_user          = $couponData->limitPerUser;
@@ -208,6 +207,11 @@ class Coupon extends BaseModel
     public function ownerEntity(): MorphTo
     {
         return $this->morphTo('owner');
+    }
+
+    public function couponEntities(): MorphMany
+    {
+        return $this->morphMany(CouponEntity::class, 'entity');
     }
 
     protected static function newFactory(): CouponFactory

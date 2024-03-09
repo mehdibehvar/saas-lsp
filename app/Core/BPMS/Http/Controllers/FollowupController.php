@@ -83,13 +83,13 @@ class FollowupController
         );
         $data
             ->setExpiresAt($expiresAt)
-            ->setApplicableUsers($validator->get('applicable_users'))
-            ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
             ->setOwnerType($task->getMorphClass())
             ->setOwnerId($task->id)
             ->setLimitPerUser($validator->get('limit_per_user'));
-        $coupon->prepareCoupon($data)->save();
+
+        $coupon = Coupon::query()->create($data->toArray());
+        $coupon->couponEntities()->create();
 
         $followupDTO = (new FollowupDTO(FollowupType::Coupon))
             ->setCreatorId($user->id)

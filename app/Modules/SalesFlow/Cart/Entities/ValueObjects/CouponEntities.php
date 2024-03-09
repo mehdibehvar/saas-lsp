@@ -25,7 +25,10 @@ class CouponEntities
             if (!in_array($entityType, self::validEntityTypes())) {
                 throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
             }
-            $result[$entityType][] = $entityId;
+            $result[] = [
+                'entity_type' => $entityType,
+                'entity_id' => $entityId,
+            ];
         }
 
         return new self($result);

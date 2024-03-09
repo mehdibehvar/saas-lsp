@@ -101,4 +101,32 @@ class CouponData
 
         return $this;
     }
+
+    public function toArray(): array
+    {
+        return [
+            'creator_id'              => $this->creatorId,
+            'label'                   => $this->label,
+            'type'                    => $this->type,
+            'value'                   => $this->value,
+            'capacity'                => $this->capacity,
+            'available_count'         => $this->availableCount,
+            'min_cart_price'          => $this->minCartPrice,
+            'expires_at'              => $this->expiresAt,
+            'must_have_entities'      => $this->mustHaveEntities,
+            'apply_separately_to_all' => $this->applySeparatelyToAll,
+            'limit_per_user'          => $this->limitPerUser,
+            'owner_type'              => $this->ownerType,
+            'owner_id'                => $this->ownerId,
+        ];
+    }
+
+    public function getApplicableEntities(int $couponId): array
+    {
+        foreach ($this->applicableEntities->entities() as $key => $entity){
+            $this->applicableEntities[$key]['coupon_id'] = $couponId;
+        }
+
+        return $this->applicableEntities->entities();
+    }
 }

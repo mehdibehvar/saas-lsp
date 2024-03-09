@@ -74,8 +74,6 @@ class CouponController
         );
         $data
             ->setExpiresAt($expiresAt)
-            ->setApplicableUsers($validator->get('applicable_users'))
-            ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMustHaveEntities($validator->get('must_have_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
             ->setLimitPerUser($validator->get('limit_per_user'))
@@ -84,7 +82,11 @@ class CouponController
             ->setOwnerId($validator->get('owner_id'))
         ;
 
-        $coupon->prepareCoupon($data)->save();
+        $couponData = $data->toArray();
+
+        $coupon = Coupon::query()->create($couponData);
+        dd($data->getApplicableEntities($coupon->id));
+//        $coupon->couponEntities()->create();
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }

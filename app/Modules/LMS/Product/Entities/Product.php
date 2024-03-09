@@ -34,6 +34,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -678,40 +679,13 @@ class Product extends BaseModel
             ->where('lms_product_faculty.is_main', true);
     }
 
-    public function coupons()
+    public function coupons(): MorphMany
     {
-        return $this->custom(Coupon::class, function ($relation){
-            $relation
-                ->select([
-                    'salesflow_coupons.*',
-                ])
-                ->join('lms_products', function ($join) {
-                    $join->whereRaw("JSON_CONTAINS(salesflow_coupons.applicable_entities->'$.lms_products', '\"{$this->id}\"')");
-                });
-        });
+        return $this->morphMany(CouponEntity::class, 'entity');
     }
 
-    public function primaryCampaign()
-    {
-        return $this->custom(Coupon::class, function ($relation){
-            $now           = now();
-
-            $relation
-                ->select([
-                    'salesflow_coupons.*',
-                ])
-                ->join('lms_products', function ($join) {
-                    $join->whereRaw("JSON_CONTAINS(salesflow_coupons.applicable_entities->'$.lms_products', '\"{$this->id}\"')");
-                })
-                ->join('marketing_campaigns', 'salesflow_coupons.owner_id', '=', 'marketing_campaigns.id')
-                ->where('salesflow_coupons.owner_type', (new Campaign())->getMorphClass())
-                ->where('salesflow_coupons.available_count', '>', 0)
-                ->orderByDesc("salesflow_coupons.value")
-                ->where("marketing_campaigns.is_active", '=', true)
-                ->whereDate("marketing_campaigns.starts_at", '<=', $now)
-                ->whereDate("marketing_campaigns.ends_at", '>=', $now)
-                ->orderBy("marketing_campaigns.ends_at", 'ASC')
-                ->first();
-        });
-    }
+    // public function primaryCampaign(): MorphMany
+    // {
+    //     return $this->coupons()->
+    // }
 }

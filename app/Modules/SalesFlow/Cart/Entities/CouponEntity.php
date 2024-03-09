@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
  * @property int $id
@@ -16,4 +17,9 @@ class CouponEntity extends BaseModel
     protected $table = 'salesflow_coupon_entities';
 
     protected $guarded = [];
+
+    public function entity(): MorphTo
+    {
+        return $this->morphTo();
+    }
 }
