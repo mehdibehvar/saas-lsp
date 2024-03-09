@@ -151,14 +151,15 @@ class FakeProtectedData extends Command
                     echo '-';
                     foreach ($models as $data) {
                         foreach ($protected[$table] as $pfield) {
+                            $before = $data->$pfield;
                             $data->$pfield = $this->fakeIt(
                                 $table,
                                 $tableUniques,
                                 $pfield,
-                                $data->$pfield
+                                $before
                             );
 
-                            $this->dataMapper[$pfield] = $data->$pfield;
+                            $this->dataMapper[$before] = $data->$pfield;
                         }
 
                         $data->save();
@@ -223,9 +224,9 @@ class FakeProtectedData extends Command
         $isUnique = in_array($pfield, $tableUniques);
         if(
             !$isUnique
-            && isset($this->dataMapper[$pfield])
+            && isset($this->dataMapper[$value])
         ) {
-            return $this->dataMapper[$pfield];
+            return $this->dataMapper[$value];
         }
 
         if (isset($this->nameMapper[$pfield])) {
