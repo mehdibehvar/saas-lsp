@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property int $coupon_id
  * @property string $entity_type
  * @property int $entity_id
- *
  */
 class CouponEntity extends BaseModel
 {

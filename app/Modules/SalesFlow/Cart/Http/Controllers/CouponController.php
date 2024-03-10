@@ -73,6 +73,8 @@ class CouponController
             $availableCount
         );
         $data
+            ->setApplicableUsers($request->get('applicable_users'))
+            ->setApplicableEntities($request->get('applicable_entities'))
             ->setExpiresAt($expiresAt)
             ->setMustHaveEntities($validator->get('must_have_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
@@ -85,8 +87,14 @@ class CouponController
         $couponData = $data->toArray();
 
         $coupon = Coupon::query()->create($couponData);
-        dd($data->getApplicableEntities($coupon->id));
-//        $coupon->couponEntities()->create();
+        $coupon
+            ->couponEntities()
+            ->createMany(
+                array_merge(
+                    $data->getApplicableEntitiesAsArray($coupon->id),
+                    $data->getApplicableUsersAsArray($coupon->id)
+                )
+            );
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }

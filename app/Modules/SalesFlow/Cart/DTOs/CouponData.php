@@ -121,12 +121,30 @@ class CouponData
         ];
     }
 
-    public function getApplicableEntities(int $couponId): array
+    public function getApplicableEntitiesAsArray(int $couponId): array
     {
+        $dataAsArray = [];
         foreach ($this->applicableEntities->entities() as $key => $entity){
-            $this->applicableEntities[$key]['coupon_id'] = $couponId;
+            $dataAsArray[$key] = [
+                'coupon_id' => $couponId,
+                'entity_type' => $entity['entity_type'],
+                'entity_id' => $entity['entity_id'],
+            ];
         }
 
-        return $this->applicableEntities->entities();
+        return $dataAsArray;
+    }
+
+    public function getApplicableUsersAsArray(int $couponId): ?array
+    {
+       foreach ($this->applicableUsers as $key => $userId){
+           $this->applicableUsers[$key] = [
+               'coupon_id' => $couponId,
+               'entity_id' => $userId,
+               'entity_type' => 'users',
+           ];
+       }
+
+       return $this->applicableUsers;
     }
 }
