@@ -18,9 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Controllers\API\V3\Client;
 
 use App\Core\CustomStatus\Criteria\CustomStatus\ShopOrderStartCriteria;
-use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\CustomStatus\Enums\CustomStatusEntity;
-use App\Core\CustomStatus\Enums\CustomStatusPosition;
 use App\Core\CustomStatus\Repositories\CustomStatusRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\Shop\Criteria\Order\AuthUserOrderCriteria;
@@ -32,7 +29,6 @@ use Illuminate\Http\Request;
 
 class OrderController extends BaseClientAPIController
 {
-
     public function __construct(private CustomStatusRepository $customStatusRepository)
     {
         parent::__construct(resolve(OrderRepository::class), resolve(OrderTransformer::class));
@@ -58,7 +54,7 @@ class OrderController extends BaseClientAPIController
         $this->customStatusRepository->pushCriteria(ShopOrderStartCriteria::class);
 
         $data['custom_status_id'] = $this->customStatusRepository->first()?->id;
-        $data['user_id'] = auth()->id();
+        $data['user_id']          = auth()->id();
 
         $model = $this->repository->create($data);
 

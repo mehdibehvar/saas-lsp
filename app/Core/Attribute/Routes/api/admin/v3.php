@@ -15,6 +15,7 @@ Route::prefix('attribute-value')->name('attribute-value.')->middleware('auth:api
 });
 Route::prefix('attribute')->name('attribute.')->middleware('auth:api')->group(function () {
     Route::get('/', [AttributeController::class, 'index'])->name('index');
+    Route::get('/{term_id}/all', [AttributeController::class,'getAllAttributesForEntity'])->name('all');
     Route::get('/{id}', [AttributeController::class, 'show'])->name('show');
     Route::get('/key-val-list/{filed}', [AttributeController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [AttributeController::class, 'signal'])->name('signal');

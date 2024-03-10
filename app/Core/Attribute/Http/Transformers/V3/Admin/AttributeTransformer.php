@@ -11,11 +11,12 @@ use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 
 class AttributeTransformer extends BaseTransformer
 {
-    protected array $availableIncludes = [
-		'values',
-		'categories',
-		'value',
-	];
+
+    protected array $defaultIncludes = [
+        'values',
+        'categories',
+        'value',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
@@ -53,13 +54,15 @@ class AttributeTransformer extends BaseTransformer
 
         return $this->collection($values, new AttributeValueTransformer($this->request), 'values');
     }
-    public function includeCategories(Attribute $attribute): Collection
+
+    public function includeCategories(Attribute $attribute): Collection
     {
         $categories = $attribute->categories;
 
         return $this->collection($categories, new TermTransformer($this->request), 'categories');
     }
-    public function includeValue(Attribute $attribute): Item
+
+    public function includeValue(Attribute $attribute): Item
     {
         $value = $attribute->value;
 

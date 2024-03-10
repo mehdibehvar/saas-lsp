@@ -14,3 +14,10 @@ declare(strict_types = 1);
  *
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
+
+use App\Modules\Shop\Http\Controllers\API\V3\Admin\ProductController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('product')->name('product.')->group(static function (): void {
+    Route::get('/{id}', [ProductController::class, 'show'])->name('show');
+});

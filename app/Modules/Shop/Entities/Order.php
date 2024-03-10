@@ -19,12 +19,12 @@ namespace App\Modules\Shop\Entities;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
 use App\Modules\Shop\Enums\OrderShipmentMethod;
-use App\Models\BaseModel;
 
 class Order extends BaseModel
 {

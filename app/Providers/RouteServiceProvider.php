@@ -2,9 +2,11 @@
 
 namespace App\Providers;
 
+use Barryvdh\Debugbar\Facades\Debugbar;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
@@ -60,7 +62,7 @@ class RouteServiceProvider extends ServiceProvider
                     list($dir, $routeName) = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
                     Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
                         ->middleware('api')
-                        ->name($routeName)
+                        ->name($routeName."api.$side.$version.")
                         ->group($dir);
                 }
             }
