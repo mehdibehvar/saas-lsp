@@ -39,9 +39,9 @@ class GloballyRouteAccessor extends BaseVerifier
         // CMS
         'api.cms.signal',
         // Hook
-        'cms.hook-download.store',
-        'cms.hook.show',
-        'cms.hook.signal',
+        'cms.api.client.v3.hook-download.store',
+        'cms.api.client.v3.hook.show',
+        'cms.api.client.v3.hook.signal',
         // CRM
         'api.workflow.form.store',
         // Comment
