@@ -67,7 +67,6 @@ Route::prefix('core/quiz/answersheet')
             ->name('update');
 
         Route::get('next/{quiz_id}', [AnswersheetController::class, 'next'])
-            ->can('view', Answersheet::class)
             ->name('next');
     });
 

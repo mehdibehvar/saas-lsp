@@ -19,6 +19,7 @@ class AnswersheetListTransformer extends BaseResourceTransformer
             'status_class' => $this->status->toClass(),
             'duration' => $this->getDuration(),
             'point' => $this->point ?? 0,
+            'quiz_type_in_persian' => $this->quiz->type->toPersian()
         ];
     }
 
