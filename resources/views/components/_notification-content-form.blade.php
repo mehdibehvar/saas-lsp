@@ -1,6 +1,6 @@
 <div class="col-12 mt-2 mb-4">
     <div class="row">
-        @foreach($notificationChannels['data'] as $channel)
+        @foreach($notificationChannels as $channel)
             <div class="col-6 col-lg-3 col-sm-4">
                 <div class="card-checked channels">
                     <p class="text">{{ $channel['to_persian'] }}</p>
@@ -25,7 +25,7 @@
                     <div class="input-group">
                         <label>قالب ایمیل</label>
                         <select class="select2" name="payload[mail_theme]">
-                            @foreach($mailThemes['data'] as $theme)
+                            @foreach($mailThemes as $theme)
                                 <option {{ isset($notification->mail_theme) && $notification->mail_theme === $theme['value'] ? 'selected' : '' }}
                                     value="{{ $theme['value'] }}">{{ $theme['to_persian'] }}</option>
                             @endforeach
