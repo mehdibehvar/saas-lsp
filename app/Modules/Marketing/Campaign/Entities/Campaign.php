@@ -7,6 +7,7 @@ use App\Models\BaseModel;
 use App\Modules\Marketing\Campaign\DTOs\CampaignData;
 use App\Modules\Marketing\UtmLog\Entities\UtmLog;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -56,7 +57,43 @@ class Campaign extends BaseModel
         $campaignTable = (new self)->getTable();
         $now           = now();
 
+        $couponsIds = CouponEntity::query()
+            ->where('entity_type', $entityType)
+            ->where('entity_id', $entityId)
+            ->pluck('coupon_id')
+            ->toArray();
+
+
         $globalCamp = self::query()
+            ->select([
+                "$campaignTable.id",
+                "$campaignTable.title",
+                "$campaignTable.slug",
+                "$campaignTable.landing_url",
+                "$campaignTable.description",
+                "$campaignTable.starts_at",
+                "$campaignTable.ends_at",
+                "$couponTable.id as coupon_id",
+                "$couponTable.label as coupon_label",
+                "$couponTable.type as coupon_type",
+                "$couponTable.value as coupon_value",
+            ])
+            ->join($couponTable, function ($join) use ($couponTable, $campaignTable, $entityType, $entityId, $withSpecifics) {
+                $join
+                    ->on("$couponTable.owner_id", '=', "$campaignTable.id")
+                    ->where("$couponTable.owner_type", '=', $campaignTable)
+                    ->where("$couponTable.available_count", '>', 0);
+            })
+            ->whereIn("$couponTable.id", $couponsIds)
+            ->where("$campaignTable.is_active", '=', true)
+            ->whereDate("$campaignTable.starts_at", '<=', $now)
+            ->whereDate("$campaignTable.ends_at", '>=', $now)
+            ->orderByDesc("$couponTable.value")
+            ->orderBy("$campaignTable.ends_at", 'ASC')
+            ->get();
+
+
+        /*$globalCamp = self::query()
             ->select([
                 "$campaignTable.id",
                 "$campaignTable.title",
@@ -101,7 +138,7 @@ class Campaign extends BaseModel
                 $entityId,
                 true
             );
-        }
+        }*/
 
         return $globalCamp?->toArray() ?? [];
     }

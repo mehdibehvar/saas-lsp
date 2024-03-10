@@ -32,7 +32,7 @@ class ProductsResource extends JsonResource
             }
         }
 
-        dd($this->resource->coupons);
+        dd($campaignData);
 
         return [
             'id' => $this->id,
