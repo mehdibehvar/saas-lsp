@@ -22,6 +22,7 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
@@ -85,16 +86,24 @@ class CouponController
         ;
 
         $couponData = $data->toArray();
-
-        $coupon = Coupon::query()->create($couponData);
-        $coupon
-            ->couponEntities()
-            ->createMany(
-                array_merge(
-                    $data->getApplicableEntitiesAsArray($coupon->id),
-                    $data->getApplicableUsersAsArray($coupon->id)
-                )
-            );
+        $coupon = Coupon::query()->updateOrCreate(
+            ["label" => $data->label],
+            $couponData
+        );
+        $rels = array_merge(
+            $data->getApplicableEntitiesAsArray($coupon->id),
+            $data->getApplicableUsersAsArray($coupon->id)
+        );
+        foreach ($rels as $rel) {
+            CouponEntity::query()
+                ->updateOrCreate(
+                    [
+                        'coupon_id' => $rel['coupon_id'],
+                        'entity_type' => $rel['entity_type'],
+                        'entity_id' => $rel['entity_id'],
+                    ]
+                );
+        }
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }

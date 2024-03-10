@@ -209,9 +209,9 @@ class Coupon extends BaseModel
         return $this->morphTo('owner');
     }
 
-    public function couponEntities(): MorphMany
+    public function couponEntities(): HasMany
     {
-        return $this->morphMany(CouponEntity::class, 'entity');
+        return $this->hasMany(CouponEntity::class, 'coupon_id');
     }
 
     protected static function newFactory(): CouponFactory

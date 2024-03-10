@@ -90,8 +90,7 @@ class Campaign extends BaseModel
             ->whereDate("$campaignTable.ends_at", '>=', $now)
             ->orderByDesc("$couponTable.value")
             ->orderBy("$campaignTable.ends_at", 'ASC')
-            ->get();
-
+            ->first();
 
         /*$globalCamp = self::query()
             ->select([

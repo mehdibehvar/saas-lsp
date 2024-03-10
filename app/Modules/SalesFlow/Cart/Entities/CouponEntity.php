@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
@@ -20,5 +21,10 @@ class CouponEntity extends BaseModel
     public function entity(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    public function coupon(): BelongsTo
+    {
+        return $this->belongsTo(Coupon::class, 'coupon_id');
     }
 }
