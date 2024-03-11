@@ -56,7 +56,7 @@ class Gateway extends BaseModel
     public static function getCurrent($name = null)
     {
         $gateway = self::query()
-            ->where('is_active', '=', 1)
+            ->where('is_active', '=', true)
             ->where('name_en', '=', $name)
             ->first()
         ;
@@ -67,8 +67,8 @@ class Gateway extends BaseModel
     public static function getDefault(): self
     {
         $gateway = self::query()
-            ->where('is_active', '=', 1)
-            ->where('is_default', '=', 1)
+            ->where('is_active', '=', true)
+            ->where('is_default', '=', true)
             ->first()
         ;
 
@@ -77,6 +77,11 @@ class Gateway extends BaseModel
         }
 
         return $gateway;
+    }
+
+    public function isActive(): bool
+    {
+        return $this->is_active === true;
     }
 
     public function payments(): HasMany

@@ -14,27 +14,28 @@ use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 
 class PayFlowStarter
 {
-    public function __construct(private readonly Cart $cart)
-    {
+    public function __construct(
+        private readonly Cart $cart,
+        private readonly Gateway $gateway
+    ) {
     }
 
     /**
      * @throws CartException
      */
-    public function init(string $ip, string $redirectUrl, string $gatewayName = null): Payment
+    public function init(string $ip, string $redirectUrl): Payment
     {
         $this->cart->pending()->save();
-        $gateway = Gateway::getCurrent($gatewayName);
 
-        return $this->createPayment($gateway, $ip, $redirectUrl);
+        return $this->createPayment($ip, $redirectUrl);
     }
 
-    private function createPayment(Gateway $gateway, string $ip, ?string $redirectUrl): Payment
+    private function createPayment(string $ip, ?string $redirectUrl): Payment
     {
         return Payment::query()
             ->updateOrCreate([
                 'cart_id' => $this->cart->id,
-                'gateway_id' => $gateway->id,
+                'gateway_id' => $this->gateway->id,
                 'amount' => $this->cart->final_price,
                 'status' => PaymentStatus::UNPAID->value,
             ], [

@@ -3,11 +3,13 @@
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
+use App\Modules\SalesFlow\Payment\Criteria\Gateway\ActiveGatewayCriteria;
 use App\Modules\SalesFlow\Payment\Repositories\GatewayRepository;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\GatewayTransformer;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\GatewayStoreRequest;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\GatewayUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class GatewayController extends BaseClientAPIController
 {
@@ -16,14 +18,12 @@ class GatewayController extends BaseClientAPIController
         parent::__construct(resolve(GatewayRepository::class), resolve(GatewayTransformer::class));
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
+        $this->repository->pushCriteria(ActiveGatewayCriteria::class);
+
+        return parent::index($request);
     }
-    */
 
     /* // in base controller we have keyValList method
        // If you want to overwrite keyValList method un-comment it:
@@ -34,14 +34,12 @@ class GatewayController extends BaseClientAPIController
     }
     */
 
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
     public function show(int $id, Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
+        $this->repository->pushCriteria(ActiveGatewayCriteria::class);
+
+        return parent::show($id, $request);
     }
-    */
 
     public function store(GatewayStoreRequest $request): JsonResponse
     {
