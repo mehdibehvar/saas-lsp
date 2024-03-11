@@ -39,6 +39,7 @@ class OrderResourceTransformer extends BaseResourceTransformer
             'user'                   => $this->user,
             'cart'                   => CartResourceTransformer::make($this->request, $this->cart),
             'payment'                => $this->payment,
+            'logs'                   => OrderLogResourceTransformer::collection($this->request, $this->logs),
         ];
     }
 }

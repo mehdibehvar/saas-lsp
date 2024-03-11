@@ -38,6 +38,8 @@
                   data-tooltip="جزئیات پرداخت"></span>
             <span data-jsc="footer.items" class="row-icon btn-circle sm si-info" data-tooltip="جزییات سبد"></span>
             <span data-jsc="footer.edit" class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش"></span>
+            <a href="{{route('shop.order.show',$order->id)}}" class="row-icon btn-circle sm si-eye"
+               data-tooltip="مدیریت سفارش"></a>
         </div>
         <div class="footer items" style="display: none;">
             <div class="mt-3">

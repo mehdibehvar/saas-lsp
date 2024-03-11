@@ -21,8 +21,11 @@ use App\Core\CustomStatus\Entities\CustomStatus;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Shop\Entities\Order;
+use App\Modules\Shop\Entities\OrderLog;
+use App\Modules\Shop\Enums\OrderLogType;
 use App\Modules\Shop\Http\Filters\OrderFilter;
 use App\Modules\Shop\Http\Resources\OrderResourceTransformer;
+use App\Modules\Shop\Validators\CreateOrderLogValidator;
 use App\Modules\Shop\Validators\UpdateTrackingCodeValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -55,20 +58,28 @@ class OrderController extends Controller
         return WebResponse::view('modules.shop.order.list', compact('orders', 'statuses'));
     }
 
+    public function show(Order $order, Request $request)
+    {
+        $statuses = CustomStatus::query()->where('entity_type', 'shop_orders')->get();
+        $order    = OrderResourceTransformer::make($request, $order);
+
+        return WebResponse::view('modules.shop.order.show', compact('order', 'statuses'));
+    }
+
     public function update(Order $order, Request $request)
     {
         $order->current_status_id      = $request->current_status_id;
         $order->shipment_tracking_code = $request->shipment_tracking_code;
 
         if ($order->isDirty('current_status_id')) {
-            $status       = $order->status;
-            $statusLogs   = $order->status_logs ?? [];
-            $statusLogs[] = [
-                'id'      => $status->id,
-                'value'   => $status->name_fa,
-                'comment' => $request->get('comment'),
-            ];
-            $order->status_logs = collect($statusLogs)->unique('id')->toArray();
+            $status = $order->status;
+            $order->logs()->create([
+                'creator_id'         => auth()->id(),
+                'previous_status_id' => $order->logs()->latest()->first()->id ?? null,
+                'current_status_id'  => $status->id,
+                'comment'            => $request->get('comment'),
+                'show_to_user'       => true,
+            ]);
         }
         $order->save();
 
@@ -81,5 +92,19 @@ class OrderController extends Controller
         $order->update($validator->validated());
 
         return JsonResponse::success('با موفقیت به روز شد.');
+    }
+
+    public function storeLog(Order $order, Request $request)
+    {
+        $validator = CreateOrderLogValidator::validateOrFail($request->all());
+        OrderLog::create([
+            'creator_id'   => auth()->id(),
+            'order_id'     => $order->id,
+            'type'         => OrderLogType::Note->value,
+            'comment'      => $validator->get('comment'),
+            'show_to_user' => $validator->get('show_to_user'),
+        ]);
+
+        return JsonResponse::success('با موفقیت یادداشت اضافه شد.');
     }
 }

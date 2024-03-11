@@ -49,7 +49,7 @@
                                data-pay_amount="{{number_format($order->pay_amount)}}"
                                data-date="{{nice_date($order->cart?->created_at, '%d %B Y h:i')}}"
                                data-default_comment_{{$status->id}}="{{$status->default_comment}}"
-                               data-status_logs="{{json_encode($order->status_logs)}}"
+                               data-status_logs="{{json_encode($order->logs)}}"
                                class="{{$status->position->getJSActionClass()}}"
                                value="{{ $status->id }}" {{ $order->current_status_id == $status->id ? 'checked' : '' }}>
                     </label>
