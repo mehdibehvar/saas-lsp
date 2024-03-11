@@ -8,8 +8,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -17,14 +16,14 @@ return new class extends Migration
      */
     public function up()
     {
-        Coupon::query()->whereNotNull('applicable_entities')->orderBy('id')->chunkById(100, function ($coupons){
-            foreach($coupons as $coupon){
+        Coupon::query()->whereNotNull('applicable_entities')->orderBy('id')->chunkById(100, function ($coupons) {
+            foreach ($coupons as $coupon) {
                 $this->migrateFromCouponToApplicableEntities($coupon);
             }
         });
 
-        Coupon::query()->whereNotNull('applicable_users')->orderBy('id')->chunkById(100, function ($coupons){
-            foreach($coupons as $coupon){
+        Coupon::query()->whereNotNull('applicable_users')->orderBy('id')->chunkById(100, function ($coupons) {
+            foreach ($coupons as $coupon) {
                 $this->migrateFromCouponToApplicableUsers($coupon);
             }
         });
@@ -37,19 +36,21 @@ return new class extends Migration
      */
     public function down()
     {
-        CouponEntity::query()->orderBy('id')->chunkById(100, function ($couponEntities){
-            foreach($couponEntities as $couponEntity){
+        CouponEntity::query()
+            ->with(['coupon'])
+            ->where('coupon_id', 80018)
+            ->orderBy('id')
+            ->each(function ($couponEntity) {
                 $this->migrateFromCouponEntitiesToCoupon($couponEntity);
-            }
-        });
+            });
     }
 
     private function migrateFromCouponToApplicableEntities(Coupon $coupon)
     {
         $applicableEntities = $coupon->applicable_entities;
 
-        foreach($applicableEntities->entities() as $entityType => $entityIds){
-            foreach($entityIds as $id){
+        foreach ($applicableEntities->entities() as $entityType => $entityIds) {
+            foreach ($entityIds as $id) {
                 CouponEntity::query()->create([
                     'coupon_id' => $coupon->id,
                     'entity_type' => $entityType,
@@ -62,7 +63,7 @@ return new class extends Migration
     private function migrateFromCouponToApplicableUsers(Coupon $coupon)
     {
         $applicableUsers = $coupon->applicable_users;
-        foreach($applicableUsers as $id){
+        foreach ($applicableUsers as $id) {
             CouponEntity::query()->create([
                 'coupon_id' => $coupon->id,
                 'entity_type' => 'users',
@@ -73,25 +74,34 @@ return new class extends Migration
 
     private function migrateFromCouponEntitiesToCoupon(CouponEntity $couponEntity): bool
     {
-        $coupon = Coupon::query()
-        ->where('id', $couponEntity->coupon_id)
-        ->first();
+        $couponEntity->coupon->refresh();
 
-        if($couponEntity->entity_type == 'lms_products'){
-            $coupon->applicable_entities = MustHaveEntities::fromArray([
-                "$couponEntity->entity_type,$couponEntity->entity_id"
-            ]);
+        if ($couponEntity->entity_type == 'lms_products') {
+            $existedApplicableEntities = json_decode($couponEntity->coupon->applicable_entities ?? '', true) ?? [];
 
-            return $coupon->save();
+            $applicableEntities = array_merge(
+                $existedApplicableEntities['lms_products'] ?? [],
+                MustHaveEntities::fromArray([
+                    "$couponEntity->entity_type,$couponEntity->entity_id"
+                ])->entities()['lms_products']
+            );
+
+            $applicableEntities = ['lms_products' => $applicableEntities];
+
+            return Coupon::query()
+                ->where('id', $couponEntity->coupon->id)
+                ->update(['applicable_entities' => $applicableEntities]);
         }
 
-        if($couponEntity->entity_type == 'users'){
-            if(isset($coupon->applicable_users[$couponEntity->entity_id])){
+        if ($couponEntity->entity_type == 'users') {
+            if (isset($coupon->applicable_users[$couponEntity->entity_id])) {
                 return true;
             }
 
-            $coupon->applicable_users = array_merge($coupon->applicable_users ?? [], [$couponEntity->entity_id]);
-            return $coupon->save();
+            $applicableUsers = array_merge($coupon->applicable_users ?? [], ["$couponEntity->entity_id"]);
+            return Coupon::query()
+                ->where('id', $couponEntity->coupon->id)
+                ->update(['applicable_users' => $applicableUsers]);
         }
 
         return false;
