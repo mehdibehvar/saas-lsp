@@ -90,22 +90,7 @@ class CouponController
             $couponData
         );
         $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
-        $mustBeDeletedIds = array_diff(
-            $coupon->couponEntities->pluck('id')->toArray(),
-            $couponEntitiesData->allAsCollection()->pluck('id')->toArray()
-        );
-        CouponEntity::query()->whereIn('id', $mustBeDeletedIds)->delete();
-
-        foreach ($couponEntitiesData->allAsArray() as $couponEntity) {
-            CouponEntity::query()
-                ->updateOrCreate(
-                    [
-                        'coupon_id' => $couponEntity['coupon_id'],
-                        'entity_type' => $couponEntity['entity_type'],
-                        'entity_id' => $couponEntity['entity_id'],
-                    ]
-                );
-        }
+        CouponEntity::sync($coupon, $couponEntitiesData);
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }

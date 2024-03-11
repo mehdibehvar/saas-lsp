@@ -78,7 +78,7 @@ class CampaignController
             $sources[] = $source;
         }
 
-        $couponEntities = $coupon->couponEntities()->with('entity')->get();
+        $couponEntities = $coupon?->couponEntities()->with('entity')->get();
 
         return WebResponse::view(
             'modules.marketing.campaign.form',

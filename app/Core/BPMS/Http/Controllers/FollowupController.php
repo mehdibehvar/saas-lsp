@@ -15,7 +15,9 @@ use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
+use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Carbon\Carbon;
@@ -88,8 +90,13 @@ class FollowupController
             ->setOwnerId($task->id)
             ->setLimitPerUser($validator->get('limit_per_user'));
 
-        $coupon = Coupon::query()->create($data->toArray());
-        $coupon->couponEntities()->create();
+        $couponData = $data->toArray();
+        $coupon = Coupon::query()->updateOrCreate(
+            ['label' => $data->label],
+            $couponData
+        );
+        $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
+        CouponEntity::sync($coupon, $couponEntitiesData);
 
         $followupDTO = (new FollowupDTO(FollowupType::Coupon))
             ->setCreatorId($user->id)
