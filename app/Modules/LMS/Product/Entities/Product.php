@@ -31,6 +31,7 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
+use App\Modules\Marketing\Campaign\Traits\HasPrimaryCoupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
@@ -91,6 +92,7 @@ class Product extends BaseModel
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use HasPrimaryCoupon;
 
     public $table = 'lms_products';
 
@@ -675,13 +677,8 @@ class Product extends BaseModel
             ->where('lms_product_faculty.is_main', true);
     }
 
-    public function coupons(): MorphMany
+    public function couponEntities(): MorphMany
     {
         return $this->morphMany(CouponEntity::class, 'entity');
     }
-
-    // public function primaryCampaign(): MorphMany
-    // {
-    //     return $this->coupons()->
-    // }
 }

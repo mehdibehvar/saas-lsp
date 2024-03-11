@@ -32,8 +32,6 @@ class ProductsResource extends JsonResource
             }
         }
 
-        dd($campaignData);
-
         return [
             'id' => $this->id,
             'type' => $this->type,

@@ -55,7 +55,7 @@ class ProductTransformer extends BaseTransformer
     ];
 
     protected array $defaultIncludes = [
-        'primaryCampaign',
+        'primaryCoupon',
     ];
 
     public function includePublishedItems(Product $product): Collection
@@ -114,11 +114,11 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
-    public function includePrimaryCampaign(Product $product): Item
+    public function includePrimaryCoupon(Product $product): Item
     {
-        $primaryCampaign = $product->primaryCampaign;
+        $primaryCoupon = $product->primaryCoupon;
 
-        return $this->item($primaryCampaign, new CouponTransformer($this->request), 'primaryCampaign');
+        return $this->item($primaryCoupon, new CouponTransformer($this->request), 'primaryCoupon');
     }
 
     public function addLandingLogo(): ?string
