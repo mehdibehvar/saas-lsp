@@ -21,6 +21,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
+use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
@@ -74,8 +75,6 @@ class CouponController
             $availableCount
         );
         $data
-            ->setApplicableUsers($request->get('applicable_users'))
-            ->setApplicableEntities($request->get('applicable_entities'))
             ->setExpiresAt($expiresAt)
             ->setMustHaveEntities($validator->get('must_have_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
@@ -87,20 +86,23 @@ class CouponController
 
         $couponData = $data->toArray();
         $coupon = Coupon::query()->updateOrCreate(
-            ["label" => $data->label],
+            ['label' => $data->label],
             $couponData
         );
-        $rels = array_merge(
-            $data->getApplicableEntitiesAsArray($coupon->id),
-            $data->getApplicableUsersAsArray($coupon->id)
+        $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
+        $mustBeDeletedIds = array_diff(
+            $coupon->couponEntities->pluck('id')->toArray(),
+            $couponEntitiesData->allAsCollection()->pluck('id')->toArray()
         );
-        foreach ($rels as $rel) {
+        CouponEntity::query()->whereIn('id', $mustBeDeletedIds)->delete();
+
+        foreach ($couponEntitiesData->allAsArray() as $couponEntity) {
             CouponEntity::query()
                 ->updateOrCreate(
                     [
-                        'coupon_id' => $rel['coupon_id'],
-                        'entity_type' => $rel['entity_type'],
-                        'entity_id' => $rel['entity_id'],
+                        'coupon_id' => $couponEntity['coupon_id'],
+                        'entity_type' => $couponEntity['entity_type'],
+                        'entity_id' => $couponEntity['entity_id'],
                     ]
                 );
         }

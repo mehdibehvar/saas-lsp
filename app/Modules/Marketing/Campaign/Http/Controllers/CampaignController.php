@@ -48,7 +48,7 @@ class CampaignController
             $validator->get('slug'),
             $validator->get('title'),
             $validator->get('landing_url'),
-            $validator->get('description'),
+            (string)$validator->get('description'),
             Carbon::parse($validator->get('starts_at')),
             Carbon::parse($validator->get('ends_at')),
         );
@@ -78,9 +78,11 @@ class CampaignController
             $sources[] = $source;
         }
 
+        $couponEntities = $coupon->couponEntities()->with('entity')->get();
+
         return WebResponse::view(
             'modules.marketing.campaign.form',
-            compact('defaultCouponType', 'campaign', 'coupon', 'sources')
+            compact('defaultCouponType', 'campaign', 'coupon', 'sources', 'couponEntities')
         );
     }
 

@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\DTOs;
 
-use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities;
+use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Carbon\Carbon;
 
@@ -12,8 +12,8 @@ class CouponData
     public bool $applySeparatelyToAll = false;
     public int $minCartPrice = 0;
     public int $limitPerUser = 1;
-    public CouponEntities $applicableEntities;
-    public CouponEntities $mustHaveEntities;
+    public MustHaveEntities $applicableEntities;
+    public MustHaveEntities $mustHaveEntities;
     public array $applicableUsers = [];
     public ?Carbon $expiresAt = null;
     public ?int $ownerId = null;
@@ -28,8 +28,8 @@ class CouponData
         public int        $availableCount,
     ) {
         $this->label = strtolower($label);
-        $this->applicableEntities = CouponEntities::empty();
-        $this->mustHaveEntities = CouponEntities::empty();
+        $this->applicableEntities = MustHaveEntities::empty();
+        $this->mustHaveEntities = MustHaveEntities::empty();
     }
 
     public function setIsGrouped(bool $isGrouped): self
@@ -60,23 +60,9 @@ class CouponData
         return $this;
     }
 
-    public function setApplicableUsers(?array $applicableUsers): self
-    {
-        $this->applicableUsers = $applicableUsers ?? [];
-
-        return $this;
-    }
-
     public function setMustHaveEntities(?array $mustHaveEntities): self
     {
-        $this->mustHaveEntities = CouponEntities::fromArray($mustHaveEntities);
-
-        return $this;
-    }
-
-    public function setApplicableEntities(?array $applicableEntities): self
-    {
-        $this->applicableEntities = CouponEntities::fromArray($applicableEntities);
+        $this->mustHaveEntities = MustHaveEntities::fromArray($mustHaveEntities);
 
         return $this;
     }
@@ -119,32 +105,5 @@ class CouponData
             'owner_type'              => $this->ownerType,
             'owner_id'                => $this->ownerId,
         ];
-    }
-
-    public function getApplicableEntitiesAsArray(int $couponId): array
-    {
-        $dataAsArray = [];
-        foreach ($this->applicableEntities->entities() as $key => $entity){
-            $dataAsArray[$key] = [
-                'coupon_id' => $couponId,
-                'entity_type' => $entity['entity_type'],
-                'entity_id' => $entity['entity_id'],
-            ];
-        }
-
-        return $dataAsArray;
-    }
-
-    public function getApplicableUsersAsArray(int $couponId): ?array
-    {
-       foreach ($this->applicableUsers as $key => $userId){
-           $this->applicableUsers[$key] = [
-               'coupon_id' => $couponId,
-               'entity_id' => $userId,
-               'entity_type' => 'users',
-           ];
-       }
-
-       return $this->applicableUsers;
     }
 }

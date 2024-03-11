@@ -2,7 +2,7 @@
 
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
-use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities;
+use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -78,7 +78,7 @@ return new class extends Migration
         ->first();
 
         if($couponEntity->entity_type == 'lms_products'){
-            $coupon->applicable_entities = CouponEntities::fromArray([
+            $coupon->applicable_entities = MustHaveEntities::fromArray([
                 "$couponEntity->entity_type,$couponEntity->entity_id"
             ]);
 

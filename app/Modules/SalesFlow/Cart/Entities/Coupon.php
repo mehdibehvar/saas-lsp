@@ -25,7 +25,7 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Entities\Casts\CouponEntities;
-use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities as CouponEntitiesObject;
+use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities as CouponEntitiesObject;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Builder;
@@ -75,9 +75,7 @@ class Coupon extends BaseModel
         'type'                    => CouponType::class,
         'is_grouped'              => 'boolean',
         'apply_separately_to_all' => 'boolean',
-        'applicable_entities'     => CouponEntities::class,
         'must_have_entities'      => CouponEntities::class,
-        'applicable_users'        => 'array',
     ];
 
     protected $dates = ['expires_at'];
@@ -114,8 +112,6 @@ class Coupon extends BaseModel
         $this->available_count         = $couponData->availableCount;
         $this->min_cart_price          = $couponData->minCartPrice;
         $this->expires_at              = $couponData->expiresAt;
-        // $this->applicable_users        = $couponData->applicableUsers;
-        // $this->applicable_entities     = $couponData->applicableEntities;
         $this->must_have_entities      = $couponData->mustHaveEntities;
         $this->apply_separately_to_all = $couponData->applySeparatelyToAll;
         $this->limit_per_user          = $couponData->limitPerUser;

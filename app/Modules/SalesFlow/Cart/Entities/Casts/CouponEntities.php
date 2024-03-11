@@ -2,7 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\Entities\Casts;
 
-use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities as CouponEntitiesObject;
+use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities as CouponEntitiesObject;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use App\Exceptions\LSPInvalidData;
 
