@@ -19,7 +19,6 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
-use App\Core\General\Relations\HasCustomRelations;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -32,8 +31,6 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
-use App\Modules\Marketing\Campaign\Entities\Campaign;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
@@ -94,7 +91,6 @@ class Product extends BaseModel
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
-    use HasCustomRelations;
 
     public $table = 'lms_products';
 
