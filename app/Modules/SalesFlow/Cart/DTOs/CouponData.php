@@ -12,9 +12,7 @@ class CouponData
     public bool $applySeparatelyToAll = false;
     public int $minCartPrice = 0;
     public int $limitPerUser = 1;
-    public MustHaveEntities $applicableEntities;
     public MustHaveEntities $mustHaveEntities;
-    public array $applicableUsers = [];
     public ?Carbon $expiresAt = null;
     public ?int $ownerId = null;
     public ?string $ownerType = null;
@@ -28,7 +26,6 @@ class CouponData
         public int        $availableCount,
     ) {
         $this->label = strtolower($label);
-        $this->applicableEntities = MustHaveEntities::empty();
         $this->mustHaveEntities = MustHaveEntities::empty();
     }
 
