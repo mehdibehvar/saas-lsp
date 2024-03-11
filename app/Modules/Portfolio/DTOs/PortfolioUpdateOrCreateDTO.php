@@ -52,6 +52,8 @@ class PortfolioUpdateOrCreateDTO
 
     private ?int $portfolioId = null;
 
+    private ?string $galleryFile = null;
+
     public static function fromRequest(Request $request): self
     {
         $self                  = new self();
@@ -69,6 +71,15 @@ class PortfolioUpdateOrCreateDTO
         $self->thumbnail       = $request->get('thumbnail');
         $self->video           = $request->get('video');
         $self->progressPercent = (int) $request->get('progress_percent');
+
+        return $self;
+    }
+
+    public static function fromRequestGallery(Request $request): self
+    {
+        $self = new self();
+
+        $self->galleryFile = $request->get('file');
 
         return $self;
     }

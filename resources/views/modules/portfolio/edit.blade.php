@@ -251,7 +251,7 @@
                         </div>
 
                         <div class="content padding-x tab-content active" data-jsc="tabs">
-                            <form method="post" action="" data-jsc="ajax-form" data-after-success="replace"
+                            <form method="post" action="{{ route('') }}" data-jsc="ajax-form" data-after-success="replace"
                                 data-target="#post-media-section">
                                 @csrf
                                 @method('PUT')

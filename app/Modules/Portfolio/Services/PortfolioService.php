@@ -59,6 +59,11 @@ class PortfolioService
         return $this->userId;
     }
 
+    public function saveGallery(): Collection
+    {
+        return Collection::empty();
+    }
+
     private function create(): Portfolio
     {
         $data      = $this->prepareData();
@@ -154,10 +159,5 @@ class PortfolioService
         ;
 
         return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
-    }
-
-    private function saveGallery(Portfolio $portfolio): Collection
-    {
-        return Collection::empty();
     }
 }
