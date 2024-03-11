@@ -47,4 +47,14 @@ class UserOfTheLastThirtyDays extends BaseSelector
             ->toArray()
         ;
     }
+
+    public function findUserInfo(array $ids): array
+    {
+        return User::query()
+            ->whereDate('created_at', '>=', now()->subDays(30))
+            ->distinct()
+            ->get(['id','email','mobile'])->makeHidden('full_name')
+            ->toArray()
+            ;
+    }
 }

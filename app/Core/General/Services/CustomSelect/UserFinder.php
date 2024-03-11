@@ -19,4 +19,14 @@ class UserFinder
 
         return $userIds;
     }
+
+    public function getUserInfo(): array
+    {
+        $userInfo = [];
+        foreach ($this->selects as $tableName => $ids) {
+            $selector = EnumSelectors::from($tableName)->getSelector();
+            $userInfo = array_merge($userInfo, $selector->findUserInfo($ids));
+        }
+        return $userInfo;
+    }
 }

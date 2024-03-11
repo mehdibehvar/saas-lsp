@@ -44,19 +44,29 @@ class MassNotificationService
     public function handle(MassNotificationModel $massNotification): MassNotificationModel
     {
         $userFinder = new UserFinder($this->massData->getSendTo(), $this->massData->getRejectFor());
-        $userIds = $userFinder->getUserIds();
-        if (0 === count($userIds)) {
+        $userInfo = $userFinder->getUserInfo();
+
+        if (0 === count($userInfo)) {
             throw MassException::noRecipientFound();
         }
-        $notificationData = (new NotificationData($this->content, $userIds, NotificationType::Mass))
-            ->setTiming($this->massData->getTiming());
-        if ($massNotification->exists) {
-            $notification = $massNotification->notification;
-        }
-        $notificationModel = resolve(NotificationCreator::class)
-            ->handle($notificationData, $notification ?? null);
 
-        return $this->store($notificationModel, $massNotification);
+        return "ok";
+
+//
+//
+//        $notificationData = (new NotificationData($this->content, $userIds, NotificationType::Mass))
+//            ->setTiming($this->massData->getTiming());
+//
+//
+//        if ($massNotification->exists) {
+//            $notification = $massNotification->notification;
+//        }
+//
+//
+//        $notificationModel = resolve(NotificationCreator::class)
+//            ->handle($notificationData, $notification ?? null);
+//
+//        return $this->store($notificationModel, $massNotification);
     }
 
     protected function store($notificationModel, MassNotificationModel $massNotification): MassNotificationModel

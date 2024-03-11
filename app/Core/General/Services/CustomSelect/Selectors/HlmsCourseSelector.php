@@ -62,4 +62,11 @@ class HlmsCourseSelector extends BaseSelector
     {
         return [];
     }
+
+    // TODO: implement findUserInfo method.
+    public function findUserInfo(array $ids): array
+    {
+        return [];
+    }
+
 }

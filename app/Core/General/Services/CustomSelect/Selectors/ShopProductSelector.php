@@ -77,4 +77,22 @@ class ShopProductSelector extends BaseSelector
             ->toArray()
         ;
     }
+
+    public function findUserInfo(array $ids): array
+    {
+        $shopProductTable = (new Product)->getTable();
+
+        return Cart::query()
+            ->where('status', '=', CartStatus::PAID)
+            ->whereHas('items', static function (Builder $query) use ($shopProductTable, $ids): void {
+                $query->where('entity_type', '=', $shopProductTable)
+                    ->whereIn('entity_id', $ids)
+                ;
+            })
+            ->distinct()
+            ->get(['user_id','email','mobile'])
+            ->toArray()
+            ;
+    }
+
 }

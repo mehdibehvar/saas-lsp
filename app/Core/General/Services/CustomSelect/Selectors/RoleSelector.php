@@ -74,4 +74,19 @@ class RoleSelector extends BaseSelector
             ->toArray()
         ;
     }
+public function findUserInfo(array $ids): array
+{
+    return User::query()
+        ->whereHas('employee', static function (Builder $query) use ($ids): void {
+            $query->whereHas('position', static function (Builder $query) use ($ids): void {
+                $jsonPositionIds = json_encode($ids);
+                $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
+            });
+        })
+        ->distinct()
+        ->pluck('id')
+        ->toArray()
+        ;
+}
+
 }
