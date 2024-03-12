@@ -1,28 +1,38 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
 
-return new class extends Migration {
+return new class() extends Migration {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Coupon::query()->whereNotNull('applicable_entities')->orderBy('id')->chunkById(100, function ($coupons) {
+        Coupon::query()->whereNotNull('applicable_entities')->orderBy('id')->chunkById(100, function ($coupons): void {
             foreach ($coupons as $coupon) {
                 $this->migrateFromCouponToApplicableEntities($coupon);
             }
         });
 
-        Coupon::query()->whereNotNull('applicable_users')->orderBy('id')->chunkById(100, function ($coupons) {
+        Coupon::query()->whereNotNull('applicable_users')->orderBy('id')->chunkById(100, function ($coupons): void {
             foreach ($coupons as $coupon) {
                 $this->migrateFromCouponToApplicableUsers($coupon);
             }
@@ -31,43 +41,42 @@ return new class extends Migration {
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         CouponEntity::query()
             ->with(['coupon'])
             ->where('coupon_id', 80018)
             ->orderBy('id')
-            ->each(function ($couponEntity) {
+            ->each(function ($couponEntity): void {
                 $this->migrateFromCouponEntitiesToCoupon($couponEntity);
-            });
+            })
+        ;
     }
 
-    private function migrateFromCouponToApplicableEntities(Coupon $coupon)
+    private function migrateFromCouponToApplicableEntities(Coupon $coupon): void
     {
         $applicableEntities = $coupon->applicable_entities;
 
         foreach ($applicableEntities->entities() as $entityType => $entityIds) {
             foreach ($entityIds as $id) {
                 CouponEntity::query()->create([
-                    'coupon_id' => $coupon->id,
+                    'coupon_id'   => $coupon->id,
                     'entity_type' => $entityType,
-                    'entity_id' => $id,
+                    'entity_id'   => $id,
                 ]);
             }
         }
     }
 
-    private function migrateFromCouponToApplicableUsers(Coupon $coupon)
+    private function migrateFromCouponToApplicableUsers(Coupon $coupon): void
     {
         $applicableUsers = $coupon->applicable_users;
         foreach ($applicableUsers as $id) {
             CouponEntity::query()->create([
-                'coupon_id' => $coupon->id,
+                'coupon_id'   => $coupon->id,
                 'entity_type' => 'users',
-                'entity_id' => $id,
+                'entity_id'   => $id,
             ]);
         }
     }
@@ -76,32 +85,41 @@ return new class extends Migration {
     {
         $couponEntity->coupon->refresh();
 
-        if ($couponEntity->entity_type == 'lms_products') {
+        if ('lms_products' === $couponEntity->entity_type) {
             $existedApplicableEntities = json_decode($couponEntity->coupon->applicable_entities ?? '', true) ?? [];
 
             $applicableEntities = array_merge(
                 $existedApplicableEntities['lms_products'] ?? [],
                 MustHaveEntities::fromArray([
-                    "$couponEntity->entity_type,$couponEntity->entity_id"
+                    "{$couponEntity->entity_type},{$couponEntity->entity_id}",
                 ])->entities()['lms_products']
             );
 
-            $applicableEntities = ['lms_products' => $applicableEntities];
+            $applicableEntities = [
+                'lms_products' => $applicableEntities,
+            ];
 
             return Coupon::query()
                 ->where('id', $couponEntity->coupon->id)
-                ->update(['applicable_entities' => $applicableEntities]);
+                ->update([
+                    'applicable_entities' => $applicableEntities,
+                ])
+            ;
         }
 
-        if ($couponEntity->entity_type == 'users') {
+        if ('users' === $couponEntity->entity_type) {
             if (isset($coupon->applicable_users[$couponEntity->entity_id])) {
                 return true;
             }
 
-            $applicableUsers = array_merge($coupon->applicable_users ?? [], ["$couponEntity->entity_id"]);
+            $applicableUsers = array_merge($coupon->applicable_users ?? [], ["{$couponEntity->entity_id}"]);
+
             return Coupon::query()
                 ->where('id', $couponEntity->coupon->id)
-                ->update(['applicable_users' => $applicableUsers]);
+                ->update([
+                    'applicable_users' => $applicableUsers,
+                ])
+            ;
         }
 
         return false;

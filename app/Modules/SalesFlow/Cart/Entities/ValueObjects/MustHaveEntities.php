@@ -1,28 +1,35 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\SalesFlow\Cart\Entities\ValueObjects;
 
+use App\Exceptions\LSPInvalidData;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Survey\Entities\SurveyItem;
 use App\Modules\Survey\Enums\SurveyItemType;
 use Illuminate\Database\Eloquent\Collection;
-use App\Exceptions\LSPInvalidData;
 
 class MustHaveEntities
 {
+    public function __construct(
+        private array $entities
+    ) {
+    }
+
     /* Construct name */
     public static function fromArray(?array $data): self
     {
-        if (is_null($data)) {
+        if ($data === null) {
             return self::empty();
         }
 
         $result = [];
         foreach ($data as $entity) {
             [$entityType, $entityId] = explode(',', $entity);
-            if (!in_array($entityType, self::validEntityTypes())) {
+            if (! in_array($entityType, self::validEntityTypes(), true)) {
                 throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
             }
             $result[$entityType][] = $entityId;
@@ -37,48 +44,34 @@ class MustHaveEntities
         return new self([]);
     }
 
-    protected static function validEntityTypes(): array
-    {
-        return [
-            (new LmsProduct)->getMorphClass(),
-            (new HLMSCourse)->getMorphClass(),
-            (new SurveyItem)->getMorphClass(),
-            (new ShopProduct)->getMorphClass(),
-        ];
-    }
-
-    public function __construct(private array $entities)
-    {
-    }
-
     public function toSelectOptions(): array
     {
         $data = [];
         foreach ($this->entities() as $entityType => $entityIds) {
             /** @var Collection $entities */
             $entities = match ($entityType) {
-                (new LmsProduct)->getMorphClass() => LmsProduct::query()->select(['id', 'title'])
+                (new LmsProduct())->getMorphClass() => LmsProduct::query()->select(['id', 'title'])
                     ->whereIn('id', $entityIds)->get(['title', 'id']),
-                (new HLMSCourse)->getMorphClass() => HLMSCourse::query()->select(['id', 'name_fa as title'])
+                (new HLMSCourse())->getMorphClass() => HLMSCourse::query()->select(['id', 'name_fa as title'])
                     ->whereIn('id', $entityIds)->get(['title', 'id']),
-                (new SurveyItem)->getMorphClass() => SurveyItem::query()->select(['id', 'title'])
+                (new SurveyItem())->getMorphClass() => SurveyItem::query()->select(['id', 'title'])
                     ->where('type', '=', SurveyItemType::Payment->value)
                     ->whereIn('id', $entityIds)->get(['title', 'id']),
-                (new ShopProduct)->getMorphClass() => ShopProduct::query()->select(['id', 'title_fa as title'])
+                (new ShopProduct())->getMorphClass() => ShopProduct::query()->select(['id', 'title_fa as title'])
                     ->whereIn('id', $entityIds)->get(['title', 'id']),
             };
             $subTitle = match ($entityType) {
-                (new LmsProduct)->getMorphClass() => 'دوره آموزشی',
-                (new HLMSCourse)->getMorphClass() => 'دوره آموزشی HLMS',
-                (new SurveyItem)->getMorphClass() => 'پرسشنامه',
-                (new ShopProduct)->getMorphClass() => 'محصول فروشگاه',
+                (new LmsProduct())->getMorphClass() => 'دوره آموزشی',
+                (new HLMSCourse())->getMorphClass() => 'دوره آموزشی HLMS',
+                (new SurveyItem())->getMorphClass() => 'پرسشنامه',
+                (new ShopProduct())->getMorphClass() => 'محصول فروشگاه',
             };
             foreach ($entityIds as $entityId) {
                 $entity = $entities->where('id', '=', $entityId)->first();
-                if (is_null($entity)) {
+                if ($entity === null) {
                     continue;
                 }
-                $data["$entityType,$entityId"] = "$subTitle > $entity->title";
+                $data["{$entityType},{$entityId}"] = "{$subTitle} > {$entity->title}";
             }
         }
 
@@ -92,7 +85,7 @@ class MustHaveEntities
         }
 
         foreach ($this->entities() as $ids) {
-            if (is_array($ids) && !empty($ids)) {
+            if (is_array($ids) && ! empty($ids)) {
                 return false;
             }
         }
@@ -103,5 +96,15 @@ class MustHaveEntities
     public function entities(): array
     {
         return $this->entities ?? [];
+    }
+
+    protected static function validEntityTypes(): array
+    {
+        return [
+            (new LmsProduct())->getMorphClass(),
+            (new HLMSCourse())->getMorphClass(),
+            (new SurveyItem())->getMorphClass(),
+            (new ShopProduct())->getMorphClass(),
+        ];
     }
 }

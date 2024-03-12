@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\DTOs;
 
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities;
@@ -9,7 +24,9 @@ use Illuminate\Support\Collection;
 class CouponEntitiesDTO
 {
     private array $applicableUsers;
+
     private array $applicableEntities;
+
     private int $couponId;
 
     public static function fromRequest(Request $request, int $couponId): self
@@ -17,8 +34,8 @@ class CouponEntitiesDTO
         $self = new self();
 
         $self->applicableEntities = CouponEntities::fromArray($request->get('applicable_entities', []))->entities();
-        $self->applicableUsers = $request->get('applicable_users', []);
-        $self->couponId = $couponId;
+        $self->applicableUsers    = $request->get('applicable_users', []);
+        $self->couponId           = $couponId;
 
         return $self;
     }
@@ -28,10 +45,10 @@ class CouponEntitiesDTO
         $dataAsArray = [];
         foreach ($this->applicableEntities as $key => $entity) {
             $dataAsArray[$key] = [
-                'id' => (int)$entity['id'],
-                'coupon_id' => $this->getCouponId(),
+                'id'          => (int) $entity['id'],
+                'coupon_id'   => $this->getCouponId(),
                 'entity_type' => $entity['entity_type'],
-                'entity_id' => (int)$entity['entity_id'],
+                'entity_id'   => (int) $entity['entity_id'],
             ];
         }
 
@@ -43,8 +60,8 @@ class CouponEntitiesDTO
         $applicableUsers = [];
         foreach ($this->applicableUsers as $key => $userId) {
             $applicableUsers[$key] = [
-                'coupon_id' => $this->getCouponId(),
-                'entity_id' => (int)$userId,
+                'coupon_id'   => $this->getCouponId(),
+                'entity_id'   => (int) $userId,
                 'entity_type' => 'users',
             ];
         }

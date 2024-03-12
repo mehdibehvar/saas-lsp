@@ -126,10 +126,6 @@ class Topic extends BaseModel implements HasAttachmentContract
             return $this;
         }
 
-        if($this->status->isClosed()){
-            throw new \RunTimeException('Can not resolve a topic that is closed');
-        }
-
         $this->status      = TopicStatus::RESOLVED;
         $this->resolved_at = Carbon::now();
         $this->resolved_by = $reply->replier_id;

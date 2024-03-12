@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Models\BaseModel;
@@ -8,10 +23,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
- * @property int $id
- * @property int $coupon_id
+ * @property int    $id
+ * @property int    $coupon_id
  * @property string $entity_type
- * @property int $entity_id
+ * @property int    $entity_id
  */
 class CouponEntity extends BaseModel
 {
@@ -19,7 +34,7 @@ class CouponEntity extends BaseModel
 
     protected $guarded = [];
 
-    public static function sync(Coupon $coupon,CouponEntitiesDTO $couponEntitiesData): bool
+    public static function sync(Coupon $coupon, CouponEntitiesDTO $couponEntitiesData): bool
     {
         $mustBeDeletedIds = array_diff(
             $coupon->couponEntities->pluck('id')->toArray(),
@@ -32,11 +47,12 @@ class CouponEntity extends BaseModel
             self::query()
                 ->updateOrCreate(
                     [
-                        'coupon_id' => $couponEntity['coupon_id'],
+                        'coupon_id'   => $couponEntity['coupon_id'],
                         'entity_type' => $couponEntity['entity_type'],
-                        'entity_id' => $couponEntity['entity_id'],
+                        'entity_id'   => $couponEntity['entity_id'],
                     ]
-                );
+                )
+            ;
         }
 
         return true;

@@ -120,7 +120,7 @@ class CouponPolicy extends Policy
 
     public function applicableEntities(Coupon $coupon, Cart $cart): bool
     {
-        if (!$coupon->couponEntities()->exists()) {
+        if (! $coupon->couponEntities()->exists()) {
             return true;
         }
 

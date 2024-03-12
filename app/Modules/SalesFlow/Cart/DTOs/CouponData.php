@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\DTOs;
 
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities;
@@ -9,23 +24,30 @@ use Carbon\Carbon;
 class CouponData
 {
     public bool $isGrouped = false;
+
     public bool $applySeparatelyToAll = false;
+
     public int $minCartPrice = 0;
+
     public int $limitPerUser = 1;
+
     public MustHaveEntities $mustHaveEntities;
+
     public ?Carbon $expiresAt = null;
+
     public ?int $ownerId = null;
+
     public ?string $ownerType = null;
 
     public function __construct(
-        public int        $creatorId,
-        public string     $label,
+        public int $creatorId,
+        public string $label,
         public CouponType $type,
-        public int        $value,
-        public int        $capacity,
-        public int        $availableCount,
+        public int $value,
+        public int $capacity,
+        public int $availableCount,
     ) {
-        $this->label = strtolower($label);
+        $this->label            = strtolower($label);
         $this->mustHaveEntities = MustHaveEntities::empty();
     }
 

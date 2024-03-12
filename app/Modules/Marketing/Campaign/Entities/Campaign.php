@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Modules\Marketing\Campaign\Entities;
 
 use App\Core\ShortLink\Entities\ShortLink;
@@ -15,19 +17,17 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property-read integer $id
+ * @property-read int $id
  * @property string $title
  * @property string $slug
  * @property string $description
  * @property string $landing_url
- * @property boolean $is_active
- *
+ * @property bool $is_active
  * @property Carbon $starts_at
  * @property Carbon $ends_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property-read Carbon $deleted_at
- *
  * @property-read Collection<Coupon> $coupons
  * @property-read Collection<ShortLink> $shortLinks
  * @property-read Collection<UtmLog> $utmLogs
@@ -53,9 +53,9 @@ class Campaign extends BaseModel
         ?int $entityId = null,
         bool $withSpecifics = false//TODO: need refactor
     ): array {
-        $couponTable   = (new Coupon)->getTable();
-        $campaignTable = (new self)->getTable();
-        $now           = now();
+        $couponTable = (new Coupon())->getTable();
+        $campaignTable = (new self())->getTable();
+        $now = now();
 
         $couponsIds = CouponEntity::query()
             ->where('entity_type', $entityType)
@@ -63,36 +63,36 @@ class Campaign extends BaseModel
             ->pluck('coupon_id')
             ->toArray();
 
-        if($withSpecifics && empty($couponsIds)){
+        if ($withSpecifics && empty($couponsIds)) {
             return [];
         }
 
         $globalCamp = self::query()
             ->select([
-                "$campaignTable.id",
-                "$campaignTable.title",
-                "$campaignTable.slug",
-                "$campaignTable.landing_url",
-                "$campaignTable.description",
-                "$campaignTable.starts_at",
-                "$campaignTable.ends_at",
-                "$couponTable.id as coupon_id",
-                "$couponTable.label as coupon_label",
-                "$couponTable.type as coupon_type",
-                "$couponTable.value as coupon_value",
+                "{$campaignTable}.id",
+                "{$campaignTable}.title",
+                "{$campaignTable}.slug",
+                "{$campaignTable}.landing_url",
+                "{$campaignTable}.description",
+                "{$campaignTable}.starts_at",
+                "{$campaignTable}.ends_at",
+                "{$couponTable}.id as coupon_id",
+                "{$couponTable}.label as coupon_label",
+                "{$couponTable}.type as coupon_type",
+                "{$couponTable}.value as coupon_value",
             ])
-            ->join($couponTable, function ($join) use ($couponTable, $campaignTable, $entityType, $entityId, $withSpecifics) {
+            ->join($couponTable, function ($join) use ($couponTable, $campaignTable) {
                 $join
-                    ->on("$couponTable.owner_id", '=', "$campaignTable.id")
-                    ->where("$couponTable.owner_type", '=', $campaignTable)
-                    ->where("$couponTable.available_count", '>', 0);
+                    ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")
+                    ->where("{$couponTable}.owner_type", '=', $campaignTable)
+                    ->where("{$couponTable}.available_count", '>', 0);
             })
-            ->whereIn("$couponTable.id", $couponsIds)
-            ->where("$campaignTable.is_active", '=', true)
-            ->whereDate("$campaignTable.starts_at", '<=', $now)
-            ->whereDate("$campaignTable.ends_at", '>=', $now)
-            ->orderByDesc("$couponTable.value")
-            ->orderBy("$campaignTable.ends_at", 'ASC')
+            ->whereIn("{$couponTable}.id", $couponsIds)
+            ->where("{$campaignTable}.is_active", '=', true)
+            ->whereDate("{$campaignTable}.starts_at", '<=', $now)
+            ->whereDate("{$campaignTable}.ends_at", '>=', $now)
+            ->orderByDesc("{$couponTable}.value")
+            ->orderBy("{$campaignTable}.ends_at", 'ASC')
             ->first();
 
         return $globalCamp?->toArray() ?? [];
@@ -100,13 +100,13 @@ class Campaign extends BaseModel
 
     public function prepareCampaign(CampaignData $campaignData): self
     {
-        $this->title       = $campaignData->title;
-        $this->slug        = $campaignData->slug;
+        $this->title = $campaignData->title;
+        $this->slug = $campaignData->slug;
         $this->description = $campaignData->description;
         $this->landing_url = $campaignData->landingUrl;
-        $this->is_active   = $campaignData->isActive();
-        $this->starts_at   = $campaignData->startsAt->startOfDay();
-        $this->ends_at     = $campaignData->endsAt->endOfDay();
+        $this->is_active = $campaignData->isActive();
+        $this->starts_at = $campaignData->startsAt->startOfDay();
+        $this->ends_at = $campaignData->endsAt->endOfDay();
 
         return $this;
     }

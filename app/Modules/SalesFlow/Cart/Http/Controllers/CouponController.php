@@ -85,8 +85,10 @@ class CouponController
         ;
 
         $couponData = $data->toArray();
-        $coupon = Coupon::query()->updateOrCreate(
-            ['label' => $data->label],
+        $coupon     = Coupon::query()->updateOrCreate(
+            [
+                'label' => $data->label,
+            ],
             $couponData
         );
         $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
