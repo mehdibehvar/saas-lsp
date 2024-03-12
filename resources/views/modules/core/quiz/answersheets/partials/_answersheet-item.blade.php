@@ -6,9 +6,15 @@
 
                 <div class="separator"></div>
 
-                <div class="list-col lg">
+                <div class="list-col">
                     <span class="title">{{ $answersheet->entity_title }}</span>
                     <small class="subtitle">{{ $answersheet->entity_subtitle }}</small>
+                </div>
+
+                <div class="separator"></div>
+
+                <div class="list-col xs">
+                    <span class="badge-secondary-light sm">{{ $answersheet->quiz_type_in_persian }}</span>
                 </div>
 
                 <div class="separator"></div>

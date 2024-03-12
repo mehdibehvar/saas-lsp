@@ -29,10 +29,26 @@
     </div>
 
     @if($answer)
-        <div class="footer footer-edit">
-            <div class="mt-3">
-                @relativeInclude('_answer-form')
+        @if($question->type === \App\Core\Quiz\Enums\QuestionType::MultiChoice)
+            <div class="footer footer-edit">
+                <div class="mt-3">
+                    @foreach($question->payload['options'] ?? [] as $key => $option)
+                        <div class="my-2">
+                            <input class="form-check-input select-type hide"
+                                   {{ !$option['is_correct'] ? 'disabled' : '' }}
+                                   {{ $option['is_correct'] ? 'checked=checked' : '' }}
+                                   type="radio" name="answer[{{ $question->id }}]" value="{{ $key }}">
+                                {{ $option['text'] }} {{ $answer->answer == [$key] ? '(گزینه انتخاب شده)' : '' }}
+                        </div>
+                    @endforeach
+                </div>
             </div>
-        </div>
+        @else
+            <div class="footer footer-edit">
+                <div class="mt-3">
+                    @relativeInclude('_answer-form')
+                </div>
+            </div>
+        @endif
     @endif
 </div>
