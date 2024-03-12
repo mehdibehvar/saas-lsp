@@ -48,13 +48,27 @@ class UserOfTheLastThirtyDays extends BaseSelector
         ;
     }
 
-    public function findUserInfo(array $ids): array
+    public function findUserInfo(array $ids,$chanels): array
     {
-        return User::query()
-            ->whereDate('created_at', '>=', now()->subDays(30))
-            ->distinct()
-            ->get(['id','email','mobile'])->makeHidden('full_name')
-            ->toArray()
-            ;
+        $users = [];
+        if (in_array('email', $chanels) && in_array('sms', $chanels)) {
+            $users = User::query()
+                ->whereDate('created_at', '>=', now()->subDays(30))
+                ->distinct()
+                ->get(['id', 'email', 'mobile'])->makeHidden('full_name')
+                ->toArray();
+        } elseif (in_array('email', $chanels)) {
+            $users =  User::whereNotNull('email')->whereDate('created_at', '>=', now()->subDays(30))
+                ->distinct()
+                ->get(['id', 'email', 'mobile'])->makeHidden('full_name')
+                ->toArray();
+        } elseif (in_array('sms', $chanels)) {
+            $users =  User::whereNotNull('mobile')->whereDate('created_at', '>=', now()->subDays(30))
+                ->distinct()
+                ->get(['id', 'email', 'mobile'])->makeHidden('full_name')
+                ->toArray();
+        }
+
+        return  $users;
     }
 }

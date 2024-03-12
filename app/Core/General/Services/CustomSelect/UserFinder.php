@@ -20,12 +20,12 @@ class UserFinder
         return $userIds;
     }
 
-    public function getUserInfo(): array
+    public function getUserInfo($chanels): array
     {
         $userInfo = [];
         foreach ($this->selects as $tableName => $ids) {
             $selector = EnumSelectors::from($tableName)->getSelector();
-            $userInfo = array_merge($userInfo, $selector->findUserInfo($ids));
+            $userInfo = array_merge($userInfo, $selector->findUserInfo($ids,$chanels));
         }
         return $userInfo;
     }

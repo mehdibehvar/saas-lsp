@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\HookDownload;
 
@@ -69,17 +70,43 @@ class HookSelector extends BaseSelector
         ;
     }
 
-    public function findUserInfo(array $ids): array
+    public function findUserInfo(array $ids,$chanels): array
     {
-        return HookDownload::query()
-            ->whereIn('hook_id', $ids)
-            ->distinct()
-            ->get(['user_id','email','mobile'])->map(function($user){
-            return [
-                'id' => $user->user_id,
-                'email'=> $user->email,
-                'mobile'=> $user->mobile
-            ];
-        })->toArray();
+        $users = [];
+        if (in_array('email', $chanels) && in_array('sms', $chanels)) {
+            $users = HookDownload::query()
+                ->whereIn('hook_id', $ids)
+                ->distinct()
+                ->get(['user_id','email','mobile'])->map(function($user){
+                    return [
+                        'id' => $user->user_id,
+                        'email'=> $user->email,
+                        'mobile'=> $user->mobile
+                    ];})->toArray();
+        } elseif (in_array('email', $chanels)) {
+            $users = HookDownload::query()
+                ->whereNotNull('email')
+                ->whereIn('hook_id', $ids)
+                ->distinct()
+                ->get(['user_id','email','mobile'])->map(function($user){
+                    return [
+                        'id' => $user->user_id,
+                        'email'=> $user->email,
+                        'mobile'=> $user->mobile
+                    ];})->toArray();
+        } elseif (in_array('sms', $chanels)) {
+            $users = HookDownload::query()
+                ->whereNotNull('mobile')
+                ->whereIn('hook_id', $ids)
+                ->distinct()
+                ->get(['user_id','email','mobile'])->map(function($user){
+                    return [
+                        'id' => $user->user_id,
+                        'email'=> $user->email,
+                        'mobile'=> $user->mobile
+                    ];})->toArray();
+        }
+
+        return  $users;
     }
 }

@@ -34,30 +34,41 @@ class UserFinder
     /**
      * @return array<integer>
      */
-    public function getUserInfo(): array
+    public function getUserInfo($content): array
     {
-        $serialized = array_map('serialize', $this->findSendToUserInfo());
-        $userInfo = array_map('unserialize', array_unique($serialized));
+        if($content->getRemoveDuplicateUsers()){
+            $serialized = array_map('serialize', $this->findSendToUserInfo($content->getChannels()));
+            $userInfo = array_map('unserialize', array_unique($serialized));
+        }else{
+            $userInfo = $this->findSendToUserInfo($content->getChannels());
+        }
+
         $serialized = array_map('serialize', $this->findExceptUserInfo());
         $exceptUserInfo = array_map('unserialize', array_unique($serialized));
         $diff = array_diff(array_map('serialize', $userInfo), array_map('serialize', $exceptUserInfo));
          return array_map('unserialize', $diff);
     }
 
-    private function findSendToUserInfo(): array
+    private function findSendToUserInfo($chanels): array
     {
         $users=[];
-        if($this->sendTo->userIds != null){
-            $users = User::whereIn('id',$this->sendTo->userIds)->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        if($this->sendTo->userIds != null) {
+            if(in_array('email', $chanels) && in_array('sms', $chanels)) {
+                $users = User::whereIn('id', $this->sendTo->userIds)->get(['id', 'email', 'mobile'])->makeHidden('full_name')->toArray();
+            }elseif(in_array('email', $chanels)) {
+                $users = User::whereNotNull('email')->whereIn('id', $this->sendTo->userIds)->get(['id', 'email', 'mobile'])->makeHidden('full_name')->toArray();
+            }elseif(in_array('sms', $chanels)) {
+                $users = User::whereNotNull('mobile')->whereIn('id', $this->sendTo->userIds)->get(['id', 'email', 'mobile'])->makeHidden('full_name')->toArray();
+            }
         }
 
         if (null == $this->sendTo->batches) {
             return $users;
         }
-
-        return array_merge($users,
-            $this->findUserInfoFromBatches($this->sendTo->batches)
-        );
+        dd($this->findUserInfoFromBatches($this->sendTo->batches,$chanels));
+//        return array_merge($users,
+//            $this->findUserInfoFromBatches($this->sendTo->batches)
+//        );
     }
 
     private function findExceptUserInfo(): array
@@ -78,10 +89,10 @@ class UserFinder
         );
     }
 
-    private function findUserInfoFromBatches(array $batches): array
+    private function findUserInfoFromBatches(array $batches,$chanels): array
     {
         return (new UserFinderFromSelects(BatchNormalizer::normalize($batches)))
-            ->getUserInfo();
+            ->getUserInfo($chanels);
     }
 
 //    public function getUserIds(): array

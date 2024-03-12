@@ -45,6 +45,7 @@ use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 
 class MassNotificationController extends Controller
 {
@@ -87,6 +88,7 @@ class MassNotificationController extends Controller
 
     public function createOrUpdate(Request $request, MassNotificationModel $massNotification)
     {
+
         $validator = MassNotificationValidator::validateOrFail($request->all());
         $content   = (new NotificationContent($validator->get('channels'), $validator->get('title')))
             ->setSubject($validator->get('payload')['mail_title'] ?? null)
@@ -95,6 +97,7 @@ class MassNotificationController extends Controller
             ->setSmsContent($validator->get('content_sms'))
             ->setAppContent($validator->get('content_app'))
             ->setTelegramContent($validator->get('content_telegram'))
+            ->setWithDuplicateUsers($validator->get('with_duplicate_users'))
         ;
 
         if (!empty($validator->get('send_at_date'))) {
@@ -135,7 +138,9 @@ class MassNotificationController extends Controller
     public function testSend(Request $request)
     {
         $validator      = TestMassNotificationValidator::validateOrFail($request->all());
+
         $user           = UserService::user();
+
         $variables      = config('notification.variables');
         $contentMail    = !empty($validator->get('content_mail'))
             ? TextVariableInjector::inject($variables, $user, $validator->get('content_mail'))
@@ -153,9 +158,11 @@ class MassNotificationController extends Controller
             NotificationChannel::EMAIL->value => $validator->get('email'),
             NotificationChannel::SMS->value   => $validator->get('mobile'),
         ];
+
         AnonymousNotification::sendNow(
             new AnonymousNotificationDto($content, $inputs)
         );
+
 
         return JsonResponse::success(
             'اطلاعیه های تست با موفقیت ارسال شدند.',

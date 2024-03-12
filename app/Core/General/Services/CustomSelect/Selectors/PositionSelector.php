@@ -80,17 +80,38 @@ class PositionSelector extends BaseSelector
         ;
     }
 
-    public function findUserInfo(array $ids): array
+    public function findUserInfo(array $ids,$chanels): array
     {
         $positionTable = (new Position)->getTable();
         $employeeTable = (new Employee)->getTable();
 
-        return User::whereHas('employee',function ($query) use ($ids,$positionTable,$employeeTable) {
-            $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
-                ->where(static function (Builder $query) use ($ids): void {
-                    $jsonPositionIds = json_encode($ids);
-                    $query->whereIn('position_id', $ids)
-                        ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");});
-                })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        $users = [];
+        if (in_array('email', $chanels) && in_array('sms', $chanels)) {
+            $users = User::whereHas('employee',function ($query) use ($ids,$positionTable,$employeeTable) {
+                $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
+                    ->where(static function (Builder $query) use ($ids): void {
+                        $jsonPositionIds = json_encode($ids);
+                        $query->whereIn('position_id', $ids)
+                            ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");});
+            })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        } elseif (in_array('email', $chanels)) {
+            $users =  User::whereNotNull('email')->whereHas('employee',function ($query) use ($ids,$positionTable,$employeeTable) {
+                $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
+                    ->where(static function (Builder $query) use ($ids): void {
+                        $jsonPositionIds = json_encode($ids);
+                        $query->whereIn('position_id', $ids)
+                            ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");});
+            })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        } elseif (in_array('sms', $chanels)) {
+            $users =  User::whereNotNull('mobile')->whereHas('employee',function ($query) use ($ids,$positionTable,$employeeTable) {
+                $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
+                    ->where(static function (Builder $query) use ($ids): void {
+                        $jsonPositionIds = json_encode($ids);
+                        $query->whereIn('position_id', $ids)
+                            ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");});
+            })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        }
+        return  $users;
+
     }
 }

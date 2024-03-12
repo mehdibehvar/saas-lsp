@@ -74,19 +74,39 @@ class RoleSelector extends BaseSelector
             ->toArray()
         ;
     }
-public function findUserInfo(array $ids): array
+public function findUserInfo(array $ids,$chanels): array
 {
-    return User::query()
-        ->whereHas('employee', static function (Builder $query) use ($ids): void {
+    $users = [];
+    if (in_array('email', $chanels) && in_array('sms', $chanels)) {
+        $users = User::query()
+            ->whereHas('employee', static function (Builder $query) use ($ids): void {
+                $query->whereHas('position', static function (Builder $query) use ($ids): void {
+                    $jsonPositionIds = json_encode($ids);
+                    $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
+                });
+            }) ->distinct()
+            ->pluck('id')
+            ->toArray();
+    } elseif (in_array('email', $chanels)) {
+        $users =  User::whereNotNull('email')->whereHas('employee', static function (Builder $query) use ($ids): void {
             $query->whereHas('position', static function (Builder $query) use ($ids): void {
                 $jsonPositionIds = json_encode($ids);
                 $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
             });
-        })
-        ->distinct()
-        ->pluck('id')
-        ->toArray()
-        ;
+        })->distinct()
+            ->pluck('id')
+            ->toArray();
+    } elseif (in_array('sms', $chanels)) {
+        $users =  User::whereNotNull('mobile')->whereHas('employee', static function (Builder $query) use ($ids): void {
+            $query->whereHas('position', static function (Builder $query) use ($ids): void {
+                $jsonPositionIds = json_encode($ids);
+                $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
+            });
+        })->distinct()
+            ->pluck('id')
+            ->toArray();
+    }
+    return  $users;
 }
 
 }

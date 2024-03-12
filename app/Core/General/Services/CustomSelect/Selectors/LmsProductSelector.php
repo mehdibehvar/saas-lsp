@@ -73,12 +73,28 @@ class LmsProductSelector extends BaseSelector
         ;
     }
 
-    public function findUserInfo(array $ids): array
+    public function findUserInfo(array $ids,$chanels): array
     {
         $lmsProductTable = (new Product)->getTable();
-        return User::whereHas('enrollments',function ($query) use($lmsProductTable,$ids){
-        $query->where('entity_type', '=', $lmsProductTable)
-            ->whereIn('entity_id', $ids);
-        })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        $users = [];
+        if (in_array('email', $chanels) && in_array('sms', $chanels)) {
+            $users = User::whereHas('enrollments',function ($query) use($lmsProductTable,$ids){
+                    $query->where('entity_type', '=', $lmsProductTable)
+                    ->whereIn('entity_id', $ids);
+            })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        } elseif (in_array('email', $chanels)) {
+            $users =  User::whereNotNull('email')->whereHas('enrollments',function ($query) use($lmsProductTable,$ids){
+                $query->where('entity_type', '=', $lmsProductTable)
+                    ->whereIn('entity_id', $ids);
+            })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        } elseif (in_array('sms', $chanels)) {
+            $users =  User::whereNotNull('mobile')->whereHas('enrollments',function ($query) use($lmsProductTable,$ids){
+                $query->where('entity_type', '=', $lmsProductTable)
+                    ->whereIn('entity_id', $ids);
+            })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        }
+
+        return  $users;
+
     }
 }
