@@ -36,9 +36,11 @@ class OrderResourceTransformer extends BaseResourceTransformer
             'current_status_id'      => $this->current_status_id,
             'status_logs'            => $this->status_logs,
             'address'                => $this->address ? Address::toString($this->address) : '-',
+            'address_id'             => $this->address ? $this->address['id'] : null,
             'user'                   => $this->user,
-            'cart'                   => CartResourceTransformer::make($this->request, $this->cart),
+            'payload'                => $this->payload,
             'payment'                => $this->payment,
+            'cart'                   => CartResourceTransformer::make($this->request, $this->cart),
             'logs'                   => OrderLogResourceTransformer::collection($this->request, $this->logs),
         ];
     }

@@ -8,7 +8,7 @@
                 {{$order->code}}
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
+        <div class="row d-flex align-items-center mt-3">
             <div class="col-2">
                 آدرس:
             </div>
@@ -16,7 +16,7 @@
                 {{$order->address}}
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
+        <div class="row d-flex align-items-center mt-3">
             <div class="col-2">
                 نوع ارسال:
             </div>
@@ -24,12 +24,20 @@
                 {{$order->shipment_method->toPersian()}}
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
+        <div class="row d-flex align-items-center mt-3">
             <div class="col-2">
                 مبلغ پرداختی:
             </div>
             <div class="col-10">
                 {{number_format($order->pay_amount)}} تومان
+            </div>
+        </div>
+        <div class="row d-flex align-items-center mt-3">
+            <div class="col-2">
+                زمان ارسال:
+            </div>
+            <div class="col-10">
+                {{$order->payload['sent_time']??''}}
             </div>
         </div>
     </div>
