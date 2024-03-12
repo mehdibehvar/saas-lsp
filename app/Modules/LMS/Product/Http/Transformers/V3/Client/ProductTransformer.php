@@ -22,6 +22,7 @@ use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
@@ -40,6 +41,7 @@ class ProductTransformer extends BaseTransformer
         'publishedDemoItems',
         'community',
         'attachments',
+        'primaryCoupon',
     ];
 
     protected array $defaultWithCounts = [
@@ -55,7 +57,7 @@ class ProductTransformer extends BaseTransformer
     ];
 
     protected array $defaultIncludes = [
-        'primaryCoupon',
+        'primaryCampaign',
     ];
 
     public function includePublishedItems(Product $product): Collection
@@ -116,9 +118,16 @@ class ProductTransformer extends BaseTransformer
 
     public function includePrimaryCoupon(Product $product): Item
     {
-        $primaryCoupon = $product->primaryCoupon;
+        $primaryCoupon = $product->primaryCoupon()->first();
 
         return $this->item($primaryCoupon, new CouponTransformer($this->request), 'primaryCoupon');
+    }
+
+    public function includePrimaryCampaign(Product $product): Item
+    {
+        $primaryCampaign = $product->primaryCampaign()->first();
+
+        return $this->item($primaryCampaign, new CampaignTransformer($this->request), 'primaryCampaign');
     }
 
     public function addLandingLogo(): ?string

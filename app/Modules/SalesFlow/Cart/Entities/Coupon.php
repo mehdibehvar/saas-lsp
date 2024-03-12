@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
@@ -208,6 +209,11 @@ class Coupon extends BaseModel
     public function couponEntities(): HasMany
     {
         return $this->hasMany(CouponEntity::class, 'coupon_id');
+    }
+
+    public function lmsProducts()
+    {
+        return $this->morphedByMany(Product::class,'entity', (new CouponEntity())->getMorphClass());
     }
 
     protected static function newFactory(): CouponFactory
