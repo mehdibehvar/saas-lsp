@@ -93,7 +93,6 @@ class Product extends BaseModel
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
-//    use HasPrimaryCoupon;
 
     public $table = 'lms_products';
 
