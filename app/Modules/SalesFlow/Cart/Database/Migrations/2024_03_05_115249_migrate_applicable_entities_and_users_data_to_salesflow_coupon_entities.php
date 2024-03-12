@@ -46,7 +46,6 @@ return new class() extends Migration {
     {
         CouponEntity::query()
             ->with(['coupon'])
-            ->where('coupon_id', 80018)
             ->orderBy('id')
             ->each(function ($couponEntity): void {
                 $this->migrateFromCouponEntitiesToCoupon($couponEntity);
@@ -99,7 +98,7 @@ return new class() extends Migration {
                 'lms_products' => $applicableEntities,
             ];
 
-            return Coupon::query()
+            return (bool)Coupon::query()
                 ->where('id', $couponEntity->coupon->id)
                 ->update([
                     'applicable_entities' => $applicableEntities,
@@ -114,7 +113,7 @@ return new class() extends Migration {
 
             $applicableUsers = array_merge($coupon->applicable_users ?? [], ["{$couponEntity->entity_id}"]);
 
-            return Coupon::query()
+            return (bool)Coupon::query()
                 ->where('id', $couponEntity->coupon->id)
                 ->update([
                     'applicable_users' => $applicableUsers,
