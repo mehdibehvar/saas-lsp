@@ -19,13 +19,13 @@ namespace App\Modules\Portfolio\Services;
 
 use App\Core\Attachment\DTOs\UploadedFileDTO;
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Exceptions\Business\PortfolioApplicationException;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
-use Illuminate\Database\Eloquent\Collection;
 
 class PortfolioService
 {
@@ -59,9 +59,28 @@ class PortfolioService
         return $this->userId;
     }
 
-    public function saveGallery(): Collection
+    public function saveGallery(): ?Attachment
     {
-        return Collection::empty();
+        $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
+        if (!$portfolio) {
+            throw PortfolioApplicationException::portfolioNotFound();
+        }
+
+        $galleryFile = $this->portfolioServiceDTO->getGalleryFile();
+        if (!$galleryFile) {
+            return null;
+        }
+
+        $galleryFile  = json_decode($this->portfolioServiceDTO->getGalleryFile(), true);
+        $uploadedFile = new UploadedFileDTO($galleryFile, $this->getUserId());
+        $uploadedFile
+            ->setEntityType($portfolio->getMorphClass())
+            ->setEntityId($portfolio->getKey())
+            ->setTitle($this->portfolioServiceDTO->getGalleryFileTitle())
+            ->setType(AttachmentType::GALLERY)
+        ;
+
+        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 
     private function create(): Portfolio
@@ -142,7 +161,7 @@ class PortfolioService
             ->setEntityId($portfolio->getKey())
         ;
 
-        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
+        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 
     private function saveMainVideo(Portfolio $portfolio): ?Attachment
@@ -158,6 +177,6 @@ class PortfolioService
             ->setEntityId($portfolio->getKey())
         ;
 
-        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
+        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 }

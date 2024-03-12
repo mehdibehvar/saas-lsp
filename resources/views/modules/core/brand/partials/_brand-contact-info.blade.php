@@ -3,7 +3,7 @@
         <nav class="header p-0 card-info sticky-header">
         </nav>
         <div class="content padding tab-content  active">
-          
+
             @foreach($brand->contactInfos as $info)
                 <div class="list-row sm grid">
                     <div class="content">
@@ -19,7 +19,10 @@
                         </div>
                         <div class="separator"></div>
                         <div class="list-col">
-                            <span class="subtitle">{{ $info->value }}</span>
+                            <span class="subtitle {{ $info->type->canBeCopied() ? 'copy-toast' : '' }}"
+                                {{ $info->type->canBeCopied() ? "data-jsc=copy" : '' }}
+                                {{ $info->type->canBeCopied() ? "data-value=". $info->value ."" : '' }}
+                            >{{ $info->value }}</span>
                         </div>
                         <div class="list-col ltr md-fit">
                             <span class="badge-secondary-light w-fit">

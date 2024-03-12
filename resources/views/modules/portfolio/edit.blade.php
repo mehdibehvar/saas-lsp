@@ -251,30 +251,30 @@
                         </div>
 
                         <div class="content padding-x tab-content active" data-jsc="tabs">
-                            <form method="post" action="{{ route('') }}" data-jsc="ajax-form" data-after-success="replace"
-                                data-target="#post-media-section">
+                            <form method="post" action="{{ route('portfolio.portfolio.gallery', $transformer['portfolio']->id) }}"
+                                  data-jsc="ajax-form" data-after-success="replace"
+                                data-target="#gallery-file-section">
                                 @csrf
-                                @method('PUT')
                                 <input type="hidden" name="backurl" value="">
                                 <input type="hidden" name="api_key"
                                     value="{{ generateStorageJWTToken(auth()->id()) }}">
                                 <div class="input-group mt-2">
-                                    <input type="text" name="title" placeholder="عنوان">
-                                    <label class="bg-white cursor-pointer">
-                                        نمایش در گالری
-                                        <input type="hidden" class="switch me-2" name="is_gallery_item" value="false">
-                                        <input type="checkbox" class="switch me-2" name="is_gallery_item"
-                                            value="true">
-                                    </label>
+                                    <input type="text" name="gallery_file_title" placeholder="عنوان">
+{{--                                    <label class="bg-white cursor-pointer">--}}
+{{--                                        نمایش در گالری--}}
+{{--                                        <input type="hidden" class="switch me-2" name="gallery_file_display" value="false">--}}
+{{--                                        <input type="checkbox" class="switch me-2" name="gallery_file_display"--}}
+{{--                                            value="true">--}}
+{{--                                    </label>--}}
                                     <label class="btn sm position-relative">
                                         <i class="si-file-upload"></i>
                                         انتخاب فایل
-                                        <input type="file" name="media" class="d-none">
+                                        <input type="file" name="gallery_file" class="d-none">
                                     </label>
                                     <button type="submit" class="text-primary">آپلود</button>
                                 </div>
                             </form>
-                            <div id="post-media-section">
+                            <div id="gallery-file-section">
                                 <div class="mt-4 overflow-x-scroll">
                                     <div class="list-row head">
                                         <div class="content align-items-center">
@@ -284,73 +284,54 @@
                                             <div class="list-col align-items-center sm">
                                                 <span class="title">حجم</span>
                                             </div>
-                                            <div class="list-col align-items-end">
-                                                <span class="title">اطلاعات</span>
-                                            </div>
+{{--                                            <div class="list-col align-items-end">--}}
+{{--                                                <span class="title">نمایش در گالری</span>--}}
+{{--                                            </div>--}}
                                         </div>
                                     </div>
                                     <div class="list-row type-text hover-action">
-                                        <div class="content">
-                                            {{-- @if ($attachment->fileIs(['pdf', 'zip', 'rar', 'mp4', 'mp3']))
-                                                <img class="lg"
-                                                    src="{{ config('attachment.defaults.' . $attachment->ext, config('attachment.defaults.default')) }}"
-                                                    alt="">
-                                            @else
-                                                <img class="lg" src="{{ Storage::url($attachment->url) }}"
-                                                    alt="">
-                                            @endif --}}
-                                            <img class="lg" src="{{ Vite::image('/demo/article/1.png') }}"
-                                                alt="">
-                                            <div class="list-col flex-grow-1">
-                                                <span title="(۲۰ اسفند ۱۴۰۲)">عنوان عکس</span>
-                                                <div class="options ha-show">
-                                                    <a href="#" class="copy-text" data-value="">
-                                                        <i class="si-copy-r"></i>
-                                                        کپی
-                                                    </a>
-                                                    <a href="#">ویرایش</a>
-                                                    <a class="text-danger-dark" data-jsc="modal#action-modal"
-                                                        data-modal='{"action":"","backurl":"","header":"حذف فایل","message":"آیا قصد دارید این فایل را حذف کنید؟","btn":"حذف"}'
-                                                        href="#">پاک کردن</a>
-                                                    <a href="" target="_blank">نمایش</a>
+                                        @foreach($transformer['gallery'] as $gallery)
+                                            <div class="content">
+                                                <img class="lg" src="{{ storage_url($gallery->url) }}"
+                                                     alt="">
+                                                <div class="list-col flex-grow-1">
+                                                    <span title="(۲۰ اسفند ۱۴۰۲)">{{ $gallery->title }}</span>
+                                                    <div class="options ha-show">
+                                                        <a class="text-danger-dark" data-jsc="modal#action-modal"
+                                                           data-modal='{"action":"{{ route('core.file.manager.delete', $gallery->id) }}","backurl":"","header":"حذف فایل","message":"آیا قصد دارید این فایل را حذف کنید؟","btn":"حذف"}'
+                                                           href="#">پاک کردن</a>
+                                                        <a href="{{ storage_url($gallery->url) }}" target="_blank">نمایش</a>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="list-col sm align-items-center">
+                                                <div class="list-col sm align-items-center">
                                                 <span class="subtitle">
-                                                    @if ('size <= 1000000')
-                                                        {{ ceil(5345 / 1000) }}KB
-                                                    @else
-                                                        {{ ceil(5645 / 1000000) }}MB
-                                                    @endif
-                                                    @if ('has-duration')
-                                                        , 44 s
-                                                    @endif
-                                                </span>
+                                                    {{ $gallery->formatted_size }}
+                                                </div>
+{{--                                                <div class="list-col align-items-end">--}}
+{{--                                                    <form action="" method="post" data-jsc="ajax-form">--}}
+{{--                                                        @csrf--}}
+{{--                                                        @method('PUT')--}}
+{{--                                                        <label class="title cursor-pointer">--}}
+{{--                                                            @if ('type=video or audio')--}}
+{{--                                                                <input type="hidden" class="switch me-2" name="is_displayed"--}}
+{{--                                                                       value="false">--}}
+{{--                                                                <input type="checkbox" class="switch me-2"--}}
+{{--                                                                       name="is_displayed" value="true"--}}
+{{--                                                                       @if (false) checked="checked" @endif>--}}
+{{--                                                            @elseif('type=image')--}}
+{{--                                                                <input type="hidden" class="switch me-2"--}}
+{{--                                                                       name="is_gallery_item" value="false">--}}
+{{--                                                                <input type="checkbox" class="switch me-2"--}}
+{{--                                                                       name="is_gallery_item" value="true"--}}
+{{--                                                                       @if (false) checked="checked" @endif>--}}
+{{--                                                            @else--}}
+{{--                                                                ------}}
+{{--                                                            @endif--}}
+{{--                                                        </label>--}}
+{{--                                                    </form>--}}
+{{--                                                </div>--}}
                                             </div>
-                                            <div class="list-col align-items-end">
-                                                <form action="" method="post" data-jsc="ajax-form">
-                                                    @csrf
-                                                    @method('PUT')
-                                                    <label class="title cursor-pointer">
-                                                        @if ('type=video or audio')
-                                                            <input type="hidden" class="switch me-2" name="is_displayed"
-                                                                value="false">
-                                                            <input type="checkbox" class="switch me-2"
-                                                                name="is_displayed" value="true"
-                                                                @if (false) checked="checked" @endif>
-                                                        @elseif('type=image')
-                                                            <input type="hidden" class="switch me-2"
-                                                                name="is_gallery_item" value="false">
-                                                            <input type="checkbox" class="switch me-2"
-                                                                name="is_gallery_item" value="true"
-                                                                @if (false) checked="checked" @endif>
-                                                        @else
-                                                            ----
-                                                        @endif
-                                                    </label>
-                                                </form>
-                                            </div>
-                                        </div>
+                                        @endforeach
                                     </div>
 
                                 </div>

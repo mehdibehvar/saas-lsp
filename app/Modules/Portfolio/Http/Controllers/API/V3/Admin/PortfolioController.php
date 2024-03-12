@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Admin;
 
+use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\Term\Repositories\TermRepository;
@@ -37,7 +38,8 @@ class PortfolioController extends BaseAdminAPIController
         private PortfolioRepository $portfolioRepository,
         private PortfolioTransformer $portfolioTransformer,
         private TermRepository $termRepository,
-        private AttachmentRepository $attachmentRepository
+        private AttachmentRepository $attachmentRepository,
+        private AttachmentTransformer $attachmentTransf,
     ) {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
     }
@@ -107,13 +109,13 @@ class PortfolioController extends BaseAdminAPIController
 
         try {
             $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
-            $model = $portfolioService->saveGallery();
-
-        }  catch (BusinessException $businessException) {
+            $portfolioService->setUserId(UserService::userId());
+            $gallery = $portfolioService->saveGallery();
+        } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success($this->attachmentTransf->transformOne($gallery)->toArray());
     }
 
     public function delete(int $portfolioId): JsonResponse

@@ -54,6 +54,10 @@ class PortfolioUpdateOrCreateDTO
 
     private ?string $galleryFile = null;
 
+    private ?string $galleryFileTitle = null;
+
+    private bool $galleryFileDisplay = true;
+
     public static function fromRequest(Request $request): self
     {
         $self                  = new self();
@@ -62,12 +66,12 @@ class PortfolioUpdateOrCreateDTO
         $self->startDate       = $request->get('start_date');
         $self->endDate         = $request->get('end_date');
         $self->description     = $request->get('description');
-        $self->mainCategory    = (int)$request->get('main_category');
+        $self->mainCategory    = (int) $request->get('main_category');
         $self->categories      = $request->get('categories');
         $self->tags            = $request->get('tags');
         $self->attributes      = $request->get('attributes', []);
-        $self->status          = PortfolioStatus::tryFrom((int)$request->get('status'));
-        $self->brandId         = (int)$request->get('brand_id');
+        $self->status          = PortfolioStatus::tryFrom((int) $request->get('status'));
+        $self->brandId         = (int) $request->get('brand_id');
         $self->thumbnail       = $request->get('thumbnail');
         $self->video           = $request->get('video');
         $self->progressPercent = (int) $request->get('progress_percent');
@@ -79,9 +83,47 @@ class PortfolioUpdateOrCreateDTO
     {
         $self = new self();
 
-        $self->galleryFile = $request->get('file');
+        $self->galleryFile        = $request->get('gallery_file');
+        $self->galleryFileTitle   = $request->get('gallery_file_title');
+        $self->galleryFileDisplay = 'true' === $request->get('gallery_file_display');
 
         return $self;
+    }
+
+    public function getGalleryFile(): ?string
+    {
+        return $this->galleryFile;
+    }
+
+    public function setGalleryFile(string $galleryFile): self
+    {
+        $this->galleryFile = $galleryFile;
+
+        return $this;
+    }
+
+    public function getGalleryFileTitle(): ?string
+    {
+        return $this->galleryFileTitle;
+    }
+
+    public function setGalleryFileTitle(string $galleryFileTitle): self
+    {
+        $this->galleryFileTitle = $galleryFileTitle;
+
+        return $this;
+    }
+
+    public function getGalleryFileDisplay(): bool
+    {
+        return $this->galleryFileDisplay;
+    }
+
+    public function setGalleryFileDisplay(bool $galleryFileDisplay): self
+    {
+        $this->galleryFileDisplay = $galleryFileDisplay;
+
+        return $this;
     }
 
     public function getName(): string

@@ -33,6 +33,8 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
 
     private ?Collection $attributes = null;
 
+    private ?Collection $gallery = null;
+
     public function transform(): array
     {
         return [
@@ -51,6 +53,7 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
             ],
             'brands'   => $this->getBrands(),
             'statuses' => PortfolioStatus::cases(),
+            'gallery'  => $this->getGallery(),
         ];
     }
 
@@ -110,5 +113,17 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
     public function getAttributes(): ?Collection
     {
         return $this->attributes;
+    }
+
+    public function getGallery(): ?Collection
+    {
+        return $this->gallery;
+    }
+
+    public function setGallery(?Collection $gallery): self
+    {
+        $this->gallery = $gallery;
+
+        return $this;
     }
 }

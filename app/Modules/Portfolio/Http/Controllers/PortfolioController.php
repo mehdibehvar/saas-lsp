@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Controllers;
 
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeEntity;
 use App\Core\Brand\Repositories\BrandRepository;
@@ -80,18 +81,20 @@ class PortfolioController extends Controller
 
     public function addOrEdit(Request $request, Portfolio $portfolio)
     {
-        $portfolio->load(['categories', 'tags', 'attributes']);
+        $portfolio->load(['categories', 'tags', 'attributes', 'attachments']);
 
         $terms       = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
         $categories  = $terms->where('type', TermType::Category->value);
         $tags        = $terms->where('type', TermType::Tag->value);
         $brands      = $this->brandRepository->all(['id', 'name_fa']);
         $attributes  = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
+        $gallery     = $portfolio->attachments->where('type', AttachmentType::GALLERY);
         $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
             ->setCategories($categories)
             ->setTags($tags)
             ->setBrands($brands)
             ->setAttributes($attributes)
+            ->setGallery($gallery)
             ->transform()
         ;
 
