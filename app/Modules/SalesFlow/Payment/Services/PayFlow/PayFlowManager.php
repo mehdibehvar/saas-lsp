@@ -10,6 +10,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
+use App\Modules\SalesFlow\Payment\Gateways\Snap\Transformers\PaymentDetailsForSnap;
 use Closure;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -198,14 +199,20 @@ class PayFlowManager
     private function sendPayRequest(): RedirectionForm
     {
         $gateway = $this->payment->gateway;
+        $invoice = new Invoice;
+        $invoice->amount($this->payment->amount);
+        $invoice->detail('payment', $this->payment);
+        if ('snappay' === $gateway->driver) {
+            $invoice->detail(
+                'payment_details',
+                PaymentDetailsForSnap::make(request(), $this->payment)
+            );
+        }
 
         return PaymentFacade::via($gateway->driver)
             ->config($gateway->auth_info->data)
             ->callbackUrl($this->getCallbackUrl())
-            ->purchase(
-                (new Invoice())->amount($this->payment->amount),
-                $this->getCallbackClosure()
-            )
+            ->purchase($invoice, $this->getCallbackClosure())
             ->pay();
     }
 
@@ -221,6 +228,7 @@ class PayFlowManager
             ->config($gateway->auth_info->data)
             ->amount($this->payment->amount)
             ->transactionId($this->payment->transaction_id)
+            ->detail('payment', $this->payment)
             ->verify();
     }
 
