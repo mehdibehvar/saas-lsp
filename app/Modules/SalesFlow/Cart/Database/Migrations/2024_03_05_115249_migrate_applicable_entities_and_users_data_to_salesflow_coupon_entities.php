@@ -55,7 +55,7 @@ return new class() extends Migration {
 
     private function migrateFromCouponToApplicableEntities(Coupon $coupon): void
     {
-        $applicableEntities = $coupon->applicable_entities;
+        $applicableEntities = json_decode($coupon->applicable_entities ?? '', true) ?? [];
 
         foreach ($applicableEntities->entities() as $entityType => $entityIds) {
             foreach ($entityIds as $id) {
@@ -70,7 +70,7 @@ return new class() extends Migration {
 
     private function migrateFromCouponToApplicableUsers(Coupon $coupon): void
     {
-        $applicableUsers = $coupon->applicable_users;
+        $applicableUsers = json_decode($coupon->applicable_users ?? '', true) ?? [];
         foreach ($applicableUsers as $id) {
             CouponEntity::query()->create([
                 'coupon_id'   => $coupon->id,
