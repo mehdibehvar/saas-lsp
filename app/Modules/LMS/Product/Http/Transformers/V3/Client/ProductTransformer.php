@@ -20,6 +20,7 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
+use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
@@ -27,6 +28,7 @@ use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DurationTransformer;
+use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
@@ -42,6 +44,10 @@ class ProductTransformer extends BaseTransformer
         'community',
         'attachments',
         'primaryCoupon',
+        'teacherFaculty',
+        'mentorFaculty',
+        'mainTeacherFaculty',
+        'productGifts',
     ];
 
     protected array $defaultWithCounts = [
@@ -50,6 +56,7 @@ class ProductTransformer extends BaseTransformer
 
     protected array $additionalFields = [
         'landing_logo',
+        'meta',
     ];
 
     protected array $fieldsTransformer = [
@@ -130,8 +137,41 @@ class ProductTransformer extends BaseTransformer
         return $this->item($primaryCampaign, new CampaignTransformer($this->request), 'primaryCampaign');
     }
 
-    public function addLandingLogo(): ?string
+    public function includeTeacherFaculty(Product $product): Collection
+    {
+        $teacherFaculty = $product->teacherFaculty;
+
+        return $this->collection($teacherFaculty, new UserTransformer($this->request), 'teacherFaculty');
+    }
+
+    public function includeMentorFaculty(Product $product): Collection
+    {
+        $mentorFaculty = $product->mentorFaculty;
+
+        return $this->collection($mentorFaculty, new UserTransformer($this->request), 'mentorFaculty');
+    }
+
+    public function includeMainTeacherFaculty(Product $product): Item
+    {
+        $mainTeacherFaculty = $product->mainTeacherFaculty->first();
+
+        return $this->item($mainTeacherFaculty, new UserTransformer($this->request), 'mainTeacherFaculty');
+    }
+
+    public function includeProductGifts(Product $product): Collection
+    {
+        $gifts = $product->productGifts;
+
+        return $this->collection($gifts, new $this($this->request), 'productGifts');
+    }
+
+    public function addLandingLogo(Product $product): ?string
     {
         return setting('logo_url');
+    }
+
+    public function addMeta(Product $product)
+    {
+        return (new ProductMetaTransformer($this->request))->transform($product->meta);
     }
 }

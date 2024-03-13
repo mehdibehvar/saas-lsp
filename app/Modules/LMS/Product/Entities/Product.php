@@ -24,6 +24,7 @@ use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasOne;
+use App\Models\Relations\JsonHasOne;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -264,36 +265,6 @@ class Product extends BaseModel
         return $this->id;
     }
 
-    // TODO remove this after fix faculty(teacher, mentor) list
-//    public function addMentor(int $mentorId): void
-//    {
-//        $faculty = $this->faculty ?? [];
-//
-//        if (\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-//            throw ProductApplicationException::mentorAlreadyExists();
-//        }
-//
-//        $faculty['mentors'][] = $mentorId;
-//
-//        $this->faculty = $faculty;
-//
-//        $this->save();
-//    }
-//
-//    public function removeMentor(int $mentorId): void
-//    {
-//        $faculty = $this->faculty ?? [];
-//
-//        if (!\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-//            throw ProductApplicationException::mentorDoesNotExists();
-//        }
-//        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
-//
-//        $this->faculty = $faculty;
-//
-//        $this->save();
-//    }
-
     public function itemsCount(string $itemType): int
     {
         // TODO: cache results
@@ -313,6 +284,13 @@ class Product extends BaseModel
         }
 
         return $this->items->where('type', $type)->sortBy('order')->first();
+    }
+
+    public function productGifts(): \App\Models\Relations\JsonHasMany
+    {
+        return $this->jsonHasMany(Product::class, fn ($relation) =>
+            $relation->getQuery()->whereIn('lms_products.id', $this->gift_products_ids)
+        );
     }
 
     // Accessors
@@ -711,11 +689,11 @@ class Product extends BaseModel
             ->orderBy("$campaignTable.ends_at", 'ASC');
     }
 
-    public function primaryCampaign(): CustomHasOne
+    public function primaryCampaign(): JsonHasOne
     {
         $couponsIds = $this->coupons->pluck('id')->toArray();
 
-        return $this->customHasOne(Campaign::class, function ($query) use ($couponsIds){
+        return $this->jsonHasOne(Campaign::class, function ($query) use ($couponsIds){
             $campaignTable = (new Campaign())->getMorphClass();
             $couponTable   = (new Coupon())->getMorphClass();
             $now           = now();
