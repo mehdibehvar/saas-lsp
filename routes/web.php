@@ -21,9 +21,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::view('ckeditor', 'ckeditor');
-Route::view('lottory/{slug}', 'lottory');
+// Route::view('lottory/start', 'lottory');
 Route::view('uikit', 'uikit.index');
 Route::view('charts', 'charts');
+
+Route::get('/lottory/start', static function () {
+    return view('lottory');
+})->name('lottory.start');
 
 Route::post('uikit-response', static function () {
     return JsonResponse::success('', ['html' => view('uikit.response')->render()]);

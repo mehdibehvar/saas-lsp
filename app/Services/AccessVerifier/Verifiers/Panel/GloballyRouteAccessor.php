@@ -46,6 +46,7 @@ class GloballyRouteAccessor extends BaseVerifier
         'auth.reset-password.form',
         'auth.reset-password',
         'cms.hook.download',
+        'lottory.start',
     ];
 
     public function __construct()
