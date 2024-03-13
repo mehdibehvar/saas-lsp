@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client;
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Transformers\BaseTransformer;
+use Illuminate\Support\Facades\Vite;
 use League\Fractal\Resource\Collection;
 
 class GatewayTransformer extends BaseTransformer
@@ -34,6 +35,11 @@ class GatewayTransformer extends BaseTransformer
         'auth_info',
     ];
 
+    protected array $additionalFields = [
+        'isInstallmentPaymentAvailable',
+        'thumbnail',
+    ];
+
     public function includePayments(Gateway $gateway): Collection
     {
         $payments = $gateway->payments;
@@ -45,4 +51,13 @@ class GatewayTransformer extends BaseTransformer
         );
     }
 
+    public function addIsInstallmentPaymentAvailable(Gateway $gateway): bool
+    {
+        return config("payment.drivers.{$gateway->driver}.isInstallmentPaymentAvailable", false);
+    }
+
+    public function addThumbnail(Gateway $gateway): string
+    {
+        return Vite::asset("assets/img/gateways/{$gateway->driver}.svg");
+    }
 }
