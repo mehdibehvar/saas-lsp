@@ -54,8 +54,7 @@ class Payment extends BaseModel
         'source_device' => PaymentSourceDevice::class,
         'error_code' => PaymentErrorCode::class,
         'params' => 'array',
-        'error_messages' => 'array',
-        'gateway_responses' => 'array',
+        'error_messages' => 'array'
     ];
 
     protected $dates = ['verified_at'];
