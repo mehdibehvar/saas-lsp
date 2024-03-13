@@ -1,3 +1,4 @@
+<?php ini_set('memory_limit', '150M'); ?>
 <div class="dash-sidebar accordions">
     <div class="header">
         <i class="btn-circle sidebar-toggle si-menu-r" onclick="$('body').toggleClass('sidebar-expanded')"></i>
