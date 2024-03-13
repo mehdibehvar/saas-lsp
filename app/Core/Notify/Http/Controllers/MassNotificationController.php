@@ -95,6 +95,7 @@ class MassNotificationController extends Controller
             ->setSmsContent($validator->get('content_sms'))
             ->setAppContent($validator->get('content_app'))
             ->setTelegramContent($validator->get('content_telegram'))
+            ->setWithDuplicateUsers($validator->get('with_duplicate_users'))
         ;
 
         if (!empty($validator->get('send_at_date'))) {

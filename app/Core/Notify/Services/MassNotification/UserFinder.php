@@ -34,10 +34,15 @@ class UserFinder
     /**
      * @return array<integer>
      */
-    public function getUserInfo(): array
+    public function getUserInfo($content): array
     {
-        $serialized = array_map('serialize', $this->findSendToUserInfo());
-        $userInfo = array_map('unserialize', array_unique($serialized));
+        if($content->getRemoveDuplicateUsers()){
+            $serialized = array_map('serialize', $this->findSendToUserInfo($content->getChannels()));
+            $userInfo = array_map('unserialize', array_unique($serialized));
+        }else{
+            $userInfo = $this->findSendToUserInfo($content->getChannels());
+        }
+
         $serialized = array_map('serialize', $this->findExceptUserInfo());
         $exceptUserInfo = array_map('unserialize', array_unique($serialized));
         $diff = array_diff(array_map('serialize', $userInfo), array_map('serialize', $exceptUserInfo));
