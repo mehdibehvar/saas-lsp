@@ -20,13 +20,9 @@
                 </div>
             </div>
             <div class="content mt-3">
-                <div class="row mx-0">
-                    <div class="col overflow-x-scroll px-0">
-                        @foreach($dashboards as $dashboard)
-                            @relativeInclude('partials._dashboard-item')
-                        @endforeach
-                    </div>
-                </div>
+                @foreach($dashboards as $dashboard)
+                    @relativeInclude('partials._dashboard-item')
+                @endforeach
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
                         {{ $dashboards->appends(request()->all())->links('Component::pagination') }}

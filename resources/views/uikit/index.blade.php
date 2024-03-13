@@ -4,7 +4,7 @@
     <div class="dash-content p-stable">
         <div class="container">
             <section class="parent">
-
+                @relativeInclude('partials.wizard')
                 @relativeInclude('partials.card-table')
                 @relativeInclude('partials.filter-box')
                 @relativeInclude('partials.video-overlay')

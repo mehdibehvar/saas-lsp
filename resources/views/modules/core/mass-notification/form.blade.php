@@ -8,19 +8,14 @@
 @endsection
 @section('content')
     <div class="dash-content">
-        <div class="content w-100">
+        <section class="parent">
             @relativeInclude('partials.section-form')
 
             @if($massNotifications->count() > 0)
                 @relativeInclude('partials.notification-list')
             @endif
-        </div>
+        </section>
     </div>
-    <style>
-        .card-checked input.hide::after {
-            left: 20px;
-        }
-    </style>
 @endsection
 
 @push('scripts')

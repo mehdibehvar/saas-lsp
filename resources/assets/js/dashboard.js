@@ -5,3 +5,5 @@ import './app/dashboard/openClose-dropdown.js';
 import './app/dashboard/card-table';
 import './app/dashboard/copy-toast';
 import './app/dashboard/slplayer';
+import './app/dashboard/wizard';
+import './app/dashboard/lis-row';
