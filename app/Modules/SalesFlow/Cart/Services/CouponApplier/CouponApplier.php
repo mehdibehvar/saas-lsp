@@ -39,16 +39,23 @@ class CouponApplier
         // Remove coupon on current cart and cart items.
         $this->resetCart();
 
-        $couponEntityExists = $coupon->couponEntities()->exists();
+        $couponEntityExists = $coupon
+            ->couponEntities()
+            ->where('entity_type', '!=', (new User())->getMorphClass())
+            ->exists();
+
         if (!$coupon->apply_separately_to_all && !$couponEntityExists) {
             $this->cart->coupon_id = $coupon->id;
             $this->cart->save();
         } elseif ($couponEntityExists) {
-            $entities = $coupon->couponEntities()->where('entity_type', '!=', (new User())->getMorphClass())->get();
+            $entities = $coupon
+                ->couponEntities()
+                ->where('entity_type', '!=', (new User())->getMorphClass())
+                ->get();
             foreach ($entities as $entity) {
                 $this->cart->items()
                     ->where('entity_type', '=', $entity->entity_type)
-                    ->whereIn('entity_id', $entity->entity_id)
+                    ->whereIn('entity_id', [$entity->entity_id])
                     ->update(['coupon_id' => $coupon->id]);
             }
         } else {

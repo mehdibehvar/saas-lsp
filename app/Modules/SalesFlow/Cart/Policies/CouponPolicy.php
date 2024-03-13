@@ -120,15 +120,19 @@ class CouponPolicy extends Policy
 
     public function applicableEntities(Coupon $coupon, Cart $cart): bool
     {
-        if (! $coupon->couponEntities()->exists()) {
+        $applicableEntities = $coupon
+                ->couponEntities()
+                ->where('entity_type', '!=', (new User())->getMorphClass());
+
+        if (! $applicableEntities->exists()) {
             return true;
         }
 
-        $couponEntities = $coupon->couponEntities()->get();
+        $couponEntities = $applicableEntities->get();
         foreach ($couponEntities as $entity) {
             if (! $cart->items()
                 ->where('entity_type', '=', $entity->entity_type)
-                ->where('entity_id', $entity->id)
+                ->where('entity_id', $entity->entity_id)
                 ->exists()) {
                 return false;
             }

@@ -136,7 +136,11 @@ class Coupon extends BaseModel
 
     public function isApplicableUser(User $user): bool
     {
-        return ! $this->applicable_users || \in_array($user->id, $this->applicable_users, true);
+        $applicableUsers = $this->couponEntities()
+            ->where('entity_type', (new User())->getMorphClass())
+            ->pluck('entity_id')
+            ->toArray();
+        return ! $applicableUsers || \in_array($user->id, $applicableUsers, true);
     }
 
     public function hasUserUsedMoreThanLimitPerUser(User $user): bool

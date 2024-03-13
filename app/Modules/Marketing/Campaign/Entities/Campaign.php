@@ -87,7 +87,9 @@ class Campaign extends BaseModel
                     ->where("{$couponTable}.owner_type", '=', $campaignTable)
                     ->where("{$couponTable}.available_count", '>', 0);
             })
-            ->whereIn("{$couponTable}.id", $couponsIds)
+            ->when($couponsIds, function ($query) use ($couponTable, $couponsIds){
+                $query->whereIn("{$couponTable}.id", $couponsIds);
+            })
             ->where("{$campaignTable}.is_active", '=', true)
             ->whereDate("{$campaignTable}.starts_at", '<=', $now)
             ->whereDate("{$campaignTable}.ends_at", '>=', $now)
