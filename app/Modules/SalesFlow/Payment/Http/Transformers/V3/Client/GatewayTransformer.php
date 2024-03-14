@@ -58,6 +58,6 @@ class GatewayTransformer extends BaseTransformer
 
     public function addThumbnail(Gateway $gateway): string
     {
-        return Vite::asset("assets/img/gateways/{$gateway->driver}.svg");
+        return Vite::asset("resources/assets/img/gateways/{$gateway->driver}.svg");
     }
 }
