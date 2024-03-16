@@ -97,7 +97,9 @@ export const Utils = {
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
-                    if (ajaxForm.form.data('stable') === true) {
+                    if (ajaxForm.form.data('stable') === true
+                        || response.responseJSON.message.indexOf('الزامی') !== -1
+                        || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
                         break;
                     }
                     ajaxForm.form.closest('.wizard-item').hide().fadeOut();
@@ -262,7 +264,9 @@ export const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
-                        if (tag.data('stable') === true) {
+                        if (tag.data('stable') === true
+                            || response.responseJSON.message.indexOf('الزامی') !== -1
+                            || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
                             break;
                         }
                         tag.closest('.wizard-item').hide().fadeOut();
