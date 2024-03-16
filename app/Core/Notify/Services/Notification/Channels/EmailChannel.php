@@ -38,7 +38,7 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
         BaseNotificationTemplate               $template
     ): bool {
         if ($notification instanceof NotificationUser) {
-            return $this->sendEmail($notification->user->email, $template, $notification->user->display_name);
+            return $this->sendEmail($notification->email, $template, $notification->user->display_name);
         }
 
         $email = $notification->getEmail();

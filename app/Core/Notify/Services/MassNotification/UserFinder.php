@@ -36,15 +36,8 @@ class UserFinder
      */
     public function getUserInfo($content): array
     {
-        if($content->getRemoveDuplicateUsers()){
-            $serialized = array_map('serialize', $this->findSendToUserInfo($content->getChannels()));
-            $userInfo = array_map('unserialize', array_unique($serialized));
-        }else{
-            $userInfo = $this->findSendToUserInfo($content->getChannels());
-        }
-
-        $serialized = array_map('serialize', $this->findExceptUserInfo());
-        $exceptUserInfo = array_map('unserialize', array_unique($serialized));
+        $userInfo = $this->findSendToUserInfo();
+        $exceptUserInfo = $this->findExceptUserInfo();
         $diff = array_diff(array_map('serialize', $userInfo), array_map('serialize', $exceptUserInfo));
          return array_map('unserialize', $diff);
     }
@@ -88,43 +81,6 @@ class UserFinder
         return (new UserFinderFromSelects(BatchNormalizer::normalize($batches)))
             ->getUserInfo();
     }
-
-//    public function getUserIds(): array
-//    {
-//        $userIds       = $this->findSendToUserIds();
-//        $exceptUserIds = $this->findExceptUserIds();
-//        return array_values(array_diff($userIds, $exceptUserIds));
-//    }
-
-//    private function findSendToUserIds(): array
-//    {
-//        if (null === $this->sendTo->batches) {
-//            return $this->sendTo->userIds ?? [];
-//        }
-//
-//        return array_merge(
-//            $this->sendTo->userIds ?? [],
-//            $this->findUserIdsFromBatches($this->sendTo->batches)
-//        );
-//    }
-
-//    private function findExceptUserIds(): array
-//    {
-//        if (null === $this->rejectFor->batches) {
-//            return $this->rejectFor->userIds ?? [];
-//        }
-//
-//        return array_merge(
-//            $this->rejectFor->userIds ?? [],
-//            $this->findUserIdsFromBatches($this->rejectFor->batches)
-//        );
-//    }
-
-//    private function findUserIdsFromBatches(array $batches): array
-//    {
-//        return (new UserFinderFromSelects(BatchNormalizer::normalize($batches)))
-//            ->getUserIds();
-//    }
 }
 
 

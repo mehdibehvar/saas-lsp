@@ -71,7 +71,7 @@ abstract class BaseNotificationTemplate
         return $message;
     }
 
-    public function setUser(User $user): self
+    public function setUser($user): self
     {
         $this->user = $user;
 

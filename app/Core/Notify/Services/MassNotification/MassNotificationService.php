@@ -57,46 +57,17 @@ class MassNotificationService
             throw MassException::noRecipientFound();
         }
 
-
-        $timing = $this->massData->getTiming() ;
         $chanels =$this->content->getChannels();
-        $userIds = [];
-
-
-
-       foreach ($userInfo as $user){
-           if ((in_array('email',$chanels) && in_array('sms',$chanels)) ||
-               (in_array('email',$chanels) && $user['email'] != null) ||
-               (in_array('sms',$chanels) && $user['mobile'] != null)) {
-
-                   $inputs = [
-                       NotificationChannel::EMAIL->value => $user['email'],
-                       NotificationChannel::SMS->value => $user['mobile'],
-                   ];
-                   if (TimingType::Now ==  $timing->getType()) {
-                       try {
-                           AnonymousNotification::sendNow(
-                               new AnonymousNotificationDto($this->content, $inputs)
-                           );
-                       } catch (MassException $e) {
-                           Log.info("This notification did't send properly.Due to " . $e->getMessage());
-                       }
-
-                   } elseif (TimingType::SpecialDate ==  $timing->getType()) {
-
-                       dd("scadhuli");
-                   }
-
-
-               } else {
-                   array_push($userIds, $user['id']);
-               }
-           }
-
-
-
-
-        $notificationData = (new NotificationData($this->content, $userIds, NotificationType::Mass))
+        $users = [];
+        foreach ($userInfo as $user) {
+            if ((in_array('email', $chanels) && in_array('sms', $chanels)) ||
+                (in_array('email', $chanels) && $user['email'] != null) ||
+                (in_array('sms', $chanels) && $user['mobile'] != null)) {
+                array_push($users, $user);
+            }
+        }
+dd($users);
+        $notificationData = (new NotificationData($this->content, $users, NotificationType::Mass))
             ->setTiming($this->massData->getTiming());
 
 
@@ -104,15 +75,14 @@ class MassNotificationService
             $notification = $massNotification->notification;
         }
 
-//        $notificationModel = resolve(NotificationCreator::class)
-//            ->handle($notificationData, $notification ?? null);
+        $notificationModel = resolve(NotificationCreator::class)
+            ->handle($notificationData, $notification ?? null);
 
         return $this->store($notificationModel, $massNotification);
     }
 
     protected function store($notificationModel, MassNotificationModel $massNotification): MassNotificationModel
     {
-        dd("fdf");
         $massRepo = resolve(MassNotificationRepository::class);
         $bundle = $this->massData->getTiming()?->getBundle();
         $data = [

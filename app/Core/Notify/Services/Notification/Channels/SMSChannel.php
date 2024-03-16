@@ -114,6 +114,6 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         if ($notification instanceof AnonymousNotification) {
             return $notification->getMobile();
         }
-        return $notification->user->mobile;
+        return $notification->mobile;
     }
 }

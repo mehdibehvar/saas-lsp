@@ -50,7 +50,7 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function handle(): void
     {
-        $notifiers = $this->getNotifiers();
+         $notifiers = $this->getNotifiers();
         if ($notifiers->isEmpty()) {
             return;
         }
@@ -58,14 +58,17 @@ class PrepareNotificationJob implements ShouldQueue
         $this->createQueueForNotifiers($this->notificationItem->notifiers);
     }
 
-    public function addNotifier(BaseCollection $notifiers, int $userId, ?Carbon $sendAt = null): void
+    public function addNotifier(BaseCollection $notifiers,  $user, ?Carbon $sendAt = null): void
     {
-        if ($this->existsNotifier($userId)) {
+        if ($this->existsNotifier($user)) {
             return;
         }
+
         $notifiers->add([
             'notification_id' => $this->notification->id,
-            'user_id' => $userId,
+            'user_id' => $user['id'],
+            'email' => $user['email'],
+            'mobile' => $user['mobile'],
             'status' => NotificationUserStatus::INIT,
             'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
             'send_at' => $sendAt,
@@ -75,6 +78,7 @@ class PrepareNotificationJob implements ShouldQueue
     private function createQueueForNotifiers(Collection $notifiers): void
     {
         $statusUpdater = app(StatusUpdater::class);
+
         $notifiers
             ->each(static function (NotificationUser $notificationUser) use ($statusUpdater): void {
                 if (null !== $notificationUser->send_at && $notificationUser->send_at > now()) {
@@ -86,26 +90,32 @@ class PrepareNotificationJob implements ShouldQueue
 
     private function getNotifiers(): BaseCollection
     {
-        $userIds = $this->notificationData->getUserIds();
+        $users = $this->notificationData->getUsers();
         $notifiers = collect();
-        if (empty($userIds)) {
+        if (empty($users)) {
             return $notifiers;
         }
-        $timing = $this->notificationData->getTiming();
-        if (null === $timing) {
-            foreach ($userIds as $userId) {
-                $this->addNotifier($notifiers, (int)$userId);
-            }
 
+        $timing = $this->notificationData->getTiming();
+
+        if (null === $timing) {
+
+            foreach ($users as $user) {
+                $this->addNotifier($notifiers, $user);
+            }
             return $notifiers;
         }
+
+
 
         $bundle = $timing->getBundle();
         $sendAt = $timing->getSendAt();
-        $bundleUserIds = array_chunk($userIds, $bundle->getSize());
+        $bundleUserIds = array_chunk($users, $bundle->getSize());
+
+
         foreach ($bundleUserIds as $itemUserIds) {
             foreach ($itemUserIds as $userId) {
-                $this->addNotifier($notifiers, (int)$userId, $sendAt);
+                $this->addNotifier($notifiers,  $userId, $sendAt);
             }
             $sendAt = clone $sendAt;
             $sendAt->addSeconds($bundle->getDelay());
@@ -114,12 +124,15 @@ class PrepareNotificationJob implements ShouldQueue
         return $notifiers;
     }
 
-    public function existsNotifier(int $userId): bool
+    public function existsNotifier(array $user): bool
     {
+
         return NotificationUser::query()
             ->where('notification_id', '=', $this->notification->id)
             ->where('notification_item_id', '=', $this->notificationItem->id)
-            ->where('user_id', '=', $userId)
+            ->where('user_id', '=', $user['id'])
+            ->where('email', '=', $user['email'])
+            ->where('mobile', '=', $user['mobile'])
             ->exists();
     }
 }

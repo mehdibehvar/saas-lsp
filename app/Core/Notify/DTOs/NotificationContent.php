@@ -27,15 +27,7 @@ class NotificationContent implements Arrayable
     ) {
     }
 
-    public function setWithDuplicateUsers(?string $duplicate): self
-    {
-        if ($duplicate=="on"){
-            $this->removeDuplicateUsers = true;
-        }else {
-            $this->removeDuplicateUsers = false;
-        }
-        return $this;
-    }
+
     public function setSubject(?string $subject): self
     {
         $this->subject = $subject;
@@ -92,10 +84,6 @@ class NotificationContent implements Arrayable
     }
 
 
-    public function getRemoveDuplicateUsers(): bool
-    {
-        return $this->removeDuplicateUsers;
-    }
     public function getSubject(): ?string
     {
         return $this->subject;
