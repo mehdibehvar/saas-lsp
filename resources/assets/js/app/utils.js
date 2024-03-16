@@ -4,6 +4,7 @@ const checkVThree = (url) => {
 };
 export const Utils = {
     handleAjaxForm: function (ajaxForm) {
+        const isVthree=checkVThree(ajaxForm.form.attr('action'));
         if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
             return false;
         }
@@ -35,9 +36,8 @@ export const Utils = {
                 .find("button:not([type=button]),[type=submit]")
                 .removeClass("spinner-left");
             ajaxForm.form.find(".upload-progress").remove();
-            if (checkVThree(ajaxForm.form.attr('action'))) {
-                console.log(response);
-                toast('response.message.text');
+            if (isVthree) {
+                toast(response.message.text);
             } else {
                 if (response.message) {
                     toast(response.message);
@@ -91,9 +91,14 @@ export const Utils = {
                     break;
                 case "replace":
                     Utils.closeAllModals();
-                    $(ajaxForm.form.data("target"))
+                    if (isVthree) {
+                       return
+                    }else{
+                        $(ajaxForm.form.data("target"))
                         .css("opacity", 1)
                         .html(response.data.html);
+                    }
+
                     break;
                 case "append":
                     Utils.closeAllModals();
@@ -133,6 +138,7 @@ export const Utils = {
                 .find("button:not([type=button]),[type=submit]")
                 .removeClass("spinner-left");
             ajaxForm.form.find(".upload-progress").remove();
+  
             ajaxForm.reset();
             switch (ajaxForm.form.data("after-success")) {
                 case "wizard":
@@ -162,7 +168,13 @@ export const Utils = {
                 response.responseJSON &&
                 ajaxForm.form.data("without-toast") != true
             ) {
-                Utils.dumpErrors(response.responseJSON.message);
+                if (isVthree) {
+                    response.responseJSON.errors.forEach((error)=>{
+                        toast(error.message,'danger');
+                    })
+                }else{
+                    Utils.dumpErrors(response.responseJSON.message);
+                }
                 if (
                     ajaxForm.form.is("[data-echo]") &&
                     ajaxForm.form.attr("data-echo") === 1
