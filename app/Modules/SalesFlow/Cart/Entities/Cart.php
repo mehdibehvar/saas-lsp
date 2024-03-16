@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
@@ -32,6 +33,11 @@ use Illuminate\Support\Carbon;
  * @property CartSourceDevice $source_device
  * @property Carbon $created_at
  * @property Carbon $updated_at
+ *
+ * Accessors
+ * @property-read float $discount_amount
+ *
+ * Relations
  * @property-read User $user
  * @property-read Coupon $coupon
  * @property-read Collection|CartItem[] $items
@@ -91,6 +97,15 @@ class Cart extends BaseModel
         $this->status = CartStatus::DRAFT;
 
         return $this;
+    }
+
+    public function discountAmount(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                return $this->total_price - $this->final_price;
+            },
+        );
     }
 
     public function user(): BelongsTo

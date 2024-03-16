@@ -344,6 +344,33 @@ return [
             'callbackUrl' => '',
             'apiKey' => '',
         ],
+        'snappay' => [
+            'merchantAuthenticationUrl' => env(
+                'SNAP_PAY_MERCHANT_AUTHENTICATION_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/v1/oauth/token'
+            ),
+            'merchantEligibleUrl' => env(
+                'SNAP_PAY_MERCHANT_ELIGIBLE_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/offer/v1/eligible'
+            ),
+            'getPaymentTokenUrl' => env(
+                'SNAP_PAY_GET_PAYMENT_TOKEN_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/token'
+            ),
+            'verificationUrl' => env(
+                'SNAP_PAY_VERIFICATION_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/verify'
+            ),
+            'settleUrl' => env(
+                'SNAP_PAY_SETTLE_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/settle'
+            ),
+            'callbackUrl' => '',
+            'username' => '',
+            'password' => '',
+            'client_id' => '',
+            'client_secret' => '',
+        ],
     ],
 
     /*
@@ -383,7 +410,7 @@ return [
         'walleta' => \Shetabit\Multipay\Drivers\Walleta\Walleta::class,
         'yekpay' => \Shetabit\Multipay\Drivers\Yekpay\Yekpay::class,
         'zarinpal' => \Shetabit\Multipay\Drivers\Zarinpal\Zarinpal::class,
-        'zibal' => \Shetabit\Multipay\Drivers\Zibal\Zibal::class,
+        'zibal' => \App\Modules\SalesFlow\Payment\Gateways\Zibal\CustomZibal::class,
         'sepordeh' => \Shetabit\Multipay\Drivers\Sepordeh\Sepordeh::class,
         'rayanpay' => \Shetabit\Multipay\Drivers\Rayanpay\Rayanpay::class,
         'sizpay' => \Shetabit\Multipay\Drivers\Sizpay\Sizpay::class,
@@ -391,6 +418,7 @@ return [
         'aqayepardakht' => \Shetabit\Multipay\Drivers\Aqayepardakht\Aqayepardakht::class,
         'azki' => \Shetabit\Multipay\Drivers\Azki\Azki::class,
         'payfa' => \Shetabit\Multipay\Drivers\Payfa\Payfa::class,
+        'snappay' => \App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay::class,
     ],
 
     'persian_map' => [
@@ -426,5 +454,6 @@ return [
         'aqayepardakht' => 'آقای پرداخت',
         'azki' => 'از کی',
         'payfa' => 'پی فا',
+        'snappay' => 'اسنپ پی',
     ],
 ];

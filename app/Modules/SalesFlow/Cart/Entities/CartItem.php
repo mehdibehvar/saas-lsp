@@ -7,6 +7,7 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartItemFactory;
 use App\Modules\Shop\Entities\Variant;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -27,6 +28,9 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
+ * Accessors
+ * @property-read string $entity_title
+ *
  * Relations
  * @property-read MorphTo|BaseModel $entity
  * @property-read MorphTo|Variant $variant
@@ -45,6 +49,19 @@ class CartItem extends BaseModel
     protected static function newFactory(): CartItemFactory
     {
         return CartItemFactory::new();
+    }
+
+    public function entityTitle(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return 'نامشخص';
+                }
+
+                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+            },
+        );
     }
 
     public function entity(): MorphTo

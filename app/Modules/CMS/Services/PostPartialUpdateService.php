@@ -33,7 +33,8 @@ class PostPartialUpdateService
         private Post $post,
         private PostUpdatePartialDTO $partialDTO,
         private TermRepository $termRepository
-    ) {}
+    ) {
+    }
 
     public function updateInfo(): Post
     {
@@ -62,8 +63,7 @@ class PostPartialUpdateService
             throw PostApplicationException::userIsRequired();
         }
 
-        if (
-            $this->post->status        !== PostStatus::Published
+        if ($this->post->status        !== PostStatus::Published
             && $this->partialDTO->getStatus() !== PostStatus::Published) {
             $this->post->status = $this->partialDTO->getStatus();
             $this->post->save();
@@ -72,6 +72,7 @@ class PostPartialUpdateService
         }
 
         $this->post->update([
+            'status'=> $this->partialDTO->getStatus(),
             'published_at' => now(),
         ]);
         $this->post->refresh();

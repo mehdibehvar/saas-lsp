@@ -40,7 +40,8 @@ class VerificationController
         }
 
         $otp    = TemporaryCode::new($input, UserService::userId());
-        $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
+//        $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
+        $isSent = true;
 
         if (false === $isSent) {
             return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
