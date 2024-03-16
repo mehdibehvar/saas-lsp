@@ -20,8 +20,9 @@ namespace App\Modules\SalesFlow\Cart\DTOs;
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Carbon\Carbon;
+use Illuminate\Contracts\Support\Arrayable;
 
-class CouponData
+class CouponData implements Arrayable
 {
     public bool $isGrouped = false;
 

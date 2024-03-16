@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\DTOs;
 
+use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -60,9 +61,10 @@ class CouponEntitiesDTO
         $applicableUsers = [];
         foreach ($this->applicableUsers as $key => $userId) {
             $applicableUsers[$key] = [
+                'id'          => (int) $userId,
                 'coupon_id'   => $this->getCouponId(),
                 'entity_id'   => (int) $userId,
-                'entity_type' => 'users',
+                'entity_type' => (new User())->getMorphClass(),
             ];
         }
 
