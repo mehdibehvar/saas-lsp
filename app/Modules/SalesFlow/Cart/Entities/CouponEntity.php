@@ -36,10 +36,10 @@ class CouponEntity extends BaseModel
 
     public static function sync(Coupon $coupon, CouponEntitiesDTO $couponEntitiesData): bool
     {
-        $mustBeDeletedIds = array_diff(
-            $coupon->couponEntities->pluck('id')->toArray(),
-            $couponEntitiesData->allAsCollection()->pluck('id')->toArray()
-        );
+        $mustBeDeletedIds = $coupon->couponEntities
+            ->whereNotIn('id',$couponEntitiesData->allAsCollection()->pluck('id')->toArray())
+            ->pluck('id')
+            ->toArray();
 
         self::query()->whereIn('id', $mustBeDeletedIds)->delete();
 
