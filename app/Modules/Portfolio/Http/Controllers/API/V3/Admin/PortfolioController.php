@@ -20,6 +20,7 @@ namespace App\Modules\Portfolio\Http\Controllers\API\V3\Admin;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Repositories\TermRepository;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
@@ -110,12 +111,14 @@ class PortfolioController extends BaseAdminAPIController
         try {
             $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
             $portfolioService->setUserId(UserService::userId());
-            $gallery = $portfolioService->saveGallery();
+            $portfolioService->saveGallery();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
-        return $this->response->setMessage('اضافه شد')->successfullyCreated($this->attachmentTransf->transformOne($gallery)->toArray());
+        $galleries = $portfolioService->gallery();
+
+        return $this->response->setMessage('اضافه شد')->successfullyCreated($this->attachmentTransf->transformMany($galleries)->toArray());
     }
 
     public function delete(int $portfolioId): JsonResponse

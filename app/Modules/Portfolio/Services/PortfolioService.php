@@ -26,6 +26,7 @@ use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Exceptions\Business\PortfolioApplicationException;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
+use Illuminate\Database\Eloquent\Collection;
 
 class PortfolioService
 {
@@ -81,6 +82,20 @@ class PortfolioService
         ;
 
         return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
+    }
+
+    public function gallery(): Collection
+    {
+        $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
+        if (!$portfolio) {
+            throw PortfolioApplicationException::portfolioNotFound();
+        }
+
+        $portfolio->load(['attachments' => function ($query) {
+            $query->orderByDesc('id');
+        }]);
+
+        return $portfolio->attachments->where('type', AttachmentType::GALLERY);
     }
 
     private function create(): Portfolio
