@@ -268,8 +268,22 @@
                                     <button type="submit" class="text-primary">آپلود</button>
                                 </div>
                             </form>
-                            <div id="gallery-file-section">
-                                @relativeInclude('partials._gallery', ['galleries' => $transformer['gallery']])
+                            <div id="gallery-file-section" data-s_url="{{storage_url('')}}">
+                                <div class="mt-4 overflow-x-scroll">
+                                    <div class="list-row head">
+                                        <div class="content align-items-center">
+                                            <div class="list-col flex-grow-1">
+                                                <span class="title">مدیا</span>
+                                            </div>
+                                            <div class="list-col align-items-center sm">
+                                                <span class="title">حجم</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="list-row gallery-list type-text hover-action">
+                                        @relativeInclude('partials._gallery', ['galleries' => $transformer['gallery']])
+                                    </div>
+                                </div>
                             </div>
                         </div>
 

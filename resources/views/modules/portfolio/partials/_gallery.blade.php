@@ -1,15 +1,4 @@
-<div class="mt-4 overflow-x-scroll">
-    <div class="list-row head">
-        <div class="content align-items-center">
-            <div class="list-col flex-grow-1">
-                <span class="title">مدیا</span>
-            </div>
-            <div class="list-col align-items-center sm">
-                <span class="title">حجم</span>
-            </div>
-        </div>
-    </div>
-    <div class="list-row type-text hover-action">
+
         @foreach($galleries as $gallery)
             <div class="content">
                 <img class="lg" src="{{ storage_url($gallery->url) }}"
@@ -29,6 +18,4 @@
                 </div>
             </div>
         @endforeach
-    </div>
-
-</div>
+ 
