@@ -9,6 +9,7 @@ use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use Illuminate\Http\Request;
@@ -18,9 +19,9 @@ class QuickPayController
 {
     /**
      * GET
-     * /salesflow/payment/direct/request/?entity_type=lms_products&entity_id=72
+     * /salesflow/payment/quick/pay/1/?entity_type=lms_products&entity_id=93&backUrl=http://team.7learn.localhost
      */
-    public function qPay(Request $request)
+    public function qPay(Request $request, Gateway $gateway)
     {
         $validator = AddToCartValidator::validateOrFail($request->all());
         $entity = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
@@ -32,7 +33,7 @@ class QuickPayController
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 
         try {
-            $payment = resolve(QuickPay::class)->handle($cartData, $backUrl, $request->ip());
+            $payment = resolve(QuickPay::class)->handle($cartData, $gateway, $backUrl, $request->ip());
         } catch (CartBuilderExceptions|CouponApplierException $e) {
             return WebResponse::redirectFailed($backUrl, $e->getMessage());
         }
