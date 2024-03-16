@@ -32,8 +32,11 @@ class RegisterAccountingDocumentForLmsEnrollment
     {
         $paymentAt = $this->item->cart->successPayment()->verified_at;
         $document = AccountingDocument::new(
-            $this->item, $this->user, DocumentType::Sale, $amount,
-            "سند پرداخت {$this->item->entity->title}"
+            $this->item,
+            $this->user,
+            DocumentType::Sale,
+            $amount,
+            "سند پرداخت {$this->item->entity_title}"
         );
 
         // Value added tax percentage

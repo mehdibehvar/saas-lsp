@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client;
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Transformers\BaseTransformer;
+use Illuminate\Support\Facades\Vite;
 use League\Fractal\Resource\Collection;
 
 class GatewayTransformer extends BaseTransformer
@@ -12,32 +13,51 @@ class GatewayTransformer extends BaseTransformer
         'payments',
     ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $hiddenFieldsInTransformMany = [
-     * 'id',
-     * 'driver',
-     * 'auth_info',
-     * ];*/
+    /** You can un-comment fields that want never present: */
+    protected array $hiddenFieldsInTransformMany = [
+        'is_active',
+        'deleted_at',
+        'updated_at',
+        'created_at',
+    ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $hiddenFieldsInTransformOne = [
-     * 'id',
-     * 'driver',
-     * 'auth_info',
-     * ];*/
+    /** You can un-comment fields that want never present: */
+    protected array $hiddenFieldsInTransformOne = [
+        'is_active',
+        'deleted_at',
+        'updated_at',
+        'created_at',
+    ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $blackListFields = [
-     * 'id',
-     * 'driver',
-     * 'auth_info',
-     * ];*/
+    /** You can un-comment fields that want never present: */
+    protected array $blackListFields = [
+        'driver',
+        'auth_info',
+    ];
+
+    protected array $additionalFields = [
+        'isInstallmentPaymentAvailable',
+        'thumbnail',
+    ];
 
     public function includePayments(Gateway $gateway): Collection
     {
         $payments = $gateway->payments;
 
-        return $this->collection($payments, new PaymentTransformer($this->request), 'payments');
+        return $this->collection(
+            $payments,
+            new PaymentTransformer($this->request),
+            'payments'
+        );
     }
 
+    public function addIsInstallmentPaymentAvailable(Gateway $gateway): bool
+    {
+        return config("payment.drivers.{$gateway->driver}.isInstallmentPaymentAvailable", false);
+    }
+
+    public function addThumbnail(Gateway $gateway): string
+    {
+        return Vite::asset("resources/assets/img/gateways/{$gateway->driver}.svg");
+    }
 }
