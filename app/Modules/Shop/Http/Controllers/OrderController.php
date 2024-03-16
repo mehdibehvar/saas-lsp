@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
+use App\Core\CustomStatus\Repositories\CustomStatusRepository;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Shop\Entities\Order;
@@ -25,6 +26,8 @@ use App\Modules\Shop\Entities\OrderLog;
 use App\Modules\Shop\Enums\OrderLogType;
 use App\Modules\Shop\Http\Filters\OrderFilter;
 use App\Modules\Shop\Http\Resources\OrderResourceTransformer;
+use App\Modules\Shop\Repositories\OrderLogRepository;
+use App\Modules\Shop\Repositories\OrderRepository;
 use App\Modules\Shop\Validators\CreateOrderLogValidator;
 use App\Modules\Shop\Validators\UpdateTrackingCodeValidator;
 use Illuminate\Http\Request;
@@ -32,6 +35,10 @@ use Illuminate\Routing\Controller;
 
 class OrderController extends Controller
 {
+
+    public function __construct(private OrderLogRepository $orderLogRepository)
+    {}
+
     public function list(Request $request)
     {
         $orders = (new OrderFilter())
@@ -97,7 +104,8 @@ class OrderController extends Controller
     public function storeLog(Order $order, Request $request)
     {
         $validator = CreateOrderLogValidator::validateOrFail($request->all());
-        OrderLog::create([
+
+        $this->orderLogRepository->create([
             'creator_id'   => auth()->id(),
             'order_id'     => $order->id,
             'type'         => OrderLogType::Note->value,

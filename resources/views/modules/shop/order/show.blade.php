@@ -109,7 +109,7 @@
                                     style="border-radius:8px">
                                     <span class="text-tiny">{{$log->comment}}</span>
                                     <br>
-                                    <span class="text-xs"> تاریخ : {{$log->created_at_in_persian}}</span>
+                                    <span class="text-xs"> تاریخ : {{$log->created_at['main']}}</span>
                                 </div>
                             @endforeach
                         </div>

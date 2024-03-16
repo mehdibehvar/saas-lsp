@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Resources;
 
 use App\Http\Resources\BaseResourceTransformer;
+use App\Transformers\DateTimeTransformer;
 
 class OrderLogResourceTransformer extends BaseResourceTransformer
 {
@@ -31,7 +32,7 @@ class OrderLogResourceTransformer extends BaseResourceTransformer
             'current_status_id'     => $this->current_status_id,
             'previous_status_id'    => $this->previous_status_id,
             'comment'               => $this->comment,
-            'created_at_in_persian' => verta($this->created_at)->format('Y-m-d H:i'),
+            'created_at'            => (new DateTimeTransformer($this->request))->transform($this->created_at),
         ];
     }
 }
