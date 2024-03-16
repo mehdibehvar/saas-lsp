@@ -57,10 +57,11 @@ class SendNotificationJob implements ShouldQueue
         $statusUpdater = app(StatusUpdater::class);
         try {
             $template = $this->notifyUser->template;
-            $template = $template->setUser($this->notifyUser->user);
+            $template = $template->setUser(array('id'=>$this->notifyUser->user_id,
+                                            'mobile'=>$this->notifyUser->mobile,
+                                            'email'=>$this->notifyUser->email));
             NotificationSender::channel($this->notifyUser->item->channel->value)
-                ->send($this->notifyUser, $template)
-            ;
+                ->send($this->notifyUser, $template);
             $statusUpdater->toSent($this->notifyUser->id);
         } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));

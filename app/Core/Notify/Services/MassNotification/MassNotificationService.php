@@ -66,7 +66,7 @@ class MassNotificationService
                 array_push($users, $user);
             }
         }
-dd($users);
+
         $notificationData = (new NotificationData($this->content, $users, NotificationType::Mass))
             ->setTiming($this->massData->getTiming());
 

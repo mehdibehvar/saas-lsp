@@ -29,7 +29,7 @@ abstract class BaseNotificationTemplate
 
     protected null|int $maxTryCount = null;
 
-    protected null|User $user = null;
+    protected null|array $user = null;
 
     protected array $messages = [];
 
@@ -73,7 +73,21 @@ abstract class BaseNotificationTemplate
 
     public function setUser($user): self
     {
-        $this->user = $user;
+        if($user['id']!= null){
+            $checkUser = User::find($user['id']);
+
+            if($checkUser!=null){
+                $this->user = array('id'=>$checkUser->id,
+                            'mobile'=>$checkUser->mobile,
+                            'email'=>$checkUser->email);
+            }else{
+                dd("Df");
+                $this->user = $user;
+            }
+
+        }else{
+            $this->user = $user;
+        }
 
         return $this;
     }
