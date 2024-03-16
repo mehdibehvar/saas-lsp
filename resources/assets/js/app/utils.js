@@ -37,7 +37,7 @@ export const Utils = {
                 .removeClass("spinner-left");
             ajaxForm.form.find(".upload-progress").remove();
             if (isVthree) {
-                toast(response.message.text);
+                toast(response.message.text?response.message.text:'موفق');
             } else {
                 if (response.message) {
                     toast(response.message);
@@ -169,9 +169,12 @@ export const Utils = {
                 ajaxForm.form.data("without-toast") != true
             ) {
                 if (isVthree) {
-                    response.responseJSON.errors.forEach((error)=>{
-                        toast(error.message,'danger');
-                    })
+                    if (response.responseJSON.errors) {
+                        response.responseJSON.errors.forEach((error,index)=>{
+                            const top=index*70+40;
+                            toast(error.message,'danger',70000,'top-left',top);
+                        })
+                    }
                 }else{
                     Utils.dumpErrors(response.responseJSON.message);
                 }

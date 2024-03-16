@@ -3,9 +3,9 @@ export const toast = function (
     type = 'success',
     ttl = 7000,
     position = 'top-left',
+    top
 ) {
-    $('body').append('<span class="response-wrapper toast-' +
-        position + ' ' + type + ' active">' + message + '</span>');
+    $('body').append(`<span style="top:${top}px" class="response-wrapper mt-1 toast-${position}  ${type} active">${message}</span>`);
 
     setTimeout(
         function () {
