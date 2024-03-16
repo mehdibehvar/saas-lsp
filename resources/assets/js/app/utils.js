@@ -172,7 +172,7 @@ export const Utils = {
                     if (response.responseJSON.errors) {
                         response.responseJSON.errors.forEach((error,index)=>{
                             const top=index*70+40;
-                            toast(error.message,'danger',70000,'top-left',top);
+                            toast(error.message,'danger',700,'top-left',top);
                         })
                     }
                 }else{
