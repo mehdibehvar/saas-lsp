@@ -95,60 +95,62 @@ class PayFlowManager
             ->find($this->payment->id);
         if ($this->payment->status->isPaid()) {
             DB::commit();
-
-            return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.');
+            return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
         }
+
         try {
-            $this->updateToPaid($this->verifyPayRequest(), $params);
-            event(new PaymentPaid($this->payment, $user));
-            DB::commit();
-
-            event(new SalesFlowCompleted($this->payment->cart, $user));
-
-            return new PaymentTransferObject(
-                $redirectUrl,
-                PaymentTransferObject::SUCCESS,
-                'پرداخت با موفقیت انجام شد.',
-                $this->payment->source_device
-            );
+            $receipt = $this->verifyPayRequest();
         } catch (Exception $e) {
             if (str_contains(strtolower($e->getMessage()), 'verified')
                 // For the wrong response of Zibal gateway.
                 || str_contains(strtolower($e->getMessage()), 'verifed')) {
-                return new PaymentTransferObject(
-                    $redirectUrl,
-                    PaymentTransferObject::SUCCESS,
-                    'پرداخت با موفقیت انجام شد.',
-                    $this->payment->source_device
-                );
+                DB::commit();
+                return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
             }
             DB::rollBack();
 
             if (! $e instanceof InvalidPaymentException) {
+                $errorMessage = $e->getMessage();
                 Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             }
 
             $this->storeError(PaymentErrorCode::VERIFY_FAILED, $e->getMessage(), $params);
             event(new PaymentFailed($this->payment, $user));
 
-            $message = $e instanceof InvalidPaymentException ? $e->getMessage() :
-                'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.';
-
             return new PaymentTransferObject(
                 $redirectUrl,
                 PaymentTransferObject::FAILED,
-                $message,
+                $errorMessage ?? 'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.',
                 $this->payment->source_device,
             );
         }
+
+        $this->updateToPaid($receipt, $params);
+        DB::commit();
+
+        return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
     }
 
-    public function managePaidRequest(string $redirectUrl, string $message): PaymentTransferObject
+    private function managePaidRequest(string $redirectUrl, string $message, array $params = []): PaymentTransferObject
     {
         $user = $this->payment->cart->user;
-        if (! $this->payment->cart->status->isPaid()) {
-            event(new PaymentPaid($this->payment, $user));
-            event(new SalesFlowCompleted($this->payment->cart, $user));
+        try {
+            DB::beginTransaction();
+            if (! $this->payment->cart->status->isPaid()) {
+                event(new PaymentPaid($this->payment, $user));
+                event(new SalesFlowCompleted($this->payment->cart, $user));
+            }
+            DB::commit();
+        } catch (Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            $this->storeError(PaymentErrorCode::TECHNICAL_FAILED, $e->getMessage(), $params);
+            return new PaymentTransferObject(
+                $redirectUrl,
+                PaymentTransferObject::FAILED,
+                'پرداخت شما با موفقیت انجام پذیرفت اما بعد از پرداخت متاسفانه مشکلی رخ داده است لطفا جهت فعال سازی سرویس خریداری شده با تیم پشتیبان تماس بگیرید.',
+                $this->payment->source_device,
+            );
         }
 
         return new PaymentTransferObject(
