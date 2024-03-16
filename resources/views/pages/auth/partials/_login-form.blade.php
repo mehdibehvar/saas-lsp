@@ -8,7 +8,7 @@
         <button type="button" class="icon sm lg white btn-circle wizard-cta m-0" data-wizard=".card-auth">
             <i class="si-arrow-right-r"></i>
         </button>
-        <h3 class="card-heading">ورود به وبسایت</h3>
+        <h3 class="card-heading">رمز عبور را وارد کنید</h3>
     </div>
 
     <div class="">
