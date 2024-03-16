@@ -20,6 +20,7 @@ class AnswersheetShowTransformer extends BaseResourceTransformer
             'point' => $this->point ?? 0,
             'starts_at' => $this->starts_at,
             'ends_at' => $this->ends_at,
+            'note' => $this->note,
         ];
     }
 

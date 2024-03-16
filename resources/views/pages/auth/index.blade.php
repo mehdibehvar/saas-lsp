@@ -7,19 +7,19 @@
                 <div class="col-xxxl-4 col-xxl-5 col-xl-6 col-lg-7 col-md-9">
                     <div class="card" data-jsc="tabs">
                         <div class="card-info flex-row justify-content-center">
-                            <a class="item right active">
+                            <a class="item right {{ !isset($tab) || $tab === 'login' ? 'active' : '' }}">
                                 <div class="text d-flex">
                                     <span class="title">ورود به سایت</span>
                                 </div>
                             </a>
-                            <a class="item left">
+                            <a class="item left {{ isset($tab) && $tab === 'register' ? 'active' : '' }}">
                                 <div class="text d-flex">
-                                    <span class="title">ثبت نام</span>
+                                    <span class="title">عضویت در سایت</span>
                                 </div>
                             </a>
                         </div>
 
-                        <div class="content tab-content active">
+                        <div class="content tab-content {{ !isset($tab) || $tab === 'login' ? 'active' : '' }}">
                             <div class="card-wizard">
                                 @relativeInclude('partials._auth-form')
                                 @if(setting('can_user_logged_in_with_password'))
