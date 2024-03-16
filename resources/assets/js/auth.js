@@ -51,7 +51,10 @@ $(document).on('click', '.item.left', function () {
 });
 
 $(document).ready(function () {
-    updateInputs($('.card-auth input[name=input]').val());
+    let input = $('.card-auth input[name=input]').val();
+    if (input !== '') {
+        updateInputs(input);
+    }
 
     // Reset
     $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
@@ -131,6 +134,7 @@ function updateInputs(input) {
     $('#verification-user-input').val(input);
     $('#reset-verification-input').val(input);
     $('#login-user-input').val(input);
+    $('#password-user-input').val(input).trigger('change');
     $('.user-login').text(input);
 
     $('button.send-code, #reset-btn').each(function (i, elm) {

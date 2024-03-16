@@ -6,6 +6,8 @@ use App\Core\General\Contracts\EntityValidator;
 
 class SendVerificationCodeValidator extends EntityValidator
 {
+    use HasInput;
+
     public function rules(): array
     {
         $recaptchaStatus = setting('google_recaptcha_v3_status');
@@ -16,25 +18,6 @@ class SendVerificationCodeValidator extends EntityValidator
                 ($recaptchaStatus ? 'required' : 'sometimes'),
                 ($recaptchaStatus ? 'captcha' : null),
             ],
-        ];
-    }
-
-    public function hasCustomError(): bool
-    {
-        $input = $this->get('input');
-        if (!is_valid_email($input) && !is_valid_mobile($input)) {
-            $this->setError('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد!');
-
-            return true;
-        }
-
-        return false;
-    }
-
-    public function attributes(): array
-    {
-        return [
-            'input' => auth_label(),
         ];
     }
 }
