@@ -125,7 +125,7 @@ class ProductTransformer extends BaseTransformer
 
     public function includePrimaryCampaign(Product $product): Item
     {
-        $primaryCampaign = $product->primaryCampaign()->first();
+        $primaryCampaign = $product->primaryCampaign;
 
         return $this->item($primaryCampaign, new CampaignTransformer($this->request), 'primaryCampaign');
     }
