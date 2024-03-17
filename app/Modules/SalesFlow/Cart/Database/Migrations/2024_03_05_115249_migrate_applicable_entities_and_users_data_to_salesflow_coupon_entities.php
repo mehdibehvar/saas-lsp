@@ -57,7 +57,7 @@ return new class() extends Migration {
     {
         $applicableEntities = json_decode($coupon->applicable_entities ?? '', true) ?? [];
 
-        foreach ($applicableEntities->entities() as $entityType => $entityIds) {
+        foreach ($applicableEntities as $entityType => $entityIds) {
             foreach ($entityIds as $id) {
                 CouponEntity::query()->firstOrCreate([
                     'coupon_id'   => $coupon->id,
