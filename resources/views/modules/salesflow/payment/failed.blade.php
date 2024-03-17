@@ -29,7 +29,7 @@
                                 <i class="si-telegram fs-30"></i>
                             </a>
                         </div>
-                        <form action="{{ route('payment.qPay') }}" method="post">
+                        <form action="{{ route('payment.qPay', ['gateway' => $defaultGateway]) }}" method="post">
                             @csrf
                             <input type="hidden" name="entity_type" value="{{ $entityType }}">
                             <input type="hidden" name="entity_id" value="{{ $entityId }}">
