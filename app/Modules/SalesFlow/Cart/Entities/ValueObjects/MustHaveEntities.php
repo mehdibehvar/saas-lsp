@@ -44,40 +44,6 @@ class MustHaveEntities
         return new self([]);
     }
 
-    public function toSelectOptions(): array
-    {
-        $data = [];
-        foreach ($this->entities() as $entityType => $entityIds) {
-            /** @var Collection $entities */
-            $entities = match ($entityType) {
-                (new LmsProduct())->getMorphClass() => LmsProduct::query()->select(['id', 'title'])
-                    ->whereIn('id', $entityIds)->get(['title', 'id']),
-                (new HLMSCourse())->getMorphClass() => HLMSCourse::query()->select(['id', 'name_fa as title'])
-                    ->whereIn('id', $entityIds)->get(['title', 'id']),
-                (new SurveyItem())->getMorphClass() => SurveyItem::query()->select(['id', 'title'])
-                    ->where('type', '=', SurveyItemType::Payment->value)
-                    ->whereIn('id', $entityIds)->get(['title', 'id']),
-                (new ShopProduct())->getMorphClass() => ShopProduct::query()->select(['id', 'title_fa as title'])
-                    ->whereIn('id', $entityIds)->get(['title', 'id']),
-            };
-            $subTitle = match ($entityType) {
-                (new LmsProduct())->getMorphClass() => 'دوره آموزشی',
-                (new HLMSCourse())->getMorphClass() => 'دوره آموزشی HLMS',
-                (new SurveyItem())->getMorphClass() => 'پرسشنامه',
-                (new ShopProduct())->getMorphClass() => 'محصول فروشگاه',
-            };
-            foreach ($entityIds as $entityId) {
-                $entity = $entities->where('id', '=', $entityId)->first();
-                if ($entity === null) {
-                    continue;
-                }
-                $data["{$entityType},{$entityId}"] = "{$subTitle} > {$entity->title}";
-            }
-        }
-
-        return $data;
-    }
-
     public function isEmpty(): bool
     {
         if (empty($this->entities())) {
