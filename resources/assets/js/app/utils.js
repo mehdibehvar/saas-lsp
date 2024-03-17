@@ -1,5 +1,5 @@
 import { toast } from "./toast.js";
-import { appendGallery } from "./utilities/appendGallery.js";
+import { prependGallery } from "./utilities/appendGallery.js";
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
@@ -95,7 +95,7 @@ export const Utils = {
                     Utils.closeAllModals();
                     if (isVthree) {
                         if (ajaxForm.form.data("target")==="#gallery-file-section") {
-                            appendGallery(response);
+                            prependGallery(response);
                             $(ajaxForm.form.data("target"))
                             .css("opacity", 1)
                         }

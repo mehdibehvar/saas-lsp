@@ -1,18 +1,30 @@
-function formatSizeUnits(bytes){
-    if      (bytes >= 1073741824) { bytes = (bytes / 1073741824).toFixed(2) + " گیگابایت"; }
-    else if (bytes >= 1048576)    { bytes = (bytes / 1048576).toFixed(2) + " مگابایت"; }
-    else if (bytes >= 1024)       { bytes = (bytes / 1024).toFixed(2) + " کیلوبایت"; }
-    else if (bytes > 1)           { bytes = bytes + " bytes"; }
-    else if (bytes == 1)          { bytes = bytes + " byte"; }
-    else                          { bytes = "0 bytes"; }
+function formatSizeUnits(bytes) {
+    if (bytes >= 1073741824) {
+        bytes = (bytes / 1073741824).toFixed(2) + " گیگابایت";
+    } else if (bytes >= 1048576) {
+        bytes = (bytes / 1048576).toFixed(2) + " مگابایت";
+    } else if (bytes >= 1024) {
+        bytes = (bytes / 1024).toFixed(2) + " کیلوبایت";
+    } else if (bytes > 1) {
+        bytes = bytes + " bytes";
+    } else if (bytes == 1) {
+        bytes = bytes + " byte";
+    } else {
+        bytes = "0 bytes";
+    }
     return bytes;
-  }
+}
 
-export const appendGallery = (response) => {
-const lastItemUploaded=response.result.core_attachments[0];
-const size=formatSizeUnits(lastItemUploaded.size);
-const target=$("#gallery-file-section");
-const storageUrl= target.data('s_url');
+export const prependGallery = (response) => {
+    const attachments = response.result.core_attachments;
+    if (attachments.length === 0) {
+        return;
+    }
+
+    const lastItemUploaded = attachments[0];
+    const size = formatSizeUnits(lastItemUploaded.size);
+    const target = $("#gallery-file-section");
+    const storageUrl = target.data("s_url");
     const galleryItem = `<div class="content">
         <img class="lg" src="${storageUrl}${lastItemUploaded.url}"
              alt="">
@@ -31,6 +43,5 @@ const storageUrl= target.data('s_url');
             ${size}
         </div>
     </div>`;
-   target.find('.gallery-list').prepend(galleryItem);
+    target.find(".gallery-list").prepend(galleryItem);
 };
-
