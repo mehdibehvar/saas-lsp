@@ -50,8 +50,7 @@ class Campaign extends BaseModel
     // TODO: move getPrimaryCampaign method to repository.
     public static function getPrimaryCampaign(
         ?string $entityType = null,
-        ?int $entityId = null,
-        bool $withSpecifics = false//TODO: need refactor
+        ?int $entityId = null
     ): array {
         $couponTable = (new Coupon())->getTable();
         $campaignTable = (new self())->getTable();
@@ -62,10 +61,6 @@ class Campaign extends BaseModel
             ->where('entity_id', $entityId)
             ->pluck('coupon_id')
             ->toArray();
-
-        if ($withSpecifics && empty($couponsIds)) {
-            return [];
-        }
 
         $globalCamp = self::query()
             ->select([
