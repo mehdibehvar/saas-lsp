@@ -73,6 +73,7 @@ class PortfolioService
         }
 
         $galleryFile  = json_decode($this->portfolioServiceDTO->getGalleryFile(), true);
+        $this->validateFile($galleryFile);
         $uploadedFile = new UploadedFileDTO($galleryFile, $this->getUserId());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
@@ -170,6 +171,7 @@ class PortfolioService
         }
 
         $fileData     = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
+        $this->validateFile($fileData);
         $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
@@ -186,6 +188,7 @@ class PortfolioService
         }
 
         $fileData     = json_decode($this->portfolioServiceDTO->getVideo(), true);
+        $this->validateFile($fileData);
         $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
@@ -193,5 +196,18 @@ class PortfolioService
         ;
 
         return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
+    }
+
+    private function validateFile(array $file): bool
+    {
+        $extension = $file['extension'];
+
+        if(
+            !in_array($extension, config('portfolio.image-allowed-extensions'), true)
+            && !in_array($extension, config('portfolio.video-allowed-extensions'), true)){
+            throw PortfolioApplicationException::galleryItemExtensionIsNotValid();
+        }
+
+        return true;
     }
 }
