@@ -17,21 +17,23 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
-use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Relations\CustomHasOne;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -42,9 +44,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use App\Core\General\Utilities\Lang;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -672,5 +676,68 @@ class Product extends BaseModel
     {
         return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher)
             ->where('lms_product_faculty.is_main', true);
+    }
+
+    public function coupons(): MorphToMany
+    {
+        return $this->morphToMany(Coupon::class, 'entity', 'salesflow_coupon_entities', 'entity_id');
+    }
+
+    public function primaryCoupon(): MorphToMany
+    {
+        return $this->coupons()
+            ->where('available_count', '>', 0)
+            ->orWhere(function (Builder $query){
+                $query->orWhereNull('must_have_entities')
+                    ->orWhereJsonContains('must_have_entities', []);
+            })
+            ->orderByDesc('value')
+            ->limit(1);
+    }
+
+    public function relatedCampaign(): MorphToMany
+    {
+        $campaignTable = (new Campaign())->getMorphClass();
+        $couponTable   = (new Coupon())->getMorphClass();
+        $now           = now();
+
+        return $this->primaryCoupon()
+            ->select(["$campaignTable.*"])
+            ->join($campaignTable, "$campaignTable.id", '=', "$couponTable.owner_id")
+            ->where("$couponTable.owner_type", '=', $campaignTable)
+            ->where("$campaignTable.is_active", '=', true)
+            ->whereDate("$campaignTable.starts_at", '<=', $now)
+            ->whereDate("$campaignTable.ends_at", '>=', $now)
+            ->orderBy("$campaignTable.ends_at", 'ASC');
+    }
+
+    public function primaryCampaign(): CustomHasOne
+    {
+        $couponsIds = $this->coupons->pluck('id')->toArray();
+
+        return $this->customHasOne(Campaign::class, function ($query) use ($couponsIds){
+            $campaignTable = (new Campaign())->getMorphClass();
+            $couponTable   = (new Coupon())->getMorphClass();
+            $now           = now();
+
+            $query
+                ->select([
+                    "{$campaignTable}.*",
+                ])
+                ->join($couponTable, function ($join) use ($couponTable, $campaignTable) {
+                    $join
+                        ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")
+                        ->where("{$couponTable}.owner_type", '=', $campaignTable)
+                        ->where("{$couponTable}.available_count", '>', 0);
+                })
+                ->when($couponsIds, function ($query) use ($couponTable, $couponsIds){
+                    $query->whereIn("{$couponTable}.id", $couponsIds);
+                })
+                ->where("{$campaignTable}.is_active", '=', true)
+                ->whereDate("{$campaignTable}.starts_at", '<=', $now)
+                ->whereDate("{$campaignTable}.ends_at", '>=', $now)
+                ->orderByDesc("{$couponTable}.value")
+                ->orderBy("{$campaignTable}.ends_at", 'ASC');
+        });
     }
 }

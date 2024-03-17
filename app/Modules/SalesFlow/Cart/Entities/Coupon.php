@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,22 +17,24 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Database\Factories\CouponFactory;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\Entities\Casts\CouponEntities;
-use App\Modules\SalesFlow\Cart\Entities\ValueObjects\CouponEntities as CouponEntitiesObject;
+use App\Modules\SalesFlow\Cart\Entities\ValueObjects\MustHaveEntities as CouponEntitiesObject;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -49,8 +51,6 @@ use Illuminate\Support\Str;
  * @property int                  $limit_per_user
  * @property int                  $owner_id
  * @property string               $owner_type
- * @property array                $applicable_users
- * @property CouponEntitiesObject $applicable_entities
  * @property CouponEntitiesObject $must_have_entities
  * @property bool                 $is_grouped
  * @property bool                 $apply_separately_to_all
@@ -73,32 +73,31 @@ class Coupon extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'type'                    => CouponType::class,
-        'is_grouped'              => 'boolean',
+        'type' => CouponType::class,
+        'is_grouped' => 'boolean',
         'apply_separately_to_all' => 'boolean',
-        'applicable_entities'     => CouponEntities::class,
-        'must_have_entities'      => CouponEntities::class,
-        'applicable_users'        => 'array',
+        'must_have_entities' => CouponEntities::class,
     ];
 
     protected $dates = ['expires_at'];
 
     public static function newLabel(string $prefix = '', ?int $maxLabelLen = null, $tryTimes = 0): string
     {
-        if (null === $maxLabelLen) {
+        if ($maxLabelLen === null) {
             $maxLabelLen = config('coupon.max_label_len');
         }
         $strLen = max($maxLabelLen - strlen($prefix), 2);
-        $label = $prefix . strtolower(Str::random($strLen));
+        $label = $prefix.strtolower(Str::random($strLen));
         if (self::query()
             ->where('label', '=', $label)
             ->exists()) {
             if ($tryTimes > 3) {
-                ++$maxLabelLen;
+                $maxLabelLen++;
                 $tryTimes = 0;
             } else {
-                ++$tryTimes;
+                $tryTimes++;
             }
+
             return self::newLabel($prefix, $maxLabelLen, $tryTimes);
         }
 
@@ -107,40 +106,42 @@ class Coupon extends BaseModel
 
     public function prepareCoupon(CouponData $couponData)
     {
-        $this->creator_id              = $couponData->creatorId;
-        $this->label                   = $couponData->label;
-        $this->type                    = $couponData->type;
-        $this->value                   = $couponData->value;
-        $this->capacity                = $couponData->capacity;
-        $this->available_count         = $couponData->availableCount;
-        $this->min_cart_price          = $couponData->minCartPrice;
-        $this->expires_at              = $couponData->expiresAt;
-        $this->applicable_users        = $couponData->applicableUsers;
-        $this->applicable_entities     = $couponData->applicableEntities;
-        $this->must_have_entities      = $couponData->mustHaveEntities;
+        $this->creator_id = $couponData->creatorId;
+        $this->label = $couponData->label;
+        $this->type = $couponData->type;
+        $this->value = $couponData->value;
+        $this->capacity = $couponData->capacity;
+        $this->available_count = $couponData->availableCount;
+        $this->min_cart_price = $couponData->minCartPrice;
+        $this->expires_at = $couponData->expiresAt;
+        $this->must_have_entities = $couponData->mustHaveEntities;
         $this->apply_separately_to_all = $couponData->applySeparatelyToAll;
-        $this->limit_per_user          = $couponData->limitPerUser;
-        $this->owner_type              = $couponData->ownerType;
-        $this->owner_id                = $couponData->ownerId;
+        $this->limit_per_user = $couponData->limitPerUser;
+        $this->owner_type = $couponData->ownerType;
+        $this->owner_id = $couponData->ownerId;
 
         return $this;
     }
 
     public function isActive()
     {
-        return (!$this->expires_at || $this->expires_at > now()) && $this->available_count > 0;
+        return (! $this->expires_at || $this->expires_at > now()) && $this->available_count > 0;
     }
 
     public function decrementAvailableCount()
     {
-        --$this->available_count;
+        $this->available_count--;
 
         return $this;
     }
 
     public function isApplicableUser(User $user): bool
     {
-        return !$this->applicable_users || \in_array($user->id, $this->applicable_users);
+        $applicableUsers = $this->couponEntities()
+            ->where('entity_type', (new User())->getMorphClass())
+            ->pluck('entity_id')
+            ->toArray();
+        return ! $applicableUsers || \in_array($user->id, $applicableUsers, true);
     }
 
     public function hasUserUsedMoreThanLimitPerUser(User $user): bool
@@ -150,20 +151,18 @@ class Coupon extends BaseModel
                 $query->where('coupon_id', '=', $this->id)
                     ->orWhereHas('items', function (Builder $query): void {
                         $query->where('coupon_id', '=', $this->id);
-                    })
-                ;
+                    });
             })
             ->where('status', '=', CartStatus::PAID)
             ->where('user_id', '=', $user->id)
-            ->count()
-        ;
+            ->count();
 
         return $numberUsed >= $this->limit_per_user;
     }
 
     public function isCartPriceLessThanMinCartPrice(Cart $cart): bool
     {
-        if (null === $this->min_cart_price) {
+        if ($this->min_cart_price === null) {
             return false;
         }
 
@@ -208,6 +207,16 @@ class Coupon extends BaseModel
     public function ownerEntity(): MorphTo
     {
         return $this->morphTo('owner');
+    }
+
+    public function couponEntities(): HasMany
+    {
+        return $this->hasMany(CouponEntity::class, 'coupon_id');
+    }
+
+    public function lmsProducts(): MorphToMany
+    {
+        return $this->morphedByMany(Product::class, 'entity', (new CouponEntity())->getMorphClass());
     }
 
     protected static function newFactory(): CouponFactory

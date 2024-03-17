@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\DTOs\FollowupDTO;
@@ -9,13 +11,15 @@ use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Notifications\FollowupNotification;
-use App\Core\BPMS\Validators\FollowupValidator;
 use App\Core\BPMS\Validators\FollowupReferValidator;
 use App\Core\BPMS\Validators\FollowupSendMessageValidator;
+use App\Core\BPMS\Validators\FollowupValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
+use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Carbon\Carbon;
@@ -28,7 +32,7 @@ class FollowupController
     {
         $validator = FollowupValidator::validateOrFail($request->all());
         $nextFollowupDate = $validator->get('next_followup_date');
-        $nextFollowupDate = !is_null($nextFollowupDate) ? Carbon::parse($nextFollowupDate) : null;
+        $nextFollowupDate = $nextFollowupDate !== null ? Carbon::parse($nextFollowupDate) : null;
         $followupDTO = (new FollowupDTO(FollowupType::Followup))
             ->setCreatorId(UserService::userId())
             ->setResult($validator->get('result'))
@@ -83,13 +87,20 @@ class FollowupController
         );
         $data
             ->setExpiresAt($expiresAt)
-            ->setApplicableUsers($validator->get('applicable_users'))
-            ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
             ->setOwnerType($task->getMorphClass())
             ->setOwnerId($task->id)
             ->setLimitPerUser($validator->get('limit_per_user'));
-        $coupon->prepareCoupon($data)->save();
+
+        $couponData = $data->toArray();
+        $coupon = Coupon::query()->updateOrCreate(
+            [
+                'label' => $data->label,
+            ],
+            $couponData
+        );
+        $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
+        CouponEntity::sync($coupon, $couponEntitiesData);
 
         $followupDTO = (new FollowupDTO(FollowupType::Coupon))
             ->setCreatorId($user->id)
@@ -110,11 +121,11 @@ class FollowupController
         $followup = $task->prepareFollowup($followupDTO);
         $followup->save();
 
-        if (in_array($followup->channel, [FollowupChannel::Sms, FollowupChannel::Email])) {
+        if (in_array($followup->channel, [FollowupChannel::Sms, FollowupChannel::Email], true)) {
             $this->sendNotification($followup);
         }
 
-        if (in_array($followup->channel, [FollowupChannel::Telegram, FollowupChannel::Whatsapp])) {
+        if (in_array($followup->channel, [FollowupChannel::Telegram, FollowupChannel::Whatsapp], true)) {
             // TODO: Generate Application url.
         }
 
@@ -125,10 +136,10 @@ class FollowupController
     {
         if ($followup->task->user) {
             Notification::send($followup->task->user, new FollowupNotification($followup));
-        } elseif ($followup->channel == FollowupChannel::Email && $followup->task->email) {
+        } elseif ($followup->channel === FollowupChannel::Email && $followup->task->email) {
             Notification::route('mail', $followup->task->email)
                 ->notify(new FollowupNotification($followup));
-        } elseif ($followup->channel == 'mobile' && $followup->task->mobile) {
+        } elseif ($followup->channel === 'mobile' && $followup->task->mobile) {
             Notification::route('sms', $followup->task->mobile)
                 ->notify(new FollowupNotification($followup));
         }
