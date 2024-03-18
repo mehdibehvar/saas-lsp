@@ -4,6 +4,7 @@
 /vendor
 /certificates
 /docker/nginx/conf.d/*server.conf
+/bootstrap/cache
 .env
 .env.backup
 ecs.php
