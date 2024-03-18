@@ -125,6 +125,11 @@ a {
     --secondary-100: #2A3554;
     --text: #191919;
     --neutral: #AAB0BD;
+    --success:#315659;
+    --success-40:#acbbbc;
+    --danger:#bc7979;
+    --danger-40:#e4c9c9;
+    --secondary:#25232e
 }
 
 body {
@@ -355,3 +360,4 @@ video {
 .mb-3 {
     padding-bottom: 1rem !important;
 }
+@import "../../components/toast/base";
