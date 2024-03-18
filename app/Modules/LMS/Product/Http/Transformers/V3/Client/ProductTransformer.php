@@ -44,8 +44,6 @@ class ProductTransformer extends BaseTransformer
         'primaryCoupon',
     ];
 
-    protected array $defaultIncludes = [];
-
     protected array $defaultWithCounts = [
         'publishedItemsExceptChapterAndHeading',
     ];
