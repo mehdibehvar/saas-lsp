@@ -19,7 +19,7 @@ namespace App\Core\General\Utilities;
 
 class PriceFormatter
 {
-    public static function normal(float|int|string $amount, string $format = '%.1f %s'): string
+    public static function normal(float|string $amount, string $format = '%.1f %s'): string
     {
         if (!is_numeric($amount)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
@@ -34,7 +34,7 @@ class PriceFormatter
         ]);
     }
 
-    public static function summary(float|int|string $amount, string $format = '%.1f %s'): string
+    public static function summary(float|string $amount, string $format = '%.1f %s'): string
     {
         if (!is_numeric($amount)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
@@ -49,7 +49,7 @@ class PriceFormatter
         ]);
     }
 
-    private static function format(float|int $amount, string $format, array $formats): string
+    private static function format(float $amount, string $format, array $formats): string
     {
         list($digit, $label, $precision) = self::getDigitAndLabel($amount, $formats);
 
@@ -63,7 +63,7 @@ class PriceFormatter
         return sprintf($format, $digit, $label);
     }
 
-    private static function getDigitAndLabel(float|int $amount, array $formats): array
+    private static function getDigitAndLabel(float $amount, array $formats): array
     {
         $digit = 0;
         $label = '';
