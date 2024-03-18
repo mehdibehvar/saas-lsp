@@ -16,7 +16,7 @@ function formatSizeUnits(bytes) {
 }
 
 export const prependGallery = (response) => {
-    const attachments = response.result.core_attachments;
+    const attachments = response.result;
     if (attachments.length === 0) {
         return;
     }
