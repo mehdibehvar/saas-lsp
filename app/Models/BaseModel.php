@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Models\Relations\JsonHasMany;
-use App\Models\Relations\JsonHasOne;
+use App\Models\Relations\CustomHasMany;
+use App\Models\Relations\CustomHasOne;
 use Closure;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,19 +11,19 @@ class BaseModel extends Model
 {
     public array $protectedFields = [];
 
-    public function jsonHasOne($related, Closure $baseConstraints): JsonHasOne
+    public function customHasOne($related, Closure $baseConstraints): CustomHasOne
     {
         $instance = new $related;
         $query = $instance->newQuery();
 
-        return new JsonHasOne($query, $this, $baseConstraints);
+        return new CustomHasOne($query, $this, $baseConstraints);
     }
 
-    public function jsonHasMany($related, Closure $baseConstraints): JsonHasMany
+    public function customHasMany($related, Closure $baseConstraints): CustomHasMany
     {
         $instance = new $related;
         $query = $instance->newQuery();
 
-        return new JsonHasMany($query, $this, $baseConstraints);
+        return new CustomHasMany($query, $this, $baseConstraints);
     }
 }

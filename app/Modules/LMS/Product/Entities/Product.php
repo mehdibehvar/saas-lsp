@@ -23,8 +23,8 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Relations\CustomHasMany;
 use App\Models\Relations\CustomHasOne;
-use App\Models\Relations\JsonHasOne;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -45,7 +45,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -286,9 +285,9 @@ class Product extends BaseModel
         return $this->items->where('type', $type)->sortBy('order')->first();
     }
 
-    public function productGifts(): \App\Models\Relations\JsonHasMany
+    public function productGifts(): CustomHasMany
     {
-        return $this->jsonHasMany(Product::class, fn ($relation) =>
+        return $this->customHasMany(Product::class, fn ($relation) =>
             $relation->getQuery()->whereIn('lms_products.id', $this->gift_products_ids)
         );
     }
@@ -689,19 +688,16 @@ class Product extends BaseModel
             ->orderBy("$campaignTable.ends_at", 'ASC');
     }
 
-    public function primaryCampaign(): JsonHasOne
+    public function primaryCampaign(): CustomHasOne
     {
         $couponsIds = $this->coupons->pluck('id')->toArray();
 
-        return $this->jsonHasOne(Campaign::class, function ($query) use ($couponsIds){
+        return $this->customHasOne(Campaign::class, function ($query) use ($couponsIds){
             $campaignTable = (new Campaign())->getMorphClass();
             $couponTable   = (new Coupon())->getMorphClass();
             $now           = now();
 
             $query
-                ->select([
-                    "{$campaignTable}.*",
-                ])
                 ->join($couponTable, function ($join) use ($couponTable, $campaignTable) {
                     $join
                         ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")

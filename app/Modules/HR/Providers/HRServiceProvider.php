@@ -2,6 +2,7 @@
 
 namespace App\Modules\HR\Providers;
 
+use App\Modules\HR\Shared\Console\FetchJobPositionCommand;
 use Illuminate\Support\ServiceProvider;
 
 class HRServiceProvider extends ServiceProvider
@@ -27,6 +28,10 @@ class HRServiceProvider extends ServiceProvider
         $this->registerConfig();
 //        $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Shared/Database/Migrations'));
+
+        $this->commands([
+            FetchJobPositionCommand::class,
+        ]);
     }
 
     /**

@@ -76,6 +76,7 @@ class BaseTransformer extends TransformerAbstract
         'deleted_at'       => DateTimeTransformer::class,
         'completed_at'     => DateTimeTransformer::class,
         'visited_at'       => DateTimeTransformer::class,
+        'expires_at'       => DateTimeTransformer::class,
         'thumbnail'        => ImageTransformer::class,
         'thumbnail_url'    => ImageTransformer::class,
         'profile'          => ImageTransformer::class,
