@@ -42,8 +42,6 @@ class ProductTransformer extends BaseTransformer
         'attachments',
     ];
 
-    protected array $defaultIncludes = [];
-
     protected array $defaultWithCounts = [
         'publishedItemsExceptChapterAndHeading',
     ];
