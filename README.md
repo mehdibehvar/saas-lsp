@@ -47,7 +47,18 @@
 
 to be able to work on the project
 
-  
+## Requirements
+````
+Node.js: >=18.0.0
+
+npm: >=8.0.0
+
+php: >=8.1
+
+composer: >=2.1.0
+
+docker: >=20.10.0
+````
 
 ## Install docker
 
@@ -69,8 +80,28 @@ Install on windows - wait! واقعا میخوای روی ویندوز داکر 
 [Install on ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04)
 
 
-  
+## Install project
+To install the project you need to run the command below in the root of your project
 
+```docker
+make up
+```
+
+The command above will install the project and all the dependencies that are needed to run the project.
+
+After running the command above you need to run the command below to install the composer dependencies.
+
+```php
+docker-compose exec app composer install
+```
+
+After running the command above you need to run the command below to initialize the project.
+
+```php
+docker-compose exec app php artisan init:project
+````
+
+You are done!
 ### Run the project
 
   

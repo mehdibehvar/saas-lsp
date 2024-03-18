@@ -11,6 +11,7 @@ use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
+use App\Core\Platform\Database\Seeders\ThemesTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
@@ -113,6 +114,7 @@ class ProductionSeeder extends Seeder
             MonitoringSettingsSeeder::class,
             BPMSSettingsSeeder::class,
             CustomStatusTableSeeder::class,
+            ThemesTableSeeder::class
         ]);
 
     }
