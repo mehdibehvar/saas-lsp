@@ -188,7 +188,7 @@ if (!function_exists('is_valid_email')) {
 if (!function_exists('is_valid_mobile')) {
     function is_valid_mobile(string $mobile = null): bool
     {
-        return !empty($mobile) && preg_match('/^(\\+98|0)?9\\d{9}$/', $mobile);
+        return !empty($mobile) && CustomValidator::isMobileValid($mobile);
     }
 }
 
