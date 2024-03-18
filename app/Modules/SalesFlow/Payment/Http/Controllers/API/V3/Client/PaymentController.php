@@ -8,6 +8,7 @@ use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\AddToCartRequest;
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
@@ -17,6 +18,7 @@ use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class PaymentController extends BaseClientAPIController
@@ -90,7 +92,7 @@ class PaymentController extends BaseClientAPIController
      * GET
      * api/client/v3/salesflow/payment/quick/pay/?entity_type=lms_products&entity_id=72
      */
-    public function qPay(AddToCartRequest $request, PayHasher $hasher)
+    public function qPay(AddToCartRequest $request, PayHasher $hasher, Gateway $gateway)
     {
         $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
         $cartData = (new CartData($entity, UserService::user(), $request->ip()))
@@ -101,8 +103,9 @@ class PaymentController extends BaseClientAPIController
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 
         try {
-            $payment = resolve(QuickPay::class)->handle($cartData, $backUrl, $request->ip());
+            $payment = resolve(QuickPay::class)->handle($cartData, $gateway, $backUrl, $request->ip());
         } catch (CartBuilderExceptions|CouponApplierException $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             return $this->response->failed($e->getMessage(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 

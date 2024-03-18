@@ -20,7 +20,7 @@ Route::prefix('payment')->name('payment.')->group(function () {
         ->name('show')
         ->middleware('auth:api');
     //    Route::patch('/{id}', [PaymentController::class, 'signal'])->name('signal')->middleware('auth:api');
-    Route::get('quick/pay', [PaymentController::class, 'qPay'])
+    Route::get('quick/pay/{gateway}', [PaymentController::class, 'qPay'])
         ->name('qPay')
         ->middleware('auth:api');
 });
