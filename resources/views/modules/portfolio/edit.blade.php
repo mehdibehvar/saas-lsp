@@ -6,13 +6,15 @@
     @endcomponent
 @endsection
 @section('content')
-    <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
+<div class="dash-content p-stable">
+    <section class="parent">
+        <form class="ajax-form row" data-jsc="ajax-form" method="post"
         action="{{ route('portfolio.api.admin.v3.portfolio.update', $transformer['portfolio']->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
-        <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
+        <div class="col-12 col-xl-9">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
                     <div class="item active">
@@ -231,9 +233,7 @@
                 </section>
             </section>
         </div>
-
     </form>
-
     <div class="row">
         <div class="col-12 col-xl-9">
             <section style="margin-bottom: calc(var(--gutter) * 15)" data-jsc="tabs">
@@ -285,10 +285,9 @@
             </section>
         </div>
     </div>
-
     </section>
+</div>
 
-    </div>
 @endsection
 @section('modals')
     @include('Component::action-modal')
