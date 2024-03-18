@@ -4,6 +4,7 @@
     <div class="dash-content p-stable">
         <div class="container">
             <section class="parent">
+
                 @relativeInclude('partials.card-table')
                 @relativeInclude('partials.filter-box')
                 @relativeInclude('partials.video-overlay')
@@ -17,6 +18,7 @@
                 @relativeInclude('partials.gallery')
                 @relativeInclude('partials.select2')
                 @relativeInclude('partials.disabletimer')
+                @relativeInclude('partials.upload-gallery')
             </section>
         </div>
     </div>

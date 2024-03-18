@@ -99,4 +99,14 @@ enum ContactInfoType: int
             default         => null,
         };
     }
+
+    public function canBeCopied(): bool
+    {
+        return match ($this) {
+            self::Email           => true,
+            self::Mobile          => true,
+            self::TelephoneNumber => true,
+            default               => false,
+        };
+    }
 }
