@@ -34,6 +34,7 @@ enum NotificationChannel: string
 
     case EMAIL = 'email';
 
+    case ID = 'id';
     public static function items(): array
     {
         $items = [];

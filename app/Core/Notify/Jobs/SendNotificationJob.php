@@ -57,9 +57,6 @@ class SendNotificationJob implements ShouldQueue
         $statusUpdater = app(StatusUpdater::class);
         try {
             $template = $this->notifyUser->template;
-            $template = $template->setUser(array('id'=>$this->notifyUser->user_id,
-                                            'mobile'=>$this->notifyUser->mobile,
-                                            'email'=>$this->notifyUser->email));
             NotificationSender::channel($this->notifyUser->item->channel->value)
                 ->send($this->notifyUser, $template);
             $statusUpdater->toSent($this->notifyUser->id);

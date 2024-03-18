@@ -34,7 +34,7 @@ class UserFinder
     /**
      * @return array<integer>
      */
-    public function getUserInfo($content): array
+    public function getUserInfo(): array
     {
         $userInfo = $this->findSendToUserInfo();
         $exceptUserInfo = $this->findExceptUserInfo();

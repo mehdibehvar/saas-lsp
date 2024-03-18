@@ -56,18 +56,23 @@ class AnonymousNotification
         return $this->inputs;
     }
 
-    public function getEmail(): string
+    public function getEmail(): string|null
     {
         return $this->inputs[NotificationChannel::EMAIL->value];
     }
 
-    public function getMobile(): string
+    public function getMobile(): string|null
     {
         return $this->inputs[NotificationChannel::SMS->value];
     }
 
-    public function getTelegramChatId(): string
+    public function getTelegramChatId(): string|null
     {
         return $this->inputs[NotificationChannel::TELEGRAM->value];
+    }
+
+    public function getUserId(): int|null
+    {
+        return $this->inputs[NotificationChannel::ID->value];
     }
 }

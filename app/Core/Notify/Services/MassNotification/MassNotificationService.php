@@ -17,8 +17,6 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Services\MassNotification;
 
-use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
@@ -26,14 +24,10 @@ use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationType;
-use  App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Facades\UserService;
-use Illuminate\Support\Facades\Log;
-
 
 /**
  * @property array<integer> $userIds
@@ -52,7 +46,8 @@ class MassNotificationService
     public function handle(MassNotificationModel $massNotification): MassNotificationModel
     {
         $userFinder = new UserFinder($this->massData->getSendTo(), $this->massData->getRejectFor());
-        $userInfo = $userFinder->getUserInfo($this->content);
+        $userInfo = $userFinder->getUserInfo();
+
         if (0 === count($userInfo)) {
             throw MassException::noRecipientFound();
         }
@@ -63,7 +58,13 @@ class MassNotificationService
             if ((in_array('email', $chanels) && in_array('sms', $chanels)) ||
                 (in_array('email', $chanels) && $user['email'] != null) ||
                 (in_array('sms', $chanels) && $user['mobile'] != null)) {
-                array_push($users, $user);
+
+                $inputs = [
+                    NotificationChannel::ID->value   => $user['id'],
+                    NotificationChannel::EMAIL->value => $user['email'],
+                    NotificationChannel::SMS->value   => $user['mobile'],
+                ];
+                array_push($users,new AnonymousNotificationDto($this->content, $inputs));
             }
         }
 

@@ -72,14 +72,8 @@ class HookSelector extends BaseSelector
     public function findUserInfo(array $ids): array
     {
         return HookDownload::query()
-            ->whereIn('hook_id', $ids)
-            ->distinct()
-            ->get(['user_id','email','mobile'])->map(function($user){
-            return [
-                'id' => $user->user_id,
-                'email'=> $user->email,
-                'mobile'=> $user->mobile
-            ];
-        })->toArray();
+        ->whereIn('hook_id', $ids)
+        ->distinct()
+        ->get(['user_id as id','email','mobile'])->toArray();
     }
 }

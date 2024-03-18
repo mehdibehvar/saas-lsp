@@ -14,9 +14,13 @@ return new class() extends Migration {
             $table->string('email',255)
                 ->nullable()
                 ->after('user_id');
-            $table->string('mobile',255)
+            $table->char('mobile',13)
                 ->nullable()
                 ->after('email');
+            $table->string('telegram_chat_id',255)
+                ->nullable()
+                ->after('mobile');
+
         });
     }
 
@@ -25,7 +29,7 @@ return new class() extends Migration {
         Schema::table('notify_notifications_users', static function (Blueprint $table): void {
             $table->unsignedBigInteger('user_id')->nullable(false)->change();
             $table->dropColumn('email');
-            $table->dropColumn('mobile');
+            $table->dropColumn('telegram_chat_id');
         });
     }
 };

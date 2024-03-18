@@ -32,6 +32,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection as BaseCollection;
+use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 
 class PrepareNotificationJob implements ShouldQueue
 {
@@ -58,17 +59,16 @@ class PrepareNotificationJob implements ShouldQueue
         $this->createQueueForNotifiers($this->notificationItem->notifiers);
     }
 
-    public function addNotifier(BaseCollection $notifiers,  $user, ?Carbon $sendAt = null): void
+    public function addNotifier(BaseCollection $notifiers,AnonymousNotificationDto $user, ?Carbon $sendAt = null): void
     {
         if ($this->existsNotifier($user)) {
             return;
         }
-
         $notifiers->add([
             'notification_id' => $this->notification->id,
-            'user_id' => $user['id'],
-            'email' => $user['email'],
-            'mobile' => $user['mobile'],
+            'user_id' => $user->getUserId(),
+            'email' => $user->getEmail(),
+            'mobile' => $user->getMobile(),
             'status' => NotificationUserStatus::INIT,
             'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
             'send_at' => $sendAt,
@@ -106,12 +106,9 @@ class PrepareNotificationJob implements ShouldQueue
             return $notifiers;
         }
 
-
-
         $bundle = $timing->getBundle();
         $sendAt = $timing->getSendAt();
         $bundleUserIds = array_chunk($users, $bundle->getSize());
-
 
         foreach ($bundleUserIds as $itemUserIds) {
             foreach ($itemUserIds as $userId) {
@@ -120,19 +117,17 @@ class PrepareNotificationJob implements ShouldQueue
             $sendAt = clone $sendAt;
             $sendAt->addSeconds($bundle->getDelay());
         }
-
         return $notifiers;
     }
 
-    public function existsNotifier(array $user): bool
+    public function existsNotifier(AnonymousNotificationDto $user): bool
     {
-
         return NotificationUser::query()
             ->where('notification_id', '=', $this->notification->id)
             ->where('notification_item_id', '=', $this->notificationItem->id)
-            ->where('user_id', '=', $user['id'])
-            ->where('email', '=', $user['email'])
-            ->where('mobile', '=', $user['mobile'])
+            ->where('user_id', '=', $user->getUserId())
+            ->where('email', '=', $user->getEmail())
+            ->where('mobile', '=', $user->getMobile())
             ->exists();
     }
 }

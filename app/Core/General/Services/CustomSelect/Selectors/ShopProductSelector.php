@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Shop\Entities\Product;
@@ -81,18 +82,16 @@ class ShopProductSelector extends BaseSelector
     public function findUserInfo(array $ids): array
     {
         $shopProductTable = (new Product)->getTable();
-
-        return Cart::query()
-            ->where('status', '=', CartStatus::PAID)
-            ->whereHas('items', static function (Builder $query) use ($shopProductTable, $ids): void {
-                $query->where('entity_type', '=', $shopProductTable)
-                    ->whereIn('entity_id', $ids)
-                ;
+        return User::query()
+            ->whereHas('cards', static function (Builder $query) use ($ids,$shopProductTable): void {
+                $query->where('status', '=', CartStatus::PAID)
+                    ->whereHas('items', static function (Builder $query) use ($shopProductTable, $ids): void {
+                        $query->where('entity_type', '=', $shopProductTable)
+                            ->whereIn('entity_id', $ids);});
             })
             ->distinct()
-            ->get(['user_id','email','mobile'])
-            ->toArray()
-            ;
+            ->get(['id','email','mobile'])
+            ->toArray();
     }
 
 }
