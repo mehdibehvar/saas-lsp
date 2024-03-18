@@ -43,6 +43,8 @@ class InitProjectCommand extends Command
         $this->info($output);
         $this->info('Composer dump-autoload completed.');
 
+        $this->call('generate:key');
+        $this->info('Project initialized successfully.');
         return Command::SUCCESS;
     }
 }

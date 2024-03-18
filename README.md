@@ -92,13 +92,16 @@ The command above will install the project and all the dependencies that are nee
 After running the command above you need to run the command below to install the composer dependencies.
 
 ```php
-docker-compose exec app composer install
+cp .env.example .env && docker-compose exec app composer install
 ```
 
 After running the command above you need to run the command below to initialize the project.
 
+Important:
+Before running this code, make sure you have filled the `.env` file with the correct values & also you have created the `telescope` database.
+
 ```php
-docker-compose exec app php artisan init:project
+make init-project
 ````
 
 You are done!
