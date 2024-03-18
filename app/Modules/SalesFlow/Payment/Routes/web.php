@@ -60,6 +60,6 @@ Route::prefix('salesflow/payment/{payment}')
 Route::prefix('salesflow/payment')
     ->name('payment.')
     ->group(function () {
-        Route::get('quick/pay', [QuickPayController::class, 'qPay'])
+        Route::get('quick/pay/{gateway}', [QuickPayController::class, 'qPay'])
             ->name('qPay');
     });
