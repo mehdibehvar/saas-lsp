@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
-        action="{{ route('portfolio.portfolio.update', $transformer['portfolio']->id) }}" data-after-success="refresh">
+        action="{{ route('portfolio.api.admin.v3.portfolio.update', $transformer['portfolio']->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -248,7 +248,7 @@
 
                 <div class="content padding-x tab-content active" data-jsc="tabs">
                     <form method="post"
-                        action="{{ route('portfolio.portfolio.gallery', $transformer['portfolio']->id) }}"
+                        action="{{ route('portfolio.api.admin.v3.portfolio.gallery', $transformer['portfolio']->id) }}"
                         data-jsc="ajax-form" data-after-success="replace" data-target="#gallery-file-section">
                         @csrf
                         <input type="hidden" name="backurl" value="">
