@@ -5,11 +5,13 @@ import CKEditor from '@ckeditor/ckeditor5-vue';
 import Toast, {useToast} from "vue-toastification";
 import "vue-toastification/dist/index.css";
 import PrimeVue from "primevue/config";
+import { createPinia, PiniaVuePlugin } from 'pinia'
 import "primevue/resources/themes/saga-blue/theme.css";
 import 'primevue/resources/primevue.min.css';
 import 'primeicons/primeicons.css';
 import ConfirmationService from 'primevue/confirmationservice';
 
+const pinia = createPinia()
 
 const app = createApp({
     components: {
@@ -29,6 +31,7 @@ app.use(Toast, {});
 app.use(VueCookies);
 app.use(CKEditor);
 app.use(PrimeVue, {ripple: true});
+app.use(pinia);
 app.use(ConfirmationService);
 app.config.globalProperties.toast = useToast();
 app.mount('#app');

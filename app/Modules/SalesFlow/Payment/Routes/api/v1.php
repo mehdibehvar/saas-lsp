@@ -8,9 +8,8 @@ Route::prefix('payment')
     ->middleware('auth:sanctum')
     ->name('salesflow.payment.')
     ->group(function () {
-
-        Route::post('request-link/{cart}', [PaymentController::class, 'requestLink'])
-            ->can('pay', Gateway::class.',cart')
+        Route::post('request-link/{cart}/{gateway}', [PaymentController::class, 'requestLink'])
+            ->can('pay', Gateway::class.',cart,gateway')
             ->name('requestLink');
 
         Route::get('{payment}', [PaymentController::class, 'check'])

@@ -1,11 +1,12 @@
-<div class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
+<div class="content tab-content {{ isset($tab) && $tab === 'register' ? 'active' : '' }}"
+     action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
     <input type="hidden" name="backurl" value="{{ url('') }}">
 
-    <i class="icon si-tablet-r"></i>
-    <h3 class="title">ثبت نام</h3>
+    <i class="icon si-user-plus-r"></i>
+    <h3 class="title">عضویت در سایت</h3>
 
     @php($availableRegistrationFields = config('platform.available_registration_fields'))
     @php($registrationFields = get_registration_fields())
@@ -47,5 +48,5 @@
         </div>
     @endif
 
-    @relativeInclude('_submit-btn', ['content' => '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitRegisterForm'])
+    @relativeInclude('_submit-btn', ['content' => '<span>عضویت در سایت</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitRegisterForm'])
 </div>

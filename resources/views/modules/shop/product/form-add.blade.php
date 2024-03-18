@@ -9,11 +9,12 @@
     <div class="dash-content" id="app">
         <v-shop-product-form action-form="create"
                              :statuses='@json($statuses)'
-                             :storage-api-key='@json($storageApiKey)'
+
         ></v-shop-product-form>
     </div>
 @endsection
 @section('footer')
+    @include("Component::global-variables")
     @include('Script::init-ckeditor')
     @include('Script::date-picker')
     @include("Script::vue-template")

@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
         @if(!is_null($attribute))
-          action="{{route('core.attribute.attribute.update', $attribute->id)}}"
+          action="{{route('core.attribute.api.admin.v3.attribute.update', $attribute->id)}}"
         @else
-          action="{{route('core.attribute.attribute.store')}}"
+          action="{{route('core.attribute.api.admin.v3.attribute.store')}}"
         @endif
 >
     @csrf

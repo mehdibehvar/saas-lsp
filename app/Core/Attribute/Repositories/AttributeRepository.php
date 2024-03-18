@@ -47,19 +47,20 @@ class AttributeRepository extends BaseRepository
         return Attribute::class;
     }
 
-    public function getAllAttributesForCategory(Term $category, bool $isEffectiveInPrice = true, bool $isActive = true)
+    public function getAllAttributesForCategory(Term $category, bool $isEffectiveInPrice = true, bool $isActive = true,$template = 'attribute')
     {
         $attributes = $category->attributes()
             ->with('values')
             ->where('is_effective_in_price', $isEffectiveInPrice)
             ->where('is_active', $isActive)
+            ->where('template', $template)
             ->get()
         ;
 
         // Recursively get attributes from parent categories
         if ($category->parent_id) {
             $parentCategory   = $this->termRepository->find($category->parent_id);
-            $parentAttributes = $this->getAllAttributesForCategory($parentCategory, $isEffectiveInPrice, $isActive);
+            $parentAttributes = $this->getAllAttributesForCategory($parentCategory, $isEffectiveInPrice, $isActive,$template);
             $attributes       = $attributes->concat($parentAttributes);
         }
 

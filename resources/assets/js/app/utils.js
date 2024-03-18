@@ -1,5 +1,5 @@
-import { toast } from "./toast.js";
-import { prependGallery } from "./utilities/appendGallery.js";
+import { prependGallery } from "./utilities/prependGallery";
+
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
@@ -147,9 +147,11 @@ export const Utils = {
             ajaxForm.form.find(".upload-progress").remove();
   
             ajaxForm.reset();
-            switch (ajaxForm.form.data("after-success")) {
-                case "wizard":
-                    if (ajaxForm.form.data("stable") === true) {
+            switch (ajaxForm.form.data('after-success')) {
+                case 'wizard':
+                    if (ajaxForm.form.data('stable') === true
+                        || response.responseJSON.message.indexOf('الزامی') !== -1
+                        || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
                         break;
                     }
                     ajaxForm.form.closest(".wizard-item").hide().fadeOut();
@@ -362,11 +364,13 @@ export const Utils = {
                 }
             },
             error: function (response) {
-                target.css("opacity", 1);
-                tag.css("opacity", 1);
-                switch (tag.data("after-success")) {
-                    case "wizard":
-                        if (tag.data("stable") === true) {
+                target.css('opacity', 1);
+                tag.css('opacity', 1);
+                switch (tag.data('after-success')) {
+                    case 'wizard':
+                        if (tag.data('stable') === true
+                            || response.responseJSON.message.indexOf('الزامی') !== -1
+                            || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
                             break;
                         }
                         tag.closest(".wizard-item").hide().fadeOut();

@@ -43,8 +43,10 @@ use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Events\Posts\PostCreated;
 use App\Modules\CMS\Events\Posts\PostUpdated;
+use App\Modules\CMS\Listeners\CreateHookFileCache;
 use App\Modules\CMS\Listeners\CreateShortLinkForHookFile;
 use App\Modules\CMS\Listeners\SendDownloadHookFile;
+use App\Modules\CMS\Listeners\UpdateHookFileCache;
 use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
@@ -68,8 +70,8 @@ class CoreEventServiceProvider extends EventServiceProvider
         CourseUpdated::class       => [CreateShortLink::class, UpdateShortLink::class],
         TopicCreated::class        => [CreateShortLink::class],
         SalesFlowCompleted::class  => [RegisterTaskPaymentInfo::class],
-        HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class],
-        HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class],
+        HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class, CreateHookFileCache::class],
+        HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class, UpdateHookFileCache::class],
         HookDownloadCreated::class => [SendDownloadHookFile::class],
     ];
 

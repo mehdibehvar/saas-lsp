@@ -58,8 +58,8 @@ class ProductUtility
             $data = [
                 'attribute_id'       => $variant['attribute_id'],
                 'attribute_value_id' => $variant['attribute_value_id'],
-                'price'              => $variant['price'],
-                'price_percent'      => $variant['price_percent'],
+                'price'              => $variant['price']['main'],
+                'price_percent'      => $variant['price_percent']['main'],
                 'min_buy'            => $variant['min_buy'],
                 'max_buy'            => $variant['max_buy'],
                 'inventory'          => $variant['inventory'],
@@ -81,7 +81,7 @@ class ProductUtility
             if (null !== $value) {
                 $data[$key] = [
                     'value_id' => $value,
-                    'template'=> AttributeTemplate::Attribute->value,
+                    'template' => AttributeTemplate::Attribute->value,
                 ];
             }
         }
@@ -92,7 +92,7 @@ class ProductUtility
     {
         $data = [];
         foreach ($request->get('additives') as $key => $value) {
-            if (null !== $value && (is_array($value) && count($value)>0)) {
+            if (null !== $value && (\is_array($value) && \count($value)>0)) {
                 $data[$key] = [
                     'template'=> AttributeTemplate::Additive->value,
                 ];

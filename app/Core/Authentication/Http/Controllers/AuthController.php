@@ -25,8 +25,9 @@ class AuthController
     public function screen(Request $request)
     {
         AuthRefererUtility::setReferer($request->header('referer'));
+        $tab = $request->get('tab');
 
-        return WebResponse::view('pages.auth.index');
+        return WebResponse::view('pages.auth.index', compact('tab'));
     }
 
     public function preLogin(Request $request)
