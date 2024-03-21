@@ -1,9 +1,50 @@
-//IranSansX
 @font-face {
     font-family: 'iransansxv';
-    src: url('../fonts/iransans/iransansxv.woff') format('woff-variations'),
-    url('../fonts/iransans/iransansxv.woff') format('woff');
-    font-weight: 100 900;
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Bold.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Bold.woff2') format('woff2');
+    font-weight: 900;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Bold.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum).woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum).woff2') format('woff2');
+    font-weight: 600;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Medium.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Light.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Light.woff2') format('woff2');
+    font-weight: 420;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Light.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Light.woff2') format('woff2');
+    font-weight: 300;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_UltraLight.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_UltraLight.woff2') format('woff2');
+    font-weight: 200;
     font-display: fallback;
 }
 @font-face {
