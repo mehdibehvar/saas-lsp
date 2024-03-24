@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,41 +32,44 @@ class UserFinder
     }
 
     /**
-     * @return array<integer>
+     * @return array<int>
      */
-    public function getUserInfo($content): array
+    public function getUserInfo(): array
     {
         $userInfo = $this->findSendToUserInfo();
         $exceptUserInfo = $this->findExceptUserInfo();
         $diff = array_diff(array_map('serialize', $userInfo), array_map('serialize', $exceptUserInfo));
-         return array_map('unserialize', $diff);
+
+        return array_map('unserialize', $diff);
     }
 
     private function findSendToUserInfo(): array
     {
-        $users=[];
-        if($this->sendTo->userIds != null){
-            $users = User::whereIn('id',$this->sendTo->userIds)->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        $users = [];
+        if ($this->sendTo->userIds !== null) {
+            $users = User::whereIn('id', $this->sendTo->userIds)->get(['id', 'email', 'mobile'])
+                ->makeHidden('full_name')->toArray();
         }
 
-        if (null == $this->sendTo->batches) {
+        if ($this->sendTo->batches === null) {
             return $users;
         }
 
-        return array_merge($users,
+        return array_merge(
+            $users,
             $this->findUserInfoFromBatches($this->sendTo->batches)
         );
     }
 
     private function findExceptUserInfo(): array
     {
-        $users=[];
-        if($this->rejectFor->userIds != null)
-        {
-            $users = User::whereIn('id',$this->rejectFor->userIds)->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        $users = [];
+        if ($this->rejectFor->userIds !== null) {
+            $users = User::whereIn('id', $this->rejectFor->userIds)->get(['id', 'email', 'mobile'])
+                ->makeHidden('full_name')->toArray();
         }
 
-        if (null == $this->rejectFor->batches) {
+        if ($this->rejectFor->batches === null) {
             return $users;
         }
 
@@ -82,6 +85,3 @@ class UserFinder
             ->getUserInfo();
     }
 }
-
-
-

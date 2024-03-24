@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,7 +17,9 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Jobs;
 
+use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationItem;
 use App\Core\Notify\Entities\NotificationUser;
@@ -41,7 +43,7 @@ class PrepareNotificationJob implements ShouldQueue
     use SerializesModels;
 
     public function __construct(
-        private readonly Notification     $notification,
+        private readonly Notification $notification,
         private readonly NotificationItem $notificationItem,
         private readonly NotificationData $notificationData,
     ) {
@@ -50,7 +52,7 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function handle(): void
     {
-         $notifiers = $this->getNotifiers();
+        $notifiers = $this->getNotifiers();
         if ($notifiers->isEmpty()) {
             return;
         }
@@ -58,21 +60,32 @@ class PrepareNotificationJob implements ShouldQueue
         $this->createQueueForNotifiers($this->notificationItem->notifiers);
     }
 
-    public function addNotifier(BaseCollection $notifiers,  $user, ?Carbon $sendAt = null): void
+    public function addNotifier(BaseCollection $notifiers, AnonymousNotificationDto $user, ?Carbon $sendAt = null): void
     {
         if ($this->existsNotifier($user)) {
             return;
         }
-
         $notifiers->add([
             'notification_id' => $this->notification->id,
-            'user_id' => $user['id'],
-            'email' => $user['email'],
-            'mobile' => $user['mobile'],
-            'status' => NotificationUserStatus::INIT,
-            'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
-            'send_at' => $sendAt,
+            'user_id'         => $user->getUserId(),
+            'email'           => $user->getEmail(),
+            'mobile'          => $user->getMobile(),
+            'status'          => NotificationUserStatus::INIT,
+            'template'        => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
+            'send_at'         => $sendAt,
         ]);
+    }
+
+    public function existsNotifier(AnonymousNotificationDto $user): bool
+    {
+        return NotificationUser::query()
+            ->where('notification_id', '=', $this->notification->id)
+            ->where('notification_item_id', '=', $this->notificationItem->id)
+            ->where('user_id', '=', $user->getUserId())
+            ->where('email', '=', $user->getEmail())
+            ->where('mobile', '=', $user->getMobile())
+            ->exists()
+        ;
     }
 
     private function createQueueForNotifiers(Collection $notifiers): void
@@ -85,12 +98,13 @@ class PrepareNotificationJob implements ShouldQueue
                     return;
                 }
                 QueueNotification::createAQueue($statusUpdater, $notificationUser);
-            });
+            })
+        ;
     }
 
     private function getNotifiers(): BaseCollection
     {
-        $users = $this->notificationData->getUsers();
+        $users     = $this->notificationData->getUsers();
         $notifiers = collect();
         if (empty($users)) {
             return $notifiers;
@@ -99,40 +113,30 @@ class PrepareNotificationJob implements ShouldQueue
         $timing = $this->notificationData->getTiming();
 
         if (null === $timing) {
-
             foreach ($users as $user) {
                 $this->addNotifier($notifiers, $user);
             }
+
             return $notifiers;
         }
-
-
-
-        $bundle = $timing->getBundle();
-        $sendAt = $timing->getSendAt();
-        $bundleUserIds = array_chunk($users, $bundle->getSize());
-
-
-        foreach ($bundleUserIds as $itemUserIds) {
-            foreach ($itemUserIds as $userId) {
-                $this->addNotifier($notifiers,  $userId, $sendAt);
-            }
-            $sendAt = clone $sendAt;
-            $sendAt->addSeconds($bundle->getDelay());
-        }
+        $this->schedule($notifiers, $timing, $users);
 
         return $notifiers;
     }
 
-    public function existsNotifier(array $user): bool
+    private function schedule(object $notifiers, NotificationTiming $timing, array $users): void
     {
+        $bundle        = $timing->getBundle();
+        $sendAt        = $timing->getSendAt();
+        $bundleUserIds = array_chunk($users, $bundle->getSize());
 
-        return NotificationUser::query()
-            ->where('notification_id', '=', $this->notification->id)
-            ->where('notification_item_id', '=', $this->notificationItem->id)
-            ->where('user_id', '=', $user['id'])
-            ->where('email', '=', $user['email'])
-            ->where('mobile', '=', $user['mobile'])
-            ->exists();
+        foreach ($bundleUserIds as $itemUserIds) {
+            foreach ($itemUserIds as $userId) {
+                $this->addNotifier($notifiers, $userId, $sendAt);
+            }
+            $sendAt = clone $sendAt;
+            $sendAt->addSeconds($bundle->getDelay());
+            var_dump($itemUserIds);
+        }
     }
 }

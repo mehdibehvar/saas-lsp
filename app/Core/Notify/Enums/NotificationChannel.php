@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,6 +34,8 @@ enum NotificationChannel: string
 
     case EMAIL = 'email';
 
+    case ID = 'id';
+
     public static function items(): array
     {
         $items = [];
@@ -49,7 +51,7 @@ enum NotificationChannel: string
         $actives = json_decode(setting('notification_channels'));
         $channels = [];
         foreach (self::cases() as $channel) {
-            if (in_array($channel->value, $actives)) {
+            if (\in_array($channel->value, $actives, true)) {
                 $channels[] = $channel;
             }
         }
@@ -59,17 +61,17 @@ enum NotificationChannel: string
 
     public function isSms(): bool
     {
-        return self::SMS === $this;
+        return $this === self::SMS;
     }
 
     public function isEmail(): bool
     {
-        return self::EMAIL === $this;
+        return $this === self::EMAIL;
     }
 
     public function isTelegram(): bool
     {
-        return self::TELEGRAM === $this;
+        return $this === self::TELEGRAM;
     }
 
     public function needsMobile(): bool
@@ -91,12 +93,12 @@ enum NotificationChannel: string
         NotificationContent $content
     ): BaseNotificationTemplate {
         $template = match ($this) {
-            self::INAPP    => new GeneralInAppNotificationTemplate,
-            self::EMAIL    => (new GeneralEmailNotificationTemplate)
+            self::INAPP => new GeneralInAppNotificationTemplate(),
+            self::EMAIL => (new GeneralEmailNotificationTemplate())
                 ->setTheme($content->getMailTheme())
                 ->setMailSubject($content->getSubject()),
-            self::SMS      => new GeneralSMSNotificationTemplate,
-            self::TELEGRAM => new GeneralTelegramNotificationTemplate,
+            self::SMS => new GeneralSMSNotificationTemplate(),
+            self::TELEGRAM => new GeneralTelegramNotificationTemplate(),
         };
         $template->addMessage(config('app.locale'), $content->getChannelMessage($this));
 

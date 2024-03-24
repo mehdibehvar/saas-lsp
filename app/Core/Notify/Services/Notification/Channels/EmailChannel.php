@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,25 +24,25 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\EmailChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\EmailTemplateAbstract;
-use Exception;
 use Illuminate\Support\Facades\Mail;
 use InvalidArgumentException;
 
 class EmailChannel implements NotificationChannelInterface, EmailChannelInterface
 {
     /**
-     * @throws Exception
+     * @throws \Exception
      */
     public function send(
         AnonymousNotification|NotificationUser $notification,
-        BaseNotificationTemplate               $template
+        BaseNotificationTemplate $template
     ): bool {
         if ($notification instanceof NotificationUser) {
-            return $this->sendEmail($notification->email, $template, $notification->user->display_name);
+            $email = $notification->user === null ? $notification->email : $notification->user->email;
+            return $this->sendEmail($email, $template, $notification->user->display_name ?? '');
         }
 
         $email = $notification->getEmail();
-        if (!CustomValidator::isEmailValid($email)) {
+        if (! CustomValidator::isEmailValid($email)) {
             throw new InvalidArgumentException('The email entered is not valid');
         }
         return $this->sendEmail($email, $template);
@@ -51,7 +51,10 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
     public function sendEmail(string $email, EmailTemplateAbstract $template, string $recipientName = ''): bool
     {
         $mailable = new Mailable($template);
-        Mail::to([['name' => $recipientName, 'email' => $email]])->send($mailable);
+        Mail::to([[
+            'name' => $recipientName,
+            'email' => $email,
+        ]])->send($mailable);
 
         return true;
     }

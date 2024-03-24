@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,11 +25,11 @@ use Illuminate\Support\Facades\App;
 
 abstract class BaseNotificationTemplate
 {
-    protected null|int $lastTryTimeInHour = null;
+    protected ?int $lastTryTimeInHour = null;
 
-    protected null|int $maxTryCount = null;
+    protected ?int $maxTryCount = null;
 
-    protected null|array $user = null;
+    protected ?User $user = null;
 
     protected array $messages = [];
 
@@ -47,7 +47,7 @@ abstract class BaseNotificationTemplate
         return static::TEMPLATE_NAME;
     }
 
-    final public function getIdentifier(): null|string
+    final public function getIdentifier(): ?string
     {
         return $this->templateIdentifier;
     }
@@ -64,30 +64,16 @@ abstract class BaseNotificationTemplate
             return null;
         }
         $message = $this->messages[config('app.locale')];
-        if (null !== $this->user && \array_key_exists($this->user->selected_language_key, $this->messages)) {
+        if ($this->user !== null && \array_key_exists($this->user->selected_language_key, $this->messages)) {
             $message = $this->messages[$this->user->selected_language_key];
         }
 
         return $message;
     }
 
-    public function setUser($user): self
+    public function setUser(User $user): self
     {
-        if($user['id']!= null){
-            $checkUser = User::find($user['id']);
-
-            if($checkUser!=null){
-                $this->user = array('id'=>$checkUser->id,
-                            'mobile'=>$checkUser->mobile,
-                            'email'=>$checkUser->email);
-            }else{
-                dd("Df");
-                $this->user = $user;
-            }
-
-        }else{
-            $this->user = $user;
-        }
+        $this->user = $user;
 
         return $this;
     }
@@ -118,9 +104,9 @@ abstract class BaseNotificationTemplate
     public function parse(): string
     {
         $this->validate();
-        $vars    = $this->getVars();
+        $vars = $this->getVars();
         $message = $this->getLanguageMessage();
-        if (null !== $message) {
+        if ($message !== null) {
             $vars['message'] = $message;
         }
 
@@ -140,7 +126,7 @@ abstract class BaseNotificationTemplate
         $this->validate();
         $templateMessage = $this->getTemplate();
         foreach ($this->getVars() as $key => $value) {
-            $templateMessage = str_replace("{{{$key}}}", (string)$value, $templateMessage);
+            $templateMessage = str_replace("{{{$key}}}", (string) $value, $templateMessage);
         }
 
         return TextVariableInjector::inject(config('notification.variables'), $this->user, $templateMessage);
@@ -151,14 +137,14 @@ abstract class BaseNotificationTemplate
      */
     protected function validate(): void
     {
-        if (NotificationTemplateType::LOCAL === $this->type() && null !== $this->getIdentifier()) {
+        if ($this->type() === NotificationTemplateType::LOCAL && $this->getIdentifier() !== null) {
             throw new MissingIdentifierOnlineTemplateException(
-                ucfirst($this->type()->name) . ' template can not has Identifier.'
+                ucfirst($this->type()->name).' template can not has Identifier.'
             );
         }
     }
 
-    protected function getUser(): null|User
+    protected function getUser(): ?User
     {
         return $this->user;
     }

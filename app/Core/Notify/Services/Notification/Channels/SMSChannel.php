@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,6 +25,7 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\SMSChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
+use InvalidArgumentException;
 use Kavenegar\Laravel\Facade as Kavenegar;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
@@ -38,19 +39,18 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     public function send(
         AnonymousNotification|NotificationUser $notification,
-        BaseNotificationTemplate               $template
+        BaseNotificationTemplate $template
     ): bool {
         return $this->sendSMS($notification, $template);
     }
 
     public function sendSMS(
         AnonymousNotification|NotificationUser $notification,
-        SMSTemplateInterface                   $template
+        SMSTemplateInterface $template
     ): bool {
-
         $mobile = $this->getMobile($notification);
-        if (!CustomValidator::isMobileValid($mobile)) {
-            throw new \InvalidArgumentException('The mobile entered is not valid');
+        if (! CustomValidator::isMobileValid($mobile)) {
+            throw new InvalidArgumentException('The mobile entered is not valid');
         }
 
         return match ($template->type()) {
@@ -75,9 +75,9 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     private function sendForOnlineTemplate(string $mobile, string $identifier, array $vars): bool
     {
-        $vars   = array_values($vars);
+        $vars = array_values($vars);
         $tokens = [];
-        for ($i = 0; $i <= 4; ++$i) {
+        for ($i = 0; $i <= 4; $i++) {
             $tokens[$i] = null;
 
             if (isset($vars[$i])) {
@@ -114,6 +114,6 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         if ($notification instanceof AnonymousNotification) {
             return $notification->getMobile();
         }
-        return $notification->mobile;
+        return $notification->user === null ? $notification->mobile : $notification->user->mobile;
     }
 }
