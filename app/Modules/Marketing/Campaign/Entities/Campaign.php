@@ -96,7 +96,7 @@ class Campaign extends BaseModel
             ->first();
 
 
-        if(!$globalCamp){
+        if(!$globalCamp && ! $withSpecific){
             return self::getPrimaryCampaign($entityType, $entityId, true);
         }
 
