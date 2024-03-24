@@ -12,7 +12,7 @@ $(function () {
         let statusLogs = $(this).data('status_logs');
         let orderId = $(this).data('order_id');
         let orderComment = $('#order_comment_' + orderId);
-        let index = statusLogs?.findIndex(log => log.id == currentStatusId);
+        let index = statusLogs?.findIndex(log => log.current_status_id == currentStatusId);
         // check is exists comment in previous status logs and set in order comment
         if (index > -1) {
             orderComment.val(statusLogs[index]?.comment);
@@ -32,7 +32,7 @@ $(function () {
         let str = $(this).data('default_comment_' + id);
         let orderId = $(this).data('order_id');
         let orderComment = $('#order_comment_' + orderId);
-        let index = statusLogs?.findIndex(log => log.id == id);
+        let index = statusLogs?.findIndex(log => log.current_status_id == id);
         if (index > -1) {
             let comment = statusLogs[index]?.comment;
             if (comment.length > 0) {
