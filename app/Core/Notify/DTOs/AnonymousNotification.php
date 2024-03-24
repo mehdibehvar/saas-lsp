@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,7 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 
 /**
- * @property-read array<string, string> $inputs
+ * @property array<string, string>                   $inputs
  * @property array<string, BaseNotificationTemplate> $templates
  */
 class AnonymousNotification
@@ -30,7 +30,7 @@ class AnonymousNotification
 
     public function __construct(
         private readonly NotificationContent $content,
-        private readonly array               $inputs,
+        private readonly array $inputs,
     ) {
     }
 
@@ -56,18 +56,23 @@ class AnonymousNotification
         return $this->inputs;
     }
 
-    public function getEmail(): string
+    public function getEmail(): ?string
     {
         return $this->inputs[NotificationChannel::EMAIL->value];
     }
 
-    public function getMobile(): string
+    public function getMobile(): ?string
     {
         return $this->inputs[NotificationChannel::SMS->value];
     }
 
-    public function getTelegramChatId(): string
+    public function getTelegramChatId(): ?string
     {
         return $this->inputs[NotificationChannel::TELEGRAM->value];
+    }
+
+    public function getUserId(): ?int
+    {
+        return $this->inputs[NotificationChannel::ID->value];
     }
 }

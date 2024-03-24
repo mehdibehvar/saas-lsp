@@ -17,8 +17,6 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Services\MassNotification;
 
-use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
@@ -26,50 +24,35 @@ use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationType;
-use  App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Facades\UserService;
-use Illuminate\Support\Facades\Log;
-
 
 /**
- * @property array<integer> $userIds
+ * @property array<int> $userIds
  */
 class MassNotificationService
 {
     public function __construct(
         private readonly MassNotificationData $massData,
-        private readonly NotificationContent  $content,
+        private readonly NotificationContent $content,
     ) {
     }
 
-    /**
-     * @throws MassException
-     */
     public function handle(MassNotificationModel $massNotification): MassNotificationModel
     {
         $userFinder = new UserFinder($this->massData->getSendTo(), $this->massData->getRejectFor());
-        $userInfo = $userFinder->getUserInfo($this->content);
-        if (0 === count($userInfo)) {
+        $userInfo = $userFinder->getUserInfo();
+
+        if (\count($userInfo) === 0) {
             throw MassException::noRecipientFound();
         }
-
-        $chanels =$this->content->getChannels();
-        $users = [];
-        foreach ($userInfo as $user) {
-            if ((in_array('email', $chanels) && in_array('sms', $chanels)) ||
-                (in_array('email', $chanels) && $user['email'] != null) ||
-                (in_array('sms', $chanels) && $user['mobile'] != null)) {
-                array_push($users, $user);
-            }
-        }
+        $chanels = $this->content->getChannels();
+        $users = $this->setUsers($userInfo, $chanels);
 
         $notificationData = (new NotificationData($this->content, $users, NotificationType::Mass))
             ->setTiming($this->massData->getTiming());
-
 
         if ($massNotification->exists) {
             $notification = $massNotification->notification;
@@ -99,6 +82,66 @@ class MassNotificationService
         if ($massNotification->exists) {
             return $massRepo->update($data, $massNotification->id);
         }
+
         return $massRepo->create($data);
+    }
+
+    /**
+     * @param mixed $user
+     * @param mixed $chanels
+     *
+     * @throws MassException
+     */
+    private function userIsValid($user, $chanels): bool
+    {
+        $both = (\in_array('email', $chanels, true) && \in_array('sms', $chanels, true));
+        $info = $this->infoIsSet($user, $chanels);
+        if ($both || $info) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private function infoIsSet($user, $chanels): bool
+    {
+        $email = $this->emailIsSet($user, $chanels);
+        $mobile = $this->mobileIsSet($user, $chanels);
+        if ($email || $mobile) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private function emailIsSet($user, $chanels): bool
+    {
+        if (\in_array('email', $chanels, true) && $user['email'] !== null) {
+            return true;
+        }
+
+        return true;
+    }
+
+    private function mobileIsSet($user, $chanels): bool
+    {
+        return \in_array('sms', $chanels, true) && $user['mobile'] !== null;
+    }
+
+    private function setUsers($userInfo, $chanels): array
+    {
+        $users = [];
+        foreach ($userInfo as $user) {
+            if ($this->userIsValid($user, $chanels)) {
+                $inputs = [
+                    NotificationChannel::ID->value => $user['id'],
+                    NotificationChannel::EMAIL->value => $user['email'],
+                    NotificationChannel::SMS->value => $user['mobile'],
+                ];
+                $users[] = new AnonymousNotificationDto($this->content, $inputs);
+            }
+        }
+
+        return $users;
     }
 }

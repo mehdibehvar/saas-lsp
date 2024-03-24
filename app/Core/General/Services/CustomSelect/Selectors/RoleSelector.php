@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,15 +26,14 @@ class RoleSelector extends BaseSelector
 {
     public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
-        $data      = [];
+        $data = [];
         $roleTable = (new Role())->getTable();
-        $result    = Role::search($searchKey)
+        $result = Role::search($searchKey)
             ->select(['id', 'name_en as title'])
-            ->paginate($perPage)
-        ;
+            ->paginate($perPage);
         foreach ($result->items() as $role) {
             $data[] = [
-                'key'   => "{$roleTable}{$this->keySeparator}{$role->id}",
+                'key' => "{$roleTable}{$this->keySeparator}{$role->id}",
                 'value' => "{$this->prefix}{$this->valueSeparator}{$role->title}",
             ];
         }
@@ -44,8 +43,8 @@ class RoleSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $roleTable = (new Role)->getTable();
-        $data   = [];
+        $roleTable = (new Role())->getTable();
+        $data = [];
         $result = Role::query()
             ->select(['id as key', 'name_en as value'])
             ->whereIn('id', $defaults)
@@ -71,22 +70,20 @@ class RoleSelector extends BaseSelector
             })
             ->distinct()
             ->pluck('id')
-            ->toArray()
-        ;
+            ->toArray();
     }
-public function findUserInfo(array $ids): array
-{
-    return User::query()
-        ->whereHas('employee', static function (Builder $query) use ($ids): void {
-            $query->whereHas('position', static function (Builder $query) use ($ids): void {
-                $jsonPositionIds = json_encode($ids);
-                $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
-            });
-        })
-        ->distinct()
-        ->pluck('id')
-        ->toArray()
-        ;
-}
 
+    public function findUserInfo(array $ids): array
+    {
+        return User::query()
+            ->whereHas('employee', static function (Builder $query) use ($ids): void {
+                $query->whereHas('position', static function (Builder $query) use ($ids): void {
+                    $jsonPositionIds = json_encode($ids);
+                    $query->whereRaw("JSON_OVERLAPS(roles, '{$jsonPositionIds}')");
+                });
+            })
+            ->distinct()
+            ->get(['id', 'email', 'mobile'])
+            ->toArray();
+    }
 }

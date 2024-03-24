@@ -49,6 +49,7 @@ use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
 use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Traits\HasCart;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Support\Entities\Reply;
@@ -389,6 +390,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasMany(Product::class, 'creator_id');
     }
 
+    public function cards(): HasMany
+    {
+        return $this->hasMany(Cart::class, 'user_id', 'id');
+    }
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');

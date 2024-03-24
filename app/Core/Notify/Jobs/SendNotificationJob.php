@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,7 +22,6 @@ use App\Core\Notify\Enums\NotificationUserStatus;
 use App\Core\Notify\Exceptions\NotifStatusInvalidForSendException;
 use App\Core\Notify\Services\Notification\NotificationSender;
 use App\Core\Notify\Services\Notification\StatusUpdater;
-use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -50,20 +49,18 @@ class SendNotificationJob implements ShouldQueue
      */
     public function handle(): void
     {
-        if (!$this->isStatusValid()) {
+        if (! $this->isStatusValid()) {
             throw new NotifStatusInvalidForSendException();
         }
 
         $statusUpdater = app(StatusUpdater::class);
+
         try {
             $template = $this->notifyUser->template;
-            $template = $template->setUser(array('id'=>$this->notifyUser->user_id,
-                                            'mobile'=>$this->notifyUser->mobile,
-                                            'email'=>$this->notifyUser->email));
             NotificationSender::channel($this->notifyUser->item->channel->value)
                 ->send($this->notifyUser, $template);
             $statusUpdater->toSent($this->notifyUser->id);
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             $statusUpdater->toFailed($this->notifyUser->id, $e->getMessage());
         }
