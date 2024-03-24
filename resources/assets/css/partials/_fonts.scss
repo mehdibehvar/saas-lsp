@@ -37,6 +37,13 @@
     font-family: 'iransansxv';
     src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Light.woff') format('woff'),
     url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Light.woff2') format('woff2');
+    font-weight: 400;
+    font-display: fallback;
+}
+@font-face {
+    font-family: 'iransansxv';
+    src: url('../fonts/iransans/fa_num/woff/IRANSansWeb(FaNum)_Light.woff') format('woff'),
+    url('../fonts/iransans/fa_num/woff2/IRANSansWeb(FaNum)_Light.woff2') format('woff2');
     font-weight: 300;
     font-display: fallback;
 }
