@@ -3,10 +3,14 @@
 namespace App\Modules\OKB\Providers;
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'OKB' => ['v3']
+    ];
+
     public function boot()
     {
         parent::boot();

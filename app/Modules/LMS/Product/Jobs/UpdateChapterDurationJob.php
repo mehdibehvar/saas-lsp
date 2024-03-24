@@ -64,7 +64,7 @@ class UpdateChapterDurationJob implements ShouldQueue
         ;
 
         $this->chapter->update([
-            'payload' => json_encode($parentPayload),
+            'payload' => $parentPayload,
         ]);
 
         if (null !== $this->chapter->product) {

@@ -589,29 +589,6 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->employee?->position;
     }
 
-    /*public function getAvatarAttribute()
-    {
-        if (isset($this->meta['avatar'])) {
-            return $this->meta['avatar'];
-        }
-
-        if (is_null($this->email)) {
-            return Vite::asset('resources/assets/img/gravatar.jpeg');
-        }
-
-        try {
-            $avatar = Gravatar::get($this->email);
-        } catch (\Exception $e) {
-            return Vite::asset('resources/assets/img/gravatar.jpeg');
-        }
-
-        $this->meta = array_merge($this->meta ?? [], compact('avatar'));
-        $this->avatar_url = $avatar;
-        $this->save();
-
-        return $avatar;
-    }*/
-
     public function getFullNameAttribute(): ?string
     {
         return $this->display_name ?? $this->real_name;
@@ -722,28 +699,6 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
         return sprintf('%s %s %s', $day, $month, $year);
     }
-
-    /*public function getAvatarUrlAttribute($value)
-    {
-        if (is_null($value)) {
-            if ((!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))) {
-                try {
-                    $avatar = Gravatar::get($this->attributes['email']);
-                } catch (\Exception $e) {
-                    return Vite::asset('resources/assets/img/gravatar.jpeg');
-                }
-
-                $this->avatar_url = $avatar;
-                $this->save();
-
-                return $avatar;
-            } else {
-                return Vite::asset('resources/assets/img/gravatar.jpeg');
-            }
-        }
-
-        return $value;
-    }*/
 
     public function addMeta($key, $value): void
     {

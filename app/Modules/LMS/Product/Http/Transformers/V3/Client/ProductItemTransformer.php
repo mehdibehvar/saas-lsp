@@ -20,6 +20,7 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Http\Transformers\V3\ProductItemPayloadTransformer;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
@@ -55,41 +56,12 @@ class ProductItemTransformer extends BaseTransformer
         'log',
     ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $hiddenFieldsInTransformMany = [
-     * 'id',
-     * 'product_id',
-     * 'type',
-     * 'title',
-     * 'is_demo',
-     * 'is_wrapper',
-     * 'order',
-     * 'creator_id',
-     * ];*/
+    protected array $fieldsTransformer = [
+        'payload' => ProductItemPayloadTransformer::class,
+    ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $hiddenFieldsInTransformOne = [
-     * 'id',
-     * 'product_id',
-     * 'type',
-     * 'title',
-     * 'is_demo',
-     * 'is_wrapper',
-     * 'order',
-     * 'creator_id',
-     * ];*/
+    protected array $hiddenFieldsInTransformMany = [];
 
-    /** You can un-comment fields that want never present:
-     * protected array $blackListFields = [
-     * 'id',
-     * 'product_id',
-     * 'type',
-     * 'title',
-     * 'is_demo',
-     * 'is_wrapper',
-     * 'order',
-     * 'creator_id',
-     * ];*/
     public function includeProduct(ProductItem $productItem): Item
     {
         $product = $productItem->product;
