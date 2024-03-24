@@ -63,9 +63,9 @@ $(function () {
         $(elm).text(toEnNumber($(elm).text()));
     });
 
-    $('.fa-number').each(function (index, elm) {
-        $(elm).text(toFaNumber($(elm).text()))
-    });
+    // $('.fa-number').each(function (index, elm) {
+    //     $(elm).text(toFaNumber($(elm).text()))
+    // });
 
     let form = $('.exists-number-format'),
         input = form.find('.number-format');
