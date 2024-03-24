@@ -617,6 +617,11 @@ class Product extends BaseModel
         return $this->publishedItemsExceptChapterAndHeading()->where('is_demo', true);
     }
 
+    public function publishedEvents(): HasMany
+    {
+        return $this->publishedItems()->where('type', ProductItemType::Event);
+    }
+
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');

@@ -12,6 +12,7 @@ class AddItemValidator extends EntityValidator
             'chapter_id' => 'required|numeric',
             'type' => 'required',
             'title' => 'required|string',
+            'payload' => 'nullable|array'
         ];
     }
 }

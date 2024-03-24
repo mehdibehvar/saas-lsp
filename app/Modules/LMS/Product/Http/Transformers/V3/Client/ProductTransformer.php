@@ -41,6 +41,7 @@ class ProductTransformer extends BaseTransformer
         'enrollments',
         'comments',
         'publishedDemoItems',
+        'publishedEvents',
         'community',
         'attachments',
         'primaryCoupon',
@@ -107,6 +108,13 @@ class ProductTransformer extends BaseTransformer
         $publishedDemoItems = $product->publishedDemoItems;
 
         return $this->collection($publishedDemoItems, new ProductItemTransformer($this->request), 'publishedDemoItems');
+    }
+
+    public function includePublishedEvents(Product $product): Collection
+    {
+        $publishedEvents = $product->publishedEvents;
+
+        return $this->collection($publishedEvents, new ProductItemTransformer($this->request), 'publishedEvents');
     }
 
     public function includeCommunity(Product $product): Item

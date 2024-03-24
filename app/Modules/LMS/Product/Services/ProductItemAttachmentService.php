@@ -118,7 +118,7 @@ class ProductItemAttachmentService
         $payload['attachment_duration_sum'] = $productItem->attachments()->sum('duration');
 
         return $productItem->update([
-            'payload' => json_encode($payload),
+            'payload' => $payload,
         ]);
     }
 
@@ -139,7 +139,7 @@ class ProductItemAttachmentService
         ;
 
         return $chapter->update([
-            'payload' => json_encode($parentPayload),
+            'payload' => $parentPayload,
         ]);
     }
 

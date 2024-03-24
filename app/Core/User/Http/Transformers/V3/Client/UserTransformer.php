@@ -22,6 +22,7 @@ class UserTransformer extends BaseTransformer
         'meta',
         'remember_token',
         'deleted_at',
+        'password',
     ];
 
     protected array $additionalFields = [
