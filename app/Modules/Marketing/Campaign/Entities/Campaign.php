@@ -50,7 +50,8 @@ class Campaign extends BaseModel
     // TODO: move getPrimaryCampaign method to repository.
     public static function getPrimaryCampaign(
         ?string $entityType = null,
-        ?int $entityId = null
+        ?int $entityId = null,
+        bool $withSpecific = false
     ): array {
         $couponTable = (new Coupon())->getTable();
         $campaignTable = (new self())->getTable();
@@ -82,8 +83,10 @@ class Campaign extends BaseModel
                     ->where("{$couponTable}.owner_type", '=', $campaignTable)
                     ->where("{$couponTable}.available_count", '>', 0);
             })
-            ->when($couponsIds, function ($query) use ($couponTable, $couponsIds){
-                $query->whereIn("{$couponTable}.id", $couponsIds);
+            ->when($couponsIds, function ($query) use ($couponTable, $couponsIds, $withSpecific){
+                if(!$withSpecific){
+                    $query->whereIn("{$couponTable}.id", $couponsIds);
+                }
             })
             ->where("{$campaignTable}.is_active", '=', true)
             ->whereDate("{$campaignTable}.starts_at", '<=', $now)
@@ -91,6 +94,11 @@ class Campaign extends BaseModel
             ->orderByDesc("{$couponTable}.value")
             ->orderBy("{$campaignTable}.ends_at", 'ASC')
             ->first();
+
+
+        if(!$globalCamp){
+            return self::getPrimaryCampaign($entityType, $entityId, true);
+        }
 
         return $globalCamp?->toArray() ?? [];
     }
