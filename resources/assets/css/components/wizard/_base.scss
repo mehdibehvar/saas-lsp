@@ -1,0 +1,305 @@
+.wizard{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--base-gutter) * 1.5);
+    > .steps {
+        overflow-x: scroll;
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        scrollbar-width: none;
+        /* Firefox */
+        &::-webkit-scrollbar {
+            display: none;
+        }
+        .step {
+            transition: all ease-in-out .3s;
+            cursor: pointer;
+            &:before, &:after {
+                transition: all ease-in-out .3s;
+            }
+        }
+    }
+    &:not(.tabs){
+        > .steps{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            position: relative;
+
+            --step-line-h: 2px;
+            --icon-size: 44px;
+
+            --step-icon-bg: var(--primary-10);
+            --step-icon-color: var(--primary);
+            --step-title-color: var(--secondary-40);
+
+            width: fit-content;
+            margin-right: auto;
+            margin-left: auto;
+            &:before{
+                position: absolute;
+                content: '';
+                height: var(--step-line-h);
+                right: calc(var(--icon-size) + var(--step-line-h));
+                left: calc(var(--icon-size) + var(--step-line-h));
+                background: var(--step-icon-bg);
+                top: calc(var(--icon-size) / 2);
+            }
+            .step{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: var(--base-gutter-sm);
+                text-align: center;
+                position: relative;
+                z-index: 1;
+                min-width: 120px;
+                .icon{
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: var(--icon-size);
+                    height: var(--icon-size);
+                    border-radius: calc(var(--icon-size) / 2);
+                    font-size: calc(var(--icon-size) / 2);
+                    background: var(--step-icon-bg);
+                    color: var(--step-icon-color);
+                }
+                .title{
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 26px;
+                    color: var(--step-title-color)
+                }
+                &:before{
+                    position: absolute;
+                    z-index: -1;
+                    content: '';
+                    height: var(--step-line-h);
+                    right: 0;
+                    left: 100%;
+                    background: var(--step-icon-bg);
+                    top: calc(var(--icon-size) / 2);
+                }
+                &.active{
+                    --step-icon-bg: var(--primary);
+                    --step-icon-color: white;
+                    --step-title-color: var(--primary);
+                }
+                &.passed{
+                    --step-icon-bg: var(--success);
+                    --step-icon-color: white;
+                    --step-title-color: var(--secondary-40);
+                    .icon{
+                        i{
+                            &:before{
+                                content: "\eba9";
+                            }
+                        }
+                    }
+                }
+
+                &.active, &.passed{
+                    &:before{
+                        left: 0;
+                    }
+                }
+                &:first-child:before{
+                    right: 50%
+                }
+                &:last-child:before{
+                    left: 50%
+                }
+            }
+        }
+    }
+    &.tabs {
+        > .steps{
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            --step-bg: var(--primary-10);
+            --step-icon-color: var(--secondary);
+            --step-title-color: var(--secondary);
+            .step {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 16px 48px 16px 16px;
+                position: relative;
+                background: var(--step-bg);
+                flex-shrink: 0;
+                --shape-w: 24px;
+                &:before,&:after{
+                    position: absolute;
+                    content: "";
+                    height: 100%;
+                    width: var(--shape-w);
+                    //clip-path: polygon(0 0, 0 100%, 100% 100%, 50% 50%, 100% 0);
+                    clip-path: polygon(0 50%, 100% 100%, 100% 0);
+                }
+                &:before{
+                    background: white;
+                    right: 0;
+                }
+                &:after{
+                    background: var(--step-bg);
+                    left: calc(var(--shape-w) * -1);
+                    z-index: 1;
+                }
+                &:hover{
+                    --step-bg: var(--primary-30);
+                    --step-icon-color: var(--secondary);
+                    --step-title-color: var(--secondary);
+                }
+                &.active{
+                    --step-bg: var(--primary);
+                    --step-icon-color: white;
+                    --step-title-color: white;
+                    &:hover{
+                        --step-bg: var(--primary-70);
+                    }
+                }
+                &.passed{
+                    --step-bg: var(--success-20);
+                    --step-icon-color: var(--success);
+                    --step-title-color: var(--secondary);
+                    .icon{
+                        i{
+                            &:before{
+                                content: "\e961";
+                            }
+                        }
+                    }
+                    &:hover{
+                        --step-bg: var(--success-40);
+                    }
+                }
+                .icon {
+                    font-size: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--step-icon-color);
+                }
+                .title{
+                    font-size: 16px;
+                    font-weight: 600;
+                    line-height: 22px;
+                    color: var(--step-title-color)
+                }
+            }
+        }
+        //> .contents {
+        //    > .footer {
+        //        position: relative;
+        //        &:before{
+        //            position: absolute;
+        //            content: '';
+        //            top: calc(var(--base-gutter) * 1.5 * -1);
+        //            width: 100%;
+        //            height: 1px;
+        //            background: var(--secondary-5)
+        //        }
+        //    }
+        //}
+    }
+    &:not(.content-transparent){
+        > .contents {
+            > .content > *{
+                display: flex;
+                border: solid 1px var(--secondary-5);
+                border-radius: var(--base-radius);
+
+                background: white;
+                width: 100%;
+                padding: calc(var(--base-gutter) * 1.5);
+                gap: calc(var(--base-gutter) * 1.5);
+
+
+                &:not(.active){
+                    display: none;
+                }
+            }
+        }
+    }
+    > .contents{
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: calc(var(--base-gutter) * 1.5);
+        > .content > *{
+            &:not(.active){
+                display: none;
+            }
+        }
+        > .footer{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--base-gutter);
+        }
+    }
+}
+
+@media (min-width: 1200px)  {
+    .wizard.side{
+        flex-direction: row;
+        flex-wrap: wrap;
+        > .steps{
+            width: 240px;
+            flex-direction: column;
+            align-items: stretch;
+            --icon-size: 38px;
+            &:before{
+                height: inherit;
+                width: var(--step-line-h);
+                right: calc(var(--icon-size) / 2);
+                left: inherit;
+                top: calc(var(--icon-size) + var(--step-line-h));
+                bottom: calc(var(--icon-size) + var(--step-line-h));
+            }
+            .step{
+                flex-direction: row;
+                align-items: center;
+                gap: var(--base-gutter);
+                min-height: 60px;
+                &:before{
+                    height: inherit;
+                    width: var(--step-line-h);
+                    top: 0;
+                    bottom: 100%;
+                    left: inherit;
+                    right: calc(var(--icon-size) / 2) !important;
+                }
+                &.active, &.passed{
+                    &:before{
+                        bottom: 0;
+                        left: inherit;
+                    }
+                }
+                &:first-child:before{
+                    top: 50%;
+                }
+                &:last-child:before{
+                    bottom: 50%;
+                    left: inherit;
+                }
+            }
+        }
+        > .contents{
+            width: calc(100% - (240px + (var(--base-gutter) * 3) ));
+            flex-wrap: wrap;
+            flex-grow: 1;
+            > .content{
+                flex-wrap: wrap;
+                flex-grow: 1;
+                > * {
+                    height: 100%;
+                }
+            }
+        }
+    }
+}
