@@ -24,7 +24,7 @@ class WorkflowFormValidator extends EntityValidator
                 'mobile' => 'required|mobile',
                 'email' => "$emailRule|email|max:255",
                 'variable_values' => 'nullable|array',
-                'time2call' => 'required|string',
+//                'time2call' => 'required|string',
                 'sourceType' => 'nullable|string',
                 'sourceId' => 'nullable|numeric',
                 'description' => 'nullable|max:512',
@@ -49,10 +49,10 @@ class WorkflowFormValidator extends EntityValidator
         /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
-        if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
-            $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
-            return true;
-        }
+//        if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
+//            $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
+//            return true;
+//        }
 
         $taskData = (new TaskDTO($this->get('full_name'), (string)$this->get('mobile')))
             ->setEntityType($this->get('entity_type'))

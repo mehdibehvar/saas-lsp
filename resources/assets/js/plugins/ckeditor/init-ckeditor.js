@@ -3,7 +3,7 @@ import {Alignment} from "@ckeditor/ckeditor5-alignment";
 import {BlockQuote} from "@ckeditor/ckeditor5-block-quote";
 import {Heading} from "@ckeditor/ckeditor5-heading";
 import {Bold, Italic, Underline} from '@ckeditor/ckeditor5-basic-styles';
-import {Link} from '@ckeditor/ckeditor5-link';
+import {Link, LinkImage} from '@ckeditor/ckeditor5-link';
 import {Paragraph} from '@ckeditor/ckeditor5-paragraph';
 import {CodeBlock} from "@ckeditor/ckeditor5-code-block";
 import {Highlight} from "@ckeditor/ckeditor5-highlight";
@@ -15,7 +15,7 @@ import {
     ImageResize,
     ImageStyle,
     ImageToolbar,
-    ImageUpload
+    ImageUpload,
 } from "@ckeditor/ckeditor5-image";
 import {List, ListProperties} from "@ckeditor/ckeditor5-list";
 import {SourceEditing} from "@ckeditor/ckeditor5-source-editing";
@@ -27,6 +27,7 @@ import {HorizontalLine} from "@ckeditor/ckeditor5-horizontal-line";
 import VideoUploader from "ckeditor5-video-uploader/src/videouploader";
 import VideoUploaderProgress from "ckeditor5-video-uploader/src/ui/progressbar/videouploaderprogress";
 import {CKEditorUploadAdapterPlugin} from "./uploader-adapter";
+import {FontFamily, FontSize} from "@ckeditor/ckeditor5-font";
 import './translations/fa'
 
 import "./content-styles.css";
@@ -39,6 +40,8 @@ export const plugins = [
     Bold,
     CodeBlock,
     Essentials,
+    FontFamily,
+    FontSize,
     Heading,
     Highlight,
     HorizontalLine,
@@ -50,6 +53,7 @@ export const plugins = [
     ImageStyle,
     ImageToolbar,
     ImageUpload,
+    LinkImage,
     Italic,
     Link,
     List,
@@ -103,10 +107,55 @@ let options = {
     contentsLangDirection: 'rtl',
     language: 'fa',
     extraPlugins: [CKEditorUploadAdapterPlugin],
+    fontFamily: {
+        options: [
+            'default',
+            'Ubuntu, Arial, sans-serif',
+            'Ubuntu Mono, Courier New, Courier, monospace'
+        ],
+        supportAllValues: true
+    },
+    fontSize: {
+        options: [
+            '10',
+            '12',
+            '14',
+            'default',
+            '18',
+            '20',
+            '22',
+        ]
+    },
     image: {
         upload: {
             types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
-        }
+        },
+        toolbar: [
+            'imageTextAlternative',
+            'toggleImageCaption',
+            'linkImage',
+            '|',
+            'imageStyle:inline',
+            {
+                name: 'wrapImage',
+                title: 'تصویر شناور',
+                items: [
+                    'imageStyle:alignRight',
+                    'imageStyle:alignLeft',
+                ],
+                defaultItem: 'imageStyle:alignRight'
+            },
+            {
+                name: 'breakText',
+                title: 'تصویر تمام عرض',
+                items: [
+                    'imageStyle:alignBlockRight',
+                    'imageStyle:alignBlockLeft',
+                    'imageStyle:alignCenter',
+                ],
+                defaultItem: 'imageStyle:alignCenter'
+            },
+        ]
     },
     video: {
         upload: {
@@ -151,6 +200,8 @@ if (document.getElementById('initCkeditor_script')) {
 export const toolbar = {
     items: [
         'heading',
+        // 'fontFamily',
+        'fontSize',
         '|',
         'bold',
         'alignment',
@@ -184,6 +235,8 @@ export const miniPlugins = [
     Bold,
     CodeBlock,
     Essentials,
+    FontFamily,
+    FontSize,
     Heading,
     HorizontalLine,
     Image,
@@ -209,6 +262,8 @@ export const textPlugins = [
     Bold,
     CodeBlock,
     Essentials,
+    FontFamily,
+    FontSize,
     Heading,
     HorizontalLine,
     Italic,
@@ -224,10 +279,55 @@ let miniOptions = {
     contentsLangDirection: 'rtl',
     language: 'fa',
     extraPlugins: [CKEditorUploadAdapterPlugin],
+    fontFamily: {
+        options: [
+            'default',
+            'Ubuntu, Arial, sans-serif',
+            'Ubuntu Mono, Courier New, Courier, monospace'
+        ],
+        supportAllValues: true
+    },
+    fontSize: {
+        options: [
+            '10',
+            '12',
+            '14',
+            'default',
+            '18',
+            '20',
+            '22',
+        ]
+    },
     image: {
         upload: {
             types: ['jpeg', 'png', 'jpg', 'gif', 'webp', 'svg'],
-        }
+        },
+        toolbar: [
+            'imageTextAlternative',
+            'toggleImageCaption',
+            'linkImage',
+            '|',
+            'imageStyle:inline',
+            {
+                name: 'wrapImage',
+                title: 'تصویر شناور',
+                items: [
+                    'imageStyle:alignRight',
+                    'imageStyle:alignLeft',
+                ],
+                defaultItem: 'imageStyle:alignRight'
+            },
+            {
+                name: 'breakText',
+                title: 'تصویر تمام عرض',
+                items: [
+                    'imageStyle:alignBlockRight',
+                    'imageStyle:alignBlockLeft',
+                    'imageStyle:alignCenter',
+                ],
+                defaultItem: 'imageStyle:alignCenter'
+            },
+        ]
     },
     alignment: {
         options: [
@@ -254,6 +354,25 @@ let miniOptions = {
 let textOptions = {
     contentsLangDirection: 'rtl',
     language: 'fa',
+    fontFamily: {
+        options: [
+            'default',
+            'Ubuntu, Arial, sans-serif',
+            'Ubuntu Mono, Courier New, Courier, monospace'
+        ],
+        supportAllValues: true
+    },
+    fontSize: {
+        options: [
+            '10',
+            '12',
+            '14',
+            'default',
+            '18',
+            '20',
+            '22',
+        ]
+    },
     alignment: {
         options: [
             {name: 'left', className: 'ltr'},
@@ -291,9 +410,12 @@ if (document.getElementById('initCkeditor_script')) {
 
 export const miniToolbar = {
     items: [
+        // 'fontFamily',
+        'fontSize',
+        '|',
         'bold',
-        'alignment',
         // TODO: direction
+        'alignment',
         'link',
         'imageInsert',
         'codeBlock',
@@ -312,6 +434,8 @@ export const miniEditorConfig = {
 export const textToolbar = {
     items: [
         'heading',
+        // 'fontFamily',
+        'fontSize',
         '|',
         'bold',
         'alignment',

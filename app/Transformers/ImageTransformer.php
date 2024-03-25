@@ -7,12 +7,12 @@ use League\Fractal\Resource\Collection;
 class ImageTransformer extends BaseTransformer
 {
     protected $data = [
-        'main'   => null,
+        'main' => null,
         'medium' => null,
-        'small'  => null,
+        'small' => null,
     ];
 
-    public function transform($model): array | Collection | null
+    public function transform($model): array|Collection|null
     {
         if (is_string($model)) {
             $url = $model;
@@ -31,30 +31,32 @@ class ImageTransformer extends BaseTransformer
 
     private function transformUrl($url)
     {
-        $info = @getimagesize($url);
-        $this->setMain(
-            [
-                'id'     => null,
-                'path'   => preg_replace('#^.+://[^/]+#', '', $url),
-                'url'    => $url,
-                'width'  => $info[0] ?? 0,
-                'height' => $info[1] ?? 0,
-            ]
-        );
+        $this->set($url, 'small');
+        $this->set($url, 'medium', 300);
+        $this->set($url, 'main', 580);
 
         return $this->data;
     }
 
-    protected function setMain(array $data): self
+    protected function set($url, $size, $dimension = 80): self
     {
-        $this->data['main'] = $data;
-        if (!isset($this->data['medium']) || is_null($this->data['medium'])) {
-            $this->data['medium'] = $data;
+        if (str_contains($url, 's=80')) {
+            $url = str_replace('s=80', "s=$dimension", $url);
+            $width = $height = $dimension;
+        } else {
+            // TODO get size of image refactor
+//            $info = @getimagesize($url);
+            $width = $info[0] ?? 0;
+            $height = $info[1] ?? 0;
         }
 
-        if (!isset($this->data['small']) || is_null($this->data['small'])) {
-            $this->data['small'] = $data;
-        }
+        $this->data[$size] = [
+            'id' => null,
+            'path' => preg_replace('#^.+://[^/]+#', '', $url),
+            'url' => $url,
+            'width' => $width,
+            'height' => $height,
+        ];
 
         return $this;
     }

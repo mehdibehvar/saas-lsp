@@ -19,6 +19,7 @@ namespace App\Modules\Portfolio\Services;
 
 use App\Core\Attachment\DTOs\UploadedFileDTO;
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
@@ -57,6 +58,45 @@ class PortfolioService
     public function getUserId(): ?int
     {
         return $this->userId;
+    }
+
+    public function saveGallery(): ?Attachment
+    {
+        $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
+        if (!$portfolio) {
+            throw PortfolioApplicationException::portfolioNotFound();
+        }
+
+        $galleryFile = $this->portfolioServiceDTO->getGalleryFile();
+        if (!$galleryFile) {
+            return null;
+        }
+
+        $galleryFile  = json_decode($this->portfolioServiceDTO->getGalleryFile(), true);
+        $this->validateFile($galleryFile);
+        $uploadedFile = new UploadedFileDTO($galleryFile, $this->getUserId());
+        $uploadedFile
+            ->setEntityType($portfolio->getMorphClass())
+            ->setEntityId($portfolio->getKey())
+            ->setTitle($this->portfolioServiceDTO->getGalleryFileTitle())
+            ->setType(AttachmentType::GALLERY)
+        ;
+
+        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
+    }
+
+    public function gallery(): Collection
+    {
+        $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
+        if (!$portfolio) {
+            throw PortfolioApplicationException::portfolioNotFound();
+        }
+
+        $portfolio->load(['attachments' => function ($query) {
+            $query->orderByDesc('id');
+        }]);
+
+        return $portfolio->attachments->where('type', AttachmentType::GALLERY);
     }
 
     private function create(): Portfolio
@@ -131,13 +171,14 @@ class PortfolioService
         }
 
         $fileData     = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
+        $this->validateFile($fileData);
         $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
             ->setEntityId($portfolio->getKey())
         ;
 
-        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
+        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 
     private function saveMainVideo(Portfolio $portfolio): ?Attachment
@@ -147,17 +188,26 @@ class PortfolioService
         }
 
         $fileData     = json_decode($this->portfolioServiceDTO->getVideo(), true);
+        $this->validateFile($fileData);
         $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
             ->setEntityId($portfolio->getKey())
         ;
 
-        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
+        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 
-    private function saveGallery(Portfolio $portfolio): Collection
+    private function validateFile(array $file): bool
     {
-        return Collection::empty();
+        $extension = $file['extension'];
+
+        if(
+            !in_array($extension, config('portfolio.image-allowed-extensions'), true)
+            && !in_array($extension, config('portfolio.video-allowed-extensions'), true)){
+            throw PortfolioApplicationException::galleryItemExtensionIsNotValid();
+        }
+
+        return true;
     }
 }

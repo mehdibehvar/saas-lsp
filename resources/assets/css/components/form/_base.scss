@@ -29,7 +29,9 @@ input:not(input[type="radio"],
     border-radius: var(--input-radius);
     background-color: var(--input-bg);
     color: var(--base-color);
-
+    -moz-font-feature-settings: inherit;
+    -webkit-font-feature-settings: inherit;
+    font-feature-settings:inherit;
     &.sm {
         height: 40px;
     }

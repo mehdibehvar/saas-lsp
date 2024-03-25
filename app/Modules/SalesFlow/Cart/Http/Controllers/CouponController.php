@@ -21,7 +21,9 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
+use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
@@ -74,8 +76,6 @@ class CouponController
         );
         $data
             ->setExpiresAt($expiresAt)
-            ->setApplicableUsers($validator->get('applicable_users'))
-            ->setApplicableEntities($validator->get('applicable_entities'))
             ->setMustHaveEntities($validator->get('must_have_entities'))
             ->setMinCartPrice($validator->get('min_cart_price'))
             ->setLimitPerUser($validator->get('limit_per_user'))
@@ -84,7 +84,15 @@ class CouponController
             ->setOwnerId($validator->get('owner_id'))
         ;
 
-        $coupon->prepareCoupon($data)->save();
+        $couponData = $data->toArray();
+        $coupon     = Coupon::query()->updateOrCreate(
+            [
+                'label' => $data->label,
+            ],
+            $couponData
+        );
+        $couponEntitiesData = CouponEntitiesDTO::fromRequest($request, $coupon->id);
+        CouponEntity::sync($coupon, $couponEntitiesData);
 
         return JsonResponse::success('کوپن با موفقیت ذخیره شد.');
     }

@@ -20,41 +20,7 @@ class OKBTopicTransformer extends BaseTransformer
 		'attachments',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'creator_id',
-		'super_type_id',
-		'title',
-		'content',
-		'is_public',
-		'views',
-		'likes',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'creator_id',
-		'super_type_id',
-		'title',
-		'content',
-		'is_public',
-		'views',
-		'likes',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'creator_id',
-		'super_type_id',
-		'title',
-		'content',
-		'is_public',
-		'views',
-		'likes',
-	];*/
+    protected array $hiddenFieldsInTransformMany = [];
 
     public function includeReplies(OKBTopic $oKBTopic): Collection
     {

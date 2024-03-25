@@ -2,11 +2,15 @@
 
 namespace App\Modules\HR\Providers;
 
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
 class RouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'Shared' => ['v3']
+    ];
+
     /**
      * The module namespace to assume when generating URLs to actions.
      *

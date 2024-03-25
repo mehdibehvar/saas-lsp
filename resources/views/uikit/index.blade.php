@@ -18,6 +18,7 @@
                 @relativeInclude('partials.gallery')
                 @relativeInclude('partials.select2')
                 @relativeInclude('partials.disabletimer')
+                @relativeInclude('partials.upload-gallery')
             </section>
         </div>
     </div>

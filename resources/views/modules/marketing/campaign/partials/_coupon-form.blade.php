@@ -57,9 +57,9 @@
                         <label for="applicable_products">فقط برای این محصولات</label>
                         <select name="applicable_entities[]" multiple id="applicable_products"
                                 class="select2-standard" data-ajax_url="{{ route('getAvailableForPurchase') }}">
-                            @if(isset($coupon) && !$coupon->applicable_entities->isEmpty())
-                                @foreach($coupon->applicable_entities->toSelectOptions() as $value => $title)
-                                    <option value="{{ $value }}" selected>{{ $title }}</option>
+                            @if(isset($coupon) && $couponEntities)
+                                @foreach($couponEntities as $couponEntity)
+                                    <option value="{{$couponEntity->entity->getMorphClass()}},{{$couponEntity->entity->id }},{{$couponEntity->id }}" selected>{{ $couponEntity->entity->title }}</option>
                                 @endforeach
                             @endif
                         </select>
