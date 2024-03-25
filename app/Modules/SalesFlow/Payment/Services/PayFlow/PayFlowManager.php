@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Transformers\PaymentDetailsForSnap;
+use App\Modules\SalesFlow\Payment\Gateways\Zibal\Enums\ZibalStatus;
 use Closure;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -76,7 +77,7 @@ class PayFlowManager
         }
     }
 
-    public function verify(string $hash, array $params = []): PaymentTransferObject
+    public function verify(string $hash, array $params = [], int $tryTime = 0): PaymentTransferObject
     {
         $user = $this->payment->cart->user;
         $redirectUrl = $this->getRedirectUrl();
@@ -101,13 +102,22 @@ class PayFlowManager
         try {
             $receipt = $this->verifyPayRequest();
         } catch (Exception $e) {
-            if (str_contains(strtolower($e->getMessage()), 'verified')
+            DB::commit();
+            if (
+                $this->payment->gateway->name_en === 'Zibal'
+                && ZibalStatus::ifRetryNeeded($e->getCode())
+                && $tryTime === 0
+            ) {
+                return $this->verify($hash, $params, ++$tryTime);
+            }
+
+            if (
+                str_contains(strtolower($e->getMessage()), 'verified')
                 // For the wrong response of Zibal gateway.
-                || str_contains(strtolower($e->getMessage()), 'verifed')) {
-                DB::commit();
+                || str_contains(strtolower($e->getMessage()), 'verifed')
+            ) {
                 return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
             }
-            DB::rollBack();
 
             if (! $e instanceof InvalidPaymentException) {
                 $errorMessage = $e->getMessage();

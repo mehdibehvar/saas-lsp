@@ -3,6 +3,8 @@
 namespace App\Modules\SalesFlow\Payment\Gateways\Zibal;
 
 use App\Modules\SalesFlow\Payment\Events\GatewayResponseReceived;
+use App\Modules\SalesFlow\Payment\Gateways\Zibal\Enums\ZibalStatus;
+use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use Shetabit\Multipay\Abstracts\Driver;
@@ -79,7 +81,11 @@ class CustomZibal extends Driver
         $body = json_decode($response->getBody()->getContents(), false);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $body, 'Purchase response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $body,
+                'Purchase response at: ' . Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         if ($body->result != 100) {
@@ -197,9 +203,14 @@ class CustomZibal extends Driver
         );
 
         $body = json_decode($response->getBody()->getContents(), false);
+        /** @var \App\Modules\SalesFlow\Payment\Entities\Payment $payment */
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $body, 'Verify response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $body,
+                'Verify response at: ' . Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         /**
@@ -210,27 +221,17 @@ class CustomZibal extends Driver
             $this->notVerified($body->message, $body->result);
         }
 
-        return $this->createReceipt($body->refNumber);
+        return $this->createReceipt($body->refNumber ?? ($payment->ref_id ?? null));
     }
 
     private function getVerifyErrorMessage(mixed $status)
     {
-        return match ($status) {
-            -2, '-2' => 'خطای داخلی',
-            -1, '-1' => 'در انتظار پردخت',
-            2, '2' => 'پرداخت شده - تاییدنشده',
-            3, '3' => 'تراکنش توسط کاربر لغو شد.',
-            4, '4' => '‌شماره کارت نامعتبر می‌باشد.',
-            5, '5' => 'موجودی حساب کافی نمی‌باشد.',
-            6, '6' => 'رمز واردشده اشتباه می‌باشد.',
-            7, '7' => 'تعداد درخواست‌ها بیش از حد مجاز می‌باشد.',
-            8, '8' => '‌تعداد پرداخت اینترنتی روزانه بیش از حد مجاز می‌باشد.',
-            9, '9' => 'مبلغ پرداخت اینترنتی روزانه بیش از حد مجاز می‌باشد.',
-            10, '10' => '‌صادرکننده‌ی کارت نامعتبر می‌باشد.',
-            11, '11' => '‌خطای سوییچ',
-            12, '12' => 'کارت قابل دسترسی نمی‌باشد.',
-            default => 'خطای ناشناخته ای رخ داده است.',
-        };
+        $status = is_numeric($status) ? (int) $status : $status;
+        if (in_array($status, array_column(ZibalStatus::cases(), 'value'))) {
+            return ZibalStatus::from($status)->toPersian();
+        }
+
+        return 'خطای ناشناخته ای رخ داده است.';
     }
 
     /**
