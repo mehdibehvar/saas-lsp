@@ -12,6 +12,7 @@ class DateTimeTransformer extends BaseTransformer {
     public string $long;
     public int $year;
     public int $month;
+    public string $monthName;
     public int $day;
     public int $diffInMin;
     public string $diffForHuman;
@@ -27,12 +28,14 @@ class DateTimeTransformer extends BaseTransformer {
             throw new Exception('Invalid data type `'.gettype($date).'` in '. __CLASS__.' transform method');
         }
 
+        $jalaliDate = verta($date);
+
         $this->main = (string) $date;
         $this->short = $date->format('y-m-d');
         $this->long = $date->format('امروز d, M ماه سال Y');
         $this->year = (int) $date->format('Y');
         $this->month = (int) $date->format('m');
-        $this->day = (int) $date->format('d');
+        $this->monthName = $date->format('M');
         $this->day = (int) $date->format('d');
         $this->timestamp = (int) $date->getTimestamp();
 
@@ -47,11 +50,24 @@ class DateTimeTransformer extends BaseTransformer {
             'long' => $this->long,
             'year' => $this->year,
             'month' => $this->month,
+            'month_name' => $this->monthName,
             'day' => $this->day,
             'timestamp' => $this->timestamp,
             'diff_in_min' => $this->diffInMin,
             'diff_for_human' => $this->diffForHuman,
             'timezone' => $this->timezone,
+            'jalali' => [
+                'main' => $jalaliDate->format('Y/n/j H:i:s'),
+                'short' => $jalaliDate->format('Y/n/j'),
+                'long' => $jalaliDate->format('امروز %d, %B ماه سال %Y'),
+                'year' => $jalaliDate->year,
+                'month' => $jalaliDate->month,
+                'month_name' => $jalaliDate->format('%B'),
+                'day' => $jalaliDate->day,
+                'diff_in_min' => $jalaliDate->diffMinutes(),
+                'diff_for_human' => $jalaliDate->formatDifference(),
+                'timezone' => $jalaliDate->timezone,
+            ]
         ];
     }
 }

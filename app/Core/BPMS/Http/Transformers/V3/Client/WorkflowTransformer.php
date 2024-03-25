@@ -68,43 +68,50 @@ class WorkflowTransformer extends BaseTransformer
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeManager(Workflow $workflow): Item
+
+    public function includeManager(Workflow $workflow): Item
     {
         $manager = $workflow->manager;
 
         return $this->item($manager, new UserTransformer($this->request), 'manager');
     }
-    public function includeStates(Workflow $workflow): Collection
+
+    public function includeStates(Workflow $workflow): Collection
     {
         $states = $workflow->states;
 
         return $this->collection($states, new WorkflowStateTransformer($this->request), 'states');
     }
-    public function includeVariables(Workflow $workflow): Collection
+
+    public function includeVariables(Workflow $workflow): Collection
     {
         $variables = $workflow->variables;
 
         return $this->collection($variables, new WorkflowVariableTransformer($this->request), 'variables');
     }
-    public function includePrimaryVariable(Workflow $workflow): Collection
+
+    public function includePrimaryVariable(Workflow $workflow): Collection
     {
         $primaryVariable = $workflow->primaryVariable;
 
         return $this->collection($primaryVariable, new WorkflowVariableTransformer($this->request), 'primaryVariable');
     }
-    public function includeTasks(Workflow $workflow): Collection
+
+    public function includeTasks(Workflow $workflow): Collection
     {
         $tasks = $workflow->tasks;
 
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
     }
-    public function includeFailureReasons(Workflow $workflow): Collection
+
+    public function includeFailureReasons(Workflow $workflow): Collection
     {
         $failureReasons = $workflow->failureReasons;
 
         return $this->collection($failureReasons, new FailureReasonTransformer($this->request), 'failureReasons');
     }
-    public function includeAttachments(Workflow $workflow): Collection
+
+    public function includeAttachments(Workflow $workflow): Collection
     {
         $attachments = $workflow->attachments;
 

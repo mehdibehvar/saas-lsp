@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
+use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Community;
@@ -17,32 +18,9 @@ class CommunityTransformer extends BaseTransformer
 		'attachments',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'slug',
-		'name_en',
-		'name_fa',
-		'is_active',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'slug',
-		'name_en',
-		'name_fa',
-		'is_active',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'slug',
-		'name_en',
-		'name_fa',
-		'is_active',
-	];*/
+    protected array $fieldsTransformer = [
+        'icon_image' => ImageTransformer::class
+    ];
 
     public function includeTopics(Community $community): Collection
     {

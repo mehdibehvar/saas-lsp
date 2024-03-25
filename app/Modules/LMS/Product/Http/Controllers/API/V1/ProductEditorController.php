@@ -29,6 +29,7 @@ class ProductEditorController extends Controller
             ProductItemType::Text->toPersian() => ProductItemType::Text->value,
             ProductItemType::Kata->toPersian() => ProductItemType::Kata->value,
             ProductItemType::Quiz->toPersian() => ProductItemType::Quiz->value,
+            ProductItemType::Event->toPersian() => ProductItemType::Event->value,
         ];
         $allItems['upload_types'] = AttachmentType::caseWithPersianName();
         $allItems['storage_api_key'] = generateStorageJWTToken(auth()->id());
@@ -93,6 +94,7 @@ class ProductEditorController extends Controller
                 'scheduled_for' => null,
                 'is_demo' => false,
                 'order' => $nextItemOrder,
+                'payload' => $request->payload
             ]);
         } else {
             $nextItem = ProductItem::where('parent_id', $chapter->id)->orderByDesc('order')->first(['order']);
@@ -109,6 +111,7 @@ class ProductEditorController extends Controller
                 'is_demo' => false,
                 'parent_id' => intval($addItemValidator->get('chapter_id')),
                 'order' => $nextItemOrder,
+                'payload' => $request->payload
             ]);
         }
 

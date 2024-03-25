@@ -23,6 +23,7 @@ use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Relations\CustomHasMany;
 use App\Models\Relations\CustomHasOne;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
@@ -44,7 +45,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -264,36 +264,6 @@ class Product extends BaseModel
         return $this->id;
     }
 
-    // TODO remove this after fix faculty(teacher, mentor) list
-//    public function addMentor(int $mentorId): void
-//    {
-//        $faculty = $this->faculty ?? [];
-//
-//        if (\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-//            throw ProductApplicationException::mentorAlreadyExists();
-//        }
-//
-//        $faculty['mentors'][] = $mentorId;
-//
-//        $this->faculty = $faculty;
-//
-//        $this->save();
-//    }
-//
-//    public function removeMentor(int $mentorId): void
-//    {
-//        $faculty = $this->faculty ?? [];
-//
-//        if (!\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-//            throw ProductApplicationException::mentorDoesNotExists();
-//        }
-//        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
-//
-//        $this->faculty = $faculty;
-//
-//        $this->save();
-//    }
-
     public function itemsCount(string $itemType): int
     {
         // TODO: cache results
@@ -313,6 +283,13 @@ class Product extends BaseModel
         }
 
         return $this->items->where('type', $type)->sortBy('order')->first();
+    }
+
+    public function productGifts(): CustomHasMany
+    {
+        return $this->customHasMany(Product::class, fn ($relation) =>
+            $relation->getQuery()->whereIn('lms_products.id', $this->gift_products_ids)
+        );
     }
 
     // Accessors
@@ -640,6 +617,11 @@ class Product extends BaseModel
         return $this->publishedItemsExceptChapterAndHeading()->where('is_demo', true);
     }
 
+    public function publishedEvents(): HasMany
+    {
+        return $this->publishedItems()->where('type', ProductItemType::Event);
+    }
+
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');
@@ -721,9 +703,6 @@ class Product extends BaseModel
             $now           = now();
 
             $query
-                ->select([
-                    "{$campaignTable}.*",
-                ])
                 ->join($couponTable, function ($join) use ($couponTable, $campaignTable) {
                     $join
                         ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")
