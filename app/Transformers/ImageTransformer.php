@@ -44,7 +44,8 @@ class ImageTransformer extends BaseTransformer
             $url = str_replace('s=80', "s=$dimension", $url);
             $width = $height = $dimension;
         } else {
-            $info = @getimagesize($url);
+            // TODO get size of image refactor
+//            $info = @getimagesize($url);
             $width = $info[0] ?? 0;
             $height = $info[1] ?? 0;
         }
