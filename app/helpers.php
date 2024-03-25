@@ -209,7 +209,7 @@ if (!function_exists('is_valid_national_code')) {
 if (!function_exists('to_persian')) {
     function to_persian(string $number)
     {
-        return Lang::toPersian($number);
+        return $number;
     }
 }
 
