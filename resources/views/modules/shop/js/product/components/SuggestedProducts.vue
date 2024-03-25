@@ -5,7 +5,6 @@ import { defineEmits, defineProps,ref } from "vue";
 const props = defineProps({
     categoryId: Number,
     recProducts: Array,
-    authToken:String
 });
 const selectedRecommendProduct = ref(null);
 const recommendProducts = ref([]);
@@ -19,15 +18,11 @@ const deleteRecommendProduct = (index) => {
 };
 const searchRecommendProduct = (event) => {
     const nti = props.recProducts.map((item) => `nti[]=${item.id}`).join("&");
+    // `/shop/product/list?s=${event.query}&category_id=${props.categoryId}&${nti}`,
     axios
-        .get(
-            `/shop/product/list?s=${event.query}&category_id=${props.categoryId}&${nti}`,
-            {
-                headers: { Authorization: `Bearer ${props.authToken}` },
-            }
-        )
+        .get(route('shop.api.admin.v3.product.index', { s: event.query, category_id: props.categoryId, nti }))
         .then((res) => {
-            recommendProducts.value = res.data.data.products.data;
+            recommendProducts.value = res.data.result;
         })
         .catch((error) => {
             console.error(error);
@@ -41,7 +36,7 @@ const searchRecommendProduct = (event) => {
             <div>
                 <span><b>محصولات پیشنهادی</b></span>
             </div>
-          
+
             <div>
                 <AutoComplete
                     placeholder="جستجو در بین محصولات"
@@ -51,7 +46,7 @@ const searchRecommendProduct = (event) => {
                     @complete="searchRecommendProduct"
                 />
             </div>
-            
+
                 <button
                     @click="addRecommendProduct"
                     class="btn-outline-primary"
@@ -68,7 +63,7 @@ const searchRecommendProduct = (event) => {
         >
             <div class="d-flex justify-content-between align-items-center px-2">
                 <div>
-                    <img src="https://fakeimg.pl/50x50" alt="" />
+                    <img width="50" :src="product.main_image?.attachment?.full_url" alt="" />
                 </div>
                 <div class="d-flex gap-2">
                     <span>{{ product?.title_fa }} </span>
@@ -76,7 +71,7 @@ const searchRecommendProduct = (event) => {
                     <span>{{ product.category?.name_fa }}</span>
                 </div>
                 <div>
-                    <span>2.500.000 تومان</span>
+                    <span>{{product.variants[0].price_percent.human}}</span>
                 </div>
                 <div>
                     <button class="btn" @click="deleteRecommendProduct(index)">
