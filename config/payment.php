@@ -1,5 +1,40 @@
 <?php
 
+use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
+use App\Modules\SalesFlow\Payment\Gateways\Zibal\CustomZibal;
+use App\Modules\SalesFlow\Payment\Gateways\Zibal\Enums\ZibalStatus;
+use Shetabit\Multipay\Drivers\Aqayepardakht\Aqayepardakht;
+use Shetabit\Multipay\Drivers\Asanpardakht\Asanpardakht;
+use Shetabit\Multipay\Drivers\Atipay\Atipay;
+use Shetabit\Multipay\Drivers\Azki\Azki;
+use Shetabit\Multipay\Drivers\Behpardakht\Behpardakht;
+use Shetabit\Multipay\Drivers\Digipay\Digipay;
+use Shetabit\Multipay\Drivers\Etebarino\Etebarino;
+use Shetabit\Multipay\Drivers\Fanavacard\Fanavacard;
+use Shetabit\Multipay\Drivers\Idpay\Idpay;
+use Shetabit\Multipay\Drivers\Irankish\Irankish;
+use Shetabit\Multipay\Drivers\Local\Local;
+use Shetabit\Multipay\Drivers\Nextpay\Nextpay;
+use Shetabit\Multipay\Drivers\Parsian\Parsian;
+use Shetabit\Multipay\Drivers\Pasargad\Pasargad;
+use Shetabit\Multipay\Drivers\Payfa\Payfa;
+use Shetabit\Multipay\Drivers\Payir\Payir;
+use Shetabit\Multipay\Drivers\Paypal\Paypal;
+use Shetabit\Multipay\Drivers\Payping\Payping;
+use Shetabit\Multipay\Drivers\Paystar\Paystar;
+use Shetabit\Multipay\Drivers\Poolam\Poolam;
+use Shetabit\Multipay\Drivers\Rayanpay\Rayanpay;
+use Shetabit\Multipay\Drivers\Sadad\Sadad;
+use Shetabit\Multipay\Drivers\Saman\Saman;
+use Shetabit\Multipay\Drivers\SEP\SEP;
+use Shetabit\Multipay\Drivers\Sepehr\Sepehr;
+use Shetabit\Multipay\Drivers\Sepordeh\Sepordeh;
+use Shetabit\Multipay\Drivers\Sizpay\Sizpay;
+use Shetabit\Multipay\Drivers\Vandar\Vandar;
+use Shetabit\Multipay\Drivers\Walleta\Walleta;
+use Shetabit\Multipay\Drivers\Yekpay\Yekpay;
+use Shetabit\Multipay\Drivers\Zarinpal\Zarinpal;
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -47,7 +82,7 @@ return [
             'atipayRedirectGatewayUrl' => 'https://mipg.atipay.net/v1/redirect-to-gateway',
             'atipayVerifyUrl' => 'https://mipg.atipay.net/v1/verify-payment',
             'apikey' => '',
-            'currency' => 'R', //Can be R, T (Rial, Toman)
+            'currency' => 'R', // Can be R, T (Rial, Toman)
             'callbackUrl' => 'http://yoursite.com/path/to',
             'description' => 'payment using Atipay',
         ],
@@ -147,12 +182,12 @@ return [
             'description' => 'payment using payir',
         ],
         'paypal' => [
-            /* normal api */
+            // normal api
             'apiPurchaseUrl' => 'https://www.paypal.com/cgi-bin/webscr',
             'apiPaymentUrl' => 'https://www.zarinpal.com/pg/StartPay/',
             'apiVerificationUrl' => 'https://ir.zarinpal.com/pg/services/WebGate/wsdl',
 
-            /* sandbox api */
+            // sandbox api
             'sandboxApiPurchaseUrl' => 'https://www.sandbox.paypal.com/cgi-bin/webscr',
             'sandboxApiPaymentUrl' => 'https://sandbox.zarinpal.com/pg/StartPay/',
             'sandboxApiVerificationUrl' => 'https://sandbox.zarinpal.com/pg/services/WebGate/wsdl',
@@ -245,17 +280,17 @@ return [
             'description' => 'payment using yekpay',
         ],
         'zarinpal' => [
-            /* normal api */
+            // normal api
             'apiPurchaseUrl' => 'https://api.zarinpal.com/pg/v4/payment/request.json',
             'apiPaymentUrl' => 'https://www.zarinpal.com/pg/StartPay/',
             'apiVerificationUrl' => 'https://api.zarinpal.com/pg/v4/payment/verify.json',
 
-            /* sandbox api */
+            // sandbox api
             'sandboxApiPurchaseUrl' => 'https://sandbox.zarinpal.com/pg/services/WebGate/wsdl',
             'sandboxApiPaymentUrl' => 'https://sandbox.zarinpal.com/pg/StartPay/',
             'sandboxApiVerificationUrl' => 'https://sandbox.zarinpal.com/pg/services/WebGate/wsdl',
 
-            /* zarinGate api */
+            // zarinGate api
             'zaringateApiPurchaseUrl' => 'https://ir.zarinpal.com/pg/services/WebGate/wsdl',
             'zaringateApiPaymentUrl' => 'https://www.zarinpal.com/pg/StartPay/:authority/ZarinGate',
             'zaringateApiVerificationUrl' => 'https://ir.zarinpal.com/pg/services/WebGate/wsdl',
@@ -266,7 +301,7 @@ return [
             'description' => 'payment using zarinpal',
         ],
         'zibal' => [
-            /* normal api */
+            // normal api
             'apiPurchaseUrl' => 'https://gateway.zibal.ir/v1/request',
             'apiPaymentUrl' => 'https://gateway.zibal.ir/start/',
             'apiVerificationUrl' => 'https://gateway.zibal.ir/v1/verify',
@@ -276,6 +311,12 @@ return [
             'merchantId' => '',
             'callbackUrl' => 'http://yoursite.com/path/to',
             'description' => 'payment using zibal',
+            'retryStatusesForVerify' => [
+                ZibalStatus::InternalServerError->value,
+                ZibalStatus::NotVerified->value,
+                ZibalStatus::SwitchError->value,
+            ],
+            'statuses' => array_column(ZibalStatus::cases(), 'value'),
         ],
         'sepordeh' => [
             'apiPurchaseUrl' => 'https://sepordeh.com/merchant/invoices/add',
@@ -321,7 +362,7 @@ return [
             'apiPaymentUrl' => 'https://panel.aqayepardakht.ir/startpay/',
             'apiPaymentUrlSandbox' => 'https://panel.aqayepardakht.ir/startpay/sandbox/',
             'apiVerificationUrl' => 'https://panel.aqayepardakht.ir/api/v2/verify',
-            'mode' => 'normal', //normal | sandbox
+            'mode' => 'normal', // normal | sandbox
             'callbackUrl' => '',
             'pin' => '',
             'invoice_id' => '',
@@ -386,39 +427,39 @@ return [
     |
     */
     'map' => [
-        'local' => \Shetabit\Multipay\Drivers\Local\Local::class,
-        'fanavacard' => \Shetabit\Multipay\Drivers\Fanavacard\Fanavacard::class,
-        'asanpardakht' => \Shetabit\Multipay\Drivers\Asanpardakht\Asanpardakht::class,
-        'atipay' => \Shetabit\Multipay\Drivers\Atipay\Atipay::class,
-        'behpardakht' => \Shetabit\Multipay\Drivers\Behpardakht\Behpardakht::class,
-        'digipay' => \Shetabit\Multipay\Drivers\Digipay\Digipay::class,
-        'etebarino' => \Shetabit\Multipay\Drivers\Etebarino\Etebarino::class,
-        'idpay' => \Shetabit\Multipay\Drivers\Idpay\Idpay::class,
-        'irankish' => \Shetabit\Multipay\Drivers\Irankish\Irankish::class,
-        'nextpay' => \Shetabit\Multipay\Drivers\Nextpay\Nextpay::class,
-        'parsian' => \Shetabit\Multipay\Drivers\Parsian\Parsian::class,
-        'pasargad' => \Shetabit\Multipay\Drivers\Pasargad\Pasargad::class,
-        'payir' => \Shetabit\Multipay\Drivers\Payir\Payir::class,
-        'paypal' => \Shetabit\Multipay\Drivers\Paypal\Paypal::class,
-        'payping' => \Shetabit\Multipay\Drivers\Payping\Payping::class,
-        'paystar' => \Shetabit\Multipay\Drivers\Paystar\Paystar::class,
-        'poolam' => \Shetabit\Multipay\Drivers\Poolam\Poolam::class,
-        'sadad' => \Shetabit\Multipay\Drivers\Sadad\Sadad::class,
-        'saman' => \Shetabit\Multipay\Drivers\Saman\Saman::class,
-        'sep' => \Shetabit\Multipay\Drivers\SEP\SEP::class,
-        'sepehr' => \Shetabit\Multipay\Drivers\Sepehr\Sepehr::class,
-        'walleta' => \Shetabit\Multipay\Drivers\Walleta\Walleta::class,
-        'yekpay' => \Shetabit\Multipay\Drivers\Yekpay\Yekpay::class,
-        'zarinpal' => \Shetabit\Multipay\Drivers\Zarinpal\Zarinpal::class,
-        'zibal' => \App\Modules\SalesFlow\Payment\Gateways\Zibal\CustomZibal::class,
-        'sepordeh' => \Shetabit\Multipay\Drivers\Sepordeh\Sepordeh::class,
-        'rayanpay' => \Shetabit\Multipay\Drivers\Rayanpay\Rayanpay::class,
-        'sizpay' => \Shetabit\Multipay\Drivers\Sizpay\Sizpay::class,
-        'vandar' => \Shetabit\Multipay\Drivers\Vandar\Vandar::class,
-        'aqayepardakht' => \Shetabit\Multipay\Drivers\Aqayepardakht\Aqayepardakht::class,
-        'azki' => \Shetabit\Multipay\Drivers\Azki\Azki::class,
-        'payfa' => \Shetabit\Multipay\Drivers\Payfa\Payfa::class,
-        'snappay' => \App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay::class,
+        'local' => Local::class,
+        'fanavacard' => Fanavacard::class,
+        'asanpardakht' => Asanpardakht::class,
+        'atipay' => Atipay::class,
+        'behpardakht' => Behpardakht::class,
+        'digipay' => Digipay::class,
+        'etebarino' => Etebarino::class,
+        'idpay' => Idpay::class,
+        'irankish' => Irankish::class,
+        'nextpay' => Nextpay::class,
+        'parsian' => Parsian::class,
+        'pasargad' => Pasargad::class,
+        'payir' => Payir::class,
+        'paypal' => Paypal::class,
+        'payping' => Payping::class,
+        'paystar' => Paystar::class,
+        'poolam' => Poolam::class,
+        'sadad' => Sadad::class,
+        'saman' => Saman::class,
+        'sep' => SEP::class,
+        'sepehr' => Sepehr::class,
+        'walleta' => Walleta::class,
+        'yekpay' => Yekpay::class,
+        'zarinpal' => Zarinpal::class,
+        'zibal' => CustomZibal::class,
+        'sepordeh' => Sepordeh::class,
+        'rayanpay' => Rayanpay::class,
+        'sizpay' => Sizpay::class,
+        'vandar' => Vandar::class,
+        'aqayepardakht' => Aqayepardakht::class,
+        'azki' => Azki::class,
+        'payfa' => Payfa::class,
+        'snappay' => SnapPay::class,
     ],
 
     'persian_map' => [

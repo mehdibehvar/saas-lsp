@@ -11,9 +11,6 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Transformers\PaymentDetailsForSnap;
-use App\Modules\SalesFlow\Payment\Gateways\Zibal\Enums\ZibalStatus;
-use Closure;
-use Exception;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Contracts\ReceiptInterface;
@@ -27,7 +24,7 @@ use Shetabit\Payment\Facade\Payment as PaymentFacade;
 class PayFlowManager
 {
     public function __construct(
-        private Payment $payment,
+        private Payment   $payment,
         private PayHasher $hasher
     ) {
     }
@@ -45,7 +42,7 @@ class PayFlowManager
             return $this->handleInvalidHash($redirectUrl);
         }
 
-        if ($this->payment->amount === 0) {
+        if (0 === $this->payment->amount) {
             return $this->handleZeroAmountPayment($redirectUrl);
         }
 
@@ -61,7 +58,7 @@ class PayFlowManager
             ))
                 ->setForm('redirect')
                 ->setMethod($result->getMethod());
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             $errorMessage = $e instanceof PurchaseFailedException ? $e->getMessage() :
                 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
@@ -96,18 +93,16 @@ class PayFlowManager
             ->find($this->payment->id);
         if ($this->payment->status->isPaid()) {
             DB::commit();
+
             return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
         }
 
         try {
             $receipt = $this->verifyPayRequest();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             DB::commit();
-            if (
-                $this->payment->gateway->name_en === 'Zibal'
-                && ZibalStatus::ifRetryNeeded($e->getCode())
-                && $tryTime === 0
-            ) {
+
+            if ($this->retryNeeded($e->getCode()) && 0 === $tryTime) {
                 return $this->verify($hash, $params, ++$tryTime);
             }
 
@@ -141,9 +136,18 @@ class PayFlowManager
         return $this->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
     }
 
+    private function retryNeeded(mixed $status): bool
+    {
+        $status = is_numeric($status) ? (int) $status : $status;
+
+        return in_array($status, $this->payment->gateway->getRetryStatusesForVerify())
+            || ! in_array($status, $this->payment->gateway->getStatuses());
+    }
+
     private function managePaidRequest(string $redirectUrl, string $message, array $params = []): PaymentTransferObject
     {
         $user = $this->payment->cart->user;
+
         try {
             DB::beginTransaction();
             if (! $this->payment->cart->status->isPaid()) {
@@ -151,10 +155,11 @@ class PayFlowManager
                 event(new SalesFlowCompleted($this->payment->cart, $user));
             }
             DB::commit();
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
             $this->storeError(PaymentErrorCode::TECHNICAL_FAILED, $e->getMessage(), $params);
+
             return new PaymentTransferObject(
                 $redirectUrl,
                 PaymentTransferObject::FAILED,
@@ -173,7 +178,7 @@ class PayFlowManager
 
     private function getRedirectUrl(): string
     {
-        return str_replace('###payment_id###', (string)$this->payment->id, $this->payment->redirect_url);
+        return str_replace('###payment_id###', (string) $this->payment->id, $this->payment->redirect_url ?? '');
     }
 
     private function handleInvalidHash(string $redirectUrl): PaymentTransferObject
@@ -206,12 +211,12 @@ class PayFlowManager
     }
 
     /**
-     * @throws Exception
+     * @throws \Exception
      */
     private function sendPayRequest(): RedirectionForm
     {
         $gateway = $this->payment->gateway;
-        $invoice = new Invoice;
+        $invoice = new Invoice();
         $invoice->amount($this->payment->amount);
         $invoice->detail('payment', $this->payment);
         if ('snappay' === $gateway->driver) {
@@ -230,7 +235,7 @@ class PayFlowManager
 
     /**
      * @throws InvoiceNotFoundException
-     * @throws Exception
+     * @throws \Exception
      */
     private function verifyPayRequest(): ReceiptInterface
     {
@@ -265,7 +270,7 @@ class PayFlowManager
     /**
      * This closure save payment transaction id.
      */
-    private function getCallbackClosure(): Closure
+    private function getCallbackClosure(): \Closure
     {
         $payment = $this->payment;
 

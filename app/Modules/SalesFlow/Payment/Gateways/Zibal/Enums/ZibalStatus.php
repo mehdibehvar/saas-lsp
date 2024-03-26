@@ -18,14 +18,6 @@ enum ZibalStatus: int
     case SwitchError = 11;
     case CardIsNotAccessible = 12;
 
-    public static function ifRetryNeeded(mixed $status): bool
-    {
-        $status = is_numeric($status) ? (int) $status : $status;
-
-        return in_array($status, [ZibalStatus::InternalServerError->value, ZibalStatus::NotVerified->value, ZibalStatus::SwitchError->value])
-            || !in_array($status, array_column(ZibalStatus::cases(), 'value'));
-    }
-
     public function toPersian()
     {
         return match ($this) {

@@ -2,6 +2,7 @@
 
 namespace App\Modules\SalesFlow\Payment\Gateways\Zibal;
 
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Events\GatewayResponseReceived;
 use App\Modules\SalesFlow\Payment\Gateways\Zibal\Enums\ZibalStatus;
 use Carbon\Carbon;
@@ -21,14 +22,14 @@ class CustomZibal extends Driver
     protected Client $client;
 
     /**
-     * Invoice
+     * Invoice.
      *
      * @var Invoice
      */
     protected $invoice;
 
     /**
-     * Driver settings
+     * Driver settings.
      *
      * @var object
      */
@@ -37,14 +38,11 @@ class CustomZibal extends Driver
     /**
      * Zibal constructor.
      * Construct the class with the relevant settings.
-     *
-     * @param Invoice $invoice
-     * @param $settings
      */
     public function __construct(Invoice $invoice, $settings)
     {
         $this->invoice($invoice);
-        $this->settings = (object)$settings;
+        $this->settings = (object) $settings;
         $this->client = new Client();
     }
 
@@ -60,22 +58,22 @@ class CustomZibal extends Driver
     {
         $details = $this->invoice->getDetails();
 
-        $amount = $this->invoice->getAmount() * ($this->settings->currency == 'T' ? 10 : 1); // convert to rial
+        $amount = $this->invoice->getAmount() * ('T' == $this->settings->currency ? 10 : 1); // convert to rial
 
         $orderId = $this->getOrderId($details);
 
         // Pass current $data array to add existing optional details
         $data = $this->checkOptionalDetails([
-            "merchant" => $this->settings->merchantId, //required
-            "callbackUrl" => $this->settings->callbackUrl, //required
-            "amount" => $amount, //required
-            "orderId" => $orderId, //optional
+            'merchant' => $this->settings->merchantId, // required
+            'callbackUrl' => $this->settings->callbackUrl, // required
+            'amount' => $amount, // required
+            'orderId' => $orderId, // optional
         ]);
 
         $response = $this->client->request(
             'POST',
             $this->settings->apiPurchaseUrl,
-            ["json" => $data, "http_errors" => false]
+            ['json' => $data, 'http_errors' => false]
         );
 
         $body = json_decode($response->getBody()->getContents(), false);
@@ -84,11 +82,11 @@ class CustomZibal extends Driver
             event(new GatewayResponseReceived(
                 $payment,
                 $body,
-                'Purchase response at: ' . Carbon::now()->format('Y-m-d H:i:s')
+                'Purchase response at: '.Carbon::now()->format('Y-m-d H:i:s')
             ));
         }
 
-        if ($body->result != 100) {
+        if (100 != $body->result) {
             // some error has happened
             throw new PurchaseFailedException($body->message);
         }
@@ -100,7 +98,6 @@ class CustomZibal extends Driver
     }
 
     /**
-     * @param array $details
      * @return mixed|string
      */
     public function getOrderId(array $details): mixed
@@ -113,7 +110,84 @@ class CustomZibal extends Driver
             return $details['order_id'];
         }
 
-        return crc32($this->invoice->getUuid()) . time();
+        return crc32($this->invoice->getUuid()).time();
+    }
+
+    /**
+     * Pay the Invoice.
+     */
+    public function pay(): RedirectionForm
+    {
+        $payUrl = $this->settings->apiPaymentUrl.$this->invoice->getTransactionId();
+
+        if ('direct' == strtolower($this->settings->mode)) {
+            $payUrl .= '/direct';
+        }
+
+        return $this->redirectWithForm($payUrl);
+    }
+
+    /**
+     * Verify payment.
+     *
+     * @throws GuzzleException
+     * @throws InvalidPaymentException
+     */
+    public function verify(): ReceiptInterface
+    {
+        $successFlag = Request::input('success');
+        $status = Request::input('status');
+        $orderId = Request::input('orderId');
+        $transactionId = $this->invoice->getTransactionId() ?? Request::input('trackId');
+
+        if (1 != $successFlag) {
+            $message = $this->getVerifyErrorMessage($status);
+            $this->notVerified($message, $status);
+        }
+
+        // start verfication
+        $data = [
+            'merchant' => $this->settings->merchantId, // required
+            'trackId' => $transactionId, // required
+        ];
+
+        $response = $this->client->request(
+            'POST',
+            $this->settings->apiVerificationUrl,
+            ['json' => $data, 'http_errors' => false]
+        );
+
+        $body = json_decode($response->getBody()->getContents(), false);
+
+        /** @var Payment $payment */
+        $payment = $this->invoice->getDetail('payment');
+        if (null !== $payment) {
+            event(new GatewayResponseReceived(
+                $payment,
+                $body,
+                'Verify response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
+        }
+
+        /*
+         * Result 100 for verified
+         * Result 201 for already verified.
+         */
+        if (!in_array($body->result, [100, 201])) {
+            $this->notVerified($body->message, $body->result);
+        }
+
+        return $this->createReceipt($body->refNumber ?? ($payment->ref_id ?? null));
+    }
+
+    /**
+     * Generate the payment's receipt.
+     *
+     * @return Receipt
+     */
+    protected function createReceipt($referenceId)
+    {
+        return new Receipt('Zibal', $referenceId);
     }
 
     /**
@@ -128,8 +202,6 @@ class CustomZibal extends Driver
      * is needed is to add parameter name to $optionalParameters
      * array.
      *
-     * @param $data
-     *
      * @return array
      */
     private function checkOptionalDetails($data)
@@ -140,7 +212,7 @@ class CustomZibal extends Driver
             'allowedCards',
             'feeMode',
             'percentMode',
-            'multiplexingInfos'
+            'multiplexingInfos',
         ];
 
         foreach ($optionalParameters as $parameter) {
@@ -154,76 +226,6 @@ class CustomZibal extends Driver
         return $data;
     }
 
-    /**
-     * Pay the Invoice
-     *
-     * @return RedirectionForm
-     */
-    public function pay(): RedirectionForm
-    {
-        $payUrl = $this->settings->apiPaymentUrl . $this->invoice->getTransactionId();
-
-        if (strtolower($this->settings->mode) == 'direct') {
-            $payUrl .= '/direct';
-        }
-
-        return $this->redirectWithForm($payUrl);
-    }
-
-    /**
-     * Verify payment
-     *
-     * @return ReceiptInterface
-     *
-     * @throws GuzzleException
-     * @throws InvalidPaymentException
-     */
-    public function verify(): ReceiptInterface
-    {
-        $successFlag = Request::input('success');
-        $status = Request::input('status');
-        $orderId = Request::input('orderId');
-        $transactionId = $this->invoice->getTransactionId() ?? Request::input('trackId');
-
-        if ($successFlag != 1) {
-            $message = $this->getVerifyErrorMessage($status);
-            $this->notVerified($message, $status);
-        }
-
-        //start verfication
-        $data = [
-            "merchant" => $this->settings->merchantId, //required
-            "trackId" => $transactionId, //required
-        ];
-
-        $response = $this->client->request(
-            'POST',
-            $this->settings->apiVerificationUrl,
-            ["json" => $data, "http_errors" => false]
-        );
-
-        $body = json_decode($response->getBody()->getContents(), false);
-        /** @var \App\Modules\SalesFlow\Payment\Entities\Payment $payment */
-        $payment = $this->invoice->getDetail('payment');
-        if (null !== $payment) {
-            event(new GatewayResponseReceived(
-                $payment,
-                $body,
-                'Verify response at: ' . Carbon::now()->format('Y-m-d H:i:s')
-            ));
-        }
-
-        /**
-         * Result 100 for verified
-         * Result 201 for already verified.
-         */
-        if (!in_array($body->result, [100, 201])) {
-            $this->notVerified($body->message, $body->result);
-        }
-
-        return $this->createReceipt($body->refNumber ?? ($payment->ref_id ?? null));
-    }
-
     private function getVerifyErrorMessage(mixed $status)
     {
         $status = is_numeric($status) ? (int) $status : $status;
@@ -235,10 +237,8 @@ class CustomZibal extends Driver
     }
 
     /**
-     * Trigger an exception
+     * Trigger an exception.
      *
-     * @param string $message
-     * @param int $code
      * @throws InvalidPaymentException
      */
     private function notVerified(string $message, int $code = 0)
@@ -248,17 +248,5 @@ class CustomZibal extends Driver
         }
 
         throw new InvalidPaymentException('خطای ناشناخته ای رخ داده است.', $code);
-    }
-
-    /**
-     * Generate the payment's receipt
-     *
-     * @param $referenceId
-     *
-     * @return Receipt
-     */
-    protected function createReceipt($referenceId)
-    {
-        return new Receipt('Zibal', $referenceId);
     }
 }
