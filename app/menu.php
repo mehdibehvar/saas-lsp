@@ -172,7 +172,12 @@ $menus = [
         ['icon' => 'si-import-3-r', 'title' => 'درون‌ریز وردپرس', 'url' => safe_route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Supervisor],
         ['icon' => 'si-modules-r', 'title' => 'مدیریت ماژول‌ها', 'url' => safe_route('platform.module.list'), 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-activity-r', 'title' => 'مانیتورینگ', 'url' => safe_route('platform.monitoring.management'), 'min_access' => RoleLevel::Reader],
-        modules('switcher') ? ["icon" => "si-server-r", "title" => "سوییچر", "url" => safe_route('core.switcher.index'), 'sub_module' => 'switcher', 'min_access' => RoleLevel::Supervisor] : [],
+        [
+            'icon'       => 'si-server-r',
+            'title'      => 'سوییچر',
+            'url'        => route('core.switcher.index'),
+            'min_access' => RoleLevel::Supervisor,
+        ],
     ],
 ];
 $activeModules = modules()->keyBy('slug')->toArray();

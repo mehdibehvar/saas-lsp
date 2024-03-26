@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Core\Platform\Entities\Platform;
-use App\Core\Platform\Services\PlatformService;
+use App\Services\Switchers\Switcher;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -47,16 +47,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->switchToActiveDatabase();
         //        Relation::enforceMorphMap([
         //            'cms_posts' => Post::class,
         //            'lms_products' => Product::class,
         //            'lms_product_items' => ProductItem::class,
         //        ]);
 
-        #######################################################################
-        # WARNING: never put static here! macro can not access static function
-        #######################################################################
-        Vite::macro('image', function (string $asset) {
+        // ######################################################################
+        // WARNING: never put static here! macro can not access static function
+        // ######################################################################
+        Vite::macro('image', static function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {
@@ -128,5 +129,10 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             \URL::forceScheme('https');
         }
+    }
+    
+    private function switchToActiveDatabase(): void
+    {
+        Switcher::databases()->applyActiveDatabase();
     }
 }
