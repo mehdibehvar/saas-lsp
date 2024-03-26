@@ -10,12 +10,8 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 
 class CustomHasMany extends Relation
 {
-    protected $baseConstraints;
-
-    public function __construct(Builder $query, Model $parent, Closure $baseConstraints)
+    public function __construct(Builder $query, Model $parent, private Closure $baseConstraints)
     {
-        $this->baseConstraints = $baseConstraints;
-
         parent::__construct($query, $parent);
     }
 
@@ -31,11 +27,29 @@ class CustomHasMany extends Relation
 
     public function initRelation(array $models, $relation)
     {
+        foreach ($models as $model) {
+            $model->setRelation(
+                $relation,
+                $this->related->newCollection()
+            );
+        }
+
         return $models;
     }
 
     public function match(array $models, Collection $results, $relation)
     {
+        if ($results->isEmpty()) {
+            return $models;
+        }
+
+        foreach ($models as $model) {
+            $model->setRelation(
+                $relation,
+                $results
+            );
+        }
+
         return $models;
     }
 
