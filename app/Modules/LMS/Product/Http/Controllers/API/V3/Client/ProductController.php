@@ -23,6 +23,7 @@ use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
@@ -30,6 +31,7 @@ use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends BaseClientAPIController
 {

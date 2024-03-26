@@ -10,13 +10,12 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 
 class CustomHasOne extends Relation
 {
+    protected $query;
 
-    protected $baseConstraints;
+    protected $parent;
 
-    public function __construct(Builder $query, Model $parent, Closure $baseConstraints)
+    public function __construct(Builder $query, Model $parent, private Closure $baseConstraints)
     {
-        $this->baseConstraints = $baseConstraints;
-
         parent::__construct($query, $parent);
     }
 
@@ -32,16 +31,34 @@ class CustomHasOne extends Relation
 
     public function initRelation(array $models, $relation)
     {
+        foreach ($models as $model) {
+            $model->setRelation(
+                $relation,
+                $this->related->newCollection()
+            );
+        }
+
         return $models;
     }
 
     public function match(array $models, Collection $results, $relation)
     {
+        if ($results->isEmpty()) {
+            return $models;
+        }
+
+        foreach ($models as $model) {
+            $model->setRelation(
+                $relation,
+                $results->first()
+            );
+        }
+
         return $models;
     }
 
     public function getResults()
     {
-        return $this->first();
+        return $this->query->first();
     }
 }

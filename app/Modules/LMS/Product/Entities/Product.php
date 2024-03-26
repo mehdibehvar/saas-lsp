@@ -49,6 +49,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -287,8 +288,11 @@ class Product extends BaseModel
 
     public function productGifts(): CustomHasMany
     {
-        return $this->customHasMany(Product::class, fn ($relation) =>
-            $relation->getQuery()->whereIn('lms_products.id', $this->gift_products_ids)
+        $productTable = $this->getTable();
+        return $this->customHasMany(Product::class, fn ($query) =>
+            $query->join('lms_products as p2', fn ($join) =>
+                $join->on(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CAST(p2.id AS CHAR))"), '=', DB::raw('1'))
+            )->select('p2.*')
         );
     }
 
