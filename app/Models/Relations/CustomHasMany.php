@@ -10,8 +10,13 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 
 class CustomHasMany extends Relation
 {
-    public function __construct(Builder $query, Model $parent, private Closure $baseConstraints)
-    {
+    public function __construct(
+        Builder $query,
+        Model $parent,
+        private Closure $baseConstraints,
+        private string $foreignKey,
+        private string $localKey
+    ) {
         parent::__construct($query, $parent);
     }
 
@@ -22,6 +27,10 @@ class CustomHasMany extends Relation
 
     public function addEagerConstraints(array $models)
     {
+        $ids = collect($models)->pluck($this->localKey)->toArray();
+
+        $this->query->whereIn($this->related->getTable().'.'.$this->localKey, $ids);
+
         return $models;
     }
 
@@ -46,7 +55,7 @@ class CustomHasMany extends Relation
         foreach ($models as $model) {
             $model->setRelation(
                 $relation,
-                $results
+                $results->whereIn($this->localKey, data_get($model->toArray(), $this->foreignKey, []))
             );
         }
 
