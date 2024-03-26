@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace Database\Seeders;
 
 use App\Core\Access\Entities\Role;
@@ -33,10 +48,8 @@ class ProductionSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         Cache::clear();
         // *****
@@ -50,52 +63,68 @@ class ProductionSeeder extends Seeder
             PositionSeeder::class,
         ]);
 
-        $god = User::firstOrCreate(['mobile' => '09129619077'], [
-            'real_name' => 'خدای پلتفرم',
-            'display_name' => 'خدای پلتفرم',
-            'email' => 'god@loghman.solutions',
+        $god = User::firstOrCreate([
             'mobile' => '09129619077',
-            'password' => Hash::make('U7qkmbDKKD6jFIRTrymzh6XduebqKjuB'),
-            'meta' => ['mobile_verified' => true, 'email_verified' => true],
+        ], [
+            'real_name'    => 'خدای پلتفرم',
+            'display_name' => 'خدای پلتفرم',
+            'email'        => 'god@loghman.solutions',
+            'mobile'       => '09129619077',
+            'password'     => Hash::make('U7qkmbDKKD6jFIRTrymzh6XduebqKjuB'),
+            'meta'         => [
+                'mobile_verified' => true,
+                'email_verified'  => true,
+            ],
         ]);
 
-        $position = Position::query()->updateOrCreate(['id' => 42], [
-            'name_fa' => 'مالک پلتفرم',
-            'name_en' => 'platform_owner',
+        $position = Position::query()->updateOrCreate([
+            'id' => 42,
+        ], [
+            'name_fa'   => 'مالک پلتفرم',
+            'name_en'   => 'platform_owner',
             'is_hiring' => 0,
-            'hidden' => true,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'hidden'    => true,
+            'meta'      => '{"min_salary": 10000, "max_salary": 10000}',
+            'roles'     => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
         ]);
 
-        Employee::firstOrCreate(['user_id' => $god->id], [
-            'full_name' => $god->real_name,
+        Employee::firstOrCreate([
             'user_id' => $god->id,
-            'salary' => 1000000,
+        ], [
+            'full_name'     => $god->real_name,
+            'user_id'       => $god->id,
+            'salary'        => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
-            'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'status'        => EmployeeStatus::Hired->value,
+            'position_id'   => $position->id,
         ]);
 
         $employeeService = new EmployeeService($god, EmployeeDTO::fromRequest(Request::capture()));
         $employeeService->assignPermissions(Position::find($position->id)->roles);
 
-        $mgazori = User::firstOrCreate(['mobile' => '09125029564'], [
-            'real_name' => 'محمد گازری',
-            'display_name' => 'محمد گازری',
-            'email' => 'mgazorii@gmail.com',
+        $mgazori = User::firstOrCreate([
             'mobile' => '09125029564',
-            'password' => Hash::make('11mgCX3ihhVV4flxVvRVhyeakq6TNItn'),
-            'meta' => ['mobile_verified' => true, 'email_verified' => true],
+        ], [
+            'real_name'    => 'محمد گازری',
+            'display_name' => 'محمد گازری',
+            'email'        => 'mgazorii@gmail.com',
+            'mobile'       => '09125029564',
+            'password'     => Hash::make('11mgCX3ihhVV4flxVvRVhyeakq6TNItn'),
+            'meta'         => [
+                'mobile_verified' => true,
+                'email_verified'  => true,
+            ],
         ]);
 
-        Employee::firstOrCreate(['user_id' => $mgazori->id], [
-            'full_name' => $mgazori->real_name,
+        Employee::firstOrCreate([
             'user_id' => $mgazori->id,
-            'salary' => 1000000,
+        ], [
+            'full_name'     => $mgazori->real_name,
+            'user_id'       => $mgazori->id,
+            'salary'        => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
-            'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
+            'status'        => EmployeeStatus::Hired->value,
+            'position_id'   => $position->id,
         ]);
 
         $employeeService = new EmployeeService($mgazori, EmployeeDTO::fromRequest(Request::capture()));
@@ -114,8 +143,7 @@ class ProductionSeeder extends Seeder
             MonitoringSettingsSeeder::class,
             BPMSSettingsSeeder::class,
             CustomStatusTableSeeder::class,
-            ThemesTableSeeder::class
+            ThemesTableSeeder::class,
         ]);
-
     }
 }

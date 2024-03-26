@@ -16,6 +16,8 @@ declare(strict_types = 1);
  */
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\User\Entities\User;
+use App\Services\Switchers\Switcher;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -30,7 +32,9 @@ Route::get('/lottory/start', static function () {
 })->name('lottory.start');
 
 Route::post('uikit-response', static function () {
-    return JsonResponse::success('', ['html' => view('uikit.response')->render()]);
+    return JsonResponse::success('', [
+        'html' => view('uikit.response')->render(),
+    ]);
 })->name('uikit.response');
 
 Route::get('home', static function () {
@@ -61,7 +65,7 @@ Route::get('/ui-shortlinks', static function () {
     return view('modules.core.shortlinks-ui.modal');
 });
 
-Route::get('/lsp-public-routes', function() {
+Route::get('/lsp-public-routes', static function () {
     $has = Auth::user()->hasPosition([
         'developer',
         'dev_team_lead',
@@ -69,9 +73,21 @@ Route::get('/lsp-public-routes', function() {
         'system_admin',
     ]);
 
-    if(!$has) {
+    if (!$has) {
         return response('', Response::HTTP_FORBIDDEN);
     }
 
     return view('status.public_routes');
 })->middleware('auth:api')->name('status');
+
+Route::get('test', static function (): void {
+    dd(config('database.default'), config('database.connections.custom'), User::all());
+});
+
+Route::get('test2/{slug}', static function ($slug): void {
+    Switcher::databases()->changeActiveDatabase($slug);
+});
+
+Route::get('test3', static function (): void {
+    dd(Switcher::databases()->getActiveDatabase());
+});
