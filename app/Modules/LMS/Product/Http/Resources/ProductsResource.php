@@ -4,7 +4,7 @@ namespace App\Modules\LMS\Product\Http\Resources;
 
 use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\Marketing\Campaign\Services\CampaignService;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -19,11 +19,12 @@ class ProductsResource extends JsonResource
         $campaignData = [];
         $finalPrice = $this->resource->price;
         if ($request->routeIs('api.lms.product.find')) {
-            $campaignData = Campaign::getPrimaryCampaign(
+            $campaignData = CampaignService::getPrimaryCampaign(
                 $this->resource->getTable(),
-                $this->resource->id
+                [$this->resource->id]
             );
-            if (!empty($campaignData)) {
+            if ($campaignData->isNotEmpty()) {
+                $campaignData = $campaignData->first();
                 $finalPrice = CouponUtility::applyOnPrice(
                     $this->resource->price,
                     $campaignData['coupon_type'],
