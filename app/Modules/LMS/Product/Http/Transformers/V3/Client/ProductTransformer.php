@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -29,6 +29,7 @@ use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DurationTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
+use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
@@ -56,6 +57,7 @@ class ProductTransformer extends BaseTransformer
     ];
 
     protected array $additionalFields = [
+        'totalGiftsPrice',
         'landing_logo',
         'meta',
     ];
@@ -166,6 +168,11 @@ class ProductTransformer extends BaseTransformer
     public function addLandingLogo(Product $product): ?string
     {
         return setting('logo_url');
+    }
+
+    public function addTotalGiftsPrice(Product $product): array|Collection
+    {
+        return (new PriceTransformer($this->request))->transform($product->productGifts->sum('price'));
     }
 
     public function addMeta(Product $product)
