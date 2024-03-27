@@ -292,7 +292,7 @@ class Product extends BaseModel
         return $this->customHasMany(Product::class, fn ($query) =>
             $query->join('lms_products as p2', fn ($join) =>
                 $join->on(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CAST(p2.id AS CHAR))"), '=', DB::raw('1'))
-            )->select('p2.*')
+            )->select('p2.*'), 'id', 'gift_products.products'
         );
     }
 

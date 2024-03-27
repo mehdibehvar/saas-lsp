@@ -14,7 +14,13 @@ class CustomHasOne extends Relation
 
     protected $parent;
 
-    public function __construct(Builder $query, Model $parent, private Closure $baseConstraints)
+    public function __construct(
+        Builder $query,
+        Model $parent,
+        private Closure $baseConstraints,
+        private string $foreignKey,
+        private string $localKey
+    )
     {
         parent::__construct($query, $parent);
     }
@@ -26,6 +32,10 @@ class CustomHasOne extends Relation
 
     public function addEagerConstraints(array $models)
     {
+        $ids = collect($models)->pluck($this->localKey)->toArray();
+
+        $this->query->whereIn($this->related->getTable().'.'.$this->localKey, $ids);
+
         return $models;
     }
 
@@ -34,7 +44,7 @@ class CustomHasOne extends Relation
         foreach ($models as $model) {
             $model->setRelation(
                 $relation,
-                $this->related->newCollection()
+                $this->related->newCollection()->first()
             );
         }
 
@@ -50,7 +60,7 @@ class CustomHasOne extends Relation
         foreach ($models as $model) {
             $model->setRelation(
                 $relation,
-                $results->first()
+                $results->where($this->localKey, data_get($model->toArray(), $this->foreignKey, []))->first()
             );
         }
 
