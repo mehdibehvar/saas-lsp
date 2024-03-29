@@ -49,6 +49,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -287,8 +288,13 @@ class Product extends BaseModel
 
     public function productGifts(): CustomHasMany
     {
-        return $this->customHasMany(Product::class, fn ($relation) =>
-            $relation->getQuery()->whereIn('lms_products.id', $this->gift_products_ids)
+        $productTable = $this->getTable();
+        return $this->customHasMany(Product::class, fn ($query) =>
+            $query->join('lms_products as p2', fn ($join) =>
+                $join->on(fn ($query) => $query
+                    ->whereRaw(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CAST(p2.id AS CHAR))"))
+                    ->orWhereRaw(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CONCAT('\"' ,CAST(p2.id AS CHAR), '\"'))")))
+            )->select('p2.*'), 'id', 'gift_products.products'
         );
     }
 
@@ -675,48 +681,5 @@ class Product extends BaseModel
             })
             ->orderByDesc('value')
             ->limit(1);
-    }
-
-    public function relatedCampaign(): MorphToMany
-    {
-        $campaignTable = (new Campaign())->getMorphClass();
-        $couponTable   = (new Coupon())->getMorphClass();
-        $now           = now();
-
-        return $this->primaryCoupon()
-            ->select(["$campaignTable.*"])
-            ->join($campaignTable, "$campaignTable.id", '=', "$couponTable.owner_id")
-            ->where("$couponTable.owner_type", '=', $campaignTable)
-            ->where("$campaignTable.is_active", '=', true)
-            ->whereDate("$campaignTable.starts_at", '<=', $now)
-            ->whereDate("$campaignTable.ends_at", '>=', $now)
-            ->orderBy("$campaignTable.ends_at", 'ASC');
-    }
-
-    public function primaryCampaign(): CustomHasOne
-    {
-        $couponsIds = $this->coupons->pluck('id')->toArray();
-
-        return $this->customHasOne(Campaign::class, function ($query) use ($couponsIds){
-            $campaignTable = (new Campaign())->getMorphClass();
-            $couponTable   = (new Coupon())->getMorphClass();
-            $now           = now();
-
-            $query
-                ->join($couponTable, function ($join) use ($couponTable, $campaignTable) {
-                    $join
-                        ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")
-                        ->where("{$couponTable}.owner_type", '=', $campaignTable)
-                        ->where("{$couponTable}.available_count", '>', 0);
-                })
-                ->when($couponsIds, function ($query) use ($couponTable, $couponsIds){
-                    $query->whereIn("{$couponTable}.id", $couponsIds);
-                })
-                ->where("{$campaignTable}.is_active", '=', true)
-                ->whereDate("{$campaignTable}.starts_at", '<=', $now)
-                ->whereDate("{$campaignTable}.ends_at", '>=', $now)
-                ->orderByDesc("{$couponTable}.value")
-                ->orderBy("{$campaignTable}.ends_at", 'ASC');
-        });
     }
 }

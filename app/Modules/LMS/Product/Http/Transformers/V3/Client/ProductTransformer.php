@@ -62,10 +62,7 @@ class ProductTransformer extends BaseTransformer
 
     protected array $fieldsTransformer = [
         'attachment_duration_sum' => DurationTransformer::class,
-    ];
-
-    protected array $defaultIncludes = [
-        'primaryCampaign',
+        'primaryCampaign' => CampaignTransformer::class,
     ];
 
     public function includePublishedItems(Product $product): Collection
@@ -136,13 +133,6 @@ class ProductTransformer extends BaseTransformer
         $primaryCoupon = $product->primaryCoupon()->first();
 
         return $this->item($primaryCoupon, new CouponTransformer($this->request), 'primaryCoupon');
-    }
-
-    public function includePrimaryCampaign(Product $product): Item
-    {
-        $primaryCampaign = $product->primaryCampaign;
-
-        return $this->item($primaryCampaign, new CampaignTransformer($this->request), 'primaryCampaign');
     }
 
     public function includeTeacherFaculty(Product $product): Collection
