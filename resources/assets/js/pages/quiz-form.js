@@ -101,8 +101,9 @@ $(function () {
 
     $(document).on('click', '.add-answer', function (e) {
         e.preventDefault();
-        $(this).parent().addClass('d-none')
-        $(this).parent().parent().find('.answer.d-none').removeClass('d-none');
+        $(this).find('.icon').toggleClass('si-plus-r');
+        $(this).find('.icon').toggleClass('si-cross-r');
+        $(this).parent().parent().find('.answer').toggleClass('d-none');
     });
 
     $(document).on('change', '.max_range_ratingbar', function () {
