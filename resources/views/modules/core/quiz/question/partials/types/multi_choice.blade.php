@@ -6,6 +6,7 @@
 
 <div class="col-lg-4">
     <div class="row">
+        @relativeInclude('_common_inputs')
         @isset($question->payload['options'])
             @foreach ($question->payload['options'] as $key => $option)
                 <div class="col-12 option">
@@ -39,8 +40,11 @@
         @endisset
 
         @if (!isset($question) || !$question->is_active)
-            <div class="col-12 mb-4">
-                <a href="#" class="mb-2 text-primary fs-13 add-option">افزودن گزینه</a>
+            <div class="col-12 mb-4 d-flex justify-content-end">
+                <button type="button"  class="btn-success sm  my-2 add-option">
+                    <i class="icon si-plus-r"></i>
+                    افزودن گزینه
+                </button>
             </div>
         @endif
     </div>

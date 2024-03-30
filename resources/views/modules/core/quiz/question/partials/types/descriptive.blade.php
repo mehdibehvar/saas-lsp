@@ -5,6 +5,7 @@
 </div>
 <div class="col-lg-4">
     <div class="row">
+        @relativeInclude('_common_inputs')
         <div class="col-12">
             <div class="input-group">
                 <label>حداقل تعداد کلمات</label>
