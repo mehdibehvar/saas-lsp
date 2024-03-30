@@ -1,0 +1,81 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Core\User\Entities\User;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\HR\Shared\Services\EmployeeService;
+use Illuminate\Database\Seeder;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
+
+class UsersSeeder extends Seeder
+{
+    private array $usersData = [
+        [
+            'real_name'    => 'خدای پلتفرم',
+            'display_name' => 'خدای پلتفرم',
+            'email'        => 'god@loghman.solutions',
+            'mobile'       => '09129619077',
+            'password'     => 'U7qkmbDKKD6jFIRTrymzh6XduebqKjuB',
+            'meta'         => ['mobile_verified' => true, 'email_verified' => true],
+        ],
+        [
+            'real_name'    => 'محمد گازری',
+            'display_name' => 'محمد گازری',
+            'email'        => 'mgazorii@gmail.com',
+            'mobile'       => '09125029564',
+            'password'     => '11mgCX3ihhVV4flxVvRVhyeakq6TNItn',
+            'meta'         => ['mobile_verified' => true, 'email_verified' => true],
+        ],
+        [
+            'real_name'    => 'حسین دادخواه',
+            'display_name' => 'حسین دادخواه',
+            'email'        => 'dadkhah.ir+planet@gmail.com',
+            'mobile'       => '09338505002',
+            'password'     => '11mgCcsa3ihhVV4flxVvRVhyeakq6TNItn',
+            'meta'         => ['mobile_verified' => true, 'email_verified' => true],
+        ],
+    ];
+
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        Cache::clear();
+
+        $platformOwner = Position::query()->where('name_en', 'platform_owner')->first();
+        foreach ($this->usersData as $userInfo) {
+            $user = User::query()->where(function ($q) use ($userInfo) {
+                return $q->orWhere('email', $userInfo['email'])
+                    ->orWhere('mobile', $userInfo['mobile']);
+            });
+
+            if (!$user || is_null($user)) {
+                $userInfo['password'] = Hash::make($userInfo['password']);
+                
+                $user = User::create($userInfo);
+                Employee::firstOrCreate(['user_id' => $user->id], [
+                    'full_name'     => $user->real_name,
+                    'user_id'       => $user->id,
+                    'salary'        => 1000000,
+                    'contract_type' => EmployeeContractType::FullTime->value,
+                    'status'        => EmployeeStatus::Hired->value,
+                    'position_id'   => $platformOwner->id,
+                ]);
+
+                $employeeService = new EmployeeService($user, EmployeeDTO::fromRequest(Request::capture()));
+                $employeeService->assignPermissions(Position::find($platformOwner->id)->roles);
+            }
+        }
+
+    }
+}
