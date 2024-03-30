@@ -1,24 +1,22 @@
 @extends('layouts.base')
 @section('title', $currentDashboard->title)
 @section('breadcrumb')
-    @component('Component::breadcrumbs', ['withoutDashboard'=>true])
+    @component('Component::breadcrumbs', ['withoutDashboard' => true])
         @slot('items', [$currentDashboard->title])
     @endcomponent
 @endsection
 @section('header')
     <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/custom/hlms/style.scss') }}">
 @endsection
-
 @section('content')
     <div class="dash-content p-stable" id="app">
         <section class="parent">
 
             @include('modules.dashboard.components.selector')
-{{--            <x-dashboard-selector :current="$currentDashboard->slug"/>--}}
 
-            @foreach($widgets as $widget)
-{{--                <x-dynamic-component :component="$widget"/>--}}
-                <v-widget-manager url="{{route('dashboard.widget', ['dashboard' => $currentDashboard, 'widget' => $widget])}}">
+            @foreach ($widgets as $widget)
+                <v-widget-manager
+                    url="{{ route('dashboard.widget', ['dashboard' => $currentDashboard, 'widget' => $widget]) }}">
                 </v-widget-manager>
             @endforeach
         </section>
@@ -26,7 +24,7 @@
 @endsection
 
 @section('footer')
-   <div class="sticky-action d-none">
+    <div class="sticky-action d-none">
         <button class="action-btn btn-white btn-circle si-filter-2 m-0"></button>
         <div class="action-content card">
             <div class="card-info">
@@ -53,6 +51,6 @@
     </div>
 
     @include('Script::swiper')
-    @include("Script::vue-template")
+    @include('Script::vue-template')
     @include('Script::date-picker')
 @endsection
