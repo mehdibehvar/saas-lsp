@@ -1,47 +1,54 @@
-<div class="col-12">
+<div class="col-lg-8">
     <textarea name="question" class="editor" placeholder="متن سوال"
               data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
               data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>
-
-<div class="col-lg-4 col-12">
-    <div class="input-group">
-        <label>حداقل تعداد کلمات</label>
-        <input type="number" name="payload[min_words]" value="{{ $question->payload['min_words'] ?? 10 }}">
-    </div>
-</div>
-
-<div class="col-lg-4 col-12">
-    <div class="input-group">
-        <label>حداکثر تعداد کلمات</label>
-        <input type="number" name="payload[max_words]" value="{{ $question->payload['max_words'] ?? 1000 }}">
-    </div>
-</div>
-
-<div class="col-lg-4 col-12 d-flex">
-    <a href="#" class="add-answer me-auto text-primary fw-600 fs-14">
-        <i class="si-plus-r"></i>
-        <span>افزودن پاسخ صحیح این سوال</span>
-    </a>
-</div>
-
-<div class="col-12 d-none answer">
-    <p class="mt-3">درصورتی که پاسخ صحیح را بصورت ویدئویی ضبط کرده‌اید آن را از آیکون آپلود ویدئو در نوار بالای ادیتور در متن قرار دهید.</p>
-    <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید"
-              data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-              data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->answer_description ?? '' !!}</textarea>
-    <div class="col-lg-6 col-12 mt-3">
-        <div class="input-group">
-            <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
-            <select name="payload[correct_answer_display_time]">
-                <option value="false">عدم نمایش پاسخ به کاربر</option>
-                <option value="0">بلافاصله پس از ارسال پاسخ</option>
-                <option value="3600">یک ساعت پس از ارسال پاسخ</option>
-                <option value="10800">سه ساعت پس از ارسال پاسخ</option>
-                <option value="21600">شش ساعت پس از ارسال پاسخ</option>
-                <option value="43200">یک روز پس از ارسال پاسخ</option>
-                <option value="129600">سه روز پس از ارسال پاسخ</option>
-            </select>
+<div class="col-lg-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="input-group">
+                <label>حداقل تعداد کلمات</label>
+                <input type="number" name="payload[min_words]" value="{{ $question->payload['min_words'] ?? 10 }}">
+            </div>
+        </div>
+        
+        <div class="col-12">
+            <div class="input-group">
+                <label>حداکثر تعداد کلمات</label>
+                <input type="number" name="payload[max_words]" value="{{ $question->payload['max_words'] ?? 1000 }}">
+            </div>
         </div>
     </div>
 </div>
+<div class="col-12">
+    <div class="row">
+        <div class="col-12 d-flex">
+            <button  class="add-answer me-auto text-primary fw-600 fs-14">
+                <i class="icon si-plus-r"></i>
+                <span>افزودن پاسخ صحیح این سوال</span>
+            </button>
+        </div>
+        
+        <div class="col-12 answer d-none">
+            <p class="mt-3">درصورتی که پاسخ صحیح را بصورت ویدئویی ضبط کرده‌اید آن را از آیکون آپلود ویدئو در نوار بالای ادیتور در متن قرار دهید.</p>
+            <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید"
+                      data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
+                      data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->answer_description ?? '' !!}</textarea>
+            <div class="col-lg-6 col-12 mt-3">
+                <div class="input-group">
+                    <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
+                    <select name="payload[correct_answer_display_time]">
+                        <option value="false">عدم نمایش پاسخ به کاربر</option>
+                        <option value="0">بلافاصله پس از ارسال پاسخ</option>
+                        <option value="3600">یک ساعت پس از ارسال پاسخ</option>
+                        <option value="10800">سه ساعت پس از ارسال پاسخ</option>
+                        <option value="21600">شش ساعت پس از ارسال پاسخ</option>
+                        <option value="43200">یک روز پس از ارسال پاسخ</option>
+                        <option value="129600">سه روز پس از ارسال پاسخ</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
