@@ -12,7 +12,7 @@ class QuizFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Quiz::query();
+        $this->query = Quiz::query()->has('entity');
     }
 
     public function search(?string $searchKey): static

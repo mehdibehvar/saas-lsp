@@ -23,7 +23,7 @@ class UpdateVideoDurationJob implements ShouldQueue
         $payload['attachment_duration_sum'] = $this->productItem->attachments()->sum('duration');
 
         $this->productItem->update([
-            'payload' => json_encode($payload),
+            'payload' => $payload,
         ]);
 
         UpdateChapterDurationJob::dispatch($this->productItem->parent);

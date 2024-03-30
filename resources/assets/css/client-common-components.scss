@@ -53,3 +53,13 @@
     @import "components/toast/xs";
     @import "components/page-editor/xs";
 }
+body{
+    -moz-font-feature-settings: "ss02";
+    -webkit-font-feature-settings: "ss02";
+    font-feature-settings: "ss02";
+}
+input{
+    -moz-font-feature-settings: inherit;
+    -webkit-font-feature-settings: inherit;
+    font-feature-settings:inherit;
+}

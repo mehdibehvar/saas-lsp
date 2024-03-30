@@ -3,10 +3,10 @@
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
-use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\PaymentTransformer;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Admin\PaymentStoreRequest;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Admin\PaymentUpdateRequest;
+use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\PaymentTransformer;
+use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use Illuminate\Http\JsonResponse;
 
 class PaymentController extends BaseAdminAPIController

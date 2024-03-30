@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Core\BPMS\Entities\Task;
+use App\Models\BaseModel;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
-use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
 /**
@@ -27,6 +27,7 @@ use Illuminate\Support\Collection;
  * @property string $card_number
  * @property string $ref_id
  * @property array $error_messages
+ * @property array $gateway_responses
  * @property string $error_code
  * @property PaymentStatus $status
  * @property PaymentSourceDevice $source_device
@@ -53,6 +54,7 @@ class Payment extends BaseModel
         'source_device' => PaymentSourceDevice::class,
         'error_code' => PaymentErrorCode::class,
         'params' => 'array',
+        'gateway_responses' => 'array',
         'error_messages' => 'array'
     ];
 
@@ -115,6 +117,21 @@ class Payment extends BaseModel
         $errors = $this->error_messages;
         $errors[] = $message;
         $this->error_messages = $errors;
+
+        return $this;
+    }
+
+    public function addGatewayResponse(array|object $response, ?string $description = null)
+    {
+        $responses = $this->gateway_responses;
+        $response = (array)$response;
+        $response['received_at'] = now()->format('Y-m-d H:i:s');
+        if (null !== $description) {
+            $responses[$description] = $response;
+        } else {
+            $responses[] = $response;
+        }
+        $this->gateway_responses = $responses;
 
         return $this;
     }

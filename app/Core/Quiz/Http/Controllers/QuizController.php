@@ -67,7 +67,7 @@ class QuizController
                     'created_by' => UserService::userId(),
                     'type' => $data['type'] ?? QuizType::Hybrid->value,
                 ]
-            );
+            )->fresh();
 
         $questions = (new QuestionFilter())
             ->where('quiz_id', '=', $quiz->id)

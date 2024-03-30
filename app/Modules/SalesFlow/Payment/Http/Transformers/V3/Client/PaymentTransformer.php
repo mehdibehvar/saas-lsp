@@ -2,14 +2,13 @@
 
 namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client;
 
+use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
+use App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
-use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\GatewayTransformer;
-use App\Modules\Accounting\Http\Transformers\V3\Client\AccountingDocumentTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
 
 class PaymentTransformer extends BaseTransformer
 {

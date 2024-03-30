@@ -13,12 +13,11 @@
                 <span class="subtitle">پایان: {{ $portfolio->end_date_fa }}</span>
             </div>
 
-            <div class="list-col lg">
+            <div class="list-col full">
                 <span class="subtitle">{{ $portfolio->status->toPersian() }}</span>
-                @include('Component::progress-circle', [
-                    'class' => 'd-none d-sm-flex',
-                    'percent' => $portfolio->progress_percent
-                ])
+                <div class="progress sm mt-2" data-tooltip="{{$portfolio->progress_percent}}%" data-tooltip-uid="omipz72">
+                    <div class="progress-bar" role="progressbar" style="width: {{$portfolio->progress_percent}}%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
             </div>
         </div>
         <a href="{{ route('portfolio.edit', $portfolio->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

@@ -2,7 +2,7 @@
       action="{{ route('core.quiz.update', $quiz->getKey()) }}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id]) }}">
+           value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
     <input type="hidden" name="entity_type" value="{{ $quiz->entity_type }}">
     <input type="hidden" name="entity_id" value="{{ $quiz->entity_id }}">
     <input type="hidden" name="is_wrapper" value="{{ $quiz->is_wrapper }}">
@@ -26,7 +26,7 @@
 
                 <div class="col-xl-4 col-lg-6">
                     <div class="input-group">
-                        <label>حداقل درصد قبولی</label>
+                        <label>درصد قبولی</label>
                         <input type="number" name="passing_percent" min="0" max="100"
                                value="{{ $quiz->passing_percent ?? 70 }}">
                     </div>
@@ -34,8 +34,8 @@
 
                 <div class="col-xl-4 col-lg-6">
                     <div class="input-group">
-                        <label>محدودیت پاسخ گویی (دقیقه)</label>
-                        <input type="number" name="max_duration" min="0" max="10"
+                        <label>مدت زمان آزمون (دقیقه)</label>
+                        <input type="number" name="max_duration" min="0"
                                value="{{ isset($quiz->max_duration) ? ceil($quiz->max_duration / 60) : '' }}">
                     </div>
                 </div>
@@ -47,7 +47,7 @@
                 <div class="col-sm-8">
                     <label>
                         <input class="switch" type="checkbox"
-                               name="is_active" {{ ! isset($quiz) || $quiz->is_active ? 'checked="checked"' : '' }}>
+                               name="is_active" {{ $quiz->is_active ? 'checked="checked"' : '' }}>
                         <span>وضعیت فعال</span>
                     </label>
                 </div>

@@ -17,21 +17,24 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
-use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
-use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Relations\CustomHasMany;
+use App\Models\Relations\CustomHasOne;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -45,6 +48,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use App\Core\General\Utilities\Lang;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -260,36 +265,6 @@ class Product extends BaseModel
         return $this->id;
     }
 
-    // TODO remove this after fix faculty(teacher, mentor) list
-//    public function addMentor(int $mentorId): void
-//    {
-//        $faculty = $this->faculty ?? [];
-//
-//        if (\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-//            throw ProductApplicationException::mentorAlreadyExists();
-//        }
-//
-//        $faculty['mentors'][] = $mentorId;
-//
-//        $this->faculty = $faculty;
-//
-//        $this->save();
-//    }
-//
-//    public function removeMentor(int $mentorId): void
-//    {
-//        $faculty = $this->faculty ?? [];
-//
-//        if (!\in_array($mentorId, $faculty['mentors'] ?? [], true)) {
-//            throw ProductApplicationException::mentorDoesNotExists();
-//        }
-//        $faculty['mentors'] = array_diff($faculty['mentors'], [$mentorId]);
-//
-//        $this->faculty = $faculty;
-//
-//        $this->save();
-//    }
-
     public function itemsCount(string $itemType): int
     {
         // TODO: cache results
@@ -309,6 +284,18 @@ class Product extends BaseModel
         }
 
         return $this->items->where('type', $type)->sortBy('order')->first();
+    }
+
+    public function productGifts(): CustomHasMany
+    {
+        $productTable = $this->getTable();
+        return $this->customHasMany(Product::class, fn ($query) =>
+            $query->join('lms_products as p2', fn ($join) =>
+                $join->on(fn ($query) => $query
+                    ->whereRaw(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CAST(p2.id AS CHAR))"))
+                    ->orWhereRaw(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CONCAT('\"' ,CAST(p2.id AS CHAR), '\"'))")))
+            )->select('p2.*'), 'id', 'gift_products.products'
+        );
     }
 
     // Accessors
@@ -636,6 +623,11 @@ class Product extends BaseModel
         return $this->publishedItemsExceptChapterAndHeading()->where('is_demo', true);
     }
 
+    public function publishedEvents(): HasMany
+    {
+        return $this->publishedItems()->where('type', ProductItemType::Event);
+    }
+
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');
@@ -672,5 +664,22 @@ class Product extends BaseModel
     {
         return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher)
             ->where('lms_product_faculty.is_main', true);
+    }
+
+    public function coupons(): MorphToMany
+    {
+        return $this->morphToMany(Coupon::class, 'entity', 'salesflow_coupon_entities', 'entity_id');
+    }
+
+    public function primaryCoupon(): MorphToMany
+    {
+        return $this->coupons()
+            ->where('available_count', '>', 0)
+            ->orWhere(function (Builder $query){
+                $query->orWhereNull('must_have_entities')
+                    ->orWhereJsonContains('must_have_entities', []);
+            })
+            ->orderByDesc('value')
+            ->limit(1);
     }
 }

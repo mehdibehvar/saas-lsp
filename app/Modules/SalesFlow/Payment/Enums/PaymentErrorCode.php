@@ -8,6 +8,7 @@ enum PaymentErrorCode: int
     case VERIFY_FAILED = 1;
     case HASH_FAILED = 2;
     case PRICE_FAILED = 3;
+    case TECHNICAL_FAILED = 4;
 
     public function toPersian()
     {
@@ -16,6 +17,7 @@ enum PaymentErrorCode: int
             self::VERIFY_FAILED => 'خطا هنگام وریفای کردن',
             self::HASH_FAILED => 'خطا در اعتبار سنجی هش',
             self::PRICE_FAILED => 'خطا در مبلغ پرداختی و مبلغ سبد خرید',
+            self::TECHNICAL_FAILED => 'خطا در پیاده سازی',
         };
     }
 }

@@ -44,7 +44,7 @@ class TermRepository extends BaseRepository
     {
         $terms = [];
 
-        if (! in_array($mainCategory, $categories, true)) {
+        if ($mainCategory && ! in_array($mainCategory, $categories, true)) {
             $categories[] = $mainCategory;
         }
 

@@ -27,6 +27,8 @@ class UploadedFileDTO
 
     private ?int $entityId = null;
 
+    private ?AttachmentType $attachmentType = null;
+
     public function __construct(
         private readonly array $uploadedFile,
         private readonly int $userId
@@ -68,6 +70,18 @@ class UploadedFileDTO
         return $this;
     }
 
+    public function setType(AttachmentType $attachmentType): self
+    {
+        $this->attachmentType = $attachmentType;
+
+        return $this;
+    }
+
+    public function getType(): ?AttachmentType
+    {
+        return $this->attachmentType;
+    }
+
     public function toArray(): array
     {
         return [
@@ -77,7 +91,7 @@ class UploadedFileDTO
             'duration'       => $this->uploadedFile['duration'],
             'stream_service' => $this->uploadedFile['stream_service'],
             'stream_id'      => $this->uploadedFile['stream_id'],
-            'type'           => AttachmentType::getTypeByName(strtoupper($this->uploadedFile['type'])),
+            'type'           => $this->getType()                     ?? AttachmentType::getTypeByName(strtoupper($this->uploadedFile['type'])),
             'created_by'     => $this->uploadedFile['user_id'] ?? $this->userId,
             'payload'        => json_encode($this->uploadedFile['payload'] ?? []),
         ];

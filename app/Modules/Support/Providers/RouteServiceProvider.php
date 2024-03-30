@@ -3,10 +3,14 @@
 namespace App\Modules\Support\Providers;
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 
 class RouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'Support' => ['v3'],
+    ];
+
     /**
      * The module namespace to assume when generating URLs to actions.
      *

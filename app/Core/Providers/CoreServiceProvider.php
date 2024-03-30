@@ -50,6 +50,8 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 
@@ -119,7 +121,12 @@ class CoreServiceProvider extends ServiceProvider
 
     private function enforceMorphMap(): void
     {
-        Relation::enforceMorphMap(EntitiesMap::getMap());
+        $morphMapTableExists = Cache::rememberForever('entities_map_exists', static function () {
+            return DB::table('core_entities_map')->exists();
+        });
+        if ($morphMapTableExists) {
+            Relation::enforceMorphMap(EntitiesMap::getMap());
+        }
     }
 
     private function registerConfigs(): void
@@ -180,11 +187,11 @@ class CoreServiceProvider extends ServiceProvider
     private function registerChannels(): void
     {
         Notification::resolved(static function (ChannelManager $service): void {
-            $service->extend('sms', static fn ($app) => $app->make(KavenegarChannel::class));
+            $service->extend('sms', static fn($app) => $app->make(KavenegarChannel::class));
         });
 
         Notification::resolved(static function (ChannelManager $service): void {
-            $service->extend('app', static fn ($app) => $app->make(DatabaseChannel::class));
+            $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
         });
     }
 

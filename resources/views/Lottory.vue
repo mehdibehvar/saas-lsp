@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, computed, onMounted } from 'vue'
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
 import Cookies from 'js-cookie';
 const isParticipated = ref(false);
 const prize = ref('');
@@ -12,38 +12,38 @@ const prizeNumber = ref(7);
 const maxPrizeNumber = ref(8);
 const prizeListOrigin = ref([
     {
-        icon: "https://picsum.photos/40?random=1",
-        name: "کیک تولد",
+        icon: "https://s.madamcakes.com/s/2024/02/1-GQs0.jpg",
+        name: "شیرینی نوروز ایرانه",
 
     },
     {
-        icon: "https://picsum.photos/40?random=6",
-        name: "پوچ"
+        icon: "https://s.madamcakes.com/s/2023/11/چیز-کیک-انار-rr6B.png",
+        name: "چیز کیک انار"
     },
     {
-        icon: "https://picsum.photos/40?random=2",
-        name: " بی نهایت در یک"
+        icon: "https://s.madamcakes.com/s/2023/11/فیلینگ-مدرن-HHsY.png",
+        name: "فیلینگ مدرن"
     },
     {
-        icon: "https://picsum.photos/40?random=3",
+        icon: "https://s.madamcakes.com/s/2023/11/موچی-مادام-کیک-2-scaled-ClUs.png",
+        name: "موچی"
+    },
+    {
+        icon: "https://s.madamcakes.com/s/2023/11/فوندانت-پیشرفته-Jw7F.png",
         name: "فوندانت پیشرفته"
     },
     {
-        icon: "https://picsum.photos/40?random=6",
-        name: "پوچ"
+        icon: "https://s.madamcakes.com/s/2023/11/تاپر-سازی-پایه-7dbK.png",
+        name: "عروسک سازی پایه"
     },
     {
-        icon: "https://picsum.photos/40?random=4",
-        name: "۲۰۰ هزارتومان"
-    },
-    {
-        icon: "https://picsum.photos/40?random=5",
-        name: "موچی",
+        icon: "https://s.madamcakes.com/s/2024/02/dsc03637-il7U.jpg",
+        name: "دوره باقلوا بدون فر (رمضان)",
         accepted: true
 
     },
     {
-        icon: "https://picsum.photos/40?random=6",
+        icon: "https://s.madamcakes.com/s/2023/11/رول-باقلوا-AMZk.png",
         name: "رول باقلوا"
     }
 ]);
@@ -60,21 +60,22 @@ const checkParticipated = computed(() => {
     return (userLottoryCookie && userLottoryCookie.lottorySlug == lottorySlug.value) ? userLottoryCookie.participated : false;
 })
 const onClickRotate = () => {
-    selectedIndex.value = null;
-    if (rolling.value) {
-        return;
-    }
     if (isParticipated.value) {
         toast(`شما قبلا در این قرعه کشی شرکت نموداید و جایزه شما (${prize.value}) بوده است.`)
         return
     }
+    selectedIndex.value = null;
+    if (rolling.value) {
+        return;
+    }
+
     // result.value = Math.floor(Math.random() * prizeList.value.length);
     result.value = acceptedIndex.value;
     roll(result.value);
 },
     roll = (result) => {
         rolling.value = true;
-        wheelDeg.value = wheelDeg.value - wheelDeg.value % 360 + 6 * 360 + (360 - 360 / prizeList.value.length * result);
+        wheelDeg.value = wheelDeg.value - wheelDeg.value % 360 + 9 * 360 + (360 - 360 / prizeList.value.length * result);
         setTimeout(() => {
             rolling.value = false;
             prize.value = prizeList.value[result].name;
@@ -85,6 +86,11 @@ const onClickRotate = () => {
                 lottorySlug: lottorySlug.value,
                 participated: true
             }))
+            sendCookieDataToParent({
+                prizeName: prize.value,
+                lottorySlug: lottorySlug.value,
+                participated: true
+            });
         }, 4000);
     };
 watch(prizeNumber, () => {
@@ -95,6 +101,7 @@ watch(prizeNumber, () => {
     }, 0);
 
 })
+
 onMounted(() => {
     const url = new URL(window.location.href);
     const parts = url.pathname.split('/');
@@ -102,22 +109,16 @@ onMounted(() => {
     lottorySlug.value = slug;
     isParticipated.value = checkParticipated.value;
     prize.value = Cookies.get('userLottory') ? JSON.parse(Cookies.get('userLottory')).prizeName : '';
-
 })
+
+const sendCookieDataToParent = (cookieData) => {
+    window.parent.postMessage(cookieData, 'https://madamcakes.com');
+}
+
 </script>
 
 <template>
     <main class="lottory-container">
-        <div class="header">
-            <h3>گردونه شانس</h3>
-        </div>
-        <!-- <div class="setting">
-            <span>تعداد جوایز: {{ prizeNumber }}</span>
-            <button type="button" @click="!rolling && prizeNumber < maxPrizeNumber && (prizeNumber++)"
-                :disabled="rolling || prizeNumber === maxPrizeNumber">افزایش</button>
-            <button type="button" @click="!rolling && prizeNumber > 2 && (prizeNumber--)"
-                :disabled="rolling || prizeNumber === 2">کاهش</button>
-        </div> -->
         <div class="wheel-wrapper">
             <div class="wheel-pointer" @click="onClickRotate">
                 شروع
@@ -158,7 +159,7 @@ onMounted(() => {
     gap: 32px;
     width: 100%;
     padding: 48px;
-    background: var(--primary-50);
+    background: #F0F0F0;
 
     .setting {
         display: flex;
@@ -167,15 +168,15 @@ onMounted(() => {
     }
 
     .wheel-wrapper {
-        width: 400px;
-        height: 400px;
+        width: 500px;
+        height: 500px;
         position: relative;
 
         .wheel-pointer {
             width: 60px;
             height: 60px;
             border-radius: 1000px;
-            background: var(--success-90);
+            background: #0090B4;
             position: absolute;
             left: 50%;
             top: 50%;
@@ -184,6 +185,7 @@ onMounted(() => {
             line-height: 60px;
             z-index: 10;
             cursor: pointer;
+            color: #E2E1E1;
 
             &::after {
                 content: "";
@@ -192,7 +194,7 @@ onMounted(() => {
                 left: 50%;
                 border-width: 0 8px 40px;
                 border-style: solid;
-                border-color: transparent transparent var(--success-90);
+                border-color: transparent transparent #0090B4;
                 transform: translateX(-50%);
             }
         }
@@ -222,14 +224,15 @@ onMounted(() => {
                 top: 0;
                 left: 50%;
                 transform: translateX(-50%);
-                width: 200px;
-                height: 200px;
+                width: 250px;
+                height: 250px;
 
                 .prize-item {
                     position: relative;
                     width: 100%;
                     height: 100%;
                     transform-origin: bottom;
+                    transition: all 0.4s ease-in-out;
 
                     &::after {
                         content: "";
@@ -243,13 +246,15 @@ onMounted(() => {
                     }
 
                     .prize-name {
-                        padding: 16px 0;
+                        padding: 26px 0 16px 0;
+                        transition: all 0.4s ease-in-out;
 
                         .text {
                             transition: all 0.4s ease-in-out;
                             border: none;
                             text-align: center;
                         }
+
                     }
 
                     .prize-icon {
@@ -257,16 +262,36 @@ onMounted(() => {
                         margin: auto;
                         border-radius: 5px;
                         overflow: hidden;
+
+                        img {
+                            width: 80px;
+                            height: 50px;
+                        }
                     }
 
                     &.selected {
+                        &::after {
+                            border-width: 0;
+                            border-color: transparent;
+
+                        }
+
                         .prize-name {
                             .text {
-                                padding: 10px;
-                                background: var(--success-90);
-                                color: var(--pink);
-                                font-weight: 900;
-                                border-radius: 50%;
+                                color: #FF1694;
+                                font-weight: 700;
+                            }
+
+                            &::before {
+                                content: "";
+                                position: absolute;
+                                top: -20px;
+                                left: 50%;
+                                transform: translateX(-50%);
+                                border-width: 270px 138px 0;
+                                border-style: solid;
+                                border-color: #0090B4 transparent;
+                                z-index: -1;
 
                             }
                         }
@@ -274,6 +299,58 @@ onMounted(() => {
                 }
             }
         }
+
+        @media (max-width: 768px) {
+            width: 400px;
+            height: 400px;
+
+            .wheel-bg {
+                .prize-item-wrapper {
+                    width: 200px;
+                    height: 200px;
+
+                    .prize-item {
+
+                        &::after {
+                            border-width: 10px 2px 100px;
+                        }
+
+                        .prize-name {
+                            .text {
+                                font-size: 12px;
+                            }
+
+                        }
+
+                        .prize-icon {
+                            img {
+                                width: 50px;
+                                height: 40px;
+                            }
+                        }
+
+                        &.selected {
+                            &::after {
+                                border-width: 0;
+                                border-color: transparent;
+                            }
+
+                            .prize-name {
+                                .text {
+                                    font-weight: 600;
+                                }
+
+                                &::before {
+                                    transform: translateX(-50%);
+                                    border-width: 210px 100px 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
     }
 
     .display-result {
@@ -282,15 +359,79 @@ onMounted(() => {
         align-items: center;
         padding: 24px;
         gap: 12px;
+        min-height: 75px;
 
         .title {
             font-weight: 600;
         }
 
         .text {
-            color: var(--pink);
+            color: #FF1694;
             font-size: 18px;
             font-weight: 600;
+        }
+    }
+
+    @media (max-width: 576px) {
+        padding: 24px 0;
+
+        .wheel-wrapper {
+            width: 300px;
+            height: 300px;
+
+            .wheel-bg {
+                .prize-item-wrapper {
+                    width: 150px;
+                    height: 150px;
+
+                    .prize-item {
+                        &::after {
+                            border-width: 10px 2px 80px;
+                        }
+
+                        .prize-name {
+                            padding: 10px 0 5px 0;
+
+                            .text {
+                                font-size: 10px;
+                            }
+                        }
+
+                        .prize-icon {
+                            img {
+                                width: 40px;
+                                height: 40px;
+                            }
+                        }
+
+                        &.selected {
+
+                            .prize-name {
+                                .text {
+                                    font-weight: 800;
+                                    font-size: 10px;
+                                }
+
+                                &::before {
+                                    border-width: 160px 85px 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .display-result {
+            padding: 12px 0;
+            gap: 6px;
+            min-height: 60px;
+            width: 100%;
+
+            .text {
+                font-size: 14px;
+                font-weight: 500;
+            }
         }
     }
 }

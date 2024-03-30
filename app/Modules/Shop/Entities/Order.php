@@ -66,6 +66,11 @@ class Order extends BaseModel
         return $this->belongsTo(CustomStatus::class, 'current_status_id');
     }
 
+    public function logs()
+    {
+        return $this->hasMany(OrderLog::class)->orderByDesc('id');
+    }
+
     public static function direct(CartItem $item, User $user, Payment $payment)
     {
         $order = self::query();

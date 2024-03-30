@@ -3,10 +3,10 @@
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\SalesFlow\Payment\Repositories\GatewayRepository;
-use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\GatewayTransformer;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Admin\GatewayStoreRequest;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Admin\GatewayUpdateRequest;
+use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin\GatewayTransformer;
+use App\Modules\SalesFlow\Payment\Repositories\GatewayRepository;
 use Illuminate\Http\JsonResponse;
 
 class GatewayController extends BaseAdminAPIController

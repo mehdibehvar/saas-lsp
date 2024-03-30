@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Modules\Portfolio\Http\Requests\V3\Admin;
+
+use App\Http\Requests\BaseRequest;
+
+class PortfolioGalleryStoreRequest extends BaseRequest
+{
+    public function rules()
+    {
+        return [
+            'gallery_file_title'   => 'required|string',
+            'gallery_file'         => 'required|string',
+            'gallery_file_display' => 'nullable',
+        ];
+    }
+}

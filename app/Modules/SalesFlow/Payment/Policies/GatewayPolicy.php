@@ -36,8 +36,12 @@ class GatewayPolicy
         return AccessResponse::allow();
     }
 
-    public function pay(User $user, Cart $cart)
+    public function pay(User $user, Cart $cart, Gateway $gateway)
     {
+        if (!$gateway->isActive()) {
+            return AccessResponse::deny('درگاه انتخاب شده فعال نمی باشد.');
+        }
+
         if ($this->hasInactiveCoupon($cart)) {
             return AccessResponse::deny('کدتخفیف استفاده شده غیرفعال می باشد.');
         }

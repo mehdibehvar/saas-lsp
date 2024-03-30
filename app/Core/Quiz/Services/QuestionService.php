@@ -3,23 +3,18 @@
 namespace App\Core\Quiz\Services;
 
 use App\Core\Quiz\Entities\Answer;
-use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
-use App\Core\Quiz\Entities\Quiz;
-use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Enums\QuestionType;
-use App\Core\Quiz\Events\AnswerCorrected;
 use App\Core\Quiz\Events\AnswerStored;
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Repositories\AnswerRepository;
-use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\Quiz\Repositories\QuestionRepository;
 use App\Core\Quiz\Services\Types\DescriptiveAnswer;
 use App\Core\Quiz\Services\Types\FileAnswer;
+use App\Core\Quiz\Services\Types\MultiChoiceAnswer;
 use App\Core\Quiz\Services\Types\RepositoryAnswer;
 use App\Core\User\Entities\User;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class QuestionService
@@ -45,6 +40,7 @@ class QuestionService
             QuestionType::Descriptive->name => DescriptiveAnswer::class,
             QuestionType::File->name => FileAnswer::class,
             QuestionType::Repository->name => RepositoryAnswer::class,
+            QuestionType::MultiChoice->name => MultiChoiceAnswer::class,
         ];
 
         $class = resolve($strategy[$question->type->name]);
@@ -64,8 +60,9 @@ class QuestionService
                 'question_id' => $question->id,
             ], [
                 'answer' => $normalizeAnswer,
-                'status' => ($status = $this->getAnswerStatus($question, $answer))->value,
-                'point' => AnswerStatus::Correct == $status ? $question->max_point : null,
+                'status' => $this->getAnswerStatus($question, $answer),
+                'point' => $this->getPoint($question, $answer),
+                'corrected_answer' => $this->getCorrectedAnswer($question),
             ]);
 
             $class->action($answerModel, $answer);
@@ -101,19 +98,32 @@ class QuestionService
             return false;
         }
 
-        $options = $question->payload['options'] ?? [];
-        foreach ($options as $option) {
-            $isOptionCorrect = isset($option['is_correct']) && $option['is_correct'] == 1;
-            // If the correct option is not in the answers
-            if ($isOptionCorrect && ! in_array($option['text'], (array) $answer)) {
-                return false;
-            }
-            // If the wrong option was in the answers
-            if (! $isOptionCorrect && in_array($option['text'], (array) $answer)) {
-                return false;
-            }
+        $correctedAnswer = $this->getCorrectedAnswer($question);
+
+        return $correctedAnswer == $answer;
+    }
+
+    private function getCorrectedAnswer(Question $question): ?int
+    {
+        if (! $question->type->isMultiChoice()) {
+            return null;
         }
 
-        return true;
+        $options = $question->payload['options'] ?? [];
+
+        $item = array_filter($options, function ($option) {
+            return $option['is_correct'] == 1;
+        });
+
+        return key($item);
+    }
+
+    private function getPoint(Question $question, $answer): ?int
+    {
+        if (! $question->type->isMultiChoice()) {
+            return null;
+        }
+
+        return $this->isAnswerCorrect($question, $answer) ? $question->max_point : 0;
     }
 }

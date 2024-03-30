@@ -7,6 +7,7 @@ namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V1;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Http\Resources\PaymentResource;
@@ -17,10 +18,14 @@ use Illuminate\Http\Request;
 
 class PaymentController
 {
-    public function requestLink(Cart $cart, Request $request, PayHasher $hasher): \Illuminate\Http\JsonResponse
-    {
-        $payment = resolve(PayFlowStarter::class, compact('cart'))
-            ->init($request->ip(), $request->redirect_url, $request->gateway);
+    public function requestLink(
+        Cart $cart,
+        Gateway $gateway,
+        Request $request,
+        PayHasher $hasher
+    ): \Illuminate\Http\JsonResponse {
+        $payment = resolve(PayFlowStarter::class, compact('cart', 'gateway'))
+            ->init($request->ip(), $request->redirect_url);
 
         $link = route(
             'payment.pay',
