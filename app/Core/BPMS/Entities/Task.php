@@ -116,12 +116,12 @@ class Task extends BaseModel
     public function prepareTask(Workflow $workflow, TaskDTO $taskData): Task
     {
         $state = null;
-        if (!is_null($taskData->state)) {
+        if (!is_null($taskData->getState())) {
             /** @var null|WorkflowState $state */
-            $state = WorkflowState::query()->find($taskData->state);
+            $state = WorkflowState::query()->find($taskData->getState());
         }
 
-        $changedVariables = $taskData->variableValues ?? [];
+        $changedVariables = $taskData->getVariableValues();
         /*
          * We need values that are not sent in the request not to be removed
          *
@@ -131,26 +131,36 @@ class Task extends BaseModel
         $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
 
         $this->workflow_id = $workflow->id;
-        $this->created_by = $taskData->creatorId;
-        $this->entity_type = $taskData->entityType;
-        $this->entity_id = $taskData->entityType && $taskData->entityId ? $taskData->entityId : null;
-        $this->owner_id = $taskData->owner;
+        $this->created_by = $taskData->getCreatorId();
+        $this->entity_type = $taskData->getEntityType();
+        $this->entity_id = $taskData->getEntityType() ? $taskData->getEntityId() : null;
+        $this->owner_id = $taskData->getOwner();
         $this->state_id = $state->id ?? $workflow->defaultState()?->id;
         $this->current_state_position = $state->position ?? StatePosition::Start;
-        $this->user_id = $taskData->userId;
-        $this->full_name = $taskData->fullName;
-        $this->mobile = $taskData->mobile;
-        $this->email = $taskData->email;
-        $this->description = $taskData->description ?? '';
-        $this->priority = $taskData->priority ?? TaskPriority::Medium;
+        $this->user_id = $taskData->getUserId();
+        $this->full_name = $taskData->getFullName();
+        $this->mobile = $taskData->getMobile();
+        $this->email = $taskData->getEmail();
+        $this->description = $taskData->getDescription();
+        $this->priority = $taskData->getPriority() ?? TaskPriority::Medium;
         /*
          * We need to put the changed variables in the second parameter
          * Otherwise, the previous value of the variable will be stored
          */
         $this->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
-        $this->next_followup_date = $taskData->nextFollowupDate;
+        $this->next_followup_date = $taskData->getNextFollowupDate();
         $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
-        $this->payload = !empty($taskData->payload) ? $taskData->payload : $this->payload;
+        $this->payload = !empty($taskData->getPayload()) ? $taskData->getPayload() : $this->payload;
+        $this->failure_reason_id = $taskData->getFailureReasonId() ?? $this->failure_reason_id;
+        $this->payment_id = $taskData->getPaymentId() ?? $this->payment_id;
+        $this->paid_at = $taskData->getPaidAt() ?? $this->paid_at;
+        $this->income = $taskData->getIncome() ?? $this->income;
+        $this->seconds_to_done = $taskData->getSecondsToDone() ?? $this->seconds_to_done;
+        $this->current_state_position = $taskData->getCurrentSuccessProbability() ?? $this->current_state_position;
+        $this->last_followup_date = $taskData->getLastFollowupDate() ?? $this->last_followup_date;
+        $this->finalized_at = $taskData->getFinalizedAt() ?? $this->finalized_at;
+        $this->updated_at = $taskData->getUpdatedAt() ?? now();
+        $this->created_at = $taskData->getCreatedAt() ?? ($this->created_at ?? now());
 
         return $this;
     }

@@ -150,9 +150,14 @@
                         </a>
                     </div>
                 @endif
-                    <button class="sm btn-white icon" data-tooltip="ایجاد تسک دسته‌جمعی از فایل اکسل" data-jsc="modal#create-batch-task-excel">
+
+                @if($canInsertTasks)
+                    <button class="sm btn-white icon" data-tooltip="ایجاد تسک دسته‌جمعی از فایل اکسل"
+                            data-jsc="modal#create-batch-task-excel">
                         <i class="si-import-r"></i>
                     </button>
+                @endif
+
                 <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}"
                         data-jsc="modal#create_task">
                     <i class="si-plus-r"></i>
