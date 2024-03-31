@@ -11,7 +11,7 @@
     @isset($isModal)
         <div class="header">
             <i class="icon si-question-r"></i>
-            <span>سوال افزودن {{ $type->toPersian() }}</span>
+            <span> افزودن سوال {{ $type->toPersian() }}</span>
             <i class="close si-cross-r"></i>
         </div>
     @endisset

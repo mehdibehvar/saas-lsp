@@ -4,14 +4,16 @@
         data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
 </div>
 <div class="col-lg-4">
-    @relativeInclude('_common_inputs')
-    <div class="col-12">
+ <div class="row">
+    <div class="col-12 mb-2">
         <label>
             <input class="switch" type="checkbox" name="do_description"
                 {{ isset($question) && $question->do_description ? 'checked' : '' }}>
             <span>امکان ثبت توضیح در مورد لینک</span>
         </label>
     </div>
+    @relativeInclude('_common_inputs')
+ </div>
 </div>
 <div class="col-12">
 <p class="alert light">
