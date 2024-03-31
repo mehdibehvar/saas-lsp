@@ -1,7 +1,7 @@
 export const toast = function (
     message,
     type = 'success',
-    ttl = 70000,
+    ttl = 7000,
     position = 'top-left',
     top=40
 ) {

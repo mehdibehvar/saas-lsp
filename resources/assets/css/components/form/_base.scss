@@ -913,7 +913,9 @@ select.ltr {
             width: calc(var(--size) * 1.85);
         }
     }
-
+    &.input-md{
+        --size: 30px; 
+    }
     &.disable-hover {
         --icon-color: var(--secondary-15) !important;
 
