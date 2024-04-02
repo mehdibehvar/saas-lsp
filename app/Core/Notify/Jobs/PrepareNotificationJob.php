@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
+use App\Core\Notify\DTOs\UsesrsNotification as UsersNotificationDto;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationTiming;
 use App\Core\Notify\Entities\Notification;
@@ -60,7 +60,7 @@ class PrepareNotificationJob implements ShouldQueue
         $this->createQueueForNotifiers($this->notificationItem->notifiers);
     }
 
-    public function addNotifier(BaseCollection $notifiers, AnonymousNotificationDto $user, ?Carbon $sendAt = null): void
+    public function addNotifier(BaseCollection $notifiers, UsersNotificationDto $user, ?Carbon $sendAt = null): void
     {
         if ($this->existsNotifier($user)) {
             return;
@@ -76,7 +76,7 @@ class PrepareNotificationJob implements ShouldQueue
         ]);
     }
 
-    public function existsNotifier(AnonymousNotificationDto $user): bool
+    public function existsNotifier(UsersNotificationDto $user): bool
     {
         return NotificationUser::query()
             ->where('notification_id', '=', $this->notification->id)
@@ -116,7 +116,6 @@ class PrepareNotificationJob implements ShouldQueue
             foreach ($users as $user) {
                 $this->addNotifier($notifiers, $user);
             }
-
             return $notifiers;
         }
         $this->schedule($notifiers, $timing, $users);
@@ -126,6 +125,7 @@ class PrepareNotificationJob implements ShouldQueue
 
     private function schedule(object $notifiers, NotificationTiming $timing, array $users): void
     {
+
         $bundle        = $timing->getBundle();
         $sendAt        = $timing->getSendAt();
         $bundleUserIds = array_chunk($users, $bundle->getSize());
@@ -136,7 +136,6 @@ class PrepareNotificationJob implements ShouldQueue
             }
             $sendAt = clone $sendAt;
             $sendAt->addSeconds($bundle->getDelay());
-            var_dump($itemUserIds);
         }
     }
 }

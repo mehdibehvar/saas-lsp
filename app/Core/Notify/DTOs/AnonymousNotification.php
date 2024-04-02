@@ -71,8 +71,4 @@ class AnonymousNotification
         return $this->inputs[NotificationChannel::TELEGRAM->value];
     }
 
-    public function getUserId(): ?int
-    {
-        return $this->inputs[NotificationChannel::ID->value];
-    }
 }

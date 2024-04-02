@@ -40,7 +40,7 @@ class VerificationController
         }
 
         $otp    = TemporaryCode::new($input, UserService::userId());
-//        $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
+        $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
         $isSent = true;
 
         if (false === $isSent) {
