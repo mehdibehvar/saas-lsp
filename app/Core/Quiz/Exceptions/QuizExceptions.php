@@ -13,6 +13,7 @@ class QuizExceptions extends TechnicalException
     private const INVALID_FILE_SIZE = 'اندازه فایل ارسال شده اشتباه است.';
     private const INVALID_FILE_TYPE = 'نوع فایل ارسال شده اشتباه است.';
     private const INVALID_CHOICE_OPTION = 'گزینه انتخاب شده بین گزینه‌ها وجود ندارد.';
+    private const QUIZ_DURATION_IS_PAST = 'مدت زمان پاسخگویی شما به کوئیز به پایان رسیده است.';
 
     public static function questionNotFound()
     {
@@ -47,5 +48,10 @@ class QuizExceptions extends TechnicalException
     public static function invalidChoiceOption()
     {
         return new self(self::INVALID_CHOICE_OPTION);
+    }
+
+    public static function quizDurationIsPast()
+    {
+        return new self(self::QUIZ_DURATION_IS_PAST);
     }
 }

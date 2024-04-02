@@ -18,10 +18,7 @@ class QuizController extends BaseClientAPIController
 
     public function show(int|string $itemId, Request $request): JsonResponse
     {
-        $this->repository
-            ->pushCriteria(new RequestCriteria($this->transformer, $request))
-            ->where('entity_type', $request->entity_type)
-            ->where('entity_id', $request->entity_id);
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
         $model = $this->repository->first();
 
