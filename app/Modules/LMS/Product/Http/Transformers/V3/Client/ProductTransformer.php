@@ -23,12 +23,12 @@ use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
 use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DurationTransformer;
-use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -39,6 +39,7 @@ class ProductTransformer extends BaseTransformer
         'publishedItems',
         'terms',
         'items',
+        'chapters',
         'enrollments',
         'comments',
         'publishedDemoItems',
@@ -86,6 +87,13 @@ class ProductTransformer extends BaseTransformer
         $items = $product->items;
 
         return $this->collection($items, new ProductItemTransformer($this->request), 'items');
+    }
+
+    public function includeChapters(Product $product): Collection
+    {
+        $chapters = $product->chapters;
+
+        return $this->collection($chapters, new ProductItemTransformer($this->request), 'chapters');
     }
 
     public function includeEnrollments(Product $product): Collection
@@ -175,7 +183,7 @@ class ProductTransformer extends BaseTransformer
         return (new PriceTransformer($this->request))->transform($product->productGifts->sum('price'));
     }
 
-    public function addMeta(Product $product)
+    public function addMeta(Product $product): array|Collection
     {
         return (new ProductMetaTransformer($this->request))->transform($product->meta);
     }
