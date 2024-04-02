@@ -114,6 +114,7 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property string                   $aff_id
  * @property Collection|Enrollment[]  $enrollments
  * @property Collection|UserSetting[] $userSettings
+ * @property Collection|Cart[] $cards
  */
 class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
 {

@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Services\MassNotification;
 
-use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
+use App\Core\Notify\DTOs\UsesrsNotification as UsersNotificationDto;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
@@ -134,11 +134,11 @@ class MassNotificationService
         foreach ($userInfo as $user) {
             if ($this->userIsValid($user, $chanels)) {
                 $inputs = [
-                    NotificationChannel::ID->value => $user['id'],
+                    'id' => $user['id'],
                     NotificationChannel::EMAIL->value => $user['email'],
                     NotificationChannel::SMS->value => $user['mobile'],
                 ];
-                $users[] = new AnonymousNotificationDto($this->content, $inputs);
+                $users[] = new UsersNotificationDto($this->content, $inputs);
             }
         }
 
