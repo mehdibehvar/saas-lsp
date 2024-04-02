@@ -31,7 +31,7 @@
             </div>
         </div>
 
-        <div class="col-12">
+        <div class="col-12 d-flex justify-content-center">
             <div class="ratingbar input-md max_range_ratingbar_content">
                 @php($maxRang = $question->payload['max_range'] ?? 10)
                 @php($i = $maxRang)
