@@ -1,0 +1,21 @@
+.strike{
+  position: relative;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  &:after{
+    position: absolute;
+    content: '';
+    right: -3px;
+    left: -3px;
+    height: 2px;
+    background: var(--danger);
+    transform: rotate(-15deg);
+  }
+}
+.t-title{
+  font-size: var(--input-font-size);
+  line-height: var(--input-line-height);
+  font-weight: var(--input-font-weight);
+}

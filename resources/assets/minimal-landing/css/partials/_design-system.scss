@@ -1,0 +1,27 @@
+@mixin design-system {
+    --base-font-family: 'iranyekanx', tahoma !important;
+    --base-font-size: 15px;
+    --base-font-weight: 400;
+    --base-line-height: 36px;
+    --base-gutter: 1rem;
+    --base-radius: 10px;
+    --base-transition: all ease-in-out .15s;
+    --base-shadow: 0 0 20px rgba(0,0,0,.05),0 0 5px rgba(0,0,0,.1);
+    --base-shadow-sm: 0 0 10px rgba(0,0,0,.05);
+    --base-shadow-lg: 0 0 54px rgba(0,0,0,.12);
+    //input
+    --input-padding-x: var(--base-gutter);
+    --input-padding-y: calc(var(--base-gutter) * .55);
+    --input-padding: var(--input-padding-y) var(--input-padding-x);
+    --input-font-size: 16px;
+    --input-line-height: 34px;
+    --input-font-weight: 600;
+    //sm
+    --input-font-size-sm: 13px;
+    --input-line-height-sm: 24px;
+    --input-font-weight-sm: 400;
+    //xs
+    --input-font-size-xs: 11px;
+    --input-line-height-xs: 21px;
+    --input-font-weight-xs: 300;
+}
