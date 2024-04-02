@@ -50,6 +50,7 @@ class Answer extends BaseModel implements ReactableInterface
 
     protected $casts = [
         'answer' => 'array',
+        'corrected_answer' => 'array',
         'status' => AnswerStatus::class,
     ];
 
