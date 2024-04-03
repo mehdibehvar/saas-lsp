@@ -17,6 +17,7 @@ Route::prefix('question')->name('question.')->middleware('auth:api')->group(func
     Route::get('/{id}', [QuestionController::class, 'show'])->name('show');
 });
 Route::prefix('answersheet')->name('answersheet.')->middleware('auth:api')->group(function () {
+    Route::get('/', [AnswersheetController::class, 'index'])->name('index');
     Route::post('/', [AnswersheetController::class, 'store'])->name('store');
 });
 Route::prefix('answer')->name('answer.')->middleware('auth:api')->group(function () {

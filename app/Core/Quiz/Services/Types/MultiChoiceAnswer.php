@@ -10,7 +10,9 @@ class MultiChoiceAnswer implements AnswerContract
 {
     public function validate(Question $question, mixed $answer): bool
     {
-        if (! isset($question->payload['options']) || ! in_array($answer, array_keys($question->payload['options']))) {
+        $answer = array_map('intval', $answer);
+
+        if (! isset($question->payload['options']) || ! empty(array_diff($answer, array_keys($question->payload['options'])))) {
             throw QuizExceptions::invalidChoiceOption();
         }
 
@@ -19,7 +21,11 @@ class MultiChoiceAnswer implements AnswerContract
 
     public function normalizeAnswer(mixed $answer): array
     {
-        return [$answer];
+        if (is_array($answer)) {
+            return array_map('intval', $answer);
+        }
+
+        return [intval($answer)];
     }
 
     public function action(Answer $answer, mixed $data): void

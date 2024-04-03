@@ -15,6 +15,7 @@ use App\Core\Quiz\Services\Types\FileAnswer;
 use App\Core\Quiz\Services\Types\MultiChoiceAnswer;
 use App\Core\Quiz\Services\Types\RepositoryAnswer;
 use App\Core\User\Entities\User;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class QuestionService
@@ -33,7 +34,7 @@ class QuestionService
             ->first();
 
         if (! $question) {
-            QuizExceptions::questionNotFound();
+            throw QuizExceptions::questionNotFound();
         }
 
         $strategy = [
@@ -51,6 +52,10 @@ class QuestionService
             DB::beginTransaction();
             $answersheet = resolve(AnswersheetService::class)->updateOrCreate($user, $quizId, endsAt: now());
 
+            if ($question->quiz->max_duration && Carbon::parse($answersheet->starts_at)->addSeconds($question->quiz->max_duration)->isPast()) {
+                throw QuizExceptions::quizDurationIsPast();
+            }
+
             $normalizeAnswer = $class->normalizeAnswer($answer);
 
             $answerModel = $this->answerRepository->updateOrCreate([
@@ -60,8 +65,8 @@ class QuestionService
                 'question_id' => $question->id,
             ], [
                 'answer' => $normalizeAnswer,
-                'status' => $this->getAnswerStatus($question, $answer),
-                'point' => $this->getPoint($question, $answer),
+                'status' => $this->getAnswerStatus($question, $normalizeAnswer),
+                'point' => $this->getPoint($question, $normalizeAnswer),
                 'corrected_answer' => $this->getCorrectedAnswer($question),
             ]);
 
@@ -100,10 +105,10 @@ class QuestionService
 
         $correctedAnswer = $this->getCorrectedAnswer($question);
 
-        return $correctedAnswer == $answer;
+        return empty(array_diff($correctedAnswer, $answer));
     }
 
-    private function getCorrectedAnswer(Question $question): ?int
+    private function getCorrectedAnswer(Question $question): ?array
     {
         if (! $question->type->isMultiChoice()) {
             return null;
@@ -111,11 +116,11 @@ class QuestionService
 
         $options = $question->payload['options'] ?? [];
 
-        $item = array_filter($options, function ($option) {
+        $corrects = array_filter($options, function ($option) {
             return $option['is_correct'] == 1;
         });
 
-        return key($item);
+        return array_keys($corrects);
     }
 
     private function getPoint(Question $question, $answer): ?int
