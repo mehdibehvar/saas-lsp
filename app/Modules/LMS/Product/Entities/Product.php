@@ -25,7 +25,6 @@ use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
-use App\Models\Relations\CustomHasOne;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -34,7 +33,6 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
-use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
@@ -87,6 +85,10 @@ use Illuminate\Support\Facades\Vite;
  * @property int is_protected
  * @property string url
  * @property string interviewers
+ *
+ * Relations
+ * @property Collection|HasMany $items
+ * @property Collection|HasMany $chapters
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
@@ -438,18 +440,6 @@ class Product extends BaseModel
         return $this->meta['icon_multi_color'] ?? '';
     }
 
-    public function getChaptersAttribute(): Collection
-    {
-        $items = $this->items->sortBy('order')->groupBy('parent_id');
-        if ($items->count() === 0) {
-            return $items;
-        }
-        $items['roots'] = $items[''];
-        unset($items['']);
-
-        return $items;
-    }
-
     public function getSubscribersCountAttribute(): int
     {
         return 0;
@@ -605,6 +595,13 @@ class Product extends BaseModel
     public function items(): HasMany
     {
         return $this->hasMany(ProductItem::class);
+    }
+
+    public function chapters(): HasMany
+    {
+        return $this->items()
+            ->where('type', '=', ProductItemType::Chapter)
+            ->orderBy('order');
     }
 
     public function publishedItems(): HasMany

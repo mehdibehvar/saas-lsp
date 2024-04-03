@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,10 +25,20 @@ class DurationTransformer extends BaseTransformer
     public function transform($duration): array|Collection
     {
         return [
-            'seconds'     => $duration,
-            'minutes'    => floor($duration / 60),
+            'seconds' => $duration,
+            'minutes' => floor($duration / 60),
             'hours' => floor($duration / 3600),
+            'line_time' => $this->convertToTimeLine((int)$duration),
             'human' => CarbonInterval::seconds($duration)->cascade()->forHumans(),
         ];
+    }
+
+    private function convertToTimeLine(float $duration): string
+    {
+        $hours = str_pad((string)floor($duration / 3600), 2, '0', STR_PAD_LEFT);
+        $minutes = str_pad((string)floor(($duration / 60) % 60), 2, '0', STR_PAD_LEFT);
+        $seconds = str_pad((string)($duration % 60), 2, '0', STR_PAD_LEFT);
+
+        return "{$hours}:{$minutes}:{$seconds}";
     }
 }
