@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
@@ -77,5 +78,19 @@ class PositionSelector extends BaseSelector
             ->pluck('user_id')
             ->toArray()
         ;
+    }
+
+    public function findUserInfo(array $ids): array
+    {
+        $positionTable = (new Position)->getTable();
+        $employeeTable = (new Employee)->getTable();
+
+        return User::whereHas('employee',function ($query) use ($ids,$positionTable,$employeeTable) {
+            $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
+                ->where(static function (Builder $query) use ($ids): void {
+                    $jsonPositionIds = json_encode($ids);
+                    $query->whereIn('position_id', $ids)
+                        ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");});
+                })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
     }
 }

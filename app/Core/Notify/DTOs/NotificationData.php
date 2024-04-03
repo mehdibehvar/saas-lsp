@@ -42,7 +42,7 @@ class NotificationData
 
     public function __construct(
         private readonly NotificationContent $content,
-        private readonly array $userIds,
+        private readonly array $users,
         private readonly NotificationType $type = NotificationType::Custom
     ) {
         $this->lastTryTimeInHour = config('notification.last_try_time_in_hour');
@@ -88,13 +88,10 @@ class NotificationData
         return $this->content;
     }
 
-    public function getUserIds(): array
+    public function getUsers(): array
     {
-        if ($this->isForAllUsers()) {
-            return User::query()->pluck('id')->toArray();
-        }
 
-        return $this->userIds;
+        return $this->users;
     }
 
     public function getChannelTemplate(NotificationChannel $channel): BaseNotificationTemplate

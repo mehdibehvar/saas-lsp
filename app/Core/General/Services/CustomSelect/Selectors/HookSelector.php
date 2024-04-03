@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,15 +25,14 @@ class HookSelector extends BaseSelector
 {
     public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
-        $data      = [];
+        $data = [];
         $hookTable = (new Hook())->getTable();
-        $result    = Hook::search($searchKey)
+        $result = Hook::search($searchKey)
             ->select(['id', 'title_fa as title'])
-            ->paginate($perPage)
-        ;
+            ->paginate($perPage);
         foreach ($result->items() as $hook) {
             $data[] = [
-                'key'   => "{$hookTable}{$this->keySeparator}{$hook->id}",
+                'key' => "{$hookTable}{$this->keySeparator}{$hook->id}",
                 'value' => "{$this->prefix}{$this->valueSeparator}{$hook->title}",
             ];
         }
@@ -43,8 +42,8 @@ class HookSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $hookTable = (new Hook)->getTable();
-        $data   = [];
+        $hookTable = (new Hook())->getTable();
+        $data = [];
         $result = Hook::query()
             ->select(['id as key', 'title_fa as value'])
             ->whereIn('id', $defaults)
@@ -65,7 +64,14 @@ class HookSelector extends BaseSelector
             ->whereIn('hook_id', $ids)
             ->distinct()
             ->pluck('user_id')
-            ->toArray()
-        ;
+            ->toArray();
+    }
+
+    public function findUserInfo(array $ids): array
+    {
+        return HookDownload::query()
+            ->whereIn('hook_id', $ids)
+            ->distinct()
+            ->get(['user_id as id', 'email', 'mobile'])->toArray();
     }
 }

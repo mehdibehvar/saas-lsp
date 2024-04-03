@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,10 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification\Contracts\Channels;
 
+use App\Core\Notify\DTOs\AnonymousNotification;
+use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Services\Notification\Contracts\InAppTemplateInterface;
-use App\Core\User\Entities\User;
 
 interface InAppChannelInterface
 {
-    public function sendInApp(User $user, InAppTemplateInterface $template);
+    public function sendInApp(AnonymousNotification|NotificationUser $notification, InAppTemplateInterface $template);
 }
