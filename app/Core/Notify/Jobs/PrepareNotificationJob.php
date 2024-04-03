@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,9 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\DTOs\UsesrsNotification as UsersNotificationDto;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\DTOs\NotificationTiming;
+use App\Core\Notify\DTOs\UsersNotification as UsersNotificationDto;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationItem;
 use App\Core\Notify\Entities\NotificationUser;
@@ -67,12 +67,12 @@ class PrepareNotificationJob implements ShouldQueue
         }
         $notifiers->add([
             'notification_id' => $this->notification->id,
-            'user_id'         => $user->getUserId(),
-            'email'           => $user->getEmail(),
-            'mobile'          => $user->getMobile(),
-            'status'          => NotificationUserStatus::INIT,
-            'template'        => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
-            'send_at'         => $sendAt,
+            'user_id' => $user->getUserId(),
+            'email' => $user->getEmail(),
+            'mobile' => $user->getMobile(),
+            'status' => NotificationUserStatus::INIT,
+            'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
+            'send_at' => $sendAt,
         ]);
     }
 
@@ -84,8 +84,7 @@ class PrepareNotificationJob implements ShouldQueue
             ->where('user_id', '=', $user->getUserId())
             ->where('email', '=', $user->getEmail())
             ->where('mobile', '=', $user->getMobile())
-            ->exists()
-        ;
+            ->exists();
     }
 
     private function createQueueForNotifiers(Collection $notifiers): void
@@ -94,17 +93,16 @@ class PrepareNotificationJob implements ShouldQueue
 
         $notifiers
             ->each(static function (NotificationUser $notificationUser) use ($statusUpdater): void {
-                if (null !== $notificationUser->send_at && $notificationUser->send_at > now()) {
+                if ($notificationUser->send_at !== null && $notificationUser->send_at > now()) {
                     return;
                 }
                 QueueNotification::createAQueue($statusUpdater, $notificationUser);
-            })
-        ;
+            });
     }
 
     private function getNotifiers(): BaseCollection
     {
-        $users     = $this->notificationData->getUsers();
+        $users = $this->notificationData->getUsers();
         $notifiers = collect();
         if (empty($users)) {
             return $notifiers;
@@ -112,10 +110,11 @@ class PrepareNotificationJob implements ShouldQueue
 
         $timing = $this->notificationData->getTiming();
 
-        if (null === $timing) {
+        if ($timing === null) {
             foreach ($users as $user) {
                 $this->addNotifier($notifiers, $user);
             }
+
             return $notifiers;
         }
         $this->schedule($notifiers, $timing, $users);
@@ -125,9 +124,8 @@ class PrepareNotificationJob implements ShouldQueue
 
     private function schedule(object $notifiers, NotificationTiming $timing, array $users): void
     {
-
-        $bundle        = $timing->getBundle();
-        $sendAt        = $timing->getSendAt();
+        $bundle = $timing->getBundle();
+        $sendAt = $timing->getSendAt();
         $bundleUserIds = array_chunk($users, $bundle->getSize());
 
         foreach ($bundleUserIds as $itemUserIds) {

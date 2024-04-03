@@ -17,10 +17,10 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Services\MassNotification;
 
-use App\Core\Notify\DTOs\UsesrsNotification as UsersNotificationDto;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\UsersNotification as UsersNotificationDto;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationType;
@@ -86,58 +86,44 @@ class MassNotificationService
         return $massRepo->create($data);
     }
 
-    /**
-     * @param mixed $user
-     * @param mixed $chanels
-     *
-     * @throws MassException
-     */
-    private function userIsValid(array $user,array $chanels): bool
+    private function emailIsSet(array $user, array $chanels): bool
     {
-        $both = (\in_array('email', $chanels, true) && \in_array('sms', $chanels, true));
-        $info = $this->infoIsSet($user, $chanels);
-        if ($both || $info) {
-            return true;
+        return ! empty($user['email']) && is_valid_email($user['email']) && \in_array('email', $chanels, true);
+    }
+
+    private function mobileIsSet(array $user, array $chanels): bool
+    {
+        return ! empty($user['mobile']) && is_valid_mobile($user['mobile']) && \in_array('sms', $chanels, true);
+    }
+
+    private function telegramIsSet(array $user, array $chanels): bool
+    {
+        return ! empty($user['telegram_chat_id']) && \in_array('telegram', $chanels, true);
+    }
+
+    private function setInputs(array $user, array $chanels): array
+    {
+        $inputs = [];
+        if ($this->emailIsSet($user, $chanels)) {
+            $inputs[NotificationChannel::EMAIL->value] = $user['email'];
+        }
+        if ($this->mobileIsSet($user, $chanels)) {
+            $inputs[NotificationChannel::SMS->value] = $user['mobile'];
+        }
+        if ($this->telegramIsSet($user, $chanels)) {
+            $inputs[NotificationChannel::TELEGRAM->value] = $user['telegram'];
         }
 
-        return false;
+        return $inputs;
     }
 
-    private function infoIsSet(array $user,array $chanels): bool
-    {
-        $email = $this->emailIsSet($user, $chanels);
-        $mobile = $this->mobileIsSet($user, $chanels);
-        if ($email || $mobile) {
-            return true;
-        }
-
-        return false;
-    }
-
-    private function emailIsSet(array $user,array $chanels): bool
-    {
-        if (\in_array('email', $chanels, true) && $user['email'] !== null) {
-            return true;
-        }
-
-        return true;
-    }
-
-    private function mobileIsSet(array $user,array $chanels): bool
-    {
-        return \in_array('sms', $chanels, true) && $user['mobile'] !== null;
-    }
-
-    private function setUsers(array $userInfo,array $chanels): array
+    private function setUsers(array $userInfo, array $chanels): array
     {
         $users = [];
         foreach ($userInfo as $user) {
-            if ($this->userIsValid($user, $chanels)) {
-                $inputs = [
-                    'id' => $user['id'],
-                    NotificationChannel::EMAIL->value => $user['email'],
-                    NotificationChannel::SMS->value => $user['mobile'],
-                ];
+            $inputs = $this->setInputs($user, $chanels);
+            if ($inputs !== null) {
+                $inputs['id'] = $user['id'];
                 $users[] = new UsersNotificationDto($this->content, $inputs);
             }
         }
