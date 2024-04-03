@@ -130,7 +130,7 @@
                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                               </a>
                               <a @click="openAnswersheetItem(item)"
-                                 v-if="item.type === fields.items_type['Kata']"
+                                 v-if="item.type === fields.items_type['Kata'] || item.type === fields.items_type['Quiz']"
                                  class="btn sm ms-3 ha-show">
                                 <i class="si-book-queue-r"></i>
                                 <span class="d-none d-lg-inline-flex">پاسخ‌نامه‌ها</span>
