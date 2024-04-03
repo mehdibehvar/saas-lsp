@@ -24,7 +24,7 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
  * @property-read array<string, string> $inputs
  * @property array<string, BaseNotificationTemplate> $templates
  */
-class UsesrsNotification
+class UsersNotification
 {
     private array $templates = [];
 
