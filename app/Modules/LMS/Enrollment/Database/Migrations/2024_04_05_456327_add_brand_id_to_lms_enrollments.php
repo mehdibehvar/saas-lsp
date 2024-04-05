@@ -35,10 +35,11 @@ return new class() extends Migration {
         });
         $brand = Brand::where('is_main', true)->first();
         if ($brand !== null) {
-            $enrollmentIds = Enrollment::pluck('id')->toArray();
-            Enrollment::query()->whereIn('id', $enrollmentIds)->update([
-                'brand_id' => $brand->id,
-            ]);
+            Enrollment::query()->chunkById(100, function ($enrollments) use ($brand) {
+                Enrollment::query()->whereIn('id', $enrollments->pluck('id')->toArray())->update([
+                    'brand_id' => $brand->id,
+                ]);
+            });
         }
     }
 
