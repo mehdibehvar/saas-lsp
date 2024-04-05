@@ -1,19 +1,27 @@
-<div class="list-row">
-    <div class="content">
-        <div class="scrollable">
-            <img src="{{ storage_url($brand->logo) }}" alt="{{ $brand->logo }}" data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
-
-            <div class="list-col lg">
-                <span class="title">{{ $brand->name_fa }}</span>
-                <span class="subtitle">{{ $brand->name_en }}</span>
+<div class="padding-x">
+    <div class="list-row  sm grid">
+        <div class="content">
+            <div class="scrollable">
+                <img src="{{ storage_url($brand->logo) }}" alt="{{ $brand->logo }}"
+                     data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
+                <div class="list-col lg">
+                    <span class="title">{{ $brand->name_fa }}</span>
+                    <span class="subtitle">{{ $brand->name_en }}</span>
+                </div>
+                <i class="separator"></i>
+                <div
+                    class="list-col md fs-14 fw-700 text-secondary">
+                    <span class="text-secondary-50">{{$brand?->parent?->name_fa ?? 'برند اصلی'}}</span>
+                    <span  class="text-primary">{{ $brand->city?->name}}</span>
+                </div>
             </div>
+            <a href="{{ route('core.brand.edit', $brand->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <span class="row-icon btn-circle sm si-info"
+                  data-jsc="footer.collapse-contact-info" data-tooltip="اطلاعات برند"></span>
+            <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+               data-modal='{"action":"{{ route('core.brand.api.admin.v3.brand.delete', $brand->id) }}","method": "delete","header":"حذف برند","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
         </div>
-        <a href="{{ route('core.brand.edit', $brand->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
-        <span class="row-icon btn-circle sm si-info"
-              data-jsc="footer.collapse-contact-info" data-tooltip="اطلاعات برند"></span>
-        <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('core.brand.api.admin.v3.brand.delete', $brand->id) }}","method": "delete","header":"حذف برند","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
-    </div>
 
-    @relativeInclude('_brand-contact-info')
+        @relativeInclude('_brand-contact-info')
+    </div>
 </div>

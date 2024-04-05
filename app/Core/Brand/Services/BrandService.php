@@ -141,6 +141,8 @@ class BrandService
             'description' => $this->brandServiceDTO->getDescription() ?? $brand?->descriptipn,
             'is_main'     => $this->brandServiceDTO->isMain()         ?? $brand?->is_main,
             'order'       => $this->brandServiceDTO->getOrder()       ?? $brand?->order,
+            'parent_id'   => $this->brandServiceDTO->getParentId(),
+            'city_id'   => $this->brandServiceDTO->getCityId(),
         ];
     }
 

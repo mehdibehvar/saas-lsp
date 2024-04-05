@@ -18,14 +18,15 @@
                 </div>
             </div>
             <div class="content">
-                    @forelse($brands as $brand)
-                        @relativeInclude('partials._brand-item')
-                    @empty
-                        <div class="padding-x">
-                            آیتمی یافت نشد!
-                        </div>
-                    @endforelse
+                @forelse($brands as $brand)
+                    @relativeInclude('partials._brand-item')
+                @empty
+                    <div class="padding-x">
+                        آیتمی یافت نشد!
+                    </div>
+                @endforelse
             </div>
+
             <div class="row row-fix-m">
                 <div class="col-12 pt-4">
                     {{ $brands->appends(request()->all())->links('Component::pagination') }}
