@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,9 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\Brand\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Location\Entities\City;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -33,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $description
  * @property bool $is_main
  * @property int $order
- *
+ * @property int $parent_id
  * @property Carbon $deleted_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -48,8 +50,23 @@ class Brand extends BaseModel
 
     protected $guarded = [];
 
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class, 'parent_id', 'id');
+    }
+
     public function contactInfos(): HasMany
     {
         return $this->hasMany(BrandContactInfo::class);
+    }
+
+    public function city()
+    {
+        return $this->belongsTo(City::class);
+    }
+
+    public function supervisors()
+    {
+        return $this->hasMany(BrandSupervisor::class);
     }
 }

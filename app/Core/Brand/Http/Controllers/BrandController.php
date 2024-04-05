@@ -29,7 +29,7 @@ use Illuminate\Http\Request;
 class BrandController extends Controller
 {
     public function __construct(
-        private BrandRepository $brandRepository,
+        private BrandRepository            $brandRepository,
         private BrandContactInfoRepository $contactInfoRepo
     ) {
     }
@@ -37,7 +37,7 @@ class BrandController extends Controller
     public function list(Request $request)
     {
         $brands = (new BrandFilter())
-            ->with(['contactInfos'])
+            ->with(['contactInfos','city'])
             ->search($request->get('s'))
             ->latest()
             ->paginate();
@@ -52,12 +52,18 @@ class BrandController extends Controller
     {
         $contactTypes = ContactInfoType::cases();
 
+        $brands = (new BrandFilter())
+            ->with(['contactInfos','city'])
+            ->latest();
         if ($request->is('*/edit')) {
             $contactInfos = $this->contactInfoRepo->where('brand_id', $brand->id)->get();
-
-            return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes', 'contactInfos'));
+            $brands = $brands->where('id', '!=', $brand->id)->get();
+            return WebResponse::view(
+                'modules.core.brand.edit',
+                compact('brand', 'contactTypes', 'contactInfos', 'brands')
+            );
         }
-
-        return WebResponse::view('modules.core.brand.add', compact('contactTypes'));
+        $brands = $brands->get();
+        return WebResponse::view('modules.core.brand.add', compact('contactTypes', 'brands'));
     }
 }

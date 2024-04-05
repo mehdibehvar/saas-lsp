@@ -24,6 +24,8 @@ use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\BPMS\Observers\TaskObserver;
+use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
 use App\Core\Quiz\Entities\Answer;
@@ -81,5 +83,6 @@ class CoreEventServiceProvider extends EventServiceProvider
         Question::class => [QuestionObserver::class],
         Followup::class => [FollowupObserver::class],
         Task::class     => [TaskObserver::class],
+        Brand::class    => [BrandObserver::class],
     ];
 }

@@ -47,6 +47,26 @@
                             </div>
                         </div>
                         <div class="col-12">
+                            <div class="input-group">
+                                <label for="parent">انتخاب والد</label>
+                                <select name="parent_id" id="parent" class="select2 ordinary">
+                                    <option value=""  selected="selected">بدون والد
+                                    </option>
+                                    @foreach($brands as $parentTerm)
+                                        <option value="{{ $parentTerm->id }}">{{ $parentTerm->name_fa }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label for="cities">شهر</label>
+                                <select name="city_id" id="city" class="select2-standard"
+                                        data-ajax_url="{{ route('core.location.city.getForSelect') }}">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
                             <textarea class="editor" name="description"
                                       placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>

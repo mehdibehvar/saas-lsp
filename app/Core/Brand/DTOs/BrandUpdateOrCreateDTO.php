@@ -38,6 +38,10 @@ class BrandUpdateOrCreateDTO
 
     private ?string $logo;
 
+    private ?string $parentId;
+
+    private ?string $cityId;
+
     private ?int $brandId = null;
 
     public static function fromRequest(Request $request): self
@@ -50,6 +54,8 @@ class BrandUpdateOrCreateDTO
         $self->description      = $request->get('description');
         $self->order            = (int) $request->get('order');
         $self->logo             = $request->get('logo');
+        $self->parentId         = $request->filled('parent_id')?$request->get('parent_id'):null;
+        $self->cityId           = $request->filled('city_id')?$request->get('city_id'):null;
         $self->brandContactInfo = $self->convertBrandContactInfo($request);
 
         return $self;
@@ -159,6 +165,30 @@ class BrandUpdateOrCreateDTO
     public function setBrandContactInfo(array $brandContactInfo): self
     {
         $this->brandContactInfo = $brandContactInfo;
+
+        return $this;
+    }
+
+    public function getParentId():?string
+    {
+        return $this->parentId;
+    }
+
+    public function setParentId(string $parentId): self
+    {
+        $this->parentId = $parentId;
+
+        return $this;
+    }
+
+    public function getCityId():?string
+    {
+        return $this->cityId;
+    }
+
+    public function setCityId(string $cityId): self
+    {
+        $this->cityId = $cityId;
 
         return $this;
     }
