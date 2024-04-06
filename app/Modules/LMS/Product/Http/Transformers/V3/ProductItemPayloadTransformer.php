@@ -26,7 +26,7 @@ class ProductItemPayloadTransformer extends BaseTransformer
     public function transform($meta): array|Collection
     {
         return [
-            'event_at' => $meta['event_at'] ? (new DateTimeTransformer($this->request))->transform($meta['event_at']) : null,
+            'event_at' => isset($meta['event_at']) ? (new DateTimeTransformer($this->request))->transform($meta['event_at']) : null,
         ];
     }
 }
