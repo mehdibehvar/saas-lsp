@@ -22,6 +22,9 @@
                     @relativeInclude('partials._hook-item', ['hook' => $hook])
                 @endforeach
             </div>
+            <div class="col-12">
+                {{ $hooks->appends(request()->all())->links('Component::pagination') }}
+            </div>
         </section>
     </div>
 @endsection
