@@ -15,9 +15,6 @@ $(function () {
     }
 
     function likertUpdate(_this) {
-        console.log(
-            _this.parent().parent().parent().parent().find(".max_label")
-        );
         let val = _this.val(),
             i = val,
             maxLabel = _this
@@ -116,8 +113,9 @@ $(function () {
             .html("گزینه " + id)
             .trigger("change");
 
-        lastOption.after(html);
-        html.find("label").trigger("change");
+        html.find('.si-check-r').removeClass('bg-success-10')
+        lastOption.after(html)
+        html.find('label').trigger('change');
     });
 
     $(document).on("click", ".is-correct", function (e) {

@@ -2,10 +2,12 @@
 
 namespace App\Core\Quiz\Services;
 
-use App\Core\Quiz\Entities\Answer;
+use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
+use App\Core\Quiz\Enums\QuizType;
+use App\Core\Quiz\Jobs\AnswersheetCreatedJob;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
@@ -32,7 +34,13 @@ class AnswersheetService
         ];
 
         if (! $answersheet) {
-            return $this->answersheetRepository->create($data);
+            $answersheet = $this->answersheetRepository->create($data);
+
+            if ($answersheet->quiz->max_duration && ! $answersheet->ends_at) {
+                AnswersheetCreatedJob::dispatch($answersheet)->delay(Carbon::parse($startsAt)->addSeconds($answersheet->quiz->max_duration));
+            }
+
+            return $answersheet;
         }
 
         if ($startsAt && ! $answersheet->starts_at) {
@@ -48,7 +56,7 @@ class AnswersheetService
 
     public function update(Answersheet $answersheet, ?User $corrector = null, ?int $point = null, ?string $note = null)
     {
-        $answersheet = $answersheet->load(['answers.question', 'quiz']);
+        $answersheet = $answersheet->load(['answers', 'quiz.questions']);
 
         $status = $this->getStatus($answersheet);
         $answersSumPoint = $answersheet->answers->sum('point');
@@ -75,33 +83,35 @@ class AnswersheetService
     {
         $answers = $answersheet->answers;
         $quiz = $answersheet->quiz;
+        $questions = $quiz->questions;
+
+        if (
+            $quiz->type === QuizType::MultiChoice &&
+            $answers->count() < $questions->count() &&
+            ($quiz->max_duration && ! Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration)->isPast())
+        ) {
+            return AnswersheetStatus::Inprogress;
+        }
 
         if ($answers->where('status', AnswerStatus::Pending)->first()) {
             return AnswersheetStatus::AwaitingCorrection;
         }
 
         $passingPercent = $quiz->passing_percent;
-        $sumEarnPercent = 0;
+        $sumEarnPoint = 0;
 
-        foreach ($answers as $answer) {
-            $sumEarnPercent += $this->getEarnPercent($answer);
+        foreach ($questions as $question) {
+            if ($answer = $answers->where('question_id', $question->id)->first()) {
+                $sumEarnPoint += $answer->point;
+            }
         }
-        $earnPercent = $sumEarnPercent / $answers->count();
+
+        $earnPercent = PercentageCalculation::part($sumEarnPoint)->whole($questions->sum('max_point'))->calculate();
 
         if ($earnPercent >= $passingPercent) {
             return AnswersheetStatus::Passed;
         }
 
         return AnswersheetStatus::Failed;
-    }
-
-    private function getEarnPercent(Answer $answer): int|float
-    {
-        // If point zero or null
-        if (! $answer->point) {
-            return 0;
-        }
-
-        return ($answer->point * 100) / $answer->question->max_point;
     }
 }

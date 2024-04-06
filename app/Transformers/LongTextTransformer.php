@@ -19,7 +19,7 @@ class LongTextTransformer extends BaseTransformer
 
         return [
             'short' => $short,
-            'full' => $model,
+            'full' => do_shortcode($model),
             'lines' => $lineCount,
             'words' => $wordCount,
             'read_times' => ceil(($wordCount / 200)),
