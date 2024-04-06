@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Switchers\Databases\Contracts;
+namespace App\Core\Switcher\Services\Databases\Contracts;
 
 interface DatabaseSwitcherService
 {

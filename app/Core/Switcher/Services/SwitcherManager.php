@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services\Switchers;
+namespace App\Core\Switcher\Services;
 
-use App\Services\Switchers\Contracts\SwitcherService;
-use App\Services\Switchers\Databases\Contracts\DatabaseSwitcherService;
+use App\Core\Switcher\Services\Contracts\SwitcherService;
+use App\Core\Switcher\Services\Databases\Contracts\DatabaseSwitcherService;
 
 class SwitcherManager implements SwitcherService
 {

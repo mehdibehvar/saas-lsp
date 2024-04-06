@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 use App\Core\Access\Facades\AccessService;
 use App\Core\Providers\CoreServiceProvider;
+use App\Core\Switcher\Services\SwitcherServiceProvider;
 use App\Core\User\Facades\UserService;
 use App\Providers\AppServiceProvider;
 use App\Providers\BladeServiceProvider;
@@ -24,7 +25,6 @@ use App\Providers\EventServiceProvider;
 use App\Providers\FacadesServiceProvider;
 use App\Providers\RouteServiceProvider;
 use App\Providers\TelescopeServiceProvider;
-use App\Services\Switchers\SwitcherServiceProvider;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Creativeorange\Gravatar\GravatarServiceProvider;
 use Cviebrock\EloquentSluggable\ServiceProvider;
