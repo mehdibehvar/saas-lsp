@@ -12,6 +12,7 @@ use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Repositories\QuestionRepository;
 use App\Core\Quiz\Services\Types\DescriptiveAnswer;
 use App\Core\Quiz\Services\Types\FileAnswer;
+use App\Core\Quiz\Services\Types\LikertAnswer;
 use App\Core\Quiz\Services\Types\MultiChoiceAnswer;
 use App\Core\Quiz\Services\Types\RepositoryAnswer;
 use App\Core\User\Entities\User;
@@ -42,6 +43,7 @@ class QuestionService
             QuestionType::File->name => FileAnswer::class,
             QuestionType::Repository->name => RepositoryAnswer::class,
             QuestionType::MultiChoice->name => MultiChoiceAnswer::class,
+            QuestionType::Likert->name => LikertAnswer::class,
         ];
 
         $class = resolve($strategy[$question->type->name]);
@@ -52,7 +54,10 @@ class QuestionService
             DB::beginTransaction();
             $answersheet = resolve(AnswersheetService::class)->updateOrCreate($user, $quizId, endsAt: now());
 
-            if ($question->quiz->max_duration && Carbon::parse($answersheet->starts_at)->addSeconds($question->quiz->max_duration)->isPast()) {
+            if (
+                $question->quiz->max_duration &&
+                Carbon::parse($answersheet->starts_at)->addSeconds($question->quiz->max_duration)->isPast()
+            ) {
                 throw QuizExceptions::quizDurationIsPast();
             }
 
