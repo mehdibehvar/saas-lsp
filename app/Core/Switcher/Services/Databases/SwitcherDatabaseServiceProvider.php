@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Services\Switchers\Databases;
+namespace App\Core\Switcher\Services\Databases;
 
-use App\Services\Switchers\Databases\Contracts\DatabaseSwitcherService;
+use App\Core\Switcher\Services\Databases\Contracts\DatabaseSwitcherService;
 use Illuminate\Support\ServiceProvider;
 
 class SwitcherDatabaseServiceProvider extends ServiceProvider

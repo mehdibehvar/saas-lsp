@@ -18,7 +18,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Core\Platform\Entities\Platform;
-use App\Services\Switchers\Switcher;
+use App\Core\Switcher\Services\Switcher;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -57,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
         // ######################################################################
         // WARNING: never put static here! macro can not access static function
         // ######################################################################
-        Vite::macro('image', static function (string $asset) {
+        Vite::macro('image', function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {

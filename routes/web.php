@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
-use App\Services\Switchers\Switcher;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -79,15 +78,3 @@ Route::get('/lsp-public-routes', static function () {
 
     return view('status.public_routes');
 })->middleware('auth:api')->name('status');
-
-Route::get('test', static function (): void {
-    dd(config('database.default'), config('database.connections.custom'), User::all());
-});
-
-Route::get('test2/{slug}', static function ($slug): void {
-    Switcher::databases()->changeActiveDatabase($slug);
-});
-
-Route::get('test3', static function (): void {
-    dd(Switcher::databases()->getActiveDatabase());
-});
