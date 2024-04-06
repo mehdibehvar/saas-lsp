@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Payment\Gateways\Snap;
 
 use App\Modules\SalesFlow\Payment\Events\GatewayResponseReceived;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Exceptions\SnapPayException;
+use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
@@ -167,7 +168,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Bearer token response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Bearer token response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -197,7 +202,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Eligibility response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Eligibility response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -223,7 +232,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Payment token response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Payment token response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -247,7 +260,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Verify payment response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Verify payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -271,7 +288,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Settle payment response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Settle payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;

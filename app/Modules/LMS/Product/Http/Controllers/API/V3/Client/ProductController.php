@@ -28,6 +28,7 @@ use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use App\Modules\Marketing\Campaign\Services\CampaignService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -41,6 +42,17 @@ class ProductController extends BaseClientAPIController
         parent::__construct($repository, $transformer);
     }
 
+    public function index(Request $request): JsonResponse
+    {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
+        $collection = $this->repository->paginate($request->get('per_page'));
+
+        $collection = CampaignService::lazyLoadCampaign($collection);
+
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
+    }
+
     public function show(int|string $slug, Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
@@ -49,6 +61,8 @@ class ProductController extends BaseClientAPIController
             ->findByField('slug', $slug)
             ->where('is_on_sale', true)
             ->first();
+
+        $model = CampaignService::lazyLoadCampaign($model);
 
         if(!$model){
             return $this->response->notFound();

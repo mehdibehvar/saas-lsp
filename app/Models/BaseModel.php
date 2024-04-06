@@ -11,19 +11,25 @@ class BaseModel extends Model
 {
     public array $protectedFields = [];
 
-    public function customHasOne($related, Closure $baseConstraints): CustomHasOne
+    public function customHasOne($related, Closure $baseConstraints, string $localKey = null, string $foreignKey = null): CustomHasOne
     {
-        $instance = new $related;
-        $query = $instance->newQuery();
+        $instance = $this->newRelatedInstance($related);
 
-        return new CustomHasOne($query, $this, $baseConstraints);
+        $localKey = $localKey ?: $this->getKeyName();
+
+        $foreignKey = $foreignKey ?: $this->getForeignKey();
+
+        return new CustomHasOne($instance->newQuery(), $this, $baseConstraints, $foreignKey, $localKey);
     }
 
-    public function customHasMany($related, Closure $baseConstraints): CustomHasMany
+    public function customHasMany($related, Closure $baseConstraints, string $localKey = null, string $foreignKey = null): CustomHasMany
     {
-        $instance = new $related;
-        $query = $instance->newQuery();
+        $instance = $this->newRelatedInstance($related);
 
-        return new CustomHasMany($query, $this, $baseConstraints);
+        $localKey = $localKey ?: $this->getKeyName();
+
+        $foreignKey = $foreignKey ?: $this->getForeignKey();
+
+        return new CustomHasMany($instance->newQuery(), $this, $baseConstraints, $foreignKey, $localKey);
     }
 }

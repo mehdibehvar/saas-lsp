@@ -3,14 +3,14 @@
 namespace App\Modules\Marketing\Campaign\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\Marketing\Campaign\Services\CampaignService;
 
 class CampaignController
 {
     public function primaryCampaign()
     {
-        $campaign = Campaign::getPrimaryCampaign();
+        $campaign = CampaignService::getPrimaryCampaign('lms_products');
 
-        return JsonResponse::success('', $campaign);
+        return JsonResponse::success('', $campaign->toArray());
     }
 }

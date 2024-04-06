@@ -58,9 +58,9 @@ class ProductRichCollector extends RichCollector
             }
         }
 
-        if ($request->has('order_by')) {
-            $products = $products->orderBy('id', $request->get('order_by'));
-        }
+
+        $products = $products->orderBy('created_at', 'desc');
+
 
         if ($request->has('count') && $request->get('count') !== null) {
             $products = $products->take($request->get('count'))->get();
