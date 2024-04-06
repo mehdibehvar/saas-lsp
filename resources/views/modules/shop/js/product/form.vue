@@ -62,7 +62,7 @@ const fields = ref({
     status: "",
     attributes: [],
     gallery_images: [],
-    // recommended_products: [],
+    recommended_products: [],
     variants: [],
     additives: [],
 });
@@ -264,7 +264,7 @@ const handleUploadImage = async () => {
         fields.value.gallery_images.push(imageRes.data.data);
     } catch (error) {
         uploadPercent.value = 0;
-        let message =error.response.data.data.message;
+        let message = error.response.data.data.message;
         toast(message ? message : "خطایی رخ داده است", "danger");
     }
 };
@@ -434,15 +434,14 @@ const handleVariantUpdate = ({index, data}) => {
                                     @deleteImage="handleDeleteImage"
                                     @uploadImage="handleUploadImage"
                                 />
-                                <!--                                <SuggestedProducts
-                                                                    @addRecommendProduct="handleAddRecProduct"
-                                                                    @deleteRecommendProduct="
+                                <SuggestedProducts
+                                    @addRecommendProduct="handleAddRecProduct"
+                                    @deleteRecommendProduct="
                                                                         handleDeleteRecommendProduct
                                                                     "
-                                                                    :categoryId="fields.category.id"
-                                                                    :recProducts="fields.recommended_products"
-                                                                    :authToken="authToken"
-                                                                />-->
+                                    :categoryId="fields.category.id"
+                                    :recProducts="fields.recommended_products"
+                                />
                             </div>
                         </div>
                     </div>

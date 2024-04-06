@@ -43,6 +43,7 @@ class ProductTransformer extends BaseTransformer
         'variants',
         'attributes',
         'additives',
+        'recommended_products',
     ];
 
     public function includeCategory(Product $product): Item
@@ -91,5 +92,11 @@ class ProductTransformer extends BaseTransformer
         $galleryImages = $product->galleryImages;
 
         return $this->collection($galleryImages, new GalleryImageTransformer($this->request));
+    }
+
+    public function includeRecommendedProducts(Product $product):Collection
+    {
+        $recommended = $product->recommendedProducts;
+        return $this->collection($recommended, new self($this->request));
     }
 }

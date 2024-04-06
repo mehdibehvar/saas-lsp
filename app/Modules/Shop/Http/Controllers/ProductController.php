@@ -77,6 +77,7 @@ class ProductController extends Controller
         ProductUtility::syncImages($product, $request);
         ProductUtility::syncVariants($product, $request);
         ProductUtility::syncAdditives($product, $request);
+        ProductUtility::syncRecommendedProducts($product,$request);
 
         return JsonResponse::success('محصول با موفقیت ذخیره شد.');
     }

@@ -1,0 +1,94 @@
+config:
+  target: "http://127.0.0.1:8000/api"
+  phases:
+    - duration: 60 # Total duration of the test in seconds
+      arrivalCount: 5000 # Number of virtual users to spawn per second
+      name: Spike phase
+  variables:
+    api_key: "example_api_key"
+
+before:
+  flow:
+    - log: "Get auth token"
+    - post:
+        url: "/v1/auth/login-or-register"
+        headers:
+          Api-Key: "{{ api_key }}"
+        json:
+          input: "example@gmail.com"
+          auth_method: "password"
+          password: "password"
+        capture:
+          - json: $.data.token
+            as: token
+
+scenarios:
+  - flow:
+      - log: "Get user details"
+      - get:
+          url: "/v1/user/me"
+          headers:
+            Api-Key: "{{ api_key }}"
+            authorization: "Bearer {{ token }}"
+      - get:
+          url: "/v1/lms/enrollment"
+          headers:
+            Api-Key: "{{ api_key }}"
+            authorization: "Bearer {{ token }}"
+          capture:
+            - json: "$.data.data[*].id"
+              selector: "random"
+              strict: false
+              as: enrollmentId
+            - json: "$.data.data[*].entity_id"
+              selector: "random"
+              as: productId
+              strict: false
+      - get:
+          url: "/v1/lms/enrollment/{{ enrollmentId }}"
+          headers:
+            Api-Key: "{{ api_key }}"
+            authorization: "Bearer {{ token }}"
+      # loop get enrollment items logs
+      - loop:
+          - get:
+              url: "/v1/lms/product/{{productId}}"
+              headers:
+                Api-Key: "{{ api_key }}"
+                authorization: "Bearer {{ token }}"
+          - get:
+              url: "/v1/lms/product/{{productId}}/chapters"
+              headers:
+                Api-Key: "{{ api_key }}"
+                authorization: "Bearer {{ token }}"
+              capture:
+                - json: "$.data.items[*].id"
+                  selector: "random"
+                  strict: false
+                  as: chapterId
+          - get:
+              url: "/v1/lms/product/{{ productId }}/item/{{ chapterId }}/next"
+              headers:
+                Api-Key: "{{ api_key }}"
+                authorization: "Bearer {{ token }}"
+          - get:
+              url: "/v1/lms/product/{{ productId }}/item/{{ chapterId }}/prev"
+              headers:
+                Api-Key: "{{ api_key }}"
+                authorization: "Bearer {{ token }}"
+          - get:
+              url: "/v1/lms/enrollment/{{ enrollmentId }}/logs"
+              headers:
+                Api-Key: "{{ api_key }}"
+                authorization: "Bearer {{ token }}"
+        count: 5
+
+after:
+  flow:
+    - log: "Logout user"
+    - get:
+        url: "/v1/auth/logout"
+        headers:
+          Api-Key: "{{ api_key }}"
+          authorization: "Bearer {{ token }}"
+
