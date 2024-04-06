@@ -25,7 +25,7 @@ class QuizTransformer extends BaseResourceTransformer
             'answersheet_page_link' => route('core.quiz.answersheet.list', ['quiz_id' => $this->id, 'entity_type' => $this->entity_type, 'entity_id' => $this->entity_id, 'menu' => 'lms']),
             'type_in_persian' => $this->type->toPersian(),
             'questions_sum_max_point' => $this->max_point ?? 0,
-            'answersheets_avg_point' => $this->answersheets_sum_point ? $this->answersheets_sum_point / $this->answersheets_count : 0,
+            'answersheets_avg_point' => $this->answersheets_sum_point ? round($this->answersheets_sum_point / $this->answersheets_count, 1) : 0,
         ];
     }
 
