@@ -64,4 +64,10 @@ class SurveyItemSelector extends BaseSelector
         // TODO: Implement findUserIds() method.
         return [];
     }
+
+    public function findUserInfo(array $ids): array
+    {
+        // TODO: Implement findUserIds() method.
+        return [];
+    }
 }

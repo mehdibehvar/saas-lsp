@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,10 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification\Contracts\Channels;
 
+use App\Core\Notify\DTOs\AnonymousNotification;
+use App\Core\Notify\Entities\NotificationUser;
 use App\Core\Notify\Services\Notification\Contracts\TelegramTemplateInterface;
-use App\Core\User\Entities\User;
 
 interface TelegramChannelInterface
 {
-    public function sendTelegram(User $user, TelegramTemplateInterface $template);
+    public function sendTelegram(
+        AnonymousNotification|NotificationUser $notification,
+        TelegramTemplateInterface $template
+    );
 }

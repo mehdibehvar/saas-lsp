@@ -13,6 +13,7 @@ class AnswersheetRepository extends BaseRepository
 		'user_id' => '=',
 		'status' => 'in',
 		'is_time_up' => 'like',
+        'ends_at' => '='
 	];
 
     public function model()
