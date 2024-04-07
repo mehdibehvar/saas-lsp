@@ -248,6 +248,15 @@ class ProjectSettingsSeeder extends Seeder
             'value' => ''
         ]);
 
+        Setting::query()->firstOrCreate(['key' => 'display_adviser_form'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'type' => SettingType::Radio,
+            'title' => 'نمایش فرم مشاوره',
+            'options' => ['0' => 'خیر', '1' => 'بله'],
+            'value' => "1",
+        ]);
+
     }
 }
 
