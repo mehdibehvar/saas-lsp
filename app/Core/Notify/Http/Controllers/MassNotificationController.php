@@ -94,8 +94,7 @@ class MassNotificationController extends Controller
             ->setMailContent($validator->get('content_mail'))
             ->setSmsContent($validator->get('content_sms'))
             ->setAppContent($validator->get('content_app'))
-            ->setTelegramContent($validator->get('content_telegram'))
-        ;
+            ->setTelegramContent($validator->get('content_telegram'));
 
         if (!empty($validator->get('send_at_date'))) {
             $sendAt = Carbon::parse($validator->get('send_at_date') . ' ' . $validator->get('send_at_hour'));

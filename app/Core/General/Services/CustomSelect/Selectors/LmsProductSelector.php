@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 
@@ -70,5 +71,14 @@ class LmsProductSelector extends BaseSelector
             ->pluck('user_id')
             ->toArray()
         ;
+    }
+
+    public function findUserInfo(array $ids): array
+    {
+        $lmsProductTable = (new Product)->getTable();
+        return User::whereHas('enrollments',function ($query) use($lmsProductTable,$ids){
+        $query->where('entity_type', '=', $lmsProductTable)
+            ->whereIn('entity_id', $ids);
+        })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
     }
 }

@@ -3,12 +3,12 @@
 namespace App\Core\Quiz\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
+use App\Transformers\LongTextTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Question;
-use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
+use League\Fractal\Resource\NullResource;
 
 class QuestionTransformer extends BaseTransformer
 {
@@ -23,32 +23,9 @@ class QuestionTransformer extends BaseTransformer
         'attachments'
     ];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'quiz_id',
-		'max_point',
-		'is_survey',
-		'do_shared',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'quiz_id',
-		'max_point',
-		'is_survey',
-		'do_shared',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'quiz_id',
-		'max_point',
-		'is_survey',
-		'do_shared',
-	];*/
+    protected array $fieldsTransformer = [
+        'question' => LongTextTransformer::class
+    ];
 
     public function includeQuiz(Question $question): Item
     {
@@ -64,11 +41,11 @@ class QuestionTransformer extends BaseTransformer
         return $this->collection($answers, new AnswerTransformer($this->request), 'answers');
     }
 
-    public function includeCurrentUserAnswer(Question $question): ?Item
+    public function includeCurrentUserAnswer(Question $question): Item|NullResource
     {
         $answer = $question->currentUserAnswer;
-        if (!$answer) {
-            return null;
+        if (! $answer) {
+            return new NullResource();
         }
 
         return $this->item($answer, new AnswerTransformer($this->request), 'currentUserAnswer');
@@ -80,5 +57,4 @@ class QuestionTransformer extends BaseTransformer
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
-
 }

@@ -13,6 +13,7 @@ class ProductItemApplicationException extends BusinessException
     private const DUPLICATE_VIDEO = 'ویدیو وجود دارد';
     private const CAN_NOT_PUBLISH_CHAPTER_WITH_NO_PUBLISHED_ITEMS = 'سرفصل باید جلسه منتشر شده داشته باشد';
     private const STREAMING_FILE_ATTACHMENT_NOT_CREATED = 'فایل در سرویس استریم ساخته نشد';
+    private const CAN_NOT_PUBLISH_QUIZ_WITH_NO_QUESTION = 'برای این ایتم سوالاتی ایجاد نشده است';
 
     public static function couldNotFindProductItem(): self
     {
@@ -42,5 +43,10 @@ class ProductItemApplicationException extends BusinessException
     public static function streamingFileAttachmentNotCreated(): self
     {
         return new self(self::STREAMING_FILE_ATTACHMENT_NOT_CREATED);
+    }
+
+    public static function canNotPublishQuizWithNoQuestion(): self
+    {
+        return new self(self::CAN_NOT_PUBLISH_QUIZ_WITH_NO_QUESTION);
     }
 }

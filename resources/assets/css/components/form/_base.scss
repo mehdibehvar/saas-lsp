@@ -44,6 +44,17 @@ input:not(input[type="radio"],
     display: -webkit-inline-flex;
     display: inline-flex;
     align-items: center;
+    &.rounded{
+        border-radius: var(--btn-rounded-radius) !important;
+        > :first-child{
+            --radius: 0 var(--btn-rounded-radius) var(--btn-rounded-radius) 0 !important;
+            border-radius: var(--radius) !important;
+        }
+        > :last-child{
+            --radius: var(--btn-rounded-radius) 0 0 var(--btn-rounded-radius) !important;
+            border-radius: var(--radius) !important;
+        }
+    }
 }
 
 input,
@@ -451,6 +462,9 @@ textarea:not(.select2-search__field, .editable),
         cursor: initial;
         min-width: 130px;
         background: var(--input-group-label-bg);
+        &.sm{
+            min-width: 85px;
+        }
     }
 
     [class^="btn-"],
@@ -899,7 +913,9 @@ select.ltr {
             width: calc(var(--size) * 1.85);
         }
     }
-
+    &.input-md{
+        --size: 30px; 
+    }
     &.disable-hover {
         --icon-color: var(--secondary-15) !important;
 

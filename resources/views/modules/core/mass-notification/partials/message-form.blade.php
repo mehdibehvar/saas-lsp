@@ -1,38 +1,47 @@
-<div class="tab-content messages p-4 active row" >
+<div class="active row">
     <div class="col-12">
-        <h3>محتوای اطلاعیه</h3>
-        <p>متن، عنوان و نحوه ارسال اطلاعیه را مشخص کنید.</p>
-    </div>
-    <div class="col-12 mt-4">
-        <div class="input-group">
-            <label>عنوان</label>
-            <input type="text" name="title" value="{{ $notification->title ?? '' }}" required>
+        <div class="list-row-simple m-0">
+            <div class="row">
+                <div class="col-12">
+                    <label class="lg">
+                        متن، عنوان و نحوه ارسال اطلاعیه را مشخص کنید
+                    </label>
+                </div>
+                <div class="col-lg-8">
+                    <div class="input-group">
+                        <label>عنوان</label>
+                        <input type="text" name="title" value="{{ $notification->title ?? '' }}" placeholder="عنوان رو بنویسید..." required>
+                    </div>
+                </div>
+                <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
+                                             :notification="$notificationContent ?? null">
+                </x-notification-content-form>
+            </div>
         </div>
     </div>
-    <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
-                                 :notification="$notificationContent ?? null">
-    </x-notification-content-form>
-    <div class="footer">
-        <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
-        @foreach(array_keys(config('notification.variables')) as $varName)
-            <div data-jsc="copy" data-value="{{ $varName }}"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                {{ $varName }}
+    <div class="col-12">
+        <div class="list-row-simple m-0">
+            <div class="row">
+                <div class="col-12">
+                    <label class="lg">متغیرهای قابل استفاده در متن:</label>
+                </div>
+                <div class="col-12">
+                    @foreach(array_keys(config('notification.variables')) as $varName)
+                        <div data-jsc="copy" data-value="{{ $varName }}"
+                             class="badge-primary mb-1 rounded sm ltr hoverable cursor-pointer copy-toast">
+                            {{ $varName }}
+                        </div>
+                    @endforeach
+                </div>
             </div>
-        @endforeach
+        </div>
     </div>
-    <div class="col-12 mt-4">
-        <div class="row d-flex align-items-center">
-            <div class="col-10">
-                <label class="d-flex align-items-center">
-                    <input type="checkbox" name="with_duplicate_users" class="switch" checked>
-                    <span>حذف گیرندگان تکراری</span>
-                </label>
-            </div>
-            <div class="col-2">
-                <button type="button" data-target_tab=".send-to"
-                        class="btn-outline-primary d-flex me-auto px-4">مرحله بعد</button>
-            </div>
+    <div class="col-12">
+        <div class="list-row-simple m-0">
+            <label for="">
+                <input type="checkbox" name="with_duplicate_users" class="switch" checked>
+                حذف گیرندگان تکراری
+            </label>
         </div>
     </div>
 </div>

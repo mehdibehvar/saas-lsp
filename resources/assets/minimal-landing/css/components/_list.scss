@@ -1,0 +1,34 @@
+.list{
+  > *{
+    position: relative;
+    &:before{
+      font-family: 'icon' !important;
+      content: "\e905";
+      position: relative;
+      font-size: 20px;
+    }
+  }
+  > *, .subtitle{
+    display: flex;
+    align-items: center;
+    gap: calc(var(--base-gutter) * .5);
+  }
+  .title{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .subtitle {
+    flex-direction: row-reverse;
+    font-size: var(--input-font-size-xs);
+    font-weight: var(--input-font-weight-xs);
+    line-height: var(--input-line-height-xs);
+    color: var(--secondary-40);
+    margin-right: auto;
+    padding-right: var(--base-gutter);
+    i{
+      position: relative;
+      top: -1px;
+    }
+  }
+}

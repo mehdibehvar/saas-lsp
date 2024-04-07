@@ -21,7 +21,10 @@
 
         <p>
             @if($answer)
-                {!! $answer->answer[0] !!}
+                @foreach($answer->answer as $ans)
+                    {!! $question->payload['options'][$ans]['text'] ?? $ans !!}
+                    <br>
+                @endforeach
             @else
                 پاسخی ثبت نشده است
             @endif

@@ -1,0 +1,149 @@
+@font-face {
+  font-family: 'icon';
+  src: url('../icon/fonts/icon.woff?1lj73h') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+i {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.i-wallet-money:before {
+  content: "\e900";
+}
+.i-target:before {
+  content: "\e901";
+}
+.i-target-2:before {
+  content: "\e902";
+}
+.i-receipt-check:before {
+  content: "\e903";
+}
+.i-plus:before {
+  content: "\e904";
+}
+.i-play:before {
+  content: "\e905";
+}
+.i-money-bag-dollar:before {
+  content: "\e906";
+}
+.i-log-in-2:before {
+  content: "\e907";
+}
+.i-list-2:before {
+  content: "\e908";
+}
+.i-left:before {
+  content: "\e909";
+}
+.i-left-circle:before {
+  content: "\e90a";
+}
+.i-gold-medal-4:before {
+  content: "\e90b";
+}
+.i-gift:before {
+  content: "\e90c";
+}
+.i-fire-left:before {
+  content: "\e90d";
+}
+.i-file-10:before {
+  content: "\e90e";
+}
+.i-edit:before {
+  content: "\e90f";
+}
+.i-double-left-sign-circle:before {
+  content: "\e910";
+}
+.i-dollar-symbol:before {
+  content: "\e911";
+}
+.i-debit-card:before {
+  content: "\e912";
+}
+.i-cross-circle:before {
+  content: "\e913";
+}
+.i-credit-card-left:before {
+  content: "\e914";
+}
+.i-coupon:before {
+  content: "\e915";
+}
+.i-clock:before {
+  content: "\e916";
+}
+.i-clipboard-checklist:before {
+  content: "\e917";
+}
+.i-check-mark-square:before {
+  content: "\e918";
+}
+.i-check-mark-circle:before {
+  content: "\e919";
+}
+.i-check-lists:before {
+  content: "\e91a";
+}
+.i-check-lists-square-2:before {
+  content: "\e91b";
+}
+.i-check-circle:before {
+  content: "\e91c";
+}
+.i-chat-alt-5:before {
+  content: "\e91d";
+}
+.i-chat-alt-4:before {
+  content: "\e91e";
+}
+.i-cart-check:before {
+  content: "\e91f";
+}
+.i-cart-add:before {
+  content: "\e920";
+}
+.i-call:before {
+  content: "\e921";
+}
+.i-call-left:before {
+  content: "\e922";
+}
+.i-call-in:before {
+  content: "\e923";
+}
+.i-bottom:before {
+  content: "\e924";
+}
+.i-bill-dollar:before {
+  content: "\e925";
+}
+.i-bag:before {
+  content: "\e926";
+}
+.i-align-right-2:before {
+  content: "\e927";
+}
+.i-add-user-7:before {
+  content: "\e928";
+}
+.i-add-user-6:before {
+  content: "\e929";
+}
