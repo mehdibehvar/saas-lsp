@@ -28,11 +28,9 @@ class ProductOpusStoreRequest extends BaseRequest
         return [
             'lms_product_id'=> 'required|exists:lms_products,id',
             'title'         => 'required|string|max:80',
-            'description'   => 'nullable|string|max:1000',
-            'media_file_id' => 'required|exists:core_attachments,id',
-            'source_file_id'=> 'required|exists:core_attachments,id',
-            'score'         => 'required|integer|between:0,10',
-            'status'        => ['required', Rule::enum(ProductOpus::class)],
+            'description'   => 'required|string|max:1000',
+            'media_file' => 'nullable|array',
+            'source_file'=> 'nullable|array',
         ];
     }
 }

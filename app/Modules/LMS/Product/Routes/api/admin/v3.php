@@ -64,5 +64,5 @@ Route::prefix('opus')->name('opus.')->middleware('auth:api')->group(static funct
     Route::get('/{id}', [ProductOpusController::class, 'show'])->name('show');
     Route::put('/{id}', [ProductOpusController::class, 'update'])->name('update');
     Route::delete('/{id}', [ProductOpusController::class, 'delete'])->name('delete');
-    Route::put('{opus:id}/toggle-featured', [ProductOpusController::class, 'toggleFeatured'])->name('toggle-featured');
+    Route::patch('{id}/toggle-featured', [ProductOpusController::class, 'toggleFeatured'])->name('toggle-featured');
 });

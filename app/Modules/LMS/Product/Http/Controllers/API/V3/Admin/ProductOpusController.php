@@ -41,10 +41,11 @@ class ProductOpusController extends BaseClientAPIController
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
-    public function toggleFeatured(Request $request, ProductOpus $opus)
+    public function toggleFeatured(Request $request, $id)
     {
-        $opus->update([
-            'is_featured' => !$opus->is_featured,
+        $model = $this->repository->find($id);
+        $model->update([
+            'is_featured' => !$model->is_featured,
         ]);
 
         return $this->response->success();

@@ -12,7 +12,7 @@
             <label class="ms-4 d-none d-sm-flex" data-tooltip="اثر برجسته">
                 <form action="{{ route('lms.product.api.admin.v3.opus.toggle-featured', $opus->id)}}"
                       data-jsc="ajax-form-onChange" method="post">
-                    @method('put')
+                    @method('patch')
                     @csrf
                     <input type="checkbox" class="switch success" name="is_featured"
                            @if($opus->is_featured == 1) checked @endif>

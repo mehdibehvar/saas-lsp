@@ -33,7 +33,7 @@ class ProductOpus extends BaseModel
     use SoftDeletes;
 
     public $table      = 'lms_product_opuses';
-    protected $guarded = [];
+    protected $guarded = ['id'];
     protected $casts   = [
         'status' => ProductOpusEnum::class,
     ];
