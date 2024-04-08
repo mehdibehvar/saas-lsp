@@ -60,12 +60,12 @@ class Brand extends BaseModel
         return $this->hasMany(BrandContactInfo::class);
     }
 
-    public function city()
+    public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
-    public function supervisors()
+    public function supervisors(): HasMany
     {
         return $this->hasMany(BrandSupervisor::class);
     }
