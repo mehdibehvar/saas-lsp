@@ -18,6 +18,7 @@ declare(strict_types = 1);
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\LMSController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductItemController;
+use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductOpusController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Client\ProductTypeController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,4 +35,10 @@ Route::prefix('product')->name('product.')->group(static function (): void {
 Route::prefix('product-item')->name('product-item.')->group(static function (): void {
     Route::get('/', [ProductItemController::class, 'index'])->name('index');
     Route::get('/{id}', [ProductItemController::class, 'show'])->name('show');
+});
+
+Route::prefix('opus')->name('opus.')->middleware('auth:api')->group(static function (): void {
+    Route::get('/', [ProductOpusController::class, 'index'])->name('index');
+    Route::post('/', [ProductOpusController::class, 'store'])->name('store');
+    Route::put('/{id}', [ProductOpusController::class, 'update'])->name('update');
 });
