@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,26 +17,34 @@ declare(strict_types = 1);
 
 namespace App\Transformers;
 
+use App\Core\General\Utilities\PriceFormatter;
 use League\Fractal\Resource\Collection;
 
 class PriceTransformer extends BaseTransformer
 {
     public float $main;
+
     public string $human;
+
+    public string $summaryHuman;
+
     public string $readable;
+
     public string $currency;
 
     public function transform($price): array|Collection
     {
-        $price          = (float) $price;
-        $this->main     = $price;
-        $this->human    = number_format($price) . ' تومان';
+        $price = (float) $price;
+        $this->main = $price;
+        $this->human = PriceFormatter::normal($price);
+        $this->summaryHuman = PriceFormatter::summary($price);
         $this->readable = number_format($price);
         $this->currency = 'تومان';
 
         return [
-            'main'     => $this->main,
-            'human'    => $this->human,
+            'main' => $this->main,
+            'human' => $this->human,
+            'human_summary' => $this->summaryHuman,
             'readable' => $this->readable,
             'currency' => $this->currency,
         ];

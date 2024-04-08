@@ -13,10 +13,10 @@ use App\Modules\Marketing\UtmLog\Http\Transformers\V3\Admin\UtmLogTransformer;
 class CampaignTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'coupons',
-		'shortLinks',
-		'utmLogs',
-	];
+        'coupons',
+        'shortLinks',
+        'utmLogs',
+    ];
 
     protected array $fieldsTransformer = [
         'min_cart_price' => PriceTransformer::class

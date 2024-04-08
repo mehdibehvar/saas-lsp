@@ -1,0 +1,105 @@
+.sticky{
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: white;
+  .footer{
+    width: 100%;
+    z-index: 1;
+    position: absolute;
+    bottom: 0;
+    padding: var(--base-gutter);
+    background: white;
+    .toggle-btn{
+      width: 100%;
+    }
+  }
+  .content {
+    transition: all ease-in-out .3s;
+    position: absolute;
+    background: white;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    padding: calc(var(--base-gutter) * 3) var(--base-gutter) 100px var(--base-gutter);
+    box-shadow: var(--base-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: calc(var(--base-gutter) * .5);
+    border-radius: var(--base-radius) var(--base-radius) 0 0;
+    .toggle-icon{
+      position: absolute;
+      top: -25px;
+      right: calc(50% - 25px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      font-size: 16px;
+      border-radius: 50%;
+      background: white;
+      padding-top: 4px;
+      box-shadow: var(--base-shadow);
+      color: var(--secondary-60);
+      transition: transform ease-in-out 1.2s;
+    }
+    .text{
+      display: flex;
+      flex-direction: column;
+    }
+    .title, .subtitle{
+      display: flex;
+      align-items: center;
+      gap: calc(var(--base-gutter) * .5);
+    }
+    .title{
+      font-size: var(--input-font-size);
+      line-height: var(--input-line-height);
+      font-weight: var(--input-font-weight);
+    }
+    .subtitle{
+      font-size: var(--input-font-size-sm);
+      line-height: var(--input-line-height-sm);
+      font-weight: var(--input-font-weight-sm);
+      color: var(--secondary-60);
+    }
+    > a {
+      border-radius: var(--base-radius);
+      padding: var(--base-gutter);
+      padding-left: calc(var(--base-gutter) * 1.5);
+      border: solid 1px var(--primary);
+      //border-right-width: 4px;
+      background: var(--primary-10);
+      display: flex;
+      align-items: center;
+      gap: var(--base-gutter);
+      &.success{
+        border-color: var(--success);
+        background: var(--success-10);
+        .icon{
+          color: var(--success);
+        }
+      }
+      .icon{
+        --size: 24px;
+        width: var(--size);
+        height: var(--size);
+        font-size: var(--size);
+      }
+    }
+    &:not(.show){
+      bottom: -100vh;
+      opacity: 0;
+      .toggle-icon{
+        transform: rotate(180deg);
+      }
+    }
+  }
+}

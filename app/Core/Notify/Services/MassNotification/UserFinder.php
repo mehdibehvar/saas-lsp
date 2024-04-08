@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,6 +21,7 @@ use App\Core\General\Services\CustomSelect\UserFinder as UserFinderFromSelects;
 use App\Core\Notify\DTOs\RejectFor;
 use App\Core\Notify\DTOs\SendToDto;
 use App\Core\Notify\Utilities\BatchNormalizer;
+use App\Core\User\Entities\User;
 
 class UserFinder
 {
@@ -31,43 +32,56 @@ class UserFinder
     }
 
     /**
-     * @return array<integer>
+     * @return array<int>
      */
-    public function getUserIds(): array
+    public function getUsersInfo(): array
     {
-        $userIds       = $this->findSendToUserIds();
-        $exceptUserIds = $this->findExceptUserIds();
+        $userInfo = $this->findSendToUserInfo();
+        $exceptUserInfo = $this->findExceptUserInfo();
+        $diff = array_diff(array_map('serialize', $userInfo), array_map('serialize', $exceptUserInfo));
 
-        return array_values(array_diff($userIds, $exceptUserIds));
+        return array_map('unserialize', $diff);
     }
 
-    private function findSendToUserIds(): array
+    private function findSendToUserInfo(): array
     {
-        if (null === $this->sendTo->batches) {
-            return $this->sendTo->userIds ?? [];
+        $users = [];
+        if ($this->sendTo->userIds !== null) {
+            $users = User::whereIn('id', $this->sendTo->userIds)->get(['id', 'email', 'mobile'])
+                ->makeHidden('full_name')->toArray();
+        }
+
+        if ($this->sendTo->batches === null) {
+            return $users;
         }
 
         return array_merge(
-            $this->sendTo->userIds ?? [],
-            $this->findUserIdsFromBatches($this->sendTo->batches)
+            $users,
+            $this->findUserInfoFromBatches($this->sendTo->batches)
         );
     }
 
-    private function findExceptUserIds(): array
+    private function findExceptUserInfo(): array
     {
-        if (null === $this->rejectFor->batches) {
-            return $this->rejectFor->userIds ?? [];
+        $users = [];
+        if ($this->rejectFor->userIds !== null) {
+            $users = User::whereIn('id', $this->rejectFor->userIds)->get(['id', 'email', 'mobile'])
+                ->makeHidden('full_name')->toArray();
+        }
+
+        if ($this->rejectFor->batches === null) {
+            return $users;
         }
 
         return array_merge(
-            $this->rejectFor->userIds ?? [],
-            $this->findUserIdsFromBatches($this->rejectFor->batches)
+            $users,
+            $this->findUserInfoFromBatches($this->rejectFor->batches)
         );
     }
 
-    private function findUserIdsFromBatches(array $batches): array
+    private function findUserInfoFromBatches(array $batches): array
     {
         return (new UserFinderFromSelects(BatchNormalizer::normalize($batches)))
-            ->getUserIds();
+            ->getUserInfo();
     }
 }
