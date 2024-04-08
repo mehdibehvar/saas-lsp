@@ -49,7 +49,9 @@ use Illuminate\Support\Carbon;
  */
 class Workflow extends BaseModel
 {
-    use HasFactory, SoftDeletes, HasAttachment;
+    use HasFactory;
+    use SoftDeletes;
+    use HasAttachment;
 
     protected $table = 'bpms_workflows';
 
@@ -160,9 +162,9 @@ class Workflow extends BaseModel
                 $query->where('id', '!=', $ignoreTaskId);
             })
             ->where('workflow_id', '=', $this->id)
-            ->where('entity_type', '=', $taskData->entityType)
-            ->where('entity_id', '=', $taskData->entityId)
-            ->relatedTask($taskData->userId, $taskData->mobile, $taskData->email)
+            ->where('entity_type', '=', $taskData->getEntityType())
+            ->where('entity_id', '=', $taskData->getEntityId())
+            ->relatedTask($taskData->getUserId(), $taskData->getMobile(), $taskData->getEmail())
             ->first();
     }
 
