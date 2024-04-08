@@ -4,8 +4,11 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\SuperType\Entities\SuperType;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
+use Illuminate\Support\Facades\Cache;
 
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
+$modules = Cache::get('platform_modules');
+$switcherModule = $modules->where('slug', 'switcher')->first();
 return [
     "core" => [
         ["icon" => "si-chart-column-r", "title" => "داشبوردها", "url" => route('dashboard.manager.list'), 'sub_module' => 'bi', 'min_access' => RoleLevel::Manager],
@@ -154,6 +157,6 @@ return [
         ["icon" => "si-import-3-r", "title" => "درون‌ریز وردپرس", "url" => route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Supervisor],
         ["icon" => "si-modules-r", "title" => "مدیریت ماژول‌ها", "url" => route('platform.module.list'), 'min_access' => RoleLevel::Manager],
         ["icon" => "si-activity-r", "title" => "مانیتورینگ", "url" => route('platform.monitoring.management'), 'min_access' => RoleLevel::Reader],
-        ["icon" => "si-server-r", "title" => "سوییچر", "url" => route('core.switcher.index'), 'min_access' => RoleLevel::Supervisor],
+        $switcherModule?->is_active ? ["icon" => "si-server-r", "title" => "سوییچر", "url" => route('core.switcher.index'), 'min_access' => RoleLevel::Supervisor] : [],
     ],
 ];

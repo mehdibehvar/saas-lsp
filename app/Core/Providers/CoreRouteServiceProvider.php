@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Providers;
 
 use App\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
@@ -69,8 +70,9 @@ class CoreRouteServiceProvider extends ServiceProvider
             'CustomStatus/Routes/web.php',
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',
-            'Switcher/Routes/web.php',
+            'Switcher/Routes/web.php'
         ];
+
         foreach ($routes as $route) {
             Route::middleware('web')
                 ->group(core_path($route))
