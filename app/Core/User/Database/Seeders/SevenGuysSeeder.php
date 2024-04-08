@@ -3,6 +3,8 @@
 namespace App\Core\User\Database\Seeders;
 
 use App\Core\User\Entities\User;
+use Database\Seeders\PositionSeeder;
+use Database\Seeders\UsersSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
 
@@ -12,6 +14,11 @@ class SevenGuysSeeder extends Seeder
 
     public function run()
     {
+        $this->call([
+            PositionSeeder::class,
+            UsersSeeder::class,
+        ]);
+
         self::$users = User::query()->whereIn(
             'email',
             [
