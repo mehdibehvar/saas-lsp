@@ -34,6 +34,7 @@ class ProductDTO
     private ?string $streamId;
     private bool $useStreaming;
     private bool $requiredInterview;
+    private bool $requiredAdviser;
     private int $saleDays;
     private int $cycleDays;
     private array $persoanIds;
@@ -67,6 +68,7 @@ class ProductDTO
         $updateProduct->streamId = $data['stream_id'] ?? null;
         $updateProduct->useStreaming = ($data['use_streaming'] ?? null) == "true";
         $updateProduct->requiredInterview = $data['required_interview'] ?? 0;
+        $updateProduct->requiredAdviser = $data['required_adviser'] ?? 0;
         $updateProduct->saleDays = $data['sale_days'] ?? null;
         $updateProduct->cycleDays = $data['cycle_days'][0] ?? null;
         $updateProduct->persoanIds = $data['persona_ids'] ?? [];
@@ -220,6 +222,11 @@ class ProductDTO
     public function getIsRequiredInterview(): bool
     {
         return $this->requiredInterview;
+    }
+
+    public function getIsRequiredAdviser(): bool
+    {
+        return $this->requiredAdviser;
     }
 
     public function getSaleDays(): int
