@@ -19,4 +19,17 @@ class StringUtility
         }
         return $randomString;
     }
+
+    public static function checkValidNumeric(mixed $value): bool
+    {
+        if (!is_string($value)) {
+            return false;
+        }
+
+        if (is_valid_mobile((string) $value)) {
+            return false;
+        }
+
+        return is_numeric($value);
+    }
 }

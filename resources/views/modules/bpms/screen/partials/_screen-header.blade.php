@@ -120,7 +120,7 @@
                                             <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
                                         </a>
                                     @else
-                                        <a class="btn-white sm w-100"
+                                        <a class="btn-white sm icon w-100"
                                            href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
                                             همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
                                         </a>
@@ -150,20 +150,25 @@
                         </a>
                     </div>
                 @endif
-                <button class="sm btn-white collapse-all-tasks" data-tooltip="بستن همه تسک‌ها">
-                    <i class="si-maximize-2-flipped-r"></i>
-                    <span class="">بستن همه</span>
-                    <i class="d-none si-maximize-flipped-r"></i>
-                    <span class="d-none">نمایش همه</span>
-                </button>
+
+                @if($canInsertTasks)
+                    <button class="sm btn-white icon" data-tooltip="ایجاد تسک دسته‌جمعی از فایل اکسل"
+                            data-jsc="modal#create-batch-task-excel">
+                        <i class="si-import-r"></i>
+                    </button>
+                @endif
+
                 <button class="sm btn-success" data-tooltip="ایجاد تسک {{ $workflow->name_fa }}"
                         data-jsc="modal#create_task">
                     <i class="si-plus-r"></i>
                     <span class="d-none d-sm-flex">جدید</span>
                 </button>
-                <button class="sm btn-white icon" data-jsc="modal#modal-generate-social-link">
-                    <i class="si-link-2-r"></i>
+                <button class="sm btn-white si-link-2-r" data-jsc="modal#modal-generate-social-link">
                 </button>
+                    <button class="sm btn-white icon collapse-all-tasks" data-tooltip="بستن همه تسک‌ها">
+                        <i class="si-maximize-2-flipped-r"></i>
+                        <i class="d-none si-maximize-flipped-r"></i>
+                    </button>
             </div>
         </div>
     </div>

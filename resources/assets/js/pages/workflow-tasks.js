@@ -29,7 +29,6 @@ $(function () {
 
     $(document).on('click', '.collapse-all-tasks', function () {
         $(this).children().toggleClass('d-none')
-
         if (collapseAllTasksState === 'add-class') {
             $('.board-list-card').addClass('collapsed')
             collapseAllTasksState = 'remove-class'
