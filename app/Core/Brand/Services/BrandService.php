@@ -35,7 +35,8 @@ class BrandService
         private BrandRepository $brandRepository,
         private BrandContactInfoRepository $contactInfoRepo,
         private AttachmentRepository $attachmentRepository,
-    ) {}
+    ) {
+    }
 
     public function save(): Brand
     {
@@ -79,7 +80,7 @@ class BrandService
         }
 
         $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
-
+        $this->insertOrUpdateBrandSupervisors($this->brandServiceDTO->getSupervisors(), $brand);
         return $brand;
     }
 
@@ -107,6 +108,7 @@ class BrandService
         }
 
         $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
+        $this->insertOrUpdateBrandSupervisors($this->brandServiceDTO->getSupervisors(), $brand);
 
         return $brand;
     }
@@ -217,7 +219,7 @@ class BrandService
         }
     }
 
-    private function insertOrUpdateBrandContactInfo(array $contactInfos, Brand $brand): bool
+    private function insertOrUpdateBrandContactInfo(array $contactInfos, Brand $brand): void
     {
         $contactInfos = collect($contactInfos);
 
@@ -235,6 +237,11 @@ class BrandService
             $this->contactInfoRepo->create($item);
         }
 
-        return true;
+    }
+
+    private function insertOrUpdateBrandSupervisors(array $supervisors, Brand $brand):void
+    {
+        $brand->supervisors()->delete();
+        $brand->supervisors()->createMany($supervisors);
     }
 }

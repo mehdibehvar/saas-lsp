@@ -31,7 +31,8 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input class="ordinary" type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید...">
+                                <input class="ordinary" type="text" name="name_fa"
+                                       placeholder="عنوان فارسی را بنویسید...">
                             </div>
                         </div>
                         <div class="col-12">
@@ -50,7 +51,7 @@
                             <div class="input-group">
                                 <label for="parent">انتخاب والد</label>
                                 <select name="parent_id" id="parent" class="select2 ordinary">
-                                    <option value=""  selected="selected">بدون والد
+                                    <option value="" selected="selected">بدون والد
                                     </option>
                                     @foreach($brands as $parentTerm)
                                         <option value="{{ $parentTerm->id }}">{{ $parentTerm->name_fa }}</option>
@@ -114,22 +115,68 @@
                     </div>
                 </section>
 
-                <section class="simple p-0">
-                    <label class="title w-100 simple justify-content-between cursor-pointer">
-                        برند اصلی
-                        <input type="hidden" class="switch me-2" name="" value="false">
-                        <input type="checkbox" class="switch me-2" name="is_main" value="true">
-                    </label>
-                </section>
+                <section class="parent radius sm min-h-fit full--xl">
+                    <section class="collapse">
+                        <div class="header">
+                            <span class="title">ناظران برند</span>
+                            <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                                  onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                        </div>
+                        <div class="content collapse-content padding-x padding-bottom">
+                            <div class="row">
+                                <div class="col-xl-12 col-sm-4">
+                                    <label for="feature-type">کاربر</label>
+                                    <select name="supervisor" id="supervisors_user_id" class="select2-template"
+                                            data-template="users"
+                                            data-ajax_url="{{ route('core.user.getForSelect') }}">
+                                    </select>
+                                </div>
+                                <div class="col-xl-12 col-sm-4">
+                                    <label for="feature-type">نوع</label>
+                                    <select name="type" class="select2 feature-select2" id="feature-type">
+                                        @foreach($brandSupervisorsTypes as $type)
+                                            <option value="{{ $type['id'] }}">{{ $type['name_fa'] }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-xl-12 col-sm-4">
+                                    <button type="submit" class="btn-success lg">
+                                        <i class="si-plus d-none d-sm-flex"></i>
+                                        افزودن
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="list-row grid mx-0">
+                                    <div class="content mx-0">
+                                        <div class="scrollable">
+                                            <div class="list-col sm">
+                                                <span class="title">تست</span>
+                                            </div>
+                                            <a href="#" class="row-icon ha-show btn-circle sm si-trash"></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
 
-                <section class="simple ps-2">
-                    <label  class="title flex-shrink-0">
-                        ترتیب قرارگیری
-                    </label>
-                    <input class="ordinary" type="number" name="order">
-                </section>
+                    <section class="simple p-0">
+                        <label class="title w-100 simple justify-content-between cursor-pointer">
+                            برند اصلی
+                            <input type="hidden" class="switch me-2" name="" value="false">
+                            <input type="checkbox" class="switch me-2" name="is_main" value="true">
+                        </label>
+                    </section>
 
-            </section>
+                    <section class="simple ps-2">
+                        <label class="title flex-shrink-0">
+                            ترتیب قرارگیری
+                        </label>
+                        <input class="ordinary" type="number" name="order">
+                    </section>
+
+                </section>
         </div>
     </form>
 @endsection

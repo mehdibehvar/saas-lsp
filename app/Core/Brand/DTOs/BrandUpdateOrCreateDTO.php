@@ -34,6 +34,8 @@ class BrandUpdateOrCreateDTO
 
     private array $brandContactInfo = [];
 
+    private array $supervisors = [];
+
     private ?string $description;
 
     private ?string $logo;
@@ -57,6 +59,7 @@ class BrandUpdateOrCreateDTO
         $self->parentId         = $request->filled('parent_id')?$request->get('parent_id'):null;
         $self->cityId           = $request->filled('city_id')?$request->get('city_id'):null;
         $self->brandContactInfo = $self->convertBrandContactInfo($request);
+        $self->supervisors      = $request->get('supervisors');
 
         return $self;
     }
@@ -165,6 +168,18 @@ class BrandUpdateOrCreateDTO
     public function setBrandContactInfo(array $brandContactInfo): self
     {
         $this->brandContactInfo = $brandContactInfo;
+
+        return $this;
+    }
+
+    public function getSupervisors(): array
+    {
+        return $this->supervisors;
+    }
+
+    public function setSupervisors(array $supervisors): self
+    {
+        $this->supervisors = $supervisors;
 
         return $this;
     }

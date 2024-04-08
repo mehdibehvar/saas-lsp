@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Brand\Http\Controllers;
 
 use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Enums\BrandSupervisorType;
 use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Filters\BrandFilter;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
@@ -51,6 +52,7 @@ class BrandController extends Controller
     public function addOrEdit(Request $request, Brand $brand)
     {
         $contactTypes = ContactInfoType::cases();
+        $brandSupervisorsTypes = BrandSupervisorType::casesWithName();
 
         $brands = (new BrandFilter())
             ->with(['contactInfos','city'])
@@ -64,6 +66,6 @@ class BrandController extends Controller
             );
         }
         $brands = $brands->get();
-        return WebResponse::view('modules.core.brand.add', compact('contactTypes', 'brands'));
+        return WebResponse::view('modules.core.brand.add', compact('contactTypes', 'brands', 'brandSupervisorsTypes'));
     }
 }

@@ -103,6 +103,8 @@ $(function () {
         const description = addFeatureForm.find("textarea").val();
         const parent_id = addFeatureForm.find("#parent").val();
         const city_id = addFeatureForm.find("#city").val();
+        let supervisors = addFeatureForm.find('#supervisors_user_ids').val() ?? [];
+        supervisors = supervisors.map(id => ({ user_id: id }));
 
         try {
             startLoading(saveBtn)
@@ -124,6 +126,7 @@ $(function () {
                     logo,
                     parent_id,
                     city_id,
+                    supervisors,
                 };
             });
 
