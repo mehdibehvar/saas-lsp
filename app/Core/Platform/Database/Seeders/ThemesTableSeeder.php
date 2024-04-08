@@ -17,7 +17,7 @@ class ThemesTableSeeder extends Seeder
         Cache::forget('is-show-theme-changer');
 
         Theme::query()->firstOrCreate(['name_en' => 'It\'s your red'], [
-                                     'created_by' => SevenGuysSeeder::getRandomUserId(),
+                                     'created_by' => SevenGuysSeeder::getOwner(),
                                      'mode' => ThemeMode::Light,
                                      'name_fa' => 'قرمزته',
                                      'is_current' => false,
