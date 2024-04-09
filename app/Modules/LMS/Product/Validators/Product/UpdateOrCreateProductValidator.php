@@ -41,6 +41,7 @@ class UpdateOrCreateProductValidator extends EntityValidator
             'stream_id' => 'required_if:stream_service,' . ProductStreamService::Kavimo->value . '',
             'use_streaming' => 'nullable|in:true,false',
             'required_interview' => 'nullable|in:on',
+            'required_adviser' => 'in:on',
             'sale_days' => 'required|numeric',
             'cycle_days' => 'required|numeric',
             'faculty_id' => 'required|array',
