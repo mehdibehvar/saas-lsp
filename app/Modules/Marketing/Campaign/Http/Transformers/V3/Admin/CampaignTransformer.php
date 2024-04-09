@@ -2,6 +2,8 @@
 
 namespace App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin;
 
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Transformers\BaseTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
@@ -16,6 +18,10 @@ class CampaignTransformer extends BaseTransformer
         'coupons',
         'shortLinks',
         'utmLogs',
+    ];
+
+    protected array $additionalFields = [
+        'discount_amount',
     ];
 
     protected array $fieldsTransformer = [
@@ -41,6 +47,15 @@ class CampaignTransformer extends BaseTransformer
         $utmLogs = $campaign->utmLogs;
 
         return $this->collection($utmLogs, new UtmLogTransformer($this->request), 'utmLogs');
+    }
+
+    public function addDiscountAmount(Campaign $campaign): array|Collection|string
+    {
+        if ($campaign->coupon_type === 'percent') {
+            return "{$campaign->coupon_value}٪ تخفیف";
+        }
+
+        return (new PriceTransformer($this->request))->transform($campaign->coupon_value);
     }
 
 }
