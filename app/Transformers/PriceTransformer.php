@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,19 +34,19 @@ class PriceTransformer extends BaseTransformer
 
     public function transform($price): array|Collection
     {
-        $price = (float) $price;
-        $this->main = $price;
-        $this->human = PriceFormatter::normal($price);
-        $this->summaryHuman = PriceFormatter::summary($price);
-        $this->readable = number_format($price);
-        $this->currency = 'تومان';
+        $price              = (float) $price;
+        $this->main         = $price;
+        $this->human        = $price > 0 ? PriceFormatter::normal($price) : 'رایگان';
+        $this->summaryHuman = $price > 0 ? PriceFormatter::summary($price) : 'رایگان';
+        $this->readable     = number_format($price);
+        $this->currency     = 'تومان';
 
         return [
-            'main' => $this->main,
-            'human' => $this->human,
+            'main'          => $this->main,
+            'human'         => $this->human,
             'human_summary' => $this->summaryHuman,
-            'readable' => $this->readable,
-            'currency' => $this->currency,
+            'readable'      => $this->readable,
+            'currency'      => $this->currency,
         ];
     }
 }
