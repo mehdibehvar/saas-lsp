@@ -3,7 +3,12 @@
     <div class="content">
         <div class="scrollable">
             <x-user-info :user="$cart->user"></x-user-info>
-            <div class="separator si-receipt d-none d-lg-flex"></div>
+            @if($cart->hidden)
+                <span class="badge badge-secondary-light sm d-none d-lg-flex">مخفی</span>
+                <span class="separator"></span>
+            @else
+                <div class="separator si-receipt d-none d-lg-flex"></div>
+            @endif
             <div class="list-col lg">
                 <span class="title">
                     @if($cart->items->count() >= 2)

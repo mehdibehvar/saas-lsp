@@ -47,18 +47,20 @@ enum CartStatus: string
     public function toPersian(): string
     {
         return match ($this) {
-            self::DRAFT   => 'سبد',
-            self::PENDING => 'در انتظار',
-            self::PAID    => 'پرداخت شده',
+            self::DRAFT    => 'سبد',
+            self::PENDING  => 'در انتظار',
+            self::PAID     => 'پرداخت شده',
+            self::CANCELED => 'کنسل شده',
         };
     }
 
     public function toClass(): string
     {
         return match ($this) {
-            self::DRAFT   => 'text-secondary',
-            self::PENDING => 'text-warning',
-            self::PAID    => 'text-success',
+            self::DRAFT    => 'text-secondary',
+            self::PENDING  => 'text-warning',
+            self::PAID     => 'text-success',
+            self::CANCELED => 'text-danger',
         };
     }
 }
