@@ -26,6 +26,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
 use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DurationTransformer;
@@ -58,9 +59,10 @@ class ProductTransformer extends BaseTransformer
     ];
 
     protected array $additionalFields = [
-        'totalGiftsPrice',
+        'total_gifts_price',
         'landing_logo',
         'meta',
+        'final_price',
     ];
 
     protected array $fieldsTransformer = [
@@ -186,5 +188,20 @@ class ProductTransformer extends BaseTransformer
     public function addMeta(Product $product): array|Collection
     {
         return (new ProductMetaTransformer($this->request))->transform($product->meta);
+    }
+
+    public function addFinalPrice(Product $product): array|Collection
+    {
+        if (null === $product->primaryCampaign) {
+            return (new PriceTransformer($this->request))->transform($product->price);
+        }
+
+        $finalPrice = CouponUtility::applyOnPrice(
+            $product->price,
+            $product->primaryCampaign->coupon_type,
+            $product->primaryCampaign->coupon_value
+        );
+
+        return (new PriceTransformer($this->request))->transform($finalPrice);
     }
 }

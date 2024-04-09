@@ -61,13 +61,11 @@ class ProductController extends BaseClientAPIController
             ->findByField('slug', $slug)
             ->where('is_on_sale', true)
             ->first();
-
-        $model = CampaignService::lazyLoadCampaign($model);
-
-        if(!$model){
+        if(!$model) {
             return $this->response->notFound();
         }
 
+        $model = CampaignService::lazyLoadCampaign($model);
         $enrollment = $this->enrollmentRepository
             ->where('user_id', UserService::userId())
             ->where('entity_id', $model->id)

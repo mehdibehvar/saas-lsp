@@ -11,6 +11,6 @@ class CampaignController
     {
         $campaign = CampaignService::getPrimaryCampaign('lms_products');
 
-        return JsonResponse::success('', $campaign->toArray());
+        return JsonResponse::success('', $campaign?->toArray() ?? []);
     }
 }
