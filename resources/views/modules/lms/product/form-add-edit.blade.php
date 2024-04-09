@@ -234,8 +234,8 @@
                                 <div class="col-xl-12">
                                     <label>
                                         <input class="switch" type="checkbox" name="required_adviser"
-                                            {{ ($productTransformer['product']['required_adviser'] ||
-                                                is_null($productTransformer['product']['required_adviser'])== 1) ? 'checked' : '' }}>
+                                            {{ ($productTransformer['product']['required_adviser']== 1 ||
+                                                is_null($productTransformer['product']['required_adviser'])) ? 'checked' : '' }}>
                                         نیازمند مشاوره
                                     </label>
                                 </div>

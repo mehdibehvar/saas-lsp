@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('lms_products', function (Blueprint $table) {
-            $table->boolean('required_adviser')->default(1)->after('required_interview');
+            $table->boolean('required_adviser')->nullable(false)->default(1)->after('required_interview');
         });
     }
 
