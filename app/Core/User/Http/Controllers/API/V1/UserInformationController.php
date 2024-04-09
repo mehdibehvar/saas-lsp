@@ -1,15 +1,26 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
 use App\Core\Comment\Entities\Comment;
-use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Http\Resources\UserMeResourceCollection;
 use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
@@ -37,28 +48,32 @@ class UserInformationController extends Controller
         $user = UserService::user();
         $user->load(['employee.position']);
 
-        $avatar = resolve(Avatar::class);
-        $user->avatar_url = $avatar->getOrSetAfterResponse($user);
+        $avatar                 = resolve(Avatar::class);
+        $user->avatar_url       = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
-            ->whereHas('cart', function (Builder $query) use ($user) {
-                $query->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
-                    ->where('user_id', '=', $user->id);
+            ->whereHas('cart', static function (Builder $query) use ($user): void {
+                $query
+                    ->where('hidden', '=', false)
+                    ->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT])
+                    ->where('user_id', '=', $user->id)
+                ;
             })
-            ->count();
+            ->count()
+        ;
 
-        if (! empty($user->employee)) {
+        if (!empty($user->employee)) {
             $user->positions_name_en = $user->employee->allPositions()->pluck('name_en')->toArray();
         }
 
-        return JsonResponse::success('', (new UserMeResourceCollection($user)));
+        return JsonResponse::success('', new UserMeResourceCollection($user));
     }
 
     public function getStats(Request $request)
     {
         $stats = [
-            'courses_count' => Enrollment::query()->where('user_id', $request->user()->id)->count(),
-            'questions_count' => Topic::query()->where('creator_id', $request->user()->id)->count(),
-            'comments_count' => Comment::query()->where('author_id', $request->user()->id)->count(),
+            'courses_count'    => Enrollment::query()->where('user_id', $request->user()->id)->count(),
+            'questions_count'  => Topic::query()->where('creator_id', $request->user()->id)->count(),
+            'comments_count'   => Comment::query()->where('author_id', $request->user()->id)->count(),
             'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),
         ];
 

@@ -1,10 +1,24 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -14,34 +28,34 @@ use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property-read int $id
- * @property int $user_id
- * @property int $coupon_id
- * @property int $total_price
- * @property int $final_price
- * @property int $items_count
- * @property int $try_pay_count
- * @property string $ip
- * @property CartStatus $status
+ * @property int              $id
+ * @property int              $user_id
+ * @property int              $coupon_id
+ * @property int              $total_price
+ * @property int              $final_price
+ * @property int              $items_count
+ * @property int              $try_pay_count
+ * @property string           $ip
+ * @property CartStatus       $status
+ * @property bool             $hidden
  * @property CartSourceDevice $source_device
- * @property Carbon $created_at
- * @property Carbon $updated_at
+ * @property Carbon           $created_at
+ * @property Carbon           $updated_at
  *
  * Accessors
- * @property-read float $discount_amount
+ * @property float $discount_amount
  *
  * Relations
- * @property-read User $user
- * @property-read Coupon $coupon
- * @property-read Collection|CartItem[] $items
- * @property-read HasMany $payments
+ * @property User                  $user
+ * @property Coupon                $coupon
+ * @property CartItem[]|Collection $items
+ * @property HasMany               $payments
  */
 class Cart extends BaseModel
 {
@@ -53,8 +67,9 @@ class Cart extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'status' => CartStatus::class,
+        'status'        => CartStatus::class,
         'source_device' => CartSourceDevice::class,
+        'hidden'        => 'boolean',
     ];
 
     /**
@@ -147,7 +162,8 @@ class Cart extends BaseModel
     {
         return $this->payments
             ->where('status', '=', PaymentStatus::PAID)
-            ->first();
+            ->first()
+        ;
     }
 
     protected static function newFactory(): CartFactory

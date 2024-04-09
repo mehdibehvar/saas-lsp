@@ -1,3 +1,5 @@
+import '../../js/app/toast.js';
+
 $(document).ready(function() {
     //tabs
     $('.tabs > *').eq(0).addClass('active');
@@ -25,7 +27,7 @@ $(document).ready(function() {
     $('.video .cover').click(function (){
         $(this).parent().find('video').trigger('play');
         $(this).remove()
-    })
+    });
 
     $('.base-content').css('max-height', (window.innerHeight + "px"));
 
