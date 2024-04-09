@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 use App\Modules\LMS\Product\Http\Controllers\CareerPathController;
 use App\Modules\LMS\Product\Http\Controllers\ProductController;
+use App\Modules\LMS\Product\Http\Controllers\ProductOpusController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('lms/product')->name('lms.product.')->group(static function (): void {
@@ -89,4 +90,9 @@ Route::prefix('lms/career-path')->name('lms.career-path.')->group(static functio
     Route::get('list', [CareerPathController::class, 'index'])->name('list');
     Route::get('add', [CareerPathController::class, 'add'])->name('add');
     Route::get('{careerPath:id}/edit', [CareerPathController::class, 'edit'])->name('edit');
+});
+
+Route::prefix('lms/opus')->name('lms.opus.')->group(static function (): void {
+    Route::get('list', [ProductOpusController::class, 'list'])->name('list');
+    Route::put('{opus:id}/toggle-featured', [ProductOpusController::class, 'toggleFeatured'])->name('toggle-featured');
 });
