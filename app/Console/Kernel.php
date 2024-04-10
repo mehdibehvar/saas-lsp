@@ -147,6 +147,13 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
         ;
 
+        $schedule->call(static fn () => Artisan::call('job-position:fetch'))
+            ->daily()
+            ->at('06:00')
+            ->name('Job position fetch')
+            ->withoutOverlapping()
+        ;
+
         $this->runDefaultQueue($schedule);
         $this->runPrepareNotificationQueue($schedule);
         $this->runSendNotificationQueue($schedule);

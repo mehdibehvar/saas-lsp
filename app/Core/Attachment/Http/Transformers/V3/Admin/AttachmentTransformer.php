@@ -12,33 +12,44 @@ use App\Core\Attachment\Http\Transformers\V3\Admin\HasAttachmentTransformer;
 class AttachmentTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'creator',
-		'entities',
-	];
+        'creator',
+        'entities',
+    ];
+
+
+    protected array $additionalFields = [
+        'full_url'
+    ];
+
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'size',
-		'type',
-		'created_by',
-	];*/
+     * protected array $hiddenFieldsInTransformMany = [
+     * 'id',
+     * 'size',
+     * 'type',
+     * 'created_by',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'size',
-		'type',
-		'created_by',
-	];*/
+     * protected array $hiddenFieldsInTransformOne = [
+     * 'id',
+     * 'size',
+     * 'type',
+     * 'created_by',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'size',
-		'type',
-		'created_by',
-	];*/
+     * protected array $blackListFields = [
+     * 'id',
+     * 'size',
+     * 'type',
+     * 'created_by',
+     * ];*/
+
+    public function addFullUrl(Attachment $attachment)
+    {
+        return $attachment->full_url;
+    }
 
     public function includeCreator(Attachment $attachment): Item
     {
@@ -46,7 +57,8 @@ class AttachmentTransformer extends BaseTransformer
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeEntities(Attachment $attachment): Collection
+
+    public function includeEntities(Attachment $attachment): Collection
     {
         $entities = $attachment->entities;
 

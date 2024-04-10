@@ -132,6 +132,7 @@ class ProductSaveService
             'interviewer_ids'    => $this->productDTO->getInterviewerIds(),
             'free_access'        => $this->productDTO->getFreeAccess(),
             'required_interview' => $this->productDTO->getIsRequiredInterview(),
+            'required_adviser' => $this->productDTO->getIsRequiredAdviser(),
             'sale_days'          => $this->productDTO->getSaleDays(),
             'cycle_days'         => $this->productDTO->getCycleDays(),
             'persona_ids'        => $this->productDTO->getPersonaIds(),

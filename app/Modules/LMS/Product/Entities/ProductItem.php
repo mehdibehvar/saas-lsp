@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\QC\Entities\Review;
@@ -53,6 +54,7 @@ class ProductItem extends BaseModel
     protected $dates = ['published_at', 'scheduled_for'];
     protected $casts = [
         'type' => ProductItemType::class,
+        'payload' => 'array'
     ];
     protected $appends = [
         'is_published'
@@ -87,7 +89,7 @@ class ProductItem extends BaseModel
 
     public function typePayload(): string
     {
-        return strtolower(json_decode($this->attributes['payload'], true)['type'] ?? '');
+        return strtolower($this->payload['type'] ?? '');
     }
 
     public function mainVideo()
@@ -202,6 +204,12 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
+        if (($this->type === ProductItemType::Quiz || $this->type === ProductItemType::Kata) &&
+            ! Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
+        ) {
+            throw ProductItemApplicationException::canNotPublishQuizWithNoQuestion();
+        }
+
         if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->whereNot('id', $this->id)->count() <= 0) {
             $this->parent->update(['published_at' => null]);
         }
@@ -252,12 +260,12 @@ class ProductItem extends BaseModel
 
     public function setGiftsAttribute($value)
     {
-        $giftsAsArray = json_decode($this->attributes['payload'] ?? [], true) ?? [];
+        $giftsAsArray = $this->payload ?? [];
         foreach ($value as $newGift => $newGiftId) {
             $giftsAsArray['gifts'][$newGift] = $newGiftId;
         }
 
-        $this->attributes['payload'] = json_encode($giftsAsArray);
+        $this->attributes['payload'] = $giftsAsArray;
     }
 
     public function persianPublishDate(): string
@@ -368,14 +376,14 @@ class ProductItem extends BaseModel
 
     public function getGiftsAttribute(): ProductItemGift
     {
-        $giftsAsArray = json_decode($this->attributes['payload'] ?? '', true) ?? [];
+        $giftsAsArray = $this->payload ?? [];
 
         return new ProductItemGift($giftsAsArray['gifts'] ?? []);
     }
 
     public function getAttachmentDurationSumAttribute(): int
     {
-        $payload = json_decode($this->payload ?? '', true);
+        $payload = $this->payload;
         if (empty($payload)) {
             return 0;
         }

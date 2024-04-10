@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Transformers\V3\Client;
 
+use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
@@ -32,6 +33,7 @@ class PortfolioTransformer extends BaseTransformer
         'tags',
         'mainCategory',
         'attributes',
+        'attachments',
     ];
 
     protected array $defaultIncludes = [
@@ -70,8 +72,15 @@ class PortfolioTransformer extends BaseTransformer
 
     public function includeAttributes(Portfolio $portfolio): Collection
     {
-        $tags = $portfolio->attributes;
+        $attributes = $portfolio->attributes;
 
-        return $this->collection($tags, new AttributeTransformer($this->request));
+        return $this->collection($attributes, new AttributeTransformer($this->request), 'attributes');
+    }
+
+    public function includeAttachments(Portfolio $portfolio): Collection
+    {
+        $attachments = $portfolio->attachments;
+
+        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 }

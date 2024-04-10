@@ -8,7 +8,7 @@
                 {{$order->code}}
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
+        <div class="row d-flex align-items-center mt-3">
             <div class="col-2">
                 آدرس:
             </div>
@@ -16,7 +16,7 @@
                 {{$order->address}}
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
+        <div class="row d-flex align-items-center mt-3">
             <div class="col-2">
                 نوع ارسال:
             </div>
@@ -24,12 +24,20 @@
                 {{$order->shipment_method->toPersian()}}
             </div>
         </div>
-        <div class="row d-flex align-items-center mt-2">
+        <div class="row d-flex align-items-center mt-3">
             <div class="col-2">
                 مبلغ پرداختی:
             </div>
             <div class="col-10">
                 {{number_format($order->pay_amount)}} تومان
+            </div>
+        </div>
+        <div class="row d-flex align-items-center mt-3">
+            <div class="col-2">
+                زمان ارسال:
+            </div>
+            <div class="col-10">
+                {{$order->payload['sent_time']??''}}
             </div>
         </div>
     </div>
@@ -49,7 +57,7 @@
                                data-pay_amount="{{number_format($order->pay_amount)}}"
                                data-date="{{nice_date($order->cart?->created_at, '%d %B Y h:i')}}"
                                data-default_comment_{{$status->id}}="{{$status->default_comment}}"
-                               data-status_logs="{{json_encode($order->status_logs)}}"
+                               data-status_logs="{{json_encode($order->logs)}}"
                                class="{{$status->position->getJSActionClass()}}"
                                value="{{ $status->id }}" {{ $order->current_status_id == $status->id ? 'checked' : '' }}>
                     </label>

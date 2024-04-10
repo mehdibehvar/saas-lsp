@@ -21,6 +21,7 @@ enum ProductItemType: int
     case Assessment = 11;
     case Intro = 12;
     case Interview = 13;
+    case Event = 14;
 
     public static function certificationDefaultItems(): array
     {
@@ -84,6 +85,7 @@ enum ProductItemType: int
             self::Assessment => 'ارزیابی',
             self::Intro => 'ویدیو معرفی',
             self::Interview => 'مصاحبه',
+            self::Event => 'رویداد',
         };
     }
 

@@ -11,6 +11,7 @@ use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
+use App\Core\Platform\Database\Seeders\ThemesTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\User\Entities\User;
@@ -47,58 +48,8 @@ class ProductionSeeder extends Seeder
 
         $this->call([
             PositionSeeder::class,
+            UsersSeeder::class,
         ]);
-
-        $god = User::firstOrCreate(['mobile' => '09129619077'], [
-            'real_name' => 'خدای پلتفرم',
-            'display_name' => 'خدای پلتفرم',
-            'email' => 'god@loghman.solutions',
-            'mobile' => '09129619077',
-            'password' => Hash::make('U7qkmbDKKD6jFIRTrymzh6XduebqKjuB'),
-            'meta' => ['mobile_verified' => true, 'email_verified' => true],
-        ]);
-
-        $position = Position::query()->updateOrCreate(['id' => 42], [
-            'name_fa' => 'مالک پلتفرم',
-            'name_en' => 'platform_owner',
-            'is_hiring' => 0,
-            'hidden' => true,
-            'meta' => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles' => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
-        ]);
-
-        Employee::firstOrCreate(['user_id' => $god->id], [
-            'full_name' => $god->real_name,
-            'user_id' => $god->id,
-            'salary' => 1000000,
-            'contract_type' => EmployeeContractType::FullTime->value,
-            'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
-        ]);
-
-        $employeeService = new EmployeeService($god, EmployeeDTO::fromRequest(Request::capture()));
-        $employeeService->assignPermissions(Position::find($position->id)->roles);
-
-        $mgazori = User::firstOrCreate(['mobile' => '09125029564'], [
-            'real_name' => 'محمد گازری',
-            'display_name' => 'محمد گازری',
-            'email' => 'mgazorii@gmail.com',
-            'mobile' => '09125029564',
-            'password' => Hash::make('11mgCX3ihhVV4flxVvRVhyeakq6TNItn'),
-            'meta' => ['mobile_verified' => true, 'email_verified' => true],
-        ]);
-
-        Employee::firstOrCreate(['user_id' => $mgazori->id], [
-            'full_name' => $mgazori->real_name,
-            'user_id' => $mgazori->id,
-            'salary' => 1000000,
-            'contract_type' => EmployeeContractType::FullTime->value,
-            'status' => EmployeeStatus::Hired->value,
-            'position_id' => $position->id,
-        ]);
-
-        $employeeService = new EmployeeService($mgazori, EmployeeDTO::fromRequest(Request::capture()));
-        $employeeService->assignPermissions(Position::find($position->id)->roles);
 
         $this->call([
             SettingSeeder::class,
@@ -113,6 +64,7 @@ class ProductionSeeder extends Seeder
             MonitoringSettingsSeeder::class,
             BPMSSettingsSeeder::class,
             CustomStatusTableSeeder::class,
+            ThemesTableSeeder::class
         ]);
 
     }

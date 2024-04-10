@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,12 +20,17 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
+use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
+use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
+use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
 use App\Modules\Support\Http\Transformers\V3\Client\CommunityTransformer;
 use App\Transformers\BaseTransformer;
-use App\Transformers\DateTimeTransformer;
 use App\Transformers\DurationTransformer;
+use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
@@ -35,92 +40,35 @@ class ProductTransformer extends BaseTransformer
         'publishedItems',
         'terms',
         'items',
+        'chapters',
         'enrollments',
         'comments',
         'publishedDemoItems',
+        'publishedEvents',
         'community',
         'attachments',
+        'primaryCoupon',
+        'teacherFaculty',
+        'mentorFaculty',
+        'mainTeacherFaculty',
+        'productGifts',
     ];
-
-    protected array $defaultIncludes = [];
 
     protected array $defaultWithCounts = [
         'publishedItemsExceptChapterAndHeading',
     ];
 
     protected array $additionalFields = [
+        'total_gifts_price',
         'landing_logo',
+        'meta',
+        'final_price',
     ];
 
     protected array $fieldsTransformer = [
         'attachment_duration_sum' => DurationTransformer::class,
+        'primaryCampaign' => CampaignTransformer::class,
     ];
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformMany = [
-    'id',
-    'type',
-    'age_range',
-    'support_type',
-    'slug',
-    'title',
-    'starts_at',
-    'category_id',
-    'pre_reqs',
-    'tags',
-    'estimated_time',
-    'price',
-    'max_discount_percent',
-    'status',
-    'is_on_sale',
-    'required_interview',
-    'use_streaming',
-    'creator_id',
-    ];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-    'id',
-    'type',
-    'age_range',
-    'support_type',
-    'slug',
-    'title',
-    'starts_at',
-    'category_id',
-    'pre_reqs',
-    'tags',
-    'estimated_time',
-    'price',
-    'max_discount_percent',
-    'status',
-    'is_on_sale',
-    'required_interview',
-    'use_streaming',
-    'creator_id',
-    ];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-    'id',
-    'type',
-    'age_range',
-    'support_type',
-    'slug',
-    'title',
-    'starts_at',
-    'category_id',
-    'pre_reqs',
-    'tags',
-    'estimated_time',
-    'price',
-    'max_discount_percent',
-    'status',
-    'is_on_sale',
-    'required_interview',
-    'use_streaming',
-    'creator_id',
-    ];*/
 
     public function includePublishedItems(Product $product): Collection
     {
@@ -141,6 +89,13 @@ class ProductTransformer extends BaseTransformer
         $items = $product->items;
 
         return $this->collection($items, new ProductItemTransformer($this->request), 'items');
+    }
+
+    public function includeChapters(Product $product): Collection
+    {
+        $chapters = $product->chapters;
+
+        return $this->collection($chapters, new ProductItemTransformer($this->request), 'chapters');
     }
 
     public function includeEnrollments(Product $product): Collection
@@ -164,6 +119,13 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($publishedDemoItems, new ProductItemTransformer($this->request), 'publishedDemoItems');
     }
 
+    public function includePublishedEvents(Product $product): Collection
+    {
+        $publishedEvents = $product->publishedEvents;
+
+        return $this->collection($publishedEvents, new ProductItemTransformer($this->request), 'publishedEvents');
+    }
+
     public function includeCommunity(Product $product): Item
     {
         $community = $product->community;
@@ -178,8 +140,68 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
-    public function addLandingLogo(): ?string
+    public function includePrimaryCoupon(Product $product): Item
+    {
+        $primaryCoupon = $product->primaryCoupon()->first();
+
+        return $this->item($primaryCoupon, new CouponTransformer($this->request), 'primaryCoupon');
+    }
+
+    public function includeTeacherFaculty(Product $product): Collection
+    {
+        $teacherFaculty = $product->teacherFaculty;
+
+        return $this->collection($teacherFaculty, new UserTransformer($this->request), 'teacherFaculty');
+    }
+
+    public function includeMentorFaculty(Product $product): Collection
+    {
+        $mentorFaculty = $product->mentorFaculty;
+
+        return $this->collection($mentorFaculty, new UserTransformer($this->request), 'mentorFaculty');
+    }
+
+    public function includeMainTeacherFaculty(Product $product): Item
+    {
+        $mainTeacherFaculty = $product->mainTeacherFaculty->first();
+
+        return $this->item($mainTeacherFaculty, new UserTransformer($this->request), 'mainTeacherFaculty');
+    }
+
+    public function includeProductGifts(Product $product): Collection
+    {
+        $gifts = $product->productGifts;
+
+        return $this->collection($gifts, new $this($this->request), 'productGifts');
+    }
+
+    public function addLandingLogo(Product $product): ?string
     {
         return setting('logo_url');
+    }
+
+    public function addTotalGiftsPrice(Product $product): array|Collection
+    {
+        return (new PriceTransformer($this->request))->transform($product->productGifts->sum('price'));
+    }
+
+    public function addMeta(Product $product): array|Collection
+    {
+        return (new ProductMetaTransformer($this->request))->transform($product->meta);
+    }
+
+    public function addFinalPrice(Product $product): array|Collection
+    {
+        if (null === $product->primaryCampaign) {
+            return (new PriceTransformer($this->request))->transform($product->price);
+        }
+
+        $finalPrice = CouponUtility::applyOnPrice(
+            $product->price,
+            $product->primaryCampaign->coupon_type,
+            $product->primaryCampaign->coupon_value
+        );
+
+        return (new PriceTransformer($this->request))->transform($finalPrice);
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,7 +27,6 @@ use App\Core\Notify\Services\Notification\Exceptions\MissingIdentifierOnlineTemp
 use App\Core\Notify\Services\Telegram\Exceptions\TelegramSenderException;
 use App\Core\Notify\Services\Telegram\Exceptions\UserDoesNotHasTelegramAccountException;
 use App\Core\Notify\Services\Telegram\Telegram;
-use App\Core\User\Entities\User;
 
 class TelegramChannel implements NotificationChannelInterface, TelegramChannelInterface
 {
@@ -41,13 +40,14 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
      */
     public function send(
         AnonymousNotification|NotificationUser $notification,
-        BaseNotificationTemplate               $template
+        BaseNotificationTemplate $template
     ): bool {
         if ($notification instanceof NotificationUser) {
-            return $this->sendTelegram($notification->user, $template);
+            return $this->sendTelegram($notification, $template);
         }
 
         $this->telegramRequest->sendRawMessage($notification->getTelegramChatId(), $template->protectedParse());
+
         return true;
     }
 
@@ -56,15 +56,17 @@ class TelegramChannel implements NotificationChannelInterface, TelegramChannelIn
      * @throws UserDoesNotHasTelegramAccountException
      * @throws MissingIdentifierOnlineTemplateException
      */
-    public function sendTelegram(User $user, TelegramTemplateInterface $template): bool
-    {
-        if (null === $user->telegram) {
+    public function sendTelegram(
+        AnonymousNotification|NotificationUser $notification,
+        TelegramTemplateInterface $template
+    ): bool {
+        if ($notification->telegram_chat_id === null) {
             throw new UserDoesNotHasTelegramAccountException(
                 __('Notification::telegram-webhook-handler.user_has_not_telegram_account')
             );
         }
 
-        $this->telegramRequest->sendRawMessage($user->telegram->chat_id, $template->parse());
+        $this->telegramRequest->sendRawMessage($notification->telegram_chat_id, $template->parse());
 
         return true;
     }

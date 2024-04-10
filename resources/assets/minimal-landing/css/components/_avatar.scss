@@ -1,0 +1,10 @@
+.avatar{
+  --size: 40px;
+  width: var(--size) !important;
+  height: var(--size) !important;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-size: 100%;
+  position: relative;
+}

@@ -19,5 +19,6 @@ use App\Modules\Shop\Http\Controllers\API\V3\Admin\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('product')->name('product.')->group(static function (): void {
+    Route::get('/', [ProductController::class, 'index'])->name('index');
     Route::get('/{id}', [ProductController::class, 'show'])->name('show');
 });

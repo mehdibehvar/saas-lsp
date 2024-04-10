@@ -17,28 +17,36 @@ declare(strict_types = 1);
 
 namespace App\Transformers;
 
+use App\Core\General\Utilities\PriceFormatter;
 use League\Fractal\Resource\Collection;
 
 class PriceTransformer extends BaseTransformer
 {
     public float $main;
+
     public string $human;
+
+    public string $summaryHuman;
+
     public string $readable;
+
     public string $currency;
 
     public function transform($price): array|Collection
     {
-        $price          = (float) $price;
-        $this->main     = $price;
-        $this->human    = number_format($price) . ' تومان';
-        $this->readable = number_format($price);
-        $this->currency = 'تومان';
+        $price              = (float) $price;
+        $this->main         = $price;
+        $this->human        = $price > 0 ? PriceFormatter::normal($price) : 'رایگان';
+        $this->summaryHuman = $price > 0 ? PriceFormatter::summary($price) : 'رایگان';
+        $this->readable     = number_format($price);
+        $this->currency     = 'تومان';
 
         return [
-            'main'     => $this->main,
-            'human'    => $this->human,
-            'readable' => $this->readable,
-            'currency' => $this->currency,
+            'main'          => $this->main,
+            'human'         => $this->human,
+            'human_summary' => $this->summaryHuman,
+            'readable'      => $this->readable,
+            'currency'      => $this->currency,
         ];
     }
 }

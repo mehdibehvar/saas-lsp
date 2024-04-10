@@ -4,6 +4,7 @@ namespace App\Modules\SalesFlow\Payment\Gateways\Snap;
 
 use App\Modules\SalesFlow\Payment\Events\GatewayResponseReceived;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Exceptions\SnapPayException;
+use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
@@ -21,7 +22,7 @@ class SnapPay extends Driver
     {
         $this->invoice($invoice);
         $this->settings = (object)$settings;
-        $this->client = new Client;
+        $this->client = new Client();
     }
 
     /**
@@ -62,16 +63,23 @@ class SnapPay extends Driver
                 $response['errorData']['message'] ?? 'در حال حاضر درگاه اسنپ پی پاسخگو نمی باشد.'
             );
         }
-        $this->invoice->detail('payUrl', $response['response']['paymentPageUrl']);
+
+        $payUrl = $response['response']['paymentPageUrl'];
+        $this->invoice->detail('basePayUrl', strtok($payUrl, '?'));
+
+        $queries = parse_url($payUrl, PHP_URL_QUERY);
+        parse_str($queries, $parameters);
+        $this->invoice->detail('payUrlQueries', $parameters);
 
         return $response['response']['paymentToken'];
     }
 
     public function pay(): RedirectionForm
     {
-        $payUrl = $this->invoice->getDetail('payUrl');
+        $payUrl = $this->invoice->getDetail('basePayUrl');
+        $queries = $this->invoice->getDetail('payUrlQueries') ?? [];
 
-        return $this->redirectWithForm($payUrl, [], 'GET');
+        return $this->redirectWithForm($payUrl, $queries, 'GET');
     }
 
     /**
@@ -167,7 +175,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Bearer token response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Bearer token response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -197,7 +209,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Eligibility response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Eligibility response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -223,7 +239,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Payment token response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Payment token response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -247,7 +267,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Verify payment response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Verify payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;
@@ -271,7 +295,11 @@ class SnapPay extends Driver
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
         if (null !== $payment) {
-            event(new GatewayResponseReceived($payment, $response, 'Settle payment response'));
+            event(new GatewayResponseReceived(
+                $payment,
+                $response,
+                'Settle payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            ));
         }
 
         return $response;

@@ -271,3 +271,9 @@
         }
     }
 }
+
+
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: var(--base-color) !important;
+    opacity: .6 !important;
+ }

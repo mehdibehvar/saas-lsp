@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,60 +19,81 @@ namespace App\Core\General\Utilities;
 
 class PriceFormatter
 {
-    public static function normal(int|float|string $amount, string $format = '%.1f %s'): string
+    private static array $formatters = [
+        1_000_000_000_000 => [
+            'normal' => 'هزار میلیارد تومان',
+            'summary' => 'ه.م.ت',
+            'precision' => 3,
+        ],
+        1_000_000_000 => [
+            'normal' => 'میلیارد تومان',
+            'summary' => 'میلیارد.ت',
+            'precision' => 3,
+        ],
+        1_000_000 => [
+            'normal' => 'میلیون تومان',
+            'summary' => 'م.ت',
+            'precision' => 1,
+        ],
+        1_000 => [
+            'normal' => 'هزار تومان',
+            'summary' => 'ه.ت',
+            'precision' => 1,
+        ],
+        1 => [
+            'normal' => 'تومان',
+            'summary' => 'ت',
+            'precision' => 1,
+        ],
+    ];
+
+    public static function normal(float|string $amount, string $format = '%.1f %s'): string
     {
-        if (!is_numeric($amount)) {
+        if (! is_numeric($amount)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return self::format((int)$amount, $format, [
-            1000000000000 => 'هزار میلیارد تومان',
-            1000000000    => 'میلیارد تومان',
-            1000000       => 'میلیون تومان',
-            1000          => 'هزار تومان',
-            1             => 'تومان',
-        ]);
+        return self::format((int) $amount, $format, 'normal');
     }
 
-    public static function summary(int|float|string $amount, string $format = '%.1f %s'): string
+    public static function summary(float|string $amount, string $format = '%.1f %s'): string
     {
-        if (!is_numeric($amount)) {
+        if (! is_numeric($amount)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return self::format((int)$amount, $format, [
-            1000000000000 => 'ه.م.ت',
-            1000000000    => 'میلیارد.ت',
-            1000000       => 'م.ت',
-            1000          => 'ه.ت',
-            1             => 'ت',
-        ]);
+        return self::format((int) $amount, $format, 'summary');
     }
 
-    private static function format(int|float $amount, string $format, array $formats): string
+    private static function format(float $amount, string $format, string $formatter): string
     {
-        list($digit, $label) = self::getDigitAndLabel($amount, $formats);
+        list($digit, $label, $precision) = self::getDigitAndLabel($amount, $formatter);
 
+        if ($precision > 1) {
+            $format = "%.{$precision}f %s";
+        }
         if (floor($digit) === $digit || 0 === $digit) {
-            $format = str_replace('%.1f', '%d', $format);
+            $format = preg_replace('/(%)(.*?)(f)/', '%d', $format);
         }
 
         return sprintf($format, $digit, $label);
     }
 
-    private static function getDigitAndLabel(int|float $amount, array $formats): array
+    private static function getDigitAndLabel(float $amount, string $formatter): array
     {
         $digit = 0;
         $label = '';
 
-        foreach ($formats as $threshold => $label) {
+        $precision = 1;
+        foreach (self::$formatters as $threshold => $label) {
             if ($amount >= $threshold) {
-                $digit = round($amount / $threshold, 1);
+                $precision = $label['precision'];
+                $digit = round($amount / $threshold, $precision);
 
                 break;
             }
         }
 
-        return [$digit, $label];
+        return [$digit, $label[$formatter], $precision];
     }
 }

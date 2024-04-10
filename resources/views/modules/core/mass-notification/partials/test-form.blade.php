@@ -1,19 +1,30 @@
-<div class="tab-content test p-4 row">
+<div class="row">
     <div class="col-12">
-        <h3>تست اطلاعیه:</h3>
-        <p>با تست این اطلاعیه از عملکرد آن اطمینان پیدا کنید.</p>
-    </div>
-    <div class="col-lg-10 col-12">
-        <div class="input-group">
-            <label class="justify-content-center">موبایل</label>
-            <input type="text" class="ltr" name="mobile" value="{{ $currentUser->mobile }}">
-            <label class="justify-content-center">ایمیل</label>
-            <input type="text" class="ltr" name="email" value="{{ $currentUser->email }}">
-            <button type="button" class="bg-secondary-2 test-submit" style="max-width: 135px"
-                   data-action="{{ route('core.mass-notifications.testSend') }}"
-                   data-primary_action="{{ isset($massNotification) ? route('core.mass-notifications.update', $massNotification->id) : route('core.mass-notifications.store') }}">
-                ارسال تست
-            </button>
+        <div class="list-row-simple m-0">
+            <div class="row">
+                <div class="col-12 mb-2">
+                    <label class="lg">با تست این اطلاعیه از عملکرد آن اطمینان پیدا کنید</label>
+                </div>
+                <div class="col-xl-4 col-md-5 col-sm-6">
+                    <div class="input-group">
+                        <label>موبایل</label>
+                        <input type="text" class="ltr" name="mobile" value="{{ $currentUser->mobile }}">
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-5 col-sm-6">
+                    <div class="input-group">
+                        <label>ایمیل</label>
+                        <input type="text" class="ltr" name="email" value="{{ $currentUser->email }}">
+                    </div>
+                </div>
+                <div class="col-xl-4 col-md-2 d-flex">
+                    <button type="button" class="btn-primary test-submit me-auto me-md-0"
+                            data-action="{{ route('core.mass-notifications.testSend') }}"
+                            data-primary_action="{{ isset($massNotification) ? route('core.mass-notifications.update', $massNotification->id) : route('core.mass-notifications.store') }}">
+                        ارسال تست
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 </div>

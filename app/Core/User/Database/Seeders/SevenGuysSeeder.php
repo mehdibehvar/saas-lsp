@@ -3,9 +3,10 @@
 namespace App\Core\User\Database\Seeders;
 
 use App\Core\User\Entities\User;
+use Database\Seeders\PositionSeeder;
+use Database\Seeders\UsersSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Hash;
 
 class SevenGuysSeeder extends Seeder
 {
@@ -13,62 +14,28 @@ class SevenGuysSeeder extends Seeder
 
     public function run()
     {
-        self::$users = collect();
-        $user = User::query()
-            ->firstOrCreate(['email' => 'god@loghman.solutions'], [
-                'real_name' => 'خدای پلتفرم',
-                'display_name' => 'خدای پلتفرم',
-//                'mobile' => '09129619077',
-                'password' => Hash::make('password'),
-                'meta' => ['mobile_verified' => true, 'email_verified' => true]
-            ]);
-        self::$users->push($user);
-
-        $user = User::query()
-            ->firstOrCreate(['mobile' => '09392126508', 'email' => 'isamirsalehi@gmail.com'], [
-                'real_name' => 'امیر صالحی',
-                'display_name' => 'امیر صالحی',
-                'password' => Hash::make('password'),
-                'meta' => ['mobile_verified' => true, 'email_verified' => true],
-            ]);
-        self::$users->push($user);
-
-        $user = User::query()->firstOrCreate(['email' => 'mgazorii@gmail.com'], [
-            'real_name' => 'محمد گازری',
-            'display_name' => 'محمد گازری',
-            'mobile' => '09125029564',
-            'password' => Hash::make('password'),
-            'meta' => ['mobile_verified' => true, 'email_verified' => true],
+        $this->call([
+            PositionSeeder::class,
+            UsersSeeder::class,
         ]);
-        self::$users->push($user);
 
-        $user = User::query()
-            ->firstOrCreate(['mobile' => '09168167426', 'email' => 'miladboshaghh@gmail.com'], [
-                'real_name' => 'میلاد بسحاق',
-                'display_name' => 'میلاد مسحاق',
-                'password' => Hash::make('password'),
-                'meta' => ['mobile_verified' => true, 'email_verified' => true],
-            ]);
-        self::$users->push($user);
+        self::$users = User::query()->whereIn(
+            'email',
+            [
+                'god@loghman.solutions',
+                'isamirsalehi@gmail.com',
+                'dadkhah.ir@gmail.com',
+                'dadkhah.ir+planet@gmail.com',
+                'mgazorii@gmail.com',
+                'miladboshaghh@gmail.com',
+                'rezaghasemzadeh1@gmail.com',
+                'alikhosravi175@gmail.com',
+            ]
+        )->get();
 
-        $user = User::query()
-            ->firstOrCreate(['mobile' => '09391216509', 'email' => 'rezaghasemzadeh1@gmail.com'], [
-                'real_name' => 'رضا',
-                'display_name' => 'رضا',
-                'password' => Hash::make('password'),
-                'meta' => ['mobile_verified' => true, 'email_verified' => true],
-            ]);
-        self::$users->push($user);
-
-        $user = User::query()
-            ->firstOrCreate(['email' => 'alikhosravi175@gmail.com'], [
-                'real_name' => 'علی خسروی',
-                'display_name' => 'علی خسروی',
-                'mobile' => '09398561672',
-                'password' => Hash::make('password'),
-                'meta' => ['mobile_verified' => true, 'email_verified' => true],
-            ]);
-        self::$users->push($user);
+        if(self::$users->isEmpty()) {
+            self::$users = User::query()->limit(2)->orderBy('id', 'ASC')->get();
+        }
     }
 
     private static function init()
@@ -84,7 +51,7 @@ class SevenGuysSeeder extends Seeder
         return self::$users;
     }
 
-    public static function getRandomUser($number = 1): Collection|User
+    public static function getRandomUser($number = 1): Collection | User
     {
         if (!isset(self::$users) || self::$users == null) {
             self::init();
@@ -101,7 +68,7 @@ class SevenGuysSeeder extends Seeder
         return self::$users->random($number);
     }
 
-    public static function getRandomUserId($number = 1): Collection|int
+    public static function getRandomUserId($number = 1): Collection | int
     {
         if (!isset(self::$users) || self::$users == null) {
             self::init();
@@ -124,6 +91,6 @@ class SevenGuysSeeder extends Seeder
             self::init();
         }
 
-        return self::$users[0];
+        return self::$users->first();
     }
 }

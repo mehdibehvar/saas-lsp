@@ -121,6 +121,8 @@
                                  v-else-if="item.type == 5"></i>
                               <i class="icon sm si-comment-2-question me-4 ms-2 text-secondary-70"
                                  v-else-if="item.type == 7"></i>
+                              <i class="icon sm si-calendar-event me-4 ms-2 text-secondary-70"
+                                 v-else-if="item.type == 14"></i>
                               <span class="fw-600">{{ item.title }}</span>
                               <a @click="openQuestionItem(item)"
                                  class="btn sm ms-3 ha-show me-auto">
@@ -128,7 +130,7 @@
                                 <span class="d-none d-lg-inline-flex">سوالات</span>
                               </a>
                               <a @click="openAnswersheetItem(item)"
-                                 v-if="item.type === fields.items_type['Kata']"
+                                 v-if="item.type === fields.items_type['Kata'] || item.type === fields.items_type['Quiz']"
                                  class="btn sm ms-3 ha-show">
                                 <i class="si-book-queue-r"></i>
                                 <span class="d-none d-lg-inline-flex">پاسخ‌نامه‌ها</span>
@@ -181,6 +183,14 @@
                       <input @keyup.enter="storeItem(wrapperItem.id,wrapperIndex)" type="text"
                              v-model="item.title"
                              placeholder="یک عنوان گویا بین ۱۰ تا ۱۰۰ حرف برای جلسه بنویسید...">
+                      <date-picker
+                          v-if="item.type == 14"
+                          v-model="eventAt"
+                          format="YYYY-MM-DD HH:mm:00"
+                          display-format="jYYYY-jMM-jDD HH:mm"
+                          type="datetime"
+                          placeholder="تاریخ برگزاری"
+                      />
                       <button class="si-plus-r"
                               @click="storeItem(wrapperItem.id,wrapperIndex)"></button>
                     </div>
@@ -264,7 +274,6 @@ import ConfirmDialog from 'primevue/confirmdialog';
 import draggable from 'vuedraggable'
 import AutoComplete from 'primevue/autocomplete';
 
-
 export default {
   components: {
     'v-loading': Loading,
@@ -314,7 +323,8 @@ export default {
         assessment: {
           final_assessment_exists: 0
         },
-      }
+      },
+      eventAt: null
     }
   },
   mounted() {
@@ -446,12 +456,17 @@ export default {
           });
     },
     storeItem(wrapperItemId, wrapperIndex) {
+      if (this.item.type == 14 && !this.eventAt) {
+        this.toast.error('تاریخ برگزاری را وارد کنید');
+        return;
+      }
       let self = this;
       self.isLoading = true;
       axios.post(`/api/v1/lms/product/${self.$props.productId}/item`, {
         chapter_id: wrapperItemId,
         title: self.item.title,
         type: self.item.type,
+        payload: {event_at : self.eventAt}
       }, {
         headers: {
           'Authorization': `Bearer ${self.authToken}`

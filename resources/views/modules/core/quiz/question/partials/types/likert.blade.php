@@ -6,6 +6,7 @@
 
 <div class="col-lg-4">
     <div class="row">
+        @relativeInclude('_common_inputs')
         <div class="col-12">
             <div class="input-group">
                 <label>تنظیم بازه طیف</label>
@@ -30,8 +31,8 @@
             </div>
         </div>
 
-        <div class="col-12 pt-4">
-            <div class="ratingbar max_range_ratingbar_content">
+        <div class="col-12 d-flex justify-content-center">
+            <div class="ratingbar input-md max_range_ratingbar_content">
                 @php($maxRang = $question->payload['max_range'] ?? 10)
                 @php($i = $maxRang)
                 @while($i >= 1)

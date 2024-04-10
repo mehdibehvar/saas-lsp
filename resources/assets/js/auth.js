@@ -57,7 +57,11 @@ $(document).ready(function () {
     }
 
     // Reset
-    $('.card-verification input[name=input]').val($('.card-reset input[name=input]').val());
+    if($('.card-reset input[name=input]').length > 0) {
+        $('.card-verification input[name=input]')
+            .val($('.card-reset input[name=input]').val())
+            .trigger('change');
+    }
 });
 
 $(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=input]', function () {
@@ -65,8 +69,15 @@ $(document).on('keyup', '.card-auth input[name=input], .card-reset input[name=in
 });
 
 $(document).on('change', '.card-auth input[name=input], .card-reset input[name=input]', function () {
-    updateInputs($(this).val());
+    let input = $(this).val();
+
+    updateInputs(input);
+    updateInputMessages(input);
 });
+
+$(document).on('change', '#verification-user-input', function () {
+    updateInputMessages($(this).val());
+})
 
 $(document).on('keyup', '.card-reset input[name=input]', function () {
     $('.card-verification input[name=input]').val($(this).val());
@@ -111,6 +122,29 @@ $(document).on('keydown', '.recaptcha-submit', function (e) {
     }
 });
 
+let validateMobile = function (mobile) {
+    let mobileReg = /^(\+98|0)?9\d{9}$/;
+
+    return mobileReg.test(mobile);
+};
+
+let validateEmail = function validateEmail(email) {
+    let emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+
+    return emailReg.test(email);
+};
+
+function updateInputMessages(input) {
+    $('.input-messages .message').addClass('d-none')
+    if (validateMobile(input)) {
+        $('.input-messages .mobile.d-none').removeClass('d-none')
+    } else if (validateEmail(input)) {
+        $('.input-messages .email.d-none').removeClass('d-none')
+    } else {
+        $('.input-messages .other.d-none').removeClass('d-none')
+    }
+}
+
 function transformTag(tagIdOrElem, tagType) {
     let elem = (tagIdOrElem instanceof HTMLElement) ? tagIdOrElem : document.getElementById(tagIdOrElem);
     if (!elem || !(elem instanceof HTMLElement)) {
@@ -131,11 +165,11 @@ function transformTag(tagIdOrElem, tagType) {
 }
 
 function updateInputs(input) {
-    $('#verification-user-input').val(input);
-    $('#reset-verification-input').val(input);
-    $('#login-user-input').val(input);
+    $('#verification-user-input').val(input).trigger('change');
+    $('#reset-verification-input').val(input).trigger('change');
+    $('#login-user-input').val(input).trigger('change');
     $('#password-user-input').val(input).trigger('change');
-    $('.user-login').text(input);
+    $('.user-login').text(input).trigger('change');
 
     $('button.send-code, #reset-btn').each(function (i, elm) {
         let _verificationBtn = $(elm),

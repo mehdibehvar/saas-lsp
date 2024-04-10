@@ -20,11 +20,13 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Http\Transformers\V3\ProductItemPayloadTransformer;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
 use App\Transformers\BaseTransformer;
+use App\Transformers\DurationTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
@@ -34,6 +36,7 @@ class ProductItemTransformer extends BaseTransformer
 
     protected array $additionalFields = [
         'locked',
+        'videos_duration',
     ];
 
     protected array $availableIncludes = [
@@ -55,41 +58,12 @@ class ProductItemTransformer extends BaseTransformer
         'log',
     ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $hiddenFieldsInTransformMany = [
-     * 'id',
-     * 'product_id',
-     * 'type',
-     * 'title',
-     * 'is_demo',
-     * 'is_wrapper',
-     * 'order',
-     * 'creator_id',
-     * ];*/
+    protected array $fieldsTransformer = [
+        'payload' => ProductItemPayloadTransformer::class,
+    ];
 
-    /** You can un-comment fields that want never present:
-     * protected array $hiddenFieldsInTransformOne = [
-     * 'id',
-     * 'product_id',
-     * 'type',
-     * 'title',
-     * 'is_demo',
-     * 'is_wrapper',
-     * 'order',
-     * 'creator_id',
-     * ];*/
+    protected array $hiddenFieldsInTransformMany = [];
 
-    /** You can un-comment fields that want never present:
-     * protected array $blackListFields = [
-     * 'id',
-     * 'product_id',
-     * 'type',
-     * 'title',
-     * 'is_demo',
-     * 'is_wrapper',
-     * 'order',
-     * 'creator_id',
-     * ];*/
     public function includeProduct(ProductItem $productItem): Item
     {
         $product = $productItem->product;
@@ -177,5 +151,10 @@ class ProductItemTransformer extends BaseTransformer
     public function addLocked($model): bool
     {
         return $this->productItemLockService && $this->productItemLockService->isLock($model);
+    }
+
+    public function addVideosDuration($model): array|Collection
+    {
+        return (new DurationTransformer($this->request))->transform($model->attachment_duration_sum);
     }
 }

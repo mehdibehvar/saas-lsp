@@ -51,6 +51,10 @@ button,
         font-size: var(--btn-font-size-sm);
         line-height: var(--btn-line-height-sm);
         font-weight: var(--btn-font-weight-sm);
+        img.icon{
+            width: var(--btn-font-size-sm);
+            height: var(--btn-font-size-sm);
+        }
 
         &.icon,
         i,
@@ -58,7 +62,7 @@ button,
             font-size: var(--btn-icon-font-size-sm);
         }
     }
-    
+
     &.rounded {
         border-radius: 50px;
     }
@@ -259,4 +263,10 @@ button,
             --btn-border-focus: var(--#{$color-name}-btn-light-border-focus);
         }
     }
+}
+.btn-group{
+    display: flex;
+    align-items: center;
+    border-radius: var(--btn-rounded-radius);
+
 }

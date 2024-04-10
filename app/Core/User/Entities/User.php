@@ -49,6 +49,7 @@ use App\Modules\Messenger\Conversation\Entities\Pivot\ConversationUserPivot;
 use App\Modules\Messenger\Message\Entities\Message;
 use App\Modules\Messenger\Report\Contracts\ReportsInterface as MessengerReportsInterface;
 use App\Modules\Messenger\Report\Traits\Reports as MessengerReports;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Traits\HasCart;
 use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Support\Entities\Reply;
@@ -113,6 +114,7 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property string                   $aff_id
  * @property Collection|Enrollment[]  $enrollments
  * @property Collection|UserSetting[] $userSettings
+ * @property Collection|Cart[] $cards
  */
 class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
 {
@@ -324,7 +326,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             return null !== Employee::findByUserAndPosition($this->id, $positionIds);
         }
 
-        $positionId = Position::query()->where('name_en', $positionName)->first()->id;
+        $positionId = Position::query()->where('name_en', $positionName)->first()?->id;
 
         return null !== Employee::findByUserAndPosition($this->id, [$positionId]);
     }
@@ -389,6 +391,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->hasMany(Product::class, 'creator_id');
     }
 
+    public function cards(): HasMany
+    {
+        return $this->hasMany(Cart::class, 'user_id', 'id');
+    }
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
@@ -589,29 +595,6 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return $this->employee?->position;
     }
 
-    /*public function getAvatarAttribute()
-    {
-        if (isset($this->meta['avatar'])) {
-            return $this->meta['avatar'];
-        }
-
-        if (is_null($this->email)) {
-            return Vite::asset('resources/assets/img/gravatar.jpeg');
-        }
-
-        try {
-            $avatar = Gravatar::get($this->email);
-        } catch (\Exception $e) {
-            return Vite::asset('resources/assets/img/gravatar.jpeg');
-        }
-
-        $this->meta = array_merge($this->meta ?? [], compact('avatar'));
-        $this->avatar_url = $avatar;
-        $this->save();
-
-        return $avatar;
-    }*/
-
     public function getFullNameAttribute(): ?string
     {
         return $this->display_name ?? $this->real_name;
@@ -722,28 +705,6 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
         return sprintf('%s %s %s', $day, $month, $year);
     }
-
-    /*public function getAvatarUrlAttribute($value)
-    {
-        if (is_null($value)) {
-            if ((!is_null($this->attributes['email']) and is_valid_email($this->attributes['email']))) {
-                try {
-                    $avatar = Gravatar::get($this->attributes['email']);
-                } catch (\Exception $e) {
-                    return Vite::asset('resources/assets/img/gravatar.jpeg');
-                }
-
-                $this->avatar_url = $avatar;
-                $this->save();
-
-                return $avatar;
-            } else {
-                return Vite::asset('resources/assets/img/gravatar.jpeg');
-            }
-        }
-
-        return $value;
-    }*/
 
     public function addMeta($key, $value): void
     {

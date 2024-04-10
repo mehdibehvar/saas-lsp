@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Client;
 
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
@@ -8,15 +23,17 @@ use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\AddToCartRequest;
-use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
-use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\PaymentStoreRequest;
 use App\Modules\SalesFlow\Payment\Http\Requests\V3\Client\PaymentUpdateRequest;
+use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
+use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class PaymentController extends BaseClientAPIController
@@ -88,33 +105,36 @@ class PaymentController extends BaseClientAPIController
 
     /**
      * GET
-     * api/client/v3/salesflow/payment/quick/pay/?entity_type=lms_products&entity_id=72
+     * api/client/v3/salesflow/payment/quick/pay/?entity_type=lms_products&entity_id=72.
      */
-    public function qPay(AddToCartRequest $request, PayHasher $hasher)
+    public function qPay(AddToCartRequest $request, PayHasher $hasher, Gateway $gateway)
     {
-        $entity = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
+        $entity   = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
         $cartData = (new CartData($entity, UserService::user(), $request->ip()))
             ->setQuantity($request->get('quantity', 1))
             ->setCouponLabel($request->get('coupon'))
+            ->setHidden(true)
         ;
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 
         try {
-            $payment = resolve(QuickPay::class)->handle($cartData, $backUrl, $request->ip());
-        } catch (CartBuilderExceptions|CouponApplierException $e) {
-            return $this->response->failed($e->getMessage(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
+            $payment = resolve(QuickPay::class)->handle($cartData, $gateway, $backUrl, $request->ip());
+        } catch (CartBuilderExceptions|CouponApplierException $exception) {
+            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+
+            return $this->response->failed($exception->getMessage(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        $link = route(
-            'payment.pay',
-            [
-                'payment' => $payment->id,
-                'hash' => $hasher->makeHash($payment),
-            ]
-        );
-        $payment_id = $payment->id;
-
-        return $this->response->success(compact('link', 'payment_id'));
+        return $this->response->success([
+            'link' => route(
+                'payment.pay',
+                [
+                    'payment' => $payment->id,
+                    'hash'    => $hasher->makeHash($payment),
+                ]
+            ),
+            'payment_id' => $payment->id,
+        ]);
     }
 }

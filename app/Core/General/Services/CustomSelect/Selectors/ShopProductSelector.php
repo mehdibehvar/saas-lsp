@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\General\Services\CustomSelect\Selectors;
 
 use App\Core\General\Services\CustomSelect\Contracts\BaseSelector;
+use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\Shop\Entities\Product;
@@ -27,15 +28,14 @@ class ShopProductSelector extends BaseSelector
 {
     public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
-        $data             = [];
+        $data = [];
         $shopProductTable = (new Product())->getTable();
-        $result           = Product::search($searchKey)
+        $result = Product::search($searchKey)
             ->select(['id', 'title_fa as title'])
-            ->paginate($perPage)
-        ;
+            ->paginate($perPage);
         foreach ($result->items() as $product) {
             $data[] = [
-                'key'   => "{$shopProductTable}{$this->keySeparator}{$product->id}",
+                'key' => "{$shopProductTable}{$this->keySeparator}{$product->id}",
                 'value' => "{$this->prefix}{$this->valueSeparator}{$product->title}",
             ];
         }
@@ -45,8 +45,8 @@ class ShopProductSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $shopProductTable = (new Product)->getTable();
-        $data   = [];
+        $shopProductTable = (new Product())->getTable();
+        $data = [];
         $result = Product::query()
             ->select(['id as key', 'title_fa as value'])
             ->whereIn('id', $defaults)
@@ -62,19 +62,34 @@ class ShopProductSelector extends BaseSelector
 
     public function findUserIds(array $ids): array
     {
-        $shopProductTable = (new Product)->getTable();
+        $shopProductTable = (new Product())->getTable();
 
         return Cart::query()
             ->select(['user_id'])
             ->where('status', '=', CartStatus::PAID)
             ->whereHas('items', static function (Builder $query) use ($shopProductTable, $ids): void {
                 $query->where('entity_type', '=', $shopProductTable)
-                    ->whereIn('entity_id', $ids)
-                ;
+                    ->whereIn('entity_id', $ids);
             })
             ->distinct()
             ->pluck('user_id')
-            ->toArray()
-        ;
+            ->toArray();
+    }
+
+    public function findUserInfo(array $ids): array
+    {
+        $shopProductTable = (new Product())->getTable();
+
+        return User::query()
+            ->whereHas('cards', static function (Builder $query) use ($ids, $shopProductTable): void {
+                $query->where('status', '=', CartStatus::PAID)
+                    ->whereHas('items', static function (Builder $query) use ($shopProductTable, $ids): void {
+                        $query->where('entity_type', '=', $shopProductTable)
+                            ->whereIn('entity_id', $ids);
+                    });
+            })
+            ->distinct()
+            ->get(['id', 'email', 'mobile'])
+            ->toArray();
     }
 }

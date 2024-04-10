@@ -34,6 +34,9 @@ use Illuminate\Support\Carbon;
  * @property int $notification_item_id
  * @property int $channel_id
  * @property int $user_id
+ * @property string $email
+ * @property string $mobile
+ * @property string $telegram_chat_id
  * @property int $try_count
  * @property string $error
  * @property NotificationStatus $status

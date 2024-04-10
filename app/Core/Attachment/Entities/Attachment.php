@@ -46,6 +46,10 @@ class Attachment extends BaseModel
         'type' => AttachmentType::class,
     ];
 
+    protected $appends = [
+        'full_url'
+    ];
+
     protected static function newFactory(): AttachmentFactory
     {
         return AttachmentFactory::new();

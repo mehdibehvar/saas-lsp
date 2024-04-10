@@ -52,7 +52,7 @@ class RegisterUtmLogs
             ->setUserAgentInfo($userAgentInfo)
             ->setIp(request()->ip());
 
-        $utmLog = new UtmLog;
+        $utmLog = new UtmLog();
         $utmLog->prepareUtmLog($utmData);
         $utmLog->save();
     }

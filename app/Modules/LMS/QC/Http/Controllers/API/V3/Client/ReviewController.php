@@ -20,6 +20,10 @@ class ReviewController extends BaseClientAPIController
 
     public function index(Request $request): JsonResponse
     {
+        if ($request->filled('product_id')) {
+            $this->repository->whereHas('entity', fn ($query) => $query->where('product_id', $request->product_id));
+        }
+
         $this->repository->where('status' , true);
 
         return parent::index($request);

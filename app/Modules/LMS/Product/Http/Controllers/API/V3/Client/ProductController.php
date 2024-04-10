@@ -23,12 +23,12 @@ use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
-use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use App\Modules\Marketing\Campaign\Services\CampaignService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -42,6 +42,17 @@ class ProductController extends BaseClientAPIController
         parent::__construct($repository, $transformer);
     }
 
+    public function index(Request $request): JsonResponse
+    {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
+        $collection = $this->repository->paginate($request->get('per_page'));
+
+        $collection = CampaignService::lazyLoadCampaign($collection);
+
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
+    }
+
     public function show(int|string $slug, Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
@@ -50,15 +61,15 @@ class ProductController extends BaseClientAPIController
             ->findByField('slug', $slug)
             ->where('is_on_sale', true)
             ->first();
-
-        if(!$model){
+        if(!$model) {
             return $this->response->notFound();
         }
 
+        $model = CampaignService::lazyLoadCampaign($model);
         $enrollment = $this->enrollmentRepository
             ->where('user_id', UserService::userId())
             ->where('entity_id', $model->id)
-            ->where('entity_type', (new Product())->getMorphClass())
+            ->where('entity_type', $model->getMorphClass())
             ->withCount('completedEnrollmentLogs')
             ->first();
 

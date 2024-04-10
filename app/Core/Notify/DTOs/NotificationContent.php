@@ -8,6 +8,7 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class NotificationContent implements Arrayable
 {
+    private bool $removeDuplicateUsers;
     private ?string $subject;
 
     private EmailTheme $mailTheme = EmailTheme::Default;
@@ -25,6 +26,7 @@ class NotificationContent implements Arrayable
         private readonly string $title
     ) {
     }
+
 
     public function setSubject(?string $subject): self
     {
@@ -80,6 +82,7 @@ class NotificationContent implements Arrayable
             NotificationChannel::TELEGRAM => $this->telegramContent,
         };
     }
+
 
     public function getSubject(): ?string
     {

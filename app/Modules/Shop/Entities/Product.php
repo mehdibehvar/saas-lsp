@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -42,9 +42,6 @@ class Product extends BaseModel
 
     protected $perPage = 20;
 
-    protected $casts = [
-        'recommended_products' => 'array',
-    ];
 
     protected $appends = [
         'main_image',
@@ -96,8 +93,7 @@ class Product extends BaseModel
     {
         return $this->morphToMany(Attribute::class, 'entity', 'core_entity_attribute_values')
             ->withPivot('template', 'value_id')
-            ->wherePivot('template', AttributeTemplate::Additive->value)
-        ;
+            ->wherePivot('template', AttributeTemplate::Additive->value);
     }
 
     public function variants()
@@ -117,6 +113,11 @@ class Product extends BaseModel
         });
     }
 
+    public function recommendedProducts()
+    {
+        return $this->belongsToMany(Product::class, 'shop_recommended_products', 'product_id', 'recommend_product_id');
+    }
+
     public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
     {
         if (empty($searchKey)) {
@@ -132,9 +133,7 @@ class Product extends BaseModel
                     ->orWhere('title_fa', 'LIKE', "%{$searchKey}%")
                     ->orWhere('title_en', 'LIKE', "%{$searchKey}%")
                     ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('long_description', 'LIKE', "%{$searchKey}%")
-                ;
-            })
-        ;
+                    ->orWhere('long_description', 'LIKE', "%{$searchKey}%");
+            });
     }
 }

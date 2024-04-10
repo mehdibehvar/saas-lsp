@@ -28,25 +28,6 @@ class CouponUtility
         return max($price - $couponValue, 0);
     }
 
-    public static function doesCouponBelongToEntity(Coupon $coupon, BaseModel $entity): bool
-    {
-        if (! $coupon->applicable_entities) {
-            return true;
-        }
-
-        $table = $entity->getTable();
-        if (! isset($coupon->applicable_entities[$table])) {
-            return false;
-        }
-
-        $entity_ids = $coupon->applicable_entities[$table];
-        if (in_array($entity->id, $entity_ids, true)) {
-            return true;
-        }
-
-        return false;
-    }
-
     public static function getAllCartCoupons(Cart $cart): array
     {
         $cart->loadMissing(['items', 'items.coupon']);

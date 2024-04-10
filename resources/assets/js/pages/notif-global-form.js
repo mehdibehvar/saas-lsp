@@ -4,7 +4,7 @@ const updateInputChannel = (elm) => {
     }
 
     let _this = $(elm),
-        parent = _this.closest('.messages');
+        parent = $('.channels-notifications');
     if (elm.checked == true) {
         parent.find('.' + _this.val()).removeClass('d-none');
     } else {
