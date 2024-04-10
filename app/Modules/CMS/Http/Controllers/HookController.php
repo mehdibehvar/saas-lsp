@@ -126,7 +126,7 @@ class HookController extends Controller
             $fileName = basename($hookCacheFileService->fullPath());
 
             return response()->streamDownload(static function () use ($hookCacheFileService): void {
-                echo $hookCacheFileService->fullPath();
+                echo file_get_contents($hookCacheFileService->fullPath());
             }, $fileName, [
                 'Content-Type' => pathinfo($hookCacheFileService->fullPath())['extension'],
                 'Content-Disposition' => 'attachment; filename="'.$fileName.'"',
