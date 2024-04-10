@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
 
 class CampaignService
 {
-    public static function getPrimaryCampaign(string $entityType, array $entityIds = null): Model|Collection
+    public static function getPrimaryCampaign(string $entityType, array $entityIds = null): Model|Collection|null
     {
         $couponTable = (new Coupon())->getTable();
         $couponEntityTable = (new CouponEntity())->getTable();
@@ -47,7 +47,9 @@ class CampaignService
         if (! empty($entityIds)) {
             return $query->addSelect(
                 "{$couponEntityTable}.entity_id as entity_id",
-            )->join($couponEntityTable, fn ($join) => $join
+            )->join(
+                $couponEntityTable,
+                fn ($join) => $join
                 ->on("{$couponEntityTable}.coupon_id", '=', "$couponTable.id")
                 ->where("{$couponEntityTable}.entity_type", $entityType)
                 ->whereIn("{$couponEntityTable}.entity_id", $entityIds)
@@ -57,15 +59,15 @@ class CampaignService
         return $query->first();
     }
 
-    public static function lazyLoadCampaign(Model|Collection|LengthAwarePaginator $model): Model|Collection|LengthAwarePaginator
+    public static function lazyLoadCampaign(Model|Collection|LengthAwarePaginator $model): Model|Collection|LengthAwarePaginator|null
     {
         if ($model instanceof Model) {
             $entityIds = [$model->id];
-            $entityType = $model->getTable();
+            $entityType = $model->getMorphClass();
             $model = collect([$model]);
         } else {
             $entityIds = $model->pluck('id')->toArray();
-            $entityType = $model[0]->getTable();
+            $entityType = $model[0]->getMorphClass();
         }
 
         $defaultCampaign = self::getPrimaryCampaign($entityType);
