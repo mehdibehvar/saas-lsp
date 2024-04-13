@@ -9,7 +9,7 @@ class CampaignController
 {
     public function primaryCampaign()
     {
-        $campaign = CampaignService::getPrimaryCampaign('lms_products');
+        $campaign = CampaignService::getCampaignBanner('lms_products');
 
         return JsonResponse::success('', $campaign?->toArray() ?? []);
     }

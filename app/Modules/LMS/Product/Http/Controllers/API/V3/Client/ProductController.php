@@ -29,6 +29,7 @@ use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Modules\Marketing\Campaign\Services\CampaignService;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -65,7 +66,7 @@ class ProductController extends BaseClientAPIController
             return $this->response->notFound();
         }
 
-        $model = CampaignService::lazyLoadCampaign($model);
+        $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();
         $enrollment = $this->enrollmentRepository
             ->where('user_id', UserService::userId())
             ->where('entity_id', $model->id)
