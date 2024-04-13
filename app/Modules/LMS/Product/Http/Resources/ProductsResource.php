@@ -19,12 +19,11 @@ class ProductsResource extends JsonResource
         $campaignData = [];
         $finalPrice = $this->resource->price;
         if ($request->routeIs('api.lms.product.find')) {
-            $campaignData = CampaignService::getPrimaryCampaign(
-                $this->resource->getTable(),
-                [$this->resource->id]
+            $campaign = CampaignService::lazyLoadCampaign(
+                $this->resource
             );
-            if ($campaignData->isNotEmpty()) {
-                $campaignData = $campaignData->first();
+            if ($campaign->primaryCampaign) {
+                $campaignData = $campaign->primaryCampaign;
                 $finalPrice = CouponUtility::applyOnPrice(
                     $this->resource->price,
                     $campaignData['coupon_type'],
