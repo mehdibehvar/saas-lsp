@@ -204,7 +204,9 @@ class ProductItem extends BaseModel
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
-        if (($this->type === ProductItemType::Quiz || $this->type === ProductItemType::Kata) &&
+        if (
+            !$this->isPublished() &&
+            ($this->type === ProductItemType::Quiz || $this->type === ProductItemType::Kata) &&
             ! Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
         ) {
             throw ProductItemApplicationException::canNotPublishQuizWithNoQuestion();
