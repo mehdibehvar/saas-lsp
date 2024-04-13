@@ -7,6 +7,7 @@ use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Enums\QuizType;
+use App\Core\Quiz\Events\AnswersheetUpdated;
 use App\Core\Quiz\Jobs\AnswersheetCreatedJob;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\User\Entities\User;
@@ -77,6 +78,8 @@ class AnswersheetService
         }
 
         $this->answersheetRepository->newQuery()->update($data, $answersheet->id);
+
+        event(new AnswersheetUpdated($answersheet));
     }
 
     private function getStatus(Answersheet $answersheet): AnswersheetStatus
