@@ -6,12 +6,12 @@ use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Collection;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 class CampaignService
 {
-    public static function getPrimaryCampaign(string $entityType, array $entityIds = null): Model|Collection|null
+    private static function getPrimaryCampaign(string $entityType, array $entityIds = [], bool $global = false): Collection
     {
         $couponTable = (new Coupon())->getTable();
         $couponEntityTable = (new CouponEntity())->getTable();
@@ -50,27 +50,28 @@ class CampaignService
             )->join(
                 $couponEntityTable,
                 fn ($join) => $join
-                ->on("{$couponEntityTable}.coupon_id", '=', "$couponTable.id")
-                ->where("{$couponEntityTable}.entity_type", $entityType)
-                ->whereIn("{$couponEntityTable}.entity_id", $entityIds)
-            )->get();
+                    ->on("{$couponEntityTable}.coupon_id", '=', "$couponTable.id")
+                    ->where("{$couponEntityTable}.entity_type", $entityType)
+                    ->whereIn("{$couponEntityTable}.entity_id", $entityIds)
+            )->groupBy('entity_id')->get();
         }
 
-        return $query->first();
+        if (! $global) {
+            return $query->doesntHave('coupons.couponEntities')->get();
+        }
+
+        return $query->get();
     }
 
-    public static function lazyLoadCampaign(Model|Collection|LengthAwarePaginator $model): Model|Collection|LengthAwarePaginator|null
+    public static function lazyLoadCampaign(Collection|LengthAwarePaginator $model): Collection|LengthAwarePaginator
     {
-        if ($model instanceof Model) {
-            $entityIds = [$model->id];
-            $entityType = $model->getMorphClass();
-            $model = collect([$model]);
-        } else {
-            $entityIds = $model->pluck('id')->toArray();
-            $entityType = $model[0]->getMorphClass();
-        }
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
 
-        $defaultCampaign = self::getPrimaryCampaign($entityType);
+        $entityIds = $model->pluck('id')->filter()->toArray();
+        $entityType = $model->first()->getMorphClass();
+
+        $defaultCampaign = self::getPrimaryCampaign($entityType)->first();
         $campaigns = self::getPrimaryCampaign($entityType, $entityIds);
 
         foreach ($model as $item) {
@@ -81,6 +82,11 @@ class CampaignService
             }
         }
 
-        return $model->count() === 1 ? $model->first() : $model;
+        return $model;
+    }
+
+    public static function getCampaignBanner(string $entityType): ?Campaign
+    {
+        return self::getPrimaryCampaign($entityType, [], true)->first();
     }
 }

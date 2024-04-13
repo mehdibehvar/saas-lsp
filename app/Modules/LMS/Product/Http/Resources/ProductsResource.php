@@ -6,6 +6,7 @@ use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Marketing\Campaign\Services\CampaignService;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -20,10 +21,10 @@ class ProductsResource extends JsonResource
         $finalPrice = $this->resource->price;
         if ($request->routeIs('api.lms.product.find')) {
             $campaign = CampaignService::lazyLoadCampaign(
-                $this->resource
+                new Collection([$this->resource])
             );
-            if ($campaign->primaryCampaign) {
-                $campaignData = $campaign->primaryCampaign;
+            if ($campaign->first()?->primaryCampaign) {
+                $campaignData = $campaign->first()->primaryCampaign;
                 $finalPrice = CouponUtility::applyOnPrice(
                     $this->resource->price,
                     $campaignData['coupon_type'],
