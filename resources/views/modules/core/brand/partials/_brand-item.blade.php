@@ -18,8 +18,10 @@
             <a href="{{ route('core.brand.edit', $brand->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
             <span class="row-icon btn-circle sm si-info"
                   data-jsc="footer.collapse-contact-info" data-tooltip="اطلاعات برند"></span>
-            <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.brand.api.admin.v3.brand.delete', $brand->id) }}","method": "delete","header":"حذف برند","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
+            @if ($brand->is_main)
+                <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
+                   data-modal='{"action":"{{ route('core.brand.api.admin.v3.brand.delete', $brand->id) }}","method": "delete","header":"حذف برند","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
+            @endif
         </div>
 
         @relativeInclude('_brand-contact-info')

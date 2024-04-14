@@ -19,6 +19,7 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Enums\BrandSupervisorType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class() extends Migration {
@@ -27,16 +28,16 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        $mainBrand = Brand::where('is_main', true)->first();
+        $mainBrand = DB::table('core_brands')->where('is_main', true)->first();
         if (null == $mainBrand) {
-            Brand::create([
-                'slug'=> 'main-brand',
-                'name_fa'=> 'نام برند اصلی',
-                'name_en'=> 'main brand name',
-                'description'=> 'توضیحات برند اصلی',
+            DB::table('core_brands')->insert([
+                'slug'=> setting('brand_name_en'),
+                'name_fa'=> setting('brand_name_fa'),
+                'name_en'=> setting('brand_name_en'),
+                'description'=> 'توضیحات '.setting('brand_name_fa'),
                 'order'=> 1,
                 'parent_id'=> null,
-                'logo'=> null,
+                'logo'=> setting('logo_url'),
                 'is_main'=> true,
             ]);
         }
@@ -47,9 +48,7 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        $mainBrand = Brand::where('slug', 'main-brand')->first();
-        if (null !== $mainBrand) {
-            $mainBrand->delete();
-        }
+        $mainBrand = DB::table('core_brands')->where('slug', setting('brand_name_en'))->first();
+        $mainBrand?->delete();
     }
 };

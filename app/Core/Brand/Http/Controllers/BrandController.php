@@ -62,7 +62,7 @@ class BrandController extends Controller
             $brands = $brands->where('id', '!=', $brand->id)->get();
             return WebResponse::view(
                 'modules.core.brand.edit',
-                compact('brand', 'contactTypes', 'contactInfos', 'brands')
+                compact('brand', 'contactTypes', 'contactInfos', 'brands','brandSupervisorsTypes')
             );
         }
         $brands = $brands->get();

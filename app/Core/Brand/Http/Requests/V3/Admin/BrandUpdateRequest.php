@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Http\Requests\V3\Admin;
 
+use App\Core\Brand\Enums\BrandSupervisorType;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
 
@@ -39,6 +40,9 @@ class BrandUpdateRequest extends BaseRequest
             'description' => 'nullable|string|min:10',
             'logo'        => 'nullable',
             'is_main'     => 'nullable',
+            'supervisors' => 'nullable|array',
+            'supervisors.*.user_id'=> 'required|exists:users,id',
+            'supervisors.*.type'=> ['required', Rule::enum(BrandSupervisorType::class)]
         ];
     }
 }
