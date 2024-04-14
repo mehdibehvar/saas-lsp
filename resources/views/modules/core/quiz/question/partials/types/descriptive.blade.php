@@ -9,14 +9,14 @@
         <div class="col-12">
             <div class="input-group">
                 <label>حداقل تعداد کلمات</label>
-                <input type="number" name="payload[min_words]" value="{{ $question->payload['min_words'] ?? 10 }}">
+                <input type="number" name="payload[min_words]" value="{{ $question->payload['min_words'] ?? 10 }}" min="0">
             </div>
         </div>
         
         <div class="col-12">
             <div class="input-group">
                 <label>حداکثر تعداد کلمات</label>
-                <input type="number" name="payload[max_words]" value="{{ $question->payload['max_words'] ?? 1000 }}">
+                <input type="number" name="payload[max_words]" value="{{ $question->payload['max_words'] ?? 1000 }}" min="0">
             </div>
         </div>
     </div>
