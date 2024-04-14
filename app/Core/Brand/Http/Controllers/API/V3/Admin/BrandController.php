@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -28,6 +28,7 @@ use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -121,24 +122,29 @@ class BrandController extends BaseAdminAPIController
         return $this->response->success();
     }
 
-    public function toggleMain (int $brandId): JsonResponse
+    public function toggleMain(int $brandId): JsonResponse
     {
         $brand = $this->repository->find($brandId);
-        
-        $brand->update([
-            'is_main' => !$brand->is_main,
-        ]);
 
-        if ($brand->is_main) {
-            $this->repository
-            ->newQuery()
-            ->where('id', $brand->id, '!=')
-            ->updateAll([
-                'is_main' => 0,
+        try {
+
+            $brand->update([
+                'is_main' => !$brand->is_main,
             ]);
+
+            if ($brand->is_main) {
+                $this->repository
+                    ->newQuery()
+                    ->where('id', $brand->id, '!=')
+                    ->updateAll([
+                        'is_main' => 0,
+                    ]);
+            }
+        } catch (Exception $e) {
+            return $this->response->unprocessableEntity($e->getMessage());
         }
 
-        return $this->response->success();
+        return $this->response->setMessage("اطلاعات با موفقیت ذخیره شد")->success();
     }
 
     /* // in base controller we have signal method
