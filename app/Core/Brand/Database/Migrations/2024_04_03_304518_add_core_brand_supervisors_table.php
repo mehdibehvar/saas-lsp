@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -36,11 +36,13 @@ return new class() extends Migration {
             $table->foreign('brand_id')
                 ->on('core_brands')
                 ->references('id')
-                ->cascadeOnDelete();
+                ->cascadeOnDelete()
+            ;
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->cascadeOnDelete();
+                ->cascadeOnDelete()
+            ;
         });
     }
 

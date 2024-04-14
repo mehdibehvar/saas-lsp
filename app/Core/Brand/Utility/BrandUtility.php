@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,14 +22,14 @@ use Illuminate\Support\Str;
 
 class BrandUtility
 {
-
     public static function generateRandomCode(): string
     {
-        $code = Str::lower(Str::random(5));
+        $code  = Str::lower(Str::random(5));
         $brand = Brand::where('unique_code', $code)->first();
-        if ($brand !=null) {
+        if (null !==$brand) {
             self::generateRandomCode();
         }
+
         return $code;
     }
 }
