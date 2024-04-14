@@ -27,6 +27,7 @@ Route::prefix('brand')->name('brand.')->middleware('auth:api')->group(static fun
     Route::post('/', [BrandController::class, 'store'])->name('store');
     Route::put('/{id}', [BrandController::class, 'update'])->name('update');
     Route::delete('/{id}', [BrandController::class, 'delete'])->name('delete');
+    Route::patch('{id}/toggle-main', [BrandController::class, 'toggleMain'])->name('toggle-main');
 });
 Route::prefix('brand-contact-info')->name('brand-contact-info.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [BrandContactInfoController::class, 'index'])->name('index');

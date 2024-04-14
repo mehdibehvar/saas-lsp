@@ -15,6 +15,15 @@
                     </div>
                     <span class="subtitle">{{ $brand->name_en }}</span>
                 </div>
+                <label class="ms-4 d-none d-sm-flex" data-tooltip="برند اصلی">
+                    <form action="{{ route('core.brand.api.admin.v3.brand.toggle-main', $brand->id)}}"
+                          data-jsc="ajax-form-onChange" data-after-success="refresh" method="post">
+                        @method('patch')
+                        @csrf
+                        <input type="checkbox" class="switch success" name="is_main"
+                               @if($brand->is_main == 1) checked @endif>
+                    </form>
+                </label>
                 <i class="separator"></i>
                 <div class="list-col md fs-14 fw-700 text-secondary">
                     <span class="text-secondary-50">{{ $brand?->parent?->name_fa ?? 'برند والد' }}</span>

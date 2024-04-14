@@ -121,6 +121,26 @@ class BrandController extends BaseAdminAPIController
         return $this->response->success();
     }
 
+    public function toggleMain (int $brandId): JsonResponse
+    {
+        $brand = $this->repository->find($brandId);
+        
+        $brand->update([
+            'is_main' => !$brand->is_main,
+        ]);
+
+        if ($brand->is_main) {
+            $this->repository
+            ->newQuery()
+            ->where('id', $brand->id, '!=')
+            ->updateAll([
+                'is_main' => 0,
+            ]);
+        }
+
+        return $this->response->success();
+    }
+
     /* // in base controller we have signal method
        // If you want to overwrite signal method un-comment it:
     public function signal(int $id, string $type): JsonResponse
