@@ -247,7 +247,7 @@ class ProjectSettingsSeeder extends Seeder
             'title' => 'اسکریپت پایین تگ body',
             'value' => ''
         ]);
-
+        
     }
 }
 

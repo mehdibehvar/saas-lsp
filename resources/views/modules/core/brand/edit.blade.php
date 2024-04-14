@@ -52,10 +52,34 @@
                             </div>
                         </div>
                         <div class="col-12">
+                            <div class="input-group">
+                                <label for="parent">انتخاب والد</label>
+                                <select name="parent_id" id="parent" class="select2">
+                                    <option value="" @if(empty($brand) or is_null($brand?->parent_id)) selected="selected" @endif>بدون والد
+                                    </option>
+                                    @foreach($brands as $parentTerm)
+                                        <option value="{{ $parentTerm->id }}"
+                                                @if($brand?->parent_id == $parentTerm->id) selected="selected" @endif>{{ $parentTerm->name_fa }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label for="cities">شهر</label>
+                                <select name="city_id" id="city" class="select2-standard"
+                                        data-ajax_url="{{ route('core.location.city.getForSelect') }}">
+                                    @if(isset($brand->city) && !is_null($brand->city))
+                                        <option value="{{ $brand->city->id }}"
+                                                selected="selected">{{ $brand->city->name }}</option>
+                                    @endif
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
                             <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
                         </div>
-
                         <div class="col-12">
                             <div class="text">
                                 <label class="my-3 fw-700"> اطلاعات برند </label>
