@@ -27,13 +27,13 @@ return new class() extends Migration {
         $mainBrand = DB::table('core_brands')->where('is_main', true)->first();
         if (null === $mainBrand) {
             DB::table('core_brands')->insert([
-                'slug'       => setting('brand_name_en'),
-                'name_fa'    => setting('brand_name_fa'),
-                'name_en'    => setting('brand_name_en'),
-                'description'=> 'توضیحات ' . setting('brand_name_fa'),
+                'slug'       => setting('brand_name_en','main-brand'),
+                'name_fa'    => setting('brand_name_fa','برند اصلی'),
+                'name_en'    => setting('brand_name_en','main brand'),
+                'description'=> 'توضیحات ' . setting('brand_name_fa','برند اصلی'),
                 'order'      => 1,
                 'parent_id'  => null,
-                'logo'       => setting('logo_url'),
+                'logo'       => setting('logo_url',''),
                 'is_main'    => true,
             ]);
         }
@@ -44,7 +44,7 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        $mainBrand = DB::table('core_brands')->where('slug', setting('brand_name_en'))->first();
+        $mainBrand = DB::table('core_brands')->where('slug', setting('brand_name_en','main brand'))->first();
         $mainBrand?->delete();
     }
 };
