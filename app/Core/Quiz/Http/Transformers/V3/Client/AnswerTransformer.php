@@ -7,11 +7,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Answer;
-use App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\AnswerLogTransformer;
 
 class AnswerTransformer extends BaseTransformer
 {
@@ -28,8 +24,8 @@ class AnswerTransformer extends BaseTransformer
         'user'
     ];
 
-    protected array $defaultWithCounts = [
-        'reactions'
+    protected array $additionalFields = [
+        'reacted'
     ];
 
     public function includeQuestion(Answer $answer): Item
@@ -72,5 +68,12 @@ class AnswerTransformer extends BaseTransformer
         $reactions = $answer->reactions;
 
         return $this->collection($reactions, new ReactionTransformer($this->request), 'reactions');
+    }
+
+    public function addReacted(Answer $answer): array|Collection|null
+    {
+        $reacted = $answer->reacted;
+
+        return (new ReactionTransformer($this->request))->transform($reacted);
     }
 }
