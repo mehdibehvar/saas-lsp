@@ -600,9 +600,11 @@ class Product extends BaseModel
     public function chapters(): HasMany
     {
         return $this->items()
+            ->has('items')
             ->where('type', '=', ProductItemType::Chapter)
             ->orderBy('order');
     }
+
 
     public function publishedItems(): HasMany
     {
