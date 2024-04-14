@@ -132,7 +132,6 @@ $(function () {
         const parent_id = addFeatureForm.find("#parent").val();
         const city_id = addFeatureForm.find("#city").val();
         let supervisors = getSupervisorsData();
-        console.log(supervisors);
         function getSupervisorsData()
         {
             let supervisorsData = [];
