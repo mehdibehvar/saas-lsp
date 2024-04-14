@@ -181,6 +181,14 @@ class SeoSettingsSeeder extends Seeder
             'value' => true,
         ]);
 
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_minimal_landing'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه مینمال لندینگ',
+            'value' => true,
+        ]);
+
         Setting::query()->firstOrCreate(['key' => 'client_static_cache_revalidation_time'], [
             'module' => 'marketing.seo',
             'hidden' => 1,
