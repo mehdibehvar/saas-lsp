@@ -197,6 +197,15 @@ class SeoSettingsSeeder extends Seeder
             'title' => 'مدت زمان اعتبار استاتیک کش به دقیقه',
             'value' => 60,
         ]);
+
+        Setting::query()->firstOrCreate(['key' => 'client_auth_index'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'صفحه احراز هویت کلاینت',
+            'value' => null,
+        ]);
     }
 
     private function seedRobotsTxt(): void
