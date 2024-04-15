@@ -19,8 +19,6 @@ namespace App\Core\Brand\Observers;
 
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Utility\BrandUtility;
-use App\Modules\Shop\Entities\Order;
-use App\Modules\Shop\Utility\OrderUtility;
 
 class BrandObserver
 {

@@ -22,20 +22,18 @@ use App\Core\General\Contracts\EnumCasesWithName;
 enum BrandSupervisorType: int
 {
     use EnumCasesWithName;
-    case BrandManager         = 1;
-    case EducationManager       = 2;
+    case BrandManager                 = 1;
+    case EducationManager             = 2;
     case EducationalSupervisor        = 3;
-    case Guide               = 4;
+    case Guide                        = 4;
 
     public function toPersian(): string
     {
         return match ($this) {
-            self::BrandManager         => 'مدیر برند',
-            self::EducationManager       => 'مدیر آموزش',
+            self::BrandManager                 => 'مدیر برند',
+            self::EducationManager             => 'مدیر آموزش',
             self::EducationalSupervisor        => 'ناظر آموزشی',
-            self::Guide               => 'راهنما',
-
+            self::Guide                        => 'راهنما',
         };
     }
-
 }

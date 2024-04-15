@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,14 +18,11 @@ declare(strict_types=1);
 namespace App\Core\Brand\Entities;
 
 use App\Core\Brand\Enums\BrandSupervisorType;
-use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
 
 class BrandSupervisor extends BaseModel
 {

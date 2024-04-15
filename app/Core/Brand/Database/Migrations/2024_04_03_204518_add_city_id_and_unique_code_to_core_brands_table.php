@@ -31,7 +31,8 @@ return new class() extends Migration {
             $table->foreign('city_id')
                 ->on('location_cities')
                 ->references('id')
-                ->nullOnDelete();
+                ->nullOnDelete()
+            ;
         });
     }
 
@@ -44,7 +45,7 @@ return new class() extends Migration {
             $table->dropForeign(['city_id']);
             $table->dropColumn([
                 'city_id',
-                'unique_code'
+                'unique_code',
             ]);
         });
     }
