@@ -137,7 +137,9 @@ class TaskController
         $dispatcherAt = $validator->get('dispatcher_at');
         $taskImporterDto = (new TaskImporterDTO($csv))
             ->setDispatcherAt(null !== $dispatcherAt ? Carbon::parse($dispatcherAt) : now())
-            ->setAvailableOwnerIds($validator->get('owners'));
+            ->setAvailableOwnerIds($validator->get('owners'))
+            ->setEntityType($validator->get('entity_type'))
+            ->setEntityId($validator->get('entity_id'));
         $importerState = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
 
         $messages = [
