@@ -8,8 +8,8 @@
 
         <div class="align-items-stretch">
 
-            <a href="" class="btn theme outline w-100 mb-4" download="download" style="--theme: #1d6f42">
-                <img class="icon" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
+            <a href="/template/import/tasks.csv" class="btn theme outline w-100 mb-4" download="download" style="--theme: #1d6f42">
+                <img class="icon" width="30px" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
                 دریافت فایل نمونه اکسل استاندارد
             </a>
 
