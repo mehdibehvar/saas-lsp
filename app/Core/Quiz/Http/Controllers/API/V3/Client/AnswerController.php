@@ -4,7 +4,6 @@ namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
-use App\Core\Quiz\Repositories\QuizRepository;
 use App\Core\Quiz\Services\QuestionService;
 use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
@@ -19,7 +18,6 @@ class AnswerController extends BaseClientAPIController
     public function __construct(
         AnswerRepository $repository,
         AnswerTransformer $transformer,
-        private QuizRepository $quizRepository
     )
     {
         parent::__construct($repository, $transformer);
@@ -28,8 +26,8 @@ class AnswerController extends BaseClientAPIController
     public function index(Request $request): JsonResponse
     {
         $answer = $this->repository
-            ->pushCriteria(new RequestCriteria($this->transformer, $request))
             ->where('user_id', UserService::userId())
+            ->where('question_id', $request->question_id)
             ->first();
 
         if (! $answer) {

@@ -34,6 +34,7 @@ class AnswerLog extends BaseModel
 
     protected $casts = [
         'answer' => 'array',
+        'corrected_answer' => 'array',
         'status' => AnswerStatus::class,
     ];
 
@@ -88,7 +89,16 @@ class AnswerLog extends BaseModel
     public function correctedAnswer(): Attribute
     {
         return Attribute::make(
-            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: function (string|null $value = null) {
+                if (! $value) {
+                    return [];
+                }
+                $answer = [];
+                foreach (json_decode($value, true) as $item) {
+                    $answer[] = html_anti_xss($item);
+                }
+                return $answer;
+            },
         );
     }
 }
