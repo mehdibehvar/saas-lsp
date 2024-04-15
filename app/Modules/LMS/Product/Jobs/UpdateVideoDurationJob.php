@@ -19,7 +19,12 @@ class UpdateVideoDurationJob implements ShouldQueue
 
     public function handle()
     {
-        $payload = json_decode($this->productItem->payload ?? '', true) ?? [];
+        $payload = $this->productItem->payload ?? [];
+
+        if (is_string($payload)) {
+            $payload = json_decode($payload, true);
+        }
+
         $payload['attachment_duration_sum'] = $this->productItem->attachments()->sum('duration');
 
         $this->productItem->update([
