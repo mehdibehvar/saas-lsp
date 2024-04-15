@@ -33,6 +33,8 @@ class BrandUpdateRequest extends BaseRequest
                 'min:3',
                 Rule::unique('core_brands', 'slug')->ignore($this->id),
             ],
+            'parent_id'   => 'nullable|exists:core_brands,id',
+            'city_id'     => 'nullable|exists:location_cities,id',
             'order'       => 'required|int',
             'description' => 'nullable|string|min:10',
             'logo'        => 'nullable',
