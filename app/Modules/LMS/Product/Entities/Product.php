@@ -606,6 +606,7 @@ class Product extends BaseModel
             ->orderBy('order');
     }
 
+
     public function publishedItems(): HasMany
     {
         return $this->items()->whereNotNull('published_at');
