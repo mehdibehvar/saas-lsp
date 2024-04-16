@@ -16,6 +16,13 @@ class ProductItemLockService
             ->orderBy('order')
             ->get(['order']);
 
+        $itemsCount = $items->count();
+
+        if ($itemsCount === 0) {
+            $this->lastAccessOrder = 0;
+            return;
+        }
+
         $nthItems = ($items->count() * $enrollment->access_percent) / 100;
 
         $this->lastAccessOrder = $items->slice($nthItems - 1)->first()->order;
