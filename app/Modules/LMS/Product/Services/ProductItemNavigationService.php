@@ -198,7 +198,7 @@ class ProductItemNavigationService
         if (!$course) {
             $chapter = $this->firstChapterOfProduct($enrollment->entity);
 
-            return $this->firstCourseOfChapter($chapter, $user);
+            return $chapter ? $this->firstCourseOfChapter($chapter, $user) : null;
         }
 
         if (EnrollmentLogType::Visited === $type) {
