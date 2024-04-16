@@ -101,6 +101,10 @@ $(function () {
         const inputs = addFeatureForm.find('input[class="ordinary"]');
         const isMain = addFeatureForm.find('input[type="checkbox"]').is(':checked');
         const description = addFeatureForm.find("textarea").val();
+        const parent_id = addFeatureForm.find("#parent").val();
+        const city_id = addFeatureForm.find("#city").val();
+        let supervisors = addFeatureForm.find('#supervisors_user_ids').val() ?? [];
+        supervisors = supervisors.map(id => ({ user_id: id }));
 
         try {
             startLoading(saveBtn)
@@ -120,6 +124,9 @@ $(function () {
                     description,
                     isMain,
                     logo,
+                    parent_id,
+                    city_id,
+                    supervisors,
                 };
             });
 

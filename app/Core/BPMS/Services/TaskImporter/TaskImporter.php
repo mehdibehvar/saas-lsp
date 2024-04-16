@@ -54,7 +54,7 @@ class TaskImporter
                     $importerState->addInvalidTask($i);
                     continue;
                 }
-                $taskData = $this->getTaskData($record, $creator);
+                $taskData = $this->getTaskData($record, $creator, $this->importerDTO->getEntityType(), $this->importerDTO->getEntityId());
 
                 if ($this->isDuplicated($taskData)) {
                     DB::rollBack();
@@ -96,7 +96,7 @@ class TaskImporter
         return $importerState;
     }
 
-    private function getTaskData($record, $creator): TaskDTO
+    private function getTaskData($record, $creator, $entityType = null, $entityId = null): TaskDTO
     {
         return (new TaskDTO($record['full_name'], $record['mobile']))
             ->setCreatorId($creator->getKey())
@@ -105,8 +105,8 @@ class TaskImporter
             ->setUserId(!empty($record['user_id']) ? $record['user_id'] : null)
             ->setFailureReasonId(!empty($record['failure_reason_id']) ? $record['failure_reason_id'] : null)
             ->setEmail(!empty($record['email']) ? $record['email'] : null)
-            ->setEntityType(!empty($record['entity_type']) ? $record['entity_type'] : null)
-            ->setEntityId(!empty($record['entity_id']) ? $record['entity_id'] : null)
+            ->setEntityType($entityType ?? (!empty($record['entity_type']) ? $record['entity_type'] : null))
+            ->setEntityId($entityId ?? (!empty($record['entity_id']) ? $record['entity_id'] : null))
             ->setDescription(!empty($record['description']) ? $record['description'] : null)
             ->setPriority(!empty($record['priority']) ? TaskPriority::from($record['priority']) : null)
             ->setVariableValues(!empty($record['variable_values']) ? $record['variable_values'] : null)
@@ -144,6 +144,20 @@ class TaskImporter
             if ($key === 'payload' && is_string($value)) {
                 $record[$key] = json_decode($value, true);
                 continue;
+            }
+
+            if (in_array($key, ['mobile', 'owner_mobile']) && !empty($value)) {
+                $mobile = $value;
+                if (strlen($value) === 10) {
+                    $record[$key] = $mobile = "0{$value}";
+                }
+                $columnName = $key === 'mobile' ? 'user_id' : 'owner_id';
+                $record[$columnName] = User::query()->where('mobile', $mobile)->first(['id'])?->id;
+            }
+
+            if (in_array($key, ['email', 'owner_email']) && !empty($value)) {
+                $columnName = $key === 'email' ? 'user_id' : 'owner_id';
+                $record[$columnName] = User::query()->where('email', $value)->first(['id'])?->id;
             }
         }
 

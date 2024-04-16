@@ -23,6 +23,10 @@ class UpdateProductDurationJob implements ShouldQueue
     {
         $meta = $this->product->meta ?? [];
 
+        if (is_string($meta)) {
+            $meta = json_decode($meta, true);
+        }
+
         $attachmentsIds = HasAttachment::query()
             ->where('entity_type', 'lms_product_items')
             ->whereIn('entity_id', $this->product->items()->pluck('id')->toArray())
