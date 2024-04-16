@@ -156,7 +156,7 @@ abstract class Dispatcher
      * We need to find the employee who has the least number of tasks
      * These tasks should include delayed tasks
      */
-    protected function findMostIdleFollower(DateRange $dateRange, ?array $availableOwnerIds): ?User
+    protected function findMostIdleFollower(DateRange $dateRange, ?array $availableOwnerIds = null): ?User
     {
         $users = User::query()
             ->select(['id', 'display_name'])
