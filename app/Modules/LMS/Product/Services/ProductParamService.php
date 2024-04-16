@@ -33,6 +33,7 @@ class ProductParamService
             ->onSale()
             ->superType($this->productParamDTO->getSuperType())
             ->terms($this->productParamDTO->getCategories())
+            ->orderBy('created_at','desc')
             ->filter(['persona' => $this->productParamDTO->getPersona(), 'product_type' => $this->productParamDTO->getProductType()]);
 
         if ($this->productParamDTO->hasOrderBy()) {
