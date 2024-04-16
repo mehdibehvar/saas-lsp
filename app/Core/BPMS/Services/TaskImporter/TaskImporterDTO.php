@@ -8,9 +8,9 @@ use phpDocumentor\Reflection\Types\Self_;
 
 class TaskImporterDTO
 {
-    private ?array $availableOwnerIds = null;
+    private array $availableOwnerIds;
 
-    private ?Carbon $dispatcherAt = null;
+    private int $dispatcherDuration;
 
     private ?string $entityType = null;
     private ?int $entityId = null;
@@ -20,16 +20,16 @@ class TaskImporterDTO
     ) {
     }
 
-    public function setAvailableOwnerIds(?array $availableOwnerIds): self
+    public function setAvailableOwnerIds(array $availableOwnerIds): self
     {
         $this->availableOwnerIds = $availableOwnerIds;
 
         return $this;
     }
 
-    public function setDispatcherAt(?Carbon $dispatcherAt): self
+    public function setDispatcherDuration(int $dispatcherDuration): self
     {
-        $this->dispatcherAt = $dispatcherAt;
+        $this->dispatcherDuration = $dispatcherDuration;
 
         return $this;
     }
@@ -53,14 +53,14 @@ class TaskImporterDTO
         return $this->csvFile;
     }
 
-    public function getAvailableOwnerIds(): ?array
+    public function getAvailableOwnerIds(): array
     {
         return $this->availableOwnerIds;
     }
 
-    public function getDispatcherAt(): ?Carbon
+    public function getDispatcherDuration(): int
     {
-        return $this->dispatcherAt;
+        return $this->dispatcherDuration;
     }
 
     public function getEntityType(): ?string

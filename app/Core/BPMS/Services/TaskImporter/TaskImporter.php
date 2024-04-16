@@ -7,7 +7,6 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
 use App\Core\BPMS\Validators\ImportTaskValidator;
 use App\Core\General\Utilities\IntegerUtility;
 use App\Core\General\Utilities\StringUtility;
@@ -38,7 +37,17 @@ class TaskImporter
          * @see \App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs
          */
         Cookie::forget(config('utmLog.utm_log_cookie_name'));
+        $countOfOwners = count($this->importerDTO->getAvailableOwnerIds());
+        $dispatchedDuration = $this->importerDTO->getDispatcherDuration();
+        $followUpDates = [];
         foreach ($this->importerDTO->getCsvFile()->getRecords() as $i => $record) {
+            $indexOfOwner = $i % $countOfOwners;
+            $record['owner_id'] = $this->importerDTO->getAvailableOwnerIds()[$indexOfOwner];
+            $record['last_followup_date'] = now()->toDateTimeString();
+            $followUpDates[$indexOfOwner] = $followUpDates[$indexOfOwner] ?? now();
+            $followUpDate = ($followUpDates[$indexOfOwner])->addHours($dispatchedDuration)->startOfMinute();
+            $followUpDates[$indexOfOwner] = $followUpDate;
+            $record['next_followup_date'] = $followUpDate->toDateTimeString();
             DB::beginTransaction();
             try {
                 $creator = $this->getCreator($record);
@@ -70,15 +79,6 @@ class TaskImporter
                 $task = new Task();
                 $task->prepareTask($this->workflow, $taskData)->save();
                 event(new CreatedTask($task, $creator));
-
-                $needToDispatch = null === $task->owner_id;
-                if ($needToDispatch) {
-                    AutomaticTaskDispatcher::dispatch(
-                        $task,
-                        $this->importerDTO->getDispatcherAt(),
-                        $this->importerDTO->getAvailableOwnerIds()
-                    );
-                }
             } catch (\Exception|\TypeError $e) {
                 DB::rollBack();
                 Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
@@ -88,9 +88,7 @@ class TaskImporter
             }
             DB::commit();
             $importerState->incrementStoredTasksCount();
-            if ($needToDispatch) {
-                $importerState->incrementDispatchedTasksCount();
-            }
+            $importerState->incrementDispatchedTasksCount();
         }
 
         return $importerState;
@@ -152,12 +150,16 @@ class TaskImporter
                     $record[$key] = $mobile = "0{$value}";
                 }
                 $columnName = $key === 'mobile' ? 'user_id' : 'owner_id';
-                $record[$columnName] = User::query()->where('mobile', $mobile)->first(['id'])?->id;
+                if (empty($recored[$columnName])) {
+                    $record[$columnName] = User::query()->where('mobile', $mobile)->first(['id'])?->id;
+                }
             }
 
             if (in_array($key, ['email', 'owner_email']) && !empty($value)) {
                 $columnName = $key === 'email' ? 'user_id' : 'owner_id';
-                $record[$columnName] = User::query()->where('email', $value)->first(['id'])?->id;
+                if (empty($recored[$columnName])) {
+                    $record[$columnName] = User::query()->where('email', $value)->first(['id'])?->id;
+                }
             }
         }
 
