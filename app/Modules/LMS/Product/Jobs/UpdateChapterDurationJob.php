@@ -44,7 +44,11 @@ class UpdateChapterDurationJob implements ShouldQueue
 
     public function handle(): void
     {
-        $parentPayload = json_decode($this->chapter->payload ?? '', true) ?? [];
+        $parentPayload = $this->chapter->payload ?? [];
+
+        if (is_string($parentPayload)) {
+            $parentPayload = json_decode($parentPayload, true);
+        }
 
         $parentChildrenIds = ProductItem::query()
             ->where('parent_id', $this->chapter->id)

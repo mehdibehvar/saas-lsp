@@ -62,10 +62,15 @@ class SumProductItemAttachmentsDataMigrator extends Command
                 $durationSum = Attachment::query()->findMany($attachmentIds)->sum('duration');
 
                 $payload = json_decode($productItem->payload, true);
+
+                if (is_string($payload)) {
+                    $payload = json_decode($payload, true);
+                }
+
                 $payload['attachment_duration_sum'] = $durationSum;
 
                 ProductItem::find($productItem->id)?->update([
-                    'payload' => json_encode($payload),
+                    'payload' => $payload,
                 ]);
             }
 
@@ -88,7 +93,7 @@ class SumProductItemAttachmentsDataMigrator extends Command
                 $payload['attachment_duration_sum'] = $durationSum;
 
                 ProductItem::find($productItem->id)?->update([
-                    'payload' => json_encode($payload),
+                    'payload' => $payload,
                 ]);
             }
         }
@@ -108,10 +113,15 @@ class SumProductItemAttachmentsDataMigrator extends Command
 
             $attachmentDurationSum = Attachment::findMany($attachmentIds)->sum('duration');
             $meta = json_decode($product->meta, true);
+
+            if (is_string($meta)) {
+                $meta = json_decode($meta, true);
+            }
+
             $meta['attachment_duration_sum'] = $attachmentDurationSum;
 
-            Product::find($product->id)->update([
-                'meta' => json_encode($meta),
+            Product::find($product->id)?->update([
+                'meta' => $meta,
             ]);
         });
     }
