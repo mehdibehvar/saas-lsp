@@ -44,12 +44,14 @@ class EnrollmentService
 
     private ?int $createdBy = null;
 
+    private BrandRepository $brandRepository;
+
     public function __construct(
         private HlmsCourse|Product|ProductItem $entity,
         private User $user,
         private EnrollmentType $enrollmentType,
-        private BrandRepository $brandRepository
     ) {
+        $this->brandRepository = resolve(BrandRepository::class);
     }
 
     public function save(): Enrollment
