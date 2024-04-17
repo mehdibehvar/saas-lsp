@@ -15,10 +15,8 @@ class ImportBulkTasksValidator extends EntityValidator
             'excel' => 'required|file|mimetypes:text/csv,text/plain',
             'owners' => 'required|array',
             'owners.*' => 'numeric|exists:users,id',
-            'dispatcher_at' => 'required|date',
+            'dispatcher_duration' => 'required|integer',
             'verify' => 'required|in:on',
-            'entity_type' => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
-            'entity_id' => 'nullable|numeric',
         ];
     }
 
