@@ -58,7 +58,7 @@ class ProductRichCollector extends RichCollector
             }
         }
 
-        if(!isset($_GET['orderBy'])){
+        if($request->get('orderBy') !== null){
             $products = $products->orderBy('created_at', 'desc');
         }
 
