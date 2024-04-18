@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,6 +24,8 @@ class BrandObserver
 {
     public function creating(Brand $brand): void
     {
-        $brand->unique_code = BrandUtility::generateRandomCode();
+        if (is_null($brand->unique_code)) {
+            $brand->unique_code = BrandUtility::generateRandomCode();
+        }
     }
 }
