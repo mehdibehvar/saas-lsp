@@ -3,19 +3,17 @@
 namespace App\Core\User\Observers;
 
 use App\Core\User\Entities\User;
+use App\Core\User\Services\UserSlugService;
 
 class UserObserver
 {
-    public function created(User $user): void
-    {
-        $this->completeUserInfo($user);
-    }
-
-    private function completeUserInfo(User $user): void
+    public function creating(User $user): void
     {
         $user->code = $user->code ?? $user->generateCode();
-        $user->username = $user->username ?? $user->getDefaultUsername();
-        $user->display_name = $user->display_name ?? $user->getDefaultDisplayName();
-        $user->save();
+
+        if (is_null($user->slug)) {
+            $userSlugService = app(UserSlugService::class);
+            $user->slug      = $userSlugService->make($user);
+        }
     }
 }
