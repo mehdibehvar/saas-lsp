@@ -59,6 +59,9 @@
         align-items: center;
         justify-content: center;
           min-width: 34px;
+          &:before{
+              font-size: 17px;
+          }
       }
     }
     .content{
