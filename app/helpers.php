@@ -550,7 +550,7 @@ if (!function_exists('html_anti_xss')) {
     }
 }
 
-if (!function_exists('save_route')) {
+if (!function_exists('safe_route')) {
     function safe_route($name, $parameters = [], $absolute = true): string
     {
         if (!Route::has($name)){
