@@ -162,6 +162,12 @@ class ImportAPA extends Command
                         ]
                     );
 
+                if(strlen((string) $nationalCode) < 10) {
+                    $nationalCode = str_pad($nationalCode, 10, "0", STR_PAD_LEFT);
+                    $tmpU->national_code = $nationalCode;
+                    $tmpU->save();
+                }
+
                 $users->put($tmpU->national_code, $tmpU);
 
                 if (trim($data[$keyByNames['نوع (t,s) -> teacher, student']]) == 't') {
