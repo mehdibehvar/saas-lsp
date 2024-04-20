@@ -10,6 +10,7 @@ use App\Core\Location\Entities\City;
 use App\Core\User\Entities\User;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Hash;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
 use Symfony\Component\Console\Input\InputArgument;
 
@@ -74,21 +75,26 @@ class ImportAPA extends Command
             $users  = new Collection([]);
             $brands = new Collection([]);
             foreach ($sheetData as $i => $data) {
-                if(empty(array_filter($data))) {
+                if (empty(array_filter($data))) {
                     continue;
                 }
                 
                 $city = City::query()
-                    ->firstOrCreate(
-                        ['name' => trim($data[$keyByNames['شهر']])],
-                        [
-                            'province_id' => 4,
-                            'name'        => trim($data[$keyByNames['شهر']]),
-                        ]
-                    );
-                
+                    ->find(trim($data[$keyByNames['city_id']]) ?? 0);
+
+                if (is_null($city)) {
+                    $city = City::query()
+                        ->firstOrCreate(
+                            ['name' => trim($data[$keyByNames['شهر']])],
+                            [
+                                'province_id' => 4,
+                                'name'        => trim($data[$keyByNames['شهر']]),
+                            ]
+                        );
+                }
+
                 $scooleCode = Lang::toEnglish(trim($data[$keyByNames['کد مدرسه']]));
-                $brand = $brands->get($scooleCode);
+                $brand      = $brands->get($scooleCode);
 
                 if (!$brand) {
                     $brand = Brand::query()
@@ -123,6 +129,7 @@ class ImportAPA extends Command
                                 'funnel_meta'  => json_encode(['source' => 'apa']),
                                 'city'         => $city->id,
                                 'meta'         => json_encode($data),
+                                'password'     => Hash::make($scooleCode),
                             ]
                         );
 
@@ -141,7 +148,7 @@ class ImportAPA extends Command
                 }
 
                 $nationalCode = Lang::toEnglish(trim($data[$keyByNames['کد ملی']]));
-                $tmpU = User::query()
+                $tmpU         = User::query()
                     ->firstOrCreate(
                         ['national_code' => $nationalCode],
                         [
@@ -151,6 +158,7 @@ class ImportAPA extends Command
                             'gender'        => trim($data[$keyByNames['جنسیت (m,f)']]),
                             'city'          => $city->id,
                             'meta'          => json_encode($data),
+                            'password'     => Hash::make($nationalCode)
                         ]
                     );
 
