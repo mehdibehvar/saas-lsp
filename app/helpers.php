@@ -28,6 +28,7 @@ use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
 use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Exceptions\LSPInvalidData;
@@ -37,6 +38,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
 use Morilog\Jalali\Jalalian;
 
@@ -150,13 +152,7 @@ if (!function_exists('has_min_access')) {
 if (!function_exists('modules')) {
     function modules(string $slug = null)
     {
-        $modules = Cache::get('platform_modules');
-        if (null === $modules) {
-            Artisan::call('module:persist-to-table');
-            Artisan::call('module:persist-to-table');
-            $modules = Platform::all();
-            Cache::forever('platform_modules', $modules);
-        }
+        $modules = PlatformService::getInstance()->getActiveModules();
         if (null !== $slug) {
             return $modules->where('slug', $slug)->first();
         }
@@ -551,5 +547,15 @@ if (!function_exists('html_anti_xss')) {
 
         $purifier = new HTMLPurifier($purifierConfig);
         return $purifier->purify($html);
+    }
+}
+
+if (!function_exists('save_route')) {
+    function safe_route($name, $parameters = [], $absolute = true): string
+    {
+        if (!Route::has($name)){
+            return '#';
+        }
+        return route($name,$parameters,$absolute);
     }
 }
