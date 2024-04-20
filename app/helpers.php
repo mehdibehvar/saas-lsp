@@ -152,7 +152,7 @@ if (!function_exists('has_min_access')) {
 if (!function_exists('modules')) {
     function modules(string $slug = null)
     {
-        $modules = resolve(PlatformService::class)->getActiveModules();
+        $modules = PlatformService::getInstance()->getActiveModules();
         if (null !== $slug) {
             return $modules->where('slug', $slug)->first();
         }

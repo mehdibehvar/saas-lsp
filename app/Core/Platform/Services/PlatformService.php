@@ -8,11 +8,24 @@ use Illuminate\Support\Facades\Cache;
 
 class PlatformService
 {
+    private static $instance = null;
     protected $platforms;
 
-    public function __construct()
+    private function __construct()
     {
         $this->loadPlatforms();
+    }
+
+    private function __clone()
+    {
+    }
+
+    public static function getInstance(): self
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
     }
 
     protected function loadPlatforms(): void

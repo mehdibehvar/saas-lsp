@@ -148,7 +148,7 @@ class DatabaseActivator implements ActivatorInterface
     {
         if ($this->moduleStatuses === null) {
             $this->moduleStatuses = $this->cache->remember($this->cacheKey, $this->cacheLifetime, function () {
-                $platforms = resolve(PlatformService::class)
+                $platforms = PlatformService::getInstance()
                     ->getModules()
                     ->keyBy('name_en');
                 return $platforms->map(function ($platform) {

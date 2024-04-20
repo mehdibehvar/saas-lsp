@@ -41,7 +41,7 @@ class PlatformController extends Controller
         $module->update($request->all());
 
         Cache::delete('platform_modules');
-        resolve(PlatformService::class)->getPlatforms();
+        PlatformService::getInstance()->getPlatforms();
         Cache::delete(config('modules.activators.database.cache-key'));
 
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
