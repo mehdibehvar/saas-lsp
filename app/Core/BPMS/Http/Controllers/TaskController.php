@@ -134,9 +134,8 @@ class TaskController
         $user = UserService::user();
         $csv = Reader::createFromPath($validator->get('excel')->getRealPath());
         $csv->setHeaderOffset(0);
-        $dispatcherAt = $validator->get('dispatcher_at');
         $taskImporterDto = (new TaskImporterDTO($csv))
-            ->setDispatcherAt(null !== $dispatcherAt ? Carbon::parse($dispatcherAt) : now())
+            ->setDispatcherDuration($validator->get('dispatcher_duration'))
             ->setAvailableOwnerIds($validator->get('owners'))
             ->setEntityType($validator->get('entity_type'))
             ->setEntityId($validator->get('entity_id'));

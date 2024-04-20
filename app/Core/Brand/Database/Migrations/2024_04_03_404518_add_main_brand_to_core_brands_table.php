@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,11 +15,8 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Brand\Entities\Brand;
-use App\Core\Brand\Enums\BrandSupervisorType;
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class() extends Migration {
     /**
@@ -27,17 +24,17 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        $mainBrand = Brand::where('is_main', true)->first();
-        if (null == $mainBrand) {
-            Brand::create([
-                'slug'=> 'main-brand',
-                'name_fa'=> 'نام برند اصلی',
-                'name_en'=> 'main brand name',
-                'description'=> 'توضیحات برند اصلی',
-                'order'=> 1,
-                'parent_id'=> null,
-                'logo'=> null,
-                'is_main'=> true,
+        $mainBrand = DB::table('core_brands')->where('is_main', true)->first();
+        if (null === $mainBrand) {
+            DB::table('core_brands')->insert([
+                'slug'       => setting('brand_name_en','main-brand'),
+                'name_fa'    => setting('brand_name_fa','برند اصلی'),
+                'name_en'    => setting('brand_name_en','main brand'),
+                'description'=> 'توضیحات ' . setting('brand_name_fa','برند اصلی'),
+                'order'      => 1,
+                'parent_id'  => null,
+                'logo'       => setting('logo_url',''),
+                'is_main'    => true,
             ]);
         }
     }
@@ -47,9 +44,7 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        $mainBrand = Brand::where('slug', 'main-brand')->first();
-        if (null !== $mainBrand) {
-            $mainBrand->delete();
-        }
+        $mainBrand = DB::table('core_brands')->where('slug', setting('brand_name_en','main brand'))->first();
+        $mainBrand?->delete();
     }
 };

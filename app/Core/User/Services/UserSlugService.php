@@ -2,7 +2,7 @@
 
 namespace App\Core\User\Services;
 
-use App\Core\General\Utilities\StringConversion;
+use Illuminate\Support\Str;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 
@@ -63,7 +63,7 @@ class UserSlugService
 
     private function extractFromName(string $name): string
     {
-        return sprintf("%s%s", preg_replace('/\s+/', '', StringConversion::persianToEnglish($name)), $this->generateRandomNumber());
+        return sprintf("%s%s", preg_replace('/\s+/', '', Str::slug($name, '-')), $this->generateRandomNumber());
     }
 
     private function makeRandomSlug(User $user): string
