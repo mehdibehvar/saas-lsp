@@ -56,8 +56,7 @@ class ImportAPAEnrollments extends Command
             $keyByNames = array_flip($keys);
             unset($sheetData[0]);
 
-            $bar = $this->output->createProgressBar(count($sheetData));
-            $bar->start();
+            $this->info(count($sheetData));
             $uniqueData = [];
             foreach ($sheetData as $i => $data) {
                 if (empty(array_filter($data))) {
@@ -69,6 +68,8 @@ class ImportAPAEnrollments extends Command
                 $uniqueData[$nationalCode] = array_filter($data);
             }
 
+            $bar = $this->output->createProgressBar(count($uniqueData));
+            $bar->start();
             foreach ($uniqueData as $i => $data) {
                 $nationalCode = $i;
                 $user         = User::query()
