@@ -8,6 +8,9 @@ use App\Core\Brand\Enums\BrandSupervisorType;
 use App\Core\General\Utilities\Lang;
 use App\Core\Location\Entities\City;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Hash;
@@ -78,7 +81,7 @@ class ImportAPA extends Command
                 if (empty(array_filter($data))) {
                     continue;
                 }
-                
+
                 $city = City::query()
                     ->find(trim($data[$keyByNames['city_id']]) ?? 0);
 
@@ -128,7 +131,7 @@ class ImportAPA extends Command
                                 'display_name' => trim($data[$keyByNames['نام مدیر']]),
                                 'funnel_meta'  => json_encode(['source' => 'apa']),
                                 'city'         => $city->id,
-                                'meta'         => json_encode($data),
+                                'meta'         => $data,
                                 'password'     => Hash::make($scooleCode),
                             ]
                         );
@@ -145,6 +148,8 @@ class ImportAPA extends Command
                                 'type'     => BrandSupervisorType::BrandManager->value,
                             ],
                         );
+
+                    $this->assignAllCourses($bAdmin->id, $brand->id);
                 }
 
                 $nationalCode = Lang::toEnglish(trim($data[$keyByNames['کد ملی']]));
@@ -157,14 +162,20 @@ class ImportAPA extends Command
                             'funnel_meta'   => json_encode(['source' => 'apa']),
                             'gender'        => trim($data[$keyByNames['جنسیت (m,f)']]),
                             'city'          => $city->id,
-                            'meta'          => json_encode($data),
-                            'password'     => Hash::make($nationalCode)
+                            'meta'          => $data,
+                            'password'      => Hash::make($nationalCode),
                         ]
                     );
 
-                if(strlen((string) $nationalCode) < 10) {
-                    $nationalCode = str_pad($nationalCode, 10, "0", STR_PAD_LEFT);
+                if (is_string($tmpU->meta)) {
+                    $tmpU->meta = $data;
+                    $tmpU->save();
+                }
+
+                if (strlen((string) $nationalCode) < 10) {
+                    $nationalCode        = str_pad($nationalCode, 10, "0", STR_PAD_LEFT);
                     $tmpU->national_code = $nationalCode;
+                    $tmpU->password      = Hash::make($nationalCode);
                     $tmpU->save();
                 }
 
@@ -183,6 +194,8 @@ class ImportAPA extends Command
                                 'type'     => BrandSupervisorType::EducationalSupervisor->value,
                             ],
                         );
+
+                    $this->assignAllCourses($tmpU->id, $brand->id);
                 }
 
                 $bar->advance();
@@ -193,6 +206,31 @@ class ImportAPA extends Command
         $this->newLine();
 
         return Command::SUCCESS;
+    }
+
+    private function assignAllCourses($userId, $brandId)
+    {
+        $courses = [86, 89, 91];
+        foreach ($courses as $courseId) {
+            Enrollment::query()
+                ->firstOrCreate(
+                    [
+                        'user_id'     => $userId,
+                        'entity_type' => 'lms_products',
+                        'entity_id'   => $courseId,
+                    ],
+                    [
+                        'user_id'        => $userId,
+                        'entity_type'    => 'lms_products',
+                        'entity_id'      => $courseId,
+                        'type'           => EnrollmentType::Product->value,
+                        'brand_id'       => $brandId,
+                        'access_percent' => 100,
+                        'is_active'      => 1,
+                        'hash'           => EnrollmentHashGenerator::generate(),
+                    ]
+                );
+        }
     }
 
     /**
