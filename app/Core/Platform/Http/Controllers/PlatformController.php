@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Enums\PlatformType;
 use App\Core\Platform\Http\Filters\ModuleFilter;
+use App\Core\Platform\Services\PlatformService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Platform;
@@ -40,7 +41,8 @@ class PlatformController extends Controller
         $module->update($request->all());
 
         Cache::delete('platform_modules');
-        Cache::forever('platform_modules', Platform::all());
+        resolve(PlatformService::class)->getPlatforms();
+        Cache::delete(config('modules.activators.database.cache-key'));
 
         return JsonResponse::json('ماژول با موفقیت بروزرسانی شد', Response::HTTP_ACCEPTED);
     }

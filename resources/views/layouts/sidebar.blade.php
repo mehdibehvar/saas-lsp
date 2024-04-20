@@ -1,12 +1,11 @@
-{{-- Shame on us! TODO: refactor this blade completely! --}}
-<?php ini_set('memory_limit', '200M'); ?>
 <div class="dash-sidebar accordions">
     <div class="header">
         <i class="btn-circle sidebar-toggle si-menu-r" onclick="$('body').toggleClass('sidebar-expanded')"></i>
         <a href="" class="navbar-brand" style="background-image: url({{ setting('logo_url') }})"></a>
     </div>
+    @php($items = modules()->keyBy('slug'))
     @foreach (routes() as $menuTitle => $subMenus)
-        @php($item = modules($menuTitle))
+        @php($item = $items[$menuTitle]??null)
         @if ($menuTitle == 'platform' and !auth()->user()->hasPosition('platform_owner'))
             @continue
         @endif
@@ -14,7 +13,7 @@
             (!request()->has('module') && !request()->has('menu') && request()->segment(1) == ($menuTitle ?? '')) ||
                 request()->get('module') == ($menuTitle ?? '') ||
                 request()->get('menu') == ($menuTitle ?? '') ||
-                ($item && $item->is_expanded)) expanded @endif">
+                (!is_null($item) && $item->is_expanded)) expanded @endif">
             <!-- expanded -->
             @if (has_access('menu', $menuTitle) && !is_null($item) && $item->is_active)
                 <div class="label">
@@ -28,7 +27,7 @@
                     @endif
 
                     @isset($menu['sub_module'])
-                        @if (is_null(modules($menu['sub_module'])) || !modules($menu['sub_module'])->is_active)
+                        @if (isset($items[$menu['sub_module']]) && !$items[$menu['sub_module']]->is_active)
                             @continue;
                         @endif
                     @endisset
@@ -44,13 +43,13 @@
                                 request()->url() == strtok($menu['url'], '?')) ||
                             (!request()->has('module') && !request()->has('menu') && request()->url() == strtok($menu['url'], '?')))
                         class="active"
-                @endif
-                >
-                <i class="icon <?= $menu['icon'] ?>"></i>
-                <span class="text"><?= $menu['title'] ?></span>
-                </a>
-            @endforeach
-    @endif
-</div>
-@endforeach
+                        @endif
+                    >
+                        <i class="icon <?= $menu['icon'] ?>"></i>
+                        <span class="text"><?= $menu['title'] ?></span>
+                    </a>
+                @endforeach
+            @endif
+        </div>
+    @endforeach
 </div>
