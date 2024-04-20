@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Modules\LMS\Enrollment\Services;
 
 use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -43,11 +44,14 @@ class EnrollmentService
 
     private ?int $createdBy = null;
 
+    private BrandRepository $brandRepository;
+
     public function __construct(
         private HlmsCourse|Product|ProductItem $entity,
         private User $user,
-        private EnrollmentType $enrollmentType
+        private EnrollmentType $enrollmentType,
     ) {
+        $this->brandRepository = resolve(BrandRepository::class);
     }
 
     public function save(): Enrollment
@@ -205,7 +209,7 @@ class EnrollmentService
             'type' => $this->enrollmentType,
             'pay_amount' => $this->getPayAmount(),
             'user_id' => $this->user->id,
-            'brand_id'=> $this->getBrandId(),
+            'brand_id'=> $this->getDefaultBrandId(),
             'created_by' => $this->getCreatedBy(),
             'entity_type' => $this->entity->getMorphClass(),
             'entity_id' => $this->entity->id,
@@ -240,8 +244,8 @@ class EnrollmentService
     }
 
 
-    private function getBrandId():?int
+    private function getDefaultBrandId():?int
     {
-        return Brand::where('is_main', true)->first()?->id;
+        return $this->brandRepository->where('is_main', true)->first()?->id;
     }
 }

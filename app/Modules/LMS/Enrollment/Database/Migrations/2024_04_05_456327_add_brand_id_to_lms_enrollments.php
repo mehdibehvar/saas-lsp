@@ -18,6 +18,7 @@ declare(strict_types=1);
 use App\Core\Brand\Entities\Brand;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 
@@ -33,13 +34,11 @@ return new class() extends Migration {
                 ->references('id')
                 ->cascadeOnDelete();
         });
-        $brand = Brand::where('is_main', true)->first();
+        $brand = DB::table('core_brands')->where('is_main', true)->first();
         if ($brand !== null) {
-            Enrollment::query()->chunkById(100, function ($enrollments) use ($brand) {
-                Enrollment::query()->whereIn('id', $enrollments->pluck('id')->toArray())->update([
-                    'brand_id' => $brand->id,
-                ]);
-            });
+            DB::table('lms_enrollments')->update([
+                'brand_id' => $brand->id,
+            ]);
         }
     }
 
