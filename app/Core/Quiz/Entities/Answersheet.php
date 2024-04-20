@@ -14,6 +14,7 @@ use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 /**
  * @property-read integer $id
@@ -49,7 +50,15 @@ class Answersheet extends BaseModel
         'is_time_up' => 'boolean'
     ];
 
-    protected $dates = ['corrected_at', 'starts_at', 'ends_at'];
+    protected $dates = [
+        'corrected_at',
+        'starts_at',
+        'ends_at'
+    ];
+
+    protected $appends = [
+        'duration'
+    ];
 
     protected static function newFactory()
     {
@@ -127,7 +136,18 @@ class Answersheet extends BaseModel
     public function duration(): Attribute
     {
         return new Attribute(
-            get: fn () => Carbon::parse($this->ends_at)->diffInMinutes(Carbon::parse($this->starts_at))
+            get: function () {
+                if (! $this->ends_at || ! $this->starts_at) {
+                    return null;
+                }
+                $diff = Carbon::parse($this->ends_at)->diff(Carbon::parse($this->starts_at));
+
+                $duration = $diff->i."':".$diff->s.'"';
+                if ($diff->h) {
+                    $duration = $diff->h.':'.$duration;
+                }
+                return $duration;
+            }
         );
     }
 
@@ -136,5 +156,10 @@ class Answersheet extends BaseModel
         return Attribute::make(
             get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
+    }
+
+    public function scopeGetWithRowNumber($query)
+    {
+        return $query->addSelect(['*', DB::raw("1+(SELECT count(*) from quiz_answersheets a WHERE a.point > quiz_answersheets.point and a.quiz_id = quiz_answersheets.quiz_id) as ranking")]);
     }
 }
