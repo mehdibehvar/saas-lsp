@@ -185,4 +185,16 @@ abstract class BaseRepository extends BaseRepo
 
         return vsprintf($query, $this->model->getBindings());
     }
+
+    public function firstOrFail($columns = ['*'])
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+
+        $results = $this->model->firstOrFail($columns);
+
+        $this->resetModel();
+
+        return $this->parserResult($results);
+    }
 }
