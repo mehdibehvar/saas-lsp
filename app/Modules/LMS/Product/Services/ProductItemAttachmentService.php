@@ -114,7 +114,7 @@ class ProductItemAttachmentService
 
     private function updateProductItemAttachmentDurationSum(ProductItem $productItem): bool
     {
-        $payload                            = json_decode($this->productItem->payload ?? '', true) ?? [];
+        $payload                            = $this->productItem->payload ?? [];
         $payload['attachment_duration_sum'] = $productItem->attachments()->sum('duration');
 
         return $productItem->update([

@@ -229,6 +229,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'persona_ids' => $this->product->persona_ids ?? [],
             'free_access' => $this->product->free_access ?? [],
             'required_interview' => $this->product->required_interview,
+            'required_adviser' => $this->product->required_adviser,
             'use_streaming' => $this->product->use_streaming,
             'sale_days' => $this->product->sale_days ?? config('product.default_product_sale_days'),
             'cycle_days' => $this->product->cycle_days,

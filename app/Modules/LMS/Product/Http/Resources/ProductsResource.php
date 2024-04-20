@@ -6,6 +6,7 @@ use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Marketing\Campaign\Services\CampaignService;
 use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -19,12 +20,11 @@ class ProductsResource extends JsonResource
         $campaignData = [];
         $finalPrice = $this->resource->price;
         if ($request->routeIs('api.lms.product.find')) {
-            $campaignData = CampaignService::getPrimaryCampaign(
-                $this->resource->getTable(),
-                [$this->resource->id]
+            $campaign = CampaignService::lazyLoadCampaign(
+                new Collection([$this->resource])
             );
-            if ($campaignData->isNotEmpty()) {
-                $campaignData = $campaignData->first();
+            if ($campaign->first()?->primaryCampaign) {
+                $campaignData = $campaign->first()->primaryCampaign;
                 $finalPrice = CouponUtility::applyOnPrice(
                     $this->resource->price,
                     $campaignData['coupon_type'],
@@ -61,6 +61,7 @@ class ProductsResource extends JsonResource
             'persona_ids' => $this->persona_ids,
             'free_access' => $this->free_access,
             'required_interview' => $this->required_interview,
+            'required_adviser' => $this->required_adviser,
             'use_streaming' => $this->use_streaming,
             'sale_days' => $this->sale_days,
             'cycle_days' => $this->cycle_days,

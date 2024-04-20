@@ -26,7 +26,7 @@ class PaymentDetailsForSnap extends BaseResourceTransformer
             'discountAmount' => $this->resource->cart->discount_amount * 10,
             'externalSourceAmount' => 0,
             'mobile' => "+98{$mobile}",
-            'transactionId' => "u{$user->id}_{$this->resource->id}{$this->resource->cart_id}{$itemsCount}",
+            'transactionId' => "{$user->id}{$this->resource->id}{$this->resource->cart_id}{$itemsCount}",
         ];
     }
 }

@@ -27,15 +27,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int $id
+ * @property int    $id
  * @property string $slug
  * @property string $name_fa
  * @property string $name_en
  * @property string $logo
  * @property string $description
- * @property bool $is_main
- * @property int $order
- * @property int $parent_id
+ * @property bool   $is_main
+ * @property int    $order
+ * @property int    $parent_id
  * @property Carbon $deleted_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -52,7 +52,7 @@ class Brand extends BaseModel
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(Brand::class, 'parent_id', 'id');
+        return $this->belongsTo(self::class, 'parent_id', 'id');
     }
 
     public function contactInfos(): HasMany
@@ -60,12 +60,12 @@ class Brand extends BaseModel
         return $this->hasMany(BrandContactInfo::class);
     }
 
-    public function city()
+    public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
-    public function supervisors()
+    public function supervisors(): HasMany
     {
         return $this->hasMany(BrandSupervisor::class);
     }

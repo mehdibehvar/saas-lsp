@@ -1,7 +1,7 @@
 {{--Messages--}}
 @if(session()->has('success'))
     <script type="module">
-        toast('{{ session()->get('success') }}')
+        toast('{!! session()->get('success') !!}')
     </script>
 @endif
 

@@ -66,6 +66,7 @@ class SeoController extends Controller
             'client_static_cache_list_courses',
             'client_static_cache_list_communities',
             'client_static_cache_revalidation_time',
+            'client_static_cache_minimal_landing',
         ];
         $module = 'marketing.seo';
         $settings = Setting::query()

@@ -9,9 +9,9 @@ class PlatformDatabaseSeeder extends Seeder
     public function run()
     {
         $this->call([
-                        SettingsTableSeeder::class,
-                        ProjectSettingsSeeder::class,
-                        ThemesTableSeeder::class,
-                    ]);
+            SettingsTableSeeder::class,
+            ProjectSettingsSeeder::class,
+            ThemesTableSeeder::class,
+        ]);
     }
 }

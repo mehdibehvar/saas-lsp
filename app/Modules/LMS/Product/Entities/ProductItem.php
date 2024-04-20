@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\QC\Entities\Review;
@@ -201,6 +202,14 @@ class ProductItem extends BaseModel
 
         if (!$this->isPublished() && $this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
+        }
+
+        if (
+            !$this->isPublished() &&
+            ($this->type === ProductItemType::Quiz || $this->type === ProductItemType::Kata) &&
+            ! Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
+        ) {
+            throw ProductItemApplicationException::canNotPublishQuizWithNoQuestion();
         }
 
         if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->whereNot('id', $this->id)->count() <= 0) {

@@ -139,6 +139,14 @@
                     </div>
                 </section>
 
+                <section class="collapse">
+                    <div class="header">
+                        <span class="title">ناظران برند</span>
+                        <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                    </div>
+                    @relativeInclude('partials._brand-supervisor')
+                </section>
                 <section class="simple p-0">
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         برند اصلی

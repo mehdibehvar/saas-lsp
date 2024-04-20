@@ -48,21 +48,21 @@
                         </select>
                     </div>
                 </div>
-            @endif
 
-            <div class="col-lg-4 col-12 max-point {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
-                <div class="input-group">
-                    <label class="point-value">
-                        <i class="si-star-r"></i>
-                        <p>نمره: <span class="output">{{ $question->max_point ?? 0}}</span></p>
-                    </label>
-                    <input name="max_point"  class="point-slider" type="range" min="0" max="10"
-                        step="1" value="{{ $question->max_point ?? 0}}"/>
+                <div class="col-lg-4 col-12 max-point {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
+                    <div class="input-group">
+                        <label class="point-value">
+                            <i class="si-star-r"></i>
+                            <p>نمره: <span class="output">{{ $question->max_point ?? 0}}</span></p>
+                        </label>
+                        <input name="max_point"  class="point-slider" type="range" min="0" max="10"
+                            step="1" value="{{ $question->max_point ?? 0}}"/>
+                    </div>
+                    @isset($question->max_point)
+                        <span class="fs-13 text-warning-85">حداکثر نمره 10 می باشد</span>
+                    @endisset
                 </div>
-                @isset($question->max_point)
-                    <span class="fs-13 text-warning-85">حداکثر نمره 10 می باشد</span>
-                @endisset
-            </div>
+            @endif
 
             <div class="col-lg-3 col-12 d-flex justify-content-end">
                <div>

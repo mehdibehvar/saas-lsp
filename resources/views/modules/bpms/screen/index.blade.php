@@ -27,6 +27,7 @@
     @include('modules.bpms.components._modal-create-task')
     @include('modules.bpms.components._modal-task-details')
     @include('modules.bpms.screen.partials._modal-generate-social-link')
+    @include('modules.bpms.screen.partials.modal-create-batch-task-excel')
 @endsection
 
 @push('scripts')

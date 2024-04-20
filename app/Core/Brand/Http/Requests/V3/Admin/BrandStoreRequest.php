@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Http\Requests\V3\Admin;
 
+use App\Core\Brand\Enums\BrandSupervisorType;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,14 +26,17 @@ class BrandStoreRequest extends BaseRequest
     public function rules()
     {
         return [
-            'name_fa'     => 'required|string|min:3',
-            'name_en'     => 'required|string|min:3',
-            'slug'        => 'required|string|min:3|unique:core_brands,slug',
-            'parent_id'   => 'nullable|exists:core_brands,id',
-            'city_id'   => 'nullable|exists:location_cities,id',
-            'order'       => 'required|int',
-            'logo'        => 'required',
-            'description' => 'nullable|string|min:10',
+            'name_fa'              => 'required|string|min:3',
+            'name_en'              => 'required|string|min:3',
+            'slug'                 => 'required|string|min:3|unique:core_brands,slug',
+            'parent_id'            => 'nullable|exists:core_brands,id',
+            'city_id'              => 'nullable|exists:location_cities,id',
+            'order'                => 'required|int',
+            'logo'                 => 'required',
+            'description'          => 'nullable|string|min:10',
+            'supervisors'          => 'nullable|array',
+            'supervisors.*.user_id'=> 'required|exists:users,id',
+            'supervisors.*.type'   => ['required', Rule::enum(BrandSupervisorType::class)],
         ];
     }
 }

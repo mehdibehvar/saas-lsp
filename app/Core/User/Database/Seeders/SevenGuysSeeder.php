@@ -3,6 +3,8 @@
 namespace App\Core\User\Database\Seeders;
 
 use App\Core\User\Entities\User;
+use Database\Seeders\PositionSeeder;
+use Database\Seeders\UsersSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
 
@@ -12,6 +14,11 @@ class SevenGuysSeeder extends Seeder
 
     public function run()
     {
+        $this->call([
+            PositionSeeder::class,
+            UsersSeeder::class,
+        ]);
+
         self::$users = User::query()->whereIn(
             'email',
             [
@@ -25,6 +32,10 @@ class SevenGuysSeeder extends Seeder
                 'alikhosravi175@gmail.com',
             ]
         )->get();
+
+        if(self::$users->isEmpty()) {
+            self::$users = User::query()->limit(2)->orderBy('id', 'ASC')->get();
+        }
     }
 
     private static function init()
@@ -80,6 +91,6 @@ class SevenGuysSeeder extends Seeder
             self::init();
         }
 
-        return self::$users[0];
+        return self::$users->first();
     }
 }

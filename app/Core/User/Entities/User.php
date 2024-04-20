@@ -326,7 +326,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             return null !== Employee::findByUserAndPosition($this->id, $positionIds);
         }
 
-        $positionId = Position::query()->where('name_en', $positionName)->first()->id;
+        $positionId = Position::query()->where('name_en', $positionName)->first()?->id;
 
         return null !== Employee::findByUserAndPosition($this->id, [$positionId]);
     }

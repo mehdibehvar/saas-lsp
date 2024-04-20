@@ -79,6 +79,8 @@ use Illuminate\Support\Facades\Vite;
  * @property int requires_crm
  * @property Carbon created_at
  * @property Carbon updated_at
+ * @property bool required_interview
+ * @property bool required_adviser
  *
  * // accessor
  * @property string landing_url
@@ -133,7 +135,7 @@ class Product extends BaseModel
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'seo', 'community_id', 'creator_id',
+        'required_adviser', 'seo', 'community_id', 'creator_id',
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection
@@ -603,6 +605,7 @@ class Product extends BaseModel
             ->where('type', '=', ProductItemType::Chapter)
             ->orderBy('order');
     }
+
 
     public function publishedItems(): HasMany
     {

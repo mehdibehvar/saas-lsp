@@ -25,7 +25,25 @@
       object-fit: cover;
     }
     i{
-      font-size: 60px;
+      font-size: 45px;
+        color: var(--primary);
     }
+  }
+}
+.cover {
+  &.with-info {
+      position: relative;
+      .cover-info {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .title {
+              font-size: 28px;
+              font-weight: 700;
+              color: var(--primary);
+          }
+      }
   }
 }

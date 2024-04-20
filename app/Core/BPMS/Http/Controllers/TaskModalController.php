@@ -37,6 +37,8 @@ class TaskModalController
                 function (Builder $query) use ($task) {
                     $query->moreThanDate($task->next_followup_date);
                 },
+            )->when(
+                !$task->next_followup_date && $task->last_followup_date,
                 function (Builder $query) use ($task) {
                     $query->moreThanDate($task->last_followup_date);
                 }

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -19,15 +34,16 @@ class QuickPayController
 {
     /**
      * GET
-     * /salesflow/payment/quick/pay/1/?entity_type=lms_products&entity_id=93&backUrl=http://team.7learn.localhost
+     * /salesflow/payment/quick/pay/1/?entity_type=lms_products&entity_id=93&backUrl=http://team.7learn.localhost.
      */
     public function qPay(Request $request, Gateway $gateway)
     {
         $validator = AddToCartValidator::validateOrFail($request->all());
-        $entity = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
-        $cartData = (new CartData($entity, UserService::user(), $request->ip()))
+        $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
+        $cartData  = (new CartData($entity, UserService::user(), $request->ip()))
             ->setQuantity($validator->get('quantity', 1))
             ->setCouponLabel($validator->get('coupon'))
+            ->setHidden(true)
         ;
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
@@ -41,7 +57,11 @@ class QuickPayController
         return redirect()
             ->route(
                 'payment.pay',
-                ['payment' => $payment->id, 'hash' => resolve(PayHasher::class)->makeHash($payment)]
-            );
+                [
+                    'payment' => $payment->id,
+                    'hash'    => resolve(PayHasher::class)->makeHash($payment),
+                ]
+            )
+        ;
     }
 }

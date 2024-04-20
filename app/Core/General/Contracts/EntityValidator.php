@@ -18,6 +18,8 @@ declare(strict_types = 1);
 namespace App\Core\General\Contracts;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
+use App\Core\General\Utilities\IntegerUtility;
+use App\Core\General\Utilities\StringUtility;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
@@ -121,7 +123,7 @@ abstract class EntityValidator
     {
         $result = $this->requestData[$key] ?? $default;
 
-        if (is_string($result) && is_numeric($result) && ($result == 0 || substr($result, 0, 1) != 0)) {
+        if (StringUtility::checkValidNumeric($result)) {
             return (int) $result;
         }
 
