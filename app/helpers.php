@@ -259,13 +259,6 @@ if (!function_exists('FAKER')) {
     }
 }
 
-if (!function_exists('routes')) {
-    function routes()
-    {
-        return include __DIR__ . '/menu.php';
-    }
-}
-
 if (!function_exists('PERSIAN_NUMBER')) {
     function PERSIAN_NUMBER($num): string
     {
@@ -557,5 +550,12 @@ if (!function_exists('safe_route')) {
             return '#';
         }
         return route($name,$parameters,$absolute);
+    }
+}
+
+if (!function_exists('routes')) {
+    function routes()
+    {
+        return include_once __DIR__ . '/menu.php';
     }
 }
