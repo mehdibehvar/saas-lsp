@@ -65,7 +65,9 @@ class ImportAPAEnrollments extends Command
 
                 $nationalCode = Lang::toEnglish(trim($data[$keyByNames['کد ملی شما']]));
 
-                $uniqueData[$nationalCode] = array_filter($data);
+                if(count(array_filter($data)) >= count($keyByNames)) {
+                    $uniqueData[$nationalCode] = array_filter($data);
+                }
             }
 
             $bar = $this->output->createProgressBar(count($uniqueData));
