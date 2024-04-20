@@ -58,24 +58,49 @@ class ImportAPAEnrollments extends Command
 
             $bar = $this->output->createProgressBar(count($sheetData));
             $bar->start();
-
+            $uniqueData = [];
             foreach ($sheetData as $i => $data) {
                 if (empty(array_filter($data))) {
                     continue;
                 }
 
                 $nationalCode = Lang::toEnglish(trim($data[$keyByNames['کد ملی شما']]));
+
+                $uniqueData[$nationalCode] = array_filter($data);
+            }
+
+            foreach ($uniqueData as $i => $data) {
+                $nationalCode = $i;
                 $user         = User::query()
                     ->where('national_code', $nationalCode)
                     ->first();
 
                 if (!is_null($user)) {
-                    $courseID = 1;
-                    if (str_contains(
-                        $data[$keyByNames['از بین ۳ مورد زیر به کدومشون بیشتر علاقه داری؟']],
-                        'هوش مصنوعی'
-                    )) {
+                    $courseID = 91;
+                    if (
+                        str_contains(
+                            $data[$keyByNames['از بین ۳ مورد زیر به کدومشون بیشتر علاقه داری؟']],
+                            'هوش مصنوعی'
+                        )
+                        ||
+                        str_contains(
+                            $data[$keyByNames['از بین ۳ مورد زیر به کدومشون بیشتر علاقه داری؟']],
+                            'داده کاوی'
+                        )
+                    ) {
                         $courseID = 89;
+                    } else if (
+                        str_contains(
+                            $data[$keyByNames['از بین ۳ مورد زیر به کدومشون بیشتر علاقه داری؟']],
+                            'فلاتر'
+                        )
+                        ||
+                        str_contains(
+                            $data[$keyByNames['از بین ۳ مورد زیر به کدومشون بیشتر علاقه داری؟']],
+                            'موبایل'
+                        )
+                    ) {
+                        $courseID = 86;
                     }
 
                     $brand = Brand::query()
