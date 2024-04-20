@@ -64,6 +64,7 @@ class ImportAPAEnrollments extends Command
                 }
 
                 $nationalCode = Lang::toEnglish(trim($data[$keyByNames['کد ملی شما']]));
+                $nationalCode = str_pad($nationalCode, 10, "0", STR_PAD_LEFT);
 
                 if(count(array_filter($data)) >= count($keyByNames)) {
                     $uniqueData[$nationalCode] = array_filter($data);
@@ -126,12 +127,17 @@ class ImportAPAEnrollments extends Command
                                     'brand_id'       => $brand->id,
                                     'access_percent' => 100,
                                     'is_active'      => 1,
-                                    'payload'        => json_encode($data),
+                                    'payload'        => $data,
                                     'hash'           => EnrollmentHashGenerator::generate(),
                                 ]
                             );
 
                         if (!is_null($enroll)) {
+                            if(is_string($enroll->payload)) {
+                                $enroll->payload = $data;
+                                $enroll->save();
+                            }
+
                             $bar->advance();
                         }
                     }
