@@ -175,7 +175,7 @@ $menus = [
 ];
 $activeModules = modules()->keyBy('slug')->toArray();
 foreach ($menus as $menuKey => $menuData) {
-    if (isset($activeModules[$menuKey])) {
+    if ($menuKey ==='platform' || isset($activeModules[$menuKey])) {
         $filteredMenus[$menuKey] = $menuData;
     }
 }

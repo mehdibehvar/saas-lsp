@@ -4,7 +4,18 @@
         <a href="" class="navbar-brand" style="background-image: url({{ setting('logo_url') }})"></a>
     </div>
     @php($items = modules()->keyBy('slug'))
-    @foreach (routes() as $menuTitle => $subMenus)
+    <?php
+    //Warning: This line is written to add the platform menu to the sidebar, since the menu items are among the active modules, but we don't have a module for the platform, it was created here manually.
+    $menus = routes();
+    if (isset($menus['platform'])) {
+        $object = new stdClass();
+        $object->name_fa = 'پلتفرم';
+        $object->is_active = true;
+        $object->is_expanded = false;
+        $items['platform'] = $object;
+    }
+    ?>
+    @foreach ($menus as $menuTitle => $subMenus)
         @php($item = $items[$menuTitle]??null)
         @if ($menuTitle == 'platform' and !auth()->user()->hasPosition('platform_owner'))
             @continue
@@ -17,7 +28,6 @@
             <!-- expanded -->
             @if (has_access('menu', $menuTitle) && !is_null($item) && $item->is_active)
                 <div class="label">
-                    <i class="icon {{ FAKER('icon') . '-r' }}"></i>
                     <span class="text"><?= $item->name_fa ?></span>
                 </div>
 
@@ -43,7 +53,7 @@
                                 request()->url() == strtok($menu['url'], '?')) ||
                             (!request()->has('module') && !request()->has('menu') && request()->url() == strtok($menu['url'], '?')))
                         class="active"
-                        @endif
+                            @endif
                     >
                         <i class="icon <?= $menu['icon'] ?>"></i>
                         <span class="text"><?= $menu['title'] ?></span>
