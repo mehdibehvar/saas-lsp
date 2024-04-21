@@ -22,7 +22,6 @@ use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
-use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductItemTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
@@ -38,7 +37,6 @@ class ProductController extends BaseClientAPIController
     public function __construct(
         ProductRepository $repository,
         ProductTransformer $transformer,
-        private EnrollmentRepository $enrollmentRepository
     ) {
         parent::__construct($repository, $transformer);
     }
@@ -59,22 +57,15 @@ class ProductController extends BaseClientAPIController
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
         $model = $this->repository
-            ->findByField('slug', $slug)
+            ->where('slug', $slug)
             ->where('is_on_sale', true)
-            ->first();
-        if(!$model) {
-            return $this->response->notFound();
-        }
+            ->with(['log'])
+            ->firstOrFail();
 
         $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();
-        $enrollment = $this->enrollmentRepository
-            ->where('user_id', UserService::userId())
-            ->where('entity_id', $model->id)
-            ->where('entity_type', $model->getMorphClass())
-            ->withCount('completedEnrollmentLogs')
-            ->first();
 
-        if ($enrollment) {
+        if ($model->relationLoaded('log') && $model->log) {
+            $enrollment = $model->log;
             $type = EnrollmentLogType::Completed;
             if ($enrollment->progress_percent === 100) {
                 $type = EnrollmentLogType::Visited;
