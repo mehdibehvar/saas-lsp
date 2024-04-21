@@ -38,6 +38,7 @@ class CalendarController
             ->with([
                 'terms:id,name_fa',
                 'user:id,display_name,email,avatar_url',
+                'user'
             ])
             ->orderByDesc('deadline')
             ->latest()
