@@ -26,7 +26,7 @@ class PostRichCollector extends RichCollector
         $exceptsColumns = $request->only(['search', 'byMultipleStatus', 'take', 'customOrderBy']) ?? [];
         $posts = (new PostFilter())
             ->search($postParamDTO->getS())
-            ->with($postParamDTO->getWith())
+            ->with($postParamDTO->getWith() + ['user'])
             ->byCategory($postParamDTO->getByCategory())
             ->isFeatured($postParamDTO->getIsFeatured())
             ->byType($postParamDTO->getType())
@@ -54,7 +54,7 @@ class PostRichCollector extends RichCollector
     {
         $postsFilter = (new PostFilter());
         $posts = $postsFilter
-            ->with($postListDTO->getWith())
+            ->with($postListDTO->getWith() + ['user'])
             ->filter($postListDTO->getFilter())
             ->queryParams($postListDTO->getParams())
             ->customOrderBy($postListDTO->getOrderBy())

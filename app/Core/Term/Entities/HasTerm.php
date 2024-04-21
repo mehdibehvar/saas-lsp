@@ -3,8 +3,6 @@
 namespace App\Core\Term\Entities;
 
 use App\Core\Term\Enums\TermType;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 trait HasTerm
@@ -25,13 +23,17 @@ trait HasTerm
         return $this->terms()->where('type', '=', TermType::Tag);
     }
 
-    public function mainCategory(): MorphTo
+    public function mainCategory(): MorphToMany
     {
-        return $this
-            ->morphTo(Term::class, 'entity', 'termmables')
-            ->where('type', '=', TermType::Category)
-            ->withPivot(['is_main', 'term_type'])
-            ->wherePivot('is_main', '=', true);
+        return $this->categories()->wherePivot('is_main', '=', true);
     }
 
+    public function getMainCategoryAttribute(): ?Term
+    {
+        if (! array_key_exists('mainCategory', $this->relations)) {
+            $this->load('mainCategory');
+        }
+
+        return $this->getRelation('mainCategory')->first() ?? null;
+    }
 }
