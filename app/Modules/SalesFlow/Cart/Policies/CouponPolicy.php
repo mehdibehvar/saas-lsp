@@ -129,10 +129,10 @@ class CouponPolicy extends Policy
         }
 
         $couponEntities = $applicableEntities->get();
-        foreach ($couponEntities as $entity) {
+        foreach ($couponEntities->groupBy('entity_type') as $entityType => $entities) {
             if (! $cart->items()
-                ->where('entity_type', '=', $entity->entity_type)
-                ->where('entity_id', $entity->entity_id)
+                ->where('entity_type',  $entityType)
+                ->whereIn('entity_id', $entities->pluck('entity_id')->toArray())
                 ->exists()) {
                 return false;
             }
