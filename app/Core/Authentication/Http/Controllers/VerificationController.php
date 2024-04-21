@@ -33,13 +33,21 @@ class VerificationController
 {
     public function send(Request $request)
     {
+
+        $request['input']    = convert_persian_number_to_en($request->get('input'));
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
-        $input     = $validator->get('input');
+        $input = $validator->get('input');
+
+        if(!is_valid_mobile($input) && !is_valid_email($input)){
+            return JsonResponse::error('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
+        }
+
         if (TemporaryCode::existsValidCode($input)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp    = TemporaryCode::new($input, UserService::userId());
+        $otp   = TemporaryCode::new($input, UserService::userId());
+
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
 
         if (false === $isSent) {
@@ -65,6 +73,9 @@ class VerificationController
 
     public function verify(Request $request)
     {
+        $request['input']     = convert_persian_number_to_en($request->get('input'));
+        $request['otp']     = convert_persian_number_to_en($request->get('otp'));
+
         $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
