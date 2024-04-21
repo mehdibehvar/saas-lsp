@@ -48,7 +48,7 @@ class PostController extends Controller
         $postsFilter = new PostFilter();
         $post = $postsFilter
             ->byStatus(PostStatus::Published->value)
-            ->with($apiDTO->getWith())
+            ->with($apiDTO->getWith() + ['user'])
             ->withCount([
                 'comments' => function ($query) {
                     $query->where('status', CommentStatus::Approved->value);
