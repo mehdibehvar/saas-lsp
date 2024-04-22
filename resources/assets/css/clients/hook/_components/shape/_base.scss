@@ -66,6 +66,9 @@
         }
     }
     &-svg{
+        path {
+            fill: var(--primary) !important;
+        }
         &-header-bg{
             position: absolute;
             top: -70px;
