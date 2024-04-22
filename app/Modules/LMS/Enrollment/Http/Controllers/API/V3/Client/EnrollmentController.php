@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,11 +18,19 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Client;
 
 use App\Core\User\Facades\UserService;
+use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Criterias\UserActiveEnrollmentCriteria;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Http\Requests\V3\Client\EnrollmentAPSRequest;
 use App\Modules\LMS\Enrollment\Http\Requests\V3\Client\EnrollmentIndexRequest;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
+use App\Modules\LMS\Enrollment\Services\EnrollmentService;
+use App\Modules\LMS\Product\Repositories\ProductRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -55,5 +63,33 @@ class EnrollmentController extends BaseClientAPIController
         ;
 
         return parent::show($id, $request);
+    }
+
+    public function aps(EnrollmentAPSRequest $request): JsonResponse
+    {
+        $user = resolve(UserRepository::class)->where('national_code', $request->national_code)->first();
+
+        if (! $user) {
+            return $this->response->failed("$request->full_name کاربر شما یافت نشد.");
+        }
+
+        try {
+            $product = resolve(ProductRepository::class)->find($request->product_id);
+            $enrollmentService = new EnrollmentService($product, $user, EnrollmentType::Product);
+            $enrollmentService->setPayAmount(0);
+            $enrollmentService->setPayload('aps', true);
+            $enrollmentService->setDescription('ثبت نام aps');
+            $enrollment = $enrollmentService->save();
+
+            event(new EnrollmentRegistered(
+                Enrollment::find($enrollment->id),
+                $user,
+                $request->ip()
+            ));
+        } catch (EnrollmentApplicationException $exception) {
+            return $this->response->failed($exception->getMessage());
+        }
+
+        return $this->response->setMessage("$request->full_name عزیز ثبت نام شما انجام شد.")->success();
     }
 }
