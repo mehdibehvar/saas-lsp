@@ -8,6 +8,21 @@
 @section('content')
     <div class="dash-content">
         <section>
+            <div class="card-info d-none d-md-flex">
+                <a href="{{ route('core.shortlink.list') }}"  class="item active">
+                    <span class="title fw-700"> دستی</span>
+                </a>
+                <a href="{{ route('core.shortlink.list') }}"  class="item">
+                    <span class="title fw-700">خودکار</span>
+                </a>
+                <a href="{{ route('core.shortlink.list') }}"  class="item">
+                    <span class="title fw-700">فعال</span>
+                </a>
+                <a href="{{ route('core.shortlink.list') }}"  class="">
+                    <span class="title fw-700">برترین ها</span>
+                </a>
+            </div>
+
             <div class="header row">
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>
@@ -23,7 +38,7 @@
                         آیتمی یافت نشد!
                     @endforelse
                 </div>
-                
+
                 <div class="row row-fix-m">
                     <div class="col-12 pt-4">
                         {{ $shortLinks->appends(request()->all())->links('Component::pagination') }}
