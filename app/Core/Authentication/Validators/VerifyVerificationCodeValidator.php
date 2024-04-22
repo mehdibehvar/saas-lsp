@@ -31,7 +31,7 @@ class VerifyVerificationCodeValidator extends EntityValidator
         }
 
         if (!User::findByMobile($input) && !User::findByEmail($input)) {
-            $this->setError('کاربری با این مشخصات یافت نشد!');
+            $this->setError('شما در سایت عضو نیستید ابتدا در سایت عضو شوید.');
 
             return true;
         }

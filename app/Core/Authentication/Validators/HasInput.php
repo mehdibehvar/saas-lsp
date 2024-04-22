@@ -40,7 +40,7 @@ trait HasInput
             }
         }
 
-        $this->setError('کاربری با این مشخصات یافت نشد!');
+        $this->setError('شما در سایت عضو نیستید ابتدا در سایت عضو شوید.');
         return true;
     }
 
