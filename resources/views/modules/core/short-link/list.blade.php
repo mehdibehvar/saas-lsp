@@ -9,16 +9,16 @@
     <div class="dash-content">
         <section>
             <div class="card-info d-none d-md-flex">
-                <a href="{{ route('core.shortlink.list') }}"  class="item active">
+                <a href="{{ route('core.shortlink.list',['tab' => 'manually']) }}"  class="item {{ (request('tab')=='manually')?'active':'' }}">
                     <span class="title fw-700"> دستی</span>
                 </a>
-                <a href="{{ route('core.shortlink.list') }}"  class="item">
+                <a href="{{ route('core.shortlink.list',['tab' => 'automatic']) }}"  class="item {{ (request('tab')=='automatic')?'active':'' }}">
                     <span class="title fw-700">خودکار</span>
                 </a>
-                <a href="{{ route('core.shortlink.list') }}"  class="item">
+                <a href="{{ route('core.shortlink.list',['tab' => 'active']) }}"  class="item {{ (request('tab')=='active')?'active':'' }}">
                     <span class="title fw-700">فعال</span>
                 </a>
-                <a href="{{ route('core.shortlink.list') }}"  class="">
+                <a href="{{ route('core.shortlink.list',['tab' => 'best']) }}"  class="item {{ (request('tab')=='best')?'active':'' }}">
                     <span class="title fw-700">برترین ها</span>
                 </a>
             </div>
