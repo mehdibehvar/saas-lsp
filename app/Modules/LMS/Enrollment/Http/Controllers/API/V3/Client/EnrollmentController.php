@@ -70,7 +70,9 @@ class EnrollmentController extends BaseClientAPIController
         $user = resolve(UserRepository::class)->where('national_code', $request->national_code)->first();
 
         if (! $user) {
-            return $this->response->failed("$request->full_name کاربر شما یافت نشد.");
+            return $this->response->failed(" با تشکر از شما $request->full_name عزیز
+نام شما برای ثبت نام در این مرحله معرفی نشده است.
+برای اطلاعات بیشتر می توانید از طریق مدرسه خود پیگیری نمایید.");
         }
 
         try {
@@ -90,6 +92,8 @@ class EnrollmentController extends BaseClientAPIController
             return $this->response->failed($exception->getMessage());
         }
 
-        return $this->response->setMessage("$request->full_name عزیز ثبت نام شما انجام شد.")->success();
+        return $this->response->setMessage(" با تشکر از شما $request->full_name عزیز
+ثبت نام شما در دوره درخواستی انجام شد، نام کاربری و رمز عبور شما کد ملی شماست.
+می توانید همین حالا وارد سایت شوید و دوره خود را شروع کنید.")->success();
     }
 }
