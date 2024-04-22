@@ -41,6 +41,8 @@ class EnrollmentService
     private ?int $cartId = null;
 
     private ?string $description = null;
+    
+    private array $payload = [];
 
     private ?int $createdBy = null;
 
@@ -133,6 +135,13 @@ class EnrollmentService
         return $this->description;
     }
 
+    public function setPayload(string $key, mixed $value): self
+    {
+        $this->payload[$key] = $value;
+
+        return $this;
+    }
+
     public function getCreatedBy(): ?int
     {
         return $this->createdBy;
@@ -221,6 +230,7 @@ class EnrollmentService
             'support_expiration_date' => Carbon::now()->addYear(),
             'created_at' => $this->getPaidAt() ?? Carbon::now(),
             'entity' => $this->entity,
+            'payload' => $this->getPayload()
         ];
     }
 
@@ -247,5 +257,10 @@ class EnrollmentService
     private function getDefaultBrandId():?int
     {
         return $this->brandRepository->where('is_main', true)->first()?->id;
+    }
+
+    private function getPayload(): array
+    {
+        return $this->payload;
     }
 }
