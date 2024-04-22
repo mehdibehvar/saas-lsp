@@ -44,7 +44,7 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        $request['input']    = convert_persian_number_to_en($request->get('input'));
+        $request['input']    = number_to_en($request->get('input'));
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);

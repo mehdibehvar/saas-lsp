@@ -18,7 +18,7 @@ class UserInformationController
         // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
         if ($request->has('input')) {
             $request->merge([
-                'mobile' => str_replace('+98', '0', convert_persian_number_to_en($request->get('input')))
+                'mobile' => str_replace('+98', '0', number_to_en($request->get('input')))
             ]);
         }
         $validator = MobileUpdateValidator::fromRequest($request->all());
@@ -56,7 +56,7 @@ class UserInformationController
         }
 
         /** @var User $user */
-        $email = convert_persian_number_to_en($validator->get('input'));
+        $email = number_to_en($validator->get('input'));
         $user = UserService::user();
         $user->email = $validator->get('input');
         $user->unVerifyEmail()->save();
