@@ -44,6 +44,7 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
+        $request['input']    = number_to_en($request->get('input'));
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
