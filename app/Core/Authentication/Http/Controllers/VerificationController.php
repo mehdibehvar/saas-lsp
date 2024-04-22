@@ -34,7 +34,7 @@ class VerificationController
     public function send(Request $request)
     {
 
-        $request['input']    = convert_persian_number_to_en($request->get('input'));
+        $request['input']    = number_to_en($request->get('input'));
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
         $input = $validator->get('input');
 
@@ -73,8 +73,8 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        $request['input']     = convert_persian_number_to_en($request->get('input'));
-        $request['otp']     = convert_persian_number_to_en($request->get('otp'));
+        $request['input']     = number_to_en($request->get('input'));
+        $request['otp']     = number_to_en($request->get('otp'));
 
         $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
