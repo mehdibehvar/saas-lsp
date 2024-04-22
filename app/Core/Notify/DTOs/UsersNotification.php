@@ -56,19 +56,19 @@ class UsersNotification
         return $this->inputs;
     }
 
-    public function getEmail(): string
+    public function getEmail(): string|null
     {
-        return $this->inputs[NotificationChannel::EMAIL->value];
+        return $this->inputs[NotificationChannel::EMAIL->value] ?? null;
     }
 
-    public function getMobile(): string
+    public function getMobile(): string|null
     {
-        return $this->inputs[NotificationChannel::SMS->value];
+        return $this->inputs[NotificationChannel::SMS->value]?? null;
     }
 
-    public function getTelegramChatId(): string
+    public function getTelegramChatId(): string|null
     {
-        return $this->inputs[NotificationChannel::TELEGRAM->value];
+        return $this->inputs[NotificationChannel::TELEGRAM->value]?? null;
     }
 
     public function getUserId(): ?int

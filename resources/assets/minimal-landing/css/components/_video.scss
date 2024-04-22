@@ -15,6 +15,12 @@
     background: var(--secondary);
     color: white;
     z-index: 1;
+      &:after{
+          position: absolute;
+          content: "";
+          inset: 0;
+          background: linear-gradient(0deg, rgba(42,53,84,1) 0%, rgba(42,53,84,0) 100%);
+      }
     img{
       position: absolute;
       inset: 0;
@@ -24,9 +30,22 @@
       opacity: .4;
       object-fit: cover;
     }
+      .title{
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 38px;
+          position: absolute;
+          z-index: 1;
+          bottom: calc(var(--base-gutter)* 1.5);
+          text-align: center;
+          right: calc(var(--base-gutter)* 2);
+          left: calc(var(--base-gutter)* 2);
+      }
     i{
-      font-size: 45px;
-        color: var(--primary);
+        position: relative;
+        z-index: 1;
+        font-size: 65px;
+        color: white;
     }
   }
 }

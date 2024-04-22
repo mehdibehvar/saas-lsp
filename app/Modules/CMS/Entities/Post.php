@@ -241,11 +241,6 @@ class Post extends BaseModel implements ReactableInterface
         return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
     }
 
-    public function getMainCategoryAttribute()
-    {
-        return $this->terms->where('pivot.is_main', true)->first() ?? null;
-    }
-
     public function getPostContentWordCountAttribute(): bool|int|string
     {
         return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));

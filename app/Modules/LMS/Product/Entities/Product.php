@@ -23,9 +23,11 @@ use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -43,7 +45,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -606,7 +610,6 @@ class Product extends BaseModel
             ->orderBy('order');
     }
 
-
     public function publishedItems(): HasMany
     {
         return $this->items()->whereNotNull('published_at');
@@ -630,6 +633,12 @@ class Product extends BaseModel
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');
+    }
+
+    public function log(): MorphOne
+    {
+        return $this->morphOne(Enrollment::class, 'entity')
+            ->where('user_id', UserService::userId());
     }
 
     public function comments(): MorphMany

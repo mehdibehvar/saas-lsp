@@ -2,16 +2,19 @@
   > *{
     position: relative;
     &:before{
-      font-family: 'icon' !important;
-      content: "\e905";
-      position: relative;
-      font-size: 20px;
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--secondary-70);
+        flex-shrink: 0;
+        outline: solid 3px var(--secondary-20);
     }
   }
   > *, .subtitle{
     display: flex;
     align-items: center;
-    gap: calc(var(--base-gutter) * .5);
+    gap: calc(var(--base-gutter) * .65);
   }
   .title{
     overflow: hidden;

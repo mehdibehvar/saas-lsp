@@ -46,6 +46,8 @@ class GloballyRouteAccessor extends BaseVerifier
         'api.workflow.form.store',
         // Comment
         'api.comment.store',
+        // LMS
+        'lms.enrollment.api.client.v3.enrollment.aps'
     ];
 
     public function verify(Request $request): AccessResponse
