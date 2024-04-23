@@ -1,20 +1,5 @@
 <?php
 
-declare(strict_types = 1);
-
-/*
- * This file is part of the LSP API and Panels projects
- *
- * Copyright (c) >= 2023 LSP
- *
- * file that was distributed with this source code.
- *
- * Feel free to edit as you please, and have fun.
- * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
- *
- * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
- */
-
 namespace App\Core\ShortLink\Http\Filters;
 
 use App\Core\General\Contracts\EntityFilter;
@@ -28,18 +13,17 @@ class ShortLinkFilter extends EntityFilter
         $this->query = ShortLink::query();
     }
 
-    public function search(?string $searchKey = null): static
+    public function search(string $searchKey = null): static
     {
         if (!$searchKey) {
             return $this;
         }
 
-        $this->query->where(static function (Builder $query) use ($searchKey): void {
+        $this->query->where(function (Builder $query) use ($searchKey) {
             $query->where('id', '=', $searchKey)
-                ->orWhere('slug', 'LIKE', "%{$searchKey}%")
-                ->orWhere('url', 'LIKE', "%{$searchKey}%")
-                ->orWhere('short_url', 'LIKE', "%{$searchKey}%")
-            ;
+                ->orWhere('slug', 'LIKE', "%$searchKey%")
+                ->orWhere('url', 'LIKE', "%$searchKey%")
+                ->orWhere('short_url', 'LIKE', "%$searchKey%");
         });
 
         return $this;
@@ -62,4 +46,5 @@ class ShortLinkFilter extends EntityFilter
         }
         return $this;
     }
+
 }
