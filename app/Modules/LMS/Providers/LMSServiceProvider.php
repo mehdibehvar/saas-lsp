@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Providers;
 
 use App\Modules\LMS\Console\ImportAPA;
 use App\Modules\LMS\Console\ImportAPAEnrollments;
+use App\Modules\LMS\Console\ImportAPAPhones;
 use App\Modules\LMS\Product\Commands\ProductItemSortCommand;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
@@ -36,6 +37,7 @@ class LMSServiceProvider extends ServiceProvider
             ProductItemSortCommand::class,
             ImportAPA::class,
             ImportAPAEnrollments::class,
+            ImportAPAPhones::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Product/OneTimeOperations'));
