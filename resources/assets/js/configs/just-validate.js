@@ -44,7 +44,8 @@ $(function () {
                                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                     'text/csv',
                                     'application/octet-stream',
-                                    'application/zip'
+                                    'application/zip',
+                                    'video/mp4'
                                 ],
                             },
                         },
@@ -109,7 +110,8 @@ $(function () {
                                 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                 'text/csv',
                                 'application/octet-stream',
-                                'application/zip'
+                                'application/zip',
+                                'video/mp4'
                             ],
                         },
                     },
