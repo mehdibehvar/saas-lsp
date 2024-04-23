@@ -92,6 +92,11 @@ class EnrollmentController extends BaseClientAPIController
             return $this->response->failed($exception->getMessage());
         }
 
+        if (! $user->display_name || ! $user->real_name) {
+            $column = ! $user->real_name ? 'real_name' : 'display_name';
+            resolve(UserRepository::class)->update([$column => $request->full_name], $user->id);
+        }
+
         return $this->response->setMessage(" با تشکر از شما $request->full_name عزیز
 ثبت نام شما در دوره درخواستی انجام شد، نام کاربری و رمز عبور شما کد ملی شماست.
 می توانید همین حالا وارد سایت شوید و دوره خود را شروع کنید.")->success();
