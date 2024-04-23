@@ -121,8 +121,6 @@ class ShortLinkController
             return [];
         }
 
-        return JsonResponse::success('', [
-            'data' => $domains,
-        ]);
+        return JsonResponse::success('', ['data' => $domains]);
     }
 }
