@@ -16,10 +16,10 @@ class SetResponseCache
      * @param \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse) $next
      * @return \Illuminate\Http\JsonResponse
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next, int $userId = null, int $ttl = 60)
     {
         $cacheKey = 'request:' . $request->url() .
-            ($request->user() ? '|user:' . $request->user()->getAuthIdentifier() : '');
+            ($userId ? '|user:' . $userId : '');
         $hashedKey = md5($cacheKey);
 
         if (Cache::has($hashedKey)) {
@@ -29,7 +29,7 @@ class SetResponseCache
 
         $response = $next($request);
         $serializedResponse = serialize($response->getContent());
-        Cache::put($hashedKey, $serializedResponse, 60);
+        Cache::put($hashedKey, $serializedResponse, $ttl);
 
         return $response;
     }
