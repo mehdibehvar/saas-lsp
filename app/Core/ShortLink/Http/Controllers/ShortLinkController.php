@@ -42,6 +42,7 @@ class ShortLinkController
         $shortLinks = (new ShortLinkFilter())
             ->search($request->get('s'))
             ->orderByDesc('created_at')
+            ->filterTab()
             ->paginate($pageSize)
         ;
 
