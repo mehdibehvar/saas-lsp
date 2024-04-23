@@ -94,7 +94,6 @@ class Kernel extends HttpKernel
             SubstituteBindings::class,
             TrackLastActiveAt::class,
             AccessControl::class,
-            SetResponseCache::class,
         ],
     ];
 
@@ -120,5 +119,6 @@ class Kernel extends HttpKernel
         'is.god'                         => CheckIfUserIsGod::class,
         'login-as.is-not.platform-owner' => CheckIfLoginAsUserIsNotPlatformOwner::class,
         'client.apikey'                  => ClientApiKeyAuthorization::class,
+        'response.cache'                 => SetResponseCache::class,
     ];
 }

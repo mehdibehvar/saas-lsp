@@ -29,7 +29,7 @@ class SetResponseCache
 
         $response = $next($request);
         $serializedResponse = serialize($response->getContent());
-        Cache::put($hashedKey, $serializedResponse, 300);
+        Cache::put($hashedKey, $serializedResponse, 60);
 
         return $response;
     }
