@@ -15,12 +15,12 @@
                 <a href="{{ route('core.shortlink.list',['tab' => 'automatic']) }}"  class="item {{ (request('tab')=='automatic')?'active':'' }}">
                     <span class="title fw-700">خودکار</span>
                 </a>
-                <a href="{{ route('core.shortlink.list',['tab' => 'active']) }}"  class="item {{ (request('tab')=='active')?'active':'' }}">
-                    <span class="title fw-700">فعال</span>
-                </a>
-                <a href="{{ route('core.shortlink.list',['tab' => 'best']) }}"  class="item {{ (request('tab')=='best')?'active':'' }}">
-                    <span class="title fw-700">برترین ها</span>
-                </a>
+{{--                <a href="{{ route('core.shortlink.list',['tab' => 'active']) }}"  class="item {{ (request('tab')=='active')?'active':'' }}">--}}
+{{--                    <span class="title fw-700">فعال</span>--}}
+{{--                </a>--}}
+{{--                <a href="{{ route('core.shortlink.list',['tab' => 'best']) }}"  class="item {{ (request('tab')=='best')?'active':'' }}">--}}
+{{--                    <span class="title fw-700">برترین ها</span>--}}
+{{--                </a>--}}
             </div>
 
             <div class="header row">
