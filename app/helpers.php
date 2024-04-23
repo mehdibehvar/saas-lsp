@@ -551,3 +551,19 @@ if (!function_exists('html_anti_xss')) {
 }
 
 
+if (!function_exists('safe_route')) {
+    function safe_route($name, $parameters = [], $absolute = true): string
+    {
+        if (!Route::has($name)){
+            return '#';
+        }
+        return route($name,$parameters,$absolute);
+    }
+}
+
+if (!function_exists('routes')) {
+    function routes()
+    {
+        return include_once __DIR__ . '/menu.php';
+    }
+}
