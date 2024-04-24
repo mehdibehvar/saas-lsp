@@ -91,27 +91,53 @@ class ImportAPAPhones extends Command
                 $phones = array_values($phones);
 
                 if (count($phones) > 0) {
-                    $user = User::query()
-                        ->where('national_code', $nationalCode)
-                        ->orWhereIn('mobile', $phones)
+                    $userByPhone = User::query()
+                        ->whereIn('mobile', $phones)
+                        ->withTrashed()
                         ->first();
 
-                    if (!is_null($user)) {
-                        $user->mobile = $phones[0];
-                        if (count($phones) > 1) {
-                            $user->meta = array_merge($user->meta, ['phones' => $phones]);
+                    $userByCode = User::query()
+                        ->where('national_code', $nationalCode)
+                        ->withTrashed()
+                        ->first();
+
+                    $user = null;
+                    if (!is_null($userByPhone)) {
+                        $user                = $userByPhone;
+                        $user->national_code = $userByCode->national_code ?? $user->national_code;
+                        $user->meta          = array_merge($user->meta ?? [], $userByCode->meta ?? []);
+
+                        if (!is_null($userByCode)) {
+                            $userByCode->delete();
                         }
                     } else {
-                        $user = User::new ([
-                            'mobile'      => $phones[0],
-                            'funnel_meta' => json_encode(['source' => 'apa']),
-                            'meta'        => $phones,
-                            'password'    => Hash::make($nationalCode),
-                        ]);
+                        $user = $userByCode;
                     }
 
-                    $user->save();
-                    $bar->advance();
+                    try {
+                        if (!is_null($user)) {
+                            $user->mobile = $phones[0];
+                            if (count($phones) > 1) {
+                                $user->meta = array_merge($user->meta, ['phones' => $phones]);
+                            }
+                        } else {
+                            $user = User::new ([
+                                'national_code' => $nationalCode,
+                                'mobile'        => $phones[0],
+                                'funnel_meta'   => json_encode(['source' => 'apa']),
+                                'meta'          => $phones,
+                                'password'      => Hash::make($nationalCode),
+                            ]);
+                        }
+
+                        $user->verifyMobile();
+                        $user->save();
+                        $bar->advance();
+
+                    } catch (\Exception $e) {
+                        $this->error($e->getMessage());
+                    }
+
                 }
             }
 

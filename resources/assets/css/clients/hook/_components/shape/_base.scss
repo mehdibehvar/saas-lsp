@@ -1,52 +1,52 @@
-.#{$subClass}shape{
-    &-side{
+.#{$subClass}shape {
+    &-side {
         position: relative;
-        --move: calc(var(--#{$subClass}radius-lg) * .8 * -1);
+        --move: calc(var(--#{$subClass}radius-lg) * 0.8 * -1);
         > * {
             position: relative;
             z-index: 1;
         }
-        &:before{
+        &:before {
             position: absolute;
-            content: '';
+            content: "";
             background-color: var(--primary-20);
             border-radius: var(--#{$subClass}radius-lg);
         }
-        &.top-vertical{
-            &:before{
+        &.top-vertical {
+            &:before {
                 width: 143px;
                 height: calc(90% + var(--move));
                 top: var(--move);
                 left: var(--move);
             }
         }
-        &.top-horizontal{
-            &:before{
+        &.top-horizontal {
+            &:before {
                 width: 50%;
                 height: 143px;
                 top: var(--move);
                 right: var(--move);
             }
         }
-        .banner{
+        .banner {
             border-radius: var(--#{$subClass}radius-lg);
             width: 100%;
         }
     }
-    &-image{
+    &-image {
         position: relative;
         display: block;
         --w: 136.5px;
         --h: 138.5px;
         width: var(--w);
         height: var(--h);
-        .bg{
+        .bg {
             position: absolute;
             inset: 0;
             width: var(--w);
             height: var(--h);
         }
-        .icon{
+        .icon {
             --size: 50px;
             width: var(--size);
             height: var(--size);
@@ -55,40 +55,50 @@
             top: calc(47% - (var(--size) / 2));
             filter: brightness(100);
         }
-        &.magnet-top{
+        &.magnet-top {
             position: absolute;
             right: calc(50% - (var(--w) / 2));
             top: calc(var(--h) / 2 * -1);
         }
-        &.shadow{
-            -webkit-filter: drop-shadow(0px 0px 30px #FFF);
-            filter: drop-shadow(0px 0px 30px #FFF);
+        &.shadow {
+            -webkit-filter: drop-shadow(0px 0px 30px #fff);
+            filter: drop-shadow(0px 0px 30px #fff);
         }
     }
-    &-svg{
-        &-header-bg{
+    &-svg {
+        // path {
+        //     fill: var(--primary) !important;
+        // }
+        &-header-bg {
             position: absolute;
             top: -70px;
             width: 50%;
             z-index: -1;
         }
-        &-pattern{
+        &-pattern {
             position: absolute;
-            svg{
+            svg {
                 width: 100%;
             }
-            &.header{
+            &.header {
                 width: 50%;
                 right: 10%;
                 z-index: -1;
                 margin-top: -100px;
             }
-            &.description{
+            &.description {
                 width: 40%;
                 left: 3%;
-                top: -420px;
+                top: 150px;//////
                 z-index: -1;
+
             }
         }
+    }
+    &-bg {
+        position: absolute;////
+        left: 0;
+        bottom: 0;
+        z-index: -2;
     }
 }
