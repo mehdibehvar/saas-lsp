@@ -5,11 +5,14 @@
 @import "components/toast/base";
 @import "../js/plugins/highlight/highlight.css";
 @import "components/page-editor/base";
+@import "components/promotion/base";
 @media (max-width: 1599.98px) {
     //components
     @import "components/spinner/xxxl";
     @import "components/toast/xxxl";
     @import "components/page-editor/xxxl";
+    @import "components/promotion/xxxl";
+
 }
 
 @media (max-width: 1399.98px) {
@@ -17,6 +20,8 @@
     @import "components/spinner/xxl";
     @import "components/toast/xxl";
     @import "components/page-editor/xxl";
+    @import "components/promotion/xxl";
+
 }
 
 @media (max-width: 1199.98px) {
@@ -24,6 +29,7 @@
     @import "components/spinner/xl";
     @import "components/toast/xl";
     @import "components/page-editor/xl";
+    @import "components/promotion/xl";
 }
 
 @media (max-width: 991.98px) {
@@ -31,6 +37,8 @@
     @import "components/spinner/lg";
     @import "components/toast/lg";
     @import "components/page-editor/lg";
+    @import "components/promotion/lg";
+
 }
 
 @media (max-width: 767.98px) {
@@ -38,6 +46,8 @@
     @import "components/spinner/md";
     @import "components/toast/md";
     @import "components/page-editor/md";
+    @import "components/promotion/md";
+
 }
 
 @media (max-width: 575.98px) {
@@ -45,6 +55,8 @@
     @import "components/spinner/sm";
     @import "components/toast/sm";
     @import "components/page-editor/sm";
+    @import "components/promotion/sm";
+
 }
 
 @media (max-width: 399.98px) {
@@ -52,6 +64,8 @@
     @import "components/spinner/xs";
     @import "components/toast/xs";
     @import "components/page-editor/xs";
+    @import "components/promotion/xs";
+
 }
 body{
     -moz-font-feature-settings: "ss02";
