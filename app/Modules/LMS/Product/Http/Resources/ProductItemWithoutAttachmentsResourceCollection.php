@@ -30,11 +30,11 @@ class ProductItemWithoutAttachmentsResourceCollection extends JsonResource
             'items_count' => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'locked' => $this->locked,
-            'log_type' => $this->whenLoaded('enrollmentLog', function () {
-                if ($this->enrollmentLog->completed_at) {
+            'log_type' => $this->whenLoaded('log', function () {
+                if ($this->log->completed_at) {
                     return 'completed';
                 }
-                if ($this->enrollmentLog->last_played_at) {
+                if ($this->log->last_played_at) {
                     return 'played';
                 }
                 return 'visited';
