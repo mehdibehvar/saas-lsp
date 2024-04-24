@@ -28,7 +28,7 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 
 class OTPSender
 {
-    public static function send(TemporaryCode $otp, string $input, ?string $signature = null): bool
+    public static function send(TemporaryCode $otp, string $input, ?string $signature = null): void
     {
         $channel = self::getChannel($otp);
         $template = self::getTemplate($otp, $signature);
@@ -40,7 +40,7 @@ class OTPSender
             ->addTemplate($channel, $template)
         ;
 
-        return AnonymousNotification::sendNow($notifyData);
+        AnonymousNotification::send($notifyData);
     }
 
     private static function getTemplate(TemporaryCode $otp, ?string $signature = null): BaseNotificationTemplate
