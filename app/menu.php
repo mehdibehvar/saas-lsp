@@ -28,7 +28,7 @@ return [
         ['icon' => 'si-user-r', 'title' => 'کاربران', 'url' => route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-folder-open-r', 'title' => 'فایل منیجر', 'url' => route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ['icon' => 'si-user-square-r', 'title' => 'پرسونا', 'url' => route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
-        ['icon' => 'si-link-2-r', 'title' => 'لینک شورتنر', 'url' => route('core.shortlink.list'), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
+        ['icon' => 'si-link-2-r', 'title' => 'لینک شورتنر', 'url' => route('core.shortlink.list',['tab' => 'manually']), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
         //        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => route('core.work.calendar'), 'sub_module' => 'calendar', 'min_access' => RoleLevel::Editor],
         ['icon' => 'si-map-view-r', 'title' => 'آدرس ها', 'url' => route('core.location.address.list'), 'sub_module' => 'location', 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-credit-card-r', 'title' => 'حساب های بانکی', 'url' => route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
