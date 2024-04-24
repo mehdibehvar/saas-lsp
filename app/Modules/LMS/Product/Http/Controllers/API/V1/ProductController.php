@@ -154,12 +154,8 @@ class ProductController extends Controller
         $chapters = ProductItem::query()
             ->has('publishedChildren')
             ->with([
-                'publishedChildren.enrollmentLog' => fn ($query) => $query
-                    ->where('user_id', UserService::userId())
-                    ->where('enrollment_id', $enrollment->id),
-                'enrollmentLog' => fn ($query) => $query
-                    ->where('user_id', UserService::userId())
-                    ->where('enrollment_id', $enrollment->id)
+                'publishedChildren.log',
+                'log'
             ])
             ->withCount(['publishedChildren'])
             ->where('product_id', $product->id)
@@ -171,7 +167,6 @@ class ProductController extends Controller
         $productItemLockService = new ProductItemLockService($enrollment);
 
         foreach ($chapters as $chapter) {
-            $chapter->completed_items = $chapter->userCompletedChapterItems($enrollment->id);
             $chapter->locked = $productItemLockService->isLock($chapter);
 
             $chapter->publishedChildren->each(function ($item) use ($enrollment, $productItemLockService) {
