@@ -63,21 +63,17 @@ class PostPartialUpdateService
             throw PostApplicationException::userIsRequired();
         }
 
-        if ($this->post->status        !== PostStatus::Published
-            && $this->partialDTO->getStatus() !== PostStatus::Published) {
-            $this->post->status = $this->partialDTO->getStatus();
-            $this->post->save();
-
-            return true;
+        if ($this->post->status !== PostStatus::Published && $this->partialDTO->getStatus() === PostStatus::Published) {
+            $this->post->published_at = now();
         }
 
-        $this->post->update([
-            'status'=> $this->partialDTO->getStatus(),
-            'published_at' => now(),
-        ]);
-        $this->post->refresh();
+        $this->post->status = $this->partialDTO->getStatus();
 
-        event(new PostPublished($this->post, $this->partialDTO->getUser()));
+        $this->post->save();
+
+        if ($this->post->status === PostStatus::Published) {
+            event(new PostPublished($this->post, $this->partialDTO->getUser()));
+        }
 
         return true;
     }
