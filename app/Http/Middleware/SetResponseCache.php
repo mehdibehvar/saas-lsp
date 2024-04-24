@@ -32,7 +32,7 @@ class SetResponseCache
 
         $response = $next($request);
         $content = $response->getContent();
-        if (is_array($content)) {
+        if (json_validate($content)) {
             $content = serialize($content);
         }
         Cache::put($hashedKey, $content, $ttl);
