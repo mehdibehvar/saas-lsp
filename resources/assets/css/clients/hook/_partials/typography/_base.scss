@@ -26,6 +26,12 @@
 .#{$subClass}t-h3{
     @include typography-h3
 }
+@mixin typography-h4{
+    @include typographyProperty('h4');
+}
+.#{$subClass}t-h4{
+    @include typography-h4
+}
 @mixin typography-text{
     @include typographyProperty('text');
 }
