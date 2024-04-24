@@ -58,6 +58,9 @@
       display: flex;
       align-items: center;
       gap: calc(var(--base-gutter) * .5);
+        &.gap-lg{
+            gap: var(--base-gutter) !important;
+        }
     }
     .title{
       font-size: var(--input-font-size);
