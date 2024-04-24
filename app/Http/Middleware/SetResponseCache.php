@@ -14,7 +14,7 @@ class SetResponseCache
      *
      * @param \Illuminate\Http\Request $request
      * @param \Closure(\Illuminate\Http\Request): (\Illuminate\Http\Response|\Illuminate\Http\RedirectResponse) $next
-     * @return \Illuminate\Http\JsonResponse
+     * @return \Illuminate\Contracts\Foundation\Application|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\JsonResponse|\Illuminate\Http\Response
      */
     public function handle(Request $request, Closure $next, int $userId = null, int $ttl = 60)
     {
@@ -23,13 +23,19 @@ class SetResponseCache
         $hashedKey = md5($cacheKey);
 
         if (Cache::has($hashedKey)) {
-            $serializedResponse = Cache::get($hashedKey);
-            return response()->json(json_decode(unserialize($serializedResponse), true));
+            $cachedResponse = Cache::get($hashedKey);
+            if ($cachedResponse != strip_tags($cachedResponse)) {
+                return response($cachedResponse, 200)->header('Content-Type', 'text/html');
+            }
+            return response()->json(json_decode(unserialize($cachedResponse), true));
         }
 
         $response = $next($request);
-        $serializedResponse = serialize($response->getContent());
-        Cache::put($hashedKey, $serializedResponse, $ttl);
+        $content = $response->getContent();
+        if (is_array($content)) {
+            $content = serialize($content);
+        }
+        Cache::put($hashedKey, $content, $ttl);
 
         return $response;
     }
