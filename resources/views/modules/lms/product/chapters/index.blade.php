@@ -18,9 +18,11 @@
                         <small class="subtitle">{{ $product->main_teacher->full_name }}</small>
                     @endif
                 </div>
-                <a href="{{ route('course.resume', $product) }}" class="btn sm">
-                    ادامه دوره
-                </a>
+                @if($product->items_count > 0)
+                    <a href="{{ route('course.resume', $product) }}" class="btn sm">
+                        ادامه دوره
+                    </a>
+                @endif
                 <div class="divider">
                     <div class="text">
                         <span class="title">{{ to_persian($product->chapters_count) }}</span>
@@ -31,7 +33,7 @@
                         <small class="subtitle">جلسه</small>
                     </div>
                     <div class="text">
-                        <span class="title">{{ to_persian(convert_seconds_to_hour($product->attachment_duration_sum)) }}</span>
+                        <span class="title">{{ to_persian($product->items_count > 0 ? convert_seconds_to_hour($product->attachment_duration_sum) : 0) }}</span>
                         <small class="subtitle">ساعت</small>
                     </div>
                 </div>
