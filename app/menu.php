@@ -19,6 +19,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Core\SuperType\Entities\SuperType;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
+use Illuminate\Support\Facades\Cache;
 
 $filteredMenus = [];
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
@@ -174,10 +175,73 @@ $menus = [
     ],
 ];
 $activeModules = modules()->keyBy('slug')->toArray();
-foreach ($menus as $menuKey => $menuData) {
-    if ($menuKey ==='platform' || isset($activeModules[$menuKey])) {
-        $filteredMenus[$menuKey] = $menuData;
+
+// Manually create the 'platform' key if it doesn't exist
+if (!isset($activeModules['platform'])) {
+    $activeModules['platform'] = [
+        'name_fa' => 'پلتفرم',
+        'is_active' => true,
+        'is_expanded' => false,
+    ];
+}
+foreach ($menus as $menuTitle => $subMenus) {
+    if ($menuTitle === 'platform' || isset($activeModules[$menuTitle])) {
+        $item = $activeModules[$menuTitle] ?? null;
+        if ($menuTitle === 'platform' && !auth()->user()->hasPosition('platform_owner')) {
+            continue;
+        }
+
+        if ((!request()->has('module') && !request()->has('menu')
+                && request()->segment(1) == ($menuTitle ?? ''))
+            || request()->get('module') == ($menuTitle ?? '')
+            ||
+            request()->get('menu') == ($menuTitle ?? '') ||
+            (!is_null($item) && $item['is_expanded'])) {
+            $item['is_menu_expanded'] = true;
+        } else {
+            $item['is_menu_expanded'] = false;
+        }
+
+        $filteredSubMenus = [];
+        foreach ($subMenus as $menu) {
+            if (!isset($menu['url'])) {
+                continue;
+            }
+
+            // Check if sub_module is active
+            if (isset($menu['sub_module'])
+                && isset($activeModules[$menu['sub_module']])
+                && !$activeModules[$menu['sub_module']]['is_active']) {
+                continue;
+            }
+
+            // Check if user has minimum access level
+            if (isset($menu['min_access']) && !has_min_access($menu['min_access'], $menu['sub_module'] ?? $menuTitle)) {
+                continue;
+            }
+
+            if (request()->fullUrl() == $menu['url'] ||
+                ((request()->get('module') == $menuTitle ||
+                        request()->get('menu') == $menuTitle) &&
+                    request()->url() == strtok($menu['url'], '?')) ||
+                (!request()->has('module') && !request()->has('menu') && request()->url()
+                    == strtok($menu['url'], '?'))) {
+                $menu['is_menu_expanded'] = true;
+            } else {
+                $menu['is_menu_expanded'] = false;
+            }
+
+            $filteredSubMenus[] = $menu;
+        }
+
+        // Add only if menu is active
+        if (has_access('menu', $menuTitle) && !is_null($item) && $item['is_active']) {
+            $filteredMenus[$menuTitle] = [
+                'item' => $item,
+                'sub_menus' => $filteredSubMenus,
+            ];
+        }
     }
 }
-
 return $filteredMenus;
+
