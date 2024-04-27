@@ -10,6 +10,9 @@ use Illuminate\View\Component;
 
 class QuickbarLinks extends Component
 {
+    public function __construct(public $menus)
+    {}
+
     public function render()
     {
         $links = QuickbarLink::query()
@@ -22,7 +25,7 @@ class QuickbarLinks extends Component
             ->orderBy('order')
             ->select(['icon_class', 'title', 'url', 'order', 'is_external'])
             ->get();
-
-        return WebResponse::view('Component::quickbar', compact('links'));
+        $menus = $this->menus;
+        return WebResponse::view('Component::quickbar', compact('links','menus'));
     }
 }

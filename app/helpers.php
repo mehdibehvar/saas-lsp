@@ -554,7 +554,7 @@ if (!function_exists('safe_route')) {
 }
 
 if (!function_exists('routes')) {
-    function routes()
+    function routes():array
     {
         return include_once __DIR__ . '/menu.php';
     }
