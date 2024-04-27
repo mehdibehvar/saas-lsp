@@ -19,7 +19,6 @@ class ProductsResource extends JsonResource
         // TODO: refactor and moved campaign data
         $campaignData = [];
         $finalPrice = $this->resource->price;
-
 //        if ($request->routeIs('api.lms.product.find')) {
             $campaign = CampaignService::lazyLoadCampaign(
                 new Collection([$this->resource])
