@@ -28,4 +28,23 @@ class ShortLinkFilter extends EntityFilter
 
         return $this;
     }
+
+    public function filterTab(): static
+    {
+        $tab = request()->get('tab');
+        if (isset($tab)) {
+            $this->query->where(static function (Builder $query) use ($tab): void {
+                switch ($tab) {
+                    case 'manually':
+                        $query->whereNull(['entity_type', 'entity_id']);
+                        break;
+                    case 'automatic':
+                        $query->whereNotNull(['entity_type', 'entity_id']);
+                        break;
+                }
+            });
+        }
+        return $this;
+    }
+
 }
