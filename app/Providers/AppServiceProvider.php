@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Providers;
 
 use App\Core\Platform\Entities\Platform;
+use App\Core\Platform\Services\PlatformService;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -67,13 +68,12 @@ class AppServiceProvider extends ServiceProvider
         });
 
         $this->loadCurrentUserVariableInViews();
-        $this->cachePlatformModules();
         $this->forceHttps();
         if ($this->app->environment('testing')) {
             DB::listen(static function ($query): void {
                 Log::info('DB QUERY: ' . $query->sql, [
                     'bindings' => $query->bindings,
-                    'time'     => $query->time,
+                    'time' => $query->time,
                 ]);
             });
         }
@@ -127,27 +127,6 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->environment('production')) {
             \URL::forceScheme('https');
-        }
-    }
-
-    // TODO: remove core platform table.
-    private function cachePlatformModules(): void
-    {
-        if (!Schema::hasTable('core_platform')) {
-            return;
-        }
-        if (!Cache::get('platform_modules')) {
-            if (Platform::query()->count() > 1) {
-                Cache::forever('platform_modules', Platform::all());
-            }
-        }
-
-        if (Cache::get('platform_modules')) {
-            $modules = Cache::get('platform_modules');
-            if (null !== $modules && $modules->count() !== Platform::query()->count()) {
-                Cache::delete('platform_modules');
-                Cache::forever('platform_modules', Platform::all());
-            }
         }
     }
 }
