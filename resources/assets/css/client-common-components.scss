@@ -6,6 +6,7 @@
 @import "../js/plugins/highlight/highlight.css";
 @import "components/page-editor/base";
 @import "components/promotion/base";
+@import "components/countdown-timer/base";
 @media (max-width: 1599.98px) {
     //components
     @import "components/spinner/xxxl";
@@ -56,7 +57,7 @@
     @import "components/toast/sm";
     @import "components/page-editor/sm";
     @import "components/promotion/sm";
-
+    @import "components/countdown-timer/sm";
 }
 
 @media (max-width: 399.98px) {
