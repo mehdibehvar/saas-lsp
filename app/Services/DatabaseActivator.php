@@ -33,7 +33,7 @@ class DatabaseActivator implements ActivatorInterface
 
     private string $cacheKey;
 
-    private string $cacheLifetime;
+    private int $cacheLifetime;
 
     private ?array $moduleStatuses;
 
@@ -90,7 +90,7 @@ class DatabaseActivator implements ActivatorInterface
         $this->flushCache();
     }
 
-    private function config(string $key, $default = null): string
+    private function config(string $key, $default = null): mixed
     {
         return $this->config->get('modules.activators.file.' . $key, $default);
     }
