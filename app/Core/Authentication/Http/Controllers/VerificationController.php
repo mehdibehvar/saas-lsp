@@ -33,10 +33,13 @@ class VerificationController
 {
     public function send(Request $request)
     {
+        $request['input']    = number_to_en(trim($request->get('input')));
+        if(is_valid_mobile($request['input'])){
+            $request['input'] = str_replace(['+980','+098','+98'], ['0','0','0'], $request['input']);
+        }
 
-        $request['input']    = number_to_en($request->get('input'));
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
-        $input = $validator->get('input');
+        $input = (string)$validator->get('input');
 
         if(!is_valid_mobile($input) && !is_valid_email($input)){
             return JsonResponse::error('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
