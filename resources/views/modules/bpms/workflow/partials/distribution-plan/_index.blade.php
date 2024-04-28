@@ -3,7 +3,7 @@
         @isset($workflow)
             @php($distributionPlan = $workflow->distribution_plan)
             <form method="post" data-jsc="ajax-form" data-after-success="refresh" class="row"
-                  action="{{ route('bpms.distributionPlan.store', $workflow->id) }}">
+                  action="{{ safe_route('bpms.distributionPlan.store', $workflow->id) }}">
                 @csrf
 
                 <div class="col-lg-6 col-12">
@@ -37,7 +37,7 @@
                         <label>دریافت کنندگان مجاز تسک های سیستمی</label>
                         <select id="owner_candidates" name="distribution_plan[owner_candidates][]"
                                 multiple class="select2-standard"
-                                data-ajax_url="{{ route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                                data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
                             @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
                                 <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
                             @endforeach

@@ -1,4 +1,4 @@
-<form action="{{ isset($variable) ? route('bpms.variable.update', ['workflow' => $workflow->id, 'variable' => $variable->id]) : route('bpms.variable.store', $workflow->id) }}"
+<form action="{{ isset($variable) ? safe_route('bpms.variable.update', ['workflow' => $workflow->id, 'variable' => $variable->id]) : safe_route('bpms.variable.store', $workflow->id) }}"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 

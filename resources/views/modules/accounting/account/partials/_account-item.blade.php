@@ -27,7 +27,7 @@
                 <button class="row-icon btn-circle sm si-plus-circle" data-jsc="footer.footer-tafsili"></button>
             @endif
             <a href="" class="row-icon btn-circle sm si-trash-2" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('accounting.account.delete', $account->code) }}","backurl":"{{ route('accounting.account.list') }}","header":"حذف نود","message":"آیا قصد دارید این نود را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ safe_route('accounting.account.delete', $account->code) }}","backurl":"{{ safe_route('accounting.account.list') }}","header":"حذف نود","message":"آیا قصد دارید این نود را حذف کنید؟","btn":"حذف"}'></a>
         </div>
         @if($account->editable)
             <div class="footer footer-edit">

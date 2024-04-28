@@ -29,7 +29,7 @@
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
                 <span class="row-icon btn-circle sm si-info" data-jsc="footer.info"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('support.community.delete', $community->id) }}","header":"حذف جامعه","message":"آیا قصد دارید این جامعه را حذف کنید؟","btn":"حذف"}'></a>
+                   data-modal='{"action":"{{ safe_route('support.community.delete', $community->id) }}","header":"حذف جامعه","message":"آیا قصد دارید این جامعه را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
         <div class="footer edit-form" style="display: none;">

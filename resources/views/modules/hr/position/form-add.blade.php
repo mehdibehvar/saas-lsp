@@ -17,7 +17,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="post" action="{{ route('hr.position.create-or-update') }}"
+            <form class="content ajax-form" method="post" action="{{ safe_route('hr.position.create-or-update') }}"
                 data-jsc="ajax-form">
                 @csrf
                 <input type="hidden" name="position_id" value="{{ $position?->id }}">

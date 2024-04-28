@@ -20,13 +20,13 @@
                 </div>
             </div>
             <div class="footer">
-                <a href="{{ route('course.chapters', $enrollment->entity->slug) }}"
+                <a href="{{ safe_route('course.chapters', $enrollment->entity->slug) }}"
                    class="btn transparent-white">
                     <i class="si-menu-r"></i>
                     سرفصل‌ها
                 </a>
                 <div class="separator"></div>
-                <a href="{{ route('course.resume', $enrollment->entity->slug) }}" class="btn transparent-white">
+                <a href="{{ safe_route('course.resume', $enrollment->entity->slug) }}" class="btn transparent-white">
                 <i class="si-play-circle"></i>
                 ادامه دوره
             </a>

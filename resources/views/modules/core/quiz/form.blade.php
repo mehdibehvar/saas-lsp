@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-        route('core.quiz.list') => 'کوئیزها',
+        safe_route('core.quiz.list') => 'کوئیزها',
         'آزمون ساز',
         ])
     @endcomponent

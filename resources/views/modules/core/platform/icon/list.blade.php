@@ -15,7 +15,7 @@
                 ])
                 <div class="col-xxl-2 col-lg-4 col-5 me-auto">
                     <a data-jsc="modal#action-modal" class="btn-success sm px-5 float-start"
-                        data-modal='{"action":"{{ route('platform.icon.fetch') }}","header":"واکشی مجدد","message":"آیا اطمینان دارید؟","btn":"واکشی"}'>
+                        data-modal='{"action":"{{ safe_route('platform.icon.fetch') }}","header":"واکشی مجدد","message":"آیا اطمینان دارید؟","btn":"واکشی"}'>
                         واکشی آیکون‌ها
                     </a>
                 </div>

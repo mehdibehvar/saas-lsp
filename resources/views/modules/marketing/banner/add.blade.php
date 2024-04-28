@@ -12,7 +12,7 @@
                 </div>
             </div>
             <form class="content ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ route('marketing.banner.create') }}" data-after-success="refresh">
+                  action="{{ safe_route('marketing.banner.create') }}" data-after-success="refresh">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="">

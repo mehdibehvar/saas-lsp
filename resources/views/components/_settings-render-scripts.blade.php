@@ -13,7 +13,7 @@
                 dir: 'ltr',
                 data: ['{{ setting('link_shortener_default_domain') }}'],
                 ajax: {
-                    url: '{{ route('core.shortlink.domains') }}',
+                    url: '{{ safe_route('core.shortlink.domains') }}',
                     dataType: 'json',
                     data: function (params) {
                         return {

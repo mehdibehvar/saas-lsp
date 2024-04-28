@@ -39,7 +39,7 @@
                 </span>
             </div>
         </div>
-        <a target="_blank" href="{{ route('lms.career-path.edit', $careerPath->id) }}"
+        <a target="_blank" href="{{ safe_route('lms.career-path.edit', $careerPath->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
     </div>
 </div>

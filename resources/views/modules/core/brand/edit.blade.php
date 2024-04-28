@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form id="add_feature" class="ajax-form dash-content p-0" method="PUT"
-        action="{{ route('core.brand.api.admin.v3.brand.update', $brand->id) }}" data-after-success="refresh">
+        action="{{ safe_route('core.brand.api.admin.v3.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -68,7 +68,7 @@
                             <div class="input-group">
                                 <label for="cities">شهر</label>
                                 <select name="city_id" id="city" class="select2-standard"
-                                        data-ajax_url="{{ route('core.location.city.getForSelect') }}">
+                                        data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
                                     @if(isset($brand->city) && !is_null($brand->city))
                                         <option value="{{ $brand->city->id }}"
                                                 selected="selected">{{ $brand->city->name }}</option>

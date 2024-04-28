@@ -20,8 +20,8 @@
                 </div>
             </div>
         </div>
-        <a href="{{ route('portfolio.edit', $portfolio->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="{{ safe_route('portfolio.edit', $portfolio->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
         <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('portfolio.api.admin.v3.portfolio.delete', $portfolio->id) }}","method":"delete", "header":"حذف پروژه","message":"آیا قصد دارید این پروژه را حذف کنید؟","btn":"حذف"}'></a>
+           data-modal='{"action":"{{ safe_route('portfolio.api.admin.v3.portfolio.delete', $portfolio->id) }}","method":"delete", "header":"حذف پروژه","message":"آیا قصد دارید این پروژه را حذف کنید؟","btn":"حذف"}'></a>
     </div>
 </div>

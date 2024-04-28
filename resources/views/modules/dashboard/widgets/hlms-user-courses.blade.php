@@ -13,13 +13,13 @@
                     <div class="content padding-x">
                         <div class="row justify-content-between align-items-center">
                             <div class="col-6">
-                                <a href="{{ route('hlms.toShow', $course->slug) }}" class="btn-primary sm w-100">ادامه
+                                <a href="{{ safe_route('hlms.toShow', $course->slug) }}" class="btn-primary sm w-100">ادامه
                                     دوره</a>
                             </div>
                             @php($lesson = $course->firstLesson())
                             @if($lesson)
                                 <div class="col-6">
-                                    <a href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $lesson->id]) }}"
+                                    <a href="{{ safe_route('hlms.show', ['course' => $course->slug, 'lesson' => $lesson->id]) }}"
                                        class="btn sm w-100">سرفصل‌ها</a>
                                 </div>
                             @endif

@@ -12,7 +12,7 @@
         <i class="si-arrow-left-r"></i>
     </button>
     <a class='btn-primary px-5 me-auto' id="create-category"
-     href='{{ route('core.term.list', [
+     href='{{ safe_route('core.term.list', [
         'module' => 'shop',
         'type' => 'category',
         'menu' => 'shop',

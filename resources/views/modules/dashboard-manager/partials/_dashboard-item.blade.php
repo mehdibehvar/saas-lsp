@@ -16,9 +16,9 @@
                 {{ $dashboard->is_active ? 'فعال' : 'غیرفعال' }}
             </div>
         </div>
-        <a href="{{ route('dashboard.screen', $dashboard->slug) }}" target="_blank" class="row-icon ha-show btn-circle sm si-eye"></a>
-        <a href="{{ route('dashboard.manager.edit', $dashboard->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
+        <a href="{{ safe_route('dashboard.screen', $dashboard->slug) }}" target="_blank" class="row-icon ha-show btn-circle sm si-eye"></a>
+        <a href="{{ safe_route('dashboard.manager.edit', $dashboard->id) }}" class="row-icon ha-show btn-circle sm si-edit-3"></a>
         <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('dashboard.manager.delete', $dashboard->id) }}","backurl":"{{ route('dashboard.manager.list') }}","header":"حذف پرسونا","message":"آیا قصد دارید این داشبورد را حذف کنید؟","btn":"حذف"}'></a>
+           data-modal='{"action":"{{ safe_route('dashboard.manager.delete', $dashboard->id) }}","backurl":"{{ safe_route('dashboard.manager.list') }}","header":"حذف پرسونا","message":"آیا قصد دارید این داشبورد را حذف کنید؟","btn":"حذف"}'></a>
     </div>
 </div>

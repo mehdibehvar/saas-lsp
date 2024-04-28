@@ -11,7 +11,7 @@
         </div>
     @else
         <div class="col-12">
-            <form action="{{ route('core.quiz.answer.correction', $answer) }}" method="post" class="row"
+            <form action="{{ safe_route('core.quiz.answer.correction', $answer) }}" method="post" class="row"
                   data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 <div class="col-6 px-3 position-relative">
@@ -19,7 +19,7 @@
                         <i class="si-text-r fs-22 fw-700" data-tooltip="ترجمه متن"
                            data-jsc="ajax-request" data-after-success="closure" data-fn="showResult"
                            data-before-send="addAnswerToData"
-                           data-ajax='{"route":"{{ route('core.translate') }}"}'
+                           data-ajax='{"route":"{{ safe_route('core.translate') }}"}'
                            style="position: absolute;left: 25px;top: 60px;z-index: 999;cursor: pointer"></i>
                     @endif
                     @include('modules.core.quiz.components._question-item', ['question' => $question, 'answer' => $answer])

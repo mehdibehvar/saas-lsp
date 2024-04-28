@@ -17,7 +17,7 @@
             <div class="d-flex align-items-center">
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('core.bank.account.delete', $account->id) }}","header":"حذف جامعه","message":"آیا قصد دارید این آدرس را حذف کنید؟","btn":"حذف"}'></a>
+                   data-modal='{"action":"{{ safe_route('core.bank.account.delete', $account->id) }}","header":"حذف جامعه","message":"آیا قصد دارید این آدرس را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
         <div class="footer edit-form" style="display: none;">

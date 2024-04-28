@@ -9,7 +9,7 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                <a href="{{ route('core.brand.add') }}" class="btn btn-success sm">
+                <a href="{{ safe_route('core.brand.add') }}" class="btn btn-success sm">
                     <i class="si-plus-r"></i>
                     افزودن برند
                 </a>

@@ -1,6 +1,6 @@
 <form class="tab-content active exists-number-format" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ isset($accountingDocument) ? route('accounting.document.update', $accountingDocument->id) : route('accounting.document.store') }}">
+      action="{{ isset($accountingDocument) ? safe_route('accounting.document.update', $accountingDocument->id) : safe_route('accounting.document.store') }}">
     @csrf
 
     <div class="row justify-content-center pt-0 pt-xl-4">
@@ -31,7 +31,7 @@
                 </div>
                 <div class="col-xxl-3 col-sm-6 col-12">
                     <select name="parent_id" class="sm select2-standard" data-placeholder="سند مادر"
-                            data-ajax_url="{{ route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}"></select>
+                            data-ajax_url="{{ safe_route('accounting.document.getForSelect', ['currentDocument' => $accountingDocument->id ?? null]) }}"></select>
                 </div>
                 <div class="col-xxl-3 col-sm-6 col-12">
                     <input type="text" name="paid_at" placeholder="تاریخ پرداخت" class="datepicker pdp-el"

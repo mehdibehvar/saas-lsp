@@ -49,7 +49,7 @@
                 containerCssClass: "sm w-100",
                 placeholder: 'انتخاب دوره',
                 ajax: {
-                    url: '<?php echo route('lms.product.search'); ?>',
+                    url: '<?php echo safe_route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {

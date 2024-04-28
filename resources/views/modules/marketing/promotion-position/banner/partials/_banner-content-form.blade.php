@@ -10,11 +10,11 @@
 @endif
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('marketing.promotion-position.banner.save',$promotionPosition->id)}}">
+      action="{{safe_route('marketing.promotion-position.banner.save',$promotionPosition->id)}}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl"
-           value="{{ route('marketing.promotion-position.banner.list',$promotionPosition->id) }}">
+           value="{{ safe_route('marketing.promotion-position.banner.list',$promotionPosition->id) }}">
     <input type="hidden" name="promotion_position_id" value="{{$promotionPosition->id}}">
 
     @isset($bannerContent)

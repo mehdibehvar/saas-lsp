@@ -31,9 +31,9 @@
                                 <i class="si-copy-r"></i>
                                 کپی
                             </a>
-                            <a href="{{ route('core.file.manager.edit', $attachment->id) }}">ویرایش</a>
+                            <a href="{{ safe_route('core.file.manager.edit', $attachment->id) }}">ویرایش</a>
                             <a class="text-danger-dark" data-jsc="modal#action-modal"
-                               data-modal='{"action":"{{ route('core.file.manager.delete', $attachment->id) }}","backurl":"{{ route('cms.post.edit', $post->id) }}","header":"حذف فایل","message":"آیا قصد دارید این فایل را حذف کنید؟","btn":"حذف"}'
+                               data-modal='{"action":"{{ safe_route('core.file.manager.delete', $attachment->id) }}","backurl":"{{ safe_route('cms.post.edit', $post->id) }}","header":"حذف فایل","message":"آیا قصد دارید این فایل را حذف کنید؟","btn":"حذف"}'
                                href="#">پاک کردن</a>
                             <a href="{{ Storage::url($attachment->url) }}" target="_blank">نمایش</a>
                         </div>
@@ -51,7 +51,7 @@
             </span>
                     </div>
                     <div class="list-col align-items-end">
-                        <form action="{{ route('cms.post.update.media.status', $attachment->id) }}" method="post"
+                        <form action="{{ safe_route('cms.post.update.media.status', $attachment->id) }}" method="post"
                               data-jsc="ajax-form-onChange">
                             @csrf
                             @method('PUT')

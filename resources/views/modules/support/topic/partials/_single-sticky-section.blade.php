@@ -7,7 +7,7 @@
             @if(!$topic->status->isClosed())
                 <div class="col-6">
                     <a href="#" class="btn-danger w-100 d-none d-lg-inline-flex" data-jsc="modal#action-modal"
-                       data-modal='{"action":"{{ route('support.topic.close', $topic->id) }}","header":"بستن تاپیک","message":"آیا قصد دارید این تاپیک را ببندید؟","btn":"بستن"}'>بستن
+                       data-modal='{"action":"{{ safe_route('support.topic.close', $topic->id) }}","header":"بستن تاپیک","message":"آیا قصد دارید این تاپیک را ببندید؟","btn":"بستن"}'>بستن
                         تاپیک</a>
                 </div>
             @endif
@@ -57,7 +57,7 @@
                 <div class="content">
                     <div class="list hoverable-list inline">
                         @foreach($relatedTopics as $t)
-                            <a href="{{ route('support.topic.screen', $t->id) }}">
+                            <a href="{{ safe_route('support.topic.screen', $t->id) }}">
                                 <i class="icon si-chart-bar-r"></i>
                                 <span class="">{{ $t->title }}
                             <span class="info">({{ $t->likes }} ♥)</span></span>

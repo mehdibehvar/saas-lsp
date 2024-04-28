@@ -42,7 +42,7 @@
                 <span data-jsc="ajax-request" data-method="GET"
                       data-after-success="closure" data-fn="showMassEditForm"
                       data-target="#notification-edit-{{ $massNotification->id }}"
-                      data-ajax='{"route": "{{ route('core.mass-notifications.edit', $massNotification->id) }}"}'
+                      data-ajax='{"route": "{{ safe_route('core.mass-notifications.edit', $massNotification->id) }}"}'
                       class="row-icon btn-circle sm si-edit-3"></span>
             @endif
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>

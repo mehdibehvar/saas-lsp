@@ -9,7 +9,7 @@
                     <div class="input-group">
                         <label>دسته</label>
                         <select name="send_to_batches[]" class="select2-standard" multiple
-                                data-ajax_url="{{ route('core.mass-notifications.getForSelect') }}"
+                                data-ajax_url="{{ safe_route('core.mass-notifications.getForSelect') }}"
                                 data-placeholder="جستجو کاربران براساس جایگاه، نقش کاربری، محصولات، دوره ها و ...">
                             @isset($sendTo)
                                 @foreach($sendTo->batches as $key => $value)

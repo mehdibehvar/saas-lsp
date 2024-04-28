@@ -14,7 +14,7 @@
                     @php($firstLesson = $course->firstModule()?->firstLesson())
                     @if($firstLesson)
                         <a class="btn-primary mt-4"
-                           href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $firstLesson->id]) }}">
+                           href="{{ safe_route('hlms.show', ['course' => $course->slug, 'lesson' => $firstLesson->id]) }}">
                             <i class="si-refresh-ccw-r"></i>
                             <span>مرور دوره</span>
                         </a>

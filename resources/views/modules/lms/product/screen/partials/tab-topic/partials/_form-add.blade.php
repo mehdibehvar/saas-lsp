@@ -1,6 +1,6 @@
 <form class="col-12 my-4 d-none form-question" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ route('support.topic.store') }}">
+      action="{{ safe_route('support.topic.store') }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="entity_type" value="lms_product_items">

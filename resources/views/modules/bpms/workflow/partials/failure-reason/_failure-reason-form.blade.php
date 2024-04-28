@@ -1,5 +1,5 @@
 <form
-    action="{{ isset($failureReason) ? route('bpms.failureReason.update', ['workflow' => $workflow->id, 'failureReason' => $failureReason->id]) : route('bpms.failureReason.store', $workflow->id) }}"
+    action="{{ isset($failureReason) ? safe_route('bpms.failureReason.update', ['workflow' => $workflow->id, 'failureReason' => $failureReason->id]) : safe_route('bpms.failureReason.store', $workflow->id) }}"
     method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
