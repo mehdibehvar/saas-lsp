@@ -154,6 +154,8 @@ export const Utils = {
                         authTabContent.find("[type=button]")
                         .removeClass("spinner-left");
                         registerTab.trigger('click'); 
+                        Utils.dumpErrors(response.responseJSON.message);
+                        return
                      }
                     if (ajaxForm.form.data('stable') === true
                         || response.responseJSON.message.indexOf('الزامی') !== -1
@@ -379,6 +381,8 @@ export const Utils = {
                             authTabContent.find("[type=button]")
                             .removeClass("spinner-left");
                             registerTab.trigger('click'); 
+                            Utils.dumpErrors(response.responseJSON.message);
+                            return
                          }
                         if (tag.data('stable') === true
                             || response.responseJSON.message.indexOf('الزامی') !== -1
