@@ -23,9 +23,6 @@ use Illuminate\Support\Facades\Cache;
 
 $filteredMenus = [];
 $lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
-$modules        = Cache::get('platform_modules');
-$switcherModule = $modules->where('slug', 'switcher')->first();
-
 $menus = [
     'core' => [
         ['icon' => 'si-chart-column-r', 'title' => 'داشبوردها', 'url' => safe_route('dashboard.manager.list'), 'sub_module' => 'bi', 'min_access' => RoleLevel::Manager],
@@ -175,7 +172,7 @@ $menus = [
         ['icon' => 'si-import-3-r', 'title' => 'درون‌ریز وردپرس', 'url' => safe_route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Supervisor],
         ['icon' => 'si-modules-r', 'title' => 'مدیریت ماژول‌ها', 'url' => safe_route('platform.module.list'), 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-activity-r', 'title' => 'مانیتورینگ', 'url' => safe_route('platform.monitoring.management'), 'min_access' => RoleLevel::Reader],
-        $switcherModule?->is_active ? ["icon" => "si-server-r", "title" => "سوییچر", "url" => route('core.switcher.index'), 'min_access' => RoleLevel::Supervisor] : [],
+        modules('switcher') ? ["icon" => "si-server-r", "title" => "سوییچر", "url" => safe_route('core.switcher.index'), 'min_access' => RoleLevel::Supervisor] : [],
     ],
 ];
 $activeModules = modules()->keyBy('slug')->toArray();
