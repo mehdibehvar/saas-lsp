@@ -52,7 +52,7 @@ class InitProjectCommand extends Command
         $this->call('config:clear');
         $this->call('route:clear');
         $this->call('view:clear');
-        $this->call('fetch:event');
+        $this->call('fetch:events');
         $this->call('fetch:entitiesMap');
 
         $this->info('Running composer dump-autoload...');

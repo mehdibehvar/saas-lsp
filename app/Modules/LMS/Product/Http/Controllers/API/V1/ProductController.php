@@ -147,7 +147,7 @@ class ProductController extends Controller
     public function chaptersWithUserData(Request $request, Product $product)
     {
         $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
-        if (! $enrollment) {
+        if (!$enrollment) {
             return JsonResponse::forbidden('متاسفانه شما به این دوره یا سرفصل، دسترسی ندارید');
         }
 
@@ -186,10 +186,10 @@ class ProductController extends Controller
             return JsonResponse::unprocessableEntity($chapterValidator->errorsForApi()[0]);
         }
 
-        $with = array_unique(array_merge(['publishedChildren', 'publishedChildren.attachments', 'attachments'], $chapterValidator->getWith()));
+        $with = array_unique(array_merge(['publishedChildren.product', 'publishedChildren.attachments', 'attachments'], $chapterValidator->getWith()));
 
         $chapter = ProductItem::query()->with($with)->find($chapterId);
-        if (! $chapter) {
+        if (!$chapter) {
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
@@ -368,7 +368,7 @@ class ProductController extends Controller
                 $product = $productSaveService->save();
                 $product->terms()->sync($this->terms);
                 $product->userFaculty()->sync($productInfo->getTeachers());
-                return JsonResponse::success('با موفقیت انجام شد', ['backUrl'  => route('lms.product.edit', $product->id)]);
+                return JsonResponse::success('با موفقیت انجام شد', ['backUrl' => route('lms.product.edit', $product->id)]);
             });
         } catch (\Exception $exception) {
             Integration::captureUnhandledException($exception);
@@ -525,7 +525,7 @@ class ProductController extends Controller
 
     public function types(Request $request)
     {
-        if (! $request->has('on_sale') || ! $request->get('on_sale')) {
+        if (!$request->has('on_sale') || !$request->get('on_sale')) {
             return JsonResponse::success('', ProductType::casesWithName());
         }
 

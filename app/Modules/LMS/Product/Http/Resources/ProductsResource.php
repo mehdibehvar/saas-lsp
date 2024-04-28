@@ -19,7 +19,7 @@ class ProductsResource extends JsonResource
         // TODO: refactor and moved campaign data
         $campaignData = [];
         $finalPrice = $this->resource->price;
-        if ($request->routeIs('api.lms.product.find')) {
+//        if ($request->routeIs('api.lms.product.find')) {
             $campaign = CampaignService::lazyLoadCampaign(
                 new Collection([$this->resource])
             );
@@ -31,7 +31,7 @@ class ProductsResource extends JsonResource
                     $campaignData['coupon_value'],
                 );
             }
-        }
+//        }
 
         return [
             'id' => $this->id,
@@ -74,7 +74,7 @@ class ProductsResource extends JsonResource
             'total_duration' => $this->total_attachments_durations,
             'overall_review' => $this->overall_review,
             'enrollments_count' => $this->enrollments_count,
-            'persona' => $this->personas_detail,
+            //'persona' => $this->personas_detail,
             'items_count' => $this->published_items_count_without_chapters_and_headings,
             'category' => $this->category,
             'terms' => $this->terms,

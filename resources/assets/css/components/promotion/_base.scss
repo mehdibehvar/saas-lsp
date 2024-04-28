@@ -1,0 +1,14 @@
+.promotion-banner{
+ background: rgb(85,85,85);background: radial-gradient(circle, rgba(85,85,85,1) 0%, rgba(24,24,24,1) 100%);
+    .alert{
+       justify-content:start;
+        .title{
+            padding-right: 14px!important;
+        }
+    }
+    .countdown{
+        flex-grow: 1;
+        // padding-left: 60px;
+        justify-content: end!important;
+    }
+}

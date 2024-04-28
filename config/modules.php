@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\DatabaseActivator;
 use Nwidart\Modules\Activators\FileActivator;
 use Nwidart\Modules\Commands;
 
@@ -323,7 +324,13 @@ return [
             'cache-key' => 'activator.installed',
             'cache-lifetime' => 604800,
         ],
+        'database' => [
+            'class' => DatabaseActivator::class,
+            'cache-key' => 'activator.installed',
+            'cache-lifetime' => 604800,  // Optional: Caching the activation statuses
+        ],
     ],
 
-    'activator' => 'file',
+    //'activator' => 'file',
+    'activator' => 'database',
 ];
