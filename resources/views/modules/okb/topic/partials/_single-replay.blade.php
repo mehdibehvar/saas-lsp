@@ -5,7 +5,7 @@
             <div class="actions">
                 <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
                 <a href="#" class="btn-circle sm si-cross-r" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('okb.topic.delete', $topic->id) }}","backurl":"{{ route('okb.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
+                   data-modal='{"action":"{{ safe_route('okb.topic.delete', $topic->id) }}","backurl":"{{ safe_route('okb.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
         <div class="content">
@@ -14,7 +14,7 @@
         <div class="row justify-content-between align-items-end">
             <div class="col-xl-7 col-6 d-flex align-items-center">
                 <div class="vote-box d-inline-flex align-items-center">
-                    @include('Component::like', ['entity' => $topic, 'route' => route('okb.topic.like', $topic->id)])
+                    @include('Component::like', ['entity' => $topic, 'route' => safe_route('okb.topic.like', $topic->id)])
                 </div>
                 @if(($attachment = $topic->attachments->first()))
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
@@ -45,7 +45,7 @@
                 <a href="#" data-jsc="close-edit" class="btn-circle sm si-cross-r"></a>
             </div>
         </div>
-        <form method="post" class="w-100" action="{{ route('okb.topic.update', $topic->id) }}"
+        <form method="post" class="w-100" action="{{ safe_route('okb.topic.update', $topic->id) }}"
               data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">

@@ -1,4 +1,4 @@
-<form method="POST" action="{{ isset($gateway) ? route('salesflow.gateway.update', $gateway->id) : route('salesflow.gateway.store') }}" class="row"
+<form method="POST" action="{{ isset($gateway) ? safe_route('salesflow.gateway.update', $gateway->id) : safe_route('salesflow.gateway.store') }}" class="row"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 

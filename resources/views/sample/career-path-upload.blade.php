@@ -14,7 +14,7 @@
             <div class="line-separator p-5 pt-0">
             </div>
             <form class="content padding ajax-form" method="post"
-                  action="{{ route('api.lms.career-path.add-or-update-attachment', $careerPath->id) }}"
+                  action="{{ safe_route('api.lms.career-path.add-or-update-attachment', $careerPath->id) }}"
                   data-jsc="ajax-form"
                   enctype="multipart/form-data"
                   data-after-success="refresh"
@@ -69,7 +69,7 @@
 
 
             <form class="content padding ajax-form" method="post"
-                  action="{{ route('api.lms.career-path.add-or-update-attachment', $careerPath->id) }}"
+                  action="{{ safe_route('api.lms.career-path.add-or-update-attachment', $careerPath->id) }}"
                   data-jsc="ajax-form"
                   enctype="multipart/form-data"
                   data-after-success="refresh"

@@ -3,8 +3,8 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-        route('me.enrollment.list') => 'دوره‌های من',
-        route('course.chapters', $startItemTransformer['product']) => "دوره {$startItemTransformer['product']->title}"
+        safe_route('me.enrollment.list') => 'دوره‌های من',
+        safe_route('course.chapters', $startItemTransformer['product']) => "دوره {$startItemTransformer['product']->title}"
         ])
     @endcomponent
 @endsection
@@ -25,7 +25,7 @@
                         <span class="title">نظرات</span>
                     </div>
                     <div class="tab p-0 ps-2 d-flex d-xl-none">
-                        <a href="{{ route('course.chapters', [$startItemTransformer['product']]) }}"
+                        <a href="{{ safe_route('course.chapters', [$startItemTransformer['product']]) }}"
                             class="title">
                             سرفصل‌ها
                         </a>

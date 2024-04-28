@@ -1,4 +1,4 @@
-<form method="POST" action="{{ route('core.bookmark.mark') }}"
+<form method="POST" action="{{ safe_route('core.bookmark.mark') }}"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="entity_type" value="{{ $lesson->getMorphClass() }}">

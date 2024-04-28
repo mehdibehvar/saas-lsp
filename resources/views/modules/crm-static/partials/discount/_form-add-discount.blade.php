@@ -1,6 +1,6 @@
 <div class="list-row-simple bg-white m-0">
     <form method="POST"
-          action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}"
+          action="{{ $coupon ? safe_route('salesflow.coupon.update', $coupon->id) : safe_route('salesflow.coupon.store') }}"
           class="row"
           data-jsc="ajax-form" data-after-success="refresh">
         @csrf

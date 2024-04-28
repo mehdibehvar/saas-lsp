@@ -34,7 +34,7 @@
             </div>
         </div>
         <div class="col-xl-3 col-6">
-            <a href="{{ route('my-points',2) }}" class="item sm active justify-content-between" style="--color-active: var(--danger)">
+            <a href="{{ safe_route('my-points',2) }}" class="item sm active justify-content-between" style="--color-active: var(--danger)">
             <i class="icon si-user-arrow-bottom-r fs-24"></i>
                 <div class="text">
                     <span class="title text-center">xp</span>

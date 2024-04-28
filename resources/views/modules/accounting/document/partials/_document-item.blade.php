@@ -22,10 +22,10 @@
         </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-layers" data-jsc="footer.records"></span>
-            <a href="{{ route('accounting.document.edit', $document->id) }}"
+            <a href="{{ safe_route('accounting.document.edit', $document->id) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
             <span class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-                  data-modal='{"action":"{{ route('accounting.document.delete', $document->id) }}","header":"حذف سند","message":"آیا قصد دارید این سند را حذف کنید؟","btn":"حذف"}'></span>
+                  data-modal='{"action":"{{ safe_route('accounting.document.delete', $document->id) }}","header":"حذف سند","message":"آیا قصد دارید این سند را حذف کنید؟","btn":"حذف"}'></span>
         </div>
     </div>
     <div class="footer records" style="display: none;">

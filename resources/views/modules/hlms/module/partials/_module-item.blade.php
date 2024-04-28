@@ -26,7 +26,7 @@
                 <span class="row-icon btn-circle sm si-edit-3" data-tooltip="ویرایش" data-jsc="footer.edit"></span>
                 <span class="row-icon btn-circle sm si-info" data-tooltip="توضیحات" data-jsc="footer.info"></span>
                 <span class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حذف ماژول" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('hlms.module.delete', $module->id) }}","header":"حذف ماژول","message":"با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟","btn":"حذف"}'></span>
+                   data-modal='{"action":"{{ safe_route('hlms.module.delete', $module->id) }}","header":"حذف ماژول","message":"با حذف این ماژول تمامی درس ها و محتوای های این ماژول حذف خواهد شد. آیا اطمینان دارید؟","btn":"حذف"}'></span>
             </div>
         </div>
         <div class="footer create">

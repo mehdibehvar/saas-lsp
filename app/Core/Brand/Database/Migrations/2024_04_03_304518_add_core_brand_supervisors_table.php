@@ -36,11 +36,13 @@ return new class() extends Migration {
             $table->foreign('brand_id')
                 ->on('core_brands')
                 ->references('id')
-                ->cascadeOnDelete();
+                ->cascadeOnDelete()
+            ;
             $table->foreign('user_id')
                 ->on('users')
                 ->references('id')
-                ->cascadeOnDelete();
+                ->cascadeOnDelete()
+            ;
         });
     }
 

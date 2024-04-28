@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <a target="_blank" href="{{ route('core.quiz.answersheet.show', $answersheet->id) }}"
+            <a target="_blank" href="{{ safe_route('core.quiz.answersheet.show', $answersheet->id) }}"
                class="row-icon btn-circle sm si-list-unordered-4-r" data-tooltip="بررسی پاسخنامه"></a>
         </div>
     </div>

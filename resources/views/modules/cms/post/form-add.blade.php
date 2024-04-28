@@ -17,7 +17,7 @@
                 </div>
             </div>
             <form class="content padding ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ route('cms.post.create') }}" data-after-success="refresh">
+                  action="{{ safe_route('cms.post.create') }}" data-after-success="refresh">
                 @csrf
                 <div class="row justify-content-center pt-2 pt-sm-4 pt-lg-5">
                     <div class="col-xl-7 col-lg-9">

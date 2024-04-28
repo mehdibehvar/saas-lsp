@@ -1,4 +1,4 @@
-<form method="post" action="{{ route('core.term.create') }}" class="list-row-simple collapse"
+<form method="post" action="{{ safe_route('core.term.create') }}" class="list-row-simple collapse"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="module" value="{{ request()->get('module') ?? 'general' }}">

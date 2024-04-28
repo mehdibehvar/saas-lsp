@@ -1,8 +1,8 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ isset($quickbarLink) ? route('platform.quickbar.update', $quickbarLink->id) : route('platform.quickbar.store') }}">
+      action="{{ isset($quickbarLink) ? safe_route('platform.quickbar.update', $quickbarLink->id) : safe_route('platform.quickbar.store') }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('platform.quickbar.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('platform.quickbar.list') }}">
     <input type="hidden" name="type" value="menu">
 
     <div class="col-lg-6 col-12">
@@ -12,7 +12,7 @@
              name="menu_item" 
              class="select2-template"
              data-template="with-icon"
-            data-ajax-url="{{ route('platform.quickbar.menuForSelect') }}">
+            data-ajax-url="{{ safe_route('platform.quickbar.menuForSelect') }}">
                 @isset($quickbarLink)
                     <option value="{{ $quickbarLink->icon_class }}_{{ $quickbarLink->title }}_{{ $quickbarLink->url }}">{{ $quickbarLink->icon_class }}_{{ $quickbarLink->title }}</option>
                 @endisset

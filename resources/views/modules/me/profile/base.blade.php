@@ -31,7 +31,7 @@
             <form class="content tab-content active padding ajax-form"
                   data-jsc="ajax-form"
                   data-after-success="refresh"
-                  action="{{ route('core.user.update-info') }}"
+                  action="{{ safe_route('core.user.update-info') }}"
                   method="post">
                 @csrf
                 @method('PUT')
@@ -80,7 +80,7 @@
             <form class="content tab-content padding ajax-form"
                   data-jsc="ajax-form"
                   data-after-success="refresh"
-                  action="{{ route('core.user.update-password') }}" method="post">
+                  action="{{ safe_route('core.user.update-password') }}" method="post">
                 @csrf
                 @method('PUT')
                 <div class="row flex-column padding">

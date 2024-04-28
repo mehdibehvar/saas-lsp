@@ -16,7 +16,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{ route('core.user.resume.save', $user->id) }}"
+            <form class="content padding ajax-form" method="post" action="{{ safe_route('core.user.resume.save', $user->id) }}"
                   data-jsc="ajax-form"
                   data-after-success="refresh"
                   enctype="multipart/form-data"

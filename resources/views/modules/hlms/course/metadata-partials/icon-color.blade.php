@@ -1,5 +1,5 @@
 <form class="content tab-content padding-x col-12 ajax-form" method="post"
-      action="{{ route('hlms.course.update-icon-color', $course->id) }}"
+      action="{{ safe_route('hlms.course.update-icon-color', $course->id) }}"
       data-jsc="ajax-form"
       enctype="multipart/form-data"
       data-after-success="refresh">

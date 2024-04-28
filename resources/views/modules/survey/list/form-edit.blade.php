@@ -17,7 +17,7 @@
                         </div>
                     </div>
                 </div>
-                <form class="content padding ajax-form" method="post" action="{{route('survey.update',$survey->id)}}">
+                <form class="content padding ajax-form" method="post" action="{{safe_route('survey.update',$survey->id)}}">
                     @csrf
                     <input type="hidden" name="id" value="{{ $survey->id }}">
                     <input type="hidden" name="type" value="{{$survey->type}}">

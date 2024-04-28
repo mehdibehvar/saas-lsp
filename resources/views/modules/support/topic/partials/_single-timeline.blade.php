@@ -5,7 +5,7 @@
             <div class="actions">
                 <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
                 <a href="#" class="btn-circle sm si-cross-r" title="حذف" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('support.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
+                   data-modal='{"action":"{{ safe_route('support.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
             </div>
         </div>
         <div class="content">
@@ -28,7 +28,7 @@
                             <i class="icon si-question d-none d-sm-inline"></i>
                             <span class="fs-14">این پاسخ مشکلت رو حل کرد ؟</span>
                             <button class="sm action-start w-100 w-sm-fit" data-jsc="modal#action-modal"
-                                    data-modal='{"action":"{{ route('support.topic.reply.verify', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"تایید پاسخ","message":"این پاسخ مشکلت رو حل کرد ؟","btn":"تایید"}'>
+                                    data-modal='{"action":"{{ safe_route('support.topic.reply.verify', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"تایید پاسخ","message":"این پاسخ مشکلت رو حل کرد ؟","btn":"تایید"}'>
                                 بله
                             </button>
                         </div>
@@ -36,7 +36,7 @@
                 </div>
             @endif
             <div class="col-xl-8 col-6 d-inline-flex align-items-center vote-box">
-                @include('Component::like', ['entity' => $reply, 'route' => route('support.topic.reply.like', ['topic' => $topic->id, 'reply' => $reply->id])])
+                @include('Component::like', ['entity' => $reply, 'route' => safe_route('support.topic.reply.like', ['topic' => $topic->id, 'reply' => $reply->id])])
             </div>
             <div class="col-xl-4 col-6 me-auto">
                 <div class="badge-info">
@@ -58,7 +58,7 @@
                 <a href="#" data-jsc="close-edit" class="btn-circle sm si-cross-r"></a>
             </div>
         </div>
-        <form method="post" class="w-100" action="{{ route('support.topic.reply.update', ['topic' => $topic->id, 'reply' => $reply->id]) }}"
+        <form method="post" class="w-100" action="{{ safe_route('support.topic.reply.update', ['topic' => $topic->id, 'reply' => $reply->id]) }}"
               data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">

@@ -10,7 +10,7 @@
         <section>
             <div class="header p-0 card-info sticky-header">
                 <div class="d-flex align-items-center justify-content-between gap-x-2">
-                    <a href="{{route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>1])}}"
+                    <a href="{{safe_route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>1])}}"
                        class="item">
                         <i class="icon si-image-check"></i>
                         <div class="text">
@@ -18,7 +18,7 @@
                         فعال</span>
                         </div>
                     </a>
-                    <a href="{{route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>0])}}"
+                    <a href="{{safe_route('marketing.promotion-position.banner.list',['promotionPosition'=>$promotionPosition->id,'is_active'=>0])}}"
                        class="item">
                         <i class="icon si-image-cross"></i>
                         <div class="text">

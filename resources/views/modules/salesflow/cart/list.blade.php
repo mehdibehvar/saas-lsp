@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-2">
-                    <form action="{{ route('salesflow.cart.list') }}" data-jsc="submit-onChange">
+                    <form action="{{ safe_route('salesflow.cart.list') }}" data-jsc="submit-onChange">
                         <select name="status" id="status" class="sm">
                             <option value="">فیلتر وضعیت</option>
                             @foreach(\App\Modules\SalesFlow\Cart\Enums\CartStatus::cases() as $case)

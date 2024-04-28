@@ -1,5 +1,5 @@
 <div class="modal sm" id="create-batch-task-excel">
-    <form action="{{ route('bpms.workflow.insert.tasks', $workflow->id) }}"
+    <form action="{{ safe_route('bpms.workflow.insert.tasks', $workflow->id) }}"
           method="post" class="card" enctype="multipart/form-data">
         @csrf
         @method('PATCH')
@@ -21,27 +21,27 @@
 
             <select multiple data-placeholder="افراد دریافت کننده تسک"
                     name="owners[]" class="select2-standard" data-class="" data-dropdown-class="b-0"
-                    data-ajax_url="{{ route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                    data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
             </select>
 
             <select data-placeholder="فیلتر محصولات"
                     name="product_id" class="select2-standard"
-                    data-ajax_url="{{ route('getAvailableForPurchase') }}">
+                    data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
             </select>
 
-            <select name="dispatcher_at" class="select2"
+            <select name="dispatcher_duration" class="select2"
                     data-placeholder="بازه زمانی توزیع"
                     data-minimum-results-for-search="Infinity">
                 <option value="">بازه زمانی توزیع</option>
-                <option value="{{ verta()->addHour()->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ا ساعت آینده</option>
-                <option value="{{ verta()->addHours(3)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۳ ساعت آینده</option>
-                <option value="{{ verta()->addHours(12)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۱۲ ساعت آینده</option>
-                <option value="{{ verta()->addDay()->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ا روز آینده</option>
-                <option value="{{ verta()->addDays(2)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۲ روز آینده</option>
-                <option value="{{ verta()->addDays(3)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۳ روز آینده</option>
-                <option value="{{ verta()->addDays(5)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۵ روز آینده</option>
-                <option value="{{ verta()->addDays(7)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۷ روز آینده</option>
-                <option value="{{ verta()->addDays(30)->toCarbon()->format('Y-m-d H:i:s') }}">توزیع در ۳۰ روز آینده</option>
+                <option value="1">توزیع هر ا ساعت</option>
+                <option value="3">توزیع هر ۳ ساعت</option>
+                <option value="12">توزیع هر ۱۲ ساعت</option>
+                <option value="24">توزیع هر ا روز</option>
+                <option value="48">توزیع هر ۲ روز</option>
+                <option value="72">توزیع هر ۳ روز</option>
+                <option value="120">توزیع هر ۵ روز</option>
+                <option value="168">توزیع هر ۷ روز</option>
+                <option value="720">توزیع هر ۳۰ روز</option>
             </select>
 
         </div>

@@ -10,6 +10,6 @@ $(function () {
     // Start Create by Category ID
     $('#start').click(function () {
         let id = $('#category_id').val();
-        window.location.href = route('shop.product.add',{category_id:id});
+        window.location.href = safe_route('shop.product.add',{category_id:id});
     });
 });

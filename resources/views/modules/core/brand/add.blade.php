@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
-          action="{{ route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
+          action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
@@ -63,7 +63,7 @@
                             <div class="input-group">
                                 <label for="cities">شهر</label>
                                 <select name="city_id" id="city" class="select2-standard"
-                                        data-ajax_url="{{ route('core.location.city.getForSelect') }}">
+                                        data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
                                 </select>
                             </div>
                         </div>
@@ -122,43 +122,7 @@
                             <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
                                   onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                         </div>
-                        <div class="content collapse-content padding-x padding-bottom">
-                            <div class="row">
-                                <div class="col-xl-12 col-sm-4">
-                                    <label for="feature-type">کاربر</label>
-                                    <select name="supervisor" id="supervisors_user_id" class="select2-template"
-                                            data-template="users"
-                                            data-ajax_url="{{ route('core.user.getForSelect') }}">
-                                    </select>
-                                </div>
-                                <div class="col-xl-12 col-sm-4">
-                                    <label for="feature-type">نوع</label>
-                                    <select name="type" class="select2 feature-select2" id="feature-type">
-                                        @foreach($brandSupervisorsTypes as $type)
-                                            <option value="{{ $type['id'] }}">{{ $type['name_fa'] }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-xl-12 col-sm-4">
-                                    <button type="submit" class="btn-success lg">
-                                        <i class="si-plus d-none d-sm-flex"></i>
-                                        افزودن
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="row mt-4">
-                                <div class="list-row grid mx-0">
-                                    <div class="content mx-0">
-                                        <div class="scrollable">
-                                            <div class="list-col sm">
-                                                <span class="title">تست</span>
-                                            </div>
-                                            <a href="#" class="row-icon ha-show btn-circle sm si-trash"></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        @relativeInclude('partials._brand-supervisor')
                     </section>
 
                     <section class="simple p-0">

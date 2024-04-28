@@ -49,19 +49,19 @@
                 @if($nextLesson)
                     @if($nextLesson->isCompleted($logs))
                         <a class="transparent float-start px-3 d-flex align-items-center" data-tooltip="{{ $nextLesson->name_fa }}"
-                           href="{{ route('hlms.show', ['course' => $course->slug, 'lesson' => $nextLesson->id]) }}">
+                           href="{{ safe_route('hlms.show', ['course' => $course->slug, 'lesson' => $nextLesson->id]) }}">
                             <span class="ms-2">رفتن به درس بعدی</span><i class="si-arrow-left-r"></i>
                         </a>
                     @elseif($nextSection && $nextSection->lesson_id == $section->lesson_id)
                         <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
                                 data-after-success="closure" data-fn="loadSection"
-                                data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                                data-ajax='{"route": "{{safe_route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
                             <span data-tooltip="{{ $nextSection->name_fa }}">ادامه</span><i class="si-arrow-left-r"></i>
                         </button>
                     @elseif($nextLesson->is_published)
                         <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
                                 data-after-success="refresh" data-fn="loadSection"
-                                data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                                data-ajax='{"route": "{{safe_route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
                             <span data-tooltip="{{ $nextLesson->name_fa }}">رفتن به درس بعدی</span><i class="si-arrow-left-r"></i>
                         </button>
                     @else
@@ -72,13 +72,13 @@
                 @elseif($nextSection && $nextSection->lesson_id == $section->lesson_id)
                     <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
                             data-after-success="closure" data-fn="loadSection"
-                            data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                            data-ajax='{"route": "{{safe_route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
                         <span data-tooltip="{{ $nextSection->name_fa }}">ادامه</span><i class="si-arrow-left-r"></i>
                     </button>
                 @else
                     <button type="button" class="transparent float-start px-3" data-jsc="ajax-request"
                             data-after-success="refresh" data-fn="loadSection"
-                            data-ajax='{"route": "{{route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
+                            data-ajax='{"route": "{{safe_route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id])}}"}'>
                         <span>تکمیل دوره</span><i class="si-arrow-left-r"></i>
                     </button>
                 @endif

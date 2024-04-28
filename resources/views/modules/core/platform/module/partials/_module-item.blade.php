@@ -18,7 +18,7 @@
             </div>
             <div class="d-flex align-items-center">
                 @if($module->type->isModule())
-                    <form action="{{ route('platform.module.update', $module->id) }}" method="post"
+                    <form action="{{ safe_route('platform.module.update', $module->id) }}" method="post"
                           data-jsc="ajax-form-onChange">
                         @csrf
                         <label class="btn btn-rounded sm ms-4">
@@ -30,7 +30,7 @@
                     </form>
                 @endif
                 @if(!$module->type->isEntity())
-                    <form action="{{ route('platform.module.update', $module->id) }}" method="post"
+                    <form action="{{ safe_route('platform.module.update', $module->id) }}" method="post"
                           data-jsc="ajax-form-onChange">
                         @csrf
                         <label class="btn btn-rounded sm ms-4">
@@ -46,7 +46,7 @@
                 @else
                     <span class="row-icon btn-circle sm si-arrow-bottom-circle-r"></span>
                 @endif
-                <a href="{{ route('platform.module.edit', $module->id) }}"
+                <a href="{{ safe_route('platform.module.edit', $module->id) }}"
                    class="row-icon btn-circle sm si-edit-3"></a>
             </div>
         </div>

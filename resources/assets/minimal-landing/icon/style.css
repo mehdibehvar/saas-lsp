@@ -1,0 +1,159 @@
+@font-face {
+  font-family: 'icon';
+  src:  url('fonts/icon.eot?suexre');
+  src:  url('fonts/icon.eot?suexre#iefix') format('embedded-opentype'),
+    url('fonts/icon.ttf?suexre') format('truetype'),
+    url('fonts/icon.woff?suexre') format('woff'),
+    url('fonts/icon.svg?suexre#icon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+i {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.i-play-fill:before {
+  content: "\e92b";
+}
+.i-play-circle-fill:before {
+  content: "\e92a";
+}
+.i-wallet-money-svgrepo-com:before {
+  content: "\e900";
+}
+.i-target-svgrepo-com:before {
+  content: "\e901";
+}
+.i-target-2-svgrepo-com:before {
+  content: "\e902";
+}
+.i-receipt-check-svgrepo-com:before {
+  content: "\e903";
+}
+.i-plus-svgrepo-com:before {
+  content: "\e904";
+}
+.i-play-svgrepo-com:before {
+  content: "\e905";
+}
+.i-money-bag-dollar-svgrepo-com:before {
+  content: "\e906";
+}
+.i-log-in-2-svgrepo-com:before {
+  content: "\e907";
+}
+.i-list-2-svgrepo-com:before {
+  content: "\e908";
+}
+.i-left-svgrepo-com:before {
+  content: "\e909";
+}
+.i-left-circle-svgrepo-com:before {
+  content: "\e90a";
+}
+.i-gold-medal-4-svgrepo-com:before {
+  content: "\e90b";
+}
+.i-gift-svgrepo-com:before {
+  content: "\e90c";
+}
+.i-fire-left-svgrepo-com:before {
+  content: "\e90d";
+}
+.i-file-10-svgrepo-com:before {
+  content: "\e90e";
+}
+.i-edit-svgrepo-com:before {
+  content: "\e90f";
+}
+.i-double-left-sign-circle-svgrepo-com:before {
+  content: "\e910";
+}
+.i-dollar-symbol-svgrepo-com:before {
+  content: "\e911";
+}
+.i-debit-card-svgrepo-com:before {
+  content: "\e912";
+}
+.i-cross-circle-svgrepo-com:before {
+  content: "\e913";
+}
+.i-credit-card-left-svgrepo-com:before {
+  content: "\e914";
+}
+.i-coupon-svgrepo-com:before {
+  content: "\e915";
+}
+.i-clock-svgrepo-com:before {
+  content: "\e916";
+}
+.i-clipboard-checklist-svgrepo-com:before {
+  content: "\e917";
+}
+.i-check-mark-square-svgrepo-com:before {
+  content: "\e918";
+}
+.i-check-mark-circle-svgrepo-com:before {
+  content: "\e919";
+}
+.i-check-lists-svgrepo-com:before {
+  content: "\e91a";
+}
+.i-check-lists-square-2-svgrepo-com:before {
+  content: "\e91b";
+}
+.i-check-circle-svgrepo-com:before {
+  content: "\e91c";
+}
+.i-chat-alt-5-svgrepo-com:before {
+  content: "\e91d";
+}
+.i-chat-alt-4-svgrepo-com:before {
+  content: "\e91e";
+}
+.i-cart-check-svgrepo-com:before {
+  content: "\e91f";
+}
+.i-cart-add-svgrepo-com:before {
+  content: "\e920";
+}
+.i-call-svgrepo-com:before {
+  content: "\e921";
+}
+.i-call-left-svgrepo-com:before {
+  content: "\e922";
+}
+.i-call-in-svgrepo-com:before {
+  content: "\e923";
+}
+.i-bottom-svgrepo-com:before {
+  content: "\e924";
+}
+.i-bill-dollar-svgrepo-com:before {
+  content: "\e925";
+}
+.i-bag-svgrepo-com:before {
+  content: "\e926";
+}
+.i-align-right-2-svgrepo-com:before {
+  content: "\e927";
+}
+.i-add-user-7-svgrepo-com:before {
+  content: "\e928";
+}
+.i-add-user-6-svgrepo-com:before {
+  content: "\e929";
+}

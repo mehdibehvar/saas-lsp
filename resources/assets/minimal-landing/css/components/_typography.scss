@@ -19,3 +19,94 @@
   line-height: var(--input-line-height);
   font-weight: var(--input-font-weight);
 }
+.t-tags{
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 37px;
+    > * {
+        margin-bottom: 20px;
+        overflow-wrap: break-word;
+    }
+    h1,h2,h3,h4,h5,h6, figure{
+        padding-top: 40px;
+    }
+    h1,h2,h3,h4,h5,h6{
+        font-size: 19px;
+        line-height: 40px;
+        font-weight: bold;
+    }
+    img {
+        max-width: 100%;
+        height: fit-content;
+        border-radius: var(--base-radius);
+        margin-top: 40px;
+    }
+    figure {
+        margin-right: auto;
+        margin-left: auto;
+    }
+    &:not(.child-ul-timeline){
+        ul{
+            padding-right: 0;
+            li{
+                display: block;
+                &:before{
+                    position: relative;
+                    width: 8px;
+                    height: 8px;
+                    content: "";
+                    background: var(--primary-40);
+                    float: right;
+                    top: 12px;
+                    margin-left: 14px;
+                }
+            }
+        }
+    }
+    thead{
+        background: var(--secondary-3);
+        > *{
+            > * {
+                border: solid 1px var(--secondary-10);
+            }
+        }
+    }
+    table{
+        border: solid 1px var(--secondary-10);
+        tbody > * {
+            > * {
+                border-right: solid 1px var(--secondary-10);
+                border-left: solid 1px var(--secondary-10);
+                &:before{
+                    display: none;
+                }
+            }
+        }
+    }
+    pre{
+        margin-top: 34px;
+        margin-bottom: 34px;
+    }
+    ul{
+        display: block;
+        li{
+            display: block;
+        }
+    }
+    > :first-child{
+        margin-top: 0;
+    }
+    > :last-child{
+        margin-bottom: 0;
+    }
+    &.compact{
+        > *:not(pre) {
+            margin-bottom: 0;
+        }
+    }
+    &.child-no-padding{
+        ul{
+            padding-right: 0;
+        }
+    }
+}

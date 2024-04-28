@@ -105,6 +105,10 @@ class UserEnrollmentController
         $chapterService = (new ProductItemNavigationService());
         $course = $chapterService->resumeCourse($enrollment, UserService::user());
 
+        if (! $course) {
+            return redirect()->route('course.chapters', $product->slug);
+        }
+
         return redirect()->route('course.item', [$product->slug, $course['parent_id'], $course['id']]);
     }
 

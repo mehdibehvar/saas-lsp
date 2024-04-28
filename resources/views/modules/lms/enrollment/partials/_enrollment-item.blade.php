@@ -20,7 +20,7 @@
                 @endif--}}
             </div>
             <label class="ms-4 d-none d-sm-flex" data-tooltip="فعال/غیرفعال">
-                <form action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}"
+                <form action="{{ safe_route('lms.enrollment.toggle-active', $enrollment->id)}}"
                       data-jsc="ajax-form-onChange" method="post">
                     @method('put')
                     @csrf
@@ -32,10 +32,10 @@
                 'class' => 'd-none d-sm-flex',
                 'percent' => $enrollment->progress_percent
             ])
-            <a href="{{ route('core.user.login-as', $enrollment->user->id) }}"
+            <a href="{{ safe_route('core.user.login-as', $enrollment->user->id) }}"
                class="row-icon btn-circle sm si-user-arrow-right d-none d-md-flex"
                data-tooltip="ورود به اکانت {{ $enrollment->user->real_name }}"></a>
-            <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
+            <a href="{{ safe_route('lms.assessment.report', $enrollment->user->id) }}" target="_blank"
                class="row-icon btn-circle sm si-activity d-none d-md-flex" data-tooltip="گزارش عملکرد"></a>
             <span class="row-icon btn-circle sm si-shopping-bag d-none d-md-flex"
                   data-jsc="footer.info" data-tooltip="خریدها">
@@ -51,7 +51,7 @@
                         میزان پیشرفت
                     </div>
                     <form class="sm d-sm-none" data-jsc="ajax-form-onChange" method="post"
-                          action="{{ route('lms.enrollment.toggle-active', $enrollment->id)}}">
+                          action="{{ safe_route('lms.enrollment.toggle-active', $enrollment->id)}}">
                         @method('put')
                         @csrf
                         <input type="checkbox" class="switch success" name="is_active"
@@ -59,11 +59,11 @@
                         {{ $enrollment->is_active == 1 ? 'فعال' : 'غیرفعال' }}
                     </form>
                     <div class="separator d-sm-none"></div>
-                    <a href="{{ route('core.user.login-as', $enrollment->user->id) }}" class="sm">
+                    <a href="{{ safe_route('core.user.login-as', $enrollment->user->id) }}" class="sm">
                         <i class="si-user-arrow-right sm"></i>
                         ورود به اکانت
                     </a>
-                    <a href="{{ route('lms.assessment.report', $enrollment->user->id) }}" class="sm">
+                    <a href="{{ safe_route('lms.assessment.report', $enrollment->user->id) }}" class="sm">
                         <i class="si-activity sm"></i>
                         گزارش عملکرد
                     </a>
@@ -132,7 +132,7 @@
                         کوتاهی نماید، میتوانید اشتراک ایشان رو غیرفعال نمایید. دقت کنید که در صورت
                         غیرفعالسازی حتما توضیحات و دلیل غیرفعالسازی را ثبت نمایید.</p>
                 </div>
-                <form action="{{ route('lms.enrollment.update-activation', $enrollment->id) }}" method="post"
+                <form action="{{ safe_route('lms.enrollment.update-activation', $enrollment->id) }}" method="post"
                       class="col-xl-6 col-lg-7 mt-3 mt-lg-0" data-jsc="ajax-form">
                     @csrf
                     @method('PUT')
@@ -168,7 +168,7 @@
                 </form>
             </div>
             <div class="card-inline row justify-content-between align-items-start">
-                <form action="{{ route('lms.enrollment.emergency-refund', $enrollment->id) }}" data-jsc="ajax-form"
+                <form action="{{ safe_route('lms.enrollment.emergency-refund', $enrollment->id) }}" data-jsc="ajax-form"
                       method="post"
                       class="col-lg-5">
                     @csrf
@@ -188,7 +188,7 @@
                         </div>
                     </div>
                 </form>
-                <form class="col-lg-6" method="post" action="{{ route('lms.enrollment.transfer', $enrollment->id) }}"
+                <form class="col-lg-6" method="post" action="{{ safe_route('lms.enrollment.transfer', $enrollment->id) }}"
                       data-jsc="ajax-form">
                     @csrf
                     @method('PUT')

@@ -12,7 +12,7 @@
                 </div>
             @endforeach
             <div class="col-xxl-4">
-                <a href="{{ route('me.enrollment.list') }}" class="card-add-section secondary flex-xxl-column justify-content-center">
+                <a href="{{ safe_route('me.enrollment.list') }}" class="card-add-section secondary flex-xxl-column justify-content-center">
                     <i class="si-playlist-play"></i>
                     <span class="title fa-number">مشاهده همه</span>
                 </a>

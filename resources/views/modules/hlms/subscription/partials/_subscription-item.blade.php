@@ -21,7 +21,7 @@
             <span class="row-icon btn-circle sm si-chart-column-r"></span>
             <span data-jsc="footer.edit-form" class="row-icon btn-circle sm si-edit-3"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('hlms.subscription.delete', $subscription->id) }}","header":"حذف اشتراک","message":"آیا قصد دارید این اشتراک را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ safe_route('hlms.subscription.delete', $subscription->id) }}","header":"حذف اشتراک","message":"آیا قصد دارید این اشتراک را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
     <div class="footer edit-form" style="display: none;">

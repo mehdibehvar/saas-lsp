@@ -17,10 +17,19 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Utility;
 
+use App\Core\Brand\Entities\Brand;
+use Illuminate\Support\Str;
+
 class BrandUtility
 {
-    public static function generateRandomCode(): int
+    public static function generateRandomCode(): string
     {
-        return random_int(100000, 999999);
+        $code  = Str::lower(Str::random(5));
+        $brand = Brand::where('unique_code', $code)->first();
+        if (null !==$brand) {
+            self::generateRandomCode();
+        }
+
+        return $code;
     }
 }

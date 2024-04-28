@@ -1,12 +1,12 @@
 <form class="content row ltr" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ isset($shortLink) ? route('core.shortlink.update', $shortLink->id) : route('core.shortlink.store') }}">
+      action="{{ isset($shortLink) ? safe_route('core.shortlink.update', $shortLink->id) : safe_route('core.shortlink.store') }}">
     @csrf
 
     @isset($shortLink)
         @method('PUT')
     @endisset
-    <input type="hidden" name="backurl" value="{{ route('core.shortlink.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.shortlink.list') }}">
 
     <div class="col-12">
         <div class="input-group">
@@ -31,7 +31,7 @@
             <div class="col-3">
                 <div class="input-group">
                     <select name="domain_id" class="select2-standard" data-dir="ltr"
-                            data-ajax_url="{{ route('core.shortlink.domains') }}"
+                            data-ajax_url="{{ safe_route('core.shortlink.domains') }}"
                             data-placeholder="Choose domain" {{ isset($shortLink) ? 'disabled' : '' }}>
                         @isset($shortLink)
                             <option value="{{ $shortLink->domain_id }}"

@@ -2,12 +2,12 @@
   position: fixed;
   z-index: 2;
   bottom: 0;
-  right: 0;
-  left: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   background: white;
+    width: 100%;
+    max-width: 700px;
   .footer{
     width: 100%;
     z-index: 1;
@@ -58,6 +58,9 @@
       display: flex;
       align-items: center;
       gap: calc(var(--base-gutter) * .5);
+        &.gap-lg{
+            gap: var(--base-gutter) !important;
+        }
     }
     .title{
       font-size: var(--input-font-size);

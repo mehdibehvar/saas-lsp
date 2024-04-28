@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <div class="item py-0 me-auto search-box-parent sm">
-                    <a class="btn btn-outline-secondary py-0 px-3 fs-14" href="{{ route('core.file.manager.list') }}">بازگشت</a>
+                    <a class="btn btn-outline-secondary py-0 px-3 fs-14" href="{{ safe_route('core.file.manager.list') }}">بازگشت</a>
                 </div>
             </div>
             <div class="content tab-content active">

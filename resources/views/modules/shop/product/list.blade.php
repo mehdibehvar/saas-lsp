@@ -9,13 +9,13 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="{{ route('shop.product.list', ['has_inventory'=>true,'s'=> request('s'),'category'=> request('category')]) }}"
+                <a href="{{ safe_route('shop.product.list', ['has_inventory'=>true,'s'=> request('s'),'category'=> request('category')]) }}"
                    class="item {{request('has_inventory') == "1" ? 'active':''}}">
                     <div class="text">
                         <span class="title">موجود</span>
                     </div>
                 </a>
-                <a href="{{ route('shop.product.list', ['has_inventory'=>false,'s'=> request('s'),'category'=> request('category')]) }}"
+                <a href="{{ safe_route('shop.product.list', ['has_inventory'=>false,'s'=> request('s'),'category'=> request('category')]) }}"
                    class="item {{request('has_inventory',true) == "0" ? 'active':''}}">
                     <div class="text">
                         <span class="title">ناموجود</span>
@@ -28,14 +28,14 @@
                     <select name="category" class="select2-template sm" id="category_filter"
                             data-placeholder="دسته بندی"
                             data-template="categories"
-                            data-ajax-url="{{route('core.term.list',['type'=>'category','module'=>'shop'])}}">
+                            data-ajax-url="{{safe_route('core.term.list',['type'=>'category','module'=>'shop'])}}">
                         @isset($category)
                             <option value="{{$category->id}}">{{$category->name_fa}}</option>
                         @endisset
                     </select>
                     <div class="mx-2">
                         <a class="btn-info sm w-100"
-                           href="{{route('shop.product.list',['has_inventory'=>request('has_inventory',true)])}}">حذف
+                           href="{{safe_route('shop.product.list',['has_inventory'=>request('has_inventory',true)])}}">حذف
                             فیلتر</a>
                     </div>
                 </div>

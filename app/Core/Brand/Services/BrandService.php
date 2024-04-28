@@ -75,12 +75,14 @@ class BrandService
             $brand = $this->brandRepository
                 ->newQuery()
                 ->update([
-                'logo' => $logo->url,
-            ], $brand->id);
+                    'logo' => $logo->url,
+                ], $brand->id)
+            ;
         }
 
         $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
         $this->insertOrUpdateBrandSupervisors($this->brandServiceDTO->getSupervisors(), $brand);
+
         return $brand;
     }
 
@@ -103,8 +105,9 @@ class BrandService
             $brand = $this->brandRepository
                 ->newQuery()
                 ->update([
-                'logo' => $logo->url,
-            ], $brand->id);
+                    'logo' => $logo->url,
+                ], $brand->id)
+            ;
         }
 
         $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
@@ -134,7 +137,7 @@ class BrandService
         return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
     }
 
-    private function prepareData(Brand $brand = null): array
+    private function prepareData(?Brand $brand = null): array
     {
         return [
             'name_fa'     => $this->brandServiceDTO->getNameFa()      ?? $brand?->name_fa,
@@ -144,7 +147,7 @@ class BrandService
             'is_main'     => $this->brandServiceDTO->isMain()         ?? $brand?->is_main,
             'order'       => $this->brandServiceDTO->getOrder()       ?? $brand?->order,
             'parent_id'   => $this->brandServiceDTO->getParentId(),
-            'city_id'   => $this->brandServiceDTO->getCityId(),
+            'city_id'     => $this->brandServiceDTO->getCityId(),
         ];
     }
 
@@ -236,10 +239,9 @@ class BrandService
             $item['brand_id'] = $brand->id;
             $this->contactInfoRepo->create($item);
         }
-
     }
 
-    private function insertOrUpdateBrandSupervisors(array $supervisors, Brand $brand):void
+    private function insertOrUpdateBrandSupervisors(array $supervisors, Brand $brand): void
     {
         $brand->supervisors()->delete();
         $brand->supervisors()->createMany($supervisors);

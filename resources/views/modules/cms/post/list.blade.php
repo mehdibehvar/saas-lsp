@@ -9,28 +9,28 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="{{ route('cms.post.list') }}" class="item
+                <a href="{{ safe_route('cms.post.list') }}" class="item
                  @if(empty(request()->get('type')) || is_null(\App\Modules\CMS\Enums\PostType::tryFrom(request()->get('type')))) active @endif">
                     <i class="icon si-chart-bar"></i>
                     <div class="text">
                         <span class="title">مقالات</span>
                     </div>
                 </a>
-                <a href="{{ route('cms.post.list', ['type' => 'page']) }}"
+                <a href="{{ safe_route('cms.post.list', ['type' => 'page']) }}"
                    class="item @if(request()->get('type') == 'page') active @endif">
                     <i class="icon si-note-text"></i>
                     <div class="text">
                         <span class="title">برگه‌ها</span>
                     </div>
                 </a>
-                <a href="{{ route('cms.content.calendar.list') }}" class="item">
+                <a href="{{ safe_route('cms.content.calendar.list') }}" class="item">
                     <i class="icon si-calendar-note"></i>
                     <div class="text">
                         <span class="title">تقویم محتوا</span>
                     </div>
                 </a>
                 @include('Component::search-box', ['parent_class' => 'item py-0 me-auto','input_class' => 'start'])
-                <a href="{{route('cms.post.add')}}" class="btn-success sm me-2 mt-0 mb-0 m-3">
+                <a href="{{safe_route('cms.post.add')}}" class="btn-success sm me-2 mt-0 mb-0 m-3">
                     <i class="si-plus-r"></i>
                     افزودن
                 </a>

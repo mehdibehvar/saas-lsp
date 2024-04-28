@@ -1,6 +1,6 @@
 <div class="content tab-content active">
     <div class="row">
-        <form action="{{ route('okb.reports.filterMostActiveUsers') }}" method="post"
+        <form action="{{ safe_route('okb.reports.filterMostActiveUsers') }}" method="post"
               data-jsc="ajax-form" data-after-success="replace" data-target="#most-active-users"
               class="col-12 padding-x">
             @csrf

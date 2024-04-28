@@ -38,7 +38,4 @@ $(document).ready(function() {
         $(this).parent().find('video').trigger('play');
         $(this).remove()
     });
-
-    $('.base-content').css('max-height', (window.innerHeight + "px"));
-
 });

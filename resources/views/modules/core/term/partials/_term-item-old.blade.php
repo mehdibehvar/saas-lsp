@@ -5,12 +5,12 @@
             <a href="#" class="title">{{ $term->name_fa }}</a>
             <span class="subtitle">{{ $term->slug }}</span>
             <div class="options ha-show">
-                <a href="{{ route('core.term.edit', $term->id) }}">ویرایش</a>
+                <a href="{{ safe_route('core.term.edit', $term->id) }}">ویرایش</a>
                 <a class="text-danger-dark hoverable" data-jsc="ajax-request"
-                   data-ajax='{"route": "{{ route('core.term.delete', $term->id) }}"}'
+                   data-ajax='{"route": "{{ safe_route('core.term.delete', $term->id) }}"}'
                    data-after-success="refresh">حذف تنها</a>
                 <a class="text-danger hoverable" data-jsc="ajax-request"
-                   data-ajax='{"route": "{{ route('core.term.delete', $term->id) }}","deleteChildren":"true"}'
+                   data-ajax='{"route": "{{ safe_route('core.term.delete', $term->id) }}","deleteChildren":"true"}'
                    data-after-success="refresh">حذف با زیرمجموعه</a>
                 <a href="#">پیش‌نمایش</a>
             </div>
@@ -27,7 +27,7 @@
         </div>
         @if(request()->get('module') == 'shop')
             <div class="list-col xs align-items-center me-auto">
-                <a href="{{ route('core.attribute.list', ['entity' => 'shop_product', 'category_id' => $term->id, 'menu' => 'shop']) }}"
+                <a href="{{ safe_route('core.attribute.list', ['entity' => 'shop_product', 'category_id' => $term->id, 'menu' => 'shop']) }}"
                    class="badge-message after-none icon si-filter-2-r"></a>
             </div>
         @endif

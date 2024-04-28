@@ -10,7 +10,7 @@
                 </div>
             </div>
             <label class="ms-4 d-none d-sm-flex" data-tooltip="اثر برجسته">
-                <form action="{{ route('lms.product.api.admin.v3.opus.toggle-featured', $opus->id)}}"
+                <form action="{{ safe_route('lms.product.api.admin.v3.opus.toggle-featured', $opus->id)}}"
                       data-jsc="ajax-form-onChange" method="post">
                     @method('patch')
                     @csrf
@@ -33,7 +33,7 @@
                     <span class="card-title">توضیحات :</span>
                     <p class="card-text">{{$opus->description}}</p>
                 </div>
-                <form action="{{ route('lms.product.api.admin.v3.opus.update', $opus->id) }}" method="post"
+                <form action="{{ safe_route('lms.product.api.admin.v3.opus.update', $opus->id) }}" method="post"
                       class="col-xl-6 col-lg-7 mt-3 mt-lg-0" data-jsc="ajax-form">
                     @csrf
                     @method('PUT')

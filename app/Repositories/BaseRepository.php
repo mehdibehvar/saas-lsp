@@ -57,11 +57,6 @@ abstract class BaseRepository extends BaseRepo
         return QueryBuilder::for($this->model);
     }
 
-    public function findById(int $id): null|BaseModel|Model
-    {
-        return $this->queryWithAppliesAndWithoutFilters()->find($id);
-    }
-
     public function pagination(): LengthAwarePaginator
     {
         return $this->queryWithAppliesAndFilter()->paginate();
@@ -128,7 +123,7 @@ abstract class BaseRepository extends BaseRepo
         return (int)$this->model->update($attributes);
     }
 
-    public function with($relations)
+    public function with($relations): self
     {
         if (empty($relations)) {
             return $this;
@@ -139,7 +134,7 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function withCount($relations)
+    public function withCount($relations): self
     {
         if (empty($relations)) {
             return $this;
@@ -184,5 +179,17 @@ abstract class BaseRepository extends BaseRepo
         $query = str_replace(['?'], ['\'%s\''], $this->model->toSql());
 
         return vsprintf($query, $this->model->getBindings());
+    }
+
+    public function firstOrFail($columns = ['*'])
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+
+        $results = $this->model->firstOrFail($columns);
+
+        $this->resetModel();
+
+        return $this->parserResult($results);
     }
 }

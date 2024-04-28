@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-2">
-                    <form action="{{ route('core.quiz.list') }}" data-jsc="submit-onChange">
+                    <form action="{{ safe_route('core.quiz.list') }}" data-jsc="submit-onChange">
                         <input type="hidden" name="entity_type" value="{{ request('entity_type') }}">
                         <select name="type" id="type" class="sm">
                             <option value="">انتخاب کنید ...</option>
@@ -24,10 +24,10 @@
                 </div>
 
                 <div class="col-2">
-                    <form action="{{ route('core.quiz.list') }}" data-jsc="submit-onChange">
+                    <form action="{{ safe_route('core.quiz.list') }}" data-jsc="submit-onChange">
                         <input type="hidden" name="entity_type" value="{{ request('entity_type') }}">
                         <select name="product_id" class="select2-standard"
-                                data-ajax_url="{{ route('getAvailableForPurchase') }}"
+                                data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"
                                 data-placeholder="فیلتر محصولات">
                             @if(request('product_id'))
                                 <option hidden name="product_id" value="{{ request('product_id') }}"></option>

@@ -40,7 +40,7 @@
                         <select name="assignment_conditions[positions][]"
                           multiple 
                            class="select2-standard"
-                          data-ajax-url="{{ route('hr.position.getForSelect') }}">
+                          data-ajax-url="{{ safe_route('hr.position.getForSelect') }}">
                             @isset($badge)
                                 @foreach($badge->getAssignmentConditionsPositions() as $position)
                                     <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>
