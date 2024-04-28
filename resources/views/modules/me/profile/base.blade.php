@@ -58,16 +58,20 @@
                 </div>
             </form>
             <form class="content tab-content padding ajax-form" id="mobile-form"
-                  action="/app/profile/savemobile" method="post">
-                <input type="hidden" name="step" value="1">
+                  data-jsc="ajax-form"
+                  data-after-success="refresh"
+                  action="{{ safe_route('core.user.update-mobile') }}"
+                  method="post">
+                @csrf
+                @method('PUT')
                 <div class="row padding flex-column">
                     <div class="col-xl-4 col-md-6">
                         <label class="fw-700">ثبت شماره موبایل</label>
                     </div>
                     <div class="col-xl-4 col-md-6">
                         <div class="input-group" id="mobile-number">
-                            <input type="text" name="mobile" class="ltr" style="letter-spacing: 2px;"
-                                   value="09168167426"
+                            <input type="text" name="input" class="ltr" style="letter-spacing: 2px;"
+                                   value="{{ \App\Core\User\Facades\UserService::user()->mobile }}"
                                    placeholder="۰۹-- --- ----">
                             <i class="si-smartphone max-w-fit"></i>
                         </div>

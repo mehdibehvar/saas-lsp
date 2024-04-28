@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Cache;
 use Shetabit\Multipay\Abstracts\Driver;
 use Shetabit\Multipay\Contracts\ReceiptInterface;
 use Shetabit\Multipay\Invoice;
+use Shetabit\Multipay\Receipt;
 use Shetabit\Multipay\RedirectionForm;
 
 class SnapPay extends Driver
@@ -26,39 +27,16 @@ class SnapPay extends Driver
     }
 
     /**
-     * @throws GuzzleException
-     * @throws SnapPayException
-     */
-    public function isMerchantEligible(): bool
-    {
-        $eligibleData = $this->sendEligibilityRequest();
-        if (!isset($eligibleData['successful']) || !$eligibleData['successful']) {
-            throw SnapPayException::failedResponse(
-                $eligibleData['errorData']['message'] ?? 'امکان پرداخت اقساطی وجود ندارد.'
-            );
-        }
-
-        if (!isset($eligibleData['response']['eligible']) || !$eligibleData['response']['eligible']) {
-            throw SnapPayException::failedResponse(
-                $eligibleData['response']['title_message'] ?? 'امکان پرداخت اقساطی وجود ندارد.'
-            );
-        }
-
-        return true;
-    }
-
-    /**
      * @throws SnapPayException
      * @throws GuzzleException
      */
     public function purchase()
     {
-        $this->isMerchantEligible();
         $paymentDetails = (array)$this->invoice->getDetail('payment_details');
         $paymentDetails['returnURL'] = $this->settings->callbackUrl;
         $paymentDetails['paymentMethodTypeDto'] = 'INSTALLMENT';
         $response = $this->sendPaymentTokenRequest($paymentDetails);
-        if (!isset($response['successful']) || !$response['successful'] | !isset($response['response']['paymentToken'])) {
+        if (!isset($response['successful']) || !$response['successful'] || !isset($response['response']['paymentToken'])) {
             throw SnapPayException::failedResponse(
                 $response['errorData']['message'] ?? 'در حال حاضر درگاه اسنپ پی پاسخگو نمی باشد.'
             );
@@ -115,6 +93,32 @@ class SnapPay extends Driver
         return $response;
     }
 
+    /**
+     * @throws SnapPayException
+     * @throws GuzzleException
+     */
+    public function update()
+    {
+        $response = $this->sendUpdateRequest();
+        if (!isset($response['successful']) || !$response['successful'] || !isset($response['response']['transactionId'])) {
+            throw SnapPayException::failedResponse(
+                $response['errorData']['message'] ?? 'در حال حاضر درگاه اسنپ پی پاسخگو نمی باشد.'
+            );
+        }
+
+        return true;
+    }
+
+    /**
+     * Generate the payment's receipt.
+     *
+     * @return Receipt
+     */
+    protected function createReceipt($referenceId)
+    {
+        return new Receipt('Snappay', $referenceId);
+    }
+
     private function getBasicToken(): string
     {
         $secret = str_replace('amp;', '', $this->settings->client_secret);
@@ -126,7 +130,7 @@ class SnapPay extends Driver
      * @throws GuzzleException
      * @throws SnapPayException
      */
-    private function getBearerToken(): string
+    public function getBearerToken(): string
     {
         $tokenData = $this->getBearerTokenDataWithCache();
         if (!isset($tokenData['access_token'])) {
@@ -186,40 +190,6 @@ class SnapPay extends Driver
     }
 
     /**
-     * @return array
-     * @throws GuzzleException
-     * @throws SnapPayException
-     */
-    private function sendEligibilityRequest(): array
-    {
-        $response = $this->client->request(
-            'GET',
-            $this->settings->merchantEligibleUrl,
-            [
-                'headers' => [
-                    'Authorization' => "Bearer {$this->getBearerToken()}",
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                ],
-                'query' => [
-                    // Convert to rial.
-                    'amount' => $this->invoice->getAmount() * 10
-                ]
-            ]
-        );
-        $response = json_decode($response->getBody()->getContents(), true);
-        $payment = $this->invoice->getDetail('payment');
-        if (null !== $payment) {
-            event(new GatewayResponseReceived(
-                $payment,
-                $response,
-                'Eligibility response at: '.Carbon::now()->format('Y-m-d H:i:s')
-            ));
-        }
-
-        return $response;
-    }
-
-    /**
      * @throws GuzzleException
      * @throws SnapPayException
      */
@@ -262,7 +232,7 @@ class SnapPay extends Driver
             'Content-Type' => 'application/json',
         ];
         $body = compact('paymentToken');
-        $request = new Request('POST', $this->settings->verificationUrl, $headers, json_decode($body));
+        $request = new Request('POST', $this->settings->verificationUrl, $headers, json_encode($body));
         $response = $this->client->sendAsync($request)->wait();
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
@@ -290,7 +260,7 @@ class SnapPay extends Driver
             'Content-Type' => 'application/json',
         ];
         $body = compact('paymentToken');
-        $request = new Request('POST', $this->settings->settleUrl, $headers, json_decode($body));
+        $request = new Request('POST', $this->settings->settleUrl, $headers, json_encode($body));
         $response = $this->client->sendAsync($request)->wait();
         $response = json_decode($response->getBody()->getContents(), true);
         $payment = $this->invoice->getDetail('payment');
@@ -303,5 +273,14 @@ class SnapPay extends Driver
         }
 
         return $response;
+    }
+
+    /**
+     * @throws GuzzleException
+     * @throws SnapPayException
+     */
+    private function sendUpdateRequest(array $paymentDetails)
+    {
+
     }
 }

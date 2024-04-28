@@ -27,29 +27,26 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        $orders = Order::all();
-        $user   = Position::whereNameEn('platform_owner')
-            ->with('employees')
-            ->first()
-            ->employees()
-            ->first()
-            ->user
-        ;
+        $orders   = Order::all();
+        $position = Position::whereNameEn('platform_owner')->first();
+        $user     = $position?->employees->first()->user;
 
-        foreach ($orders as $order) {
-            $statusLogs  = $order->status_logs;
-            $previousLog = null;
-            if (is_array($statusLogs)) {
-                foreach ($statusLogs as $log) {
-                    OrderLog::create([
-                        'creator_id'        => $user->id,
-                        'order_id'          => $order->id,
-                        'type'              => OrderLogType::StatusChange->value,
-                        'previous_status_id'=> null !== $previousLog ? $previousLog['id'] : null,
-                        'current_status_id' => $log['id'],
-                        'comment'           => $log['comment'],
-                    ]);
-                    $previousLog = $log;
+        if ($user) {
+            foreach ($orders as $order) {
+                $statusLogs  = $order->status_logs;
+                $previousLog = null;
+                if (is_array($statusLogs)) {
+                    foreach ($statusLogs as $log) {
+                        OrderLog::create([
+                            'creator_id'         => $user->id,
+                            'order_id'           => $order->id,
+                            'type'               => OrderLogType::StatusChange->value,
+                            'previous_status_id' => null !== $previousLog ? $previousLog['id'] : null,
+                            'current_status_id'  => $log['id'],
+                            'comment'            => $log['comment'],
+                        ]);
+                        $previousLog = $log;
+                    }
                 }
             }
         }
