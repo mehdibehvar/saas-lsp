@@ -149,14 +149,6 @@ export const Utils = {
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
-                    if (authTabContent) {
-                        const registerTab= authTabContent.find('.item.left');
-                        authTabContent.find("[type=button]")
-                        .removeClass("spinner-left");
-                        registerTab.trigger('click'); 
-                        Utils.dumpErrors(response.responseJSON.message);
-                        return
-                     }
                     if (ajaxForm.form.data('stable') === true
                         || response.responseJSON.message.indexOf('الزامی') !== -1
                         || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
@@ -376,14 +368,6 @@ export const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
-                        if (authTabContent) {
-                            const registerTab= authTabContent.find('.item.left');
-                            authTabContent.find("[type=button]")
-                            .removeClass("spinner-left");
-                            registerTab.trigger('click'); 
-                            Utils.dumpErrors(response.responseJSON.message);
-                            return
-                         }
                         if (tag.data('stable') === true
                             || response.responseJSON.message.indexOf('الزامی') !== -1
                             || response.responseJSON.message.indexOf('یافت نشد') !== -1) {

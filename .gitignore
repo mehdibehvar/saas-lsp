@@ -36,3 +36,4 @@ _ide_helper.php
 /public/uploaders
 /public/vendor
 queue.pid
+scanner.log
