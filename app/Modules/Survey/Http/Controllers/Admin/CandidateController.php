@@ -26,19 +26,19 @@ class CandidateController extends Controller
             [
                 'name' => 'محصول آموزشی (ویدیویی)',
                 'namespace' => (new LmsProduct())->table,
-                'route' => route('lms.product.list'),
+                'route' => safe_route('lms.product.list'),
                 'label' => 'title'
             ],
             [
                 'name' => 'دوره آموزشی (HLMS)',
                 'namespace' => (new Course())->table,
-                'route' => route('hlms.course.list'),
+                'route' => safe_route('hlms.course.list'),
                 'label' => 'name_fa',
             ],
             [
                 'name' => 'محصول فروشگاهی',
                 'namespace' => (new ShopProduct())->table,
-                'route' => route('shop.product.list'),
+                'route' => safe_route('shop.product.list'),
                 'label' => 'title_fa',
             ],
         ];
