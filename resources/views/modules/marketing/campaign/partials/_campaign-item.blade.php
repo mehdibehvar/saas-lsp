@@ -17,13 +17,13 @@
             <span class="subtitle sm">تا {{ nice_date($campaign->ends_at) }}</span>
         </div>
         <input class="switch row-icon ms-2" type="checkbox" data-jsc="ajax-request-onChange" data-after-success="refresh"
-               data-ajax='{"route":"{{ route('marketing.campaign.toggleActive', ['campaign' => $campaign->id, '_method' => 'put']) }}"}'
+               data-ajax='{"route":"{{ safe_route('marketing.campaign.toggleActive', ['campaign' => $campaign->id, '_method' => 'put']) }}"}'
                name="is_active" {{ $campaign->is_active ? 'checked' : ''  }}>
-        <a href="{{ route('marketing.campaign.edit', $campaign->id) }}"
+        <a href="{{ safe_route('marketing.campaign.edit', $campaign->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
         <span data-jsc="footer.details" class="row-icon btn-circle sm si-info" data-tooltip="جزئیات کمپین"></span>
         <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-           data-modal='{"action":"{{ route('marketing.campaign.delete', $campaign->id) }}","method":"delete","backurl":"{{ route('marketing.campaign.list') }}","header":"حذف کمپین","message":"آیا قصد دارید این کمپین را حذف کنید؟","btn":"حذف"}'></a>
+           data-modal='{"action":"{{ safe_route('marketing.campaign.delete', $campaign->id) }}","method":"delete","backurl":"{{ safe_route('marketing.campaign.list') }}","header":"حذف کمپین","message":"آیا قصد دارید این کمپین را حذف کنید؟","btn":"حذف"}'></a>
     </div>
 
     <div class="footer details" style="display: none;">

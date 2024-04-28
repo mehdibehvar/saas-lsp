@@ -127,7 +127,7 @@
                         class="content collapse-content padding-x padding-bottom"
                     >
                         <div class="row">
-                            <form action="{{ route('shop.order.store-log', $order->id) }}" method="post"
+                            <form action="{{ safe_route('shop.order.store-log', $order->id) }}" method="post"
                                   data-jsc="ajax-form" data-after-success="refresh">
                                 @csrf
 

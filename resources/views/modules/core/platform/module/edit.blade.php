@@ -18,7 +18,7 @@
             </div>
             <div class="content tab-content padding active">
                 <form class="ajax-form" method="post"
-                      action="{{ route('platform.module.update',['module' => $module->id]) }}"
+                      action="{{ safe_route('platform.module.update',['module' => $module->id]) }}"
                       data-after-success="refresh"
                       data-jsc="ajax-form">
                     @csrf

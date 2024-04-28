@@ -13,7 +13,7 @@
                     </div>
                 </span>
             @else
-                <a href="{{ route('cms.hook.edit', $hook->id) }}" class="d-flex gap-1">
+                <a href="{{ safe_route('cms.hook.edit', $hook->id) }}" class="d-flex gap-1">
                     <i class="icon si-external-link-r text-warning"></i>
                     {{ $hook->status->toPersian() }}
                 </a>

@@ -1,5 +1,5 @@
 <form method="POST"
-      action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}"
+      action="{{ $coupon ? safe_route('salesflow.coupon.update', $coupon->id) : safe_route('salesflow.coupon.store') }}"
       class="row" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
@@ -43,21 +43,21 @@
                 <label for="applicable_users">فقط برای کاربران خاص</label>
                 <select name="applicable_users[]" multiple id="applicable_users"
                         class="select2-template" data-template="users"
-                        data-ajax_url="{{ route('core.user.getForSelect') }}"></select>
+                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
             </div>
         </div>
         <div class="col-12">
             <div class="input-group">
                 <label for="applicable_products">فقط برای این محصولات</label>
                 <select name="applicable_entities[]" multiple id="applicable_products"
-                        data-ajax_url="{{ route('getAvailableForPurchase') }}" class="select2-standard"></select>
+                        data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" class="select2-standard"></select>
             </div>
         </div>
         <div class="col-12">
             <div class="input-group">
                 <label for="must_have_products">فقط برای کاربران دارنده این محصولات</label>
                 <select name="must_have_entities[]" multiple id="must_have_products"
-                        data-ajax_url="{{ route('getAvailableForPurchase') }}" class="select2-standard"></select>
+                        data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" class="select2-standard"></select>
             </div>
         </div>
     @endif

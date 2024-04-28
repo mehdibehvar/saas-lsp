@@ -17,7 +17,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{ route('api.lms.product.save') }}"
+            <form class="content padding ajax-form" method="post" action="{{ safe_route('api.lms.product.save') }}"
                 data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"

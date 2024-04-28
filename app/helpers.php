@@ -554,7 +554,7 @@ if (!function_exists('safe_route')) {
     function safe_route($name, $parameters = [], $absolute = true): string
     {
         if (!Route::has($name)){
-            return '#';
+            return '#route-not-found-check-related-module?'.$name;
         }
         return route($name,$parameters,$absolute);
     }

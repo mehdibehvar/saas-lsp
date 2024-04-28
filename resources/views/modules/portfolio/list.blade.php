@@ -32,12 +32,12 @@
                 </div>
 
                 <div class="col-md-4 ltr me-auto d-flex">
-                    <a href="{{ route('portfolio.add') }}" class="btn btn-success sm m-1">
+                    <a href="{{ safe_route('portfolio.add') }}" class="btn btn-success sm m-1">
                         <i class="si-plus-r"></i>
                         افزودن پروژه
                     </a>
 
-                    <a href="{{ route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success sm m-1" target="_blank">
+                    <a href="{{ safe_route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success sm m-1" target="_blank">
                         <i class="si-plus-r"></i>
                         افزودن ویژگی
                     </a>

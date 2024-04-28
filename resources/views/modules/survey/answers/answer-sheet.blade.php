@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [route('survey.list')=>'پرسشنامه‌ها',
-        route('survey.answer.list')=>'لیست پاسخنامه',
+        safe_route('survey.answer.list')=>'لیست پاسخنامه',
         'پاسخنامه '])
     @endcomponent
 @endsection
@@ -19,7 +19,7 @@
                 </div>
             </div>
             <div class="content padding-x">
-                <form action="{{route('survey.answer.update',$answersheet->id)}}" method="post">
+                <form action="{{safe_route('survey.answer.update',$answersheet->id)}}" method="post">
                     @csrf
                     @forelse($answersheet->real_answers as $answer)
                         <div class="d-flex justify-content-between align-items-baseline">
@@ -139,7 +139,7 @@
                                 @forelse($answersheet->candidate_scores as $candidate)
                                     <label>
                                         <a target="_blank"
-                                           href="{{route('survey.candidate.edit',$candidate['id'])}}"><span
+                                           href="{{safe_route('survey.candidate.edit',$candidate['id'])}}"><span
                                                 class="d-flex align-items-center gap-2 truncate {{ $candidate['is_recommend'] ? 'text-primary fw-600' : 'text-secondary-50' }}"><i
                                                     class="si-link-2-r"></i>{{$candidate['title']}}</span></a>
 

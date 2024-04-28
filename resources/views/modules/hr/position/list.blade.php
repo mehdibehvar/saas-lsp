@@ -11,7 +11,7 @@
             <div class="header row">
                 @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2 text-start','input_class' => ''])
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 me-auto d-none d-sm-inline filter-content">
-                    <a href="{{ route('hr.position.add') }}" class="btn-success sm w-100 float-start">
+                    <a href="{{ safe_route('hr.position.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         افزودن پوزیشن‌ شغلی
                     </a>

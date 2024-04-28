@@ -1,7 +1,7 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
       action="{{ isset($giftUnlockCondition) ?
-                    route('gamification.giftUnlockCondition.update', ['gift' => $gift->id, 'giftUnlockCondition' => $giftUnlockCondition->id])
-                    : route('gamification.giftUnlockCondition.list', $gift->id) }}">
+                    safe_route('gamification.giftUnlockCondition.update', ['gift' => $gift->id, 'giftUnlockCondition' => $giftUnlockCondition->id])
+                    : safe_route('gamification.giftUnlockCondition.list', $gift->id) }}">
     @csrf
 
     <div class="row align-items-center list-row-simple pb-3 m-0">
@@ -10,7 +10,7 @@
                 <label>رویداد</label>
                 <select name="event" id="event" data-jsc="ajax-request-onChange" class="select2"
                         data-after-success="replace" data-target="#giftUnlockConditionForm"
-                        data-ajax_request='{"route":"{{ route('gamification.giftUnlockCondition.updateForm', ['gift' => $gift->id]) }}"}'>
+                        data-ajax_request='{"route":"{{ safe_route('gamification.giftUnlockCondition.updateForm', ['gift' => $gift->id]) }}"}'>
                     <option value="">انتخاب رویداد</option>
                     @foreach($events as $id => $name_fa)
                         <option value="{{ $id }}" {{ old('event') == $id ||

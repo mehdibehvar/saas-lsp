@@ -1,6 +1,6 @@
 <div class="content tab-content">
     <div class="row">
-        <form action="{{ route('okb.reports.filterMostVisitedTopics') }}" method="post"
+        <form action="{{ safe_route('okb.reports.filterMostVisitedTopics') }}" method="post"
               data-jsc="ajax-form" data-after-success="replace" data-target="#most-visited-topic"
               class="col-12 padding-x">
             @csrf

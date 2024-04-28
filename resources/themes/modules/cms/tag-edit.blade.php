@@ -30,7 +30,7 @@
                     <h5 class="text-success">{{session('success')}}</h5>
                 </div>
             @endif
-            <form action="{{route('cms.tags.update',$tag->id)}}" method="post">
+            <form action="{{safe_route('cms.tags.update',$tag->id)}}" method="post">
                 @csrf
                 @method('PUT')
                 <div class="mb-3">

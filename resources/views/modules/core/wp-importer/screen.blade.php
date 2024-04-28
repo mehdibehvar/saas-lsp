@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="content padding-y">
-                <form method="post" action="{{ route('core.wp.importer.store') }}"
+                <form method="post" action="{{ safe_route('core.wp.importer.store') }}"
                       class="list-row-simple collapse collapsed mb-5">
                     @csrf
                     <div class="row align-items-center">
@@ -61,7 +61,7 @@
         <script type="module">
             setInterval(function () {
                 $.ajax({
-                    url: '{{ route('core.wp.importer.updateTimelines', $site->id) }}',
+                    url: '{{ safe_route('core.wp.importer.updateTimelines', $site->id) }}',
                     data: {"_token": "{{ csrf_token() }}"},
                     method: 'POST',
                     success: function (response) {

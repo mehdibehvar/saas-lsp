@@ -1,5 +1,5 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh"
-      data-jsc="ajax-form" action="{{ isset($massNotification) ? route('core.mass-notifications.update', $massNotification->id) : route('core.mass-notifications.store') }}">
+      data-jsc="ajax-form" action="{{ isset($massNotification) ? safe_route('core.mass-notifications.update', $massNotification->id) : safe_route('core.mass-notifications.store') }}">
     @csrf
 <section class="padding">
     <div class="wizard tabs content-transparent">
@@ -60,7 +60,7 @@
 </section>
 </form>
 <form class="d-none" enctype="multipart/form-data" method="post" data-after-success="refresh"
-      data-jsc="ajax-form" action="{{ isset($massNotification) ? route('core.mass-notifications.update', $massNotification->id) : route('core.mass-notifications.store') }}">
+      data-jsc="ajax-form" action="{{ isset($massNotification) ? safe_route('core.mass-notifications.update', $massNotification->id) : safe_route('core.mass-notifications.store') }}">
     @csrf
 
     <section data-jsc="tabs">

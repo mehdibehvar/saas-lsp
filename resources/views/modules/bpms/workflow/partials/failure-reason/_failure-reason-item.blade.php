@@ -8,7 +8,7 @@
             </div>
             <span data-jsc="footer.edit-form" data-tooltip="ویرایش" class="row-icon btn-circle sm si-edit-3"></span>
             <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-                  data-modal='{"action":"{{ route('bpms.failureReason.delete', ['workflow' => $workflow->id, 'failureReason' => $failureReason->id]) }}","header":"حذف دلیل شکست","message":"آیا قصد دارید این دلیل شکست را حذف کنید؟","btn":"حذف"}'></span>
+                  data-modal='{"action":"{{ safe_route('bpms.failureReason.delete', ['workflow' => $workflow->id, 'failureReason' => $failureReason->id]) }}","header":"حذف دلیل شکست","message":"آیا قصد دارید این دلیل شکست را حذف کنید؟","btn":"حذف"}'></span>
         </div>
         <div class="footer edit-form" style="display: none;">
             <div class="mt-3">

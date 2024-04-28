@@ -6,7 +6,7 @@
         <div class="input-group">
             <label for="faculty_id">کاربر</label>
             <select name="faculty_id[]" class="{{!isset($id) ? 'user-faculty-temp' : 'user-faculty'}}" data-template="users"
-                    data-ajax_url="{{ route('core.user.getForSelect') }}">
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                 @if (isset($id))
                     <option value="{{ $id }}" selected>{{ $name }}</option>
                 @endif

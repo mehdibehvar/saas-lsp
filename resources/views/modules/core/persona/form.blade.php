@@ -19,10 +19,10 @@
             </div>
             <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh"
                   data-jsc="ajax-form"
-                  action="{{ isset($persona) ? route('core.persona.update', $persona->id) : route('core.persona.store') }}">
+                  action="{{ isset($persona) ? safe_route('core.persona.update', $persona->id) : safe_route('core.persona.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                <input type="hidden" name="backurl" value="{{ route('core.persona.list') }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('core.persona.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-12">

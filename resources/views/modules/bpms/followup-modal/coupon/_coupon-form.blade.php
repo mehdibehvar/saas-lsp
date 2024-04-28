@@ -1,5 +1,5 @@
 <form method="POST"
-      action="{{ $coupon ? route('salesflow.coupon.update', ['coupon' => $coupon->id]) : route('bpms.workflow.followup.coupon', ['task' => $task->id]) }}"
+      action="{{ $coupon ? safe_route('salesflow.coupon.update', ['coupon' => $coupon->id]) : safe_route('bpms.workflow.followup.coupon', ['task' => $task->id]) }}"
       class="row coupon-form {{ !$coupon ? 'new' : '' }}" data-jsc="ajax-form" data-after-success="closure"
       data-fn="reloadCurrentTask" data-tab="coupons">
     @csrf
@@ -45,7 +45,7 @@
             <div class="input-group">
                 <label for="applicable_products">فقط برای محصولات خاص</label>
                 <select name="applicable_entities[]" multiple class="select2-standard"
-                        data-ajax_url="{{ route('getAvailableForPurchase') }}">
+                        data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                     @if($task->entity)
                         <option selected
                                 value="{{ $task->entity->getMorphClass() }},{{ $task->entity->id }}">{{ $task->getEntityTitle() }}</option>

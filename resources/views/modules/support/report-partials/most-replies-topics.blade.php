@@ -1,6 +1,6 @@
 <div class="content tab-content">
     <div class="row">
-        <form action="{{ route('support.reports.filterMostRepliesTopics') }}" method="post"
+        <form action="{{ safe_route('support.reports.filterMostRepliesTopics') }}" method="post"
               data-jsc="ajax-form" data-after-success="replace" data-target="#most-replies-topics"
               class="col-12 padding-x">
             @csrf

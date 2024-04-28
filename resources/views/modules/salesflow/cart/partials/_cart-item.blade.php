@@ -35,17 +35,17 @@
                 {{ nice_date($cart->created_at, '%d %B Y h:i') }}
             </span>
         </span>
-        {{--        <a href="{{ route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
+        {{--        <a href="{{ safe_route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
         @if($item->entity_type === 'shop_products')
-            <a href="{{ route('shop.order.list', ['s' => $cart->user->email]) }}"
+            <a href="{{ safe_route('shop.order.list', ['s' => $cart->user->email]) }}"
            class="row-icon btn-circle sm si-video-library" data-tooltip="تمام محصولات خریداری شده کاربر"
            target="_blank"></a>
         @elseif($item->entity_type === 'lms_products')
-            <a href="{{ route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
+            <a href="{{ safe_route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
            class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
            target="_blank"></a>
         @else
-            <a href="{{ route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
+            <a href="{{ safe_route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
            class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
            target="_blank"></a>
         @endif

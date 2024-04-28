@@ -1,5 +1,5 @@
 <div class="card wizard-item card-verification {{ $class ?? '' }}">
-    <form action="{{ route('auth.login') }}" method="post" class="card card-verification"
+    <form action="{{ safe_route('auth.login') }}" method="post" class="card card-verification"
           data-jsc="ajax-form" data-after-success="refresh" id="verification-form">
         @csrf
         <input type="hidden" name="backurl" value="{{ url('') }}">
@@ -26,7 +26,7 @@
     </form>
 
     @if(setting('can_user_logged_in_with_password'))
-        <form method="post" action="{{ route('auth.pre.login') }} "
+        <form method="post" action="{{ safe_route('auth.pre.login') }} "
               data-jsc="ajax-form" data-stable="true" style="margin-top: -.75rem"
               data-after-success="wizard" data-wizard=".card-login">
             @csrf

@@ -4,7 +4,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-                route('hr.employees.list') => 'کارکنان',$title])
+                safe_route('hr.employees.list') => 'کارکنان',$title])
     @endcomponent
 @endsection
 @section('content')
@@ -19,7 +19,7 @@
                 </div>
             </div>
             <form class="content ajax-form" enctype="multipart/form-data" method="post"
-                  action="{{ route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
+                  action="{{ safe_route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
                 @csrf
                 <input type="hidden" name="employee_id" value="{{ $employee['id'] ?? '' }}">
                 <div class="row padding-x pt-lg-5 pt-4 justify-content-center">
@@ -30,13 +30,13 @@
                                 <div class="input-group">
                                     @if(request()->is('*/edit'))
                                         <select name="user_id" class="select2-template" data-template="users"
-                                                data-ajax_url="{{ route('core.user.getForSelect') }}">
+                                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                                             <option value="{{ $employee['user']->id }}" selected>{{ $employee['user']->real_name }} - {{ $employee['user']->email }}</option>
                                         </select>
                                     @else
                                         <label>انتخاب کاربر</label>
                                         <select name="user_id" class="select2-template" data-template="users"
-                                                data-ajax_url="{{ route('core.user.getForSelect') }}"></select>
+                                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
                                     @endif
                                 </div>
                             </div>
@@ -164,7 +164,7 @@
                                 <div class="input-group">
                                     <label>سرپرست</label>
                                     <select name="supervisor" id="employees_list" class="select2-standard"
-                                            data-ajax_url="{{ route('hr.employees.getForSelect') }}">
+                                            data-ajax_url="{{ safe_route('hr.employees.getForSelect') }}">
                                         <option value="{{ $employee['supervisor_employee_id'] }}"
                                             >{{ $employee['supervisor']?->full_name ?? '' }}</option>
                                     </select>

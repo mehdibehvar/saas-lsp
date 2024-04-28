@@ -1,4 +1,4 @@
-<form class="modal sm" id="import" action="{{ route('accounting.account.import') }}" enctype="multipart/form-data" method="POST">
+<form class="modal sm" id="import" action="{{ safe_route('accounting.account.import') }}" enctype="multipart/form-data" method="POST">
     @csrf
     <div class="card">
         <div class="header">

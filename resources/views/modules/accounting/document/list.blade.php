@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-10 d-flex align-items-center">
-                    <form action="{{ route('accounting.document.list') }}" class="row" data-jsc="submit-onChange">
+                    <form action="{{ safe_route('accounting.document.list') }}" class="row" data-jsc="submit-onChange">
                         <select name="type" id="type" class="sm" style="min-width: 120px">
                             <option value="">فیلتر نوع</option>
                             @foreach(\App\Modules\Accounting\Enums\DocumentType::cases() as $type)
@@ -22,7 +22,7 @@
                     @include('Component::search-box', ['parent_class' => 'position-relative me-3','input_class' => ''])
                 </div>
                 <div class="col-2 ltr filter-content">
-                    <a href="{{ route('accounting.document.add') }}" class="btn-outline-secondary sm btn-success">
+                    <a href="{{ safe_route('accounting.document.add') }}" class="btn-outline-secondary sm btn-success">
                         ایجاد سند جدید
                     </a>
                 </div>

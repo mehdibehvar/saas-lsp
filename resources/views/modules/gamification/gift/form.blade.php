@@ -9,7 +9,7 @@
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
-          action="{{ isset($gift) ? route('gamification.gift.update', $gift->id) :route('gamification.gift.store') }}">
+          action="{{ isset($gift) ? safe_route('gamification.gift.update', $gift->id) :route('gamification.gift.store') }}">
         <section data-jsc="tabs">
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -30,7 +30,7 @@
                 <div class="me-auto">
                     @isset($gift)
                         <a href="#" class="btn btn-outline-danger sm ms-3" data-jsc="modal#action-modal"
-                           data-modal='{"action":"{{ route('gamification.gift.delete', $gift->id) }}","header":"حذف هدیه","message":"آیا قصد دارید این هدیه را حذف کنید؟","btn":"حذف"}'>
+                           data-modal='{"action":"{{ safe_route('gamification.gift.delete', $gift->id) }}","header":"حذف هدیه","message":"آیا قصد دارید این هدیه را حذف کنید؟","btn":"حذف"}'>
                             حذف هدیه</a>
                     @endisset
                 </div>

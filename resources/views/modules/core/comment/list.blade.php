@@ -24,7 +24,7 @@
                         <div class="list-separator sm responsive">
                             <a class="fa-number @if(empty(request()->get('status'))) current
                                @endif "
-                               href="{{ route('core.comment.list', ['et' => request()->get('et'), 'ei' => request()->get('ei'), 'menu' => request()->get('menu')]) }}">
+                               href="{{ safe_route('core.comment.list', ['et' => request()->get('et'), 'ei' => request()->get('ei'), 'menu' => request()->get('menu')]) }}">
                                 همه
                                 <span>({{ $allCommentsCount->sum() }})</span>
                             </a>

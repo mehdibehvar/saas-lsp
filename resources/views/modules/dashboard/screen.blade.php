@@ -16,7 +16,7 @@
 
             @foreach ($widgets as $widget)
                 <v-widget-manager
-                    url="{{ route('dashboard.widget', ['dashboard' => $currentDashboard, 'widget' => $widget]) }}">
+                    url="{{ safe_route('dashboard.widget', ['dashboard' => $currentDashboard, 'widget' => $widget]) }}">
                 </v-widget-manager>
             @endforeach
         </section>

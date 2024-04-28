@@ -1,5 +1,5 @@
 <form class="modal sm" id="modal-create-user" data-jsc="ajax-form" data-after-success="refresh" method="POST"
-      action="{{ route('core.user.create') }}">
+      action="{{ safe_route('core.user.create') }}">
     @csrf
     <div class="card">
         <div class="header">
@@ -26,11 +26,11 @@
             </div>
             <div class="input-group">
                 <label>نقش کاربر</label>
-                <select name="position_id"  class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect', ['key' => 'id']) }}"></select>
+                <select name="position_id"  class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect', ['key' => 'id']) }}"></select>
             </div>
             <div class="input-group">
                 <label>نقش های جایگزین</label>
-                <select name="other_positions[]" multiple class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect', ['key' => 'id']) }}"></select>
+                <select name="other_positions[]" multiple class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect', ['key' => 'id']) }}"></select>
             </div>
             <label class="mt-3">
                 <input type="checkbox" name="got_acceptance_to_create_user">

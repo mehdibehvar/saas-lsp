@@ -23,7 +23,7 @@
                     </div>
                 @endif
                 <form class="ajax-form mt-2" method="post"
-                      action="{{ route('lms.enrollment.import', ['type' => request()->get('type'), 'menu' => request()->get('menu')]) }}"
+                      action="{{ safe_route('lms.enrollment.import', ['type' => request()->get('type'), 'menu' => request()->get('menu')]) }}"
                       enctype="multipart/form-data">
                     @csrf
                     <div class="col-12 mb-3">

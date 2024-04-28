@@ -3,8 +3,8 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-                route('gamification.unit.list') => 'واحدهای امتیازی',
-                route('gamification.unitAssignmentCondition.list', $unit->id) => 'شرایط اختصاص واحد '.$unit->name_fa,
+                safe_route('gamification.unit.list') => 'واحدهای امتیازی',
+                safe_route('gamification.unitAssignmentCondition.list', $unit->id) => 'شرایط اختصاص واحد '.$unit->name_fa,
                 'ویرایش '.($unitAssignmentCondition->payload['description'] ?? 'شرایط')
      ])
     @endcomponent

@@ -24,7 +24,7 @@
                 <div class="content">
                     <div class="list hoverable-list inline">
                         @foreach($relatedTopics as $t)
-                            <a href="{{ route('okb.topic.screen', $t->id) }}">
+                            <a href="{{ safe_route('okb.topic.screen', $t->id) }}">
                                 <i class="icon si-chart-bar-r"></i>
                                 <span class="">{{ $t->title }}
                             <span class="info">({{ $t->likes }} ♥)</span></span>

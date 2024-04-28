@@ -14,10 +14,10 @@
                     <a href="#" data-jsc="modal#modal-create-user" class="btn-circle si-plus-square sm"
                        data-tooltip="ایجاد کاربر جدید">
                     </a>
-                    <a href="{{ route('core.user.import') }}" class="btn-circle sm si-import-2"
+                    <a href="{{ safe_route('core.user.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی کاربران"></a>
                     @if(auth()->user()->hasPosition('platform_owner'))
-                        <a href="{{ route('core.role.list') }}" class="btn-circle si-shield-check sm"
+                        <a href="{{ safe_route('core.role.list') }}" class="btn-circle si-shield-check sm"
                            data-tooltip="نقش‌های کاربری"></a>
                     @endif
                 </div>
