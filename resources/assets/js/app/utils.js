@@ -3,7 +3,7 @@ import { prependGallery } from "./utilities/prependGallery";
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
-
+const authTabContent=$("#auth-tab-content");
 export const Utils = {
     handleAjaxForm: function (ajaxForm) {
         const isVthree=checkVThree(ajaxForm.form.attr('action'));
@@ -368,6 +368,13 @@ export const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
+                        if (authTabContent) {
+                            const registerTab= authTabContent.find('.item.left');
+                            authTabContent.find("[type=button]")
+                            .removeClass("spinner-left");
+                            registerTab.trigger('click'); 
+                            return
+                         }
                         if (tag.data('stable') === true
                             || response.responseJSON.message.indexOf('الزامی') !== -1
                             || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
