@@ -176,7 +176,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
                 'email'         => $data['email']         ?? null,
                 'national_code' => $data['national_code'] ?? null,
                 'username'      => $data['username']      ?? null,
-                'display_name'  => $data['name']          ?? ($data['display_name'] ?? null),
+                'display_name'  => $data['name']          ?? ($data['display_name'] ?? $data['real_name'] ?? null),
                 'real_name'     => $data['real_name']     ?? ($data['name'] ?? $data['display_name'] ?? null),
                 'password'      => isset($data['password']) ? Hash::make($data['password']) : null,
                 'created_at'    => now(),
