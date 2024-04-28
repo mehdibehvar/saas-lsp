@@ -42,6 +42,7 @@ class PayFlowManager
             return $this->handleInvalidHash($redirectUrl);
         }
 
+        $this->payment->increment('try_count');
         if (0 === $this->payment->amount) {
             return $this->handleZeroAmountPayment($redirectUrl);
         }

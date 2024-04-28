@@ -407,6 +407,14 @@ return [
                 'SNAP_PAY_SETTLE_URL',
                 'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/settle'
             ),
+            'cancelUrl' => env(
+                'SNAP_PAY_CANCEL_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/cancel'
+            ),
+            'updateUrl' => env(
+                'SNAP_PAY_UPDATE_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/update'
+            ),
             'feePercentage' => env('SNAP_PAY_FEE_PERCENTAGE', 15),
             'callbackUrl' => '',
             'username' => '',

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\VerifyCsrfToken;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Http\Controllers\GatewayController;
@@ -43,6 +44,14 @@ Route::prefix('salesflow/payment')
         Route::get('list', [PaymentController::class, 'list'])
             ->can('viewAny', Payment::class)
             ->name('list');
+
+        Route::post('{payment}/cancel-snap-pay', [PaymentController::class, 'cancelSnapPay'])
+            ->can('update', 'payment')
+            ->name('cancelSnapPay');
+
+        Route::post('{payment}/update-snap-pay', [PaymentController::class, 'updateSnapPay'])
+            ->can('update', 'payment')
+            ->name('updateSnapPay');
     });
 
 // Pay routes
@@ -53,7 +62,8 @@ Route::prefix('salesflow/payment/{payment}')
             ->name('pay');
 
         Route::any('verify', [PaymentController::class, 'verify'])
-            ->name('verify');
+            ->name('verify')
+            ->withoutMiddleware(VerifyCsrfToken::class);
     });
 
 // Quick pay routes
