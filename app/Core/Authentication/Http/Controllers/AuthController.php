@@ -13,6 +13,7 @@ use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\URLTools;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
@@ -48,8 +49,7 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        $request['input'] = number_to_en(trim(str_replace(['+980','+098','+98'], ['0','0','0'], $request->get('input'))));
-
+        $request['input'] = StringUtility::transformMobile( $request->get('input'));
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -79,9 +79,10 @@ class AuthController
         // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
         if ($request->has('mobile')) {
             $request->merge([
-                'mobile' => number_to_en(trim(str_replace(['+980','+098','+98'], ['0','0','0'], $request->get('mobile'))))
+                'mobile' => StringUtility::transformMobile($request->get('mobile'))
             ]);
         }
+
         $validator = RegisterValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
