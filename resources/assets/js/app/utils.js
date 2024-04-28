@@ -3,7 +3,6 @@ import { prependGallery } from "./utilities/prependGallery";
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
-const authTabContent=$("#auth-tab-content");
 export const Utils = {
     handleAjaxForm: function (ajaxForm) {
         const isVthree=checkVThree(ajaxForm.form.attr('action'));
