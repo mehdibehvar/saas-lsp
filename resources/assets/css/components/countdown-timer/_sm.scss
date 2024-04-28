@@ -1,0 +1,14 @@
+.countdown {
+    gap: 4px !important;
+    > * {
+      min-width: 60px;
+      .countdown-title {
+        font-size: 18px !important;
+        line-height: 22px !important;
+      }
+      .countdown-subtitle {
+        font-size: 14px !important;
+      }
+    }
+  }
+  

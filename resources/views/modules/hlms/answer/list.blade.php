@@ -14,7 +14,7 @@
                     <div class="row">
 
                         <div class="col-4">
-                            <form action="{{ route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
+                            <form action="{{ safe_route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
                                 <select name="course" id="course" class="select2 w-100" data-placeholder="فیلتر دوره ها">
                                     <option value=""></option>
                                     @foreach ($courses as $id => $name)
@@ -26,17 +26,17 @@
                         </div>
 
                         <div class="col-4">
-                            <form action="{{ route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
+                            <form action="{{ safe_route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
                                 <select class="select2-standard" data-template="users"
-                                    data-ajax-url="{{ route('hlms.subscription.getForSelect') }}"
+                                    data-ajax-url="{{ safe_route('hlms.subscription.getForSelect') }}"
                                     data-placeholder="فیلتر دانش‌ پذیران"></select>
                             </form>
                         </div>
 
                         <div class="col-4">
-                            <form action="{{ route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
+                            <form action="{{ safe_route('hlms.answersheet.list') }}" class="row" data-jsc="submit-onChange">
                                 <select name="question" class="select2-standard"
-                                    data-ajax-url="{{ route('core.quiz.question.getForSelect', ['et' => ' hlms_sections']) }}"
+                                    data-ajax-url="{{ safe_route('core.quiz.question.getForSelect', ['et' => ' hlms_sections']) }}"
                                     data-placeholder="فیلتر سوالات">
                                 </select>
                             </form>
@@ -46,7 +46,7 @@
                 <div class="col-lg-6 col-sm-4 col-4 me-auto d-flex">
                     <div class="me-auto" id="question-type-filter">
                         @foreach (\App\Core\Quiz\Enums\QuestionType::cases() as $case)
-                            <label class="me-2 fs-14" data-baseurl="{{ route('hlms.answersheet.list') }}">
+                            <label class="me-2 fs-14" data-baseurl="{{ safe_route('hlms.answersheet.list') }}">
                                 <input type="checkbox" name="type" {{ in_array($case->value, $types) ? 'checked' : '' }}
                                     value="{{ $case->value }}">
                                 <span>{{ $case->toPersian() }}</span>

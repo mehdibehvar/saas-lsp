@@ -12,8 +12,8 @@
 
         <div class="d-flex align-items-center">
             <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.eventNotification.delete', $config->id) }}","backurl":"{{ route('core.eventNotification.list') }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
-            <a href="{{ route('core.eventNotification.edit', $config->id) }}"
+               data-modal='{"action":"{{ safe_route('core.eventNotification.delete', $config->id) }}","backurl":"{{ safe_route('core.eventNotification.list') }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این نوتیفیکیشن را حذف کنید؟","btn":"حذف"}'></a>
+            <a href="{{ safe_route('core.eventNotification.edit', $config->id) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>

@@ -7,7 +7,7 @@
                 data-jsc="ajax-request"
                 data-stable="true"
                 data-method="PUT"
-                data-ajax='{"route": "{{ route('course.complete-item', [$startItemTransformer['product']->slug, $startItemTransformer['item']->id]) }}","rate":"{{ $emojis['value'] }}"}'
+                data-ajax='{"route": "{{ safe_route('course.complete-item', [$startItemTransformer['product']->slug, $startItemTransformer['item']->id]) }}","rate":"{{ $emojis['value'] }}"}'
                 data-after-success="closure"
                 data-fn="videoFeedbackSave"
             >

@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.location.address.save')}}">
+      action="{{safe_route('core.location.address.save')}}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-    <input type="hidden" name="backurl" value="{{ route('core.location.address.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.location.address.list') }}">
     @isset($address)
         <input type="hidden" name="address_id" value="{{$address->id}}">
     @endisset
@@ -11,7 +11,7 @@
         <div class="input-group">
             <label for="users">کاربر</label>
             <select name="user_id" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('core.user.getForSelect') }}">
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                 @isset($address)
                     <option value="{{ $address->user_id }}"
                             selected="selected">{{ $address->user->display_name }}</option>
@@ -23,7 +23,7 @@
         <div class="input-group">
             <label for="cities">شهر</label>
             <select name="city_id" class="select2-standard"
-                    data-ajax_url="{{ route('core.location.city.getForSelect') }}">
+                    data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
                 @isset($address)
                     <option value="{{$address->city_id}}"
                             selected="selected">{{$address->city->name}}</option>

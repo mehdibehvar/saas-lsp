@@ -18,9 +18,9 @@
             </div>
             <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh"
                   data-jsc="ajax-form"
-                  action="{{ route('platform.icon.update', $icon->id) }}">
+                  action="{{ safe_route('platform.icon.update', $icon->id) }}">
                 @csrf
-                <input type="hidden" name="backurl" value="{{ route('platform.icon.list') }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('platform.icon.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-12 text-center">

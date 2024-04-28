@@ -10,7 +10,7 @@
         <section>
             <div class="header row">
                 <div class="col-lg-2 col-sm-2 col-2">
-                    <a class="btn-success sm w-100" href="{{ route('core.announcement.add') }}">افزودن</a>
+                    <a class="btn-success sm w-100" href="{{ safe_route('core.announcement.add') }}">افزودن</a>
                 </div>
                 @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
             </div>

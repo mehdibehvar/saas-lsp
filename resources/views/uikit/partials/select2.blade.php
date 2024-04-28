@@ -18,7 +18,7 @@
                     <label>دریافت کنندگان مجاز</label>
                     <select id="owner_candidates" name="distribution_plan[owner_candidates][]"
                            class="select2-standard"
-                            data-ajax_url="{{ route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                            data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
 
                     </select>
                 </div>
@@ -34,7 +34,7 @@
                 <div class="input-group">
                     <label>کاربران</label>
                     <select name="user_id[]" id="users_list" data-placeholder="انتخاب کاربر" class="select2-template"
-                        data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
+                        data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                     </select>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <div class="input-group">
                     <label>کاربران</label>
                     <select name="user_id[]" multiple data-placeholder="انتخاب کاربر" class="select2-template"
-                        data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
+                        data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                     </select>
                 </div>
             </div>
@@ -65,7 +65,7 @@
                     <label>کاربران</label>
                     <select data-placeholder="پیگیری کننده‌ها" name="owner" class="select2-template"
                         data-template="simple-users"
-                        data-ajax_url="{{ route('core.user.getForSelect') }}"
+                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}"
                         data-class="sm b-0" data-dropdown-class="b-0">
                     </select>
                 </div>
@@ -83,7 +83,7 @@
                     <select name="icon_class"
                      class="select2-template"
                      data-template="with-icon"
-                     data-ajax-url="{{ route('platform.icon.getForSelect') }}"
+                     data-ajax-url="{{ safe_route('platform.icon.getForSelect') }}"
 
                      >
 

@@ -9,7 +9,7 @@
 @section('content')
     <form class="dash-content" enctype="multipart/form-data" method="post"
           data-after-success="refresh" data-jsc="ajax-form"
-          action="{{ isset($badge) ? route('gamification.badge.update', $badge->id) :route('gamification.badge.store') }}">
+          action="{{ isset($badge) ? safe_route('gamification.badge.update', $badge->id) :route('gamification.badge.store') }}">
         <section data-jsc="tabs">
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -30,10 +30,10 @@
                 <div class="me-auto">
                     @isset($badge)
                         <a href="#" class="btn btn-outline-danger sm" data-jsc="modal#action-modal"
-                           data-modal='{"action":"{{ route('gamification.badge.delete', $badge->id) }}","header":"حذف نشان","message":"آیا قصد دارید این نشان را حذف کنید؟","btn":"حذف"}'>
+                           data-modal='{"action":"{{ safe_route('gamification.badge.delete', $badge->id) }}","header":"حذف نشان","message":"آیا قصد دارید این نشان را حذف کنید؟","btn":"حذف"}'>
                             حذف نشان</a>
                     @endisset
-                    <a href="{{ route('gamification.badge.list') }}"
+                    <a href="{{ safe_route('gamification.badge.list') }}"
                        class="btn btn-outline-secondary sm ms-3">بازگشت</a>
                 </div>
             </div>

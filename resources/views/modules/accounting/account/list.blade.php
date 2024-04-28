@@ -25,7 +25,7 @@
                 </div>
                 <div class="mt-4 d-flex padding">
                     <div class="me-auto d-flex align-items-center">
-                        <form action="{{ route('accounting.account.export') }}" class="ms-2" method="post">
+                        <form action="{{ safe_route('accounting.account.export') }}" class="ms-2" method="post">
                             @csrf
                             <button class="btn-primary sm">
                                 <i class="si-import-r"></i>

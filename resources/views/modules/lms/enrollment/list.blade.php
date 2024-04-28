@@ -30,7 +30,7 @@
                 </div>
 
                 <div class="col-md-4 ltr me-auto d-flex">
-                    <a href="{{ route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
+                    <a href="{{ safe_route('lms.enrollment.import') }}" class="btn-circle sm si-import-2"
                        data-tooltip="ایمپورت دسته جمعی دانشجویان"></a>
                     <a href="" data-jsc="modal#modal-certification" class="btn-circle sm si-verified"
                        data-tooltip="صدور گواهی پایان دوره "></a>
@@ -70,7 +70,7 @@
                 containerCssClass: "sm w-100",
                 placeholder: 'انتخاب دوره',
                 ajax: {
-                    url: '<?php echo route('lms.product.search'); ?>',
+                    url: '<?php echo safe_route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
@@ -97,7 +97,7 @@
 
             $('#product_chapter_lists').select2({
                 ajax: {
-                    url: '<?php echo route('lms.product.search'); ?>',
+                    url: '<?php echo safe_route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {
@@ -129,7 +129,7 @@
 
             $('#src_product_id, #target_product_id').select2({
                 ajax: {
-                    url: '<?php echo route('lms.product.search'); ?>',
+                    url: '<?php echo safe_route('lms.product.search'); ?>',
                     dataType: 'json',
                     data: function (params) {
                         return {

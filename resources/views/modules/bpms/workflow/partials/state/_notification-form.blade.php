@@ -1,9 +1,9 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content row mt-4 messages"
       data-jsc="ajax-form" id="notificationConditionForm"
-      action="{{ isset($eventNotification) ? route('core.eventNotification.update', $eventNotification->id) : route('core.eventNotification.store') }}">
+      action="{{ isset($eventNotification) ? safe_route('core.eventNotification.update', $eventNotification->id) : safe_route('core.eventNotification.store') }}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}">
+           value="{{ safe_route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}">
 
     <input type="hidden" name="event" value="{{ $event->id }}">
     <input type="hidden" name="entity_type" value="{{ $state->getMorphClass() }}">

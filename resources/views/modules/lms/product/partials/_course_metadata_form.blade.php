@@ -1,7 +1,7 @@
 <div class="content tab-content padding-x col-12 ajax-form active">
     <h2 class="mb-2">متادیتای دوره</h2>
     <form method="post"
-          action="{{ route('lms.product.metadata', $product->id) }}"
+          action="{{ safe_route('lms.product.metadata', $product->id) }}"
           data-jsc="ajax-form"
           enctype="multipart/form-data"
     >
@@ -75,7 +75,7 @@
     <div class="line-separator mt-0"></div>
     <h2 class="mb-2">آپلود بنر (کاور ویدیو)</h2>
     <form class="padding-x col-12 ajax-form" method="post"
-          action="{{ route('lms.product.banner.upload', $product->id) }}"
+          action="{{ safe_route('lms.product.banner.upload', $product->id) }}"
           data-jsc="ajax-form"
           enctype="multipart/form-data"
           data-after-success="refresh"
@@ -132,7 +132,7 @@
     <div class="line-separator mt-0"></div>
     <h2 class="mb-2">ویدیوی معرفی</h2>
     <form class="mt-4" method="post"
-          action="{{ route('lms.product.intro-video.upload', $product->id) }}"
+          action="{{ safe_route('lms.product.intro-video.upload', $product->id) }}"
           data-jsc="ajax-form"
           enctype="multipart/form-data"
           data-after-success="refresh"
@@ -192,7 +192,7 @@
     <h2 class="mb-2">کاتالوگ</h2>
     {{--کاتالوگ--}}
     <form method="post"
-          action="{{ route('lms.product.catalogue.upload', $product->id) }}"
+          action="{{ safe_route('lms.product.catalogue.upload', $product->id) }}"
           data-jsc="ajax-form"
           enctype="multipart/form-data"
           data-after-success="refresh"

@@ -9,7 +9,7 @@
         <span class="row-icon btn-circle sm si-chevron-down-r" data-jsc="footer.footedit"></span>
     </div>
     <div class="footer footedit" style="display: none;">
-        <form method="post" action="{{route('survey.scoring.update',$survey->id)}}" novalidate
+        <form method="post" action="{{safe_route('survey.scoring.update',$survey->id)}}" novalidate
               data-jsc="ajax-form" data-after-success="reset"
               class="card-inline table-responsive-all pt-0">
             @csrf

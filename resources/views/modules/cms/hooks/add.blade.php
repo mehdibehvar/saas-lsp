@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
-          action="{{ route('cms.hook.create') }}" data-after-success="refresh">
+          action="{{ safe_route('cms.hook.create') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">

@@ -1,5 +1,5 @@
 <form class="content row" method="post" data-jsc="ajax-form" enctype="multipart/form-data"
-      action="{{ isset($taskInfo) ? route('bpms.workflow.task.update', ['task' => $taskInfo->id, 'workflow' => $workflow->id]) : route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}"
+      action="{{ isset($taskInfo) ? safe_route('bpms.workflow.task.update', ['task' => $taskInfo->id, 'workflow' => $workflow->id]) : safe_route('bpms.workflow.task.store', ['workflow' => $workflow->id]) }}"
       data-after-failed="taskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
@@ -9,9 +9,9 @@
         <div class="input-group">
             <label>کاربر</label>
             <select name="user" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target=".task-form-wrapper"
-                    data-ajax_request='{"route":"{{ route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
+                    data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)
                     <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>
                 @elseif(isset($user) && $user->id)
@@ -45,7 +45,7 @@
         <div class="input-group">
             <label>انتخاب محصول</label>
             <select name="related_to" class="related_to select2-standard" required="required"
-                    data-ajax_url="{{ route('getAvailableForPurchase') }}">
+                    data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                 @if(isset($taskInfo))
                     <option value="{{ $taskInfo->merged_entity_type_entity_id }}"
                     >{{ $taskInfo->entity_title }}</option>
@@ -60,7 +60,7 @@
         <div class="input-group">
             <label>مسئول پیگیری</label>
             <select name="owner" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}">
+                    data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}">
                 @if(isset($taskInfo) && $taskInfo->owner_display_name)
                     <option value="{{ $taskInfo->owner_id }}">{{ $taskInfo->owner_display_name }}</option>
                 @elseif(isset($currentUser))
@@ -120,7 +120,7 @@
     <div class="col-12 me-auto d-flex align-items-center">
         @if(isset($task) && isset($userHaveMinAccessSupervisor) && $userHaveMinAccessSupervisor)
             <span data-jsc="modal#action-modal" class="text-danger cursor-pointer fs-14"
-                  data-modal='{"action":"{{ route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>حذف تسک</span>
+                  data-modal='{"action":"{{ safe_route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ safe_route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>حذف تسک</span>
         @endif
         <button type="submit" class="btn-primary px-5 me-auto">
             <span>ذخیره</span><i class="si-arrow-left-r"></i>

@@ -33,7 +33,7 @@
             </div>
         </nav>
         <div class="content padding tab-content  active">
-            <form class="ajax-form" method="post" action="{{ route('core.user.update-mobile-directly') }}"
+            <form class="ajax-form" method="post" action="{{ safe_route('core.user.update-mobile-directly') }}"
                 data-jsc="ajax-form">
                 <div class="row align-items-center gy-2">
                     @csrf
@@ -69,7 +69,7 @@
             </form>
         </div>
         <div class="content padding tab-content">
-            <form class="ajax-form" method="post" action="{{ route('core.user.update-password-directly') }}"
+            <form class="ajax-form" method="post" action="{{ safe_route('core.user.update-password-directly') }}"
                 data-jsc="ajax-form">
                 <div class="row align-items-center gy-2">
                     @csrf
@@ -113,7 +113,7 @@
             </form>
         </div>
         <div class="content padding tab-content">
-            <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-email-directly') }}"
+            <form class="ajax-form pt-sm-4" method="post" action="{{ safe_route('core.user.update-email-directly') }}"
                 data-jsc="ajax-form">
                 <div class="row align-items-center gy-2">
                     @csrf
@@ -143,7 +143,7 @@
             </form>
         </div>
         <div class="content padding tab-content">
-            <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-name-directly') }}"
+            <form class="ajax-form pt-sm-4" method="post" action="{{ safe_route('core.user.update-name-directly') }}"
                 data-jsc="ajax-form">
                 <div class="row align-items-center gy-2">
                     @csrf
@@ -173,7 +173,7 @@
             </form>
         </div>
         <div class="content padding tab-content">
-            <form class="ajax-form pt-sm-4" method="post" action="{{ route('core.user.update-verification-info') }}"
+            <form class="ajax-form pt-sm-4" method="post" action="{{ safe_route('core.user.update-verification-info') }}"
                 data-jsc="ajax-form">
                 <div class="row align-items-center gy-2">
                     @csrf

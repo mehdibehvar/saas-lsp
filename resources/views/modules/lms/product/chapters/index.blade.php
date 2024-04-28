@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-        route('me.enrollment.list') => 'دوره‌های من'
+        safe_route('me.enrollment.list') => 'دوره‌های من'
         ])
     @endcomponent
 @endsection
@@ -18,9 +18,11 @@
                         <small class="subtitle">{{ $product->main_teacher->full_name }}</small>
                     @endif
                 </div>
-                <a href="{{ route('course.resume', $product) }}" class="btn sm">
-                    ادامه دوره
-                </a>
+                @if($produc safe_route('_count > 0)
+                    <a href="{{ safe_route('course.resume', $product) }}" class="btn sm">
+                        ادامه دوره
+                    </a>
+                @endif
                 <div class="divider">
                     <div class="text">
                         <span class="title">{{ to_persian($product->chapters_count) }}</span>
@@ -31,15 +33,15 @@
                         <small class="subtitle">جلسه</small>
                     </div>
                     <div class="text">
-                        <span class="title">{{ to_persian(convert_seconds_to_hour($product->attachment_duration_sum)) }}</span>
+                        <span class="title">{{ to_persian($product->items_count > 0 ? convert_seconds_to_hour($product->attachment_duration_sum) : 0) }}</span>
                         <small class="subtitle">ساعت</small>
                     </div>
                 </div>
             </section>
             <section class="no-header">
-                <div class="content padding">
+                <div class="content safe_route('">
                     @foreach($product->publishedChapters as $chapter)
-                        <a href="{{ route('course.chapter', [$product->slug, 'chapterId' => $chapter->id]) }}"
+                        <a href="{{ safe_route('course.chapter', [$product->slug, 'chapterId' => $chapter->id]) }}"
                            class="list-row grid">
                             <div class="content">
                                 <div class="scrollable">

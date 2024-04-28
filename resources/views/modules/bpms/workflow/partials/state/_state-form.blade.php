@@ -1,5 +1,5 @@
 <form
-        action="{{ isset($state) ? route('bpms.state.update', ['workflow' => $workflow->id, 'state' => $state->id]) : route('bpms.state.store', $workflow->id) }}"
+        action="{{ isset($state) ? safe_route('bpms.state.update', ['workflow' => $workflow->id, 'state' => $state->id]) : safe_route('bpms.state.store', $workflow->id) }}"
         method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
@@ -77,7 +77,7 @@
             <div class="input-group">
                 <label>افراد مجاز</label>
                 <select name="allowed_owners[]" multiple class="select2-standard"
-                        data-ajax_url="{{ route('hr.position.getForSelect') }}">
+                        data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
                     @if(isset($state) && $state->allowed_owners && count($state->allowed_owners) > 0)
                         @foreach($state->getAllowedOwners($positions) as $position)
                             <option value="{{ $position->name_en }}"

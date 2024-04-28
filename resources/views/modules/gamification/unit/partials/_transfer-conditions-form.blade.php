@@ -28,7 +28,7 @@
                         <label>در دسترس چه کاربرانی باشد؟</label>
                         <select name="transfer_conditions[positions][]" multiple
                                 class="access_for select2-standard"
-                                data-ajax_url="{{ route('hr.position.getForSelect') }}">
+                                data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
                             @isset($unit)
                                 @foreach($unit->getTransferConditionsPositions() as $position)
                                     <option value="{{ $position['name_en'] }}" selected="selected">{{ $position['name_fa'] }}</option>

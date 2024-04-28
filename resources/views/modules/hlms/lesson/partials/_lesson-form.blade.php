@@ -1,8 +1,8 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="replace" data-target="#course-content" data-jsc="ajax-form"
-      action="{{ isset($lesson) ? route('hlms.lesson.update', $lesson->id) : route('hlms.lesson.store') }}">
+      action="{{ isset($lesson) ? safe_route('hlms.lesson.update', $lesson->id) : safe_route('hlms.lesson.store') }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('hlms.course.screen', $course->id) }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('hlms.course.screen', $course->id) }}">
     <input type="hidden" name="module_id" value="{{ $module->id }}">
 
     <div class="col-lg-6 col-12">

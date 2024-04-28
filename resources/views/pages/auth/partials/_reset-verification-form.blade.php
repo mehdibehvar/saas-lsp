@@ -1,8 +1,8 @@
-<form action="{{ route('auth.reset-password.verify') }}" method="post"
+<form action="{{ safe_route('auth.reset-password.verify') }}" method="post"
       data-jsc="ajax-form" data-after-success="refresh" id="reset-verification-form"
       class="card wizard-item card-reset-verification {{ $class ?? '' }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('auth.reset-password.form') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('auth.reset-password.form') }}">
     <input type="hidden" name="input" value="" id="reset-verification-input">
     <input type="hidden" name="auth_method" value="otp">
     <input type="hidden" name="password-reset" value="1">

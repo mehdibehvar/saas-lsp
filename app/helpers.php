@@ -521,6 +521,13 @@ if (!function_exists('new_label')) {
     }
 }
 
+if (!function_exists('number_to_en')) {
+    function number_to_en($string): string
+    {
+        return strtr((string)$string, array('۰'=>'0', '۱'=>'1', '۲'=>'2', '۳'=>'3', '۴'=>'4', '۵'=>'5', '۶'=>'6', '۷'=>'7', '۸'=>'8', '۹'=>'9', '٠'=>'0', '١'=>'1', '٢'=>'2', '٣'=>'3', '٤'=>'4', '٥'=>'5', '٦'=>'6', '٧'=>'7', '٨'=>'8', '٩'=>'9'));
+    }
+}
+
 if (!function_exists('html_anti_xss')) {
     function html_anti_xss(string $html): string
     {
@@ -543,11 +550,12 @@ if (!function_exists('html_anti_xss')) {
     }
 }
 
+
 if (!function_exists('safe_route')) {
     function safe_route($name, $parameters = [], $absolute = true): string
     {
         if (!Route::has($name)){
-            return '#';
+            return '#route-not-found-check-related-module?'.$name;
         }
         return route($name,$parameters,$absolute);
     }

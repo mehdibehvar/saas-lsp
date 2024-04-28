@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-            route('core.quiz.answersheet.list')=>'لیست پاسخنامه',
+            safe_route('core.quiz.answersheet.list')=>'لیست پاسخنامه',
             'پاسخنامه '
         ])
     @endcomponent
@@ -25,7 +25,7 @@
                 @endforeach
 
                 <h4>تصحیح/ثبت نظر</h4>
-                <form action="{{route('core.quiz.answersheet.update',$answersheet->id)}}" method="post"
+                <form action="{{safe_route('core.quiz.answersheet.update',$answersheet->id)}}" method="post"
                       data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
                     <div class="row">

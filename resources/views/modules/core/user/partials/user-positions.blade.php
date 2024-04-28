@@ -1,7 +1,7 @@
 <div class="footer collapse-content-role">
-{{--    action="{{ route('core.user.update-position') }}"--}}
+{{--    action="{{ safe_route('core.user.update-position') }}"--}}
     <form class="card-inline row ajax-form" method="post"
-          action="{{ route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
+          action="{{ safe_route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
         @csrf
         <input type="hidden" name="user_id" value="{{ $user->id }}">
         <input type="hidden" name="full_name" value="{{ $user->full_name }}">
@@ -10,7 +10,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>نقش فعلی</label>
-                <select name="position_id" class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect', ['key' => 'id']) }}">
+                <select name="position_id" class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect', ['key' => 'id']) }}">
                     @if(!is_null($user->employee?->position))
                         <option selected value="{{ $user->employee->position->id }}">{{ $user->employee->position->name_fa }}</option>
                     @endif
@@ -20,7 +20,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>نقش های جایگزین</label>
-                <select name="other_positions[]" multiple class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect', ['key' => 'id']) }}">
+                <select name="other_positions[]" multiple class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect', ['key' => 'id']) }}">
                     @if(!is_null($user->employee))
                         @foreach($user->employee->otherPositions($positions) as $position)
                             <option selected value="{{ $position->id }}" >{{ $position->name_fa }}</option>

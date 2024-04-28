@@ -99,8 +99,7 @@ class EnrollmentController extends BaseClientAPIController
             resolve(UserRepository::class)->update([$column => $request->full_name], $user->id);
         }
 
-        return $this->response->setMessage("<span> با تشکر از شما $request->full_name عزیز
-ثبت نام شما در دوره درخواستی انجام شد، <span class='fw-800'>نام کاربری</span> و <span class='fw-800'>رمز عبور</span> شما <span class='fw-800'>کد ملی</span> شماست.
+        return $this->response->setMessage("<span> با تشکر از شما $request->full_name عزیز<br>ثبت نام شما در دوره درخواستی انجام شد، <span class='fw-800'>نام کاربری</span> و <span class='fw-800'>رمز عبور</span> شما <span class='fw-800'>کد ملی</span> شماست.
 می توانید همین حالا وارد سایت شوید و دوره خود را شروع کنید.</span>")->success();
     }
 }

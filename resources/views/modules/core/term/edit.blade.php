@@ -13,7 +13,7 @@
             </div>
             <div class="content tab-content padding active">
                 <form class="ajax-form" method="post"
-                      action="{{ route('core.term.update', $term->id) }}"
+                      action="{{ safe_route('core.term.update', $term->id) }}"
                       data-jsc="ajax-form">
                     @csrf
                     <input type="hidden" name="module" value="{{ $term->module }}">

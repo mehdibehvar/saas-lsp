@@ -16,7 +16,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content ajax-form" method="POST" action="{{ route('hr.team.create-or-update') }}"
+            <form class="content ajax-form" method="POST" action="{{ safe_route('hr.team.create-or-update') }}"
                   data-jsc="ajax-form">
                 @csrf
                 <input type="hidden" name="team_id" value="{{ $team->id ?? '' }}">

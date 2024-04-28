@@ -1,4 +1,4 @@
-<form class="pb-5 pe-md-5 me-lg-4 me-md-2" action="{{ route('okb.topic.reply', $topic->id) }}"
+<form class="pb-5 pe-md-5 me-lg-4 me-md-2" action="{{ safe_route('okb.topic.reply', $topic->id) }}"
       data-jsc="ajax-form" id="topic-reply-form" method="post" data-after-success="refresh" enctype="multipart/form-data">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
