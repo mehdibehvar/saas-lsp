@@ -13,6 +13,6 @@
 
 <button type="button" class="btn btn-outline-danger py-3 sm me-auto"
         data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
-        data-ajax='{"route":"{{ route('bpms.workflow.followup.modal', $duplicateTask->id) }}"}'>
+        data-ajax='{"route":"{{ safe_route('bpms.workflow.followup.modal', $duplicateTask->id) }}"}'>
     <span>مشاهده تسک تکراری</span>
 </button>

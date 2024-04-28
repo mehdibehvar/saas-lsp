@@ -13,8 +13,8 @@
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('gamification.giftUnlockCondition.delete', $unlockCondition->id) }}","backurl":"{{ route('gamification.giftUnlockCondition.list', $gift->id) }}","header":"حذف شرط","message":"آیا قصد دارید این شرط را حذف کنید؟","btn":"حذف"}'></a>
-            <a href="{{ route('gamification.giftUnlockCondition.edit', ['gift' => $gift->id, 'giftUnlockCondition' => $unlockCondition->id]) }}"
+               data-modal='{"action":"{{ safe_route('gamification.giftUnlockCondition.delete', $unlockCondition->id) }}","backurl":"{{ safe_route('gamification.giftUnlockCondition.list', $gift->id) }}","header":"حذف شرط","message":"آیا قصد دارید این شرط را حذف کنید؟","btn":"حذف"}'></a>
+            <a href="{{ safe_route('gamification.giftUnlockCondition.edit', ['gift' => $gift->id, 'giftUnlockCondition' => $unlockCondition->id]) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>

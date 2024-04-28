@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-        route('me.enrollment.list') => 'دوره‌های من'
+        safe_route('me.enrollment.list') => 'دوره‌های من'
         ])
     @endcomponent
 @endsection
@@ -18,8 +18,8 @@
                         <small class="subtitle">{{ $product->main_teacher->full_name }}</small>
                     @endif
                 </div>
-                @if($product->items_count > 0)
-                    <a href="{{ route('course.resume', $product) }}" class="btn sm">
+                @if($produc safe_route('_count > 0)
+                    <a href="{{ safe_route('course.resume', $product) }}" class="btn sm">
                         ادامه دوره
                     </a>
                 @endif
@@ -39,9 +39,9 @@
                 </div>
             </section>
             <section class="no-header">
-                <div class="content padding">
+                <div class="content safe_route('">
                     @foreach($product->publishedChapters as $chapter)
-                        <a href="{{ route('course.chapter', [$product->slug, 'chapterId' => $chapter->id]) }}"
+                        <a href="{{ safe_route('course.chapter', [$product->slug, 'chapterId' => $chapter->id]) }}"
                            class="list-row grid">
                             <div class="content">
                                 <div class="scrollable">

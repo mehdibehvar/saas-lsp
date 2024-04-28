@@ -3,7 +3,7 @@
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">
-            <form action="{{route('marketing.seo.create')}}" method="post">
+            <form action="{{safe_route('marketing.seo.create')}}" method="post">
                 @csrf
                 <input type="hidden" name="et" value="{{ request()->get('et') ?? 'cms_posts' }}">
                 <input type="hidden" name="ei" value="{{ request()->get('ei') ?? 12 }}">

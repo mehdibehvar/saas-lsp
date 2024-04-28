@@ -18,10 +18,10 @@
             </div>
             <form class="content" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ route('okb.topic.store') }}">
+                  action="{{ safe_route('okb.topic.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                <input type="hidden" name="backurl" value="{{ route('okb.topic.list') }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('okb.topic.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-9">

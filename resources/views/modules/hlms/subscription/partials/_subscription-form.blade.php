@@ -1,14 +1,14 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ isset($subscription) ? route('hlms.subscription.update', $subscription->id) : route('hlms.subscription.store') }}">
+      action="{{ isset($subscription) ? safe_route('hlms.subscription.update', $subscription->id) : safe_route('hlms.subscription.store') }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('hlms.subscription.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('hlms.subscription.list') }}">
 
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>مشترک</label>
             <select name="user_id" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('core.user.getForSelect') }}">
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                 @isset($subscription)
                     <option value="{{ $subscription->user_id }}" selected
                     >{{ $subscription->user->display_name }} _ {{ $subscription->user->email }}</option>
@@ -20,7 +20,7 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>دوره</label>
-            <select name="course_id" class="select2-standard" data-ajax_url="{{ route('hlms.course.getForSelect') }}">
+            <select name="course_id" class="select2-standard" data-ajax_url="{{ safe_route('hlms.course.getForSelect') }}">
                 @isset($subscription)
                     <option value="{{ $subscription->course_id }}" selected>{{ $subscription->entity->name_fa }}</option>
                 @endisset

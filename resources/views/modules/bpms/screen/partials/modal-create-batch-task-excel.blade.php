@@ -1,5 +1,5 @@
 <div class="modal sm" id="create-batch-task-excel">
-    <form action="{{ route('bpms.workflow.insert.tasks', $workflow->id) }}"
+    <form action="{{ safe_route('bpms.workflow.insert.tasks', $workflow->id) }}"
           method="post" class="card" enctype="multipart/form-data">
         @csrf
         @method('PATCH')
@@ -21,12 +21,12 @@
 
             <select multiple data-placeholder="افراد دریافت کننده تسک"
                     name="owners[]" class="select2-standard" data-class="" data-dropdown-class="b-0"
-                    data-ajax_url="{{ route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                    data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
             </select>
 
             <select data-placeholder="فیلتر محصولات"
                     name="product_id" class="select2-standard"
-                    data-ajax_url="{{ route('getAvailableForPurchase') }}">
+                    data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
             </select>
 
             <select name="dispatcher_duration" class="select2"

@@ -15,7 +15,7 @@
                     <button class="btn-circle sm si-filter-2 filter-btn"></button>
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-5 me-auto d-none d-sm-inline filter-content">
-                    <a href="{{ route('lms.product.add') }}" class="btn-success sm w-100 float-start">
+                    <a href="{{ safe_route('lms.product.add') }}" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
                         افزودن <span class="d-none d-sm-inline-flex">محصول</span>
                     </a>

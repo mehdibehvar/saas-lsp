@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
-          action="{{ route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
+          action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
@@ -63,7 +63,7 @@
                             <div class="input-group">
                                 <label for="cities">شهر</label>
                                 <select name="city_id" id="city" class="select2-standard"
-                                        data-ajax_url="{{ route('core.location.city.getForSelect') }}">
+                                        data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
                                 </select>
                             </div>
                         </div>

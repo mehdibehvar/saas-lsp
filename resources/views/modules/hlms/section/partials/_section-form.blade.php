@@ -1,6 +1,6 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       @isset($section) data-after-success="refresh" @else data-after-success="replace" data-target="#course-content" @endisset data-jsc="ajax-form"
-      action="{{ isset($section) ? route('hlms.section.update', $section->id) : route('hlms.section.store') }}">
+      action="{{ isset($section) ? safe_route('hlms.section.update', $section->id) : safe_route('hlms.section.store') }}">
     @csrf
     <input type="hidden" name="lesson_id" value="{{ $lesson->id }}">
 
@@ -35,7 +35,7 @@
             <div class="col-8 d-flex">
                 <div class="me-auto">
                     @if($section)
-                        <a href="{{ route('core.quiz.manager', ['entity_type' => $section->getMorphClass(), 'entity_id' => $section->id, 'is_wrapper' => 1]) }}"
+                        <a href="{{ safe_route('core.quiz.manager', ['entity_type' => $section->getMorphClass(), 'entity_id' => $section->id, 'is_wrapper' => 1]) }}"
                            target="_blank" class="btn-light-primary px-4 ms-2">
                             <i class="si-question-r"></i>
                             <span>مدیریت و ویرایش سوالات</span>

@@ -30,7 +30,7 @@
 
                                 </div>
                                 <div class="footer d-flex">
-                                    <form action="{{ route('auth.logout') }}" class="me-auto" method="get"
+                                    <form action="{{ safe_route('auth.logout') }}" class="me-auto" method="get"
                                           data-jsc="ajax-form" data-after-success="refresh">
                                         @csrf
 

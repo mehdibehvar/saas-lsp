@@ -12,7 +12,7 @@
             </div>
         </div>
         <div class="list-col sm align-items-end">
-            <a href="{{ !is_null($hook->short_links['landing']['id']) ? route('core.shortlink.stats', $hook->short_links['landing']['id']) : "#" }}" target="_blank">
+            <a href="{{ !is_null($hook->short_links['landing']['id']) ? safe_route('core.shortlink.stats', $hook->short_links['landing']['id']) : "#" }}" target="_blank">
                 {!! $hook->stats['leads_chart'] !!}
             </a>
         </div>
@@ -34,7 +34,7 @@
                 @relativeInclude('._hooks-copy-btns',['hook' => $hook])
             </div>
         </span>
-        <a href="{{ route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="{{ safe_route('cms.hook.edit', $hook->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
 
     </div>
 </div>

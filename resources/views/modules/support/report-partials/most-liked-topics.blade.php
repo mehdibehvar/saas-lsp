@@ -1,6 +1,6 @@
 <div class="content tab-content">
     <div class="row">
-        <form action="{{ route('support.reports.filterMostLikedTopics') }}" method="post"
+        <form action="{{ safe_route('support.reports.filterMostLikedTopics') }}" method="post"
               data-jsc="ajax-form" data-after-success="replace" data-target="#most-liked-topics"
               class="col-12 padding-x">
             @csrf

@@ -23,7 +23,7 @@
                 </a>
             </div>
             <div class="content tab-content padding active">
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.store') }}"
+                <form class="ajax-form" method="post" action="{{ safe_route('platform.setting.store') }}"
                       data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
 
@@ -151,7 +151,7 @@
             </div>
             <div class="content tab-content padding">
                 <div class="line-separator first text-primary">اکسپورت داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.export') }}">
+                <form class="ajax-form" method="post" action="{{ safe_route('platform.setting.export') }}">
                     @csrf
                     <div class="row mb-5 align-items-center">
                         <div class="col-sm-4">
@@ -174,7 +174,7 @@
                     </div>
                 </form>
                 <div class="line-separator text-primary">ایمپورت داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.import') }}"
+                <form class="ajax-form" method="post" action="{{ safe_route('platform.setting.import') }}"
                       enctype="multipart/form-data">
                     @csrf
                     <div class="my-3 mt-5 row align-items-center">
@@ -210,7 +210,7 @@
                     </div>
                 </form>
                 <div class="line-separator text-primary">حذف داده</div>
-                <form class="ajax-form" method="post" action="{{ route('platform.setting.flush') }}"
+                <form class="ajax-form" method="post" action="{{ safe_route('platform.setting.flush') }}"
                       data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
                     <div class="row mb-5 align-items-center">

@@ -1,5 +1,5 @@
 <form class="message-form content d-none" method="POST"
-      action="{{ route('bpms.workflow.followup.sendMessage', $task->id) }}"
+      action="{{ safe_route('bpms.workflow.followup.sendMessage', $task->id) }}"
       data-jsc="ajax-form" data-after-success="closure" data-fn="reloadCurrentTask" data-tab="notices">
     @csrf
 

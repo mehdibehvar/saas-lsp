@@ -1,4 +1,4 @@
-<form class="ajax-form" method="post" action="{{ route('platform.setting.update') }}"
+<form class="ajax-form" method="post" action="{{ safe_route('platform.setting.update') }}"
       data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="module" value="{{ $module }}">

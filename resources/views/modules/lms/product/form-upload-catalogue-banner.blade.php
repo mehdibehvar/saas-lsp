@@ -44,7 +44,7 @@
                     @relativeInclude('partials._course_metadata_form', compact('product','meta'))
                     {{--رنگ و آیکن--}}
                     <form class="content tab-content padding-x col-12 ajax-form" method="post"
-                          action="{{ route('lms.product.set-color.upload', $product->id) }}"
+                          action="{{ safe_route('lms.product.set-color.upload', $product->id) }}"
                           data-jsc="ajax-form"
                           enctype="multipart/form-data"
                           data-after-success="refresh">
@@ -158,7 +158,7 @@
                             {{ $product->status->toPersian() }}
                         </span>
                         </h4>
-                        <form action="{{ route('lms.product.delete', $product->id) }}" method="post" class="mt-4"
+                        <form action="{{ safe_route('lms.product.delete', $product->id) }}" method="post" class="mt-4"
                               data-jsc="ajax-form"
                               data-after-success="refresh">
                             @csrf
@@ -187,7 +187,7 @@
                                     درون‌ریزی جلسات از
                                     <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
                                 </h4>
-                                <form action="{{ route('lms.product.import-items', $product->id) }}" method="post"
+                                <form action="{{ safe_route('lms.product.import-items', $product->id) }}" method="post"
                                       class="mt-4"
                                       data-jsc="ajax-form"
                                       data-after-success="refresh">
@@ -223,7 +223,7 @@
                                 ({{ to_persian($uploadedVideosCountToStreamService) }} از {{ to_persian($mainVideosCount) }} جلسه در کاویمو آپلود شده‌اند)
                             </h4>
 
-                            <form action="{{ route('lms.product.upload-to-stream-service', $product->id) }}" method="post"
+                            <form action="{{ safe_route('lms.product.upload-to-stream-service', $product->id) }}" method="post"
                                   class="mt-4"
                                   data-jsc="ajax-form"
                                   data-after-success="refresh"

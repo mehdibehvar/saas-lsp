@@ -1,6 +1,6 @@
 <section class="min-h-fit no-header">
     <div class="header p-0 card-info">
-        <a href="{{ route('hlms.toShow', $course->slug) }}"
+        <a href="{{ safe_route('hlms.toShow', $course->slug) }}"
            class="item {{ request()->routeIs('hlms.show') || request()->routeIs('hlms.completed') ? 'active' : '' }}">
             <i class="icon si-play-circle"></i>
             <span class="title">مشاهده</span>
@@ -9,7 +9,7 @@
             <i class="icon si-text-block-r text-secondary-50"></i>
             <span class="title">واژگان</span>
         </a>
-        <a href="{{ route('hlms.show.bookmarks', $course->slug) }}"
+        <a href="{{ safe_route('hlms.show.bookmarks', $course->slug) }}"
            class="item {{ request()->routeIs('hlms.show.bookmarks') ? 'active' : '' }}">
             <i class="icon si-bookmark-r text-secondary-50"></i>
             <span class="title">بوکمارک‌ها</span>

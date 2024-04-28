@@ -6,7 +6,7 @@
                 <i class="si-check-circle d-none d-sm-flex"></i>
             </div>
         @else
-            <form method="post" action="{{ route('course.complete-item', [$startItemTransformer['product']->slug, $startItemTransformer['item']->id]) }}"
+            <form method="post" action="{{ safe_route('course.complete-item', [$startItemTransformer['product']->slug, $startItemTransformer['item']->id]) }}"
                   class="ajax-form" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 @method('put')

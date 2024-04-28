@@ -11,8 +11,8 @@
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-info" data-jsc="footer.footinfo"></span>
             <a href="" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.announcement.delete', $announcement->id) }}","backurl":"{{ route('core.announcement.list') }}","header":"حذف اعلامیه","message":"آیا قصد دارید این اعلامیه را حذف کنید؟","btn":"حذف"}'></a>
-            <a href="{{ route('core.announcement.edit', $announcement->id) }}"
+               data-modal='{"action":"{{ safe_route('core.announcement.delete', $announcement->id) }}","backurl":"{{ safe_route('core.announcement.list') }}","header":"حذف اعلامیه","message":"آیا قصد دارید این اعلامیه را حذف کنید؟","btn":"حذف"}'></a>
+            <a href="{{ safe_route('core.announcement.edit', $announcement->id) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
         </div>
     </div>

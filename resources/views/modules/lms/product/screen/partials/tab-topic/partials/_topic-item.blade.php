@@ -1,4 +1,4 @@
-<a href="{{ route('support.topic.screen', $topic->id) }}" class="list-row">
+<a href="{{ safe_route('support.topic.screen', $topic->id) }}" class="list-row">
     <div class="content">
         <div class="scrollable">
 

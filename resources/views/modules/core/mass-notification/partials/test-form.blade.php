@@ -19,8 +19,8 @@
                 </div>
                 <div class="col-xl-4 col-md-2 d-flex">
                     <button type="button" class="btn-primary test-submit me-auto me-md-0"
-                            data-action="{{ route('core.mass-notifications.testSend') }}"
-                            data-primary_action="{{ isset($massNotification) ? route('core.mass-notifications.update', $massNotification->id) : route('core.mass-notifications.store') }}">
+                            data-action="{{ safe_route('core.mass-notifications.testSend') }}"
+                            data-primary_action="{{ isset($massNotification) ? safe_route('core.mass-notifications.update', $massNotification->id) : safe_route('core.mass-notifications.store') }}">
                         ارسال تست
                     </button>
                 </div>

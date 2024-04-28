@@ -10,7 +10,7 @@
         <section>
             <div class="header p-0 card-info sticky-header">
                 @foreach(\App\Modules\LMS\Faculty\Enums\FacultyType::cases() as $case)
-                    <a href="{{ route('lms.faculty.list', ['type' => strtolower($case->name)]) }}" class="item {{request('type') === strtolower($case->name) ? 'active' : ''}}">
+                    <a href="{{ safe_route('lms.faculty.list', ['type' => strtolower($case->name)]) }}" class="item {{request('type') === strtolower($case->name) ? 'active' : ''}}">
                         <i class="icon si-user-square"></i>
                         <div class="text">
                             <span class="title">{{ $case->toPersian().' ها' }}</span>

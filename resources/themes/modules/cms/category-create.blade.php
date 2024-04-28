@@ -24,7 +24,7 @@
                     </ul>
                 </div>
             @endif
-            <form action="{{route('cms.categories.store')}}" method="post">
+            <form action="{{safe_route('cms.categories.store')}}" method="post">
                 @csrf
                 <div class="mb-3">
                     <label for="name_en" class="form-label">Name En</label>

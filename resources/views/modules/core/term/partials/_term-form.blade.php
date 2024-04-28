@@ -1,6 +1,6 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ $term ? route('core.term.update', $term->id) : route('core.term.create') }}">
+      action="{{ $term ? safe_route('core.term.update', $term->id) : safe_route('core.term.create') }}">
     @csrf
     <input type="hidden" name="type" value="{{ request()->get('type') }}">
     <input type="hidden" name="module" value="{{ request()->get('module') ?? 'general' }}">

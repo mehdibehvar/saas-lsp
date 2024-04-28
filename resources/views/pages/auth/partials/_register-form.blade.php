@@ -1,5 +1,5 @@
 <div class="content tab-content {{ isset($tab) && $tab === 'register' ? 'active' : '' }}"
-     action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
+     action="{{ safe_route('auth.register') }}" autocomplete="off" id="register-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">

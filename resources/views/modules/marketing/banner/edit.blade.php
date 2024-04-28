@@ -12,7 +12,7 @@
                 </div>
             </div>
             <form class="content ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ route('marketing.banner.update', $banner->id) }}"
+                  action="{{ safe_route('marketing.banner.update', $banner->id) }}"
                   data-after-success="replace" data-target="#image-file">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">

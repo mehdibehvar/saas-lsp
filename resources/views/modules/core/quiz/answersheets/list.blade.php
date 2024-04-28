@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-            route('core.quiz.list')=>'پرسشنامه‌ها',
+            safe_route('core.quiz.list')=>'پرسشنامه‌ها',
             $title ? "پاسخنامه‌های {$title}" : "پاسخنامه‌ها"
         ])
     @endcomponent
@@ -11,10 +11,10 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <form class="header row" action="{{ route('core.quiz.answersheet.list') }}" data-jsc="submit-onChange">
+            <form class="header row" action="{{ safe_route('core.quiz.answersheet.list') }}" data-jsc="submit-onChange">
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
                     <select name="user_id" class="select2-standard" data-template="users"
-                            data-ajax-url="{{ route('core.user.getForSelect') }}"
+                            data-ajax-url="{{ safe_route('core.user.getForSelect') }}"
                             data-placeholder="فیلتر کاربران">
                         @if(request('user_id'))
                             <option hidden name="user_id" value="{{ request('user_id') }}"></option>
@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
                     <select name="product_id" class="select2-standard"
-                            data-ajax_url="{{ route('getAvailableForPurchase') }}"
+                            data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"
                             data-placeholder="فیلتر محصولات">
                         @if(request('product_id'))
                             <option hidden name="product_id" value="{{ request('product_id') }}"></option>

@@ -20,7 +20,7 @@
         <span class="row-icon btn-circle sm si-comment-text" data-jsc="footer.footedit"></span>
     </div>
     <div class="footer footedit">
-        <form class="card-inline row ajax-form" method="post" action="{{ route('lms.review.update', $review->id) }}" data-jsc="ajax-form">
+        <form class="card-inline row ajax-form" method="post" action="{{ safe_route('lms.review.update', $review->id) }}" data-jsc="ajax-form">
             @csrf
             @method('put')
             <div class="col-sm-6">

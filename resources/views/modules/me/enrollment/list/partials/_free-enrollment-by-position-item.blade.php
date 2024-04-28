@@ -12,7 +12,7 @@
             </div>
         </div>
         <form class="footer" data-jsc="ajax-form" method="POST" data-after-success="refresh"
-              action="{{ route('me.enrollment.enroll-freely', $product->id) }}">
+              action="{{ safe_route('me.enrollment.enroll-freely', $product->id) }}">
             @csrf
             <input type="hidden" name="backUrl">
             <button class="btn-primary w-100">

@@ -2,14 +2,14 @@
     <div class="padding-x">
         @isset($campaign)
             <form enctype="multipart/form-data" method="post" data-after-success="refresh"
-                  action="{{ $coupon ? route('salesflow.coupon.update', $coupon->id) : route('salesflow.coupon.store') }}"
+                  action="{{ $coupon ? safe_route('salesflow.coupon.update', $coupon->id) : safe_route('salesflow.coupon.store') }}"
                   data-jsc="ajax-form" class="row">
                 @csrf
                 <input type="hidden" name="type" value="{{ $defaultCouponType }}">
                 <input type="hidden" name="expires_at" value="{{ $campaign->ends_at }}">
                 <input type="hidden" name="owner_type" value="{{ $campaign->getMorphClass() }}">
                 <input type="hidden" name="owner_id" value="{{ $campaign->id }}">
-                <input type="hidden" name="backurl" value="{{ route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'coupon']) }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'coupon']) }}">
 
                 <div class="col-lg-4 col-md-6 col-12">
                     <div class="input-group">
@@ -56,7 +56,7 @@
                     <div class="input-group">
                         <label for="applicable_products">فقط برای این محصولات</label>
                         <select name="applicable_entities[]" multiple id="applicable_products"
-                                class="select2-standard" data-ajax_url="{{ route('getAvailableForPurchase') }}">
+                                class="select2-standard" data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                             @if(isset($coupon) && $couponEntities)
                                 @foreach($couponEntities as $couponEntity)
                                     <option value="{{$couponEntity->entity->getMorphClass()}},{{$couponEntity->entity->id }},{{$couponEntity->id }}" selected>{{ $couponEntity->entity->title }}</option>

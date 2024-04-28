@@ -30,12 +30,12 @@
         </div>
         <span class="row-icon btn-circle sm si-info"
               data-jsc="footer.edit-post"></span>
-        <a target="_blank" href="{{ route('cms.post.edit', $post->id) }}"
+        <a target="_blank" href="{{ safe_route('cms.post.edit', $post->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
     </div>
     <div class="footer edit-post">
         <div class="card-inline row justify-content-between align-items-start">
-            <form class="row" action="{{ route('cms.post.partial.update', $post->id) }}" method="post"
+            <form class="row" action="{{ safe_route('cms.post.partial.update', $post->id) }}" method="post"
                   data-jsc="ajax-form"
                   data-after-success="refresh">
                 @csrf

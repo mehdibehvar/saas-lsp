@@ -39,7 +39,7 @@
                 @endif
             </div>
             <div class="content padding-x tab-content active" data-jsc="tabs">
-                <form action="{{ route('lms.product.metadata', $product->id) }}" method="post" data-jsc="ajax-form" class="ajax-form row gy-2 gx-4">
+                <form action="{{ safe_route('lms.product.metadata', $product->id) }}" method="post" data-jsc="ajax-form" class="ajax-form row gy-2 gx-4">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -90,7 +90,7 @@
             </div>
             <div class="content tab-content padding-x">
                 <form class="ajax-form row align-items-stretch gy-2 gx-4" method="post"
-                      action="{{ route('lms.product.set-color.upload', $product->id) }}"
+                      action="{{ safe_route('lms.product.set-color.upload', $product->id) }}"
                       data-jsc="ajax-form"
                       enctype="multipart/form-data"
                       data-after-success="refresh">
@@ -205,7 +205,7 @@
                             </span>
                         </span>
                 </div>
-                <form action="{{ route('lms.product.delete', $product->id) }}" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
+                <form action="{{ safe_route('lms.product.delete', $product->id) }}" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
                       data-jsc="ajax-form"
                       data-after-success="refresh">
                     @csrf
@@ -232,7 +232,7 @@
                                 درون‌ریزی جلسات از
                                 <span class="text-primary">{{ config('services.video_streaming.provider') }}</span>
                             </span>
-                        <form action="{{ route('lms.product.import-items', $product->id) }}" method="post"
+                        <form action="{{ safe_route('lms.product.import-items', $product->id) }}" method="post"
                               class="mt-4 row align-items-center"
                               data-jsc="ajax-form"
                               data-after-success="refresh">
@@ -266,7 +266,7 @@
                             ({{ to_persian($uploadedVideosCountToStreamService) }} از {{ to_persian($mainVideosCount) }} جلسه آپلود شده‌اند)
                         </span>
 
-                    <form action="{{ route('lms.product.upload-to-stream-service', $product->id) }}" method="post"
+                    <form action="{{ safe_route('lms.product.upload-to-stream-service', $product->id) }}" method="post"
                           class="mt-4 pt-2"
                           data-jsc="ajax-form"
                           data-after-success="refresh"
@@ -299,7 +299,7 @@
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
                     <form class="ajax-form" method="post"
-                          action="{{ route('lms.product.banner.upload', $product->id) }}"
+                          action="{{ safe_route('lms.product.banner.upload', $product->id) }}"
                           data-jsc="ajax-form"
                           enctype="multipart/form-data"
                           data-after-success="refresh"
@@ -356,7 +356,7 @@
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
                     <form class="ajax-form" method="post"
-                          action="{{ route('lms.product.intro-video.upload', $product->id) }}"
+                          action="{{ safe_route('lms.product.intro-video.upload', $product->id) }}"
                           data-jsc="ajax-form"
                           enctype="multipart/form-data"
                           data-after-success="refresh"
@@ -413,7 +413,7 @@
                 </div>
                 <div class="content collapse-content padding-x padding-bottom">
                     <form class="ajax-form" method="post"
-                          action="{{ route('lms.product.catalogue.upload', $product->id) }}"
+                          action="{{ safe_route('lms.product.catalogue.upload', $product->id) }}"
                           data-jsc="ajax-form"
                           enctype="multipart/form-data"
                           data-after-success="refresh"

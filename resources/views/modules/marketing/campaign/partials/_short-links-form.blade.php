@@ -3,10 +3,10 @@
         @isset($campaign)
             <p class="fs-17 mb-4">برای انتشار در کدام کانال‌ها می خواهید لینک اختصاصی کمپین ایجاد شود؟</p>
             <form enctype="multipart/form-data" method="post" data-after-success="refresh"
-                  action="{{ route('marketing.campaign.shortLinksStore', $campaign->id) }}"
+                  action="{{ safe_route('marketing.campaign.shortLinksStore', $campaign->id) }}"
                   data-jsc="ajax-form" class="row">
                 @csrf
-                <input type="hidden" name="backurl" value="{{ route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'shortlinks']) }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('marketing.campaign.edit', ['campaign' => $campaign->id, 'tab' => 'shortlinks']) }}">
 
                 <div class="col-12 ltr">
                     <div class="input-group">

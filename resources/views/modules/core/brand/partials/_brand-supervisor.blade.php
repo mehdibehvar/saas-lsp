@@ -4,7 +4,7 @@
             <label for="feature-type">کاربر</label>
             <select name="supervisor" id="supervisors_user_id" class="select2-template"
                     data-template="users"
-                    data-ajax_url="{{ route('core.user.getForSelect') }}">
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
             </select>
         </div>
         <div class="col-xl-12 col-sm-4">
