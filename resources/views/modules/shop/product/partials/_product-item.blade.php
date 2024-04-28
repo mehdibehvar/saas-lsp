@@ -23,7 +23,7 @@
                         {{number_format($product->variants()->min('price_percent'))}} تومان تا {{number_format($product->variants()->max('price_percent'))}} تومان</span>
                     @endif
                     <a target="_blank" class="text-primary"
-                       href="{{route('shop.order.list',['csi'=> ['start','middle'],"pids"=>$product->id])}}">{{ $product->cart_items_paid_count }}
+                       href="{{safe_route('shop.order.list',['csi'=> ['start','middle'],"pids"=>$product->id])}}">{{ $product->cart_items_paid_count }}
                         فروش</a>
                 </div>
             </div>
@@ -51,11 +51,11 @@
                 </span>
                 @endif
             </div>
-            <a target="_blank" href="{{ route('shop.product.edit', $product->id) }}"
+            <a target="_blank" href="{{ safe_route('shop.product.edit', $product->id) }}"
                class="row-icon btn-circle sm si-edit-3"></a>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حدف"
                data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('shop.product.delete', $product->id) }}","header":"حذف محصول","message":"آیا قصد دارید این محصول را حذف کنید؟","btn":"حذف"}'>
+               data-modal='{"action":"{{ safe_route('shop.product.delete', $product->id) }}","header":"حذف محصول","message":"آیا قصد دارید این محصول را حذف کنید؟","btn":"حذف"}'>
             </a>
         </div>
     </div>

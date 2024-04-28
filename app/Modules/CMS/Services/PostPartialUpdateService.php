@@ -48,7 +48,6 @@ class PostPartialUpdateService
         $this->post->content     = $this->partialDTO->getContent()    ?? $this->post->content;
         $this->post->persona_ids = $this->partialDTO->getPersonaIds() ?? $this->post->persona_ids;
         $this->post->save();
-        $this->post->refresh();
 
         $this->updateTerms($this->post);
 
@@ -63,21 +62,17 @@ class PostPartialUpdateService
             throw PostApplicationException::userIsRequired();
         }
 
-        if ($this->post->status        !== PostStatus::Published
-            && $this->partialDTO->getStatus() !== PostStatus::Published) {
-            $this->post->status = $this->partialDTO->getStatus();
-            $this->post->save();
+        $this->post->status = $this->partialDTO->getStatus();
 
-            return true;
+        if ($this->post->getOriginal('status') !== PostStatus::Published && $this->post->status === PostStatus::Published) {
+            $this->post->published_at = now();
         }
 
-        $this->post->update([
-            'status'=> $this->partialDTO->getStatus(),
-            'published_at' => now(),
-        ]);
-        $this->post->refresh();
+        $this->post->save();
 
-        event(new PostPublished($this->post, $this->partialDTO->getUser()));
+        if ($this->post->status === PostStatus::Published && $this->post->isDirty('status')) {
+            event(new PostPublished($this->post, $this->partialDTO->getUser()));
+        }
 
         return true;
     }

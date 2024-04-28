@@ -22,14 +22,14 @@
             </div>
         </div>
         <span class="row-icon btn-circle sm si-edit-3 " data-jsc="footer.footedit" data-tooltip="ویرایش منتور"></span>
-        <a href="{{ route('core.user.resume.form', $user->id) }}"
+        <a href="{{ safe_route('core.user.resume.form', $user->id) }}"
            class="row-icon btn-circle sm si-clipboard-check" data-tooltip="{{$user->resume ? 'مشاهده' : 'تکمیل'}} رزومه"></a>
     </div>
 
     {{--    active--}}
     <div class="footer footedit">
         <form class="card-inline row ajax-form" method="post" data-jsc="ajax-form"
-              action="{{ route('lms.faculty.update', ['id' => $user->id]) }}">
+              action="{{ safe_route('lms.faculty.update', ['id' => $user->id]) }}">
             @csrf
             @method('put')
             <div class="col-12">

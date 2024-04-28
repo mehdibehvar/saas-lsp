@@ -1,9 +1,9 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content"
       data-jsc="ajax-form" id="notificationConditionForm" action="{{ isset($eventNotification) ?
-                    route('core.eventNotification.update', $eventNotification->id)
-                    : route('core.eventNotification.store') }}">
+                    safe_route('core.eventNotification.update', $eventNotification->id)
+                    : safe_route('core.eventNotification.store') }}">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('core.eventNotification.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.eventNotification.list') }}">
 
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11 col-lg-8">
@@ -13,7 +13,7 @@
                         <label>رویداد</label>
                         <select name="event" id="event" data-jsc="ajax-request-onChange" class="select2"
                                 data-after-success="replace" data-target="#notificationConditionForm"
-                                data-ajax_request='{"route":"{{ route('core.eventNotification.updateForm') }}"}'>
+                                data-ajax_request='{"route":"{{ safe_route('core.eventNotification.updateForm') }}"}'>
                             <option value="">انتخاب رویداد</option>
                             @foreach($events as $id => $name_fa)
                                 <option

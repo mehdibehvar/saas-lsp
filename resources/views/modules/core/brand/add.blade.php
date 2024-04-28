@@ -7,7 +7,7 @@
 @endsection
 @section('content')
     <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
-          action="{{ route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
+          action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
@@ -31,7 +31,8 @@
                         <div class="col-12">
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
-                                <input class="ordinary" type="text" name="name_fa" placeholder="عنوان فارسی را بنویسید...">
+                                <input class="ordinary" type="text" name="name_fa"
+                                       placeholder="عنوان فارسی را بنویسید...">
                             </div>
                         </div>
                         <div class="col-12">
@@ -44,6 +45,26 @@
                             <div class="input-group ltr">
                                 <label>slug</label>
                                 <input class="ordinary" type="text" name="slug" placeholder="Write your slug...">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label for="parent">انتخاب والد</label>
+                                <select name="parent_id" id="parent" class="select2 ordinary">
+                                    <option value="" selected="selected">بدون والد
+                                    </option>
+                                    @foreach($brands as $parentTerm)
+                                        <option value="{{ $parentTerm->id }}">{{ $parentTerm->name_fa }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <label for="cities">شهر</label>
+                                <select name="city_id" id="city" class="select2-standard"
+                                        data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
+                                </select>
                             </div>
                         </div>
                         <div class="col-12">
@@ -94,22 +115,32 @@
                     </div>
                 </section>
 
-                <section class="simple p-0">
-                    <label class="title w-100 simple justify-content-between cursor-pointer">
-                        برند اصلی
-                        <input type="hidden" class="switch me-2" name="" value="false">
-                        <input type="checkbox" class="switch me-2" name="is_main" value="true">
-                    </label>
-                </section>
+                <section class="parent radius sm min-h-fit full--xl">
+                    <section class="collapse">
+                        <div class="header">
+                            <span class="title">ناظران برند</span>
+                            <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                                  onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                        </div>
+                        @relativeInclude('partials._brand-supervisor')
+                    </section>
 
-                <section class="simple ps-2">
-                    <label  class="title flex-shrink-0">
-                        ترتیب قرارگیری
-                    </label>
-                    <input class="ordinary" type="number" name="order">
-                </section>
+                    <section class="simple p-0">
+                        <label class="title w-100 simple justify-content-between cursor-pointer">
+                            برند اصلی
+                            <input type="hidden" class="switch me-2" name="" value="false">
+                            <input type="checkbox" class="switch me-2" name="is_main" value="true">
+                        </label>
+                    </section>
 
-            </section>
+                    <section class="simple ps-2">
+                        <label class="title flex-shrink-0">
+                            ترتیب قرارگیری
+                        </label>
+                        <input class="ordinary" type="number" name="order">
+                    </section>
+
+                </section>
         </div>
     </form>
 @endsection

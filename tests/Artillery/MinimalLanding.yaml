@@ -1,0 +1,21 @@
+config:
+  target: "https://7learn.com"
+  phases:
+    - duration: 60 # Total duration of the test in seconds
+      arrivalCount: 1 # Number of virtual users to spawn per second
+      name: Spike phase
+  http:
+    timeout: 100
+
+scenarios:
+  - flow:
+      - log: "see courses"
+      - get:
+          url: "/courses"
+          capture:
+            - selector: "a[class^=card-action]"
+              index: "random"
+              attr: "href"
+              as: "productUrl"
+      - get:
+          url: "{{ productUrl }}/m"

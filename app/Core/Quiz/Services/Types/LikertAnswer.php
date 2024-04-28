@@ -21,7 +21,7 @@ class LikertAnswer implements AnswerContract
 
     public function normalizeAnswer(mixed $answer): array
     {
-        return [$answer];
+        return [intval($answer)];
     }
 
     public function action(Answer $answer, mixed $data): void

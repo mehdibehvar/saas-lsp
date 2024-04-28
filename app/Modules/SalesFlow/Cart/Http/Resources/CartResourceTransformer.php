@@ -13,6 +13,7 @@ class CartResourceTransformer extends BaseResourceTransformer
             'total_price' => $this->total_price,
             'final_price' => $this->final_price,
             'status' => $this->status,
+            'hidden' => $this->hidden,
             'created_at' => $this->created_at,
             'items' => CartItemResourceTransformer::collection($this->request, $this->items),
             'user' => $this->resource->relationLoaded('user') ? $this->user : null,

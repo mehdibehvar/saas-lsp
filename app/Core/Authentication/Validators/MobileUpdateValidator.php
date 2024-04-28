@@ -12,7 +12,7 @@ class MobileUpdateValidator extends EntityValidator
         $user = UserService::user();
 
         return [
-            'input' => ['required', 'mobile', 'unique:users,mobile,' . $user->id]
+            'mobile' => ['required', 'mobile', 'unique:users,mobile,' . $user->id]
         ];
     }
 

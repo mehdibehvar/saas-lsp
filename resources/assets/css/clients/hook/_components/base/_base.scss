@@ -1,5 +1,5 @@
 .#{$subClass}body{
-    padding-top: 102px;
+    padding-top: 80px;
 }
 .#{$subClass}section-header{
     display: -webkit-flex;
@@ -28,16 +28,17 @@
     align-items: center;
     position: relative;
     padding-top: 10px;
+    // margin-top: 150px;
     .#{$subClass}form-title{
-        margin: 20px 0 45px;
+        margin: 20px 0 25px;
     }
     .#{$subClass}card{
         margin-bottom: 100px;
     }
     .#{$subClass}shape-svg-arrow{
         position: absolute;
-        left: -40px;
-        top: -90px;
+        left: -80px;
+        top: -120px;
     }
     .#{$subClass}shape-footer-line{
         position: absolute;
@@ -48,8 +49,8 @@
 }
 .#{$subClass}section-footer{
     position: relative;
-    padding: 130px 0 150px;
-    overflow: hidden;
+    padding: 90px 0 150px;
+    // overflow: hidden;
     .#{$subClass}shape-bg{
         display: -webkit-flex;
         display: flex;
@@ -84,6 +85,7 @@
 }
 .#{$subClass}section-description{
         position: relative;
+        padding-bottom: 150px;
     }
 .#{$subClass}sticky-bottom{
     position: fixed;

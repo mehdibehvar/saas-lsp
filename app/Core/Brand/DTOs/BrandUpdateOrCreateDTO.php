@@ -34,15 +34,21 @@ class BrandUpdateOrCreateDTO
 
     private array $brandContactInfo = [];
 
+    private array $supervisors = [];
+
     private ?string $description;
 
     private ?string $logo;
+
+    private ?string $parentId;
+
+    private ?string $cityId;
 
     private ?int $brandId = null;
 
     public static function fromRequest(Request $request): self
     {
-        $self = new self();
+        $self                   = new self();
         $self->nameFa           = $request->get('name_fa');
         $self->nameEn           = $request->get('name_en');
         $self->slug             = $request->get('slug');
@@ -50,7 +56,10 @@ class BrandUpdateOrCreateDTO
         $self->description      = $request->get('description');
         $self->order            = (int) $request->get('order');
         $self->logo             = $request->get('logo');
+        $self->parentId         = $request->get('parent_id',null);
+        $self->cityId           = $request->get('city_id',null);
         $self->brandContactInfo = $self->convertBrandContactInfo($request);
+        $self->supervisors      = $request->get('supervisors');
 
         return $self;
     }
@@ -159,6 +168,42 @@ class BrandUpdateOrCreateDTO
     public function setBrandContactInfo(array $brandContactInfo): self
     {
         $this->brandContactInfo = $brandContactInfo;
+
+        return $this;
+    }
+
+    public function getSupervisors(): array
+    {
+        return $this->supervisors;
+    }
+
+    public function setSupervisors(array $supervisors): self
+    {
+        $this->supervisors = $supervisors;
+
+        return $this;
+    }
+
+    public function getParentId(): ?string
+    {
+        return $this->parentId;
+    }
+
+    public function setParentId(string $parentId): self
+    {
+        $this->parentId = $parentId;
+
+        return $this;
+    }
+
+    public function getCityId(): ?string
+    {
+        return $this->cityId;
+    }
+
+    public function setCityId(string $cityId): self
+    {
+        $this->cityId = $cityId;
 
         return $this;
     }

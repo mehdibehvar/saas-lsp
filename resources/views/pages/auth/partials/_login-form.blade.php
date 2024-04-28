@@ -1,4 +1,4 @@
-<form class="ajax-form card card-login wizard-item" action="{{ route('auth.login') }}" id="login-form"
+<form class="ajax-form card card-login wizard-item" action="{{ safe_route('auth.login') }}" id="login-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
@@ -17,7 +17,7 @@
                 <input type="password" name="password" style="border-left: solid 1px var(--input-group-child-border) !important;"
                        class="ltr {{ setting('google_recaptcha_v3_status') ? 'recaptcha-submit' : '' }}">
                 <label>رمز عبور</label>
-                <a id="reset-btn" data-jsc="ajax-request" data-ajax='{"route":"{{ route('verification.send.code') }}"}'
+                <a id="reset-btn" data-jsc="ajax-request" data-ajax='{"route":"{{ safe_route('verification.send.code') }}"}'
                    data-after-success="wizard" data-wizard=".card-reset-verification"
                    href="#" class="btn-white sm px-4">فراموش کردید؟</a>
             </div>

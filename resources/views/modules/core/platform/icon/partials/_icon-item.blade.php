@@ -4,7 +4,7 @@
     <i class="{{ $icon->class }}"></i>
     <span>{{ $icon->class }}</span>
     <div class="header">
-        <a href="{{ route('platform.icon.edit', $icon->id) }}" class="si-edit ha-show fs-20 hoverable text-secondary-85"></a>
+        <a href="{{ safe_route('platform.icon.edit', $icon->id) }}" class="si-edit ha-show fs-20 hoverable text-secondary-85"></a>
         <span>{{ $icon->code }}</span>
     </div>
 </div>

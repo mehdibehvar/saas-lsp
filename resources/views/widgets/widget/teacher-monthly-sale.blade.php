@@ -11,7 +11,7 @@
         </div>
         <span class="title text-secondary-50 fw-400 d-none d-sm-flex">۲۲۵ فروش تا امروز</span>
         <div class="item py-0 ps-0">
-            <a href="{{ route('teacher-sale-details') }}" class="btn-primary  sm px-4">
+            <a href="{{ safe_route('teacher-sale-details') }}" class="btn-primary  sm px-4">
                 جزئیات فروش
             </a>
         </div>

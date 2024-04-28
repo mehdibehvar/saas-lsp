@@ -3,8 +3,8 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-                route('gamification.gift.list') => 'هدایا',
-                route('gamification.giftUnlockCondition.list', $gift->id) => 'شرایط اختصاص هدیه '.$gift->title,
+                safe_route('gamification.gift.list') => 'هدایا',
+                safe_route('gamification.giftUnlockCondition.list', $gift->id) => 'شرایط اختصاص هدیه '.$gift->title,
                 'ویرایش '.($giftUnlockCondition->payload['description'] ?? 'شرایط')
      ])
     @endcomponent

@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
@@ -28,15 +41,17 @@ class CartController extends Controller
     public function screen(Request $request)
     {
         $cartValidator = CartValidator::fromRequest($request->all());
-        if ($cartValidator->hasErrors() or $cartValidator->hasCustomError()) {
+        if ($cartValidator->hasErrors() || $cartValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($cartValidator->errorsForApi()[0]);
         }
 
         $cart = (new CartFilter(Cart::query()))
             ->where('user_id', '=', UserService::userId())
+            ->where('hidden', '=', false)
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->with($cartValidator->getWith())
-            ->firstOrFail();
+            ->firstOrFail()
+        ;
 
         $data = (new CartScreenResource($cart));
 
@@ -46,10 +61,10 @@ class CartController extends Controller
     public function addItem(Request $request)
     {
         $validator = AddToCartValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $entity = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
-        $variant = EntitiesMap::getEntity($validator->get('variant_type'), $validator->get('variant_id'));
-        $cartData = (new CartData($entity, $user, $request->ip()))
+        $user      = UserService::user();
+        $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
+        $variant   = EntitiesMap::getEntity($validator->get('variant_type'), $validator->get('variant_id'));
+        $cartData  = (new CartData($entity, $user, $request->ip()))
             ->setQuantity($validator->get('quantity', 1))
             ->setCouponLabel($validator->get('coupon'))
             ->setVariant($variant)
@@ -57,18 +72,20 @@ class CartController extends Controller
         ;
 
         DB::beginTransaction();
+
         try {
             $response = resolve(CartBuilder::class, compact('cartData'))->build();
             DB::commit();
         } catch (CartBuilderExceptions|CouponApplierException $e) {
             DB::rollBack();
+
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
         return JsonResponse::success(
             'آیتم مورد نظر به سبد افزوده شد.',
             [
-                'cart_id' => $response->getCart()->getKey(),
+                'cart_id'   => $response->getCart()->getKey(),
                 'cart_item' => $response->getCartItem()->getKey(),
             ]
         );

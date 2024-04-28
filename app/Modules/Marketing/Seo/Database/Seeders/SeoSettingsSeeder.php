@@ -181,6 +181,14 @@ class SeoSettingsSeeder extends Seeder
             'value' => true,
         ]);
 
+        Setting::query()->firstOrCreate(['key' => 'client_static_cache_minimal_landing'], [
+            'module' => 'marketing.seo',
+            'hidden' => 1,
+            'type' => SettingType::Boolean,
+            'title' => 'کش صفحه مینمال لندینگ',
+            'value' => true,
+        ]);
+
         Setting::query()->firstOrCreate(['key' => 'client_static_cache_revalidation_time'], [
             'module' => 'marketing.seo',
             'hidden' => 1,
@@ -188,6 +196,15 @@ class SeoSettingsSeeder extends Seeder
             'type' => SettingType::Number,
             'title' => 'مدت زمان اعتبار استاتیک کش به دقیقه',
             'value' => 60,
+        ]);
+
+        Setting::query()->firstOrCreate(['key' => 'client_auth_index'], [
+            'module' => 'platform',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Text,
+            'title' => 'صفحه احراز هویت کلاینت',
+            'value' => null,
         ]);
     }
 

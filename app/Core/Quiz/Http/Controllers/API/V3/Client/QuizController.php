@@ -20,7 +20,7 @@ class QuizController extends BaseClientAPIController
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-        $model = $this->repository->first();
+        $model = $this->repository->firstOrFail();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

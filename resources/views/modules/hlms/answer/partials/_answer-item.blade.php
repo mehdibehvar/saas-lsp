@@ -22,7 +22,7 @@
             <span class="row-icon btn-circle sm si-history-r" data-jsc="footer.history"></span>
             <span data-jsc="footer.edit-form" class="row-icon btn-circle sm si-edit-3"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.quiz.answer.delete', $answer->id) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ safe_route('core.quiz.answer.delete', $answer->id) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
     <div class="footer edit-form" style="display: none;">

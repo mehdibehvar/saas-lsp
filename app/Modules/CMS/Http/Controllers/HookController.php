@@ -42,6 +42,7 @@ use App\Modules\CMS\Validators\UpdateHookValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Symfony\Component\HttpFoundation\Response;
@@ -121,16 +122,20 @@ class HookController extends Controller
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
 
-        $hookCacheFileService = new HookFileCacheManager($hook);
-        if($hookCacheFileService->cacheDownloadFileExists()){
-            $fileName = basename($hookCacheFileService->fullPath());
+        try {
+            $hookCacheFileService = new HookFileCacheManager($hook);
+            if($hookCacheFileService->cacheDownloadFileExists()){
+                $fileName = basename($hookCacheFileService->fullPath());
 
-            return response()->streamDownload(static function () use ($hookCacheFileService): void {
-                echo $hookCacheFileService->fullPath();
-            }, $fileName, [
-                'Content-Type' => pathinfo($hookCacheFileService->fullPath())['extension'],
-                'Content-Disposition' => 'attachment; filename="'.$fileName.'"',
-            ]);
+                return response()->streamDownload(static function () use ($hookCacheFileService): void {
+                    echo file_get_contents($hookCacheFileService->fullPath());
+                }, $fileName, [
+                    'Content-Type' => pathinfo($hookCacheFileService->fullPath())['extension'],
+                    'Content-Disposition' => 'attachment; filename="'.$fileName.'"',
+                ]);
+            }
+        } catch (\Exception $exception) {
+            Log::error('HookController:download', [$exception->getMessage()]);
         }
 
         $hookCacheFileService->create();

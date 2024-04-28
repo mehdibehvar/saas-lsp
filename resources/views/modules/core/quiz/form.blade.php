@@ -3,7 +3,7 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-        route('core.quiz.list') => 'کوئیزها',
+        safe_route('core.quiz.list') => 'کوئیزها',
         'آزمون ساز',
         ])
     @endcomponent
@@ -51,6 +51,15 @@
             </div>
         </section>
     </div>
+@endsection
+
+@section('modals')
+    @include('Component::action-modal')
+    @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
+        <div class="modal stable lg" id="{{ $type->value }}">
+            @relativeInclude('question.partials._question-form', ['question' => null, 'type' => $type, 'isModal' => true])
+        </div>
+    @endforeach
 @endsection
 
 @section('footer')

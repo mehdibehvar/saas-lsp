@@ -24,7 +24,9 @@ class AuthController
 
     public function screen(Request $request)
     {
-        AuthRefererUtility::setReferer($request->header('referer'));
+        AuthRefererUtility::setReferer(
+            $request->get('refer', $request->header('referer'))
+        );
         $tab = $request->get('tab');
 
         return WebResponse::view('pages.auth.index', compact('tab'));
@@ -42,6 +44,7 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
+        $request['input']    = number_to_en($request->get('input'));
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);

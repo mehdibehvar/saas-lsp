@@ -8,22 +8,16 @@ class QuestionObserver
 {
     public function saved(Question $question)
     {
-        $this->updateQuizMaxPoint($question);
-    }
+        $quiz = $question->quiz;
+        $questionCount = $quiz->questions()->count();
+        $quiz->max_point = $quiz->questions()->sum('max_point');
+        $quiz->save();
 
-    public function created(Question $question)
-    {
-        $this->updateQuizMaxPoint($question);
-    }
-
-    public function updated(Question $question)
-    {
-        $this->updateQuizMaxPoint($question);
-    }
-
-    public function updateQuizMaxPoint(Question $question): void
-    {
-        $question->quiz->max_point = $question->quiz->questions()->sum('max_point');
-        $question->quiz->save();
+        if ($quiz->entity_type === 'lms_product_items') {
+            $quiz->entity->update(['payload' => [
+                'question_count' => $questionCount,
+                'quiz_duration' => $quiz->max_duration
+            ]]);
+        }
     }
 }

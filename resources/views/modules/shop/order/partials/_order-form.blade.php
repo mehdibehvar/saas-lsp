@@ -42,7 +42,7 @@
         </div>
     </div>
     <div class="col-lg-12">
-        <form action="{{ route('shop.order.update', $order->id) }}" method="post" class="row mt-4"
+        <form action="{{ safe_route('shop.order.update', $order->id) }}" method="post" class="row mt-4"
               data-jsc="ajax-form" data-after-success="refresh">
             @csrf
             <div class="workflow-states without-icon responsive">
@@ -75,7 +75,7 @@
                 </div>
             </div>
         </form>
-        <form action="{{ route('shop.order.tracking-code', $order->id) }}" method="post" class="row mt-4"
+        <form action="{{ safe_route('shop.order.tracking-code', $order->id) }}" method="post" class="row mt-4"
               data-jsc="ajax-form" data-after-success="refresh">
             @csrf
 

@@ -17,7 +17,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" method="post" action="{{ route('api.lms.product.save') }}"
+            <form class="content padding ajax-form" method="post" action="{{ safe_route('api.lms.product.save') }}"
                 data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"
@@ -230,6 +230,16 @@
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>
                                 </div>
+
+                                <div class="col-xl-12">
+                                    <label>
+                                        <input class="switch" type="checkbox" name="required_adviser"
+                                            {{ ($productTransformer['product']['required_adviser']== 1 ||
+                                                is_null($productTransformer['product']['required_adviser'])) ? 'checked' : '' }}>
+                                        نیازمند مشاوره
+                                    </label>
+                                </div>
+
                                 <div class="col-xl-4">
                                     <label>
                                         <input class="switch" type="checkbox" name="required_interview"

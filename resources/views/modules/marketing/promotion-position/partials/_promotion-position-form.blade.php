@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('marketing.promotion-position.save')}}">
+      action="{{safe_route('marketing.promotion-position.save')}}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('marketing.promotion-position.list') }}">
+           value="{{ safe_route('marketing.promotion-position.list') }}">
     @isset($promotionPosition)
         <input type="hidden" name="promotion_position_id" value="{{$promotionPosition->id}}">
     @endisset

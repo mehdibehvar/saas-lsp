@@ -88,7 +88,9 @@ class Quiz extends BaseModel
 
     public function currentUserAnswersheet(): HasOne
     {
-        return $this->hasOne(Answersheet::class, 'quiz_id')->where('user_id', UserService::userId());
+        return $this->hasOne(Answersheet::class, 'quiz_id')
+            ->where('user_id', UserService::userId())
+            ->getWithRowNumber();
     }
 
     public function isUserParticipated($userId)

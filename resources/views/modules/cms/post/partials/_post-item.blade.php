@@ -2,19 +2,19 @@
     <div class="content">
         <i class="icon sm {{ $post->type->icon() }} fs-20" data-tooltip="{{ $post->type->toPersian() }}"></i>
         <div class="list-col flex-grow-1">
-            <a href="{{ route('cms.post.edit', $post->id) }}"
+            <a href="{{ safe_route('cms.post.edit', $post->id) }}"
                class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
                 <a href="#" data-jsc="footer.edit-post">ویرایش سریع</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
                        data-method="DELETE"
-                       data-ajax='{"route": "{{ route('cms.post.delete', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
+                       data-ajax='{"route": "{{ safe_route('cms.post.delete', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">حذف برای همیشه</a>
                 @else
                     <a class="text-danger-dark hoverable" data-jsc="ajax-request"
                        data-method="PUT"
-                       data-ajax='{"route": "{{ route('cms.post.move-to-trash', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
+                       data-ajax='{"route": "{{ safe_route('cms.post.move-to-trash', $post->id) }}","status":"trash","id":"{{$post->id}}"}'
                        data-after-success="refresh">افزودن به زباله‌دان</a>
                 @endif
             </div>
@@ -35,7 +35,7 @@
         </div>
         <div class="list-col xs align-items-center">
             @if($post->totalComments != '۰')
-                <a href="{{ route('core.comment.list', ['et' => 'cms_posts', 'ei' => $post->id]) }}"
+                <a href="{{ safe_route('core.comment.list', ['et' => 'cms_posts', 'ei' => $post->id]) }}"
                    class="badge-message" target="_blank">{{ $post->totalComments }}</a>
             @else
                 -
@@ -64,7 +64,7 @@
     </div>
     <div class="footer edit-post">
         <div class="card-inline row justify-content-between align-items-start">
-            <form class="row" action="{{ route('cms.post.partial.update', $post->id) }}" method="post"
+            <form class="row" action="{{ safe_route('cms.post.partial.update', $post->id) }}" method="post"
                   data-jsc="ajax-form"
                   data-after-success="refresh">
                 @csrf

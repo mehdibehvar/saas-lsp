@@ -6,7 +6,7 @@ use App\Core\BPMS\Services\TaskDispatcher\Contracts\Dispatcher;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Arr;
 
-class Random extends Dispatcher
+class RandomDispatcher extends Dispatcher
 {
     public function dispatch(): bool
     {

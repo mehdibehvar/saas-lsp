@@ -14,10 +14,11 @@
         ? ' default-expanded'
         : '' }}"
     >
-    <x-quickbar-links />
+    @php($menus = routes())
+    <x-quickbar-links :menus="$menus"/>
     <div class="dash-screen">
         @include('layouts.navbar')
-        @include('layouts.sidebar')
+        @include('layouts.sidebar',$menus)
         @yield('content')
         @yield('modals')
     </div>

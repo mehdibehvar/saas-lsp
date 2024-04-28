@@ -43,7 +43,7 @@
         function buildAccount(elm) {
             elm.select2({
                 ajax: {
-                    url: '{{ route('accounting.account.getForSelect') }}',
+                    url: '{{ safe_route('accounting.account.getForSelect') }}',
                     dataType: 'json',
                     data: function (params) {
                         return {
@@ -80,7 +80,7 @@
         function buildRelatedEntity(elm) {
             elm.select2({
                 ajax: {
-                    url: '{{ route('accounting.document.getRelatedEntities') }}',
+                    url: '{{ safe_route('accounting.document.getRelatedEntities') }}',
                     dataType: 'json',
                     data: function (params) {
                         return {

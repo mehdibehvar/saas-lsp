@@ -10,9 +10,7 @@ class RepositoryAnswer implements AnswerContract
 {
     public function validate(Question $question, mixed $answer): bool
     {
-        $host = parse_url($answer, PHP_URL_HOST);
-
-        if (! in_array($host, $question->payload['allowed_repos'])) {
+        if (! filter_var($answer, FILTER_VALIDATE_URL)) {
             throw QuizExceptions::invalidRepositoryHost();
         }
 

@@ -66,6 +66,7 @@ class DateTimeTransformer extends BaseTransformer {
                 'day' => $jalaliDate->day,
                 'diff_in_min' => $jalaliDate->diffMinutes(),
                 'diff_for_human' => $jalaliDate->formatDifference(),
+                'human' => $jalaliDate->format('%d %B %Y'),
                 'timezone' => $jalaliDate->timezone,
             ]
         ];

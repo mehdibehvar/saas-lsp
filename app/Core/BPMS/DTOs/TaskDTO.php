@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,34 +22,244 @@ use Carbon\Carbon;
 
 class TaskDTO
 {
-    public ?int $creatorId = null;
+    private ?int $creatorId = null;
 
-    public ?string $email = null;
+    private ?string $email = null;
 
-    public ?int $userId = null;
+    private ?int $userId = null;
 
-    public ?string $entityType = null;
+    private ?string $entityType = null;
 
-    public ?int $entityId = null;
+    private ?int $entityId = null;
 
-    public ?array $variableValues = null;
+    private ?array $payload = [];
 
-    public ?string $description = null;
+    private ?int $state = null;
 
-    public ?array $payload = [];
+    private ?int $owner = null;
 
-    public ?int $state = null;
+    private ?Carbon $nextFollowupDate = null;
 
-    public ?int $owner = null;
+    private ?TaskPriority $priority = null;
 
-    public ?Carbon $nextFollowupDate = null;
+    private ?int $failureReasonId = null;
 
-    public ?TaskPriority $priority = null;
+    private ?array $variableValues = null;
+
+    private ?string $description = null;
+
+    private ?int $paymentId = null;
+
+    private ?Carbon $paidAt = null;
+
+    private ?int $income = null;
+
+    private ?int $secondsToDone = null;
+
+    private ?int $currentSuccessProbability = null;
+
+    private ?Carbon $lastFollowupDate = null;
+
+    private ?int $finalizedAt = null;
+
+    private ?Carbon $updatedAt = null;
+
+    private ?Carbon $createdAt = null;
 
     public function __construct(
-        public readonly string $fullName,
-        public readonly string $mobile
+        private readonly string $fullName,
+        private readonly string $mobile
     ) {
+    }
+
+    public function getFullName(): string
+    {
+        return $this->fullName;
+    }
+
+    public function getMobile(): string
+    {
+        return $this->mobile;
+    }
+
+    public function getFailureReasonId(): ?int
+    {
+        return $this->failureReasonId;
+    }
+
+    public function getPaymentId(): ?int
+    {
+        return $this->paymentId;
+    }
+
+    public function getPaidAt(): ?int
+    {
+        return $this->paidAt;
+    }
+
+    public function getIncome(): ?int
+    {
+        return $this->income;
+    }
+
+    public function getSecondsToDone(): ?int
+    {
+        return $this->secondsToDone;
+    }
+
+    public function getCurrentSuccessProbability(): ?int
+    {
+        return $this->currentSuccessProbability;
+    }
+
+    public function getLastFollowupDate(): ?Carbon
+    {
+        return $this->lastFollowupDate;
+    }
+
+    public function getFinalizedAt(): ?int
+    {
+        return $this->finalizedAt;
+    }
+
+    public function getUpdatedAt(): ?int
+    {
+        return $this->updatedAt;
+    }
+
+    public function getCreatedAt(): ?int
+    {
+        return $this->createdAt;
+    }
+
+    public function getCreatorId(): ?int
+    {
+        return $this->creatorId;
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email;
+    }
+
+    public function getUserId(): ?int
+    {
+        return $this->userId;
+    }
+
+    public function getEntityType(): ?string
+    {
+        return $this->entityType;
+    }
+
+    public function getEntityId(): ?int
+    {
+        return $this->entityId;
+    }
+
+    public function getPayload(): ?array
+    {
+        return $this->payload;
+    }
+
+    public function getState(): ?int
+    {
+        return $this->state;
+    }
+
+    public function getOwner(): ?int
+    {
+        return $this->owner;
+    }
+
+    public function getNextFollowupDate(): ?Carbon
+    {
+        return $this->nextFollowupDate;
+    }
+
+    public function getPriority(): ?TaskPriority
+    {
+        return $this->priority;
+    }
+
+    public function getVariableValues(): array
+    {
+        return $this->variableValues ?? [];
+    }
+
+    public function getDescription(): string
+    {
+        return $this->description ?? '';
+    }
+
+    public function setPaymentId(?int $paymentId): self
+    {
+        $this->paymentId = $paymentId;
+
+        return $this;
+    }
+
+    public function setPaidAt(?Carbon $paidAt): self
+    {
+        $this->paidAt = $paidAt;
+
+        return $this;
+    }
+
+    public function setSecondsToDone(?int $secondsToDone): self
+    {
+        $this->secondsToDone = $secondsToDone;
+
+        return $this;
+    }
+
+    public function setIncome(?int $income): self
+    {
+        $this->income = $income;
+
+        return $this;
+    }
+
+    public function setCurrentSuccessProbability(?int $currentSuccessProbability): self
+    {
+        $this->currentSuccessProbability = $currentSuccessProbability;
+
+        return $this;
+    }
+
+    public function setLastFollowupDate(?Carbon $lastFollowupDate): self
+    {
+        $this->lastFollowupDate = $lastFollowupDate;
+
+        return $this;
+    }
+
+    public function setFinalizedAt(?int $finalizedAt): self
+    {
+        $this->finalizedAt = $finalizedAt;
+
+        return $this;
+    }
+
+    public function setUpdatedAt(?Carbon $updatedAt): self
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    public function setCreatedAt(?Carbon $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function setFailureReasonId(?int $failureReasonId): self
+    {
+        $this->failureReasonId = $failureReasonId;
+
+        return $this;
     }
 
     public function setEmail(?string $email): self

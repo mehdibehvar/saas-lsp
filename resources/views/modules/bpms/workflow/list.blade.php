@@ -11,7 +11,7 @@
             <div class="header">
                 @include('Component::search-box', ['parent_class' => 'col-xl-4 col-lg-4 col-2','input_class' => ''])
                 <div class="col-xl-8 col-lg-8 col-10 d-flex">
-                    <a href="{{ route('bpms.workflow.add') }}" class="btn-success sm px-5 me-auto">
+                    <a href="{{ safe_route('bpms.workflow.add') }}" class="btn-success sm px-5 me-auto">
                         <i class="si-plus-r icon"></i>
                         افزودن
                         <span class="d-none d-sm-inline position-relative end-neg-4">فرایند جدید</span>

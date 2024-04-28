@@ -19,13 +19,13 @@
 @if(isset($startItemTransformer['chapter']))
     <div class="d-flex bg-primary-15 padding-x py-1 py-sm-2 py-md-3 flex-row justify-content-between w-100">
         @if(!is_null($startItemTransformer['prevChapter']))
-            <a href="{{ route('me.enrollment.screen',[$startItemTransformer['product']->id,$startItemTransformer['prevChapter']->id,$startItemTransformer['item']->id]) }}" class="btn sm transparent ms-auto pe-0" data-tooltip="{{ $startItemTransformer['prevChapter']->title }}">
+            <a href="{{ safe_route('me.enrollment.screen',[$startItemTransformer['product']->id,$startItemTransformer['prevChapter']->id,$startItemTransformer['item']->id]) }}" class="btn sm transparent ms-auto pe-0" data-tooltip="{{ $startItemTransformer['prevChapter']->title }}">
                 <i class="si-chevron-right-r"></i>
                 سرفصل قبل
             </a>
         @endif
         @if(!is_null($startItemTransformer['nextChapter']))
-            <a href="{{ route('me.enrollment.screen',[$startItemTransformer['product']->id,$startItemTransformer['nextChapter']->id,$startItemTransformer['item']->id]) }}" class="btn sm transparent me-auto ps-0" data-tooltip="{{ $startItemTransformer['nextChapter']->title }}">
+            <a href="{{ safe_route('me.enrollment.screen',[$startItemTransformer['product']->id,$startItemTransformer['nextChapter']->id,$startItemTransformer['item']->id]) }}" class="btn sm transparent me-auto ps-0" data-tooltip="{{ $startItemTransformer['nextChapter']->title }}">
                 سرفصل بعد
                 <i class="si-chevron-left-r"></i>
             </a>

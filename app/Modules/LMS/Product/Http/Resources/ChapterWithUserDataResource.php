@@ -30,7 +30,7 @@ class ChapterWithUserDataResource extends JsonResource
             'is_published' => $this->is_published,
             'items_count' => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
-            'progress_percent' => $this->enrollmentLog?->progress_percent ?? 0,
+            'progress_percent' => $this->log?->progress_percent ?? 0,
             'completed_items' => $this->completed_items,
             'locked' => $this->locked,
             'items' => ProductItemWithoutAttachmentsResourceCollection::collection($this->publishedChildren)

@@ -58,7 +58,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-top: 4px;
+          min-width: 34px;
+          &:before{
+              font-size: 17px;
+          }
       }
     }
     .content{

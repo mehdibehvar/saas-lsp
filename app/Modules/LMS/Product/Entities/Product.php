@@ -23,9 +23,11 @@ use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
+use App\Core\User\Facades\UserService;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -43,7 +45,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -79,6 +83,8 @@ use Illuminate\Support\Facades\Vite;
  * @property int requires_crm
  * @property Carbon created_at
  * @property Carbon updated_at
+ * @property bool required_interview
+ * @property bool required_adviser
  *
  * // accessor
  * @property string landing_url
@@ -133,7 +139,7 @@ class Product extends BaseModel
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'seo', 'community_id', 'creator_id',
+        'required_adviser', 'seo', 'community_id', 'creator_id',
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection
@@ -627,6 +633,12 @@ class Product extends BaseModel
     public function enrollments(): MorphMany
     {
         return $this->morphMany(Enrollment::class, 'entity');
+    }
+
+    public function log(): MorphOne
+    {
+        return $this->morphOne(Enrollment::class, 'entity')
+            ->where('user_id', UserService::userId());
     }
 
     public function comments(): MorphMany

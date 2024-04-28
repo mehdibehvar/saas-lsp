@@ -21,7 +21,6 @@ use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandContactInfoTransformer;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Http\Controllers\BaseClientAPIController;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class BrandContactInfoController extends BaseClientAPIController

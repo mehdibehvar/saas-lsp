@@ -20,7 +20,7 @@ namespace App\Core\BPMS\Services\TaskDispatcher;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\LastFollowerInTheLastMonth;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\LastFollowerInTheLastWeek;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\MostIdleEmployee;
-use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\Random;
+use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\RandomDispatcher;
 
 enum Dispatchers: string
 {
@@ -60,7 +60,7 @@ enum Dispatchers: string
             self::LastFollowerInTheLastMonth => LastFollowerInTheLastMonth::class,
             self::LastFollowerInTheLastWeek  => LastFollowerInTheLastWeek::class,
             self::MostIdleEmployee           => MostIdleEmployee::class,
-            self::Random                     => Random::class,
+            self::Random                     => RandomDispatcher::class,
         };
     }
 }

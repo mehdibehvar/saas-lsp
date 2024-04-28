@@ -44,7 +44,8 @@ $(function () {
                                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                     'text/csv',
                                     'application/octet-stream',
-                                    'application/zip'
+                                    'application/zip',
+                                    'video/mp4'
                                 ],
                             },
                         },
@@ -55,10 +56,10 @@ $(function () {
                         value: {
                             files: {
                                 // Bytes => 1000B == 1KB
-                                maxSize: (1048576) * 10, //10MB
+                                maxSize: (1048576) * 30, //30MB
                             },
                         },
-                        errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگابایت باشد.',
+                        errorMessage: 'اندازه فایل حداکثر می توانید ۳۰ مگابایت باشد.',
                     },
                 ])
         }
@@ -109,7 +110,8 @@ $(function () {
                                 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                                 'text/csv',
                                 'application/octet-stream',
-                                'application/zip'
+                                'application/zip',
+                                'video/mp4'
                             ],
                         },
                     },
@@ -120,10 +122,10 @@ $(function () {
                     value: {
                         files: {
                             // Bytes => 1000B == 1KB
-                            maxSize: (1048576) * 10, //10MB
+                            maxSize: (1048576) * 30, //30MB
                         },
                     },
-                    errorMessage: 'اندازه فایل حداکثر می توانید ۱۰ مگابایت باشد.',
+                    errorMessage: 'اندازه فایل حداکثر می توانید ۳۰ مگابایت باشد.',
                 },
             ]);
         }

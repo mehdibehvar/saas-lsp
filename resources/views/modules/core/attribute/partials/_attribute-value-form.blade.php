@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.attribute.value.save')}}">
+      action="{{safe_route('core.attribute.value.save')}}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
+           value="{{ safe_route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
     <input type="hidden" name="attribute_id" value="{{$attribute->id}}">
     @isset($value)
         <input type="hidden" name="attribute_value_id" value="{{$value->id}}">

@@ -1,10 +1,10 @@
 <form
-    action="{{ isset($question) ? route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : route('core.quiz.question.store', $quiz->id) }}"
+    action="{{ isset($question) ? safe_route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : safe_route('core.quiz.question.store', $quiz->id) }}"
     method="post" class="{{ isset($isModal) ? 'card' : '' }}" enctype="multipart/form-data" data-jsc="ajax-form"
     data-after-success="refresh">
     @csrf
     <input type="hidden" name="backurl"
-        value="{{ route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
+        value="{{ safe_route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
     <input type="hidden" name="type" value="{{ $type->value }}">
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
@@ -48,21 +48,21 @@
                         </select>
                     </div>
                 </div>
-            @endif
 
-            <div class="col-lg-4 col-12 max-point {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
-                <div class="input-group">
-                    <label class="point-value">
-                        <i class="si-star-r"></i>
-                        <p>نمره: <span class="output">{{ $question->max_point ?? 0}}</span></p>
-                    </label>
-                    <input name="max_point"  class="point-slider" type="range" min="0" max="10"
-                        step="1" value="{{ $question->max_point ?? 0}}"/>
+                <div class="col-lg-4 col-12 max-point {{ isset($question) && $question->is_survey ? 'd-none' : '' }}">
+                    <div class="input-group">
+                        <label class="point-value">
+                            <i class="si-star-r"></i>
+                            <p>نمره: <span class="output">{{ $question->max_point ?? 0}}</span></p>
+                        </label>
+                        <input name="max_point"  class="point-slider" type="range" min="0" max="10"
+                            step="1" value="{{ $question->max_point ?? 0}}"/>
+                    </div>
+                    @isset($question->max_point)
+                        <span class="fs-13 text-warning-85">حداکثر نمره 10 می باشد</span>
+                    @endisset
                 </div>
-                @isset($question->max_point)
-                    <span class="fs-13 text-warning-85">حداکثر نمره 10 می باشد</span>
-                @endisset
-            </div>
+            @endif
 
             <div class="col-lg-3 col-12 d-flex justify-content-end">
                <div>

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Brand\Http\Controllers;
 
 use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Enums\BrandSupervisorType;
 use App\Core\Brand\Enums\ContactInfoType;
 use App\Core\Brand\Http\Filters\BrandFilter;
 use App\Core\Brand\Repositories\BrandContactInfoRepository;
@@ -29,7 +30,7 @@ use Illuminate\Http\Request;
 class BrandController extends Controller
 {
     public function __construct(
-        private BrandRepository $brandRepository,
+        private BrandRepository            $brandRepository,
         private BrandContactInfoRepository $contactInfoRepo
     ) {
     }
@@ -37,10 +38,11 @@ class BrandController extends Controller
     public function list(Request $request)
     {
         $brands = (new BrandFilter())
-            ->with(['contactInfos'])
+            ->with(['contactInfos', 'city'])
             ->search($request->get('s'))
             ->latest()
-            ->paginate();
+            ->paginate()
+        ;
 
         return WebResponse::view(
             'modules.core.brand.list',
@@ -50,14 +52,24 @@ class BrandController extends Controller
 
     public function addOrEdit(Request $request, Brand $brand)
     {
-        $contactTypes = ContactInfoType::cases();
+        $contactTypes          = ContactInfoType::cases();
+        $brandSupervisorsTypes = BrandSupervisorType::casesWithName();
 
+        $brands = (new BrandFilter())
+            ->with(['contactInfos', 'city'])
+            ->latest()
+        ;
         if ($request->is('*/edit')) {
             $contactInfos = $this->contactInfoRepo->where('brand_id', $brand->id)->get();
+            $brands       = $brands->where('id', '!=', $brand->id)->get();
 
-            return WebResponse::view('modules.core.brand.edit', compact('brand', 'contactTypes', 'contactInfos'));
+            return WebResponse::view(
+                'modules.core.brand.edit',
+                compact('brand', 'contactTypes', 'contactInfos', 'brands', 'brandSupervisorsTypes')
+            );
         }
+        $brands = $brands->get();
 
-        return WebResponse::view('modules.core.brand.add', compact('contactTypes'));
+        return WebResponse::view('modules.core.brand.add', compact('contactTypes', 'brands', 'brandSupervisorsTypes'));
     }
 }

@@ -24,14 +24,14 @@
                 </a>
                 <div class="mx-4 me-auto">
                     @if(config('telescope.enabled'))
-                        <a href="{{ route('telescope') }}" class="btn btn-secondary sm" target="_blank">Go To
+                        <a href="{{ safe_route('telescope') }}" class="btn btn-secondary sm" target="_blank">Go To
                             Telescope</a>
                     @endif
                 </div>
             </div>
             <div class="content tab-content padding active">
                 @if(config('telescope.enabled'))
-                    <iframe src="{{ route('telescope') }}" loading="lazy" style="height:80vh;width:100%;"
+                    <iframe src="{{ safe_route('telescope') }}" loading="lazy" style="height:80vh;width:100%;"
                             title="telescope"></iframe>
                 @else
                     <div class="bg-warning text-center padding text-white fw-600 rounded">تلسکوپ غیرفعال است - برای دیدن

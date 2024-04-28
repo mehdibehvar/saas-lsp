@@ -1,9 +1,9 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" class="content row mt-4"
       data-jsc="ajax-form" id="autoActionForm"
-      action="{{ isset($autoAction) ? route('core.action.update', ['action' => $autoAction->id]) : route('core.action.store') }}">
+      action="{{ isset($autoAction) ? safe_route('core.action.update', ['action' => $autoAction->id]) : safe_route('core.action.store') }}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}">
+           value="{{ safe_route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}">
 
     <input type="hidden" name="entity_type" value="{{ $state->getMorphClass() }}">
     <input type="hidden" name="entity_id" value="{{ $state->id }}">
@@ -13,7 +13,7 @@
             <label>در صورتی که این اتفاق افتاد</label>
             <select name="event" id="event" class="select2" data-jsc="ajax-request-onChange"
                     data-after-success="replace" data-target="#autoActionForm"
-                    data-ajax_request='{"route":"{{ route('bpms.state.action.updateForm', $state->id) }}"}'>
+                    data-ajax_request='{"route":"{{ safe_route('bpms.state.action.updateForm', $state->id) }}"}'>
                 @foreach($workflowStateEvents as $id => $name)
                     <option {{ (isset($autoAction) && $autoAction->event_id == $id) || (isset($event) && $event->id == $id) ? 'selected' : '' }}
                         value="{{ $id }}">{{ $name }}</option>

@@ -1,7 +1,7 @@
 <div class="tab-content {{ isset($tab) && $tab == 'banner' ? 'active' : '' }}">
     <div class="padding-x">
         @isset($workflow)
-            <form action="{{ route('bpms.workflow.uploadBanner', ['workflow' => $workflow->id]) }}"
+            <form action="{{ safe_route('bpms.workflow.uploadBanner', ['workflow' => $workflow->id]) }}"
                 method="post" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">

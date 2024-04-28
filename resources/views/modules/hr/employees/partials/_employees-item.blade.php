@@ -42,12 +42,12 @@
         @include('Component::progress-circle', ['percent' => rand(1,100)])
         <span class="title text-success d-none d-md-flex">فعال</span>
         @if(!$employee->user->hasPosition('platform_owner'))
-            <a href="{{ route('core.user.login-as', $employee->user->id) }}"
+            <a href="{{ safe_route('core.user.login-as', $employee->user->id) }}"
                class="row-icon btn-circle sm si-user-arrow-right"
                data-tooltip="ورود به اکانت {{ $employee->user->real_name }}"></a>
         @endif
         <button class="row-icon btn-circle sm si-trophy" data-jsc="footer.footer-competency"></button>
-        <a href="{{ route('hr.employees.edit', $employee->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="{{ safe_route('hr.employees.edit', $employee->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
     <div class="footer footer-competency">
         <form

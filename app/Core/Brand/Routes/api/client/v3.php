@@ -15,8 +15,8 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Brand\Http\Controllers\API\V3\Client\BrandController;
 use App\Core\Brand\Http\Controllers\API\V3\Client\BrandContactInfoController;
+use App\Core\Brand\Http\Controllers\API\V3\Client\BrandController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('brand')->name('brand.')->group(static function (): void {
@@ -25,7 +25,7 @@ Route::prefix('brand')->name('brand.')->group(static function (): void {
     Route::patch('/{id}', [BrandController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 
-Route::prefix('brand-contact-info')->name('brand-contact-info.')->group(function () {
+Route::prefix('brand-contact-info')->name('brand-contact-info.')->group(static function (): void {
     Route::get('/', [BrandContactInfoController::class, 'index'])->name('index');
     Route::get('/types', [BrandContactInfoController::class, 'types'])->name('types');
     Route::get('/{id}', [BrandContactInfoController::class, 'show'])->name('show');

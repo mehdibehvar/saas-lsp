@@ -63,6 +63,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
@@ -270,8 +271,13 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         ;
     }
 
-    public static function generateCodeWithId(int $id)
+    public static function generateCodeWithId(int|null $id)
     {
+        if(is_null($id)) {
+            $lastID      = DB::select("SHOW TABLE STATUS LIKE 'users'");
+            $id = $lastID[0]->Auto_increment;
+        }
+
         return strtolower(Str::random(4)) . $id . strtolower(Str::random(6));
     }
 
@@ -326,7 +332,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
             return null !== Employee::findByUserAndPosition($this->id, $positionIds);
         }
 
-        $positionId = Position::query()->where('name_en', $positionName)->first()->id;
+        $positionId = Position::query()->where('name_en', $positionName)->first()?->id;
 
         return null !== Employee::findByUserAndPosition($this->id, [$positionId]);
     }
@@ -773,14 +779,5 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     protected static function newFactory()
     {
         return UserFactory::new();
-    }
-
-    protected static function boot(): void
-    {
-        parent::boot();
-        $userSlugService = app(UserSlugService::class);
-        static::creating(static function ($model) use ($userSlugService): void {
-            $model->slug = $userSlugService->make($model);
-        });
     }
 }

@@ -17,6 +17,8 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Enrollment\Services;
 
+use App\Core\Brand\Entities\Brand;
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -39,14 +41,19 @@ class EnrollmentService
     private ?int $cartId = null;
 
     private ?string $description = null;
+    
+    private array $payload = [];
 
     private ?int $createdBy = null;
+
+    private BrandRepository $brandRepository;
 
     public function __construct(
         private HlmsCourse|Product|ProductItem $entity,
         private User $user,
-        private EnrollmentType $enrollmentType
+        private EnrollmentType $enrollmentType,
     ) {
+        $this->brandRepository = resolve(BrandRepository::class);
     }
 
     public function save(): Enrollment
@@ -128,6 +135,13 @@ class EnrollmentService
         return $this->description;
     }
 
+    public function setPayload(string $key, mixed $value): self
+    {
+        $this->payload[$key] = $value;
+
+        return $this;
+    }
+
     public function getCreatedBy(): ?int
     {
         return $this->createdBy;
@@ -204,6 +218,7 @@ class EnrollmentService
             'type' => $this->enrollmentType,
             'pay_amount' => $this->getPayAmount(),
             'user_id' => $this->user->id,
+            'brand_id'=> $this->getDefaultBrandId(),
             'created_by' => $this->getCreatedBy(),
             'entity_type' => $this->entity->getMorphClass(),
             'entity_id' => $this->entity->id,
@@ -215,6 +230,7 @@ class EnrollmentService
             'support_expiration_date' => Carbon::now()->addYear(),
             'created_at' => $this->getPaidAt() ?? Carbon::now(),
             'entity' => $this->entity,
+            'payload' => $this->getPayload()
         ];
     }
 
@@ -235,5 +251,16 @@ class EnrollmentService
         ];
 
         return $data;
+    }
+
+
+    private function getDefaultBrandId():?int
+    {
+        return $this->brandRepository->where('is_main', true)->first()?->id;
+    }
+
+    private function getPayload(): array
+    {
+        return $this->payload;
     }
 }

@@ -51,6 +51,10 @@ button,
         font-size: var(--btn-font-size-sm);
         line-height: var(--btn-line-height-sm);
         font-weight: var(--btn-font-weight-sm);
+        img.icon{
+            width: var(--btn-font-size-sm);
+            height: var(--btn-font-size-sm);
+        }
 
         &.icon,
         i,
@@ -103,6 +107,7 @@ button,
         padding-top: 2px;
     }
 }
+
 .btn {
 
     &-circle,
@@ -157,6 +162,7 @@ button,
         border-radius: var(--btn-rounded-radius);
     }
 }
+
 .btn {
     @each $color-name, $code in $primary-colors {
         &-#{$color-name} {
@@ -233,6 +239,7 @@ button,
             --btn-border-focus: var(--#{$color-name}-btn-outline-border-focus);
         }
     }
+
     @each $color-name, $code in $light-colors {
         &-light-#{$color-name} {
             --#{$color-name}-btn-light-bg: var(--#{$color-name}-5);

@@ -1,11 +1,11 @@
 <form id="file-manager-form" method="post"
-      action="{{ isset($attachment) ? route('core.file.manager.update', $attachment->id) : route('core.file.manager.store') }}"
+      action="{{ isset($attachment) ? safe_route('core.file.manager.update', $attachment->id) : safe_route('core.file.manager.store') }}"
       class="list-row-simple collapse collapsed pb-3" data-jsc="ajax-form"
       data-after-success="refresh" enctype="multipart/form-data">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     @isset($attachment)
-        <input type="hidden" name="backurl" value="{{ route('core.file.manager.list') }}">
+        <input type="hidden" name="backurl" value="{{ safe_route('core.file.manager.list') }}">
     @endisset
 
     <div class="row align-items-center">
