@@ -11,7 +11,7 @@
             <div class="header row">
                 <div class="col-10 d-flex align-items-center">
                     @foreach($types as $type)
-                        <a href="{{ route('salesflow.coupon.list', ['type' => $type->value]) }}"
+                        <a href="{{ safe_route('salesflow.coupon.list', ['type' => $type->value]) }}"
                            class="btn-circle m-0 sm {{ $type->toIcon() }}" title="{{ $type->toPersian() }}"></a>
                     @endforeach
                     @include('Component::search-box', ['parent_class' => ' position-relative','input_class' => ''])

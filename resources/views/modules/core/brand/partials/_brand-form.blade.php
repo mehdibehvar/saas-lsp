@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.brand.api.admin.v3.brand.store')}}">
+      action="{{safe_route('core.brand.api.admin.v3.brand.store')}}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-    <input type="hidden" name="backurl" value="{{ route('core.brand.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.brand.list') }}">
     @isset($brand)
         <input type="hidden" name="brand_id" value="{{$brand->id}}">
     @endisset

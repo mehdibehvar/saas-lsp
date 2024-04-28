@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.bank.account.save')}}">
+      action="{{safe_route('core.bank.account.save')}}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-    <input type="hidden" name="backurl" value="{{ route('core.bank.account.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.bank.account.list') }}">
     @isset($account)
         <input type="hidden" name="bank_account_id" value="{{$account->id}}">
     @endisset
@@ -11,7 +11,7 @@
         <div class="input-group">
             <label for="users">کاربر</label>
             <select name="user_id" class="select2-template" data-template="users"
-                    data-ajax_url="{{ route('core.user.getForSelect') }}">
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                 @isset($account)
                     <option value="{{$account->user_id}}" selected="selected">{{$account->user->display_name}}</option>
                 @endisset
@@ -21,7 +21,7 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label for="cities">بانک</label>
-            <select name="bank_id" class="select2-standard" data-ajax_url="{{ route('core.bank.getForSelect') }}">
+            <select name="bank_id" class="select2-standard" data-ajax_url="{{ safe_route('core.bank.getForSelect') }}">
                 @if(isset($account) && !is_null($account->bank_id))
                     <option value="{{ $account->bank_id }}"
                             selected="selected">{{ $account->bank->bank_name }}</option>

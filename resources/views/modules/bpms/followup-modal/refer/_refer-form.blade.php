@@ -1,8 +1,8 @@
-<form method="POST" action="{{ route('bpms.workflow.followup.refer', $task->id) }}"
+<form method="POST" action="{{ safe_route('bpms.workflow.followup.refer', $task->id) }}"
       class="row" data-jsc="ajax-form" {{--data-after-success="refresh"--}}
       data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups">
     @csrf
-    <input type="hidden" name="backurl" value="{{ route('bpms.workflow.screen', $workflow->id) }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
 
     @if(count($workflow->states) < 7)
         <div class="col-12">
@@ -42,7 +42,7 @@
                     <div class="col-sm-6 col-lg-12">
                         <div class="input-group">
                             <label>همکار</label>
-                            <select data-ajax_url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                            <select data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                     name="refer_to_id" class="select2-template" data-template="users"></select>
                         </div>
                     </div>

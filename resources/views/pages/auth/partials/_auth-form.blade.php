@@ -1,4 +1,4 @@
-<form action="{{ route('verification.send.code') }} "
+<form action="{{ safe_route('verification.send.code') }} "
        id="pre-login" data-jsc="ajax-form" data-stable="true" method="post"
        data-after-success="wizard" data-wizard=".card-verification"
        class="card card-auth wizard-item active loading-after-submit">
@@ -22,7 +22,7 @@
             <button type="button" class="btn-primary w-100 send-code"
                     {!! setting('google_recaptcha_v3_status') ? 'onclick="sendVerificationCode(this)" data-size="invisible" data-sitekey="'.config('captcha.sitekey').'"' : 'data-jsc="ajax-request"' !!}
                     data-after-success="wizard" data-wizard=".card-verification"
-                    data-ajax='{"route":"{{ route('verification.send.code') }}"}'>
+                    data-ajax='{"route":"{{ safe_route('verification.send.code') }}"}'>
                 <i class="{{ isset($icon) && $icon ? $icon : 'si-comment-text-r' }}"></i>
                 <span>ورود با کد یکبار مصرف</span>
             </button>

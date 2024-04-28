@@ -17,7 +17,7 @@
             @endif
             <span data-jsc="footer.edit-action" class="row-icon btn-circle sm si-edit-3"></span>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.action.delete', ['state' => $state->id, 'action' => $autoAction->id]) }}","backurl":"{{ route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این اقدام را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ safe_route('core.action.delete', ['state' => $state->id, 'action' => $autoAction->id]) }}","backurl":"{{ safe_route('bpms.workflow.edit', ['workflow' => $workflow->id, 'tab' => 'states']) }}","header":"حذف نوتیفیکیشن","message":"آیا قصد دارید این اقدام را حذف کنید؟","btn":"حذف"}'></a>
         </div>
 
         @if($autoAction->condition)

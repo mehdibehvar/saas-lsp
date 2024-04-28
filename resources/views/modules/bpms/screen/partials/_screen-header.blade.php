@@ -9,7 +9,7 @@
             </div>
             <div class="menu">
                 @foreach ($relatedWorkflows->where('id', '!=', $workflow->id) as $relatedWorkflow)
-                    <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}">
+                    <a href="{{ safe_route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}">
                         {{ $relatedWorkflow->name_fa }}
                         <span
                             class="xs badge-primary bg-primary-30 rounded me-auto">{{ to_persian($relatedWorkflow->tasks_count) }}</span>
@@ -19,7 +19,7 @@
         </div>
         <div class="card-info d-none d-md-flex">
             @foreach ($relatedWorkflows as $relatedWorkflow)
-                <a href="{{ route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}"
+                <a href="{{ safe_route('bpms.workflow.screen', array_merge(['workflow' => $relatedWorkflow->id], request()->all())) }}"
                    class="item {{ $workflow->id == $relatedWorkflow->id ? 'active' : '' }}">
                     <span class="title fw-700">
                         {{ $relatedWorkflow->name_fa }}
@@ -31,7 +31,7 @@
         </div>
         <div class="me-auto">
             <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
-               href="{{ route('bpms.workflow.timeline', $workflow->type) }}"></a>
+               href="{{ safe_route('bpms.workflow.timeline', $workflow->type) }}"></a>
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
                     onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
         </div>
@@ -49,7 +49,7 @@
                             <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
                             <div class="action-content card md p-4 gap-1">
                                 <div class="p-0 gap-1">
-                                    <select data-ajax_url="{{ route('getAvailableForPurchase') }}" data-class="sm"
+                                    <select data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" data-class="sm"
                                             class="related_to select2-standard" data-placeholder="انتخاب محصول">
                                         @if (!empty($relatedEntity))
                                             <option value="{{ $relatedEntity->id }}" selected
@@ -77,7 +77,7 @@
                                     <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
                                     <div class="d-flex gap-1">
                                         <button type="submit" class="btn-primary sm w-50">اعمال فیلتر</button>
-                                        <a href="{{ route('bpms.workflow.screen', $workflow->id) }}"
+                                        <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}"
                                            class="btn-danger sm w-50">حذف
                                             فیلتر</a>
                                     </div>
@@ -104,7 +104,7 @@
                                         <input type="hidden" name="showAny" value="1">
                                         <select data-placeholder="پیگیری کننده‌ها" name="owner"
                                                 class="select2-template" data-template="simple-users"
-                                                data-ajax_url="{{ route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                                                data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                                 data-class="sm b-0" data-dropdown-class="b-0">
                                             @if (!is_null($owner))
                                                 <option value="{{ $owner->id }}"
@@ -116,12 +116,12 @@
                                 <div class="col-xxl-3 col-lg-4 col-md-4 col-5">
                                     @if (request('showAny') == 1)
                                         <a class="btn-white sm w-100"
-                                           href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
+                                           href="{{ safe_route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
                                             <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
                                         </a>
                                     @else
                                         <a class="btn-white sm icon w-100"
-                                           href="{{ route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
+                                           href="{{ safe_route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
                                             همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
                                         </a>
                                     @endif
@@ -130,7 +130,7 @@
                             @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                                 <div class="col-lg-2 col-md-3 d-none d-md-flex">
                                     <a class="sm btn btn-outline-danger w-100"
-                                       href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                                       href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
                                         <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
                                         <i class="si-cross-r"></i>
                                     </a>
@@ -144,7 +144,7 @@
                 @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                     <div class="col-lg-2 col-md-3 d-md-none ms-auto">
                         <a class="sm btn btn-outline-danger w-100"
-                           href="{{ route('bpms.workflow.screen', $workflow->id) }}">
+                           href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
                             <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
                             <i class="si-cross-r"></i>
                         </a>

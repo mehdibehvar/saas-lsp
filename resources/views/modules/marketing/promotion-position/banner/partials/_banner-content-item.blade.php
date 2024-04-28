@@ -38,7 +38,7 @@
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form" data-tooltip="ویرایش"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حدف"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('marketing.promotion-position.banner.delete',[$promotionPosition->id, $bannerContent->id]) }}","header":"حذف وضعیت","message":"آیا قصد دارید این بنر را حذف کنید؟","btn":"حذف"}'>
+                   data-modal='{"action":"{{ safe_route('marketing.promotion-position.banner.delete',[$promotionPosition->id, $bannerContent->id]) }}","header":"حذف وضعیت","message":"آیا قصد دارید این بنر را حذف کنید؟","btn":"حذف"}'>
                 </a>
             </div>
         </div>

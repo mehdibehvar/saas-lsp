@@ -23,7 +23,7 @@
             <span class="title">استخدام غیرفعال</span>
         @endif
         <button class="row-icon btn-circle sm si-info" data-jsc="footer.footer-competency"></button>
-        <a href="{{ route('hr.position.edit', $position->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+        <a href="{{ safe_route('hr.position.edit', $position->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
     </div>
     <div class="footer footer-competency">
         <form class="card-inline row justify-content-between align-items-lg-start align-items-center flex-column flex-lg-row">

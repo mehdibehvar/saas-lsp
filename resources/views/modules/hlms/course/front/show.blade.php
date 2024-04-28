@@ -20,7 +20,7 @@
                             </div>
                             @if(($mark = $lesson->currentUserMarked(auth()->id())))
                                 <button type="button" data-jsc="modal#action-modal"
-                                        data-modal='{"action":"{{ route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
+                                        data-modal='{"action":"{{ safe_route('core.bookmark.unmark', ['bookmark' => $mark->id]) }}","header":"حذف بوکمارک","message":"آیا می خواهید این درس را از لیست بوکمارک حذف کنید؟","btn":"حذف"}'
                                         class="btn-circle si-bookmark-plus"></button>
                             @else
                                 <button type="button" data-jsc="modal#bookmark"
@@ -47,7 +47,7 @@
     </div>
 
     <form method="POST" class="modal sm" id="next_section"
-          action="{{ route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}"
+          action="{{ safe_route('hlms.completedSection', ['course' => $course->slug, 'section' => $section->id]) }}"
           data-jsc="ajax-form" data-after-success="append" style="display: none;">
         @csrf
         <input type="hidden" name="backurl" value="">

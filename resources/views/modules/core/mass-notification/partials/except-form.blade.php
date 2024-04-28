@@ -9,7 +9,7 @@
                     <div class="input-group">
                         <label>انتخاب دسته</label>
                         <select name="except_batches[]" class="select2-standard" multiple
-                                data-ajax_url="{{ route('core.mass-notifications.getForSelect') }}"
+                                data-ajax_url="{{ safe_route('core.mass-notifications.getForSelect') }}"
                                 data-placeholder="جستجو کاربران براساس جایگاه، نقش کاربری، محصولات، دوره ها و ...">
                         </select>
                     </div>

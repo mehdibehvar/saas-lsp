@@ -19,7 +19,7 @@
             </div>
             <div class="content">
                 <div class="row justify-content-center mx-0">
-                    <form class="col-lg-7 text-center" action="{{ route('core.role.update', $role->name_en) }}"
+                    <form class="col-lg-7 text-center" action="{{ safe_route('core.role.update', $role->name_en) }}"
                           data-after-success="refresh"
                           method="post" class="ajax-form">
                         @method('put')

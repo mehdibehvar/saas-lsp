@@ -44,15 +44,15 @@
             @if(!$workflow->is_default)
                 <span class="row-icon btn-circle sm si-check-circle"
                       data-jsc="modal#action-modal" data-tooltip="تنظیم به عنوان ورکفلو پیشفرض"
-                      data-modal='{"action":"{{ route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->toPersian() }} انتخاب کنید؟","btn":"ذخیره"}'></span>
+                      data-modal='{"action":"{{ safe_route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->toPersian() }} انتخاب کنید؟","btn":"ذخیره"}'></span>
             @else
                 <i class="row-icon btn-circle sm si-check-circle text-success"></i>
             @endif
-            <a href="{{ route('bpms.workflow.screen', $workflow->id) }}" target="_blank"
+            <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}" target="_blank"
                class="row-icon btn-circle sm si-eye"></a>
-            <a href="{{ route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
+            <a href="{{ safe_route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
             <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-                  data-modal='{"action":"{{ route('bpms.workflow.delete', $workflow->id) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>
+                  data-modal='{"action":"{{ safe_route('bpms.workflow.delete', $workflow->id) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>
         </div>
 
     </div>

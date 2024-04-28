@@ -1,9 +1,9 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{route('core.custom-status.save')}}">
+      action="{{safe_route('core.custom-status.save')}}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.custom-status.list',['type' => request('et'),'menu'=>'shop']) }}">
+           value="{{ safe_route('core.custom-status.list',['type' => request('et'),'menu'=>'shop']) }}">
     @isset($customStatus)
         <input type="hidden" name="custom_status_id" value="{{$customStatus->id}}">
     @endisset

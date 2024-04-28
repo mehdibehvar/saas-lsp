@@ -1,6 +1,6 @@
 <div class="tab-content {{ !$tab || $tab == 'info' ? 'active' : '' }}">
     <form enctype="multipart/form-data" method="post" data-after-success="refresh"
-          action="{{ isset($campaign) ? route('marketing.campaign.update', $campaign->id) : route('marketing.campaign.store') }}"
+          action="{{ isset($campaign) ? safe_route('marketing.campaign.update', $campaign->id) : safe_route('marketing.campaign.store') }}"
           data-jsc="ajax-form" class="padding-x row">
         @csrf
         @isset($campaign)

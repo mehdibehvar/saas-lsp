@@ -1,7 +1,7 @@
 <form enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form" id="unitAssignmentConditionForm"
       action="{{ isset($unitAssignmentCondition) ?
-                    route('gamification.unitAssignmentCondition.update', ['unit' => $unit->id, 'unitAssignmentCondition' => $unitAssignmentCondition->id])
-                    : route('gamification.unitAssignmentCondition.list', $unit->id) }}">
+                    safe_route('gamification.unitAssignmentCondition.update', ['unit' => $unit->id, 'unitAssignmentCondition' => $unitAssignmentCondition->id])
+                    : safe_route('gamification.unitAssignmentCondition.list', $unit->id) }}">
     @csrf
 
     <div class="row align-items-center list-row-simple pb-3 m-0">
@@ -10,7 +10,7 @@
                 <label>رویداد</label>
                 <select name="event" id="event" class="select2" data-jsc="ajax-request-onChange"
                         data-after-success="replace" data-target="#unitAssignmentConditionForm"
-                        data-ajax_request='{"route":"{{ route('gamification.unitAssignmentCondition.updateForm', ['unit' => $unit->id]) }}"}'>
+                        data-ajax_request='{"route":"{{ safe_route('gamification.unitAssignmentCondition.updateForm', ['unit' => $unit->id]) }}"}'>
                     <option value="">انتخاب رویداد</option>
                     @foreach($events as $id => $name_fa)
                         <option

@@ -34,14 +34,14 @@
         <span class="title text-success d-none d-md-inline-flex">{{ $product->status->toPersian() }}</span>
         {{--        '<span class="title text-secondary-70 d-none d-md-inline-flex">در حال آماده سازی</span>' --}}
         <a target="_blank" href="" class="row-icon btn-circle sm si-eye"></a>
-        <a target="_blank" href="{{ route('lms.product.catalogue-and-banner.form', $product->id) }}"
+        <a target="_blank" href="{{ safe_route('lms.product.catalogue-and-banner.form', $product->id) }}"
            class="row-icon btn-circle sm si-info"></a>
         <a target="_blank" data-tooltip="آثار"
-           href="{{ route('lms.opus.list', ['pi'=>$product->id, 'menu' => 'lms']) }}"
+           href="{{ safe_route('lms.opus.list', ['pi'=>$product->id, 'menu' => 'lms']) }}"
            class="row-icon btn-circle sm si-layers"></a>
-        <a target="_blank" href="{{ route('lms.product.edit', $product->id) }}"
+        <a target="_blank" href="{{ safe_route('lms.product.edit', $product->id) }}"
            class="row-icon btn-circle sm si-edit-3"></a>
-        <a target="_blank" href="{{ route('lms.product.editor', $product->slug) }}"
+        <a target="_blank" href="{{ safe_route('lms.product.editor', $product->slug) }}"
            class="row-icon btn-circle sm si-fat-rows"></a>
     </div>
 </div>

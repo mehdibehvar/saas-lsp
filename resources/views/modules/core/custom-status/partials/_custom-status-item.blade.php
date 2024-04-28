@@ -25,7 +25,7 @@
                         class="list-col md fs-14 fw-700 text-secondary">
                         <span class="text-secondary-20">تعداد سفارشات: </span>
                         <a class="text-primary"
-                           href="{{route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
+                           href="{{safe_route('shop.order.list',['csi'=> $customStatus->id])}}">{{ $customStatus->orders()->count() }}
                             آیتم </a>
                     </div>
                 @endif
@@ -34,7 +34,7 @@
                 <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form" data-tooltip="ویرایش"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash" data-tooltip="حدف"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ route('core.custom-status.delete', $customStatus->id) }}","header":"حذف وضعیت","message":"آیا قصد دارید این وضعیت را حذف کنید؟","btn":"حذف"}'>
+                   data-modal='{"action":"{{ safe_route('core.custom-status.delete', $customStatus->id) }}","header":"حذف وضعیت","message":"آیا قصد دارید این وضعیت را حذف کنید؟","btn":"حذف"}'>
                 </a>
             </div>
         </div>

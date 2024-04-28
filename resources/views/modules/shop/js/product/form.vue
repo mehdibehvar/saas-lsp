@@ -101,7 +101,7 @@ const save = () => {
             toast(res.data.message, "success");
             isLoading.value = false;
             if (props.actionForm === "create") {
-                window.location.href = route('shop.product.list');
+                window.location.href = safe_route('shop.product.list');
             }
         })
         .catch((error) => {

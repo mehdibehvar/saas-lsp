@@ -1,4 +1,4 @@
-<form action="{{ route('core.quiz.answer.correction', $answer) }}" method="post" enctype="multipart/form-data"
+<form action="{{ safe_route('core.quiz.answer.correction', $answer) }}" method="post" enctype="multipart/form-data"
       data-jsc="ajax-form">
     @csrf
     <div class="row">

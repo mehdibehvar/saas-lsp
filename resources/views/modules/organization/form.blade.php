@@ -18,10 +18,10 @@
             </div>
             <form class="content" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ isset($organization) ? route('app.organization.update', $organization->id) : route('app.organization.store') }}">
+                  action="{{ isset($organization) ? safe_route('app.organization.update', $organization->id) : safe_route('app.organization.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                <input type="hidden" name="backurl" value="{{ route('app.organization.list') }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('app.organization.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-11">
@@ -95,7 +95,7 @@
                                     <label>ناظران سازمان</label>
                                     <select name="supervisors_id" id="supervisors" multiple="multiple"
                                             class="select2-template" data-template="users"
-                                            data-ajax_url="{{ route('core.user.getForSelect') }}"></select>
+                                            data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
                                 </div>
                             </div>
                             <div class="col-12">

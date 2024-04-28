@@ -1,6 +1,6 @@
 <div class="tab-content {{ !isset($tab) || $tab == 'info' ? 'active' : '' }}">
     <form data-jsc="ajax-form" class="padding-x" data-after-success="refresh" method="post"
-          action="{{ isset($workflow) ? route('bpms.workflow.update', $workflow->id) : route('bpms.workflow.store') }}">
+          action="{{ isset($workflow) ? safe_route('bpms.workflow.update', $workflow->id) : safe_route('bpms.workflow.store') }}">
         @csrf
         <div class="row pt-0 pt-md-4">
             <div class="col-12 padding-x">
@@ -41,7 +41,7 @@
                         <div class="input-group">
                             <label>ایجاد کنندگان مجاز</label>
                             <select name="allowed_initiators[]" multiple id="allowed_initiators"
-                                    class="select2-standard" data-ajax_url="{{ route('hr.position.getForSelect') }}">
+                                    class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
                                 @if(isset($workflow) && $workflow->allowed_initiators)
                                     @foreach($workflow->getAllowedInitiators() as $position)
                                         <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
@@ -56,7 +56,7 @@
                         <div class="input-group">
                             <label>مدیر فرایند</label>
                             <select name="workflow_manager" id="workflow_manager" class="select2-template"
-                                    data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
+                                    data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                                 @if(isset($workflow) && $workflow->manager)
                                     <option value="{{ $workflow->workflow_manager }}" selected="selected">{{ $workflow->manager->display_name }}</option>
                                 @endif

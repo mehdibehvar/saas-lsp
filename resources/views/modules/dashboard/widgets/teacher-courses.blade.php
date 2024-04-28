@@ -19,14 +19,14 @@
                     <tr>
                         <td class="text-end">{{ $product->title }}</td>
                         <td>
-                            <a href="{{ route('lms.product.editor', $product->slug) }}"
+                            <a href="{{ safe_route('lms.product.editor', $product->slug) }}"
                                target="_blank" class="btn-light-primary sm">
                                 <i class="si-edit-3-r"></i>
                                 مدیریت جلسات
                             </a>
                         </td>
                         <td>
-                            <a href="{{ route('course.chapters', $product->slug) }}" target="_blank" class="btn-light-primary sm">
+                            <a href="{{ safe_route('course.chapters', $product->slug) }}" target="_blank" class="btn-light-primary sm">
                                 <i class="si-play fs-18"></i>
                             </a>
                         </td>

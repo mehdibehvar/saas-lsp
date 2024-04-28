@@ -10,7 +10,7 @@
             <i class="icon {{ $link->icon_class }}"></i>
         </a>
     @endforeach
-    <a href="{{ route('platform.quickbar.list') }}" data-tooltip="مدیریت لینک ها" class="item mt-auto">
+    <a href="{{ safe_route('platform.quickbar.list') }}" data-tooltip="مدیریت لینک ها" class="item mt-auto">
         <i class="icon si-edit-3-r"></i>
     </a>
 </div>

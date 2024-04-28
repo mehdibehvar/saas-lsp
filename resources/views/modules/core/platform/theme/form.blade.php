@@ -110,7 +110,7 @@
 
     <div class="dash-content">
         <form class="row px-2" data-jsc="ajax-form" method="post" data-after-success="refresh"
-              action="{{ isset($theme) ? route('platform.theme.update', $theme->id) : route('platform.theme.store') }}">
+              action="{{ isset($theme) ? safe_route('platform.theme.update', $theme->id) : safe_route('platform.theme.store') }}">
             @csrf
             <div class="col-12 ">
                 <section>

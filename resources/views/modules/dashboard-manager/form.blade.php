@@ -22,9 +22,9 @@
 
             <form class="content" enctype="multipart/form-data" method="post"
                   data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ isset($dashboard) ? route('dashboard.manager.update', $dashboard->id) : route('dashboard.manager.store') }}">
+                  action="{{ isset($dashboard) ? safe_route('dashboard.manager.update', $dashboard->id) : safe_route('dashboard.manager.store') }}">
                 @csrf
-                <input type="hidden" name="backurl" value="{{ route('dashboard.manager.list') }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('dashboard.manager.list') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-12">
@@ -54,7 +54,7 @@
                                 <div class="input-group">
                                     <label>نقش‌های مجاز</label>
                                     <select name="allowed_roles[]" multiple class="select2-standard"
-                                        data-ajax_url="{{ route('hr.position.getForSelect') }}">
+                                        data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
                                         @if(isset($dashboard) && $dashboard->allowed_roles)
                                             @foreach($dashboard->allowedRoles() as $position)
                                                 <option value="{{ $position->name_en }}" selected="selected"
@@ -69,7 +69,7 @@
                                 <div class="input-group">
                                     <label>کاربران مجاز</label>
                                     <select name="allowed_users[]" multiple class="select2-template"
-                                            data-template="users" data-ajax_url="{{ route('core.user.getForSelect') }}">
+                                            data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                                         @if(isset($dashboard) && $dashboard->allowed_users)
                                             @foreach($dashboard->allowedUsers() as $user)
                                                 <option value="{{ $user->id }}" selected="selected"

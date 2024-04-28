@@ -9,20 +9,20 @@
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
-                <a href="{{ route('cms.post.list') }}" class="item">
+                <a href="{{ safe_route('cms.post.list') }}" class="item">
                     <i class="icon si-chart-bar"></i>
                     <div class="text">
                         <span class="title">مقالات</span>
                     </div>
                 </a>
-                <a href="{{ route('cms.post.list', ['type' => 'page']) }}"
+                <a href="{{ safe_route('cms.post.list', ['type' => 'page']) }}"
                    class="item">
                     <i class="icon si-note-text"></i>
                     <div class="text">
                         <span class="title">برگه‌ها</span>
                     </div>
                 </a>
-                <a href="{{ route('cms.content.calendar.list') }}" class="item active">
+                <a href="{{ safe_route('cms.content.calendar.list') }}" class="item active">
                     <i class="icon si-calendar-note"></i>
                     <div class="text">
                         <span class="title">تقویم محتوا</span>

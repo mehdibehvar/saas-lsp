@@ -13,7 +13,7 @@
 
             <label class="btn btn-rounded  sm ms-2">
                 <input type="checkbox" name="is_active" data-jsc="ajax-request-onChange"
-                       data-ajax='{"route":"{{ route('bpms.state.toggle', ['workflow' => $workflow->id, 'state' => $state->id]) }}"}'
+                       data-ajax='{"route":"{{ safe_route('bpms.state.toggle', ['workflow' => $workflow->id, 'state' => $state->id]) }}"}'
                        data-after-success="refresh" {{ $state->is_active ? 'checked' : '' }}>
                 <span>فعال</span>
             </label>
@@ -26,7 +26,7 @@
                   class="row-icon btn-circle sm si-comment-plus"></span>
             <span data-jsc="footer.edit-form" data-tooltip="ویرایش" class="row-icon btn-circle sm si-edit-3"></span>
             <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
-                  data-modal='{"action":"{{ route('bpms.state.delete', ['workflow' => $workflow->id, 'state' => $state->id]) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>
+                  data-modal='{"action":"{{ safe_route('bpms.state.delete', ['workflow' => $workflow->id, 'state' => $state->id]) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>
         </div>
 
         <div class="footer edit-form">

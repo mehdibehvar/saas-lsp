@@ -1,5 +1,5 @@
 {{--TODO: replace user avatar with demo--}}
-<a href="{{ route('okb.topic.screen', $topic->id) }}" class="list-row">
+<a href="{{ safe_route('okb.topic.screen', $topic->id) }}" class="list-row">
     <div class="content">
         {{--<div class="status bg-danger-70"></div>--}}
         <div class="scrollable">

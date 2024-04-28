@@ -8,7 +8,7 @@
 @section('content')
     <div class="dash-content p-stable">
         <section class="parent">
-            <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
+            <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
@@ -114,7 +114,7 @@
                     @relativeInclude('partials._hooks-tab', ['hooks' => $transformer['related_hooks']])
                 </div>
                 <div class="content padding-x tab-content">
-                    <form method="post" action="{{ route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
+                    <form method="post" action="{{ safe_route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#podcast-video-section">
                         @csrf
                         @method('PUT')
@@ -140,7 +140,7 @@
                     </div>
                 </div>
                 <div class="content padding-x tab-content">
-                    <form method="post" action="{{ route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
+                    <form method="post" action="{{ safe_route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#post-media-section">
                         @csrf
                         @method('PUT')
@@ -182,7 +182,7 @@
                 </div>
             </section>
             <section class="simple p-0">
-                <form action="{{ route('cms.post.featured', $transformer['post']->id) }}" class="w-100"
+                <form action="{{ safe_route('cms.post.featured', $transformer['post']->id) }}" class="w-100"
                       data-jsc="ajax-form-onChange"
                       method="post">
                     @method('PUT')
@@ -206,7 +206,7 @@
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content pb-0">
-                    <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form"
+                    <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#type-response">
                         @csrf
                         @method('PUT')
@@ -232,7 +232,7 @@
                     </form>
                 </div>
             </section>
-            <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
+            <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
@@ -313,7 +313,7 @@
                           onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content">
-                    <form action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
+                    <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post" data-jsc="ajax-form">
                         @csrf
                         @method('PUT')
                         <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
@@ -342,7 +342,7 @@
                 </div>
                 <div class="content collapse-content padding-x pb-0">
 
-                    <form method="POST" action="{{ route('cms.post.partial.update', $transformer['post']->id) }}" data-jsc="ajax-form"
+                    <form method="POST" action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#thumbnail-container">
                         @csrf
                         @method('PUT')

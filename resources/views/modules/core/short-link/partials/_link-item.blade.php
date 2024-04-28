@@ -31,10 +31,10 @@
         </div>
         <div class="d-flex align-items-center">
             <span class="row-icon btn-circle sm si-edit-3" data-jsc="footer.edit-form"></span>
-            <a href="{{ route('core.shortlink.stats', $shortLink->id) }}" target="_blank"
+            <a href="{{ safe_route('core.shortlink.stats', $shortLink->id) }}" target="_blank"
                class="row-icon sm btn-circle si-chart-column"></a>
             <a href="" class="row-icon ha-show btn-circle sm si-trash" data-jsc="modal#action-modal"
-               data-modal='{"action":"{{ route('core.shortlink.delete', $shortLink->id) }}","method":"DELETE","header":"حذف جامعه","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
+               data-modal='{"action":"{{ safe_route('core.shortlink.delete', $shortLink->id) }}","method":"DELETE","header":"حذف جامعه","message":"آیا قصد دارید این برند را حذف کنید؟","btn":"حذف"}'></a>
         </div>
     </div>
     <div class="footer edit-form" style="display: none;">

@@ -1,14 +1,14 @@
 <form class="content row" enctype="multipart/form-data" method="post"
       data-after-success="refresh" data-jsc="ajax-form"
         @if(!is_null($attribute))
-          action="{{route('core.attribute.api.admin.v3.attribute.update', $attribute->id)}}"
+          action="{{safe_route('core.attribute.api.admin.v3.attribute.update', $attribute->id)}}"
         @else
-          action="{{route('core.attribute.api.admin.v3.attribute.store')}}"
+          action="{{safe_route('core.attribute.api.admin.v3.attribute.store')}}"
         @endif
 >
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
+           value="{{ safe_route('core.attribute.list',['entity'=> request('entity'),'category_id'=> request('category_id'),'menu'=>request('menu'),'template'=> request('template')]) }}">
     @if(!is_null($attribute))
         @method('PUT')
         <input type="hidden" name="attribute_id" value="{{$attribute->id}}">

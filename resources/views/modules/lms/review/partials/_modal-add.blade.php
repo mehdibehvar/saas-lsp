@@ -1,5 +1,5 @@
 <div class="modal" id="modal-add-review" >
-    <form class="card ajax-form" method="post" data-after-success="refresh" action="{{ route('lms.review.add') }}" data-jsc="ajax-form">
+    <form class="card ajax-form" method="post" data-after-success="refresh" action="{{ safe_route('lms.review.add') }}" data-jsc="ajax-form">
         @csrf
         <div class="header">
             <i class="icon si-plus-square"></i>
@@ -14,7 +14,7 @@
                         <select name="user_id"
                         class="select2-template"
                          data-template="users"
-                         data-ajax-url="{{ route('core.user.getForSelect') }}"
+                         data-ajax-url="{{ safe_route('core.user.getForSelect') }}"
                         >
                         </select>
                     </div>
