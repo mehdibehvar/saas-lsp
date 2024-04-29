@@ -57,6 +57,10 @@ Route::prefix('core/user')->name('core.user.')->group(static function (): void {
         ->name('update-info')
     ;
 
+    Route::put('update-mobile', [UserController::class, 'updateMobile'])
+        ->name('update-mobile')
+    ;
+
     Route::put('update-mobile-directly', [UserController::class, 'updateMobileDirectly'])
         ->name('update-mobile-directly')
     ;

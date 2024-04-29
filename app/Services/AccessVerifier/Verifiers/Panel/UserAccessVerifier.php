@@ -29,6 +29,9 @@ class UserAccessVerifier extends BaseVerifier
     private array $userAccessRoutes = [
         // It is used when the administrator wants to log out of another person's account
         'core.user.login-as-yourself',
+        'core.user.update-info',
+        'core.user.update-password',
+        'core.user.update-mobile',
         // Dashboard
         'dashboard',
         'redirect.dashboard',
