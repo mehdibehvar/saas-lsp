@@ -18,7 +18,7 @@
                         <small class="subtitle">{{ $product->main_teacher->full_name }}</small>
                     @endif
                 </div>
-                @if($produc safe_route('_count > 0)
+                @if($product->items_count > 0)
                     <a href="{{ safe_route('course.resume', $product) }}" class="btn sm">
                         ادامه دوره
                     </a>
