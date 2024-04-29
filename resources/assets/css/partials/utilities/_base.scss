@@ -1,17 +1,17 @@
 @import "mixins";
-@each $name , $code in $primary_colors {
+@each $name , $code in $primary-colors {
     .bg-#{$name}{
         background-color: var(--#{$name}) !important;
     }
     .text-#{$name}{
         color: var(--#{$name}) !important;
     }
-    @each $level in $color_levels {
-        .bg-#{$name}-#{$level}{
-            background-color: var(--#{$name}-#{$level}) !important;
+    @each $color-level , $color-value in $color-levels {
+        .bg-#{$name}-#{$color-level}{
+            background-color: var(--#{$name}-#{$color-level}) !important;
         }
-        .text-#{$name}-#{$level}{
-            color: var(--#{$name}-#{$level}) !important;
+        .text-#{$name}-#{$color-level}{
+            color: var(--#{$name}-#{$color-level}) !important;
         }
 
 
