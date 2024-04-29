@@ -1,11 +1,11 @@
 <?php
 
 namespace App\Core\General\Contracts\Exceptions;
-
+use Illuminate\Http\Response as HttpResponse;
 class ValidateException extends BusinessException
 {
     protected array $errors;
-    protected int $statusCode;
+    protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
 
     public function __construct(array $errors,$statusCode)
     {

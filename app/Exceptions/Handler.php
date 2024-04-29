@@ -82,7 +82,9 @@ class Handler extends ExceptionHandler
                     $resp = resolve(ResponseBuilder::class);
                     return $resp->failed($e->firstError(),$e->getSatusCode());
                 }
-                return JsonResponse::unprocessableEntity($e->firstError(),$e->getSatusCode());
+                $resp = new JsonResponse;
+                $resp->setStatus($e->getSatusCode());
+                return $resp->setError($e->firstError());
             }
 
             return back()->withErrors($e->getErrors());

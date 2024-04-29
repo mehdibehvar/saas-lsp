@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class JsonResponse
 {
+    protected int $status;
+
     public static function json(string $msg, int $status, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         if ($data instanceof ResourceCollection) {
@@ -50,10 +52,9 @@ class JsonResponse
         return self::json($msg, Response::HTTP_NOT_FOUND, $data);
     }
 
-    public static function unprocessableEntity(string $msg,int|Nullable $stausCode=null ,array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
+    public static function unprocessableEntity(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
-        $status = is_null($stausCode)?Response::HTTP_UNPROCESSABLE_ENTITY:$stausCode;
-        return self::json($msg,$status, $data);
+        return self::json($msg, Response::HTTP_UNPROCESSABLE_ENTITY, $data);
     }
 
     public static function badRequest(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
@@ -74,5 +75,15 @@ class JsonResponse
     public static function error(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
         return self::json($msg, Response::HTTP_INTERNAL_SERVER_ERROR, $data);
+    }
+
+    public  function setStatus(int $status): int
+    {
+        return   $this->status = $status;
+    }
+
+    public function  setError(string $msg): HttpJsonResponse|ResourceCollection
+    {
+        return self::json($msg, $this->status);
     }
 }

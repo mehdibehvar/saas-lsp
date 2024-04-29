@@ -35,9 +35,11 @@ class AuthController
 
     public function preLogin(Request $request)
     {
-        $request['input']  = number_to_en(trim($request->get('input')));
-        if(is_valid_mobile($request['input'])){
-            $request['input'] = str_replace(['+980','+098','+98'], ['0','0','0'], $request['input']);
+        if (isset($request['input'])){
+            $request['input']    = number_to_en(trim($request->get('input')));
+            if(is_valid_mobile($request['input'])){
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
         }
         $validator = InputValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {

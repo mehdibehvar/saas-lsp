@@ -35,6 +35,6 @@ class StringUtility
 
     public static function transformMobile(string $mobile): string
     {
-        return  number_to_en(trim(str_replace(['+980','+098','+98'], ['0','0','0'], $mobile)));
+        return  str_replace(['+980','+098','+98'], ['0','0','0'],number_to_en(trim($mobile)));
     }
 }

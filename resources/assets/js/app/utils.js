@@ -144,15 +144,15 @@ export const Utils = {
                 .find("button:not([type=button]),[type=submit]")
                 .removeClass("spinner-left");
             ajaxForm.form.find(".upload-progress").remove();
-  
+
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
-                    if (authTabContent && response.status===403) {
+                    if (authTabContent && response.status===423) {
                         const registerTab= authTabContent.find('.item.left');
                         authTabContent.find("[type=button]")
                         .removeClass("spinner-left");
-                        registerTab.trigger('click'); 
+                        registerTab.trigger('click');
                         Utils.dumpErrors(response.responseJSON.message);
                         return
                      }
@@ -375,11 +375,11 @@ export const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
-                        if (authTabContent && response.status===403) {
+                        if (authTabContent && response.status===423) {
                             const registerTab= authTabContent.find('.item.left');
                             authTabContent.find("[type=button]")
                             .removeClass("spinner-left");
-                            registerTab.trigger('click'); 
+                            registerTab.trigger('click');
                             Utils.dumpErrors(response.responseJSON.message);
                             return
                          }

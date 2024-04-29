@@ -28,14 +28,17 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use App\Core\General\Utilities\StringUtility;
 
 class VerificationController
 {
     public function send(Request $request)
     {
-        $request['input']    = number_to_en(trim($request->get('input')));
-        if(is_valid_mobile($request['input'])){
-            $request['input'] = str_replace(['+980','+098','+98'], ['0','0','0'], $request['input']);
+        if (isset($request['input'])){
+            $request['input']    = number_to_en(trim($request->get('input')));
+            if(is_valid_mobile($request['input'])){
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
         }
 
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
