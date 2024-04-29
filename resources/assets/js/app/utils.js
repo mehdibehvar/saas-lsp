@@ -1,5 +1,5 @@
 import { prependGallery } from "./utilities/prependGallery";
-
+const authTabContent=$("#auth-tab-content");
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
@@ -139,7 +139,7 @@ export const Utils = {
                 console.log(response);
             }
         });
-        ajaxForm.onError(function (response) {
+        ajaxForm.onErrorHandler=function (response) {
             ajaxForm.form
                 .find("button:not([type=button]),[type=submit]")
                 .removeClass("spinner-left");
@@ -148,6 +148,14 @@ export const Utils = {
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
+                    if (authTabContent && response.status===403) {
+                        const registerTab= authTabContent.find('.item.left');
+                        authTabContent.find("[type=button]")
+                        .removeClass("spinner-left");
+                        registerTab.trigger('click'); 
+                        Utils.dumpErrors(response.responseJSON.message);
+                        return
+                     }
                     if (ajaxForm.form.data('stable') === true
                         || response.responseJSON.message.indexOf('الزامی') !== -1
                         || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
@@ -193,7 +201,7 @@ export const Utils = {
                     console.log(response.responseJSON);
                 }
             }
-        });
+        };
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
@@ -367,6 +375,14 @@ export const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
+                        if (authTabContent && response.status===403) {
+                            const registerTab= authTabContent.find('.item.left');
+                            authTabContent.find("[type=button]")
+                            .removeClass("spinner-left");
+                            registerTab.trigger('click'); 
+                            Utils.dumpErrors(response.responseJSON.message);
+                            return
+                         }
                         if (tag.data('stable') === true
                             || response.responseJSON.message.indexOf('الزامی') !== -1
                             || response.responseJSON.message.indexOf('یافت نشد') !== -1) {

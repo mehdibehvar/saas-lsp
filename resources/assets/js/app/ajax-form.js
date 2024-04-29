@@ -87,10 +87,6 @@ class AjaxForm {
         this.onSuccessHandler = callback;
     }
 
-    onError(callback) {
-        this.onErrorHandler = callback;
-    }
-
     onFailedFileUpload(callback) {
         this.onFailedFileUploadHandler = callback;
     }
