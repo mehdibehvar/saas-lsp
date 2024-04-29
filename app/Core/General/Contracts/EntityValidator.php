@@ -20,6 +20,7 @@ namespace App\Core\General\Contracts;
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Utilities\IntegerUtility;
 use App\Core\General\Utilities\StringUtility;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
@@ -28,6 +29,8 @@ abstract class EntityValidator
     protected array $requestData = [];
 
     protected array $errors = [];
+
+    protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
 
     protected Validator $validator;
 
@@ -53,7 +56,6 @@ abstract class EntityValidator
             $validator->attributes(),
         );
         $validator->errors += $validation->errors()->messages();
-
         if ($validation->fails() || $validator->hasCustomError()) {
             $validator->failValidation();
         }
@@ -107,6 +109,11 @@ abstract class EntityValidator
     public function hasCustomError(): bool
     {
         return false;
+    }
+
+    public  function setStatusCode(int $code): int
+    {
+        return   $this->statusCode = $code;
     }
 
     public function setError($errorMessage): void
@@ -189,6 +196,6 @@ abstract class EntityValidator
      */
     protected function failValidation(): void
     {
-        throw new ValidateException($this->errors());
+        throw new ValidateException($this->errors(),$this->statusCode);
     }
 }

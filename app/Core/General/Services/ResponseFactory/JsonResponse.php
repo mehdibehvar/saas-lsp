@@ -6,6 +6,7 @@ use Illuminate\Http\JsonResponse as HttpJsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection as ResourceCollection;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Collection;
+use phpDocumentor\Reflection\Types\Nullable;
 use Symfony\Component\HttpFoundation\Response;
 
 class JsonResponse
@@ -49,9 +50,10 @@ class JsonResponse
         return self::json($msg, Response::HTTP_NOT_FOUND, $data);
     }
 
-    public static function unprocessableEntity(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
+    public static function unprocessableEntity(string $msg,int|Nullable $stausCode=null ,array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection
     {
-        return self::json($msg, Response::HTTP_UNPROCESSABLE_ENTITY, $data);
+        $status = is_null($stausCode)?Response::HTTP_UNPROCESSABLE_ENTITY:$stausCode;
+        return self::json($msg,$status, $data);
     }
 
     public static function badRequest(string $msg, array|Collection|ResourceCollection|JsonResource $data = []): HttpJsonResponse|ResourceCollection

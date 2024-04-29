@@ -3,6 +3,7 @@
 namespace App\Core\Authentication\Validators;
 
 use App\Core\User\Entities\User;
+use Illuminate\Http\Response as HttpResponse;
 
 trait HasInput
 {
@@ -39,7 +40,7 @@ trait HasInput
                 return false;
             }
         }
-
+        $this->setStatusCode(HttpResponse::HTTP_FORBIDDEN);
         $this->setError('شما در سایت عضو نیستید ابتدا در سایت عضو شوید.');
         return true;
     }
