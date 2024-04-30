@@ -60,6 +60,8 @@ class RoleSelector extends BaseSelector
 
     public function findUserIds(array $ids): array
     {
+        $ids = array_map(function ($id) { return (int) $id; }, $ids);
+
         return User::query()
             ->select(['id'])
             ->whereHas('employee', static function (Builder $query) use ($ids): void {
@@ -75,6 +77,8 @@ class RoleSelector extends BaseSelector
 
     public function findUserInfo(array $ids): array
     {
+        $ids = array_map(function ($id) { return (int) $id; }, $ids);
+
         return User::query()
             ->whereHas('employee', static function (Builder $query) use ($ids): void {
                 $query->whereHas('position', static function (Builder $query) use ($ids): void {
@@ -83,7 +87,7 @@ class RoleSelector extends BaseSelector
                 });
             })
             ->distinct()
-            ->get(['id', 'email', 'mobile'])
+            ->get(['id', 'email', 'mobile', 'username', 'display_name'])
             ->toArray();
     }
 }

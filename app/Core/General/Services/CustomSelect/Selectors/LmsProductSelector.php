@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,15 +26,14 @@ class LmsProductSelector extends BaseSelector
 {
     public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
-        $data            = [];
+        $data = [];
         $lmsProductTable = (new Product())->getTable();
-        $result          = Product::search($searchKey)
+        $result = Product::search($searchKey)
             ->select(['id', 'title'])
-            ->paginate($perPage)
-        ;
+            ->paginate($perPage);
         foreach ($result->items() as $product) {
             $data[] = [
-                'key'   => "{$lmsProductTable}{$this->keySeparator}{$product->id}",
+                'key' => "{$lmsProductTable}{$this->keySeparator}{$product->id}",
                 'value' => "{$this->prefix}{$this->valueSeparator}{$product->title}",
             ];
         }
@@ -44,8 +43,8 @@ class LmsProductSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $courseTable = (new Product)->getTable();
-        $data   = [];
+        $courseTable = (new Product())->getTable();
+        $data = [];
         $result = Product::query()
             ->select(['id as key', 'title as value'])
             ->whereIn('id', $defaults)
@@ -61,7 +60,7 @@ class LmsProductSelector extends BaseSelector
 
     public function findUserIds(array $ids): array
     {
-        $lmsProductTable = (new Product)->getTable();
+        $lmsProductTable = (new Product())->getTable();
 
         return Enrollment::query()
             ->select(['user_id'])
@@ -69,16 +68,20 @@ class LmsProductSelector extends BaseSelector
             ->whereIn('entity_id', $ids)
             ->distinct()
             ->pluck('user_id')
-            ->toArray()
-        ;
+            ->toArray();
     }
 
     public function findUserInfo(array $ids): array
     {
-        $lmsProductTable = (new Product)->getTable();
-        return User::whereHas('enrollments',function ($query) use($lmsProductTable,$ids){
-        $query->where('entity_type', '=', $lmsProductTable)
-            ->whereIn('entity_id', $ids);
-        })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        $lmsProductTable = (new Product())->getTable();
+
+        return User::query()
+            ->whereHas('enrollments', function ($query) use ($lmsProductTable, $ids) {
+                $query->where('entity_type', '=', $lmsProductTable)
+                    ->whereIn('entity_id', $ids);
+            })
+            ->get(['id', 'email', 'mobile', 'username', 'display_name'])
+            ->makeHidden('full_name')
+            ->toArray();
     }
 }

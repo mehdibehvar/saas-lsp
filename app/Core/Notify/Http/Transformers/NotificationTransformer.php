@@ -4,7 +4,7 @@ namespace App\Core\Notify\Http\Transformers;
 
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Http\Resources\BaseResourceTransformer;
 
 /**
@@ -14,16 +14,16 @@ class NotificationTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
-        $notifiersCount     = $this->resource->notifiers->count();
-        $notifiersSentCount = $this->resource->notifiers
-            ->whereIn('status', [NotificationUserStatus::SENT, NotificationUserStatus::READ])
+        $recipientCount     = $this->resource->recipients->count();
+        $recipientsSentCount = $this->resource->recipients
+            ->whereIn('status', [NotificationRecipientStatus::SENT, NotificationRecipientStatus::READ])
             ->count()
         ;
-        $percentageNotificationCount = PercentageCalculation::part($notifiersSentCount)
-            ->whole($notifiersCount)
+        $percentageNotificationCount = PercentageCalculation::part($recipientsSentCount)
+            ->whole($recipientCount)
             ->calculate()
         ;
-        $lastSentNotifier = $this->resource->notifiers
+        $lastSentRecipient = $this->resource->recipients
             ->sortByDesc('sent_at')
             ->first()
         ;
@@ -39,11 +39,11 @@ class NotificationTransformer extends BaseResourceTransformer
             'status' => $this->resource->status,
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
-            'notifiers_count' => $notifiersCount,
-            'notifiers_sent_count' => $notifiersSentCount,
+            'recipients_count' => $recipientCount,
+            'recipients_sent_count' => $recipientsSentCount,
             'percentage_notification_sent' => $percentageNotificationCount,
-            'last_sent_notifier' => $this->resource->status->isSent()
-                ? nice_date($lastSentNotifier->sent_at, '%d %B Y H:i') : '_',
+            'last_sent_notify' => $this->resource->status->isSent()
+                ? nice_date($lastSentRecipient->sent_at, '%d %B Y H:i') : '_',
             'items' => NotificationItemTransformer::collection($this->request, $this->resource->items)
         ];
     }

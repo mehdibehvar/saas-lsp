@@ -17,8 +17,8 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Jobs;
 
-use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Entities\NotificationRecipient;
+use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Core\Notify\Exceptions\NotifStatusInvalidForSendException;
 use App\Core\Notify\Services\Notification\NotificationSender;
 use App\Core\Notify\Services\Notification\StatusUpdater;
@@ -37,7 +37,7 @@ class SendNotificationJob implements ShouldQueue
     use SerializesModels;
 
     public function __construct(
-        private readonly NotificationUser $notifyUser,
+        private readonly NotificationRecipient $notificationRecipient,
     ) {
         $this->onQueue('send-notification');
     }
@@ -56,21 +56,21 @@ class SendNotificationJob implements ShouldQueue
         $statusUpdater = app(StatusUpdater::class);
 
         try {
-            $template = $this->notifyUser->template;
-            NotificationSender::channel($this->notifyUser->item->channel->value)
-                ->send($this->notifyUser, $template);
-            $statusUpdater->toSent($this->notifyUser->id);
+            $template = $this->notificationRecipient->template;
+            NotificationSender::channel($this->notificationRecipient->item->channel->value)
+                ->send($this->notificationRecipient, $template);
+            $statusUpdater->toSent($this->notificationRecipient->id);
         } catch (\Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
-            $statusUpdater->toFailed($this->notifyUser->id, $e->getMessage());
+            $statusUpdater->toFailed($this->notificationRecipient->id, $e->getMessage());
         }
     }
 
     public function isStatusValid(): bool
     {
         return \in_array(
-            $this->notifyUser->status,
-            [NotificationUserStatus::TRYING_TO_SEND, NotificationUserStatus::QUEUED, NotificationUserStatus::INIT],
+            $this->notificationRecipient->status,
+            [NotificationRecipientStatus::TRYING_TO_SEND, NotificationRecipientStatus::QUEUED, NotificationRecipientStatus::INIT],
             true
         );
     }

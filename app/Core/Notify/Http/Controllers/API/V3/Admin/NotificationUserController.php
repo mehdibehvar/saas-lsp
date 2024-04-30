@@ -2,18 +2,18 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Notify\Repositories\NotificationUserRepository;
-use App\Core\Notify\Http\Transformers\V3\Admin\NotificationUserTransformer;
 use App\Core\Notify\Http\Requests\V3\Admin\NotificationUserStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Admin\NotificationUserUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Admin\NotificationUserTransformer;
+use App\Core\Notify\Repositories\NotificationRecipientRepository;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
 class NotificationUserController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(NotificationUserRepository::class), resolve(NotificationUserTransformer::class));
+        parent::__construct(resolve(NotificationRecipientRepository::class), resolve(NotificationUserTransformer::class));
     }
 
     /* // in base controller we have index method

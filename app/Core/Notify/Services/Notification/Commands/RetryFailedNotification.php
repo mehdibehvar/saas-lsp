@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification\Commands;
 
-use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Repositories\NotificationUserRepository;
+use App\Core\Notify\Entities\NotificationRecipient;
+use App\Core\Notify\Repositories\NotificationRecipientRepository;
 use App\Core\Notify\Services\Notification\NotificationResender;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Collection;
@@ -37,7 +37,7 @@ class RetryFailedNotification extends Command
 
     public function __construct(
         private readonly NotificationResender $notificationResender,
-        private readonly NotificationUserRepository $notifyUserRepository
+        private readonly NotificationRecipientRepository $notifyUserRepository
     ) {
         parent::__construct();
 
@@ -57,7 +57,7 @@ class RetryFailedNotification extends Command
         $baseQuery->chunkById(
             config('notification.chunk_size'),
             function (Collection $collection): void {
-                $collection->each(function (NotificationUser $notificationUser): void {
+                $collection->each(function (NotificationRecipient $notificationUser): void {
                     $this->notificationResender->resend($notificationUser);
                     $this->progressBar->advance();
                 });

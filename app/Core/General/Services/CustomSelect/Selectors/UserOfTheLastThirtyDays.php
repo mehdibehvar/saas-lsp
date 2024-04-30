@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -53,8 +53,9 @@ class UserOfTheLastThirtyDays extends BaseSelector
         return User::query()
             ->whereDate('created_at', '>=', now()->subDays(30))
             ->distinct()
-            ->get(['id','email','mobile'])->makeHidden('full_name')
+            ->get(['id', 'email', 'mobile', 'username', 'display_name'])
+            ->makeHidden('full_name')
             ->toArray()
-            ;
+        ;
     }
 }

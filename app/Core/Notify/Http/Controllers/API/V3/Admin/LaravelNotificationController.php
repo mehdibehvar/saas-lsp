@@ -2,11 +2,11 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Notify\Repositories\LaravelNotificationRepository;
-use App\Core\Notify\Http\Transformers\V3\Admin\LaravelNotificationTransformer;
 use App\Core\Notify\Http\Requests\V3\Admin\LaravelNotificationStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Admin\LaravelNotificationUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Admin\LaravelNotificationTransformer;
+use App\Core\Notify\Repositories\LaravelNotificationRepository;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
 class LaravelNotificationController extends BaseAdminAPIController

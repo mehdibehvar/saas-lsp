@@ -15,8 +15,6 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\User\Entities\User;
-
 return [
     'default_channel'       => env('NOTIFICATION_DEFAULT_CHANNEL', 'sms'),
     'chunk_size'            => env('NOTIFICATION_CHUNK_SIZE', 100),
@@ -34,11 +32,10 @@ return [
         'sender'  => env('KAVENEGAR_SENDER'),
     ],
     'variables' => [
-        '#user.mobile#' => fn (User $user) => $user->mobile,
-        '#user.email#' => fn (User $user) => $user->email,
-        '#user.username#' => fn (User $user) => $user->username,
-        '#user.slug#' => fn (User $user) => $user->slug,
-        '#user.real_name#' => fn (User $user) => $user->real_name,
-        '#user.display_name#' => fn (User $user) => $user->display_name,
+        '#user.id#' => fn (array $userInfo) => $userInfo['user_id'] ?? null,
+        '#user.mobile#' => fn (array $userInfo) => $userInfo['mobile'] ?? null,
+        '#user.email#' => fn (array $userInfo) => $userInfo['email'] ?? null,
+        '#user.username#' => fn (array $userInfo) => $userInfo['username'] ?? null,
+        '#user.display_name#' => fn (array $userInfo) => $userInfo['display_name'] ?? 'کاربر',
     ],
 ];

@@ -2,10 +2,10 @@
 
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
+use App\Core\Notify\Entities\NotificationRecipient;
+use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
-use App\Core\Notify\Entities\NotificationUser;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 
 class NotificationUserTransformer extends BaseTransformer
 {
@@ -41,14 +41,14 @@ class NotificationUserTransformer extends BaseTransformer
 		'try_count',
 	];*/
 
-    public function includeNotification(NotificationUser $notificationUser): Item
+    public function includeNotification(NotificationRecipient $notificationUser): Item
     {
         $notification = $notificationUser->notification;
 
         return $this->item($notification, new NotificationTransformer($this->request), 'notification');
     }
 
-    public function includeUser(NotificationUser $notificationUser): Item
+    public function includeUser(NotificationRecipient $notificationUser): Item
     {
         $user = $notificationUser->user;
 

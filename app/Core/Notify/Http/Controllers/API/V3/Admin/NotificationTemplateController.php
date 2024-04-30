@@ -2,11 +2,11 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Notify\Repositories\NotificationTemplateRepository;
-use App\Core\Notify\Http\Transformers\V3\Admin\NotificationTemplateTransformer;
 use App\Core\Notify\Http\Requests\V3\Admin\NotificationTemplateStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Admin\NotificationTemplateUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Admin\NotificationTemplateTransformer;
+use App\Core\Notify\Repositories\NotificationTemplateRepository;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
 class NotificationTemplateController extends BaseAdminAPIController

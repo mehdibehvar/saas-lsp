@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,20 +19,61 @@ namespace App\Core\Notify\DTOs;
 
 use Illuminate\Contracts\Support\Arrayable;
 
-class SendToDto implements Arrayable
+class RecipientSelectorDto implements Arrayable
 {
-    public ?array $batches = [];
-    public ?array $userIds = [];
+    private ?array $batches = [];
+
+    private ?array $userIds = [];
+
+    private ?array $emails = [];
+
+    private ?array $mobiles = [];
 
     public function setBatches(?array $batches): self
     {
         $this->batches = $batches;
+
         return $this;
     }
 
     public function setUserIds(?array $userIds): self
     {
         $this->userIds = $userIds;
+
+        return $this;
+    }
+
+    public function getBatches(): array
+    {
+        return $this->batches ?? [];
+    }
+
+    public function getUserIds(): array
+    {
+        return $this->userIds ?? [];
+    }
+
+    public function getEmails(): array
+    {
+        return $this->emails ?? [];
+    }
+
+    public function setEmails(?array $emails): self
+    {
+        $this->emails = $emails;
+
+        return $this;
+    }
+
+    public function getMobiles(): array
+    {
+        return $this->mobiles ?? [];
+    }
+
+    public function setMobiles(?array $mobiles): self
+    {
+        $this->mobiles = $mobiles;
+
         return $this;
     }
 

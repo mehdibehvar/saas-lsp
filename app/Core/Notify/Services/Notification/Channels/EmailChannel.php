@@ -18,8 +18,8 @@ declare(strict_types=1);
 namespace App\Core\Notify\Services\Notification\Channels;
 
 use App\Core\General\Utilities\CustomValidator;
-use App\Core\Notify\DTOs\AnonymousNotification;
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\EmailChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
@@ -33,12 +33,18 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
      * @throws \Exception
      */
     public function send(
-        AnonymousNotification|NotificationUser $notification,
-        BaseNotificationTemplate $template
+        NotificationRecipientDto|NotificationRecipient $notification,
+        BaseNotificationTemplate                       $template
     ): bool {
-        if ($notification instanceof NotificationUser) {
-            $email = $notification->user === null ? $notification->email : $notification->user->email;
-            return $this->sendEmail($email, $template, $notification->user->display_name ?? '');
+        $template->setRecipientData($notification->getAllRecipientData());
+        if ($notification instanceof NotificationRecipient) {
+            $email = $notification->email !== null ? $notification->email : $notification->user->email;
+
+            return $this->sendEmail(
+                $email,
+                $template,
+                $notification->recipient_data['display_name'] ?? ($notification->user->display_name ?? '')
+            );
         }
 
         $email = $notification->getEmail();
