@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\General\Contracts;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
-use App\Core\General\Utilities\IntegerUtility;
 use App\Core\General\Utilities\StringUtility;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Validator;
@@ -111,14 +110,16 @@ abstract class EntityValidator
         return false;
     }
 
-    public  function setStatusCode(int $code): int
+    public function setStatusCode(int $code): self
     {
-        return   $this->statusCode = $code;
+        $this->statusCode = $code;
+        return $this;
     }
 
-    public function setError($errorMessage): void
+    public function setError(string $errorMessage): self
     {
-        $this->errors[] = $errorMessage;
+         $this->errors[] = $errorMessage;
+         return $this;
     }
 
     public function all(): array

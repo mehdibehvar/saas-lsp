@@ -7,7 +7,7 @@ class ValidateException extends BusinessException
     protected array $errors;
     protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
 
-    public function __construct(array $errors,$statusCode)
+    public function __construct(array $errors,int $statusCode)
     {
         $this->errors = $errors;
         $this->statusCode = $statusCode;
