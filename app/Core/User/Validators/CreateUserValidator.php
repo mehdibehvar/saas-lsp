@@ -12,7 +12,6 @@ class CreateUserValidator extends EntityValidator
             'real_name' => 'required',
             'mobile' => 'required|mobile|unique:users,mobile',
             'email' => 'nullable|email|unique:users,email',
-            'got_acceptance_to_create_user' => 'nullable|in:on',
             'mobile_verified' => 'nullable|in:on',
             'send_login_info' => 'nullable|in:on',
             'password' => 'nullable|min:8',

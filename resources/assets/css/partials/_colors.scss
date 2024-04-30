@@ -41,20 +41,37 @@ $secondary-colors: (
     "danger-70": var(--danger-70)
 ) !default;
 
-$color_levels: 1, 2, 3, 5, 7, 10, 13, 15, 20, 30, 40, 50, 60, 70, 85, 90;
-
+$color-levels: (
+    90: 90%,
+    85: 85%,
+    70: 70%,
+    60: 60%,
+    50: 50%,
+    40: 40%,
+    30: 30%,
+    20: 20%,
+    15: 15%,
+    13: 13%,
+    10: 10%,
+    7: 7%,
+    5: 5%,
+    3: 3%,
+    2: 2%,
+    1: 1%,
+) !default;
 
 @mixin colors {
-    @each $name, $code in $primary-colors {
-        --#{$name}: #{$code};
+    @each $name , $code in $primary-colors {
+        --#{$name}:#{$code};
         @if $name != 'white' {
-            @each $level in $color_levels {
-                --#{$name}-#{$level}: #{mix($code, white, percentage($level*.01))};
+            @each $level , $value in $color-levels {
+                --#{$name}-#{$level}: #{mix($code, white, $value)};
             }
         }
-    }
-    @each $name, $code in $true-colors {
-        --#{$name}: #{$code};
+        @each $name, $code in $true-colors {
+            --#{$name}: #{$code};
+        }
     }
     --primary-dark: #0073aa;
 }
+

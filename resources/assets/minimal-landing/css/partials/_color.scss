@@ -6,14 +6,31 @@ $colors: (
         "danger":     #FB5252,
 ) !default;
 
-$color_levels: 1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90;
+$color-levels: (
+    90: 90%,
+    85: 85%,
+    70: 70%,
+    60: 60%,
+    50: 50%,
+    40: 40%,
+    30: 30%,
+    20: 20%,
+    15: 15%,
+    13: 13%,
+    10: 10%,
+    7: 7%,
+    5: 5%,
+    3: 3%,
+    2: 2%,
+    1: 1%,
+) !default;
 
 @mixin colors {
   @each $name , $code in $colors {
     --#{$name}:#{$code};
 
-    @each $level in $color_levels {
-      --#{$name}-#{$level}: #{mix($code, white, $level)};
+    @each $level-name , $level-code in $color-levels {
+      --#{$name}-#{$level-name}: #{mix($code, white, $level-code)};
     }
   }
   --white:#FFFFFF

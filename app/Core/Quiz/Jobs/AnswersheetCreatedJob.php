@@ -50,7 +50,9 @@ class AnswersheetCreatedJob implements ShouldQueue
             return;
         }
 
-        resolve(AnswersheetService::class)->updateOrCreate($this->answersheet->user, $this->answersheet->quiz_id, endsAt: now());
+        if ($this->answersheet->status === AnswersheetStatus::Inprogress) {
+            resolve(AnswersheetService::class)->updateOrCreate($this->answersheet->user, $this->answersheet->quiz_id, endsAt: now());
+        }
         resolve(AnswersheetService::class)->update($this->answersheet);
     }
 }

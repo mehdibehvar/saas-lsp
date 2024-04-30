@@ -3,6 +3,7 @@
 namespace App\Core\User\Jobs;
 
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -36,6 +37,8 @@ class CompleteImportUsers implements ShouldQueue
             $user->code = $user->generateCode();
             $user->password = empty($user->national_code) ? null : Hash::make($user->national_code);
             $user->save();
+
+            event(new UserRegistered($user));
 
             $this->addPositionToUser($user, $this->userPosition->id);
         }
