@@ -10,7 +10,7 @@ class ValidateException extends BusinessException
 {
     protected array $errors;
 
-    protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
+    protected int $statusCode;
 
     public function __construct(array $errors, int $statusCode)
     {
@@ -30,6 +30,6 @@ class ValidateException extends BusinessException
 
     public function firstError(): string
     {
-        return (string) collect($this->errors[0])->first();
+        return $this->errors[0];
     }
 }
