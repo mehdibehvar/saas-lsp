@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\General\Contracts\Exceptions;
 
@@ -10,12 +23,18 @@ class ValidateException extends BusinessException
 {
     protected array $errors;
 
-    protected int $statusCode;
+    protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
 
-    public function __construct(array $errors, int $statusCode)
+    public function __construct(array $errors)
     {
         $this->errors = $errors;
-        $this->statusCode = $statusCode;
+    }
+
+    public function setStatusCode(int $code): self
+    {
+        $this->statusCode = $code;
+
+        return $this;
     }
 
     public function getErrors(): array

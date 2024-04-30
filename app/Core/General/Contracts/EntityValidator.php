@@ -118,8 +118,8 @@ abstract class EntityValidator
 
     public function setError(string $errorMessage): self
     {
-         $this->errors[] = $errorMessage;
-         return $this;
+        $this->errors[] = $errorMessage;
+        return $this;
     }
 
     public function all(): array
@@ -197,6 +197,8 @@ abstract class EntityValidator
      */
     protected function failValidation(): void
     {
-        throw new ValidateException($this->errors(),$this->statusCode);
+        $exception = new ValidateException($this->errors());
+        $exception->setStatusCode($this->statusCode);
+        throw $exception;
     }
 }
