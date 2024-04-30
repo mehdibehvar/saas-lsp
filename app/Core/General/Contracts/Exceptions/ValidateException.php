@@ -1,13 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\General\Contracts\Exceptions;
+
 use Illuminate\Http\Response as HttpResponse;
+
 class ValidateException extends BusinessException
 {
     protected array $errors;
+
     protected int $statusCode = HttpResponse::HTTP_UNPROCESSABLE_ENTITY;
 
-    public function __construct(array $errors,int $statusCode)
+    public function __construct(array $errors, int $statusCode)
     {
         $this->errors = $errors;
         $this->statusCode = $statusCode;
@@ -25,6 +30,6 @@ class ValidateException extends BusinessException
 
     public function firstError(): string
     {
-        return collect(reset($this->errors))->first();
+        return (string) collect($this->errors[0])->first();
     }
 }
