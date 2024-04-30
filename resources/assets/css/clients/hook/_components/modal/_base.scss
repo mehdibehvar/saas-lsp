@@ -1,0 +1,71 @@
+.modal{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  align-items: center;
+  flex-direction: column;
+  background: rgba(42, 53, 84, 0.9);
+  --modal-padding: 60px;
+  padding: var(--modal-padding) 0;
+  > *{
+    width: 800px;
+    max-width: calc(100% - 24px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 100%;
+  }
+  &.show{
+    display: -webkit-flex;
+    display: flex;
+  }
+  &.sm > *{
+    width: 440px;
+  }
+  &.lg > *{
+    width: 1200px;
+  }
+  &.full > *{
+    width: calc(100% - (var(--modal-padding) * 2));
+    max-width: calc(100% - (var(--modal-padding) * 2));
+  }
+  .close-btn-absolute{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: var(--#{$subClass}gutter);
+    top: var(--#{$subClass}gutter);
+    width: 40px;
+    height: 40px;
+    background: var(--danger);
+    color: white;
+    z-index: 1;
+    border-radius: 3px;
+    cursor: pointer;
+    @include hoverable-mixin;
+    &:before{
+      font-family: 'sl-icon' !important;
+      content: "\ebf2";
+      font-size: 34px;
+    }
+  }
+  .loading-modal{
+    position: absolute !important;
+    inset: 0;
+    background: white;
+    display: flex;
+    width: 100% !important;
+    height: 100% !important;
+    justify-content: center;
+    align-items: center;
+    --spinner-size: 64px;
+    --spinner-border: 4px;
+    --spinner-color: var(--primary);
+  }
+}
