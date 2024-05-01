@@ -80,7 +80,7 @@ export const pluginsJsInputs = [
 ///for clients
 export const forClientsInputs = [
     //css for clients
-    'resources/assets/css/clients/hook/landing/style.scss',
+    'resources/assets/css/hook-landing-style.scss',
     'resources/assets/css/clients/hook/shortcode-native/style.scss',
     'resources/assets/js/plugins/ckeditor/ckeditor.css',
     'resources/assets/css/clients/mini-landing/style.scss',
