@@ -25,6 +25,7 @@ use App\Core\Authentication\Validators\SendVerificationCodeValidator;
 use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
@@ -33,12 +34,17 @@ class VerificationController
 {
     public function send(Request $request)
     {
+        if (isset($request['input'])) {
+            $request['input'] = number_to_en(trim($request->get('input')));
+            if (is_valid_mobile($request['input'])) {
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
+        }
 
-        $request['input']    = number_to_en($request->get('input'));
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
-        $input = $validator->get('input');
+        $input     = (string) $validator->get('input');
 
-        if(!is_valid_mobile($input) && !is_valid_email($input)){
+        if (!is_valid_mobile($input) && !is_valid_email($input)) {
             return JsonResponse::error('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
         }
 
@@ -46,7 +52,7 @@ class VerificationController
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp   = TemporaryCode::new($input, UserService::userId());
+        $otp = TemporaryCode::new($input, UserService::userId());
 
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
 
@@ -73,8 +79,8 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        $request['input']     = number_to_en($request->get('input'));
-        $request['otp']     = number_to_en($request->get('otp'));
+        $request['input'] = number_to_en($request->get('input'));
+        $request['otp']   = number_to_en($request->get('otp'));
 
         $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {

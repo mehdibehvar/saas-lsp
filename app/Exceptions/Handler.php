@@ -1,18 +1,31 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Exceptions;
 
-use App\Helpers\ResponseBuilder;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Models\BaseModelNotFoundException;
+use App\Helpers\ResponseBuilder;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Response as HttpResponse;
 use Sentry\Laravel\Integration;
 use Symfony\Component\HttpFoundation\Response;
-use Throwable;
-use Illuminate\Http\Response as HttpResponse;
 
 class Handler extends ExceptionHandler
 {
@@ -22,7 +35,6 @@ class Handler extends ExceptionHandler
      * @var array<class-string<\Throwable>, \Psr\Log\LogLevel::*>
      */
     protected $levels = [
-        //
     ];
 
     /**
@@ -49,23 +61,21 @@ class Handler extends ExceptionHandler
 
     /**
      * Register the exception handling callbacks for the application.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
-        $this->reportable(function (Throwable $e) {
+        $this->reportable(static function (\Throwable $e): void {
             if (app()->runningInConsole()) {
                 Integration::captureUnhandledException($e);
             } else {
-                dispatch(function () use ($e) {
+                dispatch(static function () use ($e): void {
                     Integration::captureUnhandledException($e);
                 })->afterResponse();
             }
         });
     }
 
-    public function render($request, Throwable $e)
+    public function render($request, \Throwable $e)
     {
         if ($e instanceof LSPInvalidData) {
             if ($request->ajax() || $request->is('api/*')) {
@@ -80,9 +90,13 @@ class Handler extends ExceptionHandler
             if ($request->ajax() || $request->is('api/*')) {
                 if ($request->is('api/*/v3/*')) {
                     $resp = resolve(ResponseBuilder::class);
+
                     return $resp->failed($e->firstError(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
                 }
-                return JsonResponse::unprocessableEntity($e->firstError());
+                $resp = new JsonResponse();
+                $resp->setStatus($e->getSatusCode());
+
+                return $resp->setError($e->firstError());
             }
 
             return back()->withErrors($e->getErrors());
@@ -90,7 +104,7 @@ class Handler extends ExceptionHandler
 
         if ($request->is('api/*')) {
             $resp = resolve(ResponseBuilder::class);
-            $resp->setResult((config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []));
+            $resp->setResult(config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []);
 
             if ($e instanceof ModelNotFoundException) {
                 if ($request->is('api/*/v3/*')) {
@@ -98,7 +112,8 @@ class Handler extends ExceptionHandler
                 }
 
                 return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
-            } elseif ($e instanceof HttpResponseException) {
+            }
+            if ($e instanceof HttpResponseException) {
                 if ($request->is('api/*/v3/*')) {
                     return $resp->failed(
                         $e->getResponse()->getData()->message,
@@ -121,7 +136,7 @@ class Handler extends ExceptionHandler
                     config('app.default_message_error', '%s'),
                     Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
                 ),
-                (config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []),
+                config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [],
             );
         }
 
