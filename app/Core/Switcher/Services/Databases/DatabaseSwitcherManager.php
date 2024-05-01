@@ -65,7 +65,7 @@ class DatabaseSwitcherManager implements DatabaseSwitcherService
     {
         try {
             $file = base_path(config('switcher.databases.config_file'));
-            return file_exists($file) ? include $file : null;
+            return is_file($file) && file_exists($file) && is_readable($file) ? include $file : null;
         } catch (\Throwable $e) {
             logger()->error('Error reading database configs', ['error' => $e->getMessage()]);
             return null;
