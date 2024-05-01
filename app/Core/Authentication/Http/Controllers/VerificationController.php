@@ -28,15 +28,21 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use App\Core\General\Utilities\StringUtility;
 
 class VerificationController
 {
     public function send(Request $request)
     {
+        if (isset($request['input'])){
+            $request['input']    = number_to_en(trim($request->get('input')));
+            if(is_valid_mobile($request['input'])){
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
+        }
 
-        $request['input']    = number_to_en($request->get('input'));
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
-        $input = $validator->get('input');
+        $input = (string)$validator->get('input');
 
         if(!is_valid_mobile($input) && !is_valid_email($input)){
             return JsonResponse::error('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');

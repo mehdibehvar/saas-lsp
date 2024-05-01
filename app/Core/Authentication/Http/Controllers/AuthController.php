@@ -13,6 +13,7 @@ use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\URLTools;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
@@ -34,6 +35,12 @@ class AuthController
 
     public function preLogin(Request $request)
     {
+        if (isset($request['input'])){
+            $request['input']    = number_to_en(trim($request->get('input')));
+            if(is_valid_mobile($request['input'])){
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
+        }
         $validator = InputValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -44,7 +51,7 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        $request['input']    = number_to_en($request->get('input'));
+        $request['input'] = StringUtility::transformMobile( $request->get('input'));
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -70,12 +77,14 @@ class AuthController
 
     public function register(Request $request, Avatar $avatar)
     {
+
         // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
         if ($request->has('mobile')) {
             $request->merge([
-                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+                'mobile' => StringUtility::transformMobile($request->get('mobile'))
             ]);
         }
+
         $validator = RegisterValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
