@@ -387,6 +387,7 @@ return [
         ],
         'snappay' => [
             'isInstallmentPaymentAvailable' => true,
+            'feePercentage' => env('SNAP_PAY_FEE_PERCENTAGE', 15),
             'merchantAuthenticationUrl' => env(
                 'SNAP_PAY_MERCHANT_AUTHENTICATION_URL',
                 'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/v1/oauth/token'
