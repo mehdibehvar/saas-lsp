@@ -9,6 +9,6 @@
     </div>
     <div class="mx-1">
         <span>موجودیت: </span>
-        {{ $platformCounts['entity'] ?? null }}
+        {{ $platformCounts['entity'] }}
     </div>
 </div>

@@ -42,11 +42,9 @@ class QuickPayController
         $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
         $cartData  = (new CartData($entity, UserService::user(), $request->ip()))
             ->setQuantity($validator->get('quantity', 1))
+            ->setCouponLabel($validator->get('coupon'))
             ->setHidden(true)
         ;
-        if (!$gateway->isInstallmentPaymentAvailable()) {
-            $cartData->setCouponLabel($validator->get('coupon'));
-        }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 

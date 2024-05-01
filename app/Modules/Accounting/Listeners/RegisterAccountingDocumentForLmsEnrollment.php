@@ -30,10 +30,7 @@ class RegisterAccountingDocumentForLmsEnrollment
 
     public function issuePayDocument(int|float $amount)
     {
-        $successPayment = $this->item->cart->successPayment();
-        $userMorphClass = $this->user->getMorphClass();
-        $gateway = $successPayment->gateway ?? null;
-        $paymentAt = $successPayment->verified_at;
+        $paymentAt = $this->item->cart->successPayment()->verified_at;
         $document = AccountingDocument::new(
             $this->item,
             $this->user,
@@ -46,10 +43,6 @@ class RegisterAccountingDocumentForLmsEnrollment
         $vat = intval(setting('value_added_tax_percentage', 9)) / 100;
         $amountVat = round(($amount / (1 + $vat)) * $vat);
         $price = $amount - $amountVat;
-        if ($gateway->isInstallmentPaymentAvailable()) {
-            $installmentSalesFee = $price * ($gateway->getFeePercentage() / 100);
-            $price = $price - $installmentSalesFee;
-        }
 
         /**
          * 9 code 11020101 is 'حساب کاربر'
@@ -60,9 +53,9 @@ class RegisterAccountingDocumentForLmsEnrollment
          *
          * 88 code 61020101 is 'هزینه مدرس'
          * 30 code 21010101 is 'حساب مدرس'
-         *
-         * 123 code 610302 is 'هزینه فروش قسطی'
          */
+        $gateway = $this->item->cart->successPayment()->gateway ?? null;
+        $userMorphClass = $this->user->getMorphClass();
         $document
             // The payment gateway is debited.
             ->newRecord(6, 0, $amount, $paymentAt, $gateway?->getMorphClass(), $gateway?->getKey())
@@ -76,10 +69,6 @@ class RegisterAccountingDocumentForLmsEnrollment
             ->newRecord(61, $price, 0, $paymentAt, $this->item->entity->getMorphClass(), $this->item->entity_id)
             // Tax is credited.
             ->newRecord(42, $amountVat, 0, $paymentAt);
-
-        if (isset($installmentSalesFee)) {
-            $document->newRecord(123, $installmentSalesFee, 0, $paymentAt);
-        }
 
         /** @var LMSProduct $lmsProduct */
         $lmsProduct = $this->item->entity;

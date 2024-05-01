@@ -1,64 +1,9 @@
 <?php
 
-declare(strict_types = 1);
-
-/*
- * This file is part of the LSP API and Panels projects
- *
- * Copyright (c) >= 2023 LSP
- *
- * file that was distributed with this source code.
- *
- * Feel free to edit as you please, and have fun.
- * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
- *
- * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
- */
-
-use App\Core\Access\Facades\AccessService;
-use App\Core\Providers\CoreServiceProvider;
-use App\Core\Switcher\Services\SwitcherServiceProvider;
-use App\Core\User\Facades\UserService;
-use App\Providers\AppServiceProvider;
-use App\Providers\BladeServiceProvider;
-use App\Providers\EventServiceProvider;
-use App\Providers\FacadesServiceProvider;
-use App\Providers\RouteServiceProvider;
-use App\Providers\TelescopeServiceProvider;
-use Creativeorange\Gravatar\Facades\Gravatar;
-use Creativeorange\Gravatar\GravatarServiceProvider;
-use Cviebrock\EloquentSluggable\ServiceProvider;
-use ElfSundae\Laravel\Hashid\HashidServiceProvider;
-use Illuminate\Auth\AuthServiceProvider;
-use Illuminate\Auth\Passwords\PasswordResetServiceProvider;
-use Illuminate\Broadcasting\BroadcastServiceProvider;
-use Illuminate\Bus\BusServiceProvider;
-use Illuminate\Cache\CacheServiceProvider;
-use Illuminate\Cookie\CookieServiceProvider;
-use Illuminate\Database\DatabaseServiceProvider;
-use Illuminate\Encryption\EncryptionServiceProvider;
-use Illuminate\Filesystem\FilesystemServiceProvider;
-use Illuminate\Foundation\Providers\ConsoleSupportServiceProvider;
-use Illuminate\Foundation\Providers\FoundationServiceProvider;
-use Illuminate\Hashing\HashServiceProvider;
-use Illuminate\Mail\MailServiceProvider;
-use Illuminate\Notifications\NotificationServiceProvider;
-use Illuminate\Pagination\PaginationServiceProvider;
-use Illuminate\Pipeline\PipelineServiceProvider;
-use Illuminate\Queue\QueueServiceProvider;
-use Illuminate\Redis\RedisServiceProvider;
-use Illuminate\Session\SessionServiceProvider;
 use Illuminate\Support\Facades\Facade;
-use Illuminate\Translation\TranslationServiceProvider;
-use Illuminate\Validation\ValidationServiceProvider;
-use Illuminate\View\ViewServiceProvider;
-use Laravel\Socialite\Facades\Socialite;
-use Laravel\Socialite\SocialiteServiceProvider;
-use Maatwebsite\Excel\ExcelServiceProvider;
-use Maatwebsite\Excel\Facades\Excel;
-use Qirolab\Laravel\Reactions\ReactionsServiceProvider;
 
 return [
+
     /*
     |--------------------------------------------------------------------------
     | Application Name
@@ -96,7 +41,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', false),
+    'debug' => (bool)env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -210,48 +155,54 @@ return [
     */
 
     'providers' => [
-        // Laravel Framework Service Providers...
-        AuthServiceProvider::class,
-        BroadcastServiceProvider::class,
-        BusServiceProvider::class,
-        CacheServiceProvider::class,
-        ConsoleSupportServiceProvider::class,
-        CookieServiceProvider::class,
-        DatabaseServiceProvider::class,
-        EncryptionServiceProvider::class,
-        FilesystemServiceProvider::class,
-        FoundationServiceProvider::class,
-        HashServiceProvider::class,
-        MailServiceProvider::class,
-        NotificationServiceProvider::class,
-        PaginationServiceProvider::class,
-        PipelineServiceProvider::class,
-        QueueServiceProvider::class,
-        RedisServiceProvider::class,
-        PasswordResetServiceProvider::class,
-        SessionServiceProvider::class,
-        TranslationServiceProvider::class,
-        ValidationServiceProvider::class,
-        ViewServiceProvider::class,
 
-        // Package Service Providers...
-        SocialiteServiceProvider::class,
-        GravatarServiceProvider::class,
-        ServiceProvider::class,
-        ReactionsServiceProvider::class,
-        ExcelServiceProvider::class,
-        HashidServiceProvider::class,
-        // Application Service Providers...
-        CoreServiceProvider::class,
-        AppServiceProvider::class,
+        /*
+         * Laravel Framework Service Providers...
+         */
+        Illuminate\Auth\AuthServiceProvider::class,
+        Illuminate\Broadcasting\BroadcastServiceProvider::class,
+        Illuminate\Bus\BusServiceProvider::class,
+        Illuminate\Cache\CacheServiceProvider::class,
+        Illuminate\Foundation\Providers\ConsoleSupportServiceProvider::class,
+        Illuminate\Cookie\CookieServiceProvider::class,
+        Illuminate\Database\DatabaseServiceProvider::class,
+        Illuminate\Encryption\EncryptionServiceProvider::class,
+        Illuminate\Filesystem\FilesystemServiceProvider::class,
+        Illuminate\Foundation\Providers\FoundationServiceProvider::class,
+        Illuminate\Hashing\HashServiceProvider::class,
+        Illuminate\Mail\MailServiceProvider::class,
+        Illuminate\Notifications\NotificationServiceProvider::class,
+        Illuminate\Pagination\PaginationServiceProvider::class,
+        Illuminate\Pipeline\PipelineServiceProvider::class,
+        Illuminate\Queue\QueueServiceProvider::class,
+        Illuminate\Redis\RedisServiceProvider::class,
+        Illuminate\Auth\Passwords\PasswordResetServiceProvider::class,
+        Illuminate\Session\SessionServiceProvider::class,
+        Illuminate\Translation\TranslationServiceProvider::class,
+        Illuminate\Validation\ValidationServiceProvider::class,
+        Illuminate\View\ViewServiceProvider::class,
+
+        /*
+         * Package Service Providers...
+         */
+        Laravel\Socialite\SocialiteServiceProvider::class,
+        Creativeorange\Gravatar\GravatarServiceProvider::class,
+        Cviebrock\EloquentSluggable\ServiceProvider::class,
+        \Qirolab\Laravel\Reactions\ReactionsServiceProvider::class,
+        Maatwebsite\Excel\ExcelServiceProvider::class,
+        ElfSundae\Laravel\Hashid\HashidServiceProvider::class,
+        /*
+         * Application Service Providers...
+         */
+        App\Core\Providers\CoreServiceProvider::class,
+        App\Providers\AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
         App\Providers\BroadcastServiceProvider::class,
-        EventServiceProvider::class,
-        RouteServiceProvider::class,
-        TelescopeServiceProvider::class,
-        FacadesServiceProvider::class,
-        BladeServiceProvider::class,
-        SwitcherServiceProvider::class,
+        App\Providers\EventServiceProvider::class,
+        App\Providers\RouteServiceProvider::class,
+        App\Providers\TelescopeServiceProvider::class,
+        App\Providers\FacadesServiceProvider::class,
+        App\Providers\BladeServiceProvider::class,
     ],
 
     /*
@@ -268,12 +219,13 @@ return [
     'aliases' => Facade::defaultAliases()
         ->merge([
             // 'ExampleClass' => App\Example\ExampleClass::class,
-            'Socialite'     => Socialite::class,
-            'UserService'   => UserService::class,
-            'AccessService' => AccessService::class,
-            'Gravatar'      => Gravatar::class,
-            'Excel'         => Excel::class,
+            'Socialite' => \Laravel\Socialite\Facades\Socialite::class,
+            'UserService' => \App\Core\User\Facades\UserService::class,
+            'AccessService' => \App\Core\Access\Facades\AccessService::class,
+            'Gravatar' => Creativeorange\Gravatar\Facades\Gravatar::class,
+            'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         ])->toArray(),
 
     'default_message_error' => 'متاسفانه خطایی رخ داده است.' . PHP_EOL . ' %s',
+
 ];

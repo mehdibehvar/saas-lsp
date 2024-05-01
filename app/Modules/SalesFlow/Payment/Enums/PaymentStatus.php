@@ -6,7 +6,6 @@ enum PaymentStatus: int
 {
     case UNPAID = 0;
     case PAID = 1;
-    case CANCELED = 2;
 
     public function isPaid()
     {
@@ -23,7 +22,6 @@ enum PaymentStatus: int
         return match ($this) {
             self::UNPAID => 'پرداخت نشده',
             self::PAID => 'پرداخت شده',
-            self::CANCELED => 'کنسل شده',
         };
     }
 
@@ -32,7 +30,6 @@ enum PaymentStatus: int
         return match ($this) {
             self::UNPAID => 'text-danger',
             self::PAID => 'text-success',
-            self::CANCELED => 'text-secondary',
         };
     }
 }

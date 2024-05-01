@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,18 +18,17 @@ declare(strict_types = 1);
 namespace App\Core\Providers;
 
 use App\Providers\RouteServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 class CoreRouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'Quiz'      => ['v3'],
-        'Brand'     => ['v3'],
+        'Quiz' => ['v3'],
+        'Brand' => ['v3'],
         'Attribute' => ['v3'],
-        'Platform'  => ['v3'],
-        'Term'      => ['v3'],
+        'Platform' => ['v3'],
+        'Term'=> ['v3']
     ];
 
     public function map(): void
@@ -70,13 +69,10 @@ class CoreRouteServiceProvider extends ServiceProvider
             'CustomStatus/Routes/web.php',
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',
-            'Switcher/Routes/web.php'
         ];
-
         foreach ($routes as $route) {
             Route::middleware('web')
-                ->group(core_path($route))
-            ;
+                ->group(core_path($route));
         }
     }
 
@@ -84,64 +80,52 @@ class CoreRouteServiceProvider extends ServiceProvider
     {
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('User/Routes/api/v1.php'))
-        ;
+            ->group(core_path('User/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Authentication/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Authentication/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Term/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Term/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Comment/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Comment/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Location/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Location/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Bank/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Bank/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('General/Routes/api/v1.php'))
-        ;
+            ->group(core_path('General/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Platform/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Platform/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Notify/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Notify/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('Persona/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Persona/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
             ->withoutMiddleware(EnsureFrontendRequestsAreStateful::class)
-            ->group(core_path('Attachment/Routes/api/v1.php'))
-        ;
+            ->group(core_path('Attachment/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('RelatedEntity/Routes/api/v1.php'))
-        ;
+            ->group(core_path('RelatedEntity/Routes/api/v1.php'));
 
         Route::prefix('api/v1')
             ->middleware('api')

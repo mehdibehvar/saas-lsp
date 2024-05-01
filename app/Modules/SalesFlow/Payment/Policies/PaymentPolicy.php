@@ -2,9 +2,15 @@
 
 namespace App\Modules\SalesFlow\Payment\Policies;
 
-use App\Core\User\Contracts\Policy;
+use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Entities\User;
 
-class PaymentPolicy extends Policy
+// TODO: develop PaymentPolicy.
+class PaymentPolicy
 {
-    protected string $module = 'payment';
+    public function viewAny(User $user): AccessResponse
+    {
+        // return AccessResponse::deny('message');
+        return AccessResponse::allow();
+    }
 }

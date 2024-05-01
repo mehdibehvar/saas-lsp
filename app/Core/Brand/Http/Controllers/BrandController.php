@@ -30,7 +30,7 @@ use Illuminate\Http\Request;
 class BrandController extends Controller
 {
     public function __construct(
-        private BrandRepository            $brandRepository,
+        private BrandRepository $brandRepository,
         private BrandContactInfoRepository $contactInfoRepo
     ) {
     }
