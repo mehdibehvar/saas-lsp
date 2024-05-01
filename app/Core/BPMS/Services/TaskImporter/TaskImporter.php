@@ -8,7 +8,6 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Validators\ImportTaskValidator;
-use App\Core\General\Utilities\IntegerUtility;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Carbon;
@@ -37,17 +36,19 @@ class TaskImporter
          * @see \App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs
          */
         Cookie::forget(config('utmLog.utm_log_cookie_name'));
+        $records = $this->importerDTO->getRecords();
         $countOfOwners = count($this->importerDTO->getAvailableOwnerIds());
         $dispatchedDuration = $this->importerDTO->getDispatcherDuration();
-        $followUpDates = [];
-        foreach ($this->importerDTO->getCsvFile()->getRecords() as $i => $record) {
+        $duration = $dispatchedDuration / count($records);
+
+        $now = now();
+        foreach ($records as $i => $record) {
             $indexOfOwner = $i % $countOfOwners;
             $record['owner_id'] = $this->importerDTO->getAvailableOwnerIds()[$indexOfOwner];
             $record['last_followup_date'] = now()->toDateTimeString();
-            $followUpDates[$indexOfOwner] = $followUpDates[$indexOfOwner] ?? now();
-            $followUpDate = ($followUpDates[$indexOfOwner])->addHours($dispatchedDuration)->startOfMinute();
-            $followUpDates[$indexOfOwner] = $followUpDate;
-            $record['next_followup_date'] = $followUpDate->toDateTimeString();
+            $record['next_followup_date'] = $now->toDateTimeString();
+            $now->addMinutes($duration * 60);
+
             DB::beginTransaction();
             try {
                 $creator = $this->getCreator($record);
@@ -80,6 +81,7 @@ class TaskImporter
                 $task->prepareTask($this->workflow, $taskData)->save();
                 event(new CreatedTask($task, $creator));
             } catch (\Exception|\TypeError $e) {
+                $now->subMinutes($duration * 60);
                 DB::rollBack();
                 Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
                 $importerState->incrementFailedTasksCount();
