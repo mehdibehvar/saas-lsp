@@ -53,7 +53,7 @@ class GatewayTransformer extends BaseTransformer
 
     public function addIsInstallmentPaymentAvailable(Gateway $gateway): bool
     {
-        return $gateway->isInstallmentPaymentAvailable();
+        return config("payment.drivers.{$gateway->driver}.isInstallmentPaymentAvailable", false);
     }
 
     public function addThumbnail(Gateway $gateway): string

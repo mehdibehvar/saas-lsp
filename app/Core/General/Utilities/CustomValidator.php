@@ -21,7 +21,7 @@ class CustomValidator
 {
     public static function isMobileValid(string $mobile): bool
     {
-        return (bool)preg_match('/^(\\+98|\\+980|\\+098||0)?9\\d{9}$/', $mobile);
+        return (bool)preg_match('/^(\\+98|0)?9\\d{9}$/', $mobile);
     }
 
     public static function isFullNameValid(string $fullName): bool

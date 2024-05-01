@@ -15,6 +15,7 @@ class PaymentDetailsForSnap extends BaseResourceTransformer
         $user = $this->resource->cart->user;
         $mobile = $user->mobile;
         $mobile = ltrim($mobile, 0);
+        $itemsCount = $this->resource->cart->items->count();
 
         return [
             'cartList' => [
@@ -25,7 +26,7 @@ class PaymentDetailsForSnap extends BaseResourceTransformer
             'discountAmount' => $this->resource->cart->discount_amount * 10,
             'externalSourceAmount' => 0,
             'mobile' => "+98{$mobile}",
-            'transactionId' => "{$this->resource->id}{$this->resource->try_count}",
+            'transactionId' => "{$user->id}{$this->resource->id}{$this->resource->cart_id}{$itemsCount}",
         ];
     }
 }

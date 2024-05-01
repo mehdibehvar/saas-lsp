@@ -16,7 +16,6 @@ declare(strict_types = 1);
  */
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Entities\User;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -31,9 +30,7 @@ Route::get('/lottory/start', static function () {
 })->name('lottory.start');
 
 Route::post('uikit-response', static function () {
-    return JsonResponse::success('', [
-        'html' => view('uikit.response')->render(),
-    ]);
+    return JsonResponse::success('', ['html' => view('uikit.response')->render()]);
 })->name('uikit.response');
 
 Route::get('home', static function () {
@@ -64,7 +61,7 @@ Route::get('/ui-shortlinks', static function () {
     return view('modules.core.shortlinks-ui.modal');
 });
 
-Route::get('/lsp-public-routes', static function () {
+Route::get('/lsp-public-routes', function() {
     $has = Auth::user()->hasPosition([
         'developer',
         'dev_team_lead',
@@ -72,7 +69,7 @@ Route::get('/lsp-public-routes', static function () {
         'system_admin',
     ]);
 
-    if (!$has) {
+    if(!$has) {
         return response('', Response::HTTP_FORBIDDEN);
     }
 

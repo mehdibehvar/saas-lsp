@@ -1,13 +1,3 @@
-import '../../js/app/utils.js';
-
-import '../../js/app/ajax-form.js';
-
-import '../../js/app/ajaxt-requests.js';
-
-import '../../js/app/attachment.js';
-
-import '../../js/app/uploader.js';
-
 import '../../js/app/toast.js';
 
 $(document).ready(function() {
@@ -23,7 +13,7 @@ $(document).ready(function() {
     });
 
     //sticky
-    $(document).on('click', '.sticky .toggle-btn, .sticky .toggle-icon',function (){
+    $('.sticky .toggle-btn, .sticky .toggle-icon').click(function (){
         $(this).closest('.sticky').find('.content').toggleClass('show')
     });
 

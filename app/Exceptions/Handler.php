@@ -80,11 +80,9 @@ class Handler extends ExceptionHandler
             if ($request->ajax() || $request->is('api/*')) {
                 if ($request->is('api/*/v3/*')) {
                     $resp = resolve(ResponseBuilder::class);
-                    return $resp->failed($e->firstError(),$e->getSatusCode());
+                    return $resp->failed($e->firstError(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
                 }
-                $resp = new JsonResponse;
-                $resp->setStatus($e->getSatusCode());
-                return $resp->setError($e->firstError());
+                return JsonResponse::unprocessableEntity($e->firstError());
             }
 
             return back()->withErrors($e->getErrors());

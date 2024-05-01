@@ -32,9 +32,4 @@ class StringUtility
 
         return is_numeric($value);
     }
-
-    public static function transformMobile(string $mobile): string
-    {
-        return  str_replace(['+980','+098','+98'], ['0','0','0'],number_to_en(trim($mobile)));
-    }
 }
