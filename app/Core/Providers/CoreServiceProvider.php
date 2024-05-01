@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,6 +22,7 @@ use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
+use App\Core\BPMS\Commands\CheckSmsCodeBMPSCommand;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
@@ -110,11 +111,12 @@ class CoreServiceProvider extends ServiceProvider
             V3GeneratorCommand::class,
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
+            CheckSmsCodeBMPSCommand::class,
         ]);
         Blade::components([
-            'current-theme' => CurrentTheme::class,
-            'theme-changer' => ThemeChanger::class,
-            'quickbar-links' => QuickbarLinks::class,
+            'current-theme'              => CurrentTheme::class,
+            'theme-changer'              => ThemeChanger::class,
+            'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
         ]);
     }
@@ -132,14 +134,14 @@ class CoreServiceProvider extends ServiceProvider
     private function registerConfigs(): void
     {
         $configs = [
-            'user' => 'User/Config/user.php',
+            'user'       => 'User/Config/user.php',
             'attachment' => 'Attachment/Config/attachment.php',
-            'superType' => 'SuperType/Config/super_type.php',
-            'platform' => 'Platform/Config/config.php',
+            'superType'  => 'SuperType/Config/super_type.php',
+            'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'shortLink' => 'ShortLink/Config/shortLink.php',
-            'workflow' => 'BPMS/Config/workflow.php',
-            'streaming' => 'General/Services/VideoStream/Config/streaming.php',
+            'shortLink'  => 'ShortLink/Config/shortLink.php',
+            'workflow'   => 'BPMS/Config/workflow.php',
+            'streaming'  => 'General/Services/VideoStream/Config/streaming.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
@@ -187,11 +189,11 @@ class CoreServiceProvider extends ServiceProvider
     private function registerChannels(): void
     {
         Notification::resolved(static function (ChannelManager $service): void {
-            $service->extend('sms', static fn($app) => $app->make(KavenegarChannel::class));
+            $service->extend('sms', static fn ($app) => $app->make(KavenegarChannel::class));
         });
 
         Notification::resolved(static function (ChannelManager $service): void {
-            $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
+            $service->extend('app', static fn ($app) => $app->make(DatabaseChannel::class));
         });
     }
 
