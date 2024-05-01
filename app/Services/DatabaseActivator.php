@@ -65,6 +65,7 @@ class DatabaseActivator implements ActivatorInterface
     public function hasStatus(Module $module, bool $status): bool
     {
         $statuses = $this->getModuleStatuses();
+
         return isset($statuses[$module->getName()]) && $statuses[$module->getName()] === $status;
     }
 

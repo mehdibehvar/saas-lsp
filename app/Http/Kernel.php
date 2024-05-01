@@ -27,6 +27,7 @@ use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\RedirectToLoginIfTokenIsExpired;
+use App\Http\Middleware\SetResponseCache;
 use App\Http\Middleware\TrackLastActiveAt;
 use App\Http\Middleware\TrimStrings;
 use App\Http\Middleware\TrustProxies;
@@ -118,5 +119,6 @@ class Kernel extends HttpKernel
         'is.god'                         => CheckIfUserIsGod::class,
         'login-as.is-not.platform-owner' => CheckIfLoginAsUserIsNotPlatformOwner::class,
         'client.apikey'                  => ClientApiKeyAuthorization::class,
+        'response.cache'                 => SetResponseCache::class,
     ];
 }
