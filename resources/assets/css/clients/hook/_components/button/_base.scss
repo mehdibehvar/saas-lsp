@@ -46,4 +46,8 @@
             height: 25px;
         }
     }
+    &.xs{
+        border-radius: var(--#{$subClass}radius-xs);
+ 
+    }
 }

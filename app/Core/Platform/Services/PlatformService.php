@@ -57,7 +57,7 @@ class PlatformService
     public function getModules(): Collection|\Illuminate\Support\Collection
     {
         return $this->platforms->filter(static function ($platform) {
-            return 'module' === $platform->type->value;
+            return in_array($platform->type->value, ['module', 'sub_module']);
         });
     }
 
@@ -68,15 +68,15 @@ class PlatformService
                 return true;
             }
 
-            return $platform->is_active && 'module' === $platform->type->value;
+            return $platform->is_active && in_array($platform->type->value, ['module', 'sub_module']);
         });
     }
 
     protected function loadPlatforms(): void
     {
         $this->platforms = Cache::rememberForever('platform_modules', static function () {
-            Artisan::call('module:persist-to-table');
-            Artisan::call('module:persist-to-table');
+            // Artisan::call('module:persist-to-table');
+            // Artisan::call('module:persist-to-table');
 
             return Platform::select(['id', 'slug', 'name_en', 'name_fa', 'type', 'is_active', 'is_expanded'])->get();
         });

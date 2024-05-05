@@ -33,6 +33,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
@@ -564,5 +565,12 @@ if (!function_exists('routes')) {
     function routes():array
     {
         return include_once __DIR__ . '/menu.php';
+    }
+}
+
+if (!function_exists('device_is_mobile')) {
+    function device_is_mobile(): bool
+    {
+        return RequestUserAgent::isMobile();
     }
 }

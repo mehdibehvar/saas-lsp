@@ -1,5 +1,20 @@
 <?php
 
+declare (strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Authentication\Http\Controllers;
 
 use App\Core\Authentication\AuthService\AuthManager;
@@ -12,6 +27,7 @@ use App\Core\Authentication\Validators\LoginValidator;
 use App\Core\Authentication\Validators\RegisterValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\General\Utilities\URLTools;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
@@ -20,6 +36,7 @@ use Illuminate\Http\Request;
 class AuthController
 {
     public const panelAuthReferer = 'panel_auth_referer';
+
     public const panelLogoutReferer = 'logout_referer';
 
     public function screen(Request $request)
@@ -34,6 +51,13 @@ class AuthController
 
     public function preLogin(Request $request)
     {
+        if ($request->has('input')) {
+            $request['input'] = number_to_en(trim($request->get('input')));
+            if (is_valid_mobile($request['input'])) {
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
+        }
+
         $validator = InputValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -44,13 +68,20 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        $request['input']    = number_to_en($request->get('input'));
+        if ($request->has('input')) {
+            $request['input'] = number_to_en(trim($request->get('input')));
+            $mobile           = StringUtility::transformMobile($request['input']);
+            if (is_valid_mobile($mobile)) {
+                $request['input'] = $mobile;
+            }
+        }
+
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
         $provider = $validator->get('auth_method');
-        $data = $validator->only(['input', 'password', 'otp', 'auth_method']);
+        $data     = $validator->only(['input', 'password', 'otp', 'auth_method']);
 
         try {
             $response = AuthManager::providerSelector($provider)->login($data);
@@ -62,8 +93,8 @@ class AuthController
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'token' => $response->userToken(),
-                'backUrl' => AuthRefererUtility::getBackUrl()
+                'token'   => $response->userToken(),
+                'backUrl' => AuthRefererUtility::getBackUrl(),
             ]
         );
     }
@@ -73,7 +104,7 @@ class AuthController
         // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
         if ($request->has('mobile')) {
             $request->merge([
-                'mobile' => str_replace('+98', '0', $request->get('mobile'))
+                'mobile' => StringUtility::transformMobile($request->get('mobile')),
             ]);
         }
         $validator = RegisterValidator::fromRequest($request->all());
@@ -81,7 +112,7 @@ class AuthController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
         $provider = $validator->get('auth_method');
-        $data = $validator->only(['name', 'display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
+        $data     = $validator->only(['name', 'display_name', 'national_code', 'username', 'email', 'mobile', 'password', 'sex']);
 
         try {
             $response = AuthManager::providerSelector($provider)->register($data);
@@ -93,27 +124,35 @@ class AuthController
             $response->user()->update([
                 'meta' => [
                     'from_hook' => $request->get('from_hook'),
-                ]
+                ],
             ]);
         }
 
         return JsonResponse::success(
             'شما با موفقیت ثبت نام شدید.',
             [
-                'token' => $response->userToken(),
-                'backUrl' => AuthRefererUtility::getBackUrl()
+                'token'   => $response->userToken(),
+                'backUrl' => AuthRefererUtility::getBackUrl(),
             ]
         );
     }
 
     public function loginOrRegister(Request $request)
     {
+        if ($request->has('input')) {
+            $request['input'] = number_to_en(trim($request->get('input')));
+            $mobile           = StringUtility::transformMobile($request['input']);
+            if (is_valid_mobile($mobile)) {
+                $request['input'] = $mobile;
+            }
+        }
+
         $validator = LoginOrRegisterValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
         $input = $validator->get('input');
-        $data = $validator->only(['input', 'otp', 'password', 'auth_method']);
+        $data  = $validator->only(['input', 'otp', 'password', 'auth_method']);
         // use key:mobile,email,username for User::new();
         $data[is_valid_mobile($input) ? 'mobile' : (is_valid_email($input) ? 'email' : 'username')] = $input;
 
@@ -126,8 +165,8 @@ class AuthController
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
             [
-                'backUrl' => AuthRefererUtility::getBackUrl(),
-                'token' => $response->userToken(),
+                'backUrl'            => AuthRefererUtility::getBackUrl(),
+                'token'              => $response->userToken(),
                 'is_user_registered' => $response->isRegistered(),
             ]
         );
@@ -136,8 +175,7 @@ class AuthController
     public function logout(Request $request, AuthStore $authStore)
     {
         $referer = $request->header('referer');
-        $backUrl = $request->cookie(self::panelLogoutReferer)
-            ?? (client_url() ?? $referer);
+        $backUrl = $request->cookie(self::panelLogoutReferer) ?? (client_url() ?? $referer);
         remove_shared_cookie(self::panelLogoutReferer);
 
         if (UserService::userId()) {
@@ -147,7 +185,10 @@ class AuthController
         }
 
         if (URLTools::isExternal($backUrl)) {
-            return JsonResponse::success('خارج شدید.', ['success' => true, 'backUrl' => $backUrl]);
+            return JsonResponse::success('خارج شدید.', [
+                'success' => true,
+                'backUrl' => $backUrl,
+            ]);
         }
 
         return redirect()->to($backUrl);
