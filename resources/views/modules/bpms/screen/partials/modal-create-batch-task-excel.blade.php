@@ -53,7 +53,7 @@
         <div class="footer justify-content-between">
             <label>
                 <input type="checkbox" name="verify" required>
-                از ایجاد دسته‌بندی لیدها مطمئن هستم
+                از ایجاد دسته‌جمعی تسک‌ها مطمئن هستم
             </label>
             <button class="btn-primary sm" type="submit">تایید و ارسال نهایی</button>
         </div>
