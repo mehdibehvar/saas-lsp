@@ -51,6 +51,12 @@ class StringUtility
 
     public static function transformMobile(string $mobile): string
     {
-        return str_replace(['+980', '+098', '+98'], ['0', '0', '0'], number_to_en(trim($mobile)));
+        $mobile = str_replace(['+980', '+098', '+98'], ['0', '0', '0'], number_to_en(trim($mobile)));
+        $mobile = preg_replace('/[^0-9]/', '', $mobile);
+        if(!str_starts_with($mobile, '0') && strlen($mobile) == 10) {
+            $mobile = '0' . $mobile;
+        }
+
+        return $mobile;
     }
 }
