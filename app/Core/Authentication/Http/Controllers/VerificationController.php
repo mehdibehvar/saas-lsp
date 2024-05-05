@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,10 +34,11 @@ class VerificationController
 {
     public function send(Request $request)
     {
-        if (isset($request['input'])) {
+        if ($request->has('input')) {
             $request['input'] = number_to_en(trim($request->get('input')));
-            if (is_valid_mobile($request['input'])) {
-                $request['input'] = StringUtility::transformMobile($request['input']);
+            $mobile           = StringUtility::transformMobile($request['input']);
+            if (is_valid_mobile($mobile)) {
+                $request['input'] = $mobile;
             }
         }
 
@@ -52,7 +53,7 @@ class VerificationController
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp = TemporaryCode::new($input, UserService::userId());
+        $otp = TemporaryCode::new ($input, UserService::userId());
 
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
 
@@ -79,8 +80,15 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        $request['input'] = number_to_en($request->get('input'));
-        $request['otp']   = number_to_en($request->get('otp'));
+        if ($request->has('input')) {
+            $request['input'] = number_to_en(trim($request->get('input')));
+            $mobile           = StringUtility::transformMobile($request['input']);
+            if (is_valid_mobile($mobile)) {
+                $request['input'] = $mobile;
+            }
+        }
+
+        $request['otp'] = number_to_en($request->get('otp'));
 
         $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
