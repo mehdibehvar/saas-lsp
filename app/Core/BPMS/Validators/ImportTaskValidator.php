@@ -20,7 +20,7 @@ class ImportTaskValidator extends EntityValidator
             'failure_reason_id' => 'nullable|numeric|exists:bpms_workflow_failure_reasons,id',
             'mobile' => 'required|mobile',
             'email' => "nullable|string|email",
-            'full_name' => 'required|string|max:128',
+            'full_name' => 'nullable|string|max:128',
             'entity_type' => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
             'entity_id' => 'nullable|numeric',
             'current_state_position' => 'nullable|in:'.implode(',', array_column(StatePosition::cases(), 'value')),

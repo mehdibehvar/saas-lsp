@@ -22,7 +22,7 @@ class AjaxForm {
     }
 
     selectedFiles() {
-        const matchedFiles = this.form.find('input[type="file"]');
+        const matchedFiles = this.form.find('input[type="file"]:not([upload="false"])');
         const files = {};
         Object.keys(matchedFiles).forEach(function (key) {
             if (!isNaN(parseInt(key))) {
