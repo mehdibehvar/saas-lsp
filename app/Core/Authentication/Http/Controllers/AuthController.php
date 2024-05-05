@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -51,7 +51,7 @@ class AuthController
 
     public function preLogin(Request $request)
     {
-        if (isset($request['input'])) {
+        if ($request->has('input')) {
             $request['input'] = number_to_en(trim($request->get('input')));
             if (is_valid_mobile($request['input'])) {
                 $request['input'] = StringUtility::transformMobile($request['input']);
@@ -68,8 +68,14 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        $request['input'] = StringUtility::transformMobile($request->get('input'));
-        $validator        = LoginValidator::fromRequest($request->all());
+        if ($request->has('input')) {
+            $request['input'] = number_to_en(trim($request->get('input')));
+            if (is_valid_mobile($request['input'])) {
+                $request['input'] = StringUtility::transformMobile($request['input']);
+            }
+        }
+
+        $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
@@ -160,8 +166,7 @@ class AuthController
     public function logout(Request $request, AuthStore $authStore)
     {
         $referer = $request->header('referer');
-        $backUrl = $request->cookie(self::panelLogoutReferer)
-            ?? (client_url() ?? $referer);
+        $backUrl = $request->cookie(self::panelLogoutReferer) ?? (client_url() ?? $referer);
         remove_shared_cookie(self::panelLogoutReferer);
 
         if (UserService::userId()) {
