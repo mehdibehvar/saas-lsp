@@ -38,7 +38,7 @@ class GatewayPolicy
 
     public function pay(User $user, Cart $cart, Gateway $gateway)
     {
-        if (!$gateway->isActive()) {
+        if (!$gateway->is_active) {
             return AccessResponse::deny('درگاه انتخاب شده فعال نمی باشد.');
         }
 

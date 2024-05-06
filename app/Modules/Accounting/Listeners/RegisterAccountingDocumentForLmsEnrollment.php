@@ -8,6 +8,7 @@ use App\Modules\Accounting\Enums\DocumentType;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class RegisterAccountingDocumentForLmsEnrollment
@@ -46,8 +47,8 @@ class RegisterAccountingDocumentForLmsEnrollment
         $vat = intval(setting('value_added_tax_percentage', 9)) / 100;
         $amountVat = round(($amount / (1 + $vat)) * $vat);
         $price = $amount - $amountVat;
-        if ($gateway->isInstallmentPaymentAvailable()) {
-            $installmentSalesFee = $price * ($gateway->getFeePercentage() / 100);
+        if (($feePercentage = GatewayConfigs::getFeePercentage($gateway)) > 0) {
+            $installmentSalesFee = $price * ($feePercentage / 100);
             $price = $price - $installmentSalesFee;
         }
 
@@ -61,7 +62,7 @@ class RegisterAccountingDocumentForLmsEnrollment
          * 88 code 61020101 is 'هزینه مدرس'
          * 30 code 21010101 is 'حساب مدرس'
          *
-         * 123 code 610302 is 'هزینه فروش قسطی'
+         * 123 code 610302 is 'هزینه فروش اقساطی'
          */
         $document
             // The payment gateway is debited.

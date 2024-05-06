@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client;
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
+use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use App\Transformers\BaseTransformer;
 use Illuminate\Support\Facades\Vite;
 use League\Fractal\Resource\Collection;
@@ -53,7 +54,7 @@ class GatewayTransformer extends BaseTransformer
 
     public function addIsInstallmentPaymentAvailable(Gateway $gateway): bool
     {
-        return config("payment.drivers.{$gateway->driver}.isInstallmentPaymentAvailable", false);
+        return GatewayConfigs::isInstallmentPaymentAvailable($gateway);
     }
 
     public function addThumbnail(Gateway $gateway): string
