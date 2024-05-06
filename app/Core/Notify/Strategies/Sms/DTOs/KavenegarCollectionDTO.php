@@ -7,7 +7,7 @@ class KavenegarCollectionDTO
     public string $message;
     public string $sender;
     public string $receptor;
-    public int $date;
+    public string $date;
 
 
     public static function collection(array $data): array

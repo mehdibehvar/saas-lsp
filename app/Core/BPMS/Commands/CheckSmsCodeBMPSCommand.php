@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -39,7 +39,11 @@ class CheckSmsCodeBMPSCommand extends Command
 
     protected $description = 'Check received sms code to create crm tasks';
 
-    public function __construct(private readonly UserRepository $userRepository, private readonly SmsCodeRepository $smsCodeRepository, private readonly WorkflowRepository $workflowRepository)
+    public function __construct(
+        private readonly UserRepository     $userRepository,
+        private readonly SmsCodeRepository  $smsCodeRepository,
+        private readonly WorkflowRepository $workflowRepository
+    )
     {
         parent::__construct();
     }
@@ -49,19 +53,11 @@ class CheckSmsCodeBMPSCommand extends Command
         $this->info(' ');
         $this->info('Starting ...');
 
-        $provider = config('services.sms.provider');
-        $strategy = match ($provider) {
-            'smsir'     => new SmsIrStrategy(),
-            'kavenegar' => new KavenegarStrategy(),
-            default     => throw new \Exception('Strategy not found for this sms.'),
-        };
-        $context = new SmsContext($strategy);
 
         $workflow = $this->workflowRepository
             ->where('type', WorkflowType::Sale)
             ->where('name_en', 'sale')
-            ->first()
-        ;
+            ->first();
 
         if (null === $workflow) {
             $this->error('Workflow not found!');
@@ -69,23 +65,28 @@ class CheckSmsCodeBMPSCommand extends Command
             return CommandAlias::FAILURE;
         }
 
-        $messages = $context->latestUnseenReceived();
-        foreach ($messages as $message) {
-            $code = preg_replace('/[^0-9]/', '', number_to_en($message->message));
-            if ('' !== $code) {
-                $smsCode = $this->smsCodeRepository->where('code', $code)->first();
-                if (null !== $smsCode) {
-                    $this->generateTask($smsCode, $message, $workflow);
+        try {
+            $context = sms_provider();
+            $messages = $context->latestUnseenReceived();
+            foreach ($messages as $message) {
+                $code = preg_replace('/[^0-9]/', '', number_to_en($message->message));
+                if ('' !== $code) {
+                    $smsCode = $this->smsCodeRepository->where('code', $code)->first();
+                    if (null !== $smsCode) {
+                        $this->generateTask($smsCode, $message, $workflow);
+                    }
                 }
             }
+            $this->info('DONE!');
+            return CommandAlias::SUCCESS;
+        } catch (\Exception $e) {
+            $this->error($e->getMessage());
+            return CommandAlias::FAILURE;
         }
-
-        $this->info('DONE!');
     }
 
     private function generateTask(SmsCode $smsCode, object $message, Workflow $workflow): void
     {
-        // dd($message->sender);
         $user = $this->userRepository->where('mobile', $message->sender)->first();
         if (null === $user) {
             return;
@@ -102,9 +103,8 @@ class CheckSmsCodeBMPSCommand extends Command
             ])
             ->setPayload([
                 'timeToCall' => null,
-                'source'     => 'sms-code:' . $smsCode->code,
-            ])
-        ;
+                'source' => 'sms-code:' . $smsCode->code,
+            ]);
 
         $task = new Task();
         $task->prepareTask($workflow, $taskData)->save();

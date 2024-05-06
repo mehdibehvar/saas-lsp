@@ -35,13 +35,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     public function __construct()
     {
-        $provider = config('services.sms.provider');
-        $strategy = match ($provider) {
-            'smsir'     => new SmsIrStrategy(),
-            'kavenegar' => new KavenegarStrategy(),
-            default     => throw new \Exception('Strategy not found for this sms.'),
-        };
-        $this->smsContext = new SmsContext($strategy);
+        $this->smsContext = sms_provider();
     }
 
     public function send(
