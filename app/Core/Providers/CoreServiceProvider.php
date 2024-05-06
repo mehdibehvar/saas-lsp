@@ -24,6 +24,7 @@ use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
 use App\Core\General\Utilities\CustomRequestValidator;
@@ -110,6 +111,7 @@ class CoreServiceProvider extends ServiceProvider
             V3GeneratorCommand::class,
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
+            ClientCacheCleanerCommand::class,
         ]);
         Blade::components([
             'current-theme' => CurrentTheme::class,
