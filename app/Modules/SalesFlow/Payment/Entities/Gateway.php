@@ -92,7 +92,6 @@ class Gateway extends BaseModel
         return config("payment.drivers.{$this->driver}.isInstallmentPaymentAvailable", false);
     }
 
-
     public function getFeePercentage(): float
     {
         return config("payment.drivers.{$this->driver}.feePercentage", 0);

@@ -62,7 +62,6 @@ class QuickPayController
                     'payment' => $payment->id,
                     'hash'    => resolve(PayHasher::class)->makeHash($payment),
                 ]
-            )
-        ;
+            );
     }
 }

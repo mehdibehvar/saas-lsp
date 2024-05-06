@@ -227,7 +227,7 @@ class PayFlowManager
         $invoice = new Invoice();
         $invoice->amount($this->payment->amount);
         $invoice->detail('payment', $this->payment);
-        if ('snappay' === $gateway->driver) {
+        if ($gateway->isSnapPay()) {
             $invoice->detail(
                 'payment_details',
                 PaymentDetailsForSnap::make(request(), $this->payment)
