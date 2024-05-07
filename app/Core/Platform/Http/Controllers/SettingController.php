@@ -90,7 +90,7 @@ class SettingController extends Controller
                 $file = Attachment::createOrUpdate(json_decode($value, true), $key);
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
-            $value = is_array($value) ? json_encode($value, JSON_UNESCAPED_UNICODE) : $value;
+            $value = $param->type->isJson() && is_array($value) ? json_encode(explode(',', $value), JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT) : $value;
             Setting::query()->where('key', $key)->update(['value' => $value]);
         }
         $dotEnv->write($envSettings);
