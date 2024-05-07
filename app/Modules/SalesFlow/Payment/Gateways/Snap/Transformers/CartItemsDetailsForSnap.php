@@ -19,7 +19,7 @@ class CartItemsDetailsForSnap extends BaseResourceTransformer
             'category' => $this->getEntityTypeToPersian($this->resource->entity_type),
             'count' => $this->resource->quantity,
             'name' => $this->resource->entity_title,
-            'commissionType' => 100,
+            'commissionType' => config('payment.drivers.snappay.commissionType'),
         ];
     }
 
