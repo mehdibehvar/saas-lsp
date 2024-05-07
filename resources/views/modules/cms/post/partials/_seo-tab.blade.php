@@ -1,7 +1,7 @@
 <form action="{{safe_route('marketing.seo.create')}}" method="post"
       data-jsc="ajax-form">
     @csrf
-    <input type="hidden" name="et" value="post">
+    <input type="hidden" name="et" value="{{ $transformer['entityType'] }}">
     <input type="hidden" name="ei" value="{{ $transformer['post']->id }}">
     <div class="line-separator text-primary first">سئو تگ‌های عمومی</div>
     {{--عمومی--}}
@@ -10,14 +10,14 @@
         <div class="px-0">
             <div class="input-group">
                 <label>عنوان سئو</label>
-                <input type="text" name="seo[title]" value="{{ $transformer['post']->seo['title'] ?? '' }}">
+                <input type="text" name="seo[title]" value="{{ $transformer['seo']['title'] ?? '' }}">
             </div>
         </div>
         <span class="t-subtitle align-items-start px-0">این چیزی است که وقتی این نوشته در نتایج جستجو نشان داده می شود، در خط اول ظاهر می شود.</span>
     </div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="input textarea">
-            <textarea name="seo[description]">{{ $transformer['post']->seo['description'] ?? '' }}</textarea>
+            <textarea name="seo[description]">{{ $transformer['seo']['description'] ?? '' }}</textarea>
             <label>توضیحات سئو</label>
         </div>
         <span
@@ -28,7 +28,7 @@
             <div class="input-group">
                 <label>کلمه کلیدی اصلی</label>
                 <input type="text" name="seo[focus_keyword]"
-                       value="{{ $transformer['post']->seo['focus_keyword'] ?? '' }}">
+                       value="{{ $transformer['seo']['focus_keyword'] ?? '' }}">
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
             <div class="input-group">
                 <label>کیووردهای سئو</label>
                 <select class="select2-tags" name="seo[keywords][]" multiple="multiple">
-                    @foreach($transformer['post']->seo['keywords'] ?? [] as $keyword)
+                    @foreach($transformer['seo']['keywords'] ?? [] as $keyword)
                         <option value="{{ $keyword }}"
                                 selected="selected">{{ $keyword }}</option>
                     @endforeach
@@ -50,7 +50,7 @@
             <div class="input-group ltr">
                 <label>Canonical Url</label>
                 <input type="text" name="seo[canonical_url]"
-                       value="{{ $transformer['post']->seo['canonical_url'] ?? '' }}">
+                       value="{{ $transformer['seo']['canonical_url'] ?? '' }}">
             </div>
         </div>
     </div>
@@ -60,21 +60,21 @@
                 <div class="col-xl-12">
                     <label class="ms-4">
                         <input class="switch" type="checkbox" name="seo[noindex]" id="noindex"
-                               @if(($transformer['post']->seo['noindex'] ?? '') == 'on') checked="checked" @endif>
+                               @if(($transformer['seo']['noindex'] ?? '') == 'on') checked="checked" @endif>
                         صفحه noindex شود
                     </label>
                     <br>
                     <label class="ms-4">
                         <input class="switch" type="checkbox" name="seo[nofollow]"
                                id="nofollow"
-                               @if(($transformer['post']->seo['nofollow'] ?? '') == 'on') checked="checked" @endif>
+                               @if(($transformer['seo']['nofollow'] ?? '') == 'on') checked="checked" @endif>
                         صفحه nofollow شود
                     </label>
                     <br>
                     <label class="ms-4">
                         <input class="switch" type="checkbox" name="seo[is_pillar]"
                                id="is_pillar"
-                               @if(($transformer['post']->seo['is_pillar'] ?? '') == 'on') checked="checked" @endif>
+                               @if(($transformer['seo']['is_pillar'] ?? '') == 'on') checked="checked" @endif>
                         محتوای پیلار است
                     </label>
                 </div>
@@ -89,14 +89,14 @@
             <div class="input-group">
                 <label>عنوان صفحه</label>
                 <input type="text" name="seo[og][title]"
-                       value="{{ $transformer['post']->seo['og']['title'] ?? '' }}">
+                       value="{{ $transformer['seo']['og']['title'] ?? '' }}">
             </div>
         </div>
     </div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="input textarea">
                                     <textarea
-                                        name="seo[og][description]">{{ $transformer['post']->seo['og']['description'] ?? '' }}</textarea>
+                                        name="seo[og][description]">{{ $transformer['seo']['og']['description'] ?? '' }}</textarea>
             <label>توضیح</label>
         </div>
     </div>
@@ -105,7 +105,7 @@
             <div class="input">
                 <label>تصویر شاخص (سایز استاندارد لطفا)</label>
                 <input type="text" name="seo[og][image]" class="ltr"
-                       value="{{ $transformer['post']->seo['og']['image'] ?? '' }}">
+                       value="{{ $transformer['seo']['og']['image'] ?? '' }}">
                 <a class="btn si-export-r" href="https://7learn.com/uploader/"
                    target="_blank"></a>
             </div>
@@ -118,16 +118,16 @@
                 <label>زبان محلی که برای آن محتوا نوشتید</label>
                 <select name="seo[og][locale]" id="">
                     <option value="">انتخاب کنید</option>
-                    <option @if($transformer['post']->seo['og']['locale'] ?? '' == 'fa_IR') selected="selected"
+                    <option @if($transformer['seo']['og']['locale'] ?? '' == 'fa_IR') selected="selected"
                             @endif value="fa_IR">FA_IR - فارسی
                     </option>
-                    <option @if($transformer['post']->seo['og']['locale'] ?? '' == 'en') selected="selected"
+                    <option @if($transformer['seo']['og']['locale'] ?? '' == 'en') selected="selected"
                             @endif value="en">EN - انگلیسی
                     </option>
-                    <option @if($transformer['post']->seo['og']['locale'] ?? '' == 'de') selected="selected"
+                    <option @if($transformer['seo']['og']['locale'] ?? '' == 'de') selected="selected"
                             @endif value="de">DE - آلمانی
                     </option>
-                    <option @if($transformer['post']->seo['og']['locale'] ?? '' == 'ar') selected="selected"
+                    <option @if($transformer['seo']['og']['locale'] ?? '' == 'ar') selected="selected"
                             @endif value="ar">AR - عربی
                     </option>
                 </select>
@@ -145,27 +145,27 @@
                         <select name="seo[og][image:type]" id="" class="ltr">
                             <option value="">انتخاب کنید</option>
                             <option
-                                @if($transformer['post']->seo['og']['image:type'] ?? '' == 'image/avif') selected="selected"
+                                @if($transformer['seo']['og']['image:type'] ?? '' == 'image/avif') selected="selected"
                                 @endif value="image/avif">image/avif
                             </option>
                             <option
-                                @if($transformer['post']->seo['og']['image:type'] ?? '' == 'image/jpeg') selected="selected"
+                                @if($transformer['seo']['og']['image:type'] ?? '' == 'image/jpeg') selected="selected"
                                 @endif value="image/jpeg">image/jpeg
                             </option>
                             <option
-                                @if($transformer['post']->seo['og']['image:type'] ?? '' == 'image/jpg') selected="selected"
+                                @if($transformer['seo']['og']['image:type'] ?? '' == 'image/jpg') selected="selected"
                                 @endif value="image/jpg">image/jpg
                             </option>
                             <option
-                                @if($transformer['post']->seo['og']['image:type'] ?? '' == 'image/jfif') selected="selected"
+                                @if($transformer['seo']['og']['image:type'] ?? '' == 'image/jfif') selected="selected"
                                 @endif value="image/jfif">image/jfif
                             </option>
                             <option
-                                @if($transformer['post']->seo['og']['image:type'] ?? '' == 'image/png') selected="selected"
+                                @if($transformer['seo']['og']['image:type'] ?? '' == 'image/png') selected="selected"
                                 @endif value="image/png">image/png
                             </option>
                             <option
-                                @if($transformer['post']->seo['og']['image:type'] ?? '' == 'image/svg+xml') selected="selected"
+                                @if($transformer['seo']['og']['image:type'] ?? '' == 'image/svg+xml') selected="selected"
                                 @endif value="image/svg+xml">image/svg+xml
                             </option>
                         </select>
@@ -175,20 +175,20 @@
                     <div class="input-group">
                         <label>ارتفاع تصویر</label>
                         <input type="number" name="seo[og][image:height]"
-                               value="{{ $transformer['post']->seo['og']['image:height'] ?? '' }}">
+                               value="{{ $transformer['seo']['og']['image:height'] ?? '' }}">
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-12 col-md-4">
                     <div class="input-group">
                         <label>عرض تصویر</label>
                         <input type="number" name="seo[og][image:width]"
-                               value="{{ $transformer['post']->seo['og']['image:width'] ?? '' }}">
+                               value="{{ $transformer['seo']['og']['image:width'] ?? '' }}">
                     </div>
                 </div>
                 <div class="col-12">
                     <div class="input textarea">
                                                 <textarea
-                                                    name="seo[og][image:alt]">{{ $transformer['post']->seo['og']['image:alt'] ?? '' }}</textarea>
+                                                    name="seo[og][image:alt]">{{ $transformer['seo']['og']['image:alt'] ?? '' }}</textarea>
                         <label>توضیحات کوتاه درباره تصویر</label>
                     </div>
                 </div>
