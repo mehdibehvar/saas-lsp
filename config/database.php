@@ -153,7 +153,7 @@ return [
             ]) : [],
         ],
 
-        'my_test_connection' => [
+        'test_connection' => [
             'driver' => 'arrayDB',
             'database' => '',
         ],

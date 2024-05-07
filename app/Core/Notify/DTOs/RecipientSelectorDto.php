@@ -21,22 +21,22 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class RecipientSelectorDto implements Arrayable
 {
-    private ?array $batches = [];
+    private array $batches = [];
 
-    private ?array $userIds = [];
+    private array $userIds = [];
 
-    private ?array $emails = [];
+    private array $emails = [];
 
-    private ?array $mobiles = [];
+    private array $mobiles = [];
 
-    public function setBatches(?array $batches): self
+    public function setBatches(array $batches): self
     {
         $this->batches = $batches;
 
         return $this;
     }
 
-    public function setUserIds(?array $userIds): self
+    public function setUserIds(array $userIds): self
     {
         $this->userIds = $userIds;
 
@@ -45,20 +45,20 @@ class RecipientSelectorDto implements Arrayable
 
     public function getBatches(): array
     {
-        return $this->batches ?? [];
+        return $this->batches;
     }
 
     public function getUserIds(): array
     {
-        return $this->userIds ?? [];
+        return $this->userIds;
     }
 
     public function getEmails(): array
     {
-        return $this->emails ?? [];
+        return $this->emails;
     }
 
-    public function setEmails(?array $emails): self
+    public function setEmails(array $emails): self
     {
         $this->emails = $emails;
 
@@ -67,10 +67,10 @@ class RecipientSelectorDto implements Arrayable
 
     public function getMobiles(): array
     {
-        return $this->mobiles ?? [];
+        return $this->mobiles;
     }
 
-    public function setMobiles(?array $mobiles): self
+    public function setMobiles(array $mobiles): self
     {
         $this->mobiles = $mobiles;
 

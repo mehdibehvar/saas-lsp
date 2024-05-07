@@ -106,8 +106,8 @@ class MassNotificationController extends Controller
             ->setBatches($validator->get('send_to_batches', []))
             ->setUserIds($validator->get('send_to_user_ids', []));
         $rejectFor = (new RecipientSelectorDto())
-            ->setBatches($validator->get('except_batches'))
-            ->setUserIds($validator->get('except_user_ids'));
+            ->setBatches($validator->get('except_batches', []))
+            ->setUserIds($validator->get('except_user_ids', []));
         $massNotificationData = (new MassNotificationData($sendTo))
             ->setRejectFor($rejectFor)
             ->setTiming($timing);
