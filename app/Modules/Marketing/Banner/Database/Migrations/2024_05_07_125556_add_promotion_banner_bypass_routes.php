@@ -14,7 +14,7 @@ return new class extends Migration
             'module' => 'marketing',
             'type' => SettingType::Json,
             'payload' => ['is_ltr' => 1],
-            'title' => 'عدم نمایش بنر پروموشن (بدون آدرس اصلی وارد کنید)',
+            'title' => 'عدم نمایش بنر پروموشن (بدون دامنه وارد کنید)',
             'value' => null,
             'description' => 'Sample: (without base url)<br>["/panel/*", "/auth/login"]'
         ]);
