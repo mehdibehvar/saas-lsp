@@ -1,27 +1,40 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Strategies\Sms\DTOs;
 
-class SmsIrCollectionDTO
+use Illuminate\Support\Collection;
+
+class SmsIrCollectionDTO extends Collection
 {
-    public string $message;
-    public string $sender;
-    public string $receptor;
-    public string $date;
-
-
-    public static function collection(array $data): array
+    /**
+     * Create a new collection.
+     */
+    public static function fromArray(array $data): self
     {
-        $collections = [];
-        foreach ($data as $item) {
-            $createSmsIrDTO = new self();
-            $createSmsIrDTO->message = $item->MessageText ?? '';
-            $createSmsIrDTO->sender = $item->Mobile ??'';
-            $createSmsIrDTO->receptor = $item->Number??'';
-            $createSmsIrDTO->date = $item->ReceivedDateTime ?? '';
-            $collections[] = $createSmsIrDTO;
-        }
+        $items = array_map(static function ($item) {
+            return new static([
+                'message'  => $item->MessageText      ?? '',
+                'sender'   => (string) $item->Mobile   ?? '',
+                'receptor' => (string) $item->Number ?? '',
+                'date'     => $item->ReceivedDateTime    ?? '',
+            ]);
+        }, $data);
 
-        return $collections;
+        return new static($items);
     }
 }

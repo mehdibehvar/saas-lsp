@@ -42,7 +42,7 @@ class SettingController extends Controller
         ;
         $settings = $settings->groupBy('sub_module');
         $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
-
+        $smsCodes = [];
         if ('crm' === $module) {
             $smsCodes = (new SmsCodeFilter())
                 ->select()
@@ -53,7 +53,10 @@ class SettingController extends Controller
             ;
         }
 
-        return WebResponse::view('modules.core.platform.setting.list', get_defined_vars());
+        return WebResponse::view(
+            'modules.core.platform.setting.list',
+            compact('settings', 'modules', 'module', 'smsCodes')
+        );
     }
 
     public function management()

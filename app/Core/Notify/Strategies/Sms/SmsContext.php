@@ -9,19 +9,22 @@ class SmsContext
     {
     }
 
-    public function send(string $phoneNumber, string $message): void
+    public function send(string $phoneNumber, string $message): self
     {
         $this->strategy->send($phoneNumber, $message);
+        return $this;
     }
 
-    public function bulk(array $phoneNumbers, string $message): void
+    public function bulk(array $phoneNumbers, string $message): self
     {
         $this->strategy->bulk($phoneNumbers, $message);
+        return $this;
     }
 
-    public function verify(string $phoneNumber, array $tokens): void
+    public function verify(string $phoneNumber, array $tokens): self
     {
         $this->strategy->verify($phoneNumber, $tokens);
+        return $this;
     }
 
     public function getCredit(): int
@@ -29,8 +32,8 @@ class SmsContext
         return $this->strategy->getCredit();
     }
 
-    public function latestUnseenReceived(int $count = 100): array
+    public function latestUnseenReceived(?int $count = null): array
     {
-        return $this->strategy->latestUnseenReceived($count);
+        return $this->strategy->latestUnseenReceived($count ?? config('notification.default_unseen_count'));
     }
 }

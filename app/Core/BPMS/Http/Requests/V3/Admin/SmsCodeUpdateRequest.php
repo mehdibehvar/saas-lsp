@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Requests\V3\Admin;
 
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
 
@@ -32,6 +33,7 @@ class SmsCodeUpdateRequest extends BaseRequest
             ],
             'description' => 'nullable|string|max:200',
             'entity_id'   => 'required|exists:lms_products,id',
+            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
         ];
     }
 }

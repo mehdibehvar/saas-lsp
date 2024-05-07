@@ -42,6 +42,7 @@
                         <div class="input-group mt-2">
                             <input type="number" name="code" placeholder="کد">
                             <input type="text" name="description" placeholder="توضیحات">
+                            <input type="hidden" name="entity_type" value="lms_products">
                             <select name="entity_id" class="select2 product_search">
                             </select>
                             <button type="submit" class="text-primary">ذخیره</button>

@@ -12,5 +12,5 @@ interface SmsStrategy
 
     public function getCredit():int;
 
-    public function latestUnseenReceived(int $count = 100):array;
+    public function latestUnseenReceived(int $count):array;
 }

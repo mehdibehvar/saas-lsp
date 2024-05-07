@@ -33,7 +33,7 @@ class SmsCodeController extends BaseAdminAPIController
 
     public function store(SmsCodeStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create(array_merge(['entity_type'=>'lms_products'], $request->validated()));
+        $model = $this->repository->create($request->validated());
 
         return $this->response->setMessage('اطلاعات با موفقیت ذخیره شد')
             ->success($this->transformer->transformOne($model)->toArray())

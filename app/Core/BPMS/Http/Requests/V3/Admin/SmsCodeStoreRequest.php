@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Requests\V3\Admin;
 
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Requests\BaseRequest;
 
 class SmsCodeStoreRequest extends BaseRequest
@@ -27,6 +28,7 @@ class SmsCodeStoreRequest extends BaseRequest
             'code'        => 'required|numeric|unique:bpms_sms_codes',
             'description' => 'nullable|string|max:200',
             'entity_id'   => 'required|exists:lms_products,id',
+            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
         ];
     }
 }

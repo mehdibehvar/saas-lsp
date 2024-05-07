@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Strategies\Sms;
 
 use App\Core\Notify\Strategies\Sms\DTOs\KavenegarCollectionDTO;
@@ -14,10 +29,10 @@ class KavenegarStrategy implements SmsStrategy
 
     public function __construct()
     {
-        $this->apiKey = config('services.sms.api_key');
-        $this->senderNumber = config('services.sms.sender');
+        $this->apiKey        = config('services.sms.api_key');
+        $this->senderNumber  = config('services.sms.sender');
         $this->templateToken = config('services.sms.pattern');
-        $this->api = new KavenegarApi($this->apiKey);
+        $this->api           = new KavenegarApi($this->apiKey);
     }
 
     public function send(string $phoneNumber, string $message): void
@@ -46,12 +61,13 @@ class KavenegarStrategy implements SmsStrategy
         return $this->api->AccountInfo()?->remaincredit;
     }
 
-    public function latestUnseenReceived(int $count = 100): array
+    public function latestUnseenReceived(int $count): array
     {
         $data = $this->api->Receive($this->senderNumber, isread: 0);
-        if (null === $data){
+        if (null === $data) {
             return [];
         }
-        return KavenegarCollectionDTO::collection($data);
+
+        return KavenegarCollectionDTO::fromArray($data)->take($count)->toArray();
     }
 }

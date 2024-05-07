@@ -31,6 +31,7 @@ return new class() extends Migration {
             $table->string('code');
             $table->text('description')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

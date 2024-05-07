@@ -6,6 +6,7 @@
         <div class="input-group mt-2">
             <input type="number" name="code" value="{{$sms->code}}" placeholder="کد">
             <input type="text" name="description" value="{{$sms->description}}" placeholder="توضیحات">
+            <input type="hidden" name="entity_type" value="lms_products">
             <select name="entity_id" class="product_search select2">
                 <option value="{{$sms->entity_id}}" selected>{{ "دوره : ".$sms->entity->title}}</option>
             </select>

@@ -1,8 +1,22 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\Strategies\Sms;
 
-use App\Core\Notify\Strategies\Sms\DTOs\KavenegarCollectionDTO;
 use App\Core\Notify\Strategies\Sms\DTOs\SmsIrCollectionDTO;
 use Cryptommer\Smsir\Classes\Smsir;
 
@@ -15,10 +29,10 @@ class SmsIrStrategy implements SmsStrategy
 
     public function __construct()
     {
-        $this->apiKey = config('services.sms.api_key');
-        $this->senderNumber = config('services.sms.sender');
+        $this->apiKey        = config('services.sms.api_key');
+        $this->senderNumber  = config('services.sms.sender');
         $this->templateToken = config('services.sms.pattern');
-        $this->api = new Smsir($this->senderNumber, $this->apiKey);
+        $this->api           = new Smsir($this->senderNumber, $this->apiKey);
     }
 
     public function send($phoneNumber, string $message): void
@@ -33,10 +47,10 @@ class SmsIrStrategy implements SmsStrategy
 
     public function verify(string $phoneNumber, array $tokens): void
     {
-        $tokens = collect($tokens)->map(function ($key, $value) {
+        $tokens = collect($tokens)->map(static function ($key, $value) {
             return [
-                'name' => $value,
-                'value' => $key
+                'name'  => $value,
+                'value' => $key,
             ];
         })->values()->toArray();
 
@@ -48,12 +62,13 @@ class SmsIrStrategy implements SmsStrategy
         return $this->api->Setting()->getCredit()?->Data;
     }
 
-    public function latestUnseenReceived(int $count = 100): array
+    public function latestUnseenReceived(int $count): array
     {
         $data = $this->api->Report()->LatestReceived($count)->Data;
-        if (null === $data){
+        if (null === $data) {
             return [];
         }
-        return SmsIrCollectionDTO::collection($data);
+
+        return SmsIrCollectionDTO::fromArray($data)->toArray();
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,9 +26,6 @@ use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\SmsCodeRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
-use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
-use App\Core\Notify\Strategies\Sms\SmsContext;
-use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Command\Command as CommandAlias;
@@ -40,24 +37,22 @@ class CheckSmsCodeBMPSCommand extends Command
     protected $description = 'Check received sms code to create crm tasks';
 
     public function __construct(
-        private readonly UserRepository     $userRepository,
-        private readonly SmsCodeRepository  $smsCodeRepository,
+        private readonly UserRepository $userRepository,
+        private readonly SmsCodeRepository $smsCodeRepository,
         private readonly WorkflowRepository $workflowRepository
-    )
-    {
+    ) {
         parent::__construct();
     }
 
     public function handle()
     {
-        $this->info(' ');
         $this->info('Starting ...');
-
 
         $workflow = $this->workflowRepository
             ->where('type', WorkflowType::Sale)
             ->where('name_en', 'sale')
-            ->first();
+            ->first()
+        ;
 
         if (null === $workflow) {
             $this->error('Workflow not found!');
@@ -66,45 +61,58 @@ class CheckSmsCodeBMPSCommand extends Command
         }
 
         try {
-            $context = sms_provider();
+            $context  = sms_provider();
             $messages = $context->latestUnseenReceived();
+            $bar      = $this->output->createProgressBar(\count($messages));
             foreach ($messages as $message) {
-                $code = preg_replace('/[^0-9]/', '', number_to_en($message->message));
+                $code = preg_replace('/[^0-9]/', '', number_to_en($message['message']));
                 if ('' !== $code) {
                     $smsCode = $this->smsCodeRepository->where('code', $code)->first();
                     if (null !== $smsCode) {
                         $this->generateTask($smsCode, $message, $workflow);
                     }
                 }
+                $bar->advance();
             }
+            $bar->finish();
+            $this->newLine();
             $this->info('DONE!');
+
             return CommandAlias::SUCCESS;
         } catch (\Exception $e) {
             $this->error($e->getMessage());
+
             return CommandAlias::FAILURE;
         }
     }
 
-    private function generateTask(SmsCode $smsCode, object $message, Workflow $workflow): void
+    private function generateTask(SmsCode $smsCode, array $message, Workflow $workflow): void
     {
-        $user = $this->userRepository->where('mobile', $message->sender)->first();
-        if (null === $user) {
-            return;
-        }
-
-        $taskData = (new TaskDTO($user->fullname, $user->mobile))
-            ->setEmail($user->email)
-            ->setUserId($user->id)
-            ->setEntityType($smsCode->entity_type)
-            ->setEntityId($smsCode->entity_id)
+        $mobile   = $message['sender'];
+        $taskData = (new TaskDTO('', $mobile))
+            ->setEntityType($smsCode->getTable())
+            ->setEntityId($smsCode->id)
             ->setDescription('توضیحات تسک')
             ->setVariableValues([
-                'source' => 'sms',
+                'source' => 'sms-code',
             ])
             ->setPayload([
-                'timeToCall' => null,
-                'source' => 'sms-code:' . $smsCode->code,
-            ]);
+                'timeToCall'  => null,
+                'source'      => $smsCode->code,
+                'description' => $smsCode->description,
+                'entity_id'   => $smsCode->entity_id,
+                'entity_type' => $smsCode->entity_type,
+            ])
+        ;
+
+        $user = $this->userRepository->where('mobile', '%' . $mobile . '%', 'like')
+            ->first()
+        ;
+        if (null !== $user) {
+            $taskData->setEmail($user->email)
+                ->setUserId($user->id)
+            ;
+        }
 
         $task = new Task();
         $task->prepareTask($workflow, $taskData)->save();
