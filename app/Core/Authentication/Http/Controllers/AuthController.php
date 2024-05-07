@@ -53,8 +53,9 @@ class AuthController
     {
         if ($request->has('input')) {
             $request['input'] = number_to_en(trim($request->get('input')));
-            if (is_valid_mobile($request['input'])) {
-                $request['input'] = StringUtility::transformMobile($request['input']);
+            $mobile           = StringUtility::transformMobile($request['input']);
+            if (is_valid_mobile($mobile)) {
+                $request['input'] = $mobile;
             }
         }
 
