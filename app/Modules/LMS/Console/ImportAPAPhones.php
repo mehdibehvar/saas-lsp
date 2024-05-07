@@ -16,7 +16,7 @@ class ImportAPAPhones extends Command
      *
      * @var string
      */
-    protected $name = 'import:apa-users-phones {path}';
+    protected $name = 'import:apa-user-phones {path}';
 
     /**
      * The console command description.

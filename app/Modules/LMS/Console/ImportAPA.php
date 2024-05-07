@@ -124,7 +124,7 @@ class ImportAPA extends Command
 
                     $bAdmin = User::query()
                         ->firstOrCreate(
-                            ['real_name' => $aName],
+                            ['username'     => $scooleCode],
                             [
                                 'username'     => $scooleCode,
                                 'real_name'    => $aName,
@@ -160,7 +160,7 @@ class ImportAPA extends Command
                             'national_code' => $nationalCode,
                             'real_name'     => trim($data[$keyByNames['نام و نام خانوادگی']]),
                             'funnel_meta'   => json_encode(['source' => 'apa']),
-                            'gender'        => trim($data[$keyByNames['جنسیت (m,f)']]),
+                            'gender'        => in_array(trim($data[$keyByNames['جنسیت (m,f)']]), ['m', 'f']) ? trim($data[$keyByNames['جنسیت (m,f)']]) : (trim($data[$keyByNames['جنسیت (m,f)']]) == 'دختر' ? 'f':'m'),
                             'city'          => $city->id,
                             'meta'          => $data,
                             'password'      => Hash::make($nationalCode),

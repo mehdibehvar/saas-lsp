@@ -23,7 +23,7 @@ trait HasInput
 {
     public function hasCustomError(): bool
     {
-        $input           = $this->get('input');
+        $input           = (string) $this->get('input');
         $userLoginFields = get_user_login_fields();
 
         if (1 === \count($userLoginFields) && \in_array('email', $userLoginFields, true) && !is_valid_email($input)) {
@@ -36,6 +36,12 @@ trait HasInput
             $this->setError('شما تنها به وسیله موبایل می‌توانید وارد شوید!');
 
             return true;
+        }
+
+        if (\in_array('national_code', $userLoginFields, true) && is_valid_national_code($input)) {
+            if (User::query()->where('national_code', '=', $input)->exists()) {
+                return false;
+            }
         }
 
         if (\in_array('email', $userLoginFields, true) && is_valid_email($input)) {
