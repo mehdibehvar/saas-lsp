@@ -19,9 +19,11 @@ namespace App\Core\BPMS\Entities;
 
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SmsCode extends BaseModel
 {
+    use SoftDeletes;
     protected $table = 'bpms_sms_codes';
 
     protected $guarded = ['id'];
