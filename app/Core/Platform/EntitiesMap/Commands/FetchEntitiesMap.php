@@ -18,7 +18,7 @@ class FetchEntitiesMap extends Command
     {
         $this->info(' ');
         $this->info('Starting ...');
-        Cache::forget('morph-map-relations');
+        Cache::forget('morph_map_relations');
         $dataEntities = Platform::query()
             ->where('type', '=', 'entity')
             ->select(['namespace', 'name_fa'])

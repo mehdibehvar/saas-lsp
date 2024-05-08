@@ -196,11 +196,19 @@ class PayFlowManager
 
     private function handleZeroAmountPayment(string $redirectUrl): PaymentTransferObject
     {
-        $this->payment->verifyPayment()->paid()->save();
+        DB::beginTransaction();
+        try {
+            $this->payment->verifyPayment()->paid()->save();
 
-        $user = $this->payment->cart->user;
-        event(new PaymentPaid($this->payment, $user));
-        event(new SalesFlowCompleted($this->payment->cart, $user));
+            $user = $this->payment->cart->user;
+            event(new PaymentPaid($this->payment, $user));
+            event(new SalesFlowCompleted($this->payment->cart, $user));
+
+            DB::commit();
+        } catch (\Exception $exception) {
+            DB::rollBack();
+            throw $exception;
+        }
 
         return new PaymentTransferObject(
             $redirectUrl,
