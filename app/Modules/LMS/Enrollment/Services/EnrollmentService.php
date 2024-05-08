@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Enrollment\Services;
 
-use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
@@ -29,6 +28,7 @@ use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class EnrollmentService
 {
@@ -58,13 +58,21 @@ class EnrollmentService
 
     public function save(): Enrollment
     {
-        $data = $this->prepareDataForEnrollment();
+        DB::beginTransaction();
+        try {
+            $data = $this->prepareDataForEnrollment();
 
-        $enrolled = $this->enroll($data);
+            $enrolled = $this->enroll($data);
 
-        $this->enrollGiftsOfEntity($enrolled);
+            $this->enrollGiftsOfEntity($enrolled);
 
-        return $enrolled;
+            DB::commit();
+            return $enrolled;
+        } catch (\Exception $exception) {
+            DB::rollBack();
+
+            throw $exception;
+        }
     }
 
     public function setPayAmount(int $payAmount): self
@@ -181,33 +189,30 @@ class EnrollmentService
             return false;
         }
 
-        $products = $this->entity->gift_products['products'] ?? [];
-        $productItems = $this->entity->gift_products['product_items'] ?? [];
-        $notEnrolledProducts = array_unique(Enrollment::query()
-            ->where('user_id', $this->user->id)
-            ->where('entity_type', 'lms_products')
-            ->whereIn('entity_id', $products)
-            ->pluck('id')
-            ->toArray() + $products);
+        $giftProductIds = $this->entity->gift_products['products'] ?? [];
+        $giftNotEnrolled = Product::query()
+            ->whereIn('id', $giftProductIds)
+            ->doesntHave('log')
+            ->get();
 
-        $notEnrolledChapters = array_unique(Enrollment::query()
-            ->where('user_id', $this->user->id)
-            ->where('entity_type', 'lms_product_items')
-            ->whereIn('entity_id', $productItems)
-            ->pluck('id')
-            ->toArray() + $productItems);
-
-        foreach ($notEnrolledProducts as $productId) {
-            $product = Product::find($productId);
-            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $product, EnrollmentType::Product);
+        foreach ($giftNotEnrolled as $gitProduct) {
+            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $gitProduct, EnrollmentType::Product);
             $this->enroll($data);
         }
 
-        foreach ($notEnrolledChapters as $itemId) {
-            $productItem = ProductItem::find($itemId);
-            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $productItem, EnrollmentType::Chapter);
-            $this->enroll($data);
-        }
+//        $productItems = $this->entity->gift_products['product_items'] ?? [];
+//        $notEnrolledChapters = array_unique(Enrollment::query()
+//            ->where('user_id', $this->user->id)
+//            ->where('entity_type', 'lms_product_items')
+//            ->whereIn('entity_id', $productItems)
+//            ->pluck('id')
+//            ->toArray() + $productItems);
+
+//        foreach ($notEnrolledChapters as $itemId) {
+//            $productItem = ProductItem::find($itemId);
+//            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $productItem, EnrollmentType::Chapter);
+//            $this->enroll($data);
+//        }
 
         return true;
     }

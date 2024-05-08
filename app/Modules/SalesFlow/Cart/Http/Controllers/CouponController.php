@@ -77,7 +77,7 @@ class CouponController
         $data
             ->setExpiresAt($expiresAt)
             ->setMustHaveEntities($validator->get('must_have_entities'))
-            ->setMinCartPrice($validator->get('min_cart_price'))
+            ->setMinCartPrice((int) $validator->get('min_cart_price'))
             ->setLimitPerUser($validator->get('limit_per_user'))
             ->setApplySeparatelyToAll((bool) $validator->get('apply_separately_to_all'))
             ->setOwnerType($validator->get('owner_type'))
