@@ -43,7 +43,7 @@ class EmailChannel implements NotificationChannelInterface, EmailChannelInterfac
             return $this->sendEmail(
                 $email,
                 $template,
-                $notification->recipient_data['display_name'] ?? ($notification->user->display_name ?? '')
+                $notification->recipient_data['full_name'] ?? ($notification->user->full_name ?? '')
             );
         }
 

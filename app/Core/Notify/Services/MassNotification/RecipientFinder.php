@@ -66,8 +66,7 @@ class RecipientFinder
                         ->orWhereIn('email', $data->getEmails())
                         ->orWhereIn('mobile', $data->getMobiles());
                 })
-                ->get(['id', 'email', 'mobile', 'username', 'display_name'])
-                ->makeHidden('full_name')
+                ->get(['id', 'email', 'mobile', 'username', 'display_name', 'real_name'])
                 ->toArray();
         }
 

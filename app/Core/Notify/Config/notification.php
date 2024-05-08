@@ -36,6 +36,6 @@ return [
         '#user.mobile#' => fn (array $userInfo) => $userInfo['mobile'] ?? null,
         '#user.email#' => fn (array $userInfo) => $userInfo['email'] ?? null,
         '#user.username#' => fn (array $userInfo) => $userInfo['username'] ?? null,
-        '#user.display_name#' => fn (array $userInfo) => $userInfo['display_name'] ?? null,
+        '#user.full_name#' => fn (array $userInfo) => $userInfo['full_name'] ?? null,
     ],
 ];

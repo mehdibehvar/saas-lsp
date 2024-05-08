@@ -127,15 +127,16 @@ class PrepareNotificationJob implements ShouldQueue
         return $recipients;
     }
 
-    private function schedule(BaseCollection $recipients, NotificationTiming $timing, array $users): void
+    private function schedule(BaseCollection $recipients, NotificationTiming $timing, array $recipientsData): void
     {
+        // 18 - 3637
         $bundle = $timing->getBundle();
         $sendAt = $timing->getSendAt();
-        $bundleUserIds = array_chunk($users, $bundle->getSize());
+        $bundleRecipientsData = array_chunk($recipientsData, $bundle->getSize());
 
-        foreach ($bundleUserIds as $itemUserIds) {
-            foreach ($itemUserIds as $userId) {
-                $this->addRecipient($recipients, $userId, $sendAt);
+        foreach ($bundleRecipientsData as $chunkRecipientsData) {
+            foreach ($chunkRecipientsData as $recipientData) {
+                $this->addRecipient($recipients, $recipientData, $sendAt);
             }
             $sendAt = clone $sendAt;
             $sendAt->addSeconds($bundle->getDelay());

@@ -96,8 +96,7 @@ class PositionSelector extends BaseSelector
                             ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");
                     });
             })
-            ->get(['id', 'email', 'mobile', 'username', 'display_name'])
-            ->makeHidden('full_name')
+            ->get(['id', 'email', 'mobile', 'username', 'display_name', 'real_name'])
             ->toArray();
     }
 }

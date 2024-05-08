@@ -53,8 +53,7 @@ class UserOfTheLastThirtyDays extends BaseSelector
         return User::query()
             ->whereDate('created_at', '>=', now()->subDays(30))
             ->distinct()
-            ->get(['id', 'email', 'mobile', 'username', 'display_name'])
-            ->makeHidden('full_name')
+            ->get(['id', 'email', 'mobile', 'username', 'display_name', 'real_name'])
             ->toArray()
         ;
     }

@@ -72,7 +72,7 @@ class HookSelector extends BaseSelector
         return HookDownload::query()
             ->whereIn('hook_id', $ids)
             ->distinct()
-            ->get(['user_id as id', 'email', 'mobile', 'name as display_name'])
+            ->get(['user_id as id', 'email', 'mobile', 'name as full_name'])
             ->toArray();
     }
 }

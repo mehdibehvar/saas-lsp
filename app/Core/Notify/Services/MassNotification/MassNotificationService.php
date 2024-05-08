@@ -123,7 +123,7 @@ class MassNotificationService
             if (!empty($inputs)) {
                 $inputs['user_id'] = $data['id'] ?? null;
                 $inputs['username'] = $data['username'] ?? null;
-                $inputs['display_name'] = $data['display_name'] ?? null;
+                $inputs['full_name'] = $data['full_name'] ?? null;
                 $recipients[] = new NotificationRecipientDto($this->content, $inputs);
             }
         }

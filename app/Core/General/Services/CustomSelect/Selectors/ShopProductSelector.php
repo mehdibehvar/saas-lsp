@@ -89,7 +89,7 @@ class ShopProductSelector extends BaseSelector
                     });
             })
             ->distinct()
-            ->get(['id', 'email', 'mobile', 'username', 'display_name'])
+            ->get(['id', 'email', 'mobile', 'username', 'display_name', 'real_name'])
             ->toArray();
     }
 }
