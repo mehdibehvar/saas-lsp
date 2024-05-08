@@ -19,8 +19,8 @@ class PaymentResource extends JsonResource
             'status' => $this->resource->status,
             'updated_at' => $this->resource->updated_at,
             'cart_id' => $this->resource->cart_id,
-            'isQuickPay' => $this->resource->cart->hidden,
             'gateway_id' => $this->resource->gateway_id,
+            'isQuickPay' => $this->resource->cart->hidden,
         ];
     }
 }
