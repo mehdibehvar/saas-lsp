@@ -53,7 +53,7 @@ class CMSListResourceTransformer extends BaseResourceTransformer
             'entityType' => $this->resource->getMorphClass(),
             'post'       => $this->resource,
             // Because it was encoded both in the eloquent model (casts) and in the SeoController, it may need to be decoded again.
-            'seo'        => is_array($this->resource->seo) ? $this->resource->seo : json_decode($this->resource->seo, true),
+            'seo'        => is_array($this->resource->seo) ? $this->resource->seo : (is_string($this->resource->seo) ? json_decode($this->resource->seo, true) : []),
             'categories' => [
                 'data'    => $this->getCategories(),
                 'count'   => $this->getPostCategoriesCount(),
