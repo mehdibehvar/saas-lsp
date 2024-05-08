@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,10 +26,10 @@ class StringUtility
 
     public static function randomString($length = 4)
     {
-        $characters       = 'abcdefghijklmnopqrstuvwxyz';
+        $characters = 'abcdefghijklmnopqrstuvwxyz';
         $charactersLength = \strlen($characters);
-        $randomString     = '';
-        for ($i = 0; $i < $length; ++$i) {
+        $randomString = '';
+        for ($i = 0; $i < $length; $i++) {
             $randomString .= $characters[random_int(0, $charactersLength - 1)];
         }
 
@@ -38,10 +38,10 @@ class StringUtility
 
     public static function checkValidNumeric(mixed $value): bool
     {
-        if (!\is_string($value)) {
+        if (! \is_string($value)) {
             return false;
         }
-        
+
         $value = trim($value);
         if (is_valid_mobile((string) $value)) {
             return false;
@@ -51,7 +51,7 @@ class StringUtility
             return false;
         }
 
-        return is_numeric($value) && !str_starts_with($value, '0');
+        return is_numeric($value) && ! (str_starts_with($value, '0') && strlen($value) > 1);
     }
 
     public static function transformMobile(string $mobile): string
@@ -61,8 +61,8 @@ class StringUtility
         $mobile = str_replace_start('009', '09', (string) $mobile);
 
         $mobile = preg_replace('/[^0-9]/', '', $mobile);
-        if(!str_starts_with($mobile, '0') && strlen($mobile) == 10) {
-            $mobile = '0' . $mobile;
+        if (! str_starts_with($mobile, '0') && strlen($mobile) === 10) {
+            $mobile = '0'.$mobile;
         }
 
         return $mobile;
