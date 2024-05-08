@@ -574,3 +574,15 @@ if (!function_exists('device_is_mobile')) {
         return RequestUserAgent::isMobile();
     }
 }
+
+if (!function_exists('str_replace_start')) {
+    function str_replace_start(string $search, string $replace, string $haystack)
+    {
+        $pos = strpos($haystack, $search);
+        if ($pos === 0) {
+            return substr_replace($haystack, $replace, $pos, strlen($search));
+        }
+
+        return $haystack;
+    }
+}

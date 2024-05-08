@@ -51,7 +51,7 @@ class AuthController
 
     public function preLogin(Request $request)
     {
-        if ($request->has('input')) {
+        if (!is_null($request->get('input', null))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
@@ -69,14 +69,14 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        if ($request->has('input')) {
+        if (!is_null($request->get('input', null))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
                 $request['input'] = $mobile;
             }
         }
-
+        
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
