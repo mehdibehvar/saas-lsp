@@ -1,19 +1,19 @@
 html { height: 100vh; }
 body{
-  background: var(--secondary);
-  color: var(--secondary);
-  font-family: var(--base-font-family);
-  font-size: var(--base-font-size);
-  font-weight: var(--base-font-weight);
-  line-height: var(--base-line-height);
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-  box-shadow: var(--base-shadow);
-  direction: rtl;
-  text-align: right;
-  position: relative;
-  --navbar-height: 60px;
+    background: var(--secondary);
+    color: var(--secondary);
+    font-family: var(--base-font-family);
+    font-size: var(--base-font-size);
+    font-weight: var(--base-font-weight);
+    line-height: var(--base-line-height);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: var(--base-shadow);
+    direction: rtl;
+    text-align: right;
+    position: relative;
+    --navbar-height: 60px;
     overflow: scroll;
     -ms-overflow-style: none;
     /* IE and Edge */
@@ -22,34 +22,35 @@ body{
     &::-webkit-scrollbar {
         display: none;
     }
-  .base-content{
-    background: white;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    > .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--base-gutter);
-      padding: var(--base-gutter) var(--base-gutter) var(--base-gutter) calc(var(--base-gutter)/2);
-      height: var(--navbar-height);
-      .brand{
-        img{
-            width: 120px;
-            height: 30px;
-            max-width: fit-content;
+    .base-content{
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 100vh;
+        > .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--base-gutter);
+            padding: var(--base-gutter) var(--base-gutter) var(--base-gutter) calc(var(--base-gutter)/2);
+            height: var(--navbar-height);
+            .brand{
+                img{
+                    width: 120px;
+                    height: 30px;
+                    max-width: fit-content;
+                }
+            }
         }
-      }
+        > .content {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--base-gutter);
+            padding: var(--base-gutter);
+            overflow: hidden;
+            padding-bottom: 200px;
+        }
     }
-    > .content {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--base-gutter);
-      padding: var(--base-gutter);
-      overflow: hidden;
-      padding-bottom: 200px;
-    }
-  }
 }
