@@ -1,68 +1,60 @@
 .video{
-  width: 100%;
-  position: relative;
-  display: flex;
-  video{
     width: 100%;
-  }
-  .cover{
+    position: relative;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    inset: 0;
-    background: var(--secondary);
-    color: white;
-    z-index: 1;
-      &:after{
-          position: absolute;
-          content: "";
-          inset: 0;
-          background: linear-gradient(0deg, rgba(42,53,84,1) 0%, rgba(42,53,84,0) 100%);
-      }
-    img{
-      position: absolute;
-      inset: 0;
-      height: 100%;
-      width: 100%;
-      z-index: -1;
-      opacity: .4;
-      object-fit: cover;
+    video{
+        width: 100%;
     }
-      .title{
-          font-size: 18px;
-          font-weight: 700;
-          line-height: 38px;
-          position: absolute;
-          z-index: 1;
-          bottom: calc(var(--base-gutter)* 1.5);
-          text-align: center;
-          right: calc(var(--base-gutter)* 2);
-          left: calc(var(--base-gutter)* 2);
-      }
-    i{
-        position: relative;
-        z-index: 1;
-        font-size: 65px;
-        color: white;
-    }
-  }
 }
-.cover {
-  &.with-info {
-      position: relative;
-      .cover-info {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          .title {
-              font-size: 28px;
-              font-weight: 700;
-              color: var(--primary);
-          }
-      }
-  }
+.cover-section{
+    position: relative;
+    .overlay{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        inset: 0;
+        color: white;
+        z-index: 1;
+        &:after{
+            position: absolute;
+            content: "";
+            inset: 0;
+            background: linear-gradient(0deg, rgba(42,53,84,1) 0%, rgba(42,53,84,0) 100%);
+        }
+        img{
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            width: 100%;
+            z-index: -1;
+            opacity: .4;
+            object-fit: cover;
+        }
+        .title{
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 38px;
+            position: absolute;
+            z-index: 1;
+            bottom: calc(var(--base-gutter)* 1.5);
+            text-align: center;
+            right: calc(var(--base-gutter)* 2);
+            left: calc(var(--base-gutter)* 2);
+        }
+        i, .icon{
+            position: relative;
+            z-index: 1;
+        }
+        i{
+            color: white;
+            font-size: 65px;
+        }
+        .icon{
+            width: 65px;
+            height: 65px;
+            filter: brightness(100);
+        }
+    }
 }

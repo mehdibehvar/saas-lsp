@@ -35,7 +35,7 @@ $(document).ready(function() {
         $('.accordions .accordion').not(_this.closest('.accordion')).removeClass('expanded');
     });
 
-    $('.video .cover').click(function (){
+    $('.video .overlay').click(function (){
         $(this).parent().find('video').trigger('play');
         $(this).remove()
     });
