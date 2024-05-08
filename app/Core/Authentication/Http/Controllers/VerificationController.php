@@ -34,14 +34,14 @@ class VerificationController
 {
     public function send(Request $request)
     {
-        if ($request->has('input')) {
+        if (!is_null($request->get('input', null))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
                 $request['input'] = $mobile;
             }
         }
-
+        
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
         $input     = (string) $validator->get('input');
 
@@ -52,7 +52,6 @@ class VerificationController
         if (TemporaryCode::existsValidCode($input)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
-
         $otp = TemporaryCode::new ($input, UserService::userId());
 
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
@@ -80,7 +79,7 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        if ($request->has('input')) {
+        if (!is_null($request->get('input', null))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
