@@ -29,7 +29,7 @@
         </a>
         <a href="{{ safe_route('support.topic.list') }}">
             <i class="icon si-comment-text"></i>
-            پشتیبانی
+            سوالات و پشتیبانی
         </a>
         <a href="{{ safe_route('me.enrollment.stats') }}">
             <i class="icon si-chart-column"></i>
