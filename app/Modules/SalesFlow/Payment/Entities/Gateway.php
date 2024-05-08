@@ -87,9 +87,25 @@ class Gateway extends BaseModel
         return config("payment.drivers.{$this->driver}.retryStatusesForVerify", []);
     }
 
+    public function isInstallmentPaymentAvailable(): bool
+    {
+        return config("payment.drivers.{$this->driver}.isInstallmentPaymentAvailable", false);
+    }
+
+
+    public function getFeePercentage(): float
+    {
+        return config("payment.drivers.{$this->driver}.feePercentage", 0);
+    }
+
     public function isActive(): bool
     {
         return true === $this->is_active;
+    }
+
+    public function isSnapPay(): bool
+    {
+        return $this->driver === 'snappay';
     }
 
     public function payments(): HasMany

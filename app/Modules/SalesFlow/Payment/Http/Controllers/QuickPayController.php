@@ -49,7 +49,8 @@ class QuickPayController
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 
         try {
-            $payment = resolve(QuickPay::class)->handle($cartData, $gateway, $backUrl, $request->ip());
+            $payment = resolve(QuickPay::class)
+                ->handle($cartData, $gateway, $backUrl, $request->ip());
         } catch (CartBuilderExceptions|CouponApplierException $e) {
             return WebResponse::redirectFailed($backUrl, $e->getMessage());
         }
