@@ -47,20 +47,6 @@ class GloballyRouteAccessor extends BaseVerifier
         'auth.reset-password',
         'cms.hook.download',
         'lottory.start',
-        'support.topic.list',
-        'support.topic.store',
-        'support.topic.screen',
-        'support.topic.like',
-        'support.topic.reply',
-        'support.topic.reply.update',
-        'support.topic.reply.like',
-        'okb.topic.list',
-        'okb.topic.store',
-        'okb.topic.screen',
-        'okb.topic.like',
-        'okb.topic.reply',
-        'okb.topic.reply.update',
-        'okb.topic.reply.like',
     ];
 
     public function __construct()
