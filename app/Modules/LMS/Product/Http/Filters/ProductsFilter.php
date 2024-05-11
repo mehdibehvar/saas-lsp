@@ -56,6 +56,7 @@ class ProductsFilter extends EntityFilter
         }
 
         $this->query->join('termmables', 'termmables.entity_id', '=', 'lms_products.id')
+            ->where('termmables.entity_type', 'lms_products')
             ->whereIn('term_id', $terms);
 
         return $this;
