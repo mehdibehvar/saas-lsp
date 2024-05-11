@@ -19,6 +19,7 @@ namespace App\Core\Authentication\Http\Controllers;
 
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
+use App\Core\Authentication\Utilities\AuthRefererUtility;
 use App\Core\Authentication\Utilities\OTPSender;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\Authentication\Validators\SendVerificationCodeValidator;
@@ -34,14 +35,14 @@ class VerificationController
 {
     public function send(Request $request)
     {
-        if (!is_null($request->get('input', null))) {
+        if (!is_null($request->get('input'))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
                 $request['input'] = $mobile;
             }
         }
-        
+
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
         $input     = (string) $validator->get('input');
 
@@ -52,7 +53,8 @@ class VerificationController
         if (TemporaryCode::existsValidCode($input)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
-        $otp = TemporaryCode::new ($input, UserService::userId());
+
+        $otp = TemporaryCode::new($input, UserService::userId());
 
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
 
@@ -63,8 +65,12 @@ class VerificationController
         return JsonResponse::success('کد احراز هویت ارسال شد.');
     }
 
-    public function form()
+    public function form(Request $request)
     {
+        AuthRefererUtility::setReferer(
+            $request->get('refer', $request->header('referer'))
+        );
+
         /** @var User $user */
         $user               = UserService::user();
         $verificationFields = get_verification_fields();
@@ -79,7 +85,7 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        if (!is_null($request->get('input', null))) {
+        if (!is_null($request->get('input'))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
@@ -105,6 +111,11 @@ class VerificationController
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
-        return JsonResponse::success('تایید شد.');
+        return JsonResponse::success(
+            'تایید شد.',
+            [
+                'backUrl' => AuthRefererUtility::getBackUrl(),
+            ]
+        );
     }
 }

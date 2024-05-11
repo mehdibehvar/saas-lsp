@@ -10,7 +10,7 @@ class AuthRefererUtility
 {
     public static function setReferer(?string $referer): void
     {
-        if (!self::isRefererValid($referer) || self::areThereCookie()) {
+        if (!self::isRefererValid($referer)) {
             return;
         }
 
@@ -33,10 +33,5 @@ class AuthRefererUtility
             route('auth.login') != $referer &&
             route('auth.register') != $referer &&
             route('auth.logout') != $referer;
-    }
-
-    public static function areThereCookie(): bool
-    {
-        return Cookie::has(AuthController::panelAuthReferer);
     }
 }

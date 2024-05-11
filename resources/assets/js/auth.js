@@ -226,7 +226,7 @@ function verifyAction(data) {
 
     if ($('.verify-mobile > form button[data-jsc=ajax-request]').length == 0 &&
         $('.verify-email > form button[data-jsc=ajax-request]').length == 0) {
-        location.reload();
+        Utils.redirectTo(_form, data.response);
     }
 }
 
