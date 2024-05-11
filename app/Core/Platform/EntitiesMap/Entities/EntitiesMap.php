@@ -2,10 +2,13 @@
 
 namespace App\Core\Platform\EntitiesMap\Entities;
 
+use App\Core\General\Utilities\DBUtilities;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\BaseModel;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * @property-read  int $id
@@ -36,6 +39,18 @@ class EntitiesMap extends BaseModel
 
     public static function getMap()
     {
+        $morphMapTableExists = Cache::rememberForever('entities_map_exists', static function () {
+            if (!DBUtilities::isConnectionOk()) {
+                return false;
+            }
+
+            return DB::table('core_entities_map')->exists();
+        });
+
+        if (!$morphMapTableExists) {
+            return [];
+        }
+
         try {
             return Cache::remember('morph_map_relations', 60 * 60 * 24 * 365, function () {
                 return EntitiesMap::query()->pluck('namespace', 'table_name')->toArray();

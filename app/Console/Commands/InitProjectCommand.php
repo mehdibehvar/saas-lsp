@@ -43,6 +43,7 @@ class InitProjectCommand extends Command
     public function handle()
     {
         $this->info('Initializing the project...');
+        $this->call('mysql:createdb');
         $this->call('migrate:fresh');
         $this->call('db:seed', [
             '--class' => 'ProductionSeeder',

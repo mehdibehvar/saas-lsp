@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,6 @@ use App\Core\ShortLink\Entities\AddShortLinkToEntity;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
-use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Modules\CMS\Entities\Hook;
@@ -46,15 +45,18 @@ abstract class BaseShortLinkRestoreCommand extends Command
 
     protected string $topicMorphClass;
 
-    public function __construct(
-        protected readonly LinkShortener $shortener
-    ) {
-        $this->hookMorphClass    = (new Hook())->getMorphClass();
-        $this->postMorphClass    = (new Post())->getMorphClass();
+    public function handle(): void
+    {
+        $this->setMorphClasses();
+    }
+
+    protected function setMorphClasses(): void
+    {
+        $this->hookMorphClass = (new Hook())->getMorphClass();
+        $this->postMorphClass = (new Post())->getMorphClass();
         $this->productMorphClass = (new Product())->getMorphClass();
-        $this->courseMorphClass  = (new Course())->getMorphClass();
-        $this->topicMorphClass   = (new Topic())->getMorphClass();
-        parent::__construct();
+        $this->courseMorphClass = (new Course())->getMorphClass();
+        $this->topicMorphClass = (new Topic())->getMorphClass();
     }
 
     protected function forceUpdate(ShortLink $shortLink): ?ShortLink
