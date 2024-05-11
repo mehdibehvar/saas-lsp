@@ -66,25 +66,7 @@ export const Utils = {
                     ajaxForm.form.delay(1000).slideUp(500);
                     break;
                 case "refresh":
-                    let redirect_to = window.location.href,
-                        customUrl = ajaxForm.form
-                            .find("input[name=backurl]")
-                            .val();
-
-                    if (Utils.isURL(customUrl)) {
-                        redirect_to = customUrl;
-                    }
-                    if (response.data && response.data.backUrl) {
-                        redirect_to = response.data.backUrl;
-                    }
-                    setTimeout(function () {
-                        if (redirect_to.includes("#")) {
-                            location.replace(redirect_to);
-                            location.reload();
-                        } else {
-                            location.replace(redirect_to);
-                        }
-                    }, 700);
+                    Utils.redirectTo(ajaxForm.form, response);
                     break;
                 case "reset":
                     ajaxForm.form.trigger("reset");
@@ -295,16 +277,7 @@ export const Utils = {
                         }
                         break;
                     case "refresh":
-                        let redirect_to = window.location.href;
-                        if (tag.data("backurl")) {
-                            redirect_to = tag.data("backurl");
-                        }
-                        if (response.data.backUrl) {
-                            redirect_to = response.data.backUrl;
-                        }
-                        setTimeout(function () {
-                            location.replace(redirect_to);
-                        }, 700);
+                        Utils.redirectTo(tag, response);
                         break;
                     case "replace":
                         target.html(response.data.html);
@@ -476,5 +449,30 @@ export const Utils = {
     },
     getCsrfToken: function () {
         return $("meta[name=_token]").attr("content");
+    },
+    redirectTo: function (tag, response) {
+        let redirect_to = window.location.href,
+            customUrl = tag
+                .find("input[name=backurl]")
+                .val();
+
+        if (Utils.isURL(customUrl)) {
+            redirect_to = customUrl;
+        }
+        if (response.backUrl && Utils.isURL(response.backUrl)) {
+            redirect_to = response.backUrl;
+        }
+        if (response.data && response.data.backUrl && Utils.isURL(response.data.backUrl)) {
+            redirect_to = response.data.backUrl;
+        }
+
+        setTimeout(function () {
+            if (redirect_to.includes("#")) {
+                location.replace(redirect_to);
+                location.reload();
+            } else {
+                location.replace(redirect_to);
+            }
+        }, 700);
     },
 };

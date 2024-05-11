@@ -51,7 +51,7 @@ class AuthController
 
     public function preLogin(Request $request)
     {
-        if (!is_null($request->get('input', null))) {
+        if (!is_null($request->get('input'))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
@@ -69,14 +69,14 @@ class AuthController
 
     public function login(Request $request, Avatar $avatar)
     {
-        if (!is_null($request->get('input', null))) {
+        if (!is_null($request->get('input'))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
                 $request['input'] = $mobile;
             }
         }
-        
+
         $validator = LoginValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -103,7 +103,7 @@ class AuthController
     public function register(Request $request, Avatar $avatar)
     {
         // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
-        if ($request->has('mobile')) {
+        if (!is_null($request->get('input'))) {
             $request->merge([
                 'mobile' => StringUtility::transformMobile($request->get('mobile')),
             ]);
@@ -140,7 +140,7 @@ class AuthController
 
     public function loginOrRegister(Request $request)
     {
-        if ($request->has('input')) {
+        if (!is_null($request->get('input'))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
