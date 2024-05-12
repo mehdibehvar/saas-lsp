@@ -7,6 +7,7 @@ use App\Core\Access\Enums\PermissionType;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Console\Command;
+use Symfony\Component\Console\Command\Command as SymfonyCommand;
 use Symfony\Component\Console\Input\InputArgument;
 
 class InitRolesCommand extends Command
@@ -17,46 +18,31 @@ class InitRolesCommand extends Command
 
     public function handle(): int
     {
-        $modules = Platform::where('type', 'module')->get();
-        $subModules = Platform::where('type', 'sub_module')->get();
-        if (!$modules and !$subModules) {
+        $modules = Platform::query()
+            ->where('type', 'module')
+            ->get();
+        $subModules = Platform::query()
+            ->where('type', 'sub_module')
+            ->get();
+
+        if (null === $modules && null === $subModules) {
             $this->warn('There is not module and submodule');
+
             return 0;
         }
 
-        if ($modules) {
+        if (null !== $modules) {
             $this->insertRolesForModules($modules);
         }
 
-        if ($subModules) {
+        if (null !== $subModules) {
             $this->insertRolesForSubModule($subModules);
         }
 
         $this->info('Roles initialized for modules and submodules');
 
-        return 1;
+        return SymfonyCommand::SUCCESS;
     }
-
-
-    public function runInline(): bool
-    {
-        $modules = Platform::where('type', 'module')->get();
-        $subModules = Platform::where('type', 'sub_module')->get();
-        if (!$modules and !$subModules) {
-            return false;
-        }
-
-        if ($modules) {
-            $this->insertRolesForModules($modules);
-        }
-
-        if ($subModules) {
-            $this->insertRolesForSubModule($subModules);
-        }
-
-        return true;
-    }
-
 
     private function insertRolesForModules($modules): void
     {
@@ -67,6 +53,111 @@ class InitRolesCommand extends Command
             $this->insertModuleAuthorRole($module);
             $this->insertModuleReaderRole($module);
         }
+    }
+
+    private function insertModuleMangerRole(Platform $module)
+    {
+        Role::query()
+            ->updateOrCreate(
+                ['name_en' => ($module->slug.'_manager')],
+                [
+                    'permissions' => [
+                        PermissionType::Menu,
+                        PermissionType::Manage,
+                        PermissionType::Create,
+                        PermissionType::Read,
+                        PermissionType::Update,
+                        PermissionType::Delete,
+                        PermissionType::List,
+                        PermissionType::Publish,
+                    ],
+                    'module_id' => $module->id,
+                    'level' => RoleLevel::Manager->value,
+                    'description' => '',
+                ]
+            );
+    }
+
+    private function insertModuleSupervisorRole(Platform $module)
+    {
+        Role::query()
+            ->updateOrCreate(
+                ['name_en' => ($module->slug.'_supervisor')],
+                [
+                    'permissions' => [
+                        PermissionType::Menu,
+                        PermissionType::Create,
+                        PermissionType::Read,
+                        PermissionType::Update,
+                        PermissionType::Delete,
+                        PermissionType::List,
+                        PermissionType::Publish,
+                    ],
+                    'module_id' => $module->id,
+                    'level' => RoleLevel::Supervisor->value,
+                    'description' => '',
+                ]
+            );
+    }
+
+    private function insertModuleEditorRole(Platform $module)
+    {
+        Role::query()
+            ->updateOrCreate(
+                ['name_en' => ($module->slug.'_editor')],
+                [
+                    'permissions' => [
+                        PermissionType::Menu,
+                        PermissionType::Create,
+                        PermissionType::Read,
+                        PermissionType::Update,
+                        PermissionType::Delete,
+                        PermissionType::List,
+                    ],
+                    'module_id' => $module->id,
+                    'level' => RoleLevel::Editor->value,
+                    'description' => '',
+                ]
+            );
+    }
+
+    private function insertModuleAuthorRole(Platform $module)
+    {
+        Role::query()
+            ->updateOrCreate(
+                ['name_en' => ($module->slug.'_author')],
+                [
+                    'permissions' => [
+                        PermissionType::Menu,
+                        PermissionType::Create,
+                        PermissionType::Read,
+                        PermissionType::Update,
+                        PermissionType::Delete,
+                        PermissionType::List,
+                    ],
+                    'module_id' => $module->id,
+                    'level' => RoleLevel::Author->value,
+                    'description' => '',
+                ]
+            );
+    }
+
+    private function insertModuleReaderRole(Platform $module)
+    {
+        Role::query()
+            ->updateOrCreate(
+                ['name_en' => ($module->slug.'_reader')],
+                [
+                    'permissions' => [
+                        PermissionType::Menu,
+                        PermissionType::Read,
+                        PermissionType::List,
+                    ],
+                    'module_id' => $module->id,
+                    'level' => RoleLevel::Reader->value,
+                    'description' => '',
+                ]
+            );
     }
 
     private function insertRolesForSubModule($subModules): void
@@ -80,95 +171,37 @@ class InitRolesCommand extends Command
         }
     }
 
-    private function insertModuleMangerRole(Platform $module)
+    public function runInline(): bool
     {
-        Role::updateOrCreate(['name_en' => ($module->slug . '_manager')], [
-            'permissions' => [
-                PermissionType::Menu,
-                PermissionType::Manage,
-                PermissionType::Create,
-                PermissionType::Read,
-                PermissionType::Update,
-                PermissionType::Delete,
-                PermissionType::List,
-                PermissionType::Publish,
-            ],
-            'module_id' => $module->id,
-            'level' => RoleLevel::Manager->value,
-            'description' => '',
-        ]);
-    }
+        $modules = Platform::query()
+            ->where('type', 'module')
+            ->get();
+        $subModules = Platform::query()
+            ->where('type', 'sub_module')
+            ->get();
+        if (null === $modules && null === $subModules) {
+            return false;
+        }
 
-    private function insertModuleSupervisorRole(Platform $module)
-    {
-        Role::updateOrCreate(['name_en' => ($module->slug . '_supervisor')], [
-            'permissions' => [
-                PermissionType::Menu,
-                PermissionType::Create,
-                PermissionType::Read,
-                PermissionType::Update,
-                PermissionType::Delete,
-                PermissionType::List,
-                PermissionType::Publish,
-            ],
-            'module_id' => $module->id,
-            'level' => RoleLevel::Supervisor->value,
-            'description' => '',
-        ]);
-    }
+        if (null !== $modules) {
+            $this->insertRolesForModules($modules);
+        }
 
-    private function insertModuleEditorRole(Platform $module)
-    {
-        Role::updateOrCreate(['name_en' => ($module->slug . '_editor')], [
-            'permissions' => [
-                PermissionType::Menu,
-                PermissionType::Create,
-                PermissionType::Read,
-                PermissionType::Update,
-                PermissionType::Delete,
-                PermissionType::List,
-            ],
-            'module_id' => $module->id,
-            'level' => RoleLevel::Editor->value,
-            'description' => '',
-        ]);
-    }
+        if (null !== $subModules) {
+            $this->insertRolesForSubModule($subModules);
+        }
 
-    private function insertModuleAuthorRole(Platform $module)
-    {
-        Role::updateOrCreate(['name_en' => ($module->slug . '_author')], [
-            'permissions' => [
-                PermissionType::Menu,
-                PermissionType::Create,
-                PermissionType::Read,
-                PermissionType::Update,
-                PermissionType::Delete,
-                PermissionType::List,
-            ],
-            'module_id' => $module->id,
-            'level' => RoleLevel::Author->value,
-            'description' => '',
-        ]);
-    }
-
-    private function insertModuleReaderRole(Platform $module)
-    {
-        Role::updateOrCreate(['name_en' => ($module->slug . '_reader')], [
-            'permissions' => [
-                PermissionType::Menu,
-                PermissionType::Read,
-                PermissionType::List,
-            ],
-            'module_id' => $module->id,
-            'level' => RoleLevel::Reader->value,
-            'description' => '',
-        ]);
+        return true;
     }
 
     protected function getArguments()
     {
         return [
-            ['name', InputArgument::OPTIONAL, 'The name of module to persist.'],
+            [
+                'name',
+                InputArgument::OPTIONAL,
+                'The name of module to persist.'
+            ],
         ];
     }
 

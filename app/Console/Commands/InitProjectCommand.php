@@ -46,6 +46,7 @@ class InitProjectCommand extends Command
         $this->call('key:generate');
         $this->call('mysql:createdb');
         $this->call('migrate:fresh');
+        $this->call('module:persist-to-table');
         $this->call('db:seed', [
             '--class' => 'ProductionSeeder',
         ]);
@@ -56,7 +57,6 @@ class InitProjectCommand extends Command
         $this->call('view:clear');
         $this->call('fetch:events');
         $this->call('fetch:entitiesMap');
-        $this->call('module:persist-to-table');
 
         $this->info('Running composer dump-autoload...');
         $output = shell_exec('composer dump-autoload');

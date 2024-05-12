@@ -39,7 +39,11 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => true,
             'meta'      => '{"min_salary": 10000, "max_salary": 10000}',
-            'roles'     => Role::where('level', RoleLevel::Manager)->get()->pluck('id')->toArray(),
+            'roles'     => Role::query()
+                ->where('level', RoleLevel::Manager)
+                ->get()
+                ->pluck('id')
+                ->toArray(),
         ]);
 
         $this->createManagerPositions();
@@ -52,8 +56,6 @@ class PositionSeeder extends Seeder
         $this->createKnowledgeBasePositions();
         $this->createHumanResourcePositions();
         $this->createProcessPositions();
-
-        // Artisan::call('employees:update-permission');
     }
 
     private function createProcessPositions(): void

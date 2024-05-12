@@ -32,7 +32,7 @@ class UsersSeeder extends Seeder
 {
     private array $usersData = [
         [
-            'real_name'    => 'خدای پلتفرم',
+            'real_name' => 'خدای پلتفرم',
             'display_name' => 'خدای پلتفرم',
             'email'        => 'god@loghman.solutions',
             'mobile'       => '09129619077',
@@ -43,7 +43,7 @@ class UsersSeeder extends Seeder
             ],
         ],
         [
-            'real_name'    => 'محمد گازری',
+            'real_name' => 'محمد گازری',
             'display_name' => 'محمد گازری',
             'email'        => 'mgazorii@gmail.com',
             'mobile'       => '09125029564',
@@ -54,7 +54,7 @@ class UsersSeeder extends Seeder
             ],
         ],
         [
-            'real_name'    => 'حسین دادخواه',
+            'real_name' => 'حسین دادخواه',
             'display_name' => 'حسین دادخواه',
             'email'        => 'dadkhah.ir+planet@gmail.com',
             'mobile'       => '09338505002',
@@ -78,14 +78,13 @@ class UsersSeeder extends Seeder
             ->first()
         ;
         foreach ($this->usersData as $userInfo) {
+            /** @var User $user */
             $user = User::query()
-                ->where(static function ($q) use ($userInfo) {
+                ->where(function ($q) use ($userInfo) {
                     return $q->orWhere('email', $userInfo['email'])
-                        ->orWhere('mobile', $userInfo['mobile'])
-                    ;
+                        ->orWhere('mobile', $userInfo['mobile']);
                 })
-                ->first()
-            ;
+                ->first();
 
             if (null === $user) {
                 $userInfo['password'] = Hash::make($userInfo['password']);
@@ -93,22 +92,29 @@ class UsersSeeder extends Seeder
                 $user = User::query()
                     ->create($userInfo)
                 ;
-                Employee::query()
-                    ->firstOrCreate([
-                        'user_id' => $user->id,
-                    ], [
-                        'full_name'     => $user->real_name,
-                        'user_id'       => $user->id,
-                        'salary'        => 1000000,
-                        'contract_type' => EmployeeContractType::FullTime->value,
-                        'status'        => EmployeeStatus::Hired->value,
-                        'position_id'   => $platformOwner->id,
-                    ])
-                ;
-
-                $employeeService = new EmployeeService($user, EmployeeDTO::fromRequest(request()));
-                $employeeService->assignPermissions(Position::find($platformOwner->id)->roles);
             }
+
+            Employee::query()
+                ->firstOrCreate(
+                    ['user_id' => $user->id],
+                    [
+                        'full_name' => $user->real_name,
+                        'user_id' => $user->id,
+                        'salary' => 1000000,
+                        'contract_type' => EmployeeContractType::FullTime->value,
+                        'status' => EmployeeStatus::Hired->value,
+                        'position_id' => $platformOwner->id,
+                    ]
+                );
+
+            $employeeDto = (new EmployeeDTO())
+                ->setFullName($user->display_name)
+                ->setMobile($user->mobile)
+                ->setPositionId($platformOwner->id)
+                ->setStatus(EmployeeStatus::Hired->value)
+                ->setStartsAt(now()->subDays(rand(5, 15)));
+            $employeeService = new EmployeeService($user, $employeeDto);
+            $employeeService->assignPermissions($platformOwner?->roles ?? []);
         }
     }
 }
