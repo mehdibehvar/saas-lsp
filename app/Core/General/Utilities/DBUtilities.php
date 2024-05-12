@@ -20,6 +20,7 @@ namespace App\Core\General\Utilities;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
+use App\Helpers\DBStatus;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -29,11 +30,15 @@ class DBUtilities
 {
     public static function isPlatformLoaded(): bool
     {
+        if(!DBStatus::isDatabaseReady() || !DBStatus::isRedisReady()) {
+            return false;
+        }
+        
         if (Cache::get('is_platform_table_loaded', false)) {
             return true;
         }
 
-        if (!self::isConnectionOk() || !self::checkTable((new Platform())->getTable())) {
+        if (!self::checkTable((new Platform())->getTable())) {
             return false;
         }
 
@@ -45,24 +50,17 @@ class DBUtilities
         );
     }
 
-    public static function isConnectionOk(): bool
+    public static function isEntitiesMapped(): bool
     {
-        try {
-            Schema::hasTable((new User())->getTable());
-        } catch (QueryException $exception) {
+        if(!self::isPlatformLoaded()) {
             return false;
         }
 
-        return true;
-    }
-
-    public static function isEntitiesMapped(): bool
-    {
         if (Cache::get('is_entities_mapped', false)) {
             return true;
         }
 
-        if (!self::isConnectionOk() || !self::checkTable((new EntitiesMap())->getTable())) {
+        if (!self::checkTable((new EntitiesMap())->getTable())) {
             return false;
         }
 

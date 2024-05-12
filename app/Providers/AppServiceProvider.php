@@ -18,12 +18,15 @@ declare(strict_types = 1);
 namespace App\Providers;
 
 use App\Core\General\Utilities\DBUtilities;
+use App\Core\Switcher\Services\Switcher;
+use App\Helpers\DBStatus;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Nwidart\Modules\Contracts\ActivatorInterface;
@@ -64,6 +67,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if(!DBUtilities::isPlatformLoaded()) {
+            return;
+        }
+        
+        $this->switchToActiveDatabase();
         //        Relation::enforceMorphMap([
         //            'cms_posts' => Post::class,
         //            'lms_products' => Product::class,

@@ -76,12 +76,12 @@ class PlatformService
     protected function loadPlatforms(): void
     {
         $this->platforms = Cache::rememberForever('platform_modules', static function () {
-            // Artisan::call('module:persist-to-table');
-            // Artisan::call('module:persist-to-table');
-
-            if (!DBUtilities::isConnectionOk()) {
+            if (!DBUtilities::isPlatformLoaded()) {
                 return new Collection();
             }
+
+            // Artisan::call('module:persist-to-table');
+            // Artisan::call('module:persist-to-table');
 
             return Platform::query()
                 ->select(['id', 'slug', 'name_en', 'name_fa', 'type', 'is_active', 'is_expanded'])
