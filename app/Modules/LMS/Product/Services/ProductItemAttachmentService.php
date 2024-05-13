@@ -124,10 +124,14 @@ class ProductItemAttachmentService
 
     private function updateChapterAttachmentDurationSum(ProductItem $chapter): bool
     {
-        $parentPayload = json_decode($chapter->payload ?? '', true) ?? [];
+        $parentPayload = $chapter->payload;
 
-        $parentChildrenIds = ProductItem::where('parent_id', $chapter->id)->pluck('id')->toArray() ?? [];
-        $attachmentsIds    = HasAttachment::where('entity_type', 'lms_product_items')
+        $parentChildrenIds = ProductItem::query()
+            ->where('parent_id', $chapter->id)
+            ->pluck('id')
+            ->toArray() ?? [];
+        $attachmentsIds    = HasAttachment::query()
+            ->where('entity_type', 'lms_product_items')
             ->whereIn('entity_id', $parentChildrenIds)
             ->pluck('attachment_id')
             ->toArray()
