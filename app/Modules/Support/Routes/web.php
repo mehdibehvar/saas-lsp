@@ -1,18 +1,33 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Modules\Support\Entities\Community;
-use App\Modules\Support\Http\Controllers\CommunityController;
-use App\Modules\Support\Http\Controllers\SupportReportController;
-use App\Modules\Support\Http\Controllers\SupportSettingController;
-use Illuminate\Support\Facades\Route;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Http\Controllers\CommunityController;
 use App\Modules\Support\Http\Controllers\ReplyController;
+use App\Modules\Support\Http\Controllers\SupportReportController;
+use App\Modules\Support\Http\Controllers\SupportSettingController;
 use App\Modules\Support\Http\Controllers\TopicController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('support/topic')
     ->name('support.topic.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('list', [TopicController::class, 'list'])
             ->can('viewAny', Topic::class)
             ->name('list');
@@ -48,9 +63,9 @@ Route::prefix('support/topic')
 
 Route::prefix('support')
     ->name('support.')
-    ->group(function () {
-    Route::get('reports', [SupportReportController::class, 'screen'])
-        ->name('reports');
+    ->group(static function (): void {
+        Route::get('reports', [SupportReportController::class, 'screen'])
+            ->name('reports');
 
         Route::post('reports/filter-most-active-users', [SupportReportController::class, 'filterMostActiveUsers'])
             ->name('reports.filterMostActiveUsers');
@@ -64,24 +79,24 @@ Route::prefix('support')
         Route::post('reports/filter-most-visited-topics', [SupportReportController::class, 'filterMostVisitedTopics'])
             ->name('reports.filterMostVisitedTopics');
 
-    Route::get('setting', [SupportSettingController::class, 'screen'])
-        ->name('setting');
-});
+        Route::get('setting', [SupportSettingController::class, 'screen'])
+            ->name('setting');
+    });
 
 // Replies routes
 Route::prefix('support/topic/{topic}')
     ->name('support.topic.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('reply', [ReplyController::class, 'reply'])
             ->can('create', Reply::class.',topic')
             ->name('reply');
 
         Route::post('{reply}/edit', [ReplyController::class, 'update'])
-            ->can('update', Reply::class.',topic,reply')
+            ->can('update', Reply::class.',reply')
             ->name('reply.update');
 
         Route::post('{reply}/delete', [ReplyController::class, 'delete'])
-            ->can('delete', Reply::class.',topic,reply')
+            ->can('delete', Reply::class.',reply')
             ->name('reply.delete');
 
         Route::post('{reply}/verify', [ReplyController::class, 'verify'])
@@ -95,7 +110,7 @@ Route::prefix('support/topic/{topic}')
 
 Route::prefix('support/community')
     ->name('support.community.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('list', [CommunityController::class, 'list'])
             ->can('viewAny', Community::class)
             ->name('list');
