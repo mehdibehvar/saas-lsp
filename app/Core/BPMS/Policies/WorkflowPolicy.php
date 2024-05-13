@@ -10,7 +10,7 @@ use App\Models\BaseModel;
 
 class WorkflowPolicy extends Policy
 {
-    protected string $module = 'crm';
+    protected string $module = 'bpms';
 
     public function canInsertTasks(?User $user, Workflow $workflow)
     {
