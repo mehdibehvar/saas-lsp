@@ -17,12 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\FollowupManager;
 
-use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
-use App\Core\BPMS\Http\Transformers\FollowupTransformer;
-use App\Core\BPMS\Repositories\TaskRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
