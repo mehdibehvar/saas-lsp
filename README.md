@@ -39,6 +39,8 @@
 
 - [<a href="https://7learn2022.iran.liara.run/api/documentation#/default" target="_blank">API documentation</a>]()
 
+- [Switcher](#switcher)
+
 # Up and Running
 
   
@@ -566,6 +568,16 @@ For example see /ckeditor page.
 @include('Script::ckeditor')
 
 ```
+
+### Switcher
+To use switcher you need to make a copy of the switcher-databases.example file and rename it to switcher-databases.php and fill it with your database information.
+Then you can copy it to everywhere you want. After that you should set the path of the switcher-databases.php file in the .env file.<br />
+For example set ```SWITCHER_DATABASES_CONFIG_FILE="databases.php"``` in .env <br />
+
+Then you can use the switcher in ```core/switcher/index``` route. </br>
+
+Notice: Remember to clear cache after changing the switcher file.
+
 
 ## CTO-laws - قوانین دادخواه 
 
