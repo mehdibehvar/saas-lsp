@@ -27,26 +27,37 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        $orders   = Order::all();
-        $position = Position::whereNameEn('platform_owner')->first();
-        $user     = $position?->employees->first()->user;
+        $orders = Order::all();
+        if (empty($orders)) {
+            return;
+        }
 
-        if ($user) {
-            foreach ($orders as $order) {
-                $statusLogs  = $order->status_logs;
-                $previousLog = null;
-                if (is_array($statusLogs)) {
-                    foreach ($statusLogs as $log) {
-                        OrderLog::create([
+        $platformOwnerPosition = Position::query()
+            ->where('name_en', '=', 'platform_owner')
+            ->with('employees')
+            ->first()
+        ;
+        $user = $platformOwnerPosition?->employees()->first()?->user;
+        if (null === $user) {
+            return;
+        }
+
+        foreach ($orders as $order) {
+            $statusLogs  = $order->status_logs;
+            $previousLog = null;
+            if (is_array($statusLogs)) {
+                foreach ($statusLogs as $log) {
+                    OrderLog::query()
+                        ->create([
                             'creator_id'         => $user->id,
                             'order_id'           => $order->id,
                             'type'               => OrderLogType::StatusChange->value,
                             'previous_status_id' => null !== $previousLog ? $previousLog['id'] : null,
                             'current_status_id'  => $log['id'],
                             'comment'            => $log['comment'],
-                        ]);
-                        $previousLog = $log;
-                    }
+                        ])
+                    ;
+                    $previousLog = $log;
                 }
             }
         }

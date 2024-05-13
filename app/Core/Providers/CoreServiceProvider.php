@@ -123,12 +123,7 @@ class CoreServiceProvider extends ServiceProvider
 
     private function enforceMorphMap(): void
     {
-        $morphMapTableExists = Cache::rememberForever('entities_map_exists', static function () {
-            return DB::table('core_entities_map')->exists();
-        });
-        if ($morphMapTableExists) {
-            Relation::enforceMorphMap(EntitiesMap::getMap());
-        }
+        Relation::enforceMorphMap(EntitiesMap::getMap());
     }
 
     private function registerConfigs(): void

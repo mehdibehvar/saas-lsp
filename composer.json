@@ -91,6 +91,7 @@
             "ls -a \"$(pwd)/public/build/manifest.json\" && echo 'hello' || (npm install && npm run build)"
         ],
         "post-autoload-dump": [
+            "mkdir -p $(pwd)/bootstrap/cache",
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ],

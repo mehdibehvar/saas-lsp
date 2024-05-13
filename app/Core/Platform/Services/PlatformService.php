@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Services;
 
+use App\Core\General\Utilities\DBUtilities;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Artisan;
@@ -75,10 +76,16 @@ class PlatformService
     protected function loadPlatforms(): void
     {
         $this->platforms = Cache::rememberForever('platform_modules', static function () {
+            if (!DBUtilities::isPlatformLoaded()) {
+                return new Collection();
+            }
+
             // Artisan::call('module:persist-to-table');
             // Artisan::call('module:persist-to-table');
 
-            return Platform::select(['id', 'slug', 'name_en', 'name_fa', 'type', 'is_active', 'is_expanded'])->get();
+            return Platform::query()
+                ->select(['id', 'slug', 'name_en', 'name_fa', 'type', 'is_active', 'is_expanded'])
+                ->get();
         });
 
         foreach ($this->platforms as $key => $value) {

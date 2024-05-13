@@ -31,6 +31,7 @@ class UpdateHookDownloadFileShortLink extends BaseShortLinkRestoreCommand
 
     public function handle(): void
     {
+        parent::handle();
         $this->info(' ');
         $this->info('Updating short links ...');
         $this->info(' ');
