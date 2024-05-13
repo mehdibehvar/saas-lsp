@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -42,10 +42,10 @@ class TaskController
 {
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
-        $currentUser = UserService::user();
+        $currentUser  = UserService::user();
         $taskPriority = TaskPriority::cases();
-        $user = User::query()->find($request->get('user'));
-        $html = WebResponse::viewRender(
+        $user         = User::query()->find($request->get('user'));
+        $html         = WebResponse::viewRender(
             'modules.bpms.components._task-form',
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
@@ -55,12 +55,13 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey = $request->get('s');
+        $searchKey         = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedPositions = Position::query()
+        $allowedPositions  = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
 
         $data = User::query()
             ->whereHas('employee', static function (Builder $query) use ($allowedPositions): void {
@@ -69,52 +70,74 @@ class TaskController
                         foreach ($allowedPositions as $positionId) {
                             $query->orWhereJsonContains('other_positions', "{$positionId}");
                         }
-                    });
+                    })
+                ;
             })
             ->search($searchKey)
-            ->paginate($request->get('p', config('pagination.default_per_page')));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return JsonResponse::success('', compact('data'));
     }
 
-    public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
+    public function create(Workflow $workflow, Task $task, Request $request)
     {
-        $updating = $task->exists;
-        $beforeUpdate = clone $task;
-        $validator = TaskValidator::validateOrFail($request->all());
+        $validator   = TaskValidator::validateOrFail($request->all());
         $currentUser = UserService::user();
 
         $mobile = (string) $validator->get('mobile');
-        $user = TaskUtility::findUser(
+        $user   = TaskUtility::findUser(
             $mobile,
             $validator->get('email'),
             $validator->get('user'),
         );
-        $taskData = (new TaskDTO($validator->get('full_name'), $mobile))
-            ->setEmail($validator->get('email'))
-            ->setUserId($user?->id)
-            ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'))
-            ->setVariableValues($validator->get('variable_values'))
-            ->setDescription($validator->get('description'))
-            ->setState($validator->get('state'))
-            ->setOwner($validator->get('owner'))
-            ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
-            ->setPriority(TaskPriority::from($validator->get('priority')));
+        $taskData                   = new TaskDTO($validator->get('full_name'), $mobile);
+        $taskData->email            = $validator->get('email');
+        $taskData->userId           = $user?->id;
+        $taskData->entityType       = $validator->get('entity_type');
+        $taskData->entityId         = $validator->get('entity_id');
+        $taskData->variableValues   = $validator->get('variable_values');
+        $taskData->description      = $validator->get('description');
+        $taskData->state            = $validator->get('state');
+        $taskData->owner            = $validator->get('owner');
+        $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
+        $taskData->priority         = TaskPriority::from($validator->get('priority'));
+        $taskData->creatorId        = $currentUser->id;
 
-        if (! $updating) {
-            $taskData->setCreatorId($currentUser->id);
-        }
         $task->prepareTask($workflow, $taskData)->save();
-
-        if ($updating) {
-            event(new TaskUpdated($beforeUpdate, $task, $currentUser));
-
-            return JsonResponse::success('تسک با موفقیت بروزرسانی شد.');
-        }
         event(new CreatedTask($task, $currentUser));
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
+    }
+
+    public function update(Workflow $workflow, Task $task, Request $request)
+    {
+        $beforeUpdate = clone $task;
+        $validator    = TaskValidator::validateOrFail($request->all());
+        $currentUser  = UserService::user();
+
+        $mobile = (string) $validator->get('mobile');
+        $user   = TaskUtility::findUser(
+            $mobile,
+            $validator->get('email'),
+            $validator->get('user'),
+        );
+        $taskData                   = new TaskDTO($validator->get('full_name'), $mobile);
+        $taskData->email            = $validator->get('email');
+        $taskData->userId           = $user?->id;
+        $taskData->entityType       = $validator->get('entity_type');
+        $taskData->entityId         = $validator->get('entity_id');
+        $taskData->variableValues   = $validator->get('variable_values');
+        $taskData->description      = $validator->get('description');
+        $taskData->state            = $validator->get('state');
+        $taskData->owner            = $validator->get('owner');
+        $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
+        $taskData->priority         = TaskPriority::from($validator->get('priority'));
+
+        $task->prepareTask($workflow, $taskData)->save();
+        event(new TaskUpdated($beforeUpdate, $task, $currentUser));
+
+        return JsonResponse::success('تسک با موفقیت بروزرسانی شد.');
     }
 
     public function delete(Task $task)
@@ -127,14 +150,15 @@ class TaskController
     public function insert(Workflow $workflow, Request $request)
     {
         $validator = ImportBulkTasksValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $rows = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')->getRows()->all();
+        $user      = UserService::user();
+        $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')->getRows()->all();
 
         $taskImporterDto = (new TaskImporterDTO($rows))
             ->setDispatcherDuration($validator->get('dispatcher_duration'))
             ->setAvailableOwnerIds($validator->get('owners'))
             ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'));
+            ->setEntityId($validator->get('entity_id'))
+        ;
 
         $importerState = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
 

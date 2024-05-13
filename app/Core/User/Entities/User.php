@@ -274,7 +274,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     {
         return self::query()
             ->search($searchKey)
-            ->select('id', 'email', 'display_name')
+            ->select(['id', 'email', 'display_name'])
             ->paginate(config('pagination.default_per_page'))->toArray()
         ;
     }
@@ -324,7 +324,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         Employee::query()->updateOrCreate([
             'user_id' => $this->id,
         ], [
-            'full_name'     => $this->real_name ?? $this->display_name,
+            'full_name'     => $this->full_name,
             'salary'        => 1000000,
             'contract_type' => EmployeeContractType::FullTime->value,
             'status'        => EmployeeStatus::Hired->value,

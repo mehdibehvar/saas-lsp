@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -164,20 +164,14 @@ class AbandonedCart extends Command
         }
 
         $desc     = $this->generateTaskDescription($cart);
-        $taskData = (new TaskDTO($cart->user->fullname, $cart->user->mobile))
-            ->setEmail($cart->user->email)
-            ->setUserId($cart->user->id)
-            ->setEntityType($cart->items->first()->entity_type)
-            ->setEntityId($expenProduct->id)
-            ->setDescription($desc)
-            ->setVariableValues([
-                'source' => 'cart',
-            ])
-            ->setPayload([
-                'timeToCall' => null,
-                'source'     => 'cart:' . $cart->id,
-            ])
-        ;
+        $taskData = new TaskDTO($cart->user->full_name, $cart->user->mobile);
+        $taskData->email = $cart->user->email;
+        $taskData->userId = $cart->user->id;
+        $taskData->entityType = $cart->items->first()->entity_type;
+        $taskData->entityId = $expenProduct->id;
+        $taskData->description = $desc;
+        $taskData->variableValues = ['source' => 'cart'];
+        $taskData->payload = ['timeToCall' => null, 'source' => "cart:{$cart->id}"];
 
         $task = new Task();
         $task->prepareTask($workflow, $taskData)->save();
@@ -211,7 +205,7 @@ class AbandonedCart extends Command
     {
         $desc = 'این سبد در ' . to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i') . ' شامل آیتم‌های زیر ایجاد شده است:';
         foreach ($cart->items as $key => $value) {
-            $desc .= '<br /> ' . ($key+1) . '- ';
+            $desc .= '<br /> ' . ($key + 1) . '- ';
             $desc .= match ($cart->items->first()->entity_type) {
                 'lms_products'  => $value->entity->title,
                 'shop_products' => $value->entity->title_fa,
@@ -225,7 +219,7 @@ class AbandonedCart extends Command
                 $desc .= '<br /> در تاریخ '
                     . to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i')
                     . ' برای پرداخت اقدام '
-                    . ($payment->status == PaymentStatus::UNPAID ? ' ناموفق ':' موفق ')
+                    . ($payment->status == PaymentStatus::UNPAID ? ' ناموفق ' : ' موفق ')
                     . ' کرده است.'
                     . ' شناسه پرداخت:'. $payment->id;
             }

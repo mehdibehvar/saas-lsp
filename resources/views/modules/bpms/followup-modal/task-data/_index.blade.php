@@ -76,7 +76,7 @@
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-6">
                     <div class="text-secondary-70 fw-700">محصول</div>
-                    <span class="fs-13">{{ $task->getEntityTitle() }}</span>
+                    <span class="fs-13">{{ $task->entity_title }}</span>
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-6">
                     <div class="text-secondary-70 fw-700">قیف مربوطه</div>

@@ -14,7 +14,7 @@
         </div>
         <div class="d-flex flex-column gap-3 py-2">
             <span class="title md fw-700 lh-1">{{ $task->username }}</span>
-            <small class="subtitle lh-1">{{ $task->getEntityTitle() }}</small>
+            <small class="subtitle lh-1">{{ $task->entity_title }}</small>
         </div>
         <div class="board-badge md bg-secondary-7 text-secondary-85 me-auto">
             <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\Access\Enums\RoleLevel;
@@ -21,30 +36,31 @@ class TaskModalController
     public function getModal(Task $task, Request $request)
     {
         $currentTab = $request->get('tab');
-        $workflow = $task->workflow;
+        $workflow   = $task->workflow;
         $workflow->load(['states', 'variables']);
-        $taskPriority = TaskPriority::cases();
+        $taskPriority       = TaskPriority::cases();
         $successProbability = SuccessProbability::cases();
-        $followupChannels = FollowupChannel::cases();
+        $followupChannels   = FollowupChannel::cases();
         $task->load(['state', 'user', 'creator', 'owner']);
 
         $followupManager = FollowupManagerTransformer::make($request, new FollowupManager($task));
-        $nextTask = $workflow->tasks()
+        $nextTask        = $workflow->tasks()
             ->where('id', '!=', $task->id)
             ->where('owner_id', '=', $task->owner_id)
             ->when(
                 $task->next_followup_date,
-                function (Builder $query) use ($task) {
+                static function (Builder $query) use ($task): void {
                     $query->moreThanDate($task->next_followup_date);
                 },
             )->when(
                 !$task->next_followup_date && $task->last_followup_date,
-                function (Builder $query) use ($task) {
+                static function (Builder $query) use ($task): void {
                     $query->moreThanDate($task->last_followup_date);
                 }
             )
             ->orderBy('next_followup_date')
-            ->first();
+            ->first()
+        ;
 
         $userTasks = Task::relatedTask($task->user_id, $task->mobile, $task->email)
             ->withCount(['followups'])
@@ -52,21 +68,32 @@ class TaskModalController
             ->where('id', '!=', $task->id)
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')
-            ->get();
+            ->get()
+        ;
         $finalStates = $workflow->states
             ->whereIn('position', StatePosition::finals())
-            ->pluck('id')->toArray();
+            ->pluck('id')->toArray()
+        ;
         $userFinalTasks = $userTasks->whereIn('state_id', $finalStates);
-        $userOpenTasks = $userTasks->whereNotIn('id', $userFinalTasks->pluck('id')->toArray());
-        $taskInfo = TaskFormTransformer::make($request, $task);
+        $userOpenTasks  = $userTasks->whereNotIn('id', $userFinalTasks->pluck('id')->toArray());
+        $taskInfo       = TaskFormTransformer::make($request, $task);
 
         $userHaveMinAccessSupervisor = has_min_access(RoleLevel::Supervisor, 'bpms');
-        $html = WebResponse::viewRender(
+        $html                        = WebResponse::viewRender(
             'modules.bpms.followup-modal._index',
             compact(
-                'userHaveMinAccessSupervisor', 'userOpenTasks', 'userFinalTasks',
-                'currentTab', 'taskPriority', 'task', 'workflow', 'successProbability',
-                'followupChannels', 'taskInfo', 'followupManager', 'nextTask',
+                'userHaveMinAccessSupervisor',
+                'userOpenTasks',
+                'userFinalTasks',
+                'currentTab',
+                'taskPriority',
+                'task',
+                'workflow',
+                'successProbability',
+                'followupChannels',
+                'taskInfo',
+                'followupManager',
+                'nextTask',
             )
         );
 

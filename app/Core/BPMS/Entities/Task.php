@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\DateRange;
@@ -9,51 +24,44 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use InvalidArgumentException;
 
 /**
- * @property-read integer $id
- *
- * @property integer $created_by
- * @property integer $owner_id
- * @property integer $workflow_id
- * @property integer $state_id
- * @property integer $user_id
- * @property integer $failure_reason_id
- *
+ * @property int $id
+ * @property int $created_by
+ * @property int $owner_id
+ * @property int $workflow_id
+ * @property int $state_id
+ * @property int $user_id
+ * @property int $failure_reason_id
  * @property string $mobile
  * @property string $email
  * @property string $full_name
  * @property string $description
- *
- * @property-read string $entity_title
+ * @property string $entity_title
  * @property string $entity_type
- * @property integer $entity_id
- *
+ * @property int $entity_id
  * @property StatePosition $current_state_position
  * @property TaskPriority $priority
- * @property boolean $current_success_probability
+ * @property bool $current_success_probability
  * @property array $variable_values
  * @property array $payload
- *
- * @property integer $payment_id
- * @property integer $income
- * @property integer $seconds_to_done
- * @property integer $followup_count
- *
+ * @property int $payment_id
+ * @property int $income
+ * @property int $seconds_to_done
+ * @property int $followup_count
  * @property Carbon $paid_at
  * @property Carbon $last_followup_date
  * @property Carbon $next_followup_date
@@ -117,12 +125,12 @@ class Task extends BaseModel
     public function prepareTask(Workflow $workflow, TaskDTO $taskData): Task
     {
         $state = null;
-        if (!is_null($taskData->getState())) {
+        if (null !== $taskData->state) {
             /** @var null|WorkflowState $state */
-            $state = WorkflowState::query()->find($taskData->getState());
+            $state = WorkflowState::query()->find($taskData->state);
         }
 
-        $changedVariables = $taskData->getVariableValues();
+        $changedVariables = $taskData->variableValues ?? [];
         /*
          * We need values that are not sent in the request not to be removed
          *
@@ -132,52 +140,38 @@ class Task extends BaseModel
         $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
 
         $this->workflow_id = $workflow->id;
-        $this->created_by = $taskData->getCreatorId();
-        $this->entity_type = $taskData->getEntityType();
-        $this->entity_id = $taskData->getEntityType() ? $taskData->getEntityId() : null;
-        $this->owner_id = $taskData->getOwner();
+        $this->created_by = $taskData->creatorId;
+        $this->entity_type = $taskData->entityType;
+        $this->entity_id = $taskData->entityType ? $taskData->entityId : null;
+        $this->owner_id = $taskData->owner;
         $this->state_id = $state->id ?? $workflow->defaultState()?->id;
         $this->current_state_position = $state->position ?? StatePosition::Start;
-        $this->user_id = $taskData->getUserId();
-        $this->full_name = $taskData->getFullName();
-        $this->mobile = $taskData->getMobile();
-        $this->email = $taskData->getEmail();
-        $this->description = $taskData->getDescription();
-        $this->priority = $taskData->getPriority() ?? TaskPriority::Medium;
+        $this->user_id = $taskData->userId;
+        $this->full_name = $taskData->fullName;
+        $this->mobile = $taskData->mobile;
+        $this->email = $taskData->email;
+        $this->description = $taskData->description;
+        $this->priority = $taskData->priority ?? TaskPriority::Medium;
         /*
          * We need to put the changed variables in the second parameter
          * Otherwise, the previous value of the variable will be stored
          */
         $this->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
-        $this->next_followup_date = $taskData->getNextFollowupDate();
+        $this->next_followup_date = $taskData->nextFollowupDate;
         $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
-        $this->payload = !empty($taskData->getPayload()) ? $taskData->getPayload() : $this->payload;
-        $this->failure_reason_id = $taskData->getFailureReasonId() ?? $this->failure_reason_id;
-        $this->payment_id = $taskData->getPaymentId() ?? $this->payment_id;
-        $this->paid_at = $taskData->getPaidAt() ?? $this->paid_at;
-        $this->income = $taskData->getIncome() ?? $this->income;
-        $this->seconds_to_done = $taskData->getSecondsToDone() ?? $this->seconds_to_done;
-        $this->current_state_position = $taskData->getCurrentSuccessProbability() ?? $this->current_state_position;
-        $this->last_followup_date = $taskData->getLastFollowupDate() ?? $this->last_followup_date;
-        $this->finalized_at = $taskData->getFinalizedAt() ?? $this->finalized_at;
-        $this->updated_at = $taskData->getUpdatedAt() ?? now();
-        $this->created_at = $taskData->getCreatedAt() ?? ($this->created_at ?? now());
+        $this->payload = !empty($taskData->payload) ? $taskData->payload : $this->payload;
+        $this->failure_reason_id = $taskData->failureReasonId ?? $this->failure_reason_id;
+        $this->payment_id = $taskData->paymentId ?? $this->payment_id;
+        $this->paid_at = $taskData->paidAt ?? $this->paid_at;
+        $this->income = $taskData->income ?? $this->income;
+        $this->seconds_to_done = $taskData->secondsToDone ?? $this->seconds_to_done;
+        $this->current_state_position = $taskData->currentSuccessProbability ?? $this->current_state_position;
+        $this->last_followup_date = $taskData->lastFollowupDate ?? $this->last_followup_date;
+        $this->finalized_at = $taskData->finalizedAt ?? $this->finalized_at;
+        $this->updated_at = $taskData->updatedAt ?? now();
+        $this->created_at = $taskData->createdAt ?? ($this->created_at ?? now());
 
         return $this;
-    }
-
-    public static function toPersianAttributes(): array
-    {
-        return [
-            'full_name' => 'نام',
-            'mobile' => 'موبایل',
-            'email' => 'ایمیل',
-            'entity_title' => 'محصول',
-            'state' => 'وضعیت',
-            'owner' => 'مسئول پیگیری',
-            'next_followup_date' => 'تاریخ پیگیری بعدی',
-            'priority' => 'اولویت',
-        ];
     }
 
     public function prepareFollowup(FollowupDTO $followupData): Followup
@@ -203,18 +197,24 @@ class Task extends BaseModel
         return $this->next_followup_date && $this->next_followup_date < now();
     }
 
-    public function getUsernameAttribute()
+    protected function username(): Attribute
     {
-        return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
+        return Attribute::make(
+            get: fn () => $this->full_name ?? ($this->user?->full_name ?? ''),
+        );
     }
 
-    public function getEntityTitle()
+    public function entityTitle(): Attribute
     {
-        if (!$this->entity) {
-            return 'نامشخص';
-        }
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return 'نامشخص';
+                }
 
-        return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+            },
+        );
     }
 
     public function customToArray(): array
@@ -223,7 +223,7 @@ class Task extends BaseModel
             'full_name' => $this->full_name,
             'mobile' => $this->mobile,
             'email' => $this->email,
-            'entity_title' => $this->getEntityTitle(),
+            'entity_title' => $this->entity_title,
             'variable_values' => $this->variable_values,
             'payload' => $this->payload,
             'state' => $this->state->name_fa,

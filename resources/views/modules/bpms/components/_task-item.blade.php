@@ -12,7 +12,7 @@
         </div>
         <div class="text">
             <span class="title">{{ $task->username }}</span>
-            <small class="subtitle sm">{{ strtok($task->getEntityTitle(), '(') }}</small>
+            <small class="subtitle sm">{{ strtok($task->entity_title, '(') }}</small>
         </div>
     </div>
     @if(isset($isSearchResult))

@@ -1,32 +1,50 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Validators;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\General\Contracts\EntityValidator;
+use App\Core\General\Services\User\UserService;
 
 class WorkflowFormValidator extends EntityValidator
 {
     public function rules(): array
     {
         $entity_type = $this->get('entity_type');
-        $emailRule = setting('crm_has_email_field', false) ? 'required' : 'nullable';
+        $emailRule   = setting('crm_has_email_field', false) ? 'required' : 'nullable';
+
         /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
-        $exists = $entity_type ? "exists:$entity_type,id" : '';
+        $exists   = $entity_type ? "exists:{$entity_type},id" : '';
 
         return array_merge(
             [
-                'entity_type' => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
-                'entity_id' => "nullable|numeric|$exists",
-                'full_name' => 'required|string|max:128',
-                'mobile' => 'required|mobile',
-                'email' => "$emailRule|email|max:255",
+                'entity_type'     => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
+                'entity_id'       => "nullable|numeric|{$exists}",
+                'full_name'       => 'required|string|max:128',
+                'mobile'          => 'required|mobile',
+                'email'           => "{$emailRule}|email|max:255",
                 'variable_values' => 'nullable|array',
-//                'time2call' => 'required|string',
-                'sourceType' => 'nullable|string',
-                'sourceId' => 'nullable|numeric',
+                // 'time2call' => 'required|string',
+                'sourceType'  => 'nullable|string',
+                'sourceId'    => 'nullable|numeric',
                 'description' => 'nullable|max:512',
             ],
             $workflow->variablesValidation('variable_values.', true)
@@ -39,7 +57,9 @@ class WorkflowFormValidator extends EntityValidator
         $workflow = request()->route('workflow');
 
         return array_merge(
-            ['time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم.'],
+            [
+                'time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم.',
+            ],
             $workflow->errorMessagesVariablesValidation('variable_values.', true)
         );
     }
@@ -49,16 +69,21 @@ class WorkflowFormValidator extends EntityValidator
         /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
-//        if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
-//            $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
-//            return true;
-//        }
+        // if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
+        //  $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
+        //  return true;
+        // }
 
-        $taskData = (new TaskDTO($this->get('full_name'), (string)$this->get('mobile')))
-            ->setEntityType($this->get('entity_type'))
-            ->setEntityId($this->get('entity_id'))
-            ->setEmail($this->get('email'));
-        if ($workflow->prevent_duplicates && !is_null($workflow->isThereATask($taskData))) {
+        $taskData             = new TaskDTO($this->get('full_name'), (string) $this->get('mobile'));
+        $taskData->entityType = $this->get('entity_type');
+        $taskData->entityId   = $this->get('entity_id');
+        $taskData->email      = $this->get('email');
+
+        $duplicatedTask = $workflow->isThereATask($taskData);
+        if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
+            $applicant = UserService::user();
+            $applicantName = $applicant?->full_name ?? $taskData->fullName;
+            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
             $this->setError('درخواست شما پیش از این ثبت شده است');
 
             return true;

@@ -47,23 +47,22 @@ class WorkflowFormController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
-        $mobile = (string)$validator->get('mobile');
-        $user = TaskUtility::findUser(
+        $mobile = (string) $validator->get('mobile');
+        $user   = TaskUtility::findUser(
             $mobile,
             $validator->get('email'),
         );
-        $taskData = (new TaskDTO($validator->get('full_name'), $mobile))
-            ->setEmail($validator->get('email'))
-            ->setUserId($user?->id)
-            ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'))
-            ->setVariableValues($validator->get('variable_values'))
-            ->setDescription($validator->get('description'))
-            ->setPayload([
-                'timeToCall' => $validator->get('time2call'),
-                'source'     => $validator->get('source'),
-            ])
-        ;
+        $taskData                 = new TaskDTO($validator->get('full_name'), $mobile);
+        $taskData->email          = $validator->get('email');
+        $taskData->userId         = $user?->id;
+        $taskData->entityType     = $validator->get('entity_type');
+        $taskData->entityId       = $validator->get('entity_id');
+        $taskData->variableValues = $validator->get('variable_values');
+        $taskData->description    = $validator->get('description');
+        $taskData->payload        = [
+            'timeToCall' => $validator->get('time2call'),
+            'source'     => $validator->get('source'),
+        ];
 
         $task->prepareTask($workflow, $taskData)->save();
         event(new CreatedTask($task));

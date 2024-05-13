@@ -21,8 +21,10 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Facades\UserService;
 
 class TaskValidator extends EntityValidator
 {
@@ -82,19 +84,21 @@ class TaskValidator extends EntityValidator
         /** @var Task $task */
         $task = request()->route('task');
 
-        $taskData = (new TaskDTO($this->get('full_name'), (string)$this->get('mobile')))
-            ->setUserId($this->get('user'))
-            ->setEntityType($this->get('entity_type'))
-            ->setEntityId($this->get('entity_id'))
-            ->setEmail($this->get('email'))
-        ;
+        $taskData             = new TaskDTO($this->get('full_name'), (string) $this->get('mobile'));
+        $taskData->userId     = $this->get('user');
+        $taskData->entityType = $this->get('entity_type');
+        $taskData->entityId   = $this->get('entity_id');
+        $taskData->email      = $this->get('email');
 
-        $duplicateTask = $workflow->isThereATask($taskData, $task?->id);
-        if ($workflow->prevent_duplicates && null !== $duplicateTask) {
+        $duplicatedTask = $workflow->isThereATask($taskData, $task?->id);
+        if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
+            $applicant = UserService::user();
+            $applicantName = $applicant?->full_name ?? $taskData->fullName;
+            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
             $this->setError(
                 WebResponse::viewRender(
                     'modules.bpms.components._task-error-message',
-                    compact('duplicateTask')
+                    compact('duplicatedTask')
                 )
             );
 
