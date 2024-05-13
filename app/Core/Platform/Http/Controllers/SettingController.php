@@ -91,12 +91,7 @@ class SettingController extends Controller
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
             if ($param->type->isJson()) {
-                if (is_object(json_decode($value)) || is_array(json_decode($value))) {
-                    $value = json_decode($value);
-                } else {
-                    $value = explode(',', $value);
-                }
-                $value = json_encode($value, JSON_UNESCAPED_UNICODE);
+                $value = json_encode(json_decode($value), JSON_UNESCAPED_UNICODE);
             }
 
             Setting::query()->where('key', $key)->update(['value' => $value]);
