@@ -11,6 +11,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Transformers\PaymentDetailsForSnap;
+use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Shetabit\Multipay\Contracts\ReceiptInterface;
@@ -140,8 +141,8 @@ class PayFlowManager
     {
         $status = is_numeric($status) ? (int) $status : $status;
 
-        return in_array($status, $this->payment->gateway->getRetryStatusesForVerify())
-            || ! in_array($status, $this->payment->gateway->getStatuses());
+        return in_array($status, GatewayConfigs::getRetryStatusesForVerify($this->payment->gateway))
+            || ! in_array($status, GatewayConfigs::getStatuses($this->payment->gateway));
     }
 
     private function managePaidRequest(string $redirectUrl, string $message, array $params = []): PaymentTransferObject
@@ -227,7 +228,7 @@ class PayFlowManager
         $invoice = new Invoice();
         $invoice->amount($this->payment->amount);
         $invoice->detail('payment', $this->payment);
-        if ('snappay' === $gateway->driver) {
+        if ($gateway->isSnapPay()) {
             $invoice->detail(
                 'payment_details',
                 PaymentDetailsForSnap::make(request(), $this->payment)

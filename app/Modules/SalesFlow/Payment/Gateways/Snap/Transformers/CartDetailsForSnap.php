@@ -22,8 +22,8 @@ class CartDetailsForSnap extends BaseResourceTransformer
 
         return [
             'cartId' => $this->resource->id,
-            'isShipmentIncluded' => false,
-            'isTaxIncluded' => false,
+            'isShipmentIncluded' => true,
+            'isTaxIncluded' => true,
             'shippingAmount' => 0,
             'taxAmount' => 0,
             // Convert to rial

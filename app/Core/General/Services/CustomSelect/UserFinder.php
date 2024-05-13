@@ -20,6 +20,7 @@ class UserFinder
         return $userIds;
     }
 
+    // Select 'id', 'email', 'mobile', 'username', 'display_name'
     public function getUserInfo(): array
     {
         $userInfo = [];

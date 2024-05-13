@@ -8,7 +8,6 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class NotificationContent implements Arrayable
 {
-    private bool $removeDuplicateUsers;
     private ?string $subject;
 
     private EmailTheme $mailTheme = EmailTheme::Default;

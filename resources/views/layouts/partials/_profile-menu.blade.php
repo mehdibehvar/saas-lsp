@@ -29,7 +29,7 @@
         </a>
         <a href="{{ safe_route('support.topic.list') }}">
             <i class="icon si-comment-text"></i>
-            پشتیبانی
+            سوالات و پشتیبانی
         </a>
         <a href="{{ safe_route('me.enrollment.stats') }}">
             <i class="icon si-chart-column"></i>
@@ -46,6 +46,18 @@
         {{--            <i class="icon si-sign-out text-danger"></i>--}}
         {{--            خروج از سایت--}}
         {{--        </a>--}}
+        @if(user_is_a_manager())
+            <form action="{{ route('client.cache.cleaner') }}" class="ajax-form"
+                  method="post" data-jsc="ajax-form"
+                  data-after-success="refresh">
+                @csrf
+                <button class="text-warning p-0">
+                    <i class="icon si-trash text-warning"></i>
+                    <span>حذف کش کلاینت</span>
+                </button>
+            </form>
+        @endif
+
         <form action="{{ safe_route('auth.logout') }}" class="ajax-form" method="get" data-jsc="ajax-form"
               data-after-success="refresh">
             @csrf

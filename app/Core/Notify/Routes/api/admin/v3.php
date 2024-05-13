@@ -1,11 +1,11 @@
 <?php
 
+use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotificationController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\LaravelNotificationController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationController;
+use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationTemplateController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationUserController;
 use App\Core\Notify\Http\Controllers\API\V3\Admin\UserTelegramController;
-use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationController;
-use App\Core\Notify\Http\Controllers\API\V3\Admin\LaravelNotificationController;
-use App\Core\Notify\Http\Controllers\API\V3\Admin\NotificationTemplateController;
-use App\Core\Notify\Http\Controllers\API\V3\Admin\EventNotificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('notification-user')->name('notification-user.')->middleware('auth:api')->group(function () {

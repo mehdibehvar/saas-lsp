@@ -21,7 +21,8 @@ class MassJsonTransformer extends BaseResourceTransformer
             'users' => !empty($this->resource->user_ids)
                 ? User::query()
                     ->whereIn('id', $this->resource->user_ids)
-                    ->pluck('display_name', 'id')
+                    ->get(['id', 'display_name', 'real_name'])
+                    ->pluck('full_name', 'id')
                     ->toArray()
                 : [],
         ];

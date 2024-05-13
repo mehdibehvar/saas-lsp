@@ -13,7 +13,7 @@
             <div class="list-col sm">
                 <div class="progress-section">
                     <div class="header">
-                        <small class="subtitle">{{ to_persian($notification->notifiers_count) }} از</small>
+                        <small class="subtitle">{{ to_persian($notification->recipients_count) }} از</small>
                         <small class="subtitle">٪{{ to_persian($notification->percentage_notification_sent) }}</small>
                     </div>
                     <div class="progress sm">
@@ -34,7 +34,7 @@
                 <small class="subtitle">{{ to_persian($notification->failed_count) }}</small>
             </div>
             <div class="list-col sm text-center align-items-center">
-                <small class="subtitle">{{ $notification->last_sent_notifier }}</small>
+                <small class="subtitle">{{ $notification->last_sent_notify }}</small>
             </div>
         </div>
         <div class="d-flex align-items-center">

@@ -31,6 +31,7 @@ use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
+use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Log;
@@ -114,7 +115,7 @@ class PaymentController extends BaseClientAPIController
             ->setQuantity($request->get('quantity', 1))
             ->setHidden(true)
         ;
-        if (!$gateway->isInstallmentPaymentAvailable()) {
+        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway)) {
             $cartData->setCouponLabel($request->get('coupon'));
         }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');

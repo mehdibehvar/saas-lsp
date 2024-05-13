@@ -1,16 +1,31 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+use App\Modules\OKB\Entities\OKBReply;
+use App\Modules\OKB\Entities\OKBTopic;
+use App\Modules\OKB\Http\Controllers\OKBReplyController;
 use App\Modules\OKB\Http\Controllers\OKBReportController;
 use App\Modules\OKB\Http\Controllers\OKBSettingsController;
-use Illuminate\Support\Facades\Route;
-use App\Modules\OKB\Entities\OKBReply;
-use App\Modules\OKB\Http\Controllers\OKBReplyController;
 use App\Modules\OKB\Http\Controllers\OKBTopicController;
-use App\Modules\OKB\Entities\OKBTopic;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('okb/topic')
     ->name('okb.topic.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('list', [OKBTopicController::class, 'list'])
             ->can('viewAny', OKBTopic::class)
             ->name('list');
@@ -45,7 +60,7 @@ Route::prefix('okb/topic')
     });
 
 Route::prefix('okb')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('reports', [OKBReportController::class, 'screen'])
             ->name('okb.reports');
 
@@ -68,17 +83,17 @@ Route::prefix('okb')
 // Replies routes
 Route::prefix('okb/topic/{topic}')
     ->name('okb.topic.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('reply', [OKBReplyController::class, 'reply'])
             ->can('create', OKBReply::class.',topic')
             ->name('reply');
 
         Route::post('{reply}/edit', [OKBReplyController::class, 'update'])
-            ->can('update', OKBReply::class.',topic,reply')
+            ->can('update', OKBReply::class.',reply')
             ->name('reply.update');
 
         Route::post('{reply}/delete', [OKBReplyController::class, 'delete'])
-            ->can('delete', OKBReply::class.',topic,reply')
+            ->can('delete', OKBReply::class.',reply')
             ->name('reply.delete');
 
         Route::post('{reply}/verify', [OKBReplyController::class, 'verify'])
@@ -86,6 +101,6 @@ Route::prefix('okb/topic/{topic}')
             ->name('reply.verify');
 
         Route::post('{reply}/like', [OKBReplyController::class, 'like'])
-            ->can('like', OKBReply::class.',topic,reply')
+            ->can('like', OKBReply::class.',reply')
             ->name('reply.like');
     });

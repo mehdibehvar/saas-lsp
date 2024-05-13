@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Support\Policies;
 
 use App\Core\Access\Enums\RoleLevel;
@@ -13,15 +28,39 @@ class TopicPolicy extends Policy
 {
     protected string $module = 'support';
 
-    public function isOwner(User $user, BaseModel $entity): bool
+    public function viewAny(User $user): AccessResponse
     {
-        /** @var Topic $entity */
-        return $entity->creator_id == $user->id;
+        return AccessResponse::allow();
     }
 
-    public function close(User $user, Topic $topic)
+    public function create(User $user): AccessResponse
     {
-        return has_min_access(RoleLevel::Editor, $this->module, $user) || $topic->creator_id == $user->id
+        return AccessResponse::allow();
+    }
+
+    public function like(User $user, BaseModel $entity)
+    {
+        return AccessResponse::allow();
+    }
+
+    public function view(User $user, BaseModel $entity): AccessResponse
+    {
+        return AccessResponse::allow();
+    }
+
+    public function isOwner(User $user, BaseModel $entity): bool
+    {
+        // @var Topic $entity
+        return $entity->creator_id === $user->id;
+    }
+
+    public function close(User $user, BaseModel $entity)
+    {
+        if ($this->isOwner($user, $entity)) {
+            return AccessResponse::allow();
+        }
+
+        return has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 }

@@ -15,10 +15,10 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\EventNotification;
-use App\Core\Notify\Http\Controllers\MassNotificationController;
+use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Http\Controllers\EventNotificationController;
+use App\Core\Notify\Http\Controllers\MassNotificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/event-notifications')

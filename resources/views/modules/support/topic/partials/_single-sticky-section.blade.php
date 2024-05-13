@@ -4,7 +4,7 @@
             <div class="{{ $topic->status->isClosed() ? 'col-12' : 'col-6' }}">
                 <a href="#form" class="btn-primary w-100 d-none d-lg-inline-flex">ارسال پاسخ جدید</a>
             </div>
-            @if(!$topic->status->isClosed())
+            @if($userCanEditTopics && !$topic->status->isClosed())
                 <div class="col-6">
                     <a href="#" class="btn-danger w-100 d-none d-lg-inline-flex" data-jsc="modal#action-modal"
                        data-modal='{"action":"{{ safe_route('support.topic.close', $topic->id) }}","header":"بستن تاپیک","message":"آیا قصد دارید این تاپیک را ببندید؟","btn":"بستن"}'>بستن
@@ -49,7 +49,7 @@
                 </div>
             </div>
         </section>
-        @if($relatedTopics->count() > 0)
+        @if(isset($relatedTopics) && $relatedTopics->count() > 0)
             <section>
                 <div class="header">
                     <span class="title text-secondary-50">تاپیک‌های مرتبط</span>

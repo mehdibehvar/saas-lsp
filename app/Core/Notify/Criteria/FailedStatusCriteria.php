@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Criteria;
 
-use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Models\BaseModel;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
@@ -31,6 +31,6 @@ class FailedStatusCriteria implements CriteriaInterface
      */
     public function apply($model, RepositoryInterface $repository): mixed
     {
-        return $model->where('status', '=', NotificationUserStatus::FAILED);
+        return $model->where('status', '=', NotificationRecipientStatus::FAILED);
     }
 }

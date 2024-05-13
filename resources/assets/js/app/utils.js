@@ -9,6 +9,11 @@ export const Utils = {
         if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
             return false;
         }
+        if (ajaxForm.form.data("confirm") === 1) {
+            if (!confirm("آیا از انجام این مورد مطمئن هستید؟")) {
+                return false;
+            }
+        }
         ajaxForm.beforeFilesUpload(function () {
             let closure = ajaxForm.form.data("before-send");
             if (closure && window[closure]) {

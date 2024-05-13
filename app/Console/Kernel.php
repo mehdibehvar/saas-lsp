@@ -83,7 +83,6 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
 
         $schedule
@@ -153,10 +152,6 @@ class Kernel extends ConsoleKernel
             ->name('Job position fetch')
             ->withoutOverlapping()
         ;
-
-        $this->runDefaultQueue($schedule);
-        $this->runPrepareNotificationQueue($schedule);
-        $this->runSendNotificationQueue($schedule);
     }
 
     /**
@@ -167,78 +162,5 @@ class Kernel extends ConsoleKernel
         $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
-    }
-
-    private function runDefaultQueue(Schedule $schedule): void
-    {
-        $this->runQueue($schedule, 'default');
-    }
-
-    private function runPrepareNotificationQueue(Schedule $schedule): void
-    {
-        $this->runQueue($schedule, 'prepare-notification');
-    }
-
-    private function runSendNotificationQueue(Schedule $schedule): void
-    {
-        $this->runQueue($schedule, 'send-notification');
-    }
-
-    private function runQueue(Schedule $schedule, string $queue): void
-    {
-        $schedule->call(fn () => $this->queueHandler($queue))
-            ->name("monitor_queue_listener_{$queue}")
-            ->everyMinute()
-        ;
-    }
-
-    private function queueHandler(string $queue): void
-    {
-        $cacheFile    = base_path('queue.pid');
-        $cacheContent = $this->getCacheContent($cacheFile);
-
-        $needToBeRunAgain = $this->checkProcessStatus($cacheContent, $queue);
-
-        if ($needToBeRunAgain) {
-            $this->runQueueListener($queue);
-        }
-    }
-
-    private function getCacheContent(string $cacheFile): array
-    {
-        if (file_exists($cacheFile)) {
-            return json_decode(file_get_contents($cacheFile), true) ?: [];
-        }
-
-        return [];
-    }
-
-    private function checkProcessStatus(array $cacheContent, string $queue): bool
-    {
-        if (isset($cacheContent[$queue])) {
-            $processId = $cacheContent[$queue];
-
-            return empty(exec("ps -p {$processId} --no-heading | awk '{print $1}'"));
-        }
-
-        return true;
-    }
-
-    private function runQueueListener(string $queue): void
-    {
-        $basePath = base_path();
-        $command  = "/usr/bin/php -c {$basePath}/php.ini {$basePath}/artisan queue:listen";
-        $command .= " --queue={$queue} --tries=3 > /dev/null & echo $!";
-        $processId = exec($command);
-
-        $this->updateCacheFile($queue, $processId);
-    }
-
-    private function updateCacheFile(string $queue, string $processId): void
-    {
-        $cacheFile            = base_path('queue.pid');
-        $cacheContent         = $this->getCacheContent($cacheFile);
-        $cacheContent[$queue] = $processId;
-        file_put_contents($cacheFile, json_encode($cacheContent));
     }
 }

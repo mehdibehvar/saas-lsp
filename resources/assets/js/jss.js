@@ -67,6 +67,7 @@ import './app/utilities/video-drm-text';
 /////utilities
 import './app/utilities/otp-paste-event.js'
 // import './app/utilities/btn-disable-timer.js'
+import './app/utilities/prevent-lazy-loading.js'
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;

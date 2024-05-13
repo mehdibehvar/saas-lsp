@@ -78,9 +78,9 @@ class AppServiceProvider extends ServiceProvider
         //            'lms_product_items' => ProductItem::class,
         //        ]);
 
-        #######################################################################
-        # WARNING: never put static here! macro can not access static function
-        #######################################################################
+        // ######################################################################
+        // WARNING: never put static here! macro can not access static function
+        // ######################################################################
         Vite::macro('image', function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
@@ -153,5 +153,10 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             \URL::forceScheme('https');
         }
+    }
+    
+    private function switchToActiveDatabase(): void
+    {
+        Switcher::databases()->applyActiveDatabase();
     }
 }
