@@ -32,8 +32,12 @@ RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - \
     nodejs \
     yarn
 
+COPY ./docker/install_extensions.sh /var/www
+RUN chmod +x install_extensions.sh && \
+    sh install_extensions.sh
+
 # Install PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring zip exif pcntl gd gmp \
+RUN docker-php-ext-install mbstring zip exif pcntl gd gmp \
     && docker-php-ext-configure gd --with-freetype --with-jpeg
 
 # Install Composer
