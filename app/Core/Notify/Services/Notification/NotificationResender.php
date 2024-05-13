@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification;
 
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Http\Resources\API\V1\NotificationUserResource;
 use App\Core\Notify\Jobs\SendNotificationJob;
 
@@ -28,16 +28,16 @@ class NotificationResender
     ) {
     }
 
-    public function resend(NotificationUser $notificationUser)
+    public function resend(NotificationRecipient $notificationRecipient)
     {
-        if ($notificationUser->isLastTryTimePast() || $notificationUser->isReachToMaxTryCount()) {
-            return NotificationUserResource::make($notificationUser);
+        if ($notificationRecipient->isLastTryTimePast() || $notificationRecipient->isReachToMaxTryCount()) {
+            return NotificationUserResource::make($notificationRecipient);
         }
 
-        $this->statusUpdater->toTryingToSend($notificationUser->id);
-        SendNotificationJob::dispatch($notificationUser, $notificationUser->template);
-        $notificationUser->fresh(['notification']);
+        $this->statusUpdater->toTryingToSend($notificationRecipient->id);
+        SendNotificationJob::dispatch($notificationRecipient, $notificationRecipient->template);
+        $notificationRecipient->fresh(['notification']);
 
-        return NotificationUserResource::make($notificationUser);
+        return NotificationUserResource::make($notificationRecipient);
     }
 }

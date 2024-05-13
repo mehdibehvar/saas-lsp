@@ -59,6 +59,7 @@
         "barryvdh/laravel-debugbar": "^3.6",
         "barryvdh/laravel-ide-helper": "^2.13",
         "fakerphp/faker": "^1.9.1",
+        "imanghafoori/eloquent-mockery": "dev-main",
         "imanghafoori/laravel-microscope": "^1.0",
         "laravel/pint": "^1.0",
         "mockery/mockery": "^1.4.4",

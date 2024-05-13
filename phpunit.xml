@@ -14,6 +14,16 @@
         <testsuite name="Feature">
             <directory suffix="Test.php">./app/Modules/*/Tests/Feature</directory>
         </testsuite>
+
+        <testsuite name="CoreUnit">
+            <directory suffix="Test.php">./app/Core/*/Tests/Unit</directory>
+        </testsuite>
+        <testsuite name="CoreIntegration">
+            <directory suffix="Test.php">./app/Core/*/Tests/Integration</directory>
+        </testsuite>
+        <testsuite name="CoreFeature">
+            <directory suffix="Test.php">./app/Core/*/Tests/Feature</directory>
+        </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
         <include>

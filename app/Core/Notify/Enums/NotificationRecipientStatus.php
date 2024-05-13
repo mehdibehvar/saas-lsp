@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Enums;
 
-enum NotificationUserStatus: int
+enum NotificationRecipientStatus: int
 {
     case INIT = 0;
 
@@ -34,12 +34,12 @@ enum NotificationUserStatus: int
     public function toPersian(): array|string
     {
         return match ($this) {
-            NotificationUserStatus::INIT           => __('Notification::statuses.init'),
-            NotificationUserStatus::QUEUED         => __('Notification::statuses.queued'),
-            NotificationUserStatus::SENT           => __('Notification::statuses.sent'),
-            NotificationUserStatus::READ           => __('Notification::statuses.read'),
-            NotificationUserStatus::FAILED         => __('Notification::statuses.failed'),
-            NotificationUserStatus::TRYING_TO_SEND => __('Notification::statuses.trying_to_send'),
+            self::INIT           => __('Notification::statuses.init'),
+            self::QUEUED         => __('Notification::statuses.queued'),
+            self::SENT           => __('Notification::statuses.sent'),
+            self::READ           => __('Notification::statuses.read'),
+            self::FAILED         => __('Notification::statuses.failed'),
+            self::TRYING_TO_SEND => __('Notification::statuses.trying_to_send'),
         };
     }
 }

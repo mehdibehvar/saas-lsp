@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Database\factories;
 
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Entities\NotificationRecipient;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class NotificationUserFactory extends Factory
@@ -27,7 +27,7 @@ class NotificationUserFactory extends Factory
      *
      * @var string
      */
-    protected $model = NotificationUser::class;
+    protected $model = NotificationRecipient::class;
 
     /**
      * Define the model's default state.

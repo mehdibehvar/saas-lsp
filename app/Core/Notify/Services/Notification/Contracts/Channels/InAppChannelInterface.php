@@ -17,11 +17,11 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Services\Notification\Contracts\Channels;
 
-use App\Core\Notify\DTOs\AnonymousNotification;
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Services\Notification\Contracts\InAppTemplateInterface;
 
 interface InAppChannelInterface
 {
-    public function sendInApp(AnonymousNotification|NotificationUser $notification, InAppTemplateInterface $template);
+    public function sendInApp(NotificationRecipientDto|NotificationRecipient $notification, InAppTemplateInterface $template);
 }

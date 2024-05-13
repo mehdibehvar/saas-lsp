@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification;
 
-use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Jobs\SendAnonymousNotificationJob;
 use Exception;
@@ -25,12 +25,12 @@ use Illuminate\Support\Facades\Log;
 
 class AnonymousNotification
 {
-    public static function send(AnonymousNotificationDto $anonymousNotificationDto): void
+    public static function send(NotificationRecipientDto $recipientNotificationDto): void
     {
-        SendAnonymousNotificationJob::dispatch($anonymousNotificationDto);
+        SendAnonymousNotificationJob::dispatch($recipientNotificationDto);
     }
 
-    public static function sendNow(AnonymousNotificationDto $data): bool
+    public static function sendNow(NotificationRecipientDto $data): bool
     {
         try {
             $content = $data->getContent();

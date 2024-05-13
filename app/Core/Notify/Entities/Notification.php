@@ -47,7 +47,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read array $channels
  *
  * Relations
- * @property Collection<NotificationUser> $notifiers
+ * @property Collection<NotificationRecipient> $recipients
  * @property Collection<NotificationItem> $items
  */
 class Notification extends BaseModel
@@ -85,9 +85,9 @@ class Notification extends BaseModel
         return $this->last_try_time->isPast();
     }
 
-    public function notifiers(): HasMany
+    public function recipients(): HasMany
     {
-        return $this->hasMany(NotificationUser::class, 'notification_id');
+        return $this->hasMany(NotificationRecipient::class, 'notification_id');
     }
 
     public function items(): HasMany

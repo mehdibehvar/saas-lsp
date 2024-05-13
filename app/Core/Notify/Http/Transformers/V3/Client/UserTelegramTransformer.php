@@ -2,10 +2,10 @@
 
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Item;
 use App\Core\Notify\Entities\UserTelegram;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class UserTelegramTransformer extends BaseTransformer
 {

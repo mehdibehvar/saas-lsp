@@ -71,4 +71,8 @@ class AnonymousNotification
         return $this->inputs[NotificationChannel::TELEGRAM->value];
     }
 
+    public function getAllRecipientData()
+    {
+        return $this->getInputs();
+    }
 }

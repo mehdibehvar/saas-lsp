@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,7 +25,7 @@ class HlmsCourseSelector extends BaseSelector
     public function getPaginateItems(int $perPage, ?string $searchKey = null): array
     {
         $data        = [];
-        $courseTable = (new Course)->getTable();
+        $courseTable = (new Course())->getTable();
         $result      = Course::search($searchKey)
             ->select(['id', 'name_fa as title'])
             ->paginate($perPage)
@@ -42,7 +42,7 @@ class HlmsCourseSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $courseTable = (new Course)->getTable();
+        $courseTable = (new Course())->getTable();
         $data   = [];
         $result = Course::query()
             ->select(['id as key', 'name_fa as value'])

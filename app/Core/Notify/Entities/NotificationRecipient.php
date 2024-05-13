@@ -19,7 +19,7 @@ namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Database\factories\NotificationUserFactory;
 use App\Core\Notify\Enums\NotificationStatus;
-use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -40,6 +40,7 @@ use Illuminate\Support\Carbon;
  * @property int $try_count
  * @property string $error
  * @property NotificationStatus $status
+ * @property array $recipient_data
  *
  * Dates
  * @property ?Carbon $sent_at
@@ -57,17 +58,18 @@ use Illuminate\Support\Carbon;
  * @property-read NotificationItem $item
  * @property-read User $user
  */
-class NotificationUser extends BaseModel
+class NotificationRecipient extends BaseModel
 {
     use HasFactory;
     use SoftDeletes;
 
     protected $guarded = ['id'];
 
-    protected $table = 'notify_notifications_users';
+    protected $table = 'notify_notifications_recipients';
 
     protected $casts = [
-        'status' => NotificationUserStatus::class,
+        'status' => NotificationRecipientStatus::class,
+        'recipient_data' => 'array',
     ];
 
     protected $dates = [
@@ -89,6 +91,19 @@ class NotificationUser extends BaseModel
     public function getTemplateAttribute()
     {
         return decrypt($this->attributes['template']);
+    }
+
+    public function getAllRecipientData(): array
+    {
+        return array_merge(
+            [
+                'email' => $this->email,
+                'mobile' => $this->mobile,
+                'telegram_chat_id' => $this->telegram_chat_id,
+                'user_id' => $this->user_id,
+            ],
+            $this->recipient_data
+        );
     }
 
     public function isReachToMaxTryCount(): bool

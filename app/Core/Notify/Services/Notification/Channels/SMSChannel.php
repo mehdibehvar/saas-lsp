@@ -18,8 +18,8 @@ declare(strict_types=1);
 namespace App\Core\Notify\Services\Notification\Channels;
 
 use App\Core\General\Utilities\CustomValidator;
-use App\Core\Notify\DTOs\AnonymousNotification;
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
@@ -38,15 +38,17 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
     }
 
     public function send(
-        AnonymousNotification|NotificationUser $notification,
-        BaseNotificationTemplate $template
+        NotificationRecipientDto|NotificationRecipient $notification,
+        BaseNotificationTemplate                       $template
     ): bool {
+        $template->setRecipientData($notification->getAllRecipientData());
+
         return $this->sendSMS($notification, $template);
     }
 
     public function sendSMS(
-        AnonymousNotification|NotificationUser $notification,
-        SMSTemplateInterface $template
+        NotificationRecipientDto|NotificationRecipient $notification,
+        SMSTemplateInterface                           $template
     ): bool {
         $mobile = $this->getMobile($notification);
         if (! CustomValidator::isMobileValid($mobile)) {
@@ -109,11 +111,12 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
     }
 
     private function getMobile(
-        AnonymousNotification|NotificationUser $notification
+        NotificationRecipientDto|NotificationRecipient $notification
     ): string {
-        if ($notification instanceof AnonymousNotification) {
+        if ($notification instanceof NotificationRecipientDto) {
             return $notification->getMobile();
         }
-        return $notification->user === null ? $notification->mobile : $notification->user->mobile;
+
+        return $notification->mobile !== null ? $notification->mobile : ($notification->user->mobile ?? '');
     }
 }

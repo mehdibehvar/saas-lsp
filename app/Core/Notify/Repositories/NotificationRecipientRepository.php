@@ -19,12 +19,12 @@ namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Criteria\FailedStatusCriteria;
 use App\Core\Notify\Criteria\NotificationUser\RetryableNotificationUserCriteria;
-use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Entities\NotificationRecipient;
+use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Repositories\BaseRepository;
 use Prettus\Repository\Exceptions\RepositoryException;
 
-class NotificationUserRepository extends BaseRepository
+class NotificationRecipientRepository extends BaseRepository
 {
     private array $filters = [
         'notification.visibility',
@@ -40,7 +40,7 @@ class NotificationUserRepository extends BaseRepository
 
     public function model(): string
     {
-        return NotificationUser::class;
+        return NotificationRecipient::class;
     }
 
     /**
@@ -50,7 +50,7 @@ class NotificationUserRepository extends BaseRepository
     {
         return $this->newQuery()
             ->where($column, $id)
-            ->whereNot('status', NotificationUserStatus::SENT)
+            ->whereNot('status', NotificationRecipientStatus::SENT)
             ->count() === 0;
     }
 

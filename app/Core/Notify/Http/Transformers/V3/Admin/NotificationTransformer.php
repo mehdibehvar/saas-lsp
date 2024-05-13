@@ -2,17 +2,15 @@
 
 namespace App\Core\Notify\Http\Transformers\V3\Admin;
 
+use App\Core\Notify\Entities\Notification;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Http\Transformers\V3\Admin\NotificationUserTransformer;
-use App\Core\Notify\Http\Transformers\V3\Admin\NotificationTemplateTransformer;
 
 class NotificationTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-        'notifiers',
+        'recipients',
         'template',
     ];
 
@@ -61,11 +59,11 @@ class NotificationTransformer extends BaseTransformer
         'max_try_count',
     ];*/
 
-    public function includeNotifiers(Notification $notification): Collection
+    public function includeRecipients(Notification $notification): Collection
     {
-        $notifiers = $notification->notifiers;
+        $recipients = $notification->recipients;
 
-        return $this->collection($notifiers, new NotificationUserTransformer($this->request), 'notifiers');
+        return $this->collection($recipients, new NotificationUserTransformer($this->request), 'recipients');
     }
 
     public function includeTemplate(Notification $notification): Item

@@ -355,6 +355,6 @@ return [
         ],
     ],
 
-    // 'activator' => 'file',
-    'activator' => 'database',
+     'activator' => 'file',
+    //'activator' => 'database',
 ];
