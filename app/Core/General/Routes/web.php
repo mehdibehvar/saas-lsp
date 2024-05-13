@@ -16,8 +16,13 @@ declare(strict_types = 1);
  */
 
 use App\Core\General\Http\Controllers\AvailableForPurchaseController;
+use App\Core\General\Http\Controllers\ClientCacheController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('app/general/get-available-for-purchase', [AvailableForPurchaseController::class, 'getForSelect'])
     ->name('getAvailableForPurchase')
+;
+
+Route::post('client-cache-cleaner', [ClientCacheController::class, 'cleanCache'])
+    ->name('client.cache.cleaner')
 ;
