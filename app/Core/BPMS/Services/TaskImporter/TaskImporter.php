@@ -147,10 +147,7 @@ class TaskImporter
             }
 
             if (in_array($key, ['mobile', 'owner_mobile']) && !empty($value)) {
-                $mobile = $value;
-                if (strlen($value) === 10) {
-                    $record[$key] = $mobile = "0{$value}";
-                }
+                $record[$key] = $mobile = StringUtility::transformMobile($value);
                 $columnName = $key === 'mobile' ? 'user_id' : 'owner_id';
                 if (empty($recored[$columnName])) {
                     $record[$columnName] = User::query()->where('mobile', $mobile)->first(['id'])?->id;
