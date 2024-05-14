@@ -43,7 +43,7 @@
         </h3>
     </div>
     <div class="col-12">
-        <div class="t-tags compact text-secondary-70">
+        <div class="t-tags compact text-secondary-70 alert light">
             @if(
                 setting('_env_video_streaming_provider') == 'arvan'
                 ||
