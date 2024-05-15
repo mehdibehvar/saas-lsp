@@ -43,13 +43,13 @@
         </h3>
     </div>
     <div class="col-12">
-        <div class="t-tags compact text-secondary-70 alert light">
+        <div class="t-tags compact text-secondary-70">
             @if(
                 setting('_env_video_streaming_provider') == 'arvan'
                 ||
                 env('VIDEO_STREAMING_PROVIDER') == 'arvan'
             )
-                <q class='help player'>
+                <q class='help player alert light'>
                 @if(device_is_mobile())
                 برای جلو یا عقب بردن ۱۰ ثانیه‌ای ویدیو ، دوبار روی سمت چپ یا راست ویدیو کلیک کنید.
                 @else
