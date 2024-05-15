@@ -61,7 +61,6 @@ class CandidateController extends Controller
 
     public function add()
     {
-        $users = User::select(['id', 'display_name'])->latest()->get();
         $candidateType = $this->candidateType;
         return WebResponse::view('modules.survey.candidate.form-add', get_defined_vars());
     }
@@ -77,7 +76,6 @@ class CandidateController extends Controller
 
     public function edit(Candidate $candidate)
     {
-        $users = User::select(['id', 'display_name'])->latest()->get();
         $candidateType = $this->candidateType;
         $selectedEntity = $candidate->entity;
         return WebResponse::view('modules.survey.candidate.form-edit', get_defined_vars());

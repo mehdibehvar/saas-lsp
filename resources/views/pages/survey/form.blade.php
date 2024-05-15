@@ -12,5 +12,6 @@
 
 @endsection
 @section('footer')
+    <script src="{{ Vite::asset('resources/assets/js/validations.js') }}" type="module"></script>
     @include("Script::vue-template")
 @endsection
