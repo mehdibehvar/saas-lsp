@@ -20,6 +20,8 @@ namespace App\Modules\Shop\Entities;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\GalleryImage\Entities\GalleryImage;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Term\Entities\Term;
 use App\Models\BaseModel;
 use App\Modules\Organization\Entities\Organization;
@@ -32,9 +34,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Product extends BaseModel
+class Product extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes;
+    use SoftDeletes, InteractsWithCoreMedia;
 
     protected $table = 'shop_products';
 
@@ -135,5 +137,10 @@ class Product extends BaseModel
                     ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
                     ->orWhere('long_description', 'LIKE', "%{$searchKey}%");
             });
+    }
+
+    public function getModuleName(): string
+    {
+        return 'shop';
     }
 }

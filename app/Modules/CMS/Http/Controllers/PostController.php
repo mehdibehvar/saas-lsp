@@ -18,6 +18,8 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\CreatePostDTO;
@@ -32,7 +34,8 @@ use Symfony\Component\HttpFoundation\Response;
 class PostController extends Controller
 {
     public function __construct(
-        private TermRepository $termRepository
+        private TermRepository $termRepository,
+        private MediaService $mediaService
     ) {}
 
     public function create(Request $request)
@@ -55,6 +58,14 @@ class PostController extends Controller
         ];
 
         $post = Post::query()->create($data);
+
+        if ($createPostDTO->getUniqueId()) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $createPostDTO->getUniqueId(),
+                entityId: $post->id,
+                entityType: 'core_posts'
+            ));
+        }
 
         $this->termRepository->syncTerms(
             $post,

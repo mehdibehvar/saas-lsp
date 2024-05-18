@@ -33,6 +33,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'BPMS'      => ['v3'],
         'Notify'    => ['v3'],
         'Location'  => ['v3'],
+        'Media'      => ['v3'],
     ];
 
     public function map(): void
@@ -73,6 +74,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'CustomStatus/Routes/web.php',
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',
+            'Media/Routes/web.php',
             'Switcher/Routes/web.php'
         ];
 
