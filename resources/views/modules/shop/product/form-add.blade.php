@@ -6,10 +6,13 @@
     @endcomponent
 @endsection
 @section('content')
+@php
+    $unique_id = create_unique_id();
+@endphp
     <div class="dash-content" id="app">
         <v-shop-product-form action-form="create"
                              :statuses='@json($statuses)'
-
+                              unique-id="{{$unique_id}}"
         ></v-shop-product-form>
     </div>
 @endsection

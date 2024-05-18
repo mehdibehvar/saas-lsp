@@ -7,19 +7,21 @@
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <div class="row">
                     <div class="col-lg-6 col-md-8 col-12">
-                        <div class="input-group">
-                            <label style="min-width: auto">تصویر</label>
-                            <label class="btn primary full position-relative" for="file-image">
-                                <span>آپلود</span>
-                                <span class="d-none d-sm-inline-flex"> تصویر</span>
-                                <input type="file" name="banner" id="file-image" class="d-none">
-                            </label>
+                        <div id="app">
+                            <v-uploader
+                             uploader-text="آپلود تصویر"
+                             :simple-uploader="true"
+                             :has-preview="true"
+                             entity-type="bpms_workflows"
+                             collection-name="banner"
+                                entity-id="{{ $workflow->id }}">
+                            </v-uploader>
                         </div>
-                        <img class="mt-4 w-auto" style="max-height:250px;" src="{{ storage_url($workflow->banner_url) }}" alt="{{ $workflow->name_fa }}" />
+                        <img class="mt-4 w-auto" style="max-height:250px;" src="{{ $workflow->banner }}" alt="{{ $workflow->name_fa }}" />
                     </div>
-                    <div class="col-12 ">
-                        <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
-                    </div>
+{{--                    <div class="col-12 ">--}}
+{{--                        <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>--}}
+{{--                    </div>--}}
                 </div>
             </form>
         @else

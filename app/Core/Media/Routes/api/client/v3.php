@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+use App\Core\Media\Http\Controllers\API\V3\Client\ClientMediaController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('media')->name('media.')->group(static function (): void {
+    Route::post('/store-fake', [ClientMediaController::class, 'storeFake'])
+        ->name('fake_store')
+        ->middleware('auth:api');
+    Route::post('/store/{entityType}/{entityId}', [ClientMediaController::class, 'store'])
+        ->name('store')
+        ->middleware('auth:api');
+    Route::put('/update/{uuid}', [ClientMediaController::class, 'update'])
+        ->name('update')
+        ->middleware('auth:api');
+    Route::get('/show/{uuid}', [ClientMediaController::class, 'show'])->name('show');
+    Route::get('/list/{entityType}/{entityId}', [ClientMediaController::class, 'list'])->name('index');
+    Route::delete('/delete/{uuid}', [ClientMediaController::class, 'delete'])
+        ->name('delete')
+        ->middleware('auth:api');
+    Route::delete('/clear/{entityType}/{entityId}', [ClientMediaController::class, 'clear'])
+        ->name('clear')
+        ->middleware('auth:api');
+});

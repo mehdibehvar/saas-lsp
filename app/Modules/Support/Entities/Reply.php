@@ -3,6 +3,8 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -34,9 +36,9 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
  * @property Topic $topic
  * @property-read User $replier
  */
-class Reply extends BaseModel
+class Reply extends BaseModel implements HasCoreMedia
 {
-    use HasAttachment, HasFactory;
+    use HasAttachment, HasFactory, InteractsWithCoreMedia;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -146,5 +148,10 @@ class Reply extends BaseModel
         return Attribute::make(
             get: fn(string $value) => html_anti_xss($value),
         );
+    }
+
+    public function getModuleName(): string
+    {
+        return 'support';
     }
 }

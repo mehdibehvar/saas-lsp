@@ -19,6 +19,8 @@ namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Entities\Persona;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
@@ -35,13 +37,14 @@ use Illuminate\Support\Facades\Storage;
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Hook extends BaseModel
+class Hook extends BaseModel implements HasCoreMedia
 {
     use DatesInFa;
     use HasAttachment;
     use HasFactory;
     use HasTerm;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $guarded = [];
 
@@ -152,5 +155,10 @@ class Hook extends BaseModel
     protected static function newFactory()
     {
         return HooksFactory::new();
+    }
+
+    public function getModuleName(): string
+    {
+        return 'cms';
     }
 }

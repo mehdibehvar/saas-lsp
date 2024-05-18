@@ -2,6 +2,8 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Jobs\CompleteImportUsers;
@@ -32,6 +34,12 @@ use League\Csv\UnavailableStream;
 
 class UserController extends Controller
 {
+    public function __construct(
+        private MediaService $mediaService
+    )
+    {
+    }
+
     public function me(Request $request)
     {
         return WebResponse::view('modules.me.profile.base');
@@ -93,6 +101,14 @@ class UserController extends Controller
         }
         $createdUser->save();
 
+        if ($validator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $validator->get('unique_id'),
+                entityId: $createdUser->id,
+                entityType: 'users'
+            ));
+        }
+
         event(new UserRegistered($createdUser));
 
         $employeeService = new EmployeeService($createdUser, EmployeeDTO::fromRequest($request));
@@ -100,7 +116,7 @@ class UserController extends Controller
         if ($validator->get('send_login_info')) {
             $createdUser->notify(new UserRegistrationSMSNotification((string)$validator->get('mobile'), $password));
         }
-        $avatar->setAfterResponse($createdUser);
+//        $avatar->setAfterResponse($createdUser);
 
         return JsonResponse::success('کاربر ایجاد شد');
     }

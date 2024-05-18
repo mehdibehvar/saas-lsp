@@ -22,6 +22,10 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\Support\Database\Factories\TopicFactory;
@@ -81,12 +85,13 @@ use Illuminate\Support\Carbon;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Topic extends BaseModel implements HasAttachmentContract
+class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use Sluggable;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'support_topics';
 
@@ -175,9 +180,19 @@ class Topic extends BaseModel implements HasAttachmentContract
         return $this;
     }
 
-    public function reply(User $replier, string $content, ?Attachment $attachment = null): Reply
+    public function reply(User $replier, string $content, ?Attachment $attachment = null, ?string $uniqueId = null): Reply
     {
-        return Reply::new ($this, $replier, $content, $attachment);
+        $reply = Reply::new ($this, $replier, $content, $attachment);
+        if ($uniqueId) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $uniqueId,
+                entityId: $reply->id,
+                entityType: 'support_replies'
+            ));
+        }
+
+        return $reply;
     }
 
     // Relations
@@ -241,5 +256,10 @@ class Topic extends BaseModel implements HasAttachmentContract
     protected static function newFactory()
     {
         return TopicFactory::new ();
+    }
+
+    public function getModuleName(): string
+    {
+        return 'support';
     }
 }

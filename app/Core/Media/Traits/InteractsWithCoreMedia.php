@@ -1,0 +1,133 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Media\Traits;
+
+use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Security\FileSecurity;
+use Illuminate\Support\Facades\Storage;
+use Spatie\MediaLibrary\InteractsWithMedia as InteractsWithMediaLibrary;
+use Spatie\MediaLibrary\MediaCollections\FileAdder;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
+use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+
+trait InteractsWithCoreMedia
+{
+    use InteractsWithMediaLibrary {
+        addMedia as protected addMediaLibrary;
+    }
+
+
+    public function registerMediaCollections(): void
+    {
+        $this
+            ->addMediaCollection(MediaCollectionEnum::BANNER->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::LOGO->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::DOCUMENT->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::AVATAR->value)
+            ->singleFile();
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        list($originalWidth, $originalHeight) = $this->getOriginalSizes($media);
+        list($mediumHeight, $mediumWidth)     = $this->getMediumSizes($originalWidth, $originalHeight);
+        list($smallHeight, $smallWidth)       = $this->getSmallSizes($originalWidth, $originalHeight);
+
+        $this->addMediaConversion(MediaConversionEnum::MEDIUM_THUMBNAIL->value)
+            ->performOnCollections(...MediaCollectionEnum::getImageConversionableCollections())
+            ->height($mediumHeight)
+        ;
+        $media->setCustomProperty('thumbnail_medium_height', $mediumHeight)
+            ->setCustomProperty('thumbnail_medium_width', $mediumWidth)
+        ;
+
+        $this->addMediaConversion(MediaConversionEnum::SMALL_THUMBNAIL->value)
+            ->performOnCollections(...MediaCollectionEnum::getImageConversionableCollections())
+            ->height($smallHeight)
+        ;
+        $media->setCustomProperty('thumbnail_small_height', $smallHeight)
+            ->setCustomProperty('thumbnail_small_width', $smallWidth)
+        ;
+    }
+
+    public function addMedia($file): FileAdder
+    {
+        if ($file instanceof UploadedFile) {
+            // move file from /tmp to tmp driver
+            Storage::disk('tmp')->putFileAs('', $file, $file->getClientOriginalName());
+
+            // Get file path from tmp driver
+            $tmpFilePath = Storage::disk('tmp')->path($file->getClientOriginalName());
+
+            $tmpFile = new File($tmpFilePath);
+
+            // Validate file
+            FileSecurity::setFile(new FileSecurityDTO(
+                file: $file,
+                tmpFile: $tmpFile
+            ))->runDefault();
+
+            // Remove tmp file after validation
+            Storage::disk('tmp')->delete($file->getClientOriginalName());
+        }
+
+        return $this->addMediaLibrary($file);
+    }
+
+    private function getOriginalSizes(?Media $media = null): array
+    {
+        return [
+            $media?->getCustomProperty('width')  ?? 0, // width
+            $media?->getCustomProperty('height') ?? 0, // height
+        ];
+    }
+
+    private function getMediumSizes($originalWidth, $originalHeight): array
+    {
+        if (0 === $originalWidth || 0 === $originalHeight) {
+            return [0, 0];
+        }
+        $mediumHeight = config('media.drivers.media-library.conversions.medium_thumbnail.height');
+        $mediumWidth  = (int) (($mediumHeight / $originalHeight) * $originalWidth);
+
+        return [$mediumHeight, $mediumWidth];
+    }
+
+    private function getSmallSizes($originalWidth, $originalHeight): array
+    {
+        if (0 === $originalWidth || 0 === $originalHeight) {
+            return [0, 0];
+        }
+        $smallHeight = config('media.drivers.media-library.conversions.small_thumbnail.height');
+        $smallWidth  = (int) (($smallHeight / $originalHeight) * $originalWidth);
+
+        return [$smallHeight, $smallWidth];
+    }
+}

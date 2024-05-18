@@ -37,6 +37,8 @@ class CreateOrUpdateProductDTO
 
     private ?array $recommendedProducts;
 
+    private ?string $uniqueId;
+
     public static function fromRequest(array $data): self
     {
         $productDTO          = new self();
@@ -51,6 +53,7 @@ class CreateOrUpdateProductDTO
             $data['brand']['id']                                                                              ?? null;
         $productDTO->shortDescription    = $data['short_description']                                         ?? null;
         $productDTO->longDescription     = $data['long_description']                                          ?? null;
+        $productDTO->uniqueId = $data['unique_id'] ?? null;
         // $productDTO->recommendedProducts =
         // self::filterRecommendedProducts($data['recommended_products'])     ?? null;
 
@@ -130,6 +133,11 @@ class CreateOrUpdateProductDTO
     public function getLongDescription(): ?string
     {
         return $this->longDescription['full'];
+    }
+
+    public function getUniqueId(): ?string
+    {
+        return $this->uniqueId;
     }
 
     public static function filterRecommendedProducts(mixed $recommendedProducts): ?array

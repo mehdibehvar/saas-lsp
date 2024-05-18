@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-<div class="dash-content p-stable">
+<div class="dash-content p-stable" id="app">
     <section class="parent">
         <form class="ajax-form row" data-jsc="ajax-form" method="post"
         action="{{ safe_route('portfolio.api.admin.v3.portfolio.update', $transformer['portfolio']->id) }}" data-after-success="refresh">
@@ -126,7 +126,7 @@
                 </div>
             </section>
         </div>
-        <div class="col-12 col-xl-3">
+        <div class="col-12 col-xl-3" >
             <section class="parent radius min-h-fit full--xl">
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
@@ -171,14 +171,18 @@
                                         alt="دانلود فایل">
                                 </a>
                             </div>
-                            <div class="col-6">
-                                <label class="btn sm w-100 position-relative" for="file-thumbnail">
-                                    <i class="si-folder-upload"></i>
-                                    انتخاب فایل
-                                    <input type="file" name="thumbnail" id="file-thumbnail" class="d-none">
-                                </label>
+                            <div class="col-12" >
+                                <v-uploader 
+                                :simple-uploader="true"
+                                :has-drop-zone="false"
+                                :has-preview="true" 
+                                thumb-class="full-width"
+                                 entity-type="portfolio_projects"
+                                 entity-id="{{$transformer['portfolio']->id}}"
+                                 >
+                               </v-uploader>
                             </div>
-                            <div class="col-6">
+                            <div class="col-12">
                                 <a href="{{ storage_url($transformer['portfolio']->thumbnail_uri) }}" target="_blank"
                                     class="btn btn-success sm w-100">
                                     <i class="si-folder-download"></i>
@@ -198,11 +202,16 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <label class="btn sm w-100 position-relative">
-                                    <i class="si-play-circle"></i>
-                                    انتخاب ویدیو
-                                    <input type="file" name="video" id="file-video" class="d-none">
-                                </label>
+                                <v-uploader 
+                                :simple-uploader="true"
+                                :has-drop-zone="false"
+                                :has-preview="true" 
+                                 entity-type="portfolio_projects"
+                                 entity-id="{{$transformer['portfolio']->id}}"
+                                 thumb-class="full-width"
+                                 collection-name="videos">
+                                 >
+                               </v-uploader>
                             </div>
                             @if (!empty($transformer['portfolio']->video_uri))
                                 <div class="col-12">
@@ -247,7 +256,7 @@
                 </div>
 
                 <div class="content padding-x tab-content active" data-jsc="tabs">
-                    <form method="post"
+                    {{-- <form method="post"
                         action="{{ safe_route('portfolio.api.admin.v3.portfolio.gallery', $transformer['portfolio']->id) }}"
                         data-jsc="ajax-form" data-after-success="replace" data-target="#gallery-file-section">
                         @csrf
@@ -262,8 +271,11 @@
                             </label>
                             <button type="submit" class="text-primary">آپلود</button>
                         </div>
-                    </form>
-                    <div id="gallery-file-section" data-s_url="{{ storage_url('') }}">
+                    </form> --}}
+                    <v-uploader  :has-gallerylistrow="true" clear-media="0"
+                    :has-drop-zone="false" entity-type="cms_hooks" entity-id="1">
+                   </v-uploader>
+                    {{-- <div id="gallery-file-section" data-s_url="{{ storage_url('') }}">
                         <div class="mt-4 overflow-x-scroll">
                             <div class="list-row head">
                                 <div class="content align-items-center">
@@ -279,7 +291,7 @@
                                 @relativeInclude('partials._gallery', ['galleries' => $transformer['gallery']])
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
                 </div>
 
             </section>

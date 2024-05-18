@@ -21,6 +21,7 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
 use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\PostUpdatePartialDTO;
@@ -36,7 +37,8 @@ use Symfony\Component\HttpFoundation\Response;
 class PostUpdateController
 {
     public function __construct(
-        private TermRepository $termRepository
+        private TermRepository $termRepository,
+        private readonly MediaService $mediaService
     ) {}
 
     public function update(Request $request, Post $post)
@@ -64,11 +66,17 @@ class PostUpdateController
             $htmlResponse['html'] = "<div class='alert bg-secondary-85 mb-2'><i class='si-info'></i>{$text}</div>";
         }
 
-        if ($partialUpdateDto->getThumbnail()) {
-            $thumbnailFullUrl     = $postPartialUpdate->updateThumbnail();
-            $htmlResponse['html'] = "<img class='mt-3 radius-3' width='250' src='{$thumbnailFullUrl}'>";
-        }
+//        if ($partialUpdateDto->getThumbnail()) {
+//            dd($partialUpdateDto->getThumbnail());
+//            $thumbnailFullUrl     = $postPartialUpdate->updateThumbnail();
+//            $htmlResponse['html'] = "<img class='mt-3 radius-3' width='250' src='{$thumbnailFullUrl}'>";
+//        }
 
+//        if ($partialUpdateDto->getThumbnail()) {
+//            $thumbnailFullUrl     = $postPartialUpdate->updateThumbnail();
+//            $htmlResponse['html'] = "<img class='mt-3 radius-3' width='250' src='{$thumbnailFullUrl}'>";
+//        }
+//
         if ($partialUpdateDto->getStatus()) {
             $postPartialUpdate->updateStatus();
         }

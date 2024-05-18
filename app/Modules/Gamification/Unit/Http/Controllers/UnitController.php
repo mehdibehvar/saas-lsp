@@ -69,18 +69,18 @@ class UnitController extends Controller
         $unit->is_active   = isset($data['is_active']);
         $unit->payload     = $data['payload'] ?? null;
 
-        if (isset($data['icon_url'])) {
-            $fileData       = json_decode($data['icon_url'], true);
-            $attachment     = Attachment::createOrUpdate($fileData, $data['name_en']);
-            $unit->icon_url = storage_url($attachment->url);
-        }
+//        if (isset($data['icon_url'])) {
+//            $fileData       = json_decode($data['icon_url'], true);
+//            $attachment     = Attachment::createOrUpdate($fileData, $data['name_en']);
+//            $unit->icon_url = storage_url($attachment->url);
+//        }
 
         $unit->convert_conditions  = $data['convert_conditions']   ?? null;
         $unit->transfer_conditions = $data['transfer_conditions'] ?? null;
 
         $unit->save();
 
-        isset($attachment) && $unit->attachments()->save($attachment);
+//        isset($attachment) && $unit->attachments()->save($attachment);
 
         return JsonResponse::success(
             'واحد با موفقیت ذخیره شد',

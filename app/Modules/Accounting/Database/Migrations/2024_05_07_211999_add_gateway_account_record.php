@@ -24,6 +24,9 @@ use Illuminate\Database\Migrations\Migration;
 return new class () extends Migration {
     public function up(): void
     {
+        if (AccountingAccount::query()->find(86) === null || AccountingAccount::query()->find(124) !== null) {
+            return;
+        }
         AccountingAccount::unguard();
         AccountingAccount::query()
             ->create([

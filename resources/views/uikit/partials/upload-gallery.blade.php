@@ -51,7 +51,7 @@
                                             src="{{ config('attachment.defaults.' . $attachment->ext, config('attachment.defaults.default')) }}"
                                             alt="">
                                     @else
-                                        <img class="lg" src="{{ Vite::image('/demo/article/1.png') }}"
+                                        <img class="lg" src="{{ Vite::image('demo/article/1.png') }}"
                                             alt="">
                                     @endif
                                     <div class="list-col flex-grow-1">

@@ -115,7 +115,7 @@ class PaymentController extends BaseClientAPIController
             ->setQuantity($request->get('quantity', 1))
             ->setHidden(true)
         ;
-        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway)) {
+        if (!$gateway->isInstallmentPaymentAvailable()) {
             $cartData->setCouponLabel($request->get('coupon'));
         }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');

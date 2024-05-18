@@ -31,9 +31,10 @@ class ReplyController
         }
         $replier = UserService::user();
 
-        $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
-        $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
+//        $fileData = json_decode($replyValidator->get('attachment'), true);
+//        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
+//        $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
+        $reply = $topic->reply($replier, $replyValidator->get('content'), null, $replyValidator->get('unique_id'));
 
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
     }
@@ -42,11 +43,11 @@ class ReplyController
     {
         $replyValidator = ReplyValidator::validateOrFail($request->all());
 
-        $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ' . $topic->title);
-        if ($attachment) {
-            $reply->attachments()->save($attachment);
-        }
+//        $fileData = json_decode($replyValidator->get('attachment'), true);
+//        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ' . $topic->title);
+//        if ($attachment) {
+//            $reply->attachments()->save($attachment);
+//        }
         $reply->content = $replyValidator->get('content');
         $reply->save();
 

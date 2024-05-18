@@ -25,6 +25,10 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\General\Utilities\Lang;
 use App\Core\Location\Entities\Address;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Notify\Traits\Notifiable;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
@@ -117,7 +121,7 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property Collection|UserSetting[] $userSettings
  * @property Collection|Cart[] $cards
  */
-class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
+class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface, HasCoreMedia
 {
     use HasApiTokens;
     use HasAttachment;
@@ -129,6 +133,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     use Notifiable;
     use Reacts;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     public const SYSTEM_ID = 7;
 
@@ -608,6 +613,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
     public function getAvatarUrlAttribute()
     {
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        if ($mediaAvatar) {
+            return $mediaAvatar;
+        }
         $hasAvatar = is_valid_url($this->attributes['avatar_url']);
         $hasEmail  = is_valid_email($this->attributes['email']);
 
@@ -779,5 +788,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     protected static function newFactory()
     {
         return UserFactory::new();
+    }
+
+    public function getModuleName(): string
+    {
+        return 'user';
     }
 }

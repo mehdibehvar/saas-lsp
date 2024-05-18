@@ -27,6 +27,7 @@ class AddEmployeeValidator extends EntityValidator
             'status' => 'nullable|string',
             'other_positions' => 'nullable|array',
             'other_positions.*' => 'exists:hr_positions,id',
+            'unique_id' => 'nullable|string|size:32',
         ];
     }
 

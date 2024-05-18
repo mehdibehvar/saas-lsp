@@ -1,6 +1,5 @@
-<form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ $community ? safe_route('support.community.update', $community->id) : safe_route('support.community.store') }}">
+<form class="content row" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+    action="{{ $community ? safe_route('support.community.update', $community->id) : safe_route('support.community.store') }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl" value="{{ safe_route('support.community.list') }}">
@@ -28,9 +27,9 @@
             <label for="parent">جامعه والد</label>
             <select name="parent" id="parent">
                 <option value="">انتخاب کنید ...</option>
-                @foreach($selectCommunities as $id => $slug)
+                @foreach ($selectCommunities as $id => $slug)
                     <option {{ isset($community->parent_id) && $community->parent_id == $id ? 'selected' : '' }}
-                            value="{{ $id }}">{{ $slug }}</option>
+                        value="{{ $id }}">{{ $slug }}</option>
                 @endforeach
             </select>
         </div>
@@ -41,15 +40,18 @@
     <div class="col-12">
         <textarea name="icon_code" rows="3" placeholder="کد آیکون">{!! $community->icon_code ?? '' !!}</textarea>
     </div>
-    <div class="col-12">
-        <label class="btn px-4 full position-relative">
-            <i class="si-paperclip-r"></i> تصویر آیکون
-            <input type="file" name="icon_image" class="d-none">
-        </label>
+    <div id="app" class="col-12">
+        @if($community)
+        <v-uploader :simple-uploader="true" :has-drop-zone="false" uploader-text="تصویر آیکون"
+            entity-type="support_communities" :entity-id="{{ $community->id}}">
+        </v-uploader>
+        @endif
+
     </div>
     <div class="col-sm-8 col-12">
         <label>
-            <input class="switch" type="checkbox" name="is_active" {{ isset($community) && $community->is_active ? 'checked' : '' }}>
+            <input class="switch" type="checkbox" name="is_active"
+                {{ isset($community) && $community->is_active ? 'checked' : '' }}>
             وضعیت فعال
         </label>
     </div>

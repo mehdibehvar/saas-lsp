@@ -21,6 +21,7 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\RemoteFile;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
@@ -51,7 +52,8 @@ class HookController extends Controller
 {
     public function __construct(
         private TermRepository $termRepository
-    ) {
+    )
+    {
     }
 
     public function list(Request $request)
@@ -65,16 +67,18 @@ class HookController extends Controller
             ->paginate();
 
         foreach ($hooks->items() as $hook) {
-            $hook->file_downloads_sum = (int) $hook->downloads()->sum('count');
-            $hook->lead_count = (int) $hook->downloads()->count();
-            $hook->new_users_count = (int) $hook->downloads()->where('new_user', 1)->count();
-            $hook->today_downloads_count = (int) $hook->downloads()
+            $hook->file_downloads_sum = (int)$hook->downloads()->sum('count');
+            $hook->lead_count = (int)$hook->downloads()->count();
+            $hook->new_users_count = (int)$hook->downloads()->where('new_user', 1)->count();
+            $hook->today_downloads_count = (int)$hook->downloads()
                 ->whereBetween('updated_at', [
                     Carbon::today()->startOfDay(),
                     Carbon::today()->endOfDay(),
                 ])->sum('count');
             $hook->leads_chart = (new HookSparkChartGeneratorService($hook))->generate();
             $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
+//            $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENTS->value);
+            $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaCollectionEnum::SMALL_THUMBNAIL->value);
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
@@ -96,6 +100,7 @@ class HookController extends Controller
             ->setCategories($categories)
             ->transform();
 
+
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));
         }
@@ -105,7 +110,7 @@ class HookController extends Controller
 
     public function download(Request $request, Hook $hook)
     {
-        if (! $request->has('h')) {
+        if (!$request->has('h')) {
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
         $hash = $request->get('h');
@@ -114,7 +119,7 @@ class HookController extends Controller
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
-        if (! RemoteFile::exists(storage_url($hook->file))) {
+        if (!RemoteFile::exists(storage_url($hook->file))) {
             abort(404, 'فایل مورد نظر وجود ندارد');
         }
 
@@ -124,14 +129,14 @@ class HookController extends Controller
 
         try {
             $hookCacheFileService = new HookFileCacheManager($hook);
-            if($hookCacheFileService->cacheDownloadFileExists()){
+            if ($hookCacheFileService->cacheDownloadFileExists()) {
                 $fileName = basename($hookCacheFileService->fullPath());
 
                 return response()->streamDownload(static function () use ($hookCacheFileService): void {
                     echo file_get_contents($hookCacheFileService->fullPath());
                 }, $fileName, [
                     'Content-Type' => pathinfo($hookCacheFileService->fullPath())['extension'],
-                    'Content-Disposition' => 'attachment; filename="'.$fileName.'"',
+                    'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
                 ]);
             }
         } catch (\Exception $exception) {
@@ -145,7 +150,7 @@ class HookController extends Controller
             echo file_get_contents(storage_url($hook->file));
         }, $fileName, [
             'Content-Type' => pathinfo(storage_url($hook->file))['extension'],
-            'Content-Disposition' => 'attachment; filename="'.$fileName.'"',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
         ]);
     }
 
@@ -199,7 +204,7 @@ class HookController extends Controller
     {
         $fileExtension = strtolower($request->get('extension', config('cms.default-hook-export-extensions')));
         $allowedExtension = config('cms.allowed-hook-export-extensions');
-        if (! \in_array($fileExtension, $allowedExtension, true)) {
+        if (!\in_array($fileExtension, $allowedExtension, true)) {
             throw ValidationException::withMessages([
                 'extension' => ['پسوند فایل انتخاب شده اشتباه است'],
             ]);
@@ -212,8 +217,8 @@ class HookController extends Controller
         }
 
         $columns = $request->has('columns')
-        ? explode(',', $request->get('columns'))
-        : [];
+            ? explode(',', $request->get('columns'))
+            : [];
         $excel = new HookDownloadExcel($hook);
         if ($columns) {
             $excel->setColumns($columns);
