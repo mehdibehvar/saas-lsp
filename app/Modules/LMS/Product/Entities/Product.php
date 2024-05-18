@@ -165,7 +165,7 @@ class Product extends BaseModel
     public static function getUpcomingWebinar($hours = 48): ?Model
     {
         return self::query()
-            ->where('type', '=', ProductType::OnlineWebinar)
+            ->where('type', '=', ProductType::Webinar)
             ->where('is_on_sale', '=', true)
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
             ->where('starts_at', '>', Carbon::now()->subHours(2))
@@ -543,9 +543,9 @@ class Product extends BaseModel
     public function scopeCourses($query)
     {
         return $query->whereIn('type', [
-            ProductType::OnlineCourse,
-            ProductType::OnlineWebinar,
-            ProductType::SubscriptionChannel,
+            ProductType::Offline,
+            ProductType::Webinar,
+            ProductType::Channel,
         ]);
     }
 
