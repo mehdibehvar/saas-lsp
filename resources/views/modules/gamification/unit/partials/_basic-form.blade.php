@@ -1,4 +1,7 @@
 <div class="tab-content active">
+    @php
+        $unique_id = create_unique_id();
+    @endphp
     <div class="row padding-x pt-lg-5 justify-content-center">
         <div class="col-xl-11">
             <div class="row mt-2 mb-3 align-items-center">
@@ -7,9 +10,10 @@
                         <label>نوع</label>
                         <select name="type" id="type">
                             <option value="">انتخاب کنید ...</option>
-                            @foreach(\App\Modules\Gamification\Unit\Enums\UnitType::cases() as $case)
+                            @foreach (\App\Modules\Gamification\Unit\Enums\UnitType::cases() as $case)
                                 <option value="{{ $case->value }}"
-                                    {{ old('type') == $case->value || (isset($unit) && $unit->type == $case)  ? 'selected' : '' }}>{{ $case->toPersian() }}</option>
+                                    {{ old('type') == $case->value || (isset($unit) && $unit->type == $case) ? 'selected' : '' }}>
+                                    {{ $case->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -36,12 +40,12 @@
                     <div class="input-group">
                         <label>قابل خرید</label>
                         <select name="is_buyable" id="is_buyable">
-                            <option
-                                value="0" {{ old('is_buyable') == 0 || (! isset($unit) || $unit->is_buyable == 0)  ? 'selected' : '' }}>
+                            <option value="0"
+                                {{ old('is_buyable') == 0 || (!isset($unit) || $unit->is_buyable == 0) ? 'selected' : '' }}>
                                 خیر
                             </option>
-                            <option
-                                value="1" {{ old('is_buyable') == 1 || (isset($unit) && $unit->is_buyable == 1)  ? 'selected' : '' }}>
+                            <option value="1"
+                                {{ old('is_buyable') == 1 || (isset($unit) && $unit->is_buyable == 1) ? 'selected' : '' }}>
                                 بله
                             </option>
                         </select>
@@ -51,12 +55,12 @@
                     <div class="input-group">
                         <label>قابل نقد کردن</label>
                         <select name="is_cashable" id="is_cashable">
-                            <option
-                                value="0" {{ old('is_buyable') == 0 || (! isset($unit) || $unit->is_buyable == 0)  ? 'selected' : '' }}>
+                            <option value="0"
+                                {{ old('is_buyable') == 0 || (!isset($unit) || $unit->is_buyable == 0) ? 'selected' : '' }}>
                                 خیر
                             </option>
-                            <option
-                                value="1" {{ old('is_buyable') == 1 || (isset($unit) && $unit->is_buyable == 1)  ? 'selected' : '' }}>
+                            <option value="1"
+                                {{ old('is_buyable') == 1 || (isset($unit) && $unit->is_buyable == 1) ? 'selected' : '' }}>
                                 بله
                             </option>
                         </select>
@@ -68,17 +72,21 @@
                         <input type="text" name="payload[title]" value="{{ $unit->payload['title'] ?? '' }}">
                     </div>
                 </div>
-                <div class="col-lg-6 col-12">
-                    <label class="btn w-100 full position-relative" for="icon_url">
-                        @if(isset($unit) && $unit->icon_url)
+                <div class="col-lg-6 col-12" id="app">
+                    {{-- <label class="btn w-100 full position-relative" for="icon_url">
+                        @if (isset($unit) && $unit->icon_url)
                             <img src="{{ $unit->icon_url }}" alt="{{ $unit->name_fa }}">
                             <span>تصویر ایکون</span>
                         @else
                             <i class="si-paperclip-r"></i>
                             <span>تصویر ایکون</span>
                         @endif
-                        <input type="file" name="icon_url" id="icon_url" class="d-none">
-                    </label>
+
+                    </label> --}}
+                    <v-uploader :simple-uploader="true" :has-drop-zone="false" unique-id="{{ $unique_id }}"
+                        uploader-text="تصویر ایکون" collection-name="documents">
+                    </v-uploader>
+                    <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                 </div>
 
                 <div class="col-12">

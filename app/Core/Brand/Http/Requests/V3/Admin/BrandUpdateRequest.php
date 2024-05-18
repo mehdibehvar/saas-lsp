@@ -38,7 +38,7 @@ class BrandUpdateRequest extends BaseRequest
             'city_id'              => 'nullable|exists:location_cities,id',
             'order'                => 'required|int',
             'description'          => 'nullable|string|min:10',
-            'logo'                 => 'nullable',
+//            'logo'                 => 'nullable',
             'is_main'              => 'nullable',
             'supervisors'          => 'nullable|array',
             'supervisors.*.user_id'=> 'required|exists:users,id',

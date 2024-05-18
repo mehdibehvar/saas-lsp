@@ -19,6 +19,8 @@ namespace App\Core\Brand\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Location\Entities\City;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -40,11 +42,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * */
-class Brand extends BaseModel
+class Brand extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'core_brands';
 
@@ -68,5 +71,10 @@ class Brand extends BaseModel
     public function supervisors(): HasMany
     {
         return $this->hasMany(BrandSupervisor::class);
+    }
+
+    public function getModuleName(): string
+    {
+        return 'brand';
     }
 }

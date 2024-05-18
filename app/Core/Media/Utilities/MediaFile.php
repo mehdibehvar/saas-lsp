@@ -1,0 +1,167 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Media\Utilities;
+
+use App\Core\Media\Enums\MediaTypeEnum;
+
+class MediaFile
+{
+    public static function getMetaData($file): array
+    {
+        $fileData = self::getFileMetaDataByGetId3($file);
+
+        return [
+            'width' => $fileData['width'] ?? 0,
+            'height' => $fileData['height'] ?? 0,
+            'duration' => $fileData['duration'] ?? 0,
+        ];
+    }
+
+    public static function getFileMetaDataByGetId3($file): array
+    {
+        $width = $height = $duration = 0;
+
+        $getID3 = new \getID3();
+        $fileData = $getID3->analyze($file);
+        if (!isset($fileData['mime_type'])) {
+            return [
+                'width' => $width,
+                'height' => $height,
+                'duration' => $duration,
+            ];
+        }
+
+        if (str_starts_with($fileData['mime_type'], 'image')) {
+            if (
+                isset($fileData['video']['resolution_x'], $fileData['video']['resolution_y'])
+                && $fileData['video']['resolution_x'] > 0
+                && $fileData['video']['resolution_y'] > 0
+            ) {
+                $width = $fileData['video']['resolution_x'];
+                $height = $fileData['video']['resolution_y'];
+            } else {
+                if (\in_array($file->getMimeType(), ['image/svg', 'image/svg+xml'], true)) {
+                    $imageDimensions = self::getImageSizeFromXML($file);
+                    $width = $imageDimensions['width'];
+                    $height = $imageDimensions['height'];
+                } else {
+                    throw new \Exception('Image dimensions not found');
+                }
+            }
+        } elseif (str_starts_with($fileData['mime_type'], 'video')) {
+            $width = $fileData['video']['resolution_x'];
+            $height = $fileData['video']['resolution_y'];
+            $duration = $fileData['playtime_seconds'];
+        } elseif (str_starts_with($fileData['mime_type'], 'audio')) {
+            $duration = $fileData['playtime_seconds'];
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+            'duration' => $duration,
+        ];
+    }
+
+    public static function getFileMetaDataFromUrl(string $fileUrl): array
+    {
+        $mediaType = MimeTypeManager::getMediaType($fileUrl);
+        $width = $height = $duration = 0;
+        if (MediaTypeEnum::IMAGE === $mediaType) {
+            $imageDimensions = self::getImageDimensionsFromUrl($fileUrl);
+            $width = $imageDimensions['width'];
+            $height = $imageDimensions['height'];
+        } elseif (MediaTypeEnum::VIDEO === $mediaType || MediaTypeEnum::AUDIO === $mediaType) {
+            $videoOrAudioMetaData = self::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl);
+            $width = $videoOrAudioMetaData['width'];
+            $height = $videoOrAudioMetaData['height'];
+            $duration = $videoOrAudioMetaData['duration'];
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+            'duration' => $duration,
+        ];
+    }
+
+    public static function getImageDimensionsFromUrl(string $imageUrl): array
+    {
+        $width = $height = 0;
+
+        $imageInfo = getimagesize($imageUrl);
+
+        if (false !== $imageInfo) {
+            $width = $imageInfo[0];
+            $height = $imageInfo[1];
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+        ];
+    }
+
+    /**
+     * Get only video and audio file dimensions and duration from URL using FFMPEG.
+     *
+     * @param string $fileUrl
+     */
+    public static function getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl): array
+    {
+        $cmd = "ffmpeg -i {$fileUrl} 2>&1 | grep Duration";
+        exec($cmd, $output);
+
+        $width = $height = $duration = 0;
+        if (!empty($output)) {
+            $line = $output[0];
+            preg_match('/Duration: (.*?),/', $line, $matches);
+            preg_match('/(\d+)x(\d+)/', $line, $matches);
+            if (isset($matches[1])) {
+                $duration = $matches[1];
+            }
+            if (isset($matches[1], $matches[2])) {
+                $width = (int)$matches[1];
+                $height = (int)$matches[2];
+            }
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+            'duration' => $duration,
+        ];
+    }
+
+    private static function getImageSizeFromXML($file): array
+    {
+        $svgContent = file_get_contents($file->getRealPath());
+        if (
+            preg_match('/width="([^"]+)"/', $svgContent, $matchesWidth)
+            && preg_match('/height="([^"]+)"/', $svgContent, $matchesHeight)
+        ) {
+            $width = $matchesWidth[1];
+            $height = $matchesHeight[1];
+        }
+
+        return [
+            'width' => $width ?? 0,
+            'height' => $height ?? 0,
+        ];
+    }
+}

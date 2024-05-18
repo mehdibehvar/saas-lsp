@@ -7,6 +7,8 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -47,11 +49,12 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<Task> $tasks
  * @property-read Collection<FailureReason> $failureReasons
  */
-class Workflow extends BaseModel
+class Workflow extends BaseModel Implements HasCoreMedia
 {
     use HasFactory;
     use SoftDeletes;
     use HasAttachment;
+    use InteractsWithCoreMedia;
 
     protected $table = 'bpms_workflows';
 
@@ -201,5 +204,10 @@ class Workflow extends BaseModel
     public function failureReasons(): HasMany
     {
         return $this->hasMany(FailureReason::class, 'workflow_id');
+    }
+
+    public function getModuleName(): string
+    {
+        return 'bpms';
     }
 }

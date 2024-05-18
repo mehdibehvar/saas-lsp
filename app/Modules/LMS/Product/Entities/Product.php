@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,8 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
@@ -98,11 +100,12 @@ use Illuminate\Support\Facades\Vite;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Product extends BaseModel
+class Product extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     public $table = 'lms_products';
 
@@ -689,5 +692,10 @@ class Product extends BaseModel
             })
             ->orderByDesc('value')
             ->limit(1);
+    }
+
+    public function getModuleName(): string
+    {
+        return 'product';
     }
 }

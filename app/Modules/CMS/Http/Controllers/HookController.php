@@ -21,6 +21,7 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\RemoteFile;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
@@ -52,7 +53,8 @@ class HookController extends Controller
 {
     public function __construct(
         private TermRepository $termRepository
-    ) {
+    )
+    {
     }
 
     public function list(Request $request)
@@ -67,10 +69,10 @@ class HookController extends Controller
         ;
 
         foreach ($hooks->items() as $hook) {
-            $hook->file_downloads_sum    = (int) $hook->downloads()->sum('count');
-            $hook->lead_count            = (int) $hook->downloads()->count();
-            $hook->new_users_count       = (int) $hook->downloads()->where('new_user', 1)->count();
-            $hook->today_downloads_count = (int) $hook->downloads()
+            $hook->file_downloads_sum    = (int)$hook->downloads()->sum('count');
+            $hook->lead_count            = (int)$hook->downloads()->count();
+            $hook->new_users_count       = (int)$hook->downloads()->where('new_user', 1)->count();
+            $hook->today_downloads_count = (int)$hook->downloads()
                 ->whereBetween('updated_at', [
                     Carbon::today()->startOfDay(),
                     Carbon::today()->endOfDay(),
@@ -78,6 +80,8 @@ class HookController extends Controller
             ;
             $hook->leads_chart     = (new HookSparkChartGeneratorService($hook))->generate();
             $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
+//            $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENTS->value);
+            $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaCollectionEnum::SMALL_THUMBNAIL->value);
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
@@ -99,6 +103,7 @@ class HookController extends Controller
             ->setCategories($categories)
             ->transform()
         ;
+
 
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));

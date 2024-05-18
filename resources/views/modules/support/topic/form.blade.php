@@ -6,6 +6,9 @@
     @endcomponent
 @endsection
 @section('content')
+    @php
+        $unique_id = create_unique_id();
+    @endphp
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
@@ -16,9 +19,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post"
-                  data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ safe_route('support.topic.store') }}">
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+                action="{{ safe_route('support.topic.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ safe_route('support.topic.list') }}">
@@ -37,7 +39,7 @@
                                     <label>محل انتشار</label>
                                     <select name="section" id="section">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach(\App\Modules\Support\Enums\TopicSection::cases() as $case)
+                                        @foreach (\App\Modules\Support\Enums\TopicSection::cases() as $case)
                                             <option value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                                         @endforeach
                                     </select>
@@ -48,7 +50,7 @@
                                     <label>جامعه تاپیک</label>
                                     <select name="community" id="community" class="select2">
                                         <option></option>
-                                        @foreach($communities as $id => $slug)
+                                        @foreach ($communities as $id => $slug)
                                             <option value="{{ $id }}">{{ $slug }}</option>
                                         @endforeach
                                     </select>
@@ -59,7 +61,7 @@
                                     <label>دپارتمان</label>
                                     <select name="department" id="department">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach($departments as $id => $name_fa)
+                                        @foreach ($departments as $id => $name_fa)
                                             <option value="{{ $id }}">{{ $name_fa }}</option>
                                         @endforeach
                                     </select>
@@ -68,11 +70,11 @@
                             <div class="col-12">
                                 <textarea class="mini-editor" name="content" rows="3" placeholder="متن تاپیک"></textarea>
                             </div>
-                            <div class="col-lg-2 col-md-4 col-4">
-                                <label class="btn w-100 full position-relative" for="attachment">
-                                    <i class="si-paperclip-r"></i> پیوست
-                                    <input type="file" name="attachment" id="attachment" class="d-none">
-                                </label>
+                            <div class=" col-md-4 col-4" id="app">
+                                <v-uploader :simple-uploader="true" :has-drop-zone="false" unique-id="{{ $unique_id }}"
+                                    uploader-text="پیوست">
+                                </v-uploader>
+                                <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                             </div>
                             <div class="col-4 col-4 me-auto d-flex">
                                 <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک

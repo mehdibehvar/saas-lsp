@@ -24,6 +24,8 @@ class EmployeeDTO
     private ?Carbon $startsAt;
     private ?Carbon $endsAt;
 
+    private ?string $uniqueId = null;
+
     public static function fromRequest(Request $request): self
     {
         $self = new self();
@@ -41,6 +43,7 @@ class EmployeeDTO
         $self->status = $request->get('status', EmployeeStatus::Test->value);
         $self->startsAt = Carbon::parse($request->get('starts_at'));
         $self->endsAt = $request->has('ends_at') ? Carbon::parse($request->get('ends_at')) : null;
+        $self->uniqueId = $request->get('unique_id');
 
         return $self;
     }
@@ -211,6 +214,11 @@ class EmployeeDTO
         $this->endsAt = $endsAt;
 
         return $this;
+    }
+
+    public function getUniqueId(): ?string
+    {
+        return $this->uniqueId;
     }
 
     public function getInfo(): array

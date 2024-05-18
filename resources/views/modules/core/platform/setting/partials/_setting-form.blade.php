@@ -74,12 +74,22 @@
                             </label>
                         @endforeach
                     @elseif($setting->type->isFile())
-                        <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
+                        {{-- <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
                             <i class="{{ $setting->payload?->icon }}"></i>
                             <span>{{ $setting->title }}</span>
                             <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}"
                                    class="d-none">
-                        </label>
+                        </label> --}}
+                        <v-uploader 
+                        :simple-uploader="true"
+                        :has-drop-zone="false"
+                        :has-preview="true" 
+                         entity-type="core_setting"
+                         entity-id="{{ $setting->id }}"
+                         thumb-class="full-width"
+                         uploader-text="{{$setting->title}}"
+                         >
+                       </v-uploader>
                         @if($setting->value)
                             <a target="_blank" href="{{ $setting->value }}"
                                class="fs-13 text-secondary-70">{{ $setting->value }}</a>

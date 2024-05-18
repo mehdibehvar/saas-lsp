@@ -26,6 +26,8 @@ use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
 use Exception;
@@ -35,11 +37,12 @@ use Illuminate\Support\Facades\DB;
 class BrandController extends BaseAdminAPIController
 {
     public function __construct(
-        private BrandRepository $brandRepository,
-        private BrandTransformer $brandTransformer,
+        private BrandRepository            $brandRepository,
+        private BrandTransformer           $brandTransformer,
         private BrandContactInfoRepository $contactInfoRepo,
-        private AttachmentRepository $attachmentRepository
-    ) {
+        private AttachmentRepository       $attachmentRepository,
+    )
+    {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
 
@@ -79,7 +82,7 @@ class BrandController extends BaseAdminAPIController
 
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
             $brandService->setUserId(UserService::userId());
-            $model        = $brandService->save();
+            $model = $brandService->save();
 
             DB::commit();
         } catch (BusinessException $businessException) {
@@ -103,7 +106,7 @@ class BrandController extends BaseAdminAPIController
 
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
             $brandService->setUserId(UserService::userId());
-            $model        = $brandService->save();
+            $model = $brandService->save();
 
             DB::commit();
         } catch (BusinessException $businessException) {

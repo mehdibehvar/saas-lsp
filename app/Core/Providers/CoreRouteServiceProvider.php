@@ -30,6 +30,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Attribute' => ['v3'],
         'Platform'  => ['v3'],
         'Term'      => ['v3'],
+        'Media'      => ['v3'],
     ];
 
     public function map(): void
@@ -70,6 +71,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'CustomStatus/Routes/web.php',
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',
+            'Media/Routes/web.php',
             'Switcher/Routes/web.php'
         ];
 

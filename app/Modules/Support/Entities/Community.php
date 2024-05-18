@@ -3,6 +3,8 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Modules\Support\Database\Factories\CommunityFactory;
 use Illuminate\Database\Eloquent\Builder;
 use App\Models\BaseModel;
@@ -32,9 +34,9 @@ use Illuminate\Support\Carbon;
  * @property HasMany|Topic[] $topics
  * @property HasMany|self[] $children
  */
-class Community extends BaseModel
+class Community extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes, HasFactory, HasAttachment;
+    use SoftDeletes, HasFactory, HasAttachment, InteractsWithCoreMedia;
 
     protected $table = 'support_communities';
 
@@ -75,5 +77,10 @@ class Community extends BaseModel
     {
         return $this->hasMany(self::class, 'parent_id')
             ->withCount('topics');
+    }
+
+    public function getModuleName(): string
+    {
+        return 'support';
     }
 }

@@ -6,6 +6,9 @@
     @endcomponent
 @endsection
 @section('content')
+    @php
+        $unique_id = create_unique_id();
+    @endphp
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
@@ -16,9 +19,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post"
-                  data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ isset($organization) ? safe_route('app.organization.update', $organization->id) : safe_route('app.organization.store') }}">
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+                action="{{ isset($organization) ? safe_route('app.organization.update', $organization->id) : safe_route('app.organization.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ safe_route('app.organization.list') }}">
@@ -40,7 +42,8 @@
                             </div>
                             <div class="col-lg-4 col-md-6 col-12">
                                 <div class="input-group">
-                                    <input type="text" class="ltr" name="slug" value="{{ $organization->slug ?? '' }}">
+                                    <input type="text" class="ltr" name="slug"
+                                        value="{{ $organization->slug ?? '' }}">
                                     <label class="ltr" style="min-width: 60px;">Slug</label>
                                 </div>
                             </div>
@@ -49,7 +52,7 @@
                                     <label for="parent_id">سازمان مادر</label>
                                     <select name="parent_id" id="parent_id">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach($organizations as $id => $name_fa)
+                                        @foreach ($organizations as $id => $name_fa)
                                             <option
                                                 {{ isset($organization) && $organization->parent_id == $id ? 'selected' : '' }}
                                                 value="{{ $id }}">{{ $name_fa }}</option>
@@ -62,7 +65,7 @@
                                     <label>نوع</label>
                                     <select name="type" id="type">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach($types as $case)
+                                        @foreach ($types as $case)
                                             <option
                                                 {{ isset($organization) && $organization->type == $case ? 'selected' : '' }}
                                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
@@ -75,7 +78,7 @@
                                     <label>اندازه</label>
                                     <select name="size" id="size">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach($sizes as $case)
+                                        @foreach ($sizes as $case)
                                             <option
                                                 {{ isset($organization) && $organization->size == $case ? 'selected' : '' }}
                                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
@@ -87,26 +90,28 @@
                                 <div class="input-group">
                                     <label>حداکثر درصد تخفیف</label>
                                     <input type="text" name="max_discount_percent"
-                                           value="{{ $organization->max_discount_percent ?? '' }}">
+                                        value="{{ $organization->max_discount_percent ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-8 col-12">
                                 <div class="input-group">
                                     <label>ناظران سازمان</label>
                                     <select name="supervisors_id" id="supervisors" multiple="multiple"
-                                            class="select2-template" data-template="users"
-                                            data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
+                                        class="select2-template" data-template="users"
+                                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea name="description" rows="3"
-                                          placeholder="توضیحات">{!! $organization->description ?? '' !!}</textarea>
+                                <textarea name="description" rows="3" placeholder="توضیحات">{!! $organization->description ?? '' !!}</textarea>
                             </div>
-                            <div class="col-lg-2 col-md-4 col-6">
-                                <label class="btn w-100 full position-relative" for="logo_url">
-                                    <i class="si-paperclip-r"></i> لوگو
-                                    <input type="file" name="logo_url" id="logo_url" class="d-none">
-                                </label>
+                            <div class="col-lg-2 col-md-4 col-6" id="app">
+                                <v-uploader
+                                 :simple-uploader="true"
+                                 :has-drop-zone="false"
+                                  unique-id="{{ $unique_id }}"
+                                  uploader-text="لوگو">
+                                </v-uploader>
+                                <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                             </div>
                             <div class="col-lg-2 col-md-3 col-4 me-auto d-flex">
                                 <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک

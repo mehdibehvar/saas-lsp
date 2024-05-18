@@ -16,7 +16,7 @@
                     </div>
                 </div>
             </div>
-            <div class="content padding">
+            <div class="content padding" id="app">
                 @if(!$settings->isEmpty())
                     @relativeInclude('partials._setting-form')
                 @else

@@ -6,6 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
+
     <div class="dash-content">
         <section>
             <div class="header row d-flex">

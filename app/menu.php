@@ -27,7 +27,7 @@ $menus = [
     'core' => [
         ['icon' => 'si-chart-column-r', 'title' => 'داشبوردها', 'url' => safe_route('dashboard.manager.list'), 'sub_module' => 'bi', 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-user-r', 'title' => 'کاربران', 'url' => safe_route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
-        ['icon' => 'si-folder-open-r', 'title' => 'فایل منیجر', 'url' => safe_route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
+        ['icon' => 'si-folder-open-r', 'title' => 'فایل منیجر', 'url' => safe_route('core.files.list'), 'min_access' => RoleLevel::Reader],
         ['icon' => 'si-user-square-r', 'title' => 'پرسونا', 'url' => safe_route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
         ['icon' => 'si-link-2-r', 'title' => 'لینک شورتنر', 'url' => safe_route('core.shortlink.list',['tab' => 'manually']), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
         //        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => safe_route('core.work.calendar'), 'sub_module' => 'calendar', 'min_access' => RoleLevel::Editor],
