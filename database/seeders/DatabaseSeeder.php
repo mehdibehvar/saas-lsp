@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace Database\Seeders;
 
 ini_set('memory_limit', '-1');
@@ -21,7 +36,6 @@ use App\Core\Platform\Quickbar\Database\Seeders\QuickbarSeeder;
 use App\Core\Term\Database\Seeders\TermTableSeeder;
 use App\Core\User\Database\Seeders\SevenGuysSeeder;
 use App\Core\User\Database\Seeders\UserSeeder;
-use App\Modules\Accounting\Database\Seeders\AccountingAccountsTableSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
@@ -41,7 +55,7 @@ use Illuminate\Support\Facades\Cache;
 
 class DatabaseSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         Cache::clear();
 
@@ -66,10 +80,9 @@ class DatabaseSeeder extends Seeder
             GamificationDatabaseSeeder::class,
             FacultySeeder::class,
             ProductSeeder::class,
-//            EnrollmentSeeder::class,
+            // EnrollmentSeeder::class,
             SurveyCandidateSeeder::class,
             SurveySeeder::class,
-            AccountingAccountsTableSeeder::class,
             HlmsDatabaseSeeder::class,
             IconSeeder::class,
             QuickbarSeeder::class,
