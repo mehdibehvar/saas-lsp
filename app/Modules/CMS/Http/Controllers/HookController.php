@@ -110,6 +110,7 @@ class HookController extends Controller
         ;
 
 
+
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));
         }

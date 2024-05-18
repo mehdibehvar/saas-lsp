@@ -44,6 +44,7 @@ $unique_id = create_unique_id();
                             </div>
                             <div class="col-lg-4 col-12">
                                 <div id="app">
+<<<<<<< HEAD
                                     @if(isset($persona))
                                         <v-uploader
                                             :simple-uploader="true"
@@ -64,6 +65,11 @@ $unique_id = create_unique_id();
                                         </v-uploader>
                                         <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                                     @endif
+=======
+                                    <v-uploader :simple-uploader="true" :has-drop-zone="false" uploader-text="آپلود تصویر"
+                                        entity-type="core_personas" entity-id="{{ $persona->id }}">
+                                    </v-uploader>
+>>>>>>> 0367e83bc (media-library added)
                                 </div>
                             </div>
                             <div class="col-12 mt-xxl-4">

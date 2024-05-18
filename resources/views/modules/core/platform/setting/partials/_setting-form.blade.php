@@ -74,6 +74,7 @@
                             </label>
                         @endforeach
                     @elseif($setting->type->isFile())
+<<<<<<< HEAD
                         <v-uploader
                             :simple-uploader="true"
                             :has-preview="true"
@@ -82,6 +83,22 @@
                             thumb-class="full-width"
                             uploader-text="{{$setting->title}}"
                             key-name="{{ $setting->key }}"
+=======
+                        {{-- <label class="btn sm w-100 position-relative" for="{{ $setting->key }}">
+                            <i class="{{ $setting->payload?->icon }}"></i>
+                            <span>{{ $setting->title }}</span>
+                            <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}"
+                                   class="d-none">
+                        </label> --}}
+                        <v-uploader 
+                        :simple-uploader="true"
+                        :has-drop-zone="false"
+                        :has-preview="true" 
+                         entity-type="core_setting"
+                         entity-id="{{ $setting->id }}"
+                         thumb-class="full-width"
+                         uploader-text="{{$setting->title}}"
+>>>>>>> 0367e83bc (media-library added)
                          >
                        </v-uploader>
                         @if($setting->value)

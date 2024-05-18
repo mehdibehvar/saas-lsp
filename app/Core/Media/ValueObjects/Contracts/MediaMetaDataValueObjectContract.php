@@ -25,7 +25,11 @@ interface MediaMetaDataValueObjectContract
 
     public function getOriginalHeight(): int;
 
+<<<<<<< HEAD
     public function getDuration(): int|float;
+=======
+    public function getDuration(): int;
+>>>>>>> 0367e83bc (media-library added)
 
     public function toArray(): array;
 

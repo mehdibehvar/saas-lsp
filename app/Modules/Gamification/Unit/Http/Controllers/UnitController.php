@@ -90,7 +90,6 @@ class UnitController extends Controller
 //            $unit->icon_url = storage_url($attachment->url);
 //        }
 
-
         $unit->convert_conditions  = $data['convert_conditions']   ?? null;
         $unit->transfer_conditions = $data['transfer_conditions'] ?? null;
 

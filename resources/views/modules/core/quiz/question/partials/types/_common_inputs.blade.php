@@ -13,6 +13,7 @@
     </label>
 </div>
 <div class="col-12 mb-3">
+<<<<<<< HEAD
     @php
         $unique_id = create_unique_id();
     @endphp
@@ -31,6 +32,22 @@
             <i class="icon sm si-cloud-download-r"></i>
             <a class="text-primary fs-14" href="{{ $question->document }}" target="_blank" download="download">دانلود
                 فایل</a>
+=======
+    <div id="app">
+        @php
+            $unique_id = create_unique_id();
+        @endphp
+        <v-uploader :simple-uploader="true" :has-drop-zone="false" uploader-text="پیوست"
+            unique-id="{{ $unique_id }}">
+        </v-uploader>
+        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+    </div>
+    @if (isset($question) && $question->attachments->first())
+        <div class="d-flex justify-content-end align-items-center mt-1 gap-1">
+            <i class="icon sm si-cloud-download-r"></i>
+            <a class="text-primary fs-14" href="{{ storage_url($question->attachments->first()->url) }}" target="_blank"
+                download="download">دانلود فایل</a>
+>>>>>>> 0367e83bc (media-library added)
         </div>
     @endisset
 </div>

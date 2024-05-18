@@ -17,12 +17,13 @@
                 <img class="icon" width="30px" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
                 دریافت فایل نمونه اکسل استاندارد
             </a>
-
-            <label class="btn theme w-100 position-relative" style="--theme: #1d6f42">
-                <i class="si-folder-upload"></i>
-                انتخاب فایل اکسل
-                <input type="file" name="excel" class="d-none" upload="false">
-            </label>
+            <v-uploader
+            :simple-uploader="true"
+            unique-id="{{ $unique_id }}"
+            uploader-text="انتخاب فایل اکسل"
+            collection-name="documents">
+            </v-uploader>
+            <input type="hidden" name="unique_id" value="{{ $unique_id }}">
 
             <select multiple data-placeholder="لیدها بین چه کسانی تقسیم شود؟"
                     name="owners[]" class="select2-standard" data-class="" data-dropdown-class="b-0"

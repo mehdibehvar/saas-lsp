@@ -31,7 +31,11 @@ class MediaLibraryMetaDataValueObject extends AbstractMediaMetaDataValueObject
         return $this->metaData['height'] ?? 0;
     }
 
+<<<<<<< HEAD
     public function getDuration(): int|float
+=======
+    public function getDuration(): int
+>>>>>>> 0367e83bc (media-library added)
     {
         return $this->metaData['duration'] ?? 0;
     }

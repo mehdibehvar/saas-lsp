@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section class="parent">
             <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post"
                 data-jsc="ajax-form">
@@ -331,6 +331,7 @@
 @include('Script::vue-uploader')
 @include('Script::date-picker')
     @include('Script::ckeditor')
+    @include('Script::vue-template')
 @endsection
 @section('modals')
     @include('Component::action-modal')
