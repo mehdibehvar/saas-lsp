@@ -46,7 +46,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
         $list = (new Listing());
 
         foreach ($topics as $topic) {
-            $communityName = $topic->community->name_fa;
+            $communityName = $topic->community?->name_fa;
             $createdAt = nice_date($topic->created_at);
             $list->makeRow(
                 $list->makeImageColumn($topic->creator->avatar_url, $topic->creator->full_name),
@@ -76,7 +76,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
         $list = (new Listing());
 
         foreach ($topics as $topic) {
-            $communityName = $topic->community->name_fa;
+            $communityName = $topic->community?->name_fa;
             $createdAt = nice_date($topic->created_at);
             $list->makeRow(
                 $list->makeImageColumn($topic->creator->avatar_url, $topic->creator->full_name),
@@ -106,7 +106,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
         $list = (new Listing());
 
         foreach ($topics as $topic) {
-            $communityName = $topic->community->name_fa;
+            $communityName = $topic->community?->name_fa;
             $createdAt = nice_date($topic->created_at);
             $list->makeRow(
                 $list->makeImageColumn($topic->creator->avatar_url, $topic->creator->full_name),
