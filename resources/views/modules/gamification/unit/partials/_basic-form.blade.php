@@ -73,25 +73,39 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12" id="app">
-                    {{-- <label class="btn w-100 full position-relative" for="icon_url">
-                        @if (isset($unit) && $unit->icon_url)
-                            <img src="{{ $unit->icon_url }}" alt="{{ $unit->name_fa }}">
-                            <span>تصویر ایکون</span>
-                        @else
-                            <i class="si-paperclip-r"></i>
-                            <span>تصویر ایکون</span>
-                        @endif
+{{--                    <label class="btn w-100 full position-relative" for="icon_url">--}}
+{{--                        @if (isset($unit) && $unit->icon_url)--}}
+{{--                            <img src="{{ $unit->icon_url }}" alt="{{ $unit->name_fa }}">--}}
+{{--                            <span>تصویر ایکون</span>--}}
+{{--                        @else--}}
+{{--                            <i class="si-paperclip-r"></i>--}}
+{{--                            <span>تصویر ایکون</span>--}}
+{{--                        @endif--}}
 
-                    </label> --}}
-                    <v-uploader :simple-uploader="true" :has-drop-zone="false" unique-id="{{ $unique_id }}"
-                        uploader-text="تصویر ایکون" collection-name="documents">
-                    </v-uploader>
-                    <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+{{--                    </label>--}}
+                    @if(isset($unit))
+                        <v-uploader
+                            :simple-uploader="true"
+                            entity-id="{{ $unit->id }}"
+                            entity-type="gamification_units"
+                            uploader-text="تصویر ایکون"
+                            collection-name="logo">
+                        </v-uploader>
+                    @else
+                        <v-uploader
+                            :simple-uploader="true"
+                            unique-id="{{ $unique_id }}"
+                            uploader-text="تصویر ایکون"
+                            collection-name="logo">
+                        </v-uploader>
+                        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+                    @endif
                 </div>
 
                 <div class="col-12">
                     <label for="description">توضیحات</label>
-                    <textarea name="payload[description]" id="description" rows="2">{{ $unit->payload['description'] ?? '' }}</textarea>
+                    <textarea name="payload[description]" id="description"
+                              rows="2">{{ $unit->payload['description'] ?? '' }}</textarea>
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>

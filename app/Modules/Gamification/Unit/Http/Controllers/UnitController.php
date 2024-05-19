@@ -20,6 +20,10 @@ namespace App\Modules\Gamification\Unit\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Http\Filters\UnitsFilter;
 use App\Modules\Gamification\Unit\Validators\UnitValidator;
@@ -28,6 +32,12 @@ use Illuminate\Routing\Controller;
 
 class UnitController extends Controller
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+    }
+
     public function list(Request $request)
     {
         $unites = (new UnitsFilter())
@@ -36,6 +46,10 @@ class UnitController extends Controller
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
+
+        $unites->map(function ($unit) {
+            $unit->icon_url = $unit->getFirstMediaUrl(MediaCollectionEnum::LOGO->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        });
 
         return WebResponse::view('modules.gamification.unit.list', compact('unites'));
     }
@@ -57,7 +71,7 @@ class UnitController extends Controller
             'name_en', 'name_fa', 'type',
             'is_cashable', 'is_active', 'is_buyable',
             'price', 'icon_url',
-            'convert_conditions', 'transfer_conditions', 'payload',
+            'convert_conditions', 'transfer_conditions', 'payload', 'unique_id'
         ]);
 
         $unit->name_en     = $data['name_en'];
@@ -75,11 +89,19 @@ class UnitController extends Controller
 //            $unit->icon_url = storage_url($attachment->url);
 //        }
 
+
         $unit->convert_conditions  = $data['convert_conditions']   ?? null;
         $unit->transfer_conditions = $data['transfer_conditions'] ?? null;
 
         $unit->save();
 
+        if (isset($data['unique_id'])) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $data['unique_id'],
+                entityId: $unit->id,
+                entityType: 'gamification_units'
+            ));
+        }
 //        isset($attachment) && $unit->attachments()->save($attachment);
 
         return JsonResponse::success(

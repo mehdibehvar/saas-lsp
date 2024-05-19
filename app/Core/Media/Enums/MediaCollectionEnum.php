@@ -20,22 +20,26 @@ namespace App\Core\Media\Enums;
 enum MediaCollectionEnum: string
 {
     case IMAGES    = 'images';
+
+    case IMAGE     = 'image';
     case LOGO      = 'logo';
     case BANNER    = 'banner';
     case AVATAR    = 'avatar';
     case VIDEOS    = 'videos';
+    case VIDEO     = 'video';
+    case GALLERY   = 'gallery';
     case DOCUMENTS = 'documents';
 
-    case DOCUMENT = 'document';
+    case DOCUMENT  = 'document';
     case AUDIOS    = 'audios';
+    case AUDIO     = 'audio';
     case ARCHIVES  = 'archives';
     case DEFAULT   = 'default';
 
-    case MEDIA            = 'media';
-    case THUMBNAILS       = 'thumbnails';
-    case SMALL_THUMBNAIL  = 'small_thumbnail';
-    case MEDIUM_THUMBNAIL = 'medium_thumbnail';
-    case LARGE_THUMBNAIL  = 'large_thumbnail';
+    case MEDIA     = 'media';
+
+    case ICON      = 'icon';
+    case ICON_MULTIPLE_COLOR     = 'icon_multiple_color';
 
     public static function getValues(): array
     {
@@ -46,6 +50,7 @@ enum MediaCollectionEnum: string
     {
         return [
             self::IMAGES->value,
+            self::IMAGE->value,
             self::LOGO->value,
             self::BANNER->value,
         ];
