@@ -42,6 +42,7 @@ class EmployeeController extends Controller
         $employees = (new EmployeeFilter())
             ->search($request->get('s'))
             ->whereNotIn('position_id', [Positions::User->value, Positions::Employee->value])
+            ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'))
         ;
 

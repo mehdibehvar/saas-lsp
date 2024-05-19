@@ -30,6 +30,14 @@ class AddEmployeeValidator extends EntityValidator
         ];
     }
 
+    public function messages(): array
+    {
+        return [
+            'user_id.required' => 'کاربری انتخاب نشده است',
+            'position_id.required' => 'پوزیشن شغلی انتخاب نشده است'
+        ];
+    }
+
     public function hasCustomError(): bool
     {
         if (isset($this->requestData['contract_type']) && !EmployeeContractType::tryFrom($this->requestData['contract_type'])) {
