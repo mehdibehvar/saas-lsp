@@ -30,6 +30,7 @@ use Illuminate\Support\Carbon;
  *
  * @property User $creator
  * @property self $parent
+ * @property Collection|self[] $child
  * @property Collection|self[] $children
  */
 class AccountingAccount extends BaseModel
@@ -76,9 +77,14 @@ class AccountingAccount extends BaseModel
         return $this->belongsTo(self::class, 'parent_id');
     }
 
-    public function children(): HasMany
+    public function child(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id')
             ->orderBy('code', 'ASC');
+    }
+
+    public function children(): HasMany
+    {
+        return $this->child()->with('children');
     }
 }
