@@ -16,7 +16,8 @@ const attachmentTypes = {
     default: 'img',
     images: 'img',
     banner: 'img',
-    logo: 'img'
+    logo: 'img',
+    gallery: 'img'
 }
 
 const attachmentSrc = {
@@ -27,19 +28,20 @@ const attachmentSrc = {
     default: thumbnailUrl,
     images: props.attachment.url,
     banner: props.attachment.url,
-    logo: props.attachment.url
+    logo: props.attachment.url,
+    gallery: padcastImg
 }
 </script>
 <template>
-    <component :is="attachmentTypes[attachment.collectionName]" 
-               v-if="attachmentTypes[attachment.collectionName]==='a'" 
+    <component :is="attachmentTypes[attachment.collectionName]"
+               v-if="attachmentTypes[attachment.collectionName]==='a'"
                :href="attachment.url"
                 class="lg"
                :class="className"
                >
                <img   v-if="attachmentTypes[attachment.collectionName]==='a'"   :src="attachmentSrc[attachment.collectionName]" :alt="attachment.title" :class="className">
     </component>
-    <component v-else  :is="attachmentTypes[attachment.collectionName]" 
+    <component v-else  :is="attachmentTypes[attachment.collectionName]"
                :src="attachmentSrc[attachment.collectionName]"
                 class="lg"
                :class="className"

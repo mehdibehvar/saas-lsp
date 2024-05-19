@@ -65,7 +65,13 @@ class MimeTypeManager
     {
         $mimeTypes = self::loadCollectionMimeTypes();
 
-        return collect($mimeTypes->firstWhere('collection', $collection->value)['options']);
+        $collection = collect($mimeTypes->firstWhere('collection', $collection->value));
+
+        if (!isset($collection['options'])) {
+            throw new \Exception('Collection mime types not found. Please check the settings');
+        }
+
+        return collect($collection['options']);
     }
 
     public static function loadCollectionMimeTypes(): Collection

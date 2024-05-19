@@ -34,11 +34,87 @@ class MediaFile
 
     public static function getFileMetaDataByGetId3($file): array
     {
-        $width = $height = $duration = 0;
-
         $getID3 = new \getID3();
         $fileData = $getID3->analyze($file);
+
         if (!isset($fileData['mime_type'])) {
+            return [
+                'width' => 0,
+                'height' => 0,
+                'duration' => 0,
+            ];
+        }
+
+        if (str_starts_with($fileData['mime_type'], 'video')) {
+            return [
+                'width' => $fileData['video']['resolution_x'],
+                'height' => $fileData['video']['resolution_y'],
+                'duration' => $fileData['playtime_seconds'],
+            ];
+        }
+
+        if (str_starts_with($fileData['mime_type'], 'audio')) {
+            return [
+                'width' => 0,
+                'height' => 0,
+                'duration' => $fileData['playtime_seconds'],
+            ];
+        }
+
+        if (
+            isset($fileData['video']['resolution_x'], $fileData['video']['resolution_y'])
+            && $fileData['video']['resolution_x'] > 0
+            && $fileData['video']['resolution_y'] > 0
+        ) {
+            return [
+                'width' => $fileData['video']['resolution_x'],
+                'height' => $fileData['video']['resolution_y'],
+                'duration' => 0,
+            ];
+        }
+
+
+
+        if (\in_array($file->getMimeType(), ['image/svg', 'image/svg+xml'], true)) {
+            $imageDimensions = self::getImageSizeFromXML($file);
+            return [
+                'width' => $imageDimensions['width'],
+                'height' => $imageDimensions['height'],
+                'duration' => 0,
+            ];
+        }
+
+        if (str_starts_with($fileData['mime_type'], 'image')) {
+            throw new \Exception('Image dimensions not found');
+        }
+
+        return [
+            'width' => 0,
+            'height' => 0,
+            'duration' => 0,
+        ];
+    }
+
+    public static function getFileMetaDataFromUrl(string $fileUrl): array
+    {
+        $mediaType = MimeTypeManager::getMediaType($fileUrl);
+
+        if (MediaTypeEnum::IMAGE === $mediaType) {
+            $imageDimensions = self::getImageDimensionsFromUrl($fileUrl);
+            $width = $imageDimensions['width'];
+            $height = $imageDimensions['height'];
+            return [
+                'width' => $width,
+                'height' => $height,
+                'duration' => 0,
+            ];
+        }
+
+        if (MediaTypeEnum::VIDEO === $mediaType || MediaTypeEnum::AUDIO === $mediaType) {
+            $videoOrAudioMetaData = self::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl);
+            $width = $videoOrAudioMetaData['width'];
+            $height = $videoOrAudioMetaData['height'];
+            $duration = $videoOrAudioMetaData['duration'];
             return [
                 'width' => $width,
                 'height' => $height,
@@ -46,57 +122,10 @@ class MediaFile
             ];
         }
 
-        if (str_starts_with($fileData['mime_type'], 'image')) {
-            if (
-                isset($fileData['video']['resolution_x'], $fileData['video']['resolution_y'])
-                && $fileData['video']['resolution_x'] > 0
-                && $fileData['video']['resolution_y'] > 0
-            ) {
-                $width = $fileData['video']['resolution_x'];
-                $height = $fileData['video']['resolution_y'];
-            } else {
-                if (\in_array($file->getMimeType(), ['image/svg', 'image/svg+xml'], true)) {
-                    $imageDimensions = self::getImageSizeFromXML($file);
-                    $width = $imageDimensions['width'];
-                    $height = $imageDimensions['height'];
-                } else {
-                    throw new \Exception('Image dimensions not found');
-                }
-            }
-        } elseif (str_starts_with($fileData['mime_type'], 'video')) {
-            $width = $fileData['video']['resolution_x'];
-            $height = $fileData['video']['resolution_y'];
-            $duration = $fileData['playtime_seconds'];
-        } elseif (str_starts_with($fileData['mime_type'], 'audio')) {
-            $duration = $fileData['playtime_seconds'];
-        }
-
         return [
-            'width' => $width,
-            'height' => $height,
-            'duration' => $duration,
-        ];
-    }
-
-    public static function getFileMetaDataFromUrl(string $fileUrl): array
-    {
-        $mediaType = MimeTypeManager::getMediaType($fileUrl);
-        $width = $height = $duration = 0;
-        if (MediaTypeEnum::IMAGE === $mediaType) {
-            $imageDimensions = self::getImageDimensionsFromUrl($fileUrl);
-            $width = $imageDimensions['width'];
-            $height = $imageDimensions['height'];
-        } elseif (MediaTypeEnum::VIDEO === $mediaType || MediaTypeEnum::AUDIO === $mediaType) {
-            $videoOrAudioMetaData = self::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl);
-            $width = $videoOrAudioMetaData['width'];
-            $height = $videoOrAudioMetaData['height'];
-            $duration = $videoOrAudioMetaData['duration'];
-        }
-
-        return [
-            'width' => $width,
-            'height' => $height,
-            'duration' => $duration,
+            'width' => 0,
+            'height' => 0,
+            'duration' => 0,
         ];
     }
 

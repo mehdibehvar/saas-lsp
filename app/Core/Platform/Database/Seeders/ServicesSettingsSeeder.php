@@ -452,7 +452,40 @@ class ServicesSettingsSeeder extends Seeder
             'module' => 'media',
             'hidden' => 1,
             'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود عکس ها',
+            'options' => $imageMimeTypes,
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::IMAGE->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود عکس',
+            'options' => $imageMimeTypes,
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::ICON->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود آیکون',
+            'options' => $imageMimeTypes,
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::ICON_MULTIPLE_COLOR->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود آیکون چند رنگ',
             'options' => $imageMimeTypes,
         ]);
 
@@ -502,7 +535,40 @@ class ServicesSettingsSeeder extends Seeder
 
         Setting::query()->firstOrCreate([
             'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::VIDEO->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود ویدیو',
+            'options' => $videoMimeTypes,
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::GALLERY->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود گالری (عکس و ویدئو)',
+            'options' => array_merge($imageMimeTypes, $videoMimeTypes),
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
             'value' => MediaCollectionEnum::AUDIOS->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود صدا ها',
+            'options' => $audioMimeTypes,
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::AUDIO->value,
         ], [
             'module' => 'media',
             'hidden' => 1,

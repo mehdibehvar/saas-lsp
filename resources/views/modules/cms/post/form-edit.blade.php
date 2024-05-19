@@ -117,62 +117,24 @@
                     @relativeInclude('partials._hooks-tab', ['hooks' => $transformer['related_hooks']])
                 </div>
                 <div class="content padding-x tab-content">
-                    {{-- <form method="post" action="{{ safe_route('cms.post.upload.media', $transformer['post']->id) }}"
-                        data-jsc="ajax-form" data-after-success="replace" data-target="#podcast-video-section">
-                        @csrf
-                        @method('PUT')
-                        <input type="hidden" name="backurl" value="">
-                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <div class="input-group mt-2">
-                            <input type="text" name="title" placeholder="عنوان">
-                            <label class="bg-white cursor-pointer">
-                                نمایش در مقاله
-                                <input type="hidden" class="switch me-2" name="is_displayed" value="false">
-                                <input type="checkbox" class="switch me-2" name="is_displayed" value="true">
-                            </label>
-                            <label class="btn sm position-relative">
-                                <i class="si-file-upload"></i>
-                                انتخاب فایل
-                                <input type="file" name="media" class="d-none">
-                            </label>
-                            <button type="submit" class="text-primary">آپلود</button>
-                        </div>
-                    </form> --}}
-                    <v-uploader collection-name="videos" row-status-text="نمایش در مقاله"  clear-media="0" :has-gallerylistrow="true"
-                    :has-drop-zone="false" entity-type="cms_posts" collection-name="videos" entity-id="{{ $transformer['post']->id }}">
+                    <v-uploader
+                        row-status-text="نمایش در مقاله"
+                        clear-media="0"
+                        :has-gallerylistrow="true"
+                        entity-type="cms_posts"
+                        collection-name="media"
+                        entity-id="{{ $transformer['post']->id }}">
                    </v-uploader>
-                    {{-- <div id="podcast-video-section">
-                        @relativeInclude('upload-media', ['post' => $transformer['post'], 'attachments' => $transformer['podcast_videos'], 'infoTitle' => 'نمایش در مقاله'])
-                    </div> --}}
                 </div>
                 <div class="content padding-x tab-content" id="app">
-                    {{-- <form method="post" action="{{ safe_route('cms.post.upload.media', $transformer['post']->id) }}" data-jsc="ajax-form"
-                          data-after-success="replace" data-target="#post-media-section">
-                        @csrf
-                        @method('PUT')
-                        <input type="hidden" name="backurl" value="">
-                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <div class="input-group mt-2">
-                            <input type="text" name="title" placeholder="عنوان">
-                            <label class="bg-white cursor-pointer">
-                                نمایش در گالری
-                                <input type="hidden" class="switch me-2" name="is_gallery_item" value="false">
-                                <input type="checkbox" class="switch me-2" name="is_gallery_item" value="true">
-                            </label>
-                            <label class="btn sm position-relative">
-                                <i class="si-file-upload"></i>
-                                انتخاب فایل
-                                <input type="file" name="media" class="d-none">
-                            </label>
-                            <button type="submit" class="text-primary">آپلود</button>
-                        </div>
-                    </form> --}}
-                    <v-uploader collection-name="images" row-status-text="نمایش در مقاله"  :has-gallerylistrow="true" clear-media="0" collection-name="images"
-                    :has-drop-zone="false" entity-type="cms_posts" entity-id="{{ $transformer['post']->id }}">
+                    <v-uploader
+                        row-status-text="نمایش در مقاله"
+                        :has-gallerylistrow="true"
+                        clear-media="0"
+                        collection-name="gallery"
+                        entity-type="cms_posts"
+                        entity-id="{{ $transformer['post']->id }}">
                    </v-uploader>
-                    {{-- <div id="post-media-section">
-                        @relativeInclude('upload-media', ['post' => $transformer['post'], 'attachments' => $transformer['galleries'], 'infoTitle' => 'نمایش در گالری'])
-                    </div> --}}
                 </div>
             </section>
         </section>
@@ -354,8 +316,14 @@
                         onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content padding-x">
-                    <v-uploader uploader-text="تصویر شاخص":simple-uploader="true" :has-preview="true" :has-drop-zone="false"
-                        thumb-class="full-width" entity-type="cms_posts" entity-id="{{ $transformer['post']->id }}">
+                    <v-uploader
+                        uploader-text="تصویر شاخص"
+                        :simple-uploader="true"
+                        :has-preview="true"
+                        thumb-class="full-width"
+                        entity-type="cms_posts"
+                        collection-name="image"
+                        entity-id="{{ $transformer['post']->id }}">
                     </v-uploader>
                     {{-- <form method="POST" action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" data-jsc="ajax-form"
                           data-after-success="replace" data-target="#thumbnail-container">

@@ -41,8 +41,12 @@
                             </div>
                             <div class="col-lg-4 col-12">
                                 <div id="app">
-                                    <v-uploader :simple-uploader="true" :has-drop-zone="false" uploader-text="آپلود تصویر"
-                                        entity-type="core_personas" entity-id="{{ $persona->id }}">
+                                    <v-uploader
+                                        :simple-uploader="true"
+                                        :has-drop-zone="false"
+                                        uploader-text="آپلود تصویر"
+                                        entity-type="core_personas"
+                                        entity-id="{{ $persona->id }}">
                                     </v-uploader>
                                 </div>
                             </div>
