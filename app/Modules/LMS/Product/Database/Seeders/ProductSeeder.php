@@ -175,7 +175,7 @@ class ProductSeeder extends Seeder
 
         $phpExpert = Product::query()
             ->firstOrCreate(['slug' => 'php-expert'], [
-                'type' => ProductType::OnlineCourse->value,
+                'type' => ProductType::Offline->value,
                 'age_range' => $ageRange[count($ageRange) - 1],
                 'support_type' => $supportType[count($supportType) - 1],
                 'title' => 'متخصص php',
@@ -331,7 +331,7 @@ class ProductSeeder extends Seeder
 
         $jsExpert = Product::query()
             ->firstOrCreate(['slug' => 'js-expert'], [
-                'type' => ProductType::OnlineCourse->value,
+                'type' => ProductType::Offline->value,
                 'age_range' => $ageRange[count($ageRange) - 1],
                 'support_type' => $supportType[count($supportType) - 1],
                 'title' => 'متخصص js',

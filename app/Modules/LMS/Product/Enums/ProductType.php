@@ -9,29 +9,31 @@ enum ProductType: int
 {
     use EnumHasPersianListTrait, EnumCasesWithName;
 
-    case OnlineCourse = 10;
-    case OnlineWebinar = 20;
-    case SubscriptionChannel = 30;
-    case InPersonCourse = 40;
-    case InPersonWorkshop = 50;
-    case InPersonConference = 60;
-    case OnlineAssessment = 70;
-    case OnlineContest = 75;
-    case DigitalProduct = 80;
+    case Online = 1;
+    case Offline = 2;
+    case Webinar = 3;
+    case Onsite = 4;
+    case Conference = 5;
+    case DigitalProduct = 6;
+    case Roadmap = 7;
+    case Channel = 8;
 
     public function toPersian(): string
     {
         return match ($this) {
-            self::OnlineCourse => 'مجازی - دوره آموزشی',
-            self::OnlineWebinar => 'مجازی - وبینار',
-            self::SubscriptionChannel => 'مجازی - کانال اشتراکی',
-            self::InPersonCourse => 'حضوری - دوره آموزشی',
-            self::InPersonWorkshop => 'حضوری - کارگاه',
-            self::InPersonConference => 'حضوری - همایش',
-            self::OnlineAssessment => 'آزمون و ارزیابی آنلاین',
-            self::OnlineContest => 'مسابقه آنلاین',
-            self::DigitalProduct => 'محصول دیجیتال - کتاب',
+            self::Online => 'آنلاین',
+            self::Offline => 'آفلاین (ویدیویی)',
+            self::Webinar => 'وبینار (لایو)',
+            self::Onsite => 'حضوری',
+            self::Conference => 'همایش',
+            self::DigitalProduct => 'محصول دیجیتال',
+            self::Roadmap => 'مسیر یادگیری',
+            self::Channel => 'کانال',
         };
     }
 
+    public static function migrationComment(): string
+    {
+        return implode('; ', array_map(fn ($case) => "{$case->value} => {$case->name}", static::cases()));
+    }
 }
