@@ -101,7 +101,7 @@ class Linter extends Command
             if (!empty($errors)) {
                 $this->warn('We have ' . count($errors) . ' errors:');
                 $this->error(implode("\n - ", $errors));
-                return 1; // EXIT code 1
+                return parent::FAILURE; // EXIT code 1
             }
 
             $this->info('--------------------------------------------------------------------------------------------');
