@@ -49,7 +49,7 @@
                 ||
                 env('VIDEO_STREAMING_PROVIDER') == 'arvan'
             )
-                <q class='help player'>
+                <q class='help player alert light'>
                 @if(device_is_mobile())
                 برای جلو یا عقب بردن ۱۰ ثانیه‌ای ویدیو ، دوبار روی سمت چپ یا راست ویدیو کلیک کنید.
                 @else
