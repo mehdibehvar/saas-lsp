@@ -111,7 +111,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col">
+                                        <div class="col-12">
                                             <a class="btn sm w-100" target="_blank"
                                                href="{{ $product->icon_single_color }}">دانلود</a>
                                         </div>
@@ -121,7 +121,13 @@
                                         </div>
                                     @endif
                                     <div class="col-lg">
-                                        <v-uploader   :simple-uploader="true" entity-id="{{ $product->id}}" entity-type="lms_products"></v-uploader>
+                                        <v-uploader
+                                            :simple-uploader="true"
+                                            entity-id="{{ $product->id}}"
+                                            entity-type="lms_products"
+                                            collection-name="icon"
+                                            clear-media="0"
+                                        ></v-uploader>
                                         {{-- <label class="btn sm w-100 position-relative">
                                             آپلود
                                             <input type="file" name="icon_single_color" id="icon_single_color"
@@ -146,7 +152,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col">
+                                        <div class="col-12">
                                             <a class="btn sm w-100" target="_blank"
                                                href="{{ $product->icon_multi_color }}">دانلود</a>
                                         </div>
@@ -156,7 +162,13 @@
                                         </div>
                                     @endif
                                     <div class="col-lg">
-                                        <v-uploader   :simple-uploader="true" entity-id="" entity-type=""></v-uploader>
+                                        <v-uploader
+                                            :simple-uploader="true"
+                                            entity-id="{{$product->id}}"
+                                            entity-type="lms_products"
+                                            collection-name="icon_multiple_color"
+                                            clear-media="0"
+                                        ></v-uploader>
                                         {{-- <label class="btn sm w-100 position-relative">
                                             آپلود
                                             <input type="file" name="icon_multi_color" id="icon_multi_color"
@@ -312,7 +324,14 @@
 
                         <div class="row align-items-center">
                             <div class="col-12">
-                                <v-uploader :column-uploader="true"  uploader-text="تصویر بنر" entity-id="" entity-type=""></v-uploader>
+                                <v-uploader
+                                    :column-uploader="true"
+                                    uploader-text="تصویر بنر"
+                                    entity-id="{{$product->id}}"
+                                    entity-type="lms_products"
+                                    collection-name="banner"
+                                    clear-media="0"
+                                ></v-uploader>
                             </div>
                             <div class="col-12">
                                 @if(!empty($product->banner_url))
@@ -352,7 +371,14 @@
 
                         <div class="row align-items-center">
                             <div class="col-12">
-                                <v-uploader  :column-uploader="true"  uploader-text="انتخاب ویدیو" entity-id="" entity-type=""></v-uploader>
+                                <v-uploader
+                                    :column-uploader="true"
+                                    uploader-text="انتخاب ویدیو"
+                                    entity-id="{{$product->id}}"
+                                    entity-type="lms_products"
+                                    collection-name="video"
+                                    clear-media="0"
+                                ></v-uploader>
                             </div>
                             <div class="col-12">
                                 @if(!empty($product->intro_video))
@@ -392,7 +418,14 @@
 
                         <div class="row align-items-center">
                             <div class="col-12">
-                                <v-uploader :column-uploader="true"  uploader-text="انتخاب فایل PDF" entity-id="{{ $product->id }}" entity-type="product"></v-uploader>
+                                <v-uploader
+                                    :column-uploader="true"
+                                    uploader-text="انتخاب فایل PDF"
+                                    entity-id="{{ $product->id }}"
+                                    entity-type="lms_products"
+                                    collection="document"
+                                    clear-media="0"
+                                ></v-uploader>
                             </div>
                             <div class="col-12">
                                 @if(!empty($product->catalogue_url))

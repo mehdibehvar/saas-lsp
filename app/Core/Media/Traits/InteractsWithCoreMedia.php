@@ -46,11 +46,31 @@ trait InteractsWithCoreMedia
             ->singleFile();
 
         $this
+            ->addMediaCollection(MediaCollectionEnum::IMAGE->value)
+            ->singleFile();
+
+        $this
             ->addMediaCollection(MediaCollectionEnum::DOCUMENT->value)
             ->singleFile();
 
         $this
             ->addMediaCollection(MediaCollectionEnum::AVATAR->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::ICON->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::VIDEO->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::AUDIO->value)
             ->singleFile();
     }
 

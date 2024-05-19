@@ -32,6 +32,7 @@ class UnitValidator extends EntityValidator
             'transfer_conditions.daily_limit' => 'nullable|numeric',
             'transfer_conditions.positions' => 'nullable|array',
             'transfer_conditions.positions.*' => 'string|exists:hr_positions,name_en',
+            'unique_id' => 'string|size:32',
         ];
     }
 }

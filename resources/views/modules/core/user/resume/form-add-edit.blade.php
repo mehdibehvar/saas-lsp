@@ -28,8 +28,9 @@
                                 <div class="col-md-12">
                                     <div id="app">
                                         <v-uploader
-                                         uploader-text="آپلود تصویر"
-                                         :simple-uploader="true" :has-drop-zone="false" entity-type="users"
+                                            uploader-text="آپلود تصویر"
+                                            :simple-uploader="true"
+                                            entity-type="users"
                                             entity-id="{{ $user->id }}">
                                         </v-uploader>
                                     </div>
