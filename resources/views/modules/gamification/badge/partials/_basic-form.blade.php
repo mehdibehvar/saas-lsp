@@ -39,15 +39,6 @@
                     </div>
                 </div>
                 <div class="col-lg-6 col-12" id="app">
-                    {{-- <label class="btn w-100 full position-relative" for="icon_url">
-                        @if(isset($badge) && $badge->icon_url)
-                            <img src="{{ $badge->icon_url }}" alt="{{ $badge->name_fa }}">
-                            <span>تصویر ایکون</span>
-                        @else
-                            <i class="si-paperclip-r"></i>
-                            <span>تصویر ایکون</span>
-                        @endif
-                    </label> --}}
                     <v-uploader
                     :simple-uploader="true"
                     :has-drop-zone="false"
