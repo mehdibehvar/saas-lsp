@@ -28,6 +28,7 @@ use App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
+use App\Core\Notify\Utilities\NotificationChannelChecker;
 use App\Core\User\Facades\UserService;
 
 /**
@@ -94,31 +95,11 @@ class MassNotificationService
         return $massRepo->create($data);
     }
 
-    private function emailIsSet(array $recipientData, array $channels): bool
-    {
-        return ! empty($recipientData['email'])
-            && is_valid_email($recipientData['email'])
-            && \in_array('email', $channels, true);
-    }
-
-    private function mobileIsSet(array $recipientData, array $channels): bool
-    {
-        return ! empty($recipientData['mobile'])
-            && is_valid_mobile($recipientData['mobile'])
-            && \in_array('sms', $channels, true);
-    }
-
-    private function telegramIsSet(array $recipientData, array $channels): bool
-    {
-        return ! empty($recipientData['telegram_chat_id'])
-            && \in_array('telegram', $channels, true);
-    }
-
     private function getRecipients(array $userInfo, array $channels): array
     {
         $recipients = [];
         foreach ($userInfo as $data) {
-            $inputs = $this->setInputs($data, $channels);
+            $inputs = $this->getInputs($data, $channels);
 
             if (!empty($inputs)) {
                 $inputs['user_id'] = $data['id'] ?? null;
@@ -131,19 +112,19 @@ class MassNotificationService
         return $recipients;
     }
 
-    private function setInputs(array $recipientData, array $channels): array
+    private function getInputs(array $recipientData, array $channels): array
     {
         $inputs = [];
-        if ($this->emailIsSet($recipientData, $channels)) {
+        if (NotificationChannelChecker::canEmailBeSent($recipientData, $channels)) {
             $inputs[NotificationChannel::EMAIL->value] = $recipientData['email'];
         }
-        if ($this->mobileIsSet($recipientData, $channels)) {
+        if (NotificationChannelChecker::canSmsBeSent($recipientData, $channels)) {
             $inputs[NotificationChannel::SMS->value] = $recipientData['mobile'];
         }
-        if ($this->telegramIsSet($recipientData, $channels)) {
+        if (NotificationChannelChecker::canTelegramMessageBeSent($recipientData, $channels)) {
             $inputs[NotificationChannel::TELEGRAM->value] = $recipientData['telegram_chat_id'];
         }
-        if (\in_array('inapp', $channels, true)) {
+        if (NotificationChannelChecker::canInAppNotificationBeSent($recipientData, $channels)) {
             $inputs[NotificationChannel::INAPP->value] = true;
         }
 

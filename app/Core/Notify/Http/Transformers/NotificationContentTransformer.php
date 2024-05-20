@@ -18,7 +18,7 @@ class NotificationContentTransformer extends BaseResourceTransformer
         return [
             'channels' => $this->resource->channels,
             'title' => $this->resource->title,
-            'subject' => $this->resource->subject,
+            'subject' => $this->resource->subject ?? '',
             'content_sms' => $this->resource->items
                 ->where('channel', '=', NotificationChannel::SMS)
                 ->first()
