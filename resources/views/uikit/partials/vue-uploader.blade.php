@@ -19,12 +19,11 @@
                     <div class="col-4">
                         <v-uploader
                          :simple-uploader="true"
-                         :has-drop-zone="false"
                           entity-type="cms_hooks"
                           entity-id="13"
                           uploader-text="آپلود لوگو"
                           thumb-class="full-width"
-                          collection-name="documents">
+                          key-name="documents">
                         </v-uploader>
                     </div>
                 </div>

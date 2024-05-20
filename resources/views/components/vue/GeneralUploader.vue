@@ -31,7 +31,8 @@ const props = defineProps({
     uploaderText: String,
     rowStatusText: String,
     refreshAfterUpload: Boolean,
-    columnUploader: Boolean
+    columnUploader: Boolean,
+    keyName:String
 
 })
 const vtoast = useToast();
@@ -82,6 +83,9 @@ const handleUploadFile = async (e) => {
     }
     if (props.collectionName) {
         formData.append('collection_name', props.collectionName);
+    }
+    if (props.keyName) {
+        formData.append('key_name', props.keyName);
     }
     if (props.uniqueId) {
         uploadUrl.value = '/admin/v3/core/media/store-fake';
