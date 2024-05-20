@@ -90,11 +90,11 @@
                             <input type="file" name="{{ $setting->key }}" id="{{ $setting->key }}"
                                    class="d-none">
                         </label> --}}
-                        <v-uploader 
+                        <v-uploader
                         :simple-uploader="true"
                         :has-drop-zone="false"
-                        :has-preview="true" 
-                         entity-type="core_setting"
+                        :has-preview="true"
+                         entity-type="core_settings"
                          entity-id="{{ $setting->id }}"
                          thumb-class="full-width"
                          uploader-text="{{$setting->title}}"
