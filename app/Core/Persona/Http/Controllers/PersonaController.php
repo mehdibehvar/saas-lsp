@@ -20,6 +20,10 @@ namespace App\Core\Persona\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Http\Filters\PersonaFilter;
 use App\Core\Persona\Utilities\PersonaUtility;
@@ -31,6 +35,13 @@ use Illuminate\Http\Request;
 
 class PersonaController
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+
+    }
+
     public function list(Request $request)
     {
         $personas = (new PersonaFilter())
@@ -39,6 +50,10 @@ class PersonaController
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
+
+        $personas->map(function (Persona $persona) {
+            $persona->image = $persona->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        });
 
         return WebResponse::view(
             'modules.core.persona.list',
@@ -66,16 +81,23 @@ class PersonaController
         $persona->is_active   = $personaValidator->get('is_active') ? 1 : 0;
         $persona->save();
 
-        $fileData = json_decode($personaValidator->get('image'), true);
-        if ($fileData) {
-            $fileData['entity_type'] = $persona->getMorphClass();
-            $fileData['entity_id']   = $persona->getKey();
-            $image                   = Attachment::createOrUpdate($fileData, $persona->name);
-
-            $persona->image = $image->url ?? null;
-            $persona->save();
-            $persona->attachments()->sync($image);
+        if ($personaValidator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $personaValidator->get('unique_id'),
+                entityId: $persona->getKey(),
+                entityType: $persona->getMorphClass(),
+            ));
         }
+//        $fileData = json_decode($personaValidator->get('image'), true);
+//        if ($fileData) {
+//            $fileData['entity_type'] = $persona->getMorphClass();
+//            $fileData['entity_id']   = $persona->getKey();
+//            $image                   = Attachment::createOrUpdate($fileData, $persona->name);
+//
+//            $persona->image = $image->url ?? null;
+//            $persona->save();
+//            $persona->attachments()->sync($image);
+//        }
 
         return JsonResponse::success('پرسونا با موفقیت ذخیره شد.');
     }

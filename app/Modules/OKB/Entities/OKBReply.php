@@ -3,6 +3,8 @@
 namespace App\Modules\OKB\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Core\Attachment\Entities\Attachment;
@@ -28,9 +30,9 @@ use Illuminate\Support\Carbon;
  * @property OKBTopic $topic
  * @property User $replier
  */
-class OKBReply extends BaseModel
+class OKBReply extends BaseModel implements HasCoreMedia
 {
-    use HasAttachment, HasFactory;
+    use InteractsWithCoreMedia, HasFactory;
 
     protected $table = 'okb_replies';
 
@@ -72,5 +74,10 @@ class OKBReply extends BaseModel
     public function isCreatedBy(User $user):bool
     {
         return $user->id == $this->replier_id;
+    }
+
+    public function getModuleName(): string
+    {
+        return 'okb';
     }
 }

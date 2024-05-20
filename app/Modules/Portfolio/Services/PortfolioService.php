@@ -21,6 +21,8 @@ use App\Core\Attachment\DTOs\UploadedFileDTO;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Repositories\AttachmentRepository;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
@@ -114,13 +116,19 @@ class PortfolioService
             $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
         }
 
-        $thumbnail = $this->saveThumbnail($portfolio);
-        $mainVideo = $this->saveMainVideo($portfolio);
+        if ($this->portfolioServiceDTO->getUniqueId()) {
+            /** @var MediaService $mediaService */
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $this->portfolioServiceDTO->getUniqueId(),
+                entityId: $portfolio->getKey(),
+                entityType: $portfolio->getMorphClass(),
+            ));
+        }
+//        $thumbnail = $this->saveThumbnail($portfolio);
+//        $mainVideo = $this->saveMainVideo($portfolio);
 
-        return $this->portfolioRepository->update([
-            'thumbnail_uri' => $thumbnail->url,
-            'video_uri'     => $mainVideo->url,
-        ], $portfolio->id);
+        return $this->portfolioRepository->find($portfolio->id);
     }
 
     private function update(): Portfolio

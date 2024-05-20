@@ -31,6 +31,7 @@ class StoreMediaRequest extends BaseRequest
             'clear_media'     => 'boolean',
             'title'           => 'string|max:191',
             'status'          => 'string|in:' . implode(',', MediaStatusEnum::getValues()),
+            'key_name'             => 'string',
         ];
     }
 }

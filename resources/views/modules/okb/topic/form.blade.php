@@ -6,6 +6,9 @@
     @endcomponent
 @endsection
 @section('content')
+    @php
+    $unique_id = create_unique_id();
+    @endphp
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
@@ -52,11 +55,19 @@
                                     <span>قابل نمایش / غیرقابل نمایش</span>
                                 </label>
                             </div>
-                            <div class="col-lg-2 col-4">
-                                <label class="btn w-100 full position-relative" for="attachment">
-                                    <i class="si-paperclip-r"></i> پیوست
-                                    <input type="file" name="attachment" id="attachment" class="d-none">
-                                </label>
+                            <div class="col-lg-6 col-6" id="app">
+                                <v-uploader
+                                    :simple-uploader="true"
+                                    :has-preview="true"
+                                    collection-name="document"
+                                    unique-id="{{ $unique_id }}"
+                                >
+                                </v-uploader>
+
+                                {{--                                <label class="btn w-100 full position-relative" for="attachment">--}}
+{{--                                    <i class="si-paperclip-r"></i> پیوست--}}
+{{--                                    <input type="file" name="attachment" id="attachment" class="d-none">--}}
+{{--                                </label>--}}
                             </div>
                             <div class="col-lg-3 col-4 d-flex me-auto">
                                 <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک

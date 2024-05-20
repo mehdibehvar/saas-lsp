@@ -25,10 +25,11 @@ class AddFileToModelDTO
 {
     public function __construct(
         private null|\SplFileInfo|UploadedFile $file,
-        private ?Model $entity = null,
-        private ?string $title = null,
-        private ?string $collectionName = null,
-        private ?MediaStatusEnum $status = null
+        private ?Model                         $entity = null,
+        private ?string                        $title = null,
+        private ?string                        $keyName = null,
+        private ?string                        $collectionName = null,
+        private ?MediaStatusEnum               $status = null
     ) {
         if (null === $this->status) {
             $this->status = MediaStatusEnum::ACTIVE;
@@ -53,6 +54,11 @@ class AddFileToModelDTO
     public function getTitle(): ?string
     {
         return $this->title;
+    }
+
+    public function getKeyName(): ?string
+    {
+        return $this->keyName;
     }
 
     public function getCollectionName(): ?string

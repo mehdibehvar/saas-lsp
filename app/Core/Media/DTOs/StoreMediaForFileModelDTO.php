@@ -27,6 +27,7 @@ class StoreMediaForFileModelDTO
         private readonly \SplFileInfo|UploadedFile $file,
         private readonly ?string $collectionName = null,
         private readonly ?string $title = null,
+        private readonly ?string $keyName = null,
         private ?MediaStatusEnum $status = null
     ) {
         if (null === $this->status) {
@@ -57,5 +58,10 @@ class StoreMediaForFileModelDTO
     public function getStatus(): ?MediaStatusEnum
     {
         return $this->status;
+    }
+
+    public function getKeyName(): ?string
+    {
+        return $this->keyName;
     }
 }
