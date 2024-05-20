@@ -110,7 +110,7 @@
 
                 </div>
             </section>
-            <section id="app" class="parent radius sm min-h-fit full--xl" >
+            <section class="parent radius sm min-h-fit full--xl" >
 
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
@@ -134,7 +134,7 @@
                     </select>
                 </section>
 
-
+             <div id="app">
                 <section class="collapse">
                     <div class="header">
                         <span class="title">عکس اصلی</span>
@@ -182,7 +182,7 @@
                         </div>
                     </div>
                 </section>
-
+            </div>
                 <section class="simple ps-2">
                     <label class="title flex-shrink-0 ">
                         درصد پیشرفت

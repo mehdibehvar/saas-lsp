@@ -174,7 +174,6 @@
                             <div class="col-12" >
                                 <v-uploader
                                     :simple-uploader="true"
-                                    :has-drop-zone="false"
                                     :has-preview="true"
                                     thumb-class="full-width"
                                     collection-name="image"
