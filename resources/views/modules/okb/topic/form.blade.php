@@ -19,9 +19,8 @@
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post"
-                  data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ safe_route('okb.topic.store') }}">
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+                action="{{ safe_route('okb.topic.store') }}">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ safe_route('okb.topic.list') }}">
@@ -40,7 +39,7 @@
                                     <label>نوع</label>
                                     <select name="super_type" id="super_type">
                                         <option value="">انتخاب کنید ...</option>
-                                        @foreach($customTypes as $type)
+                                        @foreach ($customTypes as $type)
                                             <option value="{{ $type->id }}">{{ $type->name_fa }}</option>
                                         @endforeach
                                     </select>
@@ -55,19 +54,17 @@
                                     <span>قابل نمایش / غیرقابل نمایش</span>
                                 </label>
                             </div>
-                            <div class="col-lg-6 col-6" id="app">
+                            <div class="col-4" id="app">
                                 <v-uploader
                                     :simple-uploader="true"
+                                    unique-id="{{ $unique_id }}"
+                                    thumb-class="full-width"
+                                    uploader-text="پیوست"
                                     :has-preview="true"
                                     collection-name="document"
-                                    unique-id="{{ $unique_id }}"
                                 >
                                 </v-uploader>
-
-                                {{--                                <label class="btn w-100 full position-relative" for="attachment">--}}
-{{--                                    <i class="si-paperclip-r"></i> پیوست--}}
-{{--                                    <input type="file" name="attachment" id="attachment" class="d-none">--}}
-{{--                                </label>--}}
+                                <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                             </div>
                             <div class="col-lg-3 col-4 d-flex me-auto">
                                 <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک

@@ -174,13 +174,12 @@
                             <div class="col-12" >
                                 <v-uploader
                                     :simple-uploader="true"
-                                    :has-drop-zone="false"
                                     :has-preview="true"
                                     thumb-class="full-width"
-                                    collection-name="image"
-                                    clear-media="0"
                                     entity-type="portfolio_projects"
                                     entity-id="{{$transformer['portfolio']->id}}"
+                                    collection-name="image"
+                                    clear-media="0"
                                  >
                                </v-uploader>
                             </div>
