@@ -7,7 +7,7 @@
 @endsection
 @section('content')
 
-    <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)" id="app">
+    <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
         <section class="parent min-h-fit" data-jsc="tabs">
             <div class="header p-0 card-info responsive-md">
                 <a class="item active">

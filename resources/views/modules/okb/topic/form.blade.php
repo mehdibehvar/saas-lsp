@@ -60,6 +60,8 @@
                                     :has-preview="true"
                                     collection-name="document"
                                     unique-id="{{ $unique_id }}"
+                                    thumb-class="full-width"
+                                    uploader-text="پیوست"
                                 >
                                 </v-uploader>
                                 <input type="hidden" name="unique_id" value="{{ $unique_id }}">
