@@ -71,7 +71,9 @@
                                 <textarea class="mini-editor" name="content" rows="3" placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class=" col-md-4 col-4" id="app">
-                                <v-uploader :simple-uploader="true" :has-drop-zone="false" unique-id="{{ $unique_id }}"
+                                <v-uploader
+                                    :simple-uploader="true"
+                                    unique-id="{{ $unique_id }}"
                                     uploader-text="پیوست">
                                 </v-uploader>
                                 <input type="hidden" name="unique_id" value="{{ $unique_id }}">

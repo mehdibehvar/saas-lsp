@@ -146,12 +146,11 @@
                             <div class="col-xxl-12 col-sm-4">
                                 <v-uploader
                                 :simple-uploader="true"
-                                :has-drop-zone="false"
                                 :has-preview="true"
                                  unique-id="{{  $unique_id }}"
                                  thumb-class="full-width"
                                  uploader-text="عکس اصلی پروژه"
-                                 collection-name="images">
+                                 collection-name="image">
                                  >
                                </v-uploader>
                                <input type="hidden" name="unique_id" value="{{  $unique_id }}">
@@ -171,12 +170,11 @@
                             <div class="col-xxl-12 col-sm-4">
                                 <v-uploader
                                 :simple-uploader="true"
-                                :has-drop-zone="false"
                                 :has-preview="true"
                                  unique-id="{{  $unique_id }}"
                                  thumb-class="full-width"
                                  uploader-text="ویدیوی اصلی پروژه"
-                                 collection-name="videos">
+                                 collection-name="video">
                                  >
                                </v-uploader>
                                <input type="hidden" name="unique_id" value="{{  $unique_id }}">

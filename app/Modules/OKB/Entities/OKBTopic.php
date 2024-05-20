@@ -2,6 +2,8 @@
 
 namespace App\Modules\OKB\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Core\Attachment\Entities\Attachment;
@@ -40,9 +42,9 @@ use Illuminate\Support\Carbon;
  * @property BaseModel $entity
  * @property SuperType $customType
  */
-class OKBTopic extends BaseModel implements HasAttachmentContract
+class OKBTopic extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes, HasAttachment, HasFactory;
+    use SoftDeletes, InteractsWithCoreMedia, HasFactory;
 
     protected $table = 'okb_topics';
 
@@ -95,5 +97,10 @@ class OKBTopic extends BaseModel implements HasAttachmentContract
     public function reply(User $replier, string $content, ?Attachment $attachment = null): OKBReply
     {
         return OKBReply::new($this, $replier, $content, $attachment);
+    }
+
+    public function getModuleName(): string
+    {
+        return 'okb';
     }
 }

@@ -23,13 +23,14 @@ use Illuminate\Http\UploadedFile;
 class StoreMediaDTO
 {
     public function __construct(
-        private readonly int $entityId,
-        private readonly string $entityType,
+        private readonly int                       $entityId,
+        private readonly string                    $entityType,
         private readonly \SplFileInfo|UploadedFile $file,
-        private readonly ?string $collectionName = null,
-        private readonly ?string $title = null,
-        private ?MediaStatusEnum $status = null,
-        private readonly bool $clearMedia = true
+        private readonly ?string                   $collectionName = null,
+        private readonly ?string                   $title = null,
+        private readonly ?string                   $keyName = null,
+        private ?MediaStatusEnum                   $status = null,
+        private readonly bool                      $clearMedia = true
     ) {
         if (null === $this->status) {
             $this->status = MediaStatusEnum::ACTIVE;
@@ -54,6 +55,11 @@ class StoreMediaDTO
     public function getTitle(): ?string
     {
         return $this->title;
+    }
+
+    public function getKeyName(): ?string
+    {
+        return $this->keyName;
     }
 
     public function getStatus(): ?MediaStatusEnum

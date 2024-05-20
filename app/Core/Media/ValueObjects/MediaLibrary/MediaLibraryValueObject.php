@@ -40,6 +40,11 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
         return $this->getMedia()->title;
     }
 
+    public function getKeyName(): ?string
+    {
+        return $this->getMedia()->key_name;
+    }
+
     public function getUser(): array
     {
         if (!$this->getMedia()->user) {
