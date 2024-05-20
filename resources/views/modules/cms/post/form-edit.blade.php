@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section class="parent">
             <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post"
                 data-jsc="ajax-form">
@@ -117,24 +117,14 @@
                     @relativeInclude('partials._hooks-tab', ['hooks' => $transformer['related_hooks']])
                 </div>
                 <div class="content padding-x tab-content">
-                    <v-uploader
-                        row-status-text="نمایش در مقاله"
-                        clear-media="0"
-                        :has-gallerylistrow="true"
-                        entity-type="cms_posts"
-                        collection-name="media"
-                        entity-id="{{ $transformer['post']->id }}">
-                   </v-uploader>
+                    <v-uploader row-status-text="نمایش در مقاله" clear-media="0" :has-gallerylistrow="true"
+                        entity-type="cms_posts" collection-name="media" entity-id="{{ $transformer['post']->id }}">
+                    </v-uploader>
                 </div>
-                <div class="content padding-x tab-content" id="app">
-                    <v-uploader
-                        row-status-text="نمایش در مقاله"
-                        :has-gallerylistrow="true"
-                        clear-media="0"
-                        collection-name="gallery"
-                        entity-type="cms_posts"
-                        entity-id="{{ $transformer['post']->id }}">
-                   </v-uploader>
+                <div class="content padding-x tab-content">
+                    <v-uploader row-status-text="نمایش در مقاله" :has-gallerylistrow="true" clear-media="0"
+                        collection-name="gallery" entity-type="cms_posts" entity-id="{{ $transformer['post']->id }}">
+                    </v-uploader>
                 </div>
             </section>
         </section>
@@ -142,8 +132,7 @@
             <section style="padding: calc(var(--base-gutter) * 1.25) calc(var(--base-gutter) * 1.5) !important;">
                 <div class="row g-0">
                     <div class="col-4">
-                        <span
-                            class="t-subtitle fw-700 text-primary">{{ $transformer['post']->status->toPersian() }}</span>
+                        <span class="t-subtitle fw-700 text-primary">{{ $transformer['post']->status->toPersian() }}</span>
                     </div>
                     <div class="col-8 me-auto text-start">
                         <span class="t-subtitle sm">
@@ -316,40 +305,10 @@
                         onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content padding-x">
-                    <v-uploader
-                        uploader-text="تصویر شاخص"
-                        :simple-uploader="true"
-                        :has-preview="true"
-                        thumb-class="full-width"
-                        entity-type="cms_posts"
-                        collection-name="image"
+                    <v-uploader uploader-text="تصویر شاخص" :simple-uploader="true" :has-preview="true"
+                        thumb-class="full-width" entity-type="cms_posts" collection-name="image"
                         entity-id="{{ $transformer['post']->id }}">
                     </v-uploader>
-                    {{-- <form method="POST" action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" data-jsc="ajax-form"
-                          data-after-success="replace" data-target="#thumbnail-container">
-                        @csrf
-                        @method('PUT')
-                        <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
-                        <label class="btn sm w-100 position-relative" for="file-thumbnail">
-                            <i class="si-image-download"></i>
-                            قرار دادن به‌عنوان تصویر شاخص
-                            <input type="file" name="thumbnail" id="file-thumbnail" class="d-none">
-                        </label>
-
-                        <input type="hidden" name="backurl" value="">
-
-                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <div id="thumbnail-container" class="d-flex mt-4">
-                            @if (isset($transformer['post']->thumbnail))
-                                <img class="radius-3" width="250" src="{{ $transformer['post']->thumbnail }}" alt="">
-                            @endif
-                        </div>
-
-                        <div class="padding-y">
-                            <button type="submit" class="btn-primary sm w-100">ارسال</button>
-                        </div>
-
-                    </form> --}}
                 </div>
             </section>
             @if (strlen(strip_tags($transformer['post']->note)) > 10)
@@ -369,9 +328,9 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::date-picker')
+@include('Script::vue-uploader')
+@include('Script::date-picker')
     @include('Script::ckeditor')
-    @include('Script::vue-template')
 @endsection
 @section('modals')
     @include('Component::action-modal')
