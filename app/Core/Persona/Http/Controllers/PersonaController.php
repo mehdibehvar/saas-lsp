@@ -45,6 +45,7 @@ class PersonaController
     public function list(Request $request)
     {
         $personas = (new PersonaFilter())
+            ->with(['media'])
             ->search($request->get('s'))
             ->status($request->get('status'))
             ->orderByDesc('created_at')

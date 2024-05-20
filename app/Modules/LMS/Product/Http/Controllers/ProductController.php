@@ -60,7 +60,7 @@ class ProductController extends Controller
                 },
                 'enrollments'
             ])
-            ->with(['mainTeacherFaculty'])
+            ->with(['mainTeacherFaculty', 'media'])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
@@ -165,6 +165,7 @@ class ProductController extends Controller
 
     public function uploadCatalogueAndBannerForm(Request $request, Product $product)
     {
+        $product->load(['media']);
         $deleteCode = Str::random(10);
         $channels = [];
         if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {

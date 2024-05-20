@@ -258,8 +258,8 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
         return TopicFactory::new ();
     }
 
-    public function getModuleName(): string
-    {
-        return 'support';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'support';
+//    }
 }

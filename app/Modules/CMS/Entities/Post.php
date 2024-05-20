@@ -302,6 +302,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 
     public function getModuleName(): string
     {
-        return 'product';
+        return 'cms';
     }
 }

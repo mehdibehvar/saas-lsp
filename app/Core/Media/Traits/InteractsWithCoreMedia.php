@@ -21,7 +21,9 @@ use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Security\FileSecurity;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\InteractsWithMedia as InteractsWithMediaLibrary;
 use Spatie\MediaLibrary\MediaCollections\FileAdder;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -149,5 +151,20 @@ trait InteractsWithCoreMedia
         $smallWidth  = (int) (($smallHeight / $originalHeight) * $originalWidth);
 
         return [$smallHeight, $smallWidth];
+    }
+
+    public function getModuleName(): string
+    {
+        $morphClass = $this->getMorphClass();
+        $moduleName = EntitiesMap::query()
+            ->where('table_name', $morphClass)
+            ->value('module');
+
+        if (null === $moduleName) {
+            return '';
+        }
+
+        $moduleName = Str::snake($moduleName);
+        return Str::lower($moduleName);
     }
 }

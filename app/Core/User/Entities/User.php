@@ -790,8 +790,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
         return UserFactory::new();
     }
 
-    public function getModuleName(): string
-    {
-        return 'user';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'user';
+//    }
 }

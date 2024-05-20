@@ -2,6 +2,8 @@
 
 namespace App\Core\Platform\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Platform\Enums\SettingType;
 use App\Models\BaseModel;
 use Illuminate\Support\Carbon;
@@ -25,8 +27,10 @@ use Illuminate\Support\Facades\Cache;
  * @property Carbon $created_at
  * @property Carbon $deleted_at
  */
-class Setting extends BaseModel
+class Setting extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
+
     protected $table = 'core_settings';
 
     protected $perPage = 20;
@@ -63,4 +67,9 @@ class Setting extends BaseModel
     {
         static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
     }
+//
+//    public function getModuleName(): string
+//    {
+//        return 'platform';
+//    }
 }
