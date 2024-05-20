@@ -37,8 +37,8 @@ class Persona extends BaseModel implements HasCoreMedia
         return PersonaFactory::new();
     }
 
-    public function getModuleName(): string
-    {
-        return 'persona';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'persona';
+//    }
 }

@@ -150,8 +150,8 @@ class Reply extends BaseModel implements HasCoreMedia
         );
     }
 
-    public function getModuleName(): string
-    {
-        return 'support';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'support';
+//    }
 }

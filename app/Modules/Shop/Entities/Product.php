@@ -139,8 +139,8 @@ class Product extends BaseModel implements HasCoreMedia
             });
     }
 
-    public function getModuleName(): string
-    {
-        return 'shop';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'shop';
+//    }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Modules\OKB\Http\Controllers;
 
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -14,15 +16,30 @@ use App\Modules\OKB\Entities\OKBTopic;
 
 class OKBReplyController
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+
+    }
+
     public function reply(Request $request, OKBTopic $topic)
     {
         // TODO: authorize
         $replyValidator = OKBReplyValidator::validateOrFail($request->all());
         $replier = UserService::user();
 
-        $fileData = json_decode($replyValidator->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData,'پاسخ به تاپیک');
-        $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
+//        $fileData = json_decode($replyValidator->get('attachment'), true);
+//        $attachment = Attachment::createOrUpdate($fileData,'پاسخ به تاپیک');
+        $reply = $topic->reply($replier, $replyValidator->get('content'));
+
+        if ($replyValidator->get('unique_id')){
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $replyValidator->get('unique_id'),
+                entityId: $reply->id,
+                entityType: $reply->getMorphClass()
+            ));
+        }
 
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
     }

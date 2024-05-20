@@ -23,9 +23,11 @@ use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Facades\UserService;
+use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use App\Modules\OKB\Validators\OKBTopicValidator;
@@ -69,8 +71,12 @@ class OKBTopicController
     public function screen(OKBTopic $topic)
     {
         $user = UserService::user();
-        $topic->load(['replies', 'entity', 'replies.replier']);
+        $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
         $topic->increaseViewsCountByOne();
+        $topic->document = $topic->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        $topic->replies->map(function (OKBReply $reply){
+            $reply->document = $reply->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        });
 
         $userCanEditTopics = has_min_access(RoleLevel::Editor, 'topic', $user);
         if (! $userCanEditTopics) {

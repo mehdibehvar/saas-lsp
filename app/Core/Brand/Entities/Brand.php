@@ -73,8 +73,8 @@ class Brand extends BaseModel implements HasCoreMedia
         return $this->hasMany(BrandSupervisor::class);
     }
 
-    public function getModuleName(): string
-    {
-        return 'brand';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'brand';
+//    }
 }

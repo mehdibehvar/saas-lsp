@@ -35,8 +35,8 @@ class File extends BaseModel implements HasCoreMedia
         return $this->morphTo('entity');
     }
 
-    public function getModuleName(): string
-    {
-        return 'media';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'media';
+//    }
 }

@@ -75,12 +75,13 @@
                         @endforeach
                     @elseif($setting->type->isFile())
                         <v-uploader
-                        :simple-uploader="true"
-                        :has-preview="true"
-                         entity-type="core_settings"
-                         entity-id="{{ $setting->id }}"
-                         thumb-class="full-width"
-                         uploader-text="{{$setting->title}}"
+                            :simple-uploader="true"
+                            :has-preview="true"
+                            entity-type="core_settings"
+                            entity-id="{{ $setting->id }}"
+                            thumb-class="full-width"
+                            uploader-text="{{$setting->title}}"
+                            key-name="{{ $setting->key }}"
                          >
                        </v-uploader>
                         @if($setting->value)
