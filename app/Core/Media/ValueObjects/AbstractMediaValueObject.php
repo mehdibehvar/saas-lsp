@@ -40,23 +40,24 @@ abstract class AbstractMediaValueObject implements MediaValueObjectContract
         $array = [
             'id' => $this->getId(),
             //            'filename' => $this->getFilename(),
-            'collectionName' => $this->getCollectionName(),
-            'url'            => $this->getUrl(),
-            'mimeType'       => $this->getMimeType(),
-            'size'           => $this->getSize(),
-            'title'          => $this->getTitle(),
-            'user'           => $this->getUser(),
-            'status'         => $this->getStatus()->value,
-            'original_name'  => $this->getOriginalName(),
-            'metaData'       => $this->getMetaData()->toArray(),
+            'collection_name' => $this->getCollectionName(),
+            'url'             => $this->getUrl(),
+            'mime_type'       => $this->getMimeType(),
+            'size'            => $this->getSize(),
+            'title'           => $this->getTitle(),
+            'key_name'        => $this->getKeyName(),
+            'user'            => $this->getUser(),
+            'status'          => $this->getStatus()->value,
+            'original_name'   => $this->getOriginalName(),
+            'meta_data'       => $this->getMetaData()->toArray(),
         ];
 
         if ($this->getMedia()->hasGeneratedConversion(MediaConversionEnum::MEDIUM_THUMBNAIL->value)) {
-            $array['mediumThumbnail'] = $this->getMediumThumbnail()->toArray();
+            $array['medium_thumbnail'] = $this->getMediumThumbnail()->toArray();
         }
 
         if ($this->getMedia()->hasGeneratedConversion(MediaConversionEnum::SMALL_THUMBNAIL->value)) {
-            $array['smallThumbnail'] = $this->getSmallThumbnail()->toArray();
+            $array['small_thumbnail'] = $this->getSmallThumbnail()->toArray();
         }
 
         return $array;

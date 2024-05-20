@@ -32,6 +32,8 @@ interface MediaValueObjectContract
 
     public function getTitle(): ?string;
 
+    public function getKeyName(): ?string;
+
     public function getUser(): array;
 
     public function getStatus(): MediaStatusEnum;

@@ -20,6 +20,8 @@ namespace App\Modules\Portfolio\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Attribute\Entities\Attribute as AttributeEntity;
 use App\Core\Brand\Entities\Brand;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
@@ -45,12 +47,13 @@ use Illuminate\Support\Carbon;
  * @property Carbon          $created_at
  * @property Carbon          $updated_at
  * */
-class Portfolio extends BaseModel
+class Portfolio extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use HasTerm;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     public $table = 'portfolio_projects';
 
@@ -73,5 +76,10 @@ class Portfolio extends BaseModel
         return $this->morphToMany(AttributeEntity::class, 'entity', 'core_entity_attribute_values')->withPivot([
             'value_id',
         ]);
+    }
+
+    public function getModuleName(): string
+    {
+        return 'portfolio';
     }
 }

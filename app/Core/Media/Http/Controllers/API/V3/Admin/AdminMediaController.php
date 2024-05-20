@@ -75,6 +75,7 @@ class AdminMediaController extends BaseClientAPIController
             file: $request->file('file'),
             collectionName: $request->get('collection_name'),
             title: $request->get('title'),
+            keyName: $request->get('key_name'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
             clearMedia: (bool) $request->get('clear_media', true),
         ));
@@ -92,6 +93,7 @@ class AdminMediaController extends BaseClientAPIController
             file: $request->file('file'),
             collectionName: $request->get('collection_name'),
             title: $request->get('title'),
+            keyName: $request->get('key_name'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
         ));
 

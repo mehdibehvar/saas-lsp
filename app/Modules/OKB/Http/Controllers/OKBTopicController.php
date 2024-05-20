@@ -22,6 +22,8 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Facades\UserService;
 use App\Modules\OKB\Entities\OKBTopic;
@@ -32,6 +34,13 @@ use Illuminate\Support\Facades\DB;
 
 class OKBTopicController
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+
+    }
+
     public function list(Request $request)
     {
         $user = UserService::user();
@@ -60,7 +69,7 @@ class OKBTopicController
     public function screen(OKBTopic $topic)
     {
         $user = UserService::user();
-        $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
+        $topic->load(['replies', 'entity', 'replies.replier']);
         $topic->increaseViewsCountByOne();
 
         $userCanEditTopics = has_min_access(RoleLevel::Editor, 'topic', $user);
@@ -86,7 +95,7 @@ class OKBTopicController
     public function add()
     {
         $customTypes = SuperType::query()
-            ->where('entity_type', '=', OKBTopic::class)
+            ->where('entity_type', '=', (new OKBTopic())->getMorphClass())
             ->get();
 
         return WebResponse::view('modules.okb.topic.form', compact('customTypes'));
@@ -99,7 +108,7 @@ class OKBTopicController
         $data = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
             'content', 'is_public', 'section',
-            'super_type',
+            'super_type', 'unique_id'
         ]);
 
         if (! $topic->exists) {
@@ -118,12 +127,19 @@ class OKBTopicController
         $topic->created_at = now();
         $topic->save();
 
-        $fileData = json_decode($request->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
-        if ($attachment instanceof Attachment) {
-            $topic->attachments()->save($attachment);
-        }
+//        $fileData = json_decode($request->get('attachment'), true);
+//        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
+//        if ($attachment instanceof Attachment) {
+//            $topic->attachments()->save($attachment);
+//        }
 
+        if (isset($data['unique_id'])) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $data['unique_id'],
+                entityId: $topic->id,
+                entityType: $topic->getMorphClass()
+            ));
+        }
         return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
     }
 

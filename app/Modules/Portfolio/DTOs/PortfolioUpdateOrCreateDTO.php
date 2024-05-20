@@ -58,6 +58,8 @@ class PortfolioUpdateOrCreateDTO
 
     private bool $galleryFileDisplay = true;
 
+    private ?string $uniqueId = null;
+
     public static function fromRequest(Request $request): self
     {
         $self                  = new self();
@@ -75,6 +77,7 @@ class PortfolioUpdateOrCreateDTO
         $self->thumbnail       = $request->get('thumbnail');
         $self->video           = $request->get('video');
         $self->progressPercent = (int) $request->get('progress_percent');
+        $self->uniqueId        = $request->get('unique_id');
 
         return $self;
     }
@@ -302,5 +305,10 @@ class PortfolioUpdateOrCreateDTO
     public function setBrandId(int $brandId): void
     {
         $this->brandId = $brandId;
+    }
+
+    public function getUniqueId(): ?string
+    {
+        return $this->uniqueId;
     }
 }

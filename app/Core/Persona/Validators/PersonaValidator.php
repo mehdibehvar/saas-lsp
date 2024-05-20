@@ -15,6 +15,7 @@ class PersonaValidator extends EntityValidator
             // [AnswersShape(['int' => "array|string", '21' => [1,2], '34' => "descriptive text"])]
             'answers' => 'nullable|array',
             'is_active' => 'nullable|in:on',
+            'unique_id' => 'string|size:32'
         ];
     }
 }

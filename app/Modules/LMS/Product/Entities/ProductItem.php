@@ -24,7 +24,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
-use Spatie\MediaLibrary\HasMedia;
 
 /**
  * @property int id

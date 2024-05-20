@@ -130,7 +130,7 @@ onMounted(() => {
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <button @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
-            <input v-show="!simpleUploader" v-model="title" type="text" name="title" placeholder="عنوان">
+            <input v-if="!simpleUploader" v-model="title" type="text" name="title" placeholder="عنوان">
             <label v-if="!simpleUploader" class="bg-white cursor-pointer">
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">

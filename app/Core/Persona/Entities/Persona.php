@@ -2,6 +2,7 @@
 
 namespace App\Core\Persona\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
@@ -18,7 +19,7 @@ use Spatie\MediaLibrary\HasMedia;
  * @property json $persona_answers
  * @property int $is_active
  */
-class Persona extends BaseModel implements HasMedia
+class Persona extends BaseModel implements HasCoreMedia
 {
     use HasAttachment, HasFactory, InteractsWithCoreMedia;
 
@@ -34,5 +35,10 @@ class Persona extends BaseModel implements HasMedia
     protected static function newFactory()
     {
         return PersonaFactory::new();
+    }
+
+    public function getModuleName(): string
+    {
+        return 'persona';
     }
 }

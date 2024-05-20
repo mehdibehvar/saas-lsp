@@ -164,26 +164,28 @@
                         <div class="row">
                             <div class="col-12">
                                 <a class="hoverable" target="_blank"
-                                    href="{{ storage_url($transformer['portfolio']->thumbnail_uri) }}"
+                                    href="{{ $transformer['portfolio']->thumbnail_uri }}"
                                     data-tooltip="دانلود فایل">
                                     <img class="w-100 border-radius-base"
-                                        src="{{ storage_url($transformer['portfolio']->thumbnail_uri) }}"
+                                        src="{{ $transformer['portfolio']->thumbnail_uri }}"
                                         alt="دانلود فایل">
                                 </a>
                             </div>
                             <div class="col-12" >
-                                <v-uploader 
-                                :simple-uploader="true"
-                                :has-drop-zone="false"
-                                :has-preview="true" 
-                                thumb-class="full-width"
-                                 entity-type="portfolio_projects"
-                                 entity-id="{{$transformer['portfolio']->id}}"
+                                <v-uploader
+                                    :simple-uploader="true"
+                                    :has-drop-zone="false"
+                                    :has-preview="true"
+                                    thumb-class="full-width"
+                                    collection-name="image"
+                                    clear-media="0"
+                                    entity-type="portfolio_projects"
+                                    entity-id="{{$transformer['portfolio']->id}}"
                                  >
                                </v-uploader>
                             </div>
                             <div class="col-12">
-                                <a href="{{ storage_url($transformer['portfolio']->thumbnail_uri) }}" target="_blank"
+                                <a href="{{ $transformer['portfolio']->thumbnail_uri }}" target="_blank"
                                     class="btn btn-success sm w-100">
                                     <i class="si-folder-download"></i>
                                     دانلود فایل
@@ -202,28 +204,28 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <v-uploader 
-                                :simple-uploader="true"
-                                :has-drop-zone="false"
-                                :has-preview="true" 
-                                 entity-type="portfolio_projects"
-                                 entity-id="{{$transformer['portfolio']->id}}"
-                                 thumb-class="full-width"
-                                 collection-name="videos">
+                                <v-uploader
+                                    :simple-uploader="true"
+                                    :has-preview="true"
+                                    entity-type="portfolio_projects"
+                                    entity-id="{{$transformer['portfolio']->id}}"
+                                    thumb-class="full-width"
+                                    clear-media="0"
+                                    collection-name="video">
                                  >
                                </v-uploader>
                             </div>
                             @if (!empty($transformer['portfolio']->video_uri))
                                 <div class="col-12">
                                     <video controls class="w-100 border-radius-base"
-                                        src="{{ storage_url($transformer['portfolio']->video_uri) }}"
+                                        src="{{ $transformer['portfolio']->video_uri }}"
                                         type="video/mp4"></video>
                                 </div>
                             @endif
                             <div class="col-12">
                                 @if (!empty($transformer['portfolio']->video_uri))
                                     <a class="btn-success w-100 sm" target="_blank"
-                                        href="{{ storage_url($transformer['portfolio']->video_uri) }}">دانلود</a>
+                                        href="{{ $transformer['portfolio']->video_uri }}">دانلود</a>
                                 @else
                                     <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
                                     </button>
@@ -243,60 +245,60 @@
             </section>
         </div>
     </form>
-    <div class="row">
-        <div class="col-12 col-xl-9">
-            <section style="margin-bottom: calc(var(--gutter) * 15)" data-jsc="tabs">
-                <div class="header p-0 card-info ">
-                    <a class="item active">
-                        <i class="icon si-image-check"></i>
-                        <div class="text">
-                            <span class="title">گالری عکس و فیلم</span>
-                        </div>
-                    </a>
-                </div>
+{{--    <div class="row">--}}
+{{--        <div class="col-12 col-xl-9">--}}
+{{--            <section style="margin-bottom: calc(var(--gutter) * 15)" data-jsc="tabs">--}}
+{{--                <div class="header p-0 card-info ">--}}
+{{--                    <a class="item active">--}}
+{{--                        <i class="icon si-image-check"></i>--}}
+{{--                        <div class="text">--}}
+{{--                            <span class="title">گالری عکس و فیلم</span>--}}
+{{--                        </div>--}}
+{{--                    </a>--}}
+{{--                </div>--}}
 
-                <div class="content padding-x tab-content active" data-jsc="tabs">
-                    {{-- <form method="post"
-                        action="{{ safe_route('portfolio.api.admin.v3.portfolio.gallery', $transformer['portfolio']->id) }}"
-                        data-jsc="ajax-form" data-after-success="replace" data-target="#gallery-file-section">
-                        @csrf
-                        <input type="hidden" name="backurl" value="">
-                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                        <div class="input-group mt-2">
-                            <input type="text" name="gallery_file_title" placeholder="عنوان">
-                            <label class="btn sm position-relative">
-                                <i class="si-file-upload"></i>
-                                انتخاب فایل
-                                <input type="file" name="gallery_file" class="d-none">
-                            </label>
-                            <button type="submit" class="text-primary">آپلود</button>
-                        </div>
-                    </form> --}}
-                    <v-uploader  :has-gallerylistrow="true" clear-media="0"
-                    :has-drop-zone="false" entity-type="cms_hooks" entity-id="1">
-                   </v-uploader>
-                    {{-- <div id="gallery-file-section" data-s_url="{{ storage_url('') }}">
-                        <div class="mt-4 overflow-x-scroll">
-                            <div class="list-row head">
-                                <div class="content align-items-center">
-                                    <div class="list-col flex-grow-1">
-                                        <span class="title">مدیا</span>
-                                    </div>
-                                    <div class="list-col align-items-center sm">
-                                        <span class="title">حجم</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-row gallery-list type-text hover-action">
-                                @relativeInclude('partials._gallery', ['galleries' => $transformer['gallery']])
-                            </div>
-                        </div>
-                    </div> --}}
-                </div>
+{{--                <div class="content padding-x tab-content active" data-jsc="tabs">--}}
+{{--                    --}}{{-- <form method="post"--}}
+{{--                        action="{{ safe_route('portfolio.api.admin.v3.portfolio.gallery', $transformer['portfolio']->id) }}"--}}
+{{--                        data-jsc="ajax-form" data-after-success="replace" data-target="#gallery-file-section">--}}
+{{--                        @csrf--}}
+{{--                        <input type="hidden" name="backurl" value="">--}}
+{{--                        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">--}}
+{{--                        <div class="input-group mt-2">--}}
+{{--                            <input type="text" name="gallery_file_title" placeholder="عنوان">--}}
+{{--                            <label class="btn sm position-relative">--}}
+{{--                                <i class="si-file-upload"></i>--}}
+{{--                                انتخاب فایل--}}
+{{--                                <input type="file" name="gallery_file" class="d-none">--}}
+{{--                            </label>--}}
+{{--                            <button type="submit" class="text-primary">آپلود</button>--}}
+{{--                        </div>--}}
+{{--                    </form> --}}
+{{--                    <v-uploader  :has-gallerylistrow="true" clear-media="0"--}}
+{{--                    :has-drop-zone="false" entity-type="cms_hooks" entity-id="1">--}}
+{{--                   </v-uploader>--}}
+{{--                    --}}{{-- <div id="gallery-file-section" data-s_url="{{ storage_url('') }}">--}}
+{{--                        <div class="mt-4 overflow-x-scroll">--}}
+{{--                            <div class="list-row head">--}}
+{{--                                <div class="content align-items-center">--}}
+{{--                                    <div class="list-col flex-grow-1">--}}
+{{--                                        <span class="title">مدیا</span>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="list-col align-items-center sm">--}}
+{{--                                        <span class="title">حجم</span>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="list-row gallery-list type-text hover-action">--}}
+{{--                                @relativeInclude('partials._gallery', ['galleries' => $transformer['gallery']])--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div> --}}
+{{--                </div>--}}
 
-            </section>
-        </div>
-    </div>
+{{--            </section>--}}
+{{--        </div>--}}
+{{--    </div>--}}
     </section>
 </div>
 

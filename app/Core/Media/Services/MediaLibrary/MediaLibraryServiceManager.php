@@ -82,6 +82,7 @@ class MediaLibraryServiceManager implements MediaService
             file: $DTO->getFile(),
             entity: $realModel,
             title: $DTO->getTitle(),
+            keyName: $DTO->getKeyName(),
             collectionName: $DTO->getCollectionName(),
             status: $DTO->getStatus()
         ));
@@ -163,6 +164,7 @@ class MediaLibraryServiceManager implements MediaService
             file: $DTO->getFile(),
             entity: $fileModel,
             title: $DTO->getTitle(),
+            keyName: $DTO->getKeyName(),
             collectionName: $DTO->getCollectionName(),
             status: $DTO->getStatus()
         ));
@@ -193,6 +195,7 @@ class MediaLibraryServiceManager implements MediaService
                 file: $file->getFile(),
                 entity: $fileModel,
                 title: $file->getTitle(),
+                keyName: $file->getKeyName(),
                 collectionName: $DTO->getCollectionName(),
                 status: $file->getStatus()
             ));
@@ -349,6 +352,7 @@ class MediaLibraryServiceManager implements MediaService
 
             $media->update([
                 'title' => html_anti_xss($DTO->getTitle()),
+                'key_name' => html_anti_xss($DTO->getKeyName()),
                 'status' => $DTO->getStatus()->value,
                 'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
                 'user_id' => UserService::userId(),
