@@ -41,6 +41,7 @@ class UnitController extends Controller
     public function list(Request $request)
     {
         $unites = (new UnitsFilter())
+            ->with(['media'])
             ->search($request->get('s'))
             ->type($request->get('type'))
             ->orderByDesc('created_at')

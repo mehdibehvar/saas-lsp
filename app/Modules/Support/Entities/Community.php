@@ -79,8 +79,8 @@ class Community extends BaseModel implements HasCoreMedia
             ->withCount('topics');
     }
 
-    public function getModuleName(): string
-    {
-        return 'support';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'support';
+//    }
 }

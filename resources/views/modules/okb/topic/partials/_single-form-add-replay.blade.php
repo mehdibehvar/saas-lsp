@@ -3,15 +3,18 @@
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
+    @php
+    $unique_id = create_unique_id();
+    @endphp
     <textarea name="content" id="content" rows="1"></textarea>
     <div class="container-fluid">
         <div class="row align-items-center justify-content-between mt-4">
             <div class="col-lg-4 col-sm-6 col-12 px-0 ps-2 ps-sm-0" id="app">
                 <v-uploader
-                entity-id={{$topic->id}}
-                entity-type="okb"
                 :simple-uploader="true"
                 uploader-text="پیوست"
+                collection-name="document"
+                unique-id="{{$unique_id}}"
                 >
 
                 </v-uploader>

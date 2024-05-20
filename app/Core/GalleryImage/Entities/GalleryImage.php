@@ -32,8 +32,8 @@ class GalleryImage extends BaseModel implements HasCoreMedia
         return $this->hasOne(Attachment::class,'id','attachment_id');
     }
 
-    public function getModuleName(): string
-    {
-        return 'galleryimage';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'galleryimage';
+//    }
 }

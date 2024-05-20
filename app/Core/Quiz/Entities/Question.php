@@ -206,8 +206,8 @@ class Question extends BaseModel implements HasCoreMedia
         );
     }
 
-    public function getModuleName(): string
-    {
-        return 'quiz';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'quiz';
+//    }
 }

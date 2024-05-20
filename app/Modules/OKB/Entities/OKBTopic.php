@@ -94,13 +94,13 @@ class OKBTopic extends BaseModel implements HasCoreMedia
         return $this;
     }
 
-    public function reply(User $replier, string $content, ?Attachment $attachment = null): OKBReply
+    public function reply(User $replier, string $content): OKBReply
     {
-        return OKBReply::new($this, $replier, $content, $attachment);
+        return OKBReply::new($this, $replier, $content);
     }
 
-    public function getModuleName(): string
-    {
-        return 'okb';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'okb';
+//    }
 }

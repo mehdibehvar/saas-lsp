@@ -78,6 +78,7 @@ class WorkflowController
             },
             'states.eventNotifications',
             'states.autoActions',
+            'media'
         ]);
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();

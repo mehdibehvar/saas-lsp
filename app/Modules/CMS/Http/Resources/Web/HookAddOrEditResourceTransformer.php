@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Http\Resources\Web;
 
 use App\Core\General\Utilities\UrlParser;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookDownloadType;
@@ -89,7 +90,7 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
         $hook->term_ids      = $hook->terms->pluck('id')->all();
         $hook->landing_url   = UrlParser::parse($hook, setting('hook_url_variabled'));
         $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
-        $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaCollectionEnum::SMALL_THUMBNAIL->value);
+        $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
 
 
         return $hook;

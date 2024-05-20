@@ -47,16 +47,13 @@ class OKBReply extends BaseModel implements HasCoreMedia
         return OKBReplyFactory::new();
     }
 
-    public static function new(OKBTopic $topic, User $replier, string $content, ?Attachment $attachment = null): OKBReply
+    public static function new(OKBTopic $topic, User $replier, string $content): OKBReply
     {
         $reply = new self;
         $reply->content = $content;
         $reply->topic()->associate($topic);
         $reply->replier()->associate($replier);
         $reply->save();
-        if ($attachment) {
-            $reply->attachments()->save($attachment);
-        }
 
         return $reply;
     }
@@ -76,8 +73,8 @@ class OKBReply extends BaseModel implements HasCoreMedia
         return $user->id == $this->replier_id;
     }
 
-    public function getModuleName(): string
-    {
-        return 'okb';
-    }
+//    public function getModuleName(): string
+//    {
+//        return 'okb';
+//    }
 }

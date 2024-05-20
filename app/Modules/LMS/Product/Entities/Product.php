@@ -752,6 +752,6 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function getModuleName(): string
     {
-        return 'product';
+        return 'lms';
     }
 }

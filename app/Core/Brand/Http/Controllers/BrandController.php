@@ -40,7 +40,7 @@ class BrandController extends Controller
     public function list(Request $request)
     {
         $brands = (new BrandFilter())
-            ->with(['contactInfos', 'city'])
+            ->with(['contactInfos', 'city', 'media'])
             ->search($request->get('s'))
             ->latest()
             ->paginate();
@@ -62,7 +62,7 @@ class BrandController extends Controller
 
         $brand->logo = $brand->getFirstMediaUrl(MediaCollectionEnum::LOGO->value);
         $brands = (new BrandFilter())
-            ->with(['contactInfos', 'city'])
+            ->with(['contactInfos', 'city', 'media'])
             ->latest();
         if ($request->is('*/edit')) {
             $contactInfos = $this->contactInfoRepo->where('brand_id', $brand->id)->get();
