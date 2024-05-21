@@ -450,7 +450,7 @@ class MediaLibraryServiceManager implements MediaService
             ->toArray();
         if (!empty($allowedMimeTypes) && !\in_array($mimeType, $allowedMimeTypes, true)) {
             throw ValidationException::withMessages([
-                'file' => 'This file type is not allowed for this collection.',
+                'file' => 'شما مجاز به آپلود فایل با این فرمت نمی باشید.',
             ]);
         }
     }

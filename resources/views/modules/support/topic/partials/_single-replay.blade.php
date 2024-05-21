@@ -18,11 +18,11 @@
                 <div class="vote-box d-inline-flex align-items-center">
                     @include('Component::like', ['entity' => $topic, 'route' => safe_route('support.topic.like', $topic->id)])
                 </div>
-                @if(($attachment = $topic->attachments->first()))
+                @if($topic->attachment_url)
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
-                       href="{{ Storage::url($attachment->url) }}">
+                       href="{{ $topic->attachment_url }}">
                         <i class="si-paperclip-r"></i>
-                        <span>دانلود {{ $attachment->title }}</span>
+                        <span>دانلود پیوست</span>
                     </a>
                 @endif
             </div>
@@ -62,10 +62,14 @@
                     <textarea name="content" id="content" rows="4">{!! $topic->content !!}</textarea>
                 </div>
                 <div class="col-lg-6 col-12">
-                    <label class="btn w-100 full position-relative">
-                        <i class="si-paperclip-r"></i> پیوست
-                        <input type="file" name="attachment" class="d-none">
-                    </label>
+                    <v-uploader
+                        :simple-uploader="true"
+                        entity-id="{{$topic->id}}"
+                        entity-type="{{$topic->getMorphClass()}}"
+                        uploader-text="پیوست"
+                        collection-name="support"
+                    >
+                    </v-uploader>
                 </div>
                 <div class="col-12">
                     <button class="btn btn-sm btn-primary">ذخیره</button>

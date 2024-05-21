@@ -445,6 +445,18 @@ class ServicesSettingsSeeder extends Seeder
             'application/x-zoo',
         ];
 
+        $supportMimeTypes = array_merge($archiveMimeTypes, $videoMimeTypes, [
+            'image/jpeg',
+            'image/jpg',
+            'image/png',
+            'image/bmp',
+            'image/tiff',
+            'image/tif',
+            'image/gif',
+            'image/webp',
+            'application/pdf',
+        ]);
+
         Setting::query()->firstOrCreate([
             'key' => 'media_collection_mime_types',
             'value' => MediaCollectionEnum::IMAGES->value,
@@ -619,6 +631,17 @@ class ServicesSettingsSeeder extends Seeder
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود مدیا',
             'options' => array_merge($audioMimeTypes, $videoMimeTypes),
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types',
+            'value' => MediaCollectionEnum::SUPPORT->value,
+        ], [
+            'module' => 'media',
+            'hidden' => 1,
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود مدیا',
+            'options' => $supportMimeTypes,
         ]);
     }
 
