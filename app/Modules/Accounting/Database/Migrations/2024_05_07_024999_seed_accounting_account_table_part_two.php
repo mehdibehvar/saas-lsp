@@ -26,6 +26,8 @@ return new class () extends Migration {
     {
         AccountingAccount::unguard();
         // Disabled foreign keys for foreign creator id.
+        // because users table is empty.
+        Schema::disableForeignKeyConstraints();
         $accounts = [
             [
                 'id' => 73,
