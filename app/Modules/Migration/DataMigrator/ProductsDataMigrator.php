@@ -253,11 +253,10 @@ class ProductsDataMigrator extends Command
     {
 
         return match ($type) {
-            1, 6 => ProductType::OnlineCourse->value,
-            2, 3 => ProductType::OnlineWebinar->value,
-            4 => ProductType::OnlineAssessment->value,
-            5 => ProductType::OnlineContest->value,
-            7 => ProductType::SubscriptionChannel->value
+            1, 6 => ProductType::Offline->value,
+            2, 3 => ProductType::Webinar->value,
+            4, 5 => ProductType::Online->value,
+            7 => ProductType::Channel->value
         };
     }
 
