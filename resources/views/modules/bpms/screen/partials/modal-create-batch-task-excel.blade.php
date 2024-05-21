@@ -11,19 +11,18 @@
 
         <div class="header">ایجاد تسک دسته‌جمعی از فایل اکسل</div>
 
-        <div class="align-items-stretch" id="app">
+        <div class="align-items-stretch">
             <div id="response-message"></div>
             <a href="{{ asset('/template/import/tasks.xlsx') }}" class="btn theme outline w-100 mb-4" style="--theme: #1d6f42">
                 <img class="icon" width="30px" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
                 دریافت فایل نمونه اکسل استاندارد
             </a>
-            <v-uploader
-            :simple-uploader="true"
-            unique-id="{{ $unique_id }}"
-            uploader-text="انتخاب فایل اکسل"
-            collection-name="documents">
-            </v-uploader>
-            <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+
+            <label class="btn theme w-100 position-relative" style="--theme: #1d6f42">
+                <i class="si-folder-upload"></i>
+                انتخاب فایل اکسل
+                <input type="file" name="excel" class="d-none" upload="false">
+            </label>
 
             <select multiple data-placeholder="لیدها بین چه کسانی تقسیم شود؟"
                     name="owners[]" class="select2-standard" data-class="" data-dropdown-class="b-0"
