@@ -36,7 +36,7 @@ class NotificationContent implements Arrayable
 
     public function setMailTheme(?string $mailTheme): self
     {
-        if (null === $mailTheme) {
+        if (empty($mailTheme)) {
             return $this;
         }
         $this->mailTheme = EmailTheme::from($mailTheme);

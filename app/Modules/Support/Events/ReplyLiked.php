@@ -40,9 +40,9 @@ class ReplyLiked extends BaseBusinessEvent
                     $replyCreatorBeRated = $conditions['reply_creator_be_rated'] === 'true';
                     $likeCount = $conditions['like_count'] ?? 1;
 
-                    return $replyCreatorBeRated ||
-                        $event->reply->likes >= ($likeCount + 1) ||
-                        ! in_array($event->user->id, $event->reply->likes_log->allIds());
+                    return $replyCreatorBeRated
+                        || $event->reply->likes >= $likeCount
+                        || ! \in_array($event->user->id, $event->reply->likes_log->allIds());
                 },
             ],
         ];
