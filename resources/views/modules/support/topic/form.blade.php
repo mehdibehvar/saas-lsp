@@ -74,6 +74,7 @@
                                 <v-uploader
                                     :simple-uploader="true"
                                     unique-id="{{ $unique_id }}"
+                                    collection-name="support"
                                     uploader-text="پیوست">
                                 </v-uploader>
                                 <input type="hidden" name="unique_id" value="{{ $unique_id }}">

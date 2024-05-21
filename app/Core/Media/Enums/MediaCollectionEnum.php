@@ -38,6 +38,8 @@ enum MediaCollectionEnum: string
 
     case MEDIA     = 'media';
 
+    case SUPPORT   = 'support';
+
     case ICON      = 'icon';
     case ICON_MULTIPLE_COLOR     = 'icon_multiple_color';
 

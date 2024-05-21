@@ -74,6 +74,10 @@ trait InteractsWithCoreMedia
         $this
             ->addMediaCollection(MediaCollectionEnum::AUDIO->value)
             ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::SUPPORT->value)
+            ->singleFile();
     }
 
     public function registerMediaConversions(?Media $media = null): void
