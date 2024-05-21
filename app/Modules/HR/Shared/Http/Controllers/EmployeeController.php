@@ -42,6 +42,7 @@ class EmployeeController extends Controller
         $employees = (new EmployeeFilter())
             ->search($request->get('s'))
             ->whereNotIn('position_id', [Positions::User->value, Positions::Employee->value])
+            ->orderByDesc('id')
             ->paginate(config('pagination.default_per_page'))
         ;
 
@@ -83,7 +84,9 @@ class EmployeeController extends Controller
         $employeeService = new EmployeeService($user, $employeeDto);
         $employeeService->save();
 
-        return JsonResponse::success('کارمند ذخیره شد');
+        return JsonResponse::success('کارمند ذخیره شد', [
+            'backUrl' => route('hr.employees.list'),
+        ]);
     }
 
     public function getForSelect(Request $request)
