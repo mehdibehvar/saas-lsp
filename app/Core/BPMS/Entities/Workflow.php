@@ -35,32 +35,31 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property-read integer $id
- *
- * @property integer $workflow_manager
- * @property integer $created_by
- * @property string $name_en
- * @property string $name_fa
- * @property string $banner_url
- * @property integer $max_duration in seconds
- *
+ * @property int          $id
+ * @property int          $workflow_manager
+ * @property int          $created_by
+ * @property string       $name_en
+ * @property string       $name_fa
+ * @property string       $banner_url
+ * @property int          $max_duration               in seconds
+ * @property int          $expiration_days
  * @property WorkflowType $type
- * @property array $allowed_initiators
- * @property array $distribution_plan
- * @property boolean $is_default
- * @property boolean $prevent_duplicates
- * @property boolean $merge_finals_in_one_column
+ * @property array        $allowed_initiators
+ * @property array        $distribution_plan
+ * @property bool         $is_default
+ * @property bool         $prevent_duplicates
+ * @property bool         $merge_finals_in_one_column
+ * @property Carbon       $deleted_at
+ * @property Carbon       $created_at
+ * @property Carbon       $updated_at
  *
- * @property-read Carbon $deleted_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
- *
- * @property-read User $creator
- * @property-read User $manager
- * @property-read Collection<WorkflowState> $states
- * @property-read Collection<WorkflowVariable> $variables
- * @property-read Collection<Task> $tasks
- * @property-read Collection<FailureReason> $failureReasons
+ * Relations
+ * @property User                         $creator
+ * @property User                         $manager
+ * @property Collection<WorkflowState>    $states
+ * @property Collection<WorkflowVariable> $variables
+ * @property Collection<Task>             $tasks
+ * @property Collection<FailureReason>    $failureReasons
  */
 class Workflow extends BaseModel
 {

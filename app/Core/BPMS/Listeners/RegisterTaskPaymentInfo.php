@@ -1,9 +1,26 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Listeners;
 
+use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -11,60 +28,192 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use Exception;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class RegisterTaskPaymentInfo implements ShouldQueue
 {
-    public function handle($event)
+    public function handle($event): void
     {
         /** @var Cart $cart */
         $cart = $event->cart;
+
         /** @var User $user */
         $user = $event->user;
+
         /** @var Payment $payment */
         $payment = $cart->payments()
             ->where('status', '=', PaymentStatus::PAID)
-            ->first();
+            ->first()
+        ;
 
-        if (is_null($payment) || CartStatus::PAID != $cart->status) {
+        if (null === $payment || CartStatus::PAID !== $cart->status) {
             return;
         }
 
-        DB::beginTransaction();
-        try {
-
-            /** @var CartItem $item */
-            foreach ($cart->items()->get() as $item) {
-                /** @var Task $task */
-                $task = Task::relatedTask($user->id, $user->mobile, $user->email)
-                    ->where('entity_type', '=', $item->entity_type)
-                    ->where('entity_id', '=', $item->entity_id)
-                    ->first();
-                if (is_null($task)) {
-                    continue;
-                }
-                /** @var WorkflowState $stateSuccess */
-                $stateSuccess = WorkflowState::query()
-                    ->where('workflow_id', '=', $task->workflow_id)
-                    ->where('position', '=', StatePosition::FinalSuccess)
-                    ->first();
-
-                $task->update([
-                    'payment_id' => $payment->id,
-                    'paid_at' => $payment->verified_at,
-                    'income' => $payment->amount,
-                    'state_id' => $stateSuccess->id ?? $task->state_id,
-                    'current_state_position' => $stateSuccess->position ?? $task->current_state_position,
-                ]);
+        /** @var CartItem $item */
+        foreach ($cart->items()->get() as $item) {
+            /** @var Task $task */
+            $tasks = $this->getRelatedTasks($user, $item);
+            if (0 === $tasks->count()) {
+                continue;
             }
 
-        } catch (Exception $e) {
-            DB::rollBack();
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            // Remove duplicated task and register auto action followup if cart item belonged to more than one task.
+            $task = $tasks->count() > 1 ? $this->getPrimaryTaskAndDeleteDuplicateTasks($tasks) : $tasks->first();
+
+            /** @var ?WorkflowState $finalSuccessState */
+            $finalSuccessState = $this->getFinalSuccessState($task);
+            if (null === $finalSuccessState) {
+                Log::error("Workflow {$task->workflow->name_en} does not have a final success state.");
+
+                continue;
+            }
+
+            $ownerFollowups = $task->followups->whereNotNull('created_by');
+
+            // Refer task to system if the task state was final-failed or final-closed.
+            // Or no follow-up has been registered by owners.
+            $isFinalFailed = $task->state->position->isFinalFailed();
+            if ($isFinalFailed || 0 === $ownerFollowups->count()) {
+                DB::transaction(static function () use ($task, $payment, $finalSuccessState, $isFinalFailed): void {
+                    $this->referTaskToSystem($task, $finalSuccessState, $isFinalFailed);
+                    $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+                });
+
+                continue;
+            }
+
+            // If all non-systemic task follow-ups belonged to more than one employee.
+            if ($ownerFollowups->groupBy('created_by')->count() > 1) {
+                DB::transaction(static function () use ($task, $payment, $finalSuccessState): void {
+                    $this->taskToUnderReview(
+                        $task,
+                        $finalSuccessState,
+                        'این تسک بعد از پرداخت کاربر به این دلیل که بیش از یک کارمند تسک را پیگیری کرده بودند، در دست بررسی قرار گرفت.'
+                    );
+                    $this->referTaskToManager($task, $finalSuccessState);
+                    $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+                });
+
+                continue;
+            }
+
+            // If all non-systemic task follow-ups belonged to one employee.
+            DB::transaction(static function () use ($task, $payment, $finalSuccessState): void {
+                $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+            });
         }
-        DB::commit();
+    }
+
+    private function getRelatedTasks(User $user, CartItem $item): Collection
+    {
+        return Task::relatedTask($user->id, $user->mobile, $user->email)
+            ->with(['workflow', 'owner'])
+            ->where('entity_type', '=', $item->entity_type)
+            ->where('entity_id', '=', $item->entity_id)
+            ->get()
+        ;
+    }
+
+    private function getPrimaryTaskAndDeleteDuplicateTasks(Collection $tasks): Task
+    {
+        /** @var Task $primaryTask */
+        $primaryTask = $tasks->sortBy('created_at')->first();
+        foreach ($tasks->except($primaryTask->id) as $duplicatedTask) {
+            DB::beginTransaction();
+
+            /** @var Task $duplicatedTask */
+            $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
+                ->setPayload([
+                    'duplicated_request_data' => array_filter($duplicatedTask->customToArray()),
+                ])
+                ->setResult('یک تسک با مشخصات زیر بعد از خرید کاربر به دلیل تکراری بودن حذف شد.')
+            ;
+            $followup = $primaryTask->prepareFollowup($followupDTO);
+            $followup->save();
+            $duplicatedTask->delete();
+            DB::commit();
+        }
+
+        return $primaryTask;
+    }
+
+    private function getFinalSuccessState(Task $task): ?WorkflowState
+    {
+        return WorkflowState::query()
+            ->where('workflow_id', '=', $task->workflow_id)
+            ->where('position', '=', StatePosition::FinalSuccess)
+            ->first()
+        ;
+    }
+
+    private function referTaskToSystem(Task $task, WorkflowState $finalSuccessState, bool $isFinalFailed): void
+    {
+        $result = $isFinalFailed
+            ? 'با توجه به اینکه تسک در زمان خرید کاربر، در وضعیت پایانی ناموفق/بسته بود تسک به سیستم ارجاع داده شد.'
+            : 'با توجه به اینکه در زمان خرید کاربر، برای تسک هیچ پیگیری ثبت نشده بود تسک به سیستم ارجاع داده شد.';
+
+        $followupDTO = (new FollowupDTO(FollowupType::Refer))
+            ->setResult($result)
+            ->setStateId($finalSuccessState->id)
+        ;
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
+        $task->owner_id = null;
+        $task->save();
+    }
+
+    private function updateTaskStateToSucceed(
+        Task $task,
+        WorkflowState $finalSuccessState,
+        Payment $payment
+    ): void {
+        $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
+            ->setResult('با توجه به خرید دوره توسط کاربر وضعیت این تسک به پایانی موفق تغییر پیدا کرد.')
+            ->setStateId($finalSuccessState->id)
+        ;
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
+
+        $task->update([
+            'payment_id'             => $payment->id,
+            'paid_at'                => $payment->verified_at,
+            'income'                 => $payment->amount,
+            'state_id'               => $finalSuccessState->id                     ?? $task->state_id,
+            'current_state_position' => $finalSuccessState->position ?? $task->current_state_position,
+        ]);
+    }
+
+    private function taskToUnderReview(Task $task, WorkflowState $finalSuccessState, string $description): void
+    {
+        $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
+            ->setResult($description)
+            ->setStateId($finalSuccessState->id)
+        ;
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
+        $task->under_review = true;
+        $task->save();
+    }
+
+    private function referTaskToManager(Task $task, WorkflowState $finalSuccessState): void
+    {
+        $followupDTO = (new FollowupDTO(FollowupType::Refer))
+            ->setReferToId($task->workflow->workflow_manager)
+            ->setResult(
+                sprintf(
+                    'این تسک برای بررسی عامل موفق به %s ارجاع داده شد.',
+                    $task->workflow->manager->full_name
+                )
+            )
+            ->setStateId($finalSuccessState->id)
+        ;
+        $followup = $task->prepareFollowup($followupDTO);
+        $followup->save();
+        $task->owner_id = $task->workflow->workflow_manager;
+        $task->save();
     }
 }

@@ -30,7 +30,6 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\OrNull;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
-use App\Modules\HLMS\Entities\Course;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
