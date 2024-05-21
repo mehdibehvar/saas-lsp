@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FailureReasonController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FollowupController;
-use App\Core\BPMS\Http\Controllers\API\V3\Admin\SmsCodeController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\TaskController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowStateController;
@@ -59,16 +58,6 @@ Route::prefix('task')->name('task.')->middleware('auth:api')->group(static funct
     Route::post('/', [TaskController::class, 'store'])->name('store');
     Route::put('/{id}', [TaskController::class, 'update'])->name('update');
     Route::delete('/{id}', [TaskController::class, 'delete'])->name('delete');
-});
-
-Route::prefix('sms-code')->name('sms-code.')->middleware('auth:api')->group(static function (): void {
-    Route::get('/', [SmsCodeController::class, 'index'])->name('index');
-    Route::get('/{id}', [SmsCodeController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [SmsCodeController::class, 'keyValList'])->name('keyValList');
-    Route::patch('/{id}', [SmsCodeController::class, 'signal'])->name('signal');
-    Route::post('/', [SmsCodeController::class, 'store'])->name('store');
-    Route::put('/{id}', [SmsCodeController::class, 'update'])->name('update');
-    Route::delete('/{id}', [SmsCodeController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('workflow-variable')->name('workflow-variable.')->middleware('auth:api')->group(static function (): void {

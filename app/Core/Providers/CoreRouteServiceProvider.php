@@ -30,6 +30,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Platform'  => ['v3'],
         'Term'      => ['v3'],
         'BPMS'      => ['v3'],
+        'Notify'    => ['v3'],
     ];
 
     public function map(): void
@@ -143,7 +144,6 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('BPMS/Routes/api/v1.php'))
-        ;
+            ->group(core_path('BPMS/Routes/api/v1.php'));
     }
 }

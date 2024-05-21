@@ -24,11 +24,12 @@ use Illuminate\Support\Facades\Schema;
 return new class() extends Migration {
     public function up(): void
     {
-        Schema::create('bpms_sms_codes', static function (Blueprint $table): void {
+        Schema::create('notification_sms_codes', static function (Blueprint $table): void {
             $table->id();
             $table->string('entity_type');
             $table->unsignedBigInteger('entity_id');
             $table->string('code');
+            $table->string('target_event')->default('create_task');
             $table->text('description')->nullable();
             $table->timestamps();
             $table->softDeletes();
@@ -37,6 +38,6 @@ return new class() extends Migration {
 
     public function down(): void
     {
-        Schema::dropIfExists('bpms_sms_codes');
+        Schema::dropIfExists('notification_sms_codes');
     }
 };

@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Transformers\V3\Admin;
+namespace App\Core\Notify\Http\Transformers\V3\Admin;
 
 use App\Core\BPMS\Entities\Task;
 use App\Transformers\BaseTransformer;

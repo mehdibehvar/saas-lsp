@@ -18,10 +18,10 @@ declare(strict_types = 1);
 namespace App\Core\Platform\Http\Controllers;
 
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\BPMS\Http\Filters\SmsCodeFilter;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\DotEnvEditor;
+use App\Core\Notify\Http\Filters\SmsCodeFilter;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
@@ -87,7 +87,9 @@ class SettingController extends Controller
         Setting::query()->create($data);
 
         return JsonResponse::json('تنظیمات با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('core.setting', ['module' => $request->get('module')]),
+            'backUrl' => route('core.setting', [
+                'module' => $request->get('module'),
+            ]),
         ]);
     }
 
@@ -122,7 +124,9 @@ class SettingController extends Controller
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
             $value = \is_array($value) ? json_encode($value, JSON_UNESCAPED_UNICODE) : $value;
-            Setting::query()->where('key', $key)->update(['value' => $value]);
+            Setting::query()->where('key', $key)->update([
+                'value' => $value,
+            ]);
         }
         $dotEnv->write($envSettings);
         Setting::forgetCache();

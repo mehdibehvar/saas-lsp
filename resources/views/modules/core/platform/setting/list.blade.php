@@ -34,7 +34,7 @@
             </div>
             @if(isset($modules[$module]) && $module === 'crm')
                 <div class="content tab-content padding">
-                    <form method="post" action="{{safe_route('core.bpms.api.admin.v3.sms-code.store')}}"
+                    <form method="post" action="{{safe_route('core.notify.api.admin.v3.sms-code.store')}}"
                           data-jsc="ajax-form"
                           data-after-success="refresh">
                         @csrf

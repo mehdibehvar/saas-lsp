@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Requests\V3\Admin;
+namespace App\Core\Notify\Http\Requests\V3\Admin;
 
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Requests\BaseRequest;
@@ -29,7 +29,7 @@ class SmsCodeUpdateRequest extends BaseRequest
             'code' => [
                 'required',
                 'numeric',
-                Rule::unique('bpms_sms_codes', 'code')->ignore($this->id),
+                Rule::unique('notification_sms_codes', 'code')->ignore($this->id),
             ],
             'description' => 'nullable|string|max:200',
             'entity_id'   => 'required|exists:lms_products,id',

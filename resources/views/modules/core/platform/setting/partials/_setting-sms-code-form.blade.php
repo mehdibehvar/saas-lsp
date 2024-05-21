@@ -1,5 +1,5 @@
 <div class="list-row">
-    <form method="post" action="{{safe_route('core.bpms.api.admin.v3.sms-code.update',$sms->id)}}" data-jsc="ajax-form"
+    <form method="post" action="{{safe_route('core.notify.api.admin.v3.sms-code.update',$sms->id)}}" data-jsc="ajax-form"
           data-after-success="refresh">
         @csrf
         <input type="hidden" name="_method" value="PUT">
@@ -12,7 +12,7 @@
             </select>
             <button type="submit" class="text-primary">ذخیره</button>
             <button role="button" href="" class="ha-show sm si-trash" data-jsc="modal#action-modal"
-                    data-modal='{"action":"{{ safe_route('core.bpms.api.admin.v3.sms-code.delete', $sms->id) }}","method": "delete","header":"حذف کد","message":"آیا قصد دارید این کد را حذف کنید؟","btn":"حذف"}'></button>
+                    data-modal='{"action":"{{ safe_route('core.notify.api.admin.v3.sms-code.delete', $sms->id) }}","method": "delete","header":"حذف کد","message":"آیا قصد دارید این کد را حذف کنید؟","btn":"حذف"}'></button>
         </div>
     </form>
 </div>

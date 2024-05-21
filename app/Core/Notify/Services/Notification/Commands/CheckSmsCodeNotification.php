@@ -15,24 +15,24 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Commands;
+namespace App\Core\Notify\Services\Notification\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\SmsCode;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Repositories\SmsCodeRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\Notify\Entities\SmsCode;
+use App\Core\Notify\Repositories\SmsCodeRepository;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
-class CheckSmsCodeBMPSCommand extends Command
+class CheckSmsCodeNotification extends Command
 {
-    protected $signature = 'bpms:check-sms-code';
+    protected $signature = 'notification:check-sms-code';
 
     protected $description = 'Check received sms code to create crm tasks';
 
@@ -50,7 +50,6 @@ class CheckSmsCodeBMPSCommand extends Command
 
         $workflow = $this->workflowRepository
             ->where('type', WorkflowType::Sale)
-            ->where('name_en', 'sale')
             ->first()
         ;
 

@@ -15,9 +15,9 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Repositories;
+namespace App\Core\Notify\Repositories;
 
-use App\Core\BPMS\Entities\SmsCode;
+use App\Core\Notify\Entities\SmsCode;
 use App\Repositories\BaseRepository;
 
 class SmsCodeRepository extends BaseRepository

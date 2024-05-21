@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Entities;
+namespace App\Core\Notify\Entities;
 
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class SmsCode extends BaseModel
 {
     use SoftDeletes;
-    protected $table = 'bpms_sms_codes';
+    protected $table = 'notification_sms_codes';
 
     protected $guarded = ['id'];
 

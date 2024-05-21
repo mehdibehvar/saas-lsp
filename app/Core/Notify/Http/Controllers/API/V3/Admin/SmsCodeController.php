@@ -15,12 +15,12 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Controllers\API\V3\Admin;
+namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 
-use App\Core\BPMS\Http\Requests\V3\Admin\SmsCodeStoreRequest;
-use App\Core\BPMS\Http\Requests\V3\Admin\SmsCodeUpdateRequest;
-use App\Core\BPMS\Http\Transformers\V3\Admin\SmsCodeTransformer;
-use App\Core\BPMS\Repositories\SmsCodeRepository;
+use App\Core\Notify\Http\Requests\V3\Admin\SmsCodeStoreRequest;
+use App\Core\Notify\Http\Requests\V3\Admin\SmsCodeUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Admin\SmsCodeTransformer;
+use App\Core\Notify\Repositories\SmsCodeRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 

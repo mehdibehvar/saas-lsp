@@ -15,10 +15,10 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Filters;
+namespace App\Core\Notify\Http\Filters;
 
-use App\Core\BPMS\Entities\SmsCode;
 use App\Core\General\Contracts\EntityFilter;
+use App\Core\Notify\Entities\SmsCode;
 use Illuminate\Database\Eloquent\Builder;
 
 class SmsCodeFilter extends EntityFilter
