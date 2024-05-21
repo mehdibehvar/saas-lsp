@@ -77,19 +77,9 @@ class Gateway extends BaseModel
         return $gateway;
     }
 
-    public function getStatuses(): array
+    public function isSnapPay(): bool
     {
-        return config("payment.drivers.{$this->driver}.statuses", []);
-    }
-
-    public function getRetryStatusesForVerify(): array
-    {
-        return config("payment.drivers.{$this->driver}.retryStatusesForVerify", []);
-    }
-
-    public function isActive(): bool
-    {
-        return true === $this->is_active;
+        return $this->driver === 'snappay';
     }
 
     public function payments(): HasMany

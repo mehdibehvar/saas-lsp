@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -42,23 +42,27 @@ class TopicController
 {
     public function list(Request $request)
     {
-        $user   = UserService::user();
+        $user = UserService::user();
         $topics = (new TopicsFilter())
             ->withCount('replies')
             ->with(['creator', 'attachments', 'community', 'lastReplier', 'resolver'])
             ->status($request->get('status'))
-            ->search($request->get('s'))
-        ;
+            ->search($request->get('s'));
 
-        if (1 === $request->get('me')) {
+        $userCanReadTopics = has_min_access(RoleLevel::Reader, 'support', $user);
+        $userCanAuthorTopics = has_min_access(RoleLevel::Author, 'support', $user);
+
+        if (! $userCanReadTopics || $request->get('me') === 1) {
             $topics = $topics->creator($user);
         }
 
         $topics = $topics->orderByDesc('created_at')
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
+            ->paginate($request->get('p', config('pagination.default_per_page')));
 
-        return WebResponse::view('modules.support.topic.list', compact('topics'));
+        return WebResponse::view(
+            'modules.support.topic.list',
+            compact('topics', 'userCanReadTopics', 'userCanAuthorTopics')
+        );
     }
 
     public function screen(Topic $topic)
@@ -71,6 +75,14 @@ class TopicController
             $topic->updateCreatorLastSeen();
         }
 
+        $userCanEditTopics = has_min_access(RoleLevel::Editor, 'support', $user);
+        if (! $userCanEditTopics) {
+            return WebResponse::view(
+                'modules.support.topic.screen',
+                compact('topic', 'userCanEditTopics', 'user')
+            );
+        }
+
         $relatedTopics = Topic::query()
             ->where('id', '!=', $topic->id)
             ->where('entity_type', '=', $topic->entity?->getMorphClass())
@@ -78,10 +90,12 @@ class TopicController
             ->select(['id', 'title', 'likes'])
             ->orderByDesc('updated_at')
             ->limit(5)
-            ->get()
-        ;
+            ->get();
 
-        return WebResponse::view('modules.support.topic.screen', compact('topic', 'relatedTopics'));
+        return WebResponse::view(
+            'modules.support.topic.screen',
+            compact('topic', 'relatedTopics', 'userCanEditTopics', 'user')
+        );
     }
 
     public function add()
@@ -90,8 +104,7 @@ class TopicController
         $departments = Organization::query()
             ->where('parent_id', '=', 1)
             ->pluck('name_en', 'id')
-            ->toArray()
-        ;
+            ->toArray();
 
         return WebResponse::view('modules.support.topic.form', compact('communities', 'departments'));
     }
@@ -110,20 +123,20 @@ class TopicController
             'community', 'department',
         ]);
 
-        if (!$topic->exists && isset($data['entity_type'])) {
+        if (! $topic->exists && isset($data['entity_type'])) {
             $entity = DB::table($data['entity_type'])->find($data['entity_id']);
             if ($entity) {
                 $topic->entity_type = $data['entity_type'];
-                $topic->entity_id   = $data['entity_id'];
+                $topic->entity_id = $data['entity_id'];
             }
         }
 
         $topic->creator_id ??= $user->id;
-        $topic->title        = $data['title'];
-        $topic->content      = $data['content'];
-        $topic->status       = TopicStatus::OPENED;
+        $topic->title = $data['title'];
+        $topic->content = $data['content'];
+        $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
-        $topic->section      = $data['section']   ?? TopicSection::TICKETING;
+        $topic->section = $data['section'] ?? TopicSection::TICKETING;
         $topic->community_id = $data['community'] ?? null;
         $topic->save();
 
@@ -131,26 +144,25 @@ class TopicController
             OrganizationResource::query()
                 ->updateOrCreate([
                     'organization_id' => $data['department'],
-                    'entity_type'     => 'support_topics',
-                    'entity_id'       => $topic->id,
-                ])
-            ;
+                    'entity_type' => 'support_topics',
+                    'entity_id' => $topic->id,
+                ]);
         }
 
-//        $fileData   = json_decode($request->get('attachment') ?? "", true);
-//        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
-//        if ($attachment instanceof Attachment) {
-//            $topic->attachments()->save($attachment);
-//        }
+        // $fileData   = json_decode($request->get('attachment') ?? "", true);
+        // $attachment = Attachment::createOrUpdate($fileData, $data['title']);
+        // if ($attachment instanceof Attachment) {
+        // $topic->attachments()->save($attachment);
+        // }
 
         if ($topic->wasRecentlyCreated) {
             event(new TopicCreated($topic, $user));
         }
 
         return JsonResponse::success('تاپیک با موفقیت ذخیره شد', [
-            'id'        => $topic->id,
-            'title'     => $topic->title,
-            'slug'      => $topic->slug,
+            'id' => $topic->id,
+            'title' => $topic->title,
+            'slug' => $topic->slug,
             'community' => $topic->community,
         ]);
     }
@@ -176,15 +188,20 @@ class TopicController
 
     public function like(Topic $topic)
     {
-        $user    = UserService::user();
+        $user = UserService::user();
         $isLiked = StoreLike::store($user, $topic);
-        $html    = WebResponse::view(
+        $html = WebResponse::view(
             'Component::like',
-            ['entity' => $topic, 'route' => route('support.topic.like', $topic->id)]
+            [
+                'entity' => $topic,
+                'route' => route('support.topic.like', $topic->id),
+            ]
         )->render();
 
         $isLiked ? event(new TopicLiked($topic, $user)) : event(new TopicDisliked($topic, $user));
 
-        return JsonResponse::success('', ['html' => $html]);
+        return JsonResponse::success('', [
+            'html' => $html,
+        ]);
     }
 }

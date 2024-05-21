@@ -2,10 +2,10 @@
 
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Item;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Platform\Event\Http\Transformers\V3\Client\EventTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class NotificationMessageTransformer extends BaseTransformer
 {

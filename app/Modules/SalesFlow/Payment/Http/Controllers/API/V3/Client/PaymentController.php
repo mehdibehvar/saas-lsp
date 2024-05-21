@@ -31,6 +31,7 @@ use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer
 use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
+use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Log;
@@ -112,14 +113,17 @@ class PaymentController extends BaseClientAPIController
         $entity   = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
         $cartData = (new CartData($entity, UserService::user(), $request->ip()))
             ->setQuantity($request->get('quantity', 1))
-            ->setCouponLabel($request->get('coupon'))
             ->setHidden(true)
         ;
+        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway)) {
+            $cartData->setCouponLabel($request->get('coupon'));
+        }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 
         try {
-            $payment = resolve(QuickPay::class)->handle($cartData, $gateway, $backUrl, $request->ip());
+            $payment = resolve(QuickPay::class)
+                ->handle($cartData, $gateway, $backUrl, $request->ip());
         } catch (CartBuilderExceptions|CouponApplierException $exception) {
             Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 

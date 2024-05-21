@@ -2,7 +2,7 @@
     <Dialog v-model:visible="isShow" :breakpoints="{'960px': '75vw', '640px': '90vw'}"
             :style="{width: '100vw'}" :showHeader="false" :closable="false" class="vue-dialog-fix-padding modal-survey">
         <div class="card p-0">
-            <div class="row flex-row px-0 mx-0">
+            <div class="flex-row px-0 mx-0">
                 <div class="col-lg-4 px-0">
                     <div class="card survey-modal-sidebar pb-0">
                         <div class="header sticky-top bg-white">

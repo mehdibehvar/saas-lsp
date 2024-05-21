@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Utilities;
 
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Jobs\SendNotificationJob;
 use App\Core\Notify\Services\Notification\StatusUpdater;
 
@@ -25,9 +25,9 @@ class QueueNotification
 {
     public static function createAQueue(
         StatusUpdater    $statusUpdater,
-        NotificationUser $notificationUser
+        NotificationRecipient $notificationRecipient
     ): void {
-        SendNotificationJob::dispatch($notificationUser);
-        $statusUpdater->toQueued($notificationUser->id);
+        $statusUpdater->toQueued($notificationRecipient->id);
+        SendNotificationJob::dispatch($notificationRecipient);
     }
 }

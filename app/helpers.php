@@ -34,8 +34,10 @@ use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
+use App\Core\User\Utilities\UserPosition;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
+use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
@@ -581,5 +583,33 @@ if (!function_exists('sms_provider')) {
             default     => throw new \Exception('Strategy not found for this sms.'),
         };
         return new SmsContext($strategy);
+
+    }
+}
+if (!function_exists('device_is_mobile')) {
+    function device_is_mobile(): bool
+    {
+        return RequestUserAgent::isMobile();
+    }
+}
+
+if (!function_exists('user_is_a_manager')) {
+    function user_is_a_manager(?User $user = null): bool
+    {
+        $user = $user ?? auth()->user();
+
+        return UserPosition::isAManager($user);
+    }
+}
+
+if (!function_exists('str_replace_start')) {
+    function str_replace_start(string $search, string $replace, string $haystack)
+    {
+        $pos = strpos($haystack, $search);
+        if ($pos === 0) {
+            return substr_replace($haystack, $replace, $pos, strlen($search));
+        }
+
+        return $haystack;
     }
 }

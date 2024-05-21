@@ -406,11 +406,20 @@ return [
                 'SNAP_PAY_SETTLE_URL',
                 'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/settle'
             ),
+            'cancelUrl' => env(
+                'SNAP_PAY_CANCEL_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/cancel'
+            ),
+            'updateUrl' => env(
+                'SNAP_PAY_UPDATE_URL',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/update'
+            ),
             'callbackUrl' => '',
             'username' => '',
             'password' => '',
             'client_id' => '',
             'client_secret' => '',
+            'commissionType' => env('SNAP_PAY_COMMISSION_TYPE', 100),
         ],
     ],
 

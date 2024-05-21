@@ -16,7 +16,7 @@ class TaskImporterDTO
     private ?int $entityId = null;
 
     public function __construct(
-        private readonly Reader $csvFile
+        private readonly array $records
     ) {
     }
 
@@ -48,9 +48,9 @@ class TaskImporterDTO
         return $this;
     }
 
-    public function getCsvFile(): Reader
+    public function getRecords(): array
     {
-        return $this->csvFile;
+        return $this->records;
     }
 
     public function getAvailableOwnerIds(): array

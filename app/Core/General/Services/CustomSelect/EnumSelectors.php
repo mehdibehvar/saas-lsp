@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -43,15 +43,15 @@ enum EnumSelectors: string
     public function getSelector(): BaseSelector
     {
         return match ($this) {
-            self::LmsProduct  => new LmsProductSelector,
-            self::HlmsCourse  => new HlmsCourseSelector,
-            self::ShopProduct => new ShopProductSelector,
-            self::SurveyItem  => new SurveyItemSelector,
-            self::Role        => new RoleSelector,
-            self::Position    => new PositionSelector,
-            self::Hook        => new HookSelector,
-            self::UserOfTheLastSevenDays => new UserOfTheLastSevenDays,
-            self::UserOfTheLastThirtyDays => new UserOfTheLastThirtyDays,
+            self::LmsProduct  => new LmsProductSelector(),
+            self::HlmsCourse  => new HlmsCourseSelector(),
+            self::ShopProduct => new ShopProductSelector(),
+            self::SurveyItem  => new SurveyItemSelector(),
+            self::Role        => new RoleSelector(),
+            self::Position    => new PositionSelector(),
+            self::Hook        => new HookSelector(),
+            self::UserOfTheLastSevenDays => new UserOfTheLastSevenDays(),
+            self::UserOfTheLastThirtyDays => new UserOfTheLastThirtyDays(),
         };
     }
 }

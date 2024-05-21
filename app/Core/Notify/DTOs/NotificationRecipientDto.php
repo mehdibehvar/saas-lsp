@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,7 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
  * @property-read array<string, string> $inputs
  * @property array<string, BaseNotificationTemplate> $templates
  */
-class UsersNotification
+class NotificationRecipientDto
 {
     private array $templates = [];
 
@@ -56,23 +56,41 @@ class UsersNotification
         return $this->inputs;
     }
 
-    public function getEmail(): string|null
+    public function getUserId(): ?int
+    {
+        return $this->inputs['user_id'] ?? null;
+    }
+
+    public function getEmail(): ?string
     {
         return $this->inputs[NotificationChannel::EMAIL->value] ?? null;
     }
 
-    public function getMobile(): string|null
+    public function getMobile(): ?string
     {
-        return $this->inputs[NotificationChannel::SMS->value]?? null;
+        return $this->inputs[NotificationChannel::SMS->value] ?? null;
     }
 
-    public function getTelegramChatId(): string|null
+    public function getTelegramChatId(): ?string
     {
-        return $this->inputs[NotificationChannel::TELEGRAM->value]?? null;
+        return $this->inputs[NotificationChannel::TELEGRAM->value] ?? null;
     }
 
-    public function getUserId(): ?int
+    public function getAllRecipientData()
     {
-        return $this->inputs['id'];
+        return $this->getInputs();
+    }
+
+    public function getRecipientData(): array
+    {
+        $recipientData = $this->inputs;
+        unset(
+            $recipientData['user_id'],
+            $recipientData[NotificationChannel::EMAIL->value],
+            $recipientData[NotificationChannel::SMS->value],
+            $recipientData[NotificationChannel::TELEGRAM->value]
+        );
+
+        return $recipientData;
     }
 }

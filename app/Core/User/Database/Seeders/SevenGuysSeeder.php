@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Database\Seeders;
 
 use App\Core\User\Entities\User;
@@ -12,7 +27,7 @@ class SevenGuysSeeder extends Seeder
 {
     public static Collection $users;
 
-    public function run()
+    public function run(): void
     {
         $this->call([
             PositionSeeder::class,
@@ -33,31 +48,27 @@ class SevenGuysSeeder extends Seeder
             ]
         )->get();
 
-        if(self::$users->isEmpty()) {
+        if (self::$users->isEmpty()) {
             self::$users = User::query()->limit(2)->orderBy('id', 'ASC')->get();
         }
     }
 
-    private static function init()
-    {
-        (new self)->run();
-    }
-
     public static function getAllUsers(): Collection
     {
-        if (!isset(self::$users) || self::$users == null) {
+        if (!isset(self::$users) || null === self::$users) {
             self::init();
         }
+
         return self::$users;
     }
 
-    public static function getRandomUser($number = 1): Collection | User
+    public static function getRandomUser($number = 1): Collection|User
     {
-        if (!isset(self::$users) || self::$users == null) {
+        if (!isset(self::$users) || null === self::$users) {
             self::init();
         }
 
-        if ($number == 1) {
+        if (1 === $number) {
             return self::$users->random($number)->first();
         }
 
@@ -68,17 +79,17 @@ class SevenGuysSeeder extends Seeder
         return self::$users->random($number);
     }
 
-    public static function getRandomUserId($number = 1): Collection | int
+    public static function getRandomUserId($number = 1): Collection|int
     {
-        if (!isset(self::$users) || self::$users == null) {
+        if (!isset(self::$users) || null === self::$users) {
             self::init();
         }
 
-        if ($number == 1) {
+        if (1 === $number) {
             return self::$users->random($number)->pluck('id')->first();
         }
 
-        if ($number > self::$users->count() || $number == -1) {
+        if ($number > self::$users->count() || -1 === $number) {
             return self::$users->pluck('id');
         }
 
@@ -87,10 +98,15 @@ class SevenGuysSeeder extends Seeder
 
     public static function getOwner(): User
     {
-        if (!isset(self::$users) || self::$users == null) {
+        if (!isset(self::$users) || null === self::$users) {
             self::init();
         }
 
         return self::$users->first();
+    }
+
+    private static function init(): void
+    {
+        (new self())->run();
     }
 }

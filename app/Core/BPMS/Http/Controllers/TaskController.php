@@ -36,7 +36,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use League\Csv\Reader;
+use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
 {
@@ -124,32 +124,35 @@ class TaskController
         return JsonResponse::success('تسک با موفقیت حذف شد.');
     }
 
-    /**
-     * @throws \App\Core\General\Contracts\Exceptions\ValidateException
-     * @throws \League\Csv\UnavailableStream|\League\Csv\Exception
-     */
     public function insert(Workflow $workflow, Request $request)
     {
         $validator = ImportBulkTasksValidator::validateOrFail($request->all());
         $user = UserService::user();
-        $csv = Reader::createFromPath($validator->get('excel')->getRealPath());
-        $csv->setHeaderOffset(0);
-        $taskImporterDto = (new TaskImporterDTO($csv))
+        $rows = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')->getRows()->all();
+
+        $taskImporterDto = (new TaskImporterDTO($rows))
             ->setDispatcherDuration($validator->get('dispatcher_duration'))
             ->setAvailableOwnerIds($validator->get('owners'))
             ->setEntityType($validator->get('entity_type'))
             ->setEntityId($validator->get('entity_id'));
+
         $importerState = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
 
         $messages = [
             "{$importerState->getDispatchedTasksCount()} تسک توزیع گردید.",
             "{$importerState->getStoredTasksCount()} تسک ذخیره شد.",
-            "{$importerState->getDuplicatedTasksCount()} تسک تکراری بود. شناسه ها: {$importerState->getImplodedDuplicatedTasksIds()}",
-            "{$importerState->getInvalidTasksCount()} تسک حاوی اطلاعات اشتباه بود. شناسه ها: {$importerState->getImplodedFailedTasksIds()}",
-            "{$importerState->getFailedTasksCount()} تسک ذخیره نشد. شناسه ها: {$importerState->getImplodedFailedTasksIds()}",
         ];
 
-        return WebResponse::redirectSuccess($request->header('referer'))
-                ->with('success', implode('<br />', $messages));
+        if ($importerState->getDuplicatedTasksCount() > 0) {
+            $messages[] = "{$importerState->getDuplicatedTasksCount()} تسک تکراری بود. شناسه ها: {$importerState->getImplodedDuplicatedTasksIds()}";
+        }
+        if ($importerState->getInvalidTasksCount()) {
+            $messages[] = "{$importerState->getInvalidTasksCount()} تسک حاوی اطلاعات اشتباه بود. شناسه ها: {$importerState->getImplodedFailedTasksIds()}";
+        }
+        if ($importerState->getFailedTasksCount()) {
+            $messages[] = "{$importerState->getFailedTasksCount()} تسک ذخیره نشد. شناسه ها: {$importerState->getImplodedFailedTasksIds()}";
+        }
+
+        return JsonResponse::success(implode('<br />', $messages));
     }
 }

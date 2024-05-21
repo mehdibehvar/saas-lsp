@@ -48,6 +48,7 @@
         "shetabit/payment": "^5.2",
         "slevomat/coding-standard": "^8.13",
         "spatie/laravel-query-builder": "^5.6",
+        "spatie/simple-excel": "*",
         "symplify/easy-coding-standard": "^11.5",
         "tightenco/ziggy": "^1.8",
         "timokoerber/laravel-one-time-operations": "dev-main",
@@ -59,6 +60,7 @@
         "barryvdh/laravel-debugbar": "^3.6",
         "barryvdh/laravel-ide-helper": "^2.13",
         "fakerphp/faker": "^1.9.1",
+        "imanghafoori/eloquent-mockery": "dev-main",
         "imanghafoori/laravel-microscope": "^1.0",
         "laravel/pint": "^1.0",
         "mockery/mockery": "^1.4.4",
@@ -90,6 +92,7 @@
             "ls -a \"$(pwd)/public/build/manifest.json\" && echo 'hello' || (npm install && npm run build)"
         ],
         "post-autoload-dump": [
+            "mkdir -p $(pwd)/bootstrap/cache",
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ],

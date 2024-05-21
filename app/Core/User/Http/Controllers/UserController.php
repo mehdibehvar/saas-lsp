@@ -2,10 +2,12 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Jobs\CompleteImportUsers;
 use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\ImportUserService;
+use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\CreateUserValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -91,6 +93,8 @@ class UserController extends Controller
         }
         $createdUser->save();
 
+        event(new UserRegistered($createdUser));
+
         $employeeService = new EmployeeService($createdUser, EmployeeDTO::fromRequest($request));
         $employeeService->save();
         if ($validator->get('send_login_info')) {
@@ -162,6 +166,28 @@ class UserController extends Controller
         }
 
         return JsonResponse::success('ذخیره شد');
+    }
+
+    public function updateMobile(Request $request)
+    {
+        $updatePasswordValidator = UpdateMobileNumberValidator::fromRequest($request->all());
+        if ($updatePasswordValidator->hasErrors()) {
+            return JsonResponse::unprocessableEntity($updatePasswordValidator->errorsForApi()[0]);
+        }
+
+        try {
+            $currentUser = UserService::user();
+
+            $meta = $currentUser->meta;
+            $meta['mobile_verified'] = false;
+            $currentUser->mobile = $updatePasswordValidator->get('input');
+            $currentUser->meta = $meta;
+            $currentUser->save();
+        } catch (\Exception $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return JsonResponse::success('شماره موبایل بروزرسانی شد');
     }
 
     public function updateMobileDirectly(Request $request)

@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Services;
 
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Repositories\ProductItemRepository;
+use Illuminate\Support\Facades\DB;
 
 class ProductItemSortService
 {
@@ -33,10 +34,17 @@ class ProductItemSortService
                 }
             }
         }
-        foreach ($productItemIdsSorted as $position => $productItemId) {
-            $this->productItemRepository->newQuery()->update([
-                'order' => intval($position) + 1
-            ], $productItemId);
+
+        $ids = [];
+        $cases = '';
+        foreach ($productItemIdsSorted as $position => $id) {
+            $ids[] = $id;
+            $cases .= sprintf(' WHEN id = %d THEN %d ', $id, $position + 1);
         }
+        $build_query = sprintf("CASE %s END", $cases);
+
+        $this->productItemRepository->newQuery()->whereIn('id', $ids)->updateAll([
+            'order' => DB::raw($build_query)
+        ]);
     }
 }

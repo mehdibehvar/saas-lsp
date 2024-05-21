@@ -21,6 +21,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Http\Filters\GatewayFilter;
+use App\Modules\SalesFlow\Payment\Http\Transformers\GatewayTransformer;
 use App\Modules\SalesFlow\Payment\Validators\GatewayValidator;
 use Illuminate\Http\Request;
 
@@ -33,6 +34,8 @@ class GatewayController
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
+
+        $gateways = GatewayTransformer::collection($request, $gateways);
 
         return WebResponse::view(
             'modules.salesflow.gateway.list',
@@ -56,12 +59,16 @@ class GatewayController
             'is_default',
             'auth_info',
             'driver',
+            'isInstallmentPaymentAvailable',
+            'feePercentage',
         ]);
         $gateway->name_en   = $data['name_en'];
         $gateway->name_fa   = $data['name_fa'];
         $gateway->driver    = $data['driver'];
         $gateway->is_active = isset($data['is_active']);
         $gateway->auth_info = $data['auth_info'];
+        $gateway->auth_info->add('isInstallmentPaymentAvailable', $data['isInstallmentPaymentAvailable']);
+        $gateway->auth_info->add('feePercentage', $data['feePercentage']);
         $gateway->save();
 
         return JsonResponse::success('درگاه با موفقیت ذخیره شد.');

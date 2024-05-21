@@ -1,14 +1,18 @@
 import { prependGallery } from "./utilities/prependGallery";
-
+const authTabContent=$("#auth-tab-content");
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
-
 export const Utils = {
     handleAjaxForm: function (ajaxForm) {
         const isVthree=checkVThree(ajaxForm.form.attr('action'));
         if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
             return false;
+        }
+        if (ajaxForm.form.data("confirm") === 1) {
+            if (!confirm("آیا از انجام این مورد مطمئن هستید؟")) {
+                return false;
+            }
         }
         ajaxForm.beforeFilesUpload(function () {
             let closure = ajaxForm.form.data("before-send");
@@ -67,25 +71,7 @@ export const Utils = {
                     ajaxForm.form.delay(1000).slideUp(500);
                     break;
                 case "refresh":
-                    let redirect_to = window.location.href,
-                        customUrl = ajaxForm.form
-                            .find("input[name=backurl]")
-                            .val();
-
-                    if (Utils.isURL(customUrl)) {
-                        redirect_to = customUrl;
-                    }
-                    if (response.data && response.data.backUrl) {
-                        redirect_to = response.data.backUrl;
-                    }
-                    setTimeout(function () {
-                        if (redirect_to.includes("#")) {
-                            location.replace(redirect_to);
-                            location.reload();
-                        } else {
-                            location.replace(redirect_to);
-                        }
-                    }, 700);
+                    Utils.redirectTo(ajaxForm.form, response);
                     break;
                 case "reset":
                     ajaxForm.form.trigger("reset");
@@ -140,15 +126,23 @@ export const Utils = {
                 console.log(response);
             }
         });
-        ajaxForm.onError(function (response) {
+        ajaxForm.onErrorHandler=function (response) {
             ajaxForm.form
                 .find("button:not([type=button]),[type=submit]")
                 .removeClass("spinner-left");
             ajaxForm.form.find(".upload-progress").remove();
-  
+
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
+                    if (authTabContent && response.status===423) {
+                        const registerTab= authTabContent.find('.item.left');
+                        authTabContent.find("[type=button]")
+                            .removeClass("spinner-left");
+                        registerTab.trigger('click');
+                        Utils.dumpErrors(response.responseJSON.message);
+                        return
+                    }
                     if (ajaxForm.form.data('stable') === true
                         || response.responseJSON.message.indexOf('الزامی') !== -1
                         || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
@@ -194,7 +188,7 @@ export const Utils = {
                     console.log(response.responseJSON);
                 }
             }
-        });
+        };
         ajaxForm.submit();
     },
     handleAjaxRequest: function (tag) {
@@ -288,16 +282,7 @@ export const Utils = {
                         }
                         break;
                     case "refresh":
-                        let redirect_to = window.location.href;
-                        if (tag.data("backurl")) {
-                            redirect_to = tag.data("backurl");
-                        }
-                        if (response.data.backUrl) {
-                            redirect_to = response.data.backUrl;
-                        }
-                        setTimeout(function () {
-                            location.replace(redirect_to);
-                        }, 700);
+                        Utils.redirectTo(tag, response);
                         break;
                     case "replace":
                         target.html(response.data.html);
@@ -368,6 +353,14 @@ export const Utils = {
                 tag.css('opacity', 1);
                 switch (tag.data('after-success')) {
                     case 'wizard':
+                        if (authTabContent && response.status===423) {
+                            const registerTab= authTabContent.find('.item.left');
+                            authTabContent.find("[type=button]")
+                                .removeClass("spinner-left");
+                            registerTab.trigger('click');
+                            Utils.dumpErrors(response.responseJSON.message);
+                            return
+                        }
                         if (tag.data('stable') === true
                             || response.responseJSON.message.indexOf('الزامی') !== -1
                             || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
@@ -461,5 +454,30 @@ export const Utils = {
     },
     getCsrfToken: function () {
         return $("meta[name=_token]").attr("content");
+    },
+    redirectTo: function (tag, response) {
+        let redirect_to = window.location.href,
+            customUrl = tag
+                .find("input[name=backurl]")
+                .val();
+
+        if (Utils.isURL(customUrl)) {
+            redirect_to = customUrl;
+        }
+        if (response.backUrl && Utils.isURL(response.backUrl)) {
+            redirect_to = response.backUrl;
+        }
+        if (response.data && response.data.backUrl && Utils.isURL(response.data.backUrl)) {
+            redirect_to = response.data.backUrl;
+        }
+
+        setTimeout(function () {
+            if (redirect_to.includes("#")) {
+                location.replace(redirect_to);
+                location.reload();
+            } else {
+                location.replace(redirect_to);
+            }
+        }, 700);
     },
 };

@@ -123,10 +123,11 @@ class SettingController extends Controller
                 $file  = Attachment::createOrUpdate(json_decode($value, true), $key);
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
-            $value = \is_array($value) ? json_encode($value, JSON_UNESCAPED_UNICODE) : $value;
-            Setting::query()->where('key', $key)->update([
-                'value' => $value,
-            ]);
+            if ($param->type->isJson()) {
+                $value = json_encode(json_decode($value), JSON_UNESCAPED_UNICODE);
+            }
+
+            Setting::query()->where('key', $key)->update(['value' => $value]);
         }
         $dotEnv->write($envSettings);
         Setting::forgetCache();

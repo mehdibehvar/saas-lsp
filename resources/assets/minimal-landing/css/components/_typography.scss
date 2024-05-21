@@ -1,45 +1,57 @@
 .strike{
-  position: relative;
-  width: fit-content;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  &:after{
-    position: absolute;
-    content: '';
-    right: -3px;
-    left: -3px;
-    height: 2px;
-    background: var(--danger);
-    transform: rotate(-15deg);
-  }
+    position: relative;
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    &:after{
+        position: absolute;
+        content: '';
+        right: -3px;
+        left: -3px;
+        height: 2px;
+        background: var(--danger);
+        transform: rotate(-15deg);
+    }
 }
 .t-title{
-  font-size: var(--input-font-size);
-  line-height: var(--input-line-height);
-  font-weight: var(--input-font-weight);
+    font-size: var(--input-font-size);
+    line-height: var(--input-line-height);
+    font-weight: var(--input-font-weight);
 }
 .t-tags{
     font-weight: 400;
     font-size: 17px;
     line-height: 37px;
+    color: var(--secondary-80);
+    *:not(pre, pre *){
+        font-family: var(--base-font-family) !important;
+    }
     > * {
         margin-bottom: 20px;
         overflow-wrap: break-word;
     }
-    h1,h2,h3,h4,h5,h6, figure{
-        padding-top: 40px;
-    }
     h1,h2,h3,h4,h5,h6{
+        margin-top: 20px;
         font-size: 19px;
-        line-height: 40px;
         font-weight: bold;
+        line-height: 40px;
+    }
+    a:not(.alert,.#{$shortCodePrefix}rlink), u{
+        text-decoration: none;
+        color: var(--primary);
+        font-weight: 600;
+    }
+    a:not(.alert,.#{$shortCodePrefix}rlink){
+        color: var(--primary);
+        &:hover{
+            color: var(--primary-70);
+        }
     }
     img {
         max-width: 100%;
         height: fit-content;
         border-radius: var(--base-radius);
-        margin-top: 40px;
     }
     figure {
         margin-right: auto;
@@ -47,7 +59,7 @@
     }
     &:not(.child-ul-timeline){
         ul{
-            padding-right: 0;
+            padding-right: 20px;
             li{
                 display: block;
                 &:before{
@@ -57,8 +69,8 @@
                     content: "";
                     background: var(--primary-40);
                     float: right;
-                    top: 12px;
-                    margin-left: 14px;
+                    top: 13px;
+                    margin-left: 10px;
                 }
             }
         }
@@ -82,10 +94,6 @@
                 }
             }
         }
-    }
-    pre{
-        margin-top: 34px;
-        margin-bottom: 34px;
     }
     ul{
         display: block;

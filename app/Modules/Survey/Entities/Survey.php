@@ -1,45 +1,96 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Survey\Entities;
 
+use App\Models\BaseModel;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
 use App\Modules\Survey\Enums\SurveyType;
 use Illuminate\Database\Eloquent\Builder;
-use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Survey extends BaseModel
 {
     use HasFactory;
 
     protected $guarded = ['id'];
-    protected $casts = [
-        'allowed_roles'=> 'array',
-        'starts_at' => 'datetime',
-        'ends_at' => 'datetime'
+    protected $casts   = [
+        'allowed_roles' => 'array',
+        'starts_at'     => 'datetime',
+        'ends_at'       => 'datetime',
     ];
     protected $dates = [
         'starts_at',
-        'ends_at'
+        'ends_at',
     ];
 
+    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false)
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query
+            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
+                $query
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                        $query->orWhere('id', '=', $searchKey);
+                    })
+                    ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+                ;
+            })
+        ;
+    }
+
+    /**
+     * Scope a query to only include users of a given type.
+     *
+     * @param Builder $query
+     * @param string $slug
+     *
+     * @return Builder
+     */
+    public function scopeActive(Builder $query, string $slug): Builder
+    {
+        return $query
+            ->whereSlug($slug)
+            ->whereStatus(SurveyStatus::Published->value)
+            ->where('starts_at', '<=', now())
+            ->where('ends_at', '>=', now())
+            ;
+    }
 
     public function getIsQuizAttribute(): bool
     {
-        return $this->attributes['type'] == SurveyType::Quiz->value;
+        return $this->attributes['type'] === SurveyType::Quiz->value;
     }
 
     public function getIsSmartFormAttribute(): bool
     {
-        return $this->attributes['type'] == SurveyType::SmartForm->value;
+        return $this->attributes['type'] === SurveyType::SmartForm->value;
     }
 
     public function getIsSimpleFormAttribute(): bool
     {
-        return $this->attributes['type'] == SurveyType::SimpleForm->value;
+        return $this->attributes['type'] === SurveyType::SimpleForm->value;
     }
 
     public function getTypeInPersianAttribute(): string
@@ -64,34 +115,20 @@ class Survey extends BaseModel
                 SurveyItemType::Payment->value,
                 SurveyItemType::Page->value,
                 SurveyItemType::WelcomePage->value,
-                SurveyItemType::ThanksPage->value
-            ])->orderByRaw('-ord DESC');
+                SurveyItemType::ThanksPage->value,
+            ])->orderByRaw('-ord DESC')
+        ;
     }
 
     public function itemsByCandidate(): HasMany
     {
         return $this->hasMany(SurveyItem::class)
-            ->where(function ($query) {
-                return $query->where('type', SurveyItemType::DropdownList->value)->orWhere('type', SurveyItemType::MultipleChoice->value);
+            ->where(static function ($query) {
+                return $query->where('type', SurveyItemType::DropdownList->value)
+                    ->orWhere('type', SurveyItemType::MultipleChoice->value);
             })
-            ->orderByRaw('-ord DESC')->with('options');
-    }
-
-    /**
-     * Scope a query to only include users of a given type.
-     *
-     * @param Builder $query
-     * @param string $slug
-     * @return Builder
-     */
-    public function scopeActive($query, $slug)
-    {
-        return $query
-            ->whereSlug($slug)
-            ->whereStatus(SurveyStatus::Published->value)
-            ->where('starts_at', '<=', now())
-            ->where('ends_at', '>=', now());
-
+            ->orderByRaw('-ord DESC')->with('options')
+        ;
     }
 
     public function answersheets(): HasMany

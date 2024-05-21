@@ -2,11 +2,11 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 
-use App\Http\Controllers\BaseAdminAPIController;
-use App\Core\Notify\Repositories\UserTelegramRepository;
-use App\Core\Notify\Http\Transformers\V3\Admin\UserTelegramTransformer;
 use App\Core\Notify\Http\Requests\V3\Admin\UserTelegramStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Admin\UserTelegramUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Admin\UserTelegramTransformer;
+use App\Core\Notify\Repositories\UserTelegramRepository;
+use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
 class UserTelegramController extends BaseAdminAPIController

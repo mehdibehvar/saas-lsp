@@ -32,4 +32,22 @@ class KeyValueObject
     {
         return KeyValueHelper::serialize($this->data);
     }
+
+    public function get(mixed $key, mixed $default = null): mixed
+    {
+        if (is_string($this->data)) {
+            $this->data = $this->toArray();
+        }
+
+        return $this->data[$key] ?? $default;
+    }
+
+    public function add(mixed $key, mixed $value): void
+    {
+        if (is_string($this->data)) {
+            $this->data = $this->toArray();
+        }
+
+        $this->data[$key] = $value;
+    }
 }

@@ -18,12 +18,12 @@ declare(strict_types=1);
 namespace App\Core\Notify\Jobs;
 
 use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\DTOs\NotificationTiming;
-use App\Core\Notify\DTOs\UsersNotification as UsersNotificationDto;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Entities\NotificationItem;
-use App\Core\Notify\Entities\NotificationUser;
-use App\Core\Notify\Enums\NotificationUserStatus;
+use App\Core\Notify\Entities\NotificationRecipient;
+use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Core\Notify\Services\Notification\StatusUpdater;
 use App\Core\Notify\Utilities\QueueNotification;
 use Carbon\Carbon;
@@ -52,47 +52,52 @@ class PrepareNotificationJob implements ShouldQueue
 
     public function handle(): void
     {
-        $notifiers = $this->getNotifiers();
-        if ($notifiers->isEmpty()) {
+        $recipients = $this->getRecipients();
+        if ($recipients->isEmpty()) {
             return;
         }
-        $this->notificationItem->notifiers()->createMany($notifiers);
-        $this->createQueueForNotifiers($this->notificationItem->notifiers);
+        $this->notificationItem->recipients()->createMany($recipients);
+        $this->createQueueForRecipients($this->notificationItem->recipients);
     }
 
-    public function addNotifier(BaseCollection $notifiers, UsersNotificationDto $user, ?Carbon $sendAt = null): void
-    {
-        if ($this->existsNotifier($user)) {
+    public function addRecipient(
+        BaseCollection           $recipients,
+        NotificationRecipientDto $recipient,
+        ?Carbon                  $sendAt = null
+    ): void {
+        if ($this->existsRecipient($recipient)) {
             return;
         }
-        $notifiers->add([
+        $recipients->add([
             'notification_id' => $this->notification->id,
-            'user_id' => $user->getUserId(),
-            'email' => $user->getEmail(),
-            'mobile' => $user->getMobile(),
-            'status' => NotificationUserStatus::INIT,
+            'user_id' => $recipient->getUserId(),
+            'email' => $recipient->getEmail(),
+            'mobile' => $recipient->getMobile(),
+            'telegram_chat_id' => $recipient->getTelegramChatId(),
+            'recipient_data' => $recipient->getRecipientData(),
+            'status' => NotificationRecipientStatus::INIT,
             'template' => $this->notificationData->getChannelTemplate($this->notificationItem->channel),
             'send_at' => $sendAt,
         ]);
     }
 
-    public function existsNotifier(UsersNotificationDto $user): bool
+    public function existsRecipient(NotificationRecipientDto $recipient): bool
     {
-        return NotificationUser::query()
+        return NotificationRecipient::query()
             ->where('notification_id', '=', $this->notification->id)
             ->where('notification_item_id', '=', $this->notificationItem->id)
-            ->where('user_id', '=', $user->getUserId())
-            ->where('email', '=', $user->getEmail())
-            ->where('mobile', '=', $user->getMobile())
+            ->where('user_id', '=', $recipient->getUserId())
+            ->where('email', '=', $recipient->getEmail())
+            ->where('mobile', '=', $recipient->getMobile())
             ->exists();
     }
 
-    private function createQueueForNotifiers(Collection $notifiers): void
+    private function createQueueForRecipients(Collection $recipients): void
     {
         $statusUpdater = app(StatusUpdater::class);
 
-        $notifiers
-            ->each(static function (NotificationUser $notificationUser) use ($statusUpdater): void {
+        $recipients
+            ->each(static function (NotificationRecipient $notificationUser) use ($statusUpdater): void {
                 if ($notificationUser->send_at !== null && $notificationUser->send_at > now()) {
                     return;
                 }
@@ -100,37 +105,38 @@ class PrepareNotificationJob implements ShouldQueue
             });
     }
 
-    private function getNotifiers(): BaseCollection
+    private function getRecipients(): BaseCollection
     {
-        $users = $this->notificationData->getUsers();
-        $notifiers = collect();
-        if (empty($users)) {
-            return $notifiers;
+        $recipientsData = $this->notificationData->getRecipients();
+        $recipients = collect();
+        if (empty($recipientsData)) {
+            return $recipients;
         }
 
         $timing = $this->notificationData->getTiming();
 
         if ($timing === null) {
-            foreach ($users as $user) {
-                $this->addNotifier($notifiers, $user);
+            foreach ($recipientsData as $recipient) {
+                $this->addRecipient($recipients, $recipient);
             }
 
-            return $notifiers;
+            return $recipients;
         }
-        $this->schedule($notifiers, $timing, $users);
+        $this->schedule($recipients, $timing, $recipientsData);
 
-        return $notifiers;
+        return $recipients;
     }
 
-    private function schedule(object $notifiers, NotificationTiming $timing, array $users): void
+    private function schedule(BaseCollection $recipients, NotificationTiming $timing, array $recipientsData): void
     {
+        // 18 - 3637
         $bundle = $timing->getBundle();
         $sendAt = $timing->getSendAt();
-        $bundleUserIds = array_chunk($users, $bundle->getSize());
+        $bundleRecipientsData = array_chunk($recipientsData, $bundle->getSize());
 
-        foreach ($bundleUserIds as $itemUserIds) {
-            foreach ($itemUserIds as $userId) {
-                $this->addNotifier($notifiers, $userId, $sendAt);
+        foreach ($bundleRecipientsData as $chunkRecipientsData) {
+            foreach ($chunkRecipientsData as $recipientData) {
+                $this->addRecipient($recipients, $recipientData, $sendAt);
             }
             $sendAt = clone $sendAt;
             $sendAt->addSeconds($bundle->getDelay());

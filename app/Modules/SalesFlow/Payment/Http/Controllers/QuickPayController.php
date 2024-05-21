@@ -27,6 +27,7 @@ use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
+use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 
@@ -42,14 +43,17 @@ class QuickPayController
         $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
         $cartData  = (new CartData($entity, UserService::user(), $request->ip()))
             ->setQuantity($validator->get('quantity', 1))
-            ->setCouponLabel($validator->get('coupon'))
             ->setHidden(true)
         ;
+        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway)) {
+            $cartData->setCouponLabel($validator->get('coupon'));
+        }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 
         try {
-            $payment = resolve(QuickPay::class)->handle($cartData, $gateway, $backUrl, $request->ip());
+            $payment = resolve(QuickPay::class)
+                ->handle($cartData, $gateway, $backUrl, $request->ip());
         } catch (CartBuilderExceptions|CouponApplierException $e) {
             return WebResponse::redirectFailed($backUrl, $e->getMessage());
         }
@@ -61,7 +65,6 @@ class QuickPayController
                     'payment' => $payment->id,
                     'hash'    => resolve(PayHasher::class)->makeHash($payment),
                 ]
-            )
-        ;
+            );
     }
 }

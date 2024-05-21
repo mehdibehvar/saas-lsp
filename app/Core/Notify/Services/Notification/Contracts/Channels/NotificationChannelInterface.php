@@ -17,14 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification\Contracts\Channels;
 
-use App\Core\Notify\DTOs\AnonymousNotification;
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 
 interface NotificationChannelInterface
 {
     public function send(
-        AnonymousNotification|NotificationUser $notification,
-        BaseNotificationTemplate               $template
+        NotificationRecipientDto|NotificationRecipient $notification,
+        BaseNotificationTemplate                       $template
     ): mixed;
 }

@@ -31,6 +31,9 @@
     .magnet-bottom{
         margin: calc((var(--py) * .5)) 0 calc((var(--py) + 40px)  * -1)
     }
+    &.position-relative{
+        position: relative;
+    }
     &.#{$subClass}p-sm{
         --px: 60px;
         --py: 60px;

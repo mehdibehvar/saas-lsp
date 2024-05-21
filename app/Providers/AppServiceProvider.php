@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,18 +17,20 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Core\Platform\Entities\Platform;
-use App\Core\Platform\Services\PlatformService;
+use App\Core\General\Utilities\DBUtilities;
+use App\Core\Switcher\Services\Switcher;
+use App\Helpers\DBStatus;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Nwidart\Modules\Contracts\ActivatorInterface;
+use Nwidart\Modules\Exceptions\InvalidActivatorClass;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -40,6 +42,24 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('local')) {
             $this->app->register(IdeHelperServiceProvider::class);
         }
+
+        // Override Nwidart\Modules\LaravelModulesServiceProvider
+        $this->app->singleton(
+            ActivatorInterface::class,
+            static function ($app) {
+                $activator = $app['config']->get('modules.activator');
+                if ('database' === $activator && !DBUtilities::isPlatformLoaded()) {
+                    $activator = 'file';
+                }
+                $class = $app['config']->get("modules.activators.{$activator}")['class'] ?? null;
+
+                if (null === $class) {
+                    throw InvalidActivatorClass::missingConfig();
+                }
+
+                return new $class($app);
+            }
+        );
     }
 
     /**
@@ -47,15 +67,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if(!DBUtilities::isPlatformLoaded()) {
+            return;
+        }
+        
+        $this->switchToActiveDatabase();
         //        Relation::enforceMorphMap([
         //            'cms_posts' => Post::class,
         //            'lms_products' => Product::class,
         //            'lms_product_items' => ProductItem::class,
         //        ]);
 
-        #######################################################################
-        # WARNING: never put static here! macro can not access static function
-        #######################################################################
+        // ######################################################################
+        // WARNING: never put static here! macro can not access static function
+        // ######################################################################
         Vite::macro('image', function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
@@ -128,5 +153,10 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             \URL::forceScheme('https');
         }
+    }
+    
+    private function switchToActiveDatabase(): void
+    {
+        Switcher::databases()->applyActiveDatabase();
     }
 }

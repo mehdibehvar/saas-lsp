@@ -2,11 +2,11 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Client;
 
-use App\Http\Controllers\BaseClientAPIController;
-use App\Core\Notify\Repositories\LaravelNotificationRepository;
-use App\Core\Notify\Http\Transformers\V3\Client\LaravelNotificationTransformer;
 use App\Core\Notify\Http\Requests\V3\Client\LaravelNotificationStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Client\LaravelNotificationUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Client\LaravelNotificationTransformer;
+use App\Core\Notify\Repositories\LaravelNotificationRepository;
+use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
 
 class LaravelNotificationController extends BaseClientAPIController

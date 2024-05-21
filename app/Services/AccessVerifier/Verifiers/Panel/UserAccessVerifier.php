@@ -29,6 +29,9 @@ class UserAccessVerifier extends BaseVerifier
     private array $userAccessRoutes = [
         // It is used when the administrator wants to log out of another person's account
         'core.user.login-as-yourself',
+        'core.user.update-info',
+        'core.user.update-password',
+        'core.user.update-mobile',
         // Dashboard
         'dashboard',
         'redirect.dashboard',
@@ -46,6 +49,22 @@ class UserAccessVerifier extends BaseVerifier
         'course.item',
         'course.resume',
         'course.complete-item',
+        // Support routes
+        'support.topic.list',
+        'support.topic.store',
+        'support.topic.screen',
+        'support.topic.like',
+        'support.topic.reply',
+        'support.topic.reply.update',
+        'support.topic.reply.like',
+        // OKB Routes
+        'okb.topic.list',
+        'okb.topic.store',
+        'okb.topic.screen',
+        'okb.topic.like',
+        'okb.topic.reply',
+        'okb.topic.reply.update',
+        'okb.topic.reply.like',
     ];
 
     public function __construct(

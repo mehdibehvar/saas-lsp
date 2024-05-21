@@ -15,7 +15,7 @@ class PaymentFilter extends EntityFilter
             ->with([
                        'cart', 'cart.items', 'cart.items.entity',
                        'cart.items.coupon', 'cart.coupon',
-                       'cart.user', 'gateway', 'documents', 'documents.records'
+                       'cart.user', 'gateway', 'documents', 'documents.records',
                    ]);
     }
 
@@ -23,8 +23,14 @@ class PaymentFilter extends EntityFilter
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $searchKey = str_replace(' ', '%', $searchKey);
-            $query->where('id', '=', $searchKey)
-                ->orWhere('ip', 'LIKE', "%$searchKey%")
+            $query
+                ->where(function (Builder $query) use ($searchKey) {
+                    $query
+                        ->orWhere('id', '=', $searchKey)
+                        ->orWhere('transaction_id', '=', $searchKey)
+                        ->orWhere('ref_id', '=', $searchKey)
+                        ->orWhere('ip', 'LIKE', "%$searchKey%");
+                })
                 ->orWhereHas('cart', function (Builder $query) use ($searchKey) {
                     $query->whereHas('user', function (Builder $query) use ($searchKey) {
                         $query->search($searchKey);

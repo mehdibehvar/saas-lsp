@@ -16,10 +16,19 @@ class CartItemsDetailsForSnap extends BaseResourceTransformer
             'id' => $this->resource->id,
             // Convert to rial
             'amount' => $this->resource->final_price * 10,
-            'category' => $this->resource->entity_type,
+            'category' => $this->getEntityTypeToPersian($this->resource->entity_type),
             'count' => $this->resource->quantity,
             'name' => $this->resource->entity_title,
-            'commissionType' => 1,
+            'commissionType' => config('payment.drivers.snappay.commissionType'),
         ];
+    }
+
+    private function getEntityTypeToPersian(string $entityType): string
+    {
+        return match($entityType) {
+            'lms_products' => 'محصولات آموزشی',
+            'shop_products' => 'محصولات فرشگاهی',
+            'hlms_courses' => 'دروه های آموزشی هاروارد',
+        };
     }
 }

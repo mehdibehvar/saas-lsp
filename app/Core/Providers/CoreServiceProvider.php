@@ -24,6 +24,7 @@ use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
 use App\Core\General\Utilities\CustomRequestValidator;
@@ -112,6 +113,7 @@ class CoreServiceProvider extends ServiceProvider
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
             CheckSmsCodeNotification::class,
+            ClientCacheCleanerCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,
@@ -123,12 +125,7 @@ class CoreServiceProvider extends ServiceProvider
 
     private function enforceMorphMap(): void
     {
-        $morphMapTableExists = Cache::rememberForever('entities_map_exists', static function () {
-            return DB::table('core_entities_map')->exists();
-        });
-        if ($morphMapTableExists) {
-            Relation::enforceMorphMap(EntitiesMap::getMap());
-        }
+        Relation::enforceMorphMap(EntitiesMap::getMap());
     }
 
     private function registerConfigs(): void

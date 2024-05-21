@@ -117,3 +117,9 @@
     }
 
 }
+@mixin hoverable-mixin {
+    &:hover{
+      opacity: .75;
+    }
+  }
+  

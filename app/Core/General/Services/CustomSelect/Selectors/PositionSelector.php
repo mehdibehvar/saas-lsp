@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -45,7 +45,7 @@ class PositionSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $positionTable = (new Position)->getTable();
+        $positionTable = (new Position())->getTable();
         $data   = [];
         $result = Position::query()
             ->select(['id as key', 'name_fa as value'])
@@ -62,8 +62,9 @@ class PositionSelector extends BaseSelector
 
     public function findUserIds(array $ids): array
     {
-        $positionTable = (new Position)->getTable();
-        $employeeTable = (new Employee)->getTable();
+        $ids = array_map(function ($id) { return (string) $id; }, $ids);
+        $positionTable = (new Position())->getTable();
+        $employeeTable = (new Employee())->getTable();
 
         return Employee::active()
             ->select(['user_id'])
@@ -82,15 +83,20 @@ class PositionSelector extends BaseSelector
 
     public function findUserInfo(array $ids): array
     {
-        $positionTable = (new Position)->getTable();
-        $employeeTable = (new Employee)->getTable();
+        $ids = array_map(function ($id) { return (string) $id; }, $ids);
+        $positionTable = (new Position())->getTable();
+        $employeeTable = (new Employee())->getTable();
 
-        return User::whereHas('employee',function ($query) use ($ids,$positionTable,$employeeTable) {
-            $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
-                ->where(static function (Builder $query) use ($ids): void {
-                    $jsonPositionIds = json_encode($ids);
-                    $query->whereIn('position_id', $ids)
-                        ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");});
-                })->get(['id','email','mobile'])->makeHidden('full_name')->toArray();
+        return User::query()
+            ->whereHas('employee', function ($query) use ($ids, $positionTable, $employeeTable) {
+                $query->join($positionTable, "{$positionTable}.id", '=', "{$employeeTable}.position_id")
+                    ->where(static function (Builder $query) use ($ids): void {
+                        $jsonPositionIds = json_encode($ids);
+                        $query->whereIn('position_id', $ids)
+                            ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");
+                    });
+            })
+            ->get(['id', 'email', 'mobile', 'username', 'display_name', 'real_name'])
+            ->toArray();
     }
 }

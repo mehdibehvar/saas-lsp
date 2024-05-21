@@ -5,8 +5,10 @@ namespace App\Modules\Marketing\Seo\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Schema;
 
 class SeoController extends Controller
 {
@@ -17,13 +19,22 @@ class SeoController extends Controller
 
     public function create(Request $request)
     {
-        if (!$request->has('et') || !$request->has('ei'))
-            return false;
-
-        $entityType = modules($request->get('et'))->namespace;
+        $entityType = $request->get('et');
         $entityId = $request->get('ei');
-        $seo = json_encode($request->get('seo'));
-        (new $entityType)->where('id', $entityId)->update(['seo' => $seo]);
+        if (null === $entityType || null === $entityId) {
+            return JsonResponse::unprocessableEntity('موجودیت انتخاب شده نامعتبر می باشد.');
+        }
+
+        $entity = EntitiesMap::getEntity($entityType, $entityId);
+        if (null === $entity) {
+            return JsonResponse::unprocessableEntity('موجودیت انتخاب شده یافت نشد!');
+        }
+
+        if (!Schema::hasColumn($entity->getTable(), 'seo')) {
+            return JsonResponse::unprocessableEntity('موجودیت انتخاب شده قابلیت ذخیره تنظیمات SEO را ندارد!');
+        }
+
+        $entity->update(['seo' => $request->get('seo')]);
 
         return JsonResponse::successfullyCreated('سئو با موفقت بروز شد!');
     }
