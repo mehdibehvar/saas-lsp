@@ -17,11 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\Database\Factories\FollowupFactory;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -51,6 +53,7 @@ use Illuminate\Support\Carbon;
 class Followup extends BaseModel
 {
     use SoftDeletes;
+    use HasFactory;
 
     protected $table = 'bpms_followups';
 
@@ -101,5 +104,10 @@ class Followup extends BaseModel
     public function nextState(): BelongsTo
     {
         return $this->belongsTo(WorkflowState::class, 'next_state_id');
+    }
+
+    protected static function newFactory(): FollowupFactory
+    {
+        return FollowupFactory::new();
     }
 }

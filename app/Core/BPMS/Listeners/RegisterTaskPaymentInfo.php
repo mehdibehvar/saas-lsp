@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,6 +22,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -29,6 +30,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -62,7 +64,20 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             }
 
             // Remove duplicated task and register auto action followup if cart item belonged to more than one task.
-            $task = $tasks->count() > 1 ? $this->getPrimaryTaskAndDeleteDuplicateTasks($tasks) : $tasks->first();
+            if ($tasks->count() > 1) {
+                $primaryTask = $this->getPrimaryTaskAndDeleteDuplicateTasks($tasks);
+                // TODO: if state of task is final success.
+                $finalSuccessState = $this->getFinalSuccessState($primaryTask);
+                $this->taskToUnderReview(
+                    $primaryTask,
+                    'این تسک بعد از خرید کاربر به این دلیل که چند تسک تکراری مشابه این تسک وجود داشت در دست بررسی قرار گرفت.'
+                );
+                $this->referTaskToManager($primaryTask, $finalSuccessState);
+                $this->updateTaskStateToSucceed($primaryTask, $finalSuccessState, $payment);
+                continue;
+            }
+            $task = $tasks->first();
+            // TODO: if state of task is final success.
 
             /** @var ?WorkflowState $finalSuccessState */
             $finalSuccessState = $this->getFinalSuccessState($task);
@@ -74,37 +89,50 @@ class RegisterTaskPaymentInfo implements ShouldQueue
 
             $ownerFollowups = $task->followups->whereNotNull('created_by');
 
-            // Refer task to system if the task state was final-failed or final-closed.
-            // Or no follow-up has been registered by owners.
-            $isFinalFailed = $task->state->position->isFinalFailed();
-            if ($isFinalFailed || 0 === $ownerFollowups->count()) {
-                DB::transaction(static function () use ($task, $payment, $finalSuccessState, $isFinalFailed): void {
-                    $this->referTaskToSystem($task, $finalSuccessState, $isFinalFailed);
-                    $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
-                });
+            DB::beginTransaction();
+
+            // Refer task to system if no follow-up has been registered by owners.
+            if (0 === $ownerFollowups->count()) {
+                $this->referTaskToSystem(
+                    $task,
+                    $finalSuccessState,
+                    'با توجه به اینکه در زمان خرید کاربر، برای تسک هیچ پیگیری ثبت نشده بود تسک به سیستم ارجاع داده شد.'
+                );
+                $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+                DB::commit();
 
                 continue;
             }
 
-            // If all non-systemic task follow-ups belonged to more than one employee.
+            // Refer task to system if the task state was final-failed or final-closed.
+            if ($task->state->position->isFinalFailed()) {
+                $this->referTaskToSystem(
+                    $task,
+                    $finalSuccessState,
+                    'با توجه به اینکه تسک در زمان خرید کاربر، در وضعیت پایانی ناموفق/بسته بود تسک به سیستم ارجاع داده شد.'
+                );
+                $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+                DB::commit();
+
+                continue;
+            }
+
+            // If non-systemic task follow-ups belonged to more than one employee.
             if ($ownerFollowups->groupBy('created_by')->count() > 1) {
-                DB::transaction(static function () use ($task, $payment, $finalSuccessState): void {
-                    $this->taskToUnderReview(
-                        $task,
-                        $finalSuccessState,
-                        'این تسک بعد از پرداخت کاربر به این دلیل که بیش از یک کارمند تسک را پیگیری کرده بودند، در دست بررسی قرار گرفت.'
-                    );
-                    $this->referTaskToManager($task, $finalSuccessState);
-                    $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
-                });
+                $this->taskToUnderReview(
+                    $task,
+                    'این تسک بعد از خرید کاربر به این دلیل که بیش از یک کارمند تسک را پیگیری کرده بودند، در دست بررسی قرار گرفت.'
+                );
+                $this->referTaskToManager($task, $finalSuccessState);
+                $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+                DB::commit();
 
                 continue;
             }
 
             // If all non-systemic task follow-ups belonged to one employee.
-            DB::transaction(static function () use ($task, $payment, $finalSuccessState): void {
-                $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
-            });
+            $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
+            DB::commit();
         }
     }
 
@@ -114,6 +142,9 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             ->with(['workflow', 'owner'])
             ->where('entity_type', '=', $item->entity_type)
             ->where('entity_id', '=', $item->entity_id)
+            ->whereHas('workflow', function (Builder $query) {
+                $query->where('type', '=', WorkflowType::Sale);
+            })
             ->get()
         ;
     }
@@ -150,14 +181,10 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         ;
     }
 
-    private function referTaskToSystem(Task $task, WorkflowState $finalSuccessState, bool $isFinalFailed): void
+    private function referTaskToSystem(Task $task, WorkflowState $finalSuccessState, string $description): void
     {
-        $result = $isFinalFailed
-            ? 'با توجه به اینکه تسک در زمان خرید کاربر، در وضعیت پایانی ناموفق/بسته بود تسک به سیستم ارجاع داده شد.'
-            : 'با توجه به اینکه در زمان خرید کاربر، برای تسک هیچ پیگیری ثبت نشده بود تسک به سیستم ارجاع داده شد.';
-
         $followupDTO = (new FollowupDTO(FollowupType::Refer))
-            ->setResult($result)
+            ->setResult($description)
             ->setStateId($finalSuccessState->id)
         ;
         $followup = $task->prepareFollowup($followupDTO);
@@ -182,16 +209,15 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             'payment_id'             => $payment->id,
             'paid_at'                => $payment->verified_at,
             'income'                 => $payment->amount,
-            'state_id'               => $finalSuccessState->id                     ?? $task->state_id,
+            'state_id'               => $finalSuccessState->id ?? $task->state_id,
             'current_state_position' => $finalSuccessState->position ?? $task->current_state_position,
         ]);
     }
 
-    private function taskToUnderReview(Task $task, WorkflowState $finalSuccessState, string $description): void
+    private function taskToUnderReview(Task $task, string $description): void
     {
         $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
             ->setResult($description)
-            ->setStateId($finalSuccessState->id)
         ;
         $followup = $task->prepareFollowup($followupDTO);
         $followup->save();

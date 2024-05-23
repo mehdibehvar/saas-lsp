@@ -22,7 +22,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 
-class FollowupRegistrarDuplicatedRequest
+class RegisterFollowupDuplicatedRequest
 {
     public function handle(DuplicateTaskRequested $event): void
     {

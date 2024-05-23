@@ -28,6 +28,7 @@ use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
+use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -380,5 +381,10 @@ class Task extends BaseModel
         return Attribute::make(
             get: static fn (?string $value) => null !== $value ? html_anti_xss($value) : $value,
         );
+    }
+
+    protected static function newFactory(): TaskFactory
+    {
+        return TaskFactory::new();
     }
 }

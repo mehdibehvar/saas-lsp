@@ -21,9 +21,11 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Events\TaskUpdated;
-use App\Core\BPMS\Listeners\FollowupRegistrarDuplicatedRequest;
 use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
+use App\Core\BPMS\Listeners\RegisterFollowupDuplicatedRequest;
 use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
+use App\Core\BPMS\Listeners\UpdateStateTaskDuplicateRequest;
+use App\Core\BPMS\Listeners\UpdateNextFollowupDateAfterDuplicatedRequest;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\BPMS\Observers\TaskObserver;
 use App\Core\Brand\Entities\Brand;
@@ -77,7 +79,11 @@ class CoreEventServiceProvider extends EventServiceProvider
         HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class, CreateHookFileCache::class],
         HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class, UpdateHookFileCache::class],
         HookDownloadCreated::class => [SendDownloadHookFile::class],
-        DuplicateTaskRequested::class => [FollowupRegistrarDuplicatedRequest::class]
+        DuplicateTaskRequested::class => [
+            RegisterFollowupDuplicatedRequest::class,
+            UpdateStateTaskDuplicateRequest::class,
+            UpdateNextFollowupDateAfterDuplicatedRequest::class
+        ]
     ];
 
     protected $observers = [

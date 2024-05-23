@@ -6,7 +6,7 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use Illuminate\Support\Facades\Log;
 
-class StateTaskUpdaterDuplicatedRequest
+class UpdateStateTaskDuplicateRequest
 {
     public function handle(DuplicateTaskRequested $event): void
     {
