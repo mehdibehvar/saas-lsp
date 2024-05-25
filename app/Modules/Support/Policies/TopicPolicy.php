@@ -22,6 +22,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 use App\Modules\Support\Entities\Topic;
 
 class TopicPolicy extends Policy
@@ -38,17 +39,17 @@ class TopicPolicy extends Policy
         return AccessResponse::allow();
     }
 
-    public function like(User $user, BaseModel $entity)
+    public function like(User $user, BaseModelContract $entity)
     {
         return AccessResponse::allow();
     }
 
-    public function view(User $user, BaseModel $entity): AccessResponse
+    public function view(User $user, BaseModelContract $entity): AccessResponse
     {
         return AccessResponse::allow();
     }
 
-    public function isOwner(User $user, BaseModel $entity): bool
+    public function isOwner(User $user, BaseModelContract $entity): bool
     {
         // @var Topic $entity
         return $entity->creator_id === $user->id;

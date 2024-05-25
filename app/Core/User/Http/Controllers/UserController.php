@@ -49,7 +49,7 @@ class UserController extends Controller
     {
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
         $users = (new UsersFilter())
-            ->with(['employee', 'employee.position'])
+            ->with(['employee', 'employee.position', 'media'])
             ->orderByDesc('created_at')
             ->role($request->get('role'))
             ->search($request->get('s'))
@@ -68,6 +68,7 @@ class UserController extends Controller
         $searchKey = $request->get('s');
 
         $data = User::query()
+            ->with('media')
             ->search($searchKey)
             ->select(['id', 'avatar_url', 'display_name', 'mobile', 'email'])
             ->paginate((int) $request->get('p', config('pagination.default_per_page')))

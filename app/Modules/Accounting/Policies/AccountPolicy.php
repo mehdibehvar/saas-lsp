@@ -6,13 +6,14 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 use App\Modules\Accounting\Entities\AccountingAccount;
 
 class AccountPolicy extends Policy
 {
     protected string $module = 'accounting';
 
-    protected function isOwner(User $user, BaseModel $entity): bool
+    protected function isOwner(User $user, BaseModelContract $entity): bool
     {
         /** @var AccountingAccount $entity*/
         return $user->id == $entity->created_by;

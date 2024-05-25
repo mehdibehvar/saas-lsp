@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 
@@ -14,7 +15,7 @@ class DocumentPolicy extends Policy
 {
     protected string $module = 'accounting';
 
-    protected function isOwner(User $user, BaseModel $entity): bool
+    protected function isOwner(User $user, BaseModelContract $entity): bool
     {
         /** @var AccountingDocument $entity */
         return $user->id == $entity->created_by;

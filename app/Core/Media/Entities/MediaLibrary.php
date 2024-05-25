@@ -21,11 +21,18 @@ use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\User\Entities\User;
+use App\Models\Contracts\BaseModelContract;
+use App\Models\Relations\CustomHasMany;
+use App\Models\Relations\CustomHasOne;
+use App\Models\Traits\CustomRelations;
+use Closure;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
-class MediaLibrary extends Media implements MediaEntityContract
+class MediaLibrary extends Media implements MediaEntityContract, BaseModelContract
 {
+    use CustomRelations;
+
     public function getSmallThumbnailAttribute(): string
     {
         return $this->getAvailableFullUrl([
@@ -58,5 +65,15 @@ class MediaLibrary extends Media implements MediaEntityContract
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function customHasOne($related, Closure $baseConstraints, string $localKey = null, string $foreignKey = null): CustomHasOne
+    {
+        // TODO: Implement customHasOne() method.
+    }
+
+    public function customHasMany($related, Closure $baseConstraints, string $localKey = null, string $foreignKey = null): CustomHasMany
+    {
+        // TODO: Implement customHasMany() method.
     }
 }

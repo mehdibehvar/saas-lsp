@@ -100,12 +100,4 @@ class Position extends BaseModel
             })
         ;
     }
-
-    public function mediaMimeTypeSettings(): HasMany
-    {
-        return $this->hasMany(Setting::class, 'value', 'id')->where([
-            'module' => 'media',
-            'key' => 'media_position_mime_types'
-        ]);
-    }
 }
