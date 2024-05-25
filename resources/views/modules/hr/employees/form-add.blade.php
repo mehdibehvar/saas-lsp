@@ -26,7 +26,7 @@
                 </div>
             </div>
             <form class="content ajax-form" enctype="multipart/form-data" method="post"
-                action="{{ safe_route('hr.employees.create-or-update') }}" data-jsc="ajax-form">
+                action="{{ safe_route('hr.employees.create-or-update') }}" data-jsc="ajax-form" data-after-success="refresh">
                 @csrf
                 <input type="hidden" name="employee_id" value="{{ $employee['id'] ?? '' }}">
                 <div class="row padding-x pt-lg-5 pt-4 justify-content-center">

@@ -415,11 +415,12 @@ return [
                 'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/update'
             ),
             'callbackUrl' => '',
-            'username' => '',
-            'password' => '',
-            'client_id' => '',
-            'client_secret' => '',
-            'commissionType' => env('SNAP_PAY_COMMISSION_TYPE', 100),
+            'username' => env('SNAP_PAY_USERNAME', '7-learn-purchase'),
+            'password' => env('SNAP_PAY_PASSWORD', 'OobPzn8E7g^vTtTW'),
+            'client_id' => env('SNAP_PAY_CLIENT_ID', '7-learn'),
+            'client_secret' => env('SNAP_PAY_CLIENT_SECRET', 'EM1OCWh!^cyb7lpu'),
+            'fee_percentage' => env('SNAP_PAY_FEE_PERCENTAGE', 15),
+            'commission_type' => env('SNAP_PAY_COMMISSION_TYPE', 100),
         ],
     ],
 

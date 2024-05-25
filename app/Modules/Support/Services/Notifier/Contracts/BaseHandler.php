@@ -21,10 +21,12 @@ use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\General\Utilities\UrlParser;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\DTOs\NotificationTiming;
-use App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Enums\TimingType;
 use App\Core\Notify\Services\Notification\NotificationCreator;
+use App\Core\Notify\Utilities\NotificationChannelChecker;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -90,11 +92,25 @@ abstract class BaseHandler
         if ($user === null) {
             return;
         }
-        $content = (new NotificationContent($this->options->channels(), $this->getNotificationTitle()))
-            ->setSubject($this->options->get('email_title', 'اطلاع رسانی'))
-            ->setMailContent($this->getEmailMessage())
-            ->setSmsContent($this->getSmsMessage());
-        $notificationData = (new NotificationData($content, [$user->id], NotificationType::Support))
+        $inputs = [
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'mobile' => $user->mobile,
+            'username' => $user->username,
+            'full_name' => $user->full_name,
+        ];
+        $channels = $this->options->channels();
+        $content = (new NotificationContent($channels, $this->getNotificationTitle()))
+            ->setSubject($this->options->get('email_title', 'اطلاع رسانی'));
+        if (NotificationChannelChecker::canSmsBeSent($inputs, $channels)) {
+            $content->setSmsContent($this->getSmsMessage());
+        }
+        if (NotificationChannelChecker::canEmailBeSent($inputs, $channels)) {
+            $content->setMailContent($this->getEmailMessage());
+        }
+
+        $recipient = new NotificationRecipientDto($content, $inputs);
+        $notificationData = (new NotificationData($content, [$recipient], NotificationType::Support))
             ->setTiming(NotificationTiming::resolved(TimingType::SpecialDate, $sendAt));
         resolve(NotificationCreator::class)
             ->handle($notificationData);

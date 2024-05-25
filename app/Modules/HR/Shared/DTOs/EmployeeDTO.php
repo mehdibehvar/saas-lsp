@@ -29,18 +29,18 @@ class EmployeeDTO
     public static function fromRequest(Request $request): self
     {
         $self = new self();
-        $self->fullName = $request->get('full_name', '');
+        $self->fullName = $request->get('full_name') ?? '';
         $self->mobile = $request->get('mobile');
         $self->gender = $request->get('gender');
         $self->address = $request->get('address');
         $self->teamId = !empty($request->get('team_id')) ? $request->get('team_id') : null;
         $self->positionId = $request->get('position_id');
-        $self->otherPositions = $request->get('other_positions', []);
-        $self->contractType = $request->get('contract_type', EmployeeContractType::Freelancing->value);
+        $self->otherPositions = $request->get('other_positions') ?? [];
+        $self->contractType = $request->get('contract_type') ?? EmployeeContractType::Freelancing->value;
         $self->supervisorEmployeeId = $request->get('supervisor');
         $self->description = $request->get('description');
-        $self->salary = $request->get('salary', 0);
-        $self->status = $request->get('status', EmployeeStatus::Test->value);
+        $self->salary = $request->get('salary') ?? 0;
+        $self->status = $request->get('status') ?? EmployeeStatus::Hired->value;
         $self->startsAt = Carbon::parse($request->get('starts_at'));
         $self->endsAt = $request->has('ends_at') ? Carbon::parse($request->get('ends_at')) : null;
         $self->uniqueId = $request->get('unique_id');

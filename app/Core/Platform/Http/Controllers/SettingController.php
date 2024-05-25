@@ -71,7 +71,7 @@ class SettingController extends Controller
 
         $envSettings = [];
         foreach ($params->pluck('key')->toArray() as $key) {
-            if (!$request->has($key)){
+            if (!$request->has($key)) {
                 continue;
             }
             $value = $request->get($key);
@@ -91,7 +91,10 @@ class SettingController extends Controller
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
             if ($param->type->isJson()) {
-                $value = json_encode(json_decode($value), JSON_UNESCAPED_UNICODE);
+                if (is_string($value)) {
+                    $value = json_decode($value);
+                }
+                $value = json_encode($value, JSON_UNESCAPED_UNICODE);
             }
 
             Setting::query()->where('key', $key)->update(['value' => $value]);

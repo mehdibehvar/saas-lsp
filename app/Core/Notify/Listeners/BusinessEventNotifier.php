@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,10 +20,12 @@ namespace App\Core\Notify\Listeners;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Core\Notify\Jobs\PrepareNotificationJob;
+use App\Core\Notify\Utilities\NotificationChannelChecker;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Entities\User;
@@ -34,11 +36,16 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Http\Request;
 
 class BusinessEventNotifier implements ShouldQueue
 {
     use Dispatchable;
     use Queueable;
+
+    public function __construct(private readonly Request $request)
+    {
+    }
 
     public function handle(BusinessEvent $businessEvent): void
     {
@@ -107,15 +114,34 @@ class BusinessEventNotifier implements ShouldQueue
         EventNotification $eventNotification,
         BusinessEvent     $event,
     ): void {
-        $notification = NotificationContentTransformer::make(request(), $eventNotification->notification);
+        $notification = NotificationContentTransformer::make($this->request, $eventNotification->notification);
+        $inputs = [
+            'user_id' => $user->id,
+            'email' => $user->email,
+            'mobile' => $user->mobile,
+            'username' => $user->username,
+            'full_name' => $user->full_name,
+        ];
+
         $content = (new NotificationContent($notification->channels, $notification->title))
-            ->setAppContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_app))
-            ->setMailContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_mail))
-            ->setSmsContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_sms))
-            ->setTelegramContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_telegram))
-            ->setSubject(BusinessEventUtil::applyCustomVariables($event, $notification->subject))
-            ->setMailTheme($notification->mail_theme);
-        $notificationData = new NotificationData($content, [$user->id], NotificationType::EventBase);
+            ->setSubject(BusinessEventUtil::applyCustomVariables($event, $notification->subject));
+        if (NotificationChannelChecker::canSmsBeSent($inputs, $notification->channels)) {
+            $content->setSmsContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_sms));
+        }
+        if (NotificationChannelChecker::canEmailBeSent($inputs, $notification->channels)) {
+            $content
+                ->setMailContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_mail))
+                ->setMailTheme($notification->mail_theme);
+        }
+        if (NotificationChannelChecker::canTelegramMessageBeSent($inputs, $notification->channels)) {
+            $content->setTelegramContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_telegram));
+        }
+        if (NotificationChannelChecker::canInAppNotificationBeSent($inputs, $notification->channels)) {
+            $content->setAppContent(BusinessEventUtil::applyCustomVariables($event, $notification->content_app));
+        }
+
+        $recipient = new NotificationRecipientDto($content, $inputs);
+        $notificationData = new NotificationData($content, [$recipient], NotificationType::EventBase);
         foreach ($eventNotification->notification->items as $notificationItem) {
             PrepareNotificationJob::dispatch($eventNotification->notification, $notificationItem, $notificationData);
         }
