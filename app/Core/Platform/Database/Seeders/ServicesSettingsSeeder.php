@@ -458,190 +458,173 @@ class ServicesSettingsSeeder extends Seeder
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::IMAGES->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::IMAGES->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود عکس ها',
-            'options' => $imageMimeTypes,
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::IMAGE->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::IMAGE->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود عکس',
-            'options' => $imageMimeTypes,
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::ICON->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::ICON->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود آیکون',
-            'options' => $imageMimeTypes,
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::ICON_MULTIPLE_COLOR->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::ICON_MULTIPLE_COLOR->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود آیکون چند رنگ',
-            'options' => $imageMimeTypes,
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::AVATAR->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::AVATAR->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود آواتار',
-            'options' => $imageMimeTypes,
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::BANNER->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::BANNER->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
-            'title' => 'نوع فایل های مجاز برای آپلود عکس',
-            'options' => $imageMimeTypes,
+            'title' => 'نوع فایل های مجاز برای آپلود بنر',
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::LOGO->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::LOGO->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
-            'title' => 'نوع فایل های مجاز برای آپلود عکس',
-            'options' => $imageMimeTypes,
+            'title' => 'نوع فایل های مجاز برای آپلود لوگو',
+            'value' => json_encode($imageMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::VIDEOS->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::VIDEOS->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود ویدیو',
-            'options' => $videoMimeTypes,
+            'value' => json_encode($videoMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::VIDEO->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::VIDEO->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود ویدیو',
-            'options' => $videoMimeTypes,
+            'value' => json_encode($videoMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::GALLERY->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::GALLERY->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود گالری (عکس و ویدئو)',
-            'options' => array_merge($imageMimeTypes, $videoMimeTypes),
+            'value' => json_encode(array_merge($imageMimeTypes, $videoMimeTypes)),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::AUDIOS->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::AUDIOS->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود صدا ها',
-            'options' => $audioMimeTypes,
+            'value' => json_encode($audioMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::AUDIO->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::AUDIO->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود صدا',
-            'options' => $audioMimeTypes,
+            'value' => json_encode($audioMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::DOCUMENTS->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::DOCUMENTS->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود فایل',
-            'options' => $documentMimeTypes,
+            'value' => json_encode($documentMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::DOCUMENT->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::DOCUMENT->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود تک فایل',
-            'options' => $documentMimeTypes,
+            'value' => json_encode($documentMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::ARCHIVES->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::ARCHIVES->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود فایل فشرده',
-            'options' => $archiveMimeTypes,
+            'value' => json_encode($archiveMimeTypes),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::MEDIA->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::MEDIA->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود مدیا',
-            'options' => array_merge($audioMimeTypes, $videoMimeTypes),
+            'value' => json_encode(array_merge($audioMimeTypes, $videoMimeTypes)),
         ]);
 
         Setting::query()->firstOrCreate([
-            'key' => 'media_collection_mime_types',
-            'value' => MediaCollectionEnum::SUPPORT->value,
-        ], [
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::SUPPORT->value,
             'module' => 'media',
             'hidden' => 1,
+        ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود مدیا',
-            'options' => $supportMimeTypes,
+            'value' => json_encode($supportMimeTypes),
         ]);
     }
 
@@ -794,15 +777,14 @@ class ServicesSettingsSeeder extends Seeder
                 2, //system_admin
                 1, //manager
             ])->each(function (Position $position) use ($managerMimeTypes) {
-                $position->mediaMimeTypeSettings()->updateOrCreate([
+                Setting::query()->updateOrCreate([
                     'module' => 'media',
-                    'key' => 'media_position_mime_types',
-                    'value' => $position->id,
+                    'key' => 'media_position_mime_types_' . $position->id,
                     'hidden' => 1,
                 ], [
                     'type' => SettingType::Json,
                     'title' => 'نوع فایل های مجاز برای آپلود مدیران',
-                    'options' => $managerMimeTypes
+                    'value' => json_encode($managerMimeTypes)
                 ]);
             });
 
@@ -834,15 +816,14 @@ class ServicesSettingsSeeder extends Seeder
                 5, //content_editor
                 4, //content_writer
             ])->each(function (Position $position) use ($employeeMimeTypes) {
-                $position->mediaMimeTypeSettings()->updateOrCreate([
+                Setting::query()->updateOrCreate([
                     'module' => 'media',
-                    'key' => 'media_position_mime_types',
-                    'value' => $position->id,
+                    'key' => 'media_position_mime_types_' . $position->id,
                     'hidden' => 1,
                 ], [
                     'type' => SettingType::Json,
                     'title' => 'نوع فایل های مجاز برای آپلود کارمندان',
-                    'options' => $employeeMimeTypes
+                    'value' => json_encode($employeeMimeTypes)
                 ]);
             });
 
@@ -851,15 +832,14 @@ class ServicesSettingsSeeder extends Seeder
                 41, //user
                 40, //employee
             ])->each(function (Position $position) use ($normalMimeTypes) {
-                $position->mediaMimeTypeSettings()->updateOrCreate([
+                Setting::query()->updateOrCreate([
                     'module' => 'media',
-                    'key' => 'media_position_mime_types',
-                    'value' => $position->id,
+                    'key' => 'media_position_mime_types_' . $position->id,
                     'hidden' => 1,
                 ], [
                     'type' => SettingType::Json,
                     'title' => 'نوع فایل های مجاز برای آپلود کاربران عادی و سازمان',
-                    'options' => $normalMimeTypes
+                    'value' => json_encode($normalMimeTypes)
                 ]);
             });
     }

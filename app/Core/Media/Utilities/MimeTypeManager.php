@@ -63,29 +63,7 @@ class MimeTypeManager
 
     public static function getMediaCollectionMimeTypes(MediaCollectionEnum $collection): Collection
     {
-        $mimeTypes = self::loadCollectionMimeTypes();
-
-        $collection = collect($mimeTypes->firstWhere('collection', $collection->value));
-
-        if (!isset($collection['options'])) {
-            throw new \Exception('Collection mime types not found. Please check the settings');
-        }
-
-        return collect($collection['options']);
-    }
-
-    public static function loadCollectionMimeTypes(): Collection
-    {
-        return collect(Cache::rememberForever('media.collection.mime_types', static function () {
-            $settings = Setting::query()->where('key', 'media_collection_mime_types')->get();
-
-            return $settings->map(static function ($setting) {
-                return [
-                    'collection' => $setting->value,
-                    'options'    => $setting->options,
-                ];
-            })->toArray();
-        }));
+        return collect(json_decode(setting('media_collection_mime_types_' . $collection->value)));
     }
 
     public static function getMediaPositionMimeTypes(?int $positionId = null): Collection
@@ -100,22 +78,6 @@ class MimeTypeManager
             return collect($defaultMimeTypes);
         }
 
-        $settings = collect(Cache::rememberForever('media.position.mime_types', static function () {
-            return Setting::query()
-                ->where('key', 'media_position_mime_types')
-                ->get()
-                ->map(static function ($setting) {
-                    return [
-                        'position' => $setting->value,
-                        'options'  => $setting->options,
-                    ];
-                })
-                ->toArray()
-            ;
-        }));
-
-        $positionMimeTypes = $settings->firstWhere('position', $position->id);
-
-        return collect($positionMimeTypes['options'] ?? $defaultMimeTypes);
+        return collect(json_decode(setting('media_position_mime_types_' . $position->id, $defaultMimeTypes)));
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,7 +32,8 @@ class MediaController extends Controller
 {
     public function __construct(
         private readonly MediaService $mediaService
-    ) {
+    )
+    {
     }
 
     public function index(Request $request)
@@ -40,12 +41,11 @@ class MediaController extends Controller
         $collectionName = $request->get('collection_name')
             ? MediaCollectionEnum::from($request->get('collection_name'))
             : null;
-        $medias         = (new MediaLibraryFilter())
+        $medias = (new MediaLibraryFilter())
             ->search($request->get('s'))
             ->collectionName($collectionName)
             ->latest()
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
+            ->paginate($request->get('p', config('pagination.default_per_page')));
 
         return WebResponse::view('modules.core.files.list', compact('medias'));
     }

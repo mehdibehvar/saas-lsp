@@ -40,6 +40,7 @@ class EmployeeController extends Controller
     public function index(Request $request)
     {
         $employees = (new EmployeeFilter())
+            ->with('user.media')
             ->search($request->get('s'))
             ->whereNotIn('position_id', [Positions::User->value, Positions::Employee->value])
             ->paginate(config('pagination.default_per_page'))
