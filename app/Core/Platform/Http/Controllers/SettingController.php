@@ -21,7 +21,6 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\DotEnvEditor;
-use App\Core\Notify\Http\Filters\SmsCodeFilter;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
@@ -42,20 +41,10 @@ class SettingController extends Controller
         ;
         $settings = $settings->groupBy('sub_module');
         $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
-        $smsCodes = [];
-        if ('crm' === $module) {
-            $smsCodes = (new SmsCodeFilter())
-                ->select()
-                ->search($request->get('s'))
-                ->with(['entity'])
-                ->latest()
-                ->get()
-            ;
-        }
 
         return WebResponse::view(
             'modules.core.platform.setting.list',
-            compact('settings', 'modules', 'module', 'smsCodes')
+            compact('settings', 'modules', 'module')
         );
     }
 

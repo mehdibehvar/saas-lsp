@@ -4,6 +4,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Http\Controllers\BPMSSettingController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
@@ -42,6 +43,8 @@ Route::prefix('core/bpms/crm')
     ->group(function () {
         Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
             ->name('timeline');
+        Route::get('setting', [BPMSSettingController::class, 'screen'])
+            ->name('setting');
     });
 
 // Task routes:
