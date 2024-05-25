@@ -620,6 +620,8 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         if ($mediaAvatar) {
             return $mediaAvatar;
         }
+
+        // @TODO: remove this after all users tests and attachments removed
         $hasAvatar = is_valid_url($this->attributes['avatar_url']);
         $hasEmail  = is_valid_email($this->attributes['email']);
 

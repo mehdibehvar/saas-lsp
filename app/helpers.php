@@ -303,6 +303,7 @@ if (!function_exists('setting')) {
             return app('setting');
         }
 
+        // @TODO: Remove this condition and separate in another function. Mehrdad Said it, or see his sward
         if (is_array($key)) {
             return app('setting')->set($key);
         }
