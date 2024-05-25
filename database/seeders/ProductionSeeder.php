@@ -29,6 +29,7 @@ use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\Database\Seeders\ThemesTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
+use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -78,6 +79,7 @@ class ProductionSeeder extends Seeder
             BPMSSettingsSeeder::class,
             CustomStatusTableSeeder::class,
             ThemesTableSeeder::class,
+            IconSeeder::class,
         ]);
     }
 }
