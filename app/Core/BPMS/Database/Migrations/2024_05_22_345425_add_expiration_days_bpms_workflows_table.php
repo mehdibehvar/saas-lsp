@@ -24,7 +24,7 @@ return new class() extends Migration {
     {
         Schema::table('bpms_workflows', static function (Blueprint $table): void {
             $table->unsignedInteger('expiration_days')
-                ->nullable()
+                ->default(0)
                 ->after('merge_finals_in_one_column')
             ;
         });

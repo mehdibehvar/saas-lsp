@@ -41,7 +41,7 @@ use Illuminate\Support\Carbon;
  * @property string       $name_en
  * @property string       $name_fa
  * @property string       $banner_url
- * @property int          $max_duration               in seconds
+ * @property int          $max_duration in seconds
  * @property int          $expiration_days
  * @property WorkflowType $type
  * @property array        $allowed_initiators

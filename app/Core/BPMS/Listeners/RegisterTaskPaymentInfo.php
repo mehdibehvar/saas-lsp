@@ -68,6 +68,11 @@ class RegisterTaskPaymentInfo implements ShouldQueue
                 $primaryTask = $this->getPrimaryTaskAndDeleteDuplicateTasks($tasks);
                 // TODO: if state of task is final success.
                 $finalSuccessState = $this->getFinalSuccessState($primaryTask);
+                if (null === $finalSuccessState) {
+                    Log::error("Workflow {$task->workflow->name_en} does not have a final success state.");
+
+                    continue;
+                }
                 $this->taskToUnderReview(
                     $primaryTask,
                     'این تسک بعد از خرید کاربر به این دلیل که چند تسک تکراری مشابه این تسک وجود داشت در دست بررسی قرار گرفت.'

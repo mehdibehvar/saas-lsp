@@ -28,19 +28,13 @@ class RegisterFollowupDuplicatedRequest
     {
         $task = new Task();
         $task->prepareTask($event->duplicatedTask->workflow, $event->taskData);
-        $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
-            ->setPayload([
-                'duplicated_request_data' => array_filter($task->customToArray()),
-            ])
-            ->setResult(
-                sprintf(
-                    '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
-                    $event->applicantName,
-                    $event->duplicatedTask->workflow->name_fa
-                )
-            )
-        ;
-
+        $followupDTO = new FollowupDTO(FollowupType::AutoAction);
+        $followupDTO->payload = ['duplicated_request_data' => array_filter($task->customToArray())];
+        $followupDTO->result = sprintf(
+            '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
+            $event->applicantName,
+            $event->duplicatedTask->workflow->name_fa
+        );
         $followup = $event->duplicatedTask->prepareFollowup($followupDTO);
         $followup->save();
     }

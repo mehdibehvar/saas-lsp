@@ -56,6 +56,15 @@
 
                 <div class="col-12">
                     <div class="input-group">
+                        <label class="col-3">اگر یک تسک از این فرآیند </label>
+                        <input type="number" name="expiration_days" class="col-1"
+                               style="max-width:100px" value="{{ $workflow->expiration_days ?? 0 }}">
+                        <label class="col-8">روز عقب افتاد، در وضعیت در دست بررسی قرار بگیرد.</label>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="input-group">
                         <label>مقدار تاخیر در توزیع تسک</label>
                         @php($propagationDelay = $distributionPlan['propagation_delay'] ?? 0)
                         <select id="propagation_delay" name="distribution_plan[propagation_delay]" class="">

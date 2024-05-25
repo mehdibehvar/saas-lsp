@@ -20,9 +20,11 @@ namespace App\Core\Providers;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Listeners\RegisterFollowupDuplicatedRequest;
+use App\Core\BPMS\Listeners\RegisterFollowupOfManualCreatedTask;
 use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
 use App\Core\BPMS\Listeners\UpdateStateTaskDuplicateRequest;
 use App\Core\BPMS\Listeners\UpdateNextFollowupDateAfterDuplicatedRequest;
@@ -83,7 +85,8 @@ class CoreEventServiceProvider extends EventServiceProvider
             RegisterFollowupDuplicatedRequest::class,
             UpdateStateTaskDuplicateRequest::class,
             UpdateNextFollowupDateAfterDuplicatedRequest::class
-        ]
+        ],
+        ManuallyCreatedTask::class => [RegisterFollowupOfManualCreatedTask::class],
     ];
 
     protected $observers = [

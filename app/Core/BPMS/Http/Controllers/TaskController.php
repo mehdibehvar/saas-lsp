@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,6 +22,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
@@ -83,6 +84,7 @@ class TaskController
     public function create(Workflow $workflow, Task $task, Request $request)
     {
         $validator   = TaskValidator::validateOrFail($request->all());
+        /** @var User $currentUser */
         $currentUser = UserService::user();
 
         $mobile = (string) $validator->get('mobile');
@@ -97,7 +99,11 @@ class TaskController
         $taskData->entityType       = $validator->get('entity_type');
         $taskData->entityId         = $validator->get('entity_id');
         $taskData->variableValues   = $validator->get('variable_values');
-        $taskData->description      = $validator->get('description');
+        $taskData->description      = sprintf(
+            'این تسک در تاریخ %s توسط %s بصورت دستی ایجاد شد.',
+            nice_date(now()),
+            $currentUser->full_name
+        );
         $taskData->state            = $validator->get('state');
         $taskData->owner            = $validator->get('owner');
         $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
@@ -105,7 +111,11 @@ class TaskController
         $taskData->creatorId        = $currentUser->id;
 
         $task->prepareTask($workflow, $taskData)->save();
-        event(new CreatedTask($task, $currentUser));
+        event(new ManuallyCreatedTask(
+            $task,
+            $currentUser,
+            $validator->get('description')
+        ));
 
         return JsonResponse::success('تسک با موفقیت ذخیره شد.');
     }
