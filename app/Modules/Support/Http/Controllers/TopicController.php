@@ -78,7 +78,7 @@ class TopicController
     public function screen(Topic $topic)
     {
         $user = UserService::user();
-        $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'replies.attachments', 'media']);
+        $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
 
         $topic->addViews()->save();
         if ($user->id === $topic->creator_id) {
