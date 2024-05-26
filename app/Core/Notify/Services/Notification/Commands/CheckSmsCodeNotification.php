@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -91,20 +91,20 @@ class CheckSmsCodeNotification extends Command
     {
         $mobile   = $message['sender'];
         $taskData = (new TaskDTO('', $mobile))
-            ->setEntityType($smsCode->getTable())
-            ->setEntityId($smsCode->id)
+            ->setEntityType($smsCode->entity_type)
+            ->setEntityId($smsCode->entity_id)
             ->setDescription('توضیحات تسک')
             ->setVariableValues([
                 'source' => 'sms-code',
             ])
             ->setPayload([
-                'timeToCall'  => null,
-                'source'      => $smsCode->code,
-                'description' => $smsCode->description,
-                'entity_id'   => $smsCode->entity_id,
-                'entity_type' => $smsCode->entity_type,
-            ])
-        ;
+                'timeToCall'               => null,
+                'notification_sms_code_id' => $smsCode->id,
+                'source'                   => $smsCode->code,
+                'description'              => $smsCode->description,
+                'entity_id'                => $smsCode->entity_id,
+                'entity_type'              => $smsCode->entity_type,
+            ]);
 
         $user = $this->userRepository->where('mobile', '%' . $mobile . '%', 'like')
             ->first()
