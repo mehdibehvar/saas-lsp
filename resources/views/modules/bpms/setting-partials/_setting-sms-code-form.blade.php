@@ -1,5 +1,6 @@
 <div class="list-row">
-    <form method="post" action="{{safe_route('core.notify.api.admin.v3.sms-code.update',$sms->id)}}" data-jsc="ajax-form"
+    <form method="post" action="{{safe_route('core.notify.api.admin.v3.sms-code.update',$sms->id)}}"
+          data-jsc="ajax-form"
           data-after-success="refresh">
         @csrf
         <input type="hidden" name="_method" value="PUT">
@@ -7,7 +8,8 @@
             <input type="number" name="code" value="{{$sms->code}}" placeholder="کد">
             <input type="text" name="description" value="{{$sms->description}}" placeholder="توضیحات">
             <input type="hidden" name="entity_type" value="lms_products">
-            <select name="entity_id" class="product_search select2">
+            <select name="entity_id" class="select2-standard"
+                    data-ajax-url="{{ safe_route('lms.product.getForSelect') }}">
                 <option value="{{$sms->entity_id}}" selected>{{ "دوره : ".$sms->entity->title}}</option>
             </select>
             <button type="submit" class="text-primary">ذخیره</button>

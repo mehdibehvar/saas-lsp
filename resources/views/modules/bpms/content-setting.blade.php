@@ -8,7 +8,8 @@
             <input type="number" name="code" placeholder="کد">
             <input type="text" name="description" placeholder="توضیحات">
             <input type="hidden" name="entity_type" value="lms_products">
-            <select name="entity_id" class="select2 product_search">
+            <select name="entity_id" class="select2-standard"
+                    data-ajax-url="{{ safe_route('lms.product.getForSelect') }}">
             </select>
             <button type="submit" class="text-primary">ذخیره</button>
         </div>
@@ -30,53 +31,7 @@
     @include('Component::action-modal')
 @endsection
 @section('footer')
-    @include('Script::date-picker')
-    <script type="module">
-        $(document).ready(function () {
-            $('.product_search').select2({
-                selectionCssClass: "sm w-100",
-                containerCssClass: "sm w-100",
-                placeholder: 'انتخاب دوره',
-                ajax: {
-                    url: '<?php echo safe_route('lms.product.search'); ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            product_search_keyword: params.term,
-                            without_chapters: true,
-                            per_page: 20,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.map(item => {
-                            if (item.item_type == 'product') {
-                                return {
-                                    id: item.id,
-                                    text: 'دوره: ' + item.title,
-                                };
-                            }
-                        });
-                        return {
-                            results: results,
-                        };
-                    },
-                }
-            });
-            $('#search').on('input', function () {
-                let searchText = $(this).val().toLowerCase();
-                $('.list-row').each(function () {
-                    let code = $(this).find('input[name="code"]').val().toLowerCase();
-                    let description = $(this).find('input[name="description"]').val().toLowerCase();
-                    let entityTitle = $(this).find('.select2 option:selected').text().toLowerCase();
-                    if (code.includes(searchText) || description.includes(searchText) || entityTitle.includes(searchText)) {
-                        $(this).show();
-                    } else {
-                        $(this).hide();
-                    }
-                });
-            });
-        })
-    </script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-setting.js')}}" type="module"></script>
 @endsection
 
 
