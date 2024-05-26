@@ -58,7 +58,6 @@ class ProductController extends BaseClientAPIController
 
         $model = $this->repository
             ->where('slug', $slug)
-            ->where('is_on_sale', true)
             ->with(['log'])
             ->firstOrFail();
 
