@@ -66,6 +66,15 @@ abstract class BaseHandler
         );
     }
 
+    public function parseSubject(): string
+    {
+        return TextVariableInjector::inject(
+            $this->customVariables(),
+            $this->topic,
+            (string)$this->options->get('email_title', 'اطلاع رسانی')
+        );
+    }
+
     public function getProduct(): ?Product
     {
         if ($this->topic->entity instanceof Product) {
@@ -87,7 +96,7 @@ abstract class BaseHandler
         })->delay($sendAt);
     }
 
-    protected function createNotifications(?User $user, ?Carbon $sendAt = null): void
+    protected function createNotifications(?User $user = null, ?Carbon $sendAt = null): void
     {
         if ($user === null) {
             return;
@@ -101,7 +110,7 @@ abstract class BaseHandler
         ];
         $channels = $this->options->channels();
         $content = (new NotificationContent($channels, $this->getNotificationTitle()))
-            ->setSubject($this->options->get('email_title', 'اطلاع رسانی'));
+            ->setSubject($this->parseSubject());
         if (NotificationChannelChecker::canSmsBeSent($inputs, $channels)) {
             $content->setSmsContent($this->getSmsMessage());
         }
