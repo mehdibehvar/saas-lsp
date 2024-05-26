@@ -40,6 +40,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
+use App\Core\Platform\View\SettingModules;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
@@ -120,6 +121,7 @@ class CoreServiceProvider extends ServiceProvider
             'theme-changer'              => ThemeChanger::class,
             'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
+            'setting-modules' => SettingModules::class,
         ]);
     }
 
