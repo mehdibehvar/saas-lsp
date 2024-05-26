@@ -26,6 +26,7 @@ use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;
 use App\Core\BPMS\Validators\TaskValidator;
@@ -110,7 +111,9 @@ class TaskController
         $taskData->priority         = TaskPriority::from($validator->get('priority'));
         $taskData->creatorId        = $currentUser->id;
 
-        $task->prepareTask($workflow, $taskData)->save();
+        $task = resolve(TaskManager::class, ['task' => $task])
+            ->prepare($workflow, $taskData);
+        $task->save();
         event(new ManuallyCreatedTask(
             $task,
             $currentUser,
@@ -144,7 +147,9 @@ class TaskController
         $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
         $taskData->priority         = TaskPriority::from($validator->get('priority'));
 
-        $task->prepareTask($workflow, $taskData)->save();
+        $task = resolve(TaskManager::class, ['task' => $task])
+            ->prepare($workflow, $taskData);
+        $task->save();
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));
 
         return JsonResponse::success('تسک با موفقیت بروزرسانی شد.');

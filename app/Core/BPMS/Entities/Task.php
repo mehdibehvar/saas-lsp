@@ -119,58 +119,6 @@ class Task extends BaseModel
         'finalized_at',
     ];
 
-    public function prepareTask(Workflow $workflow, TaskDTO $taskData): self
-    {
-        $state = null;
-        if (null !== $taskData->state) {
-            /** @var null|WorkflowState $state */
-            $state = WorkflowState::query()->find($taskData->state);
-        }
-
-        $changedVariables = $taskData->variableValues ?? [];
-        /*
-         * We need values that are not sent in the request not to be removed
-         *
-         * Otherwise, the items that have not changed will not be found
-         * We need to put the changed variables in the second parameter
-         */
-        $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
-
-        $this->workflow_id            = $workflow->id;
-        $this->created_by             = $taskData->creatorId;
-        $this->entity_type            = $taskData->entityType;
-        $this->entity_id              = $taskData->entityType ? $taskData->entityId : null;
-        $this->owner_id               = $taskData->owner;
-        $this->state_id               = $state->id                     ?? $workflow->defaultState()?->id;
-        $this->current_state_position = $state->position ?? StatePosition::Start;
-        $this->user_id                = $taskData->userId;
-        $this->full_name              = $taskData->fullName;
-        $this->mobile                 = $taskData->mobile;
-        $this->email                  = $taskData->email;
-        $this->description            = $taskData->description;
-        $this->priority               = $taskData->priority ?? TaskPriority::Medium;
-        /*
-         * We need to put the changed variables in the second parameter
-         * Otherwise, the previous value of the variable will be stored
-         */
-        $this->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
-        $this->next_followup_date = $taskData->nextFollowupDate;
-        $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
-        $this->payload = !empty($taskData->payload) ? $taskData->payload : $this->payload;
-        $this->failure_reason_id = $taskData->failureReasonId ?? $this->failure_reason_id;
-        $this->payment_id = $taskData->paymentId ?? $this->payment_id;
-        $this->paid_at = $taskData->paidAt ?? $this->paid_at;
-        $this->income = $taskData->income ?? $this->income;
-        $this->seconds_to_done = $taskData->secondsToDone ?? $this->seconds_to_done;
-        $this->current_state_position = $taskData->currentSuccessProbability ?? $this->current_state_position;
-        $this->last_followup_date = $taskData->lastFollowupDate ?? $this->last_followup_date;
-        $this->finalized_at = $taskData->finalizedAt ?? $this->finalized_at;
-        $this->updated_at = $taskData->updatedAt ?? now();
-        $this->created_at = $taskData->createdAt ?? ($this->created_at ?? now());
-
-        return $this;
-    }
-
     public function prepareFollowup(FollowupDTO $followupData): Followup
     {
         $followup                      = new Followup();
@@ -205,22 +153,6 @@ class Task extends BaseModel
                 return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
             },
         );
-    }
-
-    public function customToArray(): array
-    {
-        return [
-            'full_name'          => $this->full_name,
-            'mobile'             => $this->mobile,
-            'email'              => $this->email,
-            'entity_title'       => $this->entity_title,
-            'variable_values'    => $this->variable_values,
-            'payload'            => $this->payload,
-            'state'              => $this->state->name_fa,
-            'owner'              => $this->owner?->display_name,
-            'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
-            'priority'           => $this->priority->toPersian(),
-        ];
     }
 
     public function getVariableValue(WorkflowVariable $variable): string

@@ -5,6 +5,7 @@ namespace App\Core\BPMS\Listeners;
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 
 class RegisterChangesTaskFollowup
@@ -23,8 +24,8 @@ class RegisterChangesTaskFollowup
             ->setReferToId($event->task->owner_id)
             ->setPayload([
                 'changes' => [
-                    'from' => $event->beforeUpdate->customToArray(),
-                    'to' => $event->task->customToArray()
+                    'from' => resolve(TaskManager::class, ['task' => $event->beforeUpdate])->customToArray(),
+                    'to' => resolve(TaskManager::class, ['task' => $event->task])->customToArray(),
                 ],
                 'variables' => $event->beforeUpdate->workflow->variables()
                     ->pluck('name_fa', 'name_en')->toArray()

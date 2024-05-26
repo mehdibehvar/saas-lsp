@@ -23,6 +23,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -64,7 +65,9 @@ class WorkflowFormController
             'source'     => $validator->get('source'),
         ];
 
-        $task->prepareTask($workflow, $taskData)->save();
+        $task = resolve(TaskManager::class, ['task' => $task])
+            ->prepare($workflow, $taskData);
+        $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
         $task = $task->fresh();

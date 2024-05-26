@@ -21,15 +21,19 @@ use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 
 class RegisterFollowupDuplicatedRequest
 {
     public function handle(DuplicateTaskRequested $event): void
     {
         $task = new Task();
-        $task->prepareTask($event->duplicatedTask->workflow, $event->taskData);
+        $task = resolve(TaskManager::class, ['task' => $task])
+            ->prepare($event->duplicatedTask->workflow, $event->taskData);
         $followupDTO = new FollowupDTO(FollowupType::AutoAction);
-        $followupDTO->payload = ['duplicated_request_data' => array_filter($task->customToArray())];
+        $followupDTO->payload = ['duplicated_request_data' => array_filter(
+            resolve(TaskManager::class, ['task' => $task])->customToArray()
+        )];
         $followupDTO->result = sprintf(
             '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
             $event->applicantName,

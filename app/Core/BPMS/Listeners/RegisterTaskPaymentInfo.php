@@ -23,6 +23,7 @@ use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -164,7 +165,9 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             /** @var Task $duplicatedTask */
             $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
                 ->setPayload([
-                    'duplicated_request_data' => array_filter($duplicatedTask->customToArray()),
+                    'duplicated_request_data' => array_filter(
+                        resolve(TaskManager::class, ['task' => $duplicatedTask])->customToArray()
+                    ),
                 ])
                 ->setResult('یک تسک با مشخصات زیر بعد از خرید کاربر به دلیل تکراری بودن حذف شد.')
             ;

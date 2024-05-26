@@ -23,6 +23,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Models\BaseModel;
@@ -45,8 +46,9 @@ class CreateTask implements Action
         $taskData->state = $actor->email;
         $taskData->state = $eventEntity?->getMorphClass();
         $taskData->state = $eventEntity?->getKey();
-        $task            = new Task();
-        $task->prepareTask($actionEntity->workflow, $taskData)->save();
+        $task            = resolve(TaskManager::class, ['task' => new Task()])
+            ->prepare($actionEntity->workflow, $taskData);
+        $task->save();
 
         event(new CreatedTask($task, $actor));
         AutomaticTaskDispatcher::dispatch($task);

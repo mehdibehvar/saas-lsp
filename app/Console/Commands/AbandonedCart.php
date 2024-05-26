@@ -25,6 +25,7 @@ use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Criteria\JsonContainsCriteria;
 use App\Modules\HLMS\Repositories\CourseRepository;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
@@ -173,8 +174,9 @@ class AbandonedCart extends Command
         $taskData->variableValues = ['source' => 'cart'];
         $taskData->payload = ['timeToCall' => null, 'source' => "cart:{$cart->id}"];
 
-        $task = new Task();
-        $task->prepareTask($workflow, $taskData)->save();
+        $task = resolve(TaskManager::class, ['task' => new Task()])
+            ->prepare($workflow, $taskData);
+        $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
 
