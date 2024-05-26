@@ -6,7 +6,7 @@ import { useToast } from 'vue-toastification';
 
 export default function useAttachmentManagement(entityType, entityId,collectionName) {
   const attachments = ref([]);
-  const isLoading = ref(false);
+  const isLoading = ref(true);
   const vtoast = useToast();
   const confirm = useConfirm();
   const currentIdLoading=ref([])

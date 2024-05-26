@@ -10,6 +10,7 @@ import ListRow from './ListRow.vue';
 import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
+import UploadedFile from './UploadedFile.vue';
 defineComponent({
     componenets: {
         Loading,
@@ -32,7 +33,8 @@ const props = defineProps({
     rowStatusText: String,
     refreshAfterUpload: Boolean,
     columnUploader: Boolean,
-    keyName:String
+    keyName:String,
+    hasUploadBtn:false
 
 })
 const vtoast = useToast();
@@ -46,7 +48,6 @@ const emit = defineEmits(["updateAttachments"]);
 const { uploadedList, previewUrl, checkIsInCurrent, setPreviewUrl, deleteItem, changeStatus } = useGeneralUploader(file);
 const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
 
-
 const setFile = (newFile) => {
     file.value = newFile;
     setPreviewUrl(file.value)
@@ -55,9 +56,15 @@ const handleDrop = (event) => {
     event.preventDefault();
     const droppedFile = event.dataTransfer.files[0];
     setFile(droppedFile);
+   if(!props.hasUploadBtn){
+    handleUploadFile();
+   }
 };
 const handleFileChange = (event) => {
     setFile(event.target.files[0]);
+    if(!props.hasUploadBtn){
+    handleUploadFile();
+   }
 };
 const onUploadProgress = (progressEvent) => {
     const { loaded, total } = progressEvent;
@@ -100,6 +107,7 @@ const handleUploadFile = async (e) => {
 };
 const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
     try {
+        isLoading.value=true;
         const res = await post(uploadUrl, formData, {
             headers: {
                 "Content-Type": "multipart/form-data",
@@ -112,27 +120,33 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
                 window.location.reload();
                 return;
             }
+            isLoading.value=false;
             handleUpdateAttachmentsList(res.result);
         } else {
+            isLoading.value=false;
             uploadPercent.value = 0;
             vtoast.error(res.message.text);
         }
     } catch (error) {
+        isLoading.value=false;
         uploadPercent.value = 0;
         const message = error.message;
         vtoast.error(message ? message : "خطایی رخ داده است");
     }
 };
 onMounted(() => {
-    if (props.hasGallerylistrow) {
-        fetchAttachmentsList();
-    }
+        fetchAttachmentsList();   
 })
 </script>
 <template>
     <div class="upload-component">
+        <div v-if="hasPreview" class="uploaded-file-frame">
+        <Loading  v-if="isLoading" :active="true" :can-cancel="false" class="d-flex justify-content-center p-2"
+            :is-full-page="false" :backgroundColor="'var(--primary-50)'" :color="'#1a77f3'" />
+            <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
+       </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
-            <button @click="handleUploadFile" type="button" class="text-primary"
+            <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
             <input v-if="!simpleUploader" v-model="title" type="text" name="title" placeholder="عنوان">
             <label v-if="!simpleUploader" class="bg-white cursor-pointer">
@@ -157,7 +171,7 @@ onMounted(() => {
         <div v-else class="input-group column-uploader mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <input v-if="!simpleUploader" class="title-input" v-model="title" type="text" name="title"
                 placeholder="عنوان">
-            <button @click="handleUploadFile" type="button" class="text-primary"
+            <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
             <label class="btn  position-relative" :class="[simpleUploader ? 'full-input' : '']">
                 <i class="icon si-cloud-upload-r"></i>
@@ -187,28 +201,6 @@ onMounted(() => {
                 <input type="file" ref="fileInput" id="vInputFile" style="display: none" @change="handleFileInput" />
             </div>
         </div>
-        <!-- Uploaded List -->
-        <div v-if="uploadedList && hasPreview" class="uploaded-list">
-            <div v-if="uploadedList" v-for="item in uploadedList" :key="item.uri" class="uploaded-item"
-                :class="thumbClass">
-                <!-- <img :src="item.url" :alt="item.name" class="uploaded-image"> -->
-                <AttachmentListThumb :attachment="item" className="uploaded-image" />
-                <div v-if="checkIsInCurrent(item.id)" class="buttons">
-                    <Loading :active="true" :width="25" :height="25" :can-cancel="false" :is-full-page="false"
-                        :backgroundColor="'var(--primary-50)'" :color="'#1a77f3'" />
-                </div>
-                <div v-else class="buttons">
-                    <button type="button" @click="deleteItem(item)" class="btn p-1">
-                        <i class="icon si-trash delete-icon"></i>
-                    </button>
-                    <button type="button" @click="changeStatus(item)" class="btn p-1">
-                        <i class="icon" :class="[item.status === 'active' ? 'si-eye active-icon' :
-                            'si-eye-slash']"></i>
-                    </button>
-
-                </div>
-            </div>
-        </div>
         <!-- ////list row section -->
         <ListRow :isLoading="isLoading" :currentIdLoading="currentIdLoading" :attachments="attachments"
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
@@ -217,6 +209,14 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
+.upload-component{
+    .uploaded-file-frame{
+        min-height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
 .input-group {
     &.column-uploader {
         .title-input {
@@ -293,55 +293,4 @@ onMounted(() => {
     }
 }
 
-.uploaded-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-
-    .uploaded-item {
-        position: relative;
-        max-width: 120px;
-        margin-bottom: 20px;
-
-        &.full-width {
-            max-width: 100%;
-            width: 100%;
-        }
-
-        .uploaded-image {
-            max-width: 120px;
-            height: auto;
-            border-radius: 5px 5px 0 0;
-        }
-
-        .buttons {
-            background: var(--primary-30);
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
-            border-radius: 0 0 5px 5px;
-            height: 32px;
-
-            .icon {
-                cursor: pointer;
-
-                &.delete-icon {
-                    color: var(--danger-90);
-                }
-
-                &.active-icon {
-                    color: var(--success-90);
-                }
-
-                &:hover {
-                    color: var(--primary);
-                }
-            }
-        }
-    }
-}
 </style>

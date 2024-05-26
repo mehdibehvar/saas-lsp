@@ -117,12 +117,12 @@
                     @relativeInclude('partials._hooks-tab', ['hooks' => $transformer['related_hooks']])
                 </div>
                 <div class="content padding-x tab-content">
-                    <v-uploader row-status-text="نمایش در مقاله" clear-media="0" :has-gallerylistrow="true"
+                    <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" clear-media="0" :has-gallerylistrow="true"
                         entity-type="cms_posts" collection-name="media" entity-id="{{ $transformer['post']->id }}">
                     </v-uploader>
                 </div>
                 <div class="content padding-x tab-content">
-                    <v-uploader row-status-text="نمایش در مقاله" :has-gallerylistrow="true" clear-media="0"
+                    <v-uploader :has-upload-btn="true" row-status-text="نمایش در مقاله" :has-gallerylistrow="true" clear-media="0"
                         collection-name="gallery" entity-type="cms_posts" entity-id="{{ $transformer['post']->id }}">
                     </v-uploader>
                 </div>

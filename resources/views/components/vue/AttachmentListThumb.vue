@@ -1,52 +1,28 @@
 <script setup>
-// import thumbPdfUrl from '../../../assets/img/media-sample/images.jpg'
-import thumbDocUrl from '../../../assets/img/thumbnail-file.png'
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import padcastImg from '../../../assets/img/media-sample/media1.png'
+import { computed } from 'vue';
 
 const props = defineProps({
     attachment: Object,
     className: String
 })
-const attachmentTypes = {
-    videos: 'video',
-    documents: 'a',
-    document: 'a',
-    media: 'img',
-    default: 'img',
-    images: 'img',
-    banner: 'img',
-    logo: 'img',
-    gallery: 'img'
-}
+const checkIsImage=computed(()=>()=>['banner','images','logo'].includes(props.attachment.collectionName))
 
-const attachmentSrc = {
-    videos: props.attachment.url,
-    documents: thumbDocUrl,
-    document: thumbDocUrl,
-    media: padcastImg,
-    default: thumbnailUrl,
-    images: props.attachment.url,
-    banner: props.attachment.url,
-    logo: props.attachment.url,
-    gallery: padcastImg
-}
 </script>
 <template>
-    <component :is="attachmentTypes[attachment.collectionName]"
-               v-if="attachmentTypes[attachment.collectionName]==='a'"
-               :href="attachment.url"
-                class="lg"
-               :class="className"
-               >
-               <img   v-if="attachmentTypes[attachment.collectionName]==='a'"   :src="attachmentSrc[attachment.collectionName]" :alt="attachment.title" :class="className">
-    </component>
-    <component v-else  :is="attachmentTypes[attachment.collectionName]"
-               :src="attachmentSrc[attachment.collectionName]"
-                class="lg"
-               :class="className"
-               :alt="attachment.title">
-    </component>
+    <video class="video-thumbnail" v-if="attachment.collectionName ==='videos'" :class="className"
+        :src="attachment.url"></video>
+    <a v-if="['documents','document'].includes(attachment.collectionName)" :href="attachment.url">
+        <img :src="thumbPdfUrl" :alt="attachment.title" :class="className">
+    </a>
+    <img v-if="['media','gallery'].includes(attachment.collectionName)" class="lg" :class="className" :src="padcastImg"
+        :alt="attachment.title">
+    <img v-if="attachment.collectionName === 'default'" class="lg" :class="className" :src="thumbnailUrl"
+        :alt="attachment.title">
+    <img v-if="checkIsImage" class="lg" :class="className" :src="attachment.url"
+        :alt="attachment.title">
+
 </template>
 <style scoped lang="scss">
 .content {

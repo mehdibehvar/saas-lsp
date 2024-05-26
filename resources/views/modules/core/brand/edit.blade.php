@@ -117,11 +117,11 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            <div class="col-12">
+                            {{-- <div class="col-12">
                                 <a class="hoverable" target="_blank" href="{{ $brand->logo }}" data-tooltip="دانلود فایل">
                                     <img class="w-100 border-radius-base" src="{{ $brand->logo }}" alt="دانلود فایل">
                                 </a>
-                            </div>
+                            </div> --}}
                             <div class="col-12">
                                 <div id="app">
                                     <v-uploader :simple-uploader="true" thumb-class="full-width" :has-preview="true"
