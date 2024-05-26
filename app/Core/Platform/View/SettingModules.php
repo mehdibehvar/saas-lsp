@@ -2,6 +2,7 @@
 
 namespace App\Core\Platform\View;
 
+use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Contracts\ModuleSettings;
 use App\Modules\Support\View\SupportSettingModule;
@@ -14,6 +15,7 @@ class SettingModules extends Component
     }
     private array $moduleSettings = [
         'support' => SupportSettingModule::class,
+        'crm'    => BpmsSettingModule::class,
     ];
 
     public function render()

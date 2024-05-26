@@ -138,9 +138,7 @@ $menus = [
         ['icon' => 'si-heart-r', 'title' => 'پیگیری مشتری', 'url' => safe_route('bpms.workflow.toScreen', ['type' => 'crm']), 'min_access' => RoleLevel::Author],
         ['icon' => 'si-receipt-r', 'title' => 'درخواست‌ها', 'url' => safe_route('bpms.workflow.toScreen', ['type' => 'request']), 'min_access' => RoleLevel::Reader],
         ['icon' => 'si-chart-line-r', 'title' => 'گزارشات', 'url' => safe_route('gamification-reports'), 'min_access' => RoleLevel::Supervisor],
-        ['icon' => 'si-gear-2-r', 'title' => 'تنظیمات', 'url' => safe_route('bpms.workflow.setting', [
-            'menu' => 'crm'
-        ]), 'min_access' => RoleLevel::Manager],
+        ['icon' => 'si-gear-2-r', 'title' => 'تنظیمات', 'url' => safe_route('core.setting', ['module' => 'crm', 'menu' => 'crm']), 'min_access' => RoleLevel::Manager]
     ],
     'gamification' => [
         ['icon' => 'si-star-r', 'title' => 'واحد‌های امتیازی', 'url' => safe_route('gamification.unit.list'), 'sub_module' => 'unit', 'min_access' => RoleLevel::Supervisor],

@@ -43,8 +43,6 @@ Route::prefix('core/bpms/crm')
     ->group(function () {
         Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
             ->name('timeline');
-        Route::get('setting', [BPMSSettingController::class, 'screen'])
-            ->name('setting');
     });
 
 // Task routes:
