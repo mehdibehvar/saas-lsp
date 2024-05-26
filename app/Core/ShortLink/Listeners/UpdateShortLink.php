@@ -51,6 +51,11 @@ class UpdateShortLink implements ShouldQueue
         $this->validateEvent($event);
 
         $entity    = BusinessEventUtil::getEntity($event);
+        if (! $entity) {
+            Log::error('UpdateShortLink', [$event]);
+
+            return;
+        }
         $shortLink = EntitiesUtility::findShortLink($entity);
         // If there is no link for the entity, the process terminates.
         if (!$shortLink) {
