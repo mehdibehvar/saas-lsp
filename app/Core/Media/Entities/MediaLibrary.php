@@ -33,6 +33,8 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
 {
     use CustomRelations;
 
+    protected $appends = ['full_path'];
+
     public function getSmallThumbnailAttribute(): string
     {
         return $this->getAvailableFullUrl([
@@ -67,13 +69,10 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function customHasOne($related, Closure $baseConstraints, string $localKey = null, string $foreignKey = null): CustomHasOne
+    public function getFullPathAttribute(): string
     {
-        // TODO: Implement customHasOne() method.
-    }
-
-    public function customHasMany($related, Closure $baseConstraints, string $localKey = null, string $foreignKey = null): CustomHasMany
-    {
-        // TODO: Implement customHasMany() method.
+        $baseURL = config('filesystems.disks.s3.url');
+        $bucket = config('filesystems.disks.s3.bucket');
+        return "$baseURL/$bucket/{$this->getPath()}";
     }
 }

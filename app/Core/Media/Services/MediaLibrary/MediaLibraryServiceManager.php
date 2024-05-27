@@ -355,6 +355,7 @@ class MediaLibraryServiceManager implements MediaService
                 'key_name' => html_anti_xss($DTO->getKeyName()),
                 'status' => $DTO->getStatus()->value,
                 'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
+                'path' => $media->getPath(),
                 'user_id' => UserService::userId(),
             ]);
         }

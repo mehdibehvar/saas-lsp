@@ -32,7 +32,6 @@ class MediaLibraryPathGeneratorAdapter extends DefaultPathGenerator
     protected function getBasePath(Media $media): string
     {
         $prefix   = config('media-library.prefix', '');
-//        dd($media->getKey());
         $mediaKey = $this->hashIdService->encode($media->getKey());
 
         if ('' !== $prefix) {
