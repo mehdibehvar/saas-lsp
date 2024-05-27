@@ -33,4 +33,11 @@ class NotificationMessageValidator extends NotificationContentValidator
             'is_active' => 'nullable|in:on',
         ]);
     }
+
+    public function attributes(): array
+    {
+        return [
+            'user_id_column' => 'ارسال به کدام کاربر',
+        ];
+    }
 }

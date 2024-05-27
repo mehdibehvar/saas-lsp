@@ -60,7 +60,7 @@ class TopicLiked extends SupportEvent
                     $likeCount = $conditions['like_count'] ?? 1;
 
                     return $replyCreatorBeRated
-                        || $event->topic->likes >= ($likeCount + 1)
+                        || $event->topic->likes >= $likeCount
                         || ! \in_array($event->user->id, $event->topic->likes_log->allIds(), true);
                 },
             ],
