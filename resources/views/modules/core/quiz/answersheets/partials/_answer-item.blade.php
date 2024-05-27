@@ -1,34 +1,39 @@
 <div class="list-row hover-action">
     <div class="justify-content-between align-items-baseline">
-        <div class="d-flex justify-content-between mb-3 pt-3 align-items-baseline">
-            <h3 class="question fw-700 fs-20">
-                <span class="d-flex fa-number">
-                    {!! ++$index.'-'. $question->question .' ('. $question->max_point .' نمره)' !!}
+        <div class="mb-3 pt-3 align-items-baseline">
+            <div class="question d-flex justify-content-between fw-700 fs-20">
+                <span>
+                    {!! 'سوال '.++$index.' ('. $question->max_point .' نمره)' !!}
                 </span>
-            </h3>
+
+                <div>
+                    <span class="badge-{{ $answer ? str($answer->status->toClass())->between('-', '-') : 'secondary' }}-light">{{ $answer?->status?->toPersian() ?? 'بدون پاسخ' }}</span>
+                    @if($answer)
+                        <span class="mx-1 badge-primary-light ltr">
+                        <i class="si-star-r"></i>
+                        <span class="">{{ $answer->point ?? 0 }}</span>
+                    </span>
+                        <span data-jsc="footer.footer-edit" class="row-icon btn-circle sm si-edit-3"></span>
+                    @endif
+                </div>
+            </div>
 
             <div>
-                <span class="badge-{{ $answer ? str($answer->status->toClass())->between('-', '-') : 'secondary' }}-light">{{ $answer?->status?->toPersian() ?? 'بدون پاسخ' }}</span>
+                {!! $question->question !!}
+            </div>
+
+            <div class="mt-5">
+                <h3>پاسخ:</h3>
                 @if($answer)
-                    <span class="mx-1 badge-primary-light ltr">
-                        <i class="si-star-r"></i>
-                        <span class="fa-number">{{ $answer->point ?? 0 }}</span>
-                    </span>
-                    <span data-jsc="footer.footer-edit" class="row-icon btn-circle sm si-edit-3"></span>
+                    @foreach($answer->answer as $ans)
+                        {!! $question->payload['options'][$ans]['text'] ?? $ans !!}
+                        <br>
+                    @endforeach
+                @else
+                    پاسخی ثبت نشده است
                 @endif
             </div>
         </div>
-
-        <p>
-            @if($answer)
-                @foreach($answer->answer as $ans)
-                    {!! $question->payload['options'][$ans]['text'] ?? $ans !!}
-                    <br>
-                @endforeach
-            @else
-                پاسخی ثبت نشده است
-            @endif
-        </p>
     </div>
 
     @if($answer)

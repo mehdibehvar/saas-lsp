@@ -74,7 +74,7 @@
                         <span>
                             <i class="si-list-ordered-r"></i>
                             تعداد سوالات
-                            <span class="info fa-number">{{$answersheet->quiz->questions->count()}}</span>
+                            <span class="info">{{$answersheet->quiz->questions->count()}}</span>
                         </span>
                         <span>
                             <i class="si-award-r"></i>
@@ -86,8 +86,8 @@
                                 <i class="si-calendar-note-r"></i> تاریخ شروع
                             </span>
                             <span class="d-block info text-secondary">
-                                <span class="fa-number d-block">{{ nice_date($answersheet->starts_at) }}</span>
-                                <span class="fa-number d-block">ساعت {{ nice_date($answersheet->starts_at, 'h:i') }}</span>
+                                <span class="d-block">{{ nice_date($answersheet->starts_at) }}</span>
+                                <span class="d-block">ساعت {{ nice_date($answersheet->starts_at, 'h:i') }}</span>
                             </span>
                         </span>
                         <span class="d-flex justify-content-between">
@@ -95,8 +95,8 @@
                                 <i class="si-calendar-note-r"></i>                            تاریخ پایان
                             </span>
                             <span class="d-block info text-secondary">
-                                <span class="fa-number d-block">{{ nice_date($answersheet->ends_at) }}</span>
-                                <span class="fa-number d-block">ساعت {{ nice_date($answersheet->ends_at, 'h:i') }}</span>
+                                <span class="d-block">{{ nice_date($answersheet->ends_at) }}</span>
+                                <span class="d-block">ساعت {{ nice_date($answersheet->ends_at, 'h:i') }}</span>
                             </span>
                         </span>
                     </div>

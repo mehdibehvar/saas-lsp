@@ -120,6 +120,7 @@ class Product extends BaseModel
         'meta' => 'array',
         'seo' => 'array',
         'is_on_sale' => 'boolean',
+        'required_adviser' => 'boolean',
     ];
 
     protected $dates = ['starts_at', 'sale_starts_at'];
