@@ -12,9 +12,7 @@ const props = defineProps({
     thumbClass: String,
     isLoading: Boolean,
 })
-onMounted(()=>{
-    console.log(props.isLoading);
-})
+
 </script>
 <template>
     <div  v-for="item in attachments" :key="item.uri" class="uploaded-item" :class="thumbClass">

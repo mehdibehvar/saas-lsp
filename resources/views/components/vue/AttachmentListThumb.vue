@@ -25,6 +25,23 @@ const checkMimeType = computed(() => {
   }
 });
 
+const mimeType = computed(() => props.attachment.mime_type);
+
+const checkMimeType = computed(() => {
+  if (mimeType.value.startsWith('image/')) {
+    return 'img';
+  } else if (mimeType.value.startsWith('video/')) {
+    return 'video';
+  } else if (mimeType.value.startsWith('application/')) {
+    return 'doc';
+  } else {
+    throw new Error('There is no such mime type');
+  }
+});
+
+onMounted(() => {
+  console.log(checkMimeType.value);
+});
 </script>
 
 <template>
