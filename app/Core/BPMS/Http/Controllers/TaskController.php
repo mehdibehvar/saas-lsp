@@ -32,6 +32,7 @@ use App\Core\BPMS\Validators\ImportBulkTasksValidator;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
@@ -88,7 +89,7 @@ class TaskController
         /** @var User $currentUser */
         $currentUser = UserService::user();
 
-        $mobile = (string) $validator->get('mobile');
+        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
         $user   = TaskUtility::findUser(
             $mobile,
             $validator->get('email'),
@@ -105,7 +106,7 @@ class TaskController
             nice_date(now()),
             $currentUser->full_name
         );
-        $taskData->state            = $validator->get('state');
+        $taskData->stateId            = $validator->get('state');
         $taskData->owner            = $validator->get('owner');
         $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
         $taskData->priority         = TaskPriority::from($validator->get('priority'));
@@ -129,7 +130,7 @@ class TaskController
         $validator    = TaskValidator::validateOrFail($request->all());
         $currentUser  = UserService::user();
 
-        $mobile = (string) $validator->get('mobile');
+        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
         $user   = TaskUtility::findUser(
             $mobile,
             $validator->get('email'),
@@ -141,8 +142,7 @@ class TaskController
         $taskData->entityType       = $validator->get('entity_type');
         $taskData->entityId         = $validator->get('entity_id');
         $taskData->variableValues   = $validator->get('variable_values');
-        $taskData->description      = $validator->get('description');
-        $taskData->state            = $validator->get('state');
+        $taskData->stateId            = $validator->get('state');
         $taskData->owner            = $validator->get('owner');
         $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
         $taskData->priority         = TaskPriority::from($validator->get('priority'));

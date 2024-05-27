@@ -17,10 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\FollowupManager;
 
+use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Http\Transformers\FollowupTransformer;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,7 +41,8 @@ class FollowupManager
     private static bool $booted = false;
 
     public function __construct(
-        private readonly Task $task
+        private readonly Task $task,
+        private readonly TaskRepository $taskRepository,
     ) {
         $this->bootIfNotBooted();
     }
@@ -188,7 +191,8 @@ class FollowupManager
 
     protected function loadRelatedTasks(): self
     {
-        $this->relatedTasks = Task::relatedTask($this->task->user_id, $this->task->mobile, $this->task->email)
+        $this->relatedTasks = $this->taskRepository
+            ->pushCriteria(new RelatedTaskCriteria($this->task->user_id, $this->task->mobile, $this->task->email))
             ->pluck('id')
             ->toArray();
 

@@ -22,6 +22,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Facades\UserService;
@@ -90,7 +91,8 @@ class TaskValidator extends EntityValidator
         $taskData->entityId   = $this->get('entity_id');
         $taskData->email      = $this->get('email');
 
-        $duplicatedTask = $workflow->isThereATask($taskData, $task?->id);
+        $duplicatedTask = resolve(TaskRepository::class)
+            ->isThereATask($workflow, $taskData, $task?->id);
         if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
             $applicant = UserService::user();
             $applicantName = $applicant?->full_name ?? $taskData->fullName;

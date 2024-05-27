@@ -53,11 +53,29 @@
     </div>
     @if(!empty($followup->task_changes_log))
         <div class="footer change-log pb-3" style="display: none;">
-            <p class="fs-15" style="line-height:27px;">{!! $followup->task_changes_log !!}</p>
+            <p class="fs-15" style="line-height:27px;">
+                @foreach($followup->task_changes_log as $log)
+                    مقدار
+                    <span class='text-primary-70'>{{ $log['key'] }}</span>
+                    از
+                    <span class='text-danger-70'>{{ $log['old_value'] }}</span>
+                    به
+                    <span class='text-success-70'>{{ $log['new_value'] }}</span>
+                    تغییر کرد.
+                    <br />
+                @endforeach
+            </p>
         </div>
     @elseif(!empty($followup->duplicated_request_data))
         <div class="footer change-log pb-3" style="display: none;">
-            <p class="fs-15" style="line-height:27px;">{!! $followup->duplicated_request_data !!}</p>
+            <p class="fs-15" style="line-height:27px;">
+                @foreach($followup->duplicated_request_data as $data)
+                    <span class='text-primary-70'>{{ $data['key'] }}</span>
+                    :
+                    <span class='text-danger-70'>{{ $data['value'] }}</span>
+                    <br />
+                @endforeach
+            </p>
         </div>
     @endif
 </div>

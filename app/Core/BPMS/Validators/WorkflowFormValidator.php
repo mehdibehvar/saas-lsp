@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Validators;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\General\Services\User\UserService;
 
@@ -79,7 +80,8 @@ class WorkflowFormValidator extends EntityValidator
         $taskData->entityId   = $this->get('entity_id');
         $taskData->email      = $this->get('email');
 
-        $duplicatedTask = $workflow->isThereATask($taskData);
+        $duplicatedTask = resolve(TaskRepository::class)
+            ->isThereATask($workflow, $taskData);
         if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
             $applicant = UserService::user();
             $applicantName = $applicant?->full_name ?? $taskData->fullName;

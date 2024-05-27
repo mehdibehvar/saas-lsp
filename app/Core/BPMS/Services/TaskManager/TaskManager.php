@@ -36,9 +36,9 @@ class TaskManager
     public function prepare(Workflow $workflow, TaskDTO $taskData): Task
     {
         $state = null;
-        if (null !== $taskData->state) {
+        if (null !== $taskData->stateId) {
             /** @var null|WorkflowState $state */
-            $state = WorkflowState::query()->find($taskData->state);
+            $state = WorkflowState::query()->find($taskData->stateId);
         }
 
         $changedVariables = $taskData->variableValues ?? [];
@@ -63,7 +63,7 @@ class TaskManager
         $this->task->mobile                 = $taskData->mobile;
         $this->task->email                  = $taskData->email;
         $this->task->description            = $taskData->description;
-        $this->task->priority               = $taskData->priority ?? TaskPriority::Medium;
+        $this->task->priority               = $taskData->priority;
         /*
          * We need to put the changed variables in the second parameter
          * Otherwise, the previous value of the variable will be stored

@@ -125,9 +125,7 @@ abstract class Dispatcher
             ->whereHas('workflow', function (Builder $query) {
                 $query->whereIn('type', [WorkflowType::Crm, WorkflowType::Sale]);
             })
-            ->where(function (Builder $query) use ($dateRange) {
-                $query->onDateRange($dateRange);
-            })
+            ->onDateRange($dateRange)
             ->select(['next_followup_date'])
             ->get();
 

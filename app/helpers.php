@@ -30,7 +30,6 @@ use App\Core\General\Utilities\PriceFormatter;
 use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
 use App\Core\Notify\Strategies\Sms\SmsContext;
 use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
-use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
@@ -41,8 +40,6 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
@@ -99,13 +96,14 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             return Lang::toPersian(0);
         }
 
-        $hours = floor($seconds / 3600);
-        $minutes = floor(($seconds % 3600) / 60);
+        $hours            = floor($seconds / 3600);
+        $minutes          = floor(($seconds % 3600) / 60);
         $remainingSeconds = $seconds % 60;
 
         $format = $hours > 0 ? 'HH:mm:ss' : 'mm:ss';
-        $time = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
-            ->isoFormat($format);
+        $time   = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
+            ->isoFormat($format)
+        ;
 
         return Lang::toPersian($time);
     }
@@ -387,8 +385,8 @@ if (!function_exists('get_verification_fields')) {
 if (!function_exists('auth_label')) {
     function auth_label(): string
     {
-        $loginFields = get_user_login_fields();
-        $usernameLabel = setting('username_label');
+        $loginFields          = get_user_login_fields();
+        $usernameLabel        = setting('username_label');
         $availableLoginFields = config('platform.available_user_login_fields');
 
         $labels = array_map(
@@ -438,7 +436,7 @@ if (!function_exists('nice_price')) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::normal((int)$tooman, $format);
+        return PriceFormatter::normal((int) $tooman, $format);
     }
 }
 
@@ -449,7 +447,7 @@ if (!function_exists('summary_nice_price')) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::summary((int)$tooman, $format);
+        return PriceFormatter::summary((int) $tooman, $format);
     }
 }
 
@@ -509,7 +507,7 @@ if (!function_exists('getUrlWithoutProtocol')) {
 if (!function_exists('getFavIcon')) {
     function getFavIcon(string $name, string $folder): string
     {
-        $name = strtolower($name);
+        $name      = strtolower($name);
         $extension = 'referrers' === $folder ? 'ico' : 'svg';
 
         try {
@@ -545,16 +543,22 @@ if (!function_exists('html_anti_xss')) {
 
         $purifierConfig = \HTMLPurifier_Config::createDefault();
         $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
-        $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code[class],ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],pre');
-        $purifierConfig->set('URI.AllowedSchemes', [
-            "data" => true,
-            "http" => true,
-            "https" => true,
-            "file" => true,
-        ]);
+        $purifierConfig->set(
+            'HTML.Allowed',
+            'a[href|title],img[src|alt],em,strong,cite,blockquote,code[class],ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],pre'
+        );
+        $purifierConfig->set(
+            'URI.AllowedSchemes',
+            [
+                "data"  => true,
+                "http"  => true,
+                "https" => true,
+                "file"  => true,
+            ]
+        );
         $purifierConfig->set('Cache.DefinitionImpl', null);
-
         $purifier = new HTMLPurifier($purifierConfig);
+
         return $purifier->purify($html);
     }
 }

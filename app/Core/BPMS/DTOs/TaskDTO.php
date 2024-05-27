@@ -35,13 +35,13 @@ class TaskDTO implements Arrayable
 
     public ?array $payload = [];
 
-    public ?int $state = null;
+    public ?int $stateId = null;
 
     public ?int $owner = null;
 
     public ?Carbon $nextFollowupDate = null;
 
-    public ?TaskPriority $priority = null;
+    public TaskPriority $priority = TaskPriority::Medium;
 
     public ?int $failureReasonId = null;
 
@@ -75,28 +75,6 @@ class TaskDTO implements Arrayable
 
     public function toArray()
     {
-        return [
-            'creatorId'                 => $this->creatorId,
-            'email'                     => $this->email,
-            'userId'                    => $this->userId,
-            'entityType'                => $this->entityType,
-            'entityId'                  => $this->entityId,
-            'state'                     => $this->state,
-            'owner'                     => $this->owner,
-            'nextFollowupDate'          => $this->nextFollowupDate,
-            'priority'                  => $this->priority,
-            'failureReasonId'           => $this->failureReasonId,
-            'variableValues'            => $this->variableValues,
-            'description'               => $this->description,
-            'paymentId'                 => $this->paymentId,
-            'paidAt'                    => $this->paidAt,
-            'income'                    => $this->income,
-            'secondsToDone'             => $this->secondsToDone,
-            'currentSuccessProbability' => $this->currentSuccessProbability,
-            'lastFollowupDate'          => $this->lastFollowupDate,
-            'finalizedAt'               => $this->finalizedAt,
-            'updatedAt'                 => $this->updatedAt,
-            'createdAt'                 => $this->createdAt,
-        ];
+        return (array) $this;
     }
 }

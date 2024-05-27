@@ -17,12 +17,14 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Listeners;
 
+use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -38,6 +40,12 @@ use Illuminate\Support\Facades\Log;
 
 class RegisterTaskPaymentInfo implements ShouldQueue
 {
+    public function __construct(
+        private TaskRepository $taskRepository
+    )
+    {
+    }
+
     public function handle($event): void
     {
         /** @var Cart $cart */
@@ -144,15 +152,15 @@ class RegisterTaskPaymentInfo implements ShouldQueue
 
     private function getRelatedTasks(User $user, CartItem $item): Collection
     {
-        return Task::relatedTask($user->id, $user->mobile, $user->email)
+        return $this->taskRepository
+            ->pushCriteria(new RelatedTaskCriteria($user->id, $user->mobile, $user->email))
             ->with(['workflow', 'owner'])
-            ->where('entity_type', '=', $item->entity_type)
-            ->where('entity_id', '=', $item->entity_id)
+            ->where('entity_type', $item->entity_type)
+            ->where('entity_id', $item->entity_id)
             ->whereHas('workflow', function (Builder $query) {
                 $query->where('type', '=', WorkflowType::Sale);
             })
-            ->get()
-        ;
+            ->get();
     }
 
     private function getPrimaryTaskAndDeleteDuplicateTasks(Collection $tasks): Task

@@ -67,7 +67,9 @@ class GatewayController
         $gateway->driver    = $data['driver'];
         $gateway->is_active = isset($data['is_active']);
         $gateway->auth_info = $data['auth_info'];
-        $gateway->auth_info->add('isInstallmentPaymentAvailable', $data['isInstallmentPaymentAvailable']);
+        if (isset($data['isInstallmentPaymentAvailable'])) {
+            $gateway->auth_info->add('isInstallmentPaymentAvailable', $data['isInstallmentPaymentAvailable']);
+        }
         $gateway->auth_info->add('feePercentage', $data['feePercentage']);
         $gateway->save();
 

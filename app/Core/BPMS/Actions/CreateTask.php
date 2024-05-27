@@ -41,11 +41,11 @@ class CreateTask implements Action
             return;
         }
         $taskData        = new TaskDTO($actor->mobile, $actor->display_name);
-        $taskData->state = $actionEntity->id;
-        $taskData->state = $actor->id;
-        $taskData->state = $actor->email;
-        $taskData->state = $eventEntity?->getMorphClass();
-        $taskData->state = $eventEntity?->getKey();
+        $taskData->stateId = $actionEntity->id;
+        $taskData->entityType = $eventEntity?->getMorphClass();
+        $taskData->entityId = $eventEntity?->getKey();
+        $taskData->creatorId = $actor->id;
+        $taskData->email = $actor->email;
         $task            = resolve(TaskManager::class, ['task' => new Task()])
             ->prepare($actionEntity->workflow, $taskData);
         $task->save();

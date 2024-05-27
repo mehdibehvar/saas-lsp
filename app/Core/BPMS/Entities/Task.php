@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -218,29 +218,6 @@ class Task extends BaseModel
         return $this->belongsTo(Payment::class, 'payment_id');
     }
 
-    public function scopeRelatedTask(Builder $query, ?int $userId, ?string $mobile, ?string $email): Builder
-    {
-        if (null === $userId && null === $mobile && null === $email) {
-            throw new \InvalidArgumentException('The parameters are not valid');
-        }
-
-        return $query
-            ->where(static function (Builder $query) use ($userId, $mobile, $email): void {
-                $query
-                    ->when($userId, static function (Builder $query) use ($userId): void {
-                        $query->orWhere('user_id', '=', $userId);
-                    })
-                    ->when($mobile, static function (Builder $query) use ($mobile): void {
-                        $query->orWhere('mobile', '=', $mobile);
-                    })
-                    ->when($email, static function (Builder $query) use ($email): void {
-                        $query->orWhere('email', '=', $email);
-                    })
-                ;
-            })
-        ;
-    }
-
     public function scopeOnDateRange(Builder $query, DateRange $dateRange): Builder
     {
         return $query
@@ -304,7 +281,7 @@ class Task extends BaseModel
     protected function username(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->full_name ?? ($this->user?->full_name ?? ''),
+            get: fn (): string => $this->full_name ?? ($this->user?->full_name ?? ''),
         );
     }
 

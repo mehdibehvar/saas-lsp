@@ -28,9 +28,12 @@ class WorkflowTimelineController
             ->whereHas('workflow', function (Builder $query) use ($type) {
                 $query->where('type', '=', $type);
             })
-            ->when(!is_null($dataRange), function (Builder $query) use ($dataRange) {
-               $query->onDateRange($dataRange);
-            })
+            ->when(
+                !is_null($dataRange),
+                function (Builder $query) use ($dataRange) {
+                    $query->onDateRange($dataRange);
+                }
+            )
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')
             ->limit(config('workflow.timeline.tasks.limit'))
@@ -43,4 +46,3 @@ class WorkflowTimelineController
         );
     }
 }
-

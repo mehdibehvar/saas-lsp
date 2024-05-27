@@ -42,12 +42,14 @@ class KeyValueObject
         return $this->data[$key] ?? $default;
     }
 
-    public function add(mixed $key, mixed $value): void
+    public function add(mixed $key, mixed $value): self
     {
         if (is_string($this->data)) {
             $this->data = $this->toArray();
         }
 
         $this->data[$key] = $value;
+
+        return $this;
     }
 }

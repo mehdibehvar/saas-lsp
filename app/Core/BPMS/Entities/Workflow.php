@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,10 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -161,7 +163,8 @@ class Workflow extends BaseModel
         if (!isset($this->distribution_plan['hours'])) {
             return false;
         }
-        list($start, $end) = explode('-', $timeToCall);
+
+        [$start, $end] = explode('-', $timeToCall);
         foreach ($this->distribution_plan['hours'] as $day) {
             if (!isset($day['status']) || 1 !== $day['status']) {
                 continue;
@@ -172,22 +175,6 @@ class Workflow extends BaseModel
         }
 
         return true;
-    }
-
-    public function isThereATask(TaskDTO $taskData, ?int $ignoreTaskId = null): ?Task
-    {
-        return Task::query()
-            ->when(null !== $ignoreTaskId, static function (Builder $query) use ($ignoreTaskId): void {
-                $query->where('id', '!=', $ignoreTaskId);
-            })
-            ->whereHas('workflow', function (Builder $query): void {
-                $query->where('type', '=', $this->type);
-            })
-            ->where('entity_type', '=', $taskData->entityType)
-            ->where('entity_id', '=', $taskData->entityId)
-            ->relatedTask($taskData->userId, $taskData->mobile, $taskData->email)
-            ->first()
-        ;
     }
 
     public function creator(): BelongsTo
