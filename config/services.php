@@ -73,6 +73,7 @@ return [
         'sender' => env('SMS_SENDER'),
         'pattern' => env('SMS_VERIFICATION_CODE_PATTERN_KEY', 'verification-code'),
         'verification_code_length' => env('SMS_VERIFICATION_CODE_LENGTH', 6),
+        'check_code_command_enabled'=> env('SMS_CHECK_CODE_COMMAND_ENABLED', !(env('APP_ENV') === 'production')),
     ],
 
     'shortener' => [
