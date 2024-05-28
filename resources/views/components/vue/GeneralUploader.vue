@@ -19,6 +19,7 @@ defineComponent({
 const props = defineProps({
     entityId: String,
     entityType: String,
+    uniqueId: String,
     clearMedia: String,
     simpleUploader: Boolean,
     hasDropZone: Boolean,
@@ -26,15 +27,14 @@ const props = defineProps({
     thumbClass: String,
     defaultTitle: String,
     collectionName: String,
-    uniqueId: String,
     hasPreview: false,
     hasGallerylistrow: false,
     uploaderText: String,
     rowStatusText: String,
     refreshAfterUpload: Boolean,
     columnUploader: Boolean,
-    keyName:String,
-    hasUploadBtn:false
+    keyName: String,
+    hasUploadBtn: false
 
 })
 const vtoast = useToast();
@@ -56,15 +56,15 @@ const handleDrop = (event) => {
     event.preventDefault();
     const droppedFile = event.dataTransfer.files[0];
     setFile(droppedFile);
-   if(!props.hasUploadBtn){
-    handleUploadFile();
-   }
+    if (!props.hasUploadBtn) {
+        handleUploadFile();
+    }
 };
 const handleFileChange = (event) => {
     setFile(event.target.files[0]);
-    if(!props.hasUploadBtn){
-    handleUploadFile();
-   }
+    if (!props.hasUploadBtn) {
+        handleUploadFile();
+    }
 };
 const onUploadProgress = (progressEvent) => {
     const { loaded, total } = progressEvent;
@@ -107,7 +107,7 @@ const handleUploadFile = async (e) => {
 };
 const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
     try {
-        isLoading.value=true;
+        isLoading.value = true;
         const res = await post(uploadUrl, formData, {
             headers: {
                 "Content-Type": "multipart/form-data",
@@ -120,31 +120,35 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
                 window.location.reload();
                 return;
             }
-            isLoading.value=false;
+            isLoading.value = false;
             handleUpdateAttachmentsList(res.result);
         } else {
-            isLoading.value=false;
+            isLoading.value = false;
             uploadPercent.value = 0;
             vtoast.error(res.message.text);
         }
     } catch (error) {
-        isLoading.value=false;
+        isLoading.value = false;
         uploadPercent.value = 0;
         const message = error.message;
         vtoast.error(message ? message : "خطایی رخ داده است");
     }
 };
 onMounted(() => {
-        fetchAttachmentsList();   
+    if (!props.uniqueId) {
+        fetchAttachmentsList();
+    } else {
+        isLoading.value = false;
+    }
 })
 </script>
 <template>
     <div class="upload-component">
         <div v-if="hasPreview" class="uploaded-file-frame">
-        <Loading  v-if="isLoading" :active="true" :can-cancel="false" class="d-flex justify-content-center p-2"
-            :is-full-page="false" :backgroundColor="'var(--primary-50)'" :color="'#1a77f3'" />
+            <Loading v-if="isLoading" :active="true" :can-cancel="false" class="d-flex justify-content-center p-2"
+                :is-full-page="false" :backgroundColor="'var(--primary-50)'" :color="'#1a77f3'" />
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
-       </div>
+        </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
@@ -209,22 +213,25 @@ onMounted(() => {
 </template>
 
 <style scoped lang="scss">
-.upload-component{
-    .uploaded-file-frame{
-        min-height: 160px;
+.upload-component {
+    .uploaded-file-frame {
+        min-height: 140px;
         display: flex;
         align-items: center;
         justify-content: center;
+        background: var(--primary-5);
     }
 }
+
 .input-group {
     &.column-uploader {
         .title-input {
             width: 100% !important;
-            border-bottom:1px solid  var(--input-border)!important;
+            border-bottom: 1px solid var(--input-border) !important;
         }
-        label{
-            max-width: 100%!important;
+
+        label {
+            max-width: 100% !important;
             flex-grow: 1;
         }
     }
@@ -292,5 +299,4 @@ onMounted(() => {
         max-height: 200px;
     }
 }
-
 </style>

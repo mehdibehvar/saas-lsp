@@ -1,5 +1,5 @@
 <script setup>
-import thumbPdfUrl from '../../../assets/img/thumbnail.png'
+import thumbPdfUrl from '../../../assets/img/thumbnail-file.png'
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import padcastImg from '../../../assets/img/media-sample/media1.png'
 import { computed, onMounted } from 'vue';
@@ -17,15 +17,13 @@ const checkMimeType = computed(() => {
   } else if (mimeType.value.startsWith('video/')) {
     return 'video';
   } else if (mimeType.value.startsWith('application/')) {
+    console.log(mimeType.value);
     return 'doc';
   } else {
-    throw new Error('There is no such mime type');
+    return 'none'
   }
 });
 
-onMounted(() => {
-  console.log(checkMimeType.value);
-});
 </script>
 
 <template>
@@ -33,10 +31,7 @@ onMounted(() => {
   <a v-if="checkMimeType === 'doc'" :href="attachment.url">
     <img :src="thumbPdfUrl" :alt="attachment.title" :class="className" />
   </a>
-  <!-- Uncomment if needed -->
-  <!-- <img v-if="['media', 'gallery'].includes(attachment.collectionName)" class="lg" :class="className" :src="padcastImg" :alt="attachment.title" /> -->
-  <!-- <img v-if="attachment.collectionName === 'default'" class="lg" :class="className" :src="thumbnailUrl" :alt="attachment.title" /> -->
-  <img v-if="checkMimeType === 'img'" class="lg" :class="className" :src="attachment.url" :alt="attachment.title" />
+  <img v-if="checkMimeType === 'img'" class="lg" :class="className" :src="attachment.url?attachment.url:thumbnailUrl" :alt="attachment.title" />
 </template>
 
 <style scoped lang="scss">
