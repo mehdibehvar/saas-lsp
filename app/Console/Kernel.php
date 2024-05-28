@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
+use App\Core\Notify\Services\Notification\Commands\CheckSmsCodeNotification;
 use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\CMS\Console\CreateHookCacheFile;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
@@ -76,6 +77,7 @@ class Kernel extends ConsoleKernel
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
         SetCommunityIdForTopicsCommand::class,
         CreateHookCacheFile::class,
+        CheckSmsCodeNotification::class,
     ];
 
     /**
@@ -152,6 +154,15 @@ class Kernel extends ConsoleKernel
             ->name('Job position fetch')
             ->withoutOverlapping()
         ;
+
+        if (config('services.sms.check_code_command_enabled'))
+        {
+            $schedule->call(static fn () => Artisan::call('notification:check-sms-code'))
+                ->everyMinute()
+                ->name('Notification check sms code')
+                ->withoutOverlapping()
+            ;
+        }
     }
 
     /**

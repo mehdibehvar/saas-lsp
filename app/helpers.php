@@ -27,6 +27,9 @@ use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
+use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
+use App\Core\Notify\Strategies\Sms\SmsContext;
+use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
@@ -569,6 +572,20 @@ if (!function_exists('routes')) {
     }
 }
 
+
+if (!function_exists('sms_provider')) {
+    function sms_provider(): SmsContext
+    {
+        $provider = config('services.sms.provider');
+        $strategy = match ($provider) {
+            'sms.ir'     => new SmsIrStrategy(),
+            'kavenegar' => new KavenegarStrategy(),
+            default     => throw new \Exception('Strategy not found for this sms.'),
+        };
+        return new SmsContext($strategy);
+
+    }
+}
 if (!function_exists('device_is_mobile')) {
     function device_is_mobile(): bool
     {

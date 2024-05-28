@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -31,6 +31,7 @@ use App\Core\General\Utilities\CustomRequestValidator;
 use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
+use App\Core\Notify\Services\Notification\Commands\CheckSmsCodeNotification;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -39,6 +40,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
+use App\Core\Platform\View\SettingModules;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
@@ -113,13 +115,15 @@ class CoreServiceProvider extends ServiceProvider
             V3GeneratorCommand::class,
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
+            CheckSmsCodeNotification::class,
             ClientCacheCleanerCommand::class,
         ]);
         Blade::components([
-            'current-theme' => CurrentTheme::class,
-            'theme-changer' => ThemeChanger::class,
-            'quickbar-links' => QuickbarLinks::class,
+            'current-theme'              => CurrentTheme::class,
+            'theme-changer'              => ThemeChanger::class,
+            'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
+            'setting-modules' => SettingModules::class,
         ]);
     }
 
@@ -131,14 +135,14 @@ class CoreServiceProvider extends ServiceProvider
     private function registerConfigs(): void
     {
         $configs = [
-            'user' => 'User/Config/user.php',
+            'user'       => 'User/Config/user.php',
             'attachment' => 'Attachment/Config/attachment.php',
-            'superType' => 'SuperType/Config/super_type.php',
-            'platform' => 'Platform/Config/config.php',
+            'superType'  => 'SuperType/Config/super_type.php',
+            'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'shortLink' => 'ShortLink/Config/shortLink.php',
-            'workflow' => 'BPMS/Config/workflow.php',
-            'streaming' => 'General/Services/VideoStream/Config/streaming.php',
+            'shortLink'  => 'ShortLink/Config/shortLink.php',
+            'workflow'   => 'BPMS/Config/workflow.php',
+            'streaming'  => 'General/Services/VideoStream/Config/streaming.php',
         ];
         foreach ($configs as $name => $path) {
             $this->mergeConfigFrom(core_path($path), $name);
@@ -186,11 +190,11 @@ class CoreServiceProvider extends ServiceProvider
     private function registerChannels(): void
     {
         Notification::resolved(static function (ChannelManager $service): void {
-            $service->extend('sms', static fn($app) => $app->make(KavenegarChannel::class));
+            $service->extend('sms', static fn ($app) => $app->make(KavenegarChannel::class));
         });
 
         Notification::resolved(static function (ChannelManager $service): void {
-            $service->extend('app', static fn($app) => $app->make(DatabaseChannel::class));
+            $service->extend('app', static fn ($app) => $app->make(DatabaseChannel::class));
         });
     }
 
