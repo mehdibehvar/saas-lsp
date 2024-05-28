@@ -4,6 +4,8 @@
           data-after-success="refresh">
         @csrf
         <input type="hidden" name="_method" value="PUT">
+        <input type="hidden" name="backurl"
+               value="{{ safe_route('core.setting', ['module' => 'crm', 'menu' => 'crm','tab'=>'sms-code']) }}">
         <div class="input-group mt-2">
             <input type="number" name="code" value="{{$sms->code}}" placeholder="کد">
             <input type="text" name="description" value="{{$sms->description}}" placeholder="توضیحات">
