@@ -13,8 +13,8 @@
             </div>
         </div>
         <div class="list-col lg justify-content-end align-items-start">
-            <span
-                class="subtitle sm">از {{ nice_date($campaign->starts_at) }} تا {{ nice_date($campaign->ends_at) }}</span>
+            <span class="subtitle sm">از {{ nice_date($campaign->starts_at) }}</span>
+            <span class="subtitle sm">تا {{ nice_date($campaign->ends_at) }}</span>
         </div>
         <input class="switch row-icon ms-2" type="checkbox" data-jsc="ajax-request-onChange"
                data-after-success="refresh"
