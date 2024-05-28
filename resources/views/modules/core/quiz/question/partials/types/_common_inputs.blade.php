@@ -9,7 +9,7 @@
     <label>
         <input class="switch" type="checkbox" name="is_survey"
             {{ (isset($question) && $question->is_survey) || $type === \App\Core\Quiz\Enums\QuestionType::Likert ? 'checked' : '' }}>
-        <span>عدم نیاز به تصحیح دستی</span>
+        <span>سوال بدون نمره (نظرسنجی، پرسشنامه و ...)</span>
     </label>
 </div>
 <div class="col-12 mb-3">
