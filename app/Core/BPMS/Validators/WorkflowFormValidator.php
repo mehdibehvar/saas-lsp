@@ -81,9 +81,10 @@ class WorkflowFormValidator extends EntityValidator
         $taskData->email      = $this->get('email');
 
         $duplicatedTask = resolve(TaskRepository::class)
-            ->isThereATask($workflow, $taskData);
+            ->isThereATask($workflow, $taskData)
+        ;
         if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
-            $applicant = UserService::user();
+            $applicant     = UserService::user();
             $applicantName = $applicant?->full_name ?? $taskData->fullName;
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
             $this->setError('درخواست شما پیش از این ثبت شده است');

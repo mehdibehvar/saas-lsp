@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,7 +22,6 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
-use App\Core\BPMS\Enums\TaskPriority;
 use Illuminate\Support\Carbon;
 
 class TaskManager
@@ -56,7 +55,7 @@ class TaskManager
         $this->task->entity_type            = $taskData->entityType;
         $this->task->entity_id              = $taskData->entityType ? $taskData->entityId : null;
         $this->task->owner_id               = $taskData->owner;
-        $this->task->state_id               = $state->id ?? $workflow->defaultState()?->id;
+        $this->task->state_id               = $state->id                     ?? $workflow->defaultState()?->id;
         $this->task->current_state_position = $state->position ?? StatePosition::Start;
         $this->task->user_id                = $taskData->userId;
         $this->task->full_name              = $taskData->fullName;
@@ -68,20 +67,20 @@ class TaskManager
          * We need to put the changed variables in the second parameter
          * Otherwise, the previous value of the variable will be stored
          */
-        $this->task->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
+        $this->task->variable_values    = array_merge($variablesThatHaveNotChanged, $changedVariables);
         $this->task->next_followup_date = $taskData->nextFollowupDate;
-        $this->task->must_done_at = $this->task->must_done_at ?? $this->carbon->now()->addSeconds($workflow->max_duration);
-        $this->task->payload = !empty($taskData->payload) ? $taskData->payload : $this->task->payload;
-        $this->task->failure_reason_id = $taskData->failureReasonId ?? $this->task->failure_reason_id;
-        $this->task->payment_id = $taskData->paymentId ?? $this->task->payment_id;
-        $this->task->paid_at = $taskData->paidAt ?? $this->task->paid_at;
-        $this->task->income = $taskData->income ?? $this->task->income;
-        $this->task->seconds_to_done = $taskData->secondsToDone ?? $this->task->seconds_to_done;
+        $this->task->must_done_at ??= $this->carbon->now()->addSeconds($workflow->max_duration);
+        $this->task->payload                = !empty($taskData->payload) ? $taskData->payload : $this->task->payload;
+        $this->task->failure_reason_id      = $taskData->failureReasonId ?? $this->task->failure_reason_id;
+        $this->task->payment_id             = $taskData->paymentId ?? $this->task->payment_id;
+        $this->task->paid_at                = $taskData->paidAt ?? $this->task->paid_at;
+        $this->task->income                 = $taskData->income ?? $this->task->income;
+        $this->task->seconds_to_done        = $taskData->secondsToDone ?? $this->task->seconds_to_done;
         $this->task->current_state_position = $taskData->currentSuccessProbability ?? $this->task->current_state_position;
-        $this->task->last_followup_date = $taskData->lastFollowupDate ?? $this->task->last_followup_date;
-        $this->task->finalized_at = $taskData->finalizedAt ?? $this->task->finalized_at;
-        $this->task->updated_at = $taskData->updatedAt ?? $this->carbon->now();
-        $this->task->created_at = $taskData->createdAt ?? ($this->created_at ?? $this->carbon->now());
+        $this->task->last_followup_date     = $taskData->lastFollowupDate ?? $this->task->last_followup_date;
+        $this->task->finalized_at           = $taskData->finalizedAt ?? $this->task->finalized_at;
+        $this->task->updated_at             = $taskData->updatedAt ?? $this->carbon->now();
+        $this->task->created_at             = $taskData->createdAt ?? ($this->created_at ?? $this->carbon->now());
 
         return $this->task;
     }

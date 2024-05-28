@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;
-use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;

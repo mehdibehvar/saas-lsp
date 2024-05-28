@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,7 +20,6 @@ namespace App\Core\BPMS\Services\TaskImporter;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
@@ -102,8 +101,11 @@ class TaskImporter
                     continue;
                 }
 
-                $task = resolve(TaskManager::class, ['task' => new Task()])
-                    ->prepare($this->workflow, $taskData);
+                $task = resolve(TaskManager::class, [
+                    'task' => new Task(),
+                ])
+                    ->prepare($this->workflow, $taskData)
+                ;
                 $task->save();
                 event(new CreatedTask($task, $creator));
             } catch (\Exception|\TypeError $e) {
@@ -127,27 +129,27 @@ class TaskImporter
     {
         $taskData                            = new TaskDTO($record['full_name'], $record['mobile']);
         $taskData->creatorId                 = $creator->getKey();
-        $taskData->owner                     = $record['owner_id'] ?? null;
-        $taskData->stateId                   = $record['state_id'] ?? null;
-        $taskData->userId                    = $record['user_id'] ?? null;
-        $taskData->failureReasonId           = $record['failure_reason_id'] ?? null;
-        $taskData->email                     = $record['email'] ?? null;
-        $taskData->entityType                = $entityType ?? ($record['entity_type'] ?? null);
-        $taskData->entityId                  = $entityId   ?? ($record['entity_id'] ?? null);
-        $taskData->description               = $record['description'] ?? null;
-        $taskData->priority                  = $record['priority'] ?? null;
-        $taskData->variableValues            = $record['variable_values'] ?? null;
-        $taskData->payload                   = $record['payload'] ?? null;
-        $taskData->paymentId                 = $record['cart_id'] ?? null;
-        $taskData->paidAt                    = $record['paid_at'] ?? null;
-        $taskData->income                    = $record['income'] ?? null;
-        $taskData->secondsToDone             = $record['seconds_to_done'] ?? null;
+        $taskData->owner                     = $record['owner_id']                    ?? null;
+        $taskData->stateId                   = $record['state_id']                    ?? null;
+        $taskData->userId                    = $record['user_id']                     ?? null;
+        $taskData->failureReasonId           = $record['failure_reason_id']           ?? null;
+        $taskData->email                     = $record['email']                       ?? null;
+        $taskData->entityType                = $entityType                            ?? ($record['entity_type'] ?? null);
+        $taskData->entityId                  = $entityId                              ?? ($record['entity_id'] ?? null);
+        $taskData->description               = $record['description']                 ?? null;
+        $taskData->priority                  = $record['priority']                    ?? null;
+        $taskData->variableValues            = $record['variable_values']             ?? null;
+        $taskData->payload                   = $record['payload']                     ?? null;
+        $taskData->paymentId                 = $record['cart_id']                     ?? null;
+        $taskData->paidAt                    = $record['paid_at']                     ?? null;
+        $taskData->income                    = $record['income']                      ?? null;
+        $taskData->secondsToDone             = $record['seconds_to_done']             ?? null;
         $taskData->currentSuccessProbability = $record['current_success_probability'] ?? null;
-        $taskData->lastFollowupDate          = $record['last_followup_date'] ?? null;
-        $taskData->nextFollowupDate          = $record['next_followup_date'] ?? null;
-        $taskData->finalizedAt               = $record['finalized_at'] ?? null;
-        $taskData->createdAt                 = $record['created_at'] ?? null;
-        $taskData->updatedAt                 = $record['updated_at'] ?? null;
+        $taskData->lastFollowupDate          = $record['last_followup_date']          ?? null;
+        $taskData->nextFollowupDate          = $record['next_followup_date']          ?? null;
+        $taskData->finalizedAt               = $record['finalized_at']                ?? null;
+        $taskData->createdAt                 = $record['created_at']                  ?? null;
+        $taskData->updatedAt                 = $record['updated_at']                  ?? null;
 
         return $taskData;
     }
@@ -157,45 +159,51 @@ class TaskImporter
         foreach ($record as $key => $value) {
             if ('NULL' === $value || empty($value)) {
                 $record[$key] = null;
+
                 continue;
             }
 
             if (StringUtility::checkValidNumeric($value)) {
                 $record[$key] = (int) $value;
+
                 continue;
             }
 
             if ('variable_values' === $key && \is_string($value)) {
                 $record[$key] = json_decode($value, true);
+
                 continue;
             }
 
             if ('payload' === $key && \is_string($value)) {
                 $record[$key] = json_decode($value, true);
+
                 continue;
             }
 
             if (\in_array($key, ['mobile', 'owner_mobile'], true)) {
                 $record[$key] = StringUtility::transformMobile($value);
                 $columnName   = 'mobile' === $key ? 'user_id' : 'owner_id';
-                if (! empty($recored[$columnName])) {
+                if (!empty($recored[$columnName])) {
                     continue;
                 }
                 $record[$columnName] = User::query()
                     ->where('mobile', $record[$key])
                     ->first(['id'])
-                    ?->id;
+                    ?->id
+                ;
             }
 
             if (\in_array($key, ['email', 'owner_email'], true)) {
                 $columnName = 'email' === $key ? 'user_id' : 'owner_id';
-                if (! empty($recored[$columnName])) {
+                if (!empty($recored[$columnName])) {
                     continue;
                 }
                 $record[$columnName] = User::query()
                     ->where('email', $value)
                     ->first(['id'])
-                    ?->id;
+                    ?->id
+                ;
             }
 
             if (\in_array($key, [
@@ -203,7 +211,7 @@ class TaskImporter
                 'next_followup_date',
                 'finalized_at',
                 'created_at',
-                'updated_at'
+                'updated_at',
             ], true)) {
                 $record[$key] = Carbon::parse($record[$key]);
             }

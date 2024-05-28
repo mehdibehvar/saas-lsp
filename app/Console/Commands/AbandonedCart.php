@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,9 +30,9 @@ use App\Criteria\JsonContainsCriteria;
 use App\Modules\HLMS\Repositories\CourseRepository;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
-use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\Shop\Repositories\ProductRepository as ShopProductRespository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -164,18 +164,22 @@ class AbandonedCart extends Command
             return null;
         }
 
-        $desc     = $this->generateTaskDescription($cart);
-        $taskData = new TaskDTO($cart->user->full_name, $cart->user->mobile);
-        $taskData->email = $cart->user->email;
-        $taskData->userId = $cart->user->id;
-        $taskData->entityType = $expenProduct->getMorphClass();
-        $taskData->entityId = $expenProduct->getKey();
-        $taskData->description = $desc;
+        $desc                     = $this->generateTaskDescription($cart);
+        $taskData                 = new TaskDTO($cart->user->full_name, $cart->user->mobile);
+        $taskData->email          = $cart->user->email;
+        $taskData->userId         = $cart->user->id;
+        $taskData->entityType     = $expenProduct->getMorphClass();
+        $taskData->entityId       = $expenProduct->getKey();
+        $taskData->description    = $desc;
         $taskData->variableValues = ['source' => 'cart'];
-        $taskData->payload = ['timeToCall' => null, 'source' => "cart:{$cart->id}"];
+        $taskData->payload = [
+            'timeToCall' => null,
+            'source'     => "cart:{$cart->id}",
+        ];
 
         $task = resolve(TaskManager::class, ['task' => new Task()])
-            ->prepare($workflow, $taskData);
+            ->prepare($workflow, $taskData)
+        ;
         $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
@@ -187,7 +191,8 @@ class AbandonedCart extends Command
     {
         $mainItem = $cart->items
             ->sortByDesc('price')
-            ->first();
+            ->first()
+        ;
 
         return $mainItem?->entity;
     }
@@ -198,7 +203,8 @@ class AbandonedCart extends Command
             'این سبد در %s شامل آیتم‌های زیر ایجاد شده است:',
             to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i')
         );
-        /** @var \App\Modules\SalesFlow\Cart\Entities\CartItem $value */
+
+        /** @var CartItem $value */
         foreach ($cart->items as $key => $value) {
             $desc .= '<br /> ' . ($key + 1) . '- ';
             $desc .= sprintf(

@@ -122,7 +122,7 @@ class CoreServiceProvider extends ServiceProvider
             'theme-changer'              => ThemeChanger::class,
             'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
-            'setting-modules' => SettingModules::class,
+            'setting-modules'            => SettingModules::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
@@ -203,7 +203,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $translations = [
             'location' => 'Location/Resources/lang/',
-            'bpms' => 'BPMS/Resources/lang/',
+            'bpms'     => 'BPMS/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);

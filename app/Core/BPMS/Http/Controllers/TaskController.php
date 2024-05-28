@@ -21,7 +21,6 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
@@ -85,7 +84,8 @@ class TaskController
 
     public function create(Workflow $workflow, Task $task, Request $request)
     {
-        $validator   = TaskValidator::validateOrFail($request->all());
+        $validator = TaskValidator::validateOrFail($request->all());
+
         /** @var User $currentUser */
         $currentUser = UserService::user();
 
@@ -95,25 +95,26 @@ class TaskController
             $validator->get('email'),
             $validator->get('user'),
         );
-        $taskData                   = new TaskDTO($validator->get('full_name'), $mobile);
-        $taskData->email            = $validator->get('email');
-        $taskData->userId           = $user?->id;
-        $taskData->entityType       = $validator->get('entity_type');
-        $taskData->entityId         = $validator->get('entity_id');
-        $taskData->variableValues   = $validator->get('variable_values');
-        $taskData->description      = sprintf(
+        $taskData                 = new TaskDTO($validator->get('full_name'), $mobile);
+        $taskData->email          = $validator->get('email');
+        $taskData->userId         = $user?->id;
+        $taskData->entityType     = $validator->get('entity_type');
+        $taskData->entityId       = $validator->get('entity_id');
+        $taskData->variableValues = $validator->get('variable_values');
+        $taskData->description    = sprintf(
             'این تسک در تاریخ %s توسط %s بصورت دستی ایجاد شد.',
             nice_date(now()),
             $currentUser->full_name
         );
-        $taskData->stateId            = $validator->get('state');
+        $taskData->stateId          = $validator->get('state');
         $taskData->owner            = $validator->get('owner');
         $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
         $taskData->priority         = TaskPriority::from($validator->get('priority'));
         $taskData->creatorId        = $currentUser->id;
 
         $task = resolve(TaskManager::class, ['task' => $task])
-            ->prepare($workflow, $taskData);
+            ->prepare($workflow, $taskData)
+        ;
         $task->save();
         event(new ManuallyCreatedTask(
             $task,
@@ -142,13 +143,16 @@ class TaskController
         $taskData->entityType       = $validator->get('entity_type');
         $taskData->entityId         = $validator->get('entity_id');
         $taskData->variableValues   = $validator->get('variable_values');
-        $taskData->stateId            = $validator->get('state');
+        $taskData->stateId          = $validator->get('state');
         $taskData->owner            = $validator->get('owner');
         $taskData->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
         $taskData->priority         = TaskPriority::from($validator->get('priority'));
 
-        $task = resolve(TaskManager::class, ['task' => $task])
-            ->prepare($workflow, $taskData);
+        $task = resolve(TaskManager::class, [
+            'task' => $task,
+        ])
+            ->prepare($workflow, $taskData)
+        ;
         $task->save();
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));
 
@@ -183,13 +187,25 @@ class TaskController
         ];
 
         if ($importerState->getDuplicatedTasksCount() > 0) {
-            $messages[] = "{$importerState->getDuplicatedTasksCount()} تسک تکراری بود. شناسه ها: {$importerState->getImplodedDuplicatedTasksIds()}";
+            $messages[] = sprintf(
+                '%s تسک تکراری بود. شناسه ها: %s',
+                $importerState->getDuplicatedTasksCount(),
+                $importerState->getImplodedDuplicatedTasksIds()
+            );
         }
         if ($importerState->getInvalidTasksCount()) {
-            $messages[] = "{$importerState->getInvalidTasksCount()} تسک حاوی اطلاعات اشتباه بود. شناسه ها: {$importerState->getImplodedFailedTasksIds()}";
+            $messages[] = sprintf(
+                '%s تسک حاوی اطلاعات اشتباه بود. شناسه ها: %s',
+                $importerState->getInvalidTasksCount(),
+                $importerState->getImplodedFailedTasksIds()
+            );
         }
         if ($importerState->getFailedTasksCount()) {
-            $messages[] = "{$importerState->getFailedTasksCount()} تسک ذخیره نشد. شناسه ها: {$importerState->getImplodedFailedTasksIds()}";
+            $messages[] = sprintf(
+                '%s تسک ذخیره نشد. شناسه ها: %s',
+                $importerState->getFailedTasksCount(),
+                $importerState->getImplodedFailedTasksIds()
+            );
         }
 
         return JsonResponse::success(implode('<br />', $messages));

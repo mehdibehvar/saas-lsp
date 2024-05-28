@@ -92,9 +92,10 @@ class TaskValidator extends EntityValidator
         $taskData->email      = $this->get('email');
 
         $duplicatedTask = resolve(TaskRepository::class)
-            ->isThereATask($workflow, $taskData, $task?->id);
+            ->isThereATask($workflow, $taskData, $task?->id)
+        ;
         if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
-            $applicant = UserService::user();
+            $applicant     = UserService::user();
             $applicantName = $applicant?->full_name ?? $taskData->fullName;
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
             $this->setError(

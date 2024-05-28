@@ -18,17 +18,13 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
-use App\Core\BPMS\Criteria\RelatedTaskCriteria;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
-use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -43,7 +39,7 @@ use Illuminate\Support\Carbon;
  * @property string       $name_en
  * @property string       $name_fa
  * @property string       $banner_url
- * @property int          $max_duration in seconds
+ * @property int          $max_duration               in seconds
  * @property int          $expiration_days
  * @property WorkflowType $type
  * @property array        $allowed_initiators
@@ -100,7 +96,10 @@ class Workflow extends BaseModel
 
     public function getDistributionPlanOwnerCandidates()
     {
-        if (isset($this->relations['distributionPlanOwnerCandidates']) && $this->relations['distributionPlanOwnerCandidates']) {
+        if (
+            isset($this->relations['distributionPlanOwnerCandidates'])
+            && $this->relations['distributionPlanOwnerCandidates']
+        ) {
             return $this->relations['distributionPlanOwnerCandidates'];
         }
 
@@ -116,8 +115,12 @@ class Workflow extends BaseModel
     public function hasDistributionPlan(): bool
     {
         return $this->distribution_plan
-            && (($this->distribution_plan['algorithm_1'] ?? false) || ($this->distribution_plan['algorithm_2'] ?? false))
-            && ($this->distribution_plan['owner_candidates'] ?? false) && ($this->distribution_plan['hours'] ?? false);
+            && (
+                ($this->distribution_plan['algorithm_1'] ?? false)
+                || ($this->distribution_plan['algorithm_2'] ?? false)
+            )
+            && ($this->distribution_plan['owner_candidates'] ?? false)
+            && ($this->distribution_plan['hours'] ?? false);
     }
 
     public function defaultState(): ?WorkflowState
@@ -145,14 +148,17 @@ class Workflow extends BaseModel
 
     public function errorMessagesVariablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
     {
+
         return $this->variables
             ->when($isClientSide, static function ($query) use ($isClientSide) {
                 return $query->where('display_in_client_form', '=', $isClientSide);
             })
             ->map(static function ($item) use ($prefixKeys) {
+                $errorMessage = sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa);
+
                 // @var WorkflowVariable $item
                 return [
-                    "{$prefixKeys}{$item->normalizedName()}" => sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa),
+                    "{$prefixKeys}{$item->normalizedName()}" => $errorMessage,
                 ];
             })->collapse()->toArray()
         ;
@@ -164,7 +170,7 @@ class Workflow extends BaseModel
             return false;
         }
 
-        [$start, $end] = explode('-', $timeToCall);
+        list($start, $end) = explode('-', $timeToCall);
         foreach ($this->distribution_plan['hours'] as $day) {
             if (!isset($day['status']) || 1 !== $day['status']) {
                 continue;

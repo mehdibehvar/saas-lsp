@@ -86,7 +86,9 @@ class GatewayController
     public function selectDefault(Gateway $gateway)
     {
         // TODO: It is not possible to select the Snap gateway as the default gateway.
-        Gateway::query()->update(['is_default' => 0]);
+        Gateway::query()->update([
+            'is_default' => 0,
+        ]);
 
         $gateway->is_default = true;
         $gateway->save();

@@ -85,7 +85,7 @@ abstract class BaseRepository extends BaseRepo
         $this->queryWithAppliesAndFilter()->dd();
     }
 
-    public function when($value = null, callable $callback = null, callable $default = null): self
+    public function when($value = null, ?callable $callback = null, ?callable $default = null): self
     {
         $this->model = $this->model->when($value, $callback, $default);
 
@@ -128,7 +128,7 @@ abstract class BaseRepository extends BaseRepo
         $this->applyCriteria();
         $this->applyScope();
 
-        return (int)$this->model->update($attributes);
+        return (int) $this->model->update($attributes);
     }
 
     public function with($relations): self

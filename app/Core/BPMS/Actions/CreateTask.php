@@ -40,14 +40,17 @@ class CreateTask implements Action
         if (null === $actor) {
             return;
         }
-        $taskData        = new TaskDTO($actor->mobile, $actor->display_name);
-        $taskData->stateId = $actionEntity->id;
+        $taskData             = new TaskDTO($actor->mobile, $actor->display_name);
+        $taskData->stateId    = $actionEntity->id;
         $taskData->entityType = $eventEntity?->getMorphClass();
-        $taskData->entityId = $eventEntity?->getKey();
-        $taskData->creatorId = $actor->id;
-        $taskData->email = $actor->email;
-        $task            = resolve(TaskManager::class, ['task' => new Task()])
-            ->prepare($actionEntity->workflow, $taskData);
+        $taskData->entityId   = $eventEntity?->getKey();
+        $taskData->creatorId  = $actor->id;
+        $taskData->email      = $actor->email;
+        $task                 = resolve(TaskManager::class, [
+            'task' => new Task(),
+        ])
+            ->prepare($actionEntity->workflow, $taskData)
+        ;
         $task->save();
 
         event(new CreatedTask($task, $actor));

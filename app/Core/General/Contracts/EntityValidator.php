@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -138,7 +138,7 @@ abstract class EntityValidator
             return (int) $result;
         }
 
-        return is_string($result) ? html_anti_xss($result) : $result;
+        return \is_string($result) ? html_anti_xss($result) : $result;
     }
 
     public function only(array $keys): array

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -42,8 +42,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
 {
     public function __construct(
         private TaskRepository $taskRepository
-    )
-    {
+    ) {
     }
 
     public function handle($event): void
@@ -88,6 +87,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
                 );
                 $this->referTaskToManager($primaryTask, $finalSuccessState);
                 $this->updateTaskStateToSucceed($primaryTask, $finalSuccessState, $payment);
+
                 continue;
             }
             $task = $tasks->first();
@@ -157,10 +157,11 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             ->with(['workflow', 'owner'])
             ->where('entity_type', $item->entity_type)
             ->where('entity_id', $item->entity_id)
-            ->whereHas('workflow', function (Builder $query) {
+            ->whereHas('workflow', static function (Builder $query): void {
                 $query->where('type', '=', WorkflowType::Sale);
             })
-            ->get();
+            ->get()
+        ;
     }
 
     private function getPrimaryTaskAndDeleteDuplicateTasks(Collection $tasks): Task
@@ -174,7 +175,9 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             $followupDTO = (new FollowupDTO(FollowupType::AutoAction))
                 ->setPayload([
                     'duplicated_request_data' => array_filter(
-                        resolve(TaskManager::class, ['task' => $duplicatedTask])->customToArray()
+                        resolve(TaskManager::class, [
+                            'task' => $duplicatedTask,
+                        ])->customToArray()
                     ),
                 ])
                 ->setResult('یک تسک با مشخصات زیر بعد از خرید کاربر به دلیل تکراری بودن حذف شد.')
@@ -225,7 +228,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             'payment_id'             => $payment->id,
             'paid_at'                => $payment->verified_at,
             'income'                 => $payment->amount,
-            'state_id'               => $finalSuccessState->id ?? $task->state_id,
+            'state_id'               => $finalSuccessState->id                     ?? $task->state_id,
             'current_state_position' => $finalSuccessState->position ?? $task->current_state_position,
         ]);
     }

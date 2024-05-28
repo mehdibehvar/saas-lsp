@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -49,7 +49,7 @@ if (!function_exists('build_full_url')) {
     function build_full_url(string $baseUrl, ?string $path = null): string
     {
         $baseUrl = rtrim($baseUrl, '/') . '/';
-        if (is_null($path)) {
+        if (null === $path) {
             return $baseUrl;
         }
 
@@ -110,7 +110,7 @@ if (!function_exists('convert_seconds_to_persian_time')) {
 }
 
 if (!function_exists('to_jalali_date')) {
-    function to_jalali_date(string|Carbon $datetime, string $format = 'Y-m-d H:m')
+    function to_jalali_date(Carbon|string $datetime, string $format = 'Y-m-d H:m')
     {
         if (is_string($datetime)) {
             $datetime = Carbon::parse($datetime);
@@ -213,7 +213,7 @@ if (!function_exists('to_persian')) {
 }
 
 if (!function_exists('can')) {
-    function can(array|string $permission, User $user = null, string $guard = null): bool
+    function can(array|string $permission, ?User $user = null, ?string $guard = null): bool
     {
         if (!auth($guard)->check() && null === $user) {
             throw new LSPInvalidData('User is not login');
@@ -308,7 +308,7 @@ if (!function_exists('setting')) {
 
         try {
             return app('setting')->get($key, $default);
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 
             return $default;
@@ -430,7 +430,7 @@ if (!function_exists('deserializeKeyValue')) {
 }
 
 if (!function_exists('nice_price')) {
-    function nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
+    function nice_price(float|string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
@@ -441,7 +441,7 @@ if (!function_exists('nice_price')) {
 }
 
 if (!function_exists('summary_nice_price')) {
-    function summary_nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
+    function summary_nice_price(int | float | string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
@@ -528,7 +528,31 @@ if (!function_exists('new_label')) {
 if (!function_exists('number_to_en')) {
     function number_to_en($string): string
     {
-        return strtr((string)$string, array('۰'=>'0', '۱'=>'1', '۲'=>'2', '۳'=>'3', '۴'=>'4', '۵'=>'5', '۶'=>'6', '۷'=>'7', '۸'=>'8', '۹'=>'9', '٠'=>'0', '١'=>'1', '٢'=>'2', '٣'=>'3', '٤'=>'4', '٥'=>'5', '٦'=>'6', '٧'=>'7', '٨'=>'8', '٩'=>'9'));
+        return strtr(
+            (string) $string,
+            [
+                '۰' => '0',
+                '۱' => '1',
+                '۲' => '2',
+                '۳' => '3',
+                '۴' => '4',
+                '۵' => '5',
+                '۶' => '6',
+                '۷' => '7',
+                '۸' => '8',
+                '۹' => '9',
+                '٠' => '0',
+                '١' => '1',
+                '٢' => '2',
+                '٣' => '3',
+                '٤' => '4',
+                '٥' => '5',
+                '٦' => '6',
+                '٧' => '7',
+                '٨' => '8',
+                '٩' => '9',
+            ]
+        );
     }
 }
 
@@ -550,10 +574,10 @@ if (!function_exists('html_anti_xss')) {
         $purifierConfig->set(
             'URI.AllowedSchemes',
             [
-                "data"  => true,
-                "http"  => true,
-                "https" => true,
-                "file"  => true,
+                'data'  => true,
+                'http'  => true,
+                'https' => true,
+                'file'  => true,
             ]
         );
         $purifierConfig->set('Cache.DefinitionImpl', null);
@@ -566,30 +590,31 @@ if (!function_exists('html_anti_xss')) {
 if (!function_exists('safe_route')) {
     function safe_route($name, $parameters = [], $absolute = true): string
     {
-        if (!Route::has($name)){
-            return '#route-not-found-check-related-module?'.$name;
+        if (!Route::has($name)) {
+            return '#route-not-found-check-related-module?' . $name;
         }
-        return route($name,$parameters,$absolute);
+
+        return route($name, $parameters, $absolute);
     }
 }
 
 if (!function_exists('routes')) {
-    function routes():array
+    function routes(): array
     {
         return MenuProcessor::getInstance()->getFilteredMenus();
     }
 }
-
 
 if (!function_exists('sms_provider')) {
     function sms_provider(): SmsContext
     {
         $provider = config('services.sms.provider');
         $strategy = match ($provider) {
-            'sms.ir'     => new SmsIrStrategy(),
+            'sms.ir'    => new SmsIrStrategy(),
             'kavenegar' => new KavenegarStrategy(),
             default     => throw new \Exception('Strategy not found for this sms.'),
         };
+
         return new SmsContext($strategy);
 
     }
@@ -604,7 +629,7 @@ if (!function_exists('device_is_mobile')) {
 if (!function_exists('user_is_a_manager')) {
     function user_is_a_manager(?User $user = null): bool
     {
-        $user = $user ?? auth()->user();
+        $user ??= auth()->user();
 
         return UserPosition::isAManager($user);
     }
@@ -614,7 +639,7 @@ if (!function_exists('str_replace_start')) {
     function str_replace_start(string $search, string $replace, string $haystack)
     {
         $pos = strpos($haystack, $search);
-        if ($pos === 0) {
+        if (0 === $pos) {
             return substr_replace($haystack, $replace, $pos, strlen($search));
         }
 
