@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -35,7 +35,7 @@ abstract class Dispatcher
     private const maxTaskInOneHour = 7;
 
     public function __construct(
-        protected Task $task,
+        protected Task  $task,
         protected array $distributionPlan
     ) {
     }
@@ -55,26 +55,20 @@ abstract class Dispatcher
                         $query
                             ->orWhere(function (Builder $query): void {
                                 $query->whereNotNull('user_id')
-                                    ->where('user_id', '=', $this->task->user_id)
-                                ;
+                                    ->where('user_id', '=', $this->task->user_id);
                             })
                             ->orWhere(function (Builder $query): void {
                                 $query->whereNotNull('mobile')
-                                    ->where('mobile', '=', $this->task->mobile)
-                                ;
+                                    ->where('mobile', '=', $this->task->mobile);
                             })
                             ->orWhere(function (Builder $query): void {
                                 $query->whereNotNull('email')
-                                    ->where('email', '=', $this->task->email)
-                                ;
-                            })
-                        ;
-                    })
-                ;
+                                    ->where('email', '=', $this->task->email);
+                            });
+                    });
             })
             ->whereBetween('created_at', $dateRange->toArray())
-            ->orderByDesc('created_at')->first()
-        ;
+            ->orderByDesc('created_at')->first();
 
         return $followup?->task?->owner;
     }
@@ -86,7 +80,7 @@ abstract class Dispatcher
 
     protected function diagnosisOfTheNextFollowUpDate(DateRange $dateRange, int $followerId): Carbon
     {
-        $hour   = $this->getFollowerMostIdleHour($followerId, $dateRange);
+        $hour = $this->getFollowerMostIdleHour($followerId, $dateRange);
         $minute = $this->getFollowerMostIdleMinute(
             $followerId,
             new DateRange(
@@ -100,10 +94,10 @@ abstract class Dispatcher
 
     protected function getFollowerMostIdleHour(int $followerId, DateRange $dateRange): int
     {
-        $availableHours  = $this->availableHours($dateRange);
+        $availableHours = $this->availableHours($dateRange);
         $followerHourMap = $this->followerTasksMap($followerId, $dateRange, 'H');
         foreach ($availableHours as $hour) {
-            if (!\in_array($hour, array_keys($followerHourMap), true)) {
+            if (! \in_array($hour, array_keys($followerHourMap), true)) {
                 return (int) $hour;
             }
         }
@@ -113,9 +107,9 @@ abstract class Dispatcher
 
     protected function availableHours(DateRange $dateRange): array
     {
-        $hours      = [];
+        $hours = [];
         $startRange = clone $dateRange->start;
-        $endRange   = clone $dateRange->end;
+        $endRange = clone $dateRange->end;
         if ($startRange->isToday() && $startRange < now()->addHours($this->propagationDelay())) {
             $startRange = now()->addHours($this->propagationDelay());
         }
@@ -130,14 +124,14 @@ abstract class Dispatcher
     protected function getFollowerMostIdleMinute(int $followerId, DateRange $dateRange): int
     {
         $followerMinuteMap = $this->followerTasksMap($followerId, $dateRange, 'i');
-        $availableMinute   = $this->availableMinutes();
+        $availableMinute = $this->availableMinutes();
         if (empty($followerMinuteMap)) {
             // When the user has no tasks at this hour.
             return Arr::random($availableMinute);
         }
 
         foreach ($availableMinute as $minute) {
-            if (!\in_array($minute, array_keys($followerMinuteMap), true)) {
+            if (! \in_array($minute, array_keys($followerMinuteMap), true)) {
                 return $minute;
             }
         }
@@ -148,8 +142,8 @@ abstract class Dispatcher
     protected function availableMinutes(): array
     {
         $minutes = [];
-        $step    = 60 / self::maxTaskInOneHour;
-        $i       = $step;
+        $step = 60 / self::maxTaskInOneHour;
+        $i = $step;
         while ($i <= 60) {
             $minutes[] = (int) $i;
             $i += $step;
@@ -168,8 +162,7 @@ abstract class Dispatcher
             })
             ->onDateRange($dateRange)
             ->select(['next_followup_date'])
-            ->get()
-        ;
+            ->get();
 
         if ($followerTasks->isEmpty()) {
             return [];
@@ -182,8 +175,7 @@ abstract class Dispatcher
             ->map(static function ($item) {
                 return $item->count();
             })
-            ->toArray()
-        ;
+            ->toArray();
         asort($map);
 
         return $map;
@@ -200,30 +192,27 @@ abstract class Dispatcher
         $users = User::query()
             ->select(['id', 'display_name'])
             ->withCount([
-                'tasksToFollow as incoming_tasks_count' => static function (Builder $query) use ($dateRange): void {
-                    $newDateRange = new DateRange(now(), $dateRange->end);
-                    $query
-                        ->whereHas('state', static function (Builder $query): void {
-                            $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
-                        })
-                        ->onDateRange($newDateRange)
-                    ;
-                },
-            ])
+                            'tasksToFollow as incoming_tasks_count' => static function (Builder $query) use ($dateRange): void {
+                                $newDateRange = new DateRange(now(), $dateRange->end);
+                                $query
+                                    ->whereHas('state', static function (Builder $query): void {
+                                        $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+                                    })
+                                    ->onDateRange($newDateRange);
+                            },
+                        ])
             ->withCount([
-                'tasksToFollow as delayed_tasks_count' => static function (Builder $query): void {
-                    // To include delayed tasks
-                    $query
-                        ->whereHas('state', static function (Builder $query): void {
-                            $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
-                        })
-                        ->lessThanDate(now())
-                    ;
-                },
-            ])
+                            'tasksToFollow as delayed_tasks_count' => static function (Builder $query): void {
+                                // To include delayed tasks
+                                $query
+                                    ->whereHas('state', static function (Builder $query): void {
+                                        $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+                                    })
+                                    ->lessThanDate(now());
+                            },
+                        ])
             ->whereIn('id', $availableOwnerIds ?? $this->distributionPlan['owner_candidates'])
-            ->get()
-        ;
+            ->get();
 
         $users->each(static function ($user): void {
             // Applying the penalty factor for delayed tasks.
@@ -236,21 +225,21 @@ abstract class Dispatcher
 
     protected function availableDateRange(?Carbon $startAt = null): DateRange
     {
-        $now                 = $startAt ?? now();
-        $i                   = 0;
+        $now = $startAt ?? now();
+        $i = 0;
         $preferredTimeToCall = $this->getPreferredTimeToCall();
         while ($i < 7) {
-            $day                = (0 !== $i) ? $now->addDay() : $now;
+            $day = (0 !== $i) ? $now->addDay() : $now;
             $availableRangeTime = $this->distributionPlan['hours'][strtolower($day->format('l'))] ?? null;
 
-            if (!$availableRangeTime || ($availableRangeTime['status'] ?? null) !== 1) {
+            if (! $availableRangeTime || ($availableRangeTime['status'] ?? null) !== 1) {
                 ++$i;
 
                 continue;
             }
 
-            if (!empty($preferredTimeToCall)) {
-                list($startPreferred, $endPreferred) = explode('-', $preferredTimeToCall);
+            if (! empty($preferredTimeToCall)) {
+                [$startPreferred, $endPreferred] = explode('-', $preferredTimeToCall);
                 if ($endPreferred < $availableRangeTime['start']) {
                     ++$i;
 
@@ -290,35 +279,35 @@ abstract class Dispatcher
 
     protected function getPreferredTimeToCall(): ?string
     {
-        if (!isset($this->task->payload['timeToCall']) || empty($this->task->payload['timeToCall'])) {
+        if (empty($this->task->payload->timeToCall)) {
             return null;
         }
 
-        if ($this->task->workflow->isTimeToCallOutOfRange($this->task->payload['timeToCall'])) {
+        if ($this->task->workflow->isTimeToCallOutOfRange($this->task->payload->timeToCall)) {
             return null;
         }
 
-        return $this->task->payload['timeToCall'];
+        return $this->task->payload->timeToCall;
     }
 
     protected function referToFollower(User $referTo, Carbon $nextFollowupDate): bool
     {
         $preferredTimeToCall = $this->getPreferredTimeToCall();
-        if (!empty($preferredTimeToCall)) {
+        if (! empty($preferredTimeToCall)) {
             $preferredTimeToCall = str_replace('-', ' الی ', $preferredTimeToCall);
-            $preferredTimeToCall = sprintf('ساعت ترجیحی تماس با کاربر %s می باشد.', $preferredTimeToCall) . '<br />';
+            $preferredTimeToCall = sprintf('ساعت ترجیحی تماس با کاربر %s می باشد.', $preferredTimeToCall).'<br />';
         }
 
-        $followupDTO = (new FollowupDTO(FollowupType::Refer))
-            ->setResult($preferredTimeToCall . sprintf(
-                'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
-                $referTo->display_name
-            ))
-            ->setNextFollowupDate($nextFollowupDate)
-            ->setReferToId($referTo->id)
-        ;
+        $followupDTO = new FollowupDTO(FollowupType::Refer);
+        $followupDTO->result = $preferredTimeToCall.sprintf(
+            'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
+            $referTo->display_name
+        );
+        $followupDTO->nextFollowupDate = $nextFollowupDate;
+        $followupDTO->referToId = $referTo->id;
         $followup = $this->task->prepareFollowup($followupDTO);
         $followup->save();
+
         $this->task->owner_id = $referTo->id;
 
         return $this->task->save();

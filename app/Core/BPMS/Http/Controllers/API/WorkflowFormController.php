@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Controllers\API;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
@@ -60,10 +61,10 @@ class WorkflowFormController
         $taskData->entityId       = $validator->get('entity_id');
         $taskData->variableValues = $validator->get('variable_values');
         $taskData->description    = $validator->get('description');
-        $taskData->payload        = [
-            'timeToCall' => $validator->get('time2call'),
-            'source'     => $validator->get('source'),
-        ];
+        $taskData->payload = new TaskPayloadObject(
+            $validator->get('source', 'فرم مشاوره محصولات آموزشی'),
+            $validator->get('time2call')
+        );
 
         $task = resolve(TaskManager::class, ['task' => $task])
             ->prepare($workflow, $taskData);

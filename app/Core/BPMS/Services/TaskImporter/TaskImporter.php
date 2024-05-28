@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -139,7 +140,11 @@ class TaskImporter
         $taskData->description               = $record['description']                 ?? null;
         $taskData->priority                  = $record['priority']                    ?? null;
         $taskData->variableValues            = $record['variable_values']             ?? null;
-        $taskData->payload                   = $record['payload']                     ?? null;
+        $payloadData = new TaskPayloadObject(
+            $record['payload']['source'] ?? 'ثبت دستی',
+            $record['payload']['timeToCall'] ?? null
+        );
+        $taskData->payload = $payloadData->setOtherData($record['payload'] ?? []);
         $taskData->paymentId                 = $record['cart_id']                     ?? null;
         $taskData->paidAt                    = $record['paid_at']                     ?? null;
         $taskData->income                    = $record['income']                      ?? null;

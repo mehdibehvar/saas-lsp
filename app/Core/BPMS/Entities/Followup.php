@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Database\Factories\FollowupFactory;
+use App\Core\BPMS\Entities\Casts\FollowupPayload;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
@@ -39,7 +40,7 @@ use Illuminate\Support\Carbon;
  * @property string          $result
  * @property FollowupType    $type
  * @property FollowupChannel $channel
- * @property array           $payload
+ * @property \App\Core\BPMS\Entities\ValueObjects\FollowupPayloadObject $payload
  * @property Carbon          $next_followup_date
  * @property Carbon          $created_at
  * @property Carbon          $updated_at
@@ -63,7 +64,7 @@ class Followup extends BaseModel
         'channel'             => FollowupChannel::class,
         'type'                => FollowupType::class,
         'success_probability' => SuccessProbability::class,
-        'payload'             => 'array',
+        'payload'             => FollowupPayload::class,
     ];
 
     protected $dates = ['next_followup_date'];

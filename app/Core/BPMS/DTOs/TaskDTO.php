@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\DTOs;
 
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Enums\TaskPriority;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
@@ -33,7 +34,7 @@ class TaskDTO implements Arrayable
 
     public ?int $entityId = null;
 
-    public ?array $payload = [];
+    public TaskPayloadObject $payload;
 
     public ?int $stateId = null;
 
@@ -71,6 +72,7 @@ class TaskDTO implements Arrayable
         public readonly string $fullName,
         public readonly string $mobile
     ) {
+        $this->payload = new TaskPayloadObject('ثبت دستی');
     }
 
     public function toArray()

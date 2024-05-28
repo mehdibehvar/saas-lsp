@@ -19,6 +19,7 @@ namespace App\Console\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Events\CreatedTask;
@@ -172,10 +173,7 @@ class AbandonedCart extends Command
         $taskData->entityId       = $expenProduct->getKey();
         $taskData->description    = $desc;
         $taskData->variableValues = ['source' => 'cart'];
-        $taskData->payload = [
-            'timeToCall' => null,
-            'source'     => "cart:{$cart->id}",
-        ];
+        $taskData->payload = new TaskPayloadObject("cart:{$cart->id}");
 
         $task = resolve(TaskManager::class, ['task' => new Task()])
             ->prepare($workflow, $taskData)

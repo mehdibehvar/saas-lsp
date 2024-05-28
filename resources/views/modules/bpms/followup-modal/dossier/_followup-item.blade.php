@@ -6,11 +6,11 @@
                      src="{{ $followup->creator_avatar }}">
             </div>
             <div class="list-col">
-                    <span class="title">{{ $followup->type->toPersian() }}
-                        @isset($followup->payload['channels'])
-                            <span> ({{ $followup->payload['channels'][0] }})</span>
-                        @endisset
-                    </span>
+                <span class="title">{{ $followup->type->toPersian() }}
+                    @if(!empty($followup->channel))
+                        <span class="sm fs-12 text-secondary-70"> ({{ $followup->channel->toPersian() }})</span>
+                    @endif
+                </span>
                 <div class="header gap-2">
                     <div class="workflow-states without-icon sm fs-12">
                         <span style="font-size: 10px;--theme: var(--primary-10);white-space: nowrap;overflow: hidden;max-width: 145px;justify-content: start;padding-right: 10px;">

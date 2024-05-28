@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;
+use App\Core\BPMS\Entities\Casts\TaskPayload;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
@@ -58,7 +59,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property SuccessProbability   $current_success_probability
  * @property bool                 $under_review
  * @property array                $variable_values
- * @property array                $payload
+ * @property \App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject $payload
  * @property int                  $payment_id
  * @property int                  $income
  * @property int                  $seconds_to_done
@@ -106,7 +107,7 @@ class Task extends BaseModel
         'priority'                    => TaskPriority::class,
         'current_success_probability' => SuccessProbability::class,
         'variable_values'             => 'array',
-        'payload'                     => 'array',
+        'payload'                     => TaskPayload::class,
         'under_review'                => 'boolean',
     ];
 
