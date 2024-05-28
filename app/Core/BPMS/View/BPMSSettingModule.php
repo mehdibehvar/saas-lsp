@@ -4,10 +4,16 @@ namespace App\Core\BPMS\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Http\Filters\SmsCodeFilter;
+use App\Core\Notify\Repositories\SmsCodeRepository;
 use App\Core\Platform\Contracts\ModuleSettings;
 
 class BPMSSettingModule implements ModuleSettings
 {
+
+    public function __construct(public SmsCodeRepository $smsCodeRepository)
+    {
+    }
+
     public function tabs(): array
     {
         return [
@@ -18,11 +24,10 @@ class BPMSSettingModule implements ModuleSettings
     public function content(): string
     {
         $module = 'crm';
-        $smsCodes = (new SmsCodeFilter())
-            ->select()
-            ->with(['entity'])
+        $smsCodes = $this->smsCodeRepository
             ->latest()
-            ->get();
+            ->get()
+        ;
 
         return WebResponse::viewRender(
             'modules.bpms.content-setting',

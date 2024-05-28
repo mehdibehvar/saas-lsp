@@ -68,6 +68,7 @@ class CheckSmsCodeNotification extends Command
                 if ('' !== $code) {
                     $smsCode = $this->smsCodeRepository->where('code', $code)->first();
                     if (null !== $smsCode) {
+                        $smsCode->increment('recieved_count');
                         if ($smsCode->target_event === 'create_task'){
                             $this->generateTask($smsCode, $message, $workflow);
                         }

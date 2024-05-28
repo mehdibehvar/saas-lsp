@@ -8,7 +8,7 @@
             <input type="number" name="code" placeholder="کد">
             <input type="text" name="description" placeholder="توضیحات">
             <input type="hidden" name="entity_type" value="lms_products">
-            <select name="entity_id" class="select2-standard"
+            <select name="entity_id" data-placeholder="انتخاب محصول" class="select2-standard mx-2"
                     data-ajax-url="{{ safe_route('lms.product.getForSelect') }}">
             </select>
             <button type="submit" class="text-primary">ذخیره</button>
@@ -22,7 +22,9 @@
         @forelse($smsCodes as $sms)
             @relativeInclude('setting-partials._setting-sms-code-form')
         @empty
-            آیتمی یافت نشد!
+            <div class="alert alert-info">
+                آیتمی یافت نشد!
+            </div>
         @endforelse
     </div>
 </div>
