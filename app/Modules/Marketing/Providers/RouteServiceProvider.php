@@ -3,11 +3,15 @@
 namespace App\Modules\Marketing\Providers;
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
+use App\Providers\RouteServiceProvider as ServiceProvider;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 class RouteServiceProvider extends ServiceProvider
 {
+    protected $mapRoutesModule = [
+        'Campaign' => ['v3'],
+    ];
+
     public function boot()
     {
         parent::boot();

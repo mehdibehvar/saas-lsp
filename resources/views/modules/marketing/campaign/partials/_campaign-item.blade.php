@@ -1,4 +1,4 @@
-<div class="list-row">
+<div class="list-row" data-campaign-id="{{ $campaign->id }}">
     <div class="content">
         <div class="scrollable">
             <div class="list-col md">
@@ -9,14 +9,15 @@
                 @if($coupon = $campaign->findPrimaryCoupon())
                     <span class="title fa-number">%{{ $coupon->value }} تخفیف</span>
                 @endif
-                <span class="subtitle fa-number">12 لینک کوتاه</span>
+                <span class="subtitle fa-number">{{$campaign->shortLinks?->count() ?? 0}} لینک کوتاه</span>
             </div>
         </div>
-        <div class="list-col sm justify-content-end align-items-end">
-            <span class="subtitle sm">از {{ nice_date($campaign->starts_at) }}</span>
-            <span class="subtitle sm">تا {{ nice_date($campaign->ends_at) }}</span>
+        <div class="list-col lg justify-content-end align-items-start">
+            <span
+                class="subtitle sm">از {{ nice_date($campaign->starts_at) }} تا {{ nice_date($campaign->ends_at) }}</span>
         </div>
-        <input class="switch row-icon ms-2" type="checkbox" data-jsc="ajax-request-onChange" data-after-success="refresh"
+        <input class="switch row-icon ms-2" type="checkbox" data-jsc="ajax-request-onChange"
+               data-after-success="refresh"
                data-ajax='{"route":"{{ safe_route('marketing.campaign.toggleActive', ['campaign' => $campaign->id, '_method' => 'put']) }}"}'
                name="is_active" {{ $campaign->is_active ? 'checked' : ''  }}>
         <a href="{{ safe_route('marketing.campaign.edit', $campaign->id) }}"
@@ -28,7 +29,7 @@
 
     <div class="footer details" style="display: none;">
         <div class="mt-3">
-            <x-campaign-details :campaign="$campaign" />
+            @relativeInclude('_campaign-item-detail')
         </div>
     </div>
 </div>

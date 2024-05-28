@@ -2,8 +2,6 @@
 
 namespace App\Modules\Marketing\Providers;
 
-use App\Modules\Marketing\Campaign\View\CampaignDetails;
-use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class MarketingServiceProvider extends ServiceProvider
@@ -17,8 +15,6 @@ class MarketingServiceProvider extends ServiceProvider
         $this->registerConfig();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         $this->loadMigrations();
-
-        Blade::component(CampaignDetails::class, 'campaign-details');
     }
 
     public function register()

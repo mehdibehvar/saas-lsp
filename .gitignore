@@ -38,3 +38,4 @@ _ide_helper.php
 queue.pid
 
 /config/client
+switcher-databases.php

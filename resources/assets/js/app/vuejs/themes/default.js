@@ -25,6 +25,7 @@ const app = createApp({
         'v-widget-manager': defineAsyncComponent(() => import('@/modules/dashboard/js/WidgetManager.vue')),
         'v-ckeditor': defineAsyncComponent(() => import('@/ckeditor.vue')),
         'v-lottory': defineAsyncComponent(() => import('@/Lottory.vue')),
+        'v-loading': defineAsyncComponent(() => import('@/Loading.vue')),
     },
 });
 app.use(Toast, {});

@@ -43,6 +43,7 @@ use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
 use App\Core\ShortLink\Console\UpdateShortLink;
+use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\CMS\Services\HookFileHashMakerService;
@@ -71,6 +72,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(AutoActionPoliciesServiceProvider::class);
         $this->app->register(BIServiceProvider::class);
         $this->app->register(LanguageServiceProvider::class);
+        $this->app->register(ShortLinkServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
