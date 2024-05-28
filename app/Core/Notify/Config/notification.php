@@ -20,6 +20,7 @@ return [
     'chunk_size'            => env('NOTIFICATION_CHUNK_SIZE', 100),
     'last_try_time_in_hour' => env('NOTIFICATION_LAST_TRY_TIME_IN_HOUR', 24),
     'max_try_count'         => env('NOTIFICATION_MAX_TRY_COUNT', 3),
+    'default_unseen_count'  => env('NOTIFICATION_DEFAULT_UNSEEN_COUNT', 100),
     'telegram_bot_token'    => env('TELEGRAM_BOT_TOKEN'),
     'sms' => [
         'url'      => '',

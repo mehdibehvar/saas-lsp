@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,16 +25,17 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\SMSChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
-use InvalidArgumentException;
-use Kavenegar\Laravel\Facade as Kavenegar;
+use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
+use App\Core\Notify\Strategies\Sms\SmsContext;
+use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 {
-    private int|string $sender;
+    private SmsContext $smsContext;
 
     public function __construct()
     {
-        $this->sender = config('kavenegar.general_sender_number');
+        $this->smsContext = sms_provider();
     }
 
     public function send(
@@ -51,8 +52,8 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
         SMSTemplateInterface                           $template
     ): bool {
         $mobile = $this->getMobile($notification);
-        if (! CustomValidator::isMobileValid($mobile)) {
-            throw new InvalidArgumentException('The mobile entered is not valid');
+        if (!CustomValidator::isMobileValid($mobile)) {
+            throw new \InvalidArgumentException('The mobile entered is not valid');
         }
 
         return match ($template->type()) {
@@ -70,16 +71,16 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     private function sendForLocalTemplate(string $mobile, string $message): bool
     {
-        Kavenegar::send($this->sender, $mobile, $message);
+        $this->smsContext->send($mobile, $message);
 
         return true;
     }
 
     private function sendForOnlineTemplate(string $mobile, string $identifier, array $vars): bool
     {
-        $vars = array_values($vars);
+        $vars   = array_values($vars);
         $tokens = [];
-        for ($i = 0; $i <= 4; $i++) {
+        for ($i = 0; $i <= 4; ++$i) {
             $tokens[$i] = null;
 
             if (isset($vars[$i])) {
@@ -87,16 +88,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
             }
         }
 
-        Kavenegar::VerifyLookup(
-            $mobile,
-            $tokens[0],
-            $tokens[1],
-            $tokens[2],
-            $identifier,
-            null,
-            $tokens[3],
-            $tokens[4]
-        );
+        $this->smsContext->verify($mobile, $tokens);
 
         return true;
     }

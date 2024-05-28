@@ -7,22 +7,19 @@
 @endsection
 @section('content')
     <div class="dash-content p-stable">
-        <section>
+        <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
-                <div class="item active">
-                    <i class="icon si-gear-2"></i>
-                    <div class="text">
-                        <span class="title">تنظیمات ماژول {{ $modules[$module] ?? '' }}</span>
-                    </div>
-                </div>
+                @relativeInclude('partials._setting-tab', ['isActive' => true, 'title' => 'تنظیمات ماژول ' . ($modules[$module] ?? '')])
+                <x-setting-modules :module="$module" type="tab"></x-setting-modules>
             </div>
-            <div class="content padding">
+            <div class="tab-content padding active">
                 @if(!$settings->isEmpty())
                     @relativeInclude('partials._setting-form')
                 @else
                     <p class="alert bg-warning sm">در حال حاضر برای ماژول {{ $modules[$module] ?? '' }} تنظیماتی وجود ندارد.</p>
                 @endif
             </div>
+            <x-setting-modules :module="$module" type="content"></x-setting-modules>
         </section>
     </div>
 @endsection
