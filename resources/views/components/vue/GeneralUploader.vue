@@ -47,7 +47,7 @@ const fileInput = ref(null);
 const uploadPercent = ref(0);
 const emit = defineEmits(["updateAttachments"]);
 const { uploadedList, previewUrl, checkIsInCurrent, setPreviewUrl, deleteItem, changeStatus } = useGeneralUploader(file);
-const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading,isLoadingListRow, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
+const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading, isLoadingListRow, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
 
 const setFile = (newFile) => {
     file.value = newFile;
@@ -152,6 +152,11 @@ onMounted(() => {
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
+            <!-- <div v-if="!hasUploadBtn" class="buttons">
+                <button type="button" @click="deleteItem(attachments[0].id)" class="p-1">
+                    <i class="icon si-trash delete-icon text-danger"></i>
+                </button>
+            </div> -->
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
             <input v-if="!simpleUploader" v-model="title" type="text" name="title" placeholder="عنوان">
