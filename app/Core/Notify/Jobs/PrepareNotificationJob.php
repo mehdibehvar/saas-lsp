@@ -56,8 +56,11 @@ class PrepareNotificationJob implements ShouldQueue
         if ($recipients->isEmpty()) {
             return;
         }
-        $this->notificationItem->recipients()->createMany($recipients);
-        $this->createQueueForRecipients($this->notificationItem->recipients);
+        $this->createQueueForRecipients(
+            $this->notificationItem
+                ->recipients()
+                ->createMany($recipients)
+        );
     }
 
     public function addRecipient(
@@ -65,7 +68,7 @@ class PrepareNotificationJob implements ShouldQueue
         NotificationRecipientDto $recipient,
         ?Carbon                  $sendAt = null
     ): void {
-        if ($this->existsRecipient($recipient)) {
+        if ($this->existsRecipient($recipients, $recipient)) {
             return;
         }
         $recipients->add([
@@ -81,15 +84,13 @@ class PrepareNotificationJob implements ShouldQueue
         ]);
     }
 
-    public function existsRecipient(NotificationRecipientDto $recipient): bool
+    public function existsRecipient(BaseCollection $recipients, NotificationRecipientDto $recipient): bool
     {
-        return NotificationRecipient::query()
-            ->where('notification_id', '=', $this->notification->id)
-            ->where('notification_item_id', '=', $this->notificationItem->id)
+        return $recipients
             ->where('user_id', '=', $recipient->getUserId())
             ->where('email', '=', $recipient->getEmail())
             ->where('mobile', '=', $recipient->getMobile())
-            ->exists();
+            ->first() !== null;
     }
 
     private function createQueueForRecipients(Collection $recipients): void
