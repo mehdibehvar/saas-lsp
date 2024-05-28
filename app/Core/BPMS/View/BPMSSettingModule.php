@@ -17,7 +17,10 @@ class BPMSSettingModule implements ModuleSettings
     public function tabs(): array
     {
         return [
-            ['title' => 'کدهای پیامکی'],
+            [
+                'title' => 'کدهای پیامکی',
+                'tab'=> 'sms-code'
+            ],
         ];
     }
 

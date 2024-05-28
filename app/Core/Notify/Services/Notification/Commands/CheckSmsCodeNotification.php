@@ -101,10 +101,12 @@ class CheckSmsCodeNotification extends Command
             ->setPayload([
                 'timeToCall'               => null,
                 'notification_sms_code_id' => $smsCode->id,
-                'source'                   => $smsCode->code,
-                'description'              => $smsCode->description,
-                'entity_id'                => $smsCode->entity_id,
-                'entity_type'              => $smsCode->entity_type,
+                'source'                   => "notification_sms_codes:{$smsCode->id}",
+                'description'              => sprintf(
+                    'این تسک در تاریخ %s به دلیل مطابقت پیدا کردن با اس ام اس کد %s بصورت خودکار توسط سیستم ثبت شد.',
+                    nice_date(now(), '%d %B Y ساعت H:i'),
+                    $smsCode->code
+                ),
             ]);
 
         $user = $this->userRepository->where('mobile', '%' . $mobile . '%', 'like')
