@@ -16,8 +16,9 @@ const checkMimeType = computed(() => {
     return 'img';
   } else if (mimeType.value.startsWith('video/')) {
     return 'video';
+  } else if (mimeType.value.startsWith('audio/')) {
+    return 'audio';
   } else if (mimeType.value.startsWith('application/')) {
-    console.log(mimeType.value);
     return 'doc';
   } else {
     return 'none'
@@ -32,6 +33,7 @@ const checkMimeType = computed(() => {
     <img :src="thumbPdfUrl" :alt="attachment.title" :class="className" />
   </a>
   <img v-if="checkMimeType === 'img'" class="lg" :class="className" :src="attachment.url?attachment.url:thumbnailUrl" :alt="attachment.title" />
+  <img v-if="checkMimeType === 'audio'" class="lg" :class="className" :src="padcastImg" :alt="attachment.title" />
 </template>
 
 <style scoped lang="scss">

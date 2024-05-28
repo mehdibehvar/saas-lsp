@@ -40,13 +40,14 @@ const props = defineProps({
 const vtoast = useToast();
 const uploadUrl = ref('');
 const file = ref(null);
+const showSkeleton = ref(false);
 const title = ref('');
 const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
 const emit = defineEmits(["updateAttachments"]);
 const { uploadedList, previewUrl, checkIsInCurrent, setPreviewUrl, deleteItem, changeStatus } = useGeneralUploader(file);
-const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
+const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading,isLoadingListRow, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
 
 const setFile = (newFile) => {
     file.value = newFile;
@@ -138,15 +139,16 @@ onMounted(() => {
     if (!props.uniqueId) {
         fetchAttachmentsList();
     } else {
-        isLoading.value = false;
+        showSkeleton.value = true
     }
 })
 </script>
 <template>
     <div class="upload-component">
         <div v-if="hasPreview" class="uploaded-file-frame">
-            <Loading v-if="isLoading" :active="true" :can-cancel="false" class="d-flex justify-content-center p-2"
-                :is-full-page="false" :backgroundColor="'var(--primary-50)'" :color="'#1a77f3'" />
+            <Loading v-if="isLoading && !showSkeleton" :active="true" :can-cancel="false"
+                class="d-flex justify-content-center p-2" :is-full-page="false" :backgroundColor="'var(--primary-50)'"
+                :color="'#1a77f3'" />
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
@@ -206,7 +208,7 @@ onMounted(() => {
             </div>
         </div>
         <!-- ////list row section -->
-        <ListRow :isLoading="isLoading" :currentIdLoading="currentIdLoading" :attachments="attachments"
+        <ListRow :isLoading="isLoadingListRow" :currentIdLoading="currentIdLoading" :attachments="attachments"
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
             @updateSingleAttachment="handleChangeMediaStatus" @updateListTitle="updateListTitle" />
     </div>
