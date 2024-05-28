@@ -55,6 +55,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
             'stats' => [
                 'file_downloads_sum'    => to_persian((string) $this->resource->file_downloads_sum),
                 'lead_count'            => to_persian((string) $this->resource->lead_count),
+                'today_lead_count'            => to_persian((string) $this->resource->today_lead_count),
                 'new_users_count'       => to_persian((string) $this->resource->new_users_count),
                 'views'                 => to_persian((string) $this->resource->views),
                 'conversion_rate'       => (0 !== $this->resource->lead_count)
