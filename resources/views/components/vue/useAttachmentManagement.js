@@ -7,16 +7,19 @@ import { useToast } from 'vue-toastification';
 export default function useAttachmentManagement(entityType, entityId,collectionName) {
   const attachments = ref([]);
   const isLoading = ref(true);
+  const isLoadingListRow = ref(false);
   const vtoast = useToast();
   const confirm = useConfirm();
   const currentIdLoading=ref([])
   const fetchAttachmentsList = async () => {
     try {
       isLoading.value = true;
+      isLoadingListRow.value=true;
       const response = await get(`/admin/v3/core/media/list/${entityType}/${entityId}${collectionName?`?collection_name=${collectionName}`:''}`);
       if (response.status) {
         attachments.value = response.result;
         isLoading.value = false;
+        isLoadingListRow.value=false;
       } else {
         vtoast.error(response.message.text || "خطایی رخ داده است");
       }
@@ -24,6 +27,7 @@ export default function useAttachmentManagement(entityType, entityId,collectionN
       vtoast.error("خطایی رخ داده است");
     } finally {
       isLoading.value = false;
+      isLoadingListRow.value=false;
     }
   };
 
@@ -105,7 +109,7 @@ const handleChangeMediaStatus = async (attachment) => {
 
 
   return {
-    attachments,
+    attachments,isLoadingListRow,
     isLoading,
     currentIdLoading,
     fetchAttachmentsList,

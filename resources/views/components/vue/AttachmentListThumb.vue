@@ -33,7 +33,6 @@ const checkMimeType = computed(() => {
   } else if (mimeType.value.startsWith('video/')) {
     return 'video';
   } else if (mimeType.value.startsWith('application/')) {
-    console.log(mimeType.value);
     return 'doc';
   } else {
     return 'none'
