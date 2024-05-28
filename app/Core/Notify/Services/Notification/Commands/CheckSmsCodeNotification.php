@@ -94,7 +94,11 @@ class CheckSmsCodeNotification extends Command
         $taskData = (new TaskDTO('', $mobile))
             ->setEntityType($smsCode->entity_type)
             ->setEntityId($smsCode->entity_id)
-            ->setDescription('توضیحات تسک')
+            ->setDescription(sprintf(
+                'این تسک در تاریخ %s به دلیل مطابقت پیدا کردن با اس ام اس کد %s بصورت خودکار توسط سیستم ثبت شد.',
+                nice_date(now(), '%d %B Y ساعت H:i'),
+                $smsCode->code
+            ))
             ->setVariableValues([
                 'source' => 'sms-code',
             ])
@@ -102,11 +106,6 @@ class CheckSmsCodeNotification extends Command
                 'timeToCall'               => null,
                 'notification_sms_code_id' => $smsCode->id,
                 'source'                   => "notification_sms_codes:{$smsCode->id}",
-                'description'              => sprintf(
-                    'این تسک در تاریخ %s به دلیل مطابقت پیدا کردن با اس ام اس کد %s بصورت خودکار توسط سیستم ثبت شد.',
-                    nice_date(now(), '%d %B Y ساعت H:i'),
-                    $smsCode->code
-                ),
             ]);
 
         $user = $this->userRepository->where('mobile', '%' . $mobile . '%', 'like')
