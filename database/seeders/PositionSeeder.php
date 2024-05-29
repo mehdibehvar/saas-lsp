@@ -586,35 +586,35 @@ class PositionSeeder extends Seeder
             ]
         );
         Role::query()->updateOrCreate(
-            ['name_en' => 'crm_manager'],
+            ['name_en' => 'bpms_manager'],
             [
                 'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
                 'level'       => RoleLevel::Manager,
             ]
         );
         Role::query()->updateOrCreate(
-            ['name_en' => 'crm_supervisor'],
+            ['name_en' => 'bpms_supervisor'],
             [
                 'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
                 'level'       => RoleLevel::Supervisor,
             ]
         );
         Role::query()->updateOrCreate(
-            ['name_en' => 'crm_editor'],
+            ['name_en' => 'bpms_editor'],
             [
                 'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
                 'level'       => RoleLevel::Editor,
             ]
         );
         Role::query()->updateOrCreate(
-            ['name_en' => 'crm_author'],
+            ['name_en' => 'bpms_author'],
             [
                 'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
                 'level'       => RoleLevel::Author,
             ]
         );
         Role::query()->updateOrCreate(
-            ['name_en' => 'crm_reader'],
+            ['name_en' => 'bpms_reader'],
             [
                 'permissions' => ["menu", "read", "list"],
                 'level'       => RoleLevel::Reader,
