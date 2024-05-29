@@ -11,7 +11,7 @@ use App\Models\Contracts\BaseModelContract;
 
 class TaskPolicy extends Policy
 {
-    protected string $module = 'bpms';
+    protected string $module = 'crm';
 
     public function delete(User $user, BaseModelContract $entity): AccessResponse
     {
