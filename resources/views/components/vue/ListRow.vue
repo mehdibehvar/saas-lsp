@@ -67,7 +67,7 @@ const handleClose=()=>{
                     <template v-else>
                         <AttachmentListThumb :attachment="item" className="list-row-image" />
                     </template>
-                    <div class="list-col flex-grow-1">
+                    <div class="list-col flex-grow-1 me-2">
                         <span title="(۲۰ اسفند ۱۴۰۲)">{{ item.title ? item.title : item.original_name}}</span>
                         <div class="options ha-show">
                             <span class="text-danger-dark" type="button" @click="handleDeleteItem(item.id)">پاک
