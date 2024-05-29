@@ -17,14 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Resources\API\V1;
 
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Entities\NotificationRecipient;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use JsonSerializable;
 
 /**
- * @property NotificationUser $resource
+ * @property NotificationRecipient $resource
  */
 class NotificationUserResource extends JsonResource
 {

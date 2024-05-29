@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,22 +23,18 @@ use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastSevenDays;
 use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastThirtyDays;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\General\Utilities\TextVariableInjector;
-use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationTiming;
-use App\Core\Notify\DTOs\RejectFor;
-use App\Core\Notify\DTOs\SendToDto;
+use App\Core\Notify\DTOs\RecipientSelectorDto;
 use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\MassNotification as MassNotificationModel;
-use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Enums\TimingType;
+use App\Core\Notify\Http\Transformers\MassJsonTransformer;
 use App\Core\Notify\Http\Transformers\MassNotificationTransformer;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
-use App\Core\Notify\Http\Transformers\MassJsonTransformer;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
-use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Validators\MassNotificationValidator;
 use App\Core\Notify\Validators\TestMassNotificationValidator;
 use App\Core\User\Facades\UserService;
@@ -52,7 +48,8 @@ class MassNotificationController extends Controller
     {
         $currentUser = UserService::user();
         $massNotifications = MassNotification::query()
-            ->with(['creator', 'notification', 'notification.notifiers', 'notification.items'])
+            ->with(['creator', 'notification', 'notification.recipients', 'notification.items'])
+            ->latest()
             ->paginate((int) $request->get('p', config('pagination.default_per_page')));
         $massNotifications = MassNotificationTransformer::collection($request, $massNotifications);
 
@@ -105,19 +102,19 @@ class MassNotificationController extends Controller
             $validator->get('bundle_size'),
             $validator->get('bundle_delay'),
         );
-        $sendTo = (new SendToDto)
+        $sendTo = (new RecipientSelectorDto())
             ->setBatches($validator->get('send_to_batches', []))
             ->setUserIds($validator->get('send_to_user_ids', []));
-        $rejectFor = (new RejectFor)
-            ->setBatches($validator->get('except_batches'))
-            ->setUserIds($validator->get('except_user_ids'));
+        $rejectFor = (new RecipientSelectorDto())
+            ->setBatches($validator->get('except_batches', []))
+            ->setUserIds($validator->get('except_user_ids', []));
         $massNotificationData = (new MassNotificationData($sendTo))
             ->setRejectFor($rejectFor)
             ->setTiming($timing);
 
         try {
             (new MassNotificationService($massNotificationData, $content))
-                ->handle($massNotification);
+                ->handle($massNotification, empty($validator->get('with_duplicate_users')));
         } catch (MassException $e) {
             return JsonResponse::unprocessableEntity(
                 $e->getMessage(),
@@ -131,33 +128,38 @@ class MassNotificationController extends Controller
         );
     }
 
-    public function testSend(Request $request)
+    public function testSend(Request $request, MassNotificationModel $massNotification)
     {
         $validator      = TestMassNotificationValidator::validateOrFail($request->all());
-        $user           = UserService::user();
-        $variables      = config('notification.variables');
-        $contentMail    = !empty($validator->get('content_mail'))
-            ? TextVariableInjector::inject($variables, $user, $validator->get('content_mail'))
-            : null;
-        $contentSms     = !empty($validator->get('content_sms'))
-            ? TextVariableInjector::inject($variables, $user, $validator->get('content_sms'))
-            : null;
         $content        = (new NotificationContent($validator->get('channels'), $validator->get('title')))
             ->setSubject($validator->get('payload')['mail_title'] ?? null)
             ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
-            ->setMailContent($contentMail)
-            ->setSmsContent($contentSms)
+            ->setMailContent($validator->get('content_mail'))
+            ->setSmsContent($validator->get('content_sms'))
         ;
-        $inputs = [
-            NotificationChannel::EMAIL->value => $validator->get('email'),
-            NotificationChannel::SMS->value   => $validator->get('mobile'),
-        ];
-        AnonymousNotification::sendNow(
-            new AnonymousNotificationDto($content, $inputs)
-        );
+        $timing = NotificationTiming::resolved(TimingType::Now);
+        $sendTo = (new RecipientSelectorDto());
+        if (!empty($email = $validator->get('email'))) {
+            $sendTo->setEmails([$email]);
+        }
+        if (!empty($mobile = $validator->get('mobile'))) {
+            $sendTo->setMobiles([$mobile]);
+        }
+        $massNotificationData = (new MassNotificationData($sendTo))
+            ->setTiming($timing);
+
+        try {
+            (new MassNotificationService($massNotificationData, $content))
+                ->handle($massNotification);
+        } catch (MassException $e) {
+            return JsonResponse::unprocessableEntity(
+                $e->getMessage(),
+                ['backUrl' => route('core.mass-notifications.add')]
+            );
+        }
 
         return JsonResponse::success(
-            'اطلاعیه های تست با موفقیت ارسال شدند.',
+            'اطلاعیه تست با موفقیت ارسال شد.',
             ['backUrl' => route('core.mass-notifications.add')]
         );
     }

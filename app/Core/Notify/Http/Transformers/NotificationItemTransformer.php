@@ -12,7 +12,7 @@ class NotificationItemTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
-        $lastSentNotifier = $this->resource->notifiers
+        $lastSentRecipient = $this->resource->recipients
             ->sortByDesc('sent_at')
             ->first()
         ;
@@ -25,7 +25,7 @@ class NotificationItemTransformer extends BaseResourceTransformer
             'channel' => $this->resource->channel,
             'payload' => $this->resource->payload,
             'sent_at' => $this->resource->status->isSent()
-                ? nice_date($lastSentNotifier->sent_at, '%d %B Y H:i') : '_',
+                ? nice_date($lastSentRecipient->sent_at, '%d %B Y H:i') : '_',
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
         ];

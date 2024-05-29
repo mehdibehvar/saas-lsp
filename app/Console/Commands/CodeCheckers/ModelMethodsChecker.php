@@ -38,23 +38,35 @@ class ModelMethodsChecker extends Command
 
         $entities = FetchEntitiesMapService::handle(['App']);
 
+        $errors = [];
         foreach ($dirs as $dir) {
             foreach ($entities as $entity) {
-                $this->checkModel($entity['namespace'], $dir);
+                $errors = array_merge(
+                    $errors,
+                    $this->checkModel($entity['namespace'], $dir)   
+                );
             }
+        }
+
+        if (!empty($errors)) {
+            $this->warn('We have ' . count($errors) . ' errors:');
+            $this->error(implode("\n - ", $errors));
+            return parent::FAILURE; // EXIT code 1
         }
 
         return Command::SUCCESS;
     }
 
-    private function checkModel(string $model, string $dir)
+    private function checkModel(string $model, string $dir): array
     {
         $reflection = (new \ReflectionClass($model));
 
         if (! str($reflection->getFileName())->contains($dir)) {
-            return;
+            return [];
         }
-
+        
+        $this->info('check model: '. $reflection->getFileName());
+        $errors = [];
         foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {
             if (
                 $method->class != $model ||
@@ -63,20 +75,26 @@ class ModelMethodsChecker extends Command
             ) {
                 continue;
             }
-
+            
             if (! $method->hasReturnType()) {
-                $this->error($model.'::'.$method->getName().':'.$method->getStartLine().' doesnt have return type');
-                continue;
+                $e = $model.'::'.$method->getName().':'.$method->getStartLine().' doesnt have return type';
+                $this->warn($e);
+                $errors[] = $e;
             }
 
             if ($method->getReturnType() instanceof \ReflectionUnionType) {
-                $this->error($model.'::'.$method->getName().':'.$method->getStartLine()." The methods are only acceptable with the 'relation' and 'attribute' types");
-                continue;
+                $e = $model.'::'.$method->getName().':'.$method->getStartLine()." The methods are only acceptable with the 'relation' and 'attribute' types";
+                $this->warn($e);
+                $errors[] = $e;
             }
 
-            if (! is_subclass_of($method->getReturnType()->getName(), Relation::class)) {
-                $this->error($model.'::'.$method->getName().':'.$method->getStartLine()." The methods are only acceptable with the 'relation' and 'attribute' types");
+            if (! is_subclass_of($method->getReturnType()?->getName(), Relation::class)) {
+                $e = $model.'::'.$method->getName().':'.$method->getStartLine()." The methods are only acceptable with the 'relation' and 'attribute' types";
+                $this->warn($e);
+                $errors[] = $e;
             }
         }
+
+        return $errors;
     }
 }

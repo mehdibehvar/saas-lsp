@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Services\Notification\Commands;
 
 use App\Core\Notify\Entities\Notification;
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Services\Notification\StatusUpdater;
 use App\Core\Notify\Utilities\QueueNotification;
@@ -46,10 +46,10 @@ class NotificationScanner extends Command
     {
         $this->info(' ');
         $statusUpdater   = app(StatusUpdater::class);
-        $notifyUserTable = (new NotificationUser())->getTable();
+        $notifyUserTable = (new NotificationRecipient())->getTable();
         $notifyTable     = (new Notification())->getTable();
 
-        $baseQuery = NotificationUser::query()
+        $baseQuery = NotificationRecipient::query()
             ->select(["{$notifyUserTable}.*", "{$notifyTable}.max_try_count", "{$notifyTable}.last_try_time"])
             ->join(
                 $notifyTable,

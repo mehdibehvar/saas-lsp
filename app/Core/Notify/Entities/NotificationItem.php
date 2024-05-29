@@ -30,7 +30,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * Relations
  * @property-read NotificationTemplate $template
  * @property-read Notification $notification
- * @property-read Collection<NotificationUser> $notifiers
+ * @property-read Collection<NotificationRecipient> $recipients
  */
 class NotificationItem extends BaseModel
 {
@@ -56,8 +56,8 @@ class NotificationItem extends BaseModel
         return $this->belongsTo(Notification::class, 'notification_id');
     }
 
-    public function notifiers(): HasMany
+    public function recipients(): HasMany
     {
-        return $this->hasMany(NotificationUser::class, 'notification_item_id');
+        return $this->hasMany(NotificationRecipient::class, 'notification_item_id');
     }
 }

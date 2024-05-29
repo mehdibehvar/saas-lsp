@@ -29,7 +29,7 @@ $menus = [
         ['icon' => 'si-user-r', 'title' => 'کاربران', 'url' => safe_route('core.user.list'), 'sub_module' => 'user', 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-folder-open-r', 'title' => 'فایل منیجر', 'url' => safe_route('core.file.manager.list'), 'min_access' => RoleLevel::Reader],
         ['icon' => 'si-user-square-r', 'title' => 'پرسونا', 'url' => safe_route('core.persona.list'), 'sub_module' => 'persona', 'min_access' => RoleLevel::Supervisor],
-        ['icon' => 'si-link-2-r', 'title' => 'لینک شورتنر', 'url' => safe_route('core.shortlink.list',['tab' => 'manually']), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
+        ['icon' => 'si-link-2-r', 'title' => 'لینک شورتنر', 'url' => safe_route('core.shortlink.list', ['tab' => 'manually']), 'sub_module' => 'shortlink', 'min_access' => RoleLevel::Reader],
         //        ["icon" => "si-calendar-note-r", "title" => "تقویم کاری", "url" => safe_route('core.work.calendar'), 'sub_module' => 'calendar', 'min_access' => RoleLevel::Editor],
         ['icon' => 'si-map-view-r', 'title' => 'آدرس ها', 'url' => safe_route('core.location.address.list'), 'sub_module' => 'location', 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-credit-card-r', 'title' => 'حساب های بانکی', 'url' => safe_route('core.bank.account.list'), 'sub_module' => 'bank', 'min_access' => RoleLevel::Manager],
@@ -84,7 +84,7 @@ $menus = [
         ['icon' => 'si-modules-r', 'title' => 'جامعه ها', 'url' => safe_route('support.community.list'), 'min_access' => RoleLevel::Supervisor],
         ['icon' => 'si-elements-2-r', 'title' => 'دسته بندی ها', 'url' => safe_route('core.term.list', ['type' => 'category', 'module' => 'support', 'et' => 'support_topics']), 'min_access' => RoleLevel::Supervisor],
         ['icon' => 'si-chart-line-r', 'title' => 'گزارشات', 'url' => safe_route('support.reports'), 'min_access' => RoleLevel::Supervisor],
-        ['icon' => 'si-gear-2-r', 'title' => 'تنظیمات', 'url' => safe_route('support.setting'), 'min_access' => RoleLevel::Manager],
+        ['icon' => 'si-gear-2-r', 'title' => 'تنظیمات', 'url' => safe_route('core.setting', ['module' => 'support', 'menu' => 'support']), 'min_access' => RoleLevel::Manager],
     ],
     'marketing' => [
         ['icon' => 'si-crosshair-r', 'title' => 'کمپین ها', 'url' => safe_route('marketing.campaign.list'), 'min_access' => RoleLevel::Editor],
@@ -138,7 +138,7 @@ $menus = [
         ['icon' => 'si-heart-r', 'title' => 'پیگیری مشتری', 'url' => safe_route('bpms.workflow.toScreen', ['type' => 'crm']), 'min_access' => RoleLevel::Author],
         ['icon' => 'si-receipt-r', 'title' => 'درخواست‌ها', 'url' => safe_route('bpms.workflow.toScreen', ['type' => 'request']), 'min_access' => RoleLevel::Reader],
         ['icon' => 'si-chart-line-r', 'title' => 'گزارشات', 'url' => safe_route('gamification-reports'), 'min_access' => RoleLevel::Supervisor],
-        ['icon' => 'si-gear-2-r', 'title' => 'تنظیمات', 'url' => safe_route('core.setting', ['module' => 'crm']), 'min_access' => RoleLevel::Manager],
+        ['icon' => 'si-gear-2-r', 'title' => 'تنظیمات', 'url' => safe_route('core.setting', ['module' => 'crm', 'menu' => 'crm']), 'min_access' => RoleLevel::Manager]
     ],
     'gamification' => [
         ['icon' => 'si-star-r', 'title' => 'واحد‌های امتیازی', 'url' => safe_route('gamification.unit.list'), 'sub_module' => 'unit', 'min_access' => RoleLevel::Supervisor],
@@ -172,6 +172,7 @@ $menus = [
         ['icon' => 'si-import-3-r', 'title' => 'درون‌ریز وردپرس', 'url' => safe_route('core.wp.importer', ['menu' => 'platform']), 'sub_module' => 'wpimporter', 'min_access' => RoleLevel::Supervisor],
         ['icon' => 'si-modules-r', 'title' => 'مدیریت ماژول‌ها', 'url' => safe_route('platform.module.list'), 'min_access' => RoleLevel::Manager],
         ['icon' => 'si-activity-r', 'title' => 'مانیتورینگ', 'url' => safe_route('platform.monitoring.management'), 'min_access' => RoleLevel::Reader],
+        modules('switcher') ? ["icon" => "si-server-r", "title" => "سوییچر", "url" => safe_route('core.switcher.index'), 'sub_module' => 'switcher', 'min_access' => RoleLevel::Supervisor] : [],
     ],
 ];
 $activeModules = modules()->keyBy('slug')->toArray();

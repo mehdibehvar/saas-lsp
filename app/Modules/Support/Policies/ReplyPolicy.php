@@ -1,44 +1,73 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Support\Policies;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
-use App\Models\BaseModel;
 
 class ReplyPolicy extends Policy
 {
     protected string $module = 'support';
 
-    protected function isOwner(User $user, BaseModel $entity): bool
+    public function create(User $user): AccessResponse
     {
-        /** @var Reply $entity */
-        return $user->id == $entity->replier_id;
+        return AccessResponse::allow();
     }
 
-    protected function isTopicOwner(User $user, Topic $topic): bool
+    public function like(User $user, BaseModel $entity)
     {
-        return $user->id == $topic->creator_id;
+        return AccessResponse::allow();
     }
 
     public function delete(User $user, BaseModel $entity): AccessResponse
     {
-        return has_min_access(RoleLevel::Editor, $this->module, $user) || $this->isOwner($user, $entity)
+        if ($this->isOwner($user, $entity)) {
+            return AccessResponse::allow();
+        }
+
+        return has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
     public function verify(User $user, Topic $topic, Reply $reply)
     {
-        if ($topic->status == TopicStatus::RESOLVED) {
+        if ($topic->status === TopicStatus::RESOLVED) {
             return AccessResponse::deny('شما قبلا پاسخ تیکت را انتخاب کرده اید.');
         }
 
         return $this->isTopicOwner($user, $topic) || has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
+    }
+
+    protected function isOwner(User $user, BaseModel $entity): bool
+    {
+        // @var Reply $entity
+        return $user->id === $entity->replier_id;
+    }
+
+    protected function isTopicOwner(User $user, Topic $topic): bool
+    {
+        return $user->id === $topic->creator_id;
     }
 }

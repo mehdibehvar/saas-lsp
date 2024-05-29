@@ -8,7 +8,6 @@
 @section('content')
     <div class="dash-content" id="app">
         <v-candidate-form action-form="update"
-                          :users='@json($users)'
                           :candidate='@json($candidate)'
                           :candidate-type='@json($candidateType)'
                           :selected-entity='@json($selectedEntity)'
@@ -18,4 +17,5 @@
 @section('footer')
     @include('Script::date-picker')
     @include("Script::vue-template")
+    @include("Script::ziggy")
 @endsection

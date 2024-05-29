@@ -38,6 +38,7 @@ export const pagesInputs = [
     'resources/assets/js/pages/shop-order-form.js',
     'resources/assets/js/pages/shop-product-list.js',
     'resources/assets/js/pages/lms/lms-add-faculty.js',
+    'resources/assets/js/pages/bpms/bpms-setting.js',
 ];
 
 export const chartsInputs = [

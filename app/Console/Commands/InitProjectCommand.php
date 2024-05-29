@@ -43,7 +43,10 @@ class InitProjectCommand extends Command
     public function handle()
     {
         $this->info('Initializing the project...');
+        $this->call('key:generate');
+        $this->call('mysql:createdb');
         $this->call('migrate:fresh');
+        $this->call('module:persist-to-table');
         $this->call('db:seed', [
             '--class' => 'ProductionSeeder',
         ]);
@@ -60,7 +63,6 @@ class InitProjectCommand extends Command
         $this->info($output);
         $this->info('Composer dump-autoload completed.');
 
-        $this->call('generate:key');
         $this->info('Project initialized successfully.');
 
         return Command::SUCCESS;

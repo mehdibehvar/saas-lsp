@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification\Contracts\Channels;
 
-use App\Core\Notify\Entities\NotificationUser;
+use App\Core\Notify\Entities\NotificationRecipient;
 use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
 
 interface SMSChannelInterface
 {
-    public function sendSMS(NotificationUser $user, SMSTemplateInterface $template);
+    public function sendSMS(NotificationRecipient $user, SMSTemplateInterface $template);
 }

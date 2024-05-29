@@ -1,13 +1,17 @@
 {{--special classes: sl-replay verified--}}
 <div>
     <div class="content-box replay timeline {{ $reply->is_verified ? 'verified' : '' }}">
-        <div class="header">
-            <div class="actions">
-                <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
-                <a href="#" class="btn-circle sm si-cross-r" title="حذف" data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ safe_route('support.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
+        @if($reply->replier_id == $user->id || $userCanEditTopics)
+            <div class="header">
+                <div class="actions">
+                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
+                    @if($userCanEditTopics)
+                        <a href="#" class="btn-circle sm si-cross-r" title="حذف" data-jsc="modal#action-modal"
+                           data-modal='{"action":"{{ safe_route('support.topic.reply.delete', ['topic' => $topic->id, 'reply' => $reply->id]) }}","header":"حذف پاسخ","message":"آیا قصد دارید این پاسخ را حذف کنید؟","btn":"حذف"}'></a>
+                    @endif
+                </div>
             </div>
-        </div>
+        @endif
         <div class="content">
             {!! $reply->content !!}
             @if(($attachment = $reply->attachments->first()))

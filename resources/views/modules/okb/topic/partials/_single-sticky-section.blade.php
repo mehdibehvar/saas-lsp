@@ -16,7 +16,7 @@
                 </div>
             </div>
         </section>
-        @if($relatedTopics->count() > 0)
+        @if(isset($relatedTopics) && $relatedTopics->count() > 0)
             <section>
                 <div class="header">
                     <span class="title text-secondary-50">تاپیک‌های مرتبط</span>

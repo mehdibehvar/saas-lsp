@@ -20,8 +20,8 @@ namespace App\Core\Authentication\Utilities;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\NotificationTemplates\EmailOTPTemplate;
 use App\Core\Authentication\NotificationTemplates\SmsOTPTemplate;
-use App\Core\Notify\DTOs\AnonymousNotification as AnonymousNotificationDto;
 use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
@@ -36,7 +36,7 @@ class OTPSender
         $content = (new NotificationContent([$channel->value], 'Verification code'))
             ->setSubject('کد یکبار مصرف')
         ;
-        $notifyData = (new AnonymousNotificationDto($content, $inputs))
+        $notifyData = (new NotificationRecipientDto($content, $inputs))
             ->addTemplate($channel, $template)
         ;
 

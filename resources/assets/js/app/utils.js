@@ -9,6 +9,11 @@ export const Utils = {
         if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
             return false;
         }
+        if (ajaxForm.form.data("confirm") === 1) {
+            if (!confirm("آیا از انجام این مورد مطمئن هستید؟")) {
+                return false;
+            }
+        }
         ajaxForm.beforeFilesUpload(function () {
             let closure = ajaxForm.form.data("before-send");
             if (closure && window[closure]) {
@@ -400,17 +405,12 @@ export const Utils = {
         });
     },
     isURL: function (url) {
-        let pattern = new RegExp(
-            "^(https?:\\/\\/)?" + // protocol
-                "((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|" + // domain name
-                "((\\d{1,3}\\.){3}\\d{1,3}))" + // OR ip (v4) address
-                "(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*" + // port and path
-                "(\\?[;&a-z\\d%_.~+=-]*)?" + // query string
-                "(\\#[-a-z\\d_]*)?$",
-            "i"
-        ); // fragment locator
-
-        return !!pattern.test(url);
+        try {
+            const newUrl = new URL(url);
+            return newUrl.protocol === 'http:' || newUrl.protocol === 'https:';
+        } catch (err) {
+            return false;
+        }
     },
     dumpErrors: function (error) {
         if (error === undefined || error.message === null) {

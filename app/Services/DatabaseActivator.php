@@ -48,7 +48,11 @@ class DatabaseActivator implements ActivatorInterface
 
     public function reset(): void
     {
-        Platform::query()->update(['is_active' => false]);
+        Platform::query()
+            ->update([
+                'is_active' => false,
+            ])
+        ;
         $this->flushCache();
     }
 
@@ -76,17 +80,22 @@ class DatabaseActivator implements ActivatorInterface
 
     public function setActiveByName(string $name, bool $active): void
     {
-        Platform::updateOrCreate(
-            ['name_en' => $name],
-            ['is_active' => $active]
-        );
+        Platform::query()
+            ->where('name_en', '=', $name)
+            ->update([
+                'is_active' => $active,
+            ])
+        ;
 
         $this->flushCache();
     }
 
     public function delete(Module $module): void
     {
-        Platform::where('name_en', $module->getName())->delete();
+        Platform::query()
+            ->where('name_en', $module->getName())
+            ->delete()
+        ;
         $this->flushCache();
     }
 
@@ -97,22 +106,31 @@ class DatabaseActivator implements ActivatorInterface
 
     private function flushCache(): void
     {
-        $this->cache->store($this->config->get('modules.cache.driver'))->forget($this->cacheKey);
+        $this->cache
+            ->store($this->config->get('modules.cache.driver'))
+            ->forget($this->cacheKey)
+        ;
     }
 
     private function getModuleStatuses(): array
     {
         if (null === $this->moduleStatuses) {
-            $this->moduleStatuses = $this->cache->remember($this->cacheKey, $this->cacheLifetime, static function () {
-                $platforms = PlatformService::getInstance()
-                    ->getModules()
-                    ->keyBy('name_en')
-                ;
+            $this->moduleStatuses = $this->cache
+                ->remember(
+                    $this->cacheKey,
+                    $this->cacheLifetime,
+                    static function () {
+                        $platforms = PlatformService::getInstance()
+                            ->getModules()
+                            ->keyBy('name_en')
+                        ;
 
-                return $platforms->map(static function ($platform) {
-                    return (bool) $platform->is_active;
-                })->toArray();
-            });
+                        return $platforms->map(static function ($platform) {
+                            return (bool) $platform->is_active;
+                        })->toArray();
+                    }
+                )
+            ;
         }
 
         return $this->moduleStatuses;

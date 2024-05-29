@@ -2,9 +2,9 @@
 
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
+use App\Core\Notify\Entities\NotificationTemplate;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
-use App\Core\Notify\Entities\NotificationTemplate;
 
 class NotificationTemplateTransformer extends BaseTransformer
 {

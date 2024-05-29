@@ -61,7 +61,7 @@
                                     توصیه‌های صوتی
                                 </div>
                             </div>
-                            <div class="col-12 mx-0 form-add-voice">
+                            <div class="col-12 mx-0">
                                 <div class="list-row-simple mx-0 row">
                                     <div class="col-lg-6 pe-0">
                                         <div class="input-group">
@@ -72,12 +72,13 @@
                                     <div class="col-lg-4">
                                         <div class="input-group">
                                             <label class="min-w-fit">کاربر</label>
-                                            <select v-model="user_id" class="select2">
-                                                <option></option>
-                                                <template v-for="user in users">
-                                                    <option :value="user">{{ user.display_name }}</option>
-                                                </template>
-                                            </select>
+                                            <AutoComplete
+                                                dir="rtl"
+                                                option-label="display_name"
+                                                v-model="user_id"
+                                                :suggestions="users"
+                                                @complete="searchUser"
+                                                class="w-100"/>
                                         </div>
                                     </div>
                                     <div class="col-lg-2 ps-0">
@@ -124,7 +125,6 @@ export default {
     },
     props: {
         actionForm: String,
-        users: Array,
         candidate: Object,
         candidateType: Object,
         selectedEntity: Object,
@@ -137,6 +137,7 @@ export default {
             isLoading: false,
             voice_url: '',
             user_id: '',
+            users :[],
             entities: [],
             entityIds: [],
             entityLabelOption: '',
@@ -220,6 +221,15 @@ export default {
             let type = this.$props.candidateType.find(c => c.namespace === self.fields.entity_type);
             axios.get(type.route + `?s=${query}`).then(res => {
                 self.entityIds = res.data.data.products.data;
+            }, res => {
+                this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
+            });
+        },
+        searchUser(event) {
+            let self = this;
+            let query = event.query;
+            axios.get(route('core.user.getForSelect', {s: query})).then(res => {
+                  self.users = res.data.data.data.data;
             }, res => {
                 this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
             });

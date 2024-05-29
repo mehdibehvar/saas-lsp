@@ -88,17 +88,29 @@ class CodeCleanAndMetric extends Command
                     }
                 }
             }
-        } elseif ($this->argument('for') === 'lastcommit') {
+        } elseif (str_contains($this->argument('for'), 'lastcommit')) {
             // Last commit changes
-            exec('git diff --name-only HEAD HEAD~1', $output);
+            $headCnt = explode('lastcommit', $this->argument('for'))[1] ?? 1;
+            if ((int) $headCnt <= 0) {
+                $headCnt = 1;
+            }
+
+            exec('git diff --name-only HEAD HEAD~' . $headCnt, $output);
+            exec('git ls-files -d', $deletedFiles);
+
+            $files = array_diff($output, $deletedFiles);
+        } elseif (str_contains($this->argument('for'), 'lastmerge')) {
+            // Last commit changes
+            $headCnt = explode('lastmerge', $this->argument('for'))[1] ?? 1;
+            if ((int) $headCnt <= 0) {
+                $headCnt = 1;
+            }
+
+            exec('git diff --name-only HEAD $(git log --pretty=format:"%H" --merges -n ' . $headCnt . ')', $output);
             exec('git ls-files -d', $deletedFiles);
 
             $files = array_diff($output, $deletedFiles);
         }
-
-        // dump($this->argument('for'));
-        //         dd($files);
-        // dd($this->argument('path'));
 
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
@@ -141,6 +153,43 @@ class CodeCleanAndMetric extends Command
             'files'     => $files,
         ]);
 
+        if ($status !== 0) {
+            $resp = $this->choice(
+                "we have error! do you want continue?",
+                [
+                    'y' => 'yes',
+                    'n' => 'no',
+                ]
+            );
+
+            if ($resp == 'n') {
+                return 1;
+            }
+        }
+
+        $this->info('check model if exists: model-method:checker');
+        $status = $this->call('model-method:checker', [
+            'files'     => $files,
+        ]);
+
+        if ($status !== 0) {
+            $resp = $this->choice(
+                "we have error! do you want continue?",
+                [
+                    'y' => 'yes',
+                    'n' => 'no',
+                ]
+            );
+
+            if ($resp == 'n') {
+                return 1;
+            }
+        }
+
+        $this->info('check all imports: check:imports -w');
+        $status = $this->call('check:imports', [
+            '-w'
+        ]);
         if ($status !== 0) {
             $resp = $this->choice(
                 "we have error! do you want continue?",

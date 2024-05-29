@@ -126,7 +126,7 @@ class SnapPay extends Driver
      * @throws GuzzleException
      * @throws SnapPayException
      */
-    private function getBearerToken(): string
+    public function getBearerToken(): string
     {
         $tokenData = $this->getBearerTokenDataWithCache();
         if (!isset($tokenData['access_token'])) {

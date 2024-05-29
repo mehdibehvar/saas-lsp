@@ -2,11 +2,11 @@
 
 namespace App\Core\Notify\Http\Controllers\API\V3\Client;
 
-use App\Http\Controllers\BaseClientAPIController;
-use App\Core\Notify\Repositories\NotificationMessageRepository;
-use App\Core\Notify\Http\Transformers\V3\Client\NotificationMessageTransformer;
 use App\Core\Notify\Http\Requests\V3\Client\EventNotificationStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Client\NotificationMessageUpdateRequest;
+use App\Core\Notify\Http\Transformers\V3\Client\NotificationMessageTransformer;
+use App\Core\Notify\Repositories\NotificationMessageRepository;
+use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
 
 class NotificationMessageController extends BaseClientAPIController

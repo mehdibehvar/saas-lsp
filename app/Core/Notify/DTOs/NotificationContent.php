@@ -8,7 +8,6 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class NotificationContent implements Arrayable
 {
-    private bool $removeDuplicateUsers;
     private ?string $subject;
 
     private EmailTheme $mailTheme = EmailTheme::Default;
@@ -37,7 +36,7 @@ class NotificationContent implements Arrayable
 
     public function setMailTheme(?string $mailTheme): self
     {
-        if (null === $mailTheme) {
+        if (empty($mailTheme)) {
             return $this;
         }
         $this->mailTheme = EmailTheme::from($mailTheme);

@@ -31,6 +31,8 @@ abstract class BaseNotificationTemplate
 
     protected ?User $user = null;
 
+    protected array $recipientData = [];
+
     protected array $messages = [];
 
     protected array $protectedVars = [];
@@ -71,13 +73,6 @@ abstract class BaseNotificationTemplate
         return $message;
     }
 
-    public function setUser(User $user): self
-    {
-        $this->user = $user;
-
-        return $this;
-    }
-
     final public function getLastTryTimeInHour(): ?int
     {
         return (int) ($this->lastTryTimeInHour ?? config('notification.last_try_time_in_hour'));
@@ -115,7 +110,7 @@ abstract class BaseNotificationTemplate
             $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
         }
 
-        return TextVariableInjector::inject(config('notification.variables'), $this->user, $templateMessage);
+        return TextVariableInjector::inject(config('notification.variables'), $this->recipientData, $templateMessage);
     }
 
     /**
@@ -129,7 +124,14 @@ abstract class BaseNotificationTemplate
             $templateMessage = str_replace("{{{$key}}}", (string) $value, $templateMessage);
         }
 
-        return TextVariableInjector::inject(config('notification.variables'), $this->user, $templateMessage);
+        return TextVariableInjector::inject(config('notification.variables'), $this->recipientData, $templateMessage);
+    }
+
+    public function setRecipientData(array $recipientData): self
+    {
+        $this->recipientData = $recipientData;
+
+        return $this;
     }
 
     /**
@@ -142,10 +144,5 @@ abstract class BaseNotificationTemplate
                 ucfirst($this->type()->name).' template can not has Identifier.'
             );
         }
-    }
-
-    protected function getUser(): ?User
-    {
-        return $this->user;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -44,7 +44,7 @@ class SurveyItemSelector extends BaseSelector
 
     public function getDefaultItems(array $defaults): array
     {
-        $surveyItemTable = (new SurveyItem)->getTable();
+        $surveyItemTable = (new SurveyItem())->getTable();
         $data   = [];
         $result = SurveyItem::query()
             ->select(['id as key', 'title as value'])

@@ -32,6 +32,7 @@ class UpdateShortLink extends BaseShortLinkRestoreCommand
 
     public function handle(): void
     {
+        parent::handle();
         $entityType = $this->argument('entity_type');
         if (!$this->isValidEntityType($entityType)) {
             $this->error('entity type is invalid, please enter like: cms_hooks');

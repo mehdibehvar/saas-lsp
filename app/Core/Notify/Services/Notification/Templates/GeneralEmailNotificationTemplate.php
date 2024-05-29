@@ -42,4 +42,11 @@ class GeneralEmailNotificationTemplate extends EmailTemplateAbstract
     {
         return '{{message}}';
     }
+
+    public function parse(): string
+    {
+        $message = parent::parse();
+
+        return nl2br($message);
+    }
 }
