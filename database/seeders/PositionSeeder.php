@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -578,12 +578,48 @@ class PositionSeeder extends Seeder
 
     private function prepareRoles(): void
     {
-        Role::query()->updateOrCreate([
-            'name_en' => 'no_access',
-        ], [
-            'permissions' => [],
-            'level'       => RoleLevel::Reader,
-        ]);
+        Role::query()->updateOrCreate(
+            ['name_en' => 'no_access'],
+            [
+                'permissions' => [],
+                'level'       => RoleLevel::Reader,
+            ]
+        );
+        Role::query()->updateOrCreate(
+            ['name_en' => 'crm_manager'],
+            [
+                'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
+                'level'       => RoleLevel::Manager,
+            ]
+        );
+        Role::query()->updateOrCreate(
+            ['name_en' => 'crm_supervisor'],
+            [
+                'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
+                'level'       => RoleLevel::Supervisor,
+            ]
+        );
+        Role::query()->updateOrCreate(
+            ['name_en' => 'crm_editor'],
+            [
+                'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
+                'level'       => RoleLevel::Editor,
+            ]
+        );
+        Role::query()->updateOrCreate(
+            ['name_en' => 'crm_author'],
+            [
+                'permissions' => ["menu", "manage", "create", "read", "update", "delete", "list", "publish"],
+                'level'       => RoleLevel::Author,
+            ]
+        );
+        Role::query()->updateOrCreate(
+            ['name_en' => 'crm_reader'],
+            [
+                'permissions' => ["menu", "read", "list"],
+                'level'       => RoleLevel::Reader,
+            ]
+        );
 
         $this->roles = Role::query()->get(['name_en', 'id']);
     }

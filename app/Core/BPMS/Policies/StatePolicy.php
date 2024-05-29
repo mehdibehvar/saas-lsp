@@ -10,7 +10,7 @@ use App\Core\User\Entities\User;
 
 class StatePolicy
 {
-    protected string $module = 'bpms';
+    protected string $module = 'crm';
 
     public function updateActionForm(User $user, WorkflowState $state)
     {
