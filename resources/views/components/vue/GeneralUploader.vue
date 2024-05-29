@@ -257,37 +257,6 @@ onMounted(() => {
 .uploader-footer {
     display: flex;
     margin-top: 2px;
-
-    .pre-view {
-        position: relative;
-        min-width: 200px;
-        min-height: 150px;
-
-        .info {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            align-items: center;
-            justify-content: center;
-
-            .title {
-                font-size: 12px;
-            }
-
-            .progress-percent {
-                text-align: center;
-                font-weight: 600;
-                color: var(--primary);
-            }
-        }
-
-        .pre-thumb {
-            width: 200px;
-            height: 150px;
-        }
-    }
 }
 
 .drop-zone {
