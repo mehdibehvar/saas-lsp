@@ -3,7 +3,6 @@ import { defineComponent, onMounted, ref } from 'vue';
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
-import AttachmentListThumb from './AttachmentListThumb.vue';
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
@@ -98,6 +97,7 @@ const handleUploadFile = async (e) => {
     if (props.uniqueId) {
         uploadUrl.value = '/admin/v3/core/media/store-fake';
         formData.append("unique_id", props.uniqueId);
+        showSkeleton.value = false
         uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
         return;
     } else {

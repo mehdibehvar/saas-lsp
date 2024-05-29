@@ -29,7 +29,7 @@ const checkMimeType = computed(() => {
 
 <template>
   <video v-if="checkMimeType === 'video'" class="video-thumbnail" :class="className" :src="attachment.url"></video>
-  <a v-if="checkMimeType === 'doc'" :href="attachment.url">
+  <a v-if="checkMimeType === 'doc'" :href="attachment.url"  data-tooltip="دانلود فایل">
     <img :src="thumbPdfUrl" :alt="attachment.title" :class="className" />
   </a>
   <img v-if="checkMimeType === 'img'" class="lg" :class="className" :src="attachment.url?attachment.url:thumbnailUrl" :alt="attachment.title" />

@@ -14,14 +14,12 @@
                              :has-preview="true"
                              entity-type="bpms_workflows"
                              collection-name="banner"
-                                entity-id="{{ $workflow->id }}">
+                             thumb-class="full-width"
+                             entity-id="{{ $workflow->id }}">
                             </v-uploader>
                         </div>
-                        <img class="mt-4 w-auto" style="max-height:250px;" src="{{ $workflow->banner }}" alt="{{ $workflow->name_fa }}" />
+                        {{-- <img class="mt-4 w-auto" style="max-height:250px;" src="{{ $workflow->banner }}" alt="{{ $workflow->name_fa }}" /> --}}
                     </div>
-{{--                    <div class="col-12 ">--}}
-{{--                        <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>--}}
-{{--                    </div>--}}
                 </div>
             </form>
         @else

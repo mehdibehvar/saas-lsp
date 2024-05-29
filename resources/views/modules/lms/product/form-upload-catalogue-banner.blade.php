@@ -85,11 +85,6 @@
                                                     collection-name="icon"
                                                     clear-media="0"
                                                 ></v-uploader>
-                                                {{-- <label class="btn sm w-100 position-relative">
-                                                    آپلود
-                                                    <input type="file" name="icon_single_color" id="icon_single_color"
-                                                           class="d-none">
-                                                </label> --}}
                                             </div>
                                         </div>
                                     </div>
