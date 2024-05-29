@@ -10,7 +10,7 @@ use App\Models\BaseModel;
 
 class TaskPolicy extends Policy
 {
-    protected string $module = 'bpms';
+    protected string $module = 'crm';
 
     public function delete(User $user, BaseModel $entity): AccessResponse
     {
