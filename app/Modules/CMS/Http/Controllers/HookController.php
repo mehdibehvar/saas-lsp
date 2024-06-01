@@ -69,6 +69,10 @@ class HookController extends Controller
         foreach ($hooks->items() as $hook) {
             $hook->file_downloads_sum    = (int) $hook->downloads()->sum('count');
             $hook->lead_count            = (int) $hook->downloads()->count();
+            $hook->today_lead_count      = (int) $hook->downloads()->whereBetween('updated_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay(),
+            ])->count();
             $hook->new_users_count       = (int) $hook->downloads()->where('new_user', 1)->count();
             $hook->today_downloads_count = (int) $hook->downloads()
                 ->whereBetween('updated_at', [
