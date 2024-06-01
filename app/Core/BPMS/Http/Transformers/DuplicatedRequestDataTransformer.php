@@ -26,8 +26,8 @@ class DuplicatedRequestDataTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
-        if (empty($this->resource->duplicated_request_data)
-            || !\is_array($this->resource->duplicated_request_data)
+        if (empty($this->resource->duplicatedRequestData)
+            || !\is_array($this->resource->duplicatedRequestData)
         ) {
             return [];
         }
@@ -35,7 +35,7 @@ class DuplicatedRequestDataTransformer extends BaseResourceTransformer
         $persianTaskMap     = trans('bpms::task-attributes');
         $duplicatedTaskData = [];
 
-        foreach ($this->resource->duplicated_request_data as $key => $value) {
+        foreach ($this->resource->duplicatedRequestData as $key => $value) {
             $persianKey           = $persianTaskMap[$key] ?? $key;
             $duplicatedTaskData[] = [
                 'key'   => $persianKey,

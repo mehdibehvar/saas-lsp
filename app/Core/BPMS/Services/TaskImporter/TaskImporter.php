@@ -102,9 +102,7 @@ class TaskImporter
                     continue;
                 }
 
-                $task = resolve(TaskManager::class, [
-                    'task' => new Task(),
-                ])
+                $task = resolve(TaskManager::class)
                     ->prepare($this->workflow, $taskData)
                 ;
                 $task->save();

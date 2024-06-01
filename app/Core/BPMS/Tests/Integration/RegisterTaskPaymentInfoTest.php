@@ -762,7 +762,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
                         'task_id' => $task->id,
                         'created_by' => $owner->id,
                         'next_state_id' => $state->id,
-                        'type' => Arr::random([FollowupType::Followup, FollowupType::Refer, FollowupType::Notice]),
+                        'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->count($followupCount = 2)
             ->create();
@@ -772,7 +772,7 @@ class RegisterTaskPaymentInfoTest extends TestCase
                         'task_id' => $task2->id,
                         'created_by' => $owner2->id,
                         'next_state_id' => $state->id,
-                        'type' => Arr::random([FollowupType::Followup, FollowupType::Refer, FollowupType::Notice]),
+                        'type' => Arr::random([FollowupType::Followup, FollowupType::Notice]),
                     ])
             ->count(2)
             ->create();

@@ -124,7 +124,7 @@ class CheckSmsCodeNotification extends Command
             $taskData->userId = $user->id;
         }
 
-        $task = resolve(TaskManager::class, ['task' => new Task()])
+        $task = resolve(TaskManager::class)
             ->prepare($workflow, $taskData);
         $task->save();
         event(new CreatedTask($task));

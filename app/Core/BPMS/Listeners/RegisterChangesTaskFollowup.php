@@ -23,8 +23,8 @@ class RegisterChangesTaskFollowup
         $followupDTO->stateId = $event->task->state_id;
         $followupDTO->referToId = $event->task->owner_id;
         $followupDTO->payload->changes = [
-            'from' => resolve(TaskManager::class, ['task' => $event->beforeUpdate])->customToArray(),
-            'to' => resolve(TaskManager::class, ['task' => $event->task])->customToArray(),
+            'from' => resolve(TaskManager::class)->customToArray($event->task),
+            'to' => resolve(TaskManager::class)->customToArray($event->task),
         ];
         $followupDTO->payload->variables = $event->beforeUpdate->workflow
             ->variables()

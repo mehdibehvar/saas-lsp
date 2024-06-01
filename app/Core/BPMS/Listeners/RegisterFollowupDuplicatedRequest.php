@@ -28,11 +28,11 @@ class RegisterFollowupDuplicatedRequest
     public function handle(DuplicateTaskRequested $event): void
     {
         $task = new Task();
-        $task = resolve(TaskManager::class, ['task' => $task])
-            ->prepare($event->duplicatedTask->workflow, $event->taskData);
+        $task = resolve(TaskManager::class)
+            ->prepare($event->duplicatedTask->workflow, $event->taskData, $task);
         $followupDTO = new FollowupDTO(FollowupType::AutoAction);
         $followupDTO->payload->duplicatedRequestData = array_filter(
-            resolve(TaskManager::class, ['task' => $task])->customToArray()
+            resolve(TaskManager::class)->customToArray($task)
         );
         $followupDTO->result = sprintf(
             '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',

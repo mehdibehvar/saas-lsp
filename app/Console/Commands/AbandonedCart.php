@@ -175,7 +175,7 @@ class AbandonedCart extends Command
         $taskData->variableValues = ['source' => 'cart'];
         $taskData->payload = new TaskPayloadObject("cart:{$cart->id}");
 
-        $task = resolve(TaskManager::class, ['task' => new Task()])
+        $task = resolve(TaskManager::class)
             ->prepare($workflow, $taskData)
         ;
         $task->save();

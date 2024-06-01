@@ -60,14 +60,14 @@ class WorkflowFormController
         $taskData->entityType     = $validator->get('entity_type');
         $taskData->entityId       = $validator->get('entity_id');
         $taskData->variableValues = $validator->get('variable_values');
-        $taskData->description    = $validator->get('description');
+        $taskData->description    = html_anti_xss($validator->get('description', ''));
         $taskData->payload = new TaskPayloadObject(
             $validator->get('source', 'فرم مشاوره محصولات آموزشی'),
             $validator->get('time2call')
         );
 
-        $task = resolve(TaskManager::class, ['task' => $task])
-            ->prepare($workflow, $taskData);
+        $task = resolve(TaskManager::class)
+            ->prepare($workflow, $taskData, $task);
         $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);

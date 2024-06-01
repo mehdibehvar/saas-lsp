@@ -46,9 +46,7 @@ class CreateTask implements Action
         $taskData->entityId   = $eventEntity?->getKey();
         $taskData->creatorId  = $actor->id;
         $taskData->email      = $actor->email;
-        $task                 = resolve(TaskManager::class, [
-            'task' => new Task(),
-        ])
+        $task                 = resolve(TaskManager::class)
             ->prepare($actionEntity->workflow, $taskData)
         ;
         $task->save();

@@ -4,6 +4,7 @@ namespace App\Core\BPMS\Listeners;
 
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Repositories\WorkflowStateRepository;
 use Illuminate\Support\Facades\Log;
 
 class UpdateStateTaskDuplicateRequest
@@ -17,17 +18,15 @@ class UpdateStateTaskDuplicateRequest
             return;
         }
 
-        $firstWorkflowMiddleState = $duplicatedTask->workflow->states
-            ->where('position', '=', StatePosition::Middle)
-            ->sortBy('id')
-            ->first();
+        $stateRepo = resolve(WorkflowStateRepository::class);
+        $firstMiddleState = $stateRepo->firstMiddleState($duplicatedTask->workflow);
 
-        if (null === $firstWorkflowMiddleState) {
+        if (null === $firstMiddleState) {
             Log::error("Workflow {$duplicatedTask->workflow->name_en} does not have a middle position state.");
             return;
         }
-        $duplicatedTask->state_id = $firstWorkflowMiddleState->id;
-        $duplicatedTask->current_state_position = $firstWorkflowMiddleState->position;
+        $duplicatedTask->state_id = $firstMiddleState->id;
+        $duplicatedTask->current_state_position = $firstMiddleState->position;
         $duplicatedTask->save();
     }
 }
