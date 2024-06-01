@@ -64,7 +64,6 @@ class DatabaseSeeder extends Seeder
             EventsTableSeeder::class,
             EntitiesMapTableSeeder::class,
             SevenGuysSeeder::class,
-//            SevenGuysEmployeeSeeder::class,
             UserSeeder::class,
             PlatformDatabaseSeeder::class,
             PersonaTableSeeder::class,

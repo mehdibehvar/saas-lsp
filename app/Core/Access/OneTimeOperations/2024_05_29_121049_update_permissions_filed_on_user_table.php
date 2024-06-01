@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperation;
 
 return new class extends OneTimeOperation
@@ -27,10 +28,10 @@ return new class extends OneTimeOperation
     {
         \App\Core\User\Entities\User::query()->with('employee.position')
             ->where('permissions', 'like', "%crm:%")
-            ->chunkById(100, function ($users) {
+            ->chunkById(10, function ($users) {
             foreach ($users as $user) {
-                if($user?->employee?->position?->roles) {
-                    (new \App\Modules\HR\Shared\Services\EmployeeService($user, new EmployeeDTO))
+                if(!empty($user?->employee?->position?->roles)) {
+                    (new EmployeeService($user, new EmployeeDTO))
                         ->assignPermissions($user?->employee?->position?->roles);
                     echo '-';
                 }

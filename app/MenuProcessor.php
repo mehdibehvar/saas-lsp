@@ -4,7 +4,7 @@ namespace App;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Quiz\Enums\QuestionType;
-use App\Core\SuperType\Entities\SuperType;
+use App\Core\SuperType\Repositories\SuperTypeRepository;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 
 class MenuProcessor
@@ -17,7 +17,7 @@ class MenuProcessor
 
     private function __construct()
     {
-        $this->lmsSuperType = SuperType::query()->where('entity_type', '=', 'lms_products')->count();
+        $this->lmsSuperType = resolve(SuperTypeRepository::class)->where('entity_type', '=', 'lms_products')->count();
         $this->menus = $this->getMenus();
         $this->activeModules = $this->getActiveModules();
         $this->ensurePlatformModule();
@@ -183,7 +183,7 @@ class MenuProcessor
             ],
             [
                 'module_name' => 'bpms',
-                'menu_title' => 'crm',
+                'menu_title' => 'CRM',
                 'sub_menus' => [
                     ['icon' => 'si-phone-r', 'title' => 'فروش', 'url' => safe_route('bpms.workflow.toScreen', ['type' => 'sale']), 'min_access' => RoleLevel::Author],
                     ['icon' => 'si-heart-r', 'title' => 'پیگیری مشتری', 'url' => safe_route('bpms.workflow.toScreen', ['type' => 'bpms']), 'min_access' => RoleLevel::Author],
@@ -268,6 +268,10 @@ class MenuProcessor
             }
 
             $item = $this->getItem($menu);
+            if (! $item) {
+                continue;
+            }
+
             $this->setMenuExpansion($menu['module_name'], $item);
 
             $filteredSubMenus = $this->filterSubMenus($menu['module_name'], $menu['sub_menus']);

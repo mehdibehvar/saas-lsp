@@ -11,8 +11,6 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 
     protected $description = 'Persists all modules to core_platform table';
 
-    private array $e = [];
-
     protected function handleEntities($entityFullPath, $subModuleNamespace, $entity)
     {
         if (!file_exists($entityFullPath)) {
@@ -22,7 +20,7 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
         $entity = str_replace('.php', '', $entity);
         $namespace = $subModuleNamespace . '\Entities\\' . $entity;
         try {
-            if (! (new $namespace()) instanceof Model) {
+            if (! is_subclass_of($namespace, Model::class)) {
                 return;
             }
         } catch (\Throwable $exception){
