@@ -139,17 +139,6 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            @if (!empty($transformer['hook']->file))
-                                <div class="col-12">
-                                    <a class="hoverable" target="_blank"
-                                        href="{{ $transformer['hook']->file }}"
-                                        data-tooltip="دانلود فایل">
-                                        <img class="w-100 border-radius-base"
-                                            src="{{ Vite::asset('resources/assets/img/thumbnail-file.png') }}"
-                                            alt="دانلود فایل">
-                                    </a>
-                                </div>
-                            @endif
                             <div class="col-12">
                                 <v-uploader
                                     :simple-uploader="true"
@@ -185,7 +174,7 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            @if (!empty($transformer['hook']->banner))
+                            {{-- @if (!empty($transformer['hook']->banner))
                                 <div class="col-12">
                                     <a class="hoverable" target="_blank"
                                         href="{{ $transformer['hook']->banner }}"
@@ -195,7 +184,7 @@
                                             alt="دانلود بنر">
                                     </a>
                                 </div>
-                            @endif
+                            @endif --}}
                             <div class="col-12">
                                 <v-uploader
                                  :simple-uploader="true"

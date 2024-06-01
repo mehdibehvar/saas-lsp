@@ -128,11 +128,7 @@
                                             collection-name="icon"
                                             clear-media="0"
                                         ></v-uploader>
-                                        {{-- <label class="btn sm w-100 position-relative">
-                                            آپلود
-                                            <input type="file" name="icon_single_color" id="icon_single_color"
-                                                   class="d-none">
-                                        </label> --}}
+ 
                                     </div>
                                 </div>
                             </div>
@@ -169,11 +165,6 @@
                                             collection-name="icon_multiple_color"
                                             clear-media="0"
                                         ></v-uploader>
-                                        {{-- <label class="btn sm w-100 position-relative">
-                                            آپلود
-                                            <input type="file" name="icon_multi_color" id="icon_multi_color"
-                                                   class="d-none">
-                                        </label> --}}
                                     </div>
                                 </div>
                             </div>
@@ -330,7 +321,9 @@
                                     entity-id="{{$product->id}}"
                                     entity-type="lms_products"
                                     collection-name="banner"
-                                    clear-media="0"
+                                   
+                                    :has-preview="true"
+                                    thumb-class="full-width"
                                 ></v-uploader>
                             </div>
                             <div class="col-12">
@@ -342,12 +335,6 @@
                                     </button>
                                 @endif
                             </div>
-                            @if($product->banner_url)
-                                <div class="col-12">
-                                    <img class="w-100 border-radius-base"
-                                         src="{{ $product->banner_url }}" alt="">
-                                </div>
-                            @endif
                         </div>
 
                     </form>
@@ -378,6 +365,7 @@
                                     entity-type="lms_products"
                                     collection-name="video"
                                     clear-media="0"
+                                    :has-preview="true"
                                 ></v-uploader>
                             </div>
                             <div class="col-12">
@@ -389,12 +377,7 @@
                                     </button>
                                 @endif
                             </div>
-                            @if(!empty($product->intro_video))
-                                <div class="col-12">
-                                    <video controls class="w-100 border-radius-base"
-                                           src="{{ $product?->intro_video }}" type="video/mp4"></video>
-                                </div>
-                            @endif
+        
                         </div>
 
                     </form>
