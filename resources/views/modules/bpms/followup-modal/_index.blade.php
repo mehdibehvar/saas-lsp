@@ -32,6 +32,7 @@
                 @relativeInclude('notice._index')
                 @relativeInclude('task-data._index')
                 @relativeInclude('task-edit._index')
+                @relativeInclude('user-edit._index')
             </div>
         </div>
     </div>

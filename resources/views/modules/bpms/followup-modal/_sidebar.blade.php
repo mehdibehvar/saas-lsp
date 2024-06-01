@@ -13,7 +13,7 @@
 </ul>
 <ul class="board-tabs-vertical">
     <li class="header py-4">
-        <div class="avatar-info xxl">
+        <div class="avatar-info xxl p-0">
             <img class="avatar ms-2" alt="{{ $task->username }}"
                  src="{{ $task?->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
             @if($task->current_success_probability)
@@ -25,6 +25,9 @@
             <span>{{ $task->username }}</span>
             <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16">{{ to_persian($task->mobile) }}</a>
         </span>
+        <i data-tooltip="ویرایش اطلاعات کاربر"
+           class="si-edit-r me-auto cursor-pointer
+                open-tab-user-edit {{ isset($currentTab) && $currentTab == 'edit-user' ? 'text-primary' : '' }}"></i>
     </li>
     <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
         <i class="si-clipboard-text-r"></i>
@@ -57,5 +60,9 @@
     <li class="item {{ isset($currentTab) && $currentTab == 'edit-task' ? 'active' : '' }}">
         <i class="si-edit-3-r"></i>
         <span class="title">ویرایش تسک</span>
+    </li>
+    <li class="item tab-user-edit d-none">
+        <i class="si-user"></i>
+        <span class="title">ویرایش اطلاعات کاربر</span>
     </li>
 </ul>

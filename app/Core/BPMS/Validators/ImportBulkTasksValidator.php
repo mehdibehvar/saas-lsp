@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
@@ -10,25 +25,25 @@ class ImportBulkTasksValidator extends EntityValidator
     public function rules(): array
     {
         return [
-            'excel' => 'required|file|mimeTypes:'.
-                'application/vnd.ms-office,'.
-                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,'.
+            'excel' => 'required|file|mimeTypes:' .
+                'application/vnd.ms-office,' .
+                'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,' .
                 'application/vnd.ms-excel',
-            'owners' => 'required|array',
-            'owners.*' => 'numeric|exists:users,id',
+            'owners'              => 'required|array',
+            'owners.*'            => 'numeric|exists:users,id',
             'dispatcher_duration' => 'required|integer',
-            'product_id' => 'required',
-            'verify' => 'required|in:on',
+            'product_id'          => 'required',
+            'verify'              => 'required|in:on',
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'dispatcher_at' => 'بازه زمانی توزیع',
-            'owners' => 'پیگیری کننده‌ها',
+            'dispatcher_at'       => 'بازه زمانی توزیع',
+            'owners'              => 'پیگیری کننده‌ها',
             'dispatcher_duration' => 'باره زمانی توزیع',
-            'product_id' => 'محصول مرتبط',
+            'product_id'          => 'محصول مرتبط',
         ];
     }
 
@@ -38,7 +53,7 @@ class ImportBulkTasksValidator extends EntityValidator
             return false;
         }
 
-        [$entityType, $entityId] = explode(',', $this->requestData['product_id']);
+        list($entityType, $entityId) = explode(',', $this->requestData['product_id']);
 
         $entity = DynamicRepo::get($entityType)->find($entityId);
 
@@ -48,7 +63,7 @@ class ImportBulkTasksValidator extends EntityValidator
             return true;
         }
         $this->requestData['entity_type'] = $entityType;
-        $this->requestData['entity_id'] = $entityId;
+        $this->requestData['entity_id']   = $entityId;
 
         return false;
     }
