@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -339,7 +339,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'salesflow_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'salesflow_editor', 'bpms_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -350,7 +350,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'crm_author', 'salesflow_author', 'cart_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'bpms_author', 'salesflow_author', 'cart_editor']),
         ]);
     }
 
@@ -578,13 +578,6 @@ class PositionSeeder extends Seeder
 
     private function prepareRoles(): void
     {
-        Role::query()->updateOrCreate([
-            'name_en' => 'no_access',
-        ], [
-            'permissions' => [],
-            'level'       => RoleLevel::Reader,
-        ]);
-
         $this->roles = Role::query()->get(['name_en', 'id']);
     }
 

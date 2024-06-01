@@ -17,9 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
+use App\Core\BPMS\Entities\Task;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class SmsCode extends BaseModel
 {
@@ -28,6 +30,16 @@ class SmsCode extends BaseModel
 
     protected $guarded = ['id'];
 
+
+    public function assignedTasksCount():Attribute
+    {
+        return Attribute::make(
+          get: function($value,array $attributes){
+              return Task::whereJsonContains('payload->notification_sms_code_id',$attributes['id'])
+                  ->count();
+            }
+        );
+    }
     public function entity(): MorphTo
     {
         return $this->morphTo('entity', 'entity_type', 'entity_id');

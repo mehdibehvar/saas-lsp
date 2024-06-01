@@ -80,7 +80,8 @@ use InvalidArgumentException;
  */
 class Task extends BaseModel
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes;
+    use HasFactory;
 
     protected $table = 'bpms_tasks';
 
@@ -181,7 +182,7 @@ class Task extends BaseModel
 
     public function prepareFollowup(FollowupDTO $followupData): Followup
     {
-        $followup = new Followup;
+        $followup = new Followup();
         $followup->created_by = $followupData->creatorId;
         $followup->task_id = $this->id;
         $followup->current_state_id = $this->state_id;
@@ -368,7 +369,7 @@ class Task extends BaseModel
     protected function description(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            get: fn (?string $value) => null !== $value ? html_anti_xss($value) : $value,
         );
     }
 }

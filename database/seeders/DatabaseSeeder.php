@@ -39,8 +39,6 @@ use App\Core\User\Database\Seeders\UserSeeder;
 use App\Modules\CMS\Database\Seeders\CMSDatabaseSeeder;
 use App\Modules\Gamification\Shared\Database\Seeders\GamificationDatabaseSeeder;
 use App\Modules\HLMS\Database\Seeders\HlmsDatabaseSeeder;
-use App\Modules\HR\Shared\Database\Seeders\SevenGuysEmployeeSeeder;
-use App\Modules\LMS\Faculty\Database\Seeders\FacultySeeder;
 use App\Modules\LMS\Product\Database\Seeders\ProductSeeder;
 use App\Modules\Marketing\Database\Seeders\MarketingDatabaseSeeder;
 use App\Modules\Marketing\Seo\Database\Seeders\SeoSettingsSeeder;
@@ -66,7 +64,6 @@ class DatabaseSeeder extends Seeder
             EventsTableSeeder::class,
             EntitiesMapTableSeeder::class,
             SevenGuysSeeder::class,
-//            SevenGuysEmployeeSeed::class,
             UserSeeder::class,
             PlatformDatabaseSeeder::class,
             PersonaTableSeeder::class,

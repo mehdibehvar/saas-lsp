@@ -68,6 +68,7 @@ class CheckSmsCodeNotification extends Command
                 if ('' !== $code) {
                     $smsCode = $this->smsCodeRepository->where('code', $code)->first();
                     if (null !== $smsCode) {
+                        $smsCode->increment('received_count');
                         if ($smsCode->target_event === 'create_task'){
                             $this->generateTask($smsCode, $message, $workflow);
                         }
@@ -93,17 +94,18 @@ class CheckSmsCodeNotification extends Command
         $taskData = (new TaskDTO('', $mobile))
             ->setEntityType($smsCode->entity_type)
             ->setEntityId($smsCode->entity_id)
-            ->setDescription('توضیحات تسک')
+            ->setDescription(sprintf(
+                'این تسک در تاریخ %s به دلیل مطابقت پیدا کردن با اس ام اس کد %s بصورت خودکار توسط سیستم ثبت شد.',
+                nice_date(now(), '%d %B Y ساعت H:i'),
+                $smsCode->code
+            ))
             ->setVariableValues([
                 'source' => 'sms-code',
             ])
             ->setPayload([
                 'timeToCall'               => null,
                 'notification_sms_code_id' => $smsCode->id,
-                'source'                   => $smsCode->code,
-                'description'              => $smsCode->description,
-                'entity_id'                => $smsCode->entity_id,
-                'entity_type'              => $smsCode->entity_type,
+                'source'                   => "notification_sms_codes:{$smsCode->id}",
             ]);
 
         $user = $this->userRepository->where('mobile', '%' . $mobile . '%', 'like')

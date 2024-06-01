@@ -36,6 +36,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Facades\UserService;
 use App\Core\User\Utilities\UserPosition;
 use App\Exceptions\LSPInvalidData;
+use App\MenuProcessor;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Carbon\Carbon;
@@ -571,7 +572,7 @@ if (!function_exists('safe_route')) {
 if (!function_exists('routes')) {
     function routes():array
     {
-        return include_once __DIR__ . '/menu.php';
+        return MenuProcessor::getInstance()->getFilteredMenus();
     }
 }
 

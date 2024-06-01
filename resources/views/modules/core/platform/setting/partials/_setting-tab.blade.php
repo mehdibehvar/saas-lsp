@@ -1,6 +1,6 @@
 @isset($tabs)
     @foreach($tabs as $tab)
-        <div class="item {{ isset($tab['isActive']) && $tab['isActive'] ? 'active' : '' }}">
+        <div class="item {{ (isset($tab['isActive']) && $tab['isActive']) || (isset($tab['tab']) && $tab['tab'] == request('tab')) ? 'active' : '' }}">
             <i class="icon si-gear-2"></i>
             <div class="text">
                 <span class="title">{{ $tab['title'] ?? '' }}</span>

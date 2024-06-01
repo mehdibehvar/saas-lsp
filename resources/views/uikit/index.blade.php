@@ -22,6 +22,7 @@
                 @relativeInclude('partials.disabletimer')
                 @relativeInclude('partials.upload-gallery')
                 @relativeInclude('partials.open-modal-btn')
+                @relativeInclude('partials.social-icons')
             </section>
         </div>
         <v-confirmdialog></v-confirmdialog>

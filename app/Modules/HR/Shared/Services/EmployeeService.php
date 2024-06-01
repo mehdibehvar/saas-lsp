@@ -40,8 +40,11 @@ class EmployeeService
             if (!$role->module_id) {
                 continue;
             }
+            if (! ($parent = Platform::find($role->module_id))) {
+                continue;
+            }
             $subModules = Platform::query()
-                ->where('parent_id', Platform::find($role->module_id)->id)
+                ->where('parent_id', $parent->id)
                 ->where('type', PlatformType::SubModule)
                 ->get();
 
