@@ -53,10 +53,9 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class CoreServiceProvider extends ServiceProvider
 {
@@ -123,6 +122,8 @@ class CoreServiceProvider extends ServiceProvider
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
             'setting-modules' => SettingModules::class,
         ]);
+
+        OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
     }
 
     private function enforceMorphMap(): void
