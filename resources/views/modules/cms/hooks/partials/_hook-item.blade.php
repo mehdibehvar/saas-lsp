@@ -19,7 +19,7 @@
                                 data-tooltip="لید" class="si-smartphone-r"></i></span>
                     </div>
                     <div class="mx-4">
-                        <span class="badge-{{\App\Modules\CMS\Utilities\HookStatsUtility::getColorConversionRate( $hook->stats['lead_count'])}} sm">%{{ $hook->stats['lead_count'] }}</span>
+                        <span class="badge-{{$hook->stats['conversion_rate_color']}} sm">%{{ $hook->stats['conversion_rate'] }}</span>
                     </div>
                 </div>
 

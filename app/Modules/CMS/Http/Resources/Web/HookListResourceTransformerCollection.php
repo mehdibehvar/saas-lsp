@@ -20,6 +20,7 @@ namespace App\Modules\CMS\Http\Resources\Web;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\General\Utilities\UrlParser;
 use App\Http\Resources\BaseResourceTransformer;
+use App\Modules\CMS\Enums\HookStatsConversionRateColor;
 use App\Transformers\DateTimeTransformer;
 
 class HookListResourceTransformerCollection extends BaseResourceTransformer
@@ -28,7 +29,9 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
     {
         $hook                = $this->resource->toArray();
         $hook['short_links'] = null;
-
+        $conversionRate = (0 !== $this->resource->lead_count)
+            ? (string) PercentageCalculation::part($this->resource->lead_count)->whole($this->resource->views)->calculate()
+            : '0';
         $data = [
             'status' => [
                 'color' => $this->status->color(),
@@ -58,9 +61,8 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                 'today_lead_count'      => (string) $this->resource->today_lead_count,
                 'new_users_count'       => (string) $this->resource->new_users_count,
                 'views'                 => (string) $this->resource->views,
-                'conversion_rate'       => (0 !== $this->resource->lead_count)
-                    ? (string) PercentageCalculation::part($this->resource->lead_count)->whole($this->resource->views)->calculate()
-                    : '0',
+                'conversion_rate'       => $conversionRate,
+                'conversion_rate_color' => HookStatsConversionRateColor::getCssClass((int)$conversionRate),
                 'today_downloads_count' => (string) $this->resource->today_downloads_count,
                 'leads_chart'           => $this->resource->leads_chart,
             ],
