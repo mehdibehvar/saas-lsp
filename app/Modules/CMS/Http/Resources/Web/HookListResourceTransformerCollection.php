@@ -53,15 +53,15 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                 ],
             ],
             'stats' => [
-                'file_downloads_sum'    => to_persian((string) $this->resource->file_downloads_sum),
-                'lead_count'            => to_persian((string) $this->resource->lead_count),
-                'today_lead_count'            => to_persian((string) $this->resource->today_lead_count),
-                'new_users_count'       => to_persian((string) $this->resource->new_users_count),
-                'views'                 => to_persian((string) $this->resource->views),
+                'file_downloads_sum'    => (string) $this->resource->file_downloads_sum,
+                'lead_count'            => (string) $this->resource->lead_count,
+                'today_lead_count'      => (string) $this->resource->today_lead_count,
+                'new_users_count'       => (string) $this->resource->new_users_count,
+                'views'                 => (string) $this->resource->views,
                 'conversion_rate'       => (0 !== $this->resource->lead_count)
-                    ? to_persian((string) PercentageCalculation::part($this->resource->lead_count)->whole($this->resource->views)->calculate())
-                    : to_persian('0'),
-                'today_downloads_count' => to_persian((string) $this->resource->today_downloads_count),
+                    ? (string) PercentageCalculation::part($this->resource->lead_count)->whole($this->resource->views)->calculate()
+                    : '0',
+                'today_downloads_count' => (string) $this->resource->today_downloads_count,
                 'leads_chart'           => $this->resource->leads_chart,
             ],
             'subtitle' => $this->hookSubtitle($this->resource),
