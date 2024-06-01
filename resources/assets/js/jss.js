@@ -6,6 +6,7 @@ import { GalleryUtils } from './app/gallery-utils.js';
 import { toggleClass } from './app/class-helpers.js';
 import { setQueryParam } from "./app/utilities/query-params";
 import { startDisableTimer } from './app/utilities/btn-disable-timer.js';
+import { showModalWithIframe } from './app/utilities/show-modal-with-iframe.js';
 
 import './app/randoms.js';
 
@@ -67,7 +68,6 @@ import './app/utilities/video-drm-text';
 /////utilities
 import './app/utilities/otp-paste-event.js';
 import './app/utilities/prevent-lazy-loading.js';
-import './app/utilities/show-modal-with-iframe.js';
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;
@@ -76,3 +76,4 @@ window.GalleryUtils = GalleryUtils;
 window.toggleClass = toggleClass;
 window.setQueryParam = setQueryParam;
 window.startDisableTimer=startDisableTimer;
+window.showModalWithIframe=showModalWithIframe;
