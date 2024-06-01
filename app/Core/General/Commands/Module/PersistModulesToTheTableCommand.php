@@ -19,11 +19,7 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 
         $entity = str_replace('.php', '', $entity);
         $namespace = $subModuleNamespace . '\Entities\\' . $entity;
-        try {
-            if (! is_subclass_of($namespace, Model::class)) {
-                return;
-            }
-        } catch (\Throwable $exception){
+        if (! is_subclass_of($namespace, Model::class)) {
             return;
         }
 
