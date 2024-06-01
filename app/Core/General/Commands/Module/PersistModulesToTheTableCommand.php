@@ -3,6 +3,7 @@
 namespace App\Core\General\Commands\Module;
 
 use App\Core\Platform\Entities\Platform;
+use Illuminate\Database\Eloquent\Model;
 
 class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 {
@@ -10,23 +11,20 @@ class PersistModulesToTheTableCommand extends GenerateMetaDataCommand
 
     protected $description = 'Persists all modules to core_platform table';
 
-    private array $e = [];
-
     protected function handleEntities($entityFullPath, $subModuleNamespace, $entity)
     {
         if (!file_exists($entityFullPath)) {
             return;
         }
 
-        $entityContent = file_get_contents($entityFullPath);
-        if (!str_contains($entityContent, 'extends Model')) {
+        $entity = str_replace('.php', '', $entity);
+        $namespace = $subModuleNamespace . '\Entities\\' . $entity;
+        if (! is_subclass_of($namespace, Model::class)) {
             return;
         }
 
         [$moduleJsonData, $moduleJsonFile] = $this->createModuleJsonData($entityFullPath, self::ENTITY);
-        $entity = str_replace('.php', '', $entity);
 
-        $namespace = $subModuleNamespace . '\Entities\\' . $entity;
         $moduleName = explode('\\', $namespace)[array_search('Entities', explode('\\', $namespace)) - 1];
         $this->updateEntityParentId($entity, $moduleName);
         $moduleJsonData = $this->persistData($entity, $moduleJsonData, $namespace, self::ENTITY);
