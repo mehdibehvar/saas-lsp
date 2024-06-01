@@ -31,6 +31,8 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Platform'  => ['v3'],
         'Term'      => ['v3'],
         'Media'      => ['v3'],
+        'BPMS'      => ['v3'],
+        'Notify'    => ['v3'],
     ];
 
     public function map(): void

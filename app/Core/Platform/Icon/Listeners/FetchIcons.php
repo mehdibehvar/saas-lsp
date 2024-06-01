@@ -36,7 +36,7 @@ class FetchIcons
 
     private function getCssBlockMatches(): mixed
     {
-        $content = file_get_contents(public_path('css/fonts/icons/style.css'));
+        $content = file_get_contents(base_path('resources/assets/icons/sl/style.css'));
         $regex = '/.[\w|-]{1,}:before[\s]{0,}\{[\s]{0,}content:[\s]{0,}[\"|\w|\\\\]{1,}[;]{0,1}[\s]{0,}}/m';
         preg_match_all($regex, $content, $matches);
 

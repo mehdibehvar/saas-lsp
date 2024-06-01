@@ -79,8 +79,6 @@ Route::prefix('support')
         Route::post('reports/filter-most-visited-topics', [SupportReportController::class, 'filterMostVisitedTopics'])
             ->name('reports.filterMostVisitedTopics');
 
-        Route::get('setting', [SupportSettingController::class, 'screen'])
-            ->name('setting');
     });
 
 // Replies routes

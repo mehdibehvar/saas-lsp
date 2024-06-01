@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\Notification\Contracts;
 
+use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\Enums\EmailTheme;
 use Illuminate\Mail\Attachment;
 
@@ -60,7 +61,7 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
 
     public function getMailSubject(): string
     {
-        return $this->mailSubject;
+        return TextVariableInjector::inject(config('notification.variables'), $this->recipientData, $this->mailSubject);
     }
 
     public function getTheme(): EmailTheme
