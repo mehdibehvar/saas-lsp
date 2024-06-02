@@ -10,10 +10,15 @@ class BPMSSettingsSeeder extends Seeder
 {
     public function run()
     {
+        Setting::query()
+            ->where('key', '=', 'crm_has_email_field')
+            ->where('module', '=', 'crm')
+            ->delete();
+
         // Add crm_has_email_field to crm settings
         Setting::query()
             ->updateOrCreate([
-                'module' => 'crm',
+                'module' => 'bpms',
                 'sub_module' => null,
                 'key' => 'crm_has_email_field',
             ], [
