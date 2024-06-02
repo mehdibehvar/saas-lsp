@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare (strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -99,21 +99,20 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             return Lang::toPersian(0);
         }
 
-        $hours            = floor($seconds / 3600);
-        $minutes          = floor(($seconds % 3600) / 60);
+        $hours = floor($seconds / 3600);
+        $minutes = floor(($seconds % 3600) / 60);
         $remainingSeconds = $seconds % 60;
 
         $format = $hours > 0 ? 'HH:mm:ss' : 'mm:ss';
-        $time   = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
-            ->isoFormat($format)
-        ;
+        $time = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
+            ->isoFormat($format);
 
         return Lang::toPersian($time);
     }
 }
 
 if (!function_exists('to_jalali_date')) {
-    function to_jalali_date(string | Carbon $datetime, string $format = 'Y-m-d H:m')
+    function to_jalali_date(string|Carbon $datetime, string $format = 'Y-m-d H:m')
     {
         if (is_string($datetime)) {
             $datetime = Carbon::parse($datetime);
@@ -216,7 +215,7 @@ if (!function_exists('to_persian')) {
 }
 
 if (!function_exists('can')) {
-    function can(array | string $permission, User $user = null, string $guard = null): bool
+    function can(array|string $permission, User $user = null, string $guard = null): bool
     {
         if (!auth($guard)->check() && null === $user) {
             throw new LSPInvalidData('User is not login');
@@ -304,6 +303,7 @@ if (!function_exists('setting')) {
             return app('setting');
         }
 
+        // @TODO: Remove this condition and separate in another function. Mehrdad Said it, or see his sward
         if (is_array($key)) {
             return app('setting')->set($key);
         }
@@ -345,7 +345,7 @@ if (!function_exists('get_user_login_fields')) {
         $userLoginFields = json_decode(setting('user_login_fields'), true);
 
         return !is_array($userLoginFields) || empty($userLoginFields)
-        ? config('platform.default_user_login_fields') : $userLoginFields;
+            ? config('platform.default_user_login_fields') : $userLoginFields;
     }
 }
 
@@ -387,8 +387,8 @@ if (!function_exists('get_verification_fields')) {
 if (!function_exists('auth_label')) {
     function auth_label(): string
     {
-        $loginFields          = get_user_login_fields();
-        $usernameLabel        = setting('username_label');
+        $loginFields = get_user_login_fields();
+        $usernameLabel = setting('username_label');
         $availableLoginFields = config('platform.available_user_login_fields');
 
         $labels = array_map(
@@ -432,24 +432,24 @@ if (!function_exists('deserializeKeyValue')) {
 }
 
 if (!function_exists('nice_price')) {
-    function nice_price(int | float | string $tooman, string $format = '%.1f %s'): string
+    function nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::normal((int) $tooman, $format);
+        return PriceFormatter::normal((int)$tooman, $format);
     }
 }
 
 if (!function_exists('summary_nice_price')) {
-    function summary_nice_price(int | float | string $tooman, string $format = '%.1f %s'): string
+    function summary_nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::summary((int) $tooman, $format);
+        return PriceFormatter::summary((int)$tooman, $format);
     }
 }
 
@@ -461,7 +461,7 @@ if (!function_exists('nice_date')) {
 }
 
 if (!function_exists('nice_remaining_time')) {
-    function nice_remaining_time(Carbon | string $date): string
+    function nice_remaining_time(Carbon|string $date): string
     {
         if (is_string($date)) {
             $date = Carbon::parse($date);
@@ -509,7 +509,7 @@ if (!function_exists('getUrlWithoutProtocol')) {
 if (!function_exists('getFavIcon')) {
     function getFavIcon(string $name, string $folder): string
     {
-        $name      = strtolower($name);
+        $name = strtolower($name);
         $extension = 'referrers' === $folder ? 'ico' : 'svg';
 
         try {
@@ -535,8 +535,11 @@ if (!function_exists('number_to_en')) {
 }
 
 if (!function_exists('html_anti_xss')) {
-    function html_anti_xss(string $html): string
+    function html_anti_xss(?string $html): ?string
     {
+        if (is_null($html) || $html === '') {
+            return null;
+        }
         // This will catch any combination of <br>, <br/>, or <br /> with any amount or type of whitespace between them and replace them with a single <br />.
         $html = preg_replace('#(<br */?>\s*)+#i', '<br />', $html);
 
@@ -544,10 +547,10 @@ if (!function_exists('html_anti_xss')) {
         $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
         $purifierConfig->set('HTML.Allowed', 'a[href|title],img[src|alt],em,strong,cite,blockquote,code[class],ul,ol,li,dl,dt,dd,p,br,h1,h2,h3,h4,h5,h6,span,*[style],pre');
         $purifierConfig->set('URI.AllowedSchemes', [
-            "data"  => true,
-            "http"  => true,
+            "data" => true,
+            "http" => true,
             "https" => true,
-            "file"  => true,
+            "file" => true,
         ]);
         $purifierConfig->set('Cache.DefinitionImpl', null);
 
@@ -612,5 +615,43 @@ if (!function_exists('str_replace_start')) {
         }
 
         return $haystack;
+    }
+}
+if (!function_exists('html_anti_xss_recursive')) {
+    function html_anti_xss_recursive(mixed $variable): mixed
+    {
+        if (is_array($variable)) {
+            foreach ($variable as $key => $value) {
+                $variable[$key] = html_anti_xss_recursive($value);
+            }
+        } elseif (is_json($variable)) {
+            $variable = json_decode($variable, true);
+            $variable = html_anti_xss_recursive($variable);
+            $variable = json_encode($variable);
+        } elseif (is_string($variable)) {
+            $variable = html_anti_xss($variable);
+        } elseif ($variable instanceof \Illuminate\Http\Request) {
+            $variable->merge(array_map('html_anti_xss_recursive', $variable->all()));
+        }
+
+        return $variable;
+    }
+}
+
+if (!function_exists('is_json')) {
+    function is_json($string): bool
+    {
+        if (!is_string($string)) {
+            return false;
+        }
+        json_decode($string);
+        return (json_last_error() == JSON_ERROR_NONE);
+    }
+}
+
+if (!function_exists('create_unique_id')) {
+    function create_unique_id(): string
+    {
+        return \Illuminate\Support\Str::random(32);
     }
 }

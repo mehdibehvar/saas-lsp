@@ -2,7 +2,7 @@
 @section('title', 'رزومه')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.user.list') => 'کاربران','رزومه'])
+        @slot('items', [route('core.user.list') => 'کاربران', 'رزومه'])
     @endcomponent
 @endsection
 @section('content')
@@ -17,27 +17,27 @@
                 </div>
             </div>
             <form class="content padding ajax-form" method="post" action="{{ safe_route('core.user.resume.save', $user->id) }}"
-                  data-jsc="ajax-form"
-                  data-after-success="refresh"
-                  enctype="multipart/form-data"
-            >
+                data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"
-                       value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
+                    value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
                             <div class="row align-items-center">
                                 <div class="col-md-12">
-                                    <label class="btn sm w-100 position-relative">
-                                        <i class="si-image-download"></i>
-                                        آپلود تصویر
-                                        <input type="file" name="avatar_url" class="d-none">
-                                    </label>
+                                    <div id="app">
+                                        <v-uploader
+                                            uploader-text="آپلود تصویر"
+                                            :simple-uploader="true"
+                                            entity-type="users"
+                                            entity-id="{{ $user->id }}">
+                                        </v-uploader>
+                                    </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <div class="input">
-                                        <input type="text" name="full_name" value="{{ $resume->full_name ?? ''  }}">
+                                        <input type="text" name="full_name" value="{{ $resume->full_name ?? '' }}">
                                         <label>نام و نام خانوادگی</label>
                                     </div>
                                 </div>
@@ -62,8 +62,7 @@
                                     <div class="input-group">
                                         <label for="mobile">شماره موبایل</label>
                                         <input type="text" name="mobile" class="ltr"
-                                               value="{{ $resume->mobile ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->mobile ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -71,8 +70,7 @@
                                     <div class="input-group">
                                         <label for="landline_number">شماره ثابت</label>
                                         <input type="text" name="landline_number" class="ltr"
-                                               value="{{ $resume->landline_number ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->landline_number ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -81,8 +79,7 @@
                                     <div class="input-group">
                                         <label for="email">ایمیل</label>
                                         <input type="text" name="email" class="ltr"
-                                               value="{{ $resume->email ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->email ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -103,8 +100,7 @@
                                     <div class="input-group">
                                         <label for="whatsapp">واتس اپ</label>
                                         <input type="text" name="whatsapp" class="ltr"
-                                               value="{{ $resume->whatsapp ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->whatsapp ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -112,8 +108,7 @@
                                     <div class="input-group">
                                         <label for="telegram">تلگرام</label>
                                         <input type="text" name="telegram" class="ltr"
-                                               value="{{ $resume->telegram ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->telegram ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -122,8 +117,7 @@
                                     <div class="input-group">
                                         <label for="github">گیت هاب</label>
                                         <input type="text" name="github" class="ltr"
-                                               value="{{ $resume->github ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->github ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -131,8 +125,7 @@
                                     <div class="input-group">
                                         <label for="dribble">دریبل</label>
                                         <input type="text" name="dribble" class="ltr"
-                                               value="{{ $resume->dribble ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->dribble ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -140,8 +133,7 @@
                                     <div class="input-group">
                                         <label for="gitlab">گیت لب</label>
                                         <input type="text" name="gitlab" class="ltr"
-                                               value="{{ $resume->gitlab ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->gitlab ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -149,8 +141,7 @@
                                     <div class="input-group">
                                         <label for="linkedin">لینکدین</label>
                                         <input type="text" name="linkedin" class="ltr"
-                                               value="{{ $resume->linkedin ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->linkedin ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -158,8 +149,7 @@
                                     <div class="input-group">
                                         <label for="x">ایکس</label>
                                         <input type="text" name="x" class="ltr"
-                                               value="{{ $resume->x ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->x ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -167,8 +157,7 @@
                                     <div class="input-group">
                                         <label for="instagram">اینستاگرام</label>
                                         <input type="text" name="instagram" class="ltr"
-                                               value="{{ $resume->instagram ?? '' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->instagram ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
 
@@ -176,8 +165,7 @@
                                     <div class="input-group">
                                         <label for="website">وب سایت شخصی</label>
                                         <input type="text" name="website" class="ltr"
-                                               value="{{ $resume->website ??'' }}"
-                                               autocomplete="off">
+                                            value="{{ $resume->website ?? '' }}" autocomplete="off">
                                     </div>
                                 </div>
                             </div>
@@ -233,6 +221,7 @@
     </div>
 @endsection
 @section('footer')
+    @include('Script::vue-template')
     @include('Script::date-picker')
     @include('Script::ckeditor')
 @endsection

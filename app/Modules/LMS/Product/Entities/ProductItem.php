@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
@@ -43,9 +45,9 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
  * accessors
  * @property Product product
  */
-class ProductItem extends BaseModel
+class ProductItem extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, SoftDeletes;
+    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia;
 
     public $table = 'lms_product_items';
 
@@ -496,5 +498,10 @@ class ProductItem extends BaseModel
         return $this->hasMany(ProductItem::class, 'parent_id', 'id')
             ->whereNotNull('published_at')
             ->orderBy('order');
+    }
+
+    public function getModuleName(): string
+    {
+        return 'product';
     }
 }

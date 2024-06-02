@@ -13,7 +13,7 @@ class OKBTopicsFilter extends EntityFilter
     public function __construct(protected Collection $types)
     {
         $this->query = OKBTopic::query()
-            ->with(['creator', 'replies', 'customType', 'replies.replier', 'attachments']);
+            ->with(['creator', 'replies', 'customType', 'replies.replier']);
     }
 
     public function search($searchKey): self

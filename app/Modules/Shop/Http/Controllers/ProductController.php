@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,6 +20,8 @@ namespace App\Modules\Shop\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Entities\Term;
 use App\Modules\Shop\DTOs\CreateOrUpdateProductDTO;
 use App\Modules\Shop\Entities\Product;
@@ -32,9 +34,15 @@ use Illuminate\Routing\Controller;
 
 class ProductController extends Controller
 {
+    public function __construct(
+        private MediaService $mediaService
+    )
+    {
+    }
+
     public function list(Request $request)
     {
-        $product  = Product::first();
+        $product = Product::first();
         $products = (new ProductFilter())
             ->select()
             ->search($request->get('s'))
@@ -44,8 +52,7 @@ class ProductController extends Controller
             ->with(['category', 'variants', 'images.attachment'])
             ->withCount('cartItemsPaid')
             ->latest()
-            ->paginate()
-        ;
+            ->paginate();
 
         if ($request->filled('category')) {
             $category = Term::findOrFail($request->get('category'));
@@ -57,7 +64,7 @@ class ProductController extends Controller
     public function add(Request $request)
     {
         Term::findOrFail($request->get('category_id'));
-        $statuses      = ProductStatus::persianListWithLabelValues();
+        $statuses = ProductStatus::persianListWithLabelValues();
 
         return WebResponse::view('modules.shop.product.form-add', compact('statuses'));
     }
@@ -65,9 +72,17 @@ class ProductController extends Controller
     public function save(Request $request)
     {
         $saveProductValidator = CreateOrUpdateProductValidator::validateOrFail($request->all());
-        $productDTO           = CreateOrUpdateProductDTO::fromRequest($saveProductValidator->validated());
+        $productDTO = CreateOrUpdateProductDTO::fromRequest($saveProductValidator->validated());
         if (!$request->filled('product_id')) {
             $product = Product::create($productDTO->getCreationData());
+
+            if ($productDTO->getUniqueId()) {
+                $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                    uniqueId: $productDTO->getUniqueId(),
+                    entityId: $product->id,
+                    entityType: 'shop_products'
+                ));
+            }
         }
         if ($request->filled('product_id')) {
             $product = Product::find($request->get('product_id'));
@@ -77,14 +92,14 @@ class ProductController extends Controller
         ProductUtility::syncImages($product, $request);
         ProductUtility::syncVariants($product, $request);
         ProductUtility::syncAdditives($product, $request);
-        ProductUtility::syncRecommendedProducts($product,$request);
+        ProductUtility::syncRecommendedProducts($product, $request);
 
         return JsonResponse::success('محصول با موفقیت ذخیره شد.');
     }
 
     public function edit(Product $product, Request $request)
     {
-        $statuses      = ProductStatus::persianListWithLabelValues();
+        $statuses = ProductStatus::persianListWithLabelValues();
         return WebResponse::view('modules.shop.product.form-edit', compact('statuses', 'product'));
     }
 
@@ -101,22 +116,21 @@ class ProductController extends Controller
 
         return JsonResponse::success('تصویر با موفقیت ذخیره شد.', [
             'attachment' => $attachment,
-            'is_main'    => false,
+            'is_main' => false,
         ]);
     }
 
     public function getForSelect(Request $request)
     {
         $searchKey = $request->get('s');
-        $key       = $request->get('key', 'id');
-        $value     = $request->get('value', 'title_fa');
+        $key = $request->get('key', 'id');
+        $value = $request->get('value', 'title_fa');
 
         $data = (new ProductFilter())
             ->select(["{$key} as key", "{$value} as value"])
             ->search($searchKey)
             ->latest()
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
+            ->paginate($request->get('p', config('pagination.default_per_page')));
 
         return JsonResponse::success('', compact('data'));
     }

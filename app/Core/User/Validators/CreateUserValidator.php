@@ -19,6 +19,7 @@ class CreateUserValidator extends EntityValidator
             'other_positions' => 'nullable|array',
             'other_positions.*' => 'exists:hr_positions,id',
             'got_acceptance_to_create_user' => 'required|in:on',
+            'unique_id' => 'string|size:32',
         ];
     }
 

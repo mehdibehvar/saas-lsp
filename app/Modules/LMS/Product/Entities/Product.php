@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,10 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
@@ -98,11 +102,12 @@ use Illuminate\Support\Facades\Vite;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Product extends BaseModel
+class Product extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     public $table = 'lms_products';
 
@@ -363,11 +368,23 @@ class Product extends BaseModel
 
     public function getBannerUrlAttribute(): string
     {
+        $banner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($banner)
+        {
+            return $banner;
+        }
+
         return $this->meta['banner_url']['url'] ?? '';
     }
 
     public function getBannerUrlTitleAttribute(): string
     {
+        $banner = $this->getFirstMedia(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($banner)
+        {
+            return $banner['title'] ?? '';
+        }
+
         return $this->meta['banner_url']['title'] ?? '';
     }
 
@@ -380,11 +397,23 @@ class Product extends BaseModel
 
     public function getCatalogueUrlAttribute(): string
     {
+        $catalogue = $this->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        if ($catalogue)
+        {
+            return $catalogue;
+        }
+
         return $this->meta['catalogue_url']['url'] ?? '';
     }
 
     public function getCatalogueUrlTitleAttribute(): string
     {
+        $catalogue = $this->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
+        if ($catalogue)
+        {
+            return $catalogue['title'] ?? '';
+        }
+
         return $this->meta['catalogue_url']['title'] ?? '';
     }
 
@@ -397,11 +426,23 @@ class Product extends BaseModel
 
     public function getIntroVideoAttribute(): string
     {
+        $video = $this->getFirstMediaUrl(MediaCollectionEnum::VIDEO->value);
+        if ($video)
+        {
+            return $video;
+        }
+
         return $this->meta['intro_video']['url'] ?? '';
     }
 
     public function getIntroVideoTitleAttribute(): string
     {
+        $video = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
+        if ($video)
+        {
+            return $video['title'] ?? '';
+        }
+
         return $this->meta['intro_video']['title'] ?? '';
     }
 
@@ -419,6 +460,12 @@ class Product extends BaseModel
 
     public function getIconAttribute()
     {
+        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($icon)
+        {
+            return $icon;
+        }
+
         return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/lms/default-icon.svg');
     }
 
@@ -431,6 +478,12 @@ class Product extends BaseModel
 
     public function getIconSingleColorAttribute(): string
     {
+        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($icon)
+        {
+            return $icon;
+        }
+
         return $this->meta['icon_single_color'] ?? '';
     }
 
@@ -443,6 +496,12 @@ class Product extends BaseModel
 
     public function getIconMultiColorAttribute(): string
     {
+        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($icon)
+        {
+            return $icon;
+        }
+
         return $this->meta['icon_multi_color'] ?? '';
     }
 
@@ -689,5 +748,10 @@ class Product extends BaseModel
             })
             ->orderByDesc('value')
             ->limit(1);
+    }
+
+    public function getModuleName(): string
+    {
+        return 'lms';
     }
 }

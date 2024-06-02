@@ -7,6 +7,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 
 class WorkflowPolicy extends Policy
 {
@@ -18,7 +19,7 @@ class WorkflowPolicy extends Policy
             ? AccessResponse::allow() : AccessResponse::deny(parent::forbiddenMessage);
     }
 
-    protected function isOwner(User $user, BaseModel $entity): bool
+    protected function isOwner(User $user, BaseModelContract $entity): bool
     {
         return $entity->workflow_manager == $user->id;
     }

@@ -2,8 +2,8 @@
     <div class="list-row  sm grid">
         <div class="content">
             <div class="scrollable">
-                <img src="{{ storage_url($brand->logo) }}" alt="{{ $brand->logo }}"
-                    data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
+                <img src="{{$brand->logo }}" alt="{{ $brand->logo }}"
+                     data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
                 <div class="list-col lg">
                     <div class="d-flex">
                         <span class="title">{{ $brand->name_fa }}</span>

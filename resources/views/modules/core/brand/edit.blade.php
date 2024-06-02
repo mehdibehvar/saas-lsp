@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <form id="add_feature" class="ajax-form dash-content p-0" method="PUT"
+    <form id="add_feature" data-jsc="ajax-form"  class="ajax-form dash-content p-0" method="PUT"
         action="{{ safe_route('core.brand.api.admin.v3.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
@@ -55,11 +55,13 @@
                             <div class="input-group">
                                 <label for="parent">انتخاب والد</label>
                                 <select name="parent_id" id="parent" class="select2">
-                                    <option value="" @if(empty($brand) or is_null($brand?->parent_id)) selected="selected" @endif>بدون والد
+                                    <option value="" @if (empty($brand) or is_null($brand?->parent_id)) selected="selected" @endif>بدون
+                                        والد
                                     </option>
-                                    @foreach($brands as $parentTerm)
+                                    @foreach ($brands as $parentTerm)
                                         <option value="{{ $parentTerm->id }}"
-                                                @if($brand?->parent_id == $parentTerm->id) selected="selected" @endif>{{ $parentTerm->name_fa }}</option>
+                                            @if ($brand?->parent_id == $parentTerm->id) selected="selected" @endif>
+                                            {{ $parentTerm->name_fa }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -68,10 +70,10 @@
                             <div class="input-group">
                                 <label for="cities">شهر</label>
                                 <select name="city_id" id="city" class="select2-standard"
-                                        data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
-                                    @if(isset($brand->city) && !is_null($brand->city))
-                                        <option value="{{ $brand->city->id }}"
-                                                selected="selected">{{ $brand->city->name }}</option>
+                                    data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
+                                    @if (isset($brand->city) && !is_null($brand->city))
+                                        <option value="{{ $brand->city->id }}" selected="selected">{{ $brand->city->name }}
+                                        </option>
                                     @endif
                                 </select>
                             </div>
@@ -87,9 +89,9 @@
 
                             <div id="features-content" class="row">
                                 {{-- append feature here --}}
-                                 @foreach ($contactInfos as $contactInfo)
+                                @foreach ($contactInfos as $contactInfo)
                                     @relativeInclude('partials._brand_info', ['contactInfo' => $contactInfo])
-                                 @endforeach
+                                @endforeach
                             </div>
 
                             <div class="row">
@@ -115,22 +117,22 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            <div class="col-12">
-                                <a class="hoverable" target="_blank" href="{{ storage_url($brand->logo) }}"
-                                    data-tooltip="دانلود فایل">
-                                    <img class="w-100 border-radius-base" src="{{ storage_url($brand->logo) }}"
-                                        alt="دانلود فایل">
+                            {{-- <div class="col-12">
+                                <a class="hoverable" target="_blank" href="{{ $brand->logo }}" data-tooltip="دانلود فایل">
+                                    <img class="w-100 border-radius-base" src="{{ $brand->logo }}" alt="دانلود فایل">
                                 </a>
+                            </div> --}}
+                            <div class="col-12">
+                                <div id="app">
+                                    <v-uploader :simple-uploader="true" thumb-class="full-width" :has-preview="true"
+                                        :has-drop-zone="false" clear-media="1" entity-type="core_brands" collection-name="logo"
+                                        entity-id="{{ $brand->id }}">
+                                    </v-uploader>
+                                </div>
+
                             </div>
-                            <div class="col-6">
-                                <label class="btn sm w-100 position-relative" for="file-file">
-                                    <i class="si-folder-upload"></i>
-                                    انتخاب فایل
-                                    <input type="file" name="file" id="file-file" class="d-none">
-                                </label>
-                            </div>
-                            <div class="col-6">
-                                <a href="{{ storage_url($brand->logo) }}" target="_blank" class="btn btn-success sm w-100">
+                            <div class="col-12">
+                                <a href="{{ $brand->logo }}" target="_blank" class="btn btn-success sm w-100">
                                     <i class="si-folder-download"></i>
                                     دانلود فایل
                                 </a>
@@ -143,7 +145,7 @@
                     <div class="header">
                         <span class="title">ناظران برند</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     @relativeInclude('partials._brand-supervisor')
                 </section>
@@ -160,13 +162,14 @@
                     <label class="title flex-shrink-0">
                         ترتیب قرارگیری
                     </label>
-                        <input class="ordinary" type="number" name="order" value="{{ $brand->order }}">
+                    <input class="ordinary" type="number" name="order" value="{{ $brand->order }}">
                 </section>
             </section>
         </div>
     </form>
 @endsection
 @section('footer')
+    @include('Script::vue-template')
     @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

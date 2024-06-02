@@ -24,4 +24,9 @@ class HasAttachment extends BaseModel
     {
         return $this->morphTo('entity');
     }
+
+    public function attachments()
+    {
+        return $this->hasMany(Attachment::class, 'id', 'attachment_id');
+    }
 }

@@ -10,7 +10,8 @@ class OKBReplyValidator extends EntityValidator
     {
         return [
             'content' => 'required|min:10',
-            'attachment' => 'nullable',
+//            'attachment' => 'nullable',
+            'unique_id' => 'string|size:32'
         ];
     }
 

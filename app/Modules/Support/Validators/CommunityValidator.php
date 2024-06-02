@@ -22,6 +22,7 @@ class CommunityValidator extends EntityValidator
             'icon_code' => 'nullable|string|max:4096',
             'description' => 'nullable|string',
             'is_active' => 'nullable|in:on',
+            'unique_id' => 'string|size:32',
         ];
     }
 }

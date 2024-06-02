@@ -19,7 +19,8 @@ class OKBTopicValidator extends EntityValidator
             'title' => 'required|min:10|max:255',
             'content' => 'required|min:30',
             'is_public' => 'nullable|in:0,1',
-            'attachment' => 'nullable',
+//            'attachment' => 'nullable',
+            'unique_id' => 'string|size:32'
         ];
     }
 

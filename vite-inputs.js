@@ -19,6 +19,7 @@ export const appJsInputs = [
     'resources/assets/js/app.js',
     'resources/assets/js/jss.js',
     'resources/assets/js/app/vuejs/themes/default.js',
+    'resources/assets/js/app/vuejs/themes/v-uploader-app.js',
     'resources/assets/js/charts/aggregate-sales-statistics.js',
     'resources/assets/js/configs/just-validate.js',
     'resources/assets/js/page-editor.js',

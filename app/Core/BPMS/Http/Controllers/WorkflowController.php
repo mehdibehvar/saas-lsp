@@ -28,6 +28,10 @@ use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
@@ -40,6 +44,12 @@ use Illuminate\Http\Request;
 
 class WorkflowController
 {
+    public function __construct(
+        private MediaService $mediaService
+    )
+    {
+    }
+
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
@@ -68,6 +78,7 @@ class WorkflowController
             },
             'states.eventNotifications',
             'states.autoActions',
+            'media'
         ]);
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();
@@ -82,6 +93,8 @@ class WorkflowController
             ])
             ->pluck('name_fa', 'id')->toArray()
         ;
+        $workflow->banner = $workflow->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+
         $positions = Position::query()
             ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
             ->get(['name_fa', 'name_en'])
@@ -121,6 +134,14 @@ class WorkflowController
         $workflow->merge_finals_in_one_column = isset($data['merge_finals_in_one_column']);
         $workflow->prevent_duplicates         = isset($data['prevent_duplicates']);
         $workflow->save();
+
+        if ($validator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $validator->get('unique_id'),
+                entityId: $workflow->id,
+                entityType: 'bpms_workflows'
+            ));
+        }
 
         return JsonResponse::success(
             'فرایند با موفقیت ذخیره شد.',

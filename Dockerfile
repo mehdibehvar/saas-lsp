@@ -4,7 +4,7 @@ FROM php:8.1-fpm
 WORKDIR /var/www
 
 # Install dependencies
-RUN apt update && apt install -y \
+RUN apt-get update && apt-get install -y \
     build-essential \
     curl \
     git \
@@ -15,20 +15,24 @@ RUN apt update && apt install -y \
     libonig-dev \
     libpng-dev \
     libzip-dev \
+    libwebp-dev \
+    libxpm-dev \
+    libmagickwand-dev \
     locales \
     optipng \
     pngquant \
     libmpc-dev \
     unzip \
     vim \
-    && apt clean \
+    ffmpeg \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Node.js and Yarn
 RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - \
     && curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - \
     && echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list \
-    && apt update && apt install -y \
+    && apt-get update && apt-get install -y \
     nodejs \
     yarn
 
@@ -37,8 +41,12 @@ RUN chmod +x install_extensions.sh && \
     sh install_extensions.sh
 
 # Install PHP extensions
-RUN docker-php-ext-install mbstring zip exif pcntl gd gmp \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-xpm \
+    && docker-php-ext-install mbstring zip exif pcntl gd gmp
+
+# Install PECL extensions
+RUN pecl install imagick \
+    && docker-php-ext-enable imagick
 
 # Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer

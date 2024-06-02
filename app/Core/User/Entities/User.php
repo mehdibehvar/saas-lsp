@@ -25,11 +25,17 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\General\Utilities\Lang;
 use App\Core\Location\Entities\Address;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Notify\Traits\Notifiable;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Core\User\Entities\Casts\UserAnswers;
 use App\Core\User\Services\UserSlugService;
+use App\Models\Contracts\BaseModelContract;
+use App\Models\Traits\CustomRelations;
 use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Jobs\UpdateUserPostComments;
@@ -117,7 +123,7 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property Collection|UserSetting[] $userSettings
  * @property Collection|Cart[] $cards
  */
-class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface
+class User extends Authenticatable implements BaseModelContract, ReactsInterface, MessengerReportsInterface, HasCoreMedia
 {
     use HasApiTokens;
     use HasAttachment;
@@ -129,6 +135,8 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     use Notifiable;
     use Reacts;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
+    use CustomRelations;
 
     public const SYSTEM_ID = 7;
 
@@ -608,6 +616,12 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
     public function getAvatarUrlAttribute()
     {
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        if ($mediaAvatar) {
+            return $mediaAvatar;
+        }
+
+        // @TODO: remove this after all users tests and attachments removed
         $hasAvatar = is_valid_url($this->attributes['avatar_url']);
         $hasEmail  = is_valid_email($this->attributes['email']);
 
@@ -620,6 +634,10 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
 
     public function getAvatarLgUrlAttribute()
     {
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($mediaAvatar) {
+            return $mediaAvatar;
+        }
         return str_replace('s=80', 's=580', $this->getAvatarUrlAttribute());
     }
 
@@ -780,4 +798,9 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     {
         return UserFactory::new();
     }
+
+//    public function getModuleName(): string
+//    {
+//        return 'user';
+//    }
 }
