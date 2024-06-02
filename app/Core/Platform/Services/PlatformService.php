@@ -65,11 +65,8 @@ class PlatformService
     public function getActiveModules(): Collection|\Illuminate\Support\Collection
     {
         return $this->platforms->filter(function ($platform) {
-            if (\in_array($platform->slug, $this->defaultEnables, true)) {
-                return true;
-            }
-
-            return $platform->is_active && in_array($platform->type->value, ['module', 'sub_module']);
+            return in_array($platform->type->value, ['module', 'sub_module']) &&
+                ($platform->is_active || in_array($platform->slug, $this->defaultEnables, true));
         });
     }
 
