@@ -1,4 +1,7 @@
-const showModalWithIframe = (iframeSrc, modalId) => {
+export const showModalWithIframe = () => {
+    const showIframeModalBtn = $("#show-modal-iframe-btn");
+    const iframeSrc = showIframeModalBtn.data("iframe-src");
+    const modalId = showIframeModalBtn.data("modal-id");
     const modal = $(`#${modalId}`);
     const iframe = modal.find("iframe");
     iframe.after('<div class="loading-modal spinner"></div>');
@@ -8,11 +11,3 @@ const showModalWithIframe = (iframeSrc, modalId) => {
         modal.find(".loading-modal").remove();
     });
 };
-$(function () {
-    const showIframeModalBtn = $("#show-modal-iframe-btn");
-    const iframeSrc = showIframeModalBtn.data("iframe-src");
-    const modalId = showIframeModalBtn.data("modal-id");
-    showIframeModalBtn.on("click", function () {
-        showModalWithIframe(iframeSrc, modalId);
-    });
-});

@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'sl-icon';
-  src: url('../icons/sl/fonts/sl-icon.woff?4n7yz') format('woff');
+  src:   url('../icons/sl/fonts/sl-icon.woff?4dt1d2') format('woff');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -21,6 +21,24 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.si-bale:before {
+  content: "\edb4";
+}
+.si-eitaa:before {
+  content: "\edb5";
+}
+.si-gap:before {
+  content: "\edb6";
+}
+.si-igap:before {
+  content: "\edb7";
+}
+.si-soroush:before {
+  content: "\edb8";
+}
+.si-x:before {
+  content: "\edb9";
+}
 .si-degrees:before {
   content: "\e900";
 }
