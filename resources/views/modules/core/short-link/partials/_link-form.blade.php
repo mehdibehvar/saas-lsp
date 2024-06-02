@@ -6,12 +6,12 @@
     @isset($shortLink)
         @method('PUT')
     @endisset
-    <input type="hidden" name="backurl" value="{{ safe_route('core.shortlink.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.shortlink.list', ['tab' => request()->get('tab', 'manually')]) }}">
 
     <div class="col-12">
         <div class="input-group">
             <label data-tooltip="لینک کوتاه ایجاد شده برای استفاده در کجاست؟">UTM Source</label>
-            <div class="card-checked no-after" data-tooltip="No utm source">
+            <div class="card-checked no-after">
                 <i class="icon si-minus-circle-r"></i>
                 <input class="hide" type="radio" {{ !isset($shortLink) || !$shortLink->source ? 'checked' : '' }}
                        name="source" value="">
@@ -44,12 +44,15 @@
                            name="slug" value="{{ $shortLink->slug ?? '' }}">
                 </div>
             </div>
-            <div class="col-7">
+            <div class="col-6">
                 <input type="text" name="url" placeholder="{{ client_url('your/long/url/here') }}"
                        value="{{ $shortLink->url ?? '' }}">
             </div>
             <div class="col-2">
-                <button type="submit" class="btn btn-primary w-100">Create</button>
+                <input type="text" name="budget" placeholder="بودجه(تومان)" value="{{ $shortLink->budget ?? '' }}">
+            </div>
+            <div class="col-1">
+                <button type="submit" class="btn btn-primary w-100">{{ $btnName }}</button>
             </div>
         </div>
     </div>

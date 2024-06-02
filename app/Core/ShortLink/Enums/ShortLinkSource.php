@@ -62,9 +62,9 @@ enum ShortLinkSource: string
             self::Linkedin => 'si-linkedin-in',
             self::Email => 'si-email',
             self::Sms => 'si-comment-text',
-            self::Eita => 'si-info-r eita',
-            self::Bale => 'si-info-r text-gradient',
-            self::App => 'si-info-r app',
+            self::Eita => 'si-eitaa eita',
+            self::Bale => 'si-bale text-gradient',
+            self::App => 'si-processor app',
         };
     }
 }

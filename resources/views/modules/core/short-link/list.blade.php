@@ -15,7 +15,7 @@
                         @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 position-relative','input_class' => ''])
                     </div>
                     <div class="list-row-simple collapse collapsed pb-3 mb-5">
-                        @relativeInclude('partials._link-form', ['shortLink' => null])
+                        @relativeInclude('partials._link-form', ['shortLink' => null, 'btnName' => 'ایجاد'])
                     </div>
                 </div>
             </section>

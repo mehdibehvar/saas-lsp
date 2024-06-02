@@ -39,4 +39,8 @@ Route::prefix('marketing/campaign')
         Route::post('{campaign}/shortlinks', [CampaignShortLinkController::class, 'store'])
             ->can('update', 'campaign')
             ->name('shortLinksStore');
+
+        Route::put('{campaign}/shortlinks', [CampaignShortLinkController::class, 'update'])
+            ->can('update', 'campaign')
+            ->name('shortLinksUpdate');
     });
