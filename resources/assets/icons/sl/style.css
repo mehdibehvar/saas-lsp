@@ -16,7 +16,7 @@
   text-transform: none;
   line-height: 1;
 
-  /* Better Font Rendering =========== */
+  /* better font rendering =========== */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -39,181 +39,181 @@
 .si-x:before {
   content: "\edb9";
 }
-.si-Degrees:before {
+.si-degrees:before {
   content: "\e900";
 }
-.si-Activity:before {
+.si-activity:before {
   content: "\e901";
 }
-.si-Alert---Circle:before {
+.si-alert-circle:before {
   content: "\e902";
 }
-.si-Alert---Octagon:before {
+.si-alert-octagon:before {
   content: "\e903";
 }
-.si-Alert---Triangle:before {
+.si-alert-triangle:before {
   content: "\e904";
 }
-.si-Align---Bottom:before {
+.si-align-bottom:before {
   content: "\e905";
 }
-.si-Align---Horizontally:before {
+.si-align-horizontally:before {
   content: "\e906";
 }
-.si-Align---Left:before {
+.si-align-left:before {
   content: "\e907";
 }
-.si-Align---Right:before {
+.si-align-right:before {
   content: "\e908";
 }
-.si-Align---Top:before {
+.si-align-top:before {
   content: "\e909";
 }
-.si-Align---Vertically:before {
+.si-align-vertically:before {
   content: "\e90a";
 }
-.si-Anchor:before {
+.si-anchor:before {
   content: "\e90b";
 }
 .si-android:before {
   content: "\e90c";
 }
-.si-Apperture:before {
+.si-apperture:before {
   content: "\e90d";
 }
 .si-apple:before {
   content: "\e90e";
 }
-.si-Archive:before {
+.si-archive:before {
   content: "\e90f";
 }
-.si-Arrow---Bottom---Circle:before {
+.si-arrow-bottom-circle:before {
   content: "\e910";
 }
-.si-Arrow---Bottom-Left---Circle:before {
+.si-arrow-bottom-left-circle:before {
   content: "\e911";
 }
-.si-Arrow---Bottom-Right---Circle:before {
+.si-arrow-bottom-right-circle:before {
   content: "\e912";
 }
-.si-Arrow---Left---Circle:before {
+.si-arrow-left-circle:before {
   content: "\e913";
 }
-.si-Arrow---Left---Curved---Circle:before {
+.si-arrow-left-curved-circle:before {
   content: "\e914";
 }
-.si-Arrow---Right---Circle:before {
+.si-arrow-right-circle:before {
   content: "\e915";
 }
-.si-Arrow---Right---Curved---Circle:before {
+.si-arrow-right-curved-circle:before {
   content: "\e916";
 }
-.si-Arrow---Top---Circle:before {
+.si-arrow-top-circle:before {
   content: "\e917";
 }
-.si-Arrow---Top-Left---Circle:before {
+.si-arrow-top-left-circle:before {
   content: "\e918";
 }
-.si-Arrow---Top-Right---Circle:before {
+.si-arrow-top-right-circle:before {
   content: "\e919";
 }
-.si-Award:before {
+.si-award:before {
   content: "\e91a";
 }
-.si-Baby-Carriage:before {
+.si-baby-carriage:before {
   content: "\e91b";
 }
-.si-Barchart:before {
+.si-barchart:before {
   content: "\e91c";
 }
-.si-Battery---1:before {
+.si-battery-1:before {
   content: "\e91d";
 }
-.si-Battery---2:before {
+.si-battery-2:before {
   content: "\e91e";
 }
-.si-Battery---3:before {
+.si-battery-3:before {
   content: "\e91f";
 }
-.si-Battery---Charging:before {
+.si-battery-charging:before {
   content: "\e920";
 }
-.si-Battery---Slash:before {
+.si-battery-slash:before {
   content: "\e921";
 }
-.si-Battery:before {
+.si-battery:before {
   content: "\e922";
 }
-.si-Bed---2:before {
+.si-bed-2:before {
   content: "\e923";
 }
-.si-Bed---3:before {
+.si-bed-3:before {
   content: "\e924";
 }
-.si-Bed:before {
+.si-bed:before {
   content: "\e925";
 }
 .si-behance:before {
   content: "\e926";
 }
-.si-Bell---Check:before {
+.si-bell-check:before {
   content: "\e927";
 }
-.si-Bell---Minus:before {
+.si-bell-minus:before {
   content: "\e928";
 }
-.si-Bell---Plus:before {
+.si-bell-plus:before {
   content: "\e929";
 }
-.si-Bell---Slash:before {
+.si-bell-slash:before {
   content: "\e92a";
 }
-.si-Bell:before {
+.si-bell:before {
   content: "\e92b";
 }
-.si-Book---Open:before {
+.si-book-open:before {
   content: "\e92c";
 }
-.si-Book-Library:before {
+.si-book-library:before {
   content: "\e92d";
 }
-.si-Book-Queue:before {
+.si-book-queue:before {
   content: "\e92e";
 }
-.si-Book:before {
+.si-book:before {
   content: "\e92f";
 }
-.si-Bookmark---Check:before {
+.si-bookmark-check:before {
   content: "\e930";
 }
-.si-Bookmark---Minus:before {
+.si-bookmark-minus:before {
   content: "\e931";
 }
-.si-Bookmark---Plus:before {
+.si-bookmark-plus:before {
   content: "\e932";
 }
-.si-Bookmark---Slash:before {
+.si-bookmark-slash:before {
   content: "\e933";
 }
-.si-Bookmark:before {
+.si-bookmark:before {
   content: "\e934";
 }
-.si-Bookmarks:before {
+.si-bookmarks:before {
   content: "\e935";
 }
 .si-bootstrap:before {
   content: "\e936";
 }
-.si-Box:before {
+.si-box:before {
   content: "\e937";
 }
-.si-Briefcase---2:before {
+.si-briefcase-2:before {
   content: "\e938";
 }
-.si-Briefcase:before {
+.si-briefcase:before {
   content: "\e939";
 }
-.si-Brush:before {
+.si-brush:before {
   content: "\e93a";
 }
 .si-btc-circle:before {
@@ -222,334 +222,334 @@
 .si-btc:before {
   content: "\e93c";
 }
-.si-Bug:before {
+.si-bug:before {
   content: "\e93d";
 }
-.si-Bulb---Slash:before {
+.si-bulb-slash:before {
   content: "\e93e";
 }
-.si-Bulb:before {
+.si-bulb:before {
   content: "\e93f";
 }
-.si-Calendar---Arrow-Right:before {
+.si-calendar-arrow-right:before {
   content: "\e940";
 }
-.si-Calendar---Cross:before {
+.si-calendar-cross:before {
   content: "\e941";
 }
-.si-Calendar---Dates:before {
+.si-calendar-dates:before {
   content: "\e942";
 }
-.si-Calendar---Event:before {
+.si-calendar-event:before {
   content: "\e943";
 }
-.si-Calendar---Minus:before {
+.si-calendar-minus:before {
   content: "\e944";
 }
-.si-Calendar---Note:before {
+.si-calendar-note:before {
   content: "\e945";
 }
-.si-Calendar---Number:before {
+.si-calendar-number:before {
   content: "\e946";
 }
-.si-Calendar---Person:before {
+.si-calendar-person:before {
   content: "\e947";
 }
-.si-Calendar---Plus:before {
+.si-calendar-plus:before {
   content: "\e948";
 }
-.si-Calendar:before {
+.si-calendar:before {
   content: "\e949";
 }
-.si-Call---Add:before {
+.si-call-add:before {
   content: "\e94a";
 }
-.si-Call---Calling:before {
+.si-call-calling:before {
   content: "\e94b";
 }
-.si-Call---Decline:before {
+.si-call-decline:before {
   content: "\e94c";
 }
-.si-Call---End:before {
+.si-call-end:before {
   content: "\e94d";
 }
-.si-Call---Incoming:before {
+.si-call-incoming:before {
   content: "\e94e";
 }
-.si-Call---Missed:before {
+.si-call-missed:before {
   content: "\e94f";
 }
-.si-Call---Muted:before {
+.si-call-muted:before {
   content: "\e950";
 }
-.si-Call---On-Hold:before {
+.si-call-on-hold:before {
   content: "\e951";
 }
-.si-Call---Outgoing:before {
+.si-call-outgoing:before {
   content: "\e952";
 }
-.si-Call---Received:before {
+.si-call-received:before {
   content: "\e953";
 }
-.si-Call---Redirected:before {
+.si-call-redirected:before {
   content: "\e954";
 }
-.si-Call---Remove:before {
+.si-call-remove:before {
   content: "\e955";
 }
-.si-Call---Slash:before {
+.si-call-slash:before {
   content: "\e956";
 }
-.si-Camera---Slash:before {
+.si-camera-slash:before {
   content: "\e957";
 }
-.si-Camera:before {
+.si-camera:before {
   content: "\e958";
 }
-.si-Captions---2:before {
+.si-captions-2:before {
   content: "\e959";
 }
-.si-Captions:before {
+.si-captions:before {
   content: "\e95a";
 }
-.si-Cash:before {
+.si-cash:before {
   content: "\e95b";
 }
-.si-CD:before {
+.si-cd:before {
   content: "\e95c";
 }
-.si-Chart---Bar:before {
+.si-chart-bar:before {
   content: "\e95d";
 }
-.si-Chart---Column:before {
+.si-chart-column:before {
   content: "\e95e";
 }
-.si-Chart---Line:before {
+.si-chart-line:before {
   content: "\e95f";
 }
-.si-Chart---Pie:before {
+.si-chart-pie:before {
   content: "\e960";
 }
-.si-Check---Circle:before {
+.si-check-circle:before {
   content: "\e961";
 }
-.si-Checkbox---Circle:before {
+.si-checkbox-circle:before {
   content: "\e962";
 }
-.si-Checkbox---Square:before {
+.si-checkbox-square:before {
   content: "\e963";
 }
 .si-chrome-browser:before {
   content: "\e964";
 }
-.si-Clipboard---Check:before {
+.si-clipboard-check:before {
   content: "\e965";
 }
-.si-Clipboard---Cross:before {
+.si-clipboard-cross:before {
   content: "\e966";
 }
-.si-Clipboard---Minus:before {
+.si-clipboard-minus:before {
   content: "\e967";
 }
-.si-Clipboard---Plus:before {
+.si-clipboard-plus:before {
   content: "\e968";
 }
-.si-Clipboard---Slash:before {
+.si-clipboard-slash:before {
   content: "\e969";
 }
-.si-Clipboard---Text:before {
+.si-clipboard-text:before {
   content: "\e96a";
 }
-.si-Clipboard:before {
+.si-clipboard:before {
   content: "\e96b";
 }
-.si-Clock---Check:before {
+.si-clock-check:before {
   content: "\e96c";
 }
-.si-Clock---Cross:before {
+.si-clock-cross:before {
   content: "\e96d";
 }
-.si-Clock---Minus:before {
+.si-clock-minus:before {
   content: "\e96e";
 }
-.si-Clock---Plus:before {
+.si-clock-plus:before {
   content: "\e96f";
 }
-.si-Clock---Slash:before {
+.si-clock-slash:before {
   content: "\e970";
 }
-.si-Clock---Zzz:before {
+.si-clock-zzz:before {
   content: "\e971";
 }
-.si-Clock:before {
+.si-clock:before {
   content: "\e972";
 }
-.si-Cloud---Check:before {
+.si-cloud-check:before {
   content: "\e973";
 }
-.si-Cloud---Cross:before {
+.si-cloud-cross:before {
   content: "\e974";
 }
-.si-Cloud:before {
+.si-cloud:before {
   content: "\e975";
 }
 .si-codepen:before {
   content: "\e976";
 }
-.si-Coffee:before {
+.si-coffee:before {
   content: "\e977";
 }
-.si-Color-Filter:before {
+.si-color-filter:before {
   content: "\e978";
 }
-.si-Comment---2---Alert:before {
+.si-comment-2-alert:before {
   content: "\e979";
 }
-.si-Comment---2---Cancel:before {
+.si-comment-2-cancel:before {
   content: "\e97a";
 }
-.si-Comment---2---Check:before {
+.si-comment-2-check:before {
   content: "\e97b";
 }
-.si-Comment---2---Dots:before {
+.si-comment-2-dots:before {
   content: "\e97c";
 }
-.si-Comment---2---Info:before {
+.si-comment-2-info:before {
   content: "\e97d";
 }
-.si-Comment---2---Minus:before {
+.si-comment-2-minus:before {
   content: "\e97e";
 }
-.si-Comment---2---Plus:before {
+.si-comment-2-plus:before {
   content: "\e97f";
 }
-.si-Comment---2---Question:before {
+.si-comment-2-question:before {
   content: "\e980";
 }
-.si-Comment---2---Slash:before {
+.si-comment-2-slash:before {
   content: "\e981";
 }
-.si-Comment---2---Text:before {
+.si-comment-2-text:before {
   content: "\e982";
 }
-.si-Comment---2:before {
+.si-comment-2:before {
   content: "\e983";
 }
-.si-Comment---Alert:before {
+.si-comment-alert:before {
   content: "\e984";
 }
-.si-Comment---Cancel:before {
+.si-comment-cancel:before {
   content: "\e985";
 }
-.si-Comment---Check:before {
+.si-comment-check:before {
   content: "\e986";
 }
-.si-Comment---Dots:before {
+.si-comment-dots:before {
   content: "\e987";
 }
-.si-Comment---Minus:before {
+.si-comment-minus:before {
   content: "\e988";
 }
-.si-Comment---Plus:before {
+.si-comment-plus:before {
   content: "\e989";
 }
-.si-Comment---Slash:before {
+.si-comment-slash:before {
   content: "\e98a";
 }
-.si-Comment---Text:before {
+.si-comment-text:before {
   content: "\e98b";
 }
-.si-Comment:before {
+.si-comment:before {
   content: "\e98c";
 }
-.si-Comments---2:before {
+.si-comments-2:before {
   content: "\e98d";
 }
-.si-Comments:before {
+.si-comments:before {
   content: "\e98e";
 }
-.si-Compass:before {
+.si-compass:before {
   content: "\e98f";
 }
-.si-Copy:before {
+.si-copy:before {
   content: "\e990";
 }
-.si-Copyright:before {
+.si-copyright:before {
   content: "\e991";
 }
-.si-Credit-Card---Income:before {
+.si-credit-card-income:before {
   content: "\e992";
 }
-.si-Credit-Card---Minus:before {
+.si-credit-card-minus:before {
   content: "\e993";
 }
-.si-Credit-Card---Outcome:before {
+.si-credit-card-outcome:before {
   content: "\e994";
 }
-.si-Credit-Card---Plus:before {
+.si-credit-card-plus:before {
   content: "\e995";
 }
-.si-Credit-Card---Scan:before {
+.si-credit-card-scan:before {
   content: "\e996";
 }
-.si-Credit-Card---Slash:before {
+.si-credit-card-slash:before {
   content: "\e997";
 }
-.si-Credit-Card:before {
+.si-credit-card:before {
   content: "\e998";
 }
-.si-Cross---Circle:before {
+.si-cross-circle:before {
   content: "\e999";
 }
-.si-Cross---Octagon:before {
+.si-cross-octagon:before {
   content: "\e99a";
 }
-.si-Crosshair:before {
+.si-crosshair:before {
   content: "\e99b";
 }
-.si-Cut:before {
+.si-cut:before {
   content: "\e99c";
 }
-.si-Cutlery---2:before {
+.si-cutlery-2:before {
   content: "\e99d";
 }
-.si-Cutlery---3:before {
+.si-cutlery-3:before {
   content: "\e99e";
 }
-.si-Cutlery---4:before {
+.si-cutlery-4:before {
   content: "\e99f";
 }
-.si-Cutlery:before {
+.si-cutlery:before {
   content: "\e9a0";
 }
-.si-Dashboard---2:before {
+.si-dashboard-2:before {
   content: "\e9a1";
 }
-.si-Dashboard:before {
+.si-dashboard:before {
   content: "\e9a2";
 }
-.si-Devices:before {
+.si-devices:before {
   content: "\e9a3";
 }
-.si-Dialpad:before {
+.si-dialpad:before {
   content: "\e9a4";
 }
-.si-Direction---2:before {
+.si-direction-2:before {
   content: "\e9a5";
 }
-.si-Direction:before {
+.si-direction:before {
   content: "\e9a6";
 }
-.si-Diskette:before {
+.si-diskette:before {
   content: "\e9a7";
 }
-.si-Distribute---Horizontally:before {
+.si-distribute-horizontally:before {
   content: "\e9a8";
 }
-.si-Distribute---Vertically:before {
+.si-distribute-vertically:before {
   content: "\e9a9";
 }
-.si-Dollar---Circle:before {
+.si-dollar-circle:before {
   content: "\e9aa";
 }
 .si-dribbble:before {
@@ -558,244 +558,244 @@
 .si-dropbox:before {
   content: "\e9ac";
 }
-.si-Droplet---Slash:before {
+.si-droplet-slash:before {
   content: "\e9ad";
 }
-.si-Droplet:before {
+.si-droplet:before {
   content: "\e9ae";
 }
-.si-Dumbell:before {
+.si-dumbell:before {
   content: "\e9af";
 }
-.si-Edit---2:before {
+.si-edit-2:before {
   content: "\e9b0";
 }
-.si-Edit---3:before {
+.si-edit-3:before {
   content: "\e9b1";
 }
-.si-Edit---Slash:before {
+.si-edit-slash:before {
   content: "\e9b2";
 }
-.si-Edit:before {
+.si-edit:before {
   content: "\e9b3";
 }
-.si-Elements---2:before {
+.si-elements-2:before {
   content: "\e9b4";
 }
-.si-Elements---3:before {
+.si-elements-3:before {
   content: "\e9b5";
 }
-.si-Elements---4:before {
+.si-elements-4:before {
   content: "\e9b6";
 }
-.si-Elements---5:before {
+.si-elements-5:before {
   content: "\e9b7";
 }
-.si-Elements---Plus:before {
+.si-elements-plus:before {
   content: "\e9b8";
 }
-.si-Elements:before {
+.si-elements:before {
   content: "\e9b9";
 }
-.si-Email:before {
+.si-email:before {
   content: "\e9ba";
 }
-.si-Emails:before {
+.si-emails:before {
   content: "\e9bb";
 }
-.si-Emotion---Happy:before {
+.si-emotion-happy:before {
   content: "\e9bc";
 }
-.si-Emotion---Neutral:before {
+.si-emotion-neutral:before {
   content: "\e9bd";
 }
-.si-Emotion---Sad:before {
+.si-emotion-sad:before {
   content: "\e9be";
 }
-.si-Emotion---Smile:before {
+.si-emotion-smile:before {
   content: "\e9bf";
 }
-.si-Emotion---Wow:before {
+.si-emotion-wow:before {
   content: "\e9c0";
 }
-.si-Equalizer:before {
+.si-equalizer:before {
   content: "\e9c1";
 }
-.si-Euro---Circle:before {
+.si-euro-circle:before {
   content: "\e9c2";
 }
-.si-Export---2:before {
+.si-export-2:before {
   content: "\e9c3";
 }
-.si-Export---3:before {
+.si-export-3:before {
   content: "\e9c4";
 }
-.si-External-Link---2:before {
+.si-external-link-2:before {
   content: "\e9c5";
 }
-.si-Eye---Slash:before {
+.si-eye-slash:before {
   content: "\e9c6";
 }
-.si-Eye:before {
+.si-eye:before {
   content: "\e9c7";
 }
 .si-facebook:before {
   content: "\e9c8";
 }
-.si-Fast-Forward:before {
+.si-fast-forward:before {
   content: "\e9c9";
 }
-.si-Fast-Rewind:before {
+.si-fast-rewind:before {
   content: "\e9ca";
 }
-.si-Fat-Rows:before {
+.si-fat-rows:before {
   content: "\e9cb";
 }
 .si-figma:before {
   content: "\e9cc";
 }
-.si-File---Agreement:before {
+.si-file-agreement:before {
   content: "\e9cd";
 }
-.si-File---Check:before {
+.si-file-check:before {
   content: "\e9ce";
 }
-.si-File---Code:before {
+.si-file-code:before {
   content: "\e9cf";
 }
-.si-File---Cross:before {
+.si-file-cross:before {
   content: "\e9d0";
 }
-.si-File---Download:before {
+.si-file-download:before {
   content: "\e9d1";
 }
-.si-File---Heart:before {
+.si-file-heart:before {
   content: "\e9d2";
 }
-.si-File---Invoice:before {
+.si-file-invoice:before {
   content: "\e9d3";
 }
-.si-File---Minus:before {
+.si-file-minus:before {
   content: "\e9d4";
 }
-.si-File---Move:before {
+.si-file-move:before {
   content: "\e9d5";
 }
-.si-File---Plus:before {
+.si-file-plus:before {
   content: "\e9d6";
 }
-.si-File---Scan:before {
+.si-file-scan:before {
   content: "\e9d7";
 }
-.si-File---Shredder:before {
+.si-file-shredder:before {
   content: "\e9d8";
 }
-.si-File---Slash:before {
+.si-file-slash:before {
   content: "\e9d9";
 }
-.si-File---Text:before {
+.si-file-text:before {
   content: "\e9da";
 }
-.si-File---Upload:before {
+.si-file-upload:before {
   content: "\e9db";
 }
-.si-File:before {
+.si-file:before {
   content: "\e9dc";
 }
-.si-Film-Board:before {
+.si-film-board:before {
   content: "\e9dd";
 }
-.si-Film-Reel:before {
+.si-film-reel:before {
   content: "\e9de";
 }
-.si-Film-Tape:before {
+.si-film-tape:before {
   content: "\e9df";
 }
-.si-Filter---2:before {
+.si-filter-2:before {
   content: "\e9e0";
 }
-.si-Fire:before {
+.si-fire:before {
   content: "\e9e1";
 }
 .si-firefox-browser:before {
   content: "\e9e2";
 }
-.si-First-Line---1:before {
+.si-first-line-1:before {
   content: "\e9e3";
 }
-.si-First-Line---2:before {
+.si-first-line-2:before {
   content: "\e9e4";
 }
-.si-Flag---2:before {
+.si-flag-2:before {
   content: "\e9e5";
 }
-.si-Flag---3:before {
+.si-flag-3:before {
   content: "\e9e6";
 }
-.si-Flag:before {
+.si-flag:before {
   content: "\e9e7";
 }
-.si-Flashcard:before {
+.si-flashcard:before {
   content: "\e9e8";
 }
-.si-Folder---Check:before {
+.si-folder-check:before {
   content: "\e9e9";
 }
-.si-Folder---Cloud:before {
+.si-folder-cloud:before {
   content: "\e9ea";
 }
-.si-Folder---Compressed:before {
+.si-folder-compressed:before {
   content: "\e9eb";
 }
-.si-Folder---Cross:before {
+.si-folder-cross:before {
   content: "\e9ec";
 }
-.si-Folder---Download:before {
+.si-folder-download:before {
   content: "\e9ed";
 }
-.si-Folder---Heart:before {
+.si-folder-heart:before {
   content: "\e9ee";
 }
-.si-Folder---Minus:before {
+.si-folder-minus:before {
   content: "\e9ef";
 }
-.si-Folder---Move:before {
+.si-folder-move:before {
   content: "\e9f0";
 }
-.si-Folder---Music:before {
+.si-folder-music:before {
   content: "\e9f1";
 }
-.si-Folder---Open:before {
+.si-folder-open:before {
   content: "\e9f2";
 }
-.si-Folder---Photo:before {
+.si-folder-photo:before {
   content: "\e9f3";
 }
-.si-Folder---Plus:before {
+.si-folder-plus:before {
   content: "\e9f4";
 }
-.si-Folder---Slash:before {
+.si-folder-slash:before {
   content: "\e9f5";
 }
-.si-Folder---Upload:before {
+.si-folder-upload:before {
   content: "\e9f6";
 }
-.si-Folder:before {
+.si-folder:before {
   content: "\e9f7";
 }
-.si-Frame:before {
+.si-frame:before {
   content: "\e9f8";
 }
-.si-Games:before {
+.si-games:before {
   content: "\e9f9";
 }
-.si-Gear---2:before {
+.si-gear-2:before {
   content: "\e9fa";
 }
-.si-Gear:before {
+.si-gear:before {
   content: "\e9fb";
 }
-.si-Gift:before {
+.si-gift:before {
   content: "\e9fc";
 }
 .si-git:before {
@@ -810,22 +810,22 @@
 .si-gitlab:before {
   content: "\ea00";
 }
-.si-Glass---Cocktail:before {
+.si-glass-cocktail:before {
   content: "\ea01";
 }
-.si-Glass---Wine:before {
+.si-glass-wine:before {
   content: "\ea02";
 }
-.si-Glasses---VR:before {
+.si-glasses-vr:before {
   content: "\ea03";
 }
-.si-Glasses:before {
+.si-glasses:before {
   content: "\ea04";
 }
-.si-Globe---2:before {
+.si-globe-2:before {
   content: "\ea05";
 }
-.si-Globe:before {
+.si-globe:before {
   content: "\ea06";
 }
 .si-google-plus-circle:before {
@@ -837,181 +837,181 @@
 .si-google:before {
   content: "\ea09";
 }
-.si-GPS---Slash:before {
+.si-gps-slash:before {
   content: "\ea0a";
 }
-.si-GPS:before {
+.si-gps:before {
   content: "\ea0b";
 }
-.si-Grid---02:before {
+.si-grid-02:before {
   content: "\ea0c";
 }
-.si-Grid---03:before {
+.si-grid-03:before {
   content: "\ea0d";
 }
-.si-Grid---04:before {
+.si-grid-04:before {
   content: "\ea0e";
 }
-.si-Grid---05:before {
+.si-grid-05:before {
   content: "\ea0f";
 }
-.si-Grid---06:before {
+.si-grid-06:before {
   content: "\ea10";
 }
-.si-Grid---07:before {
+.si-grid-07:before {
   content: "\ea11";
 }
-.si-Grid---08:before {
+.si-grid-08:before {
   content: "\ea12";
 }
-.si-Grid---09:before {
+.si-grid-09:before {
   content: "\ea13";
 }
-.si-Grid---10:before {
+.si-grid-10:before {
   content: "\ea14";
 }
-.si-Grid---11:before {
+.si-grid-11:before {
   content: "\ea15";
 }
-.si-Grid---12:before {
+.si-grid-12:before {
   content: "\ea16";
 }
-.si-Grid---13:before {
+.si-grid-13:before {
   content: "\ea17";
 }
-.si-Grid---14:before {
+.si-grid-14:before {
   content: "\ea18";
 }
-.si-Grid---15:before {
+.si-grid-15:before {
   content: "\ea19";
 }
-.si-Grid---16:before {
+.si-grid-16:before {
   content: "\ea1a";
 }
-.si-Grid:before {
+.si-grid:before {
   content: "\ea1b";
 }
-.si-Hard-Drive:before {
+.si-hard-drive:before {
   content: "\ea1c";
 }
-.si-Hashtag---Circle:before {
+.si-hashtag-circle:before {
   content: "\ea1d";
 }
-.si-Headphones---2:before {
+.si-headphones-2:before {
   content: "\ea1e";
 }
-.si-Headphones:before {
+.si-headphones:before {
   content: "\ea1f";
 }
-.si-Heart---Slash:before {
+.si-heart-slash:before {
   content: "\ea20";
 }
-.si-Heart:before {
+.si-heart:before {
   content: "\ea21";
 }
-.si-Home:before {
+.si-home:before {
   content: "\ea22";
 }
-.si-Iframe:before {
+.si-iframe:before {
   content: "\ea23";
 }
-.si-Image---2:before {
+.si-image-2:before {
   content: "\ea24";
 }
-.si-Image---3:before {
+.si-image-3:before {
   content: "\ea25";
 }
-.si-Image---Check:before {
+.si-image-check:before {
   content: "\ea26";
 }
-.si-Image---Cross:before {
+.si-image-cross:before {
   content: "\ea27";
 }
-.si-Image---Download:before {
+.si-image-download:before {
   content: "\ea28";
 }
-.si-Image---Edit:before {
+.si-image-edit:before {
   content: "\ea29";
 }
-.si-Image---Plus:before {
+.si-image-plus:before {
   content: "\ea2a";
 }
-.si-Image---Slash:before {
+.si-image-slash:before {
   content: "\ea2b";
 }
-.si-Image---Upload:before {
+.si-image-upload:before {
   content: "\ea2c";
 }
-.si-Image:before {
+.si-image:before {
   content: "\ea2d";
 }
-.si-Import---2:before {
+.si-import-2:before {
   content: "\ea2e";
 }
-.si-Import---3:before {
+.si-import-3:before {
   content: "\ea2f";
 }
-.si-Inbox---Filled:before {
+.si-inbox-filled:before {
   content: "\ea30";
 }
-.si-Inbox---In:before {
+.si-inbox-in:before {
   content: "\ea31";
 }
-.si-Inbox---Out:before {
+.si-inbox-out:before {
   content: "\ea32";
 }
-.si-Inbox:before {
+.si-inbox:before {
   content: "\ea33";
 }
-.si-Info:before {
+.si-info:before {
   content: "\ea34";
 }
 .si-instagram:before {
   content: "\ea35";
 }
-.si-Invoice:before {
+.si-invoice:before {
   content: "\ea36";
 }
-.si-Kanban:before {
+.si-kanban:before {
   content: "\ea37";
 }
-.si-Key:before {
+.si-key:before {
   content: "\ea38";
 }
-.si-Keyboard---Hide:before {
+.si-keyboard-hide:before {
   content: "\ea39";
 }
-.si-Keyboard---Show:before {
+.si-keyboard-show:before {
   content: "\ea3a";
 }
-.si-Keyboard:before {
+.si-keyboard:before {
   content: "\ea3b";
 }
-.si-Label---4K:before {
+.si-label-4k:before {
   content: "\ea3c";
 }
-.si-Label---Explicit:before {
+.si-label-explicit:before {
   content: "\ea3d";
 }
-.si-Label---HD:before {
+.si-label-hd:before {
   content: "\ea3e";
 }
-.si-Label---HQ:before {
+.si-label-hq:before {
   content: "\ea3f";
 }
-.si-Laptop:before {
+.si-laptop:before {
   content: "\ea40";
 }
-.si-Layers:before {
+.si-layers:before {
   content: "\ea41";
 }
-.si-Lifebuoy:before {
+.si-lifebuoy:before {
   content: "\ea42";
 }
-.si-Lightning---Slash:before {
+.si-lightning-slash:before {
   content: "\ea43";
 }
-.si-Lightning:before {
+.si-lightning:before {
   content: "\ea44";
 }
 .si-linkedin-in:before {
@@ -1020,31 +1020,31 @@
 .si-linkedin:before {
   content: "\ea46";
 }
-.si-List---Unordered---2:before {
+.si-list-unordered-2:before {
   content: "\ea47";
 }
-.si-List---Unordered---3:before {
+.si-list-unordered-3:before {
   content: "\ea48";
 }
-.si-Loading-Trolley:before {
+.si-loading-trolley:before {
   content: "\ea49";
 }
-.si-Lock---2---Opened:before {
+.si-lock-2-opened:before {
   content: "\ea4a";
 }
-.si-Lock---2---Slash:before {
+.si-lock-2-slash:before {
   content: "\ea4b";
 }
-.si-Lock---2:before {
+.si-lock-2:before {
   content: "\ea4c";
 }
-.si-Lock---Opened:before {
+.si-lock-opened:before {
   content: "\ea4d";
 }
-.si-Lock---Slash:before {
+.si-lock-slash:before {
   content: "\ea4e";
 }
-.si-Lock:before {
+.si-lock:before {
   content: "\ea4f";
 }
 .si-logo-icon:before {
@@ -1056,145 +1056,145 @@
 .si-logo:before {
   content: "\ea52";
 }
-.si-Map-View:before {
+.si-map-view:before {
   content: "\ea53";
 }
 .si-medium:before {
   content: "\ea54";
 }
-.si-Megaphone:before {
+.si-megaphone:before {
   content: "\ea55";
 }
-.si-Memory-Card:before {
+.si-memory-card:before {
   content: "\ea56";
 }
 .si-meta:before {
   content: "\ea57";
 }
-.si-Mic---Slash:before {
+.si-mic-slash:before {
   content: "\ea58";
 }
-.si-Mic:before {
+.si-mic:before {
   content: "\ea59";
 }
-.si-Miniplayer:before {
+.si-miniplayer:before {
   content: "\ea5a";
 }
-.si-Minus---Circle:before {
+.si-minus-circle:before {
   content: "\ea5b";
 }
-.si-Minus---Octagon:before {
+.si-minus-octagon:before {
   content: "\ea5c";
 }
-.si-Modules:before {
+.si-modules:before {
   content: "\ea5d";
 }
-.si-Monitor:before {
+.si-monitor:before {
   content: "\ea5e";
 }
-.si-Moon:before {
+.si-moon:before {
   content: "\ea5f";
 }
-.si-More---Horiz:before {
+.si-more-horiz:before {
   content: "\ea60";
 }
-.si-More---Vert:before {
+.si-more-vert:before {
   content: "\ea61";
 }
-.si-Mouse:before {
+.si-mouse:before {
   content: "\ea62";
 }
-.si-Music-Library:before {
+.si-music-library:before {
   content: "\ea63";
 }
-.si-Music-Note---2:before {
+.si-music-note-2:before {
   content: "\ea64";
 }
-.si-Music-Note---3:before {
+.si-music-note-3:before {
   content: "\ea65";
 }
-.si-Music-Note:before {
+.si-music-note:before {
   content: "\ea66";
 }
-.si-Music-Queue:before {
+.si-music-queue:before {
   content: "\ea67";
 }
-.si-New-Release:before {
+.si-new-release:before {
   content: "\ea68";
 }
-.si-Newspaper:before {
+.si-newspaper:before {
   content: "\ea69";
 }
-.si-Note---2---Text:before {
+.si-note-2-text:before {
   content: "\ea6a";
 }
-.si-Note---2:before {
+.si-note-2:before {
   content: "\ea6b";
 }
-.si-Note---Text:before {
+.si-note-text:before {
   content: "\ea6c";
 }
-.si-Note:before {
+.si-note:before {
   content: "\ea6d";
 }
-.si-Notebook:before {
+.si-notebook:before {
   content: "\ea6e";
 }
-.si-Notification-Indicator:before {
+.si-notification-indicator:before {
   content: "\ea6f";
 }
-.si-Nut:before {
+.si-nut:before {
   content: "\ea70";
 }
-.si-Padding:before {
+.si-padding:before {
   content: "\ea71";
 }
-.si-Paint-Bucket:before {
+.si-paint-bucket:before {
   content: "\ea72";
 }
-.si-Paint-Tool:before {
+.si-paint-tool:before {
   content: "\ea73";
 }
-.si-Pause---Circle:before {
+.si-pause-circle:before {
   content: "\ea74";
 }
-.si-Pause:before {
+.si-pause:before {
   content: "\ea75";
 }
 .si-paypal:before {
   content: "\ea76";
 }
-.si-Pen-Tool---2:before {
+.si-pen-tool-2:before {
   content: "\ea77";
 }
-.si-Pen-Tool:before {
+.si-pen-tool:before {
   content: "\ea78";
 }
-.si-Phone:before {
+.si-phone:before {
   content: "\ea79";
 }
-.si-Pin---2:before {
+.si-pin-2:before {
   content: "\ea7a";
 }
-.si-Pin---3:before {
+.si-pin-3:before {
   content: "\ea7b";
 }
-.si-Pin---Check:before {
+.si-pin-check:before {
   content: "\ea7c";
 }
-.si-Pin---Cross:before {
+.si-pin-cross:before {
   content: "\ea7d";
 }
-.si-Pin---Minus:before {
+.si-pin-minus:before {
   content: "\ea7e";
 }
-.si-Pin---Plus:before {
+.si-pin-plus:before {
   content: "\ea7f";
 }
-.si-Pin---Slash:before {
+.si-pin-slash:before {
   content: "\ea80";
 }
-.si-Pin:before {
+.si-pin:before {
   content: "\ea81";
 }
 .si-pinterest-circle:before {
@@ -1203,178 +1203,178 @@
 .si-pinterest:before {
   content: "\ea83";
 }
-.si-Play---Circle:before {
+.si-play-circle:before {
   content: "\ea84";
 }
-.si-Play---Next:before {
+.si-play-next:before {
   content: "\ea85";
 }
-.si-Play---Previous:before {
+.si-play-previous:before {
   content: "\ea86";
 }
-.si-Play---Slowmotion:before {
+.si-play-slowmotion:before {
   content: "\ea87";
 }
-.si-Play:before {
+.si-play:before {
   content: "\ea88";
 }
-.si-Playlist---Play:before {
+.si-playlist-play:before {
   content: "\ea89";
 }
-.si-Playlist---Plus:before {
+.si-playlist-plus:before {
   content: "\ea8a";
 }
-.si-Playlist:before {
+.si-playlist:before {
   content: "\ea8b";
 }
-.si-Plug---Slash:before {
+.si-plug-slash:before {
   content: "\ea8c";
 }
-.si-Plug:before {
+.si-plug:before {
   content: "\ea8d";
 }
-.si-Plus---Circle:before {
+.si-plus-circle:before {
   content: "\ea8e";
 }
-.si-Plus---Square:before {
+.si-plus-square:before {
   content: "\ea8f";
 }
-.si-POS:before {
+.si-pos:before {
   content: "\ea90";
 }
-.si-Presentation---Chart:before {
+.si-presentation-chart:before {
   content: "\ea91";
 }
-.si-Presentation---Line:before {
+.si-presentation-line:before {
   content: "\ea92";
 }
-.si-Printer---Slash:before {
+.si-printer-slash:before {
   content: "\ea93";
 }
-.si-Printer:before {
+.si-printer:before {
   content: "\ea94";
 }
-.si-Procent---Circle:before {
+.si-procent-circle:before {
   content: "\ea95";
 }
-.si-Procent:before {
+.si-procent:before {
   content: "\ea96";
 }
-.si-Processor:before {
+.si-processor:before {
   content: "\ea97";
 }
-.si-Progress:before {
+.si-progress:before {
   content: "\ea98";
 }
-.si-Question:before {
+.si-question:before {
   content: "\ea99";
 }
-.si-Quotes---2:before {
+.si-quotes-2:before {
   content: "\ea9a";
 }
-.si-Quotes:before {
+.si-quotes:before {
   content: "\ea9b";
 }
-.si-Radio:before {
+.si-radio:before {
   content: "\ea9c";
 }
-.si-Receipt:before {
+.si-receipt:before {
   content: "\ea9d";
 }
-.si-Record:before {
+.si-record:before {
   content: "\ea9e";
 }
-.si-Rocket---2:before {
+.si-rocket-2:before {
   content: "\ea9f";
 }
-.si-Rocket:before {
+.si-rocket:before {
   content: "\eaa0";
 }
-.si-Route:before {
+.si-route:before {
   content: "\eaa1";
 }
-.si-Ruler:before {
+.si-ruler:before {
   content: "\eaa2";
 }
-.si-Search:before {
+.si-search:before {
   content: "\eaa3";
 }
-.si-Send---2:before {
+.si-send-2:before {
   content: "\eaa4";
 }
-.si-Send:before {
+.si-send:before {
   content: "\eaa5";
 }
-.si-Server---2:before {
+.si-server-2:before {
   content: "\eaa6";
 }
-.si-Server:before {
+.si-server:before {
   content: "\eaa7";
 }
-.si-Share:before {
+.si-share:before {
   content: "\eaa8";
 }
-.si-Shield---Check:before {
+.si-shield-check:before {
   content: "\eaa9";
 }
-.si-Shield---Cross:before {
+.si-shield-cross:before {
   content: "\eaaa";
 }
-.si-Shield:before {
+.si-shield:before {
   content: "\eaab";
 }
-.si-Shopping-Bag---2:before {
+.si-shopping-bag-2:before {
   content: "\eaac";
 }
-.si-Shopping-Bag:before {
+.si-shopping-bag:before {
   content: "\eaad";
 }
-.si-Shopping-Basket:before {
+.si-shopping-basket:before {
   content: "\eaae";
 }
-.si-Shopping-Cart---2:before {
+.si-shopping-cart-2:before {
   content: "\eaaf";
 }
-.si-Shopping-Cart:before {
+.si-shopping-cart:before {
   content: "\eab0";
 }
-.si-Sign-In:before {
+.si-sign-in:before {
   content: "\eab1";
 }
-.si-Sign-Out:before {
+.si-sign-out:before {
   content: "\eab2";
 }
 .si-skype:before {
   content: "\eab3";
 }
-.si-Slider---Horizontal---2:before {
+.si-slider-horizontal-2:before {
   content: "\eab4";
 }
-.si-Slider---Horizontal:before {
+.si-slider-horizontal:before {
   content: "\eab5";
 }
-.si-Slider---Vertical---2:before {
+.si-slider-vertical-2:before {
   content: "\eab6";
 }
-.si-Slider---Vertical:before {
+.si-slider-vertical:before {
   content: "\eab7";
 }
-.si-Sliders---Horiz---2:before {
+.si-sliders-horiz-2:before {
   content: "\eab8";
 }
-.si-Sliders---Horiz:before {
+.si-sliders-horiz:before {
   content: "\eab9";
 }
-.si-Sliders---Vert---2:before {
+.si-sliders-vert-2:before {
   content: "\eaba";
 }
-.si-Sliders---Vert:before {
+.si-sliders-vert:before {
   content: "\eabb";
 }
-.si-Smartphone:before {
+.si-smartphone:before {
   content: "\eabc";
 }
-.si-Speaker:before {
+.si-speaker:before {
   content: "\eabd";
 }
 .si-spotify:before {
@@ -1386,118 +1386,118 @@
 .si-stack-overflow:before {
   content: "\eac0";
 }
-.si-Stack:before {
+.si-stack:before {
   content: "\eac1";
 }
-.si-Star---Slash:before {
+.si-star-slash:before {
   content: "\eac2";
 }
-.si-Star:before {
+.si-star:before {
   content: "\eac3";
 }
-.si-Sticker:before {
+.si-sticker:before {
   content: "\eac4";
 }
-.si-Stop---Circle:before {
+.si-stop-circle:before {
   content: "\eac5";
 }
-.si-Stop:before {
+.si-stop:before {
   content: "\eac6";
 }
-.si-Stopwatch---Slash:before {
+.si-stopwatch-slash:before {
   content: "\eac7";
 }
-.si-Stopwatch:before {
+.si-stopwatch:before {
   content: "\eac8";
 }
-.si-Sun:before {
+.si-sun:before {
   content: "\eac9";
 }
-.si-Sunrise:before {
+.si-sunrise:before {
   content: "\eaca";
 }
-.si-Sunset:before {
+.si-sunset:before {
   content: "\eacb";
 }
-.si-Swatchbook:before {
+.si-swatchbook:before {
   content: "\eacc";
 }
-.si-Tablet:before {
+.si-tablet:before {
   content: "\eacd";
 }
-.si-Tag---2:before {
+.si-tag-2:before {
   content: "\eace";
 }
-.si-Tag:before {
+.si-tag:before {
   content: "\eacf";
 }
-.si-Tags---2:before {
+.si-tags-2:before {
   content: "\ead0";
 }
-.si-Tags:before {
+.si-tags:before {
   content: "\ead1";
 }
-.si-Target:before {
+.si-target:before {
   content: "\ead2";
 }
 .si-telegram:before {
   content: "\ead3";
 }
-.si-Terminal:before {
+.si-terminal:before {
   content: "\ead4";
 }
-.si-Text-Block:before {
+.si-text-block:before {
   content: "\ead5";
 }
-.si-Text-Format:before {
+.si-text-format:before {
   content: "\ead6";
 }
-.si-Thermometer:before {
+.si-thermometer:before {
   content: "\ead7";
 }
-.si-Thumbs-Down:before {
+.si-thumbs-down:before {
   content: "\ead8";
 }
-.si-Thumbs-Up:before {
+.si-thumbs-up:before {
   content: "\ead9";
 }
-.si-Ticket:before {
+.si-ticket:before {
   content: "\eada";
 }
 .si-tiktok:before {
   content: "\eadb";
 }
-.si-Time:before {
+.si-time:before {
   content: "\eadc";
 }
-.si-Timer:before {
+.si-timer:before {
   content: "\eadd";
 }
-.si-Toggle---Off:before {
+.si-toggle-off:before {
   content: "\eade";
 }
-.si-Toggle---On:before {
+.si-toggle-on:before {
   content: "\eadf";
 }
-.si-Transform:before {
+.si-transform:before {
   content: "\eae0";
 }
-.si-Trash---2:before {
+.si-trash-2:before {
   content: "\eae1";
 }
-.si-Trash:before {
+.si-trash:before {
   content: "\eae2";
 }
 .si-trello:before {
   content: "\eae3";
 }
-.si-Trophy:before {
+.si-trophy:before {
   content: "\eae4";
 }
-.si-Truck:before {
+.si-truck:before {
   content: "\eae5";
 }
-.si-TV:before {
+.si-tv:before {
   content: "\eae6";
 }
 .si-twitch:before {
@@ -1506,118 +1506,118 @@
 .si-twitter:before {
   content: "\eae8";
 }
-.si-Umbrella:before {
+.si-umbrella:before {
   content: "\eae9";
 }
-.si-User---Alert:before {
+.si-user-alert:before {
   content: "\eaea";
 }
-.si-User---Arrow-BL:before {
+.si-user-arrow-bl:before {
   content: "\eaeb";
 }
-.si-User---Arrow-Bottom:before {
+.si-user-arrow-bottom:before {
   content: "\eaec";
 }
-.si-User---Arrow-Right:before {
+.si-user-arrow-right:before {
   content: "\eaed";
 }
-.si-User---Arrow-Top:before {
+.si-user-arrow-top:before {
   content: "\eaee";
 }
-.si-User---Arrow-TR:before {
+.si-user-arrow-tr:before {
   content: "\eaef";
 }
-.si-User---Check:before {
+.si-user-check:before {
   content: "\eaf0";
 }
-.si-User---Circle:before {
+.si-user-circle:before {
   content: "\eaf1";
 }
-.si-User---Cross:before {
+.si-user-cross:before {
   content: "\eaf2";
 }
-.si-User---Minus:before {
+.si-user-minus:before {
   content: "\eaf3";
 }
-.si-User---Plus:before {
+.si-user-plus:before {
   content: "\eaf4";
 }
-.si-User---Square:before {
+.si-user-square:before {
   content: "\eaf5";
 }
-.si-User:before {
+.si-user:before {
   content: "\eaf6";
 }
-.si-Users:before {
+.si-users:before {
   content: "\eaf7";
 }
-.si-Vector:before {
+.si-vector:before {
   content: "\eaf8";
 }
-.si-Verified:before {
+.si-verified:before {
   content: "\eaf9";
 }
-.si-Video-Camera---Slash:before {
+.si-video-camera-slash:before {
   content: "\eafa";
 }
-.si-Video-Camera:before {
+.si-video-camera:before {
   content: "\eafb";
 }
-.si-Video-Library:before {
+.si-video-library:before {
   content: "\eafc";
 }
-.si-Video-Queue:before {
+.si-video-queue:before {
   content: "\eafd";
 }
-.si-Voicemail:before {
+.si-voicemail:before {
   content: "\eafe";
 }
-.si-Volume---Cross:before {
+.si-volume-cross:before {
   content: "\eaff";
 }
-.si-Volume---High:before {
+.si-volume-high:before {
   content: "\eb00";
 }
-.si-Volume---Low:before {
+.si-volume-low:before {
   content: "\eb01";
 }
-.si-Volume---Mute:before {
+.si-volume-mute:before {
   content: "\eb02";
 }
-.si-Volume---Slash:before {
+.si-volume-slash:before {
   content: "\eb03";
 }
-.si-Wallet---Minus:before {
+.si-wallet-minus:before {
   content: "\eb04";
 }
-.si-Wallet---Move:before {
+.si-wallet-move:before {
   content: "\eb05";
 }
-.si-Wallet---Plus:before {
+.si-wallet-plus:before {
   content: "\eb06";
 }
-.si-Wallet:before {
+.si-wallet:before {
   content: "\eb07";
 }
-.si-Watch---2:before {
+.si-watch-2:before {
   content: "\eb08";
 }
-.si-Watch:before {
+.si-watch:before {
   content: "\eb09";
 }
-.si-Webcam---Slash:before {
+.si-webcam-slash:before {
   content: "\eb0a";
 }
-.si-Webcam:before {
+.si-webcam:before {
   content: "\eb0b";
 }
-.si-Weight:before {
+.si-weight:before {
   content: "\eb0c";
 }
-.si-Weighter---2:before {
+.si-weighter-2:before {
   content: "\eb0d";
 }
-.si-Weighter:before {
+.si-weighter:before {
   content: "\eb0e";
 }
 .si-whatsapp:before {
@@ -1632,2022 +1632,2022 @@
 .si-wordpress:before {
   content: "\eb12";
 }
-.si-Wrench:before {
+.si-wrench:before {
   content: "\eb13";
 }
 .si-yahoo:before {
   content: "\eb14";
 }
-.si-Yin-Yang:before {
+.si-yin-yang:before {
   content: "\eb15";
 }
 .si-youtube:before {
   content: "\eb16";
 }
-.si-Zoom---In:before {
+.si-zoom-in:before {
   content: "\eb17";
 }
-.si-Zoom---Out:before {
+.si-zoom-out:before {
   content: "\eb18";
 }
-.si-Degrees-r:before {
+.si-degrees-r:before {
   content: "\eb19";
 }
-.si-Activity---2-r:before {
+.si-activity-2-r:before {
   content: "\eb1a";
 }
-.si-Activity-r:before {
+.si-activity-r:before {
   content: "\eb1b";
 }
-.si-Airplay-r:before {
+.si-airplay-r:before {
   content: "\eb1c";
 }
-.si-Alert---Circle-r:before {
+.si-alert-circle-r:before {
   content: "\eb1d";
 }
-.si-Alert---Octagon-r:before {
+.si-alert-octagon-r:before {
   content: "\eb1e";
 }
-.si-Alert---Triangle-r:before {
+.si-alert-triangle-r:before {
   content: "\eb1f";
 }
-.si-Align---Bottom-r:before {
+.si-align-bottom-r:before {
   content: "\eb20";
 }
-.si-Align---Center---2-r:before {
+.si-align-center-2-r:before {
   content: "\eb21";
 }
-.si-Align---Center-r:before {
+.si-align-center-r:before {
   content: "\eb22";
 }
-.si-Align---Horizontally-r:before {
+.si-align-horizontally-r:before {
   content: "\eb23";
 }
-.si-Align---Justify---2-r:before {
+.si-align-justify-2-r:before {
   content: "\eb24";
 }
-.si-Align---Justify-r:before {
+.si-align-justify-r:before {
   content: "\eb25";
 }
-.si-Align---Left---2-r:before {
+.si-align-left-2-r:before {
   content: "\eb26";
 }
-.si-Align---Left---3-r:before {
+.si-align-left-3-r:before {
   content: "\eb27";
 }
-.si-Align---Left-r:before {
+.si-align-left-r:before {
   content: "\eb28";
 }
-.si-Align---Right---2-r:before {
+.si-align-right-2-r:before {
   content: "\eb29";
 }
-.si-Align---Right---3-r:before {
+.si-align-right-3-r:before {
   content: "\eb2a";
 }
-.si-Align---Right-r:before {
+.si-align-right-r:before {
   content: "\eb2b";
 }
-.si-Align---Top-r:before {
+.si-align-top-r:before {
   content: "\eb2c";
 }
-.si-Align---Vertically-r:before {
+.si-align-vertically-r:before {
   content: "\eb2d";
 }
-.si-Align-Bottom-r:before {
+.si-align-bottom-r:before {
   content: "\eb2e";
 }
-.si-Align-Middle-r:before {
+.si-align-middle-r:before {
   content: "\eb2f";
 }
-.si-Align-Top-r:before {
+.si-align-top-r:before {
   content: "\eb30";
 }
-.si-Anchor-r:before {
+.si-anchor-r:before {
   content: "\eb31";
 }
-.si-Apperture-r:before {
+.si-apperture-r:before {
   content: "\eb32";
 }
-.si-Archive-r:before {
+.si-archive-r:before {
   content: "\eb33";
 }
-.si-Arrow---Bottom---Circle-r:before {
+.si-arrow-bottom-circle-r:before {
   content: "\eb34";
 }
-.si-Arrow---Bottom-Left---Circle-r:before {
+.si-arrow-bottom-left-circle-r:before {
   content: "\eb35";
 }
-.si-Arrow---Bottom-Left-r:before {
+.si-arrow-bottom-left-r:before {
   content: "\eb36";
 }
-.si-Arrow---Bottom-Right---Circle-r:before {
+.si-arrow-bottom-right-circle-r:before {
   content: "\eb37";
 }
-.si-Arrow---Bottom-Right-r:before {
+.si-arrow-bottom-right-r:before {
   content: "\eb38";
 }
-.si-Arrow---Bottom-r:before {
+.si-arrow-bottom-r:before {
   content: "\eb39";
 }
-.si-Arrow---Corner---Ccw---LB-r:before {
+.si-arrow-corner-ccw-lb-r:before {
   content: "\eb3a";
 }
-.si-Arrow---Corner---Ccw---LT-r:before {
+.si-arrow-corner-ccw-lt-r:before {
   content: "\eb3b";
 }
-.si-Arrow---Corner---Ccw---RB-r:before {
+.si-arrow-corner-ccw-rb-r:before {
   content: "\eb3c";
 }
-.si-Arrow---Corner---Ccw---RT-r:before {
+.si-arrow-corner-ccw-rt-r:before {
   content: "\eb3d";
 }
-.si-Arrow---Corner---Cw---LB-r:before {
+.si-arrow-corner-cw-lb-r:before {
   content: "\eb3e";
 }
-.si-Arrow---Corner---Cw---LT-r:before {
+.si-arrow-corner-cw-lt-r:before {
   content: "\eb3f";
 }
-.si-Arrow---Corner---Cw---RB-r:before {
+.si-arrow-corner-cw-rb-r:before {
   content: "\eb40";
 }
-.si-Arrow---Corner---Cw---RT-r:before {
+.si-arrow-corner-cw-rt-r:before {
   content: "\eb41";
 }
-.si-Arrow---Left---Circle-r:before {
+.si-arrow-left-circle-r:before {
   content: "\eb42";
 }
-.si-Arrow---Left---Curved---Circle-r:before {
+.si-arrow-left-curved-circle-r:before {
   content: "\eb43";
 }
-.si-Arrow---Left-r:before {
+.si-arrow-left-r:before {
   content: "\eb44";
 }
-.si-Arrow---Right---Circle-r:before {
+.si-arrow-right-circle-r:before {
   content: "\eb45";
 }
-.si-Arrow---Right---Curved---Circle-r:before {
+.si-arrow-right-curved-circle-r:before {
   content: "\eb46";
 }
-.si-Arrow---Right-r:before {
+.si-arrow-right-r:before {
   content: "\eb47";
 }
-.si-Arrow---Swap-r:before {
+.si-arrow-swap-r:before {
   content: "\eb48";
 }
-.si-Arrow---Top---Circle-r:before {
+.si-arrow-top-circle-r:before {
   content: "\eb49";
 }
-.si-Arrow---Top-Left---Circle-r:before {
+.si-arrow-top-left-circle-r:before {
   content: "\eb4a";
 }
-.si-Arrow---Top-Left-r:before {
+.si-arrow-top-left-r:before {
   content: "\eb4b";
 }
-.si-Arrow---Top-Right---Circle-r:before {
+.si-arrow-top-right-circle-r:before {
   content: "\eb4c";
 }
-.si-Arrow---Top-Right-r:before {
+.si-arrow-top-right-r:before {
   content: "\eb4d";
 }
-.si-Arrow---Top-r:before {
+.si-arrow-top-r:before {
   content: "\eb4e";
 }
-.si-Arrows---Expand---2-r:before {
+.si-arrows-expand-2-r:before {
   content: "\eb4f";
 }
-.si-Arrows---Expand-r:before {
+.si-arrows-expand-r:before {
   content: "\eb50";
 }
-.si-Arrows---Move---2-r:before {
+.si-arrows-move-2-r:before {
   content: "\eb51";
 }
-.si-Arrows---Move-r:before {
+.si-arrows-move-r:before {
   content: "\eb52";
 }
-.si-At-r:before {
+.si-at-r:before {
   content: "\eb53";
 }
-.si-Atom-r:before {
+.si-atom-r:before {
   content: "\eb54";
 }
-.si-Award-r:before {
+.si-award-r:before {
   content: "\eb55";
 }
-.si-Baby-Carriage-r:before {
+.si-baby-carriage-r:before {
   content: "\eb56";
 }
-.si-Barchart-r:before {
+.si-barchart-r:before {
   content: "\eb57";
 }
-.si-Battery---1-r:before {
+.si-battery-1-r:before {
   content: "\eb58";
 }
-.si-Battery---2-r:before {
+.si-battery-2-r:before {
   content: "\eb59";
 }
-.si-Battery---3-r:before {
+.si-battery-3-r:before {
   content: "\eb5a";
 }
-.si-Battery---Charging-r:before {
+.si-battery-charging-r:before {
   content: "\eb5b";
 }
-.si-Battery---Slash-r:before {
+.si-battery-slash-r:before {
   content: "\eb5c";
 }
-.si-Battery-r:before {
+.si-battery-r:before {
   content: "\eb5d";
 }
-.si-Bed---2-r:before {
+.si-bed-2-r:before {
   content: "\eb5e";
 }
-.si-Bed---3-r:before {
+.si-bed-3-r:before {
   content: "\eb5f";
 }
-.si-Bed-r:before {
+.si-bed-r:before {
   content: "\eb60";
 }
-.si-Bell---Check-r:before {
+.si-bell-check-r:before {
   content: "\eb61";
 }
-.si-Bell---Minus-r:before {
+.si-bell-minus-r:before {
   content: "\eb62";
 }
-.si-Bell---Plus-r:before {
+.si-bell-plus-r:before {
   content: "\eb63";
 }
-.si-Bell---Slash-r:before {
+.si-bell-slash-r:before {
   content: "\eb64";
 }
-.si-Bell-r:before {
+.si-bell-r:before {
   content: "\eb65";
 }
-.si-Bluetooth-r:before {
+.si-bluetooth-r:before {
   content: "\eb66";
 }
-.si-Book---Open-r:before {
+.si-book-open-r:before {
   content: "\eb67";
 }
-.si-Book---Plus-r:before {
+.si-book-plus-r:before {
   content: "\eb68";
 }
-.si-Book-Library-r:before {
+.si-book-library-r:before {
   content: "\eb69";
 }
-.si-Book-Queue-r:before {
+.si-book-queue-r:before {
   content: "\eb6a";
 }
-.si-Book-r:before {
+.si-book-r:before {
   content: "\eb6b";
 }
-.si-Bookmark---Check-r:before {
+.si-bookmark-check-r:before {
   content: "\eb6c";
 }
-.si-Bookmark---Minus-r:before {
+.si-bookmark-minus-r:before {
   content: "\eb6d";
 }
-.si-Bookmark---Plus-r:before {
+.si-bookmark-plus-r:before {
   content: "\eb6e";
 }
-.si-Bookmark---Slash-r:before {
+.si-bookmark-slash-r:before {
   content: "\eb6f";
 }
-.si-Bookmark-r:before {
+.si-bookmark-r:before {
   content: "\eb70";
 }
-.si-Bookmarks-r:before {
+.si-bookmarks-r:before {
   content: "\eb71";
 }
-.si-Border---Bottom-r:before {
+.si-border-bottom-r:before {
   content: "\eb72";
 }
-.si-Border---Clear-r:before {
+.si-border-clear-r:before {
   content: "\eb73";
 }
-.si-Border---Common-r:before {
+.si-border-common-r:before {
   content: "\eb74";
 }
-.si-Border---Horizontal-r:before {
+.si-border-horizontal-r:before {
   content: "\eb75";
 }
-.si-Border---Inner-r:before {
+.si-border-inner-r:before {
   content: "\eb76";
 }
-.si-Border---Left-r:before {
+.si-border-left-r:before {
   content: "\eb77";
 }
-.si-Border---Outer-r:before {
+.si-border-outer-r:before {
   content: "\eb78";
 }
-.si-Border---Right-r:before {
+.si-border-right-r:before {
   content: "\eb79";
 }
-.si-Border---Top-r:before {
+.si-border-top-r:before {
   content: "\eb7a";
 }
-.si-Border---Vertical-r:before {
+.si-border-vertical-r:before {
   content: "\eb7b";
 }
-.si-Box---2-r:before {
+.si-box-2-r:before {
   content: "\eb7c";
 }
-.si-Box-r:before {
+.si-box-r:before {
   content: "\eb7d";
 }
-.si-Brackets-r:before {
+.si-brackets-r:before {
   content: "\eb7e";
 }
-.si-Briefcase---2-r:before {
+.si-briefcase-2-r:before {
   content: "\eb7f";
 }
-.si-Briefcase-r:before {
+.si-briefcase-r:before {
   content: "\eb80";
 }
-.si-Broadcast-r:before {
+.si-broadcast-r:before {
   content: "\eb81";
 }
-.si-Brush-r:before {
+.si-brush-r:before {
   content: "\eb82";
 }
-.si-Bug-r:before {
+.si-bug-r:before {
   content: "\eb83";
 }
-.si-Bulb---Slash-r:before {
+.si-bulb-slash-r:before {
   content: "\eb84";
 }
-.si-Bulb-r:before {
+.si-bulb-r:before {
   content: "\eb85";
 }
-.si-Calendar---Arrow-Right-r:before {
+.si-calendar-arrow-right-r:before {
   content: "\eb86";
 }
-.si-Calendar---Cross-r:before {
+.si-calendar-cross-r:before {
   content: "\eb87";
 }
-.si-Calendar---Dates-r:before {
+.si-calendar-dates-r:before {
   content: "\eb88";
 }
-.si-Calendar---Event-r:before {
+.si-calendar-event-r:before {
   content: "\eb89";
 }
-.si-Calendar---Minus-r:before {
+.si-calendar-minus-r:before {
   content: "\eb8a";
 }
-.si-Calendar---Note-r:before {
+.si-calendar-note-r:before {
   content: "\eb8b";
 }
-.si-Calendar---Number-r:before {
+.si-calendar-number-r:before {
   content: "\eb8c";
 }
-.si-Calendar---Person-r:before {
+.si-calendar-person-r:before {
   content: "\eb8d";
 }
-.si-Calendar---Plus-r:before {
+.si-calendar-plus-r:before {
   content: "\eb8e";
 }
-.si-Calendar-r:before {
+.si-calendar-r:before {
   content: "\eb8f";
 }
-.si-Call---Add-r:before {
+.si-call-add-r:before {
   content: "\eb90";
 }
-.si-Call---Calling-r:before {
+.si-call-calling-r:before {
   content: "\eb91";
 }
-.si-Call---Decline-r:before {
+.si-call-decline-r:before {
   content: "\eb92";
 }
-.si-Call---End-r:before {
+.si-call-end-r:before {
   content: "\eb93";
 }
-.si-Call---Incoming-r:before {
+.si-call-incoming-r:before {
   content: "\eb94";
 }
-.si-Call---Missed-r:before {
+.si-call-missed-r:before {
   content: "\eb95";
 }
-.si-Call---Muted-r:before {
+.si-call-muted-r:before {
   content: "\eb96";
 }
-.si-Call---On-Hold-r:before {
+.si-call-on-hold-r:before {
   content: "\eb97";
 }
-.si-Call---Outgoing-r:before {
+.si-call-outgoing-r:before {
   content: "\eb98";
 }
-.si-Call---Received-r:before {
+.si-call-received-r:before {
   content: "\eb99";
 }
-.si-Call---Redirected-r:before {
+.si-call-redirected-r:before {
   content: "\eb9a";
 }
-.si-Call---Remove-r:before {
+.si-call-remove-r:before {
   content: "\eb9b";
 }
-.si-Call---Slash-r:before {
+.si-call-slash-r:before {
   content: "\eb9c";
 }
-.si-Camera---Slash-r:before {
+.si-camera-slash-r:before {
   content: "\eb9d";
 }
-.si-Camera-r:before {
+.si-camera-r:before {
   content: "\eb9e";
 }
-.si-Captions---2-r:before {
+.si-captions-2-r:before {
   content: "\eb9f";
 }
-.si-Captions-r:before {
+.si-captions-r:before {
   content: "\eba0";
 }
-.si-Cash-r:before {
+.si-cash-r:before {
   content: "\eba1";
 }
-.si-Cast-r:before {
+.si-cast-r:before {
   content: "\eba2";
 }
-.si-CD-r:before {
+.si-cd-r:before {
   content: "\eba3";
 }
-.si-Chart---Bar-r:before {
+.si-chart-bar-r:before {
   content: "\eba4";
 }
-.si-Chart---Column-r:before {
+.si-chart-column-r:before {
   content: "\eba5";
 }
-.si-Chart---Line-r:before {
+.si-chart-line-r:before {
   content: "\eba6";
 }
-.si-Chart---Pie-r:before {
+.si-chart-pie-r:before {
   content: "\eba7";
 }
-.si-Check---Circle-r:before {
+.si-check-circle-r:before {
   content: "\eba8";
 }
-.si-Check-r:before {
+.si-check-r:before {
   content: "\eba9";
 }
-.si-Checkbox---Circle-r:before {
+.si-checkbox-circle-r:before {
   content: "\ebaa";
 }
-.si-Checkbox---Square-r:before {
+.si-checkbox-square-r:before {
   content: "\ebab";
 }
-.si-Chevron---Down-r:before {
+.si-chevron-down-r:before {
   content: "\ebac";
 }
-.si-Chevron---Left-r:before {
+.si-chevron-left-r:before {
   content: "\ebad";
 }
-.si-Chevron---Right-r:before {
+.si-chevron-right-r:before {
   content: "\ebae";
 }
-.si-Chevron---Up-r:before {
+.si-chevron-up-r:before {
   content: "\ebaf";
 }
-.si-Chevrons---Down-r:before {
+.si-chevrons-down-r:before {
   content: "\ebb0";
 }
-.si-Chevrons---Left-r:before {
+.si-chevrons-left-r:before {
   content: "\ebb1";
 }
-.si-Chevrons---Right-r:before {
+.si-chevrons-right-r:before {
   content: "\ebb2";
 }
-.si-Chevrons---Up-r:before {
+.si-chevrons-up-r:before {
   content: "\ebb3";
 }
-.si-Clipboard---Check-r:before {
+.si-clipboard-check-r:before {
   content: "\ebb4";
 }
-.si-Clipboard---Cross-r:before {
+.si-clipboard-cross-r:before {
   content: "\ebb5";
 }
-.si-Clipboard---Minus-r:before {
+.si-clipboard-minus-r:before {
   content: "\ebb6";
 }
-.si-Clipboard---Plus-r:before {
+.si-clipboard-plus-r:before {
   content: "\ebb7";
 }
-.si-Clipboard---Slash-r:before {
+.si-clipboard-slash-r:before {
   content: "\ebb8";
 }
-.si-Clipboard---Text-r:before {
+.si-clipboard-text-r:before {
   content: "\ebb9";
 }
-.si-Clipboard-r:before {
+.si-clipboard-r:before {
   content: "\ebba";
 }
-.si-Clock---Check-r:before {
+.si-clock-check-r:before {
   content: "\ebbb";
 }
-.si-Clock---Cross-r:before {
+.si-clock-cross-r:before {
   content: "\ebbc";
 }
-.si-Clock---Minus-r:before {
+.si-clock-minus-r:before {
   content: "\ebbd";
 }
-.si-Clock---Plus-r:before {
+.si-clock-plus-r:before {
   content: "\ebbe";
 }
-.si-Clock---Slash-r:before {
+.si-clock-slash-r:before {
   content: "\ebbf";
 }
-.si-Clock---Zzz-r:before {
+.si-clock-zzz-r:before {
   content: "\ebc0";
 }
-.si-Clock-r:before {
+.si-clock-r:before {
   content: "\ebc1";
 }
-.si-Cloud---Check-r:before {
+.si-cloud-check-r:before {
   content: "\ebc2";
 }
-.si-Cloud---Cross-r:before {
+.si-cloud-cross-r:before {
   content: "\ebc3";
 }
-.si-Cloud---Download-r:before {
+.si-cloud-download-r:before {
   content: "\ebc4";
 }
-.si-Cloud---Drizzle-r:before {
+.si-cloud-drizzle-r:before {
   content: "\ebc5";
 }
-.si-Cloud---Lightning-r:before {
+.si-cloud-lightning-r:before {
   content: "\ebc6";
 }
-.si-Cloud---Snow-r:before {
+.si-cloud-snow-r:before {
   content: "\ebc7";
 }
-.si-Cloud---Upload-r:before {
+.si-cloud-upload-r:before {
   content: "\ebc8";
 }
-.si-Cloud-r:before {
+.si-cloud-r:before {
   content: "\ebc9";
 }
-.si-Code-r:before {
+.si-code-r:before {
   content: "\ebca";
 }
-.si-Coffee-r:before {
+.si-coffee-r:before {
   content: "\ebcb";
 }
-.si-Color-Filter-r:before {
+.si-color-filter-r:before {
   content: "\ebcc";
 }
-.si-Column-Spacing-r:before {
+.si-column-spacing-r:before {
   content: "\ebcd";
 }
-.si-Comment---2---Alert-r:before {
+.si-comment-2-alert-r:before {
   content: "\ebce";
 }
-.si-Comment---2---Cancel-r:before {
+.si-comment-2-cancel-r:before {
   content: "\ebcf";
 }
-.si-Comment---2---Check-r:before {
+.si-comment-2-check-r:before {
   content: "\ebd0";
 }
-.si-Comment---2---Dots-r:before {
+.si-comment-2-dots-r:before {
   content: "\ebd1";
 }
-.si-Comment---2---Info-r:before {
+.si-comment-2-info-r:before {
   content: "\ebd2";
 }
-.si-Comment---2---Minus-r:before {
+.si-comment-2-minus-r:before {
   content: "\ebd3";
 }
-.si-Comment---2---Plus-r:before {
+.si-comment-2-plus-r:before {
   content: "\ebd4";
 }
-.si-Comment---2---Question-r:before {
+.si-comment-2-question-r:before {
   content: "\ebd5";
 }
-.si-Comment---2---Slash-r:before {
+.si-comment-2-slash-r:before {
   content: "\ebd6";
 }
-.si-Comment---2---Text-r:before {
+.si-comment-2-text-r:before {
   content: "\ebd7";
 }
-.si-Comment---2-r:before {
+.si-comment-2-r:before {
   content: "\ebd8";
 }
-.si-Comment---Alert-r:before {
+.si-comment-alert-r:before {
   content: "\ebd9";
 }
-.si-Comment---Cancel-r:before {
+.si-comment-cancel-r:before {
   content: "\ebda";
 }
-.si-Comment---Check-r:before {
+.si-comment-check-r:before {
   content: "\ebdb";
 }
-.si-Comment---Dots-r:before {
+.si-comment-dots-r:before {
   content: "\ebdc";
 }
-.si-Comment---Minus-r:before {
+.si-comment-minus-r:before {
   content: "\ebdd";
 }
-.si-Comment---Plus-r:before {
+.si-comment-plus-r:before {
   content: "\ebde";
 }
-.si-Comment---Slash-r:before {
+.si-comment-slash-r:before {
   content: "\ebdf";
 }
-.si-Comment---Text-r:before {
+.si-comment-text-r:before {
   content: "\ebe0";
 }
-.si-Comment-r:before {
+.si-comment-r:before {
   content: "\ebe1";
 }
-.si-Comments---2-r:before {
+.si-comments-2-r:before {
   content: "\ebe2";
 }
-.si-Comments-r:before {
+.si-comments-r:before {
   content: "\ebe3";
 }
-.si-Compass-r:before {
+.si-compass-r:before {
   content: "\ebe4";
 }
-.si-Copy-r:before {
+.si-copy-r:before {
   content: "\ebe5";
 }
-.si-Copyright-r:before {
+.si-copyright-r:before {
   content: "\ebe6";
 }
-.si-Credit-Card---Income-r:before {
+.si-credit-card-income-r:before {
   content: "\ebe7";
 }
-.si-Credit-Card---Minus-r:before {
+.si-credit-card-minus-r:before {
   content: "\ebe8";
 }
-.si-Credit-Card---Outcome-r:before {
+.si-credit-card-outcome-r:before {
   content: "\ebe9";
 }
-.si-Credit-Card---Plus-r:before {
+.si-credit-card-plus-r:before {
   content: "\ebea";
 }
-.si-Credit-Card---Scan-r:before {
+.si-credit-card-scan-r:before {
   content: "\ebeb";
 }
-.si-Credit-Card---Slash-r:before {
+.si-credit-card-slash-r:before {
   content: "\ebec";
 }
-.si-Credit-Card-r:before {
+.si-credit-card-r:before {
   content: "\ebed";
 }
-.si-Crop---Rotate-r:before {
+.si-crop-rotate-r:before {
   content: "\ebee";
 }
-.si-Crop-r:before {
+.si-crop-r:before {
   content: "\ebef";
 }
-.si-Cross---Circle-r:before {
+.si-cross-circle-r:before {
   content: "\ebf0";
 }
-.si-Cross---Octagon-r:before {
+.si-cross-octagon-r:before {
   content: "\ebf1";
 }
-.si-Cross-r:before {
+.si-cross-r:before {
   content: "\ebf2";
 }
-.si-Crosshair-r:before {
+.si-crosshair-r:before {
   content: "\ebf3";
 }
-.si-Cut-r:before {
+.si-cut-r:before {
   content: "\ebf4";
 }
-.si-Cutlery---2-r:before {
+.si-cutlery-2-r:before {
   content: "\ebf5";
 }
-.si-Cutlery---3-r:before {
+.si-cutlery-3-r:before {
   content: "\ebf6";
 }
-.si-Cutlery---4-r:before {
+.si-cutlery-4-r:before {
   content: "\ebf7";
 }
-.si-Cutlery-r:before {
+.si-cutlery-r:before {
   content: "\ebf8";
 }
-.si-Dashboard---2-r:before {
+.si-dashboard-2-r:before {
   content: "\ebf9";
 }
-.si-Dashboard-r:before {
+.si-dashboard-r:before {
   content: "\ebfa";
 }
-.si-Devices-r:before {
+.si-devices-r:before {
   content: "\ebfb";
 }
-.si-Dialpad-r:before {
+.si-dialpad-r:before {
   content: "\ebfc";
 }
-.si-Direction---2-r:before {
+.si-direction-2-r:before {
   content: "\ebfd";
 }
-.si-Direction-r:before {
+.si-direction-r:before {
   content: "\ebfe";
 }
-.si-Diskette-r:before {
+.si-diskette-r:before {
   content: "\ebff";
 }
-.si-Distribute---Horizontally-r:before {
+.si-distribute-horizontally-r:before {
   content: "\ec00";
 }
-.si-Distribute---Vertically-r:before {
+.si-distribute-vertically-r:before {
   content: "\ec01";
 }
-.si-Dollar---Circle-r:before {
+.si-dollar-circle-r:before {
   content: "\ec02";
 }
-.si-Dollar-r:before {
+.si-dollar-r:before {
   content: "\ec03";
 }
-.si-Droplet---Slash-r:before {
+.si-droplet-slash-r:before {
   content: "\ec04";
 }
-.si-Droplet-r:before {
+.si-droplet-r:before {
   content: "\ec05";
 }
-.si-Dumbell-r:before {
+.si-dumbell-r:before {
   content: "\ec06";
 }
-.si-Edit---2-r:before {
+.si-edit-2-r:before {
   content: "\ec07";
 }
-.si-Edit---3-r:before {
+.si-edit-3-r:before {
   content: "\ec08";
 }
-.si-Edit---Slash-r:before {
+.si-edit-slash-r:before {
   content: "\ec09";
 }
-.si-Edit-r:before {
+.si-edit-r:before {
   content: "\ec0a";
 }
-.si-Elements---2-r:before {
+.si-elements-2-r:before {
   content: "\ec0b";
 }
-.si-Elements---3-r:before {
+.si-elements-3-r:before {
   content: "\ec0c";
 }
-.si-Elements---4-r:before {
+.si-elements-4-r:before {
   content: "\ec0d";
 }
-.si-Elements---5-r:before {
+.si-elements-5-r:before {
   content: "\ec0e";
 }
-.si-Elements---Plus-r:before {
+.si-elements-plus-r:before {
   content: "\ec0f";
 }
-.si-Elements-r:before {
+.si-elements-r:before {
   content: "\ec10";
 }
-.si-Email-r:before {
+.si-email-r:before {
   content: "\ec11";
 }
-.si-Emails-r:before {
+.si-emails-r:before {
   content: "\ec12";
 }
-.si-Emotion---Happy-r:before {
+.si-emotion-happy-r:before {
   content: "\ec13";
 }
-.si-Emotion---Neutral-r:before {
+.si-emotion-neutral-r:before {
   content: "\ec14";
 }
-.si-Emotion---Sad-r:before {
+.si-emotion-sad-r:before {
   content: "\ec15";
 }
-.si-Emotion---Smile-r:before {
+.si-emotion-smile-r:before {
   content: "\ec16";
 }
-.si-Emotion---Wow-r:before {
+.si-emotion-wow-r:before {
   content: "\ec17";
 }
-.si-Equalizer-r:before {
+.si-equalizer-r:before {
   content: "\ec18";
 }
-.si-Euro---Circle-r:before {
+.si-euro-circle-r:before {
   content: "\ec19";
 }
-.si-Euro-r:before {
+.si-euro-r:before {
   content: "\ec1a";
 }
-.si-Export---2-r:before {
+.si-export-2-r:before {
   content: "\ec1b";
 }
-.si-Export---3-r:before {
+.si-export-3-r:before {
   content: "\ec1c";
 }
-.si-Export-r:before {
+.si-export-r:before {
   content: "\ec1d";
 }
-.si-External-Link---2-r:before {
+.si-external-link-2-r:before {
   content: "\ec1e";
 }
-.si-External-Link-r:before {
+.si-external-link-r:before {
   content: "\ec1f";
 }
-.si-Eye---Slash-r:before {
+.si-eye-slash-r:before {
   content: "\ec20";
 }
-.si-Eye-r:before {
+.si-eye-r:before {
   content: "\ec21";
 }
-.si-Face-ID-r:before {
+.si-face-id-r:before {
   content: "\ec22";
 }
-.si-Fast-Forward-r:before {
+.si-fast-forward-r:before {
   content: "\ec23";
 }
-.si-Fast-Rewind-r:before {
+.si-fast-rewind-r:before {
   content: "\ec24";
 }
-.si-Fat-Rows-r:before {
+.si-fat-rows-r:before {
   content: "\ec25";
 }
-.si-File---Agreement-r:before {
+.si-file-agreement-r:before {
   content: "\ec26";
 }
-.si-File---Check-r:before {
+.si-file-check-r:before {
   content: "\ec27";
 }
-.si-File---Code-r:before {
+.si-file-code-r:before {
   content: "\ec28";
 }
-.si-File---Cross-r:before {
+.si-file-cross-r:before {
   content: "\ec29";
 }
-.si-File---Download-r:before {
+.si-file-download-r:before {
   content: "\ec2a";
 }
-.si-File---Draft-r:before {
+.si-file-draft-r:before {
   content: "\ec2b";
 }
-.si-File---Heart-r:before {
+.si-file-heart-r:before {
   content: "\ec2c";
 }
-.si-File---Invoice-r:before {
+.si-file-invoice-r:before {
   content: "\ec2d";
 }
-.si-File---Minus-r:before {
+.si-file-minus-r:before {
   content: "\ec2e";
 }
-.si-File---Move-r:before {
+.si-file-move-r:before {
   content: "\ec2f";
 }
-.si-File---Plus-r:before {
+.si-file-plus-r:before {
   content: "\ec30";
 }
-.si-File---Scan-r:before {
+.si-file-scan-r:before {
   content: "\ec31";
 }
-.si-File---Shredder-r:before {
+.si-file-shredder-r:before {
   content: "\ec32";
 }
-.si-File---Slash-r:before {
+.si-file-slash-r:before {
   content: "\ec33";
 }
-.si-File---Text-r:before {
+.si-file-text-r:before {
   content: "\ec34";
 }
-.si-File---Upload-r:before {
+.si-file-upload-r:before {
   content: "\ec35";
 }
-.si-File-r:before {
+.si-file-r:before {
   content: "\ec36";
 }
-.si-Film-Board-r:before {
+.si-film-board-r:before {
   content: "\ec37";
 }
-.si-Film-Reel-r:before {
+.si-film-reel-r:before {
   content: "\ec38";
 }
-.si-Film-Tape-r:before {
+.si-film-tape-r:before {
   content: "\ec39";
 }
-.si-Filter---2-r:before {
+.si-filter-2-r:before {
   content: "\ec3a";
 }
-.si-Filter-r:before {
+.si-filter-r:before {
   content: "\ec3b";
 }
-.si-Fingerprint-r:before {
+.si-fingerprint-r:before {
   content: "\ec3c";
 }
-.si-Fire-r:before {
+.si-fire-r:before {
   content: "\ec3d";
 }
-.si-First-Line---1-r:before {
+.si-first-line-1-r:before {
   content: "\ec3e";
 }
-.si-First-Line---2-r:before {
+.si-first-line-2-r:before {
   content: "\ec3f";
 }
-.si-First-Line---3-r:before {
+.si-first-line-3-r:before {
   content: "\ec40";
 }
-.si-Flag---2-r:before {
+.si-flag-2-r:before {
   content: "\ec41";
 }
-.si-Flag---3-r:before {
+.si-flag-3-r:before {
   content: "\ec42";
 }
-.si-Flag-r:before {
+.si-flag-r:before {
   content: "\ec43";
 }
-.si-Flashcard-r:before {
+.si-flashcard-r:before {
   content: "\ec44";
 }
-.si-Folder---Check-r:before {
+.si-folder-check-r:before {
   content: "\ec45";
 }
-.si-Folder---Cloud-r:before {
+.si-folder-cloud-r:before {
   content: "\ec46";
 }
-.si-Folder---Compressed-r:before {
+.si-folder-compressed-r:before {
   content: "\ec47";
 }
-.si-Folder---Cross-r:before {
+.si-folder-cross-r:before {
   content: "\ec48";
 }
-.si-Folder---Download-r:before {
+.si-folder-download-r:before {
   content: "\ec49";
 }
-.si-Folder---Heart-r:before {
+.si-folder-heart-r:before {
   content: "\ec4a";
 }
-.si-Folder---Minus-r:before {
+.si-folder-minus-r:before {
   content: "\ec4b";
 }
-.si-Folder---Move-r:before {
+.si-folder-move-r:before {
   content: "\ec4c";
 }
-.si-Folder---Music-r:before {
+.si-folder-music-r:before {
   content: "\ec4d";
 }
-.si-Folder---Open-r:before {
+.si-folder-open-r:before {
   content: "\ec4e";
 }
-.si-Folder---Photo-r:before {
+.si-folder-photo-r:before {
   content: "\ec4f";
 }
-.si-Folder---Plus-r:before {
+.si-folder-plus-r:before {
   content: "\ec50";
 }
-.si-Folder---Slash-r:before {
+.si-folder-slash-r:before {
   content: "\ec51";
 }
-.si-Folder---Upload-r:before {
+.si-folder-upload-r:before {
   content: "\ec52";
 }
-.si-Folder-r:before {
+.si-folder-r:before {
   content: "\ec53";
 }
-.si-Forward---5-r:before {
+.si-forward-5-r:before {
   content: "\ec54";
 }
-.si-Forward---10-r:before {
+.si-forward-10-r:before {
   content: "\ec55";
 }
-.si-Forward---15-r:before {
+.si-forward-15-r:before {
   content: "\ec56";
 }
-.si-Forward-All-r:before {
+.si-forward-all-r:before {
   content: "\ec57";
 }
-.si-Forward-r:before {
+.si-forward-r:before {
   content: "\ec58";
 }
-.si-Frame-Bounds-r:before {
+.si-frame-bounds-r:before {
   content: "\ec59";
 }
-.si-Frame-r:before {
+.si-frame-r:before {
   content: "\ec5a";
 }
-.si-Functions-r:before {
+.si-functions-r:before {
   content: "\ec5b";
 }
-.si-Games-r:before {
+.si-games-r:before {
   content: "\ec5c";
 }
-.si-Gear---2-r:before {
+.si-gear-2-r:before {
   content: "\ec5d";
 }
-.si-Gear-r:before {
+.si-gear-r:before {
   content: "\ec5e";
 }
-.si-Gift-r:before {
+.si-gift-r:before {
   content: "\ec5f";
 }
-.si-Glass---Cocktail-r:before {
+.si-glass-cocktail-r:before {
   content: "\ec60";
 }
-.si-Glass---Wine-r:before {
+.si-glass-wine-r:before {
   content: "\ec61";
 }
-.si-Glasses---VR-r:before {
+.si-glasses-vr-r:before {
   content: "\ec62";
 }
-.si-Glasses-r:before {
+.si-glasses-r:before {
   content: "\ec63";
 }
-.si-Globe---2-r:before {
+.si-globe-2-r:before {
   content: "\ec64";
 }
-.si-Globe-r:before {
+.si-globe-r:before {
   content: "\ec65";
 }
-.si-GPS---Slash-r:before {
+.si-gps-slash-r:before {
   content: "\ec66";
 }
-.si-GPS-r:before {
+.si-gps-r:before {
   content: "\ec67";
 }
-.si-Grid---02-r:before {
+.si-grid-02-r:before {
   content: "\ec68";
 }
-.si-Grid---03-r:before {
+.si-grid-03-r:before {
   content: "\ec69";
 }
-.si-Grid---04-r:before {
+.si-grid-04-r:before {
   content: "\ec6a";
 }
-.si-Grid---05-r:before {
+.si-grid-05-r:before {
   content: "\ec6b";
 }
-.si-Grid---06-r:before {
+.si-grid-06-r:before {
   content: "\ec6c";
 }
-.si-Grid---07-r:before {
+.si-grid-07-r:before {
   content: "\ec6d";
 }
-.si-Grid---08-r:before {
+.si-grid-08-r:before {
   content: "\ec6e";
 }
-.si-Grid---09-r:before {
+.si-grid-09-r:before {
   content: "\ec6f";
 }
-.si-Grid---10-r:before {
+.si-grid-10-r:before {
   content: "\ec70";
 }
-.si-Grid---11-r:before {
+.si-grid-11-r:before {
   content: "\ec71";
 }
-.si-Grid---12-r:before {
+.si-grid-12-r:before {
   content: "\ec72";
 }
-.si-Grid---13-r:before {
+.si-grid-13-r:before {
   content: "\ec73";
 }
-.si-Grid---14-r:before {
+.si-grid-14-r:before {
   content: "\ec74";
 }
-.si-Grid---15-r:before {
+.si-grid-15-r:before {
   content: "\ec75";
 }
-.si-Grid---16-r:before {
+.si-grid-16-r:before {
   content: "\ec76";
 }
-.si-Grid-r:before {
+.si-grid-r:before {
   content: "\ec77";
 }
-.si-Hard-Drive-r:before {
+.si-hard-drive-r:before {
   content: "\ec78";
 }
-.si-Hashtag---Circle-r:before {
+.si-hashtag-circle-r:before {
   content: "\ec79";
 }
-.si-Hashtag-r:before {
+.si-hashtag-r:before {
   content: "\ec7a";
 }
-.si-Headphones---2-r:before {
+.si-headphones-2-r:before {
   content: "\ec7b";
 }
-.si-Headphones-r:before {
+.si-headphones-r:before {
   content: "\ec7c";
 }
-.si-Heart---Slash-r:before {
+.si-heart-slash-r:before {
   content: "\ec7d";
 }
-.si-Heart-r:before {
+.si-heart-r:before {
   content: "\ec7e";
 }
-.si-History-r:before {
+.si-history-r:before {
   content: "\ec7f";
 }
-.si-Home-r:before {
+.si-home-r:before {
   content: "\ec80";
 }
-.si-Iframe-r:before {
+.si-iframe-r:before {
   content: "\ec81";
 }
-.si-Image---2-r:before {
+.si-image-2-r:before {
   content: "\ec82";
 }
-.si-Image---3-r:before {
+.si-image-3-r:before {
   content: "\ec83";
 }
-.si-Image---Check-r:before {
+.si-image-check-r:before {
   content: "\ec84";
 }
-.si-Image---Cross-r:before {
+.si-image-cross-r:before {
   content: "\ec85";
 }
-.si-Image---Download-r:before {
+.si-image-download-r:before {
   content: "\ec86";
 }
-.si-Image---Edit-r:before {
+.si-image-edit-r:before {
   content: "\ec87";
 }
-.si-Image---Plus-r:before {
+.si-image-plus-r:before {
   content: "\ec88";
 }
-.si-Image---Slash-r:before {
+.si-image-slash-r:before {
   content: "\ec89";
 }
-.si-Image---Upload-r:before {
+.si-image-upload-r:before {
   content: "\ec8a";
 }
-.si-Image-r:before {
+.si-image-r:before {
   content: "\ec8b";
 }
-.si-Import---2-r:before {
+.si-import-2-r:before {
   content: "\ec8c";
 }
-.si-Import---3-r:before {
+.si-import-3-r:before {
   content: "\ec8d";
 }
-.si-Import-r:before {
+.si-import-r:before {
   content: "\ec8e";
 }
-.si-Inbox---Filled-r:before {
+.si-inbox-filled-r:before {
   content: "\ec8f";
 }
-.si-Inbox---In-r:before {
+.si-inbox-in-r:before {
   content: "\ec90";
 }
-.si-Inbox---Out-r:before {
+.si-inbox-out-r:before {
   content: "\ec91";
 }
-.si-Inbox-r:before {
+.si-inbox-r:before {
   content: "\ec92";
 }
-.si-Indent---Decrease-r:before {
+.si-indent-decrease-r:before {
   content: "\ec93";
 }
-.si-Indent---First-Line-r:before {
+.si-indent-first-line-r:before {
   content: "\ec94";
 }
-.si-Indent---Increase-r:before {
+.si-indent-increase-r:before {
   content: "\ec95";
 }
-.si-Infinity-r:before {
+.si-infinity-r:before {
   content: "\ec96";
 }
-.si-Info-r:before {
+.si-info-r:before {
   content: "\ec97";
 }
-.si-Invoice-r:before {
+.si-invoice-r:before {
   content: "\ec98";
 }
-.si-Kanban-r:before {
+.si-kanban-r:before {
   content: "\ec99";
 }
-.si-Key-r:before {
+.si-key-r:before {
   content: "\ec9a";
 }
-.si-Keyboard---Hide-r:before {
+.si-keyboard-hide-r:before {
   content: "\ec9b";
 }
-.si-Keyboard---Show-r:before {
+.si-keyboard-show-r:before {
   content: "\ec9c";
 }
-.si-Keyboard-r:before {
+.si-keyboard-r:before {
   content: "\ec9d";
 }
-.si-Label---4K-r:before {
+.si-label-4k-r:before {
   content: "\ec9e";
 }
-.si-Label---Explicit-r:before {
+.si-label-explicit-r:before {
   content: "\ec9f";
 }
-.si-Label---HD-r:before {
+.si-label-hd-r:before {
   content: "\eca0";
 }
-.si-Label---HQ-r:before {
+.si-label-hq-r:before {
   content: "\eca1";
 }
-.si-Laptop-r:before {
+.si-laptop-r:before {
   content: "\eca2";
 }
-.si-Layers-r:before {
+.si-layers-r:before {
   content: "\eca3";
 }
-.si-Letter-Spacing---2-r:before {
+.si-letter-spacing-2-r:before {
   content: "\eca4";
 }
-.si-Letter-Spacing-r:before {
+.si-letter-spacing-r:before {
   content: "\eca5";
 }
-.si-Lifebuoy-r:before {
+.si-lifebuoy-r:before {
   content: "\eca6";
 }
-.si-Lightning---Slash-r:before {
+.si-lightning-slash-r:before {
   content: "\eca7";
 }
-.si-Lightning-r:before {
+.si-lightning-r:before {
   content: "\eca8";
 }
-.si-Line-Height---2-r:before {
+.si-line-height-2-r:before {
   content: "\eca9";
 }
-.si-Line-Height-r:before {
+.si-line-height-r:before {
   content: "\ecaa";
 }
-.si-Link---1-r:before {
+.si-link-1-r:before {
   content: "\ecab";
 }
-.si-Link---2-r:before {
+.si-link-2-r:before {
   content: "\ecac";
 }
-.si-List---Ordered---2-r:before {
+.si-list-ordered-2-r:before {
   content: "\ecad";
 }
-.si-List---Ordered---3-r:before {
+.si-list-ordered-3-r:before {
   content: "\ecae";
 }
-.si-List---Ordered-r:before {
+.si-list-ordered-r:before {
   content: "\ecaf";
 }
-.si-List---Unordered---2-r:before {
+.si-list-unordered-2-r:before {
   content: "\ecb0";
 }
-.si-List---Unordered---3-r:before {
+.si-list-unordered-3-r:before {
   content: "\ecb1";
 }
-.si-List---Unordered---4-r:before {
+.si-list-unordered-4-r:before {
   content: "\ecb2";
 }
-.si-List---Unordered---5-r:before {
+.si-list-unordered-5-r:before {
   content: "\ecb3";
 }
-.si-List---Unordered-r:before {
+.si-list-unordered-r:before {
   content: "\ecb4";
 }
-.si-Loader---2-r:before {
+.si-loader-2-r:before {
   content: "\ecb5";
 }
-.si-Loader-r:before {
+.si-loader-r:before {
   content: "\ecb6";
 }
-.si-Loading-Trolley-r:before {
+.si-loading-trolley-r:before {
   content: "\ecb7";
 }
-.si-Lock---2---Opened-r:before {
+.si-lock-2-opened-r:before {
   content: "\ecb8";
 }
-.si-Lock---2---Slash-r:before {
+.si-lock-2-slash-r:before {
   content: "\ecb9";
 }
-.si-Lock---2-r:before {
+.si-lock-2-r:before {
   content: "\ecba";
 }
-.si-Lock---Opened-r:before {
+.si-lock-opened-r:before {
   content: "\ecbb";
 }
-.si-Lock---Slash-r:before {
+.si-lock-slash-r:before {
   content: "\ecbc";
 }
-.si-Lock-r:before {
+.si-lock-r:before {
   content: "\ecbd";
 }
-.si-Log-In-r:before {
+.si-log-in-r:before {
   content: "\ecbe";
 }
-.si-Log-Out-r:before {
+.si-log-out-r:before {
   content: "\ecbf";
 }
-.si-Map-View-r:before {
+.si-map-view-r:before {
   content: "\ecc0";
 }
-.si-Maximize---2---Flipped-r:before {
+.si-maximize-2-flipped-r:before {
   content: "\ecc1";
 }
-.si-Maximize---2-r:before {
+.si-maximize-2-r:before {
   content: "\ecc2";
 }
-.si-Maximize---3-r:before {
+.si-maximize-3-r:before {
   content: "\ecc3";
 }
-.si-Maximize---Flipped-r:before {
+.si-maximize-flipped-r:before {
   content: "\ecc4";
 }
-.si-Maximize-r:before {
+.si-maximize-r:before {
   content: "\ecc5";
 }
-.si-Megaphone-r:before {
+.si-megaphone-r:before {
   content: "\ecc6";
 }
-.si-Memory-Card-r:before {
+.si-memory-card-r:before {
   content: "\ecc7";
 }
-.si-Menu-r:before {
+.si-menu-r:before {
   content: "\ecc8";
 }
-.si-Mic---Slash-r:before {
+.si-mic-slash-r:before {
   content: "\ecc9";
 }
-.si-Mic-r:before {
+.si-mic-r:before {
   content: "\ecca";
 }
-.si-Minimize-r:before {
+.si-minimize-r:before {
   content: "\eccb";
 }
-.si-Miniplayer-r:before {
+.si-miniplayer-r:before {
   content: "\eccc";
 }
-.si-Minus---Circle-r:before {
+.si-minus-circle-r:before {
   content: "\eccd";
 }
-.si-Minus---Octagon-r:before {
+.si-minus-octagon-r:before {
   content: "\ecce";
 }
-.si-Minus-r:before {
+.si-minus-r:before {
   content: "\eccf";
 }
-.si-Modules-r:before {
+.si-modules-r:before {
   content: "\ecd0";
 }
-.si-Monitor-r:before {
+.si-monitor-r:before {
   content: "\ecd1";
 }
-.si-Moon-r:before {
+.si-moon-r:before {
   content: "\ecd2";
 }
-.si-More---Horiz-r:before {
+.si-more-horiz-r:before {
   content: "\ecd3";
 }
-.si-More---Vert-r:before {
+.si-more-vert-r:before {
   content: "\ecd4";
 }
-.si-Mouse-r:before {
+.si-mouse-r:before {
   content: "\ecd5";
 }
-.si-Music---Plus-r:before {
+.si-music-plus-r:before {
   content: "\ecd6";
 }
-.si-Music-Library-r:before {
+.si-music-library-r:before {
   content: "\ecd7";
 }
-.si-Music-Note---2-r:before {
+.si-music-note-2-r:before {
   content: "\ecd8";
 }
-.si-Music-Note---3-r:before {
+.si-music-note-3-r:before {
   content: "\ecd9";
 }
-.si-Music-Note-r:before {
+.si-music-note-r:before {
   content: "\ecda";
 }
-.si-Music-Queue-r:before {
+.si-music-queue-r:before {
   content: "\ecdb";
 }
-.si-New-Release-r:before {
+.si-new-release-r:before {
   content: "\ecdc";
 }
-.si-Newspaper-r:before {
+.si-newspaper-r:before {
   content: "\ecdd";
 }
-.si-Note---2---Text-r:before {
+.si-note-2-text-r:before {
   content: "\ecde";
 }
-.si-Note---2-r:before {
+.si-note-2-r:before {
   content: "\ecdf";
 }
-.si-Note---Text-r:before {
+.si-note-text-r:before {
   content: "\ece0";
 }
-.si-Note-r:before {
+.si-note-r:before {
   content: "\ece1";
 }
-.si-Notebook-r:before {
+.si-notebook-r:before {
   content: "\ece2";
 }
-.si-Notification-Indicator-r:before {
+.si-notification-indicator-r:before {
   content: "\ece3";
 }
-.si-Nut-r:before {
+.si-nut-r:before {
   content: "\ece4";
 }
-.si-Padding-r:before {
+.si-padding-r:before {
   content: "\ece5";
 }
-.si-Page-Break-r:before {
+.si-page-break-r:before {
   content: "\ece6";
 }
-.si-Paint-Bucket-r:before {
+.si-paint-bucket-r:before {
   content: "\ece7";
 }
-.si-Paint-Tool-r:before {
+.si-paint-tool-r:before {
   content: "\ece8";
 }
-.si-Paperclip---2---Slash-r:before {
+.si-paperclip-2-slash-r:before {
   content: "\ece9";
 }
-.si-Paperclip---2-r:before {
+.si-paperclip-2-r:before {
   content: "\ecea";
 }
-.si-Paperclip---Slash-r:before {
+.si-paperclip-slash-r:before {
   content: "\eceb";
 }
-.si-Paperclip-r:before {
+.si-paperclip-r:before {
   content: "\ecec";
 }
-.si-Pause---Circle-r:before {
+.si-pause-circle-r:before {
   content: "\eced";
 }
-.si-Pause-r:before {
+.si-pause-r:before {
   content: "\ecee";
 }
-.si-Pen-Tool---2-r:before {
+.si-pen-tool-2-r:before {
   content: "\ecef";
 }
-.si-Pen-Tool-r:before {
+.si-pen-tool-r:before {
   content: "\ecf0";
 }
-.si-Pharagraph-Spacing-r:before {
+.si-pharagraph-spacing-r:before {
   content: "\ecf1";
 }
-.si-Phone-r:before {
+.si-phone-r:before {
   content: "\ecf2";
 }
-.si-Pin---2-r:before {
+.si-pin-2-r:before {
   content: "\ecf3";
 }
-.si-Pin---3-r:before {
+.si-pin-3-r:before {
   content: "\ecf4";
 }
-.si-Pin---Check-r:before {
+.si-pin-check-r:before {
   content: "\ecf5";
 }
-.si-Pin---Cross-r:before {
+.si-pin-cross-r:before {
   content: "\ecf6";
 }
-.si-Pin---Minus-r:before {
+.si-pin-minus-r:before {
   content: "\ecf7";
 }
-.si-Pin---Plus-r:before {
+.si-pin-plus-r:before {
   content: "\ecf8";
 }
-.si-Pin---Slash-r:before {
+.si-pin-slash-r:before {
   content: "\ecf9";
 }
-.si-Pin-r:before {
+.si-pin-r:before {
   content: "\ecfa";
 }
-.si-Planet-r:before {
+.si-planet-r:before {
   content: "\ecfb";
 }
-.si-Play---Circle-r:before {
+.si-play-circle-r:before {
   content: "\ecfc";
 }
-.si-Play---Next-r:before {
+.si-play-next-r:before {
   content: "\ecfd";
 }
-.si-Play---Previous-r:before {
+.si-play-previous-r:before {
   content: "\ecfe";
 }
-.si-Play---Slowmotion-r:before {
+.si-play-slowmotion-r:before {
   content: "\ecff";
 }
-.si-Play-r:before {
+.si-play-r:before {
   content: "\ed00";
 }
-.si-Playlist---Play-r:before {
+.si-playlist-play-r:before {
   content: "\ed01";
 }
-.si-Playlist---Plus-r:before {
+.si-playlist-plus-r:before {
   content: "\ed02";
 }
-.si-Playlist-r:before {
+.si-playlist-r:before {
   content: "\ed03";
 }
-.si-Plug---Slash-r:before {
+.si-plug-slash-r:before {
   content: "\ed04";
 }
-.si-Plug-r:before {
+.si-plug-r:before {
   content: "\ed05";
 }
-.si-Plus---Circle-r:before {
+.si-plus-circle-r:before {
   content: "\ed06";
 }
-.si-Plus---Square-r:before {
+.si-plus-square-r:before {
   content: "\ed07";
 }
-.si-Plus-r:before {
+.si-plus-r:before {
   content: "\ed08";
 }
-.si-POS-r:before {
+.si-pos-r:before {
   content: "\ed09";
 }
-.si-Power-r:before {
+.si-power-r:before {
   content: "\ed0a";
 }
-.si-Presentation---Chart-r:before {
+.si-presentation-chart-r:before {
   content: "\ed0b";
 }
-.si-Presentation---Line-r:before {
+.si-presentation-line-r:before {
   content: "\ed0c";
 }
-.si-Printer---Slash-r:before {
+.si-printer-slash-r:before {
   content: "\ed0d";
 }
-.si-Printer-r:before {
+.si-printer-r:before {
   content: "\ed0e";
 }
-.si-Procent---Circle-r:before {
+.si-procent-circle-r:before {
   content: "\ed0f";
 }
-.si-Procent-r:before {
+.si-procent-r:before {
   content: "\ed10";
 }
-.si-Processor-r:before {
+.si-processor-r:before {
   content: "\ed11";
 }
-.si-Question-r:before {
+.si-question-r:before {
   content: "\ed12";
 }
-.si-Quotes---2-r:before {
+.si-quotes-2-r:before {
   content: "\ed13";
 }
-.si-Quotes-r:before {
+.si-quotes-r:before {
   content: "\ed14";
 }
-.si-Radio-r:before {
+.si-radio-r:before {
   content: "\ed15";
 }
-.si-Receipt-r:before {
+.si-receipt-r:before {
   content: "\ed16";
 }
-.si-Record-r:before {
+.si-record-r:before {
   content: "\ed17";
 }
-.si-Redo---2-r:before {
+.si-redo-2-r:before {
   content: "\ed18";
 }
-.si-Redo-r:before {
+.si-redo-r:before {
   content: "\ed19";
 }
-.si-Refresh---Ccw---Alert-r:before {
+.si-refresh-ccw-alert-r:before {
   content: "\ed1a";
 }
-.si-Refresh---Ccw-r:before {
+.si-refresh-ccw-r:before {
   content: "\ed1b";
 }
-.si-Refresh---Cw---Alert-r:before {
+.si-refresh-cw-alert-r:before {
   content: "\ed1c";
 }
-.si-Refresh---Cw-r:before {
+.si-refresh-cw-r:before {
   content: "\ed1d";
 }
-.si-Repeat---On-r:before {
+.si-repeat-on-r:before {
   content: "\ed1e";
 }
-.si-Repeat-r:before {
+.si-repeat-r:before {
   content: "\ed1f";
 }
-.si-Replay---5-r:before {
+.si-replay-5-r:before {
   content: "\ed20";
 }
-.si-Replay---10-r:before {
+.si-replay-10-r:before {
   content: "\ed21";
 }
-.si-Replay---15-r:before {
+.si-replay-15-r:before {
   content: "\ed22";
 }
-.si-Replay-r:before {
+.si-replay-r:before {
   content: "\ed23";
 }
-.si-Reply-All-r:before {
+.si-reply-all-r:before {
   content: "\ed24";
 }
-.si-Reply-r:before {
+.si-reply-r:before {
   content: "\ed25";
 }
-.si-Rocket---2-r:before {
+.si-rocket-2-r:before {
   content: "\ed26";
 }
-.si-Rocket-r:before {
+.si-rocket-r:before {
   content: "\ed27";
 }
-.si-Rotate---Ccw-r:before {
+.si-rotate-ccw-r:before {
   content: "\ed28";
 }
-.si-Rotate---Cw-r:before {
+.si-rotate-cw-r:before {
   content: "\ed29";
 }
-.si-Route-r:before {
+.si-route-r:before {
   content: "\ed2a";
 }
-.si-Ruler-r:before {
+.si-ruler-r:before {
   content: "\ed2b";
 }
-.si-Scale-r:before {
+.si-scale-r:before {
   content: "\ed2c";
 }
-.si-Scan-r:before {
+.si-scan-r:before {
   content: "\ed2d";
 }
-.si-Script-r:before {
+.si-script-r:before {
   content: "\ed2e";
 }
-.si-Search-r:before {
+.si-search-r:before {
   content: "\ed2f";
 }
-.si-Selection-r:before {
+.si-selection-r:before {
   content: "\ed30";
 }
-.si-Send---2-r:before {
+.si-send-2-r:before {
   content: "\ed31";
 }
-.si-Send-r:before {
+.si-send-r:before {
   content: "\ed32";
 }
-.si-Server---2-r:before {
+.si-server-2-r:before {
   content: "\ed33";
 }
-.si-Server-r:before {
+.si-server-r:before {
   content: "\ed34";
 }
-.si-Share-r:before {
+.si-share-r:before {
   content: "\ed35";
 }
-.si-Shield---Check-r:before {
+.si-shield-check-r:before {
   content: "\ed36";
 }
-.si-Shield---Cross-r:before {
+.si-shield-cross-r:before {
   content: "\ed37";
 }
-.si-Shield-r:before {
+.si-shield-r:before {
   content: "\ed38";
 }
-.si-Shopping-Bag---2-r:before {
+.si-shopping-bag-2-r:before {
   content: "\ed39";
 }
-.si-Shopping-Bag-r:before {
+.si-shopping-bag-r:before {
   content: "\ed3a";
 }
-.si-Shopping-Basket-r:before {
+.si-shopping-basket-r:before {
   content: "\ed3b";
 }
-.si-Shopping-Cart---2-r:before {
+.si-shopping-cart-2-r:before {
   content: "\ed3c";
 }
-.si-Shopping-Cart-r:before {
+.si-shopping-cart-r:before {
   content: "\ed3d";
 }
-.si-Shuffle-r:before {
+.si-shuffle-r:before {
   content: "\ed3e";
 }
-.si-Sign-In-r:before {
+.si-sign-in-r:before {
   content: "\ed3f";
 }
-.si-Sign-Out-r:before {
+.si-sign-out-r:before {
   content: "\ed40";
 }
-.si-Slash-r:before {
+.si-slash-r:before {
   content: "\ed41";
 }
-.si-Slider---Horizontal---2-r:before {
+.si-slider-horizontal-2-r:before {
   content: "\ed42";
 }
-.si-Slider---Horizontal-r:before {
+.si-slider-horizontal-r:before {
   content: "\ed43";
 }
-.si-Slider---Vertical---2-r:before {
+.si-slider-vertical-2-r:before {
   content: "\ed44";
 }
-.si-Slider---Vertical-r:before {
+.si-slider-vertical-r:before {
   content: "\ed45";
 }
-.si-Sliders---Horiz---2-r:before {
+.si-sliders-horiz-2-r:before {
   content: "\ed46";
 }
-.si-Sliders---Horiz-r:before {
+.si-sliders-horiz-r:before {
   content: "\ed47";
 }
-.si-Sliders---Vert---2-r:before {
+.si-sliders-vert-2-r:before {
   content: "\ed48";
 }
-.si-Sliders---Vert-r:before {
+.si-sliders-vert-r:before {
   content: "\ed49";
 }
-.si-Small-Caps---2-r:before {
+.si-small-caps-2-r:before {
   content: "\ed4a";
 }
-.si-Small-Caps-r:before {
+.si-small-caps-r:before {
   content: "\ed4b";
 }
-.si-Smartphone-r:before {
+.si-smartphone-r:before {
   content: "\ed4c";
 }
-.si-Sort---Number---Reverse-r:before {
+.si-sort-number-reverse-r:before {
   content: "\ed4d";
 }
-.si-Sort---Number-r:before {
+.si-sort-number-r:before {
   content: "\ed4e";
 }
-.si-Sort---Text---Reverse-r:before {
+.si-sort-text-reverse-r:before {
   content: "\ed4f";
 }
-.si-Sort---Text-r:before {
+.si-sort-text-r:before {
   content: "\ed50";
 }
-.si-Soundwave-r:before {
+.si-soundwave-r:before {
   content: "\ed51";
 }
-.si-Speaker-r:before {
+.si-speaker-r:before {
   content: "\ed52";
 }
-.si-Special-Charachers-r:before {
+.si-special-charachers-r:before {
   content: "\ed53";
 }
-.si-Speed-r:before {
+.si-speed-r:before {
   content: "\ed54";
 }
-.si-Stack-r:before {
+.si-stack-r:before {
   content: "\ed55";
 }
-.si-Star---Slash-r:before {
+.si-star-slash-r:before {
   content: "\ed56";
 }
-.si-Star-r:before {
+.si-star-r:before {
   content: "\ed57";
 }
-.si-Sticker-r:before {
+.si-sticker-r:before {
   content: "\ed58";
 }
-.si-Stop---Circle-r:before {
+.si-stop-circle-r:before {
   content: "\ed59";
 }
-.si-Stop-r:before {
+.si-stop-r:before {
   content: "\ed5a";
 }
-.si-Stopwatch---Slash-r:before {
+.si-stopwatch-slash-r:before {
   content: "\ed5b";
 }
-.si-Stopwatch-r:before {
+.si-stopwatch-r:before {
   content: "\ed5c";
 }
-.si-Sun-r:before {
+.si-sun-r:before {
   content: "\ed5d";
 }
-.si-Sunrise-r:before {
+.si-sunrise-r:before {
   content: "\ed5e";
 }
-.si-Sunset-r:before {
+.si-sunset-r:before {
   content: "\ed5f";
 }
-.si-Swatchbook-r:before {
+.si-swatchbook-r:before {
   content: "\ed60";
 }
-.si-Tablet-r:before {
+.si-tablet-r:before {
   content: "\ed61";
 }
-.si-Tag---2-r:before {
+.si-tag-2-r:before {
   content: "\ed62";
 }
-.si-Tag-r:before {
+.si-tag-r:before {
   content: "\ed63";
 }
-.si-Tags---2-r:before {
+.si-tags-2-r:before {
   content: "\ed64";
 }
-.si-Tags-r:before {
+.si-tags-r:before {
   content: "\ed65";
 }
-.si-Target-r:before {
+.si-target-r:before {
   content: "\ed66";
 }
-.si-Terminal-r:before {
+.si-terminal-r:before {
   content: "\ed67";
 }
-.si-Text---2-r:before {
+.si-text-2-r:before {
   content: "\ed68";
 }
-.si-Text---Bold-r:before {
+.si-text-bold-r:before {
   content: "\ed69";
 }
-.si-Text---Italic-r:before {
+.si-text-italic-r:before {
   content: "\ed6a";
 }
-.si-Text---Slash---2-r:before {
+.si-text-slash-2-r:before {
   content: "\ed6b";
 }
-.si-Text---Slash-r:before {
+.si-text-slash-r:before {
   content: "\ed6c";
 }
-.si-Text---Strikethrough-r:before {
+.si-text-strikethrough-r:before {
   content: "\ed6d";
 }
-.si-Text---Underline-r:before {
+.si-text-underline-r:before {
   content: "\ed6e";
 }
-.si-Text-Block-r:before {
+.si-text-block-r:before {
   content: "\ed6f";
 }
-.si-Text-Format-r:before {
+.si-text-format-r:before {
   content: "\ed70";
 }
-.si-Text-r:before {
+.si-text-r:before {
   content: "\ed71";
 }
-.si-Thermometer-r:before {
+.si-thermometer-r:before {
   content: "\ed72";
 }
-.si-Thumbs-Down-r:before {
+.si-thumbs-down-r:before {
   content: "\ed73";
 }
-.si-Thumbs-Up-r:before {
+.si-thumbs-up-r:before {
   content: "\ed74";
 }
-.si-Ticket-r:before {
+.si-ticket-r:before {
   content: "\ed75";
 }
-.si-Time-r:before {
+.si-time-r:before {
   content: "\ed76";
 }
-.si-Timer---2-r:before {
+.si-timer-2-r:before {
   content: "\ed77";
 }
-.si-Timer-r:before {
+.si-timer-r:before {
   content: "\ed78";
 }
-.si-Toggle---Off-r:before {
+.si-toggle-off-r:before {
   content: "\ed79";
 }
-.si-Toggle---On-r:before {
+.si-toggle-on-r:before {
   content: "\ed7a";
 }
-.si-Transform-r:before {
+.si-transform-r:before {
   content: "\ed7b";
 }
-.si-Trash---2-r:before {
+.si-trash-2-r:before {
   content: "\ed7c";
 }
-.si-Trash-r:before {
+.si-trash-r:before {
   content: "\ed7d";
 }
-.si-Trend---Down-r:before {
+.si-trend-down-r:before {
   content: "\ed7e";
 }
-.si-Trend---Up-r:before {
+.si-trend-up-r:before {
   content: "\ed7f";
 }
-.si-Trophy-r:before {
+.si-trophy-r:before {
   content: "\ed80";
 }
-.si-Truck-r:before {
+.si-truck-r:before {
   content: "\ed81";
 }
-.si-TV-r:before {
+.si-tv-r:before {
   content: "\ed82";
 }
-.si-Umbrella-r:before {
+.si-umbrella-r:before {
   content: "\ed83";
 }
-.si-Undo---2-r:before {
+.si-undo-2-r:before {
   content: "\ed84";
 }
-.si-Undo-r:before {
+.si-undo-r:before {
   content: "\ed85";
 }
-.si-User---Alert-r:before {
+.si-user-alert-r:before {
   content: "\ed86";
 }
-.si-User---Arrow-BL-r:before {
+.si-user-arrow-bl-r:before {
   content: "\ed87";
 }
-.si-User---Arrow-Bottom-r:before {
+.si-user-arrow-bottom-r:before {
   content: "\ed88";
 }
-.si-User---Arrow-Right-r:before {
+.si-user-arrow-right-r:before {
   content: "\ed89";
 }
-.si-User---Arrow-Top-r:before {
+.si-user-arrow-top-r:before {
   content: "\ed8a";
 }
-.si-User---Arrow-TR-r:before {
+.si-user-arrow-tr-r:before {
   content: "\ed8b";
 }
-.si-User---Check-r:before {
+.si-user-check-r:before {
   content: "\ed8c";
 }
-.si-User---Circle-r:before {
+.si-user-circle-r:before {
   content: "\ed8d";
 }
-.si-User---Cross-r:before {
+.si-user-cross-r:before {
   content: "\ed8e";
 }
-.si-User---Minus-r:before {
+.si-user-minus-r:before {
   content: "\ed8f";
 }
-.si-User---Plus-r:before {
+.si-user-plus-r:before {
   content: "\ed90";
 }
-.si-User---Square-r:before {
+.si-user-square-r:before {
   content: "\ed91";
 }
-.si-User-r:before {
+.si-user-r:before {
   content: "\ed92";
 }
-.si-Users-r:before {
+.si-users-r:before {
   content: "\ed93";
 }
-.si-Vector-r:before {
+.si-vector-r:before {
   content: "\ed94";
 }
-.si-Verified-r:before {
+.si-verified-r:before {
   content: "\ed95";
 }
-.si-Video---Plus-r:before {
+.si-video-plus-r:before {
   content: "\ed96";
 }
-.si-Video-Camera---Slash-r:before {
+.si-video-camera-slash-r:before {
   content: "\ed97";
 }
-.si-Video-Camera-r:before {
+.si-video-camera-r:before {
   content: "\ed98";
 }
-.si-Video-Library-r:before {
+.si-video-library-r:before {
   content: "\ed99";
 }
-.si-Video-Queue-r:before {
+.si-video-queue-r:before {
   content: "\ed9a";
 }
-.si-Voicemail-r:before {
+.si-voicemail-r:before {
   content: "\ed9b";
 }
-.si-Volume---Cross-r:before {
+.si-volume-cross-r:before {
   content: "\ed9c";
 }
-.si-Volume---High-r:before {
+.si-volume-high-r:before {
   content: "\ed9d";
 }
-.si-Volume---Low-r:before {
+.si-volume-low-r:before {
   content: "\ed9e";
 }
-.si-Volume---Mute-r:before {
+.si-volume-mute-r:before {
   content: "\ed9f";
 }
-.si-Volume---Slash-r:before {
+.si-volume-slash-r:before {
   content: "\eda0";
 }
-.si-Wallet---Minus-r:before {
+.si-wallet-minus-r:before {
   content: "\eda1";
 }
-.si-Wallet---Move-r:before {
+.si-wallet-move-r:before {
   content: "\eda2";
 }
-.si-Wallet---Plus-r:before {
+.si-wallet-plus-r:before {
   content: "\eda3";
 }
-.si-Wallet-r:before {
+.si-wallet-r:before {
   content: "\eda4";
 }
-.si-Watch---2-r:before {
+.si-watch-2-r:before {
   content: "\eda5";
 }
-.si-Watch-r:before {
+.si-watch-r:before {
   content: "\eda6";
 }
-.si-Webcam---Slash-r:before {
+.si-webcam-slash-r:before {
   content: "\eda7";
 }
-.si-Webcam-r:before {
+.si-webcam-r:before {
   content: "\eda8";
 }
-.si-Weight-r:before {
+.si-weight-r:before {
   content: "\eda9";
 }
-.si-Weighter---2-r:before {
+.si-weighter-2-r:before {
   content: "\edaa";
 }
-.si-Weighter-r:before {
+.si-weighter-r:before {
   content: "\edab";
 }
-.si-Wheelchair-r:before {
+.si-wheelchair-r:before {
   content: "\edac";
 }
-.si-Wifi---Slash-r:before {
+.si-wifi-slash-r:before {
   content: "\edad";
 }
-.si-Wifi-r:before {
+.si-wifi-r:before {
   content: "\edae";
 }
-.si-Wrap-Text-r:before {
+.si-wrap-text-r:before {
   content: "\edaf";
 }
-.si-Wrench-r:before {
+.si-wrench-r:before {
   content: "\edb0";
 }
-.si-Yin-Yang-r:before {
+.si-yin-yang-r:before {
   content: "\edb1";
 }
-.si-Zoom---In-r:before {
+.si-zoom-in-r:before {
   content: "\edb2";
 }
-.si-Zoom---Out-r:before {
+.si-zoom-out-r:before {
   content: "\edb3";
 }
