@@ -6,6 +6,8 @@ $(document).ready(function () {
         const campaignId = row.data('campaign-id');
         const detailsElement = row.find('.footer.details');
         const loader = row.find('.loader');
+        const isLoadingDiv = row.find('.is-loading');
+        isLoadingDiv.css('display', 'none');
 
         const toggleDetails = function () {
             if (detailsElement.css('display') === 'none') {
@@ -19,10 +21,12 @@ $(document).ready(function () {
                     }
                 }).then(res => {
                     loader.css('display', 'none');
+                    isLoadingDiv.css('display', 'block');
                     let shortLinks = res.data.result;
                     appendShortLinks(row, shortLinks);
                 }, res => {
                     loader.css('display', 'none');
+                    isLoadingDiv.css('display', 'block');
                     this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
                 });
             } else {
@@ -43,14 +47,29 @@ function appendShortLinks(row, shortLinks) {
 
         let shortLinkElement = row.find('.shortlink-item').first().clone();
 
+        if (shortLink['statistics']['clicks'] === null) {
+            shortLinkElement.find('.shortlink-short-url-label').css('display', 'none');
+        }
+        shortLinkElement.find('.shortlink-clicks').text(shortLink['statistics']['clicks'] ?? '-');
         shortLinkElement.find('.shortlink-short-url').text(shortLink['short_url']);
-        shortLinkElement.find('.shortlink-clicks').text(shortLink['statistics']['clicks']);
         shortLinkElement.find('.shortlink-user').text(shortLink['statistics']['user']);
         shortLinkElement.find('.shortlink-sales-flow-carts').text(shortLink['statistics']['sales_flow_carts']);
         shortLinkElement.find('.shortlink-lms-enrollments').text(shortLink['statistics']['lms_enrollments']);
         shortLinkElement.find('.shortlink-sales-flow-payments').text(shortLink['statistics']['sales_flow_payments']);
         shortLinkElement.find('.shortlink-core-comments').text(shortLink['statistics']['core_comments']);
         shortLinkElement.find('.shortlink-bpms-tasks').text(shortLink['statistics']['bpms_tasks']);
+        shortLinkElement.find('.shortlink-source-icon-label').attr('data-tooltip', shortLink['source']['name']);
+        shortLinkElement.find('.shortlink-source-icon').addClass(shortLink['source']['icon']);
+
+        var styles = shortLink['source']['icon_style'].split(';');
+        styles.forEach(function(style) {
+            if (style.trim() !== '') {
+                var styleParts = style.split(':');
+                var property = styleParts[0].trim();
+                var value = styleParts[1].trim();
+                shortLinkElement.find('.shortlink-source-icon').css(property, value);
+            }
+        });
 
         shortLinkElement.removeAttr('style');
 

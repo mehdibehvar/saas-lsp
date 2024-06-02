@@ -7,24 +7,24 @@ use Illuminate\Support\Collection;
 class ShortLinkStatisticsDTO
 {
     public function __construct(
-        private readonly int $shortLinkId,
-        private readonly int $clicks,
         private readonly int $user,
         private readonly int $salesFlowCarts,
         private readonly int $lmsEnrollments,
         private readonly int $salesFlowPayments,
         private readonly int $coreComments,
-        private readonly int $bpmsTasks
+        private readonly int $bpmsTasks,
+        private readonly ?int $clicks = null,
+        private readonly ?int $shortLinkId = null
     )
     {
     }
 
-    public function getShortLinkId(): int
+    public function getShortLinkId():? int
     {
         return $this->shortLinkId;
     }
 
-    public function getClicks(): int
+    public function getClicks(): ?int
     {
         return $this->clicks;
     }

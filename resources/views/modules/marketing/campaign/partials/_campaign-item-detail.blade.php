@@ -1,3 +1,7 @@
+<p class="fa-number is-loading" style="display: none">
+    {{ $campaign->description }}
+</p>
+
 <div class="loader" style="display: none">
     <v-loading
         :is-loading="true"
@@ -13,12 +17,16 @@
                data-value="" style="min-width: auto">
             <i class="si-copy-r"></i>
         </label>
+        <label class="shortlink-source-icon-label" style="min-width: auto" data-tooltip="">
+            <i class="icon fs-24 shortlink-source-icon"
+               style=""></i>
+        </label>
         <div class="card-checked no-after">
             <div class="d-flex align-items-center w-100 gap-3 justify-content-between">
-                <div class="lh-24">
+                <div class="lh-24 col-2">
                     <div style="font-weight: 600" class="fs-14 lh-24 shortlink-short-url"></div>
                 </div>
-                <div class="lh-24 text-center">
+                <div class="lh-24 text-center shortlink-clicks-container">
                     <div style="font-weight: 600" class="lh-24 fs-14 fa-number shortlink-clicks"></div>
                     <div class="lh-24 fs-12 text-secondary-40">کلیک</div>
                 </div>

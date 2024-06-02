@@ -6,5 +6,5 @@ use App\Core\ShortLink\Services\LinkStatistics\DTO\ShortLinkStatisticsCollection
 
 interface LinkStatisticsService
 {
-    public function getStatistics(array $shortLinkIds): ShortLinkStatisticsCollectionDTO;
+    public function getCampaignStatistics(int $campaignId): ShortLinkStatisticsCollectionDTO;
 }
