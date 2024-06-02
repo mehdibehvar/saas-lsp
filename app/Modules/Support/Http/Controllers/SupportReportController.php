@@ -191,18 +191,19 @@ class SupportReportController
     {
         $userIds = $topics->unique('creator_id')->pluck('creator_id');
         $users = User::query()
-            ->select('id', 'real_name', 'display_name', 'email')
+            ->select('id', 'real_name', 'display_name', 'email', 'avatar_url')
             ->whereIn('id', $userIds)->limit(10)
             ->get()->toArray();
         $mostActiveUsers = collect();
         foreach ($users as $user) {
             $mostActiveUsers->push([
-                                       'id' => $user['id'],
-                                       'real_name' => $user['real_name'],
-                                       'display_name' => $user['display_name'],
-                                       'email' => $user['email'],
-                                       'topics' => $topics->where('creator_id', '=', $user['id']),
-                                   ]);
+               'id' => $user['id'],
+               'real_name' => $user['real_name'],
+               'display_name' => $user['display_name'],
+               'email' => $user['email'],
+                'avatar_url' => $user['avatar_url'],
+                'topics' => $topics->where('creator_id', '=', $user['id']),
+           ]);
         }
 
         return $mostActiveUsers;
