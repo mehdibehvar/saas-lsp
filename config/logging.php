@@ -117,6 +117,10 @@ return [
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
+
+        'media' => [
+            'path' => storage_path('logs/media.log'),
+        ],
     ],
 
 ];
