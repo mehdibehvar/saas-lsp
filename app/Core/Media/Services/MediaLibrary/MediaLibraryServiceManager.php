@@ -138,9 +138,9 @@ class MediaLibraryServiceManager implements MediaService
             ));
         }
 
-        foreach ($DTO->getFileUrls() as $fileUrl) {
-            $this->runValidations(MimeTypeManager::getMimeType($fileUrl), $DTO->getCollectionName());
-            $this->addFileToModelFromUrl($realModel, $fileUrl, $DTO->getCollectionName());
+        foreach ($DTO->getAttachments()->toArray() as $attachment) {
+            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $DTO->getCollectionName());
+            $this->addFileToModelFromUrl($realModel, $attachment, $DTO->getCollectionName());
         }
 
         return $this->loadMediaCollection(new LoadMediaCollectionDTO(
@@ -361,17 +361,22 @@ class MediaLibraryServiceManager implements MediaService
         }
     }
 
-    private function addFileToModelFromUrl($model, $fileUrl, ?string $collectionName): void
+    private function addFileToModelFromUrl($model, $attachment, ?string $collectionName): void
     {
-        if ($fileUrl) {
-            $metaData = MediaFile::getFileMetaDataFromUrl($fileUrl);
+        if ($attachment['url']) {
+            $metaData = MediaFile::getFileMetaDataFromUrl($attachment['url']);
             if (!$collectionName) {
-                $mimeType = MimeTypeManager::getMimeType($fileUrl);
+                $mimeType = MimeTypeManager::getMimeType($attachment['url']);
                 $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
             }
-            $media = $model?->addMediaFromUrl($fileUrl)
+            $media = $model?->addMediaFromUrl($attachment['url'])
                 ->withCustomProperties($metaData)
                 ->toMediaCollection($collectionName);
+
+            $media->update([
+                'title' => html_anti_xss($attachment['title']),
+                'user_id' => $attachment['user_id'],
+            ]);
         }
     }
 
@@ -409,7 +414,7 @@ class MediaLibraryServiceManager implements MediaService
             throw new \Exception('Entity not found');
         }
 
-        if (!has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
+        if (php_sapi_name() !== 'cli' && !has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
             throw new \Exception("You don't have access to this module.", Response::HTTP_FORBIDDEN);
         }
 
@@ -425,7 +430,9 @@ class MediaLibraryServiceManager implements MediaService
             $this->validateCollectionName($collectionName);
             $this->validateCollectionMimeType($mimeType, $collectionName);
         }
-        $this->validatePositionMimeType($mimeType);
+        if (php_sapi_name() !== 'cli') {
+            $this->validatePositionMimeType($mimeType);
+        }
     }
 
     /**
