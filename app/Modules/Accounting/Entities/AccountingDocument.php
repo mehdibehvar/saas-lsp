@@ -21,6 +21,7 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\Accounting\Enums\DocumentType;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -77,7 +78,7 @@ class AccountingDocument extends BaseModel
         ?string $description1 = null,
         ?string $description2 = null
     ): self {
-        $payment = $item->cart->successPayment();
+        $payment = CartRepository::successPayment($item->cart);
 
         $document               = new self();
         $document->doc_id       = self::newDocId();

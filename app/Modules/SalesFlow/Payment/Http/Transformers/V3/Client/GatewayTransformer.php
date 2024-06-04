@@ -38,6 +38,7 @@ class GatewayTransformer extends BaseTransformer
 
     protected array $additionalFields = [
         'isInstallmentPaymentAvailable',
+        'isDiscountAvailable',
         'thumbnail',
     ];
 
@@ -55,6 +56,11 @@ class GatewayTransformer extends BaseTransformer
     public function addIsInstallmentPaymentAvailable(Gateway $gateway): bool
     {
         return GatewayConfigs::isInstallmentPaymentAvailable($gateway);
+    }
+
+    public function addIsDiscountAvailable(Gateway $gateway): string
+    {
+        return GatewayConfigs::isDiscountAvailable($gateway);
     }
 
     public function addThumbnail(Gateway $gateway): string

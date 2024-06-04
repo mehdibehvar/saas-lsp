@@ -3,14 +3,47 @@
 namespace App\Modules\SalesFlow\Payment\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 
-// TODO: develop PaymentPolicy.
-class PaymentPolicy
+class PaymentPolicy extends Policy
 {
-    public function viewAny(User $user): AccessResponse
+    private const GATEWAY_MOST_BE_SNAPPAY = 'درگاه پرداخت شما حتما باید اسنپ باشد.';
+
+    private const PAYMENT_IS_NOT_PAID = 'پرداخت مورد نظر پرداخت شده نمی باشد.';
+
+    protected string $module = 'payment';
+
+    public function cancelSnapPay(User $user, Payment $payment)
     {
-        // return AccessResponse::deny('message');
-        return AccessResponse::allow();
+        if (!$payment->gateway->isSnapPay()) {
+            return AccessResponse::deny(self::GATEWAY_MOST_BE_SNAPPAY);
+        }
+
+        if (!$payment->status->isPaid()) {
+            return AccessResponse::deny(self::PAYMENT_IS_NOT_PAID);
+        }
+
+        return $this->update($user, $payment);
+    }
+
+    public function cancelItemSnapPay(User $user, Payment $payment, CartItem $cartItem)
+    {
+        if (!$payment->gateway->isSnapPay()) {
+            return AccessResponse::deny(self::GATEWAY_MOST_BE_SNAPPAY);
+        }
+
+        if (!$payment->status->isPaid()) {
+            return AccessResponse::deny(self::PAYMENT_IS_NOT_PAID);
+        }
+
+        if (CartRepository::successPayment($cartItem->cart)?->id !== $payment->id) {
+            return AccessResponse::deny('آیتم مورد نظر مربوط به پرداخت انتخاب شده نمی باشد.');
+        }
+
+        return $this->update($user, $payment);
     }
 }

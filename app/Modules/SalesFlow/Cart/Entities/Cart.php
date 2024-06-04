@@ -158,14 +158,6 @@ class Cart extends BaseModel
         return $this->hasMany(Payment::class, 'cart_id');
     }
 
-    public function successPayment(): Payment
-    {
-        return $this->payments
-            ->where('status', '=', PaymentStatus::PAID)
-            ->first()
-        ;
-    }
-
     protected static function newFactory(): CartFactory
     {
         return CartFactory::new();

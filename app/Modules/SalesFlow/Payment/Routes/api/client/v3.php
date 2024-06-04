@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('gateway')->name('gateway.')->group(function () {
     Route::get('/', [GatewayController::class, 'index'])
         ->name('index');
+
+    Route::get('/snap-pay-eligible', [GatewayController::class, 'snapPayEligible'])
+        ->name('snapPayEligible');
 });
 
 Route::prefix('payment')->name('payment.')->group(function () {
