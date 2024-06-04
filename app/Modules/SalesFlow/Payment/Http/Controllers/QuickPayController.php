@@ -45,7 +45,7 @@ class QuickPayController
             ->setQuantity($validator->get('quantity', 1))
             ->setHidden(true)
         ;
-        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway)) {
+        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway) || GatewayConfigs::isDiscountAvailable($gateway)) {
             $cartData->setCouponLabel($validator->get('coupon'));
         }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');

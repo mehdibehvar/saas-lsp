@@ -31,9 +31,9 @@ Route::prefix('salesflow/gateway')
             ->can('delete', 'gateway')
             ->name('delete');
 
-        Route::post('{gateway}/select-default', [GatewayController::class, 'selectDefault'])
+        Route::post('{gateway}/set-default', [GatewayController::class, 'setDefault'])
             ->can('update', 'gateway')
-            ->name('selectDefault');
+            ->name('setDefault');
     });
 
 // Payments
@@ -43,6 +43,14 @@ Route::prefix('salesflow/payment')
         Route::get('list', [PaymentController::class, 'list'])
             ->can('viewAny', Payment::class)
             ->name('list');
+
+        Route::post('{payment}/cancel-snap-pay', [PaymentController::class, 'cancelSnapPay'])
+            ->can('cancelSnapPay', 'payment')
+            ->name('cancelSnapPay');
+
+        Route::post('{payment}/{cart_item}/cancel-item-snap-pay', [PaymentController::class, 'cancelItemSnapPay'])
+            ->can('cancelItemSnapPay', 'payment')
+            ->name('updateSnapPay');
     });
 
 // Pay routes

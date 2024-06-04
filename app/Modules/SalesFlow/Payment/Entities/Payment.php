@@ -35,6 +35,7 @@ use Illuminate\Support\Collection;
  * @property PaymentSourceDevice $source_device
  * @property string $description
  * @property int $verified_by
+ * @property int $try_count
  * @property string $ip
  * @property string $redirect_url
  * @property Carbon $verified_at
@@ -121,21 +122,6 @@ class Payment extends BaseModel
         $errors = $this->error_messages;
         $errors[] = $message;
         $this->error_messages = $errors;
-
-        return $this;
-    }
-
-    public function addGatewayResponse(array|object $response, ?string $description = null)
-    {
-        $responses = $this->gateway_responses;
-        $response = (array)$response;
-        $response['received_at'] = now()->format('Y-m-d H:i:s');
-        if (null !== $description) {
-            $responses[$description] = $response;
-        } else {
-            $responses[] = $response;
-        }
-        $this->gateway_responses = $responses;
 
         return $this;
     }
