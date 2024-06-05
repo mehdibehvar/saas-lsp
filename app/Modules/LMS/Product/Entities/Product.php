@@ -33,12 +33,14 @@ use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
+use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
+use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
@@ -146,6 +148,11 @@ class Product extends BaseModel implements HasCoreMedia
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'required_adviser', 'seo', 'community_id', 'creator_id',
     ];
+
+    protected static function newFactory(): ProductFactory
+    {
+        return ProductFactory::new();
+    }
 
     public static function getOnSaleProducts($type = 'all'): Collection
     {

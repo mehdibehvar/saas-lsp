@@ -11,6 +11,7 @@ class WorkflowDistributionPlanController
     public function store(Workflow $workflow, Request $request)
     {
         $workflow->distribution_plan = $request->get('distribution_plan');
+        $workflow->expiration_days = $request->get('expiration_days');
         $workflow->save();
 
         return JsonResponse::success('ذخیره شد.');

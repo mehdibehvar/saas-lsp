@@ -4,8 +4,6 @@ namespace App\Core\BPMS\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
 use App\Helpers\DynamicRepo;
-use App\Modules\LMS\Product\Entities\Product;
-use Illuminate\Support\Facades\DB;
 
 class ImportBulkTasksValidator extends EntityValidator
 {

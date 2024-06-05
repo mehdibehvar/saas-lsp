@@ -2,8 +2,6 @@
 
 namespace App\Modules\SalesFlow\Cart\Database\Factories;
 
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -13,17 +11,13 @@ class CartItemFactory extends Factory
 
     public function definition()
     {
-        $cart = Cart::query()->inRandomOrder()->first();
-        $entity = Product::query()->inRandomOrder()->first();
-
         return [
-            'cart_id' => $cart->getKey(),
             'coupon_id' => null,
-            'entity_type' => 'lms_products',
-            'entity_id' => $entity->getKey(),
-            'price' => $entity->price,
-            'quantity' => $quantity = rand(1, 5),
-            'final_price' => $entity->price * $quantity,
+            'entity_type' => '',
+            'entity_id' => 0,
+            'price' => 0,
+            'quantity' => 1,
+            'final_price' => 0,
         ];
     }
 }

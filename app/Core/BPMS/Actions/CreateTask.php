@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Actions;
 
 use App\Core\AutoAction\Contracts\Action;
@@ -8,6 +23,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Models\BaseModel;
@@ -20,18 +36,20 @@ class CreateTask implements Action
             return;
         }
         $eventEntity = BusinessEventUtil::getEntity($event);
-        $actor = BusinessEventUtil::getActor($event);
-        if (is_null($actor)) {
+        $actor       = BusinessEventUtil::getActor($event);
+        if (null === $actor) {
             return;
         }
-        $data = (new TaskDTO($actor->mobile, $actor->display_name))
-            ->setState($actionEntity->id)
-            ->setUserId($actor->id)
-            ->setEmail($actor->email)
-            ->setEntityType($eventEntity?->getMorphClass())
-            ->setEntityId($eventEntity?->getKey());
-        $task = new Task;
-        $task->prepareTask($actionEntity->workflow, $data)->save();
+        $taskData             = new TaskDTO($actor->mobile, $actor->display_name);
+        $taskData->stateId    = $actionEntity->id;
+        $taskData->entityType = $eventEntity?->getMorphClass();
+        $taskData->entityId   = $eventEntity?->getKey();
+        $taskData->creatorId  = $actor->id;
+        $taskData->email      = $actor->email;
+        $task                 = resolve(TaskManager::class)
+            ->prepare($actionEntity->workflow, $taskData)
+        ;
+        $task->save();
 
         event(new CreatedTask($task, $actor));
         AutomaticTaskDispatcher::dispatch($task);

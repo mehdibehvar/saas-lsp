@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Faculty\Entities;
 
+use App\Core\Language\Enums\Status;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Models\BaseModel;

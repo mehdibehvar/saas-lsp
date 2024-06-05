@@ -19,19 +19,21 @@ namespace App\Console\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Criteria\JsonContainsCriteria;
 use App\Modules\HLMS\Repositories\CourseRepository;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
-use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\Shop\Repositories\ProductRepository as ShopProductRespository;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
@@ -163,24 +165,20 @@ class AbandonedCart extends Command
             return null;
         }
 
-        $desc     = $this->generateTaskDescription($cart);
-        $taskData = (new TaskDTO($cart->user->fullname, $cart->user->mobile))
-            ->setEmail($cart->user->email)
-            ->setUserId($cart->user->id)
-            ->setEntityType($cart->items->first()->entity_type)
-            ->setEntityId($expenProduct->id)
-            ->setDescription($desc)
-            ->setVariableValues([
-                'source' => 'cart',
-            ])
-            ->setPayload([
-                'timeToCall' => null,
-                'source'     => 'cart:' . $cart->id,
-            ])
-        ;
+        $desc                     = $this->generateTaskDescription($cart);
+        $taskData                 = new TaskDTO($cart->user->full_name, $cart->user->mobile);
+        $taskData->email          = $cart->user->email;
+        $taskData->userId         = $cart->user->id;
+        $taskData->entityType     = $expenProduct->getMorphClass();
+        $taskData->entityId       = $expenProduct->getKey();
+        $taskData->description    = $desc;
+        $taskData->variableValues = ['source' => 'cart'];
+        $taskData->payload = new TaskPayloadObject("cart:{$cart->id}");
 
-        $task = new Task();
-        $task->prepareTask($workflow, $taskData)->save();
+        $task = resolve(TaskManager::class)
+            ->prepare($workflow, $taskData)
+        ;
+        $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
 
@@ -189,45 +187,40 @@ class AbandonedCart extends Command
 
     private function getExpensiveCartProduct(Cart $cart): ?Model
     {
-        $productID = $cart->items->sortByDesc('price')
-            ->first()->entity_id
+        $mainItem = $cart->items
+            ->sortByDesc('price')
+            ->first()
         ;
 
-        return match ($cart->items->first()->entity_type) {
-            'lms_products' => $this->productRepo->newQuery()
-                ->where('id', $productID)
-                ->first(),
-            'shop_products' => $this->shopProductRepo->newQuery()
-                ->where('id', $productID)
-                ->first(),
-            'hlms_products' => $this->hlmsProductRepo->newQuery()
-                ->where('id', $productID)
-                ->first(),
-            default => null
-        };
+        return $mainItem?->entity;
     }
 
     private function generateTaskDescription(Cart $cart): string
     {
-        $desc = 'این سبد در ' . to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i') . ' شامل آیتم‌های زیر ایجاد شده است:';
+        $desc = sprintf(
+            'این سبد در %s شامل آیتم‌های زیر ایجاد شده است:',
+            to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i')
+        );
+
+        /** @var CartItem $value */
         foreach ($cart->items as $key => $value) {
-            $desc .= '<br /> ' . ($key+1) . '- ';
-            $desc .= match ($cart->items->first()->entity_type) {
-                'lms_products'  => $value->entity->title,
-                'shop_products' => $value->entity->title_fa,
-                'hlms_products' => $value->entity->name_fa,
-            };
-            $desc .= ' به قیمت ' . nice_price($value->price);
+            $desc .= '<br /> ' . ($key + 1) . '- ';
+            $desc .= sprintf(
+                '%s به قیمت %s',
+                $value->entity_title,
+                nice_price($value->price),
+            );
         }
         if (!empty($cart->payments)) {
             $desc .= '<br />';
             foreach ($cart->payments as $payment) {
-                $desc .= '<br /> در تاریخ '
-                    . to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i')
-                    . ' برای پرداخت اقدام '
-                    . ($payment->status == PaymentStatus::UNPAID ? ' ناموفق ':' موفق ')
-                    . ' کرده است.'
-                    . ' شناسه پرداخت:'. $payment->id;
+                $desc .= '<br />';
+                $desc .= sprintf(
+                    'در تاریخ %s برای پرداخت اقدام %s کرده است. شناسه پرداخت: %d',
+                    to_jalali_date($cart->created_at, '%A، %d %B %Y ساعت H:i'),
+                    $payment->status->toPersian(),
+                    $payment->id,
+                );
             }
         }
 
