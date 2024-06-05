@@ -86,6 +86,7 @@
         "select2": "^4.1.0-rc.0",
         "simplebar": "^6.2.5",
         "swiper": "^11.0.3",
+        "vee-validate": "^4.13.0",
         "video.js": "^8.6.1",
         "videojs-hotkeys": "^0.2.28",
         "vue": "^3.2.36",
@@ -96,6 +97,7 @@
         "vue-toastification": "^2.0.0-rc.5",
         "vue3-apexcharts": "^1.5.2",
         "vue3-persian-datetime-picker": "^1.2.2",
-        "vuedraggable": "^4.1.0"
+        "vuedraggable": "^4.1.0",
+        "yup": "^1.4.0"
     }
 }
