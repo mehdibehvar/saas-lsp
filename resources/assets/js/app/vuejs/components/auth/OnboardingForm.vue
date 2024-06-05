@@ -44,6 +44,7 @@ const genders = ref([
     { name: 'زن', code: 'f' },
 ]);
 const cities = ref([]);
+const citiesList = ref([]);
 const excludedFields = ['avatar_url', 'birth_date', 'gender', 'mobile', 'email', 'city', 'password'];
 const shouldShowField = computed(() => field => !excludedFields.includes(field.name));
 const { handleUpload, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
@@ -56,7 +57,8 @@ const handleAvatarChange = (event) => {
     // handleUpload(file.value);
 };
 const handleSubmitForm = async (values) => {
-    const data = { ...values, city: selectedCity.value, gender: selectedGender.value, birth_date: date.value, avatar: avatarUrl.value };
+    const c=citiesList.value.find((c)=>c.value==selectedCity.value);
+    const data = { ...values, city: c?c.key:null, gender: selectedGender.value, birth_date: date.value, avatar: avatarUrl.value };
     try {
         startLoading(submitBtnRef.value);
         const response = await put(authApi.ONBOARDING, data);
@@ -109,6 +111,7 @@ const searchCities = async (event) => {
     try {
         const response = await get(publicApi.GETCITIES, { params: { s: event.query } });
         if (response.success) {
+            citiesList.value=response.data.data.data;
             cities.value = response.data.data.data.map(item => {
                 return item.value;
             });
