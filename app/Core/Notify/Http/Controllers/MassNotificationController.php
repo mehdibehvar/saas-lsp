@@ -37,7 +37,6 @@ use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
 use App\Core\Notify\Validators\MassNotificationValidator;
 use App\Core\Notify\Validators\TestMassNotificationValidator;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

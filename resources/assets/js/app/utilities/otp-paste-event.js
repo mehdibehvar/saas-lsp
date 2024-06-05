@@ -1,9 +1,9 @@
 import { toEnNumber } from "../number-formatters";
-import { otpInput, submitOtpForm, updateOtpInput } from "../otp";
+import { otpInput, updateOtpInput } from "../otp";
+const verificationCard=$('#otp_verification_card');
 
 $(function () {
-    const verificationForm = $('#verification-form');
-    const otpInputs =verificationForm.find('.jump-next-input');
+    const otpInputs =verificationCard.find('.jump-next-input');
     const otpInputsNum = otpInputs.length;
     otpInputs.on("paste", function (event) {
         if ($(this).is(':focus')) {

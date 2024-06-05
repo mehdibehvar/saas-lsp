@@ -22,15 +22,15 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Services\Timeline\TimelineService;
 use App\Core\BPMS\Services\Timeline\TimelineStats;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class WorkflowTimelineController
 {
     public function timeline(string $type, TimelineService $timelineService)
     {
-        $currentUser   = UserService::user();
-        $timeline      = $timelineService->prepareData($type, $currentUser->id);
+        $currentUser = Auth::user();
+        $timeline = $timelineService->prepareData($type, $currentUser->id);
         $timelineStats = (new TimelineStats($type, $currentUser))->prepareData();
         $dataRange     = $timeline->currentLevel()->dateRange();
         $tasks         = Task::query()

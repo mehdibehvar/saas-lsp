@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemSortService;
@@ -13,6 +12,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Modules\LMS\Product\Validators\ProductItem\UpdateProductItemValidator;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @OA\Info(
@@ -178,13 +178,13 @@ class ProductItemController extends Controller
     public function isLocked(Request $request, ProductItem $productItem)
     {
         $chapter = $productItem->parent()->first();
-        $chapterEnrollment = $this->userProductService->getEnrollment($chapter, UserService::user());
+        $chapterEnrollment = $this->userProductService->getEnrollment($chapter, Auth::user());
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'locked' => false,
             ]);
         }
-        $enrollment = $this->userProductService->getEnrollment($productItem->product, UserService::user());
+        $enrollment = $this->userProductService->getEnrollment($productItem->product, Auth::user());
         if (!$enrollment) {
             return JsonResponse::forbidden('شما به این محصول دسترسی ندارید');
         }

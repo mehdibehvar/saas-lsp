@@ -8,8 +8,8 @@ use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Events\AnswerCorrected;
 use App\Core\Quiz\Http\Filters\AnswerFilter;
 use App\Core\Quiz\Validators\AnswerValidator;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AnswerController
 {
@@ -17,7 +17,7 @@ class AnswerController
     {
         $answers = (new AnswerFilter())
             ->quizType($request->quiz_type)
-            ->accessMine(UserService::user())
+            ->accessMine(Auth::user())
             ->with(['quiz.entity.product', 'user', 'question'])
             ->paginate();
 
@@ -43,7 +43,7 @@ class AnswerController
         $answer->point = $data['point'] ?? ($answer->status->isCorrect() ? $question->max_point : null);
         $answer->save();
 
-        event(new AnswerCorrected($answer, UserService::user()));
+        event(new AnswerCorrected($answer, Auth::user()));
 
         return JsonResponse::success('پاسخ مورد نظر بروزرسانی شد.');
     }

@@ -1,3 +1,4 @@
+<p class="profile name">{{ auth()->user()?->full_name }}</p>
 <div class="btn-circle dropdown user left me-auto me-lg-0" data-jsc="dropdown">
     <img src="{{ auth()->user()?->avatar_url }}" alt="" class="avatar">
     <div class="menu lg">
@@ -5,9 +6,10 @@
             <img class="avatar xxl" src="{{ auth()->user()?->avatar_url }}" alt="{{ auth()->user()?->real_name }}">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
-                    {{ auth()->user()?->real_name }}
+                    {{ auth()->user()?->full_name }}
                 </div>
                 <div class="subtitle truncate">{{ auth()->user()?->email }}</div>
+                <div class="subtitle truncate">{{ auth()->user()?->mobile }}</div>
             </div>
         </a>
         <div class="separator"></div>
@@ -41,11 +43,6 @@
                 بازکشت به حساب کابری خود
             </a>
         @endif
-
-        {{--        <a href="{{ safe_route('auth.logout') }}" class="text-danger">--}}
-        {{--            <i class="icon si-sign-out text-danger"></i>--}}
-        {{--            خروج از سایت--}}
-        {{--        </a>--}}
         @if(user_is_a_manager())
             <form action="{{ route('client.cache.cleaner') }}" class="ajax-form"
                   method="post" data-jsc="ajax-form"
@@ -57,14 +54,9 @@
                 </button>
             </form>
         @endif
-
-        <form action="{{ safe_route('auth.logout') }}" class="ajax-form" method="get" data-jsc="ajax-form"
-              data-after-success="refresh">
-            @csrf
-            <button class="text-danger">
+            <button id="logout_btn" class="btn d-flex justify-content-start text-danger">
                 <i class="icon si-sign-out text-danger"></i>
                 خروج از سایت
             </button>
-        </form>
     </div>
 </div>

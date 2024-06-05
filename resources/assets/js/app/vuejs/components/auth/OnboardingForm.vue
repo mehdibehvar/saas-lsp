@@ -1,0 +1,256 @@
+<script setup>
+import { defineProps, ref, defineComponent, computed, onMounted, onBeforeMount } from "vue";
+import { Form, Field, ErrorMessage } from 'vee-validate';
+import { authApi, publicApi } from "../../../utilities/apiPath.js";
+import { get, post, put } from "../../../utilities/httpClient/httpClient.js";
+import { endLoading, startLoading } from "../../../utilities/loading.js";
+import DatePicker from 'vue3-persian-datetime-picker';
+import { createFieldsValidationSchema } from "./createValidation.js";
+import AutoComplete from "primevue/autocomplete";
+
+defineComponent({
+    components: {
+        DatePicker, AutoComplete
+    }
+});
+const props = defineProps({
+    registrationFields: Object,
+    userInfo: Object,
+    emailVerified: Boolean,
+    mobileVerified: Boolean
+});
+const emit = defineEmits(["goToCard"]);
+
+const goToCard = (cardName, uniqueKey) => {
+    emit("goToCard", { cardName, uniqueKey });
+};
+const schema = createFieldsValidationSchema(props.registrationFields);
+const submitBtnRef = ref(null);
+const submitInfoBtn = ref(null);
+const confirmEmailBtn = ref(null);
+const confirmMobileBtn = ref(null);
+const date = ref('');
+const mobile = ref('');
+const email = ref('');
+const isEmailVerified = ref(false);
+const isMobileVerified = ref(false);
+const avatarFile = ref(null);
+const selectedGender = ref('');
+const selectedCity = ref({id:'',name:''});
+const genders = ref([
+    { name: 'مرد', code: 'm' },
+    { name: 'زن', code: 'f' },
+]);
+const cities = ref([]);
+const excludedFields = ['avatar', 'birth_date', 'gender', 'mobile', 'email', 'city', 'password'];
+const shouldShowField = computed(() => field => !excludedFields.includes(field.name));
+const handleSelectGender = (e) => {
+    selectedGender.value = e.target.value;
+};
+const handleAvatarChange = (event) => {
+    avatarFile.value = event.target.files[0];
+};
+const handleSubmitForm = async (values) => {
+    const data = { ...values, city: selectedCity.value, gender: selectedGender.value, birth_date: date.value, avatar: avatarFile.value };
+    try {
+        startLoading(submitBtnRef.value);
+        const response = await put(authApi.ONBOARDING, data);
+        if (response.status) {
+            endLoading(submitBtnRef.value);
+            toast(response.message.text);
+            let redirectPath = response.result.redirect_path;
+            
+            if(redirectPath == undefined) {
+                redirectPath = '/';
+            }
+            window.location.href = `${redirectPath}`;
+        } else {
+            endLoading(submitBtnRef.value);
+            toast(response.message.text, "danger");
+        }
+    } catch (error) {
+        console.error(error);
+    }
+};
+const sendToken = async (uniqueKey) => {
+    const unique_key = uniqueKey;
+    try {
+        const response = await post(authApi.SENDTOKEN, { unique_key });
+        if (response.status) {
+            endLoading(confirmEmailBtn.value);
+            endLoading(confirmMobileBtn.value);
+            toast("کد ارسال شد");
+            goToCard('otpCard', unique_key);
+        } else {
+            endLoading(confirmEmailBtn.value);
+            endLoading(confirmMobileBtn.value);
+            toast(response.message.text, "danger");
+        }
+    } catch (error) {
+        console.log(error);
+    }
+};
+const handleConfirmMobile = (e) => {
+    e.preventDefault();
+    startLoading(confirmMobileBtn.value);
+    sendToken(mobile.value);
+};
+const handleConfirmEmail = (e) => {
+    e.preventDefault();
+    startLoading(confirmEmailBtn.value);
+    sendToken(email.value);
+};
+const searchCities = async (event) => {
+    try {
+        const response = await get(publicApi.GETCITIES, { params: { s: event.query } });
+        if (response.success) {
+            cities.value = response.data.data.data.map(item => {
+                return item.value;
+            });
+        } else {
+            toast('خطا', 'danger');
+        }
+    } catch (error) {
+        console.error(error);
+    }
+};
+
+onBeforeMount(() => {
+    if (props.userInfo) {
+        date.value = props.userInfo.birth_date;
+        email.value = props.userInfo.email;
+        mobile.value = props.userInfo.mobile;
+        selectedGender.value = props.userInfo.gender ? props.userInfo.gender : 'm';
+        selectedCity.value = props.userInfo.city;
+        isEmailVerified.value = props.userInfo.email_verified;
+        isMobileVerified.value = props.userInfo.mobile_verified;
+    }
+});
+</script>
+
+<template>
+    <Form @submit="handleSubmitForm" :validation-schema="schema" class="card">
+        <div class="alert light">کاربر گرامی جهت استفاده از خدمات سایت باید اطلاعات حساب کاربری خود را تکمیل کنید.</div>
+        <div>
+            <div v-for="(field, fieldName) in registrationFields" :key="fieldName" class="inputs auth-inputs">
+                <div v-if="fieldName === 'gender'" class="input-group">
+                    <label for="gender">{{ field.configs.label ?? 'جنسیت' }}</label>
+                    <select @change="handleSelectGender" name="gender" id="gender" class="select-gender">
+                        <option v-for="gender in genders" :key="gender.code"
+                            :selected="gender.code === selectedGender ? true : false" :value="gender.code">{{
+                                gender.name }}
+                        </option>
+                    </select>
+                </div>
+                <div v-if="fieldName === 'city'" class="input-group city-input">
+                    <AutoComplete class="px-0" name="city" option-label="name" v-model="selectedCity"  :suggestions="cities"
+                        @complete="searchCities" placeholder="جستجوی شهر...">
+                        <template #option="slotProps">
+                            <div class="d-flex align-items-center p-1">
+                                <i class="icon si-hashtag-circle-r p-1"></i>
+                                <div>{{ slotProps.option }}</div>
+                            </div>
+                        </template>
+                    </AutoComplete>
+                </div>
+
+                <div v-if="fieldName === 'avatar'" class="input-group avatar-input">
+                    <label class="btn  position-relative justify-content-start">
+                        <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
+                        {{ field.configs.label ? field.configs.label : "عکس کاربر" }}
+                        <input @change="handleAvatarChange" :name="fieldName" type="file" class="d-none" />
+                    </label>
+                </div>
+                <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'" v-if="fieldName === 'birth_date'"
+                    name="birth_date" v-model="date">
+                </date-picker>
+                <div class="need-confirm-container" v-if="fieldName === 'email'">
+                    <div class="input lg">
+                        <Field @input="() => isEmailVerified = false" :name="fieldName" v-model="email"
+                            class="ltr en-number" />
+                        <label>{{ field.configs.label }}</label>
+                    </div>
+                    <div class="open-confirmation">
+                        <span v-if="isEmailVerified" class="btn text-success fw-700"><i class="si-check-r"></i></span>
+                        <button v-else ref="confirmEmailBtn" type="button" class="btn btn-primary"
+                            @click="handleConfirmEmail">تایید
+                            ایمیل</button>
+                    </div>
+                </div>
+                <div class="need-confirm-container" v-if="fieldName === 'mobile'">
+                    <div class="input lg">
+                        <Field @input="() => isMobileVerified = false" :name="fieldName" v-model="mobile"
+                            class="ltr en-number" />
+                        <label>{{ field.configs.label }}</label>
+                    </div>
+                    <div class="open-confirmation">
+                        <span v-if="isMobileVerified" class="btn text-success fw-700"><i class="si-check-r"></i></span>
+                        <button v-else ref="confirmMobileBtn" type="button" class="btn btn-primary"
+                            @click="handleConfirmMobile">تایید
+                            موبایل</button>
+                    </div>
+                </div>
+                <div v-if="fieldName === 'password'" class="input lg">
+                    <Field :name="fieldName" type="password" class="ltr en-number" />
+                    <label>{{ field.configs.label }}</label>
+                </div>
+                <div v-if="shouldShowField(field)" class="input lg"
+                    :class="[fieldName === 'display_name' ? 'focus' : '']">
+                    <Field :name="fieldName" :class="[fieldName === 'display_name' ? 'rtl' : 'ltr']"
+                        :value="userInfo[fieldName] ? userInfo[fieldName] : ''" />
+                    <label>{{ field.configs.label }}</label>
+                </div>
+                <ErrorMessage class="error-message" :name="fieldName" />
+            </div>
+            <button ref="submitInfoBtn" type="submit" class="btn-outline-primary w-100">
+                ثبت اطلاعات
+            </button>
+        </div>
+    </Form>
+</template>
+
+<style lang="scss">
+.card {
+    .city-input {
+        border: none !important;
+        padding: 0;
+    }
+
+    .vpd-main {
+        .vpd-input-group {
+            height: 56px !important;
+            border-radius: 0 5px 5px 0;
+            overflow: hidden;
+        }
+    }
+
+    .upload-icon {
+        font-size: 36px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .input-group {
+        height: 56px !important;
+    }
+
+    .avatar-input {
+        label {
+            max-width: 100% !important;
+            width: 100% !important;
+
+        }
+    }
+
+    .need-confirm-container {
+        display: flex !important;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+
+        .open-confirmation {
+            display: flex;
+            align-items: center;
+        }
+    }
+}
+</style>

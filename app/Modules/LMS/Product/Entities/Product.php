@@ -27,7 +27,6 @@ use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;

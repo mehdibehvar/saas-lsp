@@ -3,7 +3,7 @@
 namespace App\Core\User\Validators\API;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Auth;
 
 class UpdateUserValidator extends EntityValidator
 {
@@ -15,7 +15,7 @@ class UpdateUserValidator extends EntityValidator
             'gender' => 'nullable|in:m,f,n',
             'birth_date' => 'nullable|date',
             'description' => 'nullable|string',
-            'username' => 'nullable|unique:users,username,'. UserService::userId() .'',
+            'username' => 'nullable|unique:users,username,'. Auth::user()->id .'',
         ];
     }
 }

@@ -4,6 +4,7 @@ import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
 import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
 import { appCssInputs, appJsInputs, chartsInputs, forClientsInputs, pagesInputs, pluginsCssInputs, pluginsJsInputs } from './vite-inputs';
+import path from 'path'
 
 export default defineConfig({
     plugins: [
@@ -38,6 +39,7 @@ export default defineConfig({
             '@': '/resources/views/',
             vue: 'vue/dist/vue.esm-bundler.js',
             '$': 'jQuery',
+            'ziggy-js': path.resolve('vendor/tightenco/ziggy'),
         }
     },
     optimizeDeps: {

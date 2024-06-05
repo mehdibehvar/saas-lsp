@@ -1,0 +1,154 @@
+<script setup>
+import Loading from "vue-loading-overlay";
+import OtpCard from "./OtpCard.vue";
+import PriorityOneCard from "./PriorityOneCard.vue";
+import PriorityTwoCard from "./PriorityTwoCard.vue";
+import { defineComponent, ref, onBeforeMount } from "vue";
+import { authApi } from "../../../utilities/apiPath";
+import { get } from "../../../utilities/httpClient/httpClient";
+import { createIframe } from "../../../utilities/common";
+import { expireDays } from "./useAuth";
+
+defineComponent({
+    components: {
+        Loading,
+        OtpCard,
+        PriorityOneCard,
+        PriorityTwoCard,
+    },
+});
+
+const props = defineProps({
+    clientUrl: String,
+});
+
+////refs////
+const isLoading = ref(false);
+const uniqueKey = ref(null);
+const expireAt = ref(0);
+const authSetting = ref({
+    loginFields: {
+        priority1: {
+            help: "",
+            authType: "",
+            field: {
+                name: "",
+                validation: {
+                    pattern: "",
+                    message: ""
+                },
+                configs: {
+                    placeholder: "",
+                    label: "",
+                    require: true
+                }
+            }
+        },
+        priority2: {
+            authType: "",
+            field: {
+                name: "",
+                validation: [],
+                configs: {
+                    placeholder: "",
+                    label: "",
+                    require: false
+                }
+            }
+        }
+    },
+    authTitle: "",
+    otp: {
+        enable: true,
+        codeLen: 6
+    },
+    expireAt: ""
+});
+
+const currentCard = ref("priority_one_card");
+
+const getAuthSetting = async () => {
+    try {
+        isLoading.value = true;
+        const response = await get(authApi.SETTING);
+        if (response.status) {
+            authSetting.value = response.result;
+            expireAt.value = expireDays(authSetting.value.expireAt);
+            isLoading.value = false;
+        } else {
+            toast('خطایی رخ داده', 'danger');
+            isLoading.value = false;
+        }
+    } catch (error) {
+        isLoading.value = false;
+        toast('خطایی رخ داده');
+        console.log(error);
+    }
+};
+
+const setCurrentCard = (data) => {
+    currentCard.value = data.cardName;
+    if (data.uniqueKey) {
+        uniqueKey.value = data.uniqueKey;
+    }
+}
+
+onBeforeMount(() => {
+    const target = document.getElementById('app');
+    createIframe(target, props.clientUrl);
+    getAuthSetting();
+});
+</script>
+
+<template>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xxxl-4 col-xxl-5 col-xl-6 col-lg-7 col-md-9">
+                <div class="card">
+                    <div class="card-info flex-row justify-content-center">
+                        <a class="item right active">
+                            <div class="text d-flex">
+                                <span class="title">ورود یا عضویت</span>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- /////login cards -->
+                    <div class="content">
+                        <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
+                            :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
+                        <div v-if="!isLoading">
+                            <PriorityOneCard :expireAt="expireAt" :clientUrl="clientUrl" v-if="currentCard === 'priority_one_card'"
+                                :priority1="authSetting.loginFields.priority1" :authTitle="authSetting.authTitle"
+                                @goToCard="setCurrentCard">
+                            </PriorityOneCard>
+                            <PriorityTwoCard :expireAt="expireAt" :clientUrl="clientUrl" :authTitle="authSetting.authTitle"
+                                :priority2="authSetting.loginFields.priority2"
+                                v-if="currentCard === 'priority_two_card'" @goToCard="setCurrentCard">
+                            </PriorityTwoCard>
+                            <OtpCard :expireAt="expireAt" :clientUrl="clientUrl" prevCard="priority_one_card" :uniqueKey="uniqueKey" v-if="currentCard === 'otpCard'" @goToCard="setCurrentCard">
+                            </OtpCard>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style lang="scss">
+.auth-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+
+    .error-message {
+        padding: 0;
+        color: var(--danger);
+        font-size: 14px;
+    }
+}
+.help-text{
+    color:var(--warning);
+    font-weight: 600;
+}
+</style>

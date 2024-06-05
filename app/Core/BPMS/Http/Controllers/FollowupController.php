@@ -15,7 +15,6 @@ use App\Core\BPMS\Validators\FollowupReferValidator;
 use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\BPMS\Validators\FollowupValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -24,6 +23,7 @@ use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 
 class FollowupController
@@ -34,7 +34,7 @@ class FollowupController
         $nextFollowupDate = $validator->get('next_followup_date');
         $nextFollowupDate = $nextFollowupDate !== null ? Carbon::parse($nextFollowupDate) : null;
         $followupDTO = new FollowupDTO(FollowupType::Followup);
-        $followupDTO->creatorId = UserService::userId();
+        $followupDTO->creatorId = Auth::user()->id;
         $followupDTO->stateId = $validator->get('state');
         $followupDTO->result = $validator->get('result');
         $followupDTO->channel = FollowupChannel::from($validator->get('channel'));
@@ -55,7 +55,7 @@ class FollowupController
         $validator = FollowupReferValidator::validateOrFail($request->all());
 
         $followupDTO = new FollowupDTO(FollowupType::Refer);
-        $followupDTO->creatorId = UserService::userId();
+        $followupDTO->creatorId = Auth::user()->id;
         $followupDTO->result = $validator->get('result');
         $followupDTO->successProbability = SuccessProbability::from($validator->get('success_probability'));
         $followupDTO->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
@@ -75,7 +75,7 @@ class FollowupController
     public function coupon(Task $task, Coupon $coupon, Request $request)
     {
         $validator = CouponValidator::validateOrFail($request->all());
-        $user = UserService::user();
+        $user = Auth::user();
         $expiresAt = $validator->get('expires_at');
         $expiresAt = $expiresAt ? Carbon::parse($expiresAt) : null;
         $data = new CouponData(
@@ -115,7 +115,7 @@ class FollowupController
     {
         $validator = FollowupSendMessageValidator::validateOrFail($request->all());
         $followupDTO = new FollowupDTO(FollowupType::Notice);
-        $followupDTO->creatorId = UserService::userId();
+        $followupDTO->creatorId = Auth::user()->id;
         $followupDTO->channel = FollowupChannel::from($validator->get('channel'));
         $followupDTO->payload->addItem('content', $validator->get('content'));
         $followupDTO->payload->addItem('email_title', $validator->get('email_title'));

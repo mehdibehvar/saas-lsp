@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Events\Posts;
 
-use App\Core\User\Facades\UserService;
 
 trait PostCustomVariables
 {

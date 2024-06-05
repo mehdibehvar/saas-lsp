@@ -4,10 +4,10 @@ namespace App\Modules\HLMS\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Entities\Section;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 // TODO: develop CoursePolicies.
@@ -75,7 +75,7 @@ class CoursePolicy
             return AccessResponse::deny($response->message(), $response->getRouteName());
         }
 
-        $course->loadUserLogs(UserService::userId());
+        $course->loadUserLogs(Auth::user()->id);
         $logs = $course->logs;
 
         return $course->isCompleted($logs) ?

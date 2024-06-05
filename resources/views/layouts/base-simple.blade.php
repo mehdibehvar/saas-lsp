@@ -1,4 +1,5 @@
 @include('layouts.header')
+@routes
 <body>
 @yield('content')
 @yield('modals')

@@ -29,9 +29,9 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\General\Utilities\URLTools;
-use App\Core\User\Facades\UserService;
 use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController
 {
@@ -179,7 +179,7 @@ class AuthController
         $backUrl = $request->cookie(self::panelLogoutReferer) ?? (client_url() ?? $referer);
         remove_shared_cookie(self::panelLogoutReferer);
 
-        if (UserService::userId()) {
+        if (Auth::user()->id) {
             AuthManager::passwordProvider()->logout();
         } else {
             $authStore->forget();

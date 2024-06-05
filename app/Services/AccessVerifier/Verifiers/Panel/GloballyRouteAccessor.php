@@ -47,6 +47,7 @@ class GloballyRouteAccessor extends BaseVerifier
         'auth.reset-password',
         'cms.hook.download',
         'lottory.start',
+        'core.location.city.getForSelect'
     ];
 
     public function __construct()
