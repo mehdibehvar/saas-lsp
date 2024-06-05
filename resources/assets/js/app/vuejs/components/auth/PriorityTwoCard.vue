@@ -1,7 +1,7 @@
 <script setup>
 import { defineProps, defineEmits, ref } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
-import { createValidationSchema } from "./createValidation.js";
+import {  createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 
 const props = defineProps({
@@ -24,17 +24,14 @@ const goToCard = (cardName, uniqueKey) => {
 
 const { handleSubmitWithPassword, sendToken } = useAuthManagment(props.clientUrl, props.expireAt, submitBtnRef, sendTokenBtnRef, goToCard);
 
-function onInvalidSubmit() {
-    toast("لطفا فرم را بادقت پر کنید.", 'warning');
+function onInvalidSubmit({ values, errors, results }) {
+    toast("لطفا فرم را بادقت پر کنید.",'warning');
 }
 </script>
 
 <template>
-    <Form v-if="priority2.authType === 'password'"
-          @submit="(values) => handleSubmitWithPassword(values)" 
-          @invalid-submit="onInvalidSubmit" 
-          :validation-schema="schema"  
-          class="card">
+    <Form v-if="priority2.authType === 'password'" @submit="(values) => handleSubmitWithPassword(values)"
+        @invalid-submit="onInvalidSubmit" :validation-schema="schema" class="card">
         <i class="icon si-tablet-r"></i>
         <h3 class="title">{{ authTitle }}</h3>
         <div>
@@ -43,7 +40,7 @@ function onInvalidSubmit() {
                     <Field name="uniqueKey" class="ltr en-number" />
                     <label>{{ priority2.field.configs.placeholder }}</label>
                 </div>
-                <ErrorMessage class="error-message" name="uniqueKey"/>
+                <ErrorMessage class="error-message" name="uniqueKey" />
             </div>
             <div class="inputs auth-inputs">
                 <div class="input lg align-items-center">
@@ -64,10 +61,8 @@ function onInvalidSubmit() {
             </small>
         </div>
     </Form>
-    <Form v-if="priority2.authType === 'otp'"   
-          @submit="(values) => sendToken(values)"
-          @invalid-submit="onInvalidSubmit"
-          class="card">
+    <Form v-if="priority2.authType === 'otp'" @submit="(values) => sendToken(values)" @invalid-submit="onInvalidSubmit"
+        :validation-schema="schema" class="card">
         <i class="icon si-tablet-r"></i>
         <h3 class="title">{{ authTitle }}</h3>
         <div>
@@ -104,6 +99,7 @@ function onInvalidSubmit() {
         font-size: 14px;
     }
 }
+
 .help-text {
     color: var(--warning);
     font-weight: 600;

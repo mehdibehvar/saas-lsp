@@ -30,7 +30,10 @@ function onInvalidSubmit() {
 </script>
 
 <template>
-    <Form v-if="priority1.authType === 'otp'" @submit="(values) => sendToken(values)" @invalid-submit="onInvalidSubmit" class="card">
+    <Form v-if="priority1.authType === 'otp'" @submit="(values) => sendToken(values)" 
+        @invalid-submit="onInvalidSubmit" 
+        :validation-schema="schema"
+        class="card">
         <i class="icon si-tablet-r"></i>
         <h5 class="title">{{ authTitle }}</h5>
         <div>
@@ -74,7 +77,7 @@ function onInvalidSubmit() {
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                 <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
             </button>
-            <button type="button" @click="goToCard('priority_one_card')" class="btn-outline-primary w-100">
+            <button type="button" @click="goToCard('priority_two_card')" class="btn-outline-primary w-100">
                 <i class='si-comment-text-r'></i>
                 ورود با استفاده از کد یک بارمصرف
             </button>

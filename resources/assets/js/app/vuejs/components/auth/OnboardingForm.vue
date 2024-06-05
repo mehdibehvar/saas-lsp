@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, ref, defineComponent, computed, onMounted, onBeforeMount } from "vue";
+import { defineProps, ref, defineComponent, computed, onBeforeMount } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { authApi, publicApi } from "../../../utilities/apiPath.js";
 import { get, post, put } from "../../../utilities/httpClient/httpClient.js";
@@ -7,6 +7,7 @@ import { endLoading, startLoading } from "../../../utilities/loading.js";
 import DatePicker from 'vue3-persian-datetime-picker';
 import { createFieldsValidationSchema } from "./createValidation.js";
 import AutoComplete from "primevue/autocomplete";
+import { useOnboardingManagment } from "./useOnboardingManagment.js";
 
 defineComponent({
     components: {
@@ -16,9 +17,9 @@ defineComponent({
 const props = defineProps({
     registrationFields: Object,
     userInfo: Object,
-    emailVerified: Boolean,
-    mobileVerified: Boolean
+    apiKey:String
 });
+
 const emit = defineEmits(["goToCard"]);
 
 const goToCard = (cardName, uniqueKey) => {
@@ -34,24 +35,27 @@ const mobile = ref('');
 const email = ref('');
 const isEmailVerified = ref(false);
 const isMobileVerified = ref(false);
-const avatarFile = ref(null);
+const file = ref(null);
 const selectedGender = ref('');
-const selectedCity = ref({id:'',name:''});
+const selectedCity = ref({ id: '', name: '' });
 const genders = ref([
     { name: 'مرد', code: 'm' },
     { name: 'زن', code: 'f' },
 ]);
 const cities = ref([]);
-const excludedFields = ['avatar', 'birth_date', 'gender', 'mobile', 'email', 'city', 'password'];
+const excludedFields = ['avatar_url', 'birth_date', 'gender', 'mobile', 'email', 'city', 'password'];
 const shouldShowField = computed(() => field => !excludedFields.includes(field.name));
+const { handleUpload, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
+
 const handleSelectGender = (e) => {
     selectedGender.value = e.target.value;
 };
 const handleAvatarChange = (event) => {
-    avatarFile.value = event.target.files[0];
+    file.value = event.target.files[0];
+    // handleUpload(file.value);
 };
 const handleSubmitForm = async (values) => {
-    const data = { ...values, city: selectedCity.value, gender: selectedGender.value, birth_date: date.value, avatar: avatarFile.value };
+    const data = { ...values, city: selectedCity.value, gender: selectedGender.value, birth_date: date.value, avatar: avatarUrl.value };
     try {
         startLoading(submitBtnRef.value);
         const response = await put(authApi.ONBOARDING, data);
@@ -59,8 +63,8 @@ const handleSubmitForm = async (values) => {
             endLoading(submitBtnRef.value);
             toast(response.message.text);
             let redirectPath = response.result.redirect_path;
-            
-            if(redirectPath == undefined) {
+
+            if (redirectPath == undefined) {
                 redirectPath = '/';
             }
             window.location.href = `${redirectPath}`;
@@ -124,16 +128,18 @@ onBeforeMount(() => {
         selectedCity.value = props.userInfo.city;
         isEmailVerified.value = props.userInfo.email_verified;
         isMobileVerified.value = props.userInfo.mobile_verified;
+        avatarUrl.value = props.userInfo.avatar_url.main.url;
     }
 });
+
 </script>
 
 <template>
     <Form @submit="handleSubmitForm" :validation-schema="schema" class="card">
         <div class="alert light">کاربر گرامی جهت استفاده از خدمات سایت باید اطلاعات حساب کاربری خود را تکمیل کنید.</div>
-        <div>
-            <div v-for="(field, fieldName) in registrationFields" :key="fieldName" class="inputs auth-inputs">
-                <div v-if="fieldName === 'gender'" class="input-group">
+        <div class="fields-container">
+            <div v-for="(field, index) in registrationFields" :key="index" class="inputs auth-inputs">
+                <div v-if="field.name === 'gender'" class="input-group">
                     <label for="gender">{{ field.configs.label ?? 'جنسیت' }}</label>
                     <select @change="handleSelectGender" name="gender" id="gender" class="select-gender">
                         <option v-for="gender in genders" :key="gender.code"
@@ -142,9 +148,9 @@ onBeforeMount(() => {
                         </option>
                     </select>
                 </div>
-                <div v-if="fieldName === 'city'" class="input-group city-input">
-                    <AutoComplete class="px-0" name="city" option-label="name" v-model="selectedCity"  :suggestions="cities"
-                        @complete="searchCities" placeholder="جستجوی شهر...">
+                <div v-if="field.name === 'city'" class="input-group city-input">
+                    <AutoComplete class="px-0" name="city" option-label="name" v-model="selectedCity"
+                        :suggestions="cities" @complete="searchCities" placeholder="جستجوی شهر...">
                         <template #option="slotProps">
                             <div class="d-flex align-items-center p-1">
                                 <i class="icon si-hashtag-circle-r p-1"></i>
@@ -153,20 +159,31 @@ onBeforeMount(() => {
                         </template>
                     </AutoComplete>
                 </div>
-
-                <div v-if="fieldName === 'avatar'" class="input-group avatar-input">
-                    <label class="btn  position-relative justify-content-start">
-                        <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
-                        {{ field.configs.label ? field.configs.label : "عکس کاربر" }}
-                        <input @change="handleAvatarChange" :name="fieldName" type="file" class="d-none" />
-                    </label>
+                <div class="need-confirm-container" v-if="field.name === 'avatar_url'">
+                    <div class="input-group avatar-input">
+                        <label class="btn  position-relative justify-content-start">
+                            <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
+                            {{ field.configs.placeholder ? field.configs.placeholder : "عکس کاربر" }}
+                            <input @change="handleAvatarChange" :name="field.name" accept="image/*" type="file"
+                                class="d-none" />
+                            <div v-if="uploadPercent > 0" class="upload-progress media">
+                                <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
+                                </div>
+                                <div id="progress_bar" class="progress">
+                                    <div class="progress-bar" style="--bg: var(--primary)"
+                                        :style="{ width: uploadPercent + '%' }" v-if="uploadPercent > 0"></div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <img :src="avatarUrl" alt="" class="avatar lg">
                 </div>
-                <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'" v-if="fieldName === 'birth_date'"
+                <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'" v-if="field.name === 'birth_date'"
                     name="birth_date" v-model="date">
                 </date-picker>
-                <div class="need-confirm-container" v-if="fieldName === 'email'">
+                <div class="need-confirm-container" v-if="field.name === 'email'">
                     <div class="input lg">
-                        <Field @input="() => isEmailVerified = false" :name="fieldName" v-model="email"
+                        <Field @input="() => isEmailVerified = false" :name="field.name" v-model="email"
                             class="ltr en-number" />
                         <label>{{ field.configs.label }}</label>
                     </div>
@@ -177,9 +194,9 @@ onBeforeMount(() => {
                             ایمیل</button>
                     </div>
                 </div>
-                <div class="need-confirm-container" v-if="fieldName === 'mobile'">
+                <div class="need-confirm-container" v-if="field.name === 'mobile'">
                     <div class="input lg">
-                        <Field @input="() => isMobileVerified = false" :name="fieldName" v-model="mobile"
+                        <Field @input="() => isMobileVerified = false" :name="field.name" v-model="mobile"
                             class="ltr en-number" />
                         <label>{{ field.configs.label }}</label>
                     </div>
@@ -190,17 +207,17 @@ onBeforeMount(() => {
                             موبایل</button>
                     </div>
                 </div>
-                <div v-if="fieldName === 'password'" class="input lg">
-                    <Field :name="fieldName" type="password" class="ltr en-number" />
+                <div v-if="field.name === 'password'" class="input lg">
+                    <Field :name="field.name" type="password" class="ltr en-number" />
                     <label>{{ field.configs.label }}</label>
                 </div>
                 <div v-if="shouldShowField(field)" class="input lg"
-                    :class="[fieldName === 'display_name' ? 'focus' : '']">
-                    <Field :name="fieldName" :class="[fieldName === 'display_name' ? 'rtl' : 'ltr']"
-                        :value="userInfo[fieldName] ? userInfo[fieldName] : ''" />
+                    :class="[field.name === 'display_name' ? 'focus' : '']">
+                    <Field :name="field.name" :class="[field.name === 'display_name' ? 'rtl' : 'ltr']"
+                        :value="userInfo[field.name] ? userInfo[field.name] : ''" />
                     <label>{{ field.configs.label }}</label>
                 </div>
-                <ErrorMessage class="error-message" :name="fieldName" />
+                <ErrorMessage class="error-message" :name="field.name" />
             </div>
             <button ref="submitInfoBtn" type="submit" class="btn-outline-primary w-100">
                 ثبت اطلاعات
@@ -211,6 +228,10 @@ onBeforeMount(() => {
 
 <style lang="scss">
 .card {
+    .fields-container {
+        gap: calc(var(--base-gutter));
+    }
+
     .city-input {
         border: none !important;
         padding: 0;

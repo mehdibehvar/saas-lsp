@@ -61,6 +61,9 @@ export default defineConfig({
             output: {
                 globals: {
                     'jquery': '$', // Make jQuery global
+                    '@ckeditor/ckeditor5-core': 'CKEditor5Core',
+                    '@ckeditor/ckeditor5-upload': 'CKEditor5Upload',
+                    'ckeditor5-video-uploader': 'CKEditor5VideoUploader'
                 }
             }
         }

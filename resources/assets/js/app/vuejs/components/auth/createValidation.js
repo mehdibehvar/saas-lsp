@@ -4,8 +4,9 @@ import * as yup from 'yup';
 export const createValidationSchema = (priority) => {
     const schemaObject = {};
         schemaObject['uniqueKey'] = yup.string().required(`وارد کردن این گزینه الزامی است.`).matches(new RegExp(priority.field.validation.pattern), priority.field.validation.message);///this is better : /^09[0-9]{9}$/
-        schemaObject['password'] = yup.string().required(`وارد کردن این گزینه الزامی است.`);
-
+        if (priority.authType==='password') {
+            schemaObject['password'] = yup.string().required(`وارد کردن این گزینه الزامی است.`);
+        }
     return yup.object(schemaObject);
 };
 export const createFieldsValidationSchema = (fields) => {

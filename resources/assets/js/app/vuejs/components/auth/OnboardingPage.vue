@@ -18,8 +18,7 @@ defineComponent({
     },
 });
 const props = defineProps({
-    mobileVerified: Boolean,
-    emailVerified: Boolean
+    apiKey: String,
 });
 
 ////refs////
@@ -46,9 +45,6 @@ const getAuthSetting = async () => {
             expireAt.value = expireDays(authSetting.value.expireAt);
             userInfo.value = userInfoRes.result;
             isLoading.value = false;
-            console.log(authSetting);
-            console.log(authSetting.value);
-            console.log(authSetting.value.registrationFields);
         } else {
             toast('خطایی رخ داده', 'danger');
             isLoading.value = false;
@@ -70,6 +66,7 @@ const setCurrentCard = (data) => {
 onBeforeMount(() => {
     getAuthSetting();
 })
+
 </script>
 
 <template>
@@ -89,16 +86,10 @@ onBeforeMount(() => {
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
-                            <OnboardingForm 
-                                :mobileVerified="mobileVerified" 
-                                :emailVerified="emailVerified" 
-                                v-show="currentCard === 'onboarding_card'" 
-                                :userInfo="userInfo" 
-                                @goToCard="setCurrentCard"  
+                            <OnboardingForm v-show="currentCard === 'onboarding_card'" :apiKey="apiKey"
+                                :userInfo="userInfo" @goToCard="setCurrentCard"
                                 :registrationFields="authSetting.registrationFields" />
-                            <OtpCard prevCard="onboarding_card" 
-                                :uniqueKey="uniqueKey" 
-                                v-if="currentCard === 'otpCard'" 
+                            <OtpCard prevCard="onboarding_card" :uniqueKey="uniqueKey" v-if="currentCard === 'otpCard'"
                                 @goToCard="setCurrentCard">
                             </OtpCard>
                         </div>
