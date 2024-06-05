@@ -22,8 +22,8 @@ const isBtnDisabled = ref(true);
 const intervalId = ref(null);
 const emit = defineEmits(["goToCard"]);
 
-const goToCard = (cardName,uniqueKey) => {
-    emit("goToCard", {cardName,uniqueKey});
+const goToCard = (cardName,uniqueKey,verifideField) => {
+    emit("goToCard", {cardName,uniqueKey,verifideField});
 }
 const startCountDown = () => {
     if (intervalId.value) {
@@ -86,7 +86,7 @@ const handleSubmit = async () => {
         const response = await post(authApi.AUTH, data);
         if (response.status) {
             if(props.prevCard==='onboarding_card'){
-               goToCard('onboarding_card','');
+               goToCard('onboarding_card','',props.uniqueKey);
                toast("تایید شد"); 
                return
             }

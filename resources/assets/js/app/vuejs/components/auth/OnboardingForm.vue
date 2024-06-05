@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, ref, defineComponent, computed, onBeforeMount } from "vue";
+import { defineProps, ref, defineComponent, computed, onBeforeMount, onMounted, watch } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { authApi, publicApi } from "../../../utilities/apiPath.js";
 import { get, post, put } from "../../../utilities/httpClient/httpClient.js";
@@ -17,7 +17,8 @@ defineComponent({
 const props = defineProps({
     registrationFields: Object,
     userInfo: Object,
-    apiKey:String
+    apiKey: String,
+    currentVerifideField: String
 });
 
 const emit = defineEmits(["goToCard"]);
@@ -121,7 +122,7 @@ const searchCities = async (event) => {
 
 onBeforeMount(() => {
     if (props.userInfo) {
-        date.value = props.userInfo.birth_date;
+        date.value = props.userInfo.birth_date.main;
         email.value = props.userInfo.email;
         mobile.value = props.userInfo.mobile;
         selectedGender.value = props.userInfo.gender ? props.userInfo.gender : 'm';
@@ -131,7 +132,13 @@ onBeforeMount(() => {
         avatarUrl.value = props.userInfo.avatar_url.main.url;
     }
 });
-
+watch(() => props.currentVerifideField, (newVal) => {
+    if (newVal === email.value) {
+        isEmailVerified.value = true;
+    } else if (newVal === mobile.value) {
+        isMobileVerified.value = true;
+    }
+});
 </script>
 
 <template>

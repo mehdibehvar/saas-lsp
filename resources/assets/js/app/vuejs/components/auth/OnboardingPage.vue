@@ -24,6 +24,7 @@ const props = defineProps({
 ////refs////
 const isLoading = ref(false);
 const uniqueKey = ref(null);
+const currentVerifideField = ref('');
 const expireAt = ref(0);
 const authSetting = ref({
     registrationFields: {},
@@ -58,6 +59,9 @@ const getAuthSetting = async () => {
 
 const setCurrentCard = (data) => {
     currentCard.value = data.cardName;
+    if(data.verifideField){
+        currentVerifideField.value=data.verifideField;
+    }
     if (data.uniqueKey) {
         uniqueKey.value = data.uniqueKey;
     }
@@ -86,9 +90,13 @@ onBeforeMount(() => {
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
-                            <OnboardingForm v-show="currentCard === 'onboarding_card'" :apiKey="apiKey"
-                                :userInfo="userInfo" @goToCard="setCurrentCard"
-                                :registrationFields="authSetting.registrationFields" />
+                            <OnboardingForm
+                             v-show="currentCard === 'onboarding_card'"
+                             :apiKey="apiKey"
+                             :userInfo="userInfo" @goToCard="setCurrentCard"
+                             :registrationFields="authSetting.registrationFields"
+                             :currentVerifideField="currentVerifideField"
+                            />
                             <OtpCard prevCard="onboarding_card" :uniqueKey="uniqueKey" v-if="currentCard === 'otpCard'"
                                 @goToCard="setCurrentCard">
                             </OtpCard>
