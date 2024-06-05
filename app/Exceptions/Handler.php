@@ -23,26 +23,29 @@ use App\Helpers\ResponseBuilder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\HttpResponseException;
-use Illuminate\Http\Response as HttpResponse;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Http\JsonResponse as HttpJsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response as ResponseAlias;
 use Sentry\Laravel\Integration;
-use Spatie\MediaLibrary\MediaCollections\Exceptions\DiskCannotBeAccessed;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Throwable;
 
 class Handler extends ExceptionHandler
 {
     /**
      * A list of exception types with their corresponding custom log levels.
      *
-     * @var array<class-string<\Throwable>, \Psr\Log\LogLevel::*>
+     * @var array<class-string<Throwable>, \Psr\Log\LogLevel::*>
      */
-    protected $levels = [
-    ];
+    protected $levels = [];
 
     /**
      * A list of the exception types that are not reported.
      *
-     * @var array<int, class-string<\Throwable>>
+     * @var array<int, class-string<Throwable>>
      */
     protected $dontReport = [
         ValidateException::class,
@@ -66,102 +69,124 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
-        $this->reportable(static function (\Throwable $e): void {
+        $this->reportable(static function (Throwable $exception): void {
             if (app()->runningInConsole()) {
-                Integration::captureUnhandledException($e);
+                Integration::captureUnhandledException($exception);
             } else {
-                dispatch(static function () use ($e): void {
-                    Integration::captureUnhandledException($e);
+                dispatch(static function () use ($exception): void {
+                    Integration::captureUnhandledException($exception);
                 })->afterResponse();
             }
         });
     }
 
-    public function render($request, \Throwable $e)
+    /**
+     * Render an exception into an HTTP response.
+     *
+     * @param Request $request
+     * @param Throwable $e
+     * @return HttpJsonResponse|ResponseAlias
+     * @throws Throwable
+     */
+    public function render($request, Throwable $e): ResponseAlias|HttpJsonResponse
     {
-        if ($e instanceof LSPInvalidData) {
-            if ($request->ajax() || $request->is('api/*')) {
-                return JsonResponse::unprocessableEntity($e->getMessage());
-            }
-
-            return back()->withErrors($e->getMessage());
-        }
-
-        // Handle Entity Validator exceptions.
-        if ($e instanceof ValidateException) {
-
-            if ($request->ajax() || $request->is('api/*')) {
-                if ($request->is('api/*/v3/*')) {
-                    $resp = resolve(ResponseBuilder::class);
-
-                    return $resp->failed($e->firstError(), HttpResponse::HTTP_UNPROCESSABLE_ENTITY);
-                }
-                $resp = new JsonResponse();
-                $resp->setStatus($e->getSatusCode());
-
-                return $resp->setError($e->firstError());
-            }
-
-            return back()->withErrors($e->getErrors());
-        }
-
         if ($request->is('api/*')) {
-            $resp = resolve(ResponseBuilder::class);
-
-            if ($e instanceof DiskCannotBeAccessed) {
-                return $resp->serviceUnavailable(
-                    'کاربر گرامی، دسترسی به سرویس آپلود برای لحظاتی ممکن نمی باشد. لطفا دقایقی دیگر مجددا تلاش کنید.',
-                    500
-                );
-            }
-
-            $resp->setResult(config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []);
-
-            if ($e instanceof ModelNotFoundException) {
-                if ($request->is('api/*/v3/*')) {
-                    return $resp->notFound('آیتم مورد نظر یافت نشد!');
-                }
-
-                return JsonResponse::notFound('آیتم مورد نظر یافت نشد!');
-            }
-            if ($e instanceof HttpResponseException) {
-                if ($request->is('api/*/v3/*')) {
-                    return $resp->failed(
-                        $e->getResponse()->getData()->message,
-                        $e->getResponse()->getStatusCode()
-                    );
-                }
-
-                return JsonResponse::json($e->getResponse()->getData()->message, $e->getResponse()->getStatusCode());
-            }
-
-            if ($e instanceof ValidationException) {
-                if ($request->is('api/*/v3/*')) {
-                    return $resp->failed(
-                        $e->getMessage(),
-                        $e->status
-                    );
-                }
-
-                return JsonResponse::json($e->getMessage(), $e->status);
-            }
-
-            if ($request->is('api/*/v3/*')) {
-                return $resp->failed(sprintf(
-                    config('app.default_message_error', '%s'),
-                    Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
-                ));
-            }
-
-            return JsonResponse::error(
-                sprintf(
-                    config('app.default_message_error', '%s'),
-                    Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
-                ),
-                config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [],
-            );
+            return $this->handleApiException($request, $e);
         }
 
         return parent::render($request, $e);
+    }
+
+    /**
+     * Handle API exceptions.
+     */
+    protected function handleApiException(Request $request, Throwable $exception): HttpJsonResponse
+    {
+        $debugInfo       = config('app.debug') ? [$exception->getMessage(), $exception->getTrace()] : [];
+
+        if ($exception instanceof LSPInvalidData) {
+            return $this->handleLSPInvalidDataException($request, $exception);
+        }
+
+        if ($exception instanceof ValidateException) {
+            return $this->handleValidateException($request, $exception);
+        }
+
+        if ($exception instanceof ModelNotFoundException) {
+            return $this->handleModelNotFoundException($request);
+        }
+
+        if ($exception instanceof NotFoundHttpException) {
+            return $this->handleHttpNotFoundException($request);
+        }
+
+        if ($exception instanceof HttpResponseException) {
+            return $this->handleHttpResponseException($request, $exception);
+        }
+
+        return $this->handleGenericException($request, $exception, $debugInfo);
+    }
+
+    protected function handleLSPInvalidDataException($request, LSPInvalidData $exception):
+    HttpJsonResponse|AnonymousResourceCollection|RedirectResponse
+    {
+        if ($request->ajax() || $request->is('api/*')) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
+        }
+
+        return back()->withErrors($exception->getMessage());
+    }
+
+    protected function handleValidateException($request, ValidateException $exception)
+    {
+        if ($request->ajax() || $request->is('api/*')) {
+            $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
+            $response->setStatus($exception->getStatusCode());
+
+            return $response->setError($exception->firstError());
+        }
+
+        return back()->withErrors($exception->getErrors());
+    }
+
+    protected function handleModelNotFoundException($request)
+    {
+        $message = 'آیتم مورد نظر یافت نشد!';
+        if ($request->is('api/*/v3/*')) {
+            return resolve(ResponseBuilder::class)->notFound($message);
+        }
+
+        return JsonResponse::notFound($message);
+    }
+
+    protected function handleHttpNotFoundException(): HttpJsonResponse|AnonymousResourceCollection
+    {
+        return JsonResponse::notFound('Route not found');
+    }
+
+    protected function handleHttpResponseException($request, HttpResponseException $exception)
+    {
+        $message    = $exception->getResponse()->getData()->message;
+        $statusCode = $exception->getResponse()->getStatusCode();
+
+        if ($request->is('api/*/v3/*')) {
+            return resolve(ResponseBuilder::class)->failed($message, $statusCode);
+        }
+
+        return JsonResponse::json($message, $statusCode);
+    }
+
+    protected function handleGenericException($request, Throwable $exception, array $debugInfo)
+    {
+        $defaultMessage = sprintf(
+            config('app.default_message_error', '%s'),
+            Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
+        );
+
+        if ($request->is('api/*/v3/*')) {
+            return resolve(ResponseBuilder::class)->failed($defaultMessage);
+        }
+
+        return JsonResponse::error($defaultMessage, $debugInfo);
     }
 }
