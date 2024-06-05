@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ada94f1c63c3555af083060248b7b77e",
+    "content-hash": "0229509531fa4602bfe4c51475df6081",
     "packages": [
         {
             "name": "anhskohbo/no-captcha",
@@ -18017,5 +18017,5 @@
         "ext-openssl": "*"
     },
     "platform-dev": [],
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.2.0"
 }

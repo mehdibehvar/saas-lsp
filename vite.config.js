@@ -53,17 +53,9 @@ export default defineConfig({
     },
     build: {
         rollupOptions: {
-            external: [
-                '@ckeditor/ckeditor5-core',
-                '@ckeditor/ckeditor5-upload',
-                'ckeditor5-video-uploader'
-              ],
             output: {
                 globals: {
                     'jquery': '$', // Make jQuery global
-                    '@ckeditor/ckeditor5-core': 'CKEditor5Core',
-                    '@ckeditor/ckeditor5-upload': 'CKEditor5Upload',
-                    'ckeditor5-video-uploader': 'CKEditor5VideoUploader'
                 }
             }
         }
