@@ -50,14 +50,14 @@ export const useAuthManagment = (
     const sendToken = async (values) => {
         const unique_key = values.uniqueKey;
         try {
-            startLoading(sendTokenBtnRef.value);
+            sendTokenBtnRef.value.$el.classList.add('spinner-left')
             const response = await post(authApi.SENDTOKEN, { unique_key });
             if (response.status) {
-                endLoading(sendTokenBtnRef.value);
+                sendTokenBtnRef.value.$el.classList.remove('spinner-left')
                 toast(response.message.text);
                 goToCard("otpCard", unique_key);
             } else {
-                endLoading(sendTokenBtnRef.value);
+                sendTokenBtnRef.value.$el.classList.remove('spinner-left')
                 toast(response.message.text, "danger");
             }
         } catch (error) {

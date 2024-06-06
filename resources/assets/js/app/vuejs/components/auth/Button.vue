@@ -5,7 +5,8 @@ import { defineProps, defineEmits, ref } from "vue";
 const props = defineProps({
     text: String,
     className: String,
-    iconClass: String
+    iconClass: String,
+    type:'button'
 });
 
 const emit = defineEmits(["handleClick"]);
@@ -16,7 +17,7 @@ const handleClick = () => {
 </script>
 
 <template>
-    <button type="button" class="btn" :class="className" @click="handleClick()">
+    <button  :type="type" class="btn" :class="className" @click="handleClick()">
         <i class="icon" :class="iconClass"></i>
         {{ text }}
     </button>

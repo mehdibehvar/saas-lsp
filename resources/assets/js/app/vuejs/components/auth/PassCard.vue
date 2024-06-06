@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, defineEmits, ref, defineComponent } from "vue";
+import { defineProps, defineEmits, ref, defineComponent, computed } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
@@ -22,7 +22,9 @@ const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
 const submitBtnRef = ref(null);
-
+const otpBtnCard= computed(()=>{
+    return props.priority1.authType === 'otp'?'priority_one_card':'priority_two_card'
+})
 const schema = createValidationSchema('password');
 
 const { handleSubmitWithPassword } = useAuthManagment(props.clientUrl, '', submitBtnRef, '', goToCard);
@@ -44,17 +46,16 @@ function onInvalidSubmit() {
                     <div class="input lg align-items-center">
                         <Field name="password" type="password" class="ltr password-input" />
                         <label>رمز عبور</label>
-                        <Button text="فراموش کردید؟" className="boarder-right px-4"
-                            @handleClick="goToCard('retrive_card')"></Button>
-
+                        <Button  text="فراموش کردید؟" className="boarder-right px-4" ></Button>
                     </div>
                     <ErrorMessage class="error-message" name="password" />
                 </div>
                 <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                     <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
                 </button>
+                
                 <Button text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100"
-                    @handleClick="goToCard('priority_two_card')" iconClass="si-comment-text-r mb-0  fs-20"></Button>
+                    @handleClick="goToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
                 <small v-if="priority1.help" class="help-text">
                     {{ priority1.help }}
                 </small>
