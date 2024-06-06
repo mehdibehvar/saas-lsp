@@ -8,6 +8,8 @@ import { authApi } from "../../../utilities/apiPath";
 import { get } from "../../../utilities/httpClient/httpClient";
 import { createIframe } from "../../../utilities/common";
 import { expireDays } from "./useAuth";
+import PassCard from "./PassCard.vue";
+import RetriveCard from "./RetriveCard.vue";
 
 defineComponent({
     components: {
@@ -117,16 +119,24 @@ onBeforeMount(() => {
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
-                            <PriorityOneCard :expireAt="expireAt" :clientUrl="clientUrl" v-if="currentCard === 'priority_one_card'"
+                            <PriorityOneCard :expireAt="expireAt" :clientUrl="clientUrl"
+                                v-if="currentCard === 'priority_one_card'"
                                 :priority1="authSetting.loginFields.priority1" :authTitle="authSetting.authTitle"
                                 @goToCard="setCurrentCard">
                             </PriorityOneCard>
-                            <PriorityTwoCard :expireAt="expireAt" :clientUrl="clientUrl" :authTitle="authSetting.authTitle"
-                                :priority2="authSetting.loginFields.priority2"
-                                v-if="currentCard === 'priority_two_card'" @goToCard="setCurrentCard">
+                            <PriorityTwoCard v-if="currentCard === 'priority_two_card'" :expireAt="expireAt"
+                                :clientUrl="clientUrl" :authTitle="authSetting.authTitle"
+                                :priority2="authSetting.loginFields.priority2" @goToCard="setCurrentCard">
                             </PriorityTwoCard>
-                            <OtpCard :expireAt="expireAt" :clientUrl="clientUrl" prevCard="priority_one_card" :uniqueKey="uniqueKey" v-if="currentCard === 'otpCard'" @goToCard="setCurrentCard">
+                            <OtpCard v-if="currentCard === 'otpCard'" :expireAt="expireAt" :clientUrl="clientUrl"
+                                prevCard="priority_one_card" :uniqueKey="uniqueKey" @goToCard="setCurrentCard">
                             </OtpCard>
+                            <PassCard v-if="currentCard === 'pass_card'"   :priority1="authSetting.loginFields.priority1" :uniqueKey="uniqueKey"
+                                @goToCard="setCurrentCard" :clientUrl="clientUrl">
+                            </PassCard>
+                            <RetriveCard v-if="currentCard === 'retrive_card'" 
+                                @goToCard="setCurrentCard">
+                            </RetriveCard>
                         </div>
                     </div>
                 </div>
@@ -147,8 +157,9 @@ onBeforeMount(() => {
         font-size: 14px;
     }
 }
-.help-text{
-    color:var(--warning);
+
+.help-text {
+    color: var(--warning);
     font-weight: 600;
 }
 </style>

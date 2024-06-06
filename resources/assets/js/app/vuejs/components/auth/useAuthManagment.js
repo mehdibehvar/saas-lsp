@@ -5,7 +5,6 @@ import { endLoading, startLoading } from "../../../utilities/loading.js";
 import { postData } from "../../../utilities/common.js";
 import { authApi } from "../../../utilities/apiPath.js";
 import { lspDomain, lspOrigin } from "./useAuth.js";
-
 export const useAuthManagment = (
     clientUrl,
     expireAt,
@@ -13,6 +12,7 @@ export const useAuthManagment = (
     sendTokenBtnRef,goToCard
 ) => {
     const clientIframe = document.getElementById("client_iframe");
+
     const authRequest=async(data)=>{
         try {
             startLoading(submitBtnRef.value);
@@ -66,6 +66,6 @@ export const useAuthManagment = (
     };
     return {
         handleSubmitWithPassword,
-        sendToken,
+        sendToken,goToCard
     };
 };

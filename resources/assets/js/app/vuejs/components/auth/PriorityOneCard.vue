@@ -3,6 +3,7 @@ import { defineProps, defineEmits, ref } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
+import Button from "./Button.vue";
 
 const props = defineProps({
     authTitle: String,
@@ -22,8 +23,10 @@ const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
 
-const { handleSubmitWithPassword, sendToken } = useAuthManagment(props.clientUrl, props.expireAt, submitBtnRef, sendTokenBtnRef, goToCard);
-
+const { sendToken } = useAuthManagment(props.clientUrl, props.expireAt, submitBtnRef, sendTokenBtnRef, goToCard);
+const handleGoToPassCard=(values)=>{
+    goToCard('pass_card',values.uniqueKey)
+}
 function onInvalidSubmit() {
     toast("لطفا فرم را بادقت پر کنید.", 'warning');
 }
@@ -56,7 +59,7 @@ function onInvalidSubmit() {
             </small>
         </div>
     </Form>
-    <Form v-else @submit="(values) => handleSubmitWithPassword(values)" :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card">
+    <Form v-else @submit="(values) => handleGoToPassCard(values)" :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card">
         <i class="icon si-tablet-r"></i>
         <h3 class="title">{{ authTitle }}</h3>
         <div>
@@ -64,22 +67,13 @@ function onInvalidSubmit() {
                 <div class="input lg">
                     <Field name="uniqueKey" class="ltr en-number" />
                     <label>{{ priority1.field.configs.placeholder }}</label>
+                    <Button text="فراموش کردید؟" className="boarder-right px-4" @handleClick="goToCard('retrive_card')"></Button>
                 </div>
                 <ErrorMessage class="error-message" name="uniqueKey" />
             </div>
-            <div class="inputs auth-inputs">
-                <div class="input lg align-items-center">
-                    <Field name="password" type="password" class="ltr password-input" />
-                    <label>رمز عبور</label>
-                </div>
-                <ErrorMessage class="error-message" name="password" />
-            </div>
+
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                 <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
-            </button>
-            <button type="button" @click="goToCard('priority_two_card')" class="btn-outline-primary w-100">
-                <i class='si-comment-text-r'></i>
-                ورود با استفاده از کد یک بارمصرف
             </button>
             <small v-if="priority1.help" class="help-text">
                 {{ priority1.help }}

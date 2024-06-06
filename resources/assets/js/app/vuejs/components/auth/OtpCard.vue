@@ -7,6 +7,7 @@ import { Form } from 'vee-validate';
 import { authApi } from '../../../utilities/apiPath';
 import { postData } from '../../../utilities/common';
 import { lspDomain, lspOrigin } from './useAuth';
+import Button from './Button.vue';
 const clientIframe=document.getElementById('client_iframe');
 const props = defineProps({
     uniqueKey: String,
@@ -131,10 +132,7 @@ onMounted(()=>{
 <template>
     <Form class="card wizard-item">
         <div class="header d-flex align-items-center">
-            <button type="button" class="icon sm lg white btn-circle wizard-cta m-0" @click="goToCard(prevCard)">
-                <i class="si-arrow-right-r"></i>
-            </button>
-            <h3 class="title">ثبت کد تایید</h3>
+            <Button text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard)" iconClass="si-arrow-right-r mb-0  fs-20"></Button>
         </div>
         <div class="">
             <small class="t-small mt-neg-12">کد فرستاده شده برای
