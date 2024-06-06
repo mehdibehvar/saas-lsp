@@ -39,7 +39,7 @@ function onInvalidSubmit() {
     <Form @submit="(values) => handleSubmitWithPassword({ ...values, uniqueKey: props.uniqueKey })"
         :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card">
         <div>
-            <Button text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard('priority_one_card')"
+            <Button :notBtn="true" text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard('priority_one_card')"
                 iconClass="si-arrow-right-r mb-0  fs-20"></Button>
             <div class="fields-frame">
                 <Label text="رمز عبور خود را وارد کنید." iconClass="si-lock-2 mb-0 fs-22"></Label>
@@ -49,9 +49,10 @@ function onInvalidSubmit() {
                 <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                     <span>ادامه</span><i class="si-arrow-left-r"></i>
                 </button>
-                
-                <Button text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
-                    @handleClick="goToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
+                <!-- <Button type="submit" text="ادامه" className="btn-primary w-100 btn-submit"
+                    iconClass="si-arrow-left-r mb-0  fs-20"></Button> -->
+                <Button type="button" text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
+                    @click="goToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
 
             </div>
         </div>
