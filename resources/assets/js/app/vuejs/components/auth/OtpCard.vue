@@ -134,7 +134,7 @@ onMounted(()=>{
         <div class="header d-flex align-items-center">
             <Button text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard)" iconClass="si-arrow-right-r mb-0  fs-20"></Button>
         </div>
-        <div class="">
+        <div class="fields-frame">
             <small class="t-small mt-neg-12">کد فرستاده شده برای
                 ( <span class="user-login">{{ uniqueKey }}</span> ) را وارد کنید</small>
             <div class="inputs number ltr">
@@ -144,7 +144,7 @@ onMounted(()=>{
                     @keyup="(e) => handleBackspace(otpCode[index], index, e)" />
             </div>
             <button ref="submitVerifFormBtn" type="button" class="btn-primary w-100 btn-submit" @click="handleSubmit">
-                <span>ورود</span><i class="si-arrow-left-r"></i>
+                <span>ادامه</span><i class="si-arrow-left-r"></i>
             </button>
             <button :disabled="isBtnDisabled" ref="reSendTokenBtnRef" type="button" class="btn-outline-primary w-100 send-code" @click="resendCode">
                 <i class='si-comment-text-r'></i>
@@ -152,6 +152,9 @@ onMounted(()=>{
                 <span><span class="text-danger-85">{{ countDownTimer }}</span> ثانیه</span>
                 <span>)</span>
             </button>
+            
+       <Button v-if="prevCard='priority_one_card'" text="ورود با رمز ثابت" className="disabeled w-100 mt-2" @handleClick="goToCard('priority_two_card')"
+                iconClass="si-arrow-left-r mb-0  fs-20"></Button> 
         </div>
     </Form>
 </template>

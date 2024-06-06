@@ -4,6 +4,7 @@ import { Form, Field, ErrorMessage } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 import Button from "./Button.vue";
+import InputGroup from "./InputGroup.vue";
 
 const props = defineProps({
     authTitle: String,
@@ -39,18 +40,10 @@ function onInvalidSubmit() {
         <h5 class="title">{{ authTitle }}</h5>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
-                <div class="input lg">
-                    <Field name="uniqueKey" class="ltr en-number" />
-                    <label>{{ priority1.field.configs.label }}</label>
-                </div>
-                <ErrorMessage class="error-message" name="uniqueKey" />
+                <InputGroup fieldName="uniqueKey" :labelText="priority1.field.configs.label" iconClass="si-user-r fs-20"></InputGroup>
             </div>
-
-            <Button ref="sendTokenBtnRef" type="submit" text="دریافت کد یک بارمصرف" className="btn-outline-primary w-100"
+            <Button ref="sendTokenBtnRef" type="submit" text="ورود یا ثبت نام" className="btn-primary w-100"
                 iconClass="si-comment-text-r mb-0  fs-20"></Button>
-
-            <Button text="ورود با رمز ثابت" className="disabeled w-100" @handleClick="goToCard('priority_two_card')"
-                iconClass="si-arrow-left-r mb-0  fs-20"></Button>
 
             <small v-if="priority1.help" class="help-text">
                 {{ priority1.help }}
@@ -63,21 +56,12 @@ function onInvalidSubmit() {
         <h3 class="title">{{ authTitle }}</h3>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
-                <div class="input lg">
-                    <Field name="uniqueKey" class="ltr en-number" />
-                    <label>{{ priority1.field.configs.placeholder }}</label>
-                    <Button text="فراموش کردید؟" className="boarder-right px-4"
-                        ></Button>
-                </div>
-                <ErrorMessage class="error-message" name="uniqueKey" />
+                <InputGroup fieldName="uniqueKey" :labelText="priority1.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
             </div>
 
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                 <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
             </button>
-            <small v-if="priority1.help" class="help-text">
-                {{ priority1.help }}
-            </small>
         </div>
     </Form>
 </template>

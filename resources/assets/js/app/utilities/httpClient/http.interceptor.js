@@ -1,7 +1,6 @@
 import axios from "axios";
 import Cookies from "js-cookie";
 const instance = axios.create({
-  // baseURL: import.meta.env.VITE_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -19,6 +18,9 @@ instance.interceptors.request.use((config) => {
 instance.interceptors.response.use(
   (response) => response,
   async (error) => {
+    if (error.response && error.response.status === 403) {
+      window.location.href = '/login';
+    }
     const expectedError = error.response && error.response.data.status == false;
     if (!expectedError) {
       //  unexpected errors 

@@ -5,6 +5,7 @@ import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 import Button from "./Button.vue";
 import Label from "./Label.vue";
+import InputGroup from "./InputGroup.vue";
 
 const props = defineProps({
     authTitle: String,
@@ -43,22 +44,15 @@ function onInvalidSubmit() {
             <div class="fields-frame">
                 <Label text="رمز عبور خود را وارد کنید." iconClass="si-lock-2 mb-0 fs-22"></Label>
                 <div class="inputs auth-inputs">
-                    <div class="input lg align-items-center">
-                        <Field name="password" type="password" class="ltr password-input" />
-                        <label>رمز عبور</label>
-                        <Button  text="فراموش کردید؟" className="boarder-right px-4" ></Button>
-                    </div>
-                    <ErrorMessage class="error-message" name="password" />
+                    <InputGroup fieldName="password" labelText="رمز عبور" ></InputGroup>
                 </div>
                 <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
-                    <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
+                    <span>ادامه</span><i class="si-arrow-left-r"></i>
                 </button>
                 
-                <Button text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100"
+                <Button text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
                     @handleClick="goToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
-                <small v-if="priority1.help" class="help-text">
-                    {{ priority1.help }}
-                </small>
+
             </div>
         </div>
     </Form>
