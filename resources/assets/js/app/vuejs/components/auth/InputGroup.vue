@@ -7,12 +7,12 @@ const props = defineProps({
     fieldName: String,
     labelText: String,
     iconClass: String,
+    showforgetButton:true
 });
 const showPass=ref('si-eye-r')
 const handleShowPass=()=>{
    
     showPass.value=showPass.value==='si-eye-r'?'si-eye-slash-r':'si-eye-r'
-    console.log(showPass.value);
 }
 
 
@@ -22,12 +22,12 @@ const handleShowPass=()=>{
     <div class="input auth-field lg">
         <i v-if="iconClass" class="icon" :class="iconClass"></i>
       <template v-if="fieldName==='password'">
-        <i  @click="handleShowPass" class="icon pass-icon si-eye-r fs-20" :class="showPass"></i>
+        <i  @click="handleShowPass" class="icon pass-icon  fs-20" :class="showPass"></i>
         <Field  :name="fieldName" :type="showPass==='si-eye-r'?'password':'text'"  class="ltr en-number" />
       </template>
         <Field v-else :name="fieldName"  class="ltr en-number" />
         <label class="field-label">{{ labelText }}</label>
-        <a className="btn boarder-right-btn px-4">
+        <a v-if="showforgetButton" className="btn boarder-right-btn px-4">
             فراموش کردید؟
         </a>
     </div>

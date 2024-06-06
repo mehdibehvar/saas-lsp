@@ -42,7 +42,7 @@ function onInvalidSubmit() {
             <div class="inputs auth-inputs">
                 <InputGroup fieldName="uniqueKey" :labelText="priority1.field.configs.label" iconClass="si-user-r fs-20"></InputGroup>
             </div>
-            <Button ref="sendTokenBtnRef" type="submit" text="ورود یا ثبت نام" className="btn-primary w-100"
+            <Button ref="sendTokenBtnRef" type="submit" text="ورود" className="btn-primary w-100"
                 iconClass="si-comment-text-r mb-0  fs-20"></Button>
 
             <small v-if="priority1.help" class="help-text">

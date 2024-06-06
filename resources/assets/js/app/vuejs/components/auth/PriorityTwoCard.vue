@@ -56,13 +56,9 @@ function onInvalidSubmit({ values, errors, results }) {
         <h3 class="title">{{ authTitle }}</h3>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
-                <div class="input lg">
-                    <Field name="uniqueKey" class="ltr en-number" />
-                    <label>{{ priority2.field.configs.label }}</label>
-                </div>
-                <ErrorMessage class="error-message" name="uniqueKey" />
+                <InputGroup fieldName="uniqueKey" :showforgetButton="false" :labelText="priority2.field.configs.label" iconClass="si-user-r fs-20"></InputGroup>
             </div>
-            <Button ref="sendTokenBtnRef" type="submit" text="دریافت کد یک بارمصرف" className="btn-outline-primary w-100"
+            <Button ref="sendTokenBtnRef" type="submit" text="ورود" className="btn-primary w-100"
             iconClass="si-comment-text-r mb-0  fs-20"></Button>
             <Button text="ورود با رمز ثابت" className="disabeled w-100"
             @handleClick="goToCard('priority_one_card')" iconClass="si-arrow-left-r mb-0  fs-20"></Button>

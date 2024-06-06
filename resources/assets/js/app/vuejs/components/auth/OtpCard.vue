@@ -153,7 +153,7 @@ onMounted(()=>{
                 <span>)</span>
             </button>
             
-       <Button v-if="prevCard='priority_one_card'" text="ورود با رمز ثابت" className="disabeled w-100 mt-2" @handleClick="goToCard('priority_two_card')"
+       <Button v-if="prevCard='priority_one_card'" text="ورود با رمز ثابت" className="disabeled w-100 mt-2" @handleClick="goToCard('pass_card')"
                 iconClass="si-arrow-left-r mb-0  fs-20"></Button> 
         </div>
     </Form>
