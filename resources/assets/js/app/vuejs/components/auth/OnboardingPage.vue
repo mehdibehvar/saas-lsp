@@ -10,6 +10,7 @@ import {
 } from "../../../utilities/httpClient/httpClient";
 import OnboardingForm from "./OnboardingForm.vue";
 import { expireDays } from "./useAuth";
+import { useAuthStore } from "../../stores/authStore";
 
 defineComponent({
     components: {
@@ -20,10 +21,10 @@ defineComponent({
 const props = defineProps({
     apiKey: String,
 });
+const authStore = useAuthStore();
 
 ////refs////
 const isLoading = ref(false);
-const uniqueKey = ref(null);
 const currentVerifideField = ref('');
 const authSetting = ref({
     registrationFields: {},
@@ -61,7 +62,7 @@ const setCurrentCard = (data) => {
         currentVerifideField.value=data.verifideField;
     }
     if (data.uniqueKey) {
-        uniqueKey.value = data.uniqueKey;
+        authStore.setUniqueKey(data.uniqueKey);
     }
 }
 
@@ -95,7 +96,7 @@ onBeforeMount(() => {
                              :registrationFields="authSetting.registrationFields"
                              :currentVerifideField="currentVerifideField"
                             />
-                            <OtpCard prevCard="onboarding_card" :uniqueKey="uniqueKey" v-if="currentCard === 'otpCard'"
+                            <OtpCard prevCard="onboarding_card"  v-if="currentCard === 'otpCard'"
                                 @goToCard="setCurrentCard">
                             </OtpCard>
                         </div>

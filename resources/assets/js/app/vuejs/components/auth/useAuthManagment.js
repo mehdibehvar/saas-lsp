@@ -15,7 +15,6 @@ export const useAuthManagment = (
     const clientIframe = document.getElementById("client_iframe");
     const {expireAt} = useAuthStore();
     const authRequest=async(url,data,btnRef)=>{
-        console.log(expireAt);
         try {
             startLoading(btnRef.value);
             const response = await post(url, data);

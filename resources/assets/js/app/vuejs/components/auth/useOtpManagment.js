@@ -4,7 +4,7 @@ import { endLoading, startLoading } from "../../../utilities/loading";
 import { authApi } from "../../../utilities/apiPath";
 
 export const useOtpManagment = () => {
-    const countDownTimer = ref(10);
+    const countDownTimer = ref(120);
     const intervalId = ref(null);
     const isBtnDisabled = ref(true);
     const startCountDown = () => {
