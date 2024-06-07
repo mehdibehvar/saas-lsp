@@ -137,6 +137,8 @@ onMounted(() => {
     }
 });
 watch(() => props.currentVerifideField, (newVal) => {
+    console.log(email.value);
+
     if (newVal === email.value) {
         isEmailVerified.value = true;
     } else if (newVal === mobile.value) {
@@ -240,7 +242,7 @@ watch(() => props.currentVerifideField, (newVal) => {
 <style lang="scss">
 .card {
     .fields-container {
-        gap: calc(var(--base-gutter));
+        gap: calc(var(--base-gutter) * 1.4);
     }
 
     .city-input {

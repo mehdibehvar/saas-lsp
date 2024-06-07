@@ -39,7 +39,7 @@ const handleSubmit = async () => {
         const response = await post(authApi.AUTH, data);
         if (response.status) {
             if(props.prevCard==='onboarding_card'){
-               goToCard('onboarding_card','',uniqueKey.value);
+               goToCard('onboarding_card','',uniqueKey);
                toast("تایید شد"); 
                return
             }
