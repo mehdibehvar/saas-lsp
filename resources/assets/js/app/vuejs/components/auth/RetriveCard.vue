@@ -66,7 +66,7 @@ onMounted(()=>{
         </div>
             <div class="inputs auth-inputs">
                 <div class="fields-frame">
-                    <small class="t-small mt-neg-12 fs-14">ابتدا کد فرستاده شده برای
+                    <small class="t-small mt-neg-12 fs-12 text-warning">ابتدا کد فرستاده شده برای
                         ( {{ uniqueKey }} ) را وارد کنید</small>
                     <OtpInputs @setOtpcode="handleSetOtp"></OtpInputs>
                     <ErrorMessage class="error-message" name="otp-code" />

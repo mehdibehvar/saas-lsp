@@ -123,16 +123,17 @@ const searchCities = async (event) => {
     }
 };
 
-onBeforeMount(() => {
+onMounted(() => {
+    const {birth_date,email:userEmail,mobile:userMobile,gender,city,email_verified,mobile_verified,avatar_url}= props.userInfo;
     if (props.userInfo) {
-        date.value = props.userInfo.birth_date.main;
-        email.value = props.userInfo.email;
-        mobile.value = props.userInfo.mobile;
-        selectedGender.value = props.userInfo.gender ? props.userInfo.gender : 'm';
-        selectedCity.value = props.userInfo.city;
-        isEmailVerified.value = props.userInfo.email_verified;
-        isMobileVerified.value = props.userInfo.mobile_verified;
-        avatarUrl.value = props.userInfo.avatar_url.main.url;
+        date.value = birth_date?.main;
+        email.value = userEmail?userEmail:'';
+        mobile.value = userMobile?userMobile:'';
+        selectedGender.value = gender ? gender : 'm';
+        selectedCity.value = city;
+        isEmailVerified.value = email_verified;
+        isMobileVerified.value = mobile_verified;
+        avatarUrl.value = avatar_url?.main.url;
     }
 });
 watch(() => props.currentVerifideField, (newVal) => {

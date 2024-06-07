@@ -67,7 +67,7 @@ const authSetting = ref({
 });
 
 const currentCard = ref("priority_one_card");
-const prevCard=ref("priority_one_card");
+const prevCard = ref("priority_one_card");
 let otpHelp = ref('');
 
 const getAuthSetting = async () => {
@@ -80,7 +80,7 @@ const getAuthSetting = async () => {
             isLoading.value = false;
 
             otpHelp = authSetting.value.loginFields.priority1.help;
-            if(authSetting.value.loginFields.priority2.authType == 'otp') {
+            if (authSetting.value.loginFields.priority2.authType == 'otp') {
                 otpHelp = authSetting.value.loginFields.priority2.help;
             }
 
@@ -96,7 +96,7 @@ const getAuthSetting = async () => {
 };
 
 const setCurrentCard = (data) => {
-    prevCard.value=currentCard.value;
+    prevCard.value = currentCard.value;
     currentCard.value = data.cardName;
     if (data.uniqueKey) {
         authStore.setUniqueKey(data.uniqueKey);
@@ -127,24 +127,23 @@ onBeforeMount(() => {
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
-                            <PriorityOneCard  :clientUrl="clientUrl"
-                                v-if="currentCard === 'priority_one_card'"
+                            <PriorityOneCard :clientUrl="clientUrl" v-if="currentCard === 'priority_one_card'"
                                 :priority1="authSetting.loginFields.priority1" :authTitle="authSetting.authTitle"
                                 @goToCard="setCurrentCard">
                             </PriorityOneCard>
-                            <PriorityTwoCard v-if="currentCard === 'priority_two_card'" 
-                                :clientUrl="clientUrl" :authTitle="authSetting.authTitle"
-                                :priority2="authSetting.loginFields.priority2" @goToCard="setCurrentCard">
+                            <PriorityTwoCard v-if="currentCard === 'priority_two_card'" :clientUrl="clientUrl"
+                                :authTitle="authSetting.authTitle" :priority2="authSetting.loginFields.priority2"
+                                @goToCard="setCurrentCard">
                             </PriorityTwoCard>
-                            <OtpCard v-if="currentCard === 'otpCard'"  :clientUrl="clientUrl"
-                                 :prevCard="prevCard"  @goToCard="setCurrentCard"
-                                :help="otpHelp">
+                            <OtpCard v-if="currentCard === 'otpCard'" :clientUrl="clientUrl" :prevCard="prevCard"
+                                @goToCard="setCurrentCard" :help="otpHelp">
                             </OtpCard>
-                            <PassCard v-if="currentCard === 'pass_card'" :prevCard="prevCard"   :priority1="authSetting.loginFields.priority1" 
-                                @goToCard="setCurrentCard" :clientUrl="clientUrl">
+                            <PassCard v-if="currentCard === 'pass_card'" :prevCard="prevCard"
+                                :priority1="authSetting.loginFields.priority1" @goToCard="setCurrentCard"
+                                :clientUrl="clientUrl">
                             </PassCard>
-                            <RetriveCard v-if="currentCard === 'retrive_card'" :prevCard="prevCard" 
-                                @goToCard="setCurrentCard"  :clientUrl="clientUrl">
+                            <RetriveCard v-if="currentCard === 'retrive_card'" :prevCard="prevCard"
+                                @goToCard="setCurrentCard" :clientUrl="clientUrl">
                             </RetriveCard>
                         </div>
                     </div>
@@ -155,6 +154,16 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss">
+.card {
+    @media (max-width:575.98px) {
+       .auth-title {
+            font-size: 16px !important;
+        }
+
+    }
+
+}
+
 .auth-inputs {
     display: flex;
     flex-direction: column;

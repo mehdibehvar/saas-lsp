@@ -38,7 +38,7 @@ function onInvalidSubmit() {
     <Form v-if="priority1.authType === 'otp'" @submit="(values) => sendToken(values)" @invalid-submit="onInvalidSubmit"
         :validation-schema="schema" class="card">
         <i class="icon si-tablet-r"></i>
-        <h5 class="title">{{ authTitle }}</h5>
+        <h5 class="title auth-title">{{ authTitle }}</h5>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
                 <InputGroup fieldName="uniqueKey" :showforgetButton="false"  :labelText="priority1.field.configs.label" iconClass="si-user-r fs-20"></InputGroup>
@@ -50,10 +50,10 @@ function onInvalidSubmit() {
     <Form v-else @submit="(values) => handleGoToPassCard(values)" :validation-schema="schema"
         @invalid-submit="onInvalidSubmit" class="card">
         <i class="icon si-tablet-r"></i>
-        <h3 class="title">{{ authTitle }}</h3>
+        <h3 class="title auth-title">{{ authTitle }}</h3>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
-                <InputGroup :priority="priority1.authType" fieldName="uniqueKey"  @goToRetrive="goToRetrive" :labelText="priority1.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
+                <InputGroup  :priority="priority1.authType" fieldName="uniqueKey"  @goToRetrive="goToRetrive" :labelText="priority1.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
             </div>
 
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
@@ -63,21 +63,3 @@ function onInvalidSubmit() {
     </Form>
 </template>
 
-<style lang="scss">
-.auth-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 0 !important;
-
-    .error-message {
-        padding: 0;
-        color: var(--danger);
-        font-size: 14px;
-    }
-}
-
-.help-text {
-    color: var(--warning);
-    font-weight: 600;
-}
-</style>
