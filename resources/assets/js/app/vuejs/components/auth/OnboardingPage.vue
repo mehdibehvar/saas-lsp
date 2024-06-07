@@ -25,7 +25,6 @@ const props = defineProps({
 const isLoading = ref(false);
 const uniqueKey = ref(null);
 const currentVerifideField = ref('');
-const expireAt = ref(0);
 const authSetting = ref({
     registrationFields: {},
     OTP: {
@@ -43,7 +42,6 @@ const getAuthSetting = async () => {
         const userInfoRes = await get(authApi.PROFILE);
         if (response.status && userInfoRes.status) {
             authSetting.value = response.result;
-            expireAt.value = expireDays(authSetting.value.expireAt);
             userInfo.value = userInfoRes.result;
             isLoading.value = false;
         } else {

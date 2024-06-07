@@ -1,0 +1,45 @@
+import { ref } from "vue";
+import { post } from "../../../utilities/httpClient/httpClient";
+import { endLoading, startLoading } from "../../../utilities/loading";
+import { authApi } from "../../../utilities/apiPath";
+
+export const useOtpManagment = () => {
+    const countDownTimer = ref(10);
+    const intervalId = ref(null);
+    const isBtnDisabled = ref(true);
+    const startCountDown = () => {
+        if (intervalId.value) {
+            clearInterval(intervalId.value);
+        }
+        intervalId.value = setInterval(() => {
+            if (countDownTimer.value > 0) {
+                countDownTimer.value -= 1;
+            } else {
+                clearInterval(intervalId.value);
+                isBtnDisabled.value = false;
+            }
+        }, 1000);
+    };
+    const resendCode = async (uniqueKey,reSendTokenBtnRef) => {
+        try {
+            startLoading(reSendTokenBtnRef.value)
+            const response = await post(authApi.SENDTOKEN, { unique_key: uniqueKey });
+            if (response.status) {
+                endLoading(reSendTokenBtnRef.value);
+                toast("کد مجددا ارسال شد");
+                countDownTimer.value=120;
+                isBtnDisabled.value=true;
+                startCountDown();
+            } else {
+                endLoading(reSendTokenBtnRef.value);
+                toast(response.message.text, "danger");
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    return {
+        countDownTimer,
+        isBtnDisabled,startCountDown,resendCode
+    };
+};

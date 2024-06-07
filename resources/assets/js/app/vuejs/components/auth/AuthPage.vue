@@ -10,6 +10,7 @@ import { createIframe } from "../../../utilities/common";
 import { expireDays } from "./useAuth";
 import PassCard from "./PassCard.vue";
 import RetriveCard from "./RetriveCard.vue";
+import { useAuthStore } from "../../stores/authStore";
 
 defineComponent({
     components: {
@@ -23,11 +24,9 @@ defineComponent({
 const props = defineProps({
     clientUrl: String,
 });
-
+const authStore = useAuthStore();
 ////refs////
 const isLoading = ref(false);
-const uniqueKey = ref(null);
-const expireAt = ref(0);
 const authSetting = ref({
     loginFields: {
         priority1: {
@@ -68,6 +67,7 @@ const authSetting = ref({
 });
 
 const currentCard = ref("priority_one_card");
+const prevCard=ref("priority_one_card");
 let otpHelp = ref('');
 
 const getAuthSetting = async () => {
@@ -76,7 +76,7 @@ const getAuthSetting = async () => {
         const response = await get(authApi.SETTING);
         if (response.status) {
             authSetting.value = response.result;
-            expireAt.value = expireDays(authSetting.value.expireAt);
+            authStore.setExpireAt(expireDays(authSetting.value.expireAt))
             isLoading.value = false;
 
             otpHelp = authSetting.value.loginFields.priority1.help;
@@ -96,9 +96,10 @@ const getAuthSetting = async () => {
 };
 
 const setCurrentCard = (data) => {
+    prevCard.value=currentCard.value;
     currentCard.value = data.cardName;
     if (data.uniqueKey) {
-        uniqueKey.value = data.uniqueKey;
+        authStore.setUniqueKey(data.uniqueKey);
     }
 }
 
@@ -126,24 +127,24 @@ onBeforeMount(() => {
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
-                            <PriorityOneCard :expireAt="expireAt" :clientUrl="clientUrl"
+                            <PriorityOneCard  :clientUrl="clientUrl"
                                 v-if="currentCard === 'priority_one_card'"
                                 :priority1="authSetting.loginFields.priority1" :authTitle="authSetting.authTitle"
                                 @goToCard="setCurrentCard">
                             </PriorityOneCard>
-                            <PriorityTwoCard v-if="currentCard === 'priority_two_card'" :expireAt="expireAt"
+                            <PriorityTwoCard v-if="currentCard === 'priority_two_card'" 
                                 :clientUrl="clientUrl" :authTitle="authSetting.authTitle"
                                 :priority2="authSetting.loginFields.priority2" @goToCard="setCurrentCard">
                             </PriorityTwoCard>
-                            <OtpCard v-if="currentCard === 'otpCard'" :expireAt="expireAt" :clientUrl="clientUrl"
-                                prevCard="priority_one_card" :uniqueKey="uniqueKey" @goToCard="setCurrentCard"
+                            <OtpCard v-if="currentCard === 'otpCard'"  :clientUrl="clientUrl"
+                                 :prevCard="prevCard"  @goToCard="setCurrentCard"
                                 :help="otpHelp">
                             </OtpCard>
-                            <PassCard v-if="currentCard === 'pass_card'"   :priority1="authSetting.loginFields.priority1" :uniqueKey="uniqueKey"
+                            <PassCard v-if="currentCard === 'pass_card'" :prevCard="prevCard"   :priority1="authSetting.loginFields.priority1" 
                                 @goToCard="setCurrentCard" :clientUrl="clientUrl">
                             </PassCard>
-                            <RetriveCard v-if="currentCard === 'retrive_card'" 
-                                @goToCard="setCurrentCard">
+                            <RetriveCard v-if="currentCard === 'retrive_card'" :prevCard="prevCard" 
+                                @goToCard="setCurrentCard"  :clientUrl="clientUrl">
                             </RetriveCard>
                         </div>
                     </div>

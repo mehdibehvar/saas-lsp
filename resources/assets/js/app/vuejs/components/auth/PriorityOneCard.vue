@@ -3,14 +3,13 @@ import { defineProps, defineEmits, ref } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
-import Button from "./Button.vue";
-import InputGroup from "./InputGroup.vue";
+import Button from "./common/Button.vue";
+import InputGroup from "./common/InputGroup.vue";
 
 const props = defineProps({
     authTitle: String,
     priority1: Object,
     clientUrl: String,
-    expireAt: Number,
 });
 
 const emit = defineEmits(["goToCard"]);
@@ -24,7 +23,7 @@ const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
 
-const { sendToken } = useAuthManagment(props.clientUrl, props.expireAt, submitBtnRef, sendTokenBtnRef, goToCard);
+const { sendToken } = useAuthManagment(props.clientUrl, submitBtnRef, sendTokenBtnRef, goToCard);
 const handleGoToPassCard = (values) => {
     goToCard('pass_card', values.uniqueKey)
 }
@@ -40,7 +39,7 @@ function onInvalidSubmit() {
         <h5 class="title">{{ authTitle }}</h5>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
-                <InputGroup fieldName="uniqueKey" :labelText="priority1.field.configs.label" iconClass="si-user-r fs-20"></InputGroup>
+                <InputGroup fieldName="uniqueKey" :showforgetButton="false"  :labelText="priority1.field.configs.label" iconClass="si-user-r fs-20"></InputGroup>
             </div>
             <Button ref="sendTokenBtnRef" type="submit" text="ورود" className="btn-primary w-100"
                 iconClass="si-comment-text-r mb-0  fs-20"></Button>

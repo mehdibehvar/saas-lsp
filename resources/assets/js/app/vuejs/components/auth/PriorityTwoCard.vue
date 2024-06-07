@@ -3,14 +3,13 @@ import { defineProps, defineEmits, ref } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import {  createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
-import Button from "./Button.vue";
-import InputGroup from "./InputGroup.vue";
+import Button from "./common/Button.vue";
+import InputGroup from "./common/InputGroup.vue";
 
 const props = defineProps({
     authTitle: String,
     priority2: Object,
     clientUrl: String,
-    expireAt: Number,
 });
 
 const sendTokenBtnRef = ref(null);
@@ -24,7 +23,7 @@ const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
 
-const { sendToken } = useAuthManagment(props.clientUrl, props.expireAt, submitBtnRef, sendTokenBtnRef, goToCard);
+const { sendToken } = useAuthManagment(props.clientUrl, submitBtnRef, sendTokenBtnRef, goToCard);
 const handleGoToPassCard=(values)=>{
     goToCard('pass_card',values.uniqueKey)
 }

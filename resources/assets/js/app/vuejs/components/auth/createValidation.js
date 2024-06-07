@@ -12,7 +12,7 @@ export const createValidationSchema = (priority) => {
 };
 export const createFieldsValidationSchema = (fields) => {
     const schemaObject = {};
-
+console.log(fields);
     if (typeof fields === 'object' && !Array.isArray(fields) && fields !== null) {
         fields = Object.values(fields);
     }
