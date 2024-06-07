@@ -32,7 +32,6 @@ class UniqueKeyUniqueRule implements InvokableRule
      */
     public function __invoke($attribute, $value, $fail): void
     {
-        \DB::enableQueryLog();
         $duplQ = User::query()
             ->where(function ($q) use ($value) {
                 return $q->orWhere('mobile', $value)
@@ -47,7 +46,6 @@ class UniqueKeyUniqueRule implements InvokableRule
 
         $dupl = $duplQ->exists();
         if ($dupl) {
-            dd($dupl, $attribute,$value);
             $fail('The :attribute must be unique.');
         }
     }

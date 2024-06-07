@@ -203,4 +203,17 @@ class BaseAuthAPIController extends BaseController
             'اطلاعات شما با موفقیت ثبت شد.'
         );
     }
+
+    public function checkExists(Request $request)
+    {
+        $key = $request->get('unique_key');
+        $key = strip_tags(html_anti_xss(trim($key)));
+
+        $this->repository->pushCriteria(new UserUniqueAuthKey($key));
+        $exists = $this->repository->first() !== null;
+
+        return $this->response->success(
+            $this->transformer->transformOne(['exists' => $exists])->toArray()
+        );
+    }
 }

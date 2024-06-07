@@ -13,6 +13,7 @@ const props = defineProps({
     uniqueKey: String,
     prevCard: String,
     clientUrl: String,
+    help: String,
     expireAt:Number
 });
 const reSendTokenBtnRef = ref(null);
@@ -153,8 +154,12 @@ onMounted(()=>{
                 <span>)</span>
             </button>
             
-       <Button v-if="prevCard='priority_one_card'" text="ورود با رمز ثابت" className="disabeled w-100 mt-2" @handleClick="goToCard('pass_card')"
+            <Button v-if="prevCard='priority_one_card'" text="ورود با رمز ثابت" className="disabeled w-100 mt-2" @handleClick="goToCard('pass_card')"
                 iconClass="si-arrow-left-r mb-0  fs-20"></Button> 
+
+            <small v-if="props.help" class="help-text">
+                {{ props.help }}
+            </small>
         </div>
     </Form>
 </template>

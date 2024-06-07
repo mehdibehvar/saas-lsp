@@ -54,4 +54,6 @@ Route::prefix('auth')
 
             Route::put('/onboarding', [AuthController::class, 'onboarding'])->name('onboarding');
         });
+
+        Route::post('/check-exists',  [AuthController::class, 'checkExists'])->name('checkExists');
     });

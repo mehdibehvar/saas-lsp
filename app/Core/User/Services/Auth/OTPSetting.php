@@ -61,7 +61,7 @@ class OTPSetting
     {
         return ($email && $mobile) ?
         [
-            'pattern' => '^(?:\[0-9]{9}|\w+@\w+\.\w{2,3})$',
+            'pattern' => '',
             'message' => 'ایمیل یا شماره موبایل صحیح نیست! موبایل باید با ۰۹ شروع شود و ایمیل حتما @ داشته باشد.',
         ] :
         $this->fieldsConfig->getFieldConfig($email ? 'email' : 'mobile')->validation;

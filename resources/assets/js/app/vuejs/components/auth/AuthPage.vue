@@ -68,6 +68,7 @@ const authSetting = ref({
 });
 
 const currentCard = ref("priority_one_card");
+let otpHelp = ref('');
 
 const getAuthSetting = async () => {
     try {
@@ -77,6 +78,12 @@ const getAuthSetting = async () => {
             authSetting.value = response.result;
             expireAt.value = expireDays(authSetting.value.expireAt);
             isLoading.value = false;
+
+            otpHelp = authSetting.value.loginFields.priority1.help;
+            if(authSetting.value.loginFields.priority2.authType == 'otp') {
+                otpHelp = authSetting.value.loginFields.priority2.help;
+            }
+
         } else {
             toast('خطایی رخ داده', 'danger');
             isLoading.value = false;
@@ -129,7 +136,8 @@ onBeforeMount(() => {
                                 :priority2="authSetting.loginFields.priority2" @goToCard="setCurrentCard">
                             </PriorityTwoCard>
                             <OtpCard v-if="currentCard === 'otpCard'" :expireAt="expireAt" :clientUrl="clientUrl"
-                                prevCard="priority_one_card" :uniqueKey="uniqueKey" @goToCard="setCurrentCard">
+                                prevCard="priority_one_card" :uniqueKey="uniqueKey" @goToCard="setCurrentCard"
+                                :help="otpHelp">
                             </OtpCard>
                             <PassCard v-if="currentCard === 'pass_card'"   :priority1="authSetting.loginFields.priority1" :uniqueKey="uniqueKey"
                                 @goToCard="setCurrentCard" :clientUrl="clientUrl">

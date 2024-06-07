@@ -30,6 +30,7 @@ class GloballyRouteAccessor extends BaseVerifier
         'payment.pay',
         'payment.verify',
         // Auth
+        'onboarding',
         'auth.login.form',
         'auth.pre.login',
         'auth.login',

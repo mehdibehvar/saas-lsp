@@ -44,10 +44,6 @@ function onInvalidSubmit() {
             </div>
             <Button ref="sendTokenBtnRef" type="submit" text="ورود" className="btn-primary w-100"
                 iconClass="si-comment-text-r mb-0  fs-20"></Button>
-
-            <small v-if="priority1.help" class="help-text">
-                {{ priority1.help }}
-            </small>
         </div>
     </Form>
     <Form v-else @submit="(values) => handleGoToPassCard(values)" :validation-schema="schema"

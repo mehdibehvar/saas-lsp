@@ -44,7 +44,12 @@ function onInvalidSubmit() {
             <div class="fields-frame">
                 <Label text="رمز عبور خود را وارد کنید." iconClass="si-lock-2 mb-0 fs-22"></Label>
                 <div class="inputs auth-inputs">
-                    <InputGroup fieldName="password" labelText="رمز عبور" ></InputGroup>
+                    <!-- <InputGroup fieldName="password" labelText="رمز عبور" ></InputGroup> -->
+                    <div class="input lg align-items-center">
+                        <Field name="password" type="password" class="ltr password-input" />
+                        <label>رمز عبور</label>
+                        <Button @click="goToCard('retrive_card')" text="فراموش کردید؟" className="boarder-right px-4" ></Button>
+                    </div>
                 </div>
                 <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                     <span>ادامه</span><i class="si-arrow-left-r"></i>
