@@ -7,13 +7,14 @@ import OtpInputs from "./common/OtpInputs.vue";
 import InputGroup from "./common/InputGroup.vue";
 import { useOtpManagment } from "./useOtpManagment.js";
 import { useAuthManagment } from "./useAuthManagment.js";
+import { useAuthStore } from "../../stores/authStore.js";
 
 const props = defineProps({
     cardName: String,
     prevCard: String,
     clientUrl: String,
 });
-
+const {uniqueKey}=useAuthStore();
 const reSendTokenBtnRef = ref(null);
 const otpCode = ref(Array(6).fill(''));
 const submitBtnRef = ref(null);
@@ -61,12 +62,12 @@ onMounted(()=>{
         </h5>
         <div>
             <div class="header d-flex align-items-center">
-           <Button text="بازگشت" className="outlined" @handleClick="goToCard(prevCard)" iconClass="si-arrow-right-r mb-0  fs-20"></Button>
+           <Button text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard)" iconClass="si-arrow-right-r mb-0  fs-20"></Button>
         </div>
             <div class="inputs auth-inputs">
                 <div class="fields-frame">
-                    <small class="t-small mt-neg-12">ابتدا کد فرستاده شده برای
-                        ( <span class="user-login">{{ uniqueKey }}</span> ) را وارد کنید</small>
+                    <small class="t-small mt-neg-12 fs-14">ابتدا کد فرستاده شده برای
+                        ( {{ uniqueKey }} ) را وارد کنید</small>
                     <OtpInputs @setOtpcode="handleSetOtp"></OtpInputs>
                     <ErrorMessage class="error-message" name="otp-code" />
                     <button :disabled="isBtnDisabled" ref="reSendTokenBtnRef" type="button" class="btn-outline-primary w-100 send-code" @click="resendCode(uniqueKey,reSendTokenBtnRef)">

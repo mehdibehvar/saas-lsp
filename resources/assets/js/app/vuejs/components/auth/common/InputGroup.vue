@@ -10,6 +10,7 @@ const props = defineProps({
     type: String,
     labelText: String,
     iconClass: String,
+    priority: String,
     showforgetButton:{
         Boolean,
         default:true
@@ -30,7 +31,11 @@ const goToCard = (cardName, uniqueKey) => {
 const { sendToken } = useAuthManagment('', '', sendTokenBtnRef, goToCard);
 
 const handleGoToRetriveCard=()=>{
-    sendToken({uniqueKey:uniqueKey,retrivePass:true})
+    if (props.priority==='password') {
+        sendToken({uniqueKey:fieldVal.value,retrivePass:true})
+    }else{
+        sendToken({uniqueKey:uniqueKey,retrivePass:true})
+    }
 }
 </script>
 

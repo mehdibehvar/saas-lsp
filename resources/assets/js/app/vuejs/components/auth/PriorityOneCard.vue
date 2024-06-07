@@ -22,7 +22,9 @@ const schema = createValidationSchema(props.priority1);
 const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
-
+const goToRetrive = (data) => {
+    emit("goToCard", { cardName:data.cardName, uniqueKey:data.uniqueKey });
+}
 const { sendToken } = useAuthManagment(props.clientUrl, submitBtnRef, sendTokenBtnRef, goToCard);
 const handleGoToPassCard = (values) => {
     goToCard('pass_card', values.uniqueKey)
@@ -51,7 +53,7 @@ function onInvalidSubmit() {
         <h3 class="title">{{ authTitle }}</h3>
         <div class="fields-frame">
             <div class="inputs auth-inputs">
-                <InputGroup fieldName="uniqueKey" :labelText="priority1.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
+                <InputGroup :priority="priority1.authType" fieldName="uniqueKey"  @goToRetrive="goToRetrive" :labelText="priority1.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
             </div>
 
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
