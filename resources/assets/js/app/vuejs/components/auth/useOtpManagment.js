@@ -20,6 +20,9 @@ export const useOtpManagment = () => {
             }
         }, 1000);
     };
+    const clearOtpInterval=()=>{
+        clearInterval(intervalId.value);
+    }
     const resendCode = async (uniqueKey,reSendTokenBtnRef) => {
         try {
             startLoading(reSendTokenBtnRef.value)
@@ -40,6 +43,6 @@ export const useOtpManagment = () => {
     }
     return {
         countDownTimer,
-        isBtnDisabled,startCountDown,resendCode
+        isBtnDisabled,startCountDown,resendCode,clearOtpInterval
     };
 };

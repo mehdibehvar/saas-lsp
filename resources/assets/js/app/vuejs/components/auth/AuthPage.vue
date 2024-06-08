@@ -166,7 +166,9 @@ onBeforeMount(() => {
     }
 
 }
-
+.fields-frame{
+    min-width: 270px;
+}
 .auth-inputs {
     display: flex;
     flex-direction: column;

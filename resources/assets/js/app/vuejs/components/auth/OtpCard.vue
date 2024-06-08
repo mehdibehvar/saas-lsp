@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, defineEmits, ref, onMounted } from 'vue';
+import { defineProps, defineEmits, ref, onMounted, onUnmounted } from 'vue';
 import { endLoading, startLoading } from "../../../utilities/loading";
 import { post } from "../../../utilities/httpClient/httpClient";
 import Cookies from "js-cookie";
@@ -22,7 +22,7 @@ const reSendTokenBtnRef = ref(null);
 const otpCode = ref(Array(6).fill(''));
 const submitVerifFormBtn = ref(null);
 const emit = defineEmits(["goToCard"]);
-const {countDownTimer,isBtnDisabled,startCountDown,resendCode}=useOtpManagment()
+const {countDownTimer,isBtnDisabled,startCountDown,resendCode,clearOtpInterval}=useOtpManagment()
 const goToCard = (cardName,uniqueKey,verifideField) => {
     emit("goToCard", {cardName,uniqueKey,verifideField});
 }
@@ -60,6 +60,9 @@ const handleSubmit = async () => {
 
 onMounted(()=>{
     startCountDown()
+})
+onUnmounted(()=>{
+    clearOtpInterval()
 })
 </script>
 
