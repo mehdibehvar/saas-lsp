@@ -167,7 +167,10 @@ onBeforeMount(() => {
 
 }
 .fields-frame{
-    min-width: 270px;
+    min-width: 380px;
+    @media (max-width:575.98px) {
+        min-width: 280px;
+    }
 }
 .auth-inputs {
     display: flex;
