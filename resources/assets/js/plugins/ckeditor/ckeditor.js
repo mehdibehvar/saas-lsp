@@ -83,6 +83,6 @@ export const initCkeditorText = () => {
     });
 };
 
-initCkeditor();
-initCkeditorMini();
-initCkeditorText();
+window.initCkeditor = initCkeditor;
+window.initCkeditorMini = initCkeditorMini;
+window.initCkeditorText = initCkeditorText;
