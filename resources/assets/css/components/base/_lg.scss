@@ -117,7 +117,7 @@
         }
       }
       &.drawer-section{
-        position: fixed;
+        position: fixed !important;
         left: -80%;
         top: 0;
         bottom: 0;

@@ -914,7 +914,7 @@ select.ltr {
         }
     }
     &.input-md{
-        --size: 30px; 
+        --size: 30px;
     }
     &.disable-hover {
         --icon-color: var(--secondary-15) !important;
@@ -975,4 +975,9 @@ input:not(input[type="radio"], input[type="checkbox"]) {
         --input-border: transparent;
         --input-group-child-border: transparent;
     }
+}
+
+mark{
+    border-radius: 4px;
+    background-color: var(--primary-15);
 }

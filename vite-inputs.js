@@ -29,6 +29,7 @@ export const appJsInputs = [
     'resources/assets/js/pages/lms-product-screen.js',
     'resources/assets/js/pages/video-player-handler.js',
     'resources/assets/js/pages/workflow-tasks.js',
+    'resources/assets/js/pages/crm-manual-task/main.js',
     'resources/assets/js/app/utilities/apiPath.js',
 ];
 export const pagesInputs = [
