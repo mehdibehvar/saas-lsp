@@ -21,6 +21,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Employee;
@@ -170,7 +171,7 @@ class Workflow extends BaseModel
             return false;
         }
 
-        list($start, $end) = explode('-', $timeToCall);
+        [$start, $end] = explode('-', $timeToCall);
         foreach ($this->distribution_plan['hours'] as $day) {
             if (!isset($day['status']) || 1 !== $day['status']) {
                 continue;
