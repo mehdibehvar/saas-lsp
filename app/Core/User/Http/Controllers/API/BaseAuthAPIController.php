@@ -14,6 +14,7 @@ use App\Core\User\Services\Auth\AuthSetting;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\Auth\Validators\ChangePasswordRequest;
 use App\Core\User\Services\Auth\Validators\CodeRequest;
 use App\Core\User\Services\Auth\Validators\LoginRequest;
 use App\Core\User\Services\Auth\Validators\OnboardingRequest;
@@ -153,7 +154,7 @@ class BaseAuthAPIController extends BaseController
         );
     }
 
-    public function changePassword(ResetPasswordRequest $request)
+    public function changePassword(ChangePasswordRequest $request)
     {
         $authService = new AuthService($request->get('unique_key'), AuthType::OTP);
 
@@ -179,9 +180,11 @@ class BaseAuthAPIController extends BaseController
     {
         $authService = new AuthService($request->get('unique_key'), AuthType::OTP);
 
+        $this->repository->pushCriteria(resolve(UserUniqueAuthKey::class, ['uniqueKey' => $request->get('unique_key')]));
+
         $authed = $authService->resetPassword(
-            Auth::guard(AuthConfig::$authGuard)->user(),
-            $request->get('code'),
+            $this->repository->first(),
+            number_to_en($request->get('code')),
             $request->get('password'),
             $request->get('repeat_password'),
         );

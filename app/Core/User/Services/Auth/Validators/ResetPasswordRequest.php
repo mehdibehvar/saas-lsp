@@ -26,22 +26,27 @@ class ResetPasswordRequest extends BaseRequest
     public function rules(): array
     {
         return [
+            'unique_key' => [
+                'required',
+                'string',
+                new UniqueKeyRule(),
+            ],
+            'code' => [
+                'required',
+            ],
             'password' => [
                 'required',
                 // The field under validation must match the authenticated user's password.
                 // You may specify an authentication guard using the rule's first parameter
-                'current_password:' . AuthConfig::$authGuard,
                 new PasswordDifficultyRule(),
             ],
-            'new_password' => [
+            'repeat_password' => [
                 'required',
-                new PasswordDifficultyRule(),
                 // The field under validation must have a matching field of {field}_confirmation.
                 // For example, if the field under validation is password,
                 // a matching password_confirmation field must be present in the input.
-                'confirmed',
+                'same:password',
             ],
-            'auth_type' => 'nullable|in:' . implode(',', array_column(AuthType::cases(), 'value')),
         ];
     }
 }

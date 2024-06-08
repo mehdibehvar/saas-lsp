@@ -43,7 +43,7 @@ class PasswordDifficultyRule implements DataAwareRule, InvokableRule
             return;
         }
 
-        $check = preg_match($this->getRegex(), $value) > 0;
+        $check = preg_match('/'.$this->getRegex().'/', $value) > 0;
 
         if (!$check) {
             $fail($this->passwordFailMessage());
