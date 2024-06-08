@@ -1,4 +1,5 @@
 import {initCkeditorMini} from "../plugins/ckeditor/ckeditor";
+
 const updateInputChannel = (elm) => {
     if (null === elm) {
         return;
@@ -11,13 +12,13 @@ const updateInputChannel = (elm) => {
     } else {
         parent.find('.' + _this.val()).addClass('d-none');
     }
+    initCkeditorMini();
 };
 
 $(function () {
     document.querySelectorAll('.channels input[type=checkbox]:checked')
         .forEach(elm => updateInputChannel(elm))
     $(document).on('change', '.channels input[type=checkbox]', function () {
-        initCkeditorMini();
         updateInputChannel(this);
     });
 })
