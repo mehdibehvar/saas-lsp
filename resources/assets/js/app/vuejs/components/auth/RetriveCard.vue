@@ -44,7 +44,7 @@ const handleSetOtp=(data)=>{
 
 const handleSubmitForm= async (values)=>{
     const otpValue = otpCode.value.join('');
-    const data = { ...values, password: otpValue, auth_type: "otp" }
+    const data = { ...values, code: otpValue, auth_type: "otp" }
     authRequest(authApi.RETRIVEPASS,data,submitBtnRef)
 }
 onMounted(()=>{
@@ -57,10 +57,7 @@ onMounted(()=>{
         @invalid-submit="onInvalidSubmit" 
         :validation-schema="schema"
         class="card">
-        <i class="icon si-tablet-r"></i>
-        <h5 class="title">
-            رمز عبور جدید خود را ثبت کنید و وارد شوید.
-        </h5>
+        <i class="icon si-lock-2-opened"></i>
         <div>
             <div class="header d-flex align-items-center">
            <Button text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard)" iconClass="si-arrow-right-r mb-0  fs-20"></Button>

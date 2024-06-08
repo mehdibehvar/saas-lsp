@@ -46,6 +46,8 @@ class GloballyRouteAccessor extends BaseVerifier
         'auth.reset-password.verify',
         'auth.reset-password.form',
         'auth.reset-password',
+        'v3.auth.resetPassword',
+        'v3.auth.auth',
         'cms.hook.download',
         'lottory.start',
         'core.location.city.getForSelect'
