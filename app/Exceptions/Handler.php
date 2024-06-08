@@ -117,7 +117,7 @@ class Handler extends ExceptionHandler
         }
 
         if ($exception instanceof NotFoundHttpException) {
-            return $this->handleHttpNotFoundException($request);
+            return $this->handleHttpNotFoundException();
         }
 
         if ($exception instanceof HttpResponseException) {
