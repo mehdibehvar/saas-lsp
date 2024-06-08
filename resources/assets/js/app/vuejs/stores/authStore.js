@@ -1,11 +1,12 @@
 // stores/authStore.js
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
+import Cookies from "js-cookie";
 
 export const useAuthStore = defineStore('auth', () => {
-    const uniqueKey = ref(null);
+    const uniqueKeyInitial=Cookies.get('uniqueKey')?Cookies.get('uniqueKey'):""
+    const uniqueKey = ref(uniqueKeyInitial);
     const expireAt = ref(0);
-
     const setUniqueKey = (key) => {
         uniqueKey.value = key;
     };

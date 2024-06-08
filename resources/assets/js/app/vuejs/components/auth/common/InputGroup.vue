@@ -18,9 +18,11 @@ const props = defineProps({
 
 });
 const { uniqueKey } = useAuthStore();
-const showPass = ref('si-eye-r')
-const fieldVal = ref('')
+const showPass = ref('si-eye-r');
+const fieldValInit = uniqueKey;
+const fieldVal = ref(fieldValInit)
 const sendTokenBtnRef = ref(null);
+const inputRef = ref(null);
 const handleShowPass = () => {
     showPass.value = showPass.value === 'si-eye-r' ? 'si-eye-slash-r' : 'si-eye-r'
 }
@@ -37,7 +39,12 @@ const handleGoToRetriveCard = () => {
         sendToken({ uniqueKey: uniqueKey, retrivePass: true })
     }
 }
-
+onMounted(() => {
+    console.log(uniqueKey);
+    if (inputRef.value) {
+        inputRef.value.focus();
+    }
+})
 </script>
 
 <template>
@@ -47,8 +54,9 @@ const handleGoToRetriveCard = () => {
             <i @click="handleShowPass" class="icon pass-icon  fs-20" :class="showPass"></i>
             <Field :name="fieldName" :type="showPass === 'si-eye-r' ? 'password' : 'text'" class="ltr en-number" />
         </template>
-        <Field v-else :name="fieldName" v-model="fieldVal" class="field-input  ltr en-number" />
-        <label class="field-label">{{ labelText }}</label>
+        <Field v-else :name="fieldName" v-model="fieldVal" v-slot="{ field }">
+            <input v-bind="field"  ref="inputRef" class="field-input ltr en-number" />
+        </Field> <label class="field-label">{{ labelText }}</label>
         <a v-if="showforgetButton" ref="sendTokenBtnRef" @click="handleGoToRetriveCard"
             className="btn boarder-right-btn px-4">
             فراموش کردید؟
@@ -96,6 +104,7 @@ const handleGoToRetriveCard = () => {
 
     @media (max-width: 575.98px) {
         gap: 0px;
+
         .field-input {
             padding-right: 5px;
             padding-left: 5px;
@@ -108,7 +117,7 @@ const handleGoToRetriveCard = () => {
 
         .boarder-right-btn {
             font-size: 12px;
-            padding:0 18px 0 14px!important;
+            padding: 0 18px 0 14px !important;
         }
 
         &.focus {
@@ -119,8 +128,9 @@ const handleGoToRetriveCard = () => {
         }
     }
 }
-.error-message{
-    @media (max-width:575.98px){
+
+.error-message {
+    @media (max-width:575.98px) {
         font-size: 12px;
     }
 }

@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, defineEmits, ref } from "vue";
+import { defineProps, defineEmits, ref, onMounted } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
@@ -32,6 +32,7 @@ const handleGoToPassCard = (values) => {
 function onInvalidSubmit() { 
     toast("لطفا فرم را بادقت پر کنید.", 'warning');
 }
+
 </script>
 
 <template>

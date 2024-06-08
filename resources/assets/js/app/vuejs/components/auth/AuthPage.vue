@@ -101,6 +101,7 @@ const setCurrentCard = (data) => {
     currentCard.value = data.cardName;
     Cookies.set("currentCard",data.cardName);
     if (data.uniqueKey) {
+        Cookies.set("uniqueKey",data.uniqueKey);
         authStore.setUniqueKey(data.uniqueKey);
     }
 }
@@ -125,7 +126,7 @@ onBeforeMount(() => {
                         </a>
                     </div>
                     <!-- /////login cards -->
-                    <div class="content">
+                    <div class="content align-items-center">
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
@@ -181,5 +182,8 @@ onBeforeMount(() => {
 .help-text {
     color: var(--warning);
     font-weight: 600;
+}
+.btn-submit{
+    background: var(--primary);
 }
 </style>

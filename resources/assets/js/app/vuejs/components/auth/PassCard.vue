@@ -44,7 +44,7 @@ function onInvalidSubmit() {
     <Form @submit="(values) => handleSubmitWithPassword({ ...values, uniqueKey: uniqueKey })"
         :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card">
         <div>
-            <Button :notBtn="true" text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard)"
+            <Button :notBtn="true" text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard!=='retrive_card'?prevCard:'priority_one_card')"
                 iconClass="si-arrow-right-r mb-0  fs-20"></Button>
             <div class="fields-frame">
                 <Label text="رمز عبور خود را وارد کنید." iconClass="si-lock-2 mb-0 fs-22"></Label>
