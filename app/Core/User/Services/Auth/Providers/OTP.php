@@ -33,7 +33,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 
         $otpCheck = $this->checkOTPCode($pass);
         if (!$otpCheck) {
-            $resp->message = 'invalid OTP code!';
+            $resp->message = self::INVALID_OTP_MSG;
 
             return $resp;
         }
@@ -53,7 +53,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->user    = $user;
         $resp->token   = $this->loginUser($user);
         $resp->success = true;
-        $resp->message = 'Wellcome';
+        $resp->message = self::WELLCOME_MSG;
 
         return $resp;
     }
@@ -71,7 +71,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 
         $otpCheck = $this->checkOTPCode($pass);
         if (!$otpCheck) {
-            $resp->message = 'invalid OTP code!';
+            $resp->message = self::INVALID_OTP_MSG;
 
             return $resp;
         }
@@ -80,7 +80,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->user    = $user;
         $resp->token   = $this->loginUser($user);
         $resp->success = true;
-        $resp->message = 'Wellcome';
+        $resp->message = self::WELLCOME_MSG;
 
         return $resp;
     }
@@ -91,18 +91,18 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 
         $otpCheck = $this->checkOTPCode($pass);
         if (!$otpCheck) {
-            $resp->message = 'invalid OTP code!';
+            $resp->message = self::INVALID_OTP_MSG;
 
             return $resp;
         }
 
         $user          = $this->findUser($this->uniqueKey);
-        $resp->message = 'Wellcome. You has user before!';
+        $resp->message = self::WELLCOME_MSG . ' شما قبلا عضو بودید. ';
 
         if (null === $user) {
             $user = $newUser;
             event(new UserRegistered($user));
-            $resp->message = 'Wellcome. You are in out world!';
+            $resp->message = self::WELLCOME_MSG;
         }
         $this->userVerifications($user);
 

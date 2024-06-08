@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Hash;
 
 class Password extends AuthProviderAbstract implements AuthHandlerInterface
 {
+    const WRONG_PASS = 'رمز عبوری که وارد کردید اشتباه است. اگر رمز عبور خود را فراموش کردید از گزینه فراموشی رمز عبور استفاده کنید.';
     public function auth(string $pass): Authed
     {
         $resp = new Authed();
@@ -45,7 +46,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         
         if (!$newUser && !Hash::check($pass, $user->password)) {
             $resp->success = false;
-            $resp->message = 'The provided password does not match';
+            $resp->message = self::WRONG_PASS;
 
             return $resp;
         }
@@ -53,7 +54,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->user    = $user;
         $resp->token   = $this->loginUser($user);
         $resp->success = true;
-        $resp->message = 'Wellcome';
+        $resp->message = self::WELLCOME_MSG;
 
         return $resp;
     }
@@ -64,14 +65,14 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
 
         $user = $this->findUser($this->uniqueKey);
         if (!$user) {
-            $resp->message = 'user not found!';
+            $resp->message = 'کاربری با این مشخصات وجود ندارد. لطفا ابتدا عضو سایت شوید.';
 
             return $resp;
         }
 
         if (!Hash::check($pass, $user->password)) {
             $resp->success = false;
-            $resp->message = 'The provided password does not match';
+            $resp->message = self::WRONG_PASS;
 
             return $resp;
         }
@@ -79,7 +80,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->user    = $user;
         $resp->token   = $this->loginUser($user);
         $resp->success = true;
-        $resp->message = 'Wellcome';
+        $resp->message = self::WELLCOME_MSG;
 
         return $resp;
     }
@@ -94,7 +95,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->user    = $newUser;
         $resp->token   = $this->loginUser($newUser);;
         $resp->success = true;
-        $resp->message = 'Wellcome';
+        $resp->message = self::WELLCOME_MSG;
 
         event(new UserRegistered($newUser));
 

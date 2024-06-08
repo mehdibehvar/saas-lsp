@@ -46,7 +46,8 @@ const handleSubmit = async () => {
             Cookies.set("token", response.result.auth.token,{expires: expireAt,domain:lspDomain});
             endLoading(submitVerifFormBtn.value);
             postData(clientIframe,{token:response.result.auth.token,origin:lspOrigin},props.clientUrl)   
-            toast("شما با موفقیت لاگین شدین");
+            toast(response.message.text);
+            
             const redirectPath = response.result.redirect_path;
             window.location.href = `${redirectPath}`;
         } else {

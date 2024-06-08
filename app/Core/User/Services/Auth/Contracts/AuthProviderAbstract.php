@@ -28,11 +28,14 @@ use App\Core\User\Services\Auth\Types\AuthToken;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use PHPUnit\TextUI\XmlConfiguration\Constant;
 
 abstract class AuthProviderAbstract
 {
     protected $auther;
-
+    const INVALID_OTP_MSG = 'کد یکبارمصرفی که وارد کردید اشتباه است. کد جدید گرفته و مجدد تلاش کنید.';
+    const WELLCOME_MSG = 'سلام. خیلی خوش آمدید...';
+    
     public function __construct(
         protected string $uniqueKey
     ) {
@@ -78,7 +81,7 @@ abstract class AuthProviderAbstract
 
         $otpCheck = $this->checkOTPCode($pass);
         if (!$otpCheck) {
-            $resp->message = 'invalid OTP code!';
+            $resp->message = self::INVALID_OTP_MSG;
 
             return $resp;
         }
@@ -91,7 +94,7 @@ abstract class AuthProviderAbstract
         $resp->user    = $user;
         $resp->token   = $this->loginUser($user);
         $resp->success = true;
-        $resp->message = 'Done';
+        $resp->message = 'رمز عبور شما با موفقیت ثبت شد.';
 
         return $resp;
     }
@@ -102,7 +105,7 @@ abstract class AuthProviderAbstract
 
         $otpCheck = $this->checkOTPCode($code);
         if (!$otpCheck) {
-            $resp->message = 'invalid OTP code!';
+            $resp->message = self::INVALID_OTP_MSG;
 
             return $resp;
         }
@@ -121,7 +124,7 @@ abstract class AuthProviderAbstract
         $resp->user    = $user;
         $resp->token   = $this->loginUser($user);
         $resp->success = true;
-        $resp->message = 'Done';
+        $resp->message = 'رمز عبور شما با موفقیت تغییر کرد. خوش آمدید';
 
         return $resp;
     }
