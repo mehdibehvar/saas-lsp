@@ -30,7 +30,7 @@ const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
 const {countDownTimer,isBtnDisabled,startCountDown,resendCode}=useOtpManagment();
-const {authRequest}=useAuthManagment(props.clientUrl);
+const {authPutRequest}=useAuthManagment(props.clientUrl);
 const schema = createValidationSchema('password');
 
 function onInvalidSubmit() {
@@ -44,7 +44,7 @@ const handleSetOtp=(data)=>{
 const handleSubmitForm= async (values)=>{
     const otpValue = otpCode.value.join('');
     const data = { ...values, code: otpValue, unique_key: uniqueKey }
-    authRequest(authApi.RETRIVEPASS,data,submitBtnRef)
+    authPutRequest(authApi.RETRIVEPASS,data,submitBtnRef)
 }
 onMounted(()=>{
     startCountDown()

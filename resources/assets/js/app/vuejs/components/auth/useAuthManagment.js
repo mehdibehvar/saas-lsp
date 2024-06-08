@@ -1,5 +1,5 @@
 // useAuth.js
-import { post } from "../../../utilities/httpClient/httpClient.js";
+import { post, put } from "../../../utilities/httpClient/httpClient.js";
 import Cookies from "js-cookie";
 import { endLoading, startLoading } from "../../../utilities/loading.js";
 import { postData } from "../../../utilities/common.js";
@@ -18,6 +18,32 @@ export const useAuthManagment = (
         try {
             startLoading(btnRef.value);
             const response = await post(url, data);
+            if (response.status) {
+                Cookies.set("token", response.result.auth.token, {
+                    expires: expireAt,
+                    domain: lspDomain,
+                });
+                endLoading(btnRef.value);
+                postData(
+                    clientIframe,
+                    { token: response.result.auth.token, origin: lspOrigin },
+                    clientUrl
+                );
+                toast(response.message.text);
+                const redirectPath = response.result.redirect_path;
+                window.location.href = `${redirectPath}`;
+            } else {
+                endLoading(btnRef.value);
+                toast(response.message.text, "danger");
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+    const authPutRequest=async(url,data,btnRef)=>{
+        try {
+            startLoading(btnRef.value);
+            const response = await put(url, data);
             if (response.status) {
                 Cookies.set("token", response.result.auth.token, {
                     expires: expireAt,
@@ -74,6 +100,6 @@ export const useAuthManagment = (
     };
     return {
         handleSubmitWithPassword,
-        sendToken,goToCard,authRequest
+        sendToken,goToCard,authRequest,authPutRequest
     };
 };
