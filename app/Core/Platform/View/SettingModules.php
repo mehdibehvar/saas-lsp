@@ -15,7 +15,7 @@ class SettingModules extends Component
     }
     private array $moduleSettings = [
         'support' => SupportSettingModule::class,
-        'crm'    => BpmsSettingModule::class,
+        'bpms'    => BpmsSettingModule::class,
     ];
 
     public function render()

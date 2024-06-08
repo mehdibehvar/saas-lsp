@@ -26,7 +26,7 @@ class BPMSSettingModule implements ModuleSettings
 
     public function content(): string
     {
-        $module = 'crm';
+        $module = 'bpms';
         $smsCodes = $this->smsCodeRepository
             ->latest()
             ->get()
