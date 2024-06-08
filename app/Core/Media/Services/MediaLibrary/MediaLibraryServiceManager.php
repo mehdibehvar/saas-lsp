@@ -138,9 +138,11 @@ class MediaLibraryServiceManager implements MediaService
             ));
         }
 
+        logger('urls', $DTO->getAttachments()->toCollection()->pluck('url')->toArray());
+
         foreach ($DTO->getAttachments()->toArray() as $attachment) {
-            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $DTO->getCollectionName());
-            $this->addFileToModelFromUrl($realModel, $attachment, $DTO->getCollectionName());
+            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $attachment['collection_name']);
+            $this->addFileToModelFromUrl($realModel, $attachment, $attachment['collection_name']);
         }
 
         return $this->loadMediaCollection(new LoadMediaCollectionDTO(
@@ -361,8 +363,10 @@ class MediaLibraryServiceManager implements MediaService
         }
     }
 
-    private function addFileToModelFromUrl($model, $attachment, ?string $collectionName): void
+    private function addFileToModelFromUrl($model, $attachment): void
     {
+        $collectionName = $attachment['collection_name'];
+        logger('url', [$attachment['url']]);
         if ($attachment['url']) {
             $metaData = MediaFile::getFileMetaDataFromUrl($attachment['url']);
             if (!$collectionName) {
@@ -372,7 +376,7 @@ class MediaLibraryServiceManager implements MediaService
             $media = $model?->addMediaFromUrl($attachment['url'])
                 ->withCustomProperties($metaData)
                 ->toMediaCollection($collectionName);
-
+            logger('saved');
             $media->update([
                 'title' => html_anti_xss($attachment['title']),
                 'user_id' => $attachment['user_id'],

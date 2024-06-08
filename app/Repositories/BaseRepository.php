@@ -256,7 +256,6 @@ abstract class BaseRepository extends BaseRepo
             $columns = $query->getModel()->getConnection()->getSchemaBuilder()->getColumnListing($query->getModel()->getTable());
 
             foreach ($columns as $column) {
-                logger($column, [$query->getModel()->getAttribute($column)]);
                 $value = $query->getModel()->getAttribute($column);
                 if (is_string($value)) {
                     $query->where($column, html_anti_xss($value));

@@ -30,6 +30,7 @@
                                         <v-uploader
                                             uploader-text="آپلود تصویر"
                                             :simple-uploader="true"
+                                            collection-name="avatar"
                                             entity-type="users"
                                             entity-id="{{ $user->id }}">
                                         </v-uploader>
