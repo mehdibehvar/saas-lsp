@@ -616,7 +616,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     public function getAvatarUrlAttribute()
     {
-        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::AVATAR->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
         if ($mediaAvatar) {
             return $mediaAvatar;
         }
@@ -634,7 +634,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     public function getAvatarLgUrlAttribute()
     {
-        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::AVATAR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
         if ($mediaAvatar) {
             return $mediaAvatar;
         }

@@ -31,6 +31,7 @@
 <<<<<<< HEAD
                                             uploader-text="آپلود تصویر"
                                             :simple-uploader="true"
+                                            collection-name="avatar"
                                             entity-type="users"
 =======
                                          uploader-text="آپلود تصویر"
