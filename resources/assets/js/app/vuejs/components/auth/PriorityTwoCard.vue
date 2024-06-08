@@ -34,7 +34,7 @@ function onInvalidSubmit({ values, errors, results }) {
 
 <template>
     <Form v-if="priority2.authType === 'password'" @submit="(values) => handleGoToPassCard(values)"
-        @invalid-submit="onInvalidSubmit" :validation-schema="schema" class="card">
+        @invalid-submit="onInvalidSubmit" :validation-schema="schema" class="card" autocomplete="off">
         <i class="icon si-tablet-r"></i>
         <h3 class="title">{{ authTitle }}</h3>
         <div class="fields-frame">

@@ -52,10 +52,10 @@ onMounted(() => {
         <i v-if="iconClass" class="icon d-none d-sm-inline" :class="iconClass"></i>
         <template v-if="type === 'password'">
             <i @click="handleShowPass" class="icon pass-icon  fs-20" :class="showPass"></i>
-            <Field :name="fieldName" :type="showPass === 'si-eye-r' ? 'password' : 'text'" class="ltr en-number" />
+            <Field autocomplete="off" :name="fieldName" :type="showPass === 'si-eye-r' ? 'password' : 'text'" class="ltr en-number" />
         </template>
         <Field v-else :name="fieldName" v-model="fieldVal" v-slot="{ field }">
-            <input v-bind="field"  ref="inputRef" class="field-input ltr en-number" />
+            <input v-bind="field" autocomplete="off"  ref="inputRef" class="field-input ltr en-number" />
         </Field> <label class="field-label">{{ labelText }}</label>
         <a v-if="showforgetButton" ref="sendTokenBtnRef" @click="handleGoToRetriveCard"
             className="btn boarder-right-btn px-4">

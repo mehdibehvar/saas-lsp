@@ -8,6 +8,7 @@ import InputGroup from "./common/InputGroup.vue";
 import { useOtpManagment } from "./useOtpManagment.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 import { useAuthStore } from "../../stores/authStore.js";
+import { authApi } from "../../../utilities/apiPath.js";
 
 const props = defineProps({
     cardName: String,
@@ -44,7 +45,7 @@ const handleSetOtp=(data)=>{
 const handleSubmitForm= async (values)=>{
     const otpValue = otpCode.value.join('');
     const data = { ...values, password: otpValue, auth_type: "otp" }
-    authRequest("retriveapiurl",data,submitBtnRef)
+    authRequest(authApi.RETRIVEPASS,data,submitBtnRef)
 }
 onMounted(()=>{
     startCountDown()
@@ -76,7 +77,7 @@ onMounted(()=>{
                         <span><span class="text-danger-85">{{ countDownTimer }}</span> ثانیه</span>
                         <span>)</span>
                     </button>
-                    <small class="t-small mt-neg-12">
+                    <small class="t-small">
                         سپس رمز عبور جدید را وارد کنید:
                     </small>
                     <InputGroup type="password" :showforgetButton="false"  fieldName="password" labelText="رمز عبور" ></InputGroup>

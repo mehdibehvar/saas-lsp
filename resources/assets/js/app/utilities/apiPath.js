@@ -8,6 +8,7 @@ export const authApi={
     SENDTOKEN:route('v3.auth.send-token'),
     ONBOARDING: route('v3.auth.onboarding'),
     PROFILE: route('user.profile'),
+    RETRIVEPASS: route('v3.auth.resetPassword'),
 }
 export const publicApi={
     GETCITIES:route('core.location.city.getForSelect')

@@ -20,6 +20,7 @@ defineComponent({
     },
 });
 const {uniqueKey}=useAuthStore();
+const labelText=`رمز عبور (${uniqueKey}) را وارد کنید.`
 const emit = defineEmits(["goToCard"]);
 const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
@@ -42,12 +43,12 @@ function onInvalidSubmit() {
 
 <template>
     <Form @submit="(values) => handleSubmitWithPassword({ ...values, uniqueKey: uniqueKey })"
-        :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card">
+        :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card" autocomplete="off">
         <div>
             <Button :notBtn="true" text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard!=='retrive_card'?prevCard:'priority_one_card')"
                 iconClass="si-arrow-right-r mb-0  fs-20"></Button>
             <div class="fields-frame">
-                <Label text="رمز عبور خود را وارد کنید." iconClass="si-lock-2 mb-0 fs-22"></Label>
+                <Label :text="labelText" iconClass="si-lock-2 mb-0 fs-22"></Label>
                 <div class="inputs auth-inputs">
                     <InputGroup @goToRetrive="goToRetrive" fieldName="password" type="password" labelText="رمز عبور" ></InputGroup>
                 </div>

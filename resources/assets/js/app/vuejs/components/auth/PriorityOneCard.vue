@@ -37,7 +37,7 @@ function onInvalidSubmit() {
 
 <template>
     <Form v-if="priority1.authType === 'otp'" @submit="(values) => sendToken(values)" @invalid-submit="onInvalidSubmit"
-        :validation-schema="schema" class="card">
+        :validation-schema="schema" class="card" autocomplete="off">
         <i class="icon si-tablet-r"></i>
         <h5 class="title auth-title">{{ authTitle }}</h5>
         <div class="fields-frame">

@@ -13,7 +13,7 @@ const props = defineProps({
 </script>
 
 <template>
-    <label class="card-label">
+    <label class="card-label fs-14">
         <button class="btn btn-circle"><i class="icon" :class="iconClass"></i></button>
         <span class="text">
             {{ text }}

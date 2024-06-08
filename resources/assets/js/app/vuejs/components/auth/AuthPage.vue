@@ -167,7 +167,7 @@ onBeforeMount(() => {
 
 }
 .fields-frame{
-    min-width: 380px;
+    min-width: 390px;
     @media (max-width:575.98px) {
         min-width: 280px;
     }

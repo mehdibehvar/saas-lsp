@@ -56,7 +56,7 @@ const handlePaste = (e) => {
 
 <template>
     <div class="inputs number ltr">
-        <input v-for="(input, index) in Array(6).fill('')" :key="index" v-model="otpCode[index]" type="text"
+        <input autocomplete="off" v-for="(input, index) in Array(6).fill('')" :key="index" v-model="otpCode[index]" type="text"
             inputmode="numeric" maxlength="1" class="text-center jump-next en-number" placeholder="-"
             @input="(e) => handleInput(otpCode[index], index, e)" @paste="handlePaste"
             @keyup="(e) => handleBackspace(otpCode[index], index, e)" />
