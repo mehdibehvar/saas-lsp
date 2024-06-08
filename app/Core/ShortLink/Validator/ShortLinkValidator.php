@@ -30,11 +30,4 @@ class ShortLinkValidator extends EntityValidator
             'domain_id' => 'nullable|numeric'
         ];
     }
-
-    protected function attributes(): array
-    {
-        return [
-            'url' => 'آدرس'
-        ];
-    }
 }
