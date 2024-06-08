@@ -100,26 +100,4 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
 
         return $resp;
     }
-
-    public function resetPassword(User $user, string $pass, string $newPass): Authed
-    {
-        $resp = new Authed();
-
-        if (!Hash::check($pass, $user->password)) {
-            $resp->success = false;
-            $resp->message = 'The provided password does not match';
-
-            return $resp;
-        }
-
-        $user->password = Hash::make($newPass);
-        $user->save();
-
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = 'Done';
-
-        return $resp;
-    }
 }

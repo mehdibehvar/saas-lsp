@@ -85,9 +85,14 @@ class AuthService implements AuthHandlerInterface
         return $this->provider->register($newUser, $pass);
     }
 
-    public function resetPassword(User $user, string $pass, string $newPass): Authed
+    public function changePassword(User $user, string $pass, string $newPass): Authed
     {
-        return $this->provider->resetPassword($user, $pass, $newPass);
+        return $this->provider->changePassword($user, $pass, $newPass);
+    }
+
+    public function resetPassword(User $user, string $code, string $pass, string $repeatePass): Authed
+    {
+        return $this->provider->resetPassword($user, $code, $pass, $repeatePass);
     }
 
     public function sendCode(NotificationChannel $notifType, User | null $user = null)

@@ -153,15 +153,37 @@ class BaseAuthAPIController extends BaseController
         );
     }
 
-    public function resetPassword(ResetPasswordRequest $request)
+    public function changePassword(ResetPasswordRequest $request)
     {
-        $type        = AuthUtilities::authTypeFromRequest($request);
-        $authService = new AuthService('', $type);
+        $authService = new AuthService($request->get('unique_key'), AuthType::OTP);
 
-        $authed = $authService->resetPassword(
+        $authed = $authService->changePassword(
             Auth::guard(AuthConfig::$authGuard)->user(),
             $request->get('password'),
             $request->get('new_password'),
+        );
+
+        if (!$authed->success) {
+            return $this->response->unprocessableEntity(
+                $authed->message
+            );
+        }
+
+        return $this->response->success(
+            $this->transformer->transformOne($authed)->toArray(),
+            $authed->message
+        );
+    }
+
+    public function resetPassword(ResetPasswordRequest $request)
+    {
+        $authService = new AuthService($request->get('unique_key'), AuthType::OTP);
+
+        $authed = $authService->resetPassword(
+            Auth::guard(AuthConfig::$authGuard)->user(),
+            $request->get('code'),
+            $request->get('password'),
+            $request->get('repeat_password'),
         );
 
         if (!$authed->success) {

@@ -17,19 +17,16 @@ declare (strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Contracts;
 
-use App\Core\Notify\Services\Notification\Templates\GeneralInAppNotificationTemplate;
-use App\Core\Notify\Services\Notification\Templates\GeneralSMSNotificationTemplate;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Utilities\OTPSender;
 use App\Core\General\Utilities\ModelMetaUtility;
-use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\AuthUtilities;
-use App\Core\User\Services\Auth\Templates\AuthEmailTemplate;
-use App\Core\User\Services\Auth\Types\AuthException;
+use App\Core\User\Services\Auth\Types\Authed;
 use App\Core\User\Services\Auth\Types\AuthToken;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 abstract class AuthProviderAbstract
@@ -73,6 +70,60 @@ abstract class AuthProviderAbstract
         }
 
         return true;
+    }
+
+    public function changePassword(User $user, string $pass, string $newPass): Authed
+    {
+        $resp = new Authed();
+
+        $otpCheck = $this->checkOTPCode($pass);
+        if (!$otpCheck) {
+            $resp->message = 'invalid OTP code!';
+
+            return $resp;
+        }
+
+        $user->password = Hash::make($newPass);
+        $user->save();
+
+        $this->userVerifications($user);
+
+        $resp->user    = $user;
+        $resp->token   = $this->loginUser($user);
+        $resp->success = true;
+        $resp->message = 'Done';
+
+        return $resp;
+    }
+
+    public function resetPassword(User $user, string $code, string $pass, string $repeatPass): Authed
+    {
+        $resp = new Authed();
+
+        $otpCheck = $this->checkOTPCode($code);
+        if (!$otpCheck) {
+            $resp->message = 'invalid OTP code!';
+
+            return $resp;
+        }
+        
+        if($pass !== $repeatPass) {
+            $resp->message = 'رمز عبور جدید و تکرار آن یکسان نیستند. مجدد وارد کنید.';
+
+            return $resp;
+        }
+
+        $user->password = Hash::make($pass);
+        $user->save();
+
+        $this->userVerifications($user);
+
+        $resp->user    = $user;
+        $resp->token   = $this->loginUser($user);
+        $resp->success = true;
+        $resp->message = 'Done';
+
+        return $resp;
     }
 
     protected function userUniqueKey(User $user): string

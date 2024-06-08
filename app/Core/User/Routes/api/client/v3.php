@@ -49,7 +49,9 @@ Route::prefix('auth')
         Route::post('/auth', [AuthController::class, 'auth'])->name('auth');
 
         Route::put('/reset-password', [AuthController::class, 'resetPassword'])->name('resetPassword');
+        
         Route::middleware(['auth:sanctum'])->group(function () {
+            Route::put('/change-password', [AuthController::class, 'changePassword'])->name('changePassword');
             Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
             Route::put('/onboarding', [AuthController::class, 'onboarding'])->name('onboarding');

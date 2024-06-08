@@ -32,7 +32,9 @@ interface AuthHandlerInterface
 
     public function register(User $newUser, string $pass): Authed;
 
-    public function resetPassword(User $user, string $pass, string $newPass): Authed;
+    public function changePassword(User $user, string $pass, string $newPass): Authed;
+
+    public function resetPassword(User $user, string $code, string $pass, string $repeatPass): Authed;
 
     public function sendCode(NotificationChannel $notifType, User|null $user = null);
 }

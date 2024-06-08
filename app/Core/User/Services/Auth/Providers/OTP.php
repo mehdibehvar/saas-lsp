@@ -112,28 +112,4 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 
         return $resp;
     }
-
-    public function resetPassword(User $user, string $pass, string $newPass): Authed
-    {
-        $resp = new Authed();
-
-        $otpCheck = $this->checkOTPCode($pass);
-        if (!$otpCheck) {
-            $resp->message = 'invalid OTP code!';
-
-            return $resp;
-        }
-
-        $user->password = Hash::make($newPass);
-        $user->save();
-
-        $this->userVerifications($user);
-
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = 'Done';
-
-        return $resp;
-    }
 }
