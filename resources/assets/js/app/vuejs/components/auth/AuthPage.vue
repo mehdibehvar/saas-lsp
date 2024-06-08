@@ -11,6 +11,7 @@ import { expireDays } from "./useAuth";
 import PassCard from "./PassCard.vue";
 import RetriveCard from "./RetriveCard.vue";
 import { useAuthStore } from "../../stores/authStore";
+import Cookies from "js-cookie";
 
 defineComponent({
     components: {
@@ -65,9 +66,9 @@ const authSetting = ref({
     },
     expireAt: ""
 });
-
-const currentCard = ref("priority_one_card");
-const prevCard = ref("priority_one_card");
+const currentInitial=Cookies.get('currentCard')?Cookies.get('currentCard'):"priority_one_card"
+const currentCard = ref(currentInitial);
+const prevCard = ref('priority_one_card');
 let otpHelp = ref('');
 
 const getAuthSetting = async () => {
@@ -98,6 +99,7 @@ const getAuthSetting = async () => {
 const setCurrentCard = (data) => {
     prevCard.value = currentCard.value;
     currentCard.value = data.cardName;
+    Cookies.set("currentCard",data.cardName);
     if (data.uniqueKey) {
         authStore.setUniqueKey(data.uniqueKey);
     }

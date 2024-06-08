@@ -57,7 +57,7 @@ function onInvalidSubmit() {
             </div>
 
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
-                <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
+                <span>ورود</span><i class="si-arrow-left-r"></i>
             </button>
         </div>
     </Form>

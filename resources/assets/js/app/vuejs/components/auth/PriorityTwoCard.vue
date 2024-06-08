@@ -42,7 +42,7 @@ function onInvalidSubmit({ values, errors, results }) {
                 <InputGroup fieldName="uniqueKey" :labelText="priority2.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
             </div>
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
-                <span>ورود یا ثبت نام</span><i class="si-arrow-left-r"></i>
+                <span>ورود</span><i class="si-arrow-left-r"></i>
             </button>
             <small v-if="priority2.help" class="help-text">
                 {{ priority2.help }}

@@ -137,8 +137,6 @@ onMounted(() => {
     }
 });
 watch(() => props.currentVerifideField, (newVal) => {
-    console.log(email.value);
-
     if (newVal === email.value) {
         isEmailVerified.value = true;
     } else if (newVal === mobile.value) {
