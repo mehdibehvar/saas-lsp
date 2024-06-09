@@ -6,6 +6,7 @@ import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
+import FooterInfo from './FooterInfo.vue';
 import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
@@ -33,7 +34,11 @@ const props = defineProps({
     refreshAfterUpload: Boolean,
     columnUploader: Boolean,
     keyName: String,
-    hasUploadBtn: false
+    hasUploadBtn: false,
+    displayCheck:true,
+    attachTitle:String,
+    accept:'',
+    hasFooterInfo:true
 
 })
 const vtoast = useToast();
@@ -82,9 +87,16 @@ const handleUpdateAttachmentsList = async (attachList) => {
     emit("updateAttachments", uploadedList.value);
 }
 const handleUploadFile = async (e) => {
+    if(file.value===null){
+        toast('فایل را انتخاب کنید.','danger')
+        return
+    }
     const formData = new FormData();
     formData.append("file", file.value);
     formData.append('status', isDisplayed.value ? 'active' : 'inactive');
+    if (props.attachTitle) {
+        formData.append('title', props.attachTitle);
+    }
     if (title.value) {
         formData.append('title', title.value);
     }
@@ -141,7 +153,9 @@ onMounted(() => {
     } else {
         showSkeleton.value = true
     }
-})
+
+});
+
 </script>
 <template>
     <div class="upload-component">
@@ -159,8 +173,8 @@ onMounted(() => {
             </div> -->
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
-            <input v-if="!simpleUploader" v-model="title" type="text" name="title" placeholder="عنوان">
-            <label v-if="!simpleUploader" class="bg-white cursor-pointer">
+            <input v-if="!simpleUploader" v-model="title"   type="text" name="title" :placeholder="attachTitle? ' عنوان پیوست: ' + attachTitle:'عنوان'">
+            <label v-if="!simpleUploader && displayCheck" class="bg-white cursor-pointer">
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">
             </label>
@@ -168,7 +182,7 @@ onMounted(() => {
                 <i class="icon si-cloud-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
-                <input ref="fileInput" upload="false" @change="handleFileChange" type="file" class="d-none">
+                <input ref="fileInput" upload="false" @change="handleFileChange" :accept="accept" type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                     </div>
@@ -217,6 +231,7 @@ onMounted(() => {
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
             @updateSingleAttachment="handleChangeMediaStatus" @updateListTitle="updateListTitle" />
     </div>
+    <FooterInfo v-if="hasFooterInfo" @deleteSingleAttachment="deleteSingleAttachment"  :attachments="attachments"></FooterInfo>
 </template>
 
 <style scoped lang="scss">
