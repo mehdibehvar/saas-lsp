@@ -120,22 +120,22 @@ $(function () {
 
     initializeSelect2();
     updateRelatedTo($('.related_to'));
-
-    // Rerun scripts after ajax response.
-    $(document).ajaxComplete(function (event, xhr, settings) {
-        if (xhr.responseJSON === undefined || xhr.responseJSON.data.html === undefined) {
-            return;
-        }
-
-        initDatepicker();
-
-        initializeSelect2();
-
-        $('form.coupon-form.new input[name=label]').each(function (index, elm) {
-            $(elm).val(generateCouponCode($(elm).data('name')));
-        });
-    });
 });
+
+function afterLoadTaskModal(data) {
+    let tag = data.tag,
+        target = tag.data('target');
+
+    $(target).html(data.response.data.html);
+
+    initDatepicker();
+
+    initializeSelect2();
+
+    $('form.coupon-form.new input[name=label]').each(function (index, elm) {
+        $(elm).val(generateCouponCode($(elm).data('name')));
+    });
+}
 
 function reloadCurrentTask(data) {
     let tab = $(data.tag).data('tab'),
@@ -161,3 +161,4 @@ function taskAfterFailedAction(data) {
 
 window.reloadCurrentTask = reloadCurrentTask;
 window.taskAfterFailedAction = taskAfterFailedAction;
+window.afterLoadTaskModal = afterLoadTaskModal;
