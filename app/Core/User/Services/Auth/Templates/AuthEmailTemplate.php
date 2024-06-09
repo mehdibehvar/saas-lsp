@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Templates;
 
-use App\Core\Notify\Templates\GeneralEmailNotificationTemplate;
+use App\Core\Notify\Services\Notification\Templates\GeneralEmailNotificationTemplate;
 
 class AuthEmailTemplate extends GeneralEmailNotificationTemplate
 {
