@@ -1,5 +1,5 @@
 <script setup>
-import { defineComponent, onMounted, ref } from 'vue';
+import { defineComponent, onMounted, ref, watch } from 'vue';
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
@@ -36,10 +36,6 @@ const props = defineProps({
     keyName: String,
     hasUploadBtn: false,
     displayCheck:true,
-    attachTitle:String,
-    accept:'',
-    hasFooterInfo:true
-
 })
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -94,9 +90,7 @@ const handleUploadFile = async (e) => {
     const formData = new FormData();
     formData.append("file", file.value);
     formData.append('status', isDisplayed.value ? 'active' : 'inactive');
-    if (props.attachTitle) {
-        formData.append('title', props.attachTitle);
-    }
+
     if (title.value) {
         formData.append('title', title.value);
     }
@@ -135,6 +129,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
             }
             isLoading.value = false;
             handleUpdateAttachmentsList(res.result);
+            file.value=null;
         } else {
             isLoading.value = false;
             uploadPercent.value = 0;
@@ -166,14 +161,9 @@ onMounted(() => {
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
-            <!-- <div v-if="!hasUploadBtn" class="buttons">
-                <button type="button" @click="deleteItem(attachments[0].id)" class="p-1">
-                    <i class="icon si-trash delete-icon text-danger"></i>
-                </button>
-            </div> -->
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
-            <input v-if="!simpleUploader" v-model="title"   type="text" name="title" :placeholder="attachTitle? ' عنوان پیوست: ' + attachTitle:'عنوان'">
+            <input v-if="!simpleUploader" v-model="title"   type="text" name="title" :placeholder="'عنوان'">
             <label v-if="!simpleUploader && displayCheck" class="bg-white cursor-pointer">
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">
@@ -231,7 +221,6 @@ onMounted(() => {
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
             @updateSingleAttachment="handleChangeMediaStatus" @updateListTitle="updateListTitle" />
     </div>
-    <FooterInfo v-if="hasFooterInfo" @deleteSingleAttachment="deleteSingleAttachment"  :attachments="attachments"></FooterInfo>
 </template>
 
 <style scoped lang="scss">
