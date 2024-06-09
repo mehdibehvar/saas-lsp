@@ -1,5 +1,5 @@
 @include('layouts.header')
-
+@routes
 <body
     class="dash-base sidebar-expanded{{ request()->routeIs([
         'hlms.show',

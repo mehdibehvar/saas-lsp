@@ -8,6 +8,7 @@ import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
 import { types } from './static-data/data';
+import { uploadApi } from '../../../assets/js/app/utilities/apiPath';
 defineComponent({
     componenets: {
         Loading,
@@ -71,7 +72,8 @@ const handleUploadFile = async (e) => {
     formData.append("file", file.value);
     formData.append('title', attachment.value.title);
     formData.append('collection_name', types[attachment.value.type].collectionName);
-    uploadUrl.value = `/admin/v3/core/media/store/${props.entityType}/${props.entityId}`;
+    uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store',{ entityType:props.entityType, entityId:props.entityId });
+
     formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
     uploadMedia(formData, uploadUrl.value)
 };

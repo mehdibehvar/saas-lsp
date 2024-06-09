@@ -1,12 +1,11 @@
 <script setup>
-import { defineComponent, onMounted, ref, watch } from 'vue';
+import { defineComponent, onMounted, ref } from 'vue';
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
-import FooterInfo from './FooterInfo.vue';
 import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
