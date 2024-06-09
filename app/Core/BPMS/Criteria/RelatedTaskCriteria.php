@@ -24,9 +24,9 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 class RelatedTaskCriteria implements CriteriaInterface
 {
     public function __construct(
-        private readonly ?int $userId,
-        private readonly ?string $mobile,
-        private readonly ?string $email,
+        private ?int $userId = null,
+        private ?string $mobile = null,
+        private ?string $email = null,
     ) {
     }
 

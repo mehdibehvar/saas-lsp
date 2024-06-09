@@ -2,7 +2,6 @@
 
 namespace App\Core\BPMS\Listeners;
 
-use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Repositories\WorkflowStateRepository;
 use Illuminate\Support\Facades\Log;

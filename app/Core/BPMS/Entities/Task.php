@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -72,6 +72,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon               $created_at
  * @property Carbon               $updated_at
  * @property Carbon               $deleted_at
+ *
  * @property ?User                $owner
  * @property ?User                $creator
  * @property ?User                $user
@@ -83,7 +84,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Collection<Followup> $followups
  *
  * Accessor
- * @property string $username
+ * @property-read string $username
  *
  * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
