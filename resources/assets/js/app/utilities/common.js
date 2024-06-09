@@ -20,6 +20,7 @@ const handleMessageEvent = (e) => {
     if (e.origin !== e.data.origin) {
         return;
     } else if (e.data.token) {
+        Cookies.remove("token");
         Cookies.set("token", e.data.token);
     }
 };

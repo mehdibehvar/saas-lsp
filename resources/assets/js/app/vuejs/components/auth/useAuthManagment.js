@@ -19,6 +19,7 @@ export const useAuthManagment = (
             startLoading(btnRef.value);
             const response = await post(url, data);
             if (response.status) {
+                Cookies.remove("token");
                 Cookies.set("token", response.result.auth.token, {
                     expires: expireAt,
                     domain: lspDomain,
@@ -45,6 +46,7 @@ export const useAuthManagment = (
             startLoading(btnRef.value);
             const response = await put(url, data);
             if (response.status) {
+                Cookies.remove("token");
                 Cookies.set("token", response.result.auth.token, {
                     expires: expireAt,
                     domain: lspDomain,
