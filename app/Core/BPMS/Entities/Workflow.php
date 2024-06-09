@@ -21,6 +21,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -60,7 +61,7 @@ use Illuminate\Support\Carbon;
  * @property Collection<Task>             $tasks
  * @property Collection<FailureReason>    $failureReasons
  */
-class Workflow extends BaseModel
+class Workflow extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;

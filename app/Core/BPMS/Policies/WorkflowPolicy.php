@@ -6,12 +6,11 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
-use App\Models\BaseModel;
 use App\Models\Contracts\BaseModelContract;
 
 class WorkflowPolicy extends Policy
 {
-    protected string $module = 'crm';
+    protected string $module = 'bpms';
 
     public function canInsertTasks(?User $user, Workflow $workflow)
     {

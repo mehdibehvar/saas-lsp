@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;

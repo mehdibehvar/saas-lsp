@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Actions;
 
 use App\Core\AutoAction\Contracts\Action;
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
