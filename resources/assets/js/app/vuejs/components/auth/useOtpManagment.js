@@ -29,7 +29,7 @@ export const useOtpManagment = () => {
             const response = await post(authApi.SENDTOKEN, { unique_key: uniqueKey });
             if (response.status) {
                 endLoading(reSendTokenBtnRef.value);
-                toast("کد مجددا ارسال شد");
+                toast("کد ورود، مجددا ارسال شد");
                 countDownTimer.value=120;
                 isBtnDisabled.value=true;
                 startCountDown();

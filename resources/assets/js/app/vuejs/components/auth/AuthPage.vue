@@ -70,6 +70,7 @@ const currentInitial=Cookies.get('currentCard')?Cookies.get('currentCard'):"prio
 const currentCard = ref(currentInitial);
 const prevCard = ref('priority_one_card');
 let otpHelp = ref('');
+const defaultError = 'متاسفانه مشکلی پیش آمده است. لطفا مجدد تلاش کنید.';
 
 const getAuthSetting = async () => {
     try {
@@ -86,12 +87,13 @@ const getAuthSetting = async () => {
             }
 
         } else {
-            toast('خطایی رخ داده', 'danger');
+            const err = response.message.text ? response.message.text : defaultError;
+            toast(err, 'danger');
             isLoading.value = false;
         }
     } catch (error) {
         isLoading.value = false;
-        toast('خطایی رخ داده');
+        toast(defaultError);
         console.log(error);
     }
 };

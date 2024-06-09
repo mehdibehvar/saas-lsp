@@ -68,7 +68,7 @@ onUnmounted(()=>{
 </script>
 
 <template>
-    <Form class="card wizard-item">
+    <Form autocomplete="off" class="card wizard-item">
         <div class="header d-flex align-items-center">
             <Button text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard)" iconClass="si-arrow-right-r mb-0  fs-20"></Button>
         </div>

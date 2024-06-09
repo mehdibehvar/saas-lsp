@@ -52,7 +52,7 @@ onMounted(()=>{
 </script>
 
 <template>
-    <Form  @submit="(values) => handleSubmitForm(values)" 
+    <Form autocomplete="off" @submit="(values) => handleSubmitForm(values)" 
         @invalid-submit="onInvalidSubmit" 
         :validation-schema="schema"
         class="card">
