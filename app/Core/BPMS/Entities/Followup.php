@@ -75,7 +75,7 @@ class Followup extends BaseModel
     protected function description(): Attribute
     {
         return Attribute::make(
-            get: static function (): string {
+            get: function (): string {
                 if ($this->result) {
                     return $this->result;
                 }
