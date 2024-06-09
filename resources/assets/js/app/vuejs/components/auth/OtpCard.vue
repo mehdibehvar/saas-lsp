@@ -43,6 +43,8 @@ const handleSubmit = async () => {
                toast("تایید شد"); 
                return
             }
+
+            Cookies.remove("token");
             Cookies.set("token", response.result.auth.token,{expires: expireAt,domain:lspDomain});
             endLoading(submitVerifFormBtn.value);
             postData(clientIframe,{token:response.result.auth.token,origin:lspOrigin},props.clientUrl)   
