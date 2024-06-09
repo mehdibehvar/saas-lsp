@@ -1,5 +1,4 @@
-<div class="content tab-content {{ isset($tab) && $tab === 'register' ? 'active' : '' }}"
-     action="{{ safe_route('auth.register') }}" autocomplete="off" id="register-form"
+<form class="content tab-content " action="{{ route('auth.register') }}" autocomplete="off" id="register-form"
       method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
@@ -48,5 +47,5 @@
         </div>
     @endif
 
-    @relativeInclude('_submit-btn', ['content' => '<span>عضویت در سایت</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitRegisterForm'])
-</div>
+    @relativeInclude('_submit-btn', ['content' => '<span>ثبت نام</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitRegisterForm','btn_id'=>'submit_regis_btn'])
+</form>

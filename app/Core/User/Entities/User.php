@@ -46,6 +46,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
+use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
@@ -61,6 +62,7 @@ use App\Modules\Shop\Entities\Order as ShopOrder;
 use App\Modules\Support\Entities\Reply;
 use Creativeorange\Gravatar\Facades\Gravatar;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -147,7 +149,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     protected $hidden = ['password'];
 
     protected $dates = [
-        'user_registered',
+        'user_registered'
     ];
 
     protected $casts = [
@@ -173,10 +175,12 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     ];
 
     protected $appends = [
-        'full_name'
+        'full_name',
+        'mobile_verified',
+        'email_verified',
     ];
 
-    public static function new(array $data): self
+    public static function new (array $data): self
     {
         $createdUser = self::query()
             ->create([
@@ -332,7 +336,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         ]);
     }
 
-    public function hasPosition(array|string $positionName): bool
+    public function hasPosition(array | string $positionName): bool
     {
         if (\is_array($positionName)) {
             $positionIds = Position::query()->whereIn('name_en', $positionName)->pluck('id')->toArray();
@@ -497,14 +501,28 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         $this->save();
     }
 
-    public function mobileVerified(): bool
+    /**
+     * Get the user's first name.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function mobileVerified(): Attribute
     {
-        return $this->meta['mobile_verified'] ?? false;
+        return Attribute::make(
+            get: fn($value) => $this->meta['mobile_verified'] ?? false,
+        );
     }
 
-    public function emailVerified(): bool
+    /**
+     * Get the user's first name.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute
+     */
+    protected function emailVerified(): Attribute
     {
-        return $this->meta['email_verified'] ?? false;
+        return Attribute::make(
+            get: fn($value) => $this->meta['email_verified'] ?? false,
+        );
     }
 
     public function hasRole(array|string $role, $operator = 'or'): bool

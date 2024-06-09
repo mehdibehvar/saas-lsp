@@ -19,7 +19,6 @@ namespace App\Modules\HLMS\Entities;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Models\BaseModel;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
 use App\Modules\HLMS\Enums\CourseStatus;
@@ -31,6 +30,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
@@ -191,9 +191,9 @@ class Course extends BaseModel
             'modules.lessons.sections' => static function ($query): void {
                 $query->where('is_active', '=', 1);
             },
-            'logs' => static function ($query): void {
-                $query->where('user_id', '=', UserService::userId());
-            },
+            'logs' => function ($query) {
+                $query->where('user_id', '=', Auth::user()->id);
+            }
         ]);
     }
 

@@ -35,12 +35,12 @@ use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class WorkflowController
 {
@@ -124,7 +124,7 @@ class WorkflowController
             'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
         ]);
 
-        $workflow->created_by ??= UserService::userId();
+        $workflow->created_by ??= Auth::user()->id;
         $workflow->type                       = $data['type'];
         $workflow->name_fa                    = $data['name_fa'];
         $workflow->name_en                    = $data['name_en'];

@@ -24,7 +24,6 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\User\Facades\UserService;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Organization\Entities\OrganizationResource;
 use App\Modules\Support\Entities\Community;
@@ -39,6 +38,7 @@ use App\Modules\Support\Events\TopicLiked;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TopicController
@@ -52,7 +52,7 @@ class TopicController
 
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topics = (new TopicsFilter())
             ->withCount('replies')
             ->with(['creator', 'attachments', 'community', 'lastReplier', 'resolver'])
@@ -77,7 +77,7 @@ class TopicController
 
     public function screen(Topic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
 
         $topic->addViews()->save();
@@ -132,7 +132,7 @@ class TopicController
             return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
         }
 
-        $user = UserService::user();
+        $user = Auth::user();
         $data = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
             'content', 'is_anonymous', 'section',
@@ -194,14 +194,14 @@ class TopicController
     {
         $topic->delete();
 
-        event(new TopicDeleted($topic, UserService::user()));
+        event(new TopicDeleted($topic, Auth::user()));
 
         return JsonResponse::success("تاپیک {$topic->title} حذف شد.");
     }
 
     public function close(Topic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topic->close($user)->save();
 
         event(new TopicClosed($topic, $user));
@@ -211,7 +211,7 @@ class TopicController
 
     public function like(Topic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $isLiked = StoreLike::store($user, $topic);
         $html = WebResponse::view(
             'Component::like',

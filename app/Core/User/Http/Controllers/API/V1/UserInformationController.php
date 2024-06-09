@@ -20,7 +20,6 @@ namespace App\Core\User\Http\Controllers\API\V1;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\UserMeResourceCollection;
 use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
@@ -32,6 +31,7 @@ use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserInformationController extends Controller
 {
@@ -45,7 +45,7 @@ class UserInformationController extends Controller
     public function getCurrentUserData()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $user->load(['employee.position']);
 
         $avatar                 = resolve(Avatar::class);

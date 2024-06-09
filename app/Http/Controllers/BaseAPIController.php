@@ -4,28 +4,14 @@ namespace App\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Criteria\RequestCriteria;
-use App\Helpers\ResponseBuilder;
 use App\Http\Requests\BaseSignalRequest;
 use App\Models\BaseModel;
-use App\Transformers\BaseTransformer;
 use App\Transformers\KeyValTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use App\Repositories\BaseRepository;
 
-class BaseAPIController extends Controller
+class BaseAPIController extends BaseController
 {
-    protected BaseRepository $repository;
-    protected BaseTransformer $transformer;
-    protected ResponseBuilder $response;
-
-    public function __construct(BaseRepository $repository, BaseTransformer $transformer)
-    {
-        $this->repository = $repository;
-        $this->transformer = $transformer;
-        $this->response = new ResponseBuilder(resolve(Request::class));
-    }
-
     public function index(Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
@@ -62,10 +48,5 @@ class BaseAPIController extends Controller
         $user->toggleReactionOn($model, $request->type, $request->value);
 
         return $this->response->success();
-    }
-
-    public function getRepository(): BaseRepository
-    {
-        return $this->repository;
     }
 }

@@ -11,7 +11,6 @@ use App\Core\Quiz\Http\Transformers\AnswersheetListTransformer;
 use App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer;
 use App\Core\Quiz\Services\AnswersheetService;
 use App\Core\Quiz\Validators\AnswersheetValidator;
-use App\Core\User\Facades\UserService;
 use App\Helpers\DynamicRepo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;

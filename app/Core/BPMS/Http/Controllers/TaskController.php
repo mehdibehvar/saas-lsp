@@ -23,6 +23,7 @@ use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
+use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;
@@ -31,10 +32,10 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
@@ -49,7 +50,7 @@ class TaskController
 
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
-        $currentUser  = UserService::user();
+        $currentUser  = Auth::user();
         $taskPriority = TaskPriority::cases();
         $user         = User::query()->find($request->get('user'));
         $html         = WebResponse::viewRender(
@@ -84,13 +85,12 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-
     public function create(Workflow $workflow, Task     $task, Request  $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
 
         /** @var User $currentUser */
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
         $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
         $user   = TaskUtility::findUser(
             $mobile,
@@ -114,7 +114,7 @@ class TaskController
     {
         $beforeUpdate = clone $task;
         $validator    = TaskValidator::validateOrFail($request->all());
-        $currentUser  = UserService::user();
+        $currentUser  = Auth::user();
 
         $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
         $user   = TaskUtility::findUser(
@@ -141,14 +141,14 @@ class TaskController
     public function insert(Workflow $workflow, Request $request)
     {
         $validator = ImportBulkTasksValidator::validateOrFail($request->all());
-        $user      = UserService::user();
+        $user      = Auth::user();
         $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
             ->getRows()
             ->all();
 
         $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
-        $importerState = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
-        $messages = $this->taskManager->generateImportMessages($importerState);
+        $importerState   = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
+        $messages        = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
     }

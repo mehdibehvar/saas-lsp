@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Services\AccessVerifier\Verifiers\Api;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
 use Illuminate\Http\Request;

@@ -2,11 +2,11 @@
 
 namespace App\Core\Comment\Http\Filters;
 
-use App\Core\User\Facades\UserService;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Contracts\EntityFilter;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class CommentFilter extends EntityFilter
 {
@@ -59,7 +59,7 @@ class CommentFilter extends EntityFilter
 
     public function isMine(): static
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $this->query->where('author_id', $user->id)->orWhere('author_email', $user->email);
         return $this;
     }

@@ -18,9 +18,9 @@ declare(strict_types = 1);
 namespace App\Services\AccessVerifier\Verifiers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Facades\UserService;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class GuestUserDenieder extends BaseVerifier
 {
@@ -31,7 +31,7 @@ class GuestUserDenieder extends BaseVerifier
 
     public function verify(Request $request): AccessResponse
     {
-        if (!UserService::check($this->guard)) {
+        if (!Auth::check()) {
             return AccessResponse::deny('شما وارد نشده اید!', 'auth.login.form');
         }
 

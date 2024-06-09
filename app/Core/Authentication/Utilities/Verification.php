@@ -8,10 +8,10 @@ class Verification
 {
     public static function verifyUserInput(User $user, $input): void
     {
-        if (is_valid_email($input) && !$user->emailVerified()) {
+        if (is_valid_email($input) && !$user->email_verified) {
             $user->verifyEmail()->save();
         }
-        if (is_valid_mobile($input) && !$user->mobileVerified()) {
+        if (is_valid_mobile($input) && !$user->mobile_verified) {
             $user->verifyMobile()->save();
         }
     }

@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -12,6 +11,7 @@ use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Validators\ApplyCouponValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CouponController extends Controller
 {
@@ -23,8 +23,8 @@ class CouponController extends Controller
         }
 
         try {
-            $coupon = (new CouponApplier($cart, $validator->get('coupon'), UserService::user()))->apply();
-        } catch (CouponApplierException $e) {
+           $coupon = (new CouponApplier($cart, $validator->get('coupon'), Auth::user()))->apply();
+        }catch (CouponApplierException $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 
@@ -39,7 +39,7 @@ class CouponController extends Controller
         $cart->save();
         $cart->items()->update(['coupon_id' => null]);
 
-        event(new CouponUnapplied($coupon, $cart, UserService::user()));
+        event(new CouponUnapplied($coupon, $cart, Auth::user()));
 
         return JsonResponse::success('کدتخفیف حذف شد.');
     }

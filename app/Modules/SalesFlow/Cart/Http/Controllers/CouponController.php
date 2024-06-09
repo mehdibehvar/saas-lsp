@@ -19,7 +19,6 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -29,6 +28,7 @@ use App\Modules\SalesFlow\Cart\Http\Filters\CouponFilter;
 use App\Modules\SalesFlow\Cart\Validators\CouponValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class CouponController
 {
@@ -67,7 +67,7 @@ class CouponController
             - ($coupon->paidCarts()->count() + $coupon->paidItems()->count());
 
         $data = new CouponData(
-            UserService::userId(),
+            Auth::user()->id,
             $validator->get('label'),
             CouponType::from($validator->get('type')),
             (int) $validator->get('value'),

@@ -32,7 +32,6 @@ use App\Core\Notify\Strategies\Sms\SmsContext;
 use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
 use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Core\User\Utilities\UserPosition;
 use App\Exceptions\LSPInvalidData;
 use App\MenuProcessor;
@@ -125,11 +124,11 @@ if (!function_exists('to_jalali_date')) {
 if (!function_exists('has_min_access')) {
     function has_min_access(RoleLevel $roleLevel, string $module, ?User $user = null): bool
     {
-        $user ??= UserService::user();
+        $user ??= Auth::user();
         $userPermissions = collect($user->permissions);
 
         $filteredPermission = $userPermissions->filter(static function ($item) use ($module) {
-            list($currentModule, $currentPermission) = explode(':', $item);
+            [$currentModule, $currentPermission] = explode(':', $item);
             if ($currentModule === $module) {
                 return $item;
             }
@@ -137,7 +136,7 @@ if (!function_exists('has_min_access')) {
 
         $modulePermissions = [];
         foreach ($filteredPermission as $permission) {
-            list($moduleName, $permissionName) = explode(':', $permission);
+            [$moduleName, $permissionName] = explode(':', $permission);
 
             $modulePermissions[] = $permissionName;
         }
@@ -167,7 +166,7 @@ if (!function_exists('modules')) {
 if (!function_exists('has_access')) {
     function has_access(string $permission, string $module, User $user = null): bool
     {
-        $user ??= UserService::user();
+        $user ??= Auth::user();
         if (null === $user) {
             return false;
         }
@@ -337,6 +336,7 @@ if (!function_exists('get_cookie_domain')) {
     }
 }
 
+###################### TODO: should remove! ##################
 if (!function_exists('get_user_login_fields')) {
     function get_user_login_fields()
     {
@@ -403,6 +403,7 @@ if (!function_exists('auth_label')) {
         return implode(' یا ', $labels);
     }
 }
+###################### TODO: should remove! ##################
 
 if (!function_exists('do_shortcode')) {
     function do_shortcode(?string $content): string

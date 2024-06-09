@@ -26,12 +26,12 @@ use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\SuperType\Entities\SuperType;
-use App\Core\User\Facades\UserService;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use App\Modules\OKB\Validators\OKBTopicValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class OKBTopicController
@@ -45,7 +45,7 @@ class OKBTopicController
 
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $user        = Auth::user();
         $customTypes = SuperType::query()
             ->where('entity_type', '=', OKBTopic::class)
             ->get();
@@ -70,7 +70,7 @@ class OKBTopicController
 
     public function screen(OKBTopic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
         $topic->increaseViewsCountByOne();
         $topic->document = $topic->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
@@ -110,8 +110,8 @@ class OKBTopicController
     public function createOrUpdate(Request $request, OKBTopic $topic)
     {
         $topicValidator = OKBTopicValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $data = $topicValidator->only([
+        $user           = Auth::user();
+        $data           = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
             'content', 'is_public', 'section',
             'super_type', 'unique_id'
@@ -158,7 +158,7 @@ class OKBTopicController
 
     public function close(OKBTopic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topic->close($user)->save();
 
         return JsonResponse::success('تاپیک با موفقیت بسته شد.');
@@ -166,7 +166,7 @@ class OKBTopicController
 
     public function like(OKBTopic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         StoreLike::store($user, $topic);
         $html = WebResponse::view(
             'Component::like',

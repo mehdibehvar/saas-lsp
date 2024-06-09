@@ -20,7 +20,6 @@ namespace App\Modules\Marketing\Campaign\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\ShortLink\Enums\ShortLinkSource;
-use App\Core\User\Facades\UserService;
 use App\Modules\Marketing\Campaign\DTOs\CampaignData;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\Campaign\Events\CampaignUpdated;
@@ -29,6 +28,7 @@ use App\Modules\Marketing\Campaign\Validators\CampaignValidator;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CampaignController
 {
@@ -72,7 +72,7 @@ class CampaignController
         $beforeUpdate = clone $campaign;
         $campaign->prepareCampaign($data)->save();
         if (!$campaign->wasRecentlyCreated) {
-            event(new CampaignUpdated($campaign, $beforeUpdate, UserService::user()));
+            event(new CampaignUpdated($campaign, $beforeUpdate, Auth::user()));
         }
 
         return JsonResponse::success(

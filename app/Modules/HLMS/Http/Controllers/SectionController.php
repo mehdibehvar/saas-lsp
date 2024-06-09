@@ -5,11 +5,11 @@ namespace App\Modules\HLMS\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Quiz\Entities\Quiz;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Validators\SectionValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SectionController
 {
@@ -39,7 +39,7 @@ class SectionController
         ]);
         $inCourseScreen = !$section->exists;
 
-        $section->created_by = UserService::userId();
+        $section->created_by = Auth::user()->id;
         $section->lesson_id = $data['lesson_id'];
         $section->name_en = $data['name_en'];
         $section->name_fa = $data['name_fa'];
