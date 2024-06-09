@@ -1,16 +1,16 @@
 <script setup>
-import { defineComponent, onMounted, ref, watch } from 'vue';
+import { defineComponent, onMounted, ref } from 'vue';
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
-import FooterInfo from './FooterInfo.vue';
 import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
 import UploadedFile from './UploadedFile.vue';
+import { uploadApi } from '../../../assets/js/app/utilities/apiPath';
 defineComponent({
     componenets: {
         Loading,
@@ -62,6 +62,7 @@ const handleDrop = (event) => {
     }
 };
 const handleFileChange = (event) => {
+    console.log(event.target.files[0]);
     setFile(event.target.files[0]);
     if (!props.hasUploadBtn) {
         handleUploadFile();
@@ -101,13 +102,13 @@ const handleUploadFile = async (e) => {
         formData.append('key_name', props.keyName);
     }
     if (props.uniqueId) {
-        uploadUrl.value = '/admin/v3/core/media/store-fake';
+        uploadUrl.value = uploadApi('core.media.api.admin.v3.media.fake_store');
         formData.append("unique_id", props.uniqueId);
         showSkeleton.value = false
         uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
         return;
     } else {
-        uploadUrl.value = `/admin/v3/core/media/store/${props.entityType}/${props.entityId}`;
+        uploadUrl.value =uploadApi('core.media.api.admin.v3.media.store',{ entityType:props.entityType, entityId:props.entityId });
     }
     formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
     uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
@@ -129,7 +130,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
             }
             isLoading.value = false;
             handleUpdateAttachmentsList(res.result);
-            file.value=null;
+            // file.value=null;
         } else {
             isLoading.value = false;
             uploadPercent.value = 0;
