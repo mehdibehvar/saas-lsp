@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,6 +24,7 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -50,6 +51,8 @@ use Illuminate\Support\Carbon;
  * @property ?User           $referTo
  * @property WorkflowState   $currentState
  * @property WorkflowState   $nextState
+ * Accessors
+ * @property-read string $description
  */
 class Followup extends BaseModel
 {
@@ -69,17 +72,21 @@ class Followup extends BaseModel
 
     protected $dates = ['next_followup_date'];
 
-    public function description(): string
+    protected function description(): Attribute
     {
-        if ($this->result) {
-            return $this->result;
-        }
+        return Attribute::make(
+            get: static function (): string {
+                if ($this->result) {
+                    return $this->result;
+                }
 
-        if ($this->type->isNotice()) {
-            return $this->payload['content'] ?? '';
-        }
+                if ($this->type->isNotice()) {
+                    return $this->payload->get('content', '');
+                }
 
-        return '';
+                return '';
+            },
+        );
     }
 
     public function creator(): BelongsTo

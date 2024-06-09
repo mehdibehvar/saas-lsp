@@ -33,7 +33,7 @@ class FollowupTransformer extends BaseResourceTransformer
             'creator_avatar'          => $this->resource->creator->avatar_url       ?? Vite::asset(config('workflow.default_avatar_url')),
             'workflow_name'           => $this->resource->task?->workflow?->name_fa ?? '',
             'task_entity_title'       => $this->resource->task?->entity_title       ?? '',
-            'description'             => $this->resource->description(),
+            'description'             => $this->resource->description,
             'task_changes_log'        => (array) TaskChangeLogTransformer::make(
                 $this->request,
                 (object) $this->resource->payload

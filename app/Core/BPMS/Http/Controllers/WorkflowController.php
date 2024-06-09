@@ -46,8 +46,7 @@ class WorkflowController
 {
     public function __construct(
         private MediaService $mediaService
-    )
-    {
+    ) {
     }
 
     public function list(Request $request)
@@ -119,20 +118,16 @@ class WorkflowController
     public function createOrUpdate(Request $request, Workflow $workflow)
     {
         $validator = WorkflowValidator::validateOrFail($request->all());
-        $data      = $validator->only([
-            'type', 'allowed_initiators', 'workflow_manager', 'prevent_duplicates',
-            'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
-        ]);
-
+        $duplicateTaskPossible = $validator->get('prevent_duplicates', false);
         $workflow->created_by ??= Auth::user()->id;
-        $workflow->type                       = $data['type'];
-        $workflow->name_fa                    = $data['name_fa'];
-        $workflow->name_en                    = $data['name_en'];
-        $workflow->max_duration               = $data['max_duration'] * 3600;
-        $workflow->workflow_manager           = $data['workflow_manager'];
-        $workflow->allowed_initiators         = $data['allowed_initiators'] ?? [];
-        $workflow->merge_finals_in_one_column = isset($data['merge_finals_in_one_column']);
-        $workflow->prevent_duplicates         = isset($data['prevent_duplicates']);
+        $workflow->type                       = $validator->get('type');
+        $workflow->name_fa                    = $validator->get('name_fa');
+        $workflow->name_en                    = $validator->get('name_en');
+        $workflow->max_duration               = $validator->get('max_duration');
+        $workflow->workflow_manager           = $validator->get('workflow_manager');
+        $workflow->allowed_initiators         = $validator->get('allowed_initiators');
+        $workflow->merge_finals_in_one_column = $validator->get('merge_finals_in_one_column', false);
+        $workflow->prevent_duplicates         = !$duplicateTaskPossible;
         $workflow->save();
 
         if ($validator->get('unique_id')) {
