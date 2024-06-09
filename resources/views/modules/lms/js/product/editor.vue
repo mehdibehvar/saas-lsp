@@ -256,7 +256,7 @@
   </section>
   <cp-heading-modal ref="heading-modal"/>
   <cp-chapter-modal ref="chapter-modal"/>
-  <cp-attachment-modal ref="attachment-modal"/>
+  <cp-attachment-modal ref="attachment-modal" :id="productId.toString()" />
   <cp-item-modal ref="item-modal"/>
   <cp-kata-modal ref="kata-modal"/>
 </template>

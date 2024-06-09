@@ -6,6 +6,7 @@ import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
+import FooterInfo from './FooterInfo.vue';
 import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
@@ -91,7 +92,6 @@ const handleUploadFile = async (e) => {
     const formData = new FormData();
     formData.append("file", file.value);
     formData.append('status', isDisplayed.value ? 'active' : 'inactive');
-
     if (title.value) {
         formData.append('title', title.value);
     }
@@ -227,6 +227,7 @@ onMounted(() => {
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
             @updateSingleAttachment="handleChangeMediaStatus" @updateListTitle="updateListTitle" />
     </div>
+    <FooterInfo v-if="hasFooterInfo" @deleteSingleAttachment="deleteSingleAttachment"  :attachments="attachments"></FooterInfo>
 </template>
 
 <style scoped lang="scss">
