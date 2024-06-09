@@ -91,7 +91,7 @@ export const Utils = {
                     }else{
                         $(ajaxForm.form.data("target"))
                         .css("opacity", 1)
-                        .html(response.data.html);
+                        .html(response.data.html ?? response.data.data.html);
                     }
 
                     break;
@@ -99,7 +99,7 @@ export const Utils = {
                     Utils.closeAllModals();
                     $(ajaxForm.form.data("target"))
                         .css("opacity", 1)
-                        .append(response.data.html);
+                        .append(response.data.html ?? response.data.data.html);
                     break;
                 case "wizard":
                     ajaxForm.form.closest(".wizard-item").hide().fadeOut();
@@ -292,7 +292,7 @@ export const Utils = {
                             }, 700);
                             break;
                         case "replace":
-                            target.html(response.data.html);
+                            target.html(response.data.html ?? response.data.data.html);
                             target.trigger("change");
                             if (
                                 target.hasClass("modal") &&
@@ -302,7 +302,7 @@ export const Utils = {
                             }
                             break;
                         case "append":
-                            target.append(response.data.html);
+                            target.append(response.data.html ?? response.data.data.html);
                             target.trigger("change");
                             break;
                         case "like":
@@ -324,7 +324,7 @@ export const Utils = {
                                 tag.find(".bubble").removeClass(
                                     "bubble-motion"
                                 );
-                                target.html(response.data.html);
+                                target.html(response.data.html ?? response.data.data.html);
                             }, 800);
                             break;
                         case "bookmark":
