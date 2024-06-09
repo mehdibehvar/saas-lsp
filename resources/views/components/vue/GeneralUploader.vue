@@ -1,5 +1,5 @@
 <script setup>
-import { defineComponent, onMounted, ref } from 'vue';
+import { defineComponent, onMounted, ref, watch } from 'vue';
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
@@ -162,11 +162,6 @@ onMounted(() => {
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
-            <!-- <div v-if="!hasUploadBtn" class="buttons">
-                <button type="button" @click="deleteItem(attachments[0].id)" class="p-1">
-                    <i class="icon si-trash delete-icon text-danger"></i>
-                </button>
-            </div> -->
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
             <input v-if="!simpleUploader" v-model="title"   type="text" name="title" :placeholder="'عنوان'">
@@ -227,7 +222,6 @@ onMounted(() => {
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
             @updateSingleAttachment="handleChangeMediaStatus" @updateListTitle="updateListTitle" />
     </div>
-    <FooterInfo v-if="hasFooterInfo" @deleteSingleAttachment="deleteSingleAttachment"  :attachments="attachments"></FooterInfo>
 </template>
 
 <style scoped lang="scss">
