@@ -46,9 +46,9 @@ class FollowupPayloadObject implements Arrayable
         return $this;
     }
 
-    public function get(string $key): mixed
+    public function get(string $key, mixed $default = null): mixed
     {
-        return $this->additionalData[$key] ?? null;
+        return $this->additionalData[$key] ?? $default;
     }
 
     public function toArray()
