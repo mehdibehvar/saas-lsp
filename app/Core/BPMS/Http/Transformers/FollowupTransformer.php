@@ -36,11 +36,11 @@ class FollowupTransformer extends BaseResourceTransformer
             'description'             => $this->resource->description,
             'task_changes_log'        => (array) TaskChangeLogTransformer::make(
                 $this->request,
-                (object) $this->resource->payload
+                $this->resource->payload
             ),
             'duplicated_request_data' => (array) DuplicatedRequestDataTransformer::make(
                 $this->request,
-                (object) $this->resource->payload
+                $this->resource->payload
             ),
             'channel'                 => $this->resource->channel,
             'type'                    => $this->resource->type,

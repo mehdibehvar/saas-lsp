@@ -17,10 +17,11 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Http\Transformers;
 
+use App\Core\BPMS\Entities\ValueObjects\FollowupPayloadObject;
 use App\Http\Resources\BaseResourceTransformer;
 
 /**
- * @property array $resource
+ * @property FollowupPayloadObject $resource
  */
 class TaskChangeLogTransformer extends BaseResourceTransformer
 {
