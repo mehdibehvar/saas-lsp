@@ -21,6 +21,7 @@ use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Repositories\Contracts\MediaRepository;
 use App\Core\Media\Repositories\MediaLibraryRepository;
+use App\Core\Media\Services\Contracts\MediaConfigService;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Services\Contracts\Security\Cleaners\ExifDataCleanerService;
 use App\Core\Media\Services\Contracts\Security\Cleaners\RandomPixelCleanerService;
@@ -37,6 +38,7 @@ use App\Core\Media\Services\Contracts\Security\Validators\GenerateByImagickValid
 use App\Core\Media\Services\Contracts\Security\Validators\GetImageSizeValidatorService;
 use App\Core\Media\Services\Contracts\Security\Validators\IsUploadedFileValidatorService;
 use App\Core\Media\Services\Contracts\Security\Validators\NullByteInFileNameValidatorService;
+use App\Core\Media\Services\MediaLibrary\MediaLibraryConfigServiceManager;
 use App\Core\Media\Services\MediaLibrary\MediaLibraryServiceManager;
 use App\Core\Media\Services\Security\Cleaners\ExifDataCleaner;
 use App\Core\Media\Services\Security\Cleaners\RandomPixelCleaner;
@@ -69,6 +71,7 @@ class MediaServiceProvider extends ServiceProvider
         // Media
         $this->app->bind(MediaRepository::class, MediaLibraryRepository::class);
         $this->app->bind(MediaService::class, MediaLibraryServiceManager::class);
+        $this->app->bind(MediaConfigService::class, MediaLibraryConfigServiceManager::class);
         $this->app->bind(MediaEntityContract::class, MediaLibrary::class);
 
         // Security

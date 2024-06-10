@@ -21,7 +21,8 @@ class ClearAllMediaDTO
 {
     public function __construct(
         private readonly string $entityType,
-        private readonly int $entityId
+        private readonly int $entityId,
+        private readonly bool $checkAccess = true
     ) {
     }
 
@@ -33,5 +34,10 @@ class ClearAllMediaDTO
     public function getEntityId(): int
     {
         return $this->entityId;
+    }
+
+    public function getCheckAccess(): bool
+    {
+        return $this->checkAccess;
     }
 }

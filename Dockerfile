@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y \
     git \
     gifsicle \
     jpegoptim \
+    libgmp-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     libonig-dev \
@@ -42,7 +43,7 @@ RUN chmod +x install_extensions.sh && \
 
 # Install PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp --with-xpm \
-    && docker-php-ext-install mbstring zip exif pcntl gd gmp
+    && docker-php-ext-install mbstring zip exif pcntl gd gmp bcmath
 
 # Install PECL extensions
 RUN pecl install imagick \

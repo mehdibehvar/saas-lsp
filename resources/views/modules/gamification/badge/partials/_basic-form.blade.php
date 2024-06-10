@@ -41,10 +41,9 @@
                 <div class="col-lg-6 col-12" id="app">
                     <v-uploader
                     :simple-uploader="true"
-                    :has-drop-zone="false"
                     unique-id="{{ $unique_id }}"
                     uploader-text="تصویر ایکون"
-                    collection-name="documents">
+                    collection-name="logo">
                     </v-uploader>
                     <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                 </div>

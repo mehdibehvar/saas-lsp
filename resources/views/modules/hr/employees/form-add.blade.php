@@ -109,12 +109,17 @@
                                         :simple-uploader="true"
                                         entity-type="users"
                                         entity-id="{{  $employee['user']->id}}"
-                                        collection-name="images"
+                                        collection-name="avatar"
                                         uploader-text="تصویر پرسنلی">
                                     </v-uploader>
                                 @else
-                                    <v-uploader :simple-uploader="true" :has-drop-zone="false"
-                                        unique-id="{{ $unique_id }}" uploader-text="تصویر پرسنلی">
+                                    <v-uploader
+                                        :simple-uploader="true"
+                                        :has-drop-zone="false"
+                                        unique-id="{{ $unique_id }}"
+                                        uploader-text="تصویر پرسنلی"
+                                        collection-name="avatar"
+                                    >
                                     </v-uploader>
                                     <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                                 @endif
