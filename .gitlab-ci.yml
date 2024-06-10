@@ -1,150 +1,421 @@
 variables:
-  GIT_CLEAN_FLAGS: none # disable git clean
+    GIT_CLEAN_FLAGS: none # disable git clean
 
 stages:
-  - Build
-  - Deploy
+    - Build
+    - LinterCore
+    - LinterModule
+    - LinterMergeRequest
+    - Test
+    - Deploy
+
+.dev_default:
+    when: manual
+    only:
+        - develop
+    tags:
+        - planet_develop
 
 ##################################################################################
-##                               Staging Pipeline                               ##
+##                               Develop Pipeline                               ##
 ##################################################################################
 
-Build Base-Image (STG):
-  stage: Build
-  when: manual
-  only:
-    - develop
-  tags:
-    - staging-server-1
-  script:
-    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
-    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
-    - docker image ls | grep lsp_base_image
-    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
+##                               Build State                                    ##
+Build Base-Image (DEV):
+    stage: Build
+    extends: .dev_default
+    script:
+        - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
+        - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
+        - docker image ls | grep lsp_base_image
+        - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
 
-Deployment (STG):
-  stage: Deploy
-  when: manual
-  only:
-    - develop
-  tags:
-    - staging-server-1
-  before_script:
-    - chmod +x pre_config.sh entrypoint.sh post_config.sh
-    - ./pre_config.sh
-    - sed -i 's|http://localhost:8080|https://dev.loghman.solutions|g' .env
-    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_lsp|g' .env
-    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
-    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
-    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
-    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
-  script:
-    - docker compose up -d
-  after_script:
-    - ./post_config.sh
-    - docker compose exec -T app php artisan migrate:fresh --seed
-    - docker compose ps
+Build Frontend (DEV):
+    stage: Build
+    extends: .dev_default
+    script:
+        - docker compose exec -T node npm install
+        - docker compose exec -T node npm run build
 
-##################################################################################
-##                               Production Pipeline                            ##
-##################################################################################
+##                               Linter Core State                             ##
+.linter_core_template:
+    stage: LinterCore
+    extends: .dev_default
+    script:
+        - yes y | docker compose exec -T app php artisan code:run-all path $LINTER_PATH
 
-Build Server-1 (Prod):
-  stage: Build
-  when: manual
-  only:
-    - master
-  tags:
-    - customer-1
-  script:
-    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
-    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
-    - docker image ls | grep lsp_base_image
-    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
+Linter Core Jobs Matrix:
+    extends: .linter_core_template
+    parallel:
+        matrix:
+            - LINTER_PATH: app/Core/Access
+            - LINTER_PATH: app/Core/ActionLog
+            - LINTER_PATH: app/Core/Announcement
+            - LINTER_PATH: app/Core/Attachment
+            - LINTER_PATH: app/Core/Attribute
+            - LINTER_PATH: app/Core/Authentication
+            - LINTER_PATH: app/Core/AutoAction
+            - LINTER_PATH: app/Core/BI
+            - LINTER_PATH: app/Core/BPMS
+            - LINTER_PATH: app/Core/Bank
+            - LINTER_PATH: app/Core/Bookmark
+            - LINTER_PATH: app/Core/Brand
+            - LINTER_PATH: app/Core/Calendar
+            - LINTER_PATH: app/Core/Comment
+            - LINTER_PATH: app/Core/CustomStatus
+            - LINTER_PATH: app/Core/GalleryImage
+            - LINTER_PATH: app/Core/General
+            - LINTER_PATH: app/Core/Language
+            - LINTER_PATH: app/Core/Location
+            - LINTER_PATH: app/Core/Notify
+            - LINTER_PATH: app/Core/Persona
+            - LINTER_PATH: app/Core/Platform
+            - LINTER_PATH: app/Core/Providers
+            - LINTER_PATH: app/Core/Quiz
+            - LINTER_PATH: app/Core/RelatedEntity
+            - LINTER_PATH: app/Core/ShortLink
+            - LINTER_PATH: app/Core/SuperType
+            - LINTER_PATH: app/Core/Switcher
+            - LINTER_PATH: app/Core/Term
+            - LINTER_PATH: app/Core/Translator
+            - LINTER_PATH: app/Core/User
+            - LINTER_PATH: app/Core/WpImporter
 
-Build Server-2 (Prod):
-  stage: Build
-  when: manual
-  only:
-    - master
-  tags:
-    - customer-2
-  script:
-    - docker build -t lsp_base_image:"$CI_PIPELINE_ID" .
-    - docker tag lsp_base_image:"$CI_PIPELINE_ID" lsp_base_image:latest
-    - docker image ls | grep lsp_base_image
-    - docker rmi lsp_base_image:"$CI_PIPELINE_ID"
+# Individual linter core jobs for manual triggering
+Linter Access (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Access
 
-#Deployment (7Learn):
-#  stage: Deploy
-#  when: manual
-#  only:
-#    - master
-#  tags:
-#    - customer-1
-#  before_script:
-#    - chmod +x pre_config.sh entrypoint.sh post_config.sh
-#    - ./pre_config.sh
-#    - sed -i 's|lsp|7learn|g' .env
-#    - sed -i 's|http://localhost:8080|https://panel.7learn.com|g' .env
-#    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_7learn|g' .env
-#    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8080|g' .env
-#    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=4433|g' .env
-#    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8081|g' .env
-#    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6380|g' .env
-#  script:
-#    - docker compose up -d
-#  after_script:
-#    - ./post_config.sh
-#    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
-#    - docker compose ps
+Linter ActionLog (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/ActionLog
 
-Deployment (MLS):
-  stage: Deploy
-  when: manual
-  only:
-    - master
-  tags:
-    - customer-1
-  before_script:
-    - chmod +x pre_config.sh entrypoint.sh post_config.sh
-    - ./pre_config.sh
-    - sed -i 's|lsp|mls|g' .env
-    - sed -i 's|http://localhost:8080|https://master.loghman.solutions|g' .env
-    - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_mls|g' .env
-    - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8181|g' .env
-    - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=5433|g' .env
-    - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8082|g' .env
-    - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6381|g' .env
-  script:
-    - docker compose up -d
-  after_script:
-    - ./post_config.sh
-    - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
-    - docker compose ps
+Linter Announcement (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Announcement
 
+Linter Attachment (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Attachment
 
-Deployment (Customer-2):
-  stage: Deploy
-  when: manual
-  only:
-    - master
-  tags:
-    - customer-2
-  before_script:
-    - cp .env.customer_2 .env
-    - chmod +x ./entrypoint.sh
-    - docker build -t customer_2_app:"$CI_PIPELINE_ID" .
-    - docker tag customer_2_app:"$CI_PIPELINE_ID" customer_2_app:latest
-    - docker image ls | grep customer_2_app
-  script:
-    - docker compose up -d
-    - docker rmi customer_2_app:"$CI_PIPELINE_ID"
-  after_script:
-    - docker compose exec -T app chmod -R 755 /var/www/
-    - docker compose exec -T app /var/www/entrypoint.sh
-    - chmod -R 755 storage bootstrap/cache
-    - chown -R www-data:www-data storage bootstrap/cache
-    - docker image ls
-    - docker ps -a
-    - docker compose ps
+Linter Attribute (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Attribute
+
+Linter Authentication (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Authentication
+
+Linter AutoAction (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/AutoAction
+
+Linter BI (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/BI
+
+Linter BPMS (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/BPMS
+
+Linter Bank (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Bank
+
+Linter Bookmark (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Bookmark
+
+Linter Brand (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Brand
+
+Linter Calendar (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Calendar
+
+Linter Comment (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Comment
+
+Linter CustomStatus (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/CustomStatus
+
+Linter GalleryImage (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/GalleryImage
+
+Linter General (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/General
+
+Linter Language (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Language
+
+Linter Location (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Location
+
+Linter Notify (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Notify
+
+Linter Persona (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Persona
+
+Linter Platform (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Platform
+
+Linter Providers (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Providers
+
+Linter Quiz (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Quiz
+
+Linter RelatedEntity (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/RelatedEntity
+
+Linter ShortLink (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/ShortLink
+
+Linter SuperType (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/SuperType
+
+Linter Switcher (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Switcher
+
+Linter Term (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Term
+
+Linter Translator (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/Translator
+
+Linter User (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/User
+
+Linter WpImporter (DEV):
+    extends: .linter_core_template
+    variables:
+        LINTER_PATH: app/Core/WpImporter
+
+##                               Linter Module State                           ##
+.linter_module_template:
+    stage: LinterModule
+    extends: .dev_default
+    script:
+        - yes y | docker compose exec -T app php artisan code:run-all path $LINTER_PATH
+
+Linter Module Jobs Matrix:
+    extends: .linter_module_template
+    parallel:
+        matrix:
+            - LINTER_PATH: app/Modules/Accounting
+            - LINTER_PATH: app/Modules/CMS
+            - LINTER_PATH: app/Modules/Calendar
+            - LINTER_PATH: app/Modules/Gamification
+            - LINTER_PATH: app/Modules/HLMS
+            - LINTER_PATH: app/Modules/HR
+            - LINTER_PATH: app/Modules/LMS
+            - LINTER_PATH: app/Modules/Marketing
+            - LINTER_PATH: app/Modules/Messenger
+            - LINTER_PATH: app/Modules/Migration
+            - LINTER_PATH: app/Modules/MigrationShahreBabak
+            - LINTER_PATH: app/Modules/OKB
+            - LINTER_PATH: app/Modules/Organization
+            - LINTER_PATH: app/Modules/Portfolio
+            - LINTER_PATH: app/Modules/SalesFlow
+            - LINTER_PATH: app/Modules/Shop
+            - LINTER_PATH: app/Modules/Support
+            - LINTER_PATH: app/Modules/Survey
+
+# Individual linter module jobs for manual triggering
+Linter Accounting (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Accounting
+
+Linter CMS (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/CMS
+
+Linter CalendarModule (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Calendar
+
+Linter Gamification (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Gamification
+
+Linter HLMS (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/HLMS
+
+Linter HR (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/HR
+
+Linter LMS (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/LMS
+
+Linter Marketing (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Marketing
+
+Linter Messenger (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Messenger
+
+Linter Migration (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Migration
+
+Linter MigrationShahreBabak (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/MigrationShahreBabak
+
+Linter OKB (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/OKB
+
+Linter Organization (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Organization
+
+Linter Portfolio (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Portfolio
+
+Linter SalesFlow (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/SalesFlow
+
+Linter Shop (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Shop
+
+Linter Support (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Support
+
+Linter Survey (DEV):
+    extends: .linter_module_template
+    variables:
+        LINTER_PATH: app/Modules/Survey
+
+##                               Linter Merge Request State                    ##
+Linter Merge Request (DEV):
+    stage: LinterMergeRequest
+    extends: .dev_default
+    script:
+        - yes y | docker compose exec -T app php artisan code:run-all lastmerge
+
+##                               Test State                                    ##
+Test Code (DEV):
+    stage: Test
+    extends: .dev_default
+    script:
+        - docker compose exec -T app vendor/bin/phpunit --configuration phpunit.xml --coverage-text --colors=never
+
+Test Artillery (DEV):
+    stage: Test
+    extends: .dev_default
+    before_script:
+        - chmod +x artillery.sh
+    script:
+        - docker compose exec -T node ./artillery.sh
+
+##                               Deploy State                                  ##
+.deploy_template:
+    stage: Deploy
+    extends: .dev_default
+    before_script:
+        - chmod +x pre_config.sh entrypoint.sh post_config.sh
+        - ./pre_config.sh
+        - sed -i 's|lsp|sls|g' .env
+        - sed -i 's|http://localhost:8080|https://stagepanel.planet.bz|g' .env
+        - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_sls|g' .env
+        - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8282|g' .env
+        - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=6433|g' .env
+        - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8083|g' .env
+        - sed -i 's|REDIS_PORT=6380|REDIS_PORT=6382|g' .env
+    script:
+        - docker compose up -d
+        - sleep 10
+    after_script:
+        - docker compose exec -T node npm install
+        - docker compose exec -T node npm run build
+        - ./post_config.sh
+        - docker compose exec -T app php artisan migrate --seed --seeder=ProductionSeeder
+        - docker compose ps
+
+Deployment (DEV):
+    extends: .deploy_template
+    needs:
+        - job: Test Code (DEV)
+        - job: Test Artillery (DEV)
+        - job: Linter Merge Request (DEV)
+
+Manual Deployment (DEV):
+    extends: .deploy_template
+

@@ -103,6 +103,18 @@ services:
         networks:
             - app-network
 
+    node:
+        image: node:lts-alpine
+        container_name: ${CONTAINER_NAME}_node
+        tty: true
+        volumes:
+            - ./:/var/www
+        working_dir: /var/www
+        links:
+            - app
+        networks:
+            - app-network
+
 networks:
     app-network:
         driver: bridge
