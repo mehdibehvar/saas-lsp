@@ -2,10 +2,8 @@
 
 namespace App\Core\Platform\View;
 
-use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Contracts\ModuleSettings;
-use App\Modules\Support\View\SupportSettingModule;
 use Illuminate\View\Component;
 
 class SettingModules extends Component
@@ -13,17 +11,23 @@ class SettingModules extends Component
     public function __construct(public string $type, public string $module)
     {
     }
-    private array $moduleSettings = [
-        'support' => SupportSettingModule::class,
-        'bpms'    => BpmsSettingModule::class,
-    ];
+    private static array $moduleSettings = [];
+
+    public static function addModule(string $name, string $class)
+    {
+        if (!is_subclass_of($class, ModuleSettings::class)) {
+            throw new \InvalidArgumentException("{$class} param is invalid!");
+        }
+
+        self::$moduleSettings = array_merge(self::$moduleSettings, [$name => $class]);
+    }
 
     public function render()
     {
-        if (!isset($this->moduleSettings[$this->module])) {
+        if (!isset(self::$moduleSettings[$this->module])) {
             return '';
         }
-        $moduleSetting = resolve($this->moduleSettings[$this->module]);
+        $moduleSetting = resolve(self::$moduleSettings[$this->module]);
         if (!$moduleSetting instanceof ModuleSettings) {
             return '';
         }
