@@ -14,7 +14,6 @@ const handleDeleteMedia = (mediaId) => {
 };
 
 const handleChangeMediaStatus = async (attachment) => {
-    console.log(attachment.status);
     const data = {
         status: attachment.status === 'active' ? 'inactive' : 'active' // Toggle status
     };
