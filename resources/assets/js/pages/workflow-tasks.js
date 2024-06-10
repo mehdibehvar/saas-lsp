@@ -128,7 +128,7 @@ const initializeHandlers = () => {
 
 const afterLoadTaskModal = (data) => {
     const target = data.tag.data('target');
-    $(target).html(data.response.data.html);
+    $(target).html(data.response.html);
     initDatepicker();
     initializeSelect2();
     $('form.coupon-form.new input[name=label]').each(function (index, elm) {
@@ -138,7 +138,7 @@ const afterLoadTaskModal = (data) => {
 
 const afterSelectedUser = (data) => {
     const target = data.tag.data('target');
-    $(target).html(data.response.data.html);
+    $(target).html(data.response.html);
     initDatepicker();
     initializeSelect2();
 };

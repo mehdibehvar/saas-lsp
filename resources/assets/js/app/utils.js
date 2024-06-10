@@ -45,11 +45,9 @@ export const Utils = {
                 .removeClass("spinner-left");
             ajaxForm.form.find(".upload-progress").remove();
             if (isVthree) {
-                toast(response.message.text?response.message.text:'موفق');
-            } else {
-                if (response.message) {
-                    toast(response.message);
-                }
+                toast(response.message.text ? response.message.text : 'موفق');
+            } else if (response.data.message !== undefined || response.message !== undefined) {
+                toast(response.data.message ?? response.message);
             }
 
             switch (ajaxForm.afterSuccessAction) {
@@ -58,7 +56,7 @@ export const Utils = {
                     if (fnName && window[fnName]) {
                         window[fnName]({
                             tag: ajaxForm.form,
-                            response: response.data,
+                            response: response.data.data ?? response.data,
                         });
                     } else {
                         alert("تابع پاس داده شده معتبر نمی باشد.");
@@ -73,7 +71,7 @@ export const Utils = {
                     ajaxForm.form.delay(1000).slideUp(500);
                     break;
                 case "refresh":
-                    Utils.redirectTo(ajaxForm.form, response);
+                    Utils.redirectTo(ajaxForm.form, response.data);
                     break;
                 case "reset":
                     ajaxForm.form.trigger("reset");
@@ -82,8 +80,8 @@ export const Utils = {
                 case "replace":
                     Utils.closeAllModals();
                     if (isVthree) {
-                        if (ajaxForm.form.data("target")==="#gallery-file-section") {
-                            prependGallery(response);
+                        if (ajaxForm.form.data("target") === "#gallery-file-section") {
+                            prependGallery(response.data);
                             $(ajaxForm.form.data("target"))
                             .css("opacity", 1)
                         }
@@ -121,14 +119,16 @@ export const Utils = {
                         );
                     break;
             }
+
             if (
                 ajaxForm.form.is("[data-echo]") &&
                 ajaxForm.form.attr("data-echo") === 1
             ) {
-                console.log(response);
+                console.log(response.data);
             }
         });
-        ajaxForm.onErrorHandler=function (response) {
+        ajaxForm.onErrorHandler = function (response) {
+            console.log(response)
             ajaxForm.form
                 .find("button:not([type=button]),[type=submit]")
                 .removeClass("spinner-left");
@@ -137,17 +137,17 @@ export const Utils = {
             ajaxForm.reset();
             switch (ajaxForm.form.data('after-success')) {
                 case 'wizard':
-                    if (authTabContent && response.status===423) {
-                        const registerTab= authTabContent.find('.item.left');
+                    if (authTabContent && response.status === 423) {
+                        const registerTab = authTabContent.find('.item.left');
                         authTabContent.find("[type=button]")
                             .removeClass("spinner-left");
                         registerTab.trigger('click');
-                        Utils.dumpErrors(response.responseJSON.message);
+                        Utils.dumpErrors(response.response.data);
                         return
                     }
                     if (ajaxForm.form.data('stable') === true
-                        || response.responseJSON.message.indexOf('الزامی') !== -1
-                        || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
+                        || response.response.data.message.indexOf('الزامی') !== -1
+                        || response.response.data.message.indexOf('یافت نشد') !== -1) {
                         break;
                     }
                     ajaxForm.form.closest(".wizard-item").hide().fadeOut();
@@ -166,28 +166,30 @@ export const Utils = {
             if (fnName && window[fnName]) {
                 window[fnName]({
                     tag: ajaxForm.form,
-                    response: response.responseJSON ?? null,
+                    response: response.response.data ?? response,
                 });
             }
             if (
-                response.responseJSON &&
+                response &&
                 ajaxForm.form.data("without-toast") != true
             ) {
                 if (isVthree) {
-                    if (response.responseJSON.errors) {
-                        response.responseJSON.errors.forEach((error,index)=>{
-                            const top=index*70+40;
-                            toast(error.message,'danger',700,'top-left',top);
+                    if (response.errors) {
+                        response.errors.forEach((error, index) => {
+                            const top = index * 70 + 40;
+                            toast(error.message, 'danger', 700, 'top-left', top);
                         })
+                    } else {
+                        toast(response.message.text, 'danger', 700, 'top-left', top);
                     }
-                }else{
-                    Utils.dumpErrors(response.responseJSON.message);
+                } else {
+                    Utils.dumpErrors(response.response.data.message);
                 }
                 if (
                     ajaxForm.form.is("[data-echo]") &&
                     ajaxForm.form.attr("data-echo") === 1
                 ) {
-                    console.log(response.responseJSON);
+                    console.log(response.response.data ?? response);
                 }
             }
         };
@@ -205,6 +207,7 @@ export const Utils = {
             route = data.route,
             // method = tag.data("method") ?? "post",
             action = tag.data("after-success");
+        const isVthree = checkVThree(route);
 
         if (
             tag.data("jsc") == "ajax-request-onChange" ||
@@ -273,7 +276,7 @@ export const Utils = {
                             if (fnName && window[fnName]) {
                                 window[fnName]({
                                     tag: tag,
-                                    response: response.data,
+                                    response: response.data.data,
                                 });
                             } else {
                                 alert("تابع پاس داده شده معتبر نمی باشد.");
@@ -362,7 +365,6 @@ export const Utils = {
                 reqSuccessFun(response);
             } else {
                 const reqErrorFun = function (response) {
-                    console.log(response);
                     target.css("opacity", 1);
                     tag.css("opacity", 1);
                     switch (tag.data("after-success")) {
@@ -383,16 +385,16 @@ export const Utils = {
                     if (fnName && window[fnName]) {
                         window[fnName]({
                             tag: tag,
-                            response: response.data,
+                            response: response.response.data ?? response,
                         });
                     }
                     if (
-                        response.data &&
-                        response.data.backUrl != undefined
+                        response.response.data.backUrl != undefined
+                        || response.backUrl != undefined
                     ) {
                         setTimeout(function () {
                             location.replace(
-                                response.data.backUrl
+                                response.response.data.backUrl ?? response.backUrl
                             );
                         }, 700);
                     }
@@ -403,8 +405,17 @@ export const Utils = {
                         );
                         return;
                     }
-                    if (response) {
-                        Utils.dumpErrors(response.message);
+                    if (isVthree) {
+                        if (response.errors) {
+                            response.errors.forEach((error, index) => {
+                                const top = index * 70 + 40;
+                                toast(error.message, 'danger', 700, 'top-left', top);
+                            })
+                        } else {
+                            toast(response.message.text, 'danger', 700, 'top-left', top);
+                        }
+                    } else {
+                        Utils.dumpErrors(response.response.data.errors ?? response.response.data.message);
                     }
                     tag.removeClass("spinner-left");
                 };
