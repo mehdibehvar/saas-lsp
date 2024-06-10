@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,6 +24,7 @@ use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
@@ -124,6 +125,8 @@ class CoreServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
+
+        SettingModules::addModule('bpms', BpmsSettingModule::class);
     }
 
     private function enforceMorphMap(): void

@@ -2,6 +2,8 @@
 
 namespace App\Modules\Support\Providers;
 
+use App\Core\Platform\View\SettingModules;
+use App\Modules\Support\View\SupportSettingModule;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
@@ -26,10 +28,12 @@ class SupportServiceProvider extends ServiceProvider
     {
         $this->registerTranslations();
         $this->registerConfig();
-//        $this->registerViews();
+        // $this->registerViews();
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'OneTimeOperations'));
+
+        SettingModules::addModule('support', SupportSettingModule::class);
     }
 
     /**
@@ -55,7 +59,8 @@ class SupportServiceProvider extends ServiceProvider
             module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
         ], 'config');
         $this->mergeConfigFrom(
-            module_path($this->moduleName, 'Config/config.php'), $this->moduleNameLower
+            module_path($this->moduleName, 'Config/config.php'),
+            $this->moduleNameLower
         );
     }
 
