@@ -16,6 +16,10 @@ class FollowupPayloadObject implements Arrayable
 
     public function setOtherData(array $data): self
     {
+        if (isset($data['duplicated_request_data'])) {
+            unset($data['duplicated_request_data']);
+        }
+
         if (isset($data['duplicatedRequestData'])) {
             unset($data['duplicatedRequestData']);
         }
