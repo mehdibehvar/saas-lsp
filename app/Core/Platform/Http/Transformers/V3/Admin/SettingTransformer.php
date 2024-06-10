@@ -3,9 +3,6 @@
 namespace App\Core\Platform\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
-use App\Core\Platform\Entities\Setting;
 
 class SettingTransformer extends BaseTransformer
 {
