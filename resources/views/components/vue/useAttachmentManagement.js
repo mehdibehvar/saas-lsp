@@ -15,6 +15,7 @@ export default function useAttachmentManagement(
 ) {
     const attachments = ref([]);
     const isLoading = ref(true);
+    const params = ref({});
     const isLoadingListRow = ref(false);
     const vtoast = useToast();
     const confirm = useConfirm();
@@ -24,16 +25,23 @@ export default function useAttachmentManagement(
         try {
             isLoading.value = true;
             isLoadingListRow.value = true;
-            const response = await get(
-                uploadApi("core.media.api.admin.v3.media.index", {
+            if (collectionName) {
+              params.value={
+                entityType: entityType,
+                entityId: entityId,
+                _query: {
+                    collection_name: collectionName,
+                },
+            }
+            } else {
+                params.value={
                     entityType: entityType,
-                    entityId: entityId,
-                    _query: {
-                        collection_name: collectionName,
-                    },
-                })
+                    entityId: entityId
+                }
+            }
+            const response = await get(
+                uploadApi("core.media.api.admin.v3.media.index", params.value)
             );
-
             if (response.status) {
                 attachments.value = response.result;
                 isLoading.value = false;
@@ -143,7 +151,6 @@ export default function useAttachmentManagement(
         }
     };
 
-    console.log();
     return {
         attachments,
         isLoadingListRow,
