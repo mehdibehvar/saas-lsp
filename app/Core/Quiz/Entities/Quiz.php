@@ -6,7 +6,6 @@ use App\Core\Quiz\Database\Factories\QuizFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

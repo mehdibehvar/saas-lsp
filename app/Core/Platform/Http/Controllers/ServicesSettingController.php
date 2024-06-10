@@ -3,7 +3,6 @@
 namespace App\Core\Platform\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\Core\Platform\Entities\Setting;
 

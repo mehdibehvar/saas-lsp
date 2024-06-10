@@ -3,7 +3,7 @@
 namespace App\Core\Access\Services;
 
 use App\Core\Platform\Entities\Platform;
-use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Auth;
 
 class MenuService
 {
@@ -48,7 +48,7 @@ class MenuService
 
     public function canUserSeeThePlatformMenu(): bool
     {
-        return UserService::user()->hasPosition('platform_owner');
+        return Auth::user()->hasPosition('platform_owner');
     }
 
     public function expandMenu(Platform $module): string

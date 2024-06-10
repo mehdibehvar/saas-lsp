@@ -20,7 +20,6 @@ namespace App\Modules\Accounting\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Enums\AccountType;
 use App\Modules\Accounting\Http\Filters\AccountFilter;
@@ -29,6 +28,7 @@ use App\Modules\Accounting\Validators\AccountImportValidator;
 use App\Modules\Accounting\Validators\AccountValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
@@ -93,7 +93,7 @@ class AccountController
 
         $accountingAccount->code                   = $data['code'];
         $accountingAccount->parent_id              = $data['parent_id'];
-        $accountingAccount->created_by             = UserService::userId();
+        $accountingAccount->created_by             = Auth::user()->id;
         $accountingAccount->title                  = $data['title'];
         $accountingAccount->type                   = $data['type'];
         $accountingAccount->description            = $data['description']            ?? null;

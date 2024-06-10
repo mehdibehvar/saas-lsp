@@ -60,7 +60,7 @@ class ProductController extends Controller
                 },
                 'enrollments'
             ])
-            ->with(['mainTeacherFaculty'])
+            ->with(['mainTeacherFaculty', 'media'])
             ->applyRequestFilters($request)
             ->search($request->get('s'))
             ->orderByDesc('created_at')
@@ -165,6 +165,7 @@ class ProductController extends Controller
 
     public function uploadCatalogueAndBannerForm(Request $request, Product $product)
     {
+        $product->load(['media']);
         $deleteCode = Str::random(10);
         $channels = [];
         if (empty($product->stream_id) and !empty(config('services.video_streaming.api_key'))) {
@@ -189,14 +190,14 @@ class ProductController extends Controller
         $catalogueValidator = UploadCatalogueValidator::validateOrFail($request->all());
 
         try {
-            if ($request->has('file')) {
-                $catalogue = json_decode($catalogueValidator->get('file'), true);
-                $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
-                $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
-
-                $product->catalogue_url = ['url' => $catalogueFullUrl, 'title' => $catalogueValidator->get('title')];
-                $product->save();
-            }
+//            if ($request->has('file')) {
+//                $catalogue = json_decode($catalogueValidator->get('file'), true);
+//                $attachmentCatalogue = Attachment::createOrUpdate($catalogue, $catalogueValidator->get('title'));
+//                $catalogueFullUrl = Storage::url($attachmentCatalogue->url);
+//
+//                $product->catalogue_url = ['url' => $catalogueFullUrl, 'title' => $catalogueValidator->get('title')];
+//                $product->save();
+//            }
 
         } catch (Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
@@ -252,23 +253,23 @@ class ProductController extends Controller
         $setColorValidator = SetColorValidator::validateOrFail($request->all());
 
         try {
-            if ($request->has('icon_single_color')) {
-                $iconSingleColor = json_decode($setColorValidator->get('icon_single_color'), true);
-                $attachmentIconSingleColor = Attachment::createOrUpdate($iconSingleColor);
-                $iconSingleColorFullUrl = Storage::url($attachmentIconSingleColor->url);
-
-                $product->icon_single_color = $iconSingleColorFullUrl;
-                $product->save();
-            }
-
-            if ($request->has('icon_multi_color')) {
-                $iconMultiColor = json_decode($setColorValidator->get('icon_multi_color'), true);
-                $attachmentIconMultiColor = Attachment::createOrUpdate($iconMultiColor);
-                $iconMultiColorFullUrl = Storage::url($attachmentIconMultiColor->url);
-
-                $product->icon_multi_color = $iconMultiColorFullUrl;
-                $product->save();
-            }
+//            if ($request->has('icon_single_color')) {
+//                $iconSingleColor = json_decode($setColorValidator->get('icon_single_color'), true);
+//                $attachmentIconSingleColor = Attachment::createOrUpdate($iconSingleColor);
+//                $iconSingleColorFullUrl = Storage::url($attachmentIconSingleColor->url);
+//
+//                $product->icon_single_color = $iconSingleColorFullUrl;
+//                $product->save();
+//            }
+//
+//            if ($request->has('icon_multi_color')) {
+//                $iconMultiColor = json_decode($setColorValidator->get('icon_multi_color'), true);
+//                $attachmentIconMultiColor = Attachment::createOrUpdate($iconMultiColor);
+//                $iconMultiColorFullUrl = Storage::url($attachmentIconMultiColor->url);
+//
+//                $product->icon_multi_color = $iconMultiColorFullUrl;
+//                $product->save();
+//            }
 
             if ($request->has('color')) {
                 $product->color = $setColorValidator->get('color');

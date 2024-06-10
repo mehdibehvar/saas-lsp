@@ -19,8 +19,10 @@ namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Core\General\Services\KeyValueStandard\KeyValueCast;
 use App\Models\BaseModel;
+use App\Modules\SalesFlow\Payment\Database\Factories\GatewayFactory;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\GatewayException;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -42,6 +44,7 @@ use Illuminate\Support\Carbon;
 class Gateway extends BaseModel
 {
     use SoftDeletes;
+    use HasFactory;
 
     protected $table = 'salesflow_payment_gateways';
 
@@ -101,5 +104,10 @@ class Gateway extends BaseModel
                 ->orWhere('name_en', 'LIKE', "%{$searchKey}%")
                 ->orWhere('name_fa', 'LIKE', "%{$searchKey}%");
         });
+    }
+
+    protected static function newFactory(): GatewayFactory
+    {
+        return GatewayFactory::new();
     }
 }

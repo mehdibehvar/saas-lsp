@@ -14,12 +14,12 @@
         @endif
         <div class="content">
             {!! $reply->content !!}
-            @if(($attachment = $reply->attachments->first()))
+            @if($reply->document)
                 <div class="mt-3">
                     <a class="btn btn-outline-primary fs-14" target="_blank"
-                       href="{{ Storage::url($attachment->url) }}">
+                       href="{{ $reply->document }}">
                         <i class="si-paperclip-r"></i>
-                        <span>دانلود {{ $attachment->title }}</span>
+                        <span>دانلود پیوست</span>
                     </a>
                 </div>
             @endif
@@ -53,7 +53,7 @@
             @csrf
             <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
-            <div class="row">
+            <div class="row" id="app">
                 <div class="col-12">
                     <textarea name="content" id="content" rows="4">{!! $reply->content !!}</textarea>
                 </div>

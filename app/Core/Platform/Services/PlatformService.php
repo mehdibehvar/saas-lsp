@@ -20,7 +20,6 @@ namespace App\Core\Platform\Services;
 use App\Core\General\Utilities\DBUtilities;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 
 class PlatformService
@@ -43,7 +42,7 @@ class PlatformService
 
     public static function getInstance(): self
     {
-        if (null === self::$instance) {
+        if (self::$instance === null) {
             self::$instance = new self();
         }
 

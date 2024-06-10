@@ -28,18 +28,27 @@ use App\Core\BPMS\Validators\WorkflowValidator;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class WorkflowController
 {
+    public function __construct(
+        private MediaService $mediaService
+    ) {
+    }
+
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
@@ -68,6 +77,7 @@ class WorkflowController
             },
             'states.eventNotifications',
             'states.autoActions',
+            'media'
         ]);
         $dispatchers          = Dispatchers::cases();
         $variableTypes        = WorkflowVariablesType::cases();
@@ -82,6 +92,8 @@ class WorkflowController
             ])
             ->pluck('name_fa', 'id')->toArray()
         ;
+        $workflow->banner = $workflow->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+
         $positions = Position::query()
             ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
             ->get(['name_fa', 'name_en'])
@@ -106,21 +118,25 @@ class WorkflowController
     public function createOrUpdate(Request $request, Workflow $workflow)
     {
         $validator = WorkflowValidator::validateOrFail($request->all());
-        $data      = $validator->only([
-            'type', 'allowed_initiators', 'workflow_manager', 'prevent_duplicates',
-            'name_fa', 'name_en', 'max_duration', 'merge_finals_in_one_column',
-        ]);
-
-        $workflow->created_by ??= UserService::userId();
-        $workflow->type                       = $data['type'];
-        $workflow->name_fa                    = $data['name_fa'];
-        $workflow->name_en                    = $data['name_en'];
-        $workflow->max_duration               = $data['max_duration'] * 3600;
-        $workflow->workflow_manager           = $data['workflow_manager'];
-        $workflow->allowed_initiators         = $data['allowed_initiators'] ?? [];
-        $workflow->merge_finals_in_one_column = isset($data['merge_finals_in_one_column']);
-        $workflow->prevent_duplicates         = isset($data['prevent_duplicates']);
+        $duplicateTaskPossible = $validator->get('prevent_duplicates', false);
+        $workflow->created_by ??= Auth::user()->id;
+        $workflow->type                       = $validator->get('type');
+        $workflow->name_fa                    = $validator->get('name_fa');
+        $workflow->name_en                    = $validator->get('name_en');
+        $workflow->max_duration               = $validator->get('max_duration');
+        $workflow->workflow_manager           = $validator->get('workflow_manager');
+        $workflow->allowed_initiators         = $validator->get('allowed_initiators');
+        $workflow->merge_finals_in_one_column = $validator->get('merge_finals_in_one_column', false);
+        $workflow->prevent_duplicates         = !$duplicateTaskPossible;
         $workflow->save();
+
+        if ($validator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $validator->get('unique_id'),
+                entityId: $workflow->id,
+                entityType: 'bpms_workflows'
+            ));
+        }
 
         return JsonResponse::success(
             'فرایند با موفقیت ذخیره شد.',

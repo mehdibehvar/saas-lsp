@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Client;
 
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
@@ -33,6 +32,7 @@ use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
@@ -111,11 +111,11 @@ class PaymentController extends BaseClientAPIController
     public function qPay(AddToCartRequest $request, PayHasher $hasher, Gateway $gateway)
     {
         $entity   = EntitiesMap::getEntity($request->get('entity_type'), $request->get('entity_id'));
-        $cartData = (new CartData($entity, UserService::user(), $request->ip()))
+        $cartData = (new CartData($entity, Auth::user(), $request->ip()))
             ->setQuantity($request->get('quantity', 1))
             ->setHidden(true)
         ;
-        if (!GatewayConfigs::isInstallmentPaymentAvailable($gateway)) {
+        if (!$gateway->isInstallmentPaymentAvailable()) {
             $cartData->setCouponLabel($request->get('coupon'));
         }
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');

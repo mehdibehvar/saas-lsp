@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
@@ -31,6 +30,7 @@ use App\Modules\Marketing\Campaign\Services\CampaignService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends BaseClientAPIController
 {
@@ -73,7 +73,7 @@ class ProductController extends BaseClientAPIController
             $productItemLockService = new ProductItemLockService($enrollment);
 
             $chapterService = (new ProductItemNavigationService($productItemLockService));
-            $course = $chapterService->resumeCourse($enrollment, UserService::user(), $type);
+            $course = $chapterService->resumeCourse($enrollment, Auth::user(), $type);
 
             $productItemTransformer = resolve(ProductItemTransformer::class, compact('request'));
             $enrollmentTransformer = resolve(EnrollmentTransformer::class, compact('request'));

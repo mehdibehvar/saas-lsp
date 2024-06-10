@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Media\Services\Security\Validators;
+
+use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Services\Contracts\Security\Validators\CheckMagicTypeValidatorService;
+
+class CheckMagicTypeValidator implements CheckMagicTypeValidatorService
+{
+    /**
+     * Reject file if magic byte != mime type.
+     *
+     * @throws \Exception
+     */
+    public function handle(FileSecurityDTO $fileSecurityDTO): void
+    {
+        $finfo    = finfo_open(FILEINFO_MIME_TYPE);
+        $mimeType = finfo_file($finfo, $fileSecurityDTO->getTmpFilePath());
+        finfo_close($finfo);
+        $magicType = $fileSecurityDTO->getFile()->getClientMimeType();
+
+        if ($mimeType !== $magicType) {
+            throw new \Exception('File is not safe');
+        }
+    }
+}

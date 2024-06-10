@@ -8,11 +8,13 @@ use App\Core\BPMS\Entities\Task;
 use App\Models\BaseModel;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Payment\Database\Factories\PaymentFactory;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\PaymentException;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
@@ -45,6 +47,8 @@ use Illuminate\Support\Collection;
  */
 class Payment extends BaseModel
 {
+    use HasFactory;
+
     protected $table = 'salesflow_payments';
 
     protected $guarded = ['id'];
@@ -174,5 +178,10 @@ class Payment extends BaseModel
     {
         // for better cast error_messages
         return json_encode($value, JSON_UNESCAPED_UNICODE);
+    }
+
+    protected static function newFactory(): PaymentFactory
+    {
+        return PaymentFactory::new();
     }
 }

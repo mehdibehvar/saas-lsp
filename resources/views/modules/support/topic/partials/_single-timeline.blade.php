@@ -14,12 +14,12 @@
         @endif
         <div class="content">
             {!! $reply->content !!}
-            @if(($attachment = $reply->attachments->first()))
+            @if($reply->attachment_url)
                 <div class="mt-3">
                     <a class="btn btn-outline-primary fs-14" target="_blank"
-                       href="{{ Storage::url($attachment->url) }}">
+                       href="{{ $reply->attachment_url }}">
                         <i class="si-paperclip-r"></i>
-                        <span>دانلود {{ $attachment->title }}</span>
+                        <span>دانلود پیوست</span>
                     </a>
                 </div>
             @endif
@@ -71,11 +71,15 @@
                 <div class="col-12">
                     <textarea name="content" id="content" rows="4">{!! $reply->content !!}</textarea>
                 </div>
-                <div class="col-lg-6 col-sm-6 col-12">
-                    <label class="btn w-100 full position-relative">
-                        <i class="si-paperclip-r"></i> پیوست
-                        <input type="file" name="attachment" class="d-none">
-                    </label>
+                <div class="col-lg-6 col-sm-6 col-12" id="app">
+                    <v-uploader
+                        :simple-uploader="true"
+                        entity-id="{{$reply->id}}"
+                        entity-type="{{$reply->getMorphClass()}}"
+                        uploader-text="پیوست"
+                        collection-name="support"
+                    >
+                    </v-uploader>
                 </div>
                 <div class="col-lg-2 col-sm-3 col-12 me-auto">
                     <button class="btn btn-sm w-100 btn-primary">ذخیره</button>

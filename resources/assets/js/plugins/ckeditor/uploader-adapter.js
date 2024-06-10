@@ -1,3 +1,5 @@
+import { request } from "../../app/utilities/httpClient/httpClient";
+
 class CKEditorUploadAdapter {
     constructor(loader, options) {
         // The file loader instance to use during the upload.
@@ -7,89 +9,96 @@ class CKEditorUploadAdapter {
 
     // Starts the upload process.
     upload() {
-        return this.loader.file
-            .then(file => new Promise(async (resolve, reject) => {
-                const response = await this.uploadFile(file).then(null, function () {
-                    reject('فایل آپلود نشد!')
-                });
+        return this.loader.file.then(
+            (file) =>
+                new Promise(async (resolve, reject) => {
+                    const response = await this.uploadFile(file).then(
+                        null,
+                        function () {
+                            reject("فایل آپلود نشد!");
+                        }
+                    );
 
-                await this.storeAttachment({
-                    file: response.data.data,
-                    title: file.name,
-                    entity_type: this.options.entity_type,
-                    entity_id: this.options.entity_id,
-                }).then(null, function () {
-                    reject('اطلاعات فایل ذخیره نشد!')
-                });
+                    await this.storeAttachment({
+                        file: response.data.data,
+                        title: file.name,
+                        entity_type: this.options.entity_type,
+                        entity_id: this.options.entity_id,
+                    }).then(null, function () {
+                        reject("اطلاعات فایل ذخیره نشد!");
+                    });
 
-                resolve({default: response.data.data.url});
-            }));
+                    resolve({ default: response.data.data.url });
+                })
+        );
     }
 
     async uploadFile(file) {
         return new Promise((resolve, reject) => {
             const loader = this.loader;
             let formData = new FormData();
-            formData.append('file', file);
-            formData.append('api_key', this.options.uploaderApiKey)
-            formData.append('entity_type', this.options.entity_type)
-            formData.append('entity_id', this.options.entity_id)
-
-            $.ajax({
-                url: this.options.uploaderUrl + '/process.php',
-                headers: {},
-                type: 'POST',
-                data: formData,
-                contentType: false,
-                processData: false,
-                crossDomain: true,
-                beforeSend: function (xhr) {
-                    xhr.withCredentials = true
+            formData.append("file", file);
+            formData.append("api_key", this.options.uploaderApiKey);
+            formData.append("entity_type", this.options.entity_type);
+            formData.append("entity_id", this.options.entity_id);
+            const url = this.options.uploaderUrl + "/process.php";
+            request("POST", url, formData, {
+                headers: {
+                    "Content-Type": false,
+                    crossDomain: true,
+                    processData: false,
+                    // "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Credentials": false,
                 },
-                xhr: function () {
-                    const xhr = new window.XMLHttpRequest()
-                    xhr.addEventListener('load', () => {
-                        const response = JSON.parse(xhr.response);
-                        if (!response || response.error) {
-                            return reject(response && response.error ? response.error.message : 'آپلود انجام نشد!');
-                        }
-                        resolve(response);
-                    });
-
-                    if (xhr.upload) {
-                        xhr.upload.addEventListener('progress', evt => {
-                            if (evt.lengthComputable) {
-                                loader.uploadTotal = evt.total;
-                                loader.uploaded = evt.loaded;
-                            }
-                        });
+                onUploadProgress: (evt) => {
+                    if (evt.event.lengthComputable) {
+                        loader.uploadTotal = evt.total;
+                        loader.uploaded = evt.loaded;
                     }
-
-                    return xhr
                 }
-            });
+            })
+                .then((response) => {
+                    const responseData = response.data;
+                    if (!responseData || responseData.error) {
+                        reject(
+                            responseData && responseData.error
+                                ? responseData.error.message
+                                : "آپلود انجام نشد!"
+                        );
+                    } else {
+                        resolve(responseData);
+                    }
+                })
+                .catch((error) => {
+                    reject(
+                        error.response &&
+                            error.response.data &&
+                            error.response.data.error
+                            ? error.response.data.error.message
+                            : "آپلود انجام نشد!"
+                    );
+                });
         });
     }
 
     async storeAttachment(data) {
-        return new Promise((resolve, reject) => {
-            $.ajax({
-                url: this.options.storeAttachmentUrl,
-                headers: {
-                    Authorization: 'Bearer ' + this.options.bearer_token,
-                },
-                type: 'POST',
-                data: data,
-                success: function (response) {
-                    resolve('اطلاعات فایل با موفقیت در دیتابیس ذخیره شد.')
-                },
-                error: function (response) {
-                    reject(response && response.error ? response.error.message : 'اطلاعات فایل در دیتابیس دخیره نشد!');
-                }
-            });
-        });
-    }
+        try {
+            const response = await request(
+                "POST",
+                this.options.storeAttachmentUrl,
+                data
+            );
 
+            return "اطلاعات فایل با موفقیت در دیتابیس ذخیره شد.";
+        } catch (error) {
+            return error &&
+                error.response &&
+                error.response.data &&
+                error.response.data.error
+                ? error.response.data.error.message
+                : "اطلاعات فایل در دیتابیس ذخیره نشد!";
+        }
+    }
     // Aborts the upload process.
     abort() {
         if (this.xhr) {
@@ -99,8 +108,8 @@ class CKEditorUploadAdapter {
 }
 
 export function CKEditorUploadAdapterPlugin(editor) {
-    editor.plugins.get('FileRepository').createUploadAdapter = (loader) => {
-        let options = editor.config.get('fileUploadAdapter');
+    editor.plugins.get("FileRepository").createUploadAdapter = (loader) => {
+        let options = editor.config.get("fileUploadAdapter");
 
         // Configure the URL to the upload script in your back-end here!
         return new CKEditorUploadAdapter(loader, options);

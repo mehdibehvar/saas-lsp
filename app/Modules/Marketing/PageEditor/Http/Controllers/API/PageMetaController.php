@@ -5,12 +5,12 @@ namespace App\Modules\Marketing\PageEditor\Http\Controllers\API;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 use App\Modules\Marketing\PageEditor\Entities\PageMetaHistory;
 use App\Modules\Marketing\PageEditor\Validators\FormMetaValidator;
 use App\Modules\Marketing\PageEditor\Validators\PageMetaValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class PageMetaController
@@ -63,7 +63,7 @@ class PageMetaController
         $data = $validator->only(['route_name', 'meta_type', 'entity_type', 'entity_id', 'meta_key']);
 
         $column = $pageMeta->exists ? 'updated_by' : 'created_by';
-        $pageMeta->$column = UserService::userId();
+        $pageMeta->$column = Auth::user()->id;
         $pageMeta->route_name = $data['route_name'];
         $pageMeta->meta_type = $data['meta_type'];
         $pageMeta->entity_type = $data['entity_type'];

@@ -1,4 +1,5 @@
 // Global
+import './app/utilities/logout.js';
 $(document).on('click', '.wizard-cta', function () {
     let _this = $(this),
         wizard = _this.attr("data-wizard"),
@@ -241,7 +242,7 @@ function submitLoginForm() {
 }
 
 function submitPreLoginForm() {
-    $('#pre-login').trigger('submit');
+    // $('#pre-login').trigger('submit');
 }
 
 function submitRegisterForm() {
@@ -249,7 +250,7 @@ function submitRegisterForm() {
 }
 
 function submitVerificationForm() {
-    $('#verification-form, #reset-verification-form').trigger('submit');
+    // $('#verification-form, #reset-verification-form').trigger('submit');
 }
 
 function submitResetForm() {

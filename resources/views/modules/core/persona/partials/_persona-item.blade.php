@@ -1,7 +1,7 @@
 <div class="list-row hover-action">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ Storage::url($persona->image) }}" alt="{{ $persona->name }}">
+            <img class="avatar lg" src="{{ $persona->image }}" alt="{{ $persona->name }}">
             <div class="list-col md">
                 <span class="title">{{ $persona->name }}</span>
                 <span class="subtitle">{{ $persona?->public_name }}</span>

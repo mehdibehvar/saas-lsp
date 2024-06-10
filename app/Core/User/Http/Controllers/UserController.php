@@ -2,8 +2,10 @@
 
 namespace App\Core\User\Http\Controllers;
 
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Events\UserRegistered;
-use App\Core\User\Facades\UserService;
+
 use App\Core\User\Jobs\CompleteImportUsers;
 use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\ImportUserService;
@@ -32,6 +34,12 @@ use League\Csv\UnavailableStream;
 
 class UserController extends Controller
 {
+    public function __construct(
+        private MediaService $mediaService
+    )
+    {
+    }
+
     public function me(Request $request)
     {
         return WebResponse::view('modules.me.profile.base');
@@ -41,7 +49,7 @@ class UserController extends Controller
     {
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
         $users = (new UsersFilter())
-            ->with(['employee', 'employee.position'])
+            ->with(['employee', 'employee.position', 'media'])
             ->orderByDesc('created_at')
             ->role($request->get('role'))
             ->search($request->get('s'))
@@ -60,6 +68,7 @@ class UserController extends Controller
         $searchKey = $request->get('s');
 
         $data = User::query()
+            ->with('media')
             ->search($searchKey)
             ->select(['id', 'avatar_url', 'display_name', 'mobile', 'email'])
             ->paginate((int) $request->get('p', config('pagination.default_per_page')))
@@ -93,6 +102,14 @@ class UserController extends Controller
         }
         $createdUser->save();
 
+        if ($validator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $validator->get('unique_id'),
+                entityId: $createdUser->id,
+                entityType: 'users'
+            ));
+        }
+
         event(new UserRegistered($createdUser));
 
         $employeeService = new EmployeeService($createdUser, EmployeeDTO::fromRequest($request));
@@ -100,17 +117,17 @@ class UserController extends Controller
         if ($validator->get('send_login_info')) {
             $createdUser->notify(new UserRegistrationSMSNotification((string)$validator->get('mobile'), $password));
         }
-        $avatar->setAfterResponse($createdUser);
+//        $avatar->setAfterResponse($createdUser);
 
         return JsonResponse::success('کاربر ایجاد شد');
     }
 
     public function loginAsAnotherUser(Request $request, User $user)
     {
-        if (!UserService::user()) {
+        if (!Auth::user()) {
             return WebResponse::redirect('auth.login');
         }
-        session()->put('login_as_yourself', UserService::user()->id);
+        session()->put('login_as_yourself', Auth::user()->id);
 
         Auth::logout();
 
@@ -140,7 +157,7 @@ class UserController extends Controller
         }
 
         try {
-            $currentUser = UserService::user();
+            $currentUser = Auth::user();
 
             $currentUser->password = Hash::make($updatePasswordValidator->get('password'));
             $currentUser->save();
@@ -154,7 +171,7 @@ class UserController extends Controller
     public function updateInfo(Request $request)
     {
         $updateUserInfoValidator = UpdateUserInfoValidator::validateOrFail($request->all());
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
 
         try {
             $currentUser->update([

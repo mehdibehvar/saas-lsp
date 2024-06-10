@@ -9,9 +9,9 @@ use App\Core\BI\Services\WidgetService;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\QueryException;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 class DashboardController extends Controller
@@ -19,7 +19,7 @@ class DashboardController extends Controller
     public function redirectToDefault()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $pinedDashboard = $user->getSetting('pined_dashboard');
         /** @var Dashboard $defaultDashboard */
         if ($pinedDashboard) {
@@ -53,7 +53,7 @@ class DashboardController extends Controller
 
     public function screen(Dashboard $dashboard)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $userIsManager = has_min_access(RoleLevel::Manager, 'dashboard', $user);
         $currentDashboard = $dashboard;
         $dashboards = collect([$dashboard]);
@@ -85,7 +85,7 @@ class DashboardController extends Controller
     public function pin(Dashboard $dashboard)
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
 
         try {
             $user->storeSetting('pined_dashboard', $dashboard->slug);

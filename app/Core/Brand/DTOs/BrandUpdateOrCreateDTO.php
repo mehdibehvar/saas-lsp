@@ -38,13 +38,15 @@ class BrandUpdateOrCreateDTO
 
     private ?string $description;
 
-    private ?string $logo;
+//    private ?string $logo;
 
     private ?string $parentId;
 
     private ?string $cityId;
 
     private ?int $brandId = null;
+
+    private ?string $uniqueId;
 
     public static function fromRequest(Request $request): self
     {
@@ -55,11 +57,12 @@ class BrandUpdateOrCreateDTO
         $self->isMain           = (bool) $request->get('isMain');
         $self->description      = $request->get('description');
         $self->order            = (int) $request->get('order');
-        $self->logo             = $request->get('logo');
+//        $self->logo             = $request->get('logo');
         $self->parentId         = $request->get('parent_id',null);
         $self->cityId           = $request->get('city_id',null);
         $self->brandContactInfo = $self->convertBrandContactInfo($request);
-        $self->supervisors      = $request->get('supervisors');
+        $self->supervisors      = $request->get('supervisors') ?? [];
+        $self->uniqueId         = $request->get('unique_id');
 
         return $self;
     }
@@ -136,17 +139,17 @@ class BrandUpdateOrCreateDTO
         return $this;
     }
 
-    public function getLogo(): ?string
-    {
-        return $this->logo;
-    }
+//    public function getLogo(): ?string
+//    {
+//        return $this->logo;
+//    }
 
-    public function setLogo(string $logo): self
-    {
-        $this->logo = $logo;
-
-        return $this;
-    }
+//    public function setLogo(string $logo): self
+//    {
+//        $this->logo = $logo;
+//
+//        return $this;
+//    }
 
     public function getOrder(): int
     {
@@ -246,5 +249,10 @@ class BrandUpdateOrCreateDTO
         }
 
         return $type;
+    }
+
+    public function getUniqueId(): ?string
+    {
+        return $this->uniqueId;
     }
 }

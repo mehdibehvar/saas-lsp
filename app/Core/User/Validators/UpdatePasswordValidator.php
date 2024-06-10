@@ -17,7 +17,7 @@ class UpdatePasswordValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-//        $currentUser = UserService::user();
+//        $currentUser = Auth::user();
 //        if (!Hash::check($this->requestData['current_password'], $currentUser->password)) {
 //            $this->setError('رمزعبور فعلی نادرست میباشد');
 //

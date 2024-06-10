@@ -67,7 +67,9 @@ class GatewayController
         $gateway->driver    = $data['driver'];
         $gateway->is_active = isset($data['is_active']);
         $gateway->auth_info = $data['auth_info'];
-        $gateway->auth_info->add('isInstallmentPaymentAvailable', $data['isInstallmentPaymentAvailable']);
+        if (isset($data['isInstallmentPaymentAvailable'])) {
+            $gateway->auth_info->add('isInstallmentPaymentAvailable', $data['isInstallmentPaymentAvailable']);
+        }
         $gateway->auth_info->add('feePercentage', $data['feePercentage']);
         $gateway->save();
 
@@ -84,7 +86,9 @@ class GatewayController
     public function selectDefault(Gateway $gateway)
     {
         // TODO: It is not possible to select the Snap gateway as the default gateway.
-        Gateway::query()->update(['is_default' => 0]);
+        Gateway::query()->update([
+            'is_default' => 0,
+        ]);
 
         $gateway->is_default = true;
         $gateway->save();

@@ -2,7 +2,6 @@
 
 namespace App\Modules\LMS\Product\Database\Factories;
 
-use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
@@ -23,7 +22,6 @@ class ProductFactory extends Factory
 
         return [
             'type' => $this->faker->randomElement(ProductType::cases())->value,
-            'supertype' => 'test',
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,
@@ -31,8 +29,6 @@ class ProductFactory extends Factory
             'stream_service' => $this->faker->name,
             'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => $this->faker->dateTime,
-            'sale_starts_at' => $this->faker->dateTime,
-            'access_type' => $this->faker->randomElement(ProductAccessType::cases())->value,
             'category_id' => $this->faker->numberBetween(1, 50),
             'pre_reqs' => '{}',
             'tags' => '{}',
@@ -41,7 +37,7 @@ class ProductFactory extends Factory
             'max_discount_percent' => $this->faker->numberBetween(1, 100),
             'status' => $this->faker->randomElement(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
-            'creator_id' => User::inRandomOrder()->first()->id,
+            'creator_id' => 0,
         ];
     }
 }

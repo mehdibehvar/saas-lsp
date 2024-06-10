@@ -1,4 +1,7 @@
 <div class="modal sm" id="create-batch-task-excel">
+    @php
+    $unique_id = create_unique_id();
+@endphp
     <form action="{{ safe_route('bpms.workflow.insert.tasks', $workflow->id) }}"
           method="post" class="card" data-jsc="ajax-form" enctype="multipart/form-data"
           data-after-failed="taskAfterFailedAction"
@@ -9,9 +12,7 @@
         <div class="header">ایجاد تسک دسته‌جمعی از فایل اکسل</div>
 
         <div class="align-items-stretch">
-
             <div id="response-message"></div>
-
             <a href="{{ asset('/template/import/tasks.xlsx') }}" class="btn theme outline w-100 mb-4" style="--theme: #1d6f42">
                 <img class="icon" width="30px" src="{{ Vite::asset('resources/assets/img/icons/excel.svg') }}" alt="">
                 دریافت فایل نمونه اکسل استاندارد

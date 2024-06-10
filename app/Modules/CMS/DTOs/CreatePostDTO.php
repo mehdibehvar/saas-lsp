@@ -26,6 +26,8 @@ class CreatePostDTO
 {
     private string $title;
 
+    private ?string $uniqueId;
+
     private string $slug;
 
     private ?PostType $type;
@@ -58,6 +60,7 @@ class CreatePostDTO
         $self->deadline     = Carbon::parse($request->get('deadline'));
         $self->authorId     = $request->get('author_id');
         $self->note         = $request->get('note');
+        $self->uniqueId    = $request->get('unique_id');
         if (!\in_array($self->mainCategory, $self->categories, true)) {
             $self->categories[] = $self->mainCategory;
         }
@@ -113,5 +116,10 @@ class CreatePostDTO
     public function getNote(): string
     {
         return $this->note;
+    }
+
+    public function getUniqueId(): ?string
+    {
+        return $this->uniqueId;
     }
 }

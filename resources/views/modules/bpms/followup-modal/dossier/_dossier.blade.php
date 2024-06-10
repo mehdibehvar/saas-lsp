@@ -6,7 +6,7 @@
                     <img class="avatar lg ms-2" data-tooltip="{{ $task->owner->display_name ?? 'سیستم' }}"
                          style="border-radius: 7px;"
                          src="{{ $task->owner->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
-                    <span>{{ $task->getEntityTitle() }}</span>
+                    <span>{{ $task->entity_title }}</span>
                     <span class="text-secondary-30 d-none d-md-inline">/</span>
                     <span class="badge-primary-light sm rounded">
                         {{ $task->created_by ? 'ثبت دستی' : 'ثبت سیستمی' }}

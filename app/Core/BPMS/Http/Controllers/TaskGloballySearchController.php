@@ -9,8 +9,8 @@ use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Core\BPMS\Validators\TaskGloballySearchValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TaskGloballySearchController
 {
@@ -23,7 +23,7 @@ class TaskGloballySearchController
 
         $searchKey = $validator->get('s');
         $type = $validator->get('type');
-        $params = (new CRMSearchParams(UserService::user()))
+        $params = (new CRMSearchParams(Auth::user()))
             ->setSearchKey($searchKey)
             ->setType(WorkflowType::from($type));
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
