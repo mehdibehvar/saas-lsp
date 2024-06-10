@@ -15,11 +15,6 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Location\Http\Controllers\API\V3\Admin\AddressController;
-use App\Core\Location\Http\Controllers\API\V3\Admin\CityController;
-use App\Core\Location\Http\Controllers\API\V3\Admin\CountryController;
-use App\Core\Location\Http\Controllers\API\V3\Admin\ProvinceController;
-use Illuminate\Support\Facades\Route;
 
 // Route::prefix('address')->name('address.')->middleware('auth:api')->group(function () {
 //    Route::get('/', [AddressController::class, 'index'])->name('index');

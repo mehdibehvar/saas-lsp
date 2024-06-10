@@ -23,7 +23,6 @@ use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Contracts\AuthHandlerInterface;
 use App\Core\User\Services\Auth\Contracts\AuthProviderAbstract;
 use App\Core\User\Services\Auth\Types\Authed;
-use Illuminate\Support\Facades\Hash;
 
 class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 {

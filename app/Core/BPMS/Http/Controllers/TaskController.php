@@ -23,7 +23,6 @@ use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
-use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;

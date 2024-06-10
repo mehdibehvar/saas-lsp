@@ -19,7 +19,6 @@ namespace App\Core\User\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Location\Repositories\AddressRepository;
-use App\Core\User\Entities\User;
 use App\Core\User\Http\Requests\Web\UpdateUserAddressRequest;
 use App\Core\User\Repositories\UserRepository;
 

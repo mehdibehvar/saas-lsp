@@ -1,15 +1,10 @@
 <?php
 
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Platform\Enums\SettingType;
-use App\Modules\LMS\Faculty\Enums\FacultyLevel;
-use App\Modules\LMS\Faculty\Enums\Level;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
-return new class extends Migration
-{
+return new class () extends Migration {
     /**
      * Run the migrations.
      *

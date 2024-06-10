@@ -10,7 +10,6 @@ class UserAnswers
         public string $personaUpdatedAt,
         public int $personaAnsweredCount,
         public int $personaRemainedCount,
-
         public array $mbtiAnswers,
         public string $mbtiUpdatedAt,
         public int $mbtiAnsweredCount,
@@ -28,10 +27,10 @@ class UserAnswers
             '',
             0,
             $countPersonaQuestion,
-
             [],
             '',
             0,
-            $countMbtiQuestion);
+            $countMbtiQuestion
+        );
     }
 }
