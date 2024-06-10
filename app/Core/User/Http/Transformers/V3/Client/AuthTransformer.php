@@ -4,7 +4,6 @@ namespace App\Core\User\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Scope;
 
 class AuthTransformer extends BaseTransformer
 {

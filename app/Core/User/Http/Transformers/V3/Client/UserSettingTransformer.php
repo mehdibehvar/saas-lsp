@@ -3,10 +3,8 @@
 namespace App\Core\User\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\User\Entities\UserSetting;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 
 class UserSettingTransformer extends BaseTransformer
 {

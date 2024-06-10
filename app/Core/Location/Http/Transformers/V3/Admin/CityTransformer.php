@@ -1,42 +1,47 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Location\Http\Transformers\V3\Admin;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\Location\Entities\City;
-use App\Core\Location\Http\Transformers\V3\Admin\ProvinceTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class CityTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'province',
-	];
+        'province',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'name',
-	];*/
+     * 'name',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'name',
-	];*/
+     * 'name',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'name',
-	];*/
-
+     * 'name',
+     * ];*/
     public function includeProvince(City $city): Item
     {
         $province = $city->province;
 
         return $this->item($province, new ProvinceTransformer($this->request), 'province');
     }
-
 }

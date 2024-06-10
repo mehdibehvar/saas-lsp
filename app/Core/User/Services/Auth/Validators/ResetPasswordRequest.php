@@ -17,8 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Validators;
 
-use App\Core\User\Services\Auth\Contracts\AuthConfig;
-use App\Core\User\Services\Auth\Types\AuthType;
 use App\Http\Requests\BaseRequest;
 
 class ResetPasswordRequest extends BaseRequest

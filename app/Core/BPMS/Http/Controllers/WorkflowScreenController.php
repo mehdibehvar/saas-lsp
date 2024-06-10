@@ -80,7 +80,7 @@ class WorkflowScreenController
         $allDateRanges = TaskDateRange::all();
         $params        = (new CRMSearchParams(Auth::user()))
             ->setSearchKey(OrNull::stringOrNull($validator->get('s')))
-            ->setShowAny((bool)$validator->get('showAny'))
+            ->setShowAny((bool) $validator->get('showAny'))
             ->setEntityType($validator->get('entity_type'))
             ->setEntityId($validator->get('entity_id'))
             ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))

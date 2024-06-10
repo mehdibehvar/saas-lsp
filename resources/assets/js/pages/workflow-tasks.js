@@ -14,6 +14,8 @@ const SELECTOR_TABS_MODAL = '[data-jsc=tabs-modal] .board-tabs-vertical .item';
 const SELECTOR_SHOW_ALL_TASK = '.show-all-task';
 const SELECTOR_LEVELS_MENU = '.levels .menu .level, .levels .item';
 const SELECTOR_USERS_REFER = 'select.users-refer';
+const SELECTOR_USERS_EDIT = '.open-tab-user-edit';
+const SELECTOR_USERS_EDIT_BTN = '.tab-user-edit';
 
 const initializeSelect2 = () => {
     select2Template();
@@ -123,6 +125,14 @@ const initializeHandlers = () => {
     $(document).on('change', SELECTOR_USERS_REFER, function () {
         const name = $(this).find('option:selected').text();
         $(this).closest('form').find('textarea[name=result]').val('انتقال به ' + name);
+    });
+
+    $(document).on('click', SELECTOR_USERS_EDIT, function () {
+        $(this)
+            .parent()
+            .parent()
+            .find(SELECTOR_USERS_EDIT_BTN)
+            .trigger('click');
     });
 };
 

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Faculty\Entities;
 
 use App\Core\Language\Enums\Status;
@@ -11,22 +26,26 @@ use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Faculty extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
 
     public $table = 'lms_faculty';
 
     protected $guarded = [];
 
-    public static function new(User $user, Product $product, FacultyLevel $level, bool $isAssistant): self
+    public static function new(User $user, Product $product, Level $level, bool $isAssistant): self
     {
-        $mentor = self::firstOrCreate(['user_id' => $user->id], [
-            'level' => $level,
-            'type' => $isAssistant ? FacultyType::Assistant : FacultyType::Mentor,
+        $mentor = self::firstOrCreate([
+            'user_id' => $user->id,
+        ], [
+            'level'  => $level,
+            'type'   => $isAssistant ? Type::Assistant : Type::Mentor,
             'status' => Status::Active,
         ]);
 
@@ -35,16 +54,16 @@ class Faculty extends BaseModel
         return $mentor;
     }
 
-    public static function isUserMentoringProduct(Faculty $faculty, Product $product): bool
+    public static function isUserMentoringProduct(self $faculty, Product $product): bool
     {
         if (!$faculty->isMentor()) {
             throw MentorApplicationException::userIsNotAMentor();
         }
 
-        return in_array($faculty->user->id, $product->mentors);
+        return \in_array($faculty->user->id, $product->mentors, true);
     }
 
-    /*Relations*/
+    // Relations
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -56,19 +75,24 @@ class Faculty extends BaseModel
             ->select('lms_products.*', 'lms_faculty.status as faculty_status')
             ->with($with)
             ->withCount([
-                'items as published_items_count_without_chapters_and_headings' => function ($query) {
-                    $query->whereNotIn('type', [ProductItemFacultyType::Chapter, ProductItemFacultyType::Heading])
-                        ->whereNotNull('published_at');
-                }
+                'items as published_items_count_without_chapters_and_headings' => static function ($query): void {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at')
+                    ;
+                },
             ])
-            ->join('lms_faculty', function ($join) {
-                $join->on('lms_faculty.user_id', '=', Faculty::raw($this->user_id))
-                    ->whereJsonContains('lms_products.teachers', ['id' => "$this->user_id"])
-                    ->orWhereJsonContains('lms_products.mentors', [$this->user_id]);
+            ->join('lms_faculty', function ($join): void {
+                $join->on('lms_faculty.user_id', '=', self::raw($this->user_id))
+                    ->whereJsonContains('lms_products.teachers', [
+                        'id' => "{$this->user_id}",
+                    ])
+                    ->orWhereJsonContains('lms_products.mentors', [$this->user_id])
+                ;
             })
-            ->where('lms_products.is_on_sale', '=',1)
+            ->where('lms_products.is_on_sale', '=', 1)
             ->where('lms_faculty.user_id', $this->user_id)
-            ->get();
+            ->get()
+        ;
     }
 
     public function mainTeacherOfProducts(array $with = [])
@@ -77,27 +101,30 @@ class Faculty extends BaseModel
             ->select('lms_products.*', 'lms_faculty.status as faculty_status')
             ->with($with)
             ->withCount([
-                'items as published_items_count_without_chapters_and_headings' => function ($query) {
-                    $query->whereNotIn('type', [ProductItemFacultyType::Chapter, ProductItemFacultyType::Heading])
-                        ->whereNotNull('published_at');
-                }
+                'items as published_items_count_without_chapters_and_headings' => static function ($query): void {
+                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                        ->whereNotNull('published_at')
+                    ;
+                },
             ])
-            ->join('lms_faculty', function ($join) {
-                $join->on('lms_faculty.user_id', '=', Faculty::raw($this->user_id))
-                    ->whereRaw('JSON_EXTRACT(lms_products.teachers, "$[0].id") = ?', ["$this->user_id"]);
+            ->join('lms_faculty', function ($join): void {
+                $join->on('lms_faculty.user_id', '=', self::raw($this->user_id))
+                    ->whereRaw('JSON_EXTRACT(lms_products.teachers, "$[0].id") = ?', ["{$this->user_id}"])
+                ;
             })
-            ->where('lms_products.is_on_sale', '=',1)
+            ->where('lms_products.is_on_sale', '=', 1)
             ->where('lms_faculty.user_id', $this->user_id)
-            ->get();
+            ->get()
+        ;
     }
 
-    /*Functions*/
+    // Functions
     public function isMentor(): bool
     {
-        return $this->type == FacultyType::Mentor->value;
+        return $this->type === Type::Mentor->value;
     }
 
-    public function changeFacultyLevel(FacultyLevel $level): self
+    public function changeLevel(Level $level): self
     {
         $this->level = $level;
 
@@ -106,12 +133,12 @@ class Faculty extends BaseModel
 
     public function setAssistant(bool $isAssistant): self
     {
-        $this->type = ($isAssistant ? FacultyType::Assistant : FacultyType::Mentor);
+        $this->type = ($isAssistant ? Type::Assistant : Type::Mentor);
 
         return $this;
     }
 
-    /*Accessors*/
+    // Accessors
     public function getProductsTitleAttribute()
     {
         return $this->products()->pluck('title')->toArray();
