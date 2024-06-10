@@ -45,8 +45,6 @@ use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\SettingModules;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
-use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
-use App\Core\ShortLink\Console\UpdateShortLink;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
@@ -115,8 +113,6 @@ class CoreServiceProvider extends ServiceProvider
             FetchTaskUserId::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
-            UpdateShortLink::class,
-            UpdateHookDownloadFileShortLink::class,
             CheckSmsCodeNotification::class,
             ClientCacheCleanerCommand::class,
         ]);
@@ -146,7 +142,6 @@ class CoreServiceProvider extends ServiceProvider
             'superType'  => 'SuperType/Config/super_type.php',
             'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'shortLink'  => 'ShortLink/Config/shortLink.php',
             'workflow'   => 'BPMS/Config/workflow.php',
             'streaming'  => 'General/Services/VideoStream/Config/streaming.php',
         ];
@@ -165,7 +160,6 @@ class CoreServiceProvider extends ServiceProvider
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
             'Persona/Database/Migrations',
-            'ShortLink/Database/Migrations',
             'Term/Database/Migrations',
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',

@@ -2,9 +2,10 @@
 
 namespace App\Core\ShortLink\Services\LinkStatistics\DTO;
 
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 
-class ShortLinkStatisticsCollectionDTO
+class ShortLinkStatisticsCollectionDTO implements Arrayable
 {
     private Collection $items;
 

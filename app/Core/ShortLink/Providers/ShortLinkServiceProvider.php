@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\ShortLink\Providers;
 
+use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
+use App\Core\ShortLink\Console\UpdateShortLink;
 use App\Core\ShortLink\Services\LinkStatistics\Contract\LinkStatisticsService;
 use App\Core\ShortLink\Services\LinkStatistics\LinkStatistics;
 use Illuminate\Support\ServiceProvider;
@@ -26,6 +28,11 @@ class ShortLinkServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(core_path('ShortLink/Database/Migrations'));
+        $this->mergeConfigFrom(core_path('ShortLink/Config/shortLink.php'), 'shortLink');
+        $this->commands([
+            UpdateShortLink::class,
+            UpdateHookDownloadFileShortLink::class,
+        ]);
     }
 
     public function register(): void
