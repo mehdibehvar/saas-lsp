@@ -1,7 +1,7 @@
 @include('layouts.header')
 @routes
 <body
-    class="dash-base sidebar-expanded{{ request()->routeIs([
+    class="dash-base @yield('body-class') {{ request()->routeIs([
         'hlms.show',
         'me.enrollment.screen',
         'core.user.import',
