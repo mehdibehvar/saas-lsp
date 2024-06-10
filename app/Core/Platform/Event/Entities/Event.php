@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Cache;
  * @property string $event
  * @property string $name_en
  * @property string $name_fa
- * @property json $payload
+ * @property array $payload
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at
