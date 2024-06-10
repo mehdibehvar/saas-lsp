@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -128,7 +128,7 @@ class CoreServiceProvider extends ServiceProvider
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
 
-        SettingModules::addModule('bpms', BpmsSettingModule::class);
+        SettingModules::addModule('bpms', BPMSSettingModule::class);
     }
 
     private function enforceMorphMap(): void
