@@ -8,8 +8,8 @@ use App\Core\BI\Services\Types\BaseType;
 use App\Core\BI\Services\Widgets\BaseWidget;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class WidgetService
@@ -61,7 +61,7 @@ class WidgetService
             'dashboard' => $dashboard,
             'widget' => $widget,
             'request' => request(),
-            'user' => UserService::user()
+            'user' => Auth::user()
         ]);
 
         if (! $object instanceof BaseWidget) {

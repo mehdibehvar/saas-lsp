@@ -16,7 +16,7 @@ class CartFactory extends Factory
     {
         return [
             'user_id' => User::query()->inRandomOrder()->first()->getKey(),
-            'coupon_id' => Coupon::query()->inRandomOrder()->first()->getKey(),
+            'coupon_id' => null,
             'ip' => $this->faker->ipv4,
             'status' => $this->faker->randomElement(CartStatus::cases())->value,
         ];

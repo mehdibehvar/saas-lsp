@@ -30,12 +30,12 @@ class FollowupNotification extends Notification implements ShouldQueue
         $content = TextVariableInjector::inject(
             $this->getCustomVariables(),
             $this->followup,
-            $this->followup->payload['content']
+            $this->followup->payload->get('content', '')
         );
         $title = TextVariableInjector::inject(
             $this->getCustomVariables(),
             $this->followup,
-            $this->followup->payload['email_title']
+            $this->followup->payload->get('email_title', '')
         );
         $lines = preg_split('/\n|\r/', $content, -1, PREG_SPLIT_NO_EMPTY);
 
@@ -57,7 +57,7 @@ class FollowupNotification extends Notification implements ShouldQueue
             'message' => TextVariableInjector::inject(
                 $this->getCustomVariables(),
                 $this->followup,
-                $this->followup->payload['content']
+                $this->followup->payload->get('content', '')
             ),
             'data' => [
                 '%token' => '',

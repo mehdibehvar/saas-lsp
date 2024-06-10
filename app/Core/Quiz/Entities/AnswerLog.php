@@ -4,12 +4,11 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read integer $id
@@ -42,7 +41,7 @@ class AnswerLog extends BaseModel
     {
         $answerLog = new self;
         $answerLog->answer_id = $answer->getKey();
-        $answerLog->user_id = UserService::userId() ?? $answer->user_id;
+        $answerLog->user_id = Auth::user()->id ?? $answer->user_id;
         $answerLog->point = $answer->point;
         $answerLog->answer = $answer->answer;
         $answerLog->corrected_answer = $answer->corrected_answer;

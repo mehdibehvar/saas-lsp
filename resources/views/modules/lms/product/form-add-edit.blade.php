@@ -21,7 +21,7 @@
                 data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"
-                    value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
+                       value="<?= generateStorageJWTToken(\Illuminate\Support\Facades\Auth::user()->id) ?>">
                 <input type="hidden" name="lms_product_id" value="{{ $productTransformer['product']['id'] }}">
                 @if ($productTransformer['isEdit'])
                     <input type="hidden" name="product_id" value="{{ $productTransformer['product']['id'] }}">

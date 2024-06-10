@@ -1,14 +1,29 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Enums;
 
 enum StatePosition: string
 {
-    case Start = 'start';
-    case Middle = 'middle';
+    case Start        = 'start';
+    case Middle       = 'middle';
     case FinalSuccess = 'final-success';
-    case FinalFailed = 'final-failed';
-    case FinalClosed = 'final-closed';
+    case FinalFailed  = 'final-failed';
+    case FinalClosed  = 'final-closed';
 
     public static function finals(): array
     {
@@ -22,12 +37,17 @@ enum StatePosition: string
 
     public function isStart(): bool
     {
-        return $this == self::Start;
+        return self::Start === $this;
+    }
+
+    public function isMiddle(): bool
+    {
+        return self::Middle === $this;
     }
 
     public function isFinalSuccess(): bool
     {
-        return $this == self::FinalSuccess;
+        return self::FinalSuccess === $this;
     }
 
     public function isFinal(): bool
@@ -37,39 +57,39 @@ enum StatePosition: string
 
     public function isFinalFailed(): bool
     {
-        return in_array($this, self::finalFailed());
+        return \in_array($this, self::finalFailed(), true);
     }
 
     public function toPersian(): string
     {
         return match ($this) {
-            self::Start => 'آغازین',
-            self::Middle => 'میانی',
+            self::Start        => 'آغازین',
+            self::Middle       => 'میانی',
             self::FinalSuccess => 'پایانی موفق',
-            self::FinalFailed => 'پایانی ناموفق',
-            self::FinalClosed => 'بسته شده',
+            self::FinalFailed  => 'پایانی ناموفق',
+            self::FinalClosed  => 'بسته شده',
         };
     }
 
     public function colorClass(): string
     {
         return match ($this) {
-            self::Start => 'secondary',
-            self::Middle => 'primary',
+            self::Start        => 'secondary',
+            self::Middle       => 'primary',
             self::FinalSuccess => 'success',
-            self::FinalFailed => 'danger',
-            self::FinalClosed => 'secondary-50',
+            self::FinalFailed  => 'danger',
+            self::FinalClosed  => 'secondary-50',
         };
     }
 
     public function getUIClass(): string
     {
         return match ($this) {
-            self::Start => 'start',
-            self::Middle => 'middle',
+            self::Start        => 'start',
+            self::Middle       => 'middle',
             self::FinalSuccess => 'success',
-            self::FinalFailed => 'failed',
-            self::FinalClosed => 'closed',
+            self::FinalFailed  => 'failed',
+            self::FinalClosed  => 'closed',
         };
     }
 
@@ -88,7 +108,7 @@ enum StatePosition: string
         return match ($this) {
             self::FinalClosed, self::Start, self::Middle => '',
             self::FinalSuccess => 'hidden-followup-date',
-            self::FinalFailed => 'replace-followup-date',
+            self::FinalFailed  => 'replace-followup-date',
         };
     }
 }

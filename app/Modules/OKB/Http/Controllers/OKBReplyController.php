@@ -4,7 +4,6 @@ namespace App\Modules\OKB\Http\Controllers;
 
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\User\Facades\UserService;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -13,6 +12,7 @@ use Illuminate\Http\Request;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Validators\OKBReplyValidator;
 use App\Modules\OKB\Entities\OKBTopic;
+use Illuminate\Support\Facades\Auth;
 
 class OKBReplyController
 {
@@ -27,7 +27,7 @@ class OKBReplyController
     {
         // TODO: authorize
         $replyValidator = OKBReplyValidator::validateOrFail($request->all());
-        $replier = UserService::user();
+        $replier = Auth::user();
 
 //        $fileData = json_decode($replyValidator->get('attachment'), true);
 //        $attachment = Attachment::createOrUpdate($fileData,'پاسخ به تاپیک');
@@ -68,7 +68,7 @@ class OKBReplyController
 
     public function like(OKBTopic $topic, OKBReply $reply)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         StoreLike::store($user, $reply);
         $html = WebResponse::view(
             'Component::like',
@@ -80,7 +80,7 @@ class OKBReplyController
 
     public function verify(OKBTopic $topic, OKBReply $reply)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $reply->verify();
 
         return JsonResponse::success('پاسخ تایید شد.');

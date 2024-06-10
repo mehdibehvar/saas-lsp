@@ -19,7 +19,6 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -34,6 +33,7 @@ use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
 use App\Modules\SalesFlow\Cart\Validators\CartValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class CartController extends Controller
@@ -46,7 +46,7 @@ class CartController extends Controller
         }
 
         $cart = (new CartFilter(Cart::query()))
-            ->where('user_id', '=', UserService::userId())
+            ->where('user_id', '=', Auth::user()->id)
             ->where('hidden', '=', false)
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->with($cartValidator->getWith())
@@ -61,7 +61,7 @@ class CartController extends Controller
     public function addItem(Request $request)
     {
         $validator = AddToCartValidator::validateOrFail($request->all());
-        $user      = UserService::user();
+        $user      = Auth::user();
         $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
         $variant   = EntitiesMap::getEntity($validator->get('variant_type'), $validator->get('variant_id'));
         $cartData  = (new CartData($entity, $user, $request->ip()))
@@ -94,7 +94,7 @@ class CartController extends Controller
     public function deleteItem(CartItem $cartItem)
     {
         $cartItem->delete();
-        event(new CartItemDeleted($cartItem, $cartItem->cart, UserService::user()));
+        event(new CartItemDeleted($cartItem, $cartItem->cart, Auth::user()));
 
         return JsonResponse::success('آیتم مورد نظر حذف شد.');
     }

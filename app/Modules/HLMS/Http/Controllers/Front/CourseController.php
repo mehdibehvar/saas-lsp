@@ -4,7 +4,6 @@ namespace App\Modules\HLMS\Http\Controllers\Front;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Entities\Module;
@@ -13,12 +12,13 @@ use App\Modules\HLMS\Entities\UserSection;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CourseController
 {
     public function toShow(Course $course)
     {
-        $course->loadUserLogs(UserService::userId());
+        $course->loadUserLogs(Auth::user()->id);
         $logs = $course->logs;
 
         // If the user has visited for the first time
@@ -69,14 +69,14 @@ class CourseController
         $enrollment = Enrollment::query()
             ->where('entity_type', '=', 'hlms_courses')
             ->where('entity_id', '=', $course->id)
-            ->where('user_id', '=', UserService::userId())
+            ->where('user_id', '=', Auth::user()->id)
             ->first();
 
         $sections = $lesson->sections()
             ->where('is_active', '=', 1)
             ->orderBy('order')
             ->whereHas('userSections', function (Builder $query) {
-                $query->where('user_id', '=', UserService::userId())
+                $query->where('user_id', '=', Auth::user()->id)
                     ->whereNotNull('completed_at');
             })
             ->get();
@@ -115,13 +115,13 @@ class CourseController
 
     public function completedSection(Course $course, Section $section, Request $request)
     {
-        $course->loadUserLogs(UserService::userId());
+        $course->loadUserLogs(Auth::user()->id);
 
         /** @var Enrollment $enrollment */
         $enrollment = Enrollment::query()
             ->where('entity_type', '=', 'hlms_courses')
             ->where('entity_id', '=', $course->id)
-            ->where('user_id', '=', UserService::userId())
+            ->where('user_id', '=', Auth::user()->id)
             ->first();
 
         if (!$enrollment) {
@@ -134,7 +134,7 @@ class CourseController
             ->where('is_active', '=', 1)
             ->orderBy('order')
             ->whereHas('userSections', function (Builder $query) {
-                $query->where('user_id', '=', UserService::userId())
+                $query->where('user_id', '=', Auth::user()->id)
                     ->whereNotNull('completed_at');
             })
             ->pluck('id')->toArray();

@@ -5,8 +5,8 @@ namespace App\Core\Bookmark\Http\Controllers;
 use App\Core\Bookmark\Entities\Bookmark;
 use App\Core\Bookmark\Validators\BookmarkValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BookmarkController
 {
@@ -19,7 +19,7 @@ class BookmarkController
             ->updateOrCreate([
                 'entity_type' => $data['entity_type'],
                 'entity_id' => $data['entity_id'],
-                'user_id' => UserService::userId(),
+                'user_id' => Auth::user()->id,
             ], [
                 'ip' => $request->ip(),
                 'note' => $data['note'],

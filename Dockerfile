@@ -3,6 +3,7 @@ FROM php:8.1-fpm
 # Set working directory
 WORKDIR /var/www
 
+RUN uname -a
 # Install dependencies
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -25,17 +26,7 @@ RUN apt-get update && apt-get install -y \
     libmpc-dev \
     unzip \
     vim \
-    ffmpeg \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Node.js and Yarn
-RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - \
-    && curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - \
-    && echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list \
-    && apt-get update && apt-get install -y \
-    nodejs \
-    yarn
+    ffmpeg
 
 COPY ./docker/install_extensions.sh /var/www
 RUN chmod +x install_extensions.sh && \
@@ -51,6 +42,9 @@ RUN pecl install imagick \
 
 # Install Composer
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+RUN apt-get clean \
+    && rm -rf /var/lib/apt-get/lists/*
 
 RUN mkdir -p /.composer
 

@@ -4,12 +4,12 @@ namespace App\Core\BI\View\Widgets;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class SupportSummary extends Component
@@ -17,7 +17,7 @@ class SupportSummary extends Component
     public function render()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $userLastTopics = Topic::query()
             ->withCount('replies')
             ->with(['creator', 'community', 'lastReplier'])

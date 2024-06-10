@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Http\Middleware;
 
 use App\Core\General\Services\ResponseFactory\DeniedHandler;
+use App\Core\User\Services\Auth\AuthUtilities;
 use App\Services\AccessVerifier\AccessManager;
 use Illuminate\Http\Request;
 
@@ -25,6 +26,8 @@ class AccessControl
 {
     public function handle(Request $request, \Closure $next)
     {
+        AuthUtilities::authWithCookie($request);
+
         $response = (new AccessManager())->verify($request);
         if (!$response->denied()) {
             return $next($request);

@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
+
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\CMS\DTOs\HookDownloadDTO;
 use App\Modules\CMS\Enums\HookDownloadType;
@@ -28,6 +28,7 @@ use App\Modules\CMS\Repositories\HookRepository;
 use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\CMS\Services\SendHookFileService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class HookDownloadController extends BaseClientAPIController
 {
@@ -43,8 +44,8 @@ class HookDownloadController extends BaseClientAPIController
     public function store($hookId, HookDownloadStoreRequest $request): JsonResponse
     {
         $hook = $this->hookRepository->find($hookId);
-        $user = UserService::user();
-        if (!$hook->download_short_url) {
+        $user = Auth::user();
+        if(!$hook->download_short_url){
             return $this->response->unprocessableEntity('لینک دانلود یافت نشد');
         }
 

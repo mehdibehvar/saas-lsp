@@ -28,10 +28,10 @@ use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
 use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class BrandController extends BaseAdminAPIController
@@ -81,7 +81,7 @@ class BrandController extends BaseAdminAPIController
             DB::beginTransaction();
 
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
-            $brandService->setUserId(UserService::userId());
+            $brandService->setUserId(Auth::user()->id);
             $model = $brandService->save();
 
             DB::commit();
@@ -105,7 +105,7 @@ class BrandController extends BaseAdminAPIController
             DB::beginTransaction();
 
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
-            $brandService->setUserId(UserService::userId());
+            $brandService->setUserId(Auth::user()->id);
             $model = $brandService->save();
 
             DB::commit();

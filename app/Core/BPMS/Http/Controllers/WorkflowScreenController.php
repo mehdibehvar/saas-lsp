@@ -29,10 +29,9 @@ use App\Core\BPMS\Validators\WorkflowScreenValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\OrNull;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
-use App\Modules\HLMS\Entities\Course;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class WorkflowScreenController
@@ -79,7 +78,7 @@ class WorkflowScreenController
         $validator     = WorkflowScreenValidator::validateOrFail($request->all());
         $taskPriority  = TaskPriority::cases();
         $allDateRanges = TaskDateRange::all();
-        $params        = (new CRMSearchParams(UserService::user()))
+        $params        = (new CRMSearchParams(Auth::user()))
             ->setSearchKey(OrNull::stringOrNull($validator->get('s')))
             ->setShowAny((bool)$validator->get('showAny'))
             ->setEntityType($validator->get('entity_type'))

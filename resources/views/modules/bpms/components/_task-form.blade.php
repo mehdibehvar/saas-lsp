@@ -10,7 +10,7 @@
             <label>کاربر</label>
             <select name="user" class="select2-template" data-template="users"
                     data-ajax_url="{{ safe_route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
-                    data-after-success="replace" data-target=".task-form-wrapper"
+                    data-after-success="closure" data-fn="afterSelectedUser" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $taskInfo->user_id)
                     <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>

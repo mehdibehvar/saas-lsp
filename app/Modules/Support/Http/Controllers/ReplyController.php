@@ -6,7 +6,6 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Events\ReplyDeleted;
@@ -15,6 +14,7 @@ use App\Modules\Support\Events\ReplyLiked;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
 use App\Modules\Support\Validators\ReplyValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReplyController
 {
@@ -29,7 +29,7 @@ class ReplyController
                 return JsonResponse::unprocessableEntity($replyValidator->errorsForApi()[0]);
             }
         }
-        $replier = UserService::user();
+        $replier = Auth::user();
 
 //        $fileData = json_decode($replyValidator->get('attachment'), true);
 //        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
@@ -58,14 +58,14 @@ class ReplyController
     {
         $reply->delete();
 
-        event(new ReplyDeleted($reply, UserService::user()));
+        event(new ReplyDeleted($reply, Auth::user()));
 
         return JsonResponse::success('پاسخ حذف شد.');
     }
 
     public function like(Topic $topic, Reply $reply)
     {
-        $user = UserService::user();
+        $user = Auth::user();
 
         if ($user->id === $reply->replier->id) {
             return JsonResponse::unprocessableEntity('شما نمی توانید پاسخ خود را لایک کنید');

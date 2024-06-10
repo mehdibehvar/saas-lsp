@@ -18,10 +18,10 @@ declare(strict_types = 1);
 namespace App\Services\AccessVerifier\Verifiers\Panel;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
 class OfficialAccessVerifier extends BaseVerifier
@@ -44,7 +44,7 @@ class OfficialAccessVerifier extends BaseVerifier
 
     private function isUserAnOfficialUser(): bool
     {
-        $user                 = UserService::user($this->guard);
+        $user                 = Auth::user();
         $isUserAnOfficialUser = Cache::get("user_{$user->id}_is_employee");
         if (null !== $isUserAnOfficialUser) {
             return $isUserAnOfficialUser;

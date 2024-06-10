@@ -3,7 +3,6 @@
 namespace App\Core\Platform\Quickbar\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
@@ -58,7 +57,8 @@ class QuickbarLinkTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeIcon(QuickbarLink $quickbarLink): Item
+
+    public function includeIcon(QuickbarLink $quickbarLink): Item
     {
         $icon = $quickbarLink->icon;
 

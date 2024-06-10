@@ -20,7 +20,6 @@ namespace App\Modules\HLMS\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Http\Filters\EnrollmentFilter;
 use App\Modules\HLMS\Validators\EnrollmentValidator;
@@ -29,6 +28,7 @@ use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController
 {
@@ -73,7 +73,7 @@ class EnrollmentController
             'pay_amount', 'payload', 'is_active',
         ]);
 
-        $enrollment->created_by              = UserService::userId();
+        $enrollment->created_by              = Auth::user()->id;
         $enrollment->type                    = EnrollmentType::HlmsCourse;
         $enrollment->pay_amount              = $data['pay_amount'];
         $enrollment->user_id                 = $data['user_id'];
