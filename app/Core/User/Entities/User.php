@@ -640,8 +640,8 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         }
 
         // @TODO: remove this after all users tests and attachments removed
-        $hasAvatar = is_valid_url($this->attributes['avatar_url']);
-        $hasEmail  = is_valid_email($this->attributes['email']);
+        $hasAvatar = isset($this->attributes['avatar_url']) ? is_valid_url($this->attributes['avatar_url']) : null;
+        $hasEmail  = isset($this->attributes['email']) ? is_valid_email($this->attributes['email']) : null;
 
         if (!$hasAvatar && !$hasEmail) {
             return Vite::asset('resources/assets/img/gravatar.jpeg');
