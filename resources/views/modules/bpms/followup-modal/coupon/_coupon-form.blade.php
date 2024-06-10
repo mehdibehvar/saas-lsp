@@ -48,7 +48,7 @@
                         data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                     @if($task->entity)
                         <option selected
-                                value="{{ $task->entity->getMorphClass() }},{{ $task->entity->id }}">{{ $task->getEntityTitle() }}</option>
+                                value="{{ $task->entity->getMorphClass() }},{{ $task->entity->id }}">{{ $task->entity_title }}</option>
                     @endif
                 </select>
             </div>

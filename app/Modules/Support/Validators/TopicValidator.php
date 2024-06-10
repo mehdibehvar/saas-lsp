@@ -24,6 +24,7 @@ class TopicValidator extends EntityValidator
             'section' => 'nullable|in:'.implode(',', array_column(TopicSection::cases(), 'value')),
             'community' => 'nullable|numeric|exists:support_communities,id',
             'department' => 'nullable|exists:org_organizations,id',
+            'unique_id' => 'string|size:32',
         ];
     }
 

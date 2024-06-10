@@ -21,6 +21,8 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\RemoteFile;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
@@ -52,13 +54,14 @@ class HookController extends Controller
 {
     public function __construct(
         private TermRepository $termRepository
-    ) {
+    )
+    {
     }
 
     public function list(Request $request)
     {
         $hooks = (new HookFilter())
-            ->with(['shortLinks', 'downloadShortUrl', 'landingShortUrl'])
+            ->with(['shortLinks', 'downloadShortUrl', 'landingShortUrl', 'media'])
             ->withCount(['downloads'])
             ->search($request->get('s'))
             ->with('terms')
@@ -69,6 +72,10 @@ class HookController extends Controller
         foreach ($hooks->items() as $hook) {
             $hook->file_downloads_sum    = (int) $hook->downloads()->sum('count');
             $hook->lead_count            = (int) $hook->downloads()->count();
+            $hook->today_lead_count      = (int) $hook->downloads()->whereBetween('updated_at', [
+                Carbon::today()->startOfDay(),
+                Carbon::today()->endOfDay(),
+            ])->count();
             $hook->new_users_count       = (int) $hook->downloads()->where('new_user', 1)->count();
             $hook->today_downloads_count = (int) $hook->downloads()
                 ->whereBetween('updated_at', [
@@ -78,6 +85,8 @@ class HookController extends Controller
             ;
             $hook->leads_chart     = (new HookSparkChartGeneratorService($hook))->generate();
             $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
+//            $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENTS->value);
+            $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
         }
 
         $hooks = HookListResourceTransformerCollection::collection($request, $hooks);
@@ -87,7 +96,7 @@ class HookController extends Controller
 
     public function addOrEdit(Request $request, Hook $hook)
     {
-        $hook->load(['downloadShortUrl', 'landingShortUrl']);
+        $hook->load(['downloadShortUrl', 'landingShortUrl', 'media']);
         $personas   = Persona::query()->select(['id', 'name', 'image', 'description'])->latest()->get();
         $terms      = Term::query()->select(['id', 'name_fa', 'type'])->latest()->get();
         $categories = $terms->where('type', TermType::Category->value);
@@ -99,6 +108,8 @@ class HookController extends Controller
             ->setCategories($categories)
             ->transform()
         ;
+
+
 
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));

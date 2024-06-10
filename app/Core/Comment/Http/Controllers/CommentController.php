@@ -12,9 +12,9 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Comment\Http\Filters\CommentFilter;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -40,7 +40,7 @@ class CommentController extends Controller
         $commentsCount = $commentsCount->get();
         $allCommentsCount = $commentsCount->where('status', '!=', 'trash')->where('status', '!=', 'spam')->pluck('total', 'status');
         $commentsCount = $commentsCount->pluck('total', 'status');
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
 
         $currentUserCommentCounts = Comment::where('author_id', $currentUser->id)->orWhere('author_email', $currentUser->email)->count();
 
@@ -57,7 +57,7 @@ class CommentController extends Controller
             ])
         );
 
-        event(new CommentCreated($comment, UserService::user()));
+        event(new CommentCreated($comment, Auth::user()));
 
         return JsonResponse::json('کامنت با موفقیت ثبت شد!', Response::HTTP_ACCEPTED);
     }
@@ -67,9 +67,9 @@ class CommentController extends Controller
         PartialUpdateCommentValidator::validateOrFail($request->all());
         $comment->update($request->all());
 
-        event(new CommentUpdated($comment, UserService::user()));
+        event(new CommentUpdated($comment, Auth::user()));
 
-        if ($comment->status == 'approved') event(new CommentApproved($comment, UserService::user()));
+        if ($comment->status == 'approved') event(new CommentApproved($comment, Auth::user()));
 
         return JsonResponse::json('کامنت با موفقیت بروز شد!', Response::HTTP_ACCEPTED);
     }
@@ -78,7 +78,7 @@ class CommentController extends Controller
     {
         $comment->delete();
 
-        event(new CommentDeleted($comment, UserService::user()));
+        event(new CommentDeleted($comment, Auth::user()));
 
         return JsonResponse::json('کامنت با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
     }

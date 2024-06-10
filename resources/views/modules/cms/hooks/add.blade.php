@@ -2,17 +2,21 @@
 @section('title', 'افزودن قلاب')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('cms.hook.list')=>'قلاب ها','افزودن قلاب'])
+        @slot('items', [route('cms.hook.list') => 'قلاب ها', 'افزودن قلاب'])
     @endcomponent
 @endsection
 @section('content')
-    <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
-          action="{{ safe_route('cms.hook.create') }}" data-after-success="refresh">
+@php
+    $unique_id = create_unique_id();
+@endphp
+    <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post" action="{{ safe_route('cms.hook.create') }}"
+        data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
-        <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
-            <section class="parent min-h-fit">
+        <div  class="dash-content p-stable flex-column flex-xl-row"
+            style="margin-bottom: calc(var(--gutter) * 15)">
+            <section class="parent min-h-fit" >
                 <div class="header p-0 card-info responsive-md">
                     <div class="item active">
                         <i class="icon si-anchor"></i>
@@ -49,17 +53,20 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text" >
+                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text">
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title" data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.</span>
+                                <span class="title"
+                                    data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما
+                                    می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده
+                                    می‌شود.</span>
                             </label>
-                            <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count" data-label=".ckeditor-word-count-label-text" data-max-characters="200"
-                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
+                            <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count"
+                                data-label=".ckeditor-word-count-label-text" data-max-characters="200"
+                                placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
-                            <textarea class="editor" name="description"
-                                      placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
+                            <textarea class="editor" name="description" placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         </div>
 
                         <div class="col-12">
@@ -67,7 +74,7 @@
                                 <label>دسته‌بندی اصلی</label>
                                 <select name="main_category" class="select2">
                                     <option value="">انتخاب کنید</option>
-                                    @foreach($transformer['categories'] as $category)
+                                    @foreach ($transformer['categories'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -77,7 +84,7 @@
                             <div class="input-group">
                                 <label>دسته‌بندی</label>
                                 <select name="categories[]" class="select2" multiple>
-                                    @foreach($transformer['categories'] as $category)
+                                    @foreach ($transformer['categories'] as $category)
                                         <option value="{{ $category->id }}">{{ $category->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -87,7 +94,7 @@
                             <div class="input-group">
                                 <label>برچسب ها</label>
                                 <select name="tags[]" class="select2" multiple>
-                                    @foreach($transformer['tags'] as $tag)
+                                    @foreach ($transformer['tags'] as $tag)
                                         <option value="{{ $tag->id }}">{{ $tag->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -96,13 +103,13 @@
                     </div>
                 </div>
             </section>
-            <section class="parent radius sm min-h-fit full--xl">
+            <section id="app" class="parent radius sm min-h-fit full--xl">
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
                         وضعیت
                     </label>
                     <select class="sm" name="status">
-                        @foreach($transformer['statuses'] as $status)
+                        @foreach ($transformer['statuses'] as $status)
                             <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
                         @endforeach
                     </select>
@@ -111,17 +118,21 @@
                     <div class="header">
                         <span class="title">فایل قلاب</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-file">
-                                    <i class="si-folder-upload"></i>
-                                    انتخاب فایل قلاب
-                                    <input type="file" name="file" id="file-file" class="d-none">
-                                </label>
+                                <v-uploader
+                                :simple-uploader="true"
+                                :has-preview="true"
+                                clear-media="0"
+                                unique-id="{{ $unique_id }}"
+                                thumb-class="full-width"
+                                collection-name="document">
+                                </v-uploader>
                             </div>
+                            <input type="hidden" name="unique_id" value="{{  $unique_id }}">
                         </div>
                     </div>
                 </section>
@@ -129,16 +140,20 @@
                     <div class="header">
                         <span class="title">بنر قلاب</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
-                        <div class="row">
+                        <div class="row" >
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-banner">
-                                    <i class="si-image-upload-r"></i>
-                                    انتخاب بنر
-                                    <input type="file" name="banner" id="file-banner" class="d-none">
-                                </label>
+                                <v-uploader
+                                  :simple-uploader="true"
+                                   thumb-class="full-width"
+                                  clear-media="0"
+                                  collection-name="banner"
+                                  :has-preview="true"
+                                  :unique-id="'{{ $unique_id }}'"
+                               >
+                                </v-uploader>
                             </div>
                         </div>
                     </div>
@@ -157,11 +172,10 @@
                     </div>
                     <div class="content padding-x padding-bottom">
                         <div class="row gap-2">
-                            @foreach($transformer['hook-download-type'] as $type)
+                            @foreach ($transformer['hook-download-type'] as $type)
                                 <label class="col-12">
                                     <input type="radio" name="hook_download_type"
-                                           {{ $type->checkedInHtmlTag() ? 'checked' : '' }}
-                                           value="{{ $type->value }}">
+                                        {{ $type->checkedInHtmlTag() ? 'checked' : '' }} value="{{ $type->value }}">
                                     {{ $type->toPersian() }}
                                 </label>
                             @endforeach
@@ -172,7 +186,7 @@
                     <div class="header">
                         <span class="title">فیلدهای مورد نیاز</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         @relativeInclude('partials._fields')
@@ -182,7 +196,7 @@
                     <div class="header">
                         <span class="title">پرسونا</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content">
                         <div class="list hoverable-list p-xs t-sm scrollable">
@@ -190,11 +204,10 @@
                                 <input class="hide" type="radio" name="persona_id" value="" checked>
                                 <span class="fw-700">هیچکدام</span>
                             </label>
-                            @foreach($transformer['personas'] as $persona)
+                            @foreach ($transformer['personas'] as $persona)
                                 <label data-tooltip="{{ $persona->description }}">
-                                    <input class="hide" type="radio" name="persona_id"
-                                           value="{{ $persona->id }}"
-                                           @if(!empty(old('persona_id')) && in_array($persona->id, old('persona_id'))) checked="checked" @endif>
+                                    <input class="hide" type="radio" name="persona_id" value="{{ $persona->id }}"
+                                        @if (!empty(old('persona_id')) && in_array($persona->id, old('persona_id'))) checked="checked" @endif>
                                     <span class="fw-700">{{ $persona->name }}</span>
                                 </label>
                             @endforeach

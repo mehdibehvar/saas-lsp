@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Enrollment\Services;
 
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentFilter;
@@ -12,6 +11,7 @@ use App\Modules\LMS\Enrollment\Http\Filters\EnrollmentLogFilter;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentRichCollector extends RichCollector
 {
@@ -38,7 +38,7 @@ class EnrollmentRichCollector extends RichCollector
         $enrollmentLogFilter = new EnrollmentLogFilter();
         $enrollmentLogs = $enrollmentLogFilter
             ->with(['productItem'])
-            ->user(UserService::userId())
+            ->user(Auth::user()->id)
             ->enrollment($enrollment->id)
             ->productItem(($data['product_item_id'] ?? null))
             ->get()
@@ -71,7 +71,7 @@ class EnrollmentRichCollector extends RichCollector
         $latestLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::user()->id)
             ->orderByDesc('id')
             ->first();
 

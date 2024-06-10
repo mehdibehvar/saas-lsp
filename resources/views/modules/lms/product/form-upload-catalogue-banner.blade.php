@@ -52,7 +52,7 @@
                         @method('PUT')
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
-                        <div class="row align-items-stretch padding">
+                        <div class="row align-items-stretch padding" id="app">
 
                             <div class="col-md-3">
                                 <div class="card padding h-100 bg-secondary-3 gap-2">
@@ -77,12 +77,14 @@
                                                     <span class="t-subtitle">بارگذاری نشده است</span>
                                                 </div>
                                             @endif
-                                            <div class="col-lg">
-                                                <label class="btn sm w-100 position-relative">
-                                                    آپلود
-                                                    <input type="file" name="icon_single_color" id="icon_single_color"
-                                                           class="d-none">
-                                                </label>
+                                            <div class="col-lg" >
+                                                <v-uploader
+                                                    :simple-uploader="true"
+                                                    entity-id="{{$product->id}}"
+                                                    entity-type="lms_products"
+                                                    collection-name="icon"
+                                                    clear-media="0"
+                                                ></v-uploader>
                                             </div>
                                         </div>
                                     </div>
@@ -112,11 +114,18 @@
                                                 </div>
                                             @endif
                                             <div class="col-lg">
-                                                <label class="btn sm w-100 position-relative">
+                                                <v-uploader
+                                                    :simple-uploader="true"
+                                                    entity-id="{{$product->id}}"
+                                                    entity-type="lms_products"
+                                                    collection-name="icon_multiple_color"
+                                                    clear-media="0"
+                                                ></v-uploader>
+                                                {{-- <label class="btn sm w-100 position-relative">
                                                     آپلود
                                                     <input type="file" name="icon_multi_color" id="icon_multi_color"
                                                            class="d-none">
-                                                </label>
+                                                </label> --}}
                                             </div>
                                         </div>
                                     </div>

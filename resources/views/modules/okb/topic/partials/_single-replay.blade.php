@@ -18,11 +18,11 @@
                 <div class="vote-box d-inline-flex align-items-center">
                     @include('Component::like', ['entity' => $topic, 'route' => safe_route('okb.topic.like', $topic->id)])
                 </div>
-                @if(($attachment = $topic->attachments->first()))
+                @if($topic->document)
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
-                       href="{{ Storage::url($attachment->url) }}">
+                       href="{{ $topic->document }}">
                         <i class="si-paperclip-r"></i>
-                        <span>دانلود {{ $attachment->title }}</span>
+                        <span>دانلود پیوست</span>
                     </a>
                 @endif
             </div>

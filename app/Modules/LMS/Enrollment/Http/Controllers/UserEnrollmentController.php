@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
@@ -28,6 +27,7 @@ use App\Modules\Support\Entities\Topic;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserEnrollmentController
 {
@@ -50,7 +50,7 @@ class UserEnrollmentController
             ->orderByDesc('last_log_date')
             ->get();
 
-        $employee = Employee::findByUserId(UserService::userId());
+        $employee = Employee::findByUserId(Auth::user()->id);
         if (! $employee) {
             $freeProductsForCurrentUser = null;
 
@@ -83,7 +83,7 @@ class UserEnrollmentController
 
     public function start(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
         if (! $enrollment) {
             return redirect()->route('me.enrollment.list');
         }
@@ -97,13 +97,13 @@ class UserEnrollmentController
 
     public function resume(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
         if (! $enrollment) {
             return redirect()->route('me.enrollment.list');
         }
 
         $chapterService = (new ProductItemNavigationService());
-        $course = $chapterService->resumeCourse($enrollment, UserService::user());
+        $course = $chapterService->resumeCourse($enrollment, Auth::user());
 
         if (! $course) {
             return redirect()->route('course.chapters', $product->slug);
@@ -114,7 +114,7 @@ class UserEnrollmentController
 
     public function chapters(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
         if (! $enrollment) {
             return redirect()->route('me.enrollment.list');
         }
@@ -155,7 +155,7 @@ class UserEnrollmentController
 
     public function startItem(Request $request, Product $product, $chapterId, $itemId)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
 
         if (! $enrollment) {
@@ -228,7 +228,7 @@ class UserEnrollmentController
 
     public function completeItem(Request $request, Product $product, $itemId)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $enrollment = Enrollment::findByUserAndProduct($user->id, $product->id);
 
         if (! $enrollment) {
@@ -249,7 +249,7 @@ class UserEnrollmentController
         if ($request->has('rate')) {
             $dto = new ReviewDTO(
                 $productItem,
-                UserService::userId(),
+                Auth::user()->id,
                 ReviewRate::tryFrom($request->get('rate')),
                 $request->get('comment'),
             );
@@ -261,25 +261,25 @@ class UserEnrollmentController
 
     public function stats(Request $request)
     {
-        $user = UserService::user();
+        $user = Auth::user();
 
         $coursesCount = Enrollment::where('user_id', $user->id)->count();
         $questionsCount = Topic::where('creator_id', $user->id)->count();
         $commentsCount = Comment::where('author_id', $user->id)->count();
         $daysWith7learn = Carbon::parse($user->created_at)->diffInDays(Carbon::now());
 
-        $enrollments = Enrollment::with(['entity'])->where('user_id', UserService::user()->id)->get();
+        $enrollments = Enrollment::with(['entity'])->where('user_id', Auth::user()->id)->get();
 
         return WebResponse::view('modules.me.stats.index', compact('coursesCount', 'questionsCount', 'commentsCount', 'daysWith7learn', 'enrollments'));
     }
 
     public function enrollFreely(Request $request, Product $product)
     {
-        if (Enrollment::exists(UserService::userId(), $product->id, 'lms_products')) {
+        if (Enrollment::exists(Auth::user()->id, $product->id, 'lms_products')) {
             return JsonResponse::badRequest('شما در این دوره ثبت نام کرده اید');
         }
 
-        $employee = Employee::findByUserId(UserService::userId());
+        $employee = Employee::findByUserId(Auth::user()->id);
         if (! $employee) {
             return JsonResponse::forbidden('شما کارمند سازمان نیستید');
         }
@@ -289,7 +289,7 @@ class UserEnrollmentController
             return JsonResponse::forbidden('شما برای ثبت نام به این محصول دسترسی ندارید');
         }
 
-        $enrollmentService = new EnrollmentService($product, UserService::user(), EnrollmentType::Product);
+        $enrollmentService = new EnrollmentService($product, Auth::user(), EnrollmentType::Product);
         $enrolled = $enrollmentService->save();
 
         if (! $enrolled) {

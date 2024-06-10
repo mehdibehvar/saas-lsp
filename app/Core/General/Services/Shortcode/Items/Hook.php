@@ -20,8 +20,8 @@ namespace App\Core\General\Services\Shortcode\Items;
 use App\Core\General\Contracts\BaseShortcode;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\UrlParser;
-use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook as HookEntity;
+use Illuminate\Support\Facades\Auth;
 
 class Hook extends BaseShortcode
 {
@@ -54,7 +54,7 @@ class Hook extends BaseShortcode
     private function form(HookEntity $hook, string $hookUrl): ?string
     {
         $clientUrl         = setting('client_url');
-        $user              = UserService::user();
+        $user              = Auth::user();
         $showLoginForm     = null !== $user ? false : $hook->fields['conditions']['required_login'];
         $downloadHookUrl   = sprintf('%s/download', $hookUrl);
         $subClass          = $this->subClass;

@@ -30,14 +30,15 @@ class PortfolioStoreRequest extends BaseRequest
             'end_date'         => 'required|date',
             'url'              => 'required|url',
             'description'      => 'required',
-            'thumbnail'        => 'required',
-            'video'            => 'required',
+//            'thumbnail'        => 'required',
+//            'video'            => 'required',
             'progress_percent' => 'required|numeric|min:0|max:100',
             'brand_id'         => 'required|numeric|exists:core_brands,id',
             'main_category'    => 'required|numeric',
             'categories'       => 'required|array',
             'tags'             => 'required|array',
             'attributes'       => 'nullable|array',
+            'unique_id'        => 'string|size:32'
         ];
     }
 }

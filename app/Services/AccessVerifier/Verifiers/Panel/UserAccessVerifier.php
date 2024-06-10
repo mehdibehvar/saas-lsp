@@ -18,10 +18,10 @@ declare(strict_types = 1);
 namespace App\Services\AccessVerifier\Verifiers\Panel;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
 class UserAccessVerifier extends BaseVerifier
@@ -86,7 +86,7 @@ class UserAccessVerifier extends BaseVerifier
 
     private function isCurrentUserAnSimpleUser(): bool
     {
-        $user               = UserService::user($this->guard);
+        $user               = Auth::user();
         $isUserAnSimpleUser = Cache::get("user_{$user->id}_is_simple_user");
         if (null !== $isUserAnSimpleUser) {
             return $isUserAnSimpleUser;

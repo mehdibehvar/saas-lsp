@@ -4,7 +4,7 @@ namespace App\Core\BI\View\Widgets;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class HlmsUserCourses extends Component
@@ -18,7 +18,7 @@ class HlmsUserCourses extends Component
         }
 
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $courses = $user->hlmsCourses();
 
         self::$cacheResult = WebResponse::view(

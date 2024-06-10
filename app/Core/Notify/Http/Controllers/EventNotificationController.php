@@ -32,7 +32,6 @@ use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Notify\Validators\NotificationMessageValidator;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use App\Core\User\Facades\UserService;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;

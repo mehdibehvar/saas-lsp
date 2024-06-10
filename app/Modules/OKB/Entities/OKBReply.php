@@ -3,6 +3,8 @@
 namespace App\Modules\OKB\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Core\Attachment\Entities\Attachment;
@@ -28,9 +30,9 @@ use Illuminate\Support\Carbon;
  * @property OKBTopic $topic
  * @property User $replier
  */
-class OKBReply extends BaseModel
+class OKBReply extends BaseModel implements HasCoreMedia
 {
-    use HasAttachment, HasFactory;
+    use InteractsWithCoreMedia, HasFactory;
 
     protected $table = 'okb_replies';
 
@@ -45,16 +47,13 @@ class OKBReply extends BaseModel
         return OKBReplyFactory::new();
     }
 
-    public static function new(OKBTopic $topic, User $replier, string $content, ?Attachment $attachment = null): OKBReply
+    public static function new(OKBTopic $topic, User $replier, string $content): OKBReply
     {
         $reply = new self;
         $reply->content = $content;
         $reply->topic()->associate($topic);
         $reply->replier()->associate($replier);
         $reply->save();
-        if ($attachment) {
-            $reply->attachments()->save($attachment);
-        }
 
         return $reply;
     }
@@ -73,4 +72,9 @@ class OKBReply extends BaseModel
     {
         return $user->id == $this->replier_id;
     }
+
+//    public function getModuleName(): string
+//    {
+//        return 'okb';
+//    }
 }

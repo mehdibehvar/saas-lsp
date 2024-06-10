@@ -17,6 +17,6 @@
     @include("Component::global-variables")
     @include('Script::init-ckeditor')
     @include('Script::date-picker')
-    @include("Script::vue-template")
+    {{-- @include("Script::vue-template") --}}
     @include("Script::ziggy")
 @endsection

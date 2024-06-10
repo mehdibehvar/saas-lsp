@@ -24,11 +24,13 @@ use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
 use App\Core\General\Utilities\CustomRequestValidator;
 use App\Core\Language\Providers\LanguageServiceProvider;
+use App\Core\Media\Providers\MediaServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
 use App\Core\Notify\Services\Notification\Commands\CheckSmsCodeNotification;
@@ -53,10 +55,9 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class CoreServiceProvider extends ServiceProvider
 {
@@ -66,6 +67,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->registerChannels();
 
         $this->app->register(CoreRouteServiceProvider::class);
+        $this->app->register(MediaServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
         $this->app->register(NotifyServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
@@ -121,8 +123,12 @@ class CoreServiceProvider extends ServiceProvider
             'theme-changer'              => ThemeChanger::class,
             'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
-            'setting-modules' => SettingModules::class,
+            'setting-modules'            => SettingModules::class,
         ]);
+
+        OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
+
+        SettingModules::addModule('bpms', BPMSSettingModule::class);
     }
 
     private function enforceMorphMap(): void
@@ -200,6 +206,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $translations = [
             'location' => 'Location/Resources/lang/',
+            'bpms'     => 'BPMS/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);

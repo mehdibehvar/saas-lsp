@@ -20,6 +20,9 @@ use App\Modules\Support\Http\Transformers\V3\Admin\ReplyTransformer;
 use App\Core\Notify\Http\Transformers\V3\Admin\LaravelNotificationTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
+use App\Modules\LMS\Faculty\Http\Transformers\V3\Admin\ProductFacultyTransformer;
+use App\Transformers\DateTimeTransformer;
+use App\Transformers\PriceTransformer;
 
 class UserTransformer extends BaseTransformer
 {
@@ -44,17 +47,17 @@ class UserTransformer extends BaseTransformer
 		'tasks',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'slug',
-		'is_blocked',
-		'funnel_status',
-		'wallet_balance',
-		'payment_count',
-		'payment_sum',
-		'payment_avg',
-	];*/
+    // ****  You can un-comment fields that want never present:
+    //  protected array $hiddenFieldsInTransformMany = [
+	// 	'id',
+	// 	'slug',
+	// 	'is_blocked',
+	// 	'funnel_status',
+	// 	'wallet_balance',
+	// 	'payment_count',
+	// 	'payment_sum',
+	// 	'payment_avg',
+	// ];
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
@@ -79,6 +82,22 @@ class UserTransformer extends BaseTransformer
 		'payment_sum',
 		'payment_avg',
 	];*/
+
+    protected array $fieldsTransformer = [
+        'birth_date' => DateTimeTransformer::class,
+        'last_payment_at' => DateTimeTransformer::class,
+        'last_enrollment_at' => DateTimeTransformer::class,
+        'last_login_at' => DateTimeTransformer::class,
+        'payment_sum' => PriceTransformer::class,
+        'payment_avg' => PriceTransformer::class,
+    ];
+
+    public function includeFaculty(User $user): Item
+    {
+        $faculty = $user->faculty;
+
+        return $this->item($faculty, new ProductFacultyTransformer($this->request), 'faculty');
+    }
 
     public function includeEmployee(User $user): Item
     {

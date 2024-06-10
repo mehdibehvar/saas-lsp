@@ -22,19 +22,30 @@ use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\SuperType\Entities\SuperType;
-use App\Core\User\Facades\UserService;
+use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
 use App\Modules\OKB\Validators\OKBTopicValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class OKBTopicController
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+
+    }
+
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $user        = Auth::user();
         $customTypes = SuperType::query()
             ->where('entity_type', '=', OKBTopic::class)
             ->get();
@@ -59,9 +70,13 @@ class OKBTopicController
 
     public function screen(OKBTopic $topic)
     {
-        $user = UserService::user();
-        $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
+        $user = Auth::user();
+        $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
         $topic->increaseViewsCountByOne();
+        $topic->document = $topic->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        $topic->replies->map(function (OKBReply $reply){
+            $reply->document = $reply->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        });
 
         $userCanEditTopics = has_min_access(RoleLevel::Editor, 'topic', $user);
         if (! $userCanEditTopics) {
@@ -86,7 +101,7 @@ class OKBTopicController
     public function add()
     {
         $customTypes = SuperType::query()
-            ->where('entity_type', '=', OKBTopic::class)
+            ->where('entity_type', '=', (new OKBTopic())->getMorphClass())
             ->get();
 
         return WebResponse::view('modules.okb.topic.form', compact('customTypes'));
@@ -95,11 +110,11 @@ class OKBTopicController
     public function createOrUpdate(Request $request, OKBTopic $topic)
     {
         $topicValidator = OKBTopicValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $data = $topicValidator->only([
+        $user           = Auth::user();
+        $data           = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
             'content', 'is_public', 'section',
-            'super_type',
+            'super_type', 'unique_id'
         ]);
 
         if (! $topic->exists) {
@@ -118,12 +133,19 @@ class OKBTopicController
         $topic->created_at = now();
         $topic->save();
 
-        $fileData = json_decode($request->get('attachment'), true);
-        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
-        if ($attachment instanceof Attachment) {
-            $topic->attachments()->save($attachment);
-        }
+//        $fileData = json_decode($request->get('attachment'), true);
+//        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
+//        if ($attachment instanceof Attachment) {
+//            $topic->attachments()->save($attachment);
+//        }
 
+        if (isset($data['unique_id'])) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $data['unique_id'],
+                entityId: $topic->id,
+                entityType: $topic->getMorphClass()
+            ));
+        }
         return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
     }
 
@@ -136,7 +158,7 @@ class OKBTopicController
 
     public function close(OKBTopic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topic->close($user)->save();
 
         return JsonResponse::success('تاپیک با موفقیت بسته شد.');
@@ -144,7 +166,7 @@ class OKBTopicController
 
     public function like(OKBTopic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         StoreLike::store($user, $topic);
         $html = WebResponse::view(
             'Component::like',

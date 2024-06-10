@@ -4,9 +4,9 @@ namespace App\Core\BI\View\Widgets;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class LmsUserCourse extends Component
@@ -14,7 +14,7 @@ class LmsUserCourse extends Component
     public function render()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $query = Enrollment::query()
             ->where('type', '=', EnrollmentType::Product->value)
             ->where('user_id', '=', $user->id)

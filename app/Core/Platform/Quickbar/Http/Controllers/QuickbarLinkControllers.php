@@ -7,8 +7,8 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\Platform\Quickbar\Http\Filters\QuickbarLinkFilter;
 use App\Core\Platform\Quickbar\Validators\QuickLinkValidator;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuickbarLinkControllers
 {
@@ -72,7 +72,7 @@ class QuickbarLinkControllers
             $quickbarLink->is_custom_link = true;
         }
 
-        $quickbarLink->user_id = UserService::userId();
+        $quickbarLink->user_id = Auth::user()->id;
         $quickbarLink->icon_class = $class;
         $quickbarLink->title = $title;
         $quickbarLink->url = $url;

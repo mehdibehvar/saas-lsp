@@ -17,8 +17,9 @@
 
     <div class="">
         @relativeInclude('_verify-opt-section')
-        @relativeInclude('_submit-btn', ['content' => '<span>بازیابی</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitVerificationForm'])
+        @relativeInclude('_submit-btn', ['content' => '<span>بازیابی</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitVerificationForm','btn_id'=>'reset_verif_btn'])
         @relativeInclude('_send-verification-code-btn', [
+            'btn_id'=>'send_reset_otp_btn',
             'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
             'attributes' => 'data-after-success="wizard" data-wizard=".card-reset-verification"'
         ])

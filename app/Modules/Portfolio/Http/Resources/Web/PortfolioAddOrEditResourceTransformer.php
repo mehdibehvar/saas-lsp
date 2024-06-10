@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Resources\Web;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
@@ -63,6 +65,9 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
 
         $portfolio->start_date = Carbon::parse($portfolio->start_date)->format('Y-m-d');
         $portfolio->end_date   = Carbon::parse($portfolio->end_date)->format('Y-m-d');
+
+        $portfolio->thumbnail_uri = $portfolio->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        $portfolio->video_uri     = $portfolio->getFirstMediaUrl(MediaCollectionEnum::VIDEO->value);
 
         return $portfolio;
     }

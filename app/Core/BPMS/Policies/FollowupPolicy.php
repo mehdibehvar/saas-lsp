@@ -6,5 +6,5 @@ use App\Core\User\Contracts\Policy;
 
 class FollowupPolicy extends Policy
 {
-    protected string $module = 'crm';
+    protected string $module = 'bpms';
 }
