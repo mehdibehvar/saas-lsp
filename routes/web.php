@@ -21,19 +21,6 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('test', static function () {
-    \Illuminate\Support\Facades\Redis::command('flushdb');
-//    \Illuminate\Support\Facades\Redis::command('redis-cli KEYS "*move-media*" | xargs redis-cli DEL');
-//    $redis = Illuminate\Support\Facades\Redis::connection();
-//
-//    $keys = $redis->scan(0, ['match' => '*move-media*']);
-//
-//    foreach ($keys[1] as $key) {
-//        $redis->command('del', [$key]);
-//    }
-    dd(\Illuminate\Support\Facades\Redis::command('keys', ['*']));
-});
-
 
 Route::view('ckeditor', 'ckeditor');
 // Route::view('lottory/start', 'lottory');
