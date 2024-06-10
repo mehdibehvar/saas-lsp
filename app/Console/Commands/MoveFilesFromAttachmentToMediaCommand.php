@@ -10,6 +10,8 @@ use App\Core\Media\DTOs\MoveAttachmentCommandDTO;
 use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaStatusEnum;
+use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Utilities\MediaFile;
 use App\Core\Media\Utilities\MimeTypeManager;
@@ -24,13 +26,6 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 {
     private int $progress = 1;
     private int $counts = 0;
-
-    public function __construct(
-        private readonly MediaService $mediaService
-    )
-    {
-        parent::__construct();
-    }
 
     /**
      * The name and signature of the console command.
@@ -57,31 +52,48 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         $this->info('Moving files from attachment to media table...');
         $clearMedia = !($this->option('clearMedia') === 'false');
 
-//        $hasAttachments = HasAttachment::query()
-//            ->select('entity_type', 'entity_id')
-//            ->whereNot('transfer_status', 'transferred')
-//            ->groupBy('entity_type', 'entity_id')
-//            ->get();
-//        $this->counts = $hasAttachments->count();
-//
-//        $hasAttachments->each(function ($hasAttachment) use ($clearMedia) {
-//            $realModel = $this->getRealModel($hasAttachment->entity_type, $hasAttachment->entity_id);
-//            $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$realModel?->attachments?->map(function ($attachment) use ($hasAttachment) {
+        $hasAttachments = HasAttachment::query()
+            ->select('entity_type', 'entity_id')
+            ->whereNotIn('transfer_status', ['transferred', 'pending', 'skipped'])
+            ->orWhereNull('transfer_status')
+            ->groupBy('entity_type', 'entity_id')
+            ->get();
+
+        $this->counts = $hasAttachments->count();
+
+        $hasAttachments->each(function ($hasAttachment) use ($clearMedia, &$testArray) {
+            $realModel = $this->getRealModel($hasAttachment->entity_type, $hasAttachment->entity_id);
+            $attachmentsArray = $realModel?->attachments?->map(function ($attachment) use ($hasAttachment) {
 //                $fileSize = $this->getFileSizeFromUrl($attachment->full_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
-//                $collectionName = $this->getAttachmentCollectionName($hasAttachment);
-//                return new MoveAttachmentCommandDTO(
-//                    url: $attachment->full_url,
-//                    title: $attachment->title,
-//                    userId: $attachment->created_by,
-//                    collectionName: $collectionName
-//                );
-//            })->filter()->toArray());
-//
-//            $this->moveFiles($realModel, $attachmentsData, $clearMedia, $hasAttachment);
-//        });
+                if ($hasAttachment->entity_type == 'cms_posts' && $attachment->type->value == 'attachment') {
+                    HasAttachment::query()->where('attachment_id', $attachment->id)->update([
+                        'transfer_status' => 'skipped'
+                    ]);
+                    return null;
+                }
+
+                $collectionName = $this->getAttachmentCollectionName($hasAttachment, $attachment);
+
+                $status = isset($attachment->payload['status']) && $attachment->payload['status'] == false ? MediaStatusEnum::INACTIVE->value : MediaStatusEnum::ACTIVE->value;
+                return new MoveAttachmentCommandDTO(
+                    url: $attachment->full_url,
+                    title: $attachment->title,
+                    userId: $attachment->created_by,
+                    collectionName: $collectionName,
+                    status: $status
+                );
+            })?->filter()->toArray() ?? [];
+            if (!empty($attachmentsArray)) {
+                $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$attachmentsArray);
+                $this->moveFiles($realModel, $attachmentsData, $clearMedia, $hasAttachment);
+            } else {
+                $this->info("Skipping $this->progress of $this->counts / entity_type: " . $hasAttachment->entity_type . " & entity_id: " . $hasAttachment->entity_id . " because of empty attachments.");
+                $this->progress++;
+            }
+        });
 
         $lmsProducts = Product::query()->whereNotNull('meta')->get();
         $this->counts += $lmsProducts->count();
@@ -185,23 +197,27 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     {
         try {
             DB::beginTransaction();
-            if ($attachment->transfer_status != 'transferred') {
-                $this->mediaService->storeMultipleFromUrl(new StoreMultipleMediaFromUrlDTO(
-                    entityId: $entity->id,
-                    entityType: $entity->getMorphClass(),
-                    attachments: $attachments,
-                    clearMedia: $clearMedia
-                ));
+            if (!in_array($attachment->transfer_status, ['transferred', 'pending', 'skipped'], true)) {
+                MoveFileFromOldStorageJob::dispatch(
+                    new StoreMultipleMediaFromUrlDTO(
+                        entityId: $entity->id,
+                        entityType: $entity->getMorphClass(),
+                        attachments: $attachments,
+                        clearMedia: $clearMedia
+                    )
+                );
+
                 $entity->attachments()->update([
-                    'transfer_status' => 'transferred'
+                    'transfer_status' => 'pending'
                 ]);
-                $this->info("$this->progress of $this->counts / entity_type: " . $entity->getMorphClass() . " & entity_id: " . $entity->id . " moved successfully.");
+                $this->info("$this->progress of $this->counts / entity_type: " . $entity->getMorphClass() . " & entity_id: " . $entity->id . " job created successfully.");
             } else {
                 $this->info("Skipping $this->progress of $this->counts / entity_type: " . $entity->getMorphClass() . " & entity_id: " . $entity->id . " because it's already transferred.");
             }
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
+            $this->error($e->getMessage());
             $entity->attachments()->update([
                 'transfer_status' => 'failed'
             ]);
@@ -219,14 +235,16 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
         try {
             DB::beginTransaction();
-            if (!isset($product->meta['transfer_status']) || $product->meta['transfer_status'] != 'transferred') {
-                $this->mediaService->storeMultipleFromUrl(new StoreMultipleMediaFromUrlDTO(
-                    entityId: $product->id,
-                    entityType: $product->getMorphClass(),
-                    attachments: $attachments,
-                    clearMedia: $clearMedia
-                ));
-                $productMeta['transfer_status'] = 'transferred';
+            if (!isset($product->meta['transfer_status']) || !in_array($product->meta['transfer_status'], ['transferred', 'pending', 'skipped'], true)) {
+                MoveFileFromOldStorageJob::dispatch(
+                    new StoreMultipleMediaFromUrlDTO(
+                        entityId: $product->id,
+                        entityType: $product->getMorphClass(),
+                        attachments: $attachments,
+                        clearMedia: $clearMedia
+                    )
+                );
+                $productMeta['transfer_status'] = 'pending';
                 $product->meta = $productMeta;
                 $product->save();
                 $this->info("$this->progress of $this->counts / entity_type: " . $product->getMorphClass() . " & entity_id: " . $product->id . " moved successfully.");
@@ -247,9 +265,14 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         $this->progress++;
     }
 
-    private function getAttachmentCollectionName(HasAttachment $hasAttachment): ?string
+    private function getAttachmentCollectionName($hasAttachment, $attachment): ?string
     {
-        $attachment = $hasAttachment->attachment;
+        $attachmentPayload = [];
+        if ($attachment->payload && is_array($attachment->payload)) {
+            $attachmentPayload = $attachment->payload;
+        } elseif ($attachment->payload && is_string($attachment->payload)) {
+            $attachmentPayload = json_decode($attachment->payload, true);
+        }
         if ($hasAttachment->entity_type == 'users') {
             return MediaCollectionEnum::AVATAR->value;
         }
@@ -265,25 +288,35 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         if (in_array($hasAttachment->entity_type, ['gamification_units'])) {
             return MediaCollectionEnum::LOGO->value;
         }
-        if (($hasAttachment->entity_type == 'cms_hooks' && $attachment->payload['type'] == 'banner')) {
+        if ($hasAttachment->entity_type == 'cms_hooks' && $attachmentPayload['type'] == 'banner') {
             return MediaCollectionEnum::BANNER->value;
         }
-        if (($hasAttachment->entity_type == 'cms_hooks' && $attachment->payload['type'] == 'file')) {
+        if ($hasAttachment->entity_type == 'cms_hooks' && $attachmentPayload['type'] == 'file') {
             return MediaCollectionEnum::DOCUMENT->value;
         }
-        if (($hasAttachment->entity_type == 'cms_posts' && $attachment->type == 'thumbnail')) {
+        if ($hasAttachment->entity_type == 'cms_posts' && $attachment && $attachment->type->value == 'thumbnail') {
             return MediaCollectionEnum::IMAGE->value;
         }
-        if (($hasAttachment->entity_type == 'lms_product_items' && $attachment->type == 'main_video')) {
+        if ($hasAttachment->entity_type == 'cms_posts'
+            && $attachmentPayload['is_gallery_item']
+        ) {
+            return MediaCollectionEnum::GALLERY->value;
+        }
+        if ($hasAttachment->entity_type == 'cms_posts'
+            && !$attachmentPayload['is_gallery_item']
+        ) {
+            return MediaCollectionEnum::MEDIA->value;
+        }
+        if ($hasAttachment->entity_type == 'lms_product_items' && $attachment && $attachment->type->value == 'main_video') {
             return MediaCollectionEnum::VIDEO->value;
         }
-        if (($hasAttachment->entity_type == 'lms_product_items' && $attachment->type == 'thumbnail')) {
+        if ($hasAttachment->entity_type == 'lms_product_items' && $attachment && $attachment->type->value == 'thumbnail') {
             return MediaCollectionEnum::IMAGE->value;
         }
-        if (($hasAttachment->entity_type == 'lms_product_items' && $attachment->type == 'attachment')) {
+        if ($hasAttachment->entity_type == 'lms_product_items' && $attachment && $attachment->type->value == 'attachment') {
             return MediaCollectionEnum::DOCUMENTS->value;
         }
-        if (($hasAttachment->entity_type == 'lms_product_items' && $attachment->type == 'voice')) {
+        if ($hasAttachment->entity_type == 'lms_product_items' && $attachment && $attachment->type->value == 'voice') {
             return MediaCollectionEnum::AUDIO->value;
         }
         return MediaCollectionEnum::DEFAULT->value;

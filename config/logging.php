@@ -119,6 +119,7 @@ return [
         ],
 
         'media' => [
+            'driver' => 'daily',
             'path' => storage_path('logs/media.log'),
         ],
     ],

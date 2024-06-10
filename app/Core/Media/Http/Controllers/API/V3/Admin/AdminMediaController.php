@@ -19,6 +19,7 @@ namespace App\Core\Media\Http\Controllers\API\V3\Admin;
 
 use App\Core\Media\DTOs\ClearAllMediaDTO;
 use App\Core\Media\DTOs\ClearMediaCollectionDTO;
+use App\Core\Media\DTOs\GetAllowedConfigsDTO;
 use App\Core\Media\DTOs\LoadAllMediaDTO;
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
@@ -32,15 +33,18 @@ use App\Core\Media\Http\Requests\V3\Admin\UpdateMediaRequest;
 use App\Core\Media\Http\Requests\V3\Client\ClearMediaRequest;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Media\Repositories\Contracts\MediaRepository;
+use App\Core\Media\Services\Contracts\MediaConfigService;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 class AdminMediaController extends BaseClientAPIController
 {
     public function __construct(
-        private readonly MediaService $mediaService
+        private readonly MediaService $mediaService,
+        private readonly MediaConfigService $mediaConfigService
     )
     {
         parent::__construct(resolve(MediaRepository::class), resolve(MediaTransformer::class));
@@ -130,5 +134,14 @@ class AdminMediaController extends BaseClientAPIController
         ));
 
         return $this->response->success();
+    }
+
+    public function allowedConfigs(): JsonResponse
+    {
+        $allowedConfigs = $this->mediaConfigService->getAllowedConfigs(new GetAllowedConfigsDTO(
+            userId: Auth::id()
+        ));
+
+        return $this->response->success($allowedConfigs->toArray());
     }
 }
