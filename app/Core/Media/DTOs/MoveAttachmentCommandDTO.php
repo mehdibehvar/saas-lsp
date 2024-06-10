@@ -26,6 +26,7 @@ class MoveAttachmentCommandDTO
         private readonly ?string $title = null,
         private readonly ?int $userId = null,
         private readonly ?string $collectionName = null,
+        private readonly string $status = 'active',
     ) {
     }
 
@@ -49,6 +50,11 @@ class MoveAttachmentCommandDTO
         return $this->collectionName;
     }
 
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
     public function toArray(): array
     {
         return [
@@ -56,6 +62,7 @@ class MoveAttachmentCommandDTO
             'title' => $this->title,
             'user_id' => $this->userId,
             'collection_name' => $this->collectionName,
+            'status' => $this->status,
         ];
     }
 
