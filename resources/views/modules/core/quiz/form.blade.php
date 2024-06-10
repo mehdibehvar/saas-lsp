@@ -63,6 +63,7 @@
 @endsection
 
 @section('footer')
+    @include('Script::vue-uploader')
     @include('Script::ckeditor')
     <style>
         .ck-editor__editable {

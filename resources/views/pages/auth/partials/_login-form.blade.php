@@ -1,5 +1,5 @@
-<form class="ajax-form card card-login wizard-item" action="{{ safe_route('auth.login') }}" id="login-form"
-      method="post" data-jsc="ajax-form" data-after-success="refresh">
+<form class="ajax-form card card-login wizard-item"  id="login-form"
+      data-jsc="ajax-form" data-after-success="refresh">
     @csrf
     <input type="hidden" name="auth_method" value="password">
     <input type="hidden" name="input" value="" id="login-user-input">
@@ -23,10 +23,11 @@
             </div>
         </div>
 
-        @relativeInclude('_submit-btn', ['content' => '<span>ورود</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitLoginForm'])
+        @relativeInclude('_submit-btn', ['content' => '<span>ورود</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitLoginForm','btn_id'=>'submit_login_btn'])
         @php($userLoginFields = get_user_login_fields())
         @if (in_array('email', $userLoginFields) || in_array('mobile', $userLoginFields))
             @relativeInclude('_send-verification-code-btn', [
+                'btn_id'=>'send_login_otp_btn',
                 'text' => '<span>ورود با کد یکبار مصرف</span>',
                 'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
             ])

@@ -23,8 +23,8 @@ use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\SuperType\Http\Filters\SuperTypeFilter;
 use App\Core\SuperType\Validator\SuperTypeValidator;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SuperTypeController
 {
@@ -66,7 +66,7 @@ class SuperTypeController
         $payload['color'] = $validator->get('color');
         $payload['icon']  = $validator->get('icon');
 
-        $superType->creator_id  = UserService::userId();
+        $superType->creator_id  = Auth::user()->id;
         $superType->name_en     = $data['name_en'];
         $superType->name_fa     = $data['name_fa'];
         $superType->entity_type = $data['entity_type'];

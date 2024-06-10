@@ -36,8 +36,8 @@ class CreateHookValidator extends EntityValidator
             'persona_id'         => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
-            'file'               => 'required',
-            'banner'             => 'required',
+//            'file'               => 'required',
+//            'banner'             => 'required',
             'login_required'     => 'nullable|in:on',
             'hook_download_type' => ['required', Rule::in($hookDownloadType)],
             'full_name-field'     => 'nullable|string',
@@ -45,6 +45,7 @@ class CreateHookValidator extends EntityValidator
             'mobile-field'       => 'required_without:email-field|nullable|string',
             'tags'               => 'nullable|exists:core_terms,id',
             'categories'         => 'nullable|exists:core_terms,id',
+            'unique_id'          => 'nullable|string|size:32',
             'main_category'      => 'required|exists:core_terms,id',
         ];
     }

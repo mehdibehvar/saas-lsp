@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
 use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Criterias\UserActiveEnrollmentCriteria;
@@ -33,6 +32,7 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController extends BaseClientAPIController
 {
@@ -47,7 +47,7 @@ class EnrollmentController extends BaseClientAPIController
 
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => UserService::userId(),
+                'userId' => Auth::user()->id,
             ]))->where('entity_type', $request->type)
         ;
 
@@ -58,7 +58,7 @@ class EnrollmentController extends BaseClientAPIController
     {
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => UserService::userId(),
+                'userId' => Auth::user()->id,
             ]))
         ;
 

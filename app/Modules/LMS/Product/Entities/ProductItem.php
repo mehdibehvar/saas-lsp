@@ -2,6 +2,8 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
@@ -11,7 +13,6 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Carbon;
 use App\Core\General\Utilities\Lang;
 use App\Modules\LMS\QC\Entities\Note;
-use App\Core\User\Facades\UserService;
 use App\Modules\Support\Entities\Topic;
 use App\Models\BaseModel;
 use App\Core\Attachment\Enums\AttachmentType;
@@ -22,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property int id
@@ -43,9 +45,9 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
  * accessors
  * @property Product product
  */
-class ProductItem extends BaseModel
+class ProductItem extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, SoftDeletes;
+    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia;
 
     public $table = 'lms_product_items';
 
@@ -191,7 +193,7 @@ class ProductItem extends BaseModel
 
     public function currentUserNotes()
     {
-        return $this->userNotes(UserService::userId());
+        return $this->userNotes(Auth::user()->id);
     }
 
     public function togglePublish(): void
@@ -327,7 +329,7 @@ class ProductItem extends BaseModel
         return EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->where('product_item_id', $this->id)
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::user()->id)
             ->first()
             ?->progress_percent ?? 0;
     }
@@ -473,7 +475,7 @@ class ProductItem extends BaseModel
     public function log(): HasOne
     {
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
-            ->where('user_id', UserService::userId());
+            ->where('user_id', Auth::user()->id);
     }
 
     public function enrollmentLog(): HasOne
@@ -496,5 +498,10 @@ class ProductItem extends BaseModel
         return $this->hasMany(ProductItem::class, 'parent_id', 'id')
             ->whereNotNull('published_at')
             ->orderBy('order');
+    }
+
+    public function getModuleName(): string
+    {
+        return 'product';
     }
 }

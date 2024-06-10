@@ -3,6 +3,8 @@
 namespace App\Modules\HR\Shared\Services;
 
 use App\Core\Access\Entities\Role;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
 use App\Core\User\Entities\User;
@@ -38,8 +40,11 @@ class EmployeeService
             if (!$role->module_id) {
                 continue;
             }
+            if (! ($parent = Platform::find($role->module_id))) {
+                continue;
+            }
             $subModules = Platform::query()
-                ->where('parent_id', Platform::find($role->module_id)->id)
+                ->where('parent_id', $parent->id)
                 ->where('type', PlatformType::SubModule)
                 ->get();
 
@@ -67,7 +72,17 @@ class EmployeeService
         $data = $this->prepareEmployeeData();
         $data['user_id'] = $this->user->id;
 
-        Employee::query()->create($data);
+        $employee = Employee::query()->create($data);
+
+        if ($this->employeeDTO->getUniqueId()) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $this->employeeDTO->getUniqueId(),
+                entityId: $employee->user_id,
+                entityType: 'users'
+            ));
+        }
+
 
         return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }

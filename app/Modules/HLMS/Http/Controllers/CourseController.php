@@ -19,13 +19,13 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\HLMS\Http\Filters\CourseFilter;
 use App\Modules\HLMS\Validators\CourseValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CourseController
 {
@@ -67,7 +67,7 @@ class CourseController
             'slug', 'name_en', 'name_fa', 'is_sequential',
             'description', 'teachers', 'price', 'status',
         ]);
-        $user = UserService::user();
+        $user = Auth::user();
 
         $course->created_by    = $user->id;
         $course->slug          = $data['slug'];

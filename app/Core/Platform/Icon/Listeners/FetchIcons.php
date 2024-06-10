@@ -31,7 +31,7 @@ class FetchIcons
             ];
         }
 
-        Icon::query()->insert($items);
+        Icon::query()->upsert($items, ['class'], ['code']);
     }
 
     private function getCssBlockMatches(): mixed

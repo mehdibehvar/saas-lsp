@@ -3,7 +3,6 @@
 namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 
 use App\Core\Quiz\Services\AnswersheetService;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswersheetTransformer;

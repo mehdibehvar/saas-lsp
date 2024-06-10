@@ -60,7 +60,7 @@ $(document).on('click', '.data-e', function (e) {
             Authorization: 'Bearer ' + jQuery('meta[name=user_token]').attr('content'),
         },
         success: function (response) {
-            jQuery('#modal-editor').html(response.data.html);
+            jQuery('#modal-editor').html(response.data.html ?? response.data.data.html);
             Utils.closeAllModals();
             modal.fadeIn(200).css('display', 'flex');
             initCkeditor(

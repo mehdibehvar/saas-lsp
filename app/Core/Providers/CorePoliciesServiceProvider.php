@@ -21,6 +21,9 @@ use App\Core\Announcement\Entities\Announcement;
 use App\Core\Announcement\Policies\AnnouncementPolicy;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Policies\AttachmentPolicy;
+use App\Core\Media\Entities\Contracts\MediaEntityContract;
+use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Policies\MediaPolicy;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
@@ -29,6 +32,7 @@ use App\Core\BPMS\Policies\FollowupPolicy;
 use App\Core\BPMS\Policies\StatePolicy;
 use App\Core\BPMS\Policies\TaskPolicy;
 use App\Core\BPMS\Policies\WorkflowPolicy;
+use App\Core\Media\Entities\Media;
 use App\Core\Notify\Entities\LaravelNotification;
 use App\Core\Notify\Entities\MassNotification;
 use App\Core\Notify\Entities\EventNotification;
@@ -79,6 +83,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Followup::class => FollowupPolicy::class,
         WorkflowState::class => StatePolicy::class,
         ShortLink::class => ShortLinkPolicy::class,
+        MediaEntityContract::class => MediaPolicy::class,
     ];
 
     public function boot(): void

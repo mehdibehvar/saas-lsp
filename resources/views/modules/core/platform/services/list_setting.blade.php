@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
                 <div class="tab item active">

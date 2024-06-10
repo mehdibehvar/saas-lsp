@@ -3,13 +3,13 @@
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Http\Resources\ChapterEnrollmentResourceCollection;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ChapterEnrollmentController extends Controller
 {
@@ -24,7 +24,7 @@ class ChapterEnrollmentController extends Controller
     {
         $chapterEnrollments = Enrollment::query()
             ->with(['entity.product'])
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::user()->id)
             ->where('entity_type', (new ProductItem())->getMorphClass())
             ->whereNull('refunded_at')
             ->get();

@@ -5,7 +5,6 @@ namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
 use App\Core\Quiz\Services\QuestionService;
-use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Quiz\Repositories\AnswerRepository;

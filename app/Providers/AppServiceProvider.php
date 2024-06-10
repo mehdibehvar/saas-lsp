@@ -70,7 +70,7 @@ class AppServiceProvider extends ServiceProvider
         if(!DBUtilities::isPlatformLoaded()) {
             return;
         }
-        
+
         $this->switchToActiveDatabase();
         //        Relation::enforceMorphMap([
         //            'cms_posts' => Post::class,
@@ -154,7 +154,7 @@ class AppServiceProvider extends ServiceProvider
             \URL::forceScheme('https');
         }
     }
-    
+
     private function switchToActiveDatabase(): void
     {
         Switcher::databases()->applyActiveDatabase();

@@ -5,16 +5,16 @@
             <a href="" class="navbar-brand" style="background-image: url({{ setting('logo_url') }})"></a>
         </div>
 
-        @foreach ($menus as $menuTitle => $menuData)
-            <div class="accordion {{$menuData['item']['is_menu_expanded']?'expanded':''}}">
+        @foreach ($menus as $menu)
+            <div class="accordion {{$menu['is_menu_expanded']?'expanded':''}}">
                 <!-- expanded -->
                 <div class="label">
-                    <span class="text"><?= $menuData['item']['name_fa'] ?></span>
+                    <span class="text"><?= $menu['title'] ?></span>
                 </div>
-                @foreach ($menuData['sub_menus'] as $menu)
-                    <a href="<?= $menu['url'] ?>" class="{{$menu['is_menu_expanded']?'active':''}}">
-                        <i class="icon <?= $menu['icon'] ?>"></i>
-                        <span class="text"><?= $menu['title'] ?></span>
+                @foreach ($menu['sub_menus'] as $subMenu)
+                    <a href="<?= $subMenu['url'] ?>" class="{{$subMenu['is_menu_expanded']?'active':''}}">
+                        <i class="icon <?= $subMenu['icon'] ?>"></i>
+                        <span class="text"><?= $subMenu['title'] ?></span>
                     </a>
                 @endforeach
             </div>

@@ -2,9 +2,12 @@
 
 namespace App\Modules\LMS\Faculty\Entities;
 
+use App\Core\Language\Enums\Status;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductItemFacultyType;
 use App\Models\BaseModel;
+use App\Modules\LMS\Faculty\Enums\FacultyLevel;
+use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Faculty\Exceptions\Business\MentorApplicationException;
@@ -19,11 +22,11 @@ class Faculty extends BaseModel
 
     protected $guarded = [];
 
-    public static function new(User $user, Product $product, Level $level, bool $isAssistant): self
+    public static function new(User $user, Product $product, FacultyLevel $level, bool $isAssistant): self
     {
         $mentor = self::firstOrCreate(['user_id' => $user->id], [
             'level' => $level,
-            'type' => $isAssistant ? Type::Assistant : Type::Mentor,
+            'type' => $isAssistant ? FacultyType::Assistant : FacultyType::Mentor,
             'status' => Status::Active,
         ]);
 
@@ -54,7 +57,7 @@ class Faculty extends BaseModel
             ->with($with)
             ->withCount([
                 'items as published_items_count_without_chapters_and_headings' => function ($query) {
-                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    $query->whereNotIn('type', [ProductItemFacultyType::Chapter, ProductItemFacultyType::Heading])
                         ->whereNotNull('published_at');
                 }
             ])
@@ -75,7 +78,7 @@ class Faculty extends BaseModel
             ->with($with)
             ->withCount([
                 'items as published_items_count_without_chapters_and_headings' => function ($query) {
-                    $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+                    $query->whereNotIn('type', [ProductItemFacultyType::Chapter, ProductItemFacultyType::Heading])
                         ->whereNotNull('published_at');
                 }
             ])
@@ -91,10 +94,10 @@ class Faculty extends BaseModel
     /*Functions*/
     public function isMentor(): bool
     {
-        return $this->type == Type::Mentor->value;
+        return $this->type == FacultyType::Mentor->value;
     }
 
-    public function changeLevel(Level $level): self
+    public function changeFacultyLevel(FacultyLevel $level): self
     {
         $this->level = $level;
 
@@ -103,7 +106,7 @@ class Faculty extends BaseModel
 
     public function setAssistant(bool $isAssistant): self
     {
-        $this->type = ($isAssistant ? Type::Assistant : Type::Mentor);
+        $this->type = ($isAssistant ? FacultyType::Assistant : FacultyType::Mentor);
 
         return $this;
     }

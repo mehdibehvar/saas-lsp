@@ -26,8 +26,8 @@ const editVariant=(variant,index)=>{
                 <button
                     @click="createVariant"
                     v-if="
-                        effectiveAttribute.values &&
-                        effectiveAttribute.values.length
+                        effectiveAttribute &&
+                        effectiveAttribute.length
                     "
                     class="w-100 btn-primary"
                 >

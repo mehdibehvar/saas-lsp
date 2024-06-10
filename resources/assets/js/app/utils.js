@@ -1,11 +1,13 @@
+import { toast } from "./toast.js";
+import { request } from "./utilities/httpClient/httpClient.js";
 import { prependGallery } from "./utilities/prependGallery";
-const authTabContent=$("#auth-tab-content");
+const authTabContent = $("#auth-tab-content");
 const checkVThree = (url) => {
     return url.includes("/v3/");
 };
 export const Utils = {
     handleAjaxForm: function (ajaxForm) {
-        const isVthree=checkVThree(ajaxForm.form.attr('action'));
+        const isVthree = checkVThree(ajaxForm.form.attr('action'));
         if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
             return false;
         }
@@ -89,7 +91,7 @@ export const Utils = {
                     }else{
                         $(ajaxForm.form.data("target"))
                         .css("opacity", 1)
-                        .html(response.data.html);
+                        .html(response.data.html ?? response.data.data.html);
                     }
 
                     break;
@@ -97,7 +99,7 @@ export const Utils = {
                     Utils.closeAllModals();
                     $(ajaxForm.form.data("target"))
                         .css("opacity", 1)
-                        .append(response.data.html);
+                        .append(response.data.html ?? response.data.data.html);
                     break;
                 case "wizard":
                     ajaxForm.form.closest(".wizard-item").hide().fadeOut();
@@ -191,7 +193,7 @@ export const Utils = {
         };
         ajaxForm.submit();
     },
-    handleAjaxRequest: function (tag) {
+    handleAjaxRequest: async function (tag) {
         let closure = tag.data("before-send");
         if (closure && window[closure]) {
             window[closure]({ tag: tag });
@@ -201,7 +203,7 @@ export const Utils = {
                 tag.attr("data-ajax") ?? tag.attr("data-ajax_request")
             ),
             route = data.route,
-            method = tag.data("method") ?? "post",
+            // method = tag.data("method") ?? "post",
             action = tag.data("after-success");
 
         if (
@@ -254,155 +256,163 @@ export const Utils = {
             data._token = Utils.getCsrfToken();
         }
 
-        $.ajax({
-            url: route,
-            data: data,
-            method: method,
-            success: function (response) {
-                tag.removeClass("spinner-left");
-                if (checkVThree(route)) {
-                    toast(response.message.text);
-                } else {
+        try {
+            const method = tag.data("method") ?? "post";
+            const url = route;
+            const response = await request(method, url, data, {});
+            if (response.status) {
+                const reqSuccessFun = function (response) {
+                    tag.removeClass("spinner-left");
                     if (response.message) {
                         toast(response.message);
                     }
-                }
-
-                tag.css("opacity", 1);
-                switch (action) {
-                    case "closure":
-                        let fnName = tag.data("fn");
-                        if (fnName && window[fnName]) {
-                            window[fnName]({
-                                tag: tag,
-                                response: response.data,
-                            });
-                        } else {
-                            alert("تابع پاس داده شده معتبر نمی باشد.");
-                        }
-                        break;
-                    case "refresh":
-                        Utils.redirectTo(tag, response);
-                        break;
-                    case "replace":
-                        target.html(response.data.html);
-                        target.trigger("change");
-                        if (
-                            target.hasClass("modal") &&
-                            target.css("display") != "flex"
-                        ) {
-                            target.trigger("open-modal");
-                        }
-                        break;
-                    case "append":
-                        target.append(response.data.html);
-                        target.trigger("change");
-                        break;
-                    case "like":
-                        let likeCounter = tag.find(".count"),
-                            likeCount = likeCounter.data("count");
-                        if (tag.hasClass("active")) {
-                            likeCounter.data("count", --likeCount);
-                            likeCounter.text(likeCount);
-                            tag.removeClass("active");
-                        } else {
-                            likeCounter.data("count", ++likeCount);
-                            likeCounter.text(likeCount);
-                            tag.addClass("active");
-                        }
-                        setTimeout(() => {
-                            tag.find(".message").removeClass("message-motion");
-                            tag.find(".bubble").removeClass("bubble-motion");
-                            target.html(response.data.html);
-                        }, 800);
-                        break;
-                    case "bookmark":
-                        if (tag.hasClass("si-bookmark-plus-r")) {
-                            tag.removeClass("si-bookmark-plus-r").addClass(
-                                "si-bookmark-plus"
-                            );
-                        } else {
-                            tag.removeClass("si-bookmark-plus").addClass(
-                                "si-bookmark-plus-r"
-                            );
-                        }
-                        break;
-                    case "wizard":
-                        tag.closest(".wizard-item").hide().fadeOut();
-                        let wizard = $(tag.attr("data-wizard"));
-                        wizard.trigger("reset");
-                        wizard
-                            .hide()
-                            .fadeIn()
-                            .css("display", "-webkit-flex")
-                            .css("display", "flex");
-                        wizard
-                            .find("[data-jsc=countdown]")
-                            .text(
-                                parseInt(
-                                    wizard
-                                        .find("[data-jsc=countdown]")
-                                        .data("start")
-                                )
-                            );
-                        break;
-                }
-            },
-            error: function (response) {
-                target.css('opacity', 1);
-                tag.css('opacity', 1);
-                switch (tag.data('after-success')) {
-                    case 'wizard':
-                        if (authTabContent && response.status===423) {
-                            const registerTab= authTabContent.find('.item.left');
-                            authTabContent.find("[type=button]")
-                                .removeClass("spinner-left");
-                            registerTab.trigger('click');
-                            Utils.dumpErrors(response.responseJSON.message);
-                            return
-                        }
-                        if (tag.data('stable') === true
-                            || response.responseJSON.message.indexOf('الزامی') !== -1
-                            || response.responseJSON.message.indexOf('یافت نشد') !== -1) {
+                    tag.css("opacity", 1);
+                    switch (action) {
+                        case "closure":
+                            let fnName = tag.data("fn");
+                            if (fnName && window[fnName]) {
+                                window[fnName]({
+                                    tag: tag,
+                                    response: response.data,
+                                });
+                            } else {
+                                alert("تابع پاس داده شده معتبر نمی باشد.");
+                            }
                             break;
-                        }
-                        tag.closest(".wizard-item").hide().fadeOut();
-                        let wizard = tag.attr("data-wizard");
-                        $(wizard)
-                            .hide()
-                            .fadeIn()
-                            .css("display", "-webkit-flex")
-                            .css("display", "flex");
-                        break;
-                }
-                let fnName = tag.data("after-failed");
-                if (fnName && window[fnName]) {
-                    window[fnName]({
-                        tag: tag,
-                        response: response.responseJSON.data,
-                    });
-                }
-                if (
-                    response.responseJSON.data &&
-                    response.responseJSON.data.backUrl != undefined
-                ) {
-                    setTimeout(function () {
-                        location.replace(response.responseJSON.data.backUrl);
-                    }, 700);
-                }
-                if (data.action == "replace") {
-                    toast(
-                        "خطایی در دریافت و رندر اطلاعات رخ داده است",
-                        "danger"
-                    );
-                    return;
-                }
-                if (response.responseJSON) {
-                    Utils.dumpErrors(response.responseJSON.message);
-                }
-                tag.removeClass("spinner-left");
-            },
-        });
+                        case "refresh":
+                            let redirect_to = window.location.href;
+                            if (tag.data("backurl")) {
+                                redirect_to = tag.data("backurl");
+                            }
+                            if (response.data.backUrl) {
+                                redirect_to = response.data.backUrl;
+                            }
+                            setTimeout(function () {
+                                location.replace(redirect_to);
+                            }, 700);
+                            break;
+                        case "replace":
+                            target.html(response.data.html ?? response.data.data.html);
+                            target.trigger("change");
+                            if (
+                                target.hasClass("modal") &&
+                                target.css("display") != "flex"
+                            ) {
+                                target.trigger("open-modal");
+                            }
+                            break;
+                        case "append":
+                            target.append(response.data.html ?? response.data.data.html);
+                            target.trigger("change");
+                            break;
+                        case "like":
+                            let likeCounter = tag.find(".count"),
+                                likeCount = likeCounter.data("count");
+                            if (tag.hasClass("active")) {
+                                likeCounter.data("count", --likeCount);
+                                likeCounter.text(likeCount);
+                                tag.removeClass("active");
+                            } else {
+                                likeCounter.data("count", ++likeCount);
+                                likeCounter.text(likeCount);
+                                tag.addClass("active");
+                            }
+                            setTimeout(() => {
+                                tag.find(".message").removeClass(
+                                    "message-motion"
+                                );
+                                tag.find(".bubble").removeClass(
+                                    "bubble-motion"
+                                );
+                                target.html(response.data.html ?? response.data.data.html);
+                            }, 800);
+                            break;
+                        case "bookmark":
+                            if (tag.hasClass("si-bookmark-plus-r")) {
+                                tag.removeClass("si-bookmark-plus-r").addClass(
+                                    "si-bookmark-plus"
+                                );
+                            } else {
+                                tag.removeClass("si-bookmark-plus").addClass(
+                                    "si-bookmark-plus-r"
+                                );
+                            }
+                            break;
+                        case "wizard":
+                            tag.closest(".wizard-item").hide().fadeOut();
+                            let wizard = $(tag.attr("data-wizard"));
+                            wizard.trigger("reset");
+                            wizard
+                                .hide()
+                                .fadeIn()
+                                .css("display", "-webkit-flex")
+                                .css("display", "flex");
+                            wizard
+                                .find("[data-jsc=countdown]")
+                                .text(
+                                    parseInt(
+                                        wizard
+                                            .find("[data-jsc=countdown]")
+                                            .data("start")
+                                    )
+                                );
+                            break;
+                    }
+                };
+                reqSuccessFun(response);
+            } else {
+                const reqErrorFun = function (response) {
+                    console.log(response);
+                    target.css("opacity", 1);
+                    tag.css("opacity", 1);
+                    switch (tag.data("after-success")) {
+                        case "wizard":
+                            if (tag.data("stable") === true) {
+                                break;
+                            }
+                            tag.closest(".wizard-item").hide().fadeOut();
+                            let wizard = tag.attr("data-wizard");
+                            $(wizard)
+                                .hide()
+                                .fadeIn()
+                                .css("display", "-webkit-flex")
+                                .css("display", "flex");
+                            break;
+                    }
+                    let fnName = tag.data("after-failed");
+                    if (fnName && window[fnName]) {
+                        window[fnName]({
+                            tag: tag,
+                            response: response.data,
+                        });
+                    }
+                    if (
+                        response.data &&
+                        response.data.backUrl != undefined
+                    ) {
+                        setTimeout(function () {
+                            location.replace(
+                                response.data.backUrl
+                            );
+                        }, 700);
+                    }
+                    if (data.action == "replace") {
+                        toast(
+                            "خطایی در دریافت و رندر اطلاعات رخ داده است",
+                            "danger"
+                        );
+                        return;
+                    }
+                    if (response) {
+                        Utils.dumpErrors(response.message);
+                    }
+                    tag.removeClass("spinner-left");
+                };
+                reqErrorFun(response);
+            }
+        } catch (error) {
+            console.log(error);
+        }
     },
     isURL: function (url) {
         try {

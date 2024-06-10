@@ -3,7 +3,6 @@
 namespace App\Core\Platform\EntitiesMap\Services;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\BaseModel;
 use ImanGhafoori\ComposerJson\ComposerJson;
 use Symfony\Component\Finder\Finder;
 
@@ -36,9 +35,11 @@ class FetchEntitiesMapService
                         continue;
                     }
 
+                    $parts      = explode('/', $file->getPath());
                     $entities[] = [
-                        'namespace' => $classNamespace,
+                        'namespace'  => $classNamespace,
                         'table_name' => (new $classNamespace)->getTable(),
+                        'module'     => $parts[count($parts) - 2],
                     ];
                 }
             }

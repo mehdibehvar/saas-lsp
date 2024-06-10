@@ -9,10 +9,10 @@ use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
-use App\Core\User\Facades\UserService;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\Campaign\Validators\CampaignShortLinkValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CampaignShortLinkController
 {
@@ -23,7 +23,7 @@ class CampaignShortLinkController
     public function store(Campaign $campaign, Request $request)
     {
         $validator = CampaignShortLinkValidator::validateOrFail($request->all());
-        $user = UserService::user();
+        $user = Auth::user();
         $url = $campaign->landing_url;
         $utmCampaign = $campaign->slug;
         $defaultDomain = DomainUtility::getDefault();

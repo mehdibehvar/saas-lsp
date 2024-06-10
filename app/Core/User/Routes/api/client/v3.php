@@ -1,16 +1,19 @@
 <?php
 
-use App\Core\User\Http\Controllers\API\V3\Client\UserController;
-use App\Core\User\Http\Controllers\API\V3\Client\UserSettingController;
-use App\Core\User\Http\Controllers\API\V3\Client\UserRequestController;
+use App\Core\User\Http\Controllers\API\V3\Client\AuthController;
 use App\Core\User\Http\Controllers\API\V3\Client\ResumeController;
+use App\Core\User\Http\Controllers\API\V3\Client\UserController;
+use App\Core\User\Http\Controllers\API\V3\Client\UserRequestController;
+use App\Core\User\Http\Controllers\API\V3\Client\UserSettingController;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('user')->name('user.')->group(function () {
-    Route::get('/', [UserController::class, 'index'])->name('index');
-    Route::get('/{id}', [UserController::class, 'show'])->name('show');
-    Route::patch('/{id}', [UserController::class, 'signal'])->name('signal')->middleware('auth:api');
-});
+Route::prefix('user')->name('user.')
+    ->middleware('auth:sanctum')
+    ->group(function () {
+        Route::get('/', [UserController::class, 'profile'])->name('profile');
+    });
+
 Route::prefix('user-setting')->name('user-setting.')->group(function () {
     Route::get('/', [UserSettingController::class, 'index'])->name('index');
     Route::get('/{id}', [UserSettingController::class, 'show'])->name('show');
@@ -26,3 +29,33 @@ Route::prefix('resume')->name('resume.')->group(function () {
     Route::get('/{id}', [ResumeController::class, 'show'])->name('show');
     Route::patch('/{id}', [ResumeController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
+
+Route::prefix('auth')
+    ->middleware([
+        StartSession::class,
+    ])
+    ->name('v3.auth.')
+    ->group(function () {
+        Route::get('/setting', [AuthController::class, 'authSetting'])->name('setting-get');
+
+        Route::post('/send-token', [AuthController::class, 'sendToken'])->name('send-token');
+
+        Route::get('/login', [AuthController::class, 'login'])->name('login-get');
+        Route::post('/login', [AuthController::class, 'login'])->name('login');
+
+        Route::post('/register', [AuthController::class, 'register'])->name('register');
+
+        Route::get('/auth', [AuthController::class, 'auth'])->name('auth-get');
+        Route::post('/auth', [AuthController::class, 'auth'])->name('auth');
+
+        Route::put('/reset-password', [AuthController::class, 'resetPassword'])->name('resetPassword');
+        
+        Route::middleware(['auth:sanctum'])->group(function () {
+            Route::put('/change-password', [AuthController::class, 'changePassword'])->name('changePassword');
+            Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+            Route::put('/onboarding', [AuthController::class, 'onboarding'])->name('onboarding');
+        });
+
+        Route::post('/check-exists',  [AuthController::class, 'checkExists'])->name('checkExists');
+    });

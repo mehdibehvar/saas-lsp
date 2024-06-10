@@ -22,7 +22,7 @@
             @elseif($payment->amount > 0 && $payment->status->isPaid())
                 <div class="alert bg-warning mt-3 d-flex">
                     <span>سندی برای این پرداخت ثبت نشده است.</span>
-                    <form action="{{ safe_route('accounting.document.manualRegistration', $payment->id) }}"
+                    <form action="{{ route('accounting.document.manualRegistration', $payment->id) }}"
                           method="post" data-jsc="ajax-form" data-after-success="refresh" class="me-auto">
                         @csrf
                         <button type="submit" class="btn-danger sm">ثبت سند</button>

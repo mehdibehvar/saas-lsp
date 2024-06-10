@@ -30,6 +30,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Attribute' => ['v3'],
         'Platform'  => ['v3'],
         'Term'      => ['v3'],
+        'Media'      => ['v3'],
         'BPMS'      => ['v3'],
         'Notify'    => ['v3'],
         'Location'  => ['v3'],
@@ -73,6 +74,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'CustomStatus/Routes/web.php',
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',
+            'Media/Routes/web.php',
             'Switcher/Routes/web.php'
         ];
 
@@ -149,5 +151,9 @@ class CoreRouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(core_path('BPMS/Routes/api/v1.php'));
+
+        Route::prefix('api/v3')
+            // ->middleware('api')
+            ->group(core_path('User/Routes/api/client/v3.php'));
     }
 }

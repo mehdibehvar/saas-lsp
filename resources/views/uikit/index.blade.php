@@ -1,9 +1,11 @@
 @extends('layouts.base')
 @section('title', 'JS Kit')
 @section('content')
-    <div class="dash-content p-stable">
+    <div id="app" class="dash-content p-stable">
         <div class="container">
             <section class="parent">
+                @relativeInclude('partials.vue-uploader')
+                @relativeInclude('partials.vue-tab-content')
                 @relativeInclude('partials.wizard')
                 @relativeInclude('partials.card-table')
                 @relativeInclude('partials.filter-box')
@@ -20,8 +22,10 @@
                 @relativeInclude('partials.disabletimer')
                 @relativeInclude('partials.upload-gallery')
                 @relativeInclude('partials.open-modal-btn')
+                @relativeInclude('partials.social-icons')
             </section>
         </div>
+        <v-confirmdialog></v-confirmdialog>
     </div>
 @endsection
 

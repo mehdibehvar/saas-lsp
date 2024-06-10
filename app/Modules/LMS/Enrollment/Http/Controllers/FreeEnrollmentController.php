@@ -20,7 +20,6 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
@@ -33,6 +32,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class FreeEnrollmentController extends Controller
 {
@@ -46,7 +46,7 @@ class FreeEnrollmentController extends Controller
 
         $user = User::find($validator->get('user_id'));
 
-        $description       = 'ثبت نام توسط ' . UserService::user()->display_name . '<br>' . $validator->get('description');
+        $description       = 'ثبت نام توسط ' . Auth::user()->display_name . '<br>' . $validator->get('description');
         $enrollmentService = new EnrollmentService($validator->getEntity(), $user, $validator->enrollmentType);
         $enrollmentService->setPayAmount((int) $validator->get('pay_amount', 0));
         $enrollmentService->setDescription($description);

@@ -63,7 +63,7 @@ $(function () {
     });
 });
 const selectedFiles = (form) => {
-    const matchedFiles = form.find('input[type="file"]');
+    const matchedFiles = form.find('input[type="file"]').not("#vInputFile");
     const files = {};
 
     Object.keys(matchedFiles).forEach((key) => {
@@ -146,7 +146,8 @@ $(function () {
         try {
             startLoading(saveBtn)
             const files = await uploadFiles(addFeatureForm);
-            const logo = files[0]?.response;
+            const uploadedData=addFeatureForm.find('input[name="logo"]').val()
+            const logo =uploadedData;
             const featureItems = featuresContent.find(".feature-item");
 
             inputs.each(function () {

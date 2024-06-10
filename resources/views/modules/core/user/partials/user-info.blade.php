@@ -184,7 +184,7 @@
                     </div>
                     <div class="col-6 col-sm-4 col-xxl-3">
                         <label>
-                            @if (!$user->emailVerified())
+                            @if (!$user->email_verified)
                                 <input type="checkbox" name="email_verified" value="true">
                                 تایید ایمیل
                             @else
@@ -195,7 +195,7 @@
                     </div>
                     <div class="col-6 col-sm-4 col-xxl-3">
                         <label>
-                            @if (!$user->mobileVerified())
+                            @if (!$user->mobile_verified)
                                 <input type="checkbox" name="mobile_verified" value="true">
                                 تایید شماره همراه
                             @else
@@ -204,7 +204,7 @@
                             @endif
                         </label>
                     </div>
-                    @if (!$user->emailVerified() || !$user->mobileVerified())
+                    @if (!$user->email_verified || !$user->mobile_verified)
                         <div class="col-12 h-100">
                             <div class="d-flex justify-content-end">
                                 <button class="btn-success px-5">ذخیره</button>
