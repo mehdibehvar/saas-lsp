@@ -15,7 +15,16 @@
         overflow-x: hidden;
         background: var(--base-bg);
     }
+
     &-stickybar {
+        .inner-container{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+        }
         background: var(--stickybar-bg);
         width: var(--stickybar-width);
         flex-direction: column;
@@ -137,6 +146,16 @@
         }
     }
     &-sidebar {
+        &:before{
+            position: fixed;
+            content: '';
+            background: rgb(2,0,36);
+            background: linear-gradient(0deg, rgba(238,245,254,0) 0%, var(--primary-7) 35%);
+            top: 0;
+            width: 240px;
+            height: 85px;
+            margin-right: calc(var(--base-gutter) * -1);
+        }
         height: calc(100vh - var(--navbar-height));
         padding: 0 var(--base-gutter) calc(var(--base-gutter) * 2) 0;
         z-index: 6;
@@ -162,8 +181,8 @@
                 position: relative;
             }
             .sidebar-toggle {
-              width: 40px;
-              overflow: inherit;
+              width: 0;
+              overflow: hidden;
             }
         }
         .accordion {
