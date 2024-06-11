@@ -155,10 +155,10 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
         ;
 
-        if (config('services.sms.check_code_command_enabled'))
+        if ((bool)setting('is_enabled_check_sms_code_command'))
         {
             $schedule->call(static fn () => Artisan::call('notification:check-sms-code'))
-                ->everyMinute()
+                ->cron('*/'.(int)setting('time_check_for_new_sms_code').' * * * *')
                 ->name('Notification check sms code')
                 ->withoutOverlapping()
             ;
