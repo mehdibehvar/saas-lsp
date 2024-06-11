@@ -139,7 +139,7 @@ class CheckSmsCodeNotification extends Command
             $inputs = [NotificationChannel::SMS->value => $mobile];
             $content = (new NotificationContent([NotificationChannel::SMS->value], 'Check Sms Code Reply'))
                 ->setSmsContent($smsCode->reply_text);
-            $notifyData = (new NotificationRecipientDto($content, $inputs));;
+            $notifyData = (new NotificationRecipientDto($content, $inputs));
             AnonymousNotification::send($notifyData);
         }
     }
