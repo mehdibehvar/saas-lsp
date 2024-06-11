@@ -1,5 +1,6 @@
 import axios from "axios";
 import Cookies from "js-cookie";
+import { messages } from "../static-messages";
 const instance = axios.create({
   headers: {
     "Content-Type": "application/json",
@@ -21,7 +22,7 @@ instance.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response && error.response.status === 403) {
-      toast('ابتدا باید وارد شوید.','warning');
+      toast(messages.LOGIN_FIRST,'warning');
       window.location.href = '/login';
     }
     const expectedError = error.response && error.response.data.status == false;
