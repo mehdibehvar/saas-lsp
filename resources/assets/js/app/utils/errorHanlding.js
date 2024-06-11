@@ -48,7 +48,7 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     if (isVThree) {
         dumpErrors(response);
     } else {
-        dumpErrors(response.response.data);
+        dumpErrors(response.response?.data ?? response);
     }
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
 };

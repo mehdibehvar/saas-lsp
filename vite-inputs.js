@@ -28,7 +28,7 @@ export const appJsInputs = [
     'resources/assets/js/auth.js',
     'resources/assets/js/pages/lms-product-screen.js',
     'resources/assets/js/pages/video-player-handler.js',
-    'resources/assets/js/pages/workflow-tasks.js',
+    'resources/assets/js/pages/crm-tasks.js',
     'resources/assets/js/pages/crm-manual-task/main.js',
     'resources/assets/js/app/utilities/apiPath.js',
 ];
@@ -42,6 +42,7 @@ export const pagesInputs = [
     'resources/assets/js/pages/shop-product-list.js',
     'resources/assets/js/pages/lms/lms-add-faculty.js',
     'resources/assets/js/pages/bpms/bpms-setting.js',
+    'resources/assets/js/pages/bpms/bpms-form.js',
 ];
 
 export const chartsInputs = [

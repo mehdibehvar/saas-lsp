@@ -6,10 +6,15 @@
                   action="{{ safe_route('bpms.distributionPlan.store', $workflow->id) }}">
                 @csrf
 
+                <p class="d-flex gap-1 align-items-center">
+                    <i class="si-note-2-text-r text-warning fw-600 fs-24"></i>
+                    <span>برنامه توزیع برای تسک هایی است که به صورت سیستمی از طریق سایت و یا پیامک ایجاد می شوند.</span>
+                </p>
+
                 <div class="col-lg-6 col-12">
                     <div class="input-group">
                         <label>اولویت اول الگوریتم توزیع</label>
-                        <select name="distribution_plan[algorithm_1]" class="">
+                        <select name="distribution_plan[algorithm_1]" class="distribution-plan-algorithm-1">
                             <option value="">غیرفعال</option>
                             @foreach($dispatchers as $dispatcher)
                                 <option {{ $dispatcher->isSelectedFor('algorithm_1', $distributionPlan) ? 'selected' : '' }}
@@ -19,10 +24,10 @@
                     </div>
                 </div>
 
-                <div class="col-lg-6 col-12">
+                <div class="col-12 col-md-6">
                     <div class="input-group">
                         <label>اولویت دوم الگوریتم توزیع</label>
-                        <select name="distribution_plan[algorithm_2]" class="">
+                        <select name="distribution_plan[algorithm_2]" class="distribution-plan-algorithm-2">
                             <option value="">غیرفعال</option>
                             @foreach($dispatchers as $dispatcher)
                                 <option {{ $dispatcher->isSelectedFor('algorithm_2', $distributionPlan) ? 'selected' : '' }}
@@ -41,6 +46,18 @@
                             @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
                                 <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
                             @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 d-none">
+                    <div class="input-group">
+                        <label>مسئول توزیع</label>
+                        <select id="distribution_manager" name="distribution_manager" data-template="users" class="select2-template"
+                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                            @if(isset($workflow) && $workflow->distribution_manager)
+                                <option value="{{ $workflow->distribution_manager_id }}">{{ $workflow->distribution_manager->full_name }}</option>
+                            @endif
                         </select>
                     </div>
                 </div>
