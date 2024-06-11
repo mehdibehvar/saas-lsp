@@ -128,7 +128,7 @@
                                             collection-name="icon"
                                             clear-media="0"
                                         ></v-uploader>
- 
+
                                     </div>
                                 </div>
                             </div>
@@ -321,7 +321,7 @@
                                     entity-id="{{$product->id}}"
                                     entity-type="lms_products"
                                     collection-name="banner"
-                                   
+
                                     :has-preview="true"
                                     thumb-class="full-width"
                                 ></v-uploader>
@@ -377,7 +377,7 @@
                                     </button>
                                 @endif
                             </div>
-        
+
                         </div>
 
                     </form>

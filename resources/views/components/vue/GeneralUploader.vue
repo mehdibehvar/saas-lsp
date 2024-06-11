@@ -91,7 +91,6 @@ const handleUploadFile = async (e) => {
     const formData = new FormData();
     formData.append("file", file.value);
     formData.append('status', isDisplayed.value ? 'active' : 'inactive');
-
     if (title.value) {
         formData.append('title', title.value);
     }

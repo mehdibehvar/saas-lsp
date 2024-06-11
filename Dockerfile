@@ -26,7 +26,8 @@ RUN apt-get update && apt-get install -y \
     libmpc-dev \
     unzip \
     vim \
-    && apt clean \
+    ffmpeg \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Node.js and Yarn

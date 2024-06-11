@@ -25,6 +25,20 @@ const checkMimeType = computed(() => {
   }
 });
 
+const mimeType = computed(() => props.attachment.mime_type);
+
+const checkMimeType = computed(() => {
+  if (mimeType.value.startsWith('image/')) {
+    return 'img';
+  } else if (mimeType.value.startsWith('video/')) {
+    return 'video';
+  } else if (mimeType.value.startsWith('application/')) {
+    return 'doc';
+  } else {
+    return 'none'
+  }
+});
+
 </script>
 
 <template>
@@ -77,7 +91,7 @@ const checkMimeType = computed(() => {
     .video-thumbnail{
       max-width: none!important;;
       width: 100%;
-    } 
+    }
   }
 }
 

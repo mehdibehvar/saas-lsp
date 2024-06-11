@@ -19,6 +19,7 @@ namespace App\Repositories;
 
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
+use App\Models\BaseModel;
 use Doctrine\DBAL\Query\QueryBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -46,8 +47,7 @@ abstract class BaseRepository extends BaseRepo
             ->allowedFilters([...$this->filters])
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
-            ->allowedIncludes($this->includes)
-        ;
+            ->allowedIncludes($this->includes);
     }
 
     public function queryWithAppliesAndWithoutFilters(): QueryBuilder
@@ -154,10 +154,10 @@ abstract class BaseRepository extends BaseRepo
 
         foreach ($relations as $relation) {
             if (str($relation)->contains('.')) {
-                $with        = str($relation)->beforeLast('.')->value();
-                $withCount   = str($relation)->afterLast('.')->value();
+                $with = str($relation)->beforeLast('.')->value();
+                $withCount = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
-                    $with => static fn ($query) => $query->withCount($withCount),
+                    $with => static fn($query) => $query->withCount($withCount),
                 ]);
             } else {
                 $this->model = $this->model->withCount($relation);
@@ -261,18 +261,12 @@ abstract class BaseRepository extends BaseRepo
             }
         } elseif ($query instanceof Builder) {
             $columns = $query->getModel()->getConnection()->getSchemaBuilder()->getColumnListing($query->getModel()->getTable());
-            
-            $mustReplace = false;
-            foreach ($columns as $key => $column) {
-                $secCol = html_anti_xss($column);
-                $columns[$key] = $secCol;
-                if($secCol !== $column) {
-                    $mustReplace = true;
-                }
-            }
 
-            if($mustReplace) {
-                $query->select($columns);
+            foreach ($columns as $column) {
+                $value = $query->getModel()->getAttribute($column);
+                if (is_string($value)) {
+                    $query->where($column, html_anti_xss($value));
+                }
             }
         }
 
