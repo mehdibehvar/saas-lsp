@@ -60,8 +60,13 @@
                             </div>
                             <span class="title lg d-flex flex-column">
                                 <span>{{ $answersheet->user->full_name }}</span>
-                                <a href="tel:{{ $answersheet->user->mobile }}"
-                                   class="subtitle pt-1 fs-16">{{ to_persian($answersheet->user->mobile) }}</a>
+                                @if($answersheet->user->mobile)
+                                    <a href="tel:{{ $answersheet->user->mobile }}"
+                                       class="subtitle pt-1 fs-16">{{ to_persian($answersheet->user->mobile) }}</a>
+                                @else
+                                    <a href="tel:{{ $answersheet->user->email }}"
+                                       class="subtitle pt-1 fs-16">{{ $answersheet->user->email }}</a>
+                                @endif
                             </span>
                         </div>
                     </div>
