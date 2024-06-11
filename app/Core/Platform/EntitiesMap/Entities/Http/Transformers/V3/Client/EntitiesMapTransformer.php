@@ -3,8 +3,6 @@
 namespace App\Core\Platform\EntitiesMap\Entities\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 
 class EntitiesMapTransformer extends BaseTransformer
 {

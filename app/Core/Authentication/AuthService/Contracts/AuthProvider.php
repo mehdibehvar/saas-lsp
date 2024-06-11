@@ -9,6 +9,7 @@ use App\Core\User\Entities\User;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Facades\UserService;
 use Exception;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
 abstract class AuthProvider
@@ -39,7 +40,7 @@ abstract class AuthProvider
 
     public function logout()
     {
-        UserService::user()->tokens()?->delete();
+        Auth::user()->tokens()?->delete();
         if (in_array('web', request()->route()->middleware())) {
             UserService::logout();
         }

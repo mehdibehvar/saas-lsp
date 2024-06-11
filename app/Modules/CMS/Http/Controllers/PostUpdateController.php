@@ -23,7 +23,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
-use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\PostUpdatePartialDTO;
 use App\Modules\CMS\DTOs\UpdatePostDTO;
 use App\Modules\CMS\Entities\Post;
@@ -32,6 +31,7 @@ use App\Modules\CMS\Services\PostPartialUpdateService;
 use App\Modules\CMS\Validators\PartialUpdatePostValidator;
 use App\Modules\CMS\Validators\UpdatePostValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class PostUpdateController
@@ -57,7 +57,7 @@ class PostUpdateController
     {
         PartialUpdatePostValidator::validateOrFail($request->all());
         $partialUpdateDto = PostUpdatePartialDTO::fromRequest($request);
-        $partialUpdateDto->setUser(UserService::user());
+        $partialUpdateDto->setUser(Auth::user());
 
         $postPartialUpdate = new PostPartialUpdateService($post, $partialUpdateDto, $this->termRepository);
         $htmlResponse      = [];

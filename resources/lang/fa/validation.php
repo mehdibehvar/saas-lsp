@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -129,7 +144,7 @@ return [
 
     'custom' => [
         'g-recaptcha-response.required' => 'احراز هویت شما به درستی انجام نشده است.',
-        'g-recaptcha-response.captcha' => 'احراز هویت شما به درستی انجام نشده است.',
+        'g-recaptcha-response.captcha'  => 'احراز هویت شما به درستی انجام نشده است.',
     ],
 
     /*
@@ -152,7 +167,9 @@ return [
         'password'              => 'رمز عبور',
         'password_confirmation' => 'تکرار رمز عبور',
         'city'                  => 'شهر',
+        'city_id'               => 'شهر',
         'country'               => 'کشور',
+        'country_id'            => 'کشور',
         'address'               => 'نشانی',
         'phone'                 => 'شماره ثابت',
         'age'                   => 'سن',
@@ -175,6 +192,7 @@ return [
         'size'                  => 'اندازه',
         'terms'                 => 'شرایط',
         'province'              => 'استان',
+        'province_id'           => 'استان',
         'commission'            => 'پورسانت',
         'amount'                => 'مبلغ',
         'newsletter_email'      => 'ایمیل',
@@ -194,12 +212,12 @@ return [
         'order'                 => 'ترتیب',
         'user'                  => 'کاربر',
         // Notifications
-        'channels'              => 'چنل',
-        'payload.mail_title'    => 'عنوان ایمیل',
-        'payload.mail_theme'    => 'قالب ایمیل',
-        'content_sms'           => 'محتوای اس ام اس',
-        'content_mail'          => 'محتوای ایمیل',
-        'content_app'           => 'محتوای پیام درون برنامه‌ای',
-        'content_telegram'      => 'محتوای پیام تلگرام',
+        'channels'           => 'چنل',
+        'payload.mail_title' => 'عنوان ایمیل',
+        'payload.mail_theme' => 'قالب ایمیل',
+        'content_sms'        => 'محتوای اس ام اس',
+        'content_mail'       => 'محتوای ایمیل',
+        'content_app'        => 'محتوای پیام درون برنامه‌ای',
+        'content_telegram'   => 'محتوای پیام تلگرام',
     ],
 ];

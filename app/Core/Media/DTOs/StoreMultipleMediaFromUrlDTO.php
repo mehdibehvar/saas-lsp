@@ -22,7 +22,7 @@ class StoreMultipleMediaFromUrlDTO
     public function __construct(
         private readonly int $entityId,
         private readonly string $entityType,
-        private readonly array $fileUrls,
+        private readonly MoveAttachmentCommandCollectionDTO $attachments,
         private readonly ?string $collectionName = null,
         private readonly bool $clearMedia = true
     ) {
@@ -48,8 +48,8 @@ class StoreMultipleMediaFromUrlDTO
         return $this->clearMedia;
     }
 
-    public function getFileUrls(): array
+    public function getAttachments(): MoveAttachmentCommandCollectionDTO
     {
-        return $this->fileUrls;
+        return $this->attachments;
     }
 }

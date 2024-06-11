@@ -19,7 +19,7 @@
         <div class="content flex-wrap align-items-center">
             <div class="list-col flex-grow-1">
                     <span class="title">
-                        <img class="avatar mt-0" src="{{ $user->avatar_url }}" alt="">
+                        <img class="avatar mt-0" src="{{ $user['avatar_url'] }}" alt="">
                         {{ $user['display_name'] }}
                     </span>
             </div>

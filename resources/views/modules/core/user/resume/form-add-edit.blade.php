@@ -20,7 +20,7 @@
                 data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"
-                    value="<?= generateStorageJWTToken(\App\Core\User\Facades\UserService::userId()) ?>">
+                       value="<?= generateStorageJWTToken(\Illuminate\Support\Facades\Auth::user()->id) ?>">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
@@ -30,6 +30,7 @@
                                         <v-uploader
                                             uploader-text="آپلود تصویر"
                                             :simple-uploader="true"
+                                            collection-name="avatar"
                                             entity-type="users"
                                             entity-id="{{ $user->id }}">
                                         </v-uploader>

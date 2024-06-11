@@ -1,6 +1,7 @@
 <div class="card wizard-item card-verification {{ $class ?? '' }}">
-    <form action="{{ safe_route('auth.login') }}" method="post" class="card card-verification"
-          data-jsc="ajax-form" data-after-success="refresh" id="verification-form">
+    <form action="{{ safe_route('auth.login') }}" method="post"
+          data-jsc="ajax-form" data-after-success="refresh" id="verification-form"
+          class="card wizard-item card-verification {{ $class ?? '' }}">
         @csrf
         <input type="hidden" name="backurl" value="{{ url('') }}">
         <input type="hidden" name="input" value="" id="verification-user-input">
@@ -16,8 +17,9 @@
 
         <div class="">
             @relativeInclude('_verify-opt-section')
-            @relativeInclude('_submit-btn', ['content' => '<span>ورود</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitVerificationForm'])
+            @relativeInclude('_submit-btn', ['content' => '<span>ورود</span><i class="si-arrow-left-r"></i>', 'callback' => 'submitVerificationForm','btn_id'=>'submit_verif_btn'])
             @relativeInclude('_send-verification-code-btn', [
+                'btn_id'=>'send_verif_otp_btn',
                 'text' => '<span>ارسال مجدد (</span><span><span class="text-danger-85" data-start="120" data-jsc="countdown">120</span> ثانیه</span><span>)</span>',
                 'attributes' => 'data-after-success="wizard" data-wizard=".card-verification"'
             ])

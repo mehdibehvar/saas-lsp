@@ -44,19 +44,19 @@ export const del = async (url, data, configs) => {
   }
 }
 
-export const request = async (method, url, data) => {
+export const request = async (method, url, data, configs) => {
   try {
     const response = await axiosInstance.request(
       {
         url: url,
         method: method,
-        data: data
+        data: data,
+        ...configs
       }
     );
     const result = response;
     return result;
   } catch (error) {
-    console.log(error);
     return error;
   }
 }

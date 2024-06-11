@@ -30,6 +30,7 @@ Route::prefix('media')->name('media.')->group(static function (): void {
         ->middleware('auth:api');
     Route::get('/show/{uuid}', [ClientMediaController::class, 'show'])->name('show');
     Route::get('/list/{entityType}/{entityId}', [ClientMediaController::class, 'list'])->name('index');
+    Route::get('/allowed-configs', [ClientMediaController::class, 'allowedConfigs'])->name('allowed_configs');
     Route::delete('/delete/{uuid}', [ClientMediaController::class, 'delete'])
         ->name('delete')
         ->middleware('auth:api');

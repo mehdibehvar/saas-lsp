@@ -127,26 +127,28 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function storeMultipleFromUrl(StoreMultipleMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract
     {
-        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
 
         if ($DTO->getClearMedia()) {
             $DTO->getCollectionName()
                 ? $realModel->clearMediaCollection($DTO->getCollectionName())
                 : $this->clearAll(new ClearAllMediaDTO(
                 entityType: $DTO->getEntityType(),
-                entityId: $DTO->getEntityId()
+                entityId: $DTO->getEntityId(),
+                checkAccess: false
             ));
         }
 
-        foreach ($DTO->getFileUrls() as $fileUrl) {
-            $this->runValidations(MimeTypeManager::getMimeType($fileUrl), $DTO->getCollectionName());
-            $this->addFileToModelFromUrl($realModel, $fileUrl, $DTO->getCollectionName());
+        foreach ($DTO->getAttachments()->toArray() as $attachment) {
+//            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $attachment['collection_name']);
+            $this->addFileToModelFromUrl($realModel, $attachment);
         }
 
         return $this->loadMediaCollection(new LoadMediaCollectionDTO(
             entityType: $DTO->getEntityType(),
             entityId: $DTO->getEntityId(),
-            collectionName: $DTO->getCollectionName()
+            collectionName: $DTO->getCollectionName(),
+            checkAccess: false
         ));
     }
 
@@ -264,7 +266,7 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function loadMediaCollection(LoadMediaCollectionDTO $DTO): MediaCollectionValueObjectContract
     {
-        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Reader);
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Reader, $DTO->getCheckAccess());
         $mediaCollection = $realModel->getMedia($DTO->getCollectionName() ?? '*');
 
         return new MediaLibraryCollectionValueObject($mediaCollection);
@@ -286,7 +288,7 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function clearAll(ClearAllMediaDTO $DTO): void
     {
-        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, $DTO->getCheckAccess());
         foreach (MediaCollectionEnum::getValues() as $mediaCollectionName) {
             $realModel->clearMediaCollection($mediaCollectionName);
         }
@@ -361,17 +363,23 @@ class MediaLibraryServiceManager implements MediaService
         }
     }
 
-    private function addFileToModelFromUrl($model, $fileUrl, ?string $collectionName): void
+    private function addFileToModelFromUrl($model, $attachment): void
     {
-        if ($fileUrl) {
-            $metaData = MediaFile::getFileMetaDataFromUrl($fileUrl);
+        $collectionName = $attachment['collection_name'];
+        if ($attachment['url']) {
+            $metaData = MediaFile::getFileMetaDataFromUrl($attachment['url']);
             if (!$collectionName) {
-                $mimeType = MimeTypeManager::getMimeType($fileUrl);
+                $mimeType = MimeTypeManager::getMimeType($attachment['url']);
                 $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
             }
-            $media = $model?->addMediaFromUrl($fileUrl)
+            $media = $model?->addMediaFromUrl($attachment['url'])
                 ->withCustomProperties($metaData)
                 ->toMediaCollection($collectionName);
+            $media->update([
+                'title' => html_anti_xss($attachment['title']),
+                'status' => $attachment['status'],
+                'user_id' => $attachment['user_id'],
+            ]);
         }
     }
 
@@ -401,7 +409,7 @@ class MediaLibraryServiceManager implements MediaService
     /**
      * @throws \Exception
      */
-    private function getRealModel(string $entityType, int $entityId, RoleLevel $roleLevel): Model
+    private function getRealModel(string $entityType, int $entityId, RoleLevel $roleLevel, bool $checkAccess = true): Model
     {
         $entity = EntitiesMap::getEntity($entityType, $entityId);
 
@@ -409,7 +417,7 @@ class MediaLibraryServiceManager implements MediaService
             throw new \Exception('Entity not found');
         }
 
-        if (!has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
+        if ($checkAccess && !has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
             throw new \Exception("You don't have access to this module.", Response::HTTP_FORBIDDEN);
         }
 
@@ -419,13 +427,15 @@ class MediaLibraryServiceManager implements MediaService
     /**
      * @throws ValidationException
      */
-    private function runValidations(string $mimeType, ?string $collectionName): void
+    private function runValidations(string $mimeType, ?string $collectionName, bool $checkAccess = true): void
     {
-        if ($collectionName) {
+        if ($collectionName && $checkAccess) {
             $this->validateCollectionName($collectionName);
             $this->validateCollectionMimeType($mimeType, $collectionName);
         }
-        $this->validatePositionMimeType($mimeType);
+        if ($checkAccess) {
+            $this->validatePositionMimeType($mimeType);
+        }
     }
 
     /**

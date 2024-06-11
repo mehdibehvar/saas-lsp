@@ -3,15 +3,15 @@
 namespace App\Core\BI\View\Widgets;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class TeacherCourses extends Component
 {
     public function render()
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $products = Product::query()
             // TODO: check json columns.
             ->whereJsonContains('teachers', ['id' => (string)$user->id])

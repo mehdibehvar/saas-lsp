@@ -17,17 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
-use App\Core\User\Facades\UserService;
 use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
 use App\Modules\CMS\Exceptions\Business\HookApplicationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class HookService
 {
@@ -79,7 +78,7 @@ class HookService
 
             $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());
 
-            event(new HookCreated($hook, UserService::user()));
+            event(new HookCreated($hook, Auth::user()));
         });
 
         return $hook;
@@ -97,7 +96,7 @@ class HookService
 
         $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());
 
-        event(new HookUpdated($hook, UserService::user()));
+        event(new HookUpdated($hook, Auth::user()));
 
         return Hook::find($this->hookDTO->getHookId());
     }

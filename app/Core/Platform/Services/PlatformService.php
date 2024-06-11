@@ -20,7 +20,6 @@ namespace App\Core\Platform\Services;
 use App\Core\General\Utilities\DBUtilities;
 use App\Core\Platform\Entities\Platform;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 
 class PlatformService
@@ -65,11 +64,8 @@ class PlatformService
     public function getActiveModules(): Collection|\Illuminate\Support\Collection
     {
         return $this->platforms->filter(function ($platform) {
-            if (\in_array($platform->slug, $this->defaultEnables, true)) {
-                return true;
-            }
-
-            return $platform->is_active && in_array($platform->type->value, ['module', 'sub_module']);
+            return in_array($platform->type->value, ['module', 'sub_module']) &&
+                ($platform->is_active || in_array($platform->slug, $this->defaultEnables, true));
         });
     }
 

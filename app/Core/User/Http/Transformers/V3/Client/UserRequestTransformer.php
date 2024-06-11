@@ -3,10 +3,8 @@
 namespace App\Core\User\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\User\Entities\UserRequest;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 
 class UserRequestTransformer extends BaseTransformer
 {
@@ -45,7 +43,8 @@ class UserRequestTransformer extends BaseTransformer
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeResponder(UserRequest $userRequest): Item
+
+    public function includeResponder(UserRequest $userRequest): Item
     {
         $responder = $userRequest->responder;
 

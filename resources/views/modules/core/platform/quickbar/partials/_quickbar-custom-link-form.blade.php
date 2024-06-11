@@ -12,7 +12,7 @@
              class="select2-template"
              data-template="with-icon"
              data-ajax-url="{{ safe_route('platform.icon.getForSelect') }}"
-             
+
              >
                 @isset($quickbarLink)
                     <option value="{{ $quickbarLink->icon_class }}">{{ $quickbarLink->icon_class }}</option>

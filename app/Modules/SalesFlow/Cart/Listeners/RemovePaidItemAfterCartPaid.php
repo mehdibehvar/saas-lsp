@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;

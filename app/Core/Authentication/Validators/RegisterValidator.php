@@ -43,8 +43,8 @@ class RegisterValidator extends EntityValidator
                 Rule::requiredIf(fn() => in_array('password', $requiredRegistrationFields)),
                 'nullable', "regex:/$passwordRegex/", 'confirmed'
             ],
-            'sex' => [
-                Rule::requiredIf(fn() => in_array('sex', $requiredRegistrationFields)),
+            'gender' => [
+                Rule::requiredIf(fn() => in_array('gender', $requiredRegistrationFields)),
                 'nullable', 'in:male,female'
             ],
             'g-recaptcha-response' => [

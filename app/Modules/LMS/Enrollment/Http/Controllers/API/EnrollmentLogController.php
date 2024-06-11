@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -33,7 +32,7 @@ class EnrollmentLogController extends Controller
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::user()->id)
             ->orderByDesc('updated_at')
             ->first();
 
@@ -123,8 +122,8 @@ class EnrollmentLogController extends Controller
         $productItem = ProductItem::find($productItemId);
 
         try {
-            if (! $this->userProductService->getEnrollment($productItem, UserService::user())) {
-                if (! $this->userProductService->getEnrollment($enrollment->entity, UserService::user())) {
+            if (! $this->userProductService->getEnrollment($productItem, Auth::user())) {
+                if (! $this->userProductService->getEnrollment($enrollment->entity, Auth::user())) {
                     throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
                 }
             }
@@ -134,7 +133,7 @@ class EnrollmentLogController extends Controller
             $enrolmentLogDto = new EnrollmentLogDTO(
                 $productItem->product,
                 $productItem,
-                UserService::user(),
+                Auth::user(),
                 $request->ip(),
                 EnrollmentLogType::tryFrom($request->get('signal'))
             );
@@ -154,7 +153,7 @@ class EnrollmentLogController extends Controller
             $type = EnrollmentLogType::Visited;
         }
 
-        $nextItem = (new ProductItemNavigationService())->resumeCourse($enrollment, UserService::user(), $type);
+        $nextItem = (new ProductItemNavigationService())->resumeCourse($enrollment, Auth::user(), $type);
 
         $logsCount = EnrollmentLog::query()
             ->where('enrollment_id', $enrollment->id)

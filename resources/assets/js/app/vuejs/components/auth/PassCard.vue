@@ -1,0 +1,91 @@
+<script setup>
+import { defineProps, defineEmits, ref, defineComponent, computed } from "vue";
+import { Form, Field, ErrorMessage } from 'vee-validate';
+import { createValidationSchema } from "./createValidation.js";
+import { useAuthManagment } from "./useAuthManagment.js";
+import Button from "./common/Button.vue";
+import Label from "./common/Label.vue";
+import InputGroup from "./common/InputGroup.vue";
+import { useAuthStore } from "../../stores/authStore.js";
+
+const props = defineProps({
+    authTitle: String,
+    priority1: Object,
+    clientUrl: String,
+    prevCard: String,
+});
+defineComponent({
+    components: {
+        Button,
+    },
+});
+const {uniqueKey}=useAuthStore();
+const labelText=`رمز عبور (${uniqueKey}) را وارد کنید.`
+const emit = defineEmits(["goToCard"]);
+const goToCard = (cardName, uniqueKey) => {
+    emit("goToCard", { cardName, uniqueKey });
+}
+const goToRetrive = (data) => {
+    emit("goToCard", { cardName:data.cardName, uniqueKey:data.uniqueKey });
+}
+const submitBtnRef = ref(null);
+const otpBtnCard= computed(()=>{
+    return props.priority1.authType === 'otp'?'priority_one_card':'priority_two_card'
+})
+const schema = createValidationSchema('password');
+
+const { handleSubmitWithPassword } = useAuthManagment(props.clientUrl,submitBtnRef, '', goToCard);
+
+function onInvalidSubmit() {
+    toast("لطفا فرم را بادقت پر کنید.", 'warning');
+}
+</script>
+
+<template>
+    <Form @submit="(values) => handleSubmitWithPassword({ ...values, uniqueKey: uniqueKey })"
+        :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card" autocomplete="off">
+        <div>
+            <Button :notBtn="true" text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard!=='retrive_card'?prevCard:'priority_one_card')"
+                iconClass="si-arrow-right-r mb-0  fs-20"></Button>
+            <div class="fields-frame">
+                <Label :text="labelText" iconClass="si-lock-2 mb-0 fs-22"></Label>
+                <div class="inputs auth-inputs">
+                    <InputGroup @goToRetrive="goToRetrive" fieldName="password" type="password" labelText="رمز عبور" ></InputGroup>
+                </div>
+                <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
+                    <span>ادامه</span><i class="si-arrow-left-r"></i>
+                </button>
+                <Button type="button" text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
+                    @click="goToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
+
+            </div>
+        </div>
+    </Form>
+</template>
+
+<style lang="scss">
+.fields-frame{
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--base-gutter)* 0.75);
+    box-shadow: rgba(143, 143, 143, 0.21) 0px 0px 2px 1px;
+    border-radius: 4px;
+    padding: 20px 15px;
+}
+.auth-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+
+    .error-message {
+        padding: 0;
+        color: var(--danger);
+        font-size: 14px;
+    }
+}
+
+.help-text {
+    color: var(--warning);
+    font-weight: 600;
+}
+</style>

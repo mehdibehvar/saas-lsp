@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
 use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Criterias\UserActiveEnrollmentCriteria;
@@ -33,6 +32,8 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController extends BaseClientAPIController
 {
@@ -47,7 +48,7 @@ class EnrollmentController extends BaseClientAPIController
 
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => UserService::userId(),
+                'userId' => Auth::user()->id,
             ]))->where('entity_type', $request->type)
         ;
 
@@ -58,7 +59,7 @@ class EnrollmentController extends BaseClientAPIController
     {
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => UserService::userId(),
+                'userId' => Auth::user()->id,
             ]))
         ;
 
@@ -74,7 +75,7 @@ class EnrollmentController extends BaseClientAPIController
  با تشکر از شما $request->full_name عزیز
 نام شما برای ثبت نام در این مرحله معرفی نشده است.
 برای اطلاعات بیشتر می توانید از طریق مدرسه خود پیگیری نمایید.
-</span>");
+</span>", Response::HTTP_FORBIDDEN);
         }
 
         try {
@@ -91,7 +92,7 @@ class EnrollmentController extends BaseClientAPIController
                 $request->ip()
             ));
         } catch (EnrollmentApplicationException $exception) {
-            return $this->response->failed($exception->getMessage());
+            return $this->response->failed($exception->getMessage(), Response::HTTP_FORBIDDEN);
         }
 
         if (! $user->display_name || ! $user->real_name) {

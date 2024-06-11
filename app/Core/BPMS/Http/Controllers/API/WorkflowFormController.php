@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,10 +19,12 @@ namespace App\Core\BPMS\Http\Controllers\API;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -47,25 +49,26 @@ class WorkflowFormController
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
-        $mobile = (string)$validator->get('mobile');
-        $user = TaskUtility::findUser(
+        $mobile = (string) $validator->get('mobile');
+        $user   = TaskUtility::findUser(
             $mobile,
             $validator->get('email'),
         );
-        $taskData = (new TaskDTO($validator->get('full_name'), $mobile))
-            ->setEmail($validator->get('email'))
-            ->setUserId($user?->id)
-            ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'))
-            ->setVariableValues($validator->get('variable_values'))
-            ->setDescription($validator->get('description'))
-            ->setPayload([
-                'timeToCall' => $validator->get('time2call'),
-                'source'     => $validator->get('source'),
-            ])
-        ;
+        $taskData                 = new TaskDTO($validator->get('full_name'), $mobile);
+        $taskData->email          = $validator->get('email');
+        $taskData->userId         = $user?->id;
+        $taskData->entityType     = $validator->get('entity_type');
+        $taskData->entityId       = $validator->get('entity_id');
+        $taskData->variableValues = $validator->get('variable_values');
+        $taskData->description    = html_anti_xss($validator->get('description', ''));
+        $taskData->payload = new TaskPayloadObject(
+            $validator->get('source', 'فرم مشاوره محصولات آموزشی'),
+            $validator->get('time2call')
+        );
 
-        $task->prepareTask($workflow, $taskData)->save();
+        $task = resolve(TaskManager::class)
+            ->prepare($workflow, $taskData, $task);
+        $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
         $task = $task->fresh();

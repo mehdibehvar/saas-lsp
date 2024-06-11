@@ -22,7 +22,8 @@ class LoadMediaCollectionDTO
     public function __construct(
         private readonly string $entityType,
         private readonly int $entityId,
-        private readonly ?string $collectionName = null
+        private readonly ?string $collectionName = null,
+        private readonly bool $checkAccess = true
     ) {
     }
 
@@ -39,5 +40,10 @@ class LoadMediaCollectionDTO
     public function getCollectionName(): ?string
     {
         return $this->collectionName;
+    }
+
+    public function getCheckAccess(): bool
+    {
+        return $this->checkAccess;
     }
 }

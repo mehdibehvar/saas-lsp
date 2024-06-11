@@ -24,6 +24,7 @@ use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
@@ -122,10 +123,12 @@ class CoreServiceProvider extends ServiceProvider
             'theme-changer'              => ThemeChanger::class,
             'quickbar-links'             => QuickbarLinks::class,
             'user-participate-quiz-form' => UserParticipateQuizForm::class,
-            'setting-modules' => SettingModules::class,
+            'setting-modules'            => SettingModules::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
+
+        SettingModules::addModule('bpms', BPMSSettingModule::class);
     }
 
     private function enforceMorphMap(): void
@@ -203,6 +206,7 @@ class CoreServiceProvider extends ServiceProvider
     {
         $translations = [
             'location' => 'Location/Resources/lang/',
+            'bpms'     => 'BPMS/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);

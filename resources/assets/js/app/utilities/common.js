@@ -1,3 +1,5 @@
+import Cookies from "js-cookie";
+
 export const formatSizeUnits = (bytes) => {
     if (bytes >= 1073741824) {
         bytes = (bytes / 1073741824).toFixed(2) + " گیگابایت";
@@ -13,20 +15,53 @@ export const formatSizeUnits = (bytes) => {
         bytes = "0 bytes";
     }
     return bytes;
+}
+
+export const postData = (iframe, data, target) => {
+    if (iframe) {
+        iframe.contentWindow.postMessage(data, target);
+    } else {
+        console.error('Iframe not found.');
+    }
+
+}
+
+export const createIframe = (target, src) => {
+    const iframe = document.createElement("iframe");
+    iframe.id = "client_iframe";
+    iframe.src = src;
+    iframe.width = '1';
+    iframe.height = '1';
+    target.append(iframe);
+}
+const handleMessageEvent = (e) => {
+    if (e.origin !== e.data.origin) {
+        return;
+    } else if (e.data.token) {
+        Cookies.remove("token");
+        Cookies.set("token", e.data.token);
+    }
 };
 
-export const generateRandomString = () => {
-    const characters =
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    let randomString = "";
+export const addMessageEventListener = () => {
+    window.addEventListener('message', handleMessageEvent);
+};
+
+export const removeMessageEventListener = () => {
+    window.removeEventListener('message', handleMessageEvent);
+};
+
+export const  generateRandomString=()=> {
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let randomString = '';
 
     for (let i = 0; i < 32; i++) {
-        const randomIndex = Math.floor(Math.random() * characters.length);
-        randomString += characters.charAt(randomIndex);
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      randomString += characters.charAt(randomIndex);
     }
 
     return randomString;
-};
+  }
 
 export const  secondsToTimeFormat=(time)=> {
     const seconds=Math.floor(time);

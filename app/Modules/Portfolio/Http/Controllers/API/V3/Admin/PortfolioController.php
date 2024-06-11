@@ -22,7 +22,6 @@ use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Repositories\TermRepository;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Http\Requests\V3\Admin\PortfolioGalleryStoreRequest;

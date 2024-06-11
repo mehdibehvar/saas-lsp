@@ -33,7 +33,7 @@ class ConvertToPBMValidator implements ConvertToPBMValidatorService
     public function handle(FileSecurityDTO $fileSecurityDTO): void
     {
         if (MediaTypeEnum::IMAGE === MimeTypeManager::getMediaType($fileSecurityDTO->getFile())
-            && !\in_array($fileSecurityDTO->getFile()->getMimeType(), ['image/svg', 'image/svg+xml'], true)
+            && !\in_array($fileSecurityDTO->getFile()->getMimeType(), ['image/svg', 'image/svg+xml', 'image/png'], true)
         ) {
             $this->regenerateImage($fileSecurityDTO->getFile());
         }

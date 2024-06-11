@@ -21,6 +21,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+
 Route::view('ckeditor', 'ckeditor');
 // Route::view('lottory/start', 'lottory');
 Route::view('uikit', 'uikit.index');
@@ -29,6 +30,10 @@ Route::view('charts', 'charts');
 Route::get('/lottory/start', static function () {
     return view('lottory');
 })->name('lottory.start');
+
+Route::get('/onboarding', static function () {
+    return view('pages.auth.new-onboarding');
+})->name('onboarding');
 
 Route::post('uikit-response', static function () {
     return JsonResponse::success('', [

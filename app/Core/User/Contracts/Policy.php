@@ -21,7 +21,6 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Exceptions\LSPInvalidData;
-use App\Models\BaseModel;
 use App\Models\Contracts\BaseModelContract;
 
 abstract class Policy

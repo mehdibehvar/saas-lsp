@@ -3,10 +3,10 @@
 namespace App\Modules\LMS\QC\Validators\API;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\UserProductService;
+use Illuminate\Support\Facades\Auth;
 
 class AddReviewValidator extends EntityValidator
 {
@@ -24,7 +24,7 @@ class AddReviewValidator extends EntityValidator
     public function hasCustomError(): bool
     {
         $userProductService = new UserProductService();
-        $user = UserService::user();
+        $user = Auth::user();
 
         if (!$userProductService->getEnrollment(Product::find($this->requestData['product_id']), $user)
             && !$userProductService->getEnrollment(ProductItem::find($this->requestData['item_id']), $user)

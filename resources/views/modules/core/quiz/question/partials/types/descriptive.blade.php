@@ -9,7 +9,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>حداقل تعداد کلمات</label>
-                <input type="number" name="payload[min_words]" value="{{ $question->payload['min_words'] ?? 10 }}" min="0">
+                <input type="number" name="payload[min_words]" value="{{ $question->payload['min_words'] ?? 1 }}" min="0">
             </div>
         </div>
         
@@ -40,7 +40,7 @@
                     <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
                     <select name="payload[correct_answer_display_time]">
                         <option value="false">عدم نمایش پاسخ به کاربر</option>
-                        <option value="0">بلافاصله پس از ارسال پاسخ</option>
+                        <option value="0" selected="selected">بلافاصله پس از ارسال پاسخ</option>
                         <option value="3600">یک ساعت پس از ارسال پاسخ</option>
                         <option value="10800">سه ساعت پس از ارسال پاسخ</option>
                         <option value="21600">شش ساعت پس از ارسال پاسخ</option>

@@ -22,6 +22,7 @@ use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Helpers\DBStatus;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -33,7 +34,7 @@ class DBUtilities
         if(!DBStatus::isDatabaseReady() || !DBStatus::isRedisReady()) {
             return false;
         }
-        
+
         if (Cache::get('is_platform_table_loaded', false)) {
             return true;
         }
