@@ -25,8 +25,13 @@ use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\SmsCode;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Repositories\SmsCodeRepository;
+use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Command\Command as CommandAlias;
@@ -79,7 +84,7 @@ class CheckSmsCodeNotification extends Command
                     continue;
                 }
 
-                $smsCode->increment('recieved_count');
+                $smsCode->increment('received_count');
                 if ($smsCode->target_event !== 'create_task') {
                     $bar->advance();
                     continue;
@@ -129,5 +134,13 @@ class CheckSmsCodeNotification extends Command
         $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
+
+        if ($smsCode->reply_text !== null){
+            $inputs = [NotificationChannel::SMS->value => $mobile];
+            $content = (new NotificationContent([NotificationChannel::SMS->value], 'Check Sms Code Reply'))
+                ->setSmsContent($smsCode->reply_text);
+            $notifyData = (new NotificationRecipientDto($content, $inputs));;
+            AnonymousNotification::send($notifyData);
+        }
     }
 }
