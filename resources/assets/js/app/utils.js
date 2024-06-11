@@ -44,7 +44,7 @@ const handleAjaxForm = (ajaxForm) => {
 
     ajaxForm.onError(
         (response) => {
-            handleErrorAjaxForm(ajaxForm, response);
+            handleErrorAjaxForm(ajaxForm, response, isVThree);
         }
     );
 
