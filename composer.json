@@ -72,6 +72,7 @@
         "fakerphp/faker": "^1.9.1",
         "imanghafoori/eloquent-mockery": "dev-main",
         "imanghafoori/laravel-microscope": "^1.0",
+        "laravel/horizon": "^5.24",
         "laravel/pint": "^1.0",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^6.1",
