@@ -21,8 +21,11 @@ stages:
 ##                            Merge Pipeline                                    ##
 ##################################################################################
 
-Ready Node Container:
+Run Node Container:
   stage: LinterMergeRequest
+  before_script:
+    - docker stop node_$CI_PIPELINE_ID
+    - docker rm node_$CI_PIPELINE_ID
   script:
     - docker run -d -t --name node_$CI_PIPELINE_ID -v $(pwd):/var/www -w /var/www node:lts-alpine
     - docker exec -t node_$CI_PIPELINE_ID npm install
@@ -32,10 +35,13 @@ Ready Node Container:
   tags:
     - planet_develop_merge
 
-Ready App Container:
+Run App Container:
   stage: LinterMergeRequest
   needs:
-    - job: Ready Node Container
+    - job: Run Node Container
+  before_script:
+    - docker stop app_$CI_PIPELINE_ID
+    - docker rm app_$CI_PIPELINE_ID
   script:
     - docker run -d -t --name app_$CI_PIPELINE_ID --restart unless-stopped -u ${UID}:$(id -g) -e SERVICE_NAME=app_$CI_PIPELINE_ID -e SERVICE_TAGS=local -e CONTAINER_ROLE=app -w /var/www -v $(pwd):/var/www  -v $(pwd)/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini lsp_base_image:latest
     - docker exec -u root -t app_$CI_PIPELINE_ID chown -R ${UID}:$(id -g) "/.composer"
@@ -50,13 +56,15 @@ Ready App Container:
 Run LastCommit Linter:
   stage: LinterMergeRequest
   needs:
-    - job: Ready App Container
-    - job: Ready Node Container
+    - job: Run App Container
+    - job: Run Node Container
   script:
     - docker exec -t app_$CI_PIPELINE_ID echo n | php artisan code:run-all lastcommit3
   after_script:
-    - docker stop app_$CI_PIPELINE_ID; docker rm app_$CI_PIPELINE_ID
-    - docker stop node_$CI_PIPELINE_ID; docker rm node_$CI_PIPELINE_ID
+    - docker stop app_$CI_PIPELINE_ID
+    - docker rm app_$CI_PIPELINE_ID
+    - docker stop node_$CI_PIPELINE_ID
+    - docker rm node_$CI_PIPELINE_ID
   rules:
     - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
   tags:
