@@ -27,8 +27,8 @@ class FileAnswer implements AnswerContract
         }
 
         if (
-            ($question->payload['max_file_size'] ?? 0 * 1000) < $fileData['size'] ||
-            ($question->payload['min_file_size'] ?? 0 * 1000) > $fileData['size']
+            (($question->payload['max_file_size'] ?? 0) * 1000) < $fileData['size'] ||
+            (($question->payload['min_file_size'] ?? 0) * 1000) > $fileData['size']
         ) {
             throw QuizExceptions::invalidFileSize();
         }

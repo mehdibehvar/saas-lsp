@@ -3,7 +3,7 @@
         <div class="mb-3 pt-3 align-items-baseline">
             <div class="question d-flex justify-content-between fw-700 fs-20">
                 <span>
-                    {!! 'سوال '.++$index.' ('. $question->max_point .' نمره)' !!}
+                    {{ 'سوال '.++$index.' ('. $question->max_point .' نمره)' }}
                 </span>
 
                 <div>
