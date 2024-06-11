@@ -24,7 +24,7 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::table('core_attachments', function (Blueprint $table) {
+        Schema::table('core_entity_has_attachment', function (Blueprint $table) {
             $table->dropColumn('transfer_status');
         });
     }
