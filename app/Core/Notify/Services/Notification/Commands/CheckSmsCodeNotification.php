@@ -19,14 +19,17 @@ namespace App\Core\Notify\Services\Notification\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\SmsCode;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Repositories\SmsCodeRepository;
+use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Command\Command as CommandAlias;
@@ -38,8 +41,8 @@ class CheckSmsCodeNotification extends Command
     protected $description = 'Check received sms code to create crm tasks';
 
     public function __construct(
-        private readonly UserRepository $userRepository,
-        private readonly SmsCodeRepository $smsCodeRepository,
+        private readonly UserRepository     $userRepository,
+        private readonly SmsCodeRepository  $smsCodeRepository,
         private readonly WorkflowRepository $workflowRepository
     ) {
         parent::__construct();
@@ -66,26 +69,15 @@ class CheckSmsCodeNotification extends Command
             $bar      = $this->output->createProgressBar(\count($messages));
             foreach ($messages as $message) {
                 $code = preg_replace('/[^0-9]/', '', number_to_en($message['message']));
-                if ('' === $code) {
-                    $bar->advance();
-                    continue;
+                if ('' !== $code) {
+                    $smsCode = $this->smsCodeRepository->where('code', $code)->first();
+                    if (null !== $smsCode) {
+                        $smsCode->increment('received_count');
+                        if ($smsCode->target_event === 'create_task'){
+                            $this->generateTask($smsCode, $message, $workflow);
+                        }
+                    }
                 }
-
-                $smsCode = $this->smsCodeRepository
-                    ->where('code', $code)
-                    ->first();
-                if (null === $smsCode) {
-                    $bar->advance();
-                    continue;
-                }
-
-                $smsCode->increment('recieved_count');
-                if ($smsCode->target_event !== 'create_task') {
-                    $bar->advance();
-                    continue;
-                }
-
-                $this->generateTask($smsCode, $message, $workflow);
                 $bar->advance();
             }
             $bar->finish();
@@ -102,32 +94,44 @@ class CheckSmsCodeNotification extends Command
 
     private function generateTask(SmsCode $smsCode, array $message, Workflow $workflow): void
     {
-        $mobile   = $message['sender'];
-        $taskData = new TaskDTO('', $mobile);
-        $taskData->entityType = $smsCode->entity_type;
-        $taskData->entityId = $smsCode->entity_id;
-        $taskData->description = sprintf(
-            'این تسک در تاریخ %s به دلیل مطابقت پیدا کردن با اس ام اس کد %s بصورت خودکار توسط سیستم ثبت شد.',
-            nice_date(now(), '%d %B Y ساعت H:i'),
-            $smsCode->code
-        );
-        $taskData->variableValues = ['source' => 'sms-code'];
-        $dataPayload = new TaskPayloadObject("notification_sms_codes:{$smsCode->id}");
-        $taskData->payload = $dataPayload->addItem('notification_sms_code_id', $smsCode->id);
+        $mobile = $message['sender'];
+        $taskData = (new TaskDTO('', $mobile))
+            ->setEntityType($smsCode->entity_type)
+            ->setEntityId($smsCode->entity_id)
+            ->setDescription(sprintf(
+                'این تسک در تاریخ %s به دلیل مطابقت پیدا کردن با اس ام اس کد %s بصورت خودکار توسط سیستم ثبت شد.',
+                nice_date(now(), '%d %B Y ساعت H:i'),
+                $smsCode->code
+            ))
+            ->setVariableValues([
+                'source' => 'sms-code',
+            ])
+            ->setPayload([
+                'timeToCall'               => null,
+                'notification_sms_code_id' => $smsCode->id,
+                'source'                   => "notification_sms_codes:{$smsCode->id}",
+            ]);
 
-        $user = $this->userRepository
-            ->where('mobile', '%' . $mobile . '%', 'like')
+        $user = $this->userRepository->where('mobile', '%' . $mobile . '%', 'like')
             ->first()
         ;
         if (null !== $user) {
-            $taskData->email = $user->email;
-            $taskData->userId = $user->id;
+            $taskData->setEmail($user->email)
+                ->setUserId($user->id)
+            ;
         }
 
-        $task = resolve(TaskManager::class)
-            ->prepare($workflow, $taskData);
-        $task->save();
+        $task = new Task();
+        $task->prepareTask($workflow, $taskData)->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);
+
+        if ($smsCode->reply_text !== null){
+            $inputs = [NotificationChannel::SMS->value => $mobile];
+            $content = (new NotificationContent([NotificationChannel::SMS->value], 'Check Sms Code Reply'))
+                ->setSmsContent($smsCode->reply_text);
+            $notifyData = (new NotificationRecipientDto($content, $inputs));;
+            AnonymousNotification::send($notifyData);
+        }
     }
 }
