@@ -965,6 +965,10 @@ class MenuProcessor
         $isMenuExpand = false;
 
         foreach ($subMenus as $subMenu) {
+            if(empty($subMenu) || !isset($subMenu['url'])) {
+                continue;
+            }
+            
             $isSubMenuActive = $this->isSubMenuActive($subMenu['url']);
 
             if (has_min_access($subMenu['min_access'], $subMenu['module'])) {
