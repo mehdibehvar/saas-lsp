@@ -24,8 +24,7 @@ stages:
 Run Node Container:
   stage: LinterMergeRequest
   before_script:
-    - docker stop node_$CI_PIPELINE_ID
-    - docker rm node_$CI_PIPELINE_ID
+    - (docker stop node_$CI_PIPELINE_ID && docker rm node_$CI_PIPELINE_ID) || echo "There is no node_$CI_PIPELINE_ID container."
   script:
     - docker run -d -t --name node_$CI_PIPELINE_ID -v $(pwd):/var/www -w /var/www node:lts-alpine
     - docker exec -t node_$CI_PIPELINE_ID npm install
@@ -40,8 +39,7 @@ Run App Container:
   needs:
     - job: Run Node Container
   before_script:
-    - docker stop app_$CI_PIPELINE_ID
-    - docker rm app_$CI_PIPELINE_ID
+    - (docker stop node_$CI_PIPELINE_ID && docker rm app_$CI_PIPELINE_ID) || echo "There is no app_$CI_PIPELINE_ID container."
   script:
     - docker run -d -t --name app_$CI_PIPELINE_ID --restart unless-stopped -u ${UID}:$(id -g) -e SERVICE_NAME=app_$CI_PIPELINE_ID -e SERVICE_TAGS=local -e CONTAINER_ROLE=app -w /var/www -v $(pwd):/var/www  -v $(pwd)/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini lsp_base_image:latest
     - docker exec -u root -t app_$CI_PIPELINE_ID chown -R ${UID}:$(id -g) "/.composer"
