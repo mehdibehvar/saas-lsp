@@ -1,9 +1,9 @@
-import {AUTH_TAB_CONTENT, ERROR_RENDER_MESSAGE, GENERIC_ERROR_MESSAGE, checkVThree, GENERIC_SUCCESS_MESSAGE} from "./consts";
+import {AUTH_TAB_CONTENT, ERROR_RENDER_MESSAGE, checkVThree} from "./consts";
 import {toast} from "../toast";
 import {findTargetTag} from "./successHandling";
 import {dumpErrors, handleWizard} from "./helpers";
 
-export const handleErrorAjaxForm = (ajaxForm, response) => {
+export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
     ajaxForm.form.find(".upload-progress").remove();
     ajaxForm.reset();
@@ -16,11 +16,7 @@ export const handleErrorAjaxForm = (ajaxForm, response) => {
         return;
     }
 
-    if (
-        ajaxForm.form.data('stable') === true
-        || response.response.data.message.includes('الزامی')
-        || response.response.data.message.includes('یافت نشد')
-    ) {
+    if (ajaxForm.form.data('stable') === true) {
         return;
     }
 
@@ -38,8 +34,10 @@ export const handleErrorAjaxForm = (ajaxForm, response) => {
         });
     }
 
-    if (response.response.data.backUrl !== undefined || response.backUrl !== undefined) {
-        setTimeout(() => location.replace(response.response.data.backUrl ?? response.backUrl), 700);
+    if (ajaxForm.form.data('action') === 'refresh') {
+        let backUrl = isVThree ? response.backUrl : response.data.backUrl;
+        setTimeout(() => location.replace(backUrl), 700);
+        return;
     }
 
     if (ajaxForm.form.data('action') === 'replace') {
@@ -47,10 +45,10 @@ export const handleErrorAjaxForm = (ajaxForm, response) => {
         return;
     }
 
-    if (checkVThree(response.response.config.url)) {
-        dumpErrors(response.errors ?? response.message.text);
+    if (isVThree) {
+        dumpErrors(response);
     } else {
-        dumpErrors(response.response.data.errors ?? response.response.data.message);
+        dumpErrors(response.response.data);
     }
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
 };
@@ -86,7 +84,7 @@ export const handleErrorAjaxRequest = (tag, response) => {
     }
 
     if (response) {
-        dumpErrors(response.message);
+        dumpErrors(response);
     }
 
     tag.removeClass("spinner-left");

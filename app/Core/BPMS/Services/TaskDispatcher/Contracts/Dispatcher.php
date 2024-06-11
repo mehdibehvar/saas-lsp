@@ -231,7 +231,6 @@ abstract class Dispatcher
         while ($i < 7) {
             $day = (0 !== $i) ? $now->addDay() : $now;
             $availableRangeTime = $this->distributionPlan['hours'][strtolower($day->format('l'))] ?? null;
-
             $rangeTimeStatus = $availableRangeTime['status'] ?? null;
             if (in_array($rangeTimeStatus, [1, '1'], true)) {
                 ++$i;

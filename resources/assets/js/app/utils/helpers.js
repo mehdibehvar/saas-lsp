@@ -1,7 +1,7 @@
 import {GENERIC_ERROR_MESSAGE, GENERIC_SUCCESS_MESSAGE} from "./consts";
 import {prependGallery} from "../utilities/prependGallery";
 import {toast} from "../toast";
-import index from "primevue/passthrough/tailwind";
+import {Utils} from "../utils";
 
 export const handleClosure = (tag, response) => {
     const fnName = tag.data("fn");
@@ -61,16 +61,16 @@ export const redirectTo = (tag, response) => {
 
     if (
         tag.find("input[name=backurl]").length > 0
-        && isURL(customUrl = tag.find("input[name=backurl]").val())
+        && Utils.isURL(customUrl = tag.find("input[name=backurl]").val())
     ) {
         redirectTo = customUrl;
     }
 
-    if (response.backUrl !== undefined && isURL(response.backUrl)) {
+    if (response.backUrl !== undefined && Utils.isURL(response.backUrl)) {
         redirectTo = response.backUrl;
     }
 
-    if (response.data.backUrl !== undefined && isURL(response.data.backUrl)) {
+    if (response.data?.backUrl !== undefined && Utils.isURL(response.data.backUrl)) {
         redirectTo = response.data.backUrl;
     }
 
@@ -85,46 +85,49 @@ export const redirectTo = (tag, response) => {
 };
 
 export const dumpErrors = (
-    error,
+    errorMessage,
     ttl = 7000,
     position = 'top-left',
-    top= 40
+    top = 40
 ) => {
-    if (error === undefined && error.message === null) {
-        toast(GENERIC_ERROR_MESSAGE, "danger", ttl, position, top);
-    } else if (error.message !== null) {
-        toast(error.message, "danger", ttl, position, top);
-    } else if (typeof error === "string") {
-        toast(error, "danger", ttl, position, top);
-    } else if (typeof error === "object") {
-        Object.values(error).forEach(
-            (message, index) => dumpErrors(message, ttl, position, (index * 70) + 40)
-        );
-    } else if (Array.isArray(error)) {
-        error.forEach(
-            (message, index) => dumpErrors(message, ttl, position, (index * 70) + 40)
-        );
-    }
+    dumpMessages(errorMessage, 'danger', ttl, position, top);
 };
 
 export const dumpSuccessMessages = (
-    messages,
+    successMessage,
     ttl = 7000,
     position = 'top-left',
-    top= 40
+    top = 40
 ) => {
-    if (messages === undefined && messages.message === undefined && messages.message === null) {
-        toast(GENERIC_SUCCESS_MESSAGE, 'success', ttl, position, top);
-    } else if (typeof messages === "string") {
-        console.log(messages)
-        toast(messages, 'success', ttl, position, top);
+    dumpMessages(successMessage, 'success', ttl, position, top);
+}
+
+export const dumpMessages = (
+    messages,
+    type,
+    ttl = 7000,
+    position = 'top-left',
+    top = 40
+) => {
+    console.log(messages)
+    if (messages.errors !== undefined) {
+        dumpMessages(messages.errors, type, ttl, position, top);
+    } else if (messages.text !== undefined) {
+        toast(messages.text, type, ttl, position, top);
+    } else if (messages.message !== undefined) {
+        dumpMessages(messages.message, type, ttl, position, top);
     } else if (typeof messages === "object") {
         Object.values(messages).forEach(
-            (message, index) => dumpSuccessMessages(message, ttl, position, (index * 70) + 40)
+            (message, index) => dumpMessages(message, type, ttl, position, (index * 70) + 40)
         );
     } else if (Array.isArray(messages)) {
         messages.forEach(
-            (message, index) => dumpSuccessMessages(message, ttl, position, (index * 70) + 40)
+            (message, index) => dumpMessages(message, type, ttl, position, (index * 70) + 40)
         );
+    } else if (messages === undefined) {
+        let genericMessage = type === 'success' ? GENERIC_SUCCESS_MESSAGE : GENERIC_ERROR_MESSAGE;
+        toast(genericMessage, type, ttl, position, top);
+    } else if (typeof messages === "string") {
+        toast(messages, type, ttl, position, top);
     }
 };

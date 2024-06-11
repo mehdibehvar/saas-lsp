@@ -50,9 +50,11 @@ export const handleSuccessAjaxForm = (ajaxForm, response, isVThree) => {
         .remove();
 
     if (isVThree) {
-        dumpSuccessMessages(response.errors ?? response.message.text);
+        dumpSuccessMessages(response.data);
     } else {
-        dumpSuccessMessages(response.data.errors ?? response.data.message);
+        if (response.data.message) {
+            dumpSuccessMessages(response.data.message);
+        }
     }
 
     switch (ajaxForm.afterSuccessAction) {
@@ -66,7 +68,7 @@ export const handleSuccessAjaxForm = (ajaxForm, response, isVThree) => {
             ajaxForm.form.delay(1000).slideUp(500);
             break;
         case "refresh":
-            Utils.redirectTo(ajaxForm.form, response.data);
+            redirectTo(ajaxForm.form, response.data);
             break;
         case "reset":
             ajaxForm.form.trigger("reset");
@@ -125,5 +127,5 @@ export const findTargetTag = (tag) => {
         return target;
     }
 
-    return $(target);
+    return $(tag.data("target"));
 };
