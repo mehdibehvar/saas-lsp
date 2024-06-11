@@ -94,7 +94,7 @@ class TaskValidator extends EntityValidator
         $duplicatedTask = resolve(TaskRepository::class)
             ->isThereATask($workflow, $taskData, $task?->id)
         ;
-        if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
+        if ($workflow->prevent_duplicates && null === $task && null !== $duplicatedTask) {
             $applicant     = UserService::user();
             $applicantName = $applicant?->full_name ?? $taskData->fullName;
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));

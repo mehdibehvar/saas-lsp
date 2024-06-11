@@ -1,6 +1,7 @@
 import { select2Standard, select2Template } from '../configs/select2-config';
 import { generateCouponCode } from '../app/randoms';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
+import { toFaNumber } from '../app/number-formatters.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -14,6 +15,8 @@ const SELECTOR_TABS_MODAL = '[data-jsc=tabs-modal] .board-tabs-vertical .item';
 const SELECTOR_SHOW_ALL_TASK = '.show-all-task';
 const SELECTOR_LEVELS_MENU = '.levels .menu .level, .levels .item';
 const SELECTOR_USERS_REFER = 'select.users-refer';
+const SELECTOR_USERS_EDIT = '.open-tab-user-edit';
+const SELECTOR_USERS_EDIT_BTN = '.tab-user-edit';
 
 const initializeSelect2 = () => {
     select2Template();
@@ -124,11 +127,19 @@ const initializeHandlers = () => {
         const name = $(this).find('option:selected').text();
         $(this).closest('form').find('textarea[name=result]').val('انتقال به ' + name);
     });
+
+    $(document).on('click', SELECTOR_USERS_EDIT, function () {
+        $(this)
+            .parent()
+            .parent()
+            .find(SELECTOR_USERS_EDIT_BTN)
+            .trigger('click');
+    });
 };
 
 const afterLoadTaskModal = (data) => {
     const target = data.tag.data('target');
-    $(target).html(data.response.data.html);
+    $(target).html(data.response.html);
     initDatepicker();
     initializeSelect2();
     $('form.coupon-form.new input[name=label]').each(function (index, elm) {
@@ -138,7 +149,7 @@ const afterLoadTaskModal = (data) => {
 
 const afterSelectedUser = (data) => {
     const target = data.tag.data('target');
-    $(target).html(data.response.data.html);
+    $(target).html(data.response.html);
     initDatepicker();
     initializeSelect2();
 };

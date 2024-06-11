@@ -256,7 +256,11 @@
   </section>
   <cp-heading-modal ref="heading-modal"/>
   <cp-chapter-modal ref="chapter-modal"/>
-  <cp-attachment-modal ref="attachment-modal"/>
+  <cp-attachment-modal
+   v-if="showAttachModal" 
+    @update:show="showAttachModal = $event"
+     :field="modalData" :uploadTypes="fields.upload_types"
+      ref="attachment-modal" />
   <cp-item-modal ref="item-modal"/>
   <cp-kata-modal ref="kata-modal"/>
 </template>
@@ -324,7 +328,9 @@ export default {
           final_assessment_exists: 0
         },
       },
-      eventAt: null
+      eventAt: null,
+      showAttachModal:false,
+      modalData:null
     }
   },
   mounted() {
@@ -351,8 +357,10 @@ export default {
       this.$refs[refName + '-modal'].show();
     },
     showModalAttachment(item) {
-      this.$refs['attachment-modal'].forceRender();
-      this.$refs['attachment-modal'].assignEditFields(item);
+      this.showAttachModal=true;
+      this.modalData=item;
+      // this.$refs['attachment-modal'].forceRender();
+      // this.$refs['attachment-modal'].assignEditFields(item);
     },
     edit(refName, item, wrapperIndex, itemIndex = null) {
       this.$refs[refName + '-modal'].forceRender();

@@ -170,7 +170,7 @@ abstract class Dispatcher
 
         $map = $followerTasks
             ->groupBy(static function ($item) use ($groupBy) {
-                return date($groupBy, strtotime($item->next_followup_date));
+                return date($groupBy, $item->next_followup_date->timestamp);
             })
             ->map(static function ($item) {
                 return $item->count();
@@ -231,8 +231,8 @@ abstract class Dispatcher
         while ($i < 7) {
             $day = (0 !== $i) ? $now->addDay() : $now;
             $availableRangeTime = $this->distributionPlan['hours'][strtolower($day->format('l'))] ?? null;
-
-            if (! $availableRangeTime || ($availableRangeTime['status'] ?? null) !== 1) {
+            $rangeTimeStatus = $availableRangeTime['status'] ?? null;
+            if (in_array($rangeTimeStatus, [1, '1'], true)) {
                 ++$i;
 
                 continue;

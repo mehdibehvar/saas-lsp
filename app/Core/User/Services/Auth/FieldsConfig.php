@@ -1,7 +1,6 @@
 <?php
 namespace App\Core\User\Services\Auth;
 
-use App\Core\User\Services\Auth\Types\AuthField;
 use App\Core\User\Services\Auth\Types\AuthFieldConfig;
 use App\Core\User\Services\Auth\Types\FieldConfigsCollection;
 use App\Core\User\Services\Auth\Types\AuthFieldPattern;

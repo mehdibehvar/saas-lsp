@@ -17,19 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
-use App\Core\User\Services\Auth\Contracts\AuthConfig;
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Utilities\OTPSender;
 use App\Core\Authentication\Utilities\Verification;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
-
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
-use App\Core\User\Validators\API\UploadProfileImageValidator;
-use App\Core\User\Validators\API\UploadResumeValidator;
 use App\Core\User\Validators\API\VerifyCodeForUpdatingMobileNumberValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

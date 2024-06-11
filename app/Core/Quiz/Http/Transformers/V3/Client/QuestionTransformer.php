@@ -3,6 +3,7 @@
 namespace App\Core\Quiz\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
+use App\Transformers\LongTextTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Question;
@@ -20,6 +21,10 @@ class QuestionTransformer extends BaseTransformer
 
     protected array $defaultIncludes = [
         'attachments'
+    ];
+
+    protected array $fieldsTransformer = [
+        'question' => LongTextTransformer::class
     ];
 
     public function includeQuiz(Question $question): Item

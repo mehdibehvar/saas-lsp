@@ -13,3 +13,6 @@ export const authApi={
 export const publicApi={
     GETCITIES:route('core.location.city.getForSelect')
 }
+export const uploadApi=(apiName,parameters)=>{
+    return route(apiName,parameters)
+}

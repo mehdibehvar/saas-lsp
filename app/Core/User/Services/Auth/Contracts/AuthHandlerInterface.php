@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Contracts;
 
-use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\Types\Authed;

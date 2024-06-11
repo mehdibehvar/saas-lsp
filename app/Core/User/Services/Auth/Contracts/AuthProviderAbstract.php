@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare (strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -28,14 +28,13 @@ use App\Core\User\Services\Auth\Types\AuthToken;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-use PHPUnit\TextUI\XmlConfiguration\Constant;
 
 abstract class AuthProviderAbstract
 {
     protected $auther;
-    const INVALID_OTP_MSG = 'کد یکبارمصرفی که وارد کردید اشتباه است. کد جدید گرفته و مجدد تلاش کنید.';
-    const WELLCOME_MSG = 'سلام. خیلی خوش آمدید...';
-    
+    public const INVALID_OTP_MSG = 'کد یکبارمصرفی که وارد کردید اشتباه است. کد جدید گرفته و مجدد تلاش کنید.';
+    public const WELLCOME_MSG = 'سلام. خیلی خوش آمدید...';
+
     public function __construct(
         protected string $uniqueKey
     ) {
@@ -109,7 +108,7 @@ abstract class AuthProviderAbstract
 
             return $resp;
         }
-        
+
         if($pass !== $repeatPass) {
             $resp->message = 'رمز عبور جدید و تکرار آن یکسان نیستند. مجدد وارد کنید.';
 
@@ -135,20 +134,6 @@ abstract class AuthProviderAbstract
         trim((string) $user->mobile) .
         trim((string) $user->username) .
         trim((string) $user->national_code);
-    }
-
-    protected function verifyMobile(User $user): User
-    {
-        ModelMetaUtility::addMeta($user, 'mobile_verified', true);
-
-        return $user;
-    }
-
-    protected function unVerifyMobile(User $user): User
-    {
-        ModelMetaUtility::unsetMeta($user, 'mobile_verified');
-
-        return $user;
     }
 
     protected function getUserAuthStatus(): array

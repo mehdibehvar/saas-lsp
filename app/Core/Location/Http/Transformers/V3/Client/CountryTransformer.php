@@ -4,9 +4,7 @@ namespace App\Core\Location\Http\Transformers\V3\Client;
 
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\Location\Entities\Country;
-use App\Core\Location\Http\Transformers\V3\Client\AddressTransformer;
 
 class CountryTransformer extends BaseTransformer
 {

@@ -21,6 +21,7 @@ use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTypeEnum;
 use App\Core\Platform\Entities\Setting;
 use App\Core\User\Facades\UserService;
+use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -63,7 +64,25 @@ class MimeTypeManager
 
     public static function getMediaCollectionMimeTypes(MediaCollectionEnum $collection): Collection
     {
-        return collect(json_decode(setting('media_collection_mime_types_' . $collection->value)));
+        $mimeTypes = setting('media_collection_mime_types_' . $collection->value);
+        if (!$mimeTypes) {
+            return collect([
+                'image/jpeg',
+                'image/jpg',
+                'image/png',
+            ]);
+        }
+        return collect(json_decode($mimeTypes));
+    }
+
+    public static function getAllMediaCollectionMimeTypes(): Collection
+    {
+        $collections = MediaCollectionEnum::getValues();
+        return Cache::rememberForever('media_collection_mime_types', function () use ($collections) {
+            return collect($collections)->mapWithKeys(function ($collection) {
+                return [$collection => self::getMediaCollectionMimeTypes(MediaCollectionEnum::from($collection))->toArray()];
+            });
+        });
     }
 
     public static function getMediaPositionMimeTypes(?int $positionId = null): Collection
@@ -73,7 +92,7 @@ class MimeTypeManager
             'image/jpg',
             'image/png',
         ];
-        $position = $positionId ?? UserService::user()->position;
+        $position = $positionId ? Position::find($positionId) : UserService::user()->position;
         if (!$position) {
             return collect($defaultMimeTypes);
         }

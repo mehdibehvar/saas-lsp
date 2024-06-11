@@ -4,7 +4,7 @@
           data-after-success="refresh">
         @csrf
         <input type="hidden" name="backurl"
-               value="{{ safe_route('core.setting', ['module' => 'crm', 'menu' => 'crm','tab'=>'sms-code']) }}">
+               value="{{ safe_route('core.setting', ['module' => 'bpms', 'menu' => 'crm','tab'=>'sms-code']) }}">
         <h3 class="title">تعریف کد جدید</h3>
         <div class="input-group mt-2">
             <input type="number" name="code" placeholder="کد">
@@ -13,7 +13,18 @@
             <select name="entity_id" data-placeholder="انتخاب محصول" class="select2-standard mx-2"
                     data-ajax-url="{{ safe_route('lms.product.getForSelect') }}">
             </select>
-            <button type="submit" class="text-primary">ذخیره</button>
+        </div>
+        <div class="col-12 mt-3">
+            <div class="input textarea">
+                <textarea name="reply_text" rows="2"></textarea>
+                <label>متن پاسخ به کاربر ، پس از دریافت کد تعریف شده</label>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6 me-auto mt-3">
+            <button type="submit" class="btn-primary float-start">
+                ذخیره
+                <i class="si-arrow-left-r"></i>
+            </button>
         </div>
     </form>
     <div class="border-top mt-5 pt-3">

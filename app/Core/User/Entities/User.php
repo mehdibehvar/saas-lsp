@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -180,7 +180,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         'email_verified',
     ];
 
-    public static function new (array $data): self
+    public static function new(array $data): self
     {
         $createdUser = self::query()
             ->create([
@@ -509,7 +509,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     protected function mobileVerified(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $this->meta['mobile_verified'] ?? false,
+            get: fn ($value) => $this->meta['mobile_verified'] ?? false,
         );
     }
 
@@ -521,7 +521,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     protected function emailVerified(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => $this->meta['email_verified'] ?? false,
+            get: fn ($value) => $this->meta['email_verified'] ?? false,
         );
     }
 
@@ -634,14 +634,14 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     public function getAvatarUrlAttribute()
     {
-        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::AVATAR->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
         if ($mediaAvatar) {
             return $mediaAvatar;
         }
 
         // @TODO: remove this after all users tests and attachments removed
-        $hasAvatar = is_valid_url($this->attributes['avatar_url']);
-        $hasEmail  = is_valid_email($this->attributes['email']);
+        $hasAvatar = isset($this->attributes['avatar_url']) ? is_valid_url($this->attributes['avatar_url']) : null;
+        $hasEmail  = isset($this->attributes['email']) ? is_valid_email($this->attributes['email']) : null;
 
         if (!$hasAvatar && !$hasEmail) {
             return Vite::asset('resources/assets/img/gravatar.jpeg');
@@ -652,7 +652,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     public function getAvatarLgUrlAttribute()
     {
-        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGES->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::AVATAR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
         if ($mediaAvatar) {
             return $mediaAvatar;
         }
@@ -817,8 +817,8 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         return UserFactory::new();
     }
 
-//    public function getModuleName(): string
-//    {
-//        return 'user';
-//    }
+    //    public function getModuleName(): string
+    //    {
+    //        return 'user';
+    //    }
 }

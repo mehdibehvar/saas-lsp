@@ -23,7 +23,6 @@ use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
-use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;
@@ -85,7 +84,7 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function create(Workflow $workflow, Task     $task, Request  $request)
+    public function create(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
 
@@ -124,6 +123,8 @@ class TaskController
         );
 
         $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
+        $taskData->description = $task->description;
+        $taskData->payload = $task->payload;
         $task = $this->taskManager->prepare($workflow, $taskData, $task);
         $task->save();
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));

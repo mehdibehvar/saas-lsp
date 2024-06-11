@@ -10,15 +10,15 @@
                 <div class="separator"></div>
 
                 <div href="{{ $quiz->question_page_link }}" class="list-col lg">
-                    <small class="title fa-number">{{ $quiz->questions_count }} سوال</small>
-                    <small class="subtitle fa-number">{{ $quiz->answersheets_count }} پاسخ نامه</small>
+                    <small class="title">{{ $quiz->questions_count }} سوال</small>
+                    <small class="subtitle">{{ $quiz->answersheets_count }} پاسخ نامه</small>
                 </div>
 
                 <div class="separator"></div>
 
                 <div href="{{ $quiz->answersheet_page_link }}" class="list-col lg">
-                    <small class="title fa-number">تصحیح نشده {{ $quiz->answersheets_no_correction_count }}</small>
-                    <small class="subtitle fa-number">میانگین نمره: {{ $quiz->answersheets_avg_point }} از {{ $quiz->questions_sum_max_point }}</small>
+                    <small class="title">تصحیح نشده {{ $quiz->answersheets_no_correction_count }}</small>
+                    <small class="subtitle">میانگین نمره: {{ $quiz->answersheets_avg_point }} از {{ $quiz->questions_sum_max_point }}</small>
                 </div>
 
                 <div class="separator"></div>

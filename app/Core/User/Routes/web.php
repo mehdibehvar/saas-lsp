@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Controllers\ResumeController;
+use App\Core\User\Http\Controllers\UserAddressController;
 use App\Core\User\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -79,6 +80,10 @@ Route::prefix('core/user')->name('core.user.')->group(static function (): void {
 
     Route::put('update-verification-info', [UserController::class, 'updateVerificationInfo'])
         ->name('update-verification-info')
+    ;
+
+    Route::put('update-address', [UserAddressController::class, 'update'])
+        ->name('update-address')
     ;
 
     Route::get('import', [UserController::class, 'importFrom'])

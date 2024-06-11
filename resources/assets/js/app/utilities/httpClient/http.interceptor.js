@@ -6,6 +6,8 @@ const instance = axios.create({
   },
 });
 
+instance.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+
 instance.interceptors.request.use((config) => {
   const token = Cookies.get('token');
   if (token) {
@@ -24,7 +26,7 @@ instance.interceptors.response.use(
     }
     const expectedError = error.response && error.response.data.status == false;
     if (!expectedError) {
-      //  unexpected errors 
+      //  unexpected errors
       return Promise.reject(error);
     }
 

@@ -24,7 +24,7 @@ use App\Core\Platform\Contracts\ModuleSettings;
 class BPMSSettingModule implements ModuleSettings
 {
     public function __construct(
-        public SmsCodeRepository $smsCodeRepository
+        private SmsCodeRepository $smsCodeRepository
     ) {
     }
 

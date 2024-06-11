@@ -24,6 +24,7 @@ Route::prefix('media')->name('media.')->middleware('auth:api')->group(static fun
     Route::put('/update/{uuid}', [AdminMediaController::class, 'update'])->name('update');
     Route::get('/show/{uuid}', [AdminMediaController::class, 'showMedia'])->name('show');
     Route::get('/list/{entityType}/{entityId}', [AdminMediaController::class, 'list'])->name('index');
+    Route::get('/allowed-configs', [AdminMediaController::class, 'allowedConfigs'])->name('allowed_configs');
     Route::delete('/delete/{uuid}', [AdminMediaController::class, 'delete'])->name('delete');
     Route::delete('/clear/{entityType}/{entityId}', [AdminMediaController::class, 'clear'])->name('clear');
 });

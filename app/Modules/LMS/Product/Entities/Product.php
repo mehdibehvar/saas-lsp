@@ -126,6 +126,7 @@ class Product extends BaseModel implements HasCoreMedia
         'meta' => 'array',
         'seo' => 'array',
         'is_on_sale' => 'boolean',
+        'required_adviser' => 'boolean',
     ];
 
     protected $dates = ['starts_at', 'sale_starts_at'];
@@ -385,7 +386,7 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function getBannerUrlTitleAttribute(): string
     {
-        $banner = $this->getFirstMedia(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        $banner = $this->getFirstMedia(MediaCollectionEnum::BANNER->value);
         if ($banner)
         {
             return $banner['title'] ?? '';

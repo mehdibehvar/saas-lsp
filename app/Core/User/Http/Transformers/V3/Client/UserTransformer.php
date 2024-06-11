@@ -23,11 +23,9 @@ use App\Transformers\DateTimeTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use App\Modules\LMS\Faculty\Http\Transformers\V3\Client\ProductFacultyTransformer;
-use App\Modules\LMS\Product\Entities\Product;
 
 class UserTransformer extends BaseTransformer
 {
-
     protected array $additionalFields = [
         'full_name',
     ];
@@ -54,63 +52,63 @@ class UserTransformer extends BaseTransformer
     ];
 
     protected array $availableIncludes = [
-		'faculty',
-		'employee',
-		'assessments',
-		'enrollments',
-		'notes',
-		'posts',
-		'addresses',
-		'occasions',
-		'resume',
-		'bankAccounts',
-		'shopOrders',
-		'conversations',
-		'messages',
-		'replies',
-		'attachments',
-		'tasksToFollow',
-		'tasks',
-	];
+        'faculty',
+        'employee',
+        'assessments',
+        'enrollments',
+        'notes',
+        'posts',
+        'addresses',
+        'occasions',
+        'resume',
+        'bankAccounts',
+        'shopOrders',
+        'conversations',
+        'messages',
+        'replies',
+        'attachments',
+        'tasksToFollow',
+        'tasks',
+    ];
 
     protected array $defaultIncludes = [
         'enrollments',
     ];
     // ****  You can un-comment fields that want never present:
     //  protected array $hiddenFieldsInTransformMany = [
-	// 	'id',
-	// 	'slug',
-	// 	'is_blocked',
-	// 	'funnel_status',
-	// 	'wallet_balance',
-	// 	'payment_count',
-	// 	'payment_sum',
-	// 	'payment_avg',
-	// ];
+    // 	'id',
+    // 	'slug',
+    // 	'is_blocked',
+    // 	'funnel_status',
+    // 	'wallet_balance',
+    // 	'payment_count',
+    // 	'payment_sum',
+    // 	'payment_avg',
+    // ];
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'slug',
-		'is_blocked',
-		'funnel_status',
-		'wallet_balance',
-		'payment_count',
-		'payment_sum',
-		'payment_avg',
-	];*/
+        'id',
+        'slug',
+        'is_blocked',
+        'funnel_status',
+        'wallet_balance',
+        'payment_count',
+        'payment_sum',
+        'payment_avg',
+    ];*/
 
     //  You can un-comment fields that want never present:
     // protected array $blackListFields = [
-	// 	'id',
-	// 	'slug',
-	// 	'is_blocked',
-	// 	'funnel_status',
-	// 	'wallet_balance',
-	// 	'payment_count',
-	// 	'payment_sum',
-	// 	'payment_avg',
-	// ];
+    // 	'id',
+    // 	'slug',
+    // 	'is_blocked',
+    // 	'funnel_status',
+    // 	'wallet_balance',
+    // 	'payment_count',
+    // 	'payment_sum',
+    // 	'payment_avg',
+    // ];
 
     public function includeFaculty(User $user): Item
     {
@@ -124,13 +122,6 @@ class UserTransformer extends BaseTransformer
         $employee = $user->employee;
 
         return $this->item($employee, new EmployeeTransformer($this->request), 'employee');
-    }
-
-    public function includeAssessments(User $user): Collection
-    {
-        $assessments = $user->assessments;
-
-        return $this->collection($assessments, new AssessmentTransformer($this->request), 'assessments');
     }
 
     public function includeEnrollments(User $user): Collection
@@ -167,7 +158,7 @@ class UserTransformer extends BaseTransformer
 
         return $this->collection($occasions, new OccasionTransformer($this->request), 'occasions');
     }
-    
+
     public function includeResume(User $user): Item
     {
         $resume = $user->resume;
@@ -182,12 +173,12 @@ class UserTransformer extends BaseTransformer
         return $this->collection($bankAccounts, new BankAccountTransformer($this->request), 'bankAccounts');
     }
 
-   public function includeShopOrders(User $user): Collection
-   {
-       $shopOrders = $user->shopOrders;
+    public function includeShopOrders(User $user): Collection
+    {
+        $shopOrders = $user->shopOrders;
 
-       return $this->collection($shopOrders, new OrderTransformer($this->request), 'shopOrders');
-   }
+        return $this->collection($shopOrders, new OrderTransformer($this->request), 'shopOrders');
+    }
 
     public function includeConversations(User $user): Collection
     {
@@ -237,7 +228,7 @@ class UserTransformer extends BaseTransformer
 
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
     }
-    
+
     public function addFullName(User $user): ?string
     {
         return $user->full_name;

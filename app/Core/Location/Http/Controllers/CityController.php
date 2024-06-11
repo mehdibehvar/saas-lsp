@@ -18,22 +18,30 @@ declare(strict_types = 1);
 namespace App\Core\Location\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\Location\Entities\City;
+use App\Core\Location\Criterias\LocationSearchCriteria;
+use App\Core\Location\Repositories\CityRepository;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class CityController extends Controller
 {
+    public function __construct(
+        private readonly CityRepository $cityRepository,
+    ) {
+    }
+
     public function getForSelect(Request $request)
     {
         $searchKey = $request->get('s');
         $key       = $request->get('key', 'id');
         $value     = $request->get('value', 'name');
 
-        $data = City::query()
-            ->search($searchKey)
-            ->select(["{$key} as key", "{$value} as value"])
-            ->paginate($request->get('p', config('pagination.default_per_page')))
+        $data = $this->cityRepository
+            ->pushCriteria(new LocationSearchCriteria($searchKey))
+            ->paginate(
+                $request->get('p', config('pagination.default_per_page')),
+                ["{$key} as key", "{$value} as value"]
+            )
         ;
 
         return JsonResponse::success('', compact('data'));

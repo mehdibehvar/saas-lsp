@@ -10,6 +10,7 @@ import {
     post,
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
 import UploadedFile from './UploadedFile.vue';
+import { uploadApi } from '../../../assets/js/app/utilities/apiPath';
 defineComponent({
     componenets: {
         Loading,
@@ -33,8 +34,8 @@ const props = defineProps({
     refreshAfterUpload: Boolean,
     columnUploader: Boolean,
     keyName: String,
-    hasUploadBtn: false
-
+    hasUploadBtn: false,
+    displayCheck:true,
 })
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -61,6 +62,7 @@ const handleDrop = (event) => {
     }
 };
 const handleFileChange = (event) => {
+    console.log(event.target.files[0]);
     setFile(event.target.files[0]);
     if (!props.hasUploadBtn) {
         handleUploadFile();
@@ -82,9 +84,14 @@ const handleUpdateAttachmentsList = async (attachList) => {
     emit("updateAttachments", uploadedList.value);
 }
 const handleUploadFile = async (e) => {
+    if(file.value===null){
+        toast('فایل را انتخاب کنید.','danger')
+        return
+    }
     const formData = new FormData();
     formData.append("file", file.value);
     formData.append('status', isDisplayed.value ? 'active' : 'inactive');
+
     if (title.value) {
         formData.append('title', title.value);
     }
@@ -95,13 +102,13 @@ const handleUploadFile = async (e) => {
         formData.append('key_name', props.keyName);
     }
     if (props.uniqueId) {
-        uploadUrl.value = '/admin/v3/core/media/store-fake';
+        uploadUrl.value = uploadApi('core.media.api.admin.v3.media.fake_store');
         formData.append("unique_id", props.uniqueId);
         showSkeleton.value = false
         uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
         return;
     } else {
-        uploadUrl.value = `/admin/v3/core/media/store/${props.entityType}/${props.entityId}`;
+        uploadUrl.value =uploadApi('core.media.api.admin.v3.media.store',{ entityType:props.entityType, entityId:props.entityId });
     }
     formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
     uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
@@ -123,6 +130,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
             }
             isLoading.value = false;
             handleUpdateAttachmentsList(res.result);
+            // file.value=null;
         } else {
             isLoading.value = false;
             uploadPercent.value = 0;
@@ -141,7 +149,9 @@ onMounted(() => {
     } else {
         showSkeleton.value = true
     }
-})
+
+});
+
 </script>
 <template>
     <div class="upload-component">
@@ -152,15 +162,10 @@ onMounted(() => {
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
-            <!-- <div v-if="!hasUploadBtn" class="buttons">
-                <button type="button" @click="deleteItem(attachments[0].id)" class="p-1">
-                    <i class="icon si-trash delete-icon text-danger"></i>
-                </button>
-            </div> -->
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
-            <input v-if="!simpleUploader" v-model="title" type="text" name="title" placeholder="عنوان">
-            <label v-if="!simpleUploader" class="bg-white cursor-pointer">
+            <input v-if="!simpleUploader" v-model="title"   type="text" name="title" :placeholder="'عنوان'">
+            <label v-if="!simpleUploader && displayCheck" class="bg-white cursor-pointer">
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">
             </label>
@@ -168,7 +173,7 @@ onMounted(() => {
                 <i class="icon si-cloud-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
-                <input ref="fileInput" upload="false" @change="handleFileChange" type="file" class="d-none">
+                <input ref="fileInput" upload="false" @change="handleFileChange" :accept="accept" type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                     </div>

@@ -32,6 +32,9 @@
                 @relativeInclude('notice._index')
                 @relativeInclude('task-data._index')
                 @relativeInclude('task-edit._index')
+                @if(null !== $task->user)
+                    @relativeInclude('user-edit._index')
+                @endif
             </div>
         </div>
     </div>
