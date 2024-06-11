@@ -28,7 +28,14 @@ class PasswordSetting
 
             $conf->require = true;
             $passPageConfigs             = $conf;
-            $passPageConfigs->validation = $this->fieldsConfig->getPattern($field) ?? [];
+            $passPageConfigs->validation = [];
+            $pattern = $this->fieldsConfig->getPattern($field);
+            if($pattern) {
+                $passPageConfigs->validation = [
+                    'pattern' => $pattern->pattern,
+                    'message' => $pattern->message,
+                ];
+            }
         }
 
         asort($keys);
