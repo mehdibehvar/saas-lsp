@@ -37,7 +37,7 @@
                 </div>
 
                 <div class="col-lg-2 col-sm-6 me-auto">
-                    <span class="fa-number">تعداد مورد یافت شده: ({{ $quizzes->total() }})</span>
+                    <span>تعداد مورد یافت شده: ({{ $quizzes->total() }})</span>
                 </div>
             </div>
 

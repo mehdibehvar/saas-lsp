@@ -10,7 +10,7 @@ class QuestionValidator extends EntityValidator
 {
     public function rules(): array
     {
-        return [
+        $array = [
             'type' => 'required|in:' . implode(',', array_column(QuestionType::cases(), 'value')),
             'question' => 'required|string',
             'payload' => 'nullable|array',
@@ -23,6 +23,19 @@ class QuestionValidator extends EntityValidator
             'is_survey' => 'nullable|in:on',
             'do_shared' => 'nullable|in:on',
         ];
+
+        if (QuestionType::tryFrom($this->get('type'))->isFile()) {
+            $array['payload.allowed_file_formats'] = 'required|array';
+            $array['payload.max_file_size'] = 'required|integer';
+            $array['payload.min_file_size'] = 'required|integer';
+        }
+        if (QuestionType::tryFrom($this->get('type'))->isDescriptive()) {
+            $array['payload.min_words'] = 'required|integer';
+            $array['payload.max_words'] = 'required|integer';
+        }
+
+
+        return $array;
     }
 
     public function attributes(): array
@@ -33,6 +46,11 @@ class QuestionValidator extends EntityValidator
             'max_point' => 'نمره',
             'group' => 'گروه',
             'difficulty_level' => 'سطح سوال',
+            'payload.allowed_file_formats' => 'فرمت‌های قابل قبول',
+            'payload.max_file_size' => 'حداکثر اندازه فایل',
+            'payload.min_file_size' => 'حداقل اندازه فایل',
+            'payload.max_words' => 'حداکثر تعداد کلمات',
+            'payload.min_words' => 'حداقل تعداد کلمات',
         ];
     }
 
