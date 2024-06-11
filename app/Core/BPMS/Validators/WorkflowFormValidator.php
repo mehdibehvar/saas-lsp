@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,7 +22,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\General\Services\User\UserService;
+use Illuminate\Support\Facades\Auth;
 
 class WorkflowFormValidator extends EntityValidator
 {
@@ -84,7 +84,7 @@ class WorkflowFormValidator extends EntityValidator
             ->isThereATask($workflow, $taskData)
         ;
         if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
-            $applicant     = UserService::user();
+            $applicant     = Auth::user();
             $applicantName = $applicant?->full_name ?? $taskData->fullName;
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
             $this->setError('درخواست شما پیش از این ثبت شده است');
