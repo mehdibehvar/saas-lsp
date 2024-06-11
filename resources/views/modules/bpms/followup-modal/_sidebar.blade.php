@@ -25,9 +25,11 @@
             <span>{{ $task->username }}</span>
             <a href="tel:{{ $task->mobile }}" class="subtitle pt-1 fs-16">{{ to_persian($task->mobile) }}</a>
         </span>
-        <i data-tooltip="ویرایش اطلاعات کاربر"
-           class="si-edit-r me-auto cursor-pointer
+        @if(null !== $task->user)
+            <i data-tooltip="ویرایش اطلاعات کاربر"
+               class="si-edit-r me-auto cursor-pointer
                 open-tab-user-edit {{ isset($currentTab) && $currentTab == 'edit-user' ? 'text-primary' : '' }}"></i>
+        @endif
     </li>
     <li class="item {{ !isset($currentTab) || $currentTab == 'followups' ? 'active' : '' }}">
         <i class="si-clipboard-text-r"></i>
