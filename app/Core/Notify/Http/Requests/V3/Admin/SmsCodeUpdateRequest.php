@@ -34,6 +34,7 @@ class SmsCodeUpdateRequest extends BaseRequest
             'description' => 'nullable|string|max:200',
             'entity_id'   => 'required|exists:lms_products,id',
             'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+            'reply_text'  => 'nullable|string|max:300',
         ];
     }
 }
