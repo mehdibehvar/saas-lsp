@@ -58,7 +58,7 @@ const handleAvatarChange = (event) => {
 };
 const handleSubmitForm = async (values) => {
     const c=citiesList.value.find((c)=>c.value==selectedCity.value);
-    const data = { ...values, city: c?c.key:null, gender: selectedGender.value, birth_date: date.value, avatar: avatarUrl.value };
+    const data = { ...values, city: c?c.key:0, gender: selectedGender.value, birth_date: date.value, avatar: avatarUrl.value };
     try {
         startLoading(submitBtnRef.value);
         const response = await put(authApi.ONBOARDING, data);

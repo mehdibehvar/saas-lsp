@@ -1,7 +1,7 @@
 <script setup>
 import { defineProps, defineEmits, ref, defineComponent, onMounted } from "vue";
-import { Form,  ErrorMessage } from 'vee-validate';
-import { createValidationSchema } from "./createValidation.js";
+import { Form,  ErrorMessage, Field } from 'vee-validate';
+import { createRetriveValidationSchema } from "./createValidation.js";
 import Button from "./common/Button.vue";
 import OtpInputs from "./common/OtpInputs.vue";
 import InputGroup from "./common/InputGroup.vue";
@@ -18,6 +18,7 @@ const props = defineProps({
 const {uniqueKey}=useAuthStore();
 const reSendTokenBtnRef = ref(null);
 const otpCode = ref(Array(6).fill(''));
+const code = ref('');
 const submitBtnRef = ref(null);
 
 defineComponent({
@@ -30,21 +31,21 @@ const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }
 const {countDownTimer,isBtnDisabled,startCountDown,resendCode}=useOtpManagment();
-const {authPutRequest}=useAuthManagment(props.clientUrl);
-const schema = createValidationSchema('password');
+const {authRequest}=useAuthManagment(props.clientUrl);
+const schema = createRetriveValidationSchema();
 
-function onInvalidSubmit() {
+function onInvalidSubmit({values}) {
     toast("لطفا فرم را بادقت پر کنید.", 'warning');
 }
 
 const handleSetOtp=(data)=>{
     otpCode.value=data;
+    code.value=otpCode.value.join('');
 }
 
 const handleSubmitForm= async (values)=>{
-    const otpValue = otpCode.value.join('');
-    const data = { ...values, code: otpValue, unique_key: uniqueKey }
-    authPutRequest(authApi.RETRIVEPASS,data,submitBtnRef)
+    const data = { ...values, unique_key: uniqueKey }
+    authRequest('put',authApi.RETRIVEPASS,data,submitBtnRef)
 }
 onMounted(()=>{
     startCountDown()
@@ -66,6 +67,7 @@ onMounted(()=>{
                     <small class="t-small mt-neg-12 fs-12 text-warning">ابتدا کد فرستاده شده برای
                         ( {{ uniqueKey }} ) را وارد کنید</small>
                     <OtpInputs @setOtpcode="handleSetOtp"></OtpInputs>
+                     <Field type="hidden"   name="code" v-model="code"/>
                     <ErrorMessage class="error-message" name="otp-code" />
                     <button :disabled="isBtnDisabled" ref="reSendTokenBtnRef" type="button" class="btn-outline-primary w-100 send-code" @click="resendCode(uniqueKey,reSendTokenBtnRef)">
                         <i class='si-comment-text-r'></i>

@@ -14,23 +14,39 @@ export const useAuthManagment = (
 ) => {
     const clientIframe = document.getElementById("client_iframe");
     const {expireAt} = useAuthStore();
-    const authRequest=async(url,data,btnRef)=>{
+    const authRequest = async (method, url, data, btnRef) => {
         try {
             startLoading(btnRef.value);
-            const response = await post(url, data);
+            
+            let response;
+            if (method === 'post') {
+                response = await post(url, data);
+            } else if (method === 'put') {
+                response = await put(url, data);
+            } else {
+                throw new Error(`Unsupported method: ${method}`);
+            }
+
             if (response.status) {
+                const { auth } = response.result;
                 Cookies.remove("token");
-                Cookies.set("token", response.result.auth.token, {
+                Cookies.set("token", auth.token, {
                     expires: expireAt,
                     domain: lspDomain,
                 });
+
                 endLoading(btnRef.value);
+
                 postData(
                     clientIframe,
-                    { token: response.result.auth.token, origin: lspOrigin },
+                    { token: auth.token, origin: lspOrigin },
                     clientUrl
                 );
+
                 toast(response.message.text);
+                Cookies.remove("currentCard");
+                Cookies.remove("uniqueKey");
+
                 const redirectPath = response.result.redirect_path;
                 window.location.href = `${redirectPath}`;
             } else {
@@ -39,42 +55,17 @@ export const useAuthManagment = (
             }
         } catch (error) {
             console.error(error);
+            endLoading(btnRef.value);
+            toast('An error occurred', 'danger');
         }
-    }
-    const authPutRequest=async(url,data,btnRef)=>{
-        try {
-            startLoading(btnRef.value);
-            const response = await put(url, data);
-            if (response.status) {
-                Cookies.remove("token");
-                Cookies.set("token", response.result.auth.token, {
-                    expires: expireAt,
-                    domain: lspDomain,
-                });
-                endLoading(btnRef.value);
-                postData(
-                    clientIframe,
-                    { token: response.result.auth.token, origin: lspOrigin },
-                    clientUrl
-                );
-                toast(response.message.text);
-                const redirectPath = response.result.redirect_path;
-                window.location.href = `${redirectPath}`;
-            } else {
-                endLoading(btnRef.value);
-                toast(response.message.text, "danger");
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    }
+    };
     const handleSubmitWithPassword = async (values) => {
         const data = {
             password: values.password,
             unique_key: values.uniqueKey,
             auth_type: "password",
         };
-       authRequest(authApi.AUTH,data,submitBtnRef)
+       authRequest('post',authApi.AUTH,data,submitBtnRef)
     };
     const sendToken = async (values) => {
         const unique_key = values.uniqueKey;
@@ -102,6 +93,6 @@ export const useAuthManagment = (
     };
     return {
         handleSubmitWithPassword,
-        sendToken,goToCard,authRequest,authPutRequest
+        sendToken,goToCard,authRequest
     };
 };
