@@ -11,7 +11,7 @@
         'survey.builder',
         'survey.builder',
     ])
-        ? ' default-expanded'
+        ? ''
         : '' }}"
     >
     @php($menus = routes())
