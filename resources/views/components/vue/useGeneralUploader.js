@@ -27,14 +27,13 @@ export default function useGeneralUploader() {
     const deleteItem = async (item) => {
         try {
             currentItemsId.value = [...currentItemsId.value, item.id];
-            const res = await del(`/admin/v3/core/media/delete/${item.id}`);
+            const res = await del(uploadApi("core.media.api.admin.v3.media.delete", { uuid: item.id}));
             if (res.status) {
                 const index = uploadedList.value.findIndex(
                     (i) => i.id === item.id
                 );
                 if (index !== -1) {
                     uploadedList.value.splice(index, 1);
-                    // emit("updateAttachments", uploadedList.value);
                     vtoast.success("آیتم حذف شد");
                 }
                 currentItemsId.value = [];
@@ -52,7 +51,7 @@ export default function useGeneralUploader() {
         try {
             const newStatus = item.status === "active" ? "inactive" : "active";
             currentItemsId.value = [...currentItemsId.value, item.id];
-            const res = await put(`/admin/v3/core/media/update/${item.id}`, {
+            const res = await put(uploadApi("core.media.api.admin.v3.media.update", { uuid: item.id }), {
                 status: newStatus,
             });
             if (res.status) {
