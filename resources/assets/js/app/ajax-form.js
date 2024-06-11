@@ -17,9 +17,9 @@ class AjaxForm {
         try {
             this.reset();
             this.beforeFilesUploadHandler();
-    
+
             const uploadedFiles = await this.uploadFiles().catch((error)=>this.onFailedFileUploadHandler(error));
-    
+
             this.afterFilesUploadHandler();
             await this.submitToServer(uploadedFiles);
         } catch (error) {

@@ -84,7 +84,7 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function create(Workflow $workflow, Task     $task, Request  $request)
+    public function create(Workflow $workflow, Task $task, Request $request)
     {
         $validator = TaskValidator::validateOrFail($request->all());
 
@@ -123,6 +123,8 @@ class TaskController
         );
 
         $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
+        $taskData->description = $task->description;
+        $taskData->payload = $task->payload;
         $task = $this->taskManager->prepare($workflow, $taskData, $task);
         $task->save();
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));
