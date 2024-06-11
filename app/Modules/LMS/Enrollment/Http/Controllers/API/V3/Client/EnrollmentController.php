@@ -33,6 +33,7 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class EnrollmentController extends BaseClientAPIController
 {
@@ -74,7 +75,7 @@ class EnrollmentController extends BaseClientAPIController
  با تشکر از شما $request->full_name عزیز
 نام شما برای ثبت نام در این مرحله معرفی نشده است.
 برای اطلاعات بیشتر می توانید از طریق مدرسه خود پیگیری نمایید.
-</span>");
+</span>", Response::HTTP_FORBIDDEN);
         }
 
         try {
@@ -91,7 +92,7 @@ class EnrollmentController extends BaseClientAPIController
                 $request->ip()
             ));
         } catch (EnrollmentApplicationException $exception) {
-            return $this->response->failed($exception->getMessage());
+            return $this->response->failed($exception->getMessage(), Response::HTTP_FORBIDDEN);
         }
 
         if (! $user->display_name || ! $user->real_name) {
