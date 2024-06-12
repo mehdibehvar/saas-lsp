@@ -90,29 +90,18 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $e): ResponseAlias|HttpJsonResponse
     {
-        return $this->handleException($request, $e);
-    }
-
-    /**
-     * Handle API exceptions.
-     *
-     * @param Request $request
-     * @param Throwable $exception
-     * @return HttpJsonResponse
-     */
-    protected function handleException(Request $request, Throwable $exception): HttpJsonResponse
-    {
-        $debugInfo = config('app.debug') ? [$exception->getMessage(), $exception->getTrace()] : [];
+        $debugInfo = config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [];
 
         return match (true) {
-            $exception instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $exception),
-            $exception instanceof ValidateException => $this->handleValidateException($request, $exception),
-            $exception instanceof NotFoundHttpException => $this->handleHttpNotFoundException(),
-            $exception instanceof ModelNotFoundException => $this->handleModelNotFoundException($request),
-            $exception instanceof HttpResponseException => $this->handleHttpResponseException($request, $exception),
-            default => $this->handleGenericException($request, $exception, $debugInfo)
+            $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
+            $e instanceof ValidateException => $this->handleValidateException($request, $e),
+            $e instanceof NotFoundHttpException => $this->handleHttpNotFoundException(),
+            $e instanceof ModelNotFoundException => $this->handleModelNotFoundException($request),
+            $e instanceof HttpResponseException => $this->handleHttpResponseException($request, $e),
+            default => $this->handleGenericException($request, $e, $debugInfo)
         };
     }
+
 
     /**
      * Handle LSPInvalidData exceptions.
