@@ -7,6 +7,7 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
+use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -42,13 +43,14 @@ class CreateShortLinkForLmsProducts
 
         foreach ($productWithoutShortLinks as $product) {
             $url = UrlParser::parse($product, setting('lms_product_url_variabled'));
-            $data = (new LinkData($url))
-                ->setSlug('c' . base_convert($product->id, 10, 32))
-                ->setEntityType($product->getMorphClass())
-                ->setEntityId($product->id)
-                ->setDomainId($defaultDomain?->id);
 
-            $this->shortener->createAndSkipDuplicateSlug($data);
+            $dto = new LinkData($url);
+            $dto->slug = EventsUtility::getSlug($product);
+            $dto->entityType = $product->getMorphClass();
+            $dto->entityId = $product->getKey();
+            $dto->domainId = $defaultDomain?->id;
+
+            $this->shortener->createAndSkipDuplicateSlug($dto);
         }
     }
 }

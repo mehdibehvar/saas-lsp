@@ -78,11 +78,12 @@ class UpdateHookDownloadFileShortLink extends BaseShortLinkRestoreCommand
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        return (new LinkData($shortLink->url))
-            ->setSlug($shortLink->slug)
-            ->setEntityType($this->hookMorphClass)
-            ->setEntityId($shortLink->entity->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+        $dto = new LinkData($shortLink->url);
+        $dto->slug = $shortLink->slug;
+        $dto->entityType = $this->hookMorphClass;
+        $dto->entityId = $shortLink->entity->getKey();
+        $dto->domainId = $defaultDomain?->id;
+
+        return $dto;
     }
 }

@@ -7,6 +7,7 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
+use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -42,13 +43,14 @@ class CreateShortLinkForCmsPosts
 
         foreach ($postsWithoutShortLinks as $post) {
             $url = UrlParser::parse($post, setting('post_url_variabled'));
-            $data = (new LinkData($url))
-                ->setSlug('p' . base_convert($post->id, 10, 32))
-                ->setEntityType($post->getMorphClass())
-                ->setEntityId($post->id)
-                ->setDomainId($defaultDomain?->id);
 
-            $this->shortener->createAndSkipDuplicateSlug($data);
+            $dto = new LinkData($url);
+            $dto->slug = EventsUtility::getSlug($post);
+            $dto->entityType = $post->getMorphClass();
+            $dto->entityId = $post->getKey();
+            $dto->domainId = $defaultDomain?->id;
+
+            $this->shortener->createAndSkipDuplicateSlug($dto);
         }
     }
 }
