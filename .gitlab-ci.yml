@@ -493,7 +493,7 @@ Fresh Deploy (DEV):
     - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8585|g' .env
     - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=8433|g' .env
     - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8085|g' .env
-    - sed -i 's|REDIS_PORT=6379|REDIS_PORT=6385|g' .env
+    - sed -i 's|FORWARD_REDIS_PORT=6379|FORWARD_REDIS_PORT=6385|g' .env
     - docker compose up -d && sleep 10
   script:
     - docker compose exec -T node npm install
