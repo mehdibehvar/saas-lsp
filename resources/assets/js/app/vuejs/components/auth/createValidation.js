@@ -37,3 +37,15 @@ export const createFieldsValidationSchema = (fields) => {
 
     return yup.object().shape(schemaObject);
 };
+export const createRetriveValidationSchema = () => {
+    return yup.object({
+        code: yup.string().required('کد تایید الزامی است'),
+        password: yup
+            .string()
+            .required('رمز عبور الزامی است'),
+        repeat_password: yup
+            .string()
+            .required('تکرار رمز عبور الزامی است')
+            .oneOf([yup.ref('password'), null], 'رمز عبور و تکرار آن باید یکسان باشند')
+    });
+};
