@@ -17,35 +17,42 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Http\Controllers;
 
-use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
-use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
+use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;
 use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
 {
+    private const TASK_CREATED_SUCCESS_MESSAGE = 'تسک با موفقیت ذخیره شد.';
+    private const TASK_UPDATED_SUCCESS_MESSAGE = 'تسک با موفقیت بروزرسانی شد.';
+    private const TASK_DELETED_SUCCESS_MESSAGE = 'تسک با موفقیت حذف شد.';
+
+    public function __construct(private readonly TaskManager $taskManager)
+    {
+    }
+
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
-        $currentUser = UserService::user();
+        $currentUser  = Auth::user();
         $taskPriority = TaskPriority::cases();
-        $user = User::query()->find($request->get('user'));
-        $html = WebResponse::viewRender(
+        $user         = User::query()->find($request->get('user'));
+        $html         = WebResponse::viewRender(
             'modules.bpms.components._task-form',
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
@@ -55,9 +62,9 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey = $request->get('s');
+        $searchKey         = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedPositions = Position::query()
+        $allowedPositions  = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
             ->toArray();
@@ -77,81 +84,72 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function createOrUpdate(Workflow $workflow, Task $task, Request $request)
+    public function create(Workflow $workflow, Task $task, Request $request)
     {
-        $updating = $task->exists;
-        $beforeUpdate = clone $task;
         $validator = TaskValidator::validateOrFail($request->all());
-        $currentUser = UserService::user();
 
-        $mobile = (string) $validator->get('mobile');
-        $user = TaskUtility::findUser(
+        /** @var User $currentUser */
+        $currentUser = Auth::user();
+        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
+        $user   = TaskUtility::findUser(
             $mobile,
             $validator->get('email'),
             $validator->get('user'),
         );
-        $taskData = (new TaskDTO($validator->get('full_name'), $mobile))
-            ->setEmail($validator->get('email'))
-            ->setUserId($user?->id)
-            ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'))
-            ->setVariableValues($validator->get('variable_values'))
-            ->setDescription($validator->get('description'))
-            ->setState($validator->get('state'))
-            ->setOwner($validator->get('owner'))
-            ->setNextFollowupDate(Carbon::parse($validator->get('next_followup_date')))
-            ->setPriority(TaskPriority::from($validator->get('priority')));
 
-        if (! $updating) {
-            $taskData->setCreatorId($currentUser->id);
-        }
-        $task->prepareTask($workflow, $taskData)->save();
+        $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
+        $task = $this->taskManager->prepare($workflow, $taskData, $task);
+        $task->save();
+        event(new ManuallyCreatedTask(
+            $task,
+            $currentUser,
+            html_anti_xss($validator->get('description', ''))
+        ));
 
-        if ($updating) {
-            event(new TaskUpdated($beforeUpdate, $task, $currentUser));
+        return JsonResponse::success(self::TASK_CREATED_SUCCESS_MESSAGE);
+    }
 
-            return JsonResponse::success('تسک با موفقیت بروزرسانی شد.');
-        }
-        event(new CreatedTask($task, $currentUser));
+    public function update(Workflow $workflow, Task $task, Request $request)
+    {
+        $beforeUpdate = clone $task;
+        $validator    = TaskValidator::validateOrFail($request->all());
+        $currentUser  = Auth::user();
 
-        return JsonResponse::success('تسک با موفقیت ذخیره شد.');
+        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
+        $user   = TaskUtility::findUser(
+            $mobile,
+            $validator->get('email'),
+            $validator->get('user'),
+        );
+
+        $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
+        $taskData->description = $task->description;
+        $taskData->payload = $task->payload;
+        $task = $this->taskManager->prepare($workflow, $taskData, $task);
+        $task->save();
+        event(new TaskUpdated($beforeUpdate, $task, $currentUser));
+
+        return JsonResponse::success(self::TASK_UPDATED_SUCCESS_MESSAGE);
     }
 
     public function delete(Task $task)
     {
         $task->delete();
 
-        return JsonResponse::success('تسک با موفقیت حذف شد.');
+        return JsonResponse::success(self::TASK_DELETED_SUCCESS_MESSAGE);
     }
 
     public function insert(Workflow $workflow, Request $request)
     {
         $validator = ImportBulkTasksValidator::validateOrFail($request->all());
-        $user = UserService::user();
-        $rows = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')->getRows()->all();
+        $user      = Auth::user();
+        $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
+            ->getRows()
+            ->all();
 
-        $taskImporterDto = (new TaskImporterDTO($rows))
-            ->setDispatcherDuration($validator->get('dispatcher_duration'))
-            ->setAvailableOwnerIds($validator->get('owners'))
-            ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'));
-
-        $importerState = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
-
-        $messages = [
-            "{$importerState->getDispatchedTasksCount()} تسک توزیع گردید.",
-            "{$importerState->getStoredTasksCount()} تسک ذخیره شد.",
-        ];
-
-        if ($importerState->getDuplicatedTasksCount() > 0) {
-            $messages[] = "{$importerState->getDuplicatedTasksCount()} تسک تکراری بود. شناسه ها: {$importerState->getImplodedDuplicatedTasksIds()}";
-        }
-        if ($importerState->getInvalidTasksCount()) {
-            $messages[] = "{$importerState->getInvalidTasksCount()} تسک حاوی اطلاعات اشتباه بود. شناسه ها: {$importerState->getImplodedFailedTasksIds()}";
-        }
-        if ($importerState->getFailedTasksCount()) {
-            $messages[] = "{$importerState->getFailedTasksCount()} تسک ذخیره نشد. شناسه ها: {$importerState->getImplodedFailedTasksIds()}";
-        }
+        $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
+        $importerState   = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
+        $messages        = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
     }

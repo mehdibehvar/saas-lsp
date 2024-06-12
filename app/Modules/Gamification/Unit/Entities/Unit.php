@@ -2,6 +2,8 @@
 
 namespace App\Modules\Gamification\Unit\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Database\Factories\UnitFactory;
 use App\Modules\Gamification\Unit\Enums\UnitType;
@@ -31,9 +33,9 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Unit extends BaseModel
+class Unit extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment, InteractsWithCoreMedia;
 
     protected $table = 'gamification_units';
 
@@ -110,5 +112,10 @@ class Unit extends BaseModel
     public function totalUsedUnits()
     {
         return $this->userUnits()->sum('count');
+    }
+
+    public function getModuleName(): string
+    {
+        return 'gamification';
     }
 }

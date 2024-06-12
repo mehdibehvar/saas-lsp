@@ -19,7 +19,6 @@ namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
@@ -29,6 +28,7 @@ use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 class QuickPayController
@@ -41,7 +41,7 @@ class QuickPayController
     {
         $validator = AddToCartValidator::validateOrFail($request->all());
         $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
-        $cartData  = (new CartData($entity, UserService::user(), $request->ip()))
+        $cartData  = (new CartData($entity, Auth::user(), $request->ip()))
             ->setQuantity($validator->get('quantity', 1))
             ->setHidden(true)
         ;

@@ -1,6 +1,7 @@
 /node_modules
 /storage/*.key
 /storage/logs/*
+/storage/media-library/*
 /vendor
 /certificates
 /docker/nginx/conf.d/*server.conf
@@ -23,6 +24,7 @@ _ide_helper.php
 .phpstorm.meta.php
 .php-cs-fixer.cache
 /.php-cs-fixer.cache
+/public/scanner.log
 
 # statics
 *.map*
@@ -38,3 +40,4 @@ _ide_helper.php
 queue.pid
 
 /config/client
+switcher-databases.php

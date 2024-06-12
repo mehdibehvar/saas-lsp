@@ -19,7 +19,6 @@ namespace App\Modules\Gamification\Gift\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\Gamification\Gift\Entities\Gift;
 use App\Modules\Gamification\Gift\Enums\GiftType;
 use App\Modules\Gamification\Gift\Http\Filters\GiftFilter;
@@ -30,6 +29,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\Organization\Entities\Organization;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class GiftController extends Controller
 {
@@ -80,7 +80,7 @@ class GiftController extends Controller
         ]);
 
         $gift->organization_id = $data['organization_id'];
-        $gift->creator_id      = UserService::userId();
+        $gift->creator_id      = Auth::user()->id;
         $gift->title           = $data['title'];
         $gift->description     = $data['description'];
         $gift->gift_type       = $data['gift_type'];

@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\User\Entities\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -30,7 +29,7 @@ return new class extends Migration
                         ]);
                     }
                 });
-        
+
         if (DB::table('users')
             ->whereNull('slug')
             ->exists()) {

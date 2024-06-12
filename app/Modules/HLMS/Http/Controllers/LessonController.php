@@ -3,11 +3,11 @@
 namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Validators\LessonValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class LessonController
 {
@@ -19,7 +19,7 @@ class LessonController
                                      'description', 'order', 'is_active',
                                  ]);
 
-        $lesson->created_by = UserService::userId();
+        $lesson->created_by = Auth::user()->id;
         $lesson->module_id = $data['module_id'];
         $lesson->name_fa = $data['name_fa'];
         $lesson->name_en = $data['name_en'];

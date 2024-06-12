@@ -22,6 +22,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicStatus;
@@ -35,12 +36,12 @@ class ReplyPolicy extends Policy
         return AccessResponse::allow();
     }
 
-    public function like(User $user, BaseModel $entity)
+    public function like(User $user, BaseModelContract $entity)
     {
         return AccessResponse::allow();
     }
 
-    public function delete(User $user, BaseModel $entity): AccessResponse
+    public function delete(User $user, BaseModelContract $entity): AccessResponse
     {
         if ($this->isOwner($user, $entity)) {
             return AccessResponse::allow();
@@ -60,7 +61,7 @@ class ReplyPolicy extends Policy
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    protected function isOwner(User $user, BaseModel $entity): bool
+    protected function isOwner(User $user, BaseModelContract $entity): bool
     {
         // @var Reply $entity
         return $user->id === $entity->replier_id;

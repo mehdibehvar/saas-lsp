@@ -24,7 +24,6 @@ use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
@@ -32,6 +31,7 @@ use App\Modules\CMS\Enums\PostType;
 use App\Modules\CMS\Http\Filters\PostFilter;
 use App\Modules\CMS\Http\Resources\Web\CMSListResourceTransformer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class PostShowController
@@ -118,7 +118,7 @@ class PostShowController
 
         $authors = User::findByPosition(config('allowed_position_ids.authors'));
 
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
 
         return WebResponse::view('modules.cms.post.form-add', compact('personas', 'categories', 'tags', 'authors', 'currentUser'));
     }

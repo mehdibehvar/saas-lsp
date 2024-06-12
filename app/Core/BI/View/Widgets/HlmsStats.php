@@ -5,8 +5,8 @@ namespace App\Core\BI\View\Widgets;
 use App\Core\Announcement\Entities\Announcement;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class HlmsStats extends Component
@@ -14,7 +14,7 @@ class HlmsStats extends Component
     public function render()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $courses = $user->hlmsCourses();
         $courses->load('modules');
 

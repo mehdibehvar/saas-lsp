@@ -19,7 +19,6 @@ namespace App\Modules\Accounting\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
@@ -29,6 +28,7 @@ use App\Modules\Accounting\Validators\DocumentValidator;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DocumentController
 {
@@ -97,7 +97,7 @@ class DocumentController
             'is_temporary', 'paid_at', 'records',
         ]);
 
-        $accountingDocument->created_by   = UserService::userId();
+        $accountingDocument->created_by   = Auth::user()->id;
         $accountingDocument->doc_id       = $data['doc_id'];
         $accountingDocument->type         = $data['type']         ?? null;
         $accountingDocument->parent_id    = $data['parent_id']    ?? null;

@@ -4,6 +4,7 @@ namespace App\Core\Attachment\Entities;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
@@ -18,10 +19,17 @@ class HasAttachment extends BaseModel
     protected $table = 'core_entity_has_attachment';
 
     public $timestamps = false;
-    protected $guarded = ['id'];
+//    protected $guarded = [];
+    protected $fillable = ['attachment_id', 'entity_id', 'entity_type', 'transfer_status'];
+//    protected $primaryKey = 'attachment_id';
 
     public function entity(): MorphTo
     {
         return $this->morphTo('entity');
+    }
+
+    public function attachment(): HasOne
+    {
+        return $this->hasOne(Attachment::class, 'attachment_id', 'id');
     }
 }

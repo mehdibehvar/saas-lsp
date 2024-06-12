@@ -18,13 +18,14 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Commands;
 
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Illuminate\Console\Command;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -65,26 +66,12 @@ class RegisterTaskPaymentInfoCommand extends Command
         $baseQuery
             ->chunkById(50, function ($results): void {
                 foreach ($results as $item) {
-                    /** @var Task $task */
-                    $task = Task::query()->find($item->task_id);
-                    if (null === $task) {
+                    $cart = Cart::query()->find($item->cart_id);
+                    if (null === $cart) {
                         continue;
                     }
-
-                    /** @var WorkflowState $stateSuccess */
-                    $stateSuccess = WorkflowState::query()
-                        ->where('workflow_id', '=', $task->workflow_id)
-                        ->where('position', '=', StatePosition::FinalSuccess)
-                        ->first()
-                    ;
-
-                    $task->update([
-                        'payment_id'             => $item->payment_id,
-                        'paid_at'                => $item->payment_verified_at,
-                        'income'                 => $item->payment_amount,
-                        'state_id'               => $stateSuccess->id                     ?? $task->state_id,
-                        'current_state_position' => $stateSuccess->position ?? $task->current_state_position,
-                    ]);
+                    $event = new SalesFlowCompleted($cart, $cart->user);
+                    (new RegisterTaskPaymentInfo())->handle($event);
 
                     $this->progressBar->advance();
                 }
@@ -111,9 +98,7 @@ class RegisterTaskPaymentInfoCommand extends Command
         return DB::table($cartItemTable)
             ->select([
                          "{$taskTable}.id as task_id",
-                         "{$paymentTable}.id as payment_id",
-                         "{$paymentTable}.verified_at as payment_verified_at",
-                         "{$paymentTable}.amount as payment_amount",
+                         "{$cartTable}.id as cart_id",
                      ])
             ->join($taskTable, static function ($join) use ($taskTable, $cartItemTable): void {
                 $join->on("{$taskTable}.entity_type", '=', "{$cartItemTable}.entity_type")
@@ -127,20 +112,18 @@ class RegisterTaskPaymentInfoCommand extends Command
                     ->where(static function (Builder $query) use ($taskTable, $cartTable): void {
                         $query->whereNotNull("{$taskTable}.user_id")
                             ->whereRaw("`{$taskTable}`.`user_id` = `{$cartTable}`.`user_id`");
-                    })
-                    ->orWhere(static function (Builder $query) use ($taskTable, $userTable): void {
-                        $query->whereNull("{$taskTable}.user_id")
-                            ->where(static function (Builder $query) use ($taskTable, $userTable): void {
-                                $query
-                                    ->whereRaw("`{$userTable}`.`mobile` = `{$taskTable}`.`mobile`")
-                                    ->orWhereRaw("`{$userTable}`.`email` = `{$taskTable}`.`email`");
-                            });
                     });
             })
             ->where(static function (Builder $query) use ($cartTable): void {
                 $query->where("{$cartTable}.status", '=', CartStatus::PAID->value)
                     ->whereNull("{$cartTable}.deleted_at");
             })
-            ->whereNull("{$taskTable}.payment_id");
+            ->where(static function (Builder $query) use ($paymentTable): void {
+                $query->where("{$paymentTable}.status", '=', PaymentStatus::PAID)
+                    ->whereNull("{$paymentTable}.deleted_at");
+            })
+            ->whereNull("{$taskTable}.payment_id")
+            ->whereNull("{$userTable}.deleted_at")
+            ->whereNull("{$taskTable}.deleted_at");
     }
 }

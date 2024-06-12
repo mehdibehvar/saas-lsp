@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Http;
 
 use App\Http\Middleware\AccessControl;
+use App\Http\Middleware\AntiXssMiddleware;
 use App\Http\Middleware\Authenticate;
 use App\Http\Middleware\Authorize;
 use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
@@ -83,6 +84,7 @@ class Kernel extends HttpKernel
             VerifyCsrfToken::class,
             SubstituteBindings::class,
             AccessControl::class,
+            AntiXssMiddleware::class,
             //            RouteModulesAuthorization::class,
         ],
 
@@ -94,6 +96,7 @@ class Kernel extends HttpKernel
             SubstituteBindings::class,
             TrackLastActiveAt::class,
             AccessControl::class,
+            AntiXssMiddleware::class,
         ],
     ];
 
@@ -120,5 +123,6 @@ class Kernel extends HttpKernel
         'login-as.is-not.platform-owner' => CheckIfLoginAsUserIsNotPlatformOwner::class,
         'client.apikey'                  => ClientApiKeyAuthorization::class,
         'response.cache'                 => SetResponseCache::class,
+        'anti_xss'                       => AntiXssMiddleware::class,
     ];
 }

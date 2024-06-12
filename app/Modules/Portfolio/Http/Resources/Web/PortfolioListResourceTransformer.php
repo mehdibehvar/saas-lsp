@@ -17,6 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Resources\Web;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Resources\BaseResourceTransformer;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -51,6 +54,9 @@ class PortfolioListResourceTransformer extends BaseResourceTransformer
             $portfolio->main_category_title = $portfolio->categories->first()?->name_fa;
             $portfolio->start_date_fa       = to_persian(verta($portfolio->start_date)->format('%d %B Y'));
             $portfolio->end_date_fa         = to_persian(verta($portfolio->end_date)->format('%d %B Y'));
+
+
+            $portfolio->thumbnail_uri = $portfolio->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
         }
 
         return $this->resource;

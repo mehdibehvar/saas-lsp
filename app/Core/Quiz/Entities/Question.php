@@ -4,10 +4,11 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -38,9 +39,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read Quiz $quiz
  * @property-read HasMany $answers
  */
-class Question extends BaseModel
+class Question extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, SoftDeletes, HasAttachment;
+    use HasFactory, SoftDeletes, HasAttachment, InteractsWithCoreMedia;
 
     protected $table = 'quiz_questions';
 
@@ -203,4 +204,9 @@ class Question extends BaseModel
             get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
+
+//    public function getModuleName(): string
+//    {
+//        return 'quiz';
+//    }
 }

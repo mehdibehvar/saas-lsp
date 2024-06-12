@@ -8,6 +8,8 @@ import { setQueryParam } from "./app/utilities/query-params";
 import { startDisableTimer } from './app/utilities/btn-disable-timer.js';
 import { showModalWithIframe } from './app/utilities/show-modal-with-iframe.js';
 
+import './app/utilities/logout.js';
+
 import './app/randoms.js';
 
 import './app/dd.js';
@@ -65,9 +67,11 @@ import './app/text-copy.js';
 import './app/custom-nestable.js';
 
 import './app/utilities/video-drm-text';
+
 /////utilities
 import './app/utilities/otp-paste-event.js';
 import './app/utilities/prevent-lazy-loading.js';
+
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;

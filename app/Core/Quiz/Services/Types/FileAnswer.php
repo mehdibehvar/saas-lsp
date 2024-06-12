@@ -8,7 +8,6 @@ use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Repositories\AnswerRepository;
-use App\Core\User\Facades\UserService;
 
 class FileAnswer implements AnswerContract
 {

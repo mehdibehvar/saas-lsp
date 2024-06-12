@@ -22,6 +22,7 @@ class QuestionValidator extends EntityValidator
             'difficulty_level' => 'nullable|in:' . implode(',', array_column(DifficultyLevel::cases(), 'value')),
             'is_survey' => 'nullable|in:on',
             'do_shared' => 'nullable|in:on',
+            'unique_id' => 'string|size:32',
         ];
 
         if (QuestionType::tryFrom($this->get('type'))->isFile()) {

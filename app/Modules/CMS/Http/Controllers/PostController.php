@@ -18,8 +18,10 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Repositories\TermRepository;
-use App\Core\User\Facades\UserService;
+use App\Core\User\Entities\User;
 use App\Modules\CMS\DTOs\CreatePostDTO;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Events\Posts\PostCreated;
@@ -27,12 +29,14 @@ use App\Modules\CMS\Events\Posts\PostDeleted;
 use App\Modules\CMS\Validators\CreatePostValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
 {
     public function __construct(
-        private TermRepository $termRepository
+        private TermRepository $termRepository,
+        private MediaService $mediaService
     ) {}
 
     public function create(Request $request)
@@ -48,13 +52,21 @@ class PostController extends Controller
             'deadline'    => $createPostDTO->getDeadline(),
             'author_id'   => $createPostDTO->getAuthorId(),
             'note'        => $createPostDTO->getNote(),
-            'creator_id'  => UserService::userId(),
+            'creator_id'  => Auth::user()->id,
             'meta'        => [
                 'is_featured' => false,
             ],
         ];
 
         $post = Post::query()->create($data);
+
+        if ($createPostDTO->getUniqueId()) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $createPostDTO->getUniqueId(),
+                entityId: $post->id,
+                entityType: 'core_posts'
+            ));
+        }
 
         $this->termRepository->syncTerms(
             $post,
@@ -63,7 +75,7 @@ class PostController extends Controller
             (int) $createPostDTO->getMainCategory()
         );
 
-        event(new PostCreated($post, UserService::find($post->author_id), UserService::user()));
+        event(new PostCreated($post, User::find($post->author_id), Auth::user()));
 
         return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('cms.post.edit', $post->id),
@@ -74,7 +86,7 @@ class PostController extends Controller
     {
         $post->delete();
 
-        event(new PostDeleted($post, UserService::user()));
+        event(new PostDeleted($post, Auth::user()));
 
         return JsonResponse::success('پست با موفقیت حذف شد!');
     }

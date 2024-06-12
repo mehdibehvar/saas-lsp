@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,11 +20,13 @@ namespace App\Repositories;
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
 use App\Models\BaseModel;
+use Doctrine\DBAL\Query\QueryBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
-use Spatie\QueryBuilder\QueryBuilder;
 
 abstract class BaseRepository extends BaseRepo
 {
@@ -45,8 +47,7 @@ abstract class BaseRepository extends BaseRepo
             ->allowedFilters([...$this->filters])
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
-            ->allowedIncludes($this->includes)
-        ;
+            ->allowedIncludes($this->includes);
     }
 
     public function queryWithAppliesAndWithoutFilters(): QueryBuilder
@@ -82,6 +83,13 @@ abstract class BaseRepository extends BaseRepo
     public function dd(): void
     {
         $this->queryWithAppliesAndFilter()->dd();
+    }
+
+    public function when($value = null, ?callable $callback = null, ?callable $default = null): self
+    {
+        $this->model = $this->model->when($value, $callback, $default);
+
+        return $this;
     }
 
     public function where(string $column, mixed $value = null, string $operator = '='): self
@@ -120,7 +128,7 @@ abstract class BaseRepository extends BaseRepo
         $this->applyCriteria();
         $this->applyScope();
 
-        return (int)$this->model->update($attributes);
+        return (int) $this->model->update($attributes);
     }
 
     public function with($relations): self
@@ -146,10 +154,10 @@ abstract class BaseRepository extends BaseRepo
 
         foreach ($relations as $relation) {
             if (str($relation)->contains('.')) {
-                $with        = str($relation)->beforeLast('.')->value();
-                $withCount   = str($relation)->afterLast('.')->value();
+                $with = str($relation)->beforeLast('.')->value();
+                $withCount = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
-                    $with => static fn ($query) => $query->withCount($withCount),
+                    $with => static fn($query) => $query->withCount($withCount),
                 ]);
             } else {
                 $this->model = $this->model->withCount($relation);
@@ -191,5 +199,77 @@ abstract class BaseRepository extends BaseRepo
         $this->resetModel();
 
         return $this->parserResult($results);
+    }
+
+    /**
+     * Apply criteria in current Query
+     *
+     * @return $this
+     */
+    protected function applyCriteria(): BaseRepository|static
+    {
+        if ($this->skipCriteria === true) {
+            return $this;
+        }
+
+        $criteria = $this->getCriteria();
+
+        if ($criteria) {
+            foreach ($criteria as $c) {
+                if ($c instanceof CriteriaInterface) {
+                    $reflection = new \ReflectionClass($c);
+                    $constructor = $reflection->getConstructor();
+                    $constructorParams = $constructor ? $constructor->getParameters() : [];
+
+                    foreach ($constructorParams as $param) {
+                        $paramName = $param->getName();
+                        $reflectionProperty = $reflection->getProperty($paramName);
+                        $paramValue = $reflectionProperty->getValue($c);
+                        $sanitizedParams = html_anti_xss_recursive($paramValue);
+                        $reflectionProperty->setValue($c, $sanitizedParams);
+                    }
+
+                    $this->model = $c->apply($this->model, $this);
+                }
+            }
+        }
+
+        $this->model = $this->sanitizeQuery($this->model);
+
+        return $this;
+    }
+
+    /**
+     * Sanitize query to prevent XSS attacks
+     *
+     * @param Builder|Model|QueryBuilder $query
+     * @return Builder|Model|QueryBuilder
+     */
+    protected function sanitizeQuery($query): Builder|Model|QueryBuilder
+    {
+        if ($query instanceof Model) {
+            foreach ($query->getAttributes() as $key => $value) {
+                if (is_string($value)) {
+                    $query->$key = html_anti_xss($value);
+                }
+            }
+        } elseif ($query instanceof QueryBuilder) {
+            foreach ($query->getBindings() as $key => $value) {
+                if (is_string($value)) {
+                    $query->setBinding($key, html_anti_xss($value));
+                }
+            }
+        } elseif ($query instanceof Builder) {
+            $columns = $query->getModel()->getConnection()->getSchemaBuilder()->getColumnListing($query->getModel()->getTable());
+
+            foreach ($columns as $column) {
+                $value = $query->getModel()->getAttribute($column);
+                if (is_string($value)) {
+                    $query->where($column, html_anti_xss($value));
+                }
+            }
+        }
+
+        return $query;
     }
 }

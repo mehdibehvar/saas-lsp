@@ -1,7 +1,7 @@
 @php($isMinimal = isset($mode) && $mode == 'minimal')
 <div
     class="board-list-card task-item mt-4 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $isMinimal ? 'collapsed op-70 hover-op-1' : '' }}"
-    data-jsc="ajax-request" data-after-success="replace" data-target="#task-details"
+    data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
     data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header {{ $isMinimal ? 'ps-2' : 'padding-s' }}">
         <div class="avatar-info xl">
@@ -14,7 +14,7 @@
         </div>
         <div class="d-flex flex-column gap-3 py-2">
             <span class="title md fw-700 lh-1">{{ $task->username }}</span>
-            <small class="subtitle lh-1">{{ $task->getEntityTitle() }}</small>
+            <small class="subtitle lh-1">{{ $task->entity_title }}</small>
         </div>
         <div class="board-badge md bg-secondary-7 text-secondary-85 me-auto">
             <span class="pe-1 text-secondary-70 fa-number">{{ $task->followups_count }}</span>

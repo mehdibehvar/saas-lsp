@@ -18,10 +18,10 @@ declare(strict_types = 1);
 namespace App\Services\AccessVerifier\Verifiers\Api;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ShieldManagementRoutes extends BaseVerifier
 {
@@ -32,8 +32,9 @@ class ShieldManagementRoutes extends BaseVerifier
 
     public function verify(Request $request): AccessResponse
     {
-        if ($this->isManagementRoute($request->route()->getPrefix())
-            && !EmployeePositionUtility::isUserAnOfficialUser(UserService::user($this->guard))
+        if (
+            $this->isManagementRoute($request->route()->getPrefix())
+            && !EmployeePositionUtility::isUserAnOfficialUser(Auth::guard($this->guard)->user())
         ) {
             return AccessResponse::deny('شما دسترسی ندارید!');
         }

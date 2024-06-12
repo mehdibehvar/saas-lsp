@@ -35,9 +35,11 @@ class FetchEntitiesMapService
                         continue;
                     }
 
+                    $parts      = explode('/', $file->getPath());
                     $entities[] = [
-                        'namespace' => $classNamespace,
+                        'namespace'  => $classNamespace,
                         'table_name' => (new $classNamespace)->getTable(),
+                        'module'     => $parts[count($parts) - 2],
                     ];
                 }
             }

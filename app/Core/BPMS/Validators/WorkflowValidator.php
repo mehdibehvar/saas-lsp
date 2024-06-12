@@ -27,6 +27,7 @@ class WorkflowValidator extends EntityValidator
             'workflow_manager' => 'required|numeric|exists:users,id',
             'merge_finals_in_one_column' => 'nullable|in:on',
             'prevent_duplicates' => 'nullable|in:on',
+            'unique_id' => 'string|size:36',
         ];
     }
 

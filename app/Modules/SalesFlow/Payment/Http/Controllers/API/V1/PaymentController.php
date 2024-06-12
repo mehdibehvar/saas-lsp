@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V1;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -15,6 +14,7 @@ use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowStarter;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PaymentController
 {
@@ -60,7 +60,7 @@ class PaymentController
 
     private function isPaymentAccessible(Payment $payment, PaymentStatus $status): bool
     {
-        return $payment->cart->user_id === UserService::userId() &&
+        return $payment->cart->user_id === Auth::user()->id &&
             $payment->status === $status &&
             ! Carbon::parse($payment->updated_at)
                 ->addMinutes(config('payment.check_payment_accessible_in_minute'))

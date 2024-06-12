@@ -7,7 +7,6 @@ use App\Exceptions\LSPInvalidData;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\Support\DTOs\TopicListDto;
 use App\Modules\Support\Entities\Topic;
@@ -15,6 +14,7 @@ use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Http\Resources\TopicResourceCollection;
 use App\Modules\Support\Validators\TopicWithWhiteListValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TopicRichCollector extends RichCollector
 {
@@ -28,7 +28,7 @@ class TopicRichCollector extends RichCollector
 
     public function list(Request $request, TopicListDto $data)
     {
-        $user = UserService::user();
+        $user = Auth::user();
 
         $topicsFilter = new TopicsFilter();
         $topics = $topicsFilter

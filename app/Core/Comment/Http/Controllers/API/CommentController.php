@@ -9,9 +9,9 @@ use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Http\Filters\CommentFilter;
 use App\Core\Comment\Validators\CreateCommentValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
@@ -41,7 +41,7 @@ class CommentController extends Controller
         if ($createCommentValidator->hasErrors() or $createCommentValidator->hasCustomError()) {
             return JsonResponse::unprocessableEntity($createCommentValidator->errorsForApi()[0]);
         }
-        $author = UserService::user();
+        $author = Auth::user();
 
         try {
             $comment = Comment::create([

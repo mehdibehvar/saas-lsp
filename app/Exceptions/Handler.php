@@ -24,7 +24,9 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Response as HttpResponse;
+use Illuminate\Validation\ValidationException;
 use Sentry\Laravel\Integration;
+use Spatie\MediaLibrary\MediaCollections\Exceptions\DiskCannotBeAccessed;
 use Symfony\Component\HttpFoundation\Response;
 
 class Handler extends ExceptionHandler
@@ -87,6 +89,7 @@ class Handler extends ExceptionHandler
 
         // Handle Entity Validator exceptions.
         if ($e instanceof ValidateException) {
+
             if ($request->ajax() || $request->is('api/*')) {
                 if ($request->is('api/*/v3/*')) {
                     $resp = resolve(ResponseBuilder::class);
@@ -104,6 +107,14 @@ class Handler extends ExceptionHandler
 
         if ($request->is('api/*')) {
             $resp = resolve(ResponseBuilder::class);
+
+            if ($e instanceof DiskCannotBeAccessed) {
+                return $resp->serviceUnavailable(
+                    'کاربر گرامی، دسترسی به سرویس آپلود برای لحظاتی ممکن نمی باشد. لطفا دقایقی دیگر مجددا تلاش کنید.',
+                    500
+                );
+            }
+
             $resp->setResult(config('app.debug') ? [$e->getMessage(), $e->getTrace()] : []);
 
             if ($e instanceof ModelNotFoundException) {
@@ -122,6 +133,17 @@ class Handler extends ExceptionHandler
                 }
 
                 return JsonResponse::json($e->getResponse()->getData()->message, $e->getResponse()->getStatusCode());
+            }
+
+            if ($e instanceof ValidationException) {
+                if ($request->is('api/*/v3/*')) {
+                    return $resp->failed(
+                        $e->getMessage(),
+                        $e->status
+                    );
+                }
+
+                return JsonResponse::json($e->getMessage(), $e->status);
             }
 
             if ($request->is('api/*/v3/*')) {

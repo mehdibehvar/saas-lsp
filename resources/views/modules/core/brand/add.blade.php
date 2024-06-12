@@ -6,7 +6,10 @@
     @endcomponent
 @endsection
 @section('content')
-    <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
+@php
+    $unique_id = create_unique_id();
+@endphp
+    <form id="add_feature" data-jsc="ajax-form" class="ajax-form dash-content p-0" method="POST"
           action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
@@ -105,11 +108,19 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-file">
-                                    <i class="si-folder-upload"></i>
-                                    انتخاب فایل لوگوی برند
-                                    <input type="file" name="logo" id="file-file" class="d-none">
-                                </label>
+                                <div id="app">
+                                    <v-uploader
+                                    :simple-uploader="true"
+                                    :has-preview="true"
+                                    :has-drop-zone="false"
+                                    :unique-id="'{{ $unique_id }}'"
+                                     thumb-class="full-width"
+                                    collection-name="logo"
+                                    >
+                                    </v-uploader>
+                                    <input type="hidden" name="unique_id" value="{{  $unique_id }}">
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -141,10 +152,12 @@
                     </section>
 
                 </section>
+            </section>
         </div>
     </form>
 @endsection
 @section('footer')
+    @include('Script::vue-template')
     @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

@@ -12,8 +12,7 @@ class TaskUpdated extends BaseBusinessEvent
         public Task $beforeUpdate,
         public Task $task,
         public User $user
-    )
-    {
+    ) {
     }
 
     public static function toPersian(): string

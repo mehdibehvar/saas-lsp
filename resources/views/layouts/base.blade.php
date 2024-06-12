@@ -1,5 +1,5 @@
 @include('layouts.header')
-
+@routes
 <body
     class="dash-base sidebar-expanded{{ request()->routeIs([
         'hlms.show',
@@ -16,7 +16,7 @@
     >
     @php($menus = routes())
     <x-quickbar-links :menus="$menus"/>
-    <div class="dash-screen">
+    <div class="dash-screen" id="uploader_app">
         @include('layouts.navbar')
         @include('layouts.sidebar',$menus)
         @yield('content')

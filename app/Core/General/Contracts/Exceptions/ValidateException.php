@@ -49,6 +49,6 @@ class ValidateException extends BusinessException
 
     public function firstError(): string
     {
-        return (string)collect(array_values($this->errors)[0])->first();
+        return (string) collect(array_values($this->errors)[0])->first();
     }
 }

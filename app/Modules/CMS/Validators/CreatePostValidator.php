@@ -22,6 +22,7 @@ class CreatePostValidator extends EntityValidator
             'tags' => 'nullable|exists:core_terms,id',
             'categories' => 'nullable|exists:core_terms,id',
             'main_category' => 'required|exists:core_terms,id',
+            'unique_id' => 'string|size:36',
         ];
     }
 

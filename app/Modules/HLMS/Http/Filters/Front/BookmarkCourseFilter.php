@@ -4,10 +4,10 @@ namespace App\Modules\HLMS\Http\Filters\Front;
 
 use App\Core\Bookmark\Entities\Bookmark;
 use App\Core\General\Contracts\EntityFilter;
-use App\Core\User\Facades\UserService;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Lesson;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class BookmarkCourseFilter extends EntityFilter
 {
@@ -21,7 +21,7 @@ class BookmarkCourseFilter extends EntityFilter
         $this->query = Bookmark::query()
             ->where('entity_type', '=', 'hlms_lessons')
             ->whereIn('entity_id', $courseLessonIds)
-            ->where('user_id', '=', UserService::userId());
+            ->where('user_id', '=', Auth::user()->id);
     }
 
     public function search(string $searchKey = null): static

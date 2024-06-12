@@ -68,15 +68,15 @@
                         <span>{{ $task->creator->display_name }}</span>
                     @else
                         <span>
-                            <img class="avatar ms-2" data-tooltip="سیستم"
-                                 src="{{ Vite::asset('resources/assets/img/7l-robot-light.png') }}">
-                            سیستم
+                            <img class="avatar ms-2" data-tooltip="{{ config('user.system_name') }}"
+                                 src="{{ Vite::asset(config('workflow.default_avatar_url')) }}">
+                            {{ config('user.system_name') }}
                         </span>
                     @endif
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-6">
                     <div class="text-secondary-70 fw-700">محصول</div>
-                    <span class="fs-13">{{ $task->getEntityTitle() }}</span>
+                    <span class="fs-13">{{ $task->entity_title }}</span>
                 </div>
                 <div class="col-xxl-3 col-xl-4 col-6">
                     <div class="text-secondary-70 fw-700">قیف مربوطه</div>

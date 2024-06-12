@@ -5,14 +5,14 @@ namespace App\Core\Notify\Http\Controllers\API\V1;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Notify\Entities\LaravelNotification;
 use App\Core\Notify\Http\Resources\API\V1\NotificationIndexResource;
-use App\Core\User\Facades\UserService;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
     public function index()
     {
-        $user = UserService::user();
+        $user = Auth::user();
 
         $query = LaravelNotification::query()
             ->where('notifiable_type', '=', $user->getMorphClass())
@@ -29,7 +29,7 @@ class NotificationController extends Controller
 
     public function readAll()
     {
-        $user = UserService::user();
+        $user = Auth::user();
 
         LaravelNotification::query()
             ->where('notifiable_type', '=', $user->getMorphClass())

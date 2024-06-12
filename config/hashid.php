@@ -79,4 +79,9 @@ return [
 
     ],
 
+    'global' => [
+        'prefix' => env('HASHID_GLOBAL_PREFIX', ''),
+        'salt' => env('HASHID_GLOBAL_SALT', ''),
+        'length' => env('HASHID_GLOBAL_LENGTH', 8),
+    ],
 ];
