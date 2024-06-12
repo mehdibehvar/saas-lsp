@@ -2,12 +2,18 @@
 
 namespace App\Core\ShortLink\Services\LinkStatistics;
 
+use App\Core\BPMS\Entities\Task;
+use App\Core\Comment\Entities\Comment;
 use App\Core\ShortLink\Repositories\ShortLinkRepository;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
 use App\Core\ShortLink\Services\LinkStatistics\Contract\LinkStatisticsService;
 use App\Core\ShortLink\Services\LinkStatistics\DTO\ShortLinkStatisticsCollectionDTO;
 use App\Core\ShortLink\Services\LinkStatistics\DTO\ShortLinkStatisticsDTO;
+use App\Core\User\Entities\User;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Marketing\Campaign\Repositories\CampaignRepository;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
 
 class LinkStatistics implements LinkStatisticsService
 {
@@ -44,12 +50,12 @@ class LinkStatistics implements LinkStatisticsService
             ->where('source', '=', $shortLink->source->value);
 
         return new ShortLinkStatisticsDTO(
-            user: $utmLogs->where('entity_type', '=', 'users')->count(),
-            salesFlowCarts: $utmLogs->where('entity_type', '=', 'salesflow_carts')->count(),
-            lmsEnrollments: $utmLogs->where('entity_type', '=', 'lms_enrollments')->count(),
-            salesFlowPayments: $utmLogs->where('entity_type', '=', 'salesflow_payments')->count(),
-            coreComments: $utmLogs->where('entity_type', '=', 'core_comments')->count(),
-            bpmsTasks: $utmLogs->where('entity_type', '=', 'bpms_tasks')->count(),
+            user: $utmLogs->where('entity_type', '=', (new User())->getTable())->count(),
+            salesFlowCarts: $utmLogs->where('entity_type', '=', (new Cart())->getTable())->count(),
+            lmsEnrollments: $utmLogs->where('entity_type', '=', (new Enrollment())->getTable())->count(),
+            salesFlowPayments: $utmLogs->where('entity_type', '=', (new Payment())->getTable())->count(),
+            coreComments: $utmLogs->where('entity_type', '=', (new Comment())->getTable())->count(),
+            bpmsTasks: $utmLogs->where('entity_type', '=', (new Task())->getTable())->count(),
             clicks: $clicks[$shortLink->provider_id] ?? 0,
             shortLinkId: $shortLink->id
         );

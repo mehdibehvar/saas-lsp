@@ -72,6 +72,7 @@ class CampaignController extends BaseAdminAPIController
 
     public function shortLinks(int $campaignId): JsonResponse
     {
+        $test = 0/0;
         $shortLinks = $this->repository->getShortLinks($campaignId);
 
         return $this->response->success($this->shortLinkTransformer->transformMany($shortLinks)->toArray());

@@ -1,3 +1,7 @@
+import {getCookie} from "../app/cookie.js";
+import {marketingApi} from "../app/utilities/apiPath.js";
+import {get} from "../app/utilities/httpClient/httpClient";
+import {toast} from "../app/toast";
 $(document).ready(function () {
     const campaignRows = $('.list-row[data-campaign-id]');
 
@@ -9,26 +13,24 @@ $(document).ready(function () {
         const isLoadingDiv = row.find('.is-loading');
         isLoadingDiv.css('display', 'none');
 
-        const toggleDetails = function () {
+        const toggleDetails = async function () {
             if (detailsElement.css('display') === 'none') {
                 detailsElement.css('display', 'block');
 
                 loader.css('display', 'block');
-                let authToken = window.$cookies.get('token');
-                axios.get(`/api/admin/v3/marketing/campaign/` + campaignId + `/short-links`, {
-                    headers: {
-                        'Authorization': `Bearer ${authToken}`
+                await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId))
+                .then(res => {
+                    if (res.status >= 200 && res.status < 300) {
+                        loader.css('display', 'none');
+                        isLoadingDiv.css('display', 'block');
+                        let shortLinks = res.result;
+                        appendShortLinks(row, shortLinks);
+                    } else {
+                        loader.css('display', 'none');
+                        isLoadingDiv.css('display', 'block');
+                        toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
                     }
-                }).then(res => {
-                    loader.css('display', 'none');
-                    isLoadingDiv.css('display', 'block');
-                    let shortLinks = res.data.result;
-                    appendShortLinks(row, shortLinks);
-                }, res => {
-                    loader.css('display', 'none');
-                    isLoadingDiv.css('display', 'block');
-                    this.toast.error(res.response.data.message ?? 'خطایی رخ داده است');
-                });
+                })
             } else {
                 detailsElement.css('display', 'none');
             }

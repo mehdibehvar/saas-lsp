@@ -16,3 +16,6 @@ export const publicApi={
 export const uploadApi=(apiName,parameters)=>{
     return route(apiName,parameters)
 }
+export const marketingApi={
+    GET_CAMPAIGN_SHORT_LINKS: (id) => route('marketing.campaign.api.admin.v3.campaign.short-links', {id: id})
+}

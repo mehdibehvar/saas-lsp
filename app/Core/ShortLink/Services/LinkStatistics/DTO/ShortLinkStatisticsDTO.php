@@ -2,9 +2,10 @@
 
 namespace App\Core\ShortLink\Services\LinkStatistics\DTO;
 
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Collection;
 
-class ShortLinkStatisticsDTO
+class ShortLinkStatisticsDTO implements Arrayable
 {
     public function __construct(
         private readonly int $user,
