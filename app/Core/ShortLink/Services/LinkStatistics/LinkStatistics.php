@@ -67,12 +67,12 @@ class LinkStatistics implements LinkStatisticsService
             ->whereNotIn('source', $shortLinksSources);
 
         return new ShortLinkStatisticsDTO(
-            user: $utmLogs->where('entity_type', '=', 'users')->count(),
-            salesFlowCarts: $utmLogs->where('entity_type', '=', 'salesflow_carts')->count(),
-            lmsEnrollments: $utmLogs->where('entity_type', '=', 'lms_enrollments')->count(),
-            salesFlowPayments: $utmLogs->where('entity_type', '=', 'salesflow_payments')->count(),
-            coreComments: $utmLogs->where('entity_type', '=', 'core_comments')->count(),
-            bpmsTasks: $utmLogs->where('entity_type', '=', 'bpms_tasks')->count(),
+            user: $utmLogs->where('entity_type', '=', (new User())->getTable())->count(),
+            salesFlowCarts: $utmLogs->where('entity_type', '=', (new Cart())->getTable())->count(),
+            lmsEnrollments: $utmLogs->where('entity_type', '=', (new Enrollment())->getTable())->count(),
+            salesFlowPayments: $utmLogs->where('entity_type', '=', (new Payment())->getTable())->count(),
+            coreComments: $utmLogs->where('entity_type', '=', (new Comment())->getTable())->count(),
+            bpmsTasks: $utmLogs->where('entity_type', '=', (new Task())->getTable())->count(),
         );
     }
 
