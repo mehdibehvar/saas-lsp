@@ -64,18 +64,6 @@ export const removeMessageEventListener = () => {
     window.removeEventListener('message', handleMessageEvent);
 };
 
-export const  generateRandomString=()=> {
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let randomString = '';
-
-    for (let i = 0; i < 32; i++) {
-      const randomIndex = Math.floor(Math.random() * characters.length);
-      randomString += characters.charAt(randomIndex);
-    }
-
-    return randomString;
-  }
-
 export const  secondsToTimeFormat=(time)=> {
     const seconds=Math.floor(time);
     const pad = (num) => String(num).padStart(2, "0");
