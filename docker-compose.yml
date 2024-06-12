@@ -1,5 +1,5 @@
 version: '3'
-# name: ${CONTAINER_NAME}
+name: ${CONTAINER_NAME}
 services:
     app:
         build:
@@ -9,7 +9,7 @@ services:
             context: ./
             dockerfile: Dockerfile
         image: lsp_base_image:latest
-        container_name: ${CONTAINER_NAME}_app
+        container_name: app
         restart: unless-stopped
         tty: true
         user: "${UID}:${GID}"
@@ -26,7 +26,7 @@ services:
 
     webserver:
         image: nginx:1.22
-        container_name: ${CONTAINER_NAME}_webserver
+        container_name: webserver
         restart: unless-stopped
         tty: true
         ports:
@@ -42,7 +42,7 @@ services:
 
     db:
         image: mysql:latest
-        container_name: ${CONTAINER_NAME}_db
+        container_name: db
         restart: unless-stopped
         tty: true
         #       ports:
@@ -63,7 +63,7 @@ services:
 
     phpmyadmin:
         image: phpmyadmin:latest
-        container_name: ${CONTAINER_NAME}_phpmyadmin
+        container_name: phpmyadmin
         restart: always
         links:
             - db
@@ -84,7 +84,7 @@ services:
 
     redis:
         image: redis:latest
-        container_name: ${CONTAINER_NAME}_redis
+        container_name: redis
         restart: always
         ports:
             - "${FORWARD_REDIS_PORT:-6379}:6379"
@@ -95,7 +95,7 @@ services:
         build:
             context: ./docker
             dockerfile: ./supervisor/Dockerfile
-        container_name: ${CONTAINER_NAME}_supervisor
+        container_name: supervisor
         restart: always
         volumes:
             - ./:/var/www
@@ -105,7 +105,7 @@ services:
 
     node:
         image: node:lts-alpine
-        container_name: ${CONTAINER_NAME}_node
+        container_name: node
         tty: true
         volumes:
             - ./:/var/www
