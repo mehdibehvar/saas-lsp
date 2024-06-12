@@ -8,8 +8,6 @@ import { setQueryParam } from "./app/utilities/query-params";
 import { startDisableTimer } from './app/utilities/btn-disable-timer.js';
 import { showModalWithIframe } from './app/utilities/show-modal-with-iframe.js';
 
-import './app/utilities/logout.js';
-
 import './app/randoms.js';
 
 import './app/dd.js';
