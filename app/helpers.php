@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -95,14 +95,13 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             return Lang::toPersian(0);
         }
 
-        $hours            = floor($seconds / 3600);
-        $minutes          = floor(($seconds % 3600) / 60);
+        $hours = floor($seconds / 3600);
+        $minutes = floor(($seconds % 3600) / 60);
         $remainingSeconds = $seconds % 60;
 
         $format = $hours > 0 ? 'HH:mm:ss' : 'mm:ss';
-        $time   = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
-            ->isoFormat($format)
-        ;
+        $time = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
+            ->isoFormat($format);
 
         return Lang::toPersian($time);
     }
@@ -385,8 +384,8 @@ if (!function_exists('get_verification_fields')) {
 if (!function_exists('auth_label')) {
     function auth_label(): string
     {
-        $loginFields          = get_user_login_fields();
-        $usernameLabel        = setting('username_label');
+        $loginFields = get_user_login_fields();
+        $usernameLabel = setting('username_label');
         $availableLoginFields = config('platform.available_user_login_fields');
 
         $labels = array_map(
@@ -437,18 +436,18 @@ if (!function_exists('nice_price')) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::normal((int) $tooman, $format);
+        return PriceFormatter::normal((int)$tooman, $format);
     }
 }
 
 if (!function_exists('summary_nice_price')) {
-    function summary_nice_price(int | float | string $tooman, string $format = '%.1f %s'): string
+    function summary_nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
             throw new \InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::summary((int) $tooman, $format);
+        return PriceFormatter::summary((int)$tooman, $format);
     }
 }
 
@@ -508,7 +507,7 @@ if (!function_exists('getUrlWithoutProtocol')) {
 if (!function_exists('getFavIcon')) {
     function getFavIcon(string $name, string $folder): string
     {
-        $name      = strtolower($name);
+        $name = strtolower($name);
         $extension = 'referrers' === $folder ? 'ico' : 'svg';
 
         try {

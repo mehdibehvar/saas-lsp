@@ -20,7 +20,7 @@
                 data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"
-                       value="<?= generateStorageJWTToken(\Illuminate\Support\Facades\Auth::user()->id) ?>">
+                    value="<?= generateStorageJWTToken(\Illuminate\Support\Facades\Auth::user()->id) ?>">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">

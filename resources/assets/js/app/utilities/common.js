@@ -17,6 +17,19 @@ export const formatSizeUnits = (bytes) => {
     return bytes;
 }
 
+export const generateRandomString = () => {
+    const characters =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let randomString = "";
+
+    for (let i = 0; i < 32; i++) {
+        const randomIndex = Math.floor(Math.random() * characters.length);
+        randomString += characters.charAt(randomIndex);
+    }
+
+    return randomString;
+};
+
 export const postData = (iframe, data, target) => {
     if (iframe) {
         iframe.contentWindow.postMessage(data, target);

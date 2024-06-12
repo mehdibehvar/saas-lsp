@@ -142,7 +142,7 @@ class UserController extends Controller
         if ($validator->get('send_login_info')) {
             $createdUser->notify(new UserRegistrationSMSNotification($data['mobile'], $password));
         }
-        // $avatar->setAfterResponse($createdUser);
+        //        $avatar->setAfterResponse($createdUser);
 
         return JsonResponse::success('کاربر ایجاد شد');
     }

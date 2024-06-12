@@ -7,9 +7,9 @@ import "./custom-toast-style.scss";
 import PrimeVue from "primevue/config";
 import { createPinia, PiniaVuePlugin } from "pinia";
 import "primevue/resources/themes/saga-blue/theme.css";
-import 'primevue/resources/primevue.min.css';
-import 'primeicons/primeicons.css';
-import ConfirmationService from 'primevue/confirmationservice';
+import "primevue/resources/primevue.min.css";
+import "primeicons/primeicons.css";
+import ConfirmationService from "primevue/confirmationservice";
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker'
 
 const pinia = createPinia();
@@ -64,7 +64,6 @@ const app = createApp({
         "v-confirmdialog": defineAsyncComponent(() =>
             import("@/components/vue/ConfirmDialog.vue")
         ),
-        'v-survey-result': defineAsyncComponent(() => import('@/pages/survey/js/result.vue')),
         'v-auth-page': defineAsyncComponent(() => import('../components/auth/AuthPage.vue')),
         'v-onboarding-page': defineAsyncComponent(() => import('../components/auth/OnboardingPage.vue')),
     },
@@ -83,6 +82,6 @@ app.use(pinia);
 app.use(ConfirmationService);
 app.config.globalProperties.toast = useToast();
 app.component('DatePicker', Vue3PersianDatetimePicker)
-app.mount('#app');
+app.mount("#app");
 
 export default app;
