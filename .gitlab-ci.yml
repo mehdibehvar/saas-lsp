@@ -3,12 +3,12 @@ variables:
 
 stages:
     - Build
+    - FreshDeploy
     - LinterCore
     - LinterModule
     - LinterMergeRequest
     - Test
     - Deploy
-    - FreshDeploy
 
 .dev_default:
     when: manual
