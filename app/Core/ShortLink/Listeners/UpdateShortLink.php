@@ -91,10 +91,11 @@ class UpdateShortLink implements ShouldQueue
 
     private function prepareData($url, $entity): LinkData
     {
-        return (new LinkData($url))
-            ->setEntityId($entity->getKey())
-            ->setEntityType($entity->getMorphClass())
-        ;
+        $dto = new LinkData($url);
+        $dto->entityType = $entity->getMorphClass();
+        $dto->entityId = $entity->getKey();
+
+        return $dto;
     }
 
     private function validateEvent($event): void

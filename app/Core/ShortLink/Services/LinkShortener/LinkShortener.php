@@ -37,7 +37,7 @@ class LinkShortener
          *  We need to update the created short link again with the new URL which contains the UTM campaign parameter.
          */
         if ($this->isUtmCampaignBeQuantified($linkData)) {
-            $linkData->setSlug($responseData['alias']);
+            $linkData->slug = $responseData['alias'];
 
             return $this->update($shortLink, $linkData);
         }
@@ -48,7 +48,7 @@ class LinkShortener
     public function retryingCreateWithoutSlug(LinkData $linkData): ?ShortLink
     {
         try {
-            $linkData->setSlug(null);
+            $linkData->slug = null;
             $shortLink = $this->create($linkData);
         } catch (ShortenerExceptions $e) {
             Log::error($e->getMessage(), array_merge(
@@ -103,8 +103,7 @@ class LinkShortener
         if (!$this->isUtmCampaignBeQuantified($linkData)) {
             return $linkData;
         }
-        $url = URLTools::addQueryParams($linkData->url, ['utm_campaign' => $linkData->slug]);
-        $linkData->setUrl($url);
+        $linkData->url = URLTools::addQueryParams($linkData->url, ['utm_campaign' => $linkData->slug]);
 
         return $linkData;
     }
@@ -130,6 +129,7 @@ class LinkShortener
         $shortLink->entity_type = $linkData->entityType;
         $shortLink->entity_id = $linkData->entityId;
         $shortLink->source = $linkData->source?->value;
+        $shortLink->budget = $linkData->budget;
         $shortLink->provider_id = $responseData['id'];
         $shortLink->slug = $responseData['alias'];
         $shortLink->url = $responseData['url'];

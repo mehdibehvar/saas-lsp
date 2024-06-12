@@ -2,7 +2,7 @@
 import thumbPdfUrl from '../../../assets/img/thumbnail-file.png'
 import thumbnailUrl from '../../../assets/img/thumbnail.png'
 import padcastImg from '../../../assets/img/media-sample/media1.png'
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 
 const props = defineProps({
   attachment: Object,
@@ -16,6 +16,8 @@ const checkMimeType = computed(() => {
     return 'img';
   } else if (mimeType.value.startsWith('video/')) {
     return 'video';
+  } else if (mimeType.value.startsWith('audio/')) {
+    return 'audio';
   } else if (mimeType.value.startsWith('application/')) {
     return 'doc';
   } else {
