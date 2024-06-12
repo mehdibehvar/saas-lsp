@@ -58,7 +58,7 @@ Run LastCommit Linter:
     - job: Run App Container
     - job: Run Node Container
   script:
-    - docker exec -t app_$CI_PIPELINE_ID echo n | php artisan code:run-all lastcommit3
+    - docker exec -t app_$CI_PIPELINE_ID echo n | php artisan code:run-all lastcommit6
   after_script:
     - docker stop app_$CI_PIPELINE_ID
     - docker rm app_$CI_PIPELINE_ID
