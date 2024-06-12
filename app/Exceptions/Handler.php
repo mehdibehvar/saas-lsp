@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -69,11 +69,11 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
-        $this->reportable(static function (Throwable $exception): void {
+        $this->reportable(function (Throwable $exception): void {
             if (app()->runningInConsole()) {
                 Integration::captureUnhandledException($exception);
             } else {
-                dispatch(static function () use ($exception): void {
+                dispatch(function () use ($exception): void {
                     Integration::captureUnhandledException($exception);
                 })->afterResponse();
             }
@@ -90,44 +90,38 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $e): ResponseAlias|HttpJsonResponse
     {
-        if ($request->is('api/*')) {
-            return $this->handleApiException($request, $e);
-        }
-
-        return parent::render($request, $e);
+        return $this->handleException($request, $e);
     }
 
     /**
      * Handle API exceptions.
+     *
+     * @param Request $request
+     * @param Throwable $exception
+     * @return HttpJsonResponse
      */
-    protected function handleApiException(Request $request, Throwable $exception): HttpJsonResponse
+    protected function handleException(Request $request, Throwable $exception): HttpJsonResponse
     {
-        $debugInfo       = config('app.debug') ? [$exception->getMessage(), $exception->getTrace()] : [];
+        $debugInfo = config('app.debug') ? [$exception->getMessage(), $exception->getTrace()] : [];
 
-        if ($exception instanceof LSPInvalidData) {
-            return $this->handleLSPInvalidDataException($request, $exception);
-        }
-
-        if ($exception instanceof ValidateException) {
-            return $this->handleValidateException($request, $exception);
-        }
-
-        if ($exception instanceof ModelNotFoundException) {
-            return $this->handleModelNotFoundException($request);
-        }
-
-        if ($exception instanceof NotFoundHttpException) {
-            return $this->handleHttpNotFoundException();
-        }
-
-        if ($exception instanceof HttpResponseException) {
-            return $this->handleHttpResponseException($request, $exception);
-        }
-
-        return $this->handleGenericException($request, $exception, $debugInfo);
+        return match (true) {
+            $exception instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $exception),
+            $exception instanceof ValidateException => $this->handleValidateException($request, $exception),
+            $exception instanceof NotFoundHttpException => $this->handleHttpNotFoundException(),
+            $exception instanceof ModelNotFoundException => $this->handleModelNotFoundException($request),
+            $exception instanceof HttpResponseException => $this->handleHttpResponseException($request, $exception),
+            default => $this->handleGenericException($request, $exception, $debugInfo)
+        };
     }
 
-    protected function handleLSPInvalidDataException($request, LSPInvalidData $exception):
+    /**
+     * Handle LSPInvalidData exceptions.
+     *
+     * @param Request $request
+     * @param LSPInvalidData $exception
+     * @return HttpJsonResponse|AnonymousResourceCollection|RedirectResponse
+     */
+    protected function handleLSPInvalidDataException(Request $request, LSPInvalidData $exception):
     HttpJsonResponse|AnonymousResourceCollection|RedirectResponse
     {
         if ($request->ajax() || $request->is('api/*')) {
@@ -137,7 +131,15 @@ class Handler extends ExceptionHandler
         return back()->withErrors($exception->getMessage());
     }
 
-    protected function handleValidateException($request, ValidateException $exception)
+    /**
+     * Handle Validate exceptions.
+     *
+     * @param Request $request
+     * @param ValidateException $exception
+     * @return HttpJsonResponse|RedirectResponse
+     */
+    protected function handleValidateException(Request $request, ValidateException $exception):
+    HttpJsonResponse|RedirectResponse
     {
         if ($request->ajax() || $request->is('api/*')) {
             $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
@@ -149,7 +151,13 @@ class Handler extends ExceptionHandler
         return back()->withErrors($exception->getErrors());
     }
 
-    protected function handleModelNotFoundException($request)
+    /**
+     * Handle ModelNotFound exceptions.
+     *
+     * @param Request $request
+     * @return HttpJsonResponse
+     */
+    protected function handleModelNotFoundException(Request $request): HttpJsonResponse
     {
         $message = 'آیتم مورد نظر یافت نشد!';
         if ($request->is('api/*/v3/*')) {
@@ -159,14 +167,26 @@ class Handler extends ExceptionHandler
         return JsonResponse::notFound($message);
     }
 
+    /**
+     * Handle NotFoundHttp exceptions.
+     *
+     * @return HttpJsonResponse|AnonymousResourceCollection
+     */
     protected function handleHttpNotFoundException(): HttpJsonResponse|AnonymousResourceCollection
     {
         return JsonResponse::notFound('Route not found');
     }
 
-    protected function handleHttpResponseException($request, HttpResponseException $exception)
+    /**
+     * Handle HttpResponse exceptions.
+     *
+     * @param Request $request
+     * @param HttpResponseException $exception
+     * @return HttpJsonResponse
+     */
+    protected function handleHttpResponseException(Request $request, HttpResponseException $exception): HttpJsonResponse
     {
-        $message    = $exception->getResponse()->getData()->message;
+        $message = $exception->getResponse()->getData()->message;
         $statusCode = $exception->getResponse()->getStatusCode();
 
         if ($request->is('api/*/v3/*')) {
@@ -176,7 +196,15 @@ class Handler extends ExceptionHandler
         return JsonResponse::json($message, $statusCode);
     }
 
-    protected function handleGenericException($request, Throwable $exception, array $debugInfo)
+    /**
+     * Handle generic exceptions.
+     *
+     * @param Request $request
+     * @param Throwable $exception
+     * @param array $debugInfo
+     * @return HttpJsonResponse
+     */
+    protected function handleGenericException(Request $request, Throwable $exception, array $debugInfo): HttpJsonResponse
     {
         $defaultMessage = sprintf(
             config('app.default_message_error', '%s'),
