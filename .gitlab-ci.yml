@@ -487,7 +487,7 @@ Fresh Deploy (DEV):
     - git clean -fddx
     - chmod +x pre_config.sh
     - ./pre_config.sh
-    - sed -i 's|lsp|sls|g' .env
+    - sed -i 's|lsp|develop_fresh|g' .env
     - sed -i 's|http://localhost:8080|https://fresh.planet.bz|g' .env
     - sed -i 's|DB_USERNAME=user|DB_USERNAME=dbuser_fresh|g' .env
     - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8585|g' .env
