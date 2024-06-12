@@ -95,9 +95,12 @@ class Handler extends ExceptionHandler
         return match (true) {
             $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
             $e instanceof ValidateException => $this->handleValidateException($request, $e),
-            $e instanceof NotFoundHttpException => $this->handleHttpNotFoundException(),
-            $e instanceof ModelNotFoundException => $this->handleModelNotFoundException($request),
-            $e instanceof HttpResponseException => $this->handleHttpResponseException($request, $e),
+            $e instanceof NotFoundHttpException
+            && $request->is('api/*') => $this->handleHttpNotFoundException(),
+            $e instanceof ModelNotFoundException
+            && $request->is('api/*') => $this->handleModelNotFoundException($request),
+            $e instanceof HttpResponseException
+            && $request->is('api/*') => $this->handleHttpResponseException($request, $e),
             default => $this->handleGenericException($request, $e, $debugInfo)
         };
     }
@@ -191,19 +194,22 @@ class Handler extends ExceptionHandler
      * @param Request $request
      * @param Throwable $exception
      * @param array $debugInfo
-     * @return HttpJsonResponse
+     * @return HttpJsonResponse|AnonymousResourceCollection|ResponseAlias|Response
+     * @throws Throwable
      */
-    protected function handleGenericException(Request $request, Throwable $exception, array $debugInfo): HttpJsonResponse
+    protected function handleGenericException(Request $request, Throwable $exception, array $debugInfo)
     {
-        $defaultMessage = sprintf(
-            config('app.default_message_error', '%s'),
-            Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
-        );
+        if ($request->ajax() || $request->is('api/*')) {
+            $defaultMessage = sprintf(
+                config('app.default_message_error', '%s'),
+                Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
+            );
 
-        if ($request->is('api/*/v3/*')) {
-            return resolve(ResponseBuilder::class)->failed($defaultMessage);
+            if ($request->is('api/*/v3/*')) {
+                return resolve(ResponseBuilder::class)->failed($defaultMessage);
+            }
+            return JsonResponse::error($defaultMessage, $debugInfo);
         }
-
-        return JsonResponse::error($defaultMessage, $debugInfo);
+        return parent::render($request, $exception);
     }
 }
