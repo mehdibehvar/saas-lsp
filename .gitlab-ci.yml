@@ -483,7 +483,7 @@ Fresh Deploy (DEV):
   tags:
     - planet_develop_fresh
   before_script:
-    - docker-compose down --volumes --remove-orphans
+    - docker compose down --volumes --remove-orphans
     - git clean -fddx
     - chmod +x pre_config.sh
     - ./pre_config.sh
