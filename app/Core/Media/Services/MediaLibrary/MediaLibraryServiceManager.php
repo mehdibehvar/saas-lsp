@@ -417,7 +417,7 @@ class MediaLibraryServiceManager implements MediaService
             throw new \Exception('Entity not found');
         }
 
-        if ($checkAccess && !has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
+        if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
             throw new \Exception("You don't have access to this module.", Response::HTTP_FORBIDDEN);
         }
 
