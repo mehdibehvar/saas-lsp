@@ -56,6 +56,7 @@ class MediaLibraryServiceManager implements MediaService
         private readonly FileModelRepository $fileModelRepository
     )
     {
+        $this->setMediaConfig();
     }
 
     /**
@@ -496,5 +497,10 @@ class MediaLibraryServiceManager implements MediaService
         return MediaLibrary::query()
             ->where('uuid', $uuid)
             ->firstOrFail();
+    }
+
+    private function setMediaConfig(): void
+    {
+        ini_set('memory_limit', config('media.memory_limit'));
     }
 }

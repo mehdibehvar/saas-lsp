@@ -3,6 +3,8 @@
 return [
     'default_driver' => env('MEDIA_DEFAULT_DRIVER', 'media-library'),
 
+    'memory_limit' => env('MEDIA_MEMORY_LIMIT', '512M'),
+
     'mime_types' => [
         'documents' => [
             'application/pdf',
