@@ -27,13 +27,13 @@ class FileAnswer implements AnswerContract
         }
 
         if (
-            ($question->payload['max_file_size'] * 1000) < $fileData['size'] ||
-            ($question->payload['min_file_size'] * 1000) > $fileData['size']
+            (($question->payload['max_file_size'] ?? 0) * 1000) < $fileData['size'] ||
+            (($question->payload['min_file_size'] ?? 0) * 1000) > $fileData['size']
         ) {
             throw QuizExceptions::invalidFileSize();
         }
 
-        if (! in_array($fileData['extension'], $question->payload['allowed_file_formats'])) {
+        if (! in_array($fileData['extension'], $question->payload['allowed_file_formats'] ?? [])) {
             throw QuizExceptions::invalidFileType();
         }
 

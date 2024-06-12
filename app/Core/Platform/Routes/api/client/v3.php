@@ -2,7 +2,6 @@
 
 use App\Core\Platform\Http\Controllers\API\V3\Client\SettingController;
 use App\Core\Platform\Http\Controllers\API\V3\Client\ThemeController;
-use App\Core\Platform\Http\Controllers\API\V3\Client\PlatformController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('setting')->name('setting.')->group(function () {

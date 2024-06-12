@@ -24,11 +24,11 @@
                     <small class="d-flex justify-content-around">
                         <span class="badge-primary-light ltr">
                             <i class="si-star-r"></i>
-                            <span class="fa-number">{{ $answersheet->point }}</span>
+                            <span>{{ $answersheet->point }}</span>
                         </span>
                         <span class="badge-primary-light ltr">
                             <i class="si-clock-r"></i>
-                            <span class="fa-number">{{ $answersheet->duration }}</span>
+                            <span>{{ $answersheet->duration }}</span>
                         </span>
                     </small>
                 </div>
