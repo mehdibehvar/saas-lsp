@@ -29,8 +29,8 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Validator\ShortLinkValidator;
+use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
@@ -65,19 +65,21 @@ class ShortLinkController
     public function createOrUpdate(Request $request, ShortLink $shortLink, LinkShortener $shortener)
     {
         $validator = ShortLinkValidator::validateOrFail($request->all());
-        $user      = Auth::user();
-        $data      = (new LinkData($validator->get('url')))
-            ->setCreatorId($user->id)
-            ->setSource(ShortLinkSource::find($validator->get('source')))
-            ->setDomainId((int) $validator->get('domain_id'))
-            ->setSlug($validator->get('slug'))
-        ;
+
+        $user      = UserService::user();
+
+        $dto      = new LinkData($validator->get('url'));
+        $dto->slug = $validator->get('slug');
+        $dto->creatorId = $user->id;
+        $dto->source = ShortLinkSource::find($validator->get('source'));
+        $dto->domainId = (int) $validator->get('domain_id');
+        $dto->budget = $validator->get('budget');
 
         try {
             if ($shortLink->exists) {
-                $shortener->update($shortLink, $data);
+                $shortener->update($shortLink, $dto);
             } else {
-                $shortener->create($data);
+                $shortener->create($dto);
             }
         } catch (ShortenerExceptions $e) {
             return JsonResponse::error($e->getMessage());
