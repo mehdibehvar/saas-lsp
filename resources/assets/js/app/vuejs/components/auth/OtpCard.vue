@@ -49,7 +49,8 @@ const handleSubmit = async () => {
             endLoading(submitVerifFormBtn.value);
             postData(clientIframe,{token:response.result.auth.token,origin:lspOrigin},props.clientUrl)   
             toast(response.message.text);
-            
+            Cookies.remove("currentCard");
+            Cookies.remove("uniqueKey");
             const redirectPath = response.result.redirect_path;
             window.location.href = `${redirectPath}`;
         } else {

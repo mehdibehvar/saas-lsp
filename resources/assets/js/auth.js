@@ -1,5 +1,4 @@
 // Global
-import './app/utilities/logout.js';
 $(document).on('click', '.wizard-cta', function () {
     let _this = $(this),
         wizard = _this.attr("data-wizard"),

@@ -39,6 +39,7 @@ const isMobileVerified = ref(false);
 const file = ref(null);
 const selectedGender = ref('');
 const selectedCity = ref({ id: '', name: '' });
+const cityCode = ref(0)
 const genders = ref([
     { name: 'مرد', code: 'm' },
     { name: 'زن', code: 'f' },
@@ -57,11 +58,11 @@ const handleAvatarChange = (event) => {
     // handleUpload(file.value);
 };
 const handleSubmitForm = async (values) => {
-    const c=citiesList.value.find((c)=>c.value==selectedCity.value);
-    const data = { ...values, city: c?c.key:null, gender: selectedGender.value, birth_date: date.value, avatar: avatarUrl.value };
+    const c = citiesList.value.find((c) => c.value == selectedCity.value);
+    cityCode.value = c;
     try {
         startLoading(submitBtnRef.value);
-        const response = await put(authApi.ONBOARDING, data);
+        const response = await put(authApi.ONBOARDING, values);
         if (response.status) {
             endLoading(submitBtnRef.value);
             toast(response.message.text);
@@ -111,7 +112,7 @@ const searchCities = async (event) => {
     try {
         const response = await get(publicApi.GETCITIES, { params: { s: event.query } });
         if (response.success) {
-            citiesList.value=response.data.data.data;
+            citiesList.value = response.data.data.data;
             cities.value = response.data.data.data.map(item => {
                 return item.value;
             });
@@ -124,13 +125,13 @@ const searchCities = async (event) => {
 };
 
 onMounted(() => {
-    const {birth_date,email:userEmail,mobile:userMobile,gender,city,email_verified,mobile_verified,avatar_url}= props.userInfo;
+    const { birth_date, email: userEmail, mobile: userMobile, gender, city, email_verified, mobile_verified, avatar_url } = props.userInfo;
     if (props.userInfo) {
         date.value = birth_date?.main;
-        email.value = userEmail?userEmail:'';
-        mobile.value = userMobile?userMobile:'';
+        email.value = userEmail ? userEmail : '';
+        mobile.value = userMobile ? userMobile : '';
         selectedGender.value = gender ? gender : 'm';
-        selectedCity.value = city;
+        cityCode.value = city ? city : 0;
         isEmailVerified.value = email_verified;
         isMobileVerified.value = mobile_verified;
         avatarUrl.value = avatar_url?.main.url;
@@ -158,6 +159,8 @@ watch(() => props.currentVerifideField, (newVal) => {
                                 gender.name }}
                         </option>
                     </select>
+                    <field name="gender" type="hidden" v-model="selectedGender" />
+
                 </div>
                 <div v-if="field.name === 'city'" class="input-group city-input">
                     <AutoComplete class="px-0" name="city" option-label="name" v-model="selectedCity"
@@ -169,6 +172,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                             </div>
                         </template>
                     </AutoComplete>
+                    <field name="city" type="hidden" v-model="cityCode" />
                 </div>
                 <div class="need-confirm-container" v-if="field.name === 'avatar_url'">
                     <div class="input-group avatar-input">
@@ -188,13 +192,17 @@ watch(() => props.currentVerifideField, (newVal) => {
                         </label>
                     </div>
                     <img :src="avatarUrl" alt="" class="avatar lg">
+                    <field name="avatar" type="hidden" v-model="avatarUrl" />
                 </div>
-                <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'" v-if="field.name === 'birth_date'"
-                    name="birth_date" v-model="date">
-                </date-picker>
+                <div  v-if="field.name === 'birth_date'">
+                    <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'"
+                        name="birth_date" v-model="date">
+                    </date-picker>
+                    <field name="birth_date" type="hidden" v-model="date" />
+                </div>
                 <div class="need-confirm-container" v-if="field.name === 'email'">
                     <div class="input lg">
-                        <Field @input="() => isEmailVerified = false" :name="field.name" v-model="email"
+                        <Field autocomplete="off"  @input="() => isEmailVerified = false" :name="field.name" v-model="email"
                             class="ltr en-number" />
                         <label>{{ field.configs.label }}</label>
                     </div>
@@ -207,7 +215,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                 </div>
                 <div class="need-confirm-container" v-if="field.name === 'mobile'">
                     <div class="input lg">
-                        <Field @input="() => isMobileVerified = false" :name="field.name" v-model="mobile"
+                        <Field autocomplete="off"  @input="() => isMobileVerified = false" :name="field.name" v-model="mobile"
                             class="ltr en-number" />
                         <label>{{ field.configs.label }}</label>
                     </div>
@@ -219,12 +227,12 @@ watch(() => props.currentVerifideField, (newVal) => {
                     </div>
                 </div>
                 <div v-if="field.name === 'password'" class="input lg">
-                    <Field :name="field.name" type="password" class="ltr en-number" />
+                    <Field autocomplete="new-password" :name="field.name" type="password" class="ltr en-number" />
                     <label>{{ field.configs.label }}</label>
                 </div>
                 <div v-if="shouldShowField(field)" class="input lg"
                     :class="[field.name === 'display_name' ? 'focus' : '']">
-                    <Field :name="field.name" :class="[field.name === 'display_name' ? 'rtl' : 'ltr']"
+                    <Field autocomplete="off"  :name="field.name" :class="[field.name === 'display_name' ? 'rtl' : 'ltr']"
                         :value="userInfo[field.name] ? userInfo[field.name] : ''" />
                     <label>{{ field.configs.label }}</label>
                 </div>
@@ -285,4 +293,15 @@ watch(() => props.currentVerifideField, (newVal) => {
         }
     }
 }
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    -webkit-text-fill-color: #000 !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+  }
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear,
+  input[type="password"]::-webkit-credentials-auto-fill-button {
+    display: none !important;
+  }
 </style>
