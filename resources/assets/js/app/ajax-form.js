@@ -83,7 +83,6 @@ class AjaxForm {
                 formPayload.set(file.name, file.response);
             }
         });
-
         try {
             const method = this.form.attr("method");
             const url = this.form.attr("action");
@@ -140,6 +139,11 @@ $(function () {
 
     $(document).on("change", "[data-jsc=ajax-form-onChange]", function (e) {
         e.preventDefault();
+    
+       $(this).find('input[type="checkbox"]').on('change', function() {
+            $(this).prev('input[type="hidden"]:not([name="_token"]').val(this.checked ? 1 : 0);
+        });
         $(this).trigger("submit");
     });
+
 });
