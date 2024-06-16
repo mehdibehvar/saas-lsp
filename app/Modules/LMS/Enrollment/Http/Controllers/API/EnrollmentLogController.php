@@ -17,6 +17,7 @@ use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentLogController extends Controller
 {
