@@ -941,6 +941,9 @@ class MenuProcessor
         $isExpand = false;
 
         foreach ($this->menus as $menu) {
+            if (!isset($this->activeModules[$menu['module']])) {
+                continue;
+            }
             list($filteredSubMenus, $isMenuExpand) = $this->processSubMenus($menu['sub_menus']);
             $isExpand = $isExpand || $isMenuExpand;
 
@@ -965,7 +968,7 @@ class MenuProcessor
         $isMenuExpand = false;
 
         foreach ($subMenus as $subMenu) {
-            if(empty($subMenu) || !isset($subMenu['url'])) {
+            if(empty($subMenu) || !isset($subMenu['url']) || !isset($this->activeModules[$subMenu['module']])) {
                 continue;
             }
             
