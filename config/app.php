@@ -190,6 +190,7 @@ return [
         \Qirolab\Laravel\Reactions\ReactionsServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
         ElfSundae\Laravel\Hashid\HashidServiceProvider::class,
+        \App\Providers\HorizonServiceProvider::class,
         /*
          * Application Service Providers...
          */
