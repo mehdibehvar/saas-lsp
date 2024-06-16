@@ -33,9 +33,6 @@ export const handleReplace = (response, targetTag, isVThree) => {
 export const handleWizard = (tag) => {
     tag.closest(".wizard-item").hide().fadeOut();
     const wizard = $(tag.attr("data-wizard"));
-    if (tag.data("stable") === true) {
-        return;
-    }
     wizard
         .trigger("reset")
         .hide()
