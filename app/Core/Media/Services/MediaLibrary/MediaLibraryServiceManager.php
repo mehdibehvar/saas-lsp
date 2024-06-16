@@ -342,9 +342,6 @@ class MediaLibraryServiceManager implements MediaService
     private function addFileToModel(AddFileToModelDTO $DTO): void
     {
         if ($DTO->getFile()) {
-            if (Str::length($DTO->getFile()->getClientOriginalName()) > 50) {
-                throw new \Exception('نام فایل نباید بیشتر از 50 کاراکتر باشد.', Response::HTTP_BAD_REQUEST);
-            }
             $metaData = MediaFile::getMetaData($DTO->getFile());
 
             if (!$DTO->getCollectionName()) {

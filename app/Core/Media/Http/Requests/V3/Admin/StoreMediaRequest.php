@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,12 +26,16 @@ class StoreMediaRequest extends BaseRequest
     public function rules()
     {
         return [
-            'file'            => 'required|file',
-            'collection_name' => 'string|in:' . implode(',', MediaCollectionEnum::getValues()),
-            'clear_media'     => 'boolean',
-            'title'           => 'string|max:191',
-            'status'          => 'string|in:' . implode(',', MediaStatusEnum::getValues()),
-            'key_name'             => 'string',
+            'file' => ['required', 'file', function ($attribute, $value, $fail) {
+                if (strlen($value->getClientOriginalName()) > 50) {
+                    $fail($attribute . ' نام فایل نباید بیشتر از 50 حرف باشد.');
+                }
+            }],
+            'collection_name' => ['string', 'in:' . implode(',', MediaCollectionEnum::getValues())],
+            'clear_media' => ['boolean'],
+            'title' => ['string', 'max:191'],
+            'status' => ['string', 'in:' . implode(',', MediaStatusEnum::getValues())],
+            'key_name' => ['string'],
         ];
     }
 }
