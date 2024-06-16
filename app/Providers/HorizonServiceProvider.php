@@ -4,8 +4,9 @@ namespace App\Providers;
 
 use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
-class HorizonServiceProvider extends \Laravel\Horizon\HorizonServiceProvider
+class HorizonServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
