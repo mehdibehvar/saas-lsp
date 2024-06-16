@@ -47,6 +47,7 @@ use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -341,6 +342,9 @@ class MediaLibraryServiceManager implements MediaService
     private function addFileToModel(AddFileToModelDTO $DTO): void
     {
         if ($DTO->getFile()) {
+            if (Str::length($DTO->getFile()->getClientOriginalName()) > 50) {
+                throw new \Exception('نام فایل نباید بیشتر از 50 کاراکتر باشد.', Response::HTTP_BAD_REQUEST);
+            }
             $metaData = MediaFile::getMetaData($DTO->getFile());
 
             if (!$DTO->getCollectionName()) {
