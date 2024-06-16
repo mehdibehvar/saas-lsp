@@ -25,16 +25,24 @@ class MediaLibraryFileNamerAdapter extends DefaultFileNamer
 {
     public function originalFileName(string $fileName): string
     {
-        $cryptoService = resolve(CryptoService::class);
+        $pathInfo = pathinfo($fileName);
+        $originalFileName = $pathInfo['filename'];
 
-        return $cryptoService->encrypt($fileName);
+        $cryptoService = resolve(CryptoService::class);
+        $encryptedName = $cryptoService->encrypt($originalFileName);
+
+        return urlencode($encryptedName);
     }
 
     public function conversionFileName(string $fileName, Conversion $conversion): string
     {
-        $cryptoService = resolve(CryptoService::class);
+        $pathInfo = pathinfo($fileName);
+        $originalFileName = $pathInfo['filename'];
 
-        return "{$cryptoService->encrypt($fileName)}-{$conversion->getName()}";
+        $cryptoService = resolve(CryptoService::class);
+        $encryptedName = $cryptoService->encrypt($originalFileName);
+
+        return urlencode($encryptedName) . "-{$conversion->getName()}";
     }
 
     public function responsiveFileName(string $fileName): string

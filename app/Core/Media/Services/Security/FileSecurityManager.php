@@ -51,7 +51,7 @@ class FileSecurityManager implements FileSecurityManagerContract
             ->getImageSize()
             ->checkMagicType()
             ->generateByImagick()
-            ->convertToPBM()
+//            ->convertToPBM()
             ->nullByteInFileName()
         ;
 
