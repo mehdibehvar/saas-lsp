@@ -5,7 +5,6 @@ import { toFaNumber } from '../app/number-formatters.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
-const ERROR_MESSAGE = 'خطایی رخ داده است';
 const SELECTOR_TASK_ITEM = '.task-item';
 const SELECTOR_RELATED_TO = '.related_to';
 const SELECTOR_COUPON_FORM = '.coupon-form .reload-coupon-code';

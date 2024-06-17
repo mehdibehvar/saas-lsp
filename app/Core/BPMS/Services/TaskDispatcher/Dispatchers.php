@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Services\TaskDispatcher;
 
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\LastFollowerInTheLastMonth;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\LastFollowerInTheLastWeek;
+use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\ManualDispatcher;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\MostIdleEmployee;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\RandomDispatcher;
 
@@ -27,6 +28,7 @@ enum Dispatchers: string
     case LastFollowerInTheLastMonth = 'last_follower_in_the_last_month';
     case LastFollowerInTheLastWeek  = 'last_follower_in_the_last_week';
     case MostIdleEmployee           = 'most_idle_employee';
+    case Manual                     = 'manual';
     case Random                     = 'random';
 
     public function isDefault(): bool
@@ -50,6 +52,7 @@ enum Dispatchers: string
             self::LastFollowerInTheLastMonth => 'آخرین فرد پیگیری کننده در یک ماه اخیر',
             self::LastFollowerInTheLastWeek  => 'آخرین فرد پیگیری کننده در یک هفته اخیر',
             self::MostIdleEmployee           => 'خلوت ترین فرد',
+            self::Manual                     => 'ارسال به مسئول توزیع',
             self::Random                     => 'توزیع رندم',
         };
     }
@@ -60,6 +63,7 @@ enum Dispatchers: string
             self::LastFollowerInTheLastMonth => LastFollowerInTheLastMonth::class,
             self::LastFollowerInTheLastWeek  => LastFollowerInTheLastWeek::class,
             self::MostIdleEmployee           => MostIdleEmployee::class,
+            self::Manual                     => ManualDispatcher::class,
             self::Random                     => RandomDispatcher::class,
         };
     }

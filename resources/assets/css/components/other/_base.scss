@@ -46,6 +46,11 @@ $pink: #f65c8a;
 .avatar{
     width: var(--size);
     height: var(--size);
+    font-size: var(--size);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -500,5 +505,25 @@ tool-tip {
     &.position-relative{
         left: inherit;
         bottom: inherit;
+    }
+}
+.fixed-bottom{
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 10000;
+    transition: .6s;
+    padding: var(--base-gutter) 24px calc(var(--base-gutter) * 2.5);
+    &:before{
+        position: absolute;
+        content: '';
+        height: 100%;
+        right: 0;
+        left: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 20%, rgba(255,255,255,1) 80%, rgba(255,255,255,0) 100%);
+
+        bottom: 0;
     }
 }

@@ -83,3 +83,7 @@ Route::get('/lsp-public-routes', static function () {
 
     return view('status.public_routes');
 })->middleware('auth:api')->name('status');
+
+Route::get('/crm-manual-task-distribution', static function () {
+    return view('_ui.crm-manual-task-distribution.index');
+});
