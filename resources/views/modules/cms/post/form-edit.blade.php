@@ -147,8 +147,8 @@
                     @method('PUT')
                     <label class="title w-100 simple justify-content-between cursor-pointer">
                         مقاله ویژه
-                        <input type="hidden" class="switch me-2" name="is_featured" value="false">
-                        <input type="checkbox" class="switch me-2" name="is_featured" value="true"
+                        <input type="hidden" class="switch me-2" name="is_featured" value="0">
+                        <input type="checkbox" class="switch me-2" 
                             @if ($transformer['post']->is_featured) checked="checked" @endif>
                     </label>
                 </form>

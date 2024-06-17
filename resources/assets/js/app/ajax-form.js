@@ -18,7 +18,9 @@ class AjaxForm {
             this.reset();
             this.beforeFilesUploadHandler();
 
-            const uploadedFiles = await this.uploadFiles().catch((error)=>this.onFailedFileUploadHandler(error));
+            const uploadedFiles = await this.uploadFiles().catch((error) =>
+                this.onFailedFileUploadHandler(error)
+            );
 
             this.afterFilesUploadHandler();
             await this.submitToServer(uploadedFiles);
@@ -28,7 +30,9 @@ class AjaxForm {
     }
 
     selectedFiles() {
-        const matchedFiles = this.form.find('input[type="file"]:not([upload="false"])');
+        const matchedFiles = this.form.find(
+            'input[type="file"]:not([upload="false"])'
+        );
         const files = {};
         Object.keys(matchedFiles).forEach(function (key) {
             if (!isNaN(parseInt(key))) {
@@ -57,13 +61,13 @@ class AjaxForm {
                         toast(response.data.data.message);
                         resolve({
                             name: fileName,
-                            response:JSON.stringify(response.data.data),
+                            response: JSON.stringify(response.data.data),
                         });
                     });
                     attachment.onError(function (response) {
                         reject({
                             name: fileName,
-                            response:JSON.stringify(response.data),
+                            response: JSON.stringify(response.data),
                         });
                     });
                     attachment.upload(files[fileName]);
@@ -139,11 +143,16 @@ $(function () {
 
     $(document).on("change", "[data-jsc=ajax-form-onChange]", function (e) {
         e.preventDefault();
-    
-       $(this).find('input[type="checkbox"]').on('change', function() {
-            $(this).prev('input[type="hidden"]:not([name="_token"]').val(this.checked ? 1 : 0);
-        });
         $(this).trigger("submit");
     });
-
+    const onchangeFormCheckBox = $("[data-jsc=ajax-form-onChange]").find(
+        'input[type="checkbox"]'
+    );
+    onchangeFormCheckBox.on("change", function () {
+        const hiddenInputVal = this.checked == true ? 1 : 0;
+        console.log(hiddenInputVal);
+        $(this)
+            .prev('input[type="hidden"]:not([name="_token"]')
+            .val(hiddenInputVal);
+    });
 });
