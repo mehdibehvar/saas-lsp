@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read integer $id
@@ -88,7 +89,7 @@ class Quiz extends BaseModel
     public function currentUserAnswersheet(): HasOne
     {
         return $this->hasOne(Answersheet::class, 'quiz_id')
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->getWithRowNumber();
     }
 
