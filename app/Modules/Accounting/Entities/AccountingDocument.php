@@ -23,6 +23,7 @@ use App\Modules\Accounting\Enums\DocumentType;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -78,7 +79,9 @@ class AccountingDocument extends BaseModel
         ?string $description1 = null,
         ?string $description2 = null
     ): self {
-        $payment = CartRepository::successPayment($item->cart);
+        $payment = $item->cart->payments
+            ->where('status', '=', PaymentStatus::PAID)
+            ->first();
 
         $document               = new self();
         $document->doc_id       = self::newDocId();

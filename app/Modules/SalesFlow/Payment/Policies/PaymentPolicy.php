@@ -8,6 +8,7 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 
 class PaymentPolicy extends Policy
 {
@@ -40,7 +41,10 @@ class PaymentPolicy extends Policy
             return AccessResponse::deny(self::PAYMENT_IS_NOT_PAID);
         }
 
-        if (CartRepository::successPayment($cartItem->cart)?->id !== $payment->id) {
+        $paymentFound = $cartItem->cart->payments
+            ->where('status', '=', PaymentStatus::PAID)
+            ->first();
+        if ($paymentFound?->id !== $payment->id) {
             return AccessResponse::deny('آیتم مورد نظر مربوط به پرداخت انتخاب شده نمی باشد.');
         }
 
