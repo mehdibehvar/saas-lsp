@@ -60,7 +60,7 @@ services:
             SERVICE_TAGS: ${APP_ENV}
             SERVICE_NAME: ${DB_DATABASE}
         volumes:
-            - ~/.dockertmp/lsp/mysql:/var/lib/mysql/
+            - dbdata:/var/lib/mysql/
             - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
         networks:
             - app_network
