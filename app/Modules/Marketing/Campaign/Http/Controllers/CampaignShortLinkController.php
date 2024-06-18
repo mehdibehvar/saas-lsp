@@ -58,7 +58,7 @@ class CampaignShortLinkController
     public function update(Campaign $campaign, Request $request)
     {
         $validator = CampaignShortLinkUpdateValidator::validateOrFail($request->all());
-        $user = UserService::user();
+        $user = Auth::user();
         $url = $campaign->landing_url;
         $utmCampaign = $campaign->slug;
         $source = $validator->get('source');

@@ -3,10 +3,9 @@
 namespace App\Http\Middleware;
 
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
-use App\Modules\HR\Shared\Entities\Employee;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AntiXssMiddleware
 {
@@ -19,7 +18,7 @@ class AntiXssMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         if (!$user || $this->shouldUseAntiXss($user)) {
             $request = $this->antiXssRequest($request);
         }
