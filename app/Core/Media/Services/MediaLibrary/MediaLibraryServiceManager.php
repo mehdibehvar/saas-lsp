@@ -249,7 +249,7 @@ class MediaLibraryServiceManager implements MediaService
         $destModel = $this->getRealModel($DTO->getDestEntityType(), $DTO->getDestEntityId(), RoleLevel::Editor);
 
         if (!$srcModel || !$destModel) {
-            throw new \Exception('Source or destination model not found');
+            throw MediaExceptions::sourceModelNotFound();
         }
 
         $srcModel->media->each(static function ($media) use ($destModel, $DTO): void {
@@ -420,7 +420,7 @@ class MediaLibraryServiceManager implements MediaService
         }
 
         if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), Auth::user())) {
-            throw new \Exception("You don't have access to this module.", Response::HTTP_FORBIDDEN);
+            throw MediaExceptions::moduleAccessDenied();
         }
 
         return $entity;
