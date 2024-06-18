@@ -20,11 +20,15 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
         return;
     }
 
-    // ajaxForm.form.closest(".wizard-item").hide().fadeOut();
-    // const wizard = $(ajaxForm.form.attr("data-wizard"));
-    // $(wizard).hide().fadeIn()
-    //     .css('display', "-webkit-flex")
-    //     .css('display', "flex");
+    if (ajaxForm.form.attr("data-wizard") !== undefined) {
+        ajaxForm.form.closest(".wizard-item").hide().fadeOut();
+        $(ajaxForm.form.attr("data-wizard"))
+            .hide()
+            .fadeIn()
+            .css('display', "-webkit-flex")
+            .css('display', "flex");
+    }
+    
 
     const fnName = ajaxForm.form.data("after-failed");
     if (fnName && window[fnName]) {
@@ -53,7 +57,7 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
 };
 
-export const handleErrorAjaxRequest = (tag, response) => {
+export const handleErrorAjaxRequest = (tag, response, isVThree) => {
     let target = findTargetTag(tag);
 
     target.css("opacity", 1);
@@ -61,11 +65,12 @@ export const handleErrorAjaxRequest = (tag, response) => {
 
     if (tag.data("after-success") === 'wizard') {
         handleWizard(tag);
-        if (response.response.data.message) {
-            const msg=response.response.data.message;
-            dumpErrors(msg);
+        if (isVThree) {
+            dumpErrors(response);
+        } else {
+            dumpErrors(response.response?.data ?? response);
         }
-        return
+        return    
     }
 
     let fnName = tag.data("after-failed");
@@ -83,10 +88,10 @@ export const handleErrorAjaxRequest = (tag, response) => {
         setTimeout(() => location.replace(response.data.backUrl), 700);
     }
 
-    // if (data.action == "replace") {
-    //     dumpErrors(ERROR_RENDER_MESSAGE);
-    //     return;
-    // }
+    if (tag.data("after-success") === 'replace') {
+        dumpErrors(ERROR_RENDER_MESSAGE);
+        return;
+    }
 
     if (response) {
         dumpErrors(response);
