@@ -24,7 +24,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Events\UserRegistered;
-use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Jobs\CompleteImportUsers;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
@@ -156,7 +155,7 @@ class UserController extends Controller
 
         Auth::logout();
 
-        UserService::loginUsingId($user->id);
+        Auth::loginUsingId($user->id);
 
         return redirect()->back();
     }
@@ -166,7 +165,7 @@ class UserController extends Controller
         if (session()->has('login_as_yourself')) {
             Auth::logout();
 
-            UserService::loginUsingId(session()->get('login_as_yourself'));
+            Auth::loginUsingId(session()->get('login_as_yourself'));
 
             session()->forget('login_as_yourself');
         }
@@ -218,7 +217,7 @@ class UserController extends Controller
         }
 
         try {
-            $currentUser = UserService::user();
+            $currentUser = Auth::user();
 
             $meta                    = $currentUser->meta;
             $meta['mobile_verified'] = false;
