@@ -22,6 +22,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use Illuminate\Support\Facades\Auth;
 
 class RemovePaidItemAfterCartPaid
 {
@@ -47,7 +48,7 @@ class RemovePaidItemAfterCartPaid
             }
 
             $sameCartItem->delete();
-            event(new CartItemDeleted($sameCartItem, $sameCart, UserService::user()));
+            event(new CartItemDeleted($sameCartItem, $sameCart, Auth::user()));
         }
     }
 

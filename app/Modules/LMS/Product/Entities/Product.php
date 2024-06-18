@@ -56,6 +56,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
@@ -704,7 +705,7 @@ class Product extends BaseModel implements HasCoreMedia
     public function log(): MorphOne
     {
         return $this->morphOne(Enrollment::class, 'entity')
-            ->where('user_id', UserService::userId());
+            ->where('user_id', Auth::id());
     }
 
     public function comments(): MorphMany
