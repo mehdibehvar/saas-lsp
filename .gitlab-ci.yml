@@ -510,6 +510,7 @@ Fresh Deploy (DEV):
     - docker compose exec -u root -T node chown -R $(id -u):$(id -g) "/.npm"
     - docker compose exec -T node npm install
     - docker compose exec -T node npm run build
+    - docker compose exec -u root -T app chown -R $(id -u):$(id -g) "/var/www"
     - docker compose exec -T app php artisan key:generate
     - docker compose exec -T app php artisan init:project
   after_script:
