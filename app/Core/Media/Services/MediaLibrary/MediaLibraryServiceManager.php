@@ -43,11 +43,10 @@ use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -360,7 +359,7 @@ class MediaLibraryServiceManager implements MediaService
                 'status' => $DTO->getStatus()->value,
                 'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
                 'path' => $media->getPath(),
-                'user_id' => UserService::userId(),
+                'user_id' => Auth::id(),
             ]);
         }
     }
@@ -419,7 +418,7 @@ class MediaLibraryServiceManager implements MediaService
             throw new \Exception('Entity not found');
         }
 
-        if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), UserService::user())) {
+        if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), Auth::user())) {
             throw new \Exception("You don't have access to this module.", Response::HTTP_FORBIDDEN);
         }
 

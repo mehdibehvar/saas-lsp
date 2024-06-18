@@ -29,8 +29,8 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
 use App\Core\ShortLink\Utilities\DomainUtility;
 use App\Core\ShortLink\Validator\ShortLinkValidator;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
@@ -66,7 +66,7 @@ class ShortLinkController
     {
         $validator = ShortLinkValidator::validateOrFail($request->all());
 
-        $user      = UserService::user();
+        $user      = Auth::user();
 
         $dto      = new LinkData($validator->get('url'));
         $dto->slug = $validator->get('slug');

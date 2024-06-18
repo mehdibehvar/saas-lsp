@@ -19,11 +19,10 @@ namespace App\Core\Media\Utilities;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTypeEnum;
-use App\Core\Platform\Entities\Setting;
-use App\Core\User\Facades\UserService;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
 class MimeTypeManager
@@ -92,7 +91,7 @@ class MimeTypeManager
             'image/jpg',
             'image/png',
         ];
-        $position = $positionId ? Position::find($positionId) : UserService::user()->position;
+        $position = $positionId ? Position::find($positionId) : Auth::user()->position;
         if (!$position) {
             return collect($defaultMimeTypes);
         }

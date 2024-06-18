@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read integer $id
@@ -174,7 +175,7 @@ class Question extends BaseModel implements HasCoreMedia
 
     public function currentUserAnswer(): HasOne
     {
-        return $this->hasOne(Answer::class, 'question_id')->where('user_id', UserService::userId());
+        return $this->hasOne(Answer::class, 'question_id')->where('user_id', Auth::id());
     }
 
     public function createdAtInPersian(): Attribute
