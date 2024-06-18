@@ -20,7 +20,7 @@ return new class extends Migration
                 'hidden'  => 1,
                 'type'    => SettingType::CheckBox,
                 'title'   => 'فیلد های حساب کاربری',
-                'options' => config('platform.available_registration_fields'),
+                'options' => json_encode(config('platform.available_registration_fields')),
                 'payload' => ['is_multiple' => 1],
                 'value'   => json_encode(config('platform.default_registration_fields')),
             ]
