@@ -19,6 +19,7 @@ namespace App\Core\Media\Http\Requests\V3\Admin;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
+use App\Core\Media\Rules\FileNameSize;
 use App\Http\Requests\BaseRequest;
 
 class StoreFakeMediaRequest extends BaseRequest
@@ -26,11 +27,7 @@ class StoreFakeMediaRequest extends BaseRequest
     public function rules()
     {
         return [
-            'file' => ['required', 'file', function ($attribute, $value, $fail) {
-                if (strlen($value->getClientOriginalName()) > 50) {
-                    $fail($attribute . ' نام فایل نباید بیشتر از 50 حرف باشد.');
-                }
-            }],
+            'file' => ['required', 'file', new FileNameSize()],
             'collection_name' => ['string', 'in:' . implode(',', MediaCollectionEnum::getValues())],
             'unique_id' => ['required', 'string', 'size:32'],
             'title' => ['string', 'max:191'],

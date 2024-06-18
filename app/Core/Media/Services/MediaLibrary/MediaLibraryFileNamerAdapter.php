@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Media\Services\MediaLibrary;
 
 use App\Services\Crypto\Contracts\CryptoService;
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\Conversions\Conversion;
 use Spatie\MediaLibrary\Support\FileNamer\DefaultFileNamer;
 
@@ -31,7 +32,7 @@ class MediaLibraryFileNamerAdapter extends DefaultFileNamer
         $cryptoService = resolve(CryptoService::class);
         $encryptedName = $cryptoService->encrypt($originalFileName);
 
-        return urlencode($encryptedName);
+        return Str::substr($this->clearUrlCharacters($encryptedName), 0, 16);
     }
 
     public function conversionFileName(string $fileName, Conversion $conversion): string
@@ -42,7 +43,7 @@ class MediaLibraryFileNamerAdapter extends DefaultFileNamer
         $cryptoService = resolve(CryptoService::class);
         $encryptedName = $cryptoService->encrypt($originalFileName);
 
-        return urlencode($encryptedName) . "-{$conversion->getName()}";
+        return Str::substr($this->clearUrlCharacters($encryptedName) . "-{$conversion->getName()}", 0, 16);
     }
 
     public function responsiveFileName(string $fileName): string
@@ -51,5 +52,10 @@ class MediaLibraryFileNamerAdapter extends DefaultFileNamer
         //
         //        return $cryptoService->encrypt($fileName);
         return $this->originalFileName($fileName);
+    }
+
+    private function clearUrlCharacters(string $fileName): string
+    {
+        return preg_replace('/[^a-zA-Z0-9]/', '', $fileName);
     }
 }
