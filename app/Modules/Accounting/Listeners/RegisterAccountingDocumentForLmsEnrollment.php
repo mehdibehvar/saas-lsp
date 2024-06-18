@@ -24,6 +24,7 @@ use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Foundation\Bus\Dispatchable;
 
@@ -49,7 +50,9 @@ class RegisterAccountingDocumentForLmsEnrollment
 
     public function issuePayDocument(float|int $amount): void
     {
-        $successPayment = CartRepository::successPayment($this->item->cart);
+        $successPayment = $this->item->cart->payments
+            ->where('status', '=', PaymentStatus::PAID)
+            ->first();
         $userMorphClass = $this->user->getMorphClass();
         $gateway        = $successPayment->gateway;
         $paymentAt      = $successPayment->verified_at;

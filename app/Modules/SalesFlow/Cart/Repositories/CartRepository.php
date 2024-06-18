@@ -22,11 +22,4 @@ class CartRepository extends BaseRepository
     {
         return Cart::class;
     }
-
-    public static function successPayment(Cart $cart): ?Payment
-    {
-        return $cart->payments
-            ->where('status', '=', PaymentStatus::PAID)
-            ->first();
-    }
 }
