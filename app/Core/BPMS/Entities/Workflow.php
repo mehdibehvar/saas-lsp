@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -38,6 +38,7 @@ use Illuminate\Support\Carbon;
  * @property int          $id
  * @property int          $workflow_manager
  * @property int          $created_by
+ * @property int          $distribution_manager_id
  * @property string       $name_en
  * @property string       $name_fa
  * @property string       $banner_url
@@ -56,6 +57,7 @@ use Illuminate\Support\Carbon;
  * Relations
  * @property User                         $creator
  * @property User                         $manager
+ * @property User                         $distribution_manager
  * @property Collection<WorkflowState>    $states
  * @property Collection<WorkflowVariable> $variables
  * @property Collection<Task>             $tasks
@@ -64,10 +66,10 @@ use Illuminate\Support\Carbon;
 class Workflow extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
-    use HasFactory;
-    use SoftDeletes;
     use HasAttachment;
+    use HasFactory;
     use InteractsWithCoreMedia;
+    use SoftDeletes;
 
     protected $table = 'bpms_workflows';
 
@@ -98,8 +100,7 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     public function getDistributionPlanOwnerCandidates()
     {
-        if (
-            isset($this->relations['distributionPlanOwnerCandidates'])
+        if (isset($this->relations['distributionPlanOwnerCandidates'])
             && $this->relations['distributionPlanOwnerCandidates']
         ) {
             return $this->relations['distributionPlanOwnerCandidates'];
@@ -109,7 +110,8 @@ class Workflow extends BaseModel implements HasCoreMedia
             ->whereIn('user_id', $this->distribution_plan['owner_candidates'] ?? [])
             ->active()
             ->select(['user_id', 'full_name'])
-            ->get();
+            ->get()
+        ;
 
         return $this->relations['distributionPlanOwnerCandidates'];
     }
@@ -121,7 +123,6 @@ class Workflow extends BaseModel implements HasCoreMedia
                 ($this->distribution_plan['algorithm_1'] ?? false)
                 || ($this->distribution_plan['algorithm_2'] ?? false)
             )
-            && ($this->distribution_plan['owner_candidates'] ?? false)
             && ($this->distribution_plan['hours'] ?? false);
     }
 
@@ -150,7 +151,6 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     public function errorMessagesVariablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
     {
-
         return $this->variables
             ->when($isClientSide, static function ($query) use ($isClientSide) {
                 return $query->where('display_in_client_form', '=', $isClientSide);
@@ -172,7 +172,7 @@ class Workflow extends BaseModel implements HasCoreMedia
             return false;
         }
 
-        [$start, $end] = explode('-', $timeToCall);
+        list($start, $end) = explode('-', $timeToCall);
         foreach ($this->distribution_plan['hours'] as $day) {
             if (!isset($day['status']) || 1 !== $day['status']) {
                 continue;
@@ -193,6 +193,11 @@ class Workflow extends BaseModel implements HasCoreMedia
     public function manager(): BelongsTo
     {
         return $this->belongsTo(User::class, 'workflow_manager');
+    }
+
+    public function distributionManager(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'distribution_manager_id');
     }
 
     public function states(): HasMany

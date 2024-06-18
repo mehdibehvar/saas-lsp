@@ -106,7 +106,6 @@ export const dumpMessages = (
     position = 'top-left',
     top = 40
 ) => {
-    console.log(messages)
     if (messages.errors !== undefined) {
         dumpMessages(messages.errors, type, ttl, position, top);
     } else if (messages.text !== undefined) {
