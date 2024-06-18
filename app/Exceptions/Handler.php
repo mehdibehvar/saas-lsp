@@ -88,7 +88,7 @@ class Handler extends ExceptionHandler
      * @return HttpJsonResponse|ResponseAlias
      * @throws Throwable
      */
-    public function render($request, Throwable $e): ResponseAlias|HttpJsonResponse
+    public function render($request, Throwable $e): ResponseAlias|HttpJsonResponse|AnonymousResourceCollection|RedirectResponse|Response
     {
         $debugInfo = config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [];
 
