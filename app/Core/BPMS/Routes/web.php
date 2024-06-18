@@ -54,14 +54,19 @@ Route::prefix('core/bpms/workflow')
             ->can('viewAny', Workflow::class)
             ->name('globallySearch')
         ;
-    })
-;
 
-Route::prefix('core/bpms/crm')
-    ->name('bpms.workflow.')
-    ->group(static function (): void {
         Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
             ->name('timeline')
+        ;
+
+        Route::get('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistributionScreen'])
+            ->can('distributionTasks', Workflow::class . ',workflow')
+            ->name('manualDistributionScreen')
+        ;
+
+        Route::post('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistribution'])
+            ->can('distributionTasks', Workflow::class . ',workflow')
+            ->name('manualDistribution')
         ;
     })
 ;

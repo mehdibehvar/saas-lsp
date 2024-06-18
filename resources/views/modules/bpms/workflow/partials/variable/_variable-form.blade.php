@@ -97,25 +97,3 @@
         </div>
     </div>
 </form>
-
-@push('scripts')
-    <script type="module">
-        $(document).ready(function () {
-            $('.workflow-variable-type').each(function (index, elm) {
-                if($(elm).val() == 'select') {
-                    $(elm).closest('form').find('.select-choices').removeClass('d-none');
-                }
-            })
-        })
-        $(document).on('change', '.workflow-variable-type', function () {
-            let _this = $(this),
-                form = _this.closest('form')
-
-            if(_this.val() == 'select') {
-                form.find('.select-choices').removeClass('d-none')
-            }else {
-                form.find('.select-choices').addClass('d-none')
-            }
-        })
-    </script>
-@endpush

@@ -24,7 +24,7 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 class LocationSearchCriteria implements CriteriaInterface
 {
     public function __construct(
-        private readonly ?string $searchKey = null
+        private ?string $searchKey = null
     ) {
     }
 

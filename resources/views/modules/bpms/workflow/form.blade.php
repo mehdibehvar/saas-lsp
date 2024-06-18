@@ -24,3 +24,6 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
+@push('scripts')
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-form.js')}}" type="module"></script>
+@endpush

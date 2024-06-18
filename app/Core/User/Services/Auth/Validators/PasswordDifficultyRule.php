@@ -39,10 +39,6 @@ class PasswordDifficultyRule implements DataAwareRule, InvokableRule
      */
     public function __invoke($attribute, $value, $fail): void
     {
-        if (!$this->needDificulty()) {
-            return;
-        }
-
         $check = preg_match('/'.$this->getRegex().'/', $value) > 0;
 
         if (!$check) {
@@ -62,16 +58,6 @@ class PasswordDifficultyRule implements DataAwareRule, InvokableRule
         $this->data = $data;
 
         return $this;
-    }
-
-    private function needDificulty(): bool
-    {
-        return
-            (
-                !isset($this->data['auth_type'])
-                && 'password' !== AuthUtilities::keyType($this->data['unique_key'])
-            )
-            || 'password' !== $this->data['auth_type'];
     }
 
     private function getRegex()

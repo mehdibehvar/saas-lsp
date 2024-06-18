@@ -22,31 +22,31 @@ stages:
 ##                            Merge Pipeline                                    ##
 ##################################################################################
 
+Run App Container:
+  stage: LinterMergeRequest
+  before_script:
+    - (docker stop node_$CI_PIPELINE_ID && docker rm app_$CI_PIPELINE_ID) || echo "There is no app_$CI_PIPELINE_ID container."
+  script:
+    - docker run -d -t --name app_$CI_PIPELINE_ID --restart unless-stopped -u $(id -u):$(id -g) -e SERVICE_NAME=app_$CI_PIPELINE_ID -e SERVICE_TAGS=local -e CONTAINER_ROLE=app -w /var/www -v $(pwd):/var/www  -v $(pwd)/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini lsp_base_image:latest
+    - docker exec -u root -t app_$CI_PIPELINE_ID chown -R $(id -u):$(id -g) "/.composer"
+    - docker exec -u root -t app_$CI_PIPELINE_ID mkdir "/.cache"
+    - docker exec -u root -t app_$CI_PIPELINE_ID chown -R $(id -u):$(id -g) "/.cache"
+    - docker exec -t app_$CI_PIPELINE_ID composer install
+  rules:
+    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+  tags:
+    - planet_develop_merge
+
 Run Node Container:
   stage: LinterMergeRequest
+  needs:
+    - job: Run App Container
   before_script:
     - (docker stop node_$CI_PIPELINE_ID && docker rm node_$CI_PIPELINE_ID) || echo "There is no node_$CI_PIPELINE_ID container."
   script:
     - docker run -d -t --name node_$CI_PIPELINE_ID -v $(pwd):/var/www -w /var/www node:lts-alpine
     - docker exec -t node_$CI_PIPELINE_ID npm install
     - docker exec -t node_$CI_PIPELINE_ID npm run build
-  rules:
-    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
-  tags:
-    - planet_develop_merge
-
-Run App Container:
-  stage: LinterMergeRequest
-  needs:
-    - job: Run Node Container
-  before_script:
-    - (docker stop node_$CI_PIPELINE_ID && docker rm app_$CI_PIPELINE_ID) || echo "There is no app_$CI_PIPELINE_ID container."
-  script:
-    - docker run -d -t --name app_$CI_PIPELINE_ID --restart unless-stopped -u ${UID}:$(id -g) -e SERVICE_NAME=app_$CI_PIPELINE_ID -e SERVICE_TAGS=local -e CONTAINER_ROLE=app -w /var/www -v $(pwd):/var/www  -v $(pwd)/docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini lsp_base_image:latest
-    - docker exec -u root -t app_$CI_PIPELINE_ID chown -R ${UID}:$(id -g) "/.composer"
-    - docker exec -u root -t app_$CI_PIPELINE_ID mkdir "/.cache"
-    - docker exec -u root -t app_$CI_PIPELINE_ID chown -R ${UID}:$(id -g) "/.cache"
-    - docker exec -t app_$CI_PIPELINE_ID composer install
   rules:
     - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
   tags:
@@ -483,8 +483,12 @@ Fresh Deploy (DEV):
   tags:
     - planet_develop_fresh
   before_script:
-    - docker compose down --volumes --remove-orphans
+    - docker compose down --volumes --remove-orphans || echo 'Nothing to kill'
     - git clean -fddx
+    - git reset --hard
+    - git add --all
+    - git stash
+    - git stash clear
     - chmod +x pre_config.sh
     - ./pre_config.sh
     - sed -i 's|lsp|develop_fresh|g' .env
@@ -493,16 +497,22 @@ Fresh Deploy (DEV):
     - sed -i 's|WEBSERVER_HTTP_PORT=8080|WEBSERVER_HTTP_PORT=8585|g' .env
     - sed -i 's|WEBSERVER_HTTPS_PORT=4433|WEBSERVER_HTTPS_PORT=8433|g' .env
     - sed -i 's|PHPMYADMIN_PORT=8081|PHPMYADMIN_PORT=8085|g' .env
+    - sed -i "s|UID=1000|UID=$(id -u)|g" .env
+    - sed -i "s|GID=1000|GID=$(id -g)|g" .env
     - sed -i 's|FORWARD_REDIS_PORT=6379|FORWARD_REDIS_PORT=6385|g' .env
     - docker compose up -d && sleep 10
   script:
+    - docker compose exec -u root -T app chown -R $(id -u):$(id -g) "/.composer"
+    - docker compose exec -u root -T app mkdir "/.cache"
+    - docker compose exec -u root -T app chown -R $(id -u):$(id -g) "/.cache"
+    - docker compose exec -T app composer install
+    - docker compose exec -u root -T node mkdir "/.npm"
+    - docker compose exec -u root -T node chown -R $(id -u):$(id -g) "/.npm"
     - docker compose exec -T node npm install
     - docker compose exec -T node npm run build
-    - docker compose exec -u root -T app chown -R ${UID}:$(id -g) "/.composer"
-    - docker compose exec -u root -T app mkdir "/.cache"
-    - docker compose exec -u root -T app chown -R ${UID}:$(id -g) "/.cache"
-    - docker compose exec -T app composer install
+    - docker compose exec -u root -T app chown -R $(id -u):$(id -g) "/var/www"
     - docker compose exec -T app php artisan key:generate
-    - docker compose exec -T app php artisan init:project 
+    - docker compose exec -T app php artisan init:project
   after_script:
     - docker compose ps
+

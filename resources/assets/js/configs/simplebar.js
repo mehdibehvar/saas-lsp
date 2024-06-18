@@ -1,6 +1,12 @@
-import SimpleBar from 'simplebar'; // or "import SimpleBar from 'simplebar';" if you want to use it manually.
+import SimpleBar from 'simplebar';
 import 'simplebar/dist/simplebar.css';
 
-$(function () {
-    new SimpleBar(document.getElementById('simplebar'));
-})
+$(document).ready(function () {
+    // پیدا کردن تمام عناصر با ویژگی data-simplebar
+    const simplebarElements = document.querySelectorAll('[data-simplebar]');
+
+    // اعمال SimpleBar به تمام عناصر پیدا شده
+    simplebarElements.forEach(element => {
+        new SimpleBar(element);
+    });
+});
