@@ -5,7 +5,7 @@ import CKEditor from "@ckeditor/ckeditor5-vue";
 import Toast, { useToast } from "vue-toastification";
 import "./custom-toast-style.scss";
 import PrimeVue from "primevue/config";
-import { createPinia, PiniaVuePlugin } from "pinia";
+import { createPinia } from "pinia";
 import "primevue/resources/themes/saga-blue/theme.css";
 import "primevue/resources/primevue.min.css";
 import "primeicons/primeicons.css";
@@ -19,7 +19,7 @@ const vtoastOptions = {
     closeOnClick: true,
     pauseOnFocusLoss: true,
     pauseOnHover: true,
-    draggable: true,
+    draggable: false,
     draggablePercent: 0.6,
     showCloseButtonOnHover: false,
     hideProgressBar: true,
