@@ -262,11 +262,17 @@ abstract class BaseRepository extends BaseRepo
         } elseif ($query instanceof Builder) {
             $columns = $query->getModel()->getConnection()->getSchemaBuilder()->getColumnListing($query->getModel()->getTable());
 
-            foreach ($columns as $column) {
-                $value = $query->getModel()->getAttribute($column);
-                if (is_string($value)) {
-                    $query->where($column, html_anti_xss($value));
+            $mustReplace = false;
+            foreach ($columns as $key => $column) {
+                $secCol = html_anti_xss($column);
+                $columns[$key] = $secCol;
+                if($secCol !== $column) {
+                    $mustReplace = true;
                 }
+            }
+
+            if($mustReplace) {
+                $query->select($columns);
             }
         }
 
