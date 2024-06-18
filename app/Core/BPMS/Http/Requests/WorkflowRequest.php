@@ -47,4 +47,16 @@ class WorkflowRequest extends BaseRequest
             'distribution_plan.hours.*.end'             => 'nullable|numeric|min:0|max:23',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'distribution_plan.required' => 'برنامه توزیع را تنظیم کنید',
+            'distribution_plan.algorithm_1.required' => 'الگوریتم اول توزیع را مشخص کنید',
+            'distribution_plan.distribution_manager.exists' => 'مسئول توزیع اشتباه انتخاب شده است',
+            'distribution_plan.owner_candidates.required' => 'دریافت کنندگان مجاز را مشخص کنید',
+            'distribution_plan.redistribution_per_hour.required' => 'مقدار ارجاع به دیگری در صورت به تاخیر افتاده تسک را مشخص کنید',
+            'distribution_plan.propagation_delay.required' => 'مقدار تاخیر در توزیع تسک را مشخص کنید',
+        ];
+    }
 }
