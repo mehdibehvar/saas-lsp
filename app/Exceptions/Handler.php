@@ -28,6 +28,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response as ResponseAlias;
+use Illuminate\Validation\ValidationException;
 use Sentry\Laravel\Integration;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -95,6 +96,7 @@ class Handler extends ExceptionHandler
         return match (true) {
             $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
             $e instanceof ValidateException => $this->handleValidateException($request, $e),
+            $e instanceof ValidationException => $this->handleValidationException($request, $e),
             $e instanceof NotFoundHttpException
             && $request->is('api/*') => $this->handleHttpNotFoundException(),
             $e instanceof ModelNotFoundException
@@ -141,6 +143,25 @@ class Handler extends ExceptionHandler
         }
 
         return back()->withErrors($exception->getErrors());
+    }
+
+    /**
+     * Handle Validation exceptions.
+     *
+     * @param Request $request
+     * @param ValidationException $exception
+     * @return HttpJsonResponse|RedirectResponse
+     */
+    protected function handleValidationException(Request $request, ValidationException $exception):
+    HttpJsonResponse|RedirectResponse
+    {
+        if ($request->ajax() || $request->is('api/*')) {
+            $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
+
+            return $response->unprocessableEntity($exception->getMessage());
+        }
+
+        return back()->withErrors($exception->getMessage());
     }
 
     /**
