@@ -18,6 +18,10 @@ services:
             SERVICE_TAGS: ${APP_ENV}
             CONTAINER_ROLE: app
         working_dir: /var/www
+        links:
+            -   db
+        depends_on:
+            -   db
         volumes:
             - ./:/var/www
             - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
