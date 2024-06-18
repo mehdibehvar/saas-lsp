@@ -50,7 +50,8 @@ class GloballyRouteAccessor extends BaseVerifier
         'v3.auth.auth',
         'cms.hook.download',
         'lottory.start',
-        'core.location.city.getForSelect'
+        'core.location.city.getForSelect',
+        'horizon.index'
     ];
 
     public function __construct()
