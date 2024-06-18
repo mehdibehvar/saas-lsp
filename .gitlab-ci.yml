@@ -59,9 +59,9 @@ Run Node Container:
   before_script:
     - (docker stop node_$CI_PIPELINE_ID && docker rm node_$CI_PIPELINE_ID) || echo "There is no node_$CI_PIPELINE_ID container."
   script:
+    - docker run -d -t --name node_$CI_PIPELINE_ID -u $(id -u):$(id -g) -v $(pwd):/var/www -w /var/www node:lts-alpine && sleep 10
     - docker compose exec -u root -T node_$CI_PIPELINE_ID mkdir "/.npm"
     - docker compose exec -u root -T node_$CI_PIPELINE_ID chown -R $(id -u):$(id -g) "/.npm"
-    - docker run -d -t --name node_$CI_PIPELINE_ID -u $(id -u):$(id -g) -v $(pwd):/var/www -w /var/www node:lts-alpine
     - docker exec -t node_$CI_PIPELINE_ID npm install
     - docker exec -t node_$CI_PIPELINE_ID npm run build
   rules:
