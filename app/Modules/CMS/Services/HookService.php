@@ -73,7 +73,7 @@ class HookService
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $this->hookDTO->getUniqueId(),
                 entityId: $hook->id,
-                entityType: 'cms_hooks',
+                entityType: $hook->getMorphClass(),
             ));
 
             $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());

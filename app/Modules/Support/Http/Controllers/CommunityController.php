@@ -70,7 +70,7 @@ class CommunityController
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $validator->get('unique_id'),
                 entityId: $community->id,
-                entityType: 'support_communities',
+                entityType: $community->getMorphClass(),
             ));
         }
 //        $fileData = isset($data['icon_image']) ? json_decode($data['icon_image'], true) : null;
