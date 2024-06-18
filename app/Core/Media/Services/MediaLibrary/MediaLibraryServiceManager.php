@@ -34,6 +34,7 @@ use App\Core\Media\DTOs\UpdateMediaDTO;
 use App\Core\Media\Entities\File;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Exceptions\MediaExceptions;
 use App\Core\Media\Repositories\FileModelRepository;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Utilities\MediaFile;
@@ -248,7 +249,7 @@ class MediaLibraryServiceManager implements MediaService
         $destModel = $this->getRealModel($DTO->getDestEntityType(), $DTO->getDestEntityId(), RoleLevel::Editor);
 
         if (!$srcModel || !$destModel) {
-            throw new \Exception('Source or destination model not found');
+            throw MediaExceptions::sourceModelNotFound();
         }
 
         $srcModel->media->each(static function ($media) use ($destModel, $DTO): void {
@@ -415,11 +416,11 @@ class MediaLibraryServiceManager implements MediaService
         $entity = EntitiesMap::getEntity($entityType, $entityId);
 
         if (!$entity) {
-            throw new \Exception('Entity not found');
+            throw MediaExceptions::entityNotFound();
         }
 
         if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), Auth::user())) {
-            throw new \Exception("You don't have access to this module.", Response::HTTP_FORBIDDEN);
+            throw MediaExceptions::moduleAccessDenied();
         }
 
         return $entity;

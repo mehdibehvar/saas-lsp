@@ -116,6 +116,7 @@ class JsonResponse
 
     public function setStatus(int $status): int
     {
+        dd($status);
         return $this->status = $status;
     }
 
