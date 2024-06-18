@@ -98,17 +98,13 @@
         }
     },
     "scripts": {
-        "pre-install-cmd": [
-            "echo $(pwd)/public/build/manifest.json",
-            "ls -a \"$(pwd)/public/build/manifest.json\" && echo 'hello' || (npm install && npm run build)"
-        ],
         "post-autoload-dump": [
             "mkdir -p $(pwd)/bootstrap/cache",
-            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php artisan package:discover --ansi"
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
