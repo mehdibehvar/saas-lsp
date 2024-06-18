@@ -20,11 +20,11 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
         return;
     }
 
-    ajaxForm.form.closest(".wizard-item").hide().fadeOut();
-    const wizard = $(ajaxForm.form.attr("data-wizard"));
-    $(wizard).hide().fadeIn()
-        .css('display', "-webkit-flex")
-        .css('display', "flex");
+    // ajaxForm.form.closest(".wizard-item").hide().fadeOut();
+    // const wizard = $(ajaxForm.form.attr("data-wizard"));
+    // $(wizard).hide().fadeIn()
+    //     .css('display', "-webkit-flex")
+    //     .css('display', "flex");
 
     const fnName = ajaxForm.form.data("after-failed");
     if (fnName && window[fnName]) {
@@ -61,6 +61,11 @@ export const handleErrorAjaxRequest = (tag, response) => {
 
     if (tag.data("after-success") === 'wizard') {
         handleWizard(tag);
+        if (response.response.data.message) {
+            const msg=response.response.data.message;
+            dumpErrors(msg);
+        }
+        return
     }
 
     let fnName = tag.data("after-failed");
@@ -78,10 +83,10 @@ export const handleErrorAjaxRequest = (tag, response) => {
         setTimeout(() => location.replace(response.data.backUrl), 700);
     }
 
-    if (data.action == "replace") {
-        dumpErrors(ERROR_RENDER_MESSAGE);
-        return;
-    }
+    // if (data.action == "replace") {
+    //     dumpErrors(ERROR_RENDER_MESSAGE);
+    //     return;
+    // }
 
     if (response) {
         dumpErrors(response);
