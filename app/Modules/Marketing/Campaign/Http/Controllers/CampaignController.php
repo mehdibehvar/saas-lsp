@@ -88,19 +88,13 @@ class CampaignController
         $defaultCouponType = CouponType::PERCENT->value;
         $coupon            = $campaign->findPrimaryCoupon();
         $shortLinks        = $campaign->shortLinks;
-        $sources           = [];
-        foreach (ShortLinkSource::cases() as $source) {
-            if ($shortLinks->where('source', '=', $source)->first()) {
-                continue;
-            }
-            $sources[] = $source;
-        }
+        $sources           = ShortLinkSource::cases();
 
         $couponEntities = $coupon?->couponEntities()->with('entity')->get();
 
         return WebResponse::view(
             'modules.marketing.campaign.form',
-            compact('defaultCouponType', 'campaign', 'coupon', 'sources', 'couponEntities')
+            compact('defaultCouponType', 'campaign', 'coupon', 'sources', 'couponEntities', 'shortLinks')
         );
     }
 
