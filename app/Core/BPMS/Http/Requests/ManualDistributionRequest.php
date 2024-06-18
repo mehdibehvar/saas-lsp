@@ -31,4 +31,14 @@ class ManualDistributionRequest extends BaseRequest
             'verify'              => 'required|in:on',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'task_ids.required' => 'تسکی برای توزیع انتخاب نکرده اید',
+            'owners.required' => 'دریافت کنندگان را انتخاب کنید',
+            'verify.required' => 'لطفا تیک اطمینان از توزیع را بزنید',
+            'dispatcher_duration.required' => 'بازه زمانی را انتخاب کنید',
+        ];
+    }
 }

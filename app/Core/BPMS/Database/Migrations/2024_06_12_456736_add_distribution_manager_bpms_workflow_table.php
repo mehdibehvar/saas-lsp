@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,12 +21,13 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class() extends Migration {
+return new class () extends Migration {
     public function up(): void
     {
         Schema::table('bpms_workflows', static function (Blueprint $table): void {
             $table->unsignedBigInteger('distribution_manager_id')
                 ->nullable()
+                ->after('workflow_manager')
             ;
             $table->foreign('distribution_manager_id', 'workflow_distribution_manager_id')
                 ->on('users')

@@ -300,7 +300,7 @@ class Task extends BaseModel
         return new Attribute(
             get: function () {
                 if (null === $this->entity) {
-                    return '_';
+                    return null;
                 }
 
                 if ($this->entity_type === (new Product())->getTable()) {

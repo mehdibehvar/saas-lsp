@@ -38,7 +38,7 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
             'user_avatar'      => $this->resource?->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg'),
             'entity_title'     => $this->resource->entity_title,
             'entity_thumbnail' => $this->getEntityThumbnail(),
-            'entity_price'     => $this->resource->entity_price,
+            'entity_price'     => $this->resource->entity_price ?? '-',
             'source'           => $this->getSource(),
         ];
     }

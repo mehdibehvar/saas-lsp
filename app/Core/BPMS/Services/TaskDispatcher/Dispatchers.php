@@ -52,7 +52,7 @@ enum Dispatchers: string
             self::LastFollowerInTheLastMonth => 'آخرین فرد پیگیری کننده در یک ماه اخیر',
             self::LastFollowerInTheLastWeek  => 'آخرین فرد پیگیری کننده در یک هفته اخیر',
             self::MostIdleEmployee           => 'خلوت ترین فرد',
-            self::Manual                     => 'ارسال به مسئول توزیع',
+            self::Manual                     => 'ارسال مستقیم به مسئول توزیع',
             self::Random                     => 'توزیع رندم',
         };
     }
