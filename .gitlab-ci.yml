@@ -22,23 +22,8 @@ stages:
 ##                            Merge Pipeline                                    ##
 ##################################################################################
 
-Run Node Container:
-  stage: LinterMergeRequest
-  before_script:
-    - (docker stop node_$CI_PIPELINE_ID && docker rm node_$CI_PIPELINE_ID) || echo "There is no node_$CI_PIPELINE_ID container."
-  script:
-    - docker run -d -t --name node_$CI_PIPELINE_ID -v $(pwd):/var/www -w /var/www node:lts-alpine
-    - docker exec -t node_$CI_PIPELINE_ID npm install
-    - docker exec -t node_$CI_PIPELINE_ID npm run build
-  rules:
-    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
-  tags:
-    - planet_develop_merge
-
 Run App Container:
   stage: LinterMergeRequest
-  needs:
-    - job: Run Node Container
   before_script:
     - (docker stop node_$CI_PIPELINE_ID && docker rm app_$CI_PIPELINE_ID) || echo "There is no app_$CI_PIPELINE_ID container."
   script:
@@ -47,6 +32,21 @@ Run App Container:
     - docker exec -u root -t app_$CI_PIPELINE_ID mkdir "/.cache"
     - docker exec -u root -t app_$CI_PIPELINE_ID chown -R ${UID}:$(id -g) "/.cache"
     - docker exec -t app_$CI_PIPELINE_ID composer install
+  rules:
+    - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+  tags:
+    - planet_develop_merge
+
+Run Node Container:
+  stage: LinterMergeRequest
+  needs:
+    - job: Run App Container
+  before_script:
+    - (docker stop node_$CI_PIPELINE_ID && docker rm node_$CI_PIPELINE_ID) || echo "There is no node_$CI_PIPELINE_ID container."
+  script:
+    - docker run -d -t --name node_$CI_PIPELINE_ID -v $(pwd):/var/www -w /var/www node:lts-alpine
+    - docker exec -t node_$CI_PIPELINE_ID npm install
+    - docker exec -t node_$CI_PIPELINE_ID npm run build
   rules:
     - if: '$CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop" && $CI_PIPELINE_SOURCE == "merge_request_event"'
   tags:
@@ -503,6 +503,6 @@ Fresh Deploy (DEV):
     - docker compose exec -u root -T app chown -R ${UID}:$(id -g) "/.cache"
     - docker compose exec -T app composer install
     - docker compose exec -T app php artisan key:generate
-    - docker compose exec -T app php artisan init:project 
+    - docker compose exec -T app php artisan init:project
   after_script:
     - docker compose ps

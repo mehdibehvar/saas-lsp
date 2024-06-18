@@ -9,7 +9,7 @@ services:
             context: ./
             dockerfile: Dockerfile
         image: lsp_base_image:latest
-        container_name: app
+        container_name: ${CONTAINER_NAME}_app
         restart: unless-stopped
         tty: true
         user: "${UID}:${GID}"
@@ -22,11 +22,11 @@ services:
             - ./:/var/www
             - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
         networks:
-            - app-network
+            - app_network
 
     webserver:
         image: nginx:1.22
-        container_name: webserver
+        container_name: ${CONTAINER_NAME}_webserver
         restart: unless-stopped
         tty: true
         ports:
@@ -38,11 +38,11 @@ services:
             - ./:/var/www
             - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
         networks:
-            - app-network
+            - app_network
 
     db:
         image: mysql:latest
-        container_name: db
+        container_name: ${CONTAINER_NAME}_db
         restart: unless-stopped
         tty: true
         #       ports:
@@ -59,11 +59,11 @@ services:
             - ~/.dockertmp/lsp/mysql:/var/lib/mysql/
             - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
         networks:
-            - app-network
+            - app_network
 
     phpmyadmin:
         image: phpmyadmin:latest
-        container_name: phpmyadmin
+        container_name: ${CONTAINER_NAME}_phpmyadmin
         restart: always
         links:
             - db
@@ -80,32 +80,32 @@ services:
         volumes:
             - ./docker/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
         networks:
-            - app-network
+            - app_network
 
     redis:
         image: redis:latest
-        container_name: redis
+        container_name: ${CONTAINER_NAME}_redis
         restart: always
         ports:
             - "${FORWARD_REDIS_PORT:-6379}:6379"
         networks:
-            - app-network
+            - app_network
 
     supervisor:
         build:
             context: ./docker
             dockerfile: ./supervisor/Dockerfile
-        container_name: supervisor
+        container_name: ${CONTAINER_NAME}_supervisor
         restart: always
         volumes:
             - ./:/var/www
             - ./supervisor.conf:/etc/supervisor/conf.d/supervisord.conf
         networks:
-            - app-network
+            - app_network
 
     node:
         image: node:lts-alpine
-        container_name: node
+        container_name: ${CONTAINER_NAME}_node
         tty: true
         volumes:
             - ./:/var/www
@@ -113,10 +113,10 @@ services:
         links:
             - app
         networks:
-            - app-network
+            - app_network
 
 networks:
-    app-network:
+    app_network:
         driver: bridge
 volumes:
     dbdata:
