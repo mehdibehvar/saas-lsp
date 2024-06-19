@@ -106,7 +106,7 @@ class UserActionController
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp    = TemporaryCode::new($input, Auth::user()->id);
+        $otp    = TemporaryCode::new($input, Auth::id());
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
 
         if (false === $isSent) {

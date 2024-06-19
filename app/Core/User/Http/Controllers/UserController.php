@@ -151,7 +151,7 @@ class UserController extends Controller
         if (!Auth::user()) {
             return WebResponse::redirect('auth.login');
         }
-        session()->put('login_as_yourself', Auth::user()->id);
+        session()->put('login_as_yourself', Auth::id());
 
         Auth::logout();
 

@@ -34,7 +34,7 @@ class FollowupController
         $nextFollowupDate = $validator->get('next_followup_date');
         $nextFollowupDate = $nextFollowupDate !== null ? Carbon::parse($nextFollowupDate) : null;
         $followupDTO = new FollowupDTO(FollowupType::Followup);
-        $followupDTO->creatorId = Auth::user()->id;
+        $followupDTO->creatorId = Auth::id();
         $followupDTO->stateId = $validator->get('state');
         $followupDTO->result = $validator->get('result');
         $followupDTO->channel = FollowupChannel::from($validator->get('channel'));
@@ -55,7 +55,7 @@ class FollowupController
         $validator = FollowupReferValidator::validateOrFail($request->all());
 
         $followupDTO = new FollowupDTO(FollowupType::Refer);
-        $followupDTO->creatorId = Auth::user()->id;
+        $followupDTO->creatorId = Auth::id();
         $followupDTO->result = $validator->get('result');
         $followupDTO->successProbability = SuccessProbability::from($validator->get('success_probability'));
         $followupDTO->nextFollowupDate = Carbon::parse($validator->get('next_followup_date'));
@@ -115,7 +115,7 @@ class FollowupController
     {
         $validator = FollowupSendMessageValidator::validateOrFail($request->all());
         $followupDTO = new FollowupDTO(FollowupType::Notice);
-        $followupDTO->creatorId = Auth::user()->id;
+        $followupDTO->creatorId = Auth::id();
         $followupDTO->channel = FollowupChannel::from($validator->get('channel'));
         $followupDTO->payload->addItem('content', $validator->get('content'));
         $followupDTO->payload->addItem('email_title', $validator->get('email_title'));

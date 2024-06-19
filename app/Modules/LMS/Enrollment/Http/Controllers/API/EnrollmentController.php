@@ -66,7 +66,7 @@ class EnrollmentController extends Controller
     {
         $enrollments = Enrollment::query()
             ->where('entity_type', (new Product())->getMorphClass())
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->whereNull('refunded_at')
             ->where('is_active', true)
             ->orderByDesc('last_log_date')
@@ -106,7 +106,7 @@ class EnrollmentController extends Controller
         }
 
         $product = $productItem->product;
-        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if ($enrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,
@@ -124,7 +124,7 @@ class EnrollmentController extends Controller
     {
         $enrollment = Enrollment::query()
             ->where('id', $id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->firstOrFail();
 
         $chapterService = (new ProductItemNavigationService());
@@ -137,7 +137,7 @@ class EnrollmentController extends Controller
     {
         $enrollment = Enrollment::query()
             ->where('id', $id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->firstOrFail();
 
         $type = EnrollmentLogType::Completed;

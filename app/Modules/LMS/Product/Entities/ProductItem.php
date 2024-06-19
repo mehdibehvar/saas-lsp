@@ -193,7 +193,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function currentUserNotes()
     {
-        return $this->userNotes(Auth::user()->id);
+        return $this->userNotes(Auth::id());
     }
 
     public function togglePublish(): void
@@ -329,7 +329,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->where('product_item_id', $this->id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->first()
             ?->progress_percent ?? 0;
     }
@@ -475,7 +475,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function log(): HasOne
     {
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
-            ->where('user_id', Auth::user()->id);
+            ->where('user_id', Auth::id());
     }
 
     public function enrollmentLog(): HasOne

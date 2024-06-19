@@ -81,7 +81,7 @@ class BrandController extends BaseAdminAPIController
             DB::beginTransaction();
 
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
-            $brandService->setUserId(Auth::user()->id);
+            $brandService->setUserId(Auth::id());
             $model = $brandService->save();
 
             DB::commit();
@@ -105,7 +105,7 @@ class BrandController extends BaseAdminAPIController
             DB::beginTransaction();
 
             $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
-            $brandService->setUserId(Auth::user()->id);
+            $brandService->setUserId(Auth::id());
             $model = $brandService->save();
 
             DB::commit();

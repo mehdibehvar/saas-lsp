@@ -16,7 +16,7 @@ class UserParticipateQuizForm extends Component
     public function render()
     {
         $quiz = $this->quiz;
-        $isUserParticipated = $quiz->isUserParticipated(Auth::user()->id);
+        $isUserParticipated = $quiz->isUserParticipated(Auth::id());
         $questions = $quiz->questions()
             ->with(['attachments', 'answers', 'answers.user'])
             ->orderBy('created_at')

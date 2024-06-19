@@ -179,7 +179,7 @@ class AuthController
         $backUrl = $request->cookie(self::panelLogoutReferer) ?? (client_url() ?? $referer);
         remove_shared_cookie(self::panelLogoutReferer);
 
-        if (Auth::user()->id) {
+        if (Auth::id()) {
             AuthManager::passwordProvider()->logout();
         } else {
             $authStore->forget();

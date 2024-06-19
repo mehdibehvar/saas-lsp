@@ -19,7 +19,7 @@ class UserRichCollector extends RichCollector
     public function courses(Request $request, array $data): void
     {
         $enrollments = Enrollment::query()
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->whereNull('refunded_at')
             ->paginate($data['per_page'] ?? config('pagination.default_per_page'));
 
@@ -44,9 +44,9 @@ class UserRichCollector extends RichCollector
     public function stats(Request $request): void
     {
         $stats = [
-            'courses_count' => Enrollment::where('user_id', Auth::user()->id)->count(),
-            'questions_count' => Topic::where('creator_id', Auth::user()->id)->count(),
-            'comments_count' => Comment::where('author_id', Auth::user()->id)->count(),
+            'courses_count' => Enrollment::where('user_id', Auth::id())->count(),
+            'questions_count' => Topic::where('creator_id', Auth::id())->count(),
+            'comments_count' => Comment::where('author_id', Auth::id())->count(),
             'days_with_7learn' => Carbon::parse(Auth::gaurd(AuthConfig::$authGuard)->user()->created_at)->diffInDays(Carbon::now()),
         ];
 

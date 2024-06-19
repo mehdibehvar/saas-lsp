@@ -181,7 +181,7 @@ class ProductRichCollector extends RichCollector
 
     public function chapterStats(Request $request, array $data)
     {
-        $userId = Auth::user()->id;
+        $userId = Auth::id();
         $product = Product::find($data['product_id']);
         $productItem = ProductItem::find($data['chapter_id']);
         $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
