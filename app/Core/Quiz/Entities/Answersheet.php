@@ -70,7 +70,7 @@ class Answersheet extends BaseModel
         return Answersheet::query()
             ->updateOrCreate([
                 'quiz_id' => $quiz->id,
-                'user_id' => Auth::user()->id,
+                'user_id' => Auth::id(),
             ], [
                 'status' => AnswersheetStatus::Inprogress,
                 'ends_at' => now(),

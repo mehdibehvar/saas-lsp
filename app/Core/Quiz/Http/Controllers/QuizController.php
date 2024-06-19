@@ -64,7 +64,7 @@ class QuizController
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
                 [
                     'is_wrapper' => $data['is_wrapper'] ?? (!$entityId ? 1 : 0),
-                    'created_by' => Auth::user()->id,
+                    'created_by' => Auth::id(),
                     'type' => $data['type'] ?? QuizType::Hybrid->value,
                 ]
             )->fresh();

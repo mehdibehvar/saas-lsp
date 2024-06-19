@@ -22,7 +22,7 @@ class AutoActionController
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $action->created_by = Auth::user()->id;
+        $action->created_by = Auth::id();
         $action->event_id = $data['event'];
         $action->entity_type = $data['entity_type'];
         $action->entity_id = $data['entity_id'];

@@ -72,7 +72,7 @@ class QuickbarLinkControllers
             $quickbarLink->is_custom_link = true;
         }
 
-        $quickbarLink->user_id = Auth::user()->id;
+        $quickbarLink->user_id = Auth::id();
         $quickbarLink->icon_class = $class;
         $quickbarLink->title = $title;
         $quickbarLink->url = $url;

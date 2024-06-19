@@ -86,7 +86,7 @@ class ThemeController
             'base_gutter', 'btn_radius', 'input_radius', 'sidebar_accordion_links_radius',
         ]);
 
-        $theme->created_by   = Auth::user()->id;
+        $theme->created_by   = Auth::id();
         $theme->name_en      = $data['name_en'];
         $theme->name_fa      = $data['name_fa'];
         $theme->mode         = $data['mode'];
