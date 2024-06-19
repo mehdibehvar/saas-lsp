@@ -50,15 +50,15 @@ class GatewayController
 
     public function createOrUpdate(Gateway $gateway, Request $request)
     {
-        $validator = GatewayValidator::validateOrFail($request->all());
+        $validator          = GatewayValidator::validateOrFail($request->all());
         $gateway->name_en   = $validator->get('name_en');
         $gateway->name_fa   = $validator->get('name_fa');
         $gateway->driver    = $validator->get('driver');
-        $gateway->is_active = $validator->get('is_active', false);
+        $gateway->is_active = $validator->get('is_active', false) ? 1 : 0;
         $gateway->auth_info = $validator->get('auth_info');
         $gateway->auth_info->add(
             'isInstallmentPaymentAvailable',
-            ($isInstallmentPaymentAvailable = (bool) $validator->get('isInstallmentPaymentAvailable', false))
+            $isInstallmentPaymentAvailable = (bool) $validator->get('isInstallmentPaymentAvailable', false)
         );
         $gateway->auth_info->add(
             'isDiscountAvailable',
@@ -83,7 +83,9 @@ class GatewayController
     public function setDefault(Gateway $gateway)
     {
         // TODO: It is not possible to select the Snap gateway as the default gateway.
-        Gateway::query()->update(['is_default' => 0]);
+        Gateway::query()->update([
+            'is_default' => 0,
+        ]);
 
         $gateway->is_default = true;
         $gateway->save();

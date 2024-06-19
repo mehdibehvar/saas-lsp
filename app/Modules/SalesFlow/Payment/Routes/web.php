@@ -74,7 +74,7 @@ Route::prefix('salesflow/payment')
         ;
 
         Route::post('{payment}/{cart_item}/cancel-item-snap-pay', [SnapPayController::class, 'cancelItemSnapPay'])
-            ->can('cancelItemSnapPay', 'payment')
+            ->can('cancelItemSnapPay', Payment::class . ',payment,cart_item')
             ->name('updateSnapPay')
         ;
     })
