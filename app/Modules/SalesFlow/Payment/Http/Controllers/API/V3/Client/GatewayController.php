@@ -46,14 +46,14 @@ class GatewayController extends BaseClientAPIController
 
     public function snapPayEligible(Request $request)
     {
-        $amount = $request->get('amount');
+        $amount = (int) $request->get('amount');
 
         try {
             $response = resolve(EligiblePayment::class)->sendRequest($amount);
-        } catch (SnapPayException $e) {
-            return $this->response->failed($e->getMessage());
-        } catch (\Exception|GuzzleException $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        } catch (SnapPayException $exception) {
+            return $this->response->failed($exception->getMessage());
+        } catch (\Exception|GuzzleException $exception) {
+            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
 
             return $this->response->failed(self::NOT_POSSIBLE_TO_PAY_IN_INSTALLMENTS);
         }
