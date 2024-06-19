@@ -108,7 +108,7 @@ const handleAjaxRequest = async (tag) => {
         if (response.status) {
             handleSuccessAjaxRequest(tag, response, isVThree);
         } else {
-            handleErrorAjaxRequest(tag, response);
+            handleErrorAjaxRequest(tag, response, isVThree);
         }
     } catch (error) {
         console.error(error);
