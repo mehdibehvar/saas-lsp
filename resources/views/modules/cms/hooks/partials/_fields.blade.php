@@ -5,7 +5,7 @@
                 <i class="{{ $field['icon'] }}"></i>
                 <span class="ms-2 fw-700">{{ $field['label'] }}</span>
                 <input type="hidden" class="switch" name="" value="false">
-                <input type="checkbox" class="switch me-auto" name="{{ $name }}-field"
+                <input type="checkbox" class="switch me-auto" name="{{ $name }}"
                        value="{{$field['default_value']}}"
                        {{
                             isset($transformer['hook']->fields['inputs'])
