@@ -1,15 +1,37 @@
 document.addEventListener('DOMContentLoaded', function() {
-    const drawerSection = document.querySelector('.drawer-section');
-    const drawerSectionBtn = document.querySelector('.drawer-section-btn');
+    var drawerSection = document.querySelector('.drawer-section');
+    var drawerSectionBtn = document.querySelector('.drawer-section-btn');
 
-    drawerSectionBtn.addEventListener('click', function(event) {
-        event.stopPropagation(); // جلوگیری از بسته شدن فوری دراور
-        drawerSection.classList.toggle('active');
-    });
+    if (drawerSectionBtn && drawerSection) {
+        addClickEvent(drawerSectionBtn, function(event) {
+            event.stopPropagation(); // جلوگیری از بسته شدن فوری دراور
+            toggleDrawerSection(drawerSection);
+        });
 
-    document.addEventListener('click', function(event) {
-        if (!drawerSection.contains(event.target) && !drawerSectionBtn.contains(event.target)) {
-            drawerSection.classList.remove('active');
+        addClickEvent(document, function(event) {
+            if (!isClickInsideElement(event, drawerSection) && !isClickInsideElement(event, drawerSectionBtn)) {
+                closeDrawerSection(drawerSection);
+            }
+        });
+    }
+
+    function toggleDrawerSection(element) {
+        toggleClass(element, 'active');
+    }
+
+    function closeDrawerSection(element) {
+        removeClass(element, 'active');
+    }
+
+    function addClickEvent(element, handler) {
+        if (element.addEventListener) {
+            element.addEventListener('click', handler);
+        } else if (element.attachEvent) {
+            element.attachEvent('onclick', handler);
         }
-    });
+    }
+
+    function isClickInsideElement(event, element) {
+        return element.contains(event.target);
+    }
 });
