@@ -130,7 +130,7 @@ class UserController extends Controller
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $validator->get('unique_id'),
                 entityId: $createdUser->id,
-                entityType: 'users'
+                entityType: $createdUser->getMorphClass()
             ));
         }
 

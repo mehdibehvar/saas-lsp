@@ -62,8 +62,8 @@ class MenuProcessor
                     [
                         'title' => 'فایل منیجر',
                         'icon' => 'si-folder-open-r',
-                        'url' => safe_route('core.file.manager.list'),
-                        'module' => 'attachment',
+                        'url' => safe_route('core.files.list'),
+                        'module' => 'media',
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
@@ -971,7 +971,7 @@ class MenuProcessor
             if(empty($subMenu) || !isset($subMenu['url']) || !isset($this->activeModules[$subMenu['module']])) {
                 continue;
             }
-            
+
             $isSubMenuActive = $this->isSubMenuActive($subMenu['url']);
 
             if (has_min_access($subMenu['min_access'], $subMenu['module'])) {

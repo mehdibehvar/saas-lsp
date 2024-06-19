@@ -134,7 +134,7 @@ class WorkflowController
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $validator->get('unique_id'),
                 entityId: $workflow->id,
-                entityType: 'bpms_workflows'
+                entityType: $workflow->getMorphClass()
             ));
         }
 

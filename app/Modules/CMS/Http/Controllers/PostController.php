@@ -64,7 +64,7 @@ class PostController extends Controller
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $createPostDTO->getUniqueId(),
                 entityId: $post->id,
-                entityType: 'core_posts'
+                entityType: $post->getMorphClass()
             ));
         }
 

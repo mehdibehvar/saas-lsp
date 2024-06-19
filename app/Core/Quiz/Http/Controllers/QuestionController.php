@@ -64,7 +64,7 @@ class QuestionController
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $data['unique_id'],
                 entityId: $question->id,
-                entityType: Question::class,
+                entityType: $question->getMorphClass(),
             ));
         }
 //        $fileData = json_decode($validator->get('file'), true);
