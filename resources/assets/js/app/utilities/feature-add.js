@@ -62,44 +62,7 @@ $(function () {
         $(this).closest(".list-row").remove();
     });
 });
-const selectedFiles = (form) => {
-    const matchedFiles = form.find('input[type="file"]').not("#vInputFile");
-    const files = {};
 
-    Object.keys(matchedFiles).forEach((key) => {
-        const input = matchedFiles[key];
-        if (!isNaN(parseInt(key)) && input.files.length > 0) {
-            files[input.name] = input.files[0];
-        }
-    });
-
-    return files;
-};
-const uploadFiles = async(form) => {
-    const files = selectedFiles(form);
-
-    if (Object.keys(files).length === 0) {
-        return Promise.resolve([]);
-    }
-
-    const promises = Object.keys(files).map((fileName) => {
-        return new Promise((resolve, reject) => {
-            const attachment = new Attachment(form, fileName);
-
-            attachment.onSuccess((response) => {
-                resolve({name: fileName, response: JSON.stringify(response.data.data)});
-            });
-
-            attachment.onError((response) => {
-                reject({name: fileName, response: JSON.stringify(response.responseJSON.data)});
-            });
-
-            attachment.upload(files[fileName]);
-        });
-    });
-
-    return Promise.all(promises);
-};
 
 const handleSubmit = async(url, method, formPayload) => {
     try {
@@ -145,9 +108,6 @@ $(function () {
 
         try {
             startLoading(saveBtn)
-            const files = await uploadFiles(addFeatureForm);
-            const uploadedData=addFeatureForm.find('input[name="logo"]').val()
-            const logo =uploadedData;
             const featureItems = featuresContent.find(".feature-item");
 
             inputs.each(function () {
@@ -161,7 +121,6 @@ $(function () {
                     ...inputObject,
                     description,
                     isMain,
-                    logo,
                     parent_id,
                     city_id,
                     supervisors,

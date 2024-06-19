@@ -62,7 +62,6 @@ const handleDrop = (event) => {
     }
 };
 const handleFileChange = (event) => {
-    console.log(event.target.files[0]);
     setFile(event.target.files[0]);
     if (!props.hasUploadBtn) {
         handleUploadFile();
