@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -38,10 +38,12 @@ use App\MenuProcessor;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\Str;
 use Morilog\Jalali\Jalalian;
 
 if (!function_exists('build_full_url')) {
@@ -95,13 +97,14 @@ if (!function_exists('convert_seconds_to_persian_time')) {
             return Lang::toPersian(0);
         }
 
-        $hours = floor($seconds / 3600);
-        $minutes = floor(($seconds % 3600) / 60);
+        $hours            = floor($seconds / 3600);
+        $minutes          = floor(($seconds % 3600) / 60);
         $remainingSeconds = $seconds % 60;
 
         $format = $hours > 0 ? 'HH:mm:ss' : 'mm:ss';
-        $time = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
-            ->isoFormat($format);
+        $time   = Carbon::createFromTime($hours, $minutes, $remainingSeconds, 'Asia/Tehran')
+            ->isoFormat($format)
+        ;
 
         return Lang::toPersian($time);
     }
@@ -127,7 +130,7 @@ if (!function_exists('has_min_access')) {
         $userPermissions = collect($user->permissions);
 
         $filteredPermission = $userPermissions->filter(static function ($item) use ($module) {
-            [$currentModule, $currentPermission] = explode(':', $item);
+            list($currentModule, $currentPermission) = explode(':', $item);
             if ($currentModule === $module) {
                 return $item;
             }
@@ -135,7 +138,7 @@ if (!function_exists('has_min_access')) {
 
         $modulePermissions = [];
         foreach ($filteredPermission as $permission) {
-            [$moduleName, $permissionName] = explode(':', $permission);
+            list($moduleName, $permissionName) = explode(':', $permission);
 
             $modulePermissions[] = $permissionName;
         }
@@ -151,7 +154,7 @@ if (!function_exists('has_min_access')) {
 }
 
 if (!function_exists('modules')) {
-    function modules(string $slug = null)
+    function modules(?string $slug = null)
     {
         $modules = PlatformService::getInstance()->getActiveModules();
         if (null !== $slug) {
@@ -163,7 +166,7 @@ if (!function_exists('modules')) {
 }
 
 if (!function_exists('has_access')) {
-    function has_access(string $permission, string $module, User $user = null): bool
+    function has_access(string $permission, string $module, ?User $user = null): bool
     {
         $user ??= Auth::user();
         if (null === $user) {
@@ -171,26 +174,27 @@ if (!function_exists('has_access')) {
         }
 
         return (new AccessControl($user))
-            ->hasAccess($permission, $module);
+            ->hasAccess($permission, $module)
+        ;
     }
 }
 
 if (!function_exists('is_valid_email')) {
-    function is_valid_email(string $email = null): bool
+    function is_valid_email(?string $email = null): bool
     {
         return CustomValidator::isEmailValid($email);
     }
 }
 
 if (!function_exists('is_valid_mobile')) {
-    function is_valid_mobile(string $mobile = null): bool
+    function is_valid_mobile(?string $mobile = null): bool
     {
         return !empty($mobile) && CustomValidator::isMobileValid($mobile);
     }
 }
 
 if (!function_exists('is_valid_url')) {
-    function is_valid_url(string $url = null): bool
+    function is_valid_url(?string $url = null): bool
     {
         return !empty($url) && filter_var($url, FILTER_VALIDATE_URL);
     }
@@ -335,7 +339,7 @@ if (!function_exists('get_cookie_domain')) {
     }
 }
 
-###################### TODO: should remove! ##################
+// ##################### TODO: should remove! ##################
 if (!function_exists('get_user_login_fields')) {
     function get_user_login_fields()
     {
@@ -384,8 +388,8 @@ if (!function_exists('get_verification_fields')) {
 if (!function_exists('auth_label')) {
     function auth_label(): string
     {
-        $loginFields = get_user_login_fields();
-        $usernameLabel = setting('username_label');
+        $loginFields          = get_user_login_fields();
+        $usernameLabel        = setting('username_label');
         $availableLoginFields = config('platform.available_user_login_fields');
 
         $labels = array_map(
@@ -402,7 +406,7 @@ if (!function_exists('auth_label')) {
         return implode(' یا ', $labels);
     }
 }
-###################### TODO: should remove! ##################
+// ##################### TODO: should remove! ##################
 
 if (!function_exists('do_shortcode')) {
     function do_shortcode(?string $content): string
@@ -433,21 +437,21 @@ if (!function_exists('nice_price')) {
     function nice_price(float|string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
-            throw new \InvalidArgumentException('The toman param is invalid!');
+            throw new InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::normal((int)$tooman, $format);
+        return PriceFormatter::normal((int) $tooman, $format);
     }
 }
 
 if (!function_exists('summary_nice_price')) {
-    function summary_nice_price(int|float|string $tooman, string $format = '%.1f %s'): string
+    function summary_nice_price(float|int|string $tooman, string $format = '%.1f %s'): string
     {
         if (!is_numeric($tooman)) {
-            throw new \InvalidArgumentException('The toman param is invalid!');
+            throw new InvalidArgumentException('The toman param is invalid!');
         }
 
-        return PriceFormatter::summary((int)$tooman, $format);
+        return PriceFormatter::summary((int) $tooman, $format);
     }
 }
 
@@ -507,12 +511,12 @@ if (!function_exists('getUrlWithoutProtocol')) {
 if (!function_exists('getFavIcon')) {
     function getFavIcon(string $name, string $folder): string
     {
-        $name = strtolower($name);
+        $name      = strtolower($name);
         $extension = 'referrers' === $folder ? 'ico' : 'svg';
 
         try {
             return Vite::asset("resources/assets/img/icons/{$folder}/{$name}.{$extension}");
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             return Vite::asset("resources/assets/img/icons/{$folder}/default.{$extension}");
         }
     }
@@ -559,13 +563,13 @@ if (!function_exists('number_to_en')) {
 if (!function_exists('html_anti_xss')) {
     function html_anti_xss(?string $html): ?string
     {
-        if (is_null($html) || $html === '') {
+        if (null === $html || '' === $html) {
             return null;
         }
         // This will catch any combination of <br>, <br/>, or <br /> with any amount or type of whitespace between them and replace them with a single <br />.
         $html = preg_replace('#(<br */?>\s*)+#i', '<br />', $html);
 
-        $purifierConfig = \HTMLPurifier_Config::createDefault();
+        $purifierConfig = HTMLPurifier_Config::createDefault();
         $purifierConfig->set('HTML.Doctype', 'HTML 4.01 Transitional');
         $purifierConfig->set(
             'HTML.Allowed',
@@ -601,7 +605,7 @@ if (!function_exists('safe_route')) {
 if (!function_exists('routes')) {
     function routes(): array
     {
-        return MenuProcessor::getInstance()->getFilteredMenus();
+        return MenuProcessor::getInstance(new \App\MenuService())->getFilteredMenus();
     }
 }
 
@@ -612,11 +616,10 @@ if (!function_exists('sms_provider')) {
         $strategy = match ($provider) {
             'sms.ir'    => new SmsIrStrategy(),
             'kavenegar' => new KavenegarStrategy(),
-            default     => throw new \Exception('Strategy not found for this sms.'),
+            default     => throw new Exception('Strategy not found for this sms.'),
         };
 
         return new SmsContext($strategy);
-
     }
 }
 if (!function_exists('device_is_mobile')) {
@@ -659,7 +662,7 @@ if (!function_exists('html_anti_xss_recursive')) {
             $variable = json_encode($variable);
         } elseif (is_string($variable)) {
             $variable = html_anti_xss($variable);
-        } elseif ($variable instanceof \Illuminate\Http\Request) {
+        } elseif ($variable instanceof Request) {
             $variable->merge(array_map('html_anti_xss_recursive', $variable->all()));
         }
 
@@ -674,13 +677,14 @@ if (!function_exists('is_json')) {
             return false;
         }
         json_decode($string);
-        return (json_last_error() == JSON_ERROR_NONE);
+
+        return JSON_ERROR_NONE === json_last_error();
     }
 }
 
 if (!function_exists('create_unique_id')) {
     function create_unique_id(): string
     {
-        return \Illuminate\Support\Str::random(32);
+        return Str::random(32);
     }
 }
