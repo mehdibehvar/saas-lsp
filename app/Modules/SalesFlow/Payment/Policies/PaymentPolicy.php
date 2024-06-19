@@ -1,12 +1,26 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Payment\Policies;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 
@@ -43,7 +57,8 @@ class PaymentPolicy extends Policy
 
         $paymentFound = $cartItem->cart->payments
             ->where('status', '=', PaymentStatus::PAID)
-            ->first();
+            ->first()
+        ;
         if ($paymentFound?->id !== $payment->id) {
             return AccessResponse::deny('آیتم مورد نظر مربوط به پرداخت انتخاب شده نمی باشد.');
         }
