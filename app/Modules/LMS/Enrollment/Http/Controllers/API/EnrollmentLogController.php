@@ -170,30 +170,4 @@ class EnrollmentLogController extends Controller
             'logs_count' => $logsCount,
         ]);
     }
-
-    public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
-    {
-        $productItems = ProductItem::query()->where('product_id', $enrollment->entity->id)->pluck('id')->toArray();
-
-        $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
-
-        foreach ($notExistedProductItemLogs as $log) {
-            $enrollmentLogs[$log] = [
-                'product_item' => ProductItem::find($log),
-            ];
-        }
-
-        return $enrollmentLogs->sortKeys()->toArray();
-    }
-
-    private function getTheNextKeyValue(&$logs)
-    {
-        reset($logs);
-
-        while (key($logs) !== 5 && next($logs)) {
-        }
-
-        next($logs);
-        return key($logs);
-    }
 }
