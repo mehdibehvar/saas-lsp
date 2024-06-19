@@ -40,9 +40,9 @@ class CreateHookValidator extends EntityValidator
 //            'banner'             => 'required',
             'login_required'     => 'nullable|in:on',
             'hook_download_type' => ['required', Rule::in($hookDownloadType)],
-            'full_name-field'     => 'nullable|string',
-            'email-field'        => 'required_without:mobile-field|nullable|string',
-            'mobile-field'       => 'required_without:email-field|nullable|string',
+            'full_name'          => 'nullable|string',
+            'email'              => 'required_without:mobile|nullable|string',
+            'mobile'             => 'required_without:email|nullable|string',
             'tags'               => 'nullable|exists:core_terms,id',
             'categories'         => 'nullable|exists:core_terms,id',
             'unique_id'          => 'nullable|string|size:32',
@@ -52,8 +52,8 @@ class CreateHookValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!isset($this->requestData['email-field'])
-            && !isset($this->requestData['mobile-field'])
+        if (!isset($this->requestData['email'])
+            && !isset($this->requestData['mobile'])
         ) {
             $this->setError('ایمیل یا شماره تماس باید انتخاب شده باشند');
 
