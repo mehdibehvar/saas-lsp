@@ -33,7 +33,7 @@ class EnrollmentLogController extends Controller
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->orderByDesc('updated_at')
             ->first();
 

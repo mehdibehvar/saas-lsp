@@ -48,7 +48,7 @@ class EnrollmentController extends BaseClientAPIController
 
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => Auth::user()->id,
+                'userId' => Auth::id(),
             ]))->where('entity_type', $request->type)
         ;
 
@@ -59,7 +59,7 @@ class EnrollmentController extends BaseClientAPIController
     {
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => Auth::user()->id,
+                'userId' => Auth::id(),
             ]))
         ;
 

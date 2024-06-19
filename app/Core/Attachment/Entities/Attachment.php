@@ -69,7 +69,7 @@ class Attachment extends BaseModel
         $object->stream_service = $data['stream_service'];
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
-        $object->created_by = $data['user_id'] ?? Auth::user()->id;
+        $object->created_by = $data['user_id'] ?? Auth::id();
         $object->payload = json_encode($data['payload'] ?? []);
         $object->save();
 

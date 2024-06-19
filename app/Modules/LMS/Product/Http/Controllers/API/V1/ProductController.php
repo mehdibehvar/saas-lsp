@@ -146,7 +146,7 @@ class ProductController extends Controller
 
     public function chaptersWithUserData(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if (!$enrollment) {
             return JsonResponse::forbidden('متاسفانه شما به این دوره یا سرفصل، دسترسی ندارید');
         }
@@ -197,7 +197,7 @@ class ProductController extends Controller
             return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 
-        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if (!$enrollment) {
             return JsonResponse::forbidden('دسترسی ندارید');
         }

@@ -119,7 +119,7 @@ class WorkflowController
     {
         $validator = WorkflowValidator::validateOrFail($request->all());
         $duplicateTaskPossible = $validator->get('prevent_duplicates', false);
-        $workflow->created_by ??= Auth::user()->id;
+        $workflow->created_by ??= Auth::id();
         $workflow->type                       = $validator->get('type');
         $workflow->name_fa                    = $validator->get('name_fa');
         $workflow->name_en                    = $validator->get('name_en');

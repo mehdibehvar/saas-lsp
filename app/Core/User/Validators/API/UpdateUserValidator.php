@@ -15,7 +15,7 @@ class UpdateUserValidator extends EntityValidator
             'gender' => 'nullable|in:m,f,n',
             'birth_date' => 'nullable|date',
             'description' => 'nullable|string',
-            'username' => 'nullable|unique:users,username,'. Auth::user()->id .'',
+            'username' => 'nullable|unique:users,username,'. Auth::id() .'',
         ];
     }
 }
