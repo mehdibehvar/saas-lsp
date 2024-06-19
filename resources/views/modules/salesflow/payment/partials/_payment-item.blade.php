@@ -17,7 +17,7 @@
             @include('modules.salesflow.shared.cart-items', ['items' => $payment->cart->items, 'payment' => $payment])
             @if($payment->documents->count() > 0)
                 <div class="alert mt-3 fa-number">
-                    {{ $payment->documentRecordCount() }} رکورد برای سند این پرداخت ثبت شده است.
+                    {{ $payment->document_record_count }} رکورد برای سند این پرداخت ثبت شده است.
                 </div>
             @elseif($payment->amount > 0 && $payment->status->isPaid())
                 <div class="alert bg-warning mt-3 d-flex">
