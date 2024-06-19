@@ -1,6 +1,7 @@
+import { initCkeditor } from "../../plugins/ckeditor/ckeditor.js";
 import {request} from "./httpClient/httpClient";
-import Attachment from '../attachment.js';
 import {endLoading, startLoading} from "./loading.js";
+import { messages } from "./static-messages.js";
 
 const addFeatureForm = $("#add_feature");
 const saveBtn = addFeatureForm.find("button[type='submit']");
@@ -40,8 +41,10 @@ $(function () {
     $(document).on("click", "#add-supervisor", function () {
         let selectedUser = $("#supervisors_user_id").select2('data');
         let selectedType = $("#feature-type").select2('data');
-        console.log(selectedUser, selectedType);
-
+        if (selectedUser.length===0) {
+            toast(messages.SELECT_USER,'danger');
+            return
+        }
         let newRow = `<div class="list-row grid mx-0">
                                     <div class="content mx-0">
                                         <div class="scrollable">
@@ -91,21 +94,11 @@ $(function () {
         e.preventDefault();
         const inputs = addFeatureForm.find('input[class="ordinary"]');
         const isMain = addFeatureForm.find('input[type="checkbox"]').is(':checked');
-        const description = addFeatureForm.find("textarea").val();
         const parent_id = addFeatureForm.find("#parent").val();
         const city_id = addFeatureForm.find("#city").val();
         let supervisors = getSupervisorsData();
-        function getSupervisorsData()
-        {
-            let supervisorsData = [];
-            $("#supervisor-container .list-row").each(function () {
-                let userId = $(this).find("input[name^='supervisors']").filter("[name$='[user_id]']").val();
-                let type = $(this).find("input[name^='supervisors']").filter("[name$='[type]']").val();
-                supervisorsData.push({user_id: userId, type: type});
-            });
-            return supervisorsData;
-        }
-
+        initCkeditor();
+        const description = addFeatureForm.find("textarea").val();
         try {
             startLoading(saveBtn)
             const featureItems = featuresContent.find(".feature-item");
@@ -154,3 +147,13 @@ $(function () {
     });
 });
 
+function getSupervisorsData()
+{
+    let supervisorsData = [];
+    $("#supervisor-container .list-row").each(function () {
+        let userId = $(this).find("input[name^='supervisors']").filter("[name$='[user_id]']").val();
+        let type = $(this).find("input[name^='supervisors']").filter("[name$='[type]']").val();
+        supervisorsData.push({user_id: userId, type: type});
+    });
+    return supervisorsData;
+}
