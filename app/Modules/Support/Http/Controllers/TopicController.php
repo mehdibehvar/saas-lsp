@@ -169,7 +169,7 @@ class TopicController
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $topicValidator->get('unique_id'),
                 entityId: $topic->id,
-                entityType: 'support_topics',
+                entityType: $topic->getMorphClass(),
             ));
         }
 //        $fileData   = json_decode($request->get('attachment') ?? "", true);

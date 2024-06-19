@@ -100,7 +100,7 @@ class UnitController extends Controller
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $data['unique_id'],
                 entityId: $unit->id,
-                entityType: 'gamification_units'
+                entityType: $unit->getMorphClass()
             ));
         }
 //        isset($attachment) && $unit->attachments()->save($attachment);
