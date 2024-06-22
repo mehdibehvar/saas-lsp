@@ -56,7 +56,7 @@ class OnboardingRequest extends BaseRequest
             ],
         ];
 
-        $setting         = app(AuthSetting::class)->settings;
+        $setting         = (AuthSetting::getInstance())->settings;
         $recaptchaStatus = setting('google_recaptcha_v3_status');
 
         $rules = [];
