@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,10 +24,8 @@ use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
-use App\Modules\LMS\Enrollment\Validators\ImportEnrollmentsValidator;
+use App\Modules\LMS\Enrollment\Validators\ImportCsvEnrollmentValidator;
 use Illuminate\Http\Request;
-use League\Csv\Exception;
-use League\Csv\UnavailableStream;
 
 class ImportEnrollmentController extends Controller
 {
@@ -36,45 +34,73 @@ class ImportEnrollmentController extends Controller
         return WebResponse::view('modules.lms.enrollment.import-form');
     }
 
-    /**
-     * @throws UnavailableStream
-     * @throws Exception
-     * @throws ValidateException
-     */
     public function import(Request $request)
     {
-        $request->validate([
-            'file' => 'required|mimes:csv,txt',
-        ]);
+        ImportCsvEnrollmentValidator::validateOrFail($request->all());
         $enrollmentService = ImportEnrollmentService::make($request->all());
-        ImportEnrollmentsValidator::validateOrFail([
-            'enrollments' => $enrollmentService->getEnrollmentsData(),
-        ]);
-        $enrollments    = $enrollmentService->getCreationData();
+        $enrollments = $enrollmentService->getCreationData();
+
+        $newEnrollments = $this->processEnrollments($enrollments);
+
+        return $this->handleImportResult($newEnrollments);
+    }
+
+    private function processEnrollments(array $enrollments): array
+    {
         $newEnrollments = [];
-        $errors         = [];
+        $errors = [];
+
         foreach ($enrollments as $enr) {
-            try {
-                if (! $enr['user'] instanceof User) {
-                    $errors[] = sprintf('کاربر %s پیدا نشد.', $enr['user']);
-                    continue;
-                }
-                $newEnrollments[] = (new EnrollmentService($enr['entity'], $enr['user'], $enr['type']))
-                    ->setPayAmount((int) $enr['price'])
-                    ->setForceFree($enr['isFree'])
-                    ->setPaidAt($enr['paidAt'])
-                    ->save()
-                ;
-            } catch (EnrollmentApplicationException $e) {
-                $errors[] = sprintf('کاربر %s پیش از این در دوره %s ثبت نام شده است.', $enr['user']->real_name, $enr['entity']->title ?? $enr['entity']->name_fa);
-            }
+            $this->processSingleEnrollment($enr, $newEnrollments, $errors);
         }
-        if (isset($errors)) {
+
+        if (count($errors)) {
             throw new ValidateException($errors);
         }
 
-        return WebResponse::view('modules.lms.enrollment.import-form', [
-            'newEnrollments' => $newEnrollments,
-        ]);
+        return $newEnrollments;
+    }
+
+    private function processSingleEnrollment(array $enr, array &$newEnrollments, array &$errors): void
+    {
+        try {
+            if (! $this->isValidUser($enr['user'])) {
+                $errors[] = sprintf('کاربر %s پیدا نشد.', $enr['user']);
+
+                return;
+            }
+
+            $newEnrollments[] = $this->createEnrollment($enr);
+        } catch (EnrollmentApplicationException $e) {
+            $errors[] = sprintf(
+                'کاربر %s پیش از این در دوره %s ثبت نام شده است.',
+                $enr['user']->real_name,
+                $enr['entity']->title ?? $enr['entity']->name_fa
+            );
+        }
+    }
+
+    private function isValidUser($user): bool
+    {
+        return $user instanceof User;
+    }
+
+    private function createEnrollment(array $enrollmentData)
+    {
+        return (new EnrollmentService($enrollmentData['entity'], $enrollmentData['user'], $enrollmentData['type']))
+            ->setPayAmount((int) $enrollmentData['price'])
+            ->setForceFree($enrollmentData['isFree'])
+            ->setPaidAt($enrollmentData['paidAt'])
+            ->save();
+    }
+
+    private function handleImportResult(array $newEnrollments)
+    {
+        return redirect()
+            ->route('lms.enrollment.import')
+            ->with(
+                'message',
+                sprintf('%s دانشجو با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', count($newEnrollments))
+            );
     }
 }

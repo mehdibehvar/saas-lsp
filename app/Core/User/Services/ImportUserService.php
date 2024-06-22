@@ -1,20 +1,27 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\User\Services;
 
+use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\DateTime;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\Location\Entities\City;
+use App\Core\User\Validators\ImportUsersValidator;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use InvalidArgumentException;
 use League\Csv\Exception;
 use League\Csv\Reader;
 use League\Csv\UnavailableStream;
-use Psr\Container\ContainerExceptionInterface;
-use Psr\Container\NotFoundExceptionInterface;
 
 class ImportUserService
 {
     private Collection $cities;
+
     private \Iterator $records;
+
     private array $users;
 
     /**
@@ -23,10 +30,15 @@ class ImportUserService
      */
     public static function make(array $data): self
     {
+        if (! isset($data['file']) || ! $data['file']->isValid()) {
+            throw new InvalidArgumentException('Invalid file upload.');
+        }
+
         $importUserService = new self();
         $importUserService->cities = City::all();
         $importUserService->records = $importUserService->getFileRecords($data['file']);
         $importUserService->users = $importUserService->createUserStructure($importUserService->records);
+
         return $importUserService;
     }
 
@@ -38,6 +50,7 @@ class ImportUserService
     {
         $csv = Reader::createFromPath($file->getRealPath());
         $csv->setHeaderOffset(0);
+
         return $csv->getRecords();
     }
 
@@ -53,42 +66,110 @@ class ImportUserService
     private function createUserStructure(\Iterator $records): array
     {
         $users = [];
-        foreach ($records as $record) {
-            $mobile = empty($record['mobile']) ? null : '0' . ltrim($record['mobile'], '0');
-            $newUser = [
-                'real_name' => empty($record['name']) ? null : $record['name'],
-                'display_name' => empty($record['name']) ? null : $record['name'],
-                'mobile' => $mobile,
-                'email' => empty($record['email']) ? null : $record['email'],
-                'username' => empty($record['username']) ? (empty($mobile) ? null : $mobile) : $record['username'],
-                'national_code' => $this->getNationalCode($record['national_code']),
-                'gender' => empty($record['gender']) ? null : str_replace(['مرد', 'زن'], ['m', 'f'], $record['gender']),
-                'birth_date' => empty($record['birth_date']) ? null : DateTime::jalaliToGregorian($record['birth_date']),
-                'created_at' => now(),
-                'updated_at' => now(),
-                'city' => $this->getCity($record['city'])?->id ?? null,
-            ];
-            $meta = null;
-            if (request()->has('email_status') and request()->get('email_status') == 'verified') $meta['email_verified'] = true;
-            if (request()->has('mobile_status') and request()->get('mobile_status') == 'verified') $meta['mobile_verified'] = true;
-            $newUser['meta'] = $meta;
+        ImportUsersValidator::validateOrFail(collect($records)->toArray());
+
+        foreach ($records as $index => $record) {
+            $newUser = $this->createNewUser($record);
+            $newUser['meta'] = $this->getMeta();
+
             $users[] = $newUser;
         }
+
         return $users;
+    }
+
+    private function createNewUser(array $record): array
+    {
+        $mobile = $this->getMobile($record);
+        $birthDate = $this->getBirthDate($record);
+
+        return [
+            'real_name' => $record['name'] ?? null,
+            'display_name' => $record['name'] ?? null,
+            'mobile' => $mobile,
+            'email' => $record['email'] ?? null,
+            'username' => $record['username'] ?? ($mobile ?? null),
+            'national_code' => number_to_en($this->getNationalCode($record['national_code'] ?? '')),
+            'gender' => $this->getGender($record),
+            'birth_date' => $birthDate,
+            'created_at' => now(),
+            'updated_at' => now(),
+            'city' => $this->getCityId($record),
+        ];
+    }
+
+    private function getMobile(array $record): ?string
+    {
+        return empty($record['mobile']) ? null : StringUtility::transformMobile($record['mobile']);
+    }
+
+    private function getBirthDate(array $record): ?Carbon
+    {
+        if (empty($record['birth_date']) || ! CustomValidator::isJalaliDateValid($record['birth_date'])) {
+            return null;
+        }
+
+        return Carbon::parse(DateTime::jalaliToGregorian($record['birth_date']));
+    }
+
+    private function getGender(array $record): ?string
+    {
+        return empty($record['gender']) ? null : str_replace(['مرد', 'زن'], ['m', 'f'], $record['gender']);
+    }
+
+    private function getCityId(array $record): ?int
+    {
+        return empty($record['city']) ? null : $this->getCity($record['city'])?->id;
+    }
+
+    private function getMeta(): ?array
+    {
+        $meta = [];
+
+        if ($this->isEmailVerified()) {
+            $meta['email_verified'] = true;
+        }
+
+        if ($this->isMobileVerified()) {
+            $meta['mobile_verified'] = true;
+        }
+
+        return ! empty($meta) ? $meta : null;
+    }
+
+    private function isEmailVerified(): bool
+    {
+        return request()->has('email_status') && request()->get('email_status') === 'verified';
+    }
+
+    private function isMobileVerified(): bool
+    {
+        return request()->has('mobile_status') && request()->get('mobile_status') === 'verified';
     }
 
     private function getCity(string $param): ?City
     {
-        return $this->cities->where('name', '%LIKE%', $param)->first();
+        return $this->cities->where('name', 'LIKE', "%{$param}%")->first();
     }
 
-    private function getNationalCode(string $nationalCode): null|string
+    private function getNationalCode(string $nationalCode): ?string
     {
-        $nationalCode = empty($nationalCode) ? null : $nationalCode;
-        if (strlen($nationalCode) < 10 and !is_null($nationalCode))
-            do
-                $nationalCode = '0' . $nationalCode;
-            while (strlen($nationalCode) < 10);
-        return $nationalCode;
+        $nationalCode = $this->validateNationalCode($nationalCode);
+
+        return $this->padNationalCode($nationalCode);
+    }
+
+    private function validateNationalCode(string $nationalCode): ?string
+    {
+        return empty($nationalCode) || ! is_valid_national_code($nationalCode) ? null : $nationalCode;
+    }
+
+    private function padNationalCode(?string $nationalCode): ?string
+    {
+        if ($nationalCode === null || strlen($nationalCode) >= 10) {
+            return $nationalCode;
+        }
+
+        return str_pad($nationalCode, 10, '0', STR_PAD_LEFT);
     }
 }
