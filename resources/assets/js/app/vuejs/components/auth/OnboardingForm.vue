@@ -37,6 +37,7 @@ const email = ref('');
 const isEmailVerified = ref(false);
 const isMobileVerified = ref(false);
 const file = ref(null);
+const fileInput = ref(null);
 const selectedGender = ref('');
 const selectedCity = ref();
 const cityCode = ref(0)
@@ -53,11 +54,17 @@ const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment(pr
 const handleSelectGender = (e) => {
     selectedGender.value = e.target.value;
 };
-const handleAvatarChange = (event) => {
+const handleAvatarChange = async (event) => {
     file.value = event.target.files[0];
-  if (file.value) {
-    handleUploadFile(file.value,props.userInfo.id,'users');
-  }
+    if (file.value) {
+        await handleUploadFile(file.value, props.userInfo.id, 'users');
+        resetFileInput()
+    }
+};
+const resetFileInput = () => {
+    if (fileInput.value) {
+        fileInput.value.value = '';
+    }
 };
 const handleSubmitForm = async (values, actions) => {
     try {
@@ -143,7 +150,7 @@ onMounted(() => {
 watch(selectedCity, (newCity) => {
     if (newCity) {
         const c = citiesList.value.find((c) => c.value == newCity);
-        cityCode.value = c?c.key:undefined;
+        cityCode.value = c ? c.key : undefined;
     }
 });
 watch(() => props.currentVerifideField, (newVal) => {
@@ -188,8 +195,8 @@ watch(() => props.currentVerifideField, (newVal) => {
                         <label class="btn  position-relative justify-content-start">
                             <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
                             {{ field.configs.placeholder ? field.configs.placeholder : "عکس کاربر" }}
-                            <input @change="handleAvatarChange" :name="field.name" accept="image/*" type="file"
-                                class="d-none" />
+                            <input @change="handleAvatarChange" ref="fileInput" :name="field.name" accept="image/*"
+                                type="file" class="d-none" />
                             <div v-if="uploadPercent > 0" class="upload-progress media">
                                 <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                                 </div>
@@ -200,7 +207,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                             </div>
                         </label>
                     </div>
-                    <img :src="avatarUrl" alt="" class="avatar lg">
+                    <img alt="user-avatar" class="avatar lg" :src="avatarUrl">
                     <field name="avatar" type="hidden" v-model="avatarUrl" />
                 </div>
                 <div v-if="field.name === 'birth_date'">
@@ -250,7 +257,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                 </div>
                 <ErrorMessage class="error-message" :name="field.name" />
             </div>
-            <button ref="submitInfoBtn" type="submit" class="btn-primary w-100">
+            <button ref="submitBtnRef" type="submit" class="submit-onboarding-btn btn-primary w-100">
                 ثبت اطلاعات
             </button>
         </div>
@@ -262,7 +269,6 @@ watch(() => props.currentVerifideField, (newVal) => {
     .fields-container {
         gap: calc(var(--base-gutter) * 1.4);
     }
-
     .city-input {
         border: none !important;
         padding: 0;

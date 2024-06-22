@@ -26,7 +26,6 @@ export const useOnboardingManagment = (apiKey) => {
                 avatarUrl.value = res.url;
                 uploadPercent.value = 0;
                 toast("با موفقیت آپلود شد.");
-                // file.value=null;
             } else {
                 uploadPercent.value = 0;
                 toast(res.message.text,'errors');
