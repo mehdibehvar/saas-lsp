@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types = 1);
+
 namespace App\Core\User\Services\Auth;
 
 use App\Core\User\Services\Auth\Types\AuthField;
@@ -11,13 +14,13 @@ class AuthSetting
 {
     private AuthFieldCollection $loginFieldsList;
     public AuthSettingDTO $settings;
+    private static ?AuthSetting $instance = null;
 
-    public function __construct(
+    private function __construct(
         private OTPSetting $otpSetting,
         private PasswordSetting $passwordSetting,
         private FieldsConfig $fieldsConfig
-    )
-    {
+    ) {
         $this->otpSetting   = $otpSetting;
         $this->fieldsConfig = $fieldsConfig;
 
@@ -30,6 +33,23 @@ class AuthSetting
             $this->otpSetting->getOtpSettings($loginFields),
             $this->setExpiration()
         );
+    }
+
+    public static function getInstance(
+        OTPSetting|null $otpSetting = null,
+        PasswordSetting|null $passwordSetting = null,
+        FieldsConfig|null $fieldsConfig = null
+    ): AuthSetting {
+        
+        if (self::$instance === null) {
+            $otpSetting = null === $otpSetting ? app(OTPSetting::class) : $otpSetting;
+            $passwordSetting = null === $passwordSetting ? app(PasswordSetting::class) : $passwordSetting;
+            $fieldsConfig = null === $fieldsConfig ? app(FieldsConfig::class) : $fieldsConfig;
+            
+            self::$instance = new self($otpSetting, $passwordSetting, $fieldsConfig);
+        }
+
+        return self::$instance;
     }
 
     private function userLoginFields(): AuthPriorityCollection
@@ -47,7 +67,7 @@ class AuthSetting
 
         $loginPriorities = new AuthPriorityCollection();
 
-        if ($this->getAuthFirstPriority() == 'otp' && $this->otpSetting->isEnabled()) {
+        if ($this->getAuthFirstPriority() === 'otp' && $this->otpSetting->isEnabled()) {
             $loginPriorities->put('priority1', $this->otpSetting->getOtpConfig($this->loginFieldsList));
             $loginPriorities->put('priority2', $this->passwordSetting->getAuthWithPassConfig($this->loginFieldsList));
         } else {
@@ -93,7 +113,7 @@ class AuthSetting
 
     private function authTitle(AuthPriorityCollection $loginFields): string
     {
-        if ($loginFields->get('priority1')->authType == 'otp') {
+        if ($loginFields->get('priority1')->authType === 'otp') {
             return $loginFields->get('priority1')->field->configs->label;
         }
 

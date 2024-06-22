@@ -35,7 +35,7 @@ class BaseAuthAPIController extends BaseController
 
     public function authSetting()
     {
-        $setting = resolve(AuthSetting::class);
+        $setting = AuthSetting::getInstance();
 
         return $this->response->success($setting->settings);
     }
@@ -204,7 +204,7 @@ class BaseAuthAPIController extends BaseController
     public function onboarding(OnboardingRequest $request)
     {
         $user   = Auth::user();
-        $authSetting = app(AuthSetting::class)->settings;
+        $authSetting = (AuthSetting::getInstance())->settings;
 
         $needEnConversion = [
             'national_code',
