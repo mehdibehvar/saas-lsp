@@ -13,15 +13,14 @@ export const useAuthManagment = (
     goToCard
 ) => {
     const clientIframe = document.getElementById("client_iframe");
-    const {expireAt} = useAuthStore();
-    const authRequest = async (method, url, data, btnRef) => {
+    const { expireAt } = useAuthStore();
+    const authRequest = async (method, url, data, btnRef, actions) => {
         try {
             startLoading(btnRef.value);
-            
             let response;
-            if (method === 'post') {
+            if (method === "post") {
                 response = await post(url, data);
-            } else if (method === 'put') {
+            } else if (method === "put") {
                 response = await put(url, data);
             } else {
                 throw new Error(`Unsupported method: ${method}`);
@@ -52,39 +51,41 @@ export const useAuthManagment = (
             } else {
                 endLoading(btnRef.value);
                 toast(response.message.text, "danger");
+                response.errors?.forEach((error) => {
+                    actions.setFieldError(error.field, error.message);
+                });
             }
         } catch (error) {
             console.error(error);
             endLoading(btnRef.value);
-            toast('An error occurred', 'danger');
         }
     };
-    const handleSubmitWithPassword = async (values) => {
+    const handleSubmitWithPassword = async (values, actions) => {
         const data = {
             password: values.password,
             unique_key: values.uniqueKey,
             auth_type: "password",
         };
-       authRequest('post',authApi.AUTH,data,submitBtnRef)
+        authRequest("post", authApi.AUTH, data, submitBtnRef, actions);
     };
     const sendToken = async (values) => {
         const unique_key = values.uniqueKey;
         try {
-            startLoading(sendTokenBtnRef.value)
-            sendTokenBtnRef.value.$el?.classList.add('spinner-left')
+            startLoading(sendTokenBtnRef.value);
+            sendTokenBtnRef.value.$el?.classList.add("spinner-left");
             const response = await post(authApi.SENDTOKEN, { unique_key });
             if (response.status) {
-                endLoading(sendTokenBtnRef.value)
-                sendTokenBtnRef.value.$el?.classList.remove('spinner-left')
+                endLoading(sendTokenBtnRef.value);
+                sendTokenBtnRef.value.$el?.classList.remove("spinner-left");
                 toast(response.message.text);
                 if (values.retrivePass) {
                     goToCard("retrive_card", unique_key);
-                }else{
+                } else {
                     goToCard("otpCard", unique_key);
                 }
             } else {
-                endLoading(sendTokenBtnRef.value)
-                sendTokenBtnRef.value.$el?.classList.remove('spinner-left')
+                endLoading(sendTokenBtnRef.value);
+                sendTokenBtnRef.value.$el?.classList.remove("spinner-left");
                 toast(response.message.text, "danger");
             }
         } catch (error) {
@@ -93,6 +94,8 @@ export const useAuthManagment = (
     };
     return {
         handleSubmitWithPassword,
-        sendToken,goToCard,authRequest
+        sendToken,
+        goToCard,
+        authRequest,
     };
 };

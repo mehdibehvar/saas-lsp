@@ -1,6 +1,6 @@
 <script setup>
-import { defineProps, defineEmits, ref, onMounted } from "vue";
-import { Form, Field, ErrorMessage } from 'vee-validate';
+import { defineProps, defineEmits, ref } from "vue";
+import { Form } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 import Button from "./common/Button.vue";

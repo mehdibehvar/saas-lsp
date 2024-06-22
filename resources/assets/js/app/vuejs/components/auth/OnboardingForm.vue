@@ -38,7 +38,7 @@ const isEmailVerified = ref(false);
 const isMobileVerified = ref(false);
 const file = ref(null);
 const selectedGender = ref('');
-const selectedCity = ref({ id: '', name: '' });
+const selectedCity = ref();
 const cityCode = ref(0)
 const genders = ref([
     { name: 'مرد', code: 'm' },
@@ -48,18 +48,18 @@ const cities = ref([]);
 const citiesList = ref([]);
 const excludedFields = ['avatar_url', 'birth_date', 'gender', 'mobile', 'email', 'city', 'password'];
 const shouldShowField = computed(() => field => !excludedFields.includes(field.name));
-const { handleUpload, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
+const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
 
 const handleSelectGender = (e) => {
     selectedGender.value = e.target.value;
 };
 const handleAvatarChange = (event) => {
     file.value = event.target.files[0];
-    // handleUpload(file.value);
+  if (file.value) {
+    handleUploadFile(file.value,props.userInfo.id,'users');
+  }
 };
-const handleSubmitForm = async (values,actions) => {
-    const c = citiesList.value.find((c) => c.value == selectedCity.value);
-    cityCode.value = c;
+const handleSubmitForm = async (values, actions) => {
     try {
         startLoading(submitBtnRef.value);
         const response = await put(authApi.ONBOARDING, values);
@@ -80,7 +80,7 @@ const handleSubmitForm = async (values,actions) => {
             });
         }
     } catch (error) {
-        console.error(error);
+        console.log(error);
     }
 };
 const sendToken = async (uniqueKey) => {
@@ -140,6 +140,12 @@ onMounted(() => {
         avatarUrl.value = avatar_url?.main.url;
     }
 });
+watch(selectedCity, (newCity) => {
+    if (newCity) {
+        const c = citiesList.value.find((c) => c.value == newCity);
+        cityCode.value = c?c.key:undefined;
+    }
+});
 watch(() => props.currentVerifideField, (newVal) => {
     if (newVal === email.value) {
         isEmailVerified.value = true;
@@ -166,8 +172,8 @@ watch(() => props.currentVerifideField, (newVal) => {
 
                 </div>
                 <div v-if="field.name === 'city'" class="input-group city-input">
-                    <AutoComplete class="px-0" name="city" option-label="name" v-model="selectedCity"
-                        :suggestions="cities" @complete="searchCities" placeholder="جستجوی شهر...">
+                    <AutoComplete class="px-0" option-label="name" v-model="selectedCity" :suggestions="cities"
+                        @complete="searchCities" placeholder="جستجوی شهر...">
                         <template #option="slotProps">
                             <div class="d-flex align-items-center p-1">
                                 <i class="icon si-hashtag-circle-r p-1"></i>
