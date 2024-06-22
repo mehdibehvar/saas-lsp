@@ -222,7 +222,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                         <label>{{ field.configs.label }}</label>
                     </div>
                     <div class="open-confirmation">
-                        <div v-if="isEmailVerified" class="verified-icon text-success fw-700"><i class="si-check-r"></i>
+                        <div v-if="isEmailVerified" class="verified-icon text-success fw-700"><i class="fs-22 fw-800 icon si-check-r"></i>
                         </div>
                         <button v-else ref="confirmEmailBtn" type="button" class="btn btn-primary"
                             @click="handleConfirmEmail">تایید
@@ -237,7 +237,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                     </div>
                     <div class="open-confirmation">
                         <div v-if="isMobileVerified" class="verified-icon text-success fw-700"><i
-                                class="si-check-r"></i>
+                                class="fs-22 fw-800 icon si-check-r"></i>
                         </div>
                         <button v-else ref="confirmMobileBtn" type="button" class="btn btn-primary"
                             @click="handleConfirmMobile">تایید
