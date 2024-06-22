@@ -64,7 +64,7 @@ class OTPSetting
             'pattern' => '',
             'message' => 'ایمیل یا شماره موبایل صحیح نیست! موبایل باید با ۰۹ شروع شود و ایمیل حتما @ داشته باشد.',
         ] :
-        $this->fieldsConfig->getFieldConfig($email ? 'email' : 'mobile')->validation;
+        $this->fieldsConfig->getPattern($email ? 'email' : 'mobile')->toArray();
     }
 
     private function getFieldConfig(bool $email, bool $mobile): array
