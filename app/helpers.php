@@ -597,15 +597,11 @@ if (! function_exists('html_anti_xss')) {
 if (! function_exists('safe_route')) {
     function safe_route($name, $parameters = [], $absolute = true): string
     {
-        if (! Route::has($name)) {
-            return '#route-not-found-check-related-module?'.$name;
+        if (!Route::has($name)) {
+            return '#route-not-found-check-related-module?' . $name;
         }
 
-        if ($absolute) {
-            return route($name, $parameters, true);
-        }
-
-        return route($name, $parameters, false);
+        return route($name, $parameters, $absolute);
     }
 }
 
