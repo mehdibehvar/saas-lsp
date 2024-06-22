@@ -1,6 +1,6 @@
 <script setup>
 import { defineProps, defineEmits, ref, defineComponent, computed } from "vue";
-import { Form, Field, ErrorMessage } from 'vee-validate';
+import { Form } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 import Button from "./common/Button.vue";
@@ -19,22 +19,28 @@ defineComponent({
         Button,
     },
 });
+const sendTokenBtnRef = ref(null);
 const {uniqueKey}=useAuthStore();
 const labelText=`رمز عبور (${uniqueKey}) را وارد کنید.`
 const emit = defineEmits(["goToCard"]);
-const goToCard = (cardName, uniqueKey) => {
-    emit("goToCard", { cardName, uniqueKey });
+const goToCard =async (cardName) => {
+     emit("goToCard", { cardName, uniqueKey });
+}
+const handleGoToCard= async (cardName)=>{
+    if (cardName==='otpCard') {
+        await sendToken({uniqueKey:uniqueKey});
+     }
+     emit("goToCard", { cardName, uniqueKey });
 }
 const goToRetrive = (data) => {
     emit("goToCard", { cardName:data.cardName, uniqueKey:data.uniqueKey });
 }
 const submitBtnRef = ref(null);
 const otpBtnCard= computed(()=>{
-    return props.priority1.authType === 'otp'?'priority_one_card':'priority_two_card'
+    return props.priority1.authType === 'otp'?'priority_one_card':'otpCard'
 })
 const schema = createValidationSchema('password');
-
-const { handleSubmitWithPassword } = useAuthManagment(props.clientUrl,submitBtnRef, '', goToCard);
+const { handleSubmitWithPassword,sendToken } = useAuthManagment(props.clientUrl,submitBtnRef, sendTokenBtnRef, goToCard);
 
 function onInvalidSubmit() {
     toast("لطفا فرم را بادقت پر کنید.", 'warning');
@@ -42,7 +48,7 @@ function onInvalidSubmit() {
 </script>
 
 <template>
-    <Form @submit="(values) => handleSubmitWithPassword({ ...values, uniqueKey: uniqueKey })"
+    <Form @submit="(values,actions) => handleSubmitWithPassword({ ...values, uniqueKey: uniqueKey },actions)"
         :validation-schema="schema" @invalid-submit="onInvalidSubmit" class="card" autocomplete="off">
         <div>
             <Button :notBtn="true" text="بازگشت" className="outlined sm hover-anim" @handleClick="goToCard(prevCard!=='retrive_card'?prevCard:'priority_one_card')"
@@ -55,8 +61,8 @@ function onInvalidSubmit() {
                 <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                     <span>ادامه</span><i class="si-arrow-left-r"></i>
                 </button>
-                <Button type="button" text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
-                    @click="goToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
+                <Button  ref="sendTokenBtnRef" type="button" text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
+                    @click="handleGoToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
 
             </div>
         </div>

@@ -34,7 +34,6 @@ export const createFieldsValidationSchema = (fields) => {
 
         schemaObject[field.name] = validator;
     });
-
     return yup.object().shape(schemaObject);
 };
 export const createRetriveValidationSchema = () => {

@@ -37,8 +37,9 @@ const email = ref('');
 const isEmailVerified = ref(false);
 const isMobileVerified = ref(false);
 const file = ref(null);
+const fileInput = ref(null);
 const selectedGender = ref('');
-const selectedCity = ref({ id: '', name: '' });
+const selectedCity = ref();
 const cityCode = ref(0)
 const genders = ref([
     { name: 'مرد', code: 'm' },
@@ -48,18 +49,24 @@ const cities = ref([]);
 const citiesList = ref([]);
 const excludedFields = ['avatar_url', 'birth_date', 'gender', 'mobile', 'email', 'city', 'password'];
 const shouldShowField = computed(() => field => !excludedFields.includes(field.name));
-const { handleUpload, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
+const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
 
 const handleSelectGender = (e) => {
     selectedGender.value = e.target.value;
 };
-const handleAvatarChange = (event) => {
+const handleAvatarChange = async (event) => {
     file.value = event.target.files[0];
-    // handleUpload(file.value);
+    if (file.value) {
+        await handleUploadFile(file.value, props.userInfo.id, 'users');
+        resetFileInput()
+    }
 };
-const handleSubmitForm = async (values) => {
-    const c = citiesList.value.find((c) => c.value == selectedCity.value);
-    cityCode.value = c;
+const resetFileInput = () => {
+    if (fileInput.value) {
+        fileInput.value.value = '';
+    }
+};
+const handleSubmitForm = async (values, actions) => {
     try {
         startLoading(submitBtnRef.value);
         const response = await put(authApi.ONBOARDING, values);
@@ -75,9 +82,12 @@ const handleSubmitForm = async (values) => {
         } else {
             endLoading(submitBtnRef.value);
             toast(response.message.text, "danger");
+            response.errors.forEach(error => {
+                actions.setFieldError(error.field, error.message)
+            });
         }
     } catch (error) {
-        console.error(error);
+        console.log(error);
     }
 };
 const sendToken = async (uniqueKey) => {
@@ -137,6 +147,12 @@ onMounted(() => {
         avatarUrl.value = avatar_url?.main.url;
     }
 });
+watch(selectedCity, (newCity) => {
+    if (newCity) {
+        const c = citiesList.value.find((c) => c.value == newCity);
+        cityCode.value = c ? c.key : undefined;
+    }
+});
 watch(() => props.currentVerifideField, (newVal) => {
     if (newVal === email.value) {
         isEmailVerified.value = true;
@@ -163,8 +179,8 @@ watch(() => props.currentVerifideField, (newVal) => {
 
                 </div>
                 <div v-if="field.name === 'city'" class="input-group city-input">
-                    <AutoComplete class="px-0" name="city" option-label="name" v-model="selectedCity"
-                        :suggestions="cities" @complete="searchCities" placeholder="جستجوی شهر...">
+                    <AutoComplete class="px-0" option-label="name" v-model="selectedCity" :suggestions="cities"
+                        @complete="searchCities" placeholder="جستجوی شهر...">
                         <template #option="slotProps">
                             <div class="d-flex align-items-center p-1">
                                 <i class="icon si-hashtag-circle-r p-1"></i>
@@ -179,8 +195,8 @@ watch(() => props.currentVerifideField, (newVal) => {
                         <label class="btn  position-relative justify-content-start">
                             <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
                             {{ field.configs.placeholder ? field.configs.placeholder : "عکس کاربر" }}
-                            <input @change="handleAvatarChange" :name="field.name" accept="image/*" type="file"
-                                class="d-none" />
+                            <input @change="handleAvatarChange" ref="fileInput" :name="field.name" accept="image/*"
+                                type="file" class="d-none" />
                             <div v-if="uploadPercent > 0" class="upload-progress media">
                                 <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                                 </div>
@@ -191,23 +207,23 @@ watch(() => props.currentVerifideField, (newVal) => {
                             </div>
                         </label>
                     </div>
-                    <img :src="avatarUrl" alt="" class="avatar lg">
+                    <img alt="user-avatar" class="avatar lg" :src="avatarUrl">
                     <field name="avatar" type="hidden" v-model="avatarUrl" />
                 </div>
-                <div  v-if="field.name === 'birth_date'">
-                    <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'"
-                        name="birth_date" v-model="date">
+                <div v-if="field.name === 'birth_date'">
+                    <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'" name="birth_date" v-model="date">
                     </date-picker>
                     <field name="birth_date" type="hidden" v-model="date" />
                 </div>
                 <div class="need-confirm-container" v-if="field.name === 'email'">
                     <div class="input lg">
-                        <Field autocomplete="off"  @input="() => isEmailVerified = false" :name="field.name" v-model="email"
-                            class="ltr en-number" />
+                        <Field autocomplete="off" @input="() => isEmailVerified = false" :name="field.name"
+                            v-model="email" class="ltr en-number" />
                         <label>{{ field.configs.label }}</label>
                     </div>
                     <div class="open-confirmation">
-                        <span v-if="isEmailVerified" class="btn text-success fw-700"><i class="si-check-r"></i></span>
+                        <div v-if="isEmailVerified" class="verified-icon text-success fw-700"><i class="fs-22 fw-800 icon si-check-r"></i>
+                        </div>
                         <button v-else ref="confirmEmailBtn" type="button" class="btn btn-primary"
                             @click="handleConfirmEmail">تایید
                             ایمیل</button>
@@ -215,12 +231,14 @@ watch(() => props.currentVerifideField, (newVal) => {
                 </div>
                 <div class="need-confirm-container" v-if="field.name === 'mobile'">
                     <div class="input lg">
-                        <Field autocomplete="off"  @input="() => isMobileVerified = false" :name="field.name" v-model="mobile"
-                            class="ltr en-number" />
+                        <Field autocomplete="off" @input="() => isMobileVerified = false" :name="field.name"
+                            v-model="mobile" class="ltr en-number" />
                         <label>{{ field.configs.label }}</label>
                     </div>
                     <div class="open-confirmation">
-                        <span v-if="isMobileVerified" class="btn text-success fw-700"><i class="si-check-r"></i></span>
+                        <div v-if="isMobileVerified" class="verified-icon text-success fw-700"><i
+                                class="fs-22 fw-800 icon si-check-r"></i>
+                        </div>
                         <button v-else ref="confirmMobileBtn" type="button" class="btn btn-primary"
                             @click="handleConfirmMobile">تایید
                             موبایل</button>
@@ -232,13 +250,14 @@ watch(() => props.currentVerifideField, (newVal) => {
                 </div>
                 <div v-if="shouldShowField(field)" class="input lg"
                     :class="[field.name === 'display_name' ? 'focus' : '']">
-                    <Field autocomplete="off"  :name="field.name" :class="[field.name === 'display_name' ? 'rtl' : 'ltr']"
+                    <Field autocomplete="off" :name="field.name"
+                        :class="[field.name === 'display_name' ? 'rtl' : 'ltr']"
                         :value="userInfo[field.name] ? userInfo[field.name] : ''" />
                     <label>{{ field.configs.label }}</label>
                 </div>
                 <ErrorMessage class="error-message" :name="field.name" />
             </div>
-            <button ref="submitInfoBtn" type="submit" class="btn-outline-primary w-100">
+            <button ref="submitBtnRef" type="submit" class="submit-onboarding-btn btn-primary w-100">
                 ثبت اطلاعات
             </button>
         </div>
@@ -250,7 +269,6 @@ watch(() => props.currentVerifideField, (newVal) => {
     .fields-container {
         gap: calc(var(--base-gutter) * 1.4);
     }
-
     .city-input {
         border: none !important;
         padding: 0;
@@ -289,19 +307,35 @@ watch(() => props.currentVerifideField, (newVal) => {
 
         .open-confirmation {
             display: flex;
-            align-items: center;
+            align-items: stretch;
+
+            .verified-icon {
+                border: 1px solid var(--input-border);
+                border-radius: var(--input-radius);
+                height: 55px;
+                width: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .icon {
+                    font-size: 20px;
+                }
+            }
         }
     }
 }
+
 input:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
     box-shadow: 0 0 0 1000px transparent inset !important;
     -webkit-text-fill-color: #000 !important;
     transition: background-color 5000s ease-in-out 0s !important;
-  }
-  input[type="password"]::-ms-reveal,
-  input[type="password"]::-ms-clear,
-  input[type="password"]::-webkit-credentials-auto-fill-button {
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-credentials-auto-fill-button {
     display: none !important;
-  }
+}
 </style>
