@@ -17,7 +17,7 @@ emit('update:show', false);
 </script>
 
   <template>
-    <div class="modal stable show" id="attachment-modal">
+    <div class="modal lg stable show" id="attachment-modal">
       <div class="card" id="item_attachments_frm">
         <div class="header text-primary">
           <i class="icon si-paperclip-r"></i>
