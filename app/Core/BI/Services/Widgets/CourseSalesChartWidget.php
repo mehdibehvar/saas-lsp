@@ -207,7 +207,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
             ->where('created_at', '>=', $this->startDate)
             ->where('created_at', '<', $this->endDate)
             ->whereIn('entity_type', ['lms_products', 'hlms_courses'])
-            ->with('entity:id,title')
+            ->with(['entity' => fn ($query) => $query->withTrashed()->select(['id', 'title'])])
             ->groupBy('entity_id')
             ->orderBy('entity_id')
             ->get()
