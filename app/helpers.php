@@ -42,6 +42,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\Str;
 use Morilog\Jalali\Jalalian;
 
 if (! function_exists('build_full_url')) {
@@ -688,6 +689,6 @@ if (! function_exists('is_json')) {
 if (! function_exists('create_unique_id')) {
     function create_unique_id(): string
     {
-        return \Illuminate\Support\Str::random(32);
+        return Str::random(32);
     }
 }
