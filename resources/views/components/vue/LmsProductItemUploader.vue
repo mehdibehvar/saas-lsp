@@ -69,7 +69,7 @@ const onUploadProgress = (progressEvent) => {
 const handleUpdateAttachmentsList = async (attachList) => {
     uploadPercent.value = 0;
     vtoast.success(UPLOAD_SUCCESS_MESSAGE);
-    attachments.value =[...attachments.value,attachList[attachList.length - 1]];
+    fetchAttachmentsList();
 };
 
 const handleUploadFile = async () => {

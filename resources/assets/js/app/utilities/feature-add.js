@@ -40,7 +40,7 @@ $(function () {
 
     $(document).on("click", "#add-supervisor", function () {
         let selectedUser = $("#supervisors_user_id").select2('data');
-        let selectedType = $("#feature-type").select2('data');
+        let selectedType = $("#supervisor-type").select2('data');
         if (selectedUser.length===0) {
             toast(messages.SELECT_USER,'danger');
             return
