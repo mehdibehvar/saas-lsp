@@ -46,7 +46,7 @@ class UniqueKeyUniqueRule implements InvokableRule
 
         $dupl = $duplQ->exists();
         if ($dupl) {
-            $fail('The :attribute must be unique.');
+            $fail(__('The :attribute must be unique.'));
         }
     }
 }

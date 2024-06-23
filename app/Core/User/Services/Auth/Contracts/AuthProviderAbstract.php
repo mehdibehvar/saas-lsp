@@ -25,6 +25,12 @@ use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Types\Authed;
 use App\Core\User\Services\Auth\Types\AuthToken;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -233,5 +239,40 @@ abstract class AuthProviderAbstract
         }
 
         return $user;
+    }
+
+    //TODO: refactor after ReDevelop! postion and permission system
+    protected function assignPositionPermisions(User $user): self
+    {
+        //TODO: this module must not lock to Employee! AND HR
+        $defaultPosition = Position::query()
+            ->where('name_en', 'user') //TODO: hardcode position name!
+            ->first()
+        ;
+
+        Employee::query()
+            ->firstOrCreate(
+                ['user_id' => $user->id],
+                [
+                    'full_name'     => $user->real_name ?? 'نامشخص',
+                    'user_id'       => $user->id,
+                    'salary'        => 0,
+                    'contract_type' => EmployeeContractType::FullTime->value,
+                    'status'        => EmployeeStatus::Hired->value,
+                    'position_id'   => $defaultPosition->id,
+                ]
+            );
+
+        $employeeDto = (new EmployeeDTO())
+            ->setFullName($user->display_name ?? 'نامشخص')
+            ->setMobile($user->mobile ?? 'نامشخص')
+            ->setPositionId($defaultPosition->id)
+            ->setStatus(EmployeeStatus::Hired->value)
+            ->setStartsAt(now());
+
+        $employeeService = new EmployeeService($user, $employeeDto);
+        $employeeService->assignPermissions($defaultPosition?->roles ?? []);
+
+        return $this;
     }
 }

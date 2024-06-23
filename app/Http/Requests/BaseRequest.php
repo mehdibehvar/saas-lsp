@@ -13,8 +13,10 @@ class BaseRequest extends FormRequest
     protected function failedValidation(Validator $validator)
     {
         $errors = [];
-        foreach ($validator->errors()->toArray() as $field => $message) {
-            $errors[] = ['field' => $field, 'message' => reset($message)];
+        foreach ($validator->errors()->toArray() as $field => $messages) {
+            foreach ($messages as $message) {
+                $errors[] = ['field' => $field, 'message' => trans($message)];
+            }
         }
 
         $this->throwExceptionResponse($errors);

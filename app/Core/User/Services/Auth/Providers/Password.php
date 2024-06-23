@@ -98,6 +98,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->message = self::WELLCOME_MSG;
 
         event(new UserRegistered($newUser));
+        $this->assignPositionPermisions($newUser);
 
         return $resp;
     }
