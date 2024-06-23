@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, ref, defineComponent, computed, onBeforeMount, onMounted, watch } from "vue";
+import { defineProps, ref, defineComponent, computed, onMounted, watch } from "vue";
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { authApi, publicApi } from "../../../utilities/apiPath.js";
 import { get, post, put } from "../../../utilities/httpClient/httpClient.js";
@@ -76,7 +76,7 @@ const handleSubmitForm = async (values, actions) => {
             let redirectPath = response.result.redirect_path;
 
             if (redirectPath == undefined) {
-                redirectPath = '/';
+                redirectPath = process.env.APP_URL;
             }
             window.location.href = `${redirectPath}`;
         } else {
@@ -140,8 +140,8 @@ onMounted(() => {
         date.value = birth_date?.main;
         email.value = userEmail ? userEmail : '';
         mobile.value = userMobile ? userMobile : '';
-        selectedGender.value = gender ? gender : 'm';
-        cityCode.value = city ? city : 0;
+        selectedGender.value = gender ? gender : '';
+        cityCode.value = city ? city :null;
         isEmailVerified.value = email_verified;
         isMobileVerified.value = mobile_verified;
         avatarUrl.value = avatar_url?.main.url;
@@ -150,7 +150,7 @@ onMounted(() => {
 watch(selectedCity, (newCity) => {
     if (newCity) {
         const c = citiesList.value.find((c) => c.value == newCity);
-        cityCode.value = c ? c.key : undefined;
+        cityCode.value = c ? JSON.stringify(c.key) : undefined;
     }
 });
 watch(() => props.currentVerifideField, (newVal) => {
@@ -207,8 +207,8 @@ watch(() => props.currentVerifideField, (newVal) => {
                             </div>
                         </label>
                     </div>
-                    <img alt="user-avatar" class="avatar lg" :src="avatarUrl">
-                    <field name="avatar" type="hidden" v-model="avatarUrl" />
+                    <img alt="user-avatar" class="avatar xxl" :src="avatarUrl">
+                    <field name="avatar_url" type="hidden" v-model="avatarUrl" />
                 </div>
                 <div v-if="field.name === 'birth_date'">
                     <date-picker :placeholder="field.configs.label ?? 'تاریخ تولد...'" name="birth_date" v-model="date">

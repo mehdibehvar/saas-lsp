@@ -22,7 +22,7 @@ const reSendTokenBtnRef = ref(null);
 const otpCode = ref(Array(6).fill(''));
 const submitVerifFormBtn = ref(null);
 const emit = defineEmits(["goToCard"]);
-const {countDownTimer,isBtnDisabled,startCountDown,resendCode,clearOtpInterval}=useOtpManagment()
+const {countDownTimer,resetOtpInputs,isBtnDisabled,startCountDown,resendCode,clearOtpInterval}=useOtpManagment()
 const goToCard = (cardName,uniqueKey,verifideField) => {
     emit("goToCard", {cardName,uniqueKey,verifideField});
 }
@@ -78,7 +78,7 @@ onUnmounted(()=>{
         <div class="fields-frame">
             <small class="t-small mt-neg-12">کد فرستاده شده برای
                 ( <span class="user-login">{{ uniqueKey }}</span> ) را وارد کنید</small>
-            <OtpInputs @setOtpcode="handleSetOtp"></OtpInputs>
+            <OtpInputs @setOtpcode="handleSetOtp" :resetOtpInputs="resetOtpInputs"></OtpInputs>
             <button ref="submitVerifFormBtn" type="button" class="btn-primary w-100 btn-submit" @click="handleSubmit">
                 <span>ادامه</span><i class="si-arrow-left-r"></i>
             </button>

@@ -88,6 +88,7 @@ export const useAuthManagment = (
                 sendTokenBtnRef.value.$el?.classList.remove("spinner-left");
                 toast(response.message.text, "danger");
             }
+            return response;
         } catch (error) {
             console.log(error);
         }

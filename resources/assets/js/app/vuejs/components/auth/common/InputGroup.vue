@@ -15,6 +15,10 @@ const props = defineProps({
         Boolean,
         default: true
     },
+    justErrorMessage: {
+        Boolean,
+        default: false
+    },
 
 });
 const { uniqueKey } = useAuthStore();
@@ -47,14 +51,14 @@ onMounted(() => {
 </script>
 
 <template>
-    <div class="input auth-field lg">
+    <div v-if="!justErrorMessage" class="input auth-field lg">
         <i v-if="iconClass" class="icon d-none d-sm-inline" :class="iconClass"></i>
         <template v-if="type === 'password'">
             <i @click="handleShowPass" class="icon pass-icon  fs-20" :class="showPass"></i>
             <Field  autocomplete="new-password"  :name="fieldName" :type="showPass === 'si-eye-r' ? 'password' : 'text'" class="ltr en-number" />
         </template>
         <Field v-else  :name="fieldName" v-model="fieldVal" v-slot="{ field }">
-            <input v-bind="field" autocomplete="off"  ref="inputRef" class="field-input ltr en-number" />
+            <input v-bind="field" :type="type" autocomplete="off"  ref="inputRef" class="field-input ltr en-number" />
         </Field> 
         <label class="field-label">{{ labelText }}</label>
         <a v-if="showforgetButton" ref="sendTokenBtnRef" @click="handleGoToRetriveCard"
@@ -68,7 +72,6 @@ onMounted(() => {
 <style lang="scss">
 .auth-field {
     position: relative;
-
     .icon {
         position: absolute;
         top: 50%;
@@ -128,7 +131,11 @@ onMounted(() => {
         }
     }
 }
-
+.error-message {
+        padding: 0;
+        color: var(--danger);
+        font-size: 14px;
+    }
 .error-message {
     @media (max-width:575.98px) {
         font-size: 12px;

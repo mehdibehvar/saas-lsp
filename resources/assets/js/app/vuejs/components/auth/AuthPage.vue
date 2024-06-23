@@ -144,7 +144,9 @@ onBeforeMount(() => {
                                 @goToCard="setCurrentCard" :help="otpHelp">
                             </OtpCard>
                             <PassCard v-if="currentCard === 'pass_card'" :prevCard="prevCard"
-                                :priority1="authSetting.loginFields.priority1" @goToCard="setCurrentCard"
+                                :priority1="authSetting.loginFields.priority1"
+                                 @goToCard="setCurrentCard"
+                                 @resetPrevCard="()=>prevCard.value='priority_one_card'"
                                 :clientUrl="clientUrl">
                             </PassCard>
                             <RetriveCard v-if="currentCard === 'retrive_card'" :prevCard="prevCard"
