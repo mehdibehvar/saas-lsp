@@ -1,81 +1,96 @@
 <?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Services\Auth\Validators;
 
 use App\Core\User\Services\Auth\AuthSetting;
-use App\Core\User\Services\Auth\Validators\PasswordDifficultyRule;
-use App\Core\User\Services\Auth\Validators\UniqueKeyRule;
-use App\Core\User\Services\Auth\Validators\UniqueKeyUniqueRule;
 use App\Http\Requests\BaseRequest;
 
 class OnboardingRequest extends BaseRequest
 {
+    private const NAME_RULES = ['nullable', 'string', 'min:3'];
+
+    private const NATIONAL_CODE_RULES = ['nullable', 'string', 'min:10'];
+
+    private const USERNAME_RULES = ['nullable', 'string', 'min:3'];
+
+    private const EMAIL_RULES = ['nullable', 'email'];
+
+    private const MOBILE_RULES = ['nullable', 'numeric', 'mobile'];
+
+    private const PASSWORD_RULES = ['nullable'];
+
+    private const GENDER_RULES = ['nullable', 'in:m,f'];
+
     public function rules(): array
     {
-        $otherRules = [
-            'name'          => [
-                'nullable', 'string', 'min:3',
-            ],
-            'real_name'     => [
-                'nullable', 'string', 'min:3',
-            ],
-            'display_name'  => [
-                'nullable', 'string', 'min:3',
-            ],
-            'national_code' => [
-                'nullable',
-                'string',
-                'min:3',
-                new UniqueKeyRule(),
-                new UniqueKeyUniqueRule(),
-            ],
-            'username'      => [
-                'nullable',
-                'string',
-                'min:3',
-                new UniqueKeyRule(),
-                new UniqueKeyUniqueRule(),
-            ],
-            'email'         => [
-                'nullable', 'email',
-                new UniqueKeyRule(),
-                new UniqueKeyUniqueRule(),
-            ],
-            'mobile'        => [
-                'nullable',
-                'numeric',
-                'mobile',
-                new UniqueKeyRule(),
-                new UniqueKeyUniqueRule(),
-            ],
-            'password'      => [
-                'nullable',
-                new PasswordDifficultyRule(),
-            ],
-            'gender'        => [
-                'nullable', 'in:m,f',
-            ],
-        ];
+        $otherRules = $this->getOtherRules();
 
-        $setting         = (AuthSetting::getInstance())->settings;
+        $setting         = AuthSetting::getInstance()->settings;
         $recaptchaStatus = setting('google_recaptcha_v3_status');
 
         $rules = [];
         foreach ($setting->registrationFields as $field) {
-            $rules[$field->name] = array_merge(
-                $field->configs->require && $field->name != 'password' ? ['required'] : [],
-                
-                $otherRules[$field->name] ?? [],
-                !empty($field->validation) ? ["regex:/" . $field->validation['pattern'] . "/"] : [],
-            );
+            $rules[$field->name] = $this->mergeRules($field, $otherRules);
         }
 
         if ($recaptchaStatus) {
-            $rules['g-recaptcha-response'] = [
-                'required',
-                'captcha',
-            ];
+            $rules['g-recaptcha-response'] = ['required', 'captcha'];
         }
 
         return $rules;
+    }
+
+    private function getOtherRules(): array
+    {
+        return [
+            'name'          => self::NAME_RULES,
+            'real_name'     => self::NAME_RULES,
+            'display_name'  => self::NAME_RULES,
+            'national_code' => array_merge(
+                self::NATIONAL_CODE_RULES,
+                [new UniqueKeyRule(), new UniqueKeyUniqueRule()]
+            ),
+            'username' => array_merge(
+                self::USERNAME_RULES,
+                [new UniqueKeyRule(), new UniqueKeyUniqueRule()]
+            ),
+            'email' => array_merge(
+                self::EMAIL_RULES,
+                [new UniqueKeyRule(), new UniqueKeyUniqueRule()]
+            ),
+            'mobile' => array_merge(
+                self::MOBILE_RULES,
+                [new UniqueKeyRule(), new UniqueKeyUniqueRule()]
+            ),
+            'password' => array_merge(
+                self::PASSWORD_RULES,
+                [new PasswordDifficultyRule()]
+            ),
+            'gender' => self::GENDER_RULES,
+        ];
+    }
+
+    private function mergeRules($field, $otherRules): array
+    {
+        return array_merge(
+            $field->configs->require && 'password' !== $field->name ? ['required'] : [],
+            $otherRules[$field->name] ?? [],
+            !empty($field->validation) ? ['regex:/' . $field->validation['pattern'] . '/'] : []
+        );
     }
 }

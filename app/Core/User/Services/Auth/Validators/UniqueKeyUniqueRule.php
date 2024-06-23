@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,12 +34,14 @@ class UniqueKeyUniqueRule implements InvokableRule
     public function __invoke($attribute, $value, $fail): void
     {
         $duplQ = User::query()
-            ->where(function ($q) use ($value) {
+            ->where(static function ($q) use ($value) {
                 return $q->orWhere('mobile', $value)
                     ->orWhere('email', $value)
                     ->orWhere('username', $value)
-                    ->orWhere('national_code', $value);
-            });
+                    ->orWhere('national_code', $value)
+                ;
+            })
+        ;
 
         if (Auth::check()) {
             $duplQ = $duplQ->where('id', '!=', Auth::user()->id);
@@ -48,10 +50,10 @@ class UniqueKeyUniqueRule implements InvokableRule
         $dupl = $duplQ->exists();
         if ($dupl) {
             $configs = app(FieldsConfig::class);
-            $key = $configs->getFieldConfig($attribute)->label ?? ':attribute';
+            $key     = $configs->getFieldConfig($attribute)->label ?? ':attribute';
 
-            $fail("$key تکراری است و قبلا توسط کاربر دیگری استفاده شده است. اگر متعلق به خود شماست با آن وارد شوید.");
-            //TODO: fix translation of validation error in modules
+            $fail("{$key} تکراری است و قبلا توسط کاربر دیگری استفاده شده است. اگر متعلق به خود شماست با آن وارد شوید.");
+            // TODO: fix translation of validation error in modules
             // $fail(__('The :attribute must be unique.'));
         }
     }

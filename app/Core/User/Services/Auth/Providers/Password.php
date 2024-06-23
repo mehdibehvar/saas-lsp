@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,12 +27,13 @@ use Illuminate\Support\Facades\Hash;
 
 class Password extends AuthProviderAbstract implements AuthHandlerInterface
 {
-    const WRONG_PASS = 'رمز عبوری که وارد کردید اشتباه است. اگر رمز عبور خود را فراموش کردید از گزینه فراموشی رمز عبور استفاده کنید.';
+    public const WRONG_PASS = 'رمز عبوری که وارد کردید اشتباه است. اگر رمز عبور خود را فراموش کردید از گزینه فراموشی رمز عبور استفاده کنید.';
+
     public function auth(string $pass): Authed
     {
         $resp = new Authed();
 
-        $user = $this->findUser($this->uniqueKey);
+        $user    = $this->findUser($this->uniqueKey);
         $newUser = false;
         if (null === $user) {
             $keyType          = AuthUtilities::keyType($this->uniqueKey);
@@ -43,7 +44,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
             $newUser = true;
             event(new UserRegistered($user));
         }
-        
+
         if (!$newUser && !Hash::check($pass, $user->password)) {
             $resp->success = false;
             $resp->message = self::WRONG_PASS;
@@ -93,7 +94,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         $newUser->save();
 
         $resp->user    = $newUser;
-        $resp->token   = $this->loginUser($newUser);;
+        $resp->token   = $this->loginUser($newUser);
         $resp->success = true;
         $resp->message = self::WELLCOME_MSG;
 

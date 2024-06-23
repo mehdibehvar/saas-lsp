@@ -41,8 +41,8 @@ class UniqueKeyRule implements InvokableRule
                 $validKeys[$key] = $configs->getFieldConfig($value)->label ?? __($value);
             }
 
-            $fail('شناسه ورود فقط می‌تواند '. implode(' یا ', $validKeys) . ' باشد.');
-            //TODO: fix translation of validation error in modules
+            $fail('شناسه ورود فقط می‌تواند ' . implode(' یا ', $validKeys) . ' باشد.');
+            // TODO: fix translation of validation error in modules
             // $fail(__('The :attribute only can be') .' '. implode(' or ', $validKeys));
         }
     }

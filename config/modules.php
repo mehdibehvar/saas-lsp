@@ -23,7 +23,6 @@ use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Services\DatabaseActivator;
 use Nwidart\Modules\Activators\FileActivator;
-use Nwidart\Modules\Commands;
 use Nwidart\Modules\Commands\CommandMakeCommand;
 use Nwidart\Modules\Commands\ComponentClassMakeCommand;
 use Nwidart\Modules\Commands\ComponentViewMakeCommand;
