@@ -8,14 +8,10 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     ajaxForm.form.find(".upload-progress").remove();
     ajaxForm.reset();
 
-    if (ajaxForm.form.data('after-success') === 'wizard' && AUTH_TAB_CONTENT && response.status === 423) {
-        const registerTab = AUTH_TAB_CONTENT.find('.item.left');
-        AUTH_TAB_CONTENT.find("[type=button]").removeClass("spinner-left");
-        registerTab.trigger('click');
-        dumpErrors(response.response.data);
+    if (ajaxForm.form.data('after-success') == 'wizard' && response.response.status == 422) {
+        dumpErrors(response.response.data.message);
         return;
     }
-
     if (ajaxForm.form.data('stable') === true) {
         return;
     }
