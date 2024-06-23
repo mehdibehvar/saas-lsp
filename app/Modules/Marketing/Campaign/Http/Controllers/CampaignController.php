@@ -24,6 +24,7 @@ use App\Modules\Marketing\Campaign\DTOs\CampaignData;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\Campaign\Events\CampaignUpdated;
 use App\Modules\Marketing\Campaign\Http\Filters\CampaginFilter;
+use App\Modules\Marketing\Campaign\Mappers\CampaignMapper;
 use App\Modules\Marketing\Campaign\Validators\CampaignValidator;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use Carbon\Carbon;
@@ -61,16 +62,20 @@ class CampaignController
     {
         $validator = CampaignValidator::validateOrFail($request->all());
         $data      = new CampaignData(
-            $validator->get('slug'),
-            $validator->get('title'),
-            $validator->get('landing_url'),
-            (string) $validator->get('description'),
-            Carbon::parse($validator->get('starts_at')),
-            Carbon::parse($validator->get('ends_at')),
+            slug       : $validator->get('slug'),
+            title      : $validator->get('title'),
+            landingUrl : $validator->get('landing_url'),
+            description: (string) $validator->get('description'),
+            startsAt   : Carbon::parse($validator->get('starts_at')),
+            endsAt     : Carbon::parse($validator->get('ends_at')),
         );
-        $data->setIsActive((bool) $validator->get('is_active'));
-        $beforeUpdate = clone $campaign;
-        $campaign->prepareCampaign($data)->save();
+        $data->isActive           = (bool) $validator->get('is_active');
+        $data->bannerDisplayState = !$validator->get('hide_banner');
+        $beforeUpdate             = clone $campaign;
+
+        $campaign = CampaignMapper::map($data, $campaign);
+        $campaign->save();
+
         if (!$campaign->wasRecentlyCreated) {
             event(new CampaignUpdated($campaign, $beforeUpdate, Auth::user()));
         }

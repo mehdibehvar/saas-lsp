@@ -30,13 +30,13 @@
                 </div>
             </form>
 
-            <div class="shortlinks mt-5">
+            <div class="shortlinks mb-4 mt-5">
                 @foreach($campaign->shortLinks as $shortLink)
                     @relativeInclude('_short-links-item', ['shortLink' => $shortLink, 'btnName' => 'ویرایش'])
                 @endforeach
             </div>
         @else
-            <div class="alert bg-warning">در ابتدا باید اطلاعات کمپین را وارد کنید.</div>
+            <div class="alert bg-warning mb-4">در ابتدا باید اطلاعات کمپین را وارد کنید.</div>
         @endif
     </div>
 </div>

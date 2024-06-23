@@ -1,24 +1,68 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Marketing\Campaign\Services;
 
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class CampaignService
 {
-    private static function getPrimaryCampaign(string $entityType, array $entityIds = [], bool $global = false): Collection
+    public static function lazyLoadCampaign(Collection|LengthAwarePaginator $model): Collection|LengthAwarePaginator
     {
-        $couponTable = (new Coupon())->getTable();
-        $couponEntityTable = (new CouponEntity())->getTable();
-        $campaignTable = (new Campaign())->getTable();
-        $now = now();
+        config()->set('database.connections.mysql.strict', false);
+        DB::reconnect();
 
-        $query = Campaign::query()
+        $entityIds  = $model->pluck('id')->filter()->toArray();
+        $entityType = $model->first()->getMorphClass();
+
+        $globalCampaign = self::getGlobalPrimaryCampaigns()->first();
+        $campaigns      = self::getPrimaryCampaignForEntities($entityType, $entityIds);
+
+        foreach ($model as $item) {
+            if (null !== $globalCampaign) {
+                $item->primaryCampaign = $globalCampaign;
+
+                continue;
+            }
+            $campaign              = $campaigns->where('entity_id', $item->id)->first();
+            $item->primaryCampaign = $campaign;
+        }
+
+        return $model;
+    }
+
+    public static function getCampaignBanner(): ?Campaign
+    {
+        return self::getPrimaryCampaignForBanner()->first();
+    }
+
+    private static function getCommonCampaignQuery(): Builder
+    {
+        $couponTable   = (new Coupon())->getTable();
+        $campaignTable = (new Campaign())->getTable();
+        $now           = now();
+
+        return Campaign::query()
             ->select([
                 "{$campaignTable}.id",
                 "{$campaignTable}.title",
@@ -32,61 +76,58 @@ class CampaignService
                 "{$couponTable}.type as coupon_type",
                 "{$couponTable}.value as coupon_value",
             ])
-            ->join($couponTable, function ($join) use ($couponTable, $campaignTable) {
+            ->join($couponTable, static function ($join) use ($couponTable, $campaignTable): void {
                 $join
                     ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")
                     ->where("{$couponTable}.owner_type", '=', $campaignTable)
-                    ->where("{$couponTable}.available_count", '>', 0);
+                    ->where("{$couponTable}.available_count", '>', 0)
+                ;
             })
             ->where("{$campaignTable}.is_active", '=', true)
             ->whereDate("{$campaignTable}.starts_at", '<=', $now)
             ->whereDate("{$campaignTable}.ends_at", '>=', $now)
             ->orderByDesc("{$couponTable}.value")
-            ->orderBy("{$campaignTable}.ends_at", 'ASC');
-
-        if (! empty($entityIds)) {
-            return $query->addSelect(
-                "{$couponEntityTable}.entity_id as entity_id",
-            )->join(
-                $couponEntityTable,
-                fn ($join) => $join
-                    ->on("{$couponEntityTable}.coupon_id", '=', "$couponTable.id")
-                    ->where("{$couponEntityTable}.entity_type", $entityType)
-                    ->whereIn("{$couponEntityTable}.entity_id", $entityIds)
-            )->groupBy('entity_id')->get();
-        }
-
-        if (! $global) {
-            return $query->doesntHave('coupons.couponEntities')->get();
-        }
-
-        return $query->get();
+            ->orderBy("{$campaignTable}.ends_at", 'ASC')
+        ;
     }
 
-    public static function lazyLoadCampaign(Collection|LengthAwarePaginator $model): Collection|LengthAwarePaginator
+    private static function getPrimaryCampaignForEntities(string $entityType, array $entityIds): Collection
     {
-        config()->set('database.connections.mysql.strict', false);
-        DB::reconnect();
+        $couponEntityTable = (new CouponEntity())->getTable();
+        $couponTable       = (new Coupon())->getTable();
 
-        $entityIds = $model->pluck('id')->filter()->toArray();
-        $entityType = $model->first()->getMorphClass();
-
-        $defaultCampaign = self::getPrimaryCampaign($entityType)->first();
-        $campaigns = self::getPrimaryCampaign($entityType, $entityIds);
-
-        foreach ($model as $item) {
-            $campaign = $campaigns->where('entity_id', $item->id)->first();
-            $item->primaryCampaign = $campaign;
-            if (! $campaign) {
-                $item->primaryCampaign = $defaultCampaign;
-            }
-        }
-
-        return $model;
+        return self::getCommonCampaignQuery()
+            ->addSelect("{$couponEntityTable}.entity_id as entity_id")
+            ->join($couponEntityTable, static fn ($join) => $join
+                ->on("{$couponEntityTable}.coupon_id", '=', "{$couponTable}.id")
+                ->where("{$couponEntityTable}.entity_type", $entityType)
+                ->whereIn("{$couponEntityTable}.entity_id", $entityIds))
+            ->groupBy('entity_id')
+            ->get()
+        ;
     }
 
-    public static function getCampaignBanner(string $entityType): ?Campaign
+    private static function getGlobalPrimaryCampaigns(): Collection
     {
-        return self::getPrimaryCampaign($entityType, [], true)->first();
+        return self::getCommonCampaignQuery()
+            ->get()
+        ;
+    }
+
+    private static function getNonGlobalPrimaryCampaigns(): Collection
+    {
+        return self::getCommonCampaignQuery()
+            ->doesntHave('coupons.couponEntities')
+            ->get()
+        ;
+    }
+
+    private static function getPrimaryCampaignForBanner(): Collection
+    {
+        $campaignTable = (new Campaign())->getTable();
+
+        return self::getCommonCampaignQuery()
+            ->where("{$campaignTable}.banner_display_state", '=', true)
+            ->get();
     }
 }
