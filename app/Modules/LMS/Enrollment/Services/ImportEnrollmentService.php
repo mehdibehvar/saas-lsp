@@ -103,7 +103,7 @@ class ImportEnrollmentService
             $enrollment['user'] = $this->getUser($enrollment['email'], $enrollment['mobile'])
                 ?? $enrollment['email']
                 ?? $enrollment['mobile'];
-            $enrollment['entity'] = $this->getEntity($enrollment['course_id']);
+            $enrollment['entity'] = $this->getEntity((int)$enrollment['course_id']);
             $enrollments[]        = $enrollment;
         }
 

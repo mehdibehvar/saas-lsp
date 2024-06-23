@@ -69,7 +69,7 @@ class ImportEnrollmentsValidator extends EntityValidator
     {
         if (empty($enrollment['course_id']) || ! is_numeric($enrollment['course_id'])) {
             $this->messages[] = sprintf('فیلد course_id در ردیف %s نامعتبر است.', $row);
-        } elseif (! Rule::exists('lms_products')->where('id', $enrollment['course_id'])->exists()) {
+        } elseif (! Rule::exists('lms_products')->where('id', $enrollment['course_id'])) {
             $this->messages[] = sprintf('محصولی با این course_id در ردیف %s در محصولات آموزشی وجود ندارد.', $row);
         }
     }
