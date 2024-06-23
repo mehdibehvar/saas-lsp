@@ -161,7 +161,7 @@ class ImportEnrollmentService
         return $this->users->where('mobile', $mobile)->first() ?? $this->users->where('email', $email)->first() ?? null;
     }
 
-    private function getEntity(int $courseId)
+    private function getEntity(int|string $courseId)
     {
         return $this->products->where('id', $courseId)->first() ?? null;
     }
