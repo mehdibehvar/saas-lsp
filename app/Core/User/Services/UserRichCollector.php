@@ -47,7 +47,7 @@ class UserRichCollector extends RichCollector
             'courses_count' => Enrollment::where('user_id', Auth::id())->count(),
             'questions_count' => Topic::where('creator_id', Auth::id())->count(),
             'comments_count' => Comment::where('author_id', Auth::id())->count(),
-            'days_with_7learn' => Carbon::parse(Auth::gaurd(AuthConfig::$authGuard)->user()->created_at)->diffInDays(Carbon::now()),
+            'days_with_7learn' => Carbon::parse(Auth::guard(AuthConfig::$authGuard)->user()->created_at)->diffInDays(Carbon::now()),
         ];
 
         $this->data['stats'] = $stats;
