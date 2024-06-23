@@ -19,14 +19,14 @@ namespace App\Repositories;
 
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
-use App\Models\BaseModel;
-use Doctrine\DBAL\Query\QueryBuilder;
+use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
+use Spatie\QueryBuilder\QueryBuilder;
 
 abstract class BaseRepository extends BaseRepo
 {
@@ -242,10 +242,10 @@ abstract class BaseRepository extends BaseRepo
     /**
      * Sanitize query to prevent XSS attacks
      *
-     * @param Builder|Model|QueryBuilder $query
-     * @return Builder|Model|QueryBuilder
+     * @param Builder|Model|DBALQueryBuilder $query
+     * @return Builder|Model|DBALQueryBuilder
      */
-    protected function sanitizeQuery($query): Builder|Model|QueryBuilder
+    protected function sanitizeQuery($query): Builder|Model|DBALQueryBuilder
     {
         if ($query instanceof Model) {
             foreach ($query->getAttributes() as $key => $value) {
@@ -253,7 +253,7 @@ abstract class BaseRepository extends BaseRepo
                     $query->$key = html_anti_xss($value);
                 }
             }
-        } elseif ($query instanceof QueryBuilder) {
+        } elseif ($query instanceof DBALQueryBuilder) {
             foreach ($query->getBindings() as $key => $value) {
                 if (is_string($value)) {
                     $query->setBinding($key, html_anti_xss($value));
