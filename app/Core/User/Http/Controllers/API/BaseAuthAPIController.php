@@ -229,7 +229,7 @@ class BaseAuthAPIController extends BaseController
 
         $user->save();
 
-        if(null == $user->employee()) {
+        if(!$user->employee()->exists()) {
             //TODO: this module must not lock to Employee! AND HR
             $defaultPosition = Position::query()
                 ->where('name_en', 'user') //TODO: hardcode position name!
