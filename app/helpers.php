@@ -609,7 +609,7 @@ if (! function_exists('safe_route')) {
 if (! function_exists('routes')) {
     function routes(): array
     {
-        return MenuProcessor::getInstance()->getFilteredMenus();
+        return MenuProcessor::getInstance(new \App\MenuService())->getFilteredMenus();
     }
 }
 
