@@ -50,27 +50,24 @@ class GatewayController
 
     public function createOrUpdate(Gateway $gateway, Request $request)
     {
-        $validator = GatewayValidator::validateOrFail($request->all());
-
-        $data = $validator->only([
-            'name_en',
-            'name_fa',
-            'is_active',
-            'is_default',
-            'auth_info',
-            'driver',
+        $validator          = GatewayValidator::validateOrFail($request->all());
+        $gateway->name_en   = $validator->get('name_en');
+        $gateway->name_fa   = $validator->get('name_fa');
+        $gateway->driver    = $validator->get('driver');
+        $gateway->is_active = $validator->get('is_active', false) ? 1 : 0;
+        $gateway->auth_info = $validator->get('auth_info');
+        $gateway->auth_info->add(
             'isInstallmentPaymentAvailable',
+            $isInstallmentPaymentAvailable = (bool) $validator->get('isInstallmentPaymentAvailable', false)
+        );
+        $gateway->auth_info->add(
+            'isDiscountAvailable',
+            $validator->get('isDiscountAvailable', false) && $isInstallmentPaymentAvailable
+        );
+        $gateway->auth_info->add(
             'feePercentage',
-        ]);
-        $gateway->name_en   = $data['name_en'];
-        $gateway->name_fa   = $data['name_fa'];
-        $gateway->driver    = $data['driver'];
-        $gateway->is_active = isset($data['is_active']);
-        $gateway->auth_info = $data['auth_info'];
-        if (isset($data['isInstallmentPaymentAvailable'])) {
-            $gateway->auth_info->add('isInstallmentPaymentAvailable', $data['isInstallmentPaymentAvailable']);
-        }
-        $gateway->auth_info->add('feePercentage', $data['feePercentage']);
+            (bool) $validator->get('feePercentage', false)
+        );
         $gateway->save();
 
         return JsonResponse::success('درگاه با موفقیت ذخیره شد.');
@@ -83,7 +80,7 @@ class GatewayController
         return JsonResponse::success('درگاه با موفقیت حذف شد.');
     }
 
-    public function selectDefault(Gateway $gateway)
+    public function setDefault(Gateway $gateway)
     {
         // TODO: It is not possible to select the Snap gateway as the default gateway.
         Gateway::query()->update([

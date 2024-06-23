@@ -50,14 +50,20 @@
             وضعیت فعال
         </label>
     </div>
-    <div class="col-sm-4">
+    <div class="col-sm-3">
         <label>
             <input class="switch" type="checkbox"
                    name="isInstallmentPaymentAvailable" {{ isset($gateway) && $gateway->isInstallmentPaymentAvailable ? 'checked="checked"' : '' }}>
             امکان پرداخت اقساطی
         </label>
     </div>
-    <div class="col-sm-2"></div>
+    <div class="col-sm-3">
+        <label>
+            <input class="switch" type="checkbox"
+                   name="isDiscountAvailable" {{ isset($gateway) && $gateway->isDiscountAvailable ? 'checked="checked"' : '' }}>
+            امکان استفاده از کدتخفیف
+        </label>
+    </div>
     <div class="col-sm-4 d-flex">
         <button type="submit" class="btn-primary px-4 me-auto">ذخیره</button>
     </div>

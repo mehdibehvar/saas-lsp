@@ -60,11 +60,11 @@
                                 <div class="list-col flex-grow-1"></div>
                                 <div class="list-col sm">
                                     <span
-                                        class="title text-danger">{{ to_persian(number_format($document->sumDebtorAmountRecords())) }}</span>
+                                        class="title text-danger">{{ to_persian(number_format($document->sum_debtor_amount_records)) }}</span>
                                 </div>
                                 <div class="list-col sm">
                                     <span
-                                        class="title text-success">{{ to_persian(number_format($document->sumCreditorAmountRecords())) }}</span>
+                                        class="title text-success">{{ to_persian(number_format($document->sum_creditor_amount_records)) }}</span>
                                 </div>
                             </div>
                         </div>
