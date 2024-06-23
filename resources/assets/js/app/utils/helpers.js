@@ -65,7 +65,6 @@ export const redirectTo = (tag, response) => {
     if (response.backUrl !== undefined && Utils.isURL(response.backUrl)) {
         redirectTo = response.backUrl;
     }
-
     if (response.data?.backUrl !== undefined && Utils.isURL(response.data.backUrl)) {
         redirectTo = response.data.backUrl;
     }
@@ -107,12 +106,18 @@ export const dumpMessages = (
     position = 'top-left',
     top = 40
 ) => {
-    if (messages.errors !== undefined) {
+    if (messages === undefined || messages === '') {
+        return;
+    } else if (messages.response !== undefined) {
+        dumpMessages(messages.response, type, ttl, position, top);
+    } else if (messages.errors !== undefined) {
         dumpMessages(messages.errors, type, ttl, position, top);
     } else if (messages.text !== undefined) {
         toast(messages.text, type, ttl, position, top);
     } else if (messages.message !== undefined) {
         dumpMessages(messages.message, type, ttl, position, top);
+    } else if (messages.data !== undefined) {
+        dumpMessages(messages.data, type, ttl, position, top);
     } else if (typeof messages === "object") {
         Object.values(messages).forEach(
             (message, index) => dumpMessages(message, type, ttl, position, (index * 70) + 40)
