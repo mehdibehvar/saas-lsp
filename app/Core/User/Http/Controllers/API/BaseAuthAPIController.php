@@ -21,6 +21,12 @@ use App\Core\User\Services\Auth\Validators\OnboardingRequest;
 use App\Core\User\Services\Auth\Validators\RegisterRequest;
 use App\Core\User\Services\Auth\Validators\ResetPasswordRequest;
 use App\Http\Controllers\BaseController;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use ElfSundae\Laravel\Hashid\Facades\Hashid;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -222,6 +228,37 @@ class BaseAuthAPIController extends BaseController
         }
 
         $user->save();
+
+        if(null == $user->employee()) {
+            //TODO: this module must not lock to Employee! AND HR
+            $defaultPosition = Position::query()
+                ->where('name_en', 'user') //TODO: hardcode position name!
+                ->first()
+            ;
+
+            Employee::query()
+                ->firstOrCreate(
+                    ['user_id' => $user->id],
+                    [
+                        'full_name'     => $user->real_name ?? $user->display_name ?? 'نامشخص',
+                        'user_id'       => $user->id,
+                        'salary'        => 0,
+                        'contract_type' => EmployeeContractType::FullTime->value,
+                        'status'        => EmployeeStatus::Hired->value,
+                        'position_id'   => $defaultPosition->id,
+                    ]
+                );
+
+            $employeeDto = (new EmployeeDTO())
+                ->setFullName($user->display_name ?? 'نامشخص')
+                ->setMobile($user->mobile ?? 'نامشخص')
+                ->setPositionId($defaultPosition->id)
+                ->setStatus(EmployeeStatus::Hired->value)
+                ->setStartsAt(now());
+
+            $employeeService = new EmployeeService($user, $employeeDto);
+            $employeeService->assignPermissions($defaultPosition?->roles ?? []);
+        }
 
         return $this->response->success(
             (new UserTransformer($request))->transformOne($user)->toArray(),

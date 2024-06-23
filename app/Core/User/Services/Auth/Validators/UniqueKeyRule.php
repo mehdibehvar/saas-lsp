@@ -35,7 +35,7 @@ class UniqueKeyRule implements InvokableRule
         $keyType   = AuthUtilities::keyType($value);
 
         if (!\in_array($keyType, $validKeys, true)) {
-            $fail('The :attribute only can be ' . implode(' or ', $validKeys));
+            $fail(__('The :attribute only can be ' . implode(' or ', $validKeys)));
         }
     }
 }
