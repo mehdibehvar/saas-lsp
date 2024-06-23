@@ -103,7 +103,7 @@ class ImportEnrollmentService
             $enrollment['user'] = $this->getUser($enrollment['email'], $enrollment['mobile'])
                 ?? $enrollment['email']
                 ?? $enrollment['mobile'];
-            $enrollment['entity'] = $this->getEntity($enrollment['course_id']);
+            $enrollment['entity'] = $this->getEntity((int)$enrollment['course_id']);
             $enrollments[]        = $enrollment;
         }
 
@@ -161,7 +161,7 @@ class ImportEnrollmentService
         return $this->users->where('mobile', $mobile)->first() ?? $this->users->where('email', $email)->first() ?? null;
     }
 
-    private function getEntity(int|string $courseId)
+    private function getEntity(int $courseId)
     {
         return $this->products->where('id', $courseId)->first() ?? null;
     }
