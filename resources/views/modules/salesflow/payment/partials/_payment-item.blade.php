@@ -14,10 +14,10 @@
     </div>
     <div class="footer footinfo" style="display: none;">
         <div class="mt-3">
-            @include('modules.salesflow.shared.cart-items', ['items' => $payment->cart->items])
+            @include('modules.salesflow.shared.cart-items', ['items' => $payment->cart->items, 'payment' => $payment])
             @if($payment->documents->count() > 0)
                 <div class="alert mt-3 fa-number">
-                    {{ $payment->documentRecordCount() }} رکورد برای سند این پرداخت ثبت شده است.
+                    {{ $payment->document_record_count }} رکورد برای سند این پرداخت ثبت شده است.
                 </div>
             @elseif($payment->amount > 0 && $payment->status->isPaid())
                 <div class="alert bg-warning mt-3 d-flex">
@@ -30,29 +30,12 @@
                 </div>
             @endif
 
-            @if($payment->gateway->isSnapPay())
+            @if($payment->status->isPaid() && $payment->gateway->isSnapPay())
                 <div class="mt-3">
-                    <form action="{{ safe_route('salesflow.payment.updateSnapPay', ['payment' => $payment->id]) }}"
-                          data-jsc="ajax-form" data-after-success="refresh"
-                          method="post" class="row">
-                        @csrf
-                        <input type="hidden" name="backurl" value="{{ safe_route('salesflow.payment.list') }}">
-
-                        <div class="col-12 col-md-6">
-                            <div class="input-group">
-                                <label for="amount">
-                                    <span>مبلغ (حداکثر مبلغ مجاز {{ number_format($payment->amount - 1) }} تومان می باشد.)</span>
-                                </label>
-                                <input type="text" name="amount" id="amount" class="ltr">
-                            </div>
-                        </div>
-
-                        <div class="col-12">
-                            <button class="btn-primary">بروزرسانی پرداخت اقساطی</button>
-                            <button class="btn-danger" type="button" data-jsc="ajax-request" data-after-success="refresh"
-                                    data-ajax='{"route":"{{ safe_route('salesflow.payment.cancelSnapPay', ['payment' => $payment->id]) }}"}'>لغو پرداخت اقساطی</button>
-                        </div>
-                    </form>
+                    <button class="btn-danger" type="button" data-jsc="ajax-request" data-after-success="refresh"
+                            data-ajax='{"route":"{{ safe_route('salesflow.payment.cancelSnapPay', ['payment' => $payment->id]) }}"}'>
+                        لغو پرداخت اقساطی
+                    </button>
                 </div>
             @endif
 
