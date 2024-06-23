@@ -12,7 +12,7 @@
                 <div class="subtitle truncate">{{ auth()->user()?->mobile }}</div>
             </div>
         </a>
-        <a href="{{ safe_route('dashboard') }}">
+        <a href="{{ safe_route('me.profile') }}">
             <i class="icon si-profile"></i>
             ویرایش/تکمیل پروفایل
         </a>
