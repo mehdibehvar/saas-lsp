@@ -126,7 +126,7 @@ class CheckSmsCodeNotification extends Command
         $mobile = StringUtility::transformMobile($message['sender']);
         // Check Duplicate code in Tasks
         $prevTask = $this->taskRepository
-            ->where('mobile', 'like', '%' . $mobile . '%')
+            ->where('mobile', $mobile)
             ->where('entity_type', $smsCode->entity_type)
             ->where('entity_id', $smsCode->entity_id)
             ->first()
