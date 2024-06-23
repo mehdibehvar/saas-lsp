@@ -27,7 +27,14 @@ class ShortLinkValidator extends EntityValidator
                             ->where('domain_id', $this->get('domain'));
                     })
             ],
-            'domain_id' => 'nullable|numeric'
+            'domain_id' => 'required|numeric'
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'domain_id.required' => 'وارد کردن دامنه الزامی است.'
         ];
     }
 }
