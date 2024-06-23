@@ -15,6 +15,9 @@ export const handleSuccessAjaxRequest = (tag, response, isVThree) => {
             handleClosure(tag, response);
             break;
         case "refresh":
+            if (response.data.message) {
+                dumpSuccessMessages(response.data.message);
+            }
             redirectTo(tag, response);
             break;
         case "replace":
