@@ -89,6 +89,8 @@ return [
     'The :attribute failed to upload.'                                          => 'بارگذاری :attribute با شکست مواجه شد.',
     'The :attribute format is invalid.'                                         => 'فرمت :attribute معتبر نیست.',
     'The :attribute must be a valid UUID.'                                      => ':attribute باید یک UUID معتبر باشد.',
+    'The unique key only can be'                                                => 'کلید یکتا فقط می‌تواند',
+    // most use words
     'name'                                                                      => 'نام',
     'username'                                                                  => 'نام کاربری',
     'email'                                                                     => 'ایمیل',

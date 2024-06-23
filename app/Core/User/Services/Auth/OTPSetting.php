@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Services\Auth;
 
 use App\Core\User\Services\Auth\Types\AuthField;
@@ -11,13 +26,15 @@ use App\Core\User\Services\Auth\Types\OTPSetting as TypesOTPSetting;
 class OTPSetting
 {
     private bool $enabled;
+
     private int $codeLength;
+
     private FieldsConfig $fieldsConfig;
 
     public function __construct(FieldsConfig $fieldsConfig)
     {
         $this->fieldsConfig = $fieldsConfig;
-        $this->enabled      = strlen((string) setting('_env_sms_api_key')) > 0 || strlen((string) setting('_env_mail_host')) > 0;
+        $this->enabled      = '' !== (string) setting('_env_sms_api_key') || '' !== (string) setting('_env_mail_host');
         $this->codeLength   = (int) setting('_env_sms_verification_code_length', 6);
     }
 
@@ -31,10 +48,9 @@ class OTPSetting
         $email  = $loginFieldsList->contains('email');
         $mobile = $loginFieldsList->contains('mobile');
 
-        $name       = ($email && $mobile) ? 'email-mobile' : ($email ? 'email' : 'mobile');
+        $name       = $this->getFieldName($email, $mobile);
         $validation = $this->getValidationPattern($email, $mobile);
-
-        $config = $this->getFieldConfig($email, $mobile);
+        $config     = $this->getFieldConfig($email, $mobile);
 
         $usernameExists     = $loginFieldsList->contains('username');
         $nationalCodeExists = $loginFieldsList->contains('national_code');
@@ -55,6 +71,11 @@ class OTPSetting
         $priority->help = $help;
 
         return $priority;
+    }
+
+    public function getOtpSettings(): TypesOTPSetting
+    {
+        return new TypesOTPSetting($this->enabled, $this->codeLength);
     }
 
     private function getValidationPattern(bool $email, bool $mobile): array
@@ -85,17 +106,28 @@ class OTPSetting
         if ($usernameExists || $nationalCodeExists) {
             return sprintf(
                 'برای ورود با %s باید از رمز عبور ثابت استفاده کنید.',
-                ($usernameExists ? 'نام کاربری' : '') .
-                ($usernameExists && $nationalCodeExists ? ' یا ' : '') .
-                ($nationalCodeExists ? 'کدملی' : '')
+                $this->getFieldNamesForHelpText($usernameExists, $nationalCodeExists)
             );
         }
 
         return '';
     }
 
-    public function getOtpSettings(): TypesOTPSetting
+    private function getFieldNamesForHelpText(bool $usernameExists, bool $nationalCodeExists): string
     {
-        return new TypesOTPSetting($this->enabled, $this->codeLength);
+        $fields = [];
+        if ($usernameExists) {
+            $fields[] = 'نام کاربری';
+        }
+        if ($nationalCodeExists) {
+            $fields[] = 'کدملی';
+        }
+
+        return implode(' یا ', $fields);
+    }
+
+    private function getFieldName(bool $email, bool $mobile): string
+    {
+        return ($email && $mobile) ? 'email-mobile' : ($email ? 'email' : 'mobile');
     }
 }

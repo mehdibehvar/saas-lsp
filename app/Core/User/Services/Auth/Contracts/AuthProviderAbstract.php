@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,7 +19,6 @@ namespace App\Core\User\Services\Auth\Contracts;
 
 use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Utilities\OTPSender;
-use App\Core\General\Utilities\ModelMetaUtility;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\AuthUtilities;
@@ -37,9 +36,11 @@ use Illuminate\Support\Facades\Route;
 
 abstract class AuthProviderAbstract
 {
-    protected $auther;
     public const INVALID_OTP_MSG = 'کد یکبارمصرفی که وارد کردید اشتباه است. کد جدید گرفته و مجدد تلاش کنید.';
+
     public const WELLCOME_MSG = 'سلام. خیلی خوش آمدید...';
+
+    protected $auther;
 
     public function __construct(
         protected string $uniqueKey
@@ -115,7 +116,7 @@ abstract class AuthProviderAbstract
             return $resp;
         }
 
-        if($pass !== $repeatPass) {
+        if ($pass !== $repeatPass) {
             $resp->message = 'رمز عبور جدید و تکرار آن یکسان نیستند. مجدد وارد کنید.';
 
             return $resp;
@@ -132,6 +133,12 @@ abstract class AuthProviderAbstract
         $resp->message = 'رمز عبور شما با موفقیت تغییر کرد. خوش آمدید';
 
         return $resp;
+    }
+
+    public function sendCode(NotificationChannel $notifType, ?User $user = null): void
+    {
+        $code = $this->generateOTP($notifType, $user);
+        OTPSender::send($code, $this->uniqueKey);
     }
 
     protected function userUniqueKey(User $user): string
@@ -172,7 +179,7 @@ abstract class AuthProviderAbstract
         return $authToken;
     }
 
-    protected function startCookieManually()
+    protected function startCookieManually(): void
     {
         $cookieVarName     = request()->session()->getName();
         $sessionID         = request()->session()->getId();
@@ -183,19 +190,12 @@ abstract class AuthProviderAbstract
         setcookie($cookieVarName, $sessionID, time() + $sessionExpiration, $cookiePath, $cookieDomain);
     }
 
-
-    public function sendCode(NotificationChannel $notifType, User|null $user = null)
-    {
-        $code     = $this->generateOTP($notifType, $user);
-        OTPSender::send($code, $this->uniqueKey);
-    }
-
-    protected function generateOTP(NotificationChannel $notifType, User|null $user = null): TemporaryCode
+    protected function generateOTP(NotificationChannel $notifType, ?User $user = null): TemporaryCode
     {
         $type = match ($notifType) {
             NotificationChannel::EMAIL => 'email',
             NotificationChannel::SMS   => 'mobile',
-            default                 => (is_valid_national_code($this->uniqueKey) ? 'national_code' : 'username')
+            default                    => (is_valid_national_code($this->uniqueKey) ? 'national_code' : 'username')
         };
 
         $codeLen = setting('_env_sms_verification_code_length', 6);
@@ -204,7 +204,7 @@ abstract class AuthProviderAbstract
             $code .= (string) random_int(0, 9);
         }
 
-        $tcode = TemporaryCode::query()->updateOrCreate([
+        return TemporaryCode::query()->updateOrCreate([
             'type'    => $type,
             'value'   => $this->uniqueKey,
             'user_id' => $user->id ?? null,
@@ -212,8 +212,6 @@ abstract class AuthProviderAbstract
             'code'       => $code,
             'expires_at' => now()->addMinutes(2),
         ]);
-
-        return $tcode;
     }
 
     protected function checkOTPCode(string $pass): bool
@@ -241,18 +239,20 @@ abstract class AuthProviderAbstract
         return $user;
     }
 
-    //TODO: refactor after ReDevelop! postion and permission system
+    // TODO: refactor after ReDevelop! postion and permission system
     protected function assignPositionPermisions(User $user): self
     {
-        //TODO: this module must not lock to Employee! AND HR
+        // TODO: this module must not lock to Employee! AND HR
         $defaultPosition = Position::query()
-            ->where('name_en', 'user') //TODO: hardcode position name!
+            ->where('name_en', 'user') // TODO: hardcode position name!
             ->first()
         ;
 
         Employee::query()
             ->firstOrCreate(
-                ['user_id' => $user->id],
+                [
+                    'user_id' => $user->id,
+                ],
                 [
                     'full_name'     => $user->real_name ?? 'نامشخص',
                     'user_id'       => $user->id,
@@ -261,14 +261,16 @@ abstract class AuthProviderAbstract
                     'status'        => EmployeeStatus::Hired->value,
                     'position_id'   => $defaultPosition->id,
                 ]
-            );
+            )
+        ;
 
         $employeeDto = (new EmployeeDTO())
             ->setFullName($user->display_name ?? 'نامشخص')
             ->setMobile($user->mobile ?? 'نامشخص')
             ->setPositionId($defaultPosition->id)
             ->setStatus(EmployeeStatus::Hired->value)
-            ->setStartsAt(now());
+            ->setStartsAt(now())
+        ;
 
         $employeeService = new EmployeeService($user, $employeeDto);
         $employeeService->assignPermissions($defaultPosition?->roles ?? []);

@@ -1,13 +1,30 @@
 <?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Services\Auth;
 
 use App\Core\User\Services\Auth\Types\AuthFieldConfig;
-use App\Core\User\Services\Auth\Types\FieldConfigsCollection;
 use App\Core\User\Services\Auth\Types\AuthFieldPattern;
+use App\Core\User\Services\Auth\Types\FieldConfigsCollection;
 
 class FieldsConfig
 {
     private array $patterns;
+
     private FieldConfigsCollection $fieldsConfig;
 
     public function __construct()
@@ -59,7 +76,7 @@ class FieldsConfig
     {
         $fields = json_decode(setting('required_registration_fields'), true);
 
-        if (is_array($fields) && !empty($fields)) {
+        if (\is_array($fields) && !empty($fields)) {
             return $fields;
         }
 

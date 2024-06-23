@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth\Validators;
 
 use App\Core\User\Services\Auth\AuthUtilities;
+use App\Core\User\Services\Auth\FieldsConfig;
 use Illuminate\Contracts\Validation\InvokableRule;
 
 class UniqueKeyRule implements InvokableRule
@@ -35,7 +36,14 @@ class UniqueKeyRule implements InvokableRule
         $keyType   = AuthUtilities::keyType($value);
 
         if (!\in_array($keyType, $validKeys, true)) {
-            $fail(__('The :attribute only can be ' . implode(' or ', $validKeys)));
+            $configs = app(FieldsConfig::class);
+            foreach ($validKeys as $key => $value) {
+                $validKeys[$key] = $configs->getFieldConfig($value)->label ?? __($value);
+            }
+
+            $fail('شناسه ورود فقط می‌تواند ' . implode(' یا ', $validKeys) . ' باشد.');
+            // TODO: fix translation of validation error in modules
+            // $fail(__('The :attribute only can be') .' '. implode(' or ', $validKeys));
         }
     }
 }
