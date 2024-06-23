@@ -68,7 +68,7 @@ export const handleErrorAjaxRequest = (tag, response, isVThree) => {
         }
         return    
     }
-
+  
     let fnName = tag.data("after-failed");
     if (fnName && window[fnName]) {
         window[fnName]({
@@ -87,6 +87,16 @@ export const handleErrorAjaxRequest = (tag, response, isVThree) => {
     if (tag.data("after-success") === 'replace') {
         dumpErrors(ERROR_RENDER_MESSAGE);
         return;
+    }
+
+    if (tag.data("after-success") === 'refresh') {
+        if (isVThree) {
+            dumpErrors(response);
+        } else {
+            const message=response.response.data.message;
+            dumpErrors(message?message:response.response?response.response:response);
+        }
+        return    
     }
 
     if (response) {
