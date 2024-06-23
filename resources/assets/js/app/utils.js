@@ -32,7 +32,7 @@ const handleAjaxForm = (ajaxForm) => {
             ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
             ajaxForm.form.find("input[type=file]").addClass("is-invalid");
             ajaxForm.form.find(".upload-progress").remove();
-            dumpErrors(error.response?.message)
+            dumpErrors(error)
         }
     );
 
@@ -108,7 +108,7 @@ const handleAjaxRequest = async (tag) => {
         if (response.status) {
             handleSuccessAjaxRequest(tag, response, isVThree);
         } else {
-            handleErrorAjaxRequest(tag, response, isVThree);
+            handleErrorAjaxRequest(tag, response);
         }
     } catch (error) {
         console.error(error);

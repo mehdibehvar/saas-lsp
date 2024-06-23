@@ -1,21 +1,17 @@
 import {AUTH_TAB_CONTENT, ERROR_RENDER_MESSAGE, checkVThree} from "./consts";
 import {toast} from "../toast";
 import {findTargetTag} from "./successHandling";
-import {dumpErrors, handleWizard} from "./helpers";
+import {dumpErrors, handleWizard, redirectTo} from "./helpers";
 
 export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
     ajaxForm.form.find(".upload-progress").remove();
     ajaxForm.reset();
 
-    if (ajaxForm.form.data('after-success') === 'wizard' && AUTH_TAB_CONTENT && response.status === 423) {
-        const registerTab = AUTH_TAB_CONTENT.find('.item.left');
-        AUTH_TAB_CONTENT.find("[type=button]").removeClass("spinner-left");
-        registerTab.trigger('click');
-        dumpErrors(response.response.data);
+    if (ajaxForm.form.data('after-success') == 'wizard' && response.response.status == 422) {
+        dumpErrors(response);
         return;
     }
-
     if (ajaxForm.form.data('stable') === true) {
         return;
     }
@@ -28,7 +24,7 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
             .css('display', "-webkit-flex")
             .css('display', "flex");
     }
-    
+
 
     const fnName = ajaxForm.form.data("after-failed");
     if (fnName && window[fnName]) {
@@ -39,25 +35,20 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     }
 
     if (ajaxForm.form.data('action') === 'refresh') {
-        let backUrl = isVThree ? response.backUrl : response.data.backUrl;
-        setTimeout(() => location.replace(backUrl), 700);
+        redirectTo(ajaxForm.form, response);
         return;
     }
 
     if (ajaxForm.form.data('action') === 'replace') {
-        toast(ERROR_RENDER_MESSAGE, "danger");
+        dumpErrors(ERROR_RENDER_MESSAGE);
         return;
     }
 
-    if (isVThree) {
-        dumpErrors(response);
-    } else {
-        dumpErrors(response.response?.data ?? response);
-    }
+    dumpErrors(response);
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
 };
 
-export const handleErrorAjaxRequest = (tag, response, isVThree) => {
+export const handleErrorAjaxRequest = (tag, response) => {
     let target = findTargetTag(tag);
 
     target.css("opacity", 1);
@@ -65,12 +56,8 @@ export const handleErrorAjaxRequest = (tag, response, isVThree) => {
 
     if (tag.data("after-success") === 'wizard') {
         handleWizard(tag);
-        if (isVThree) {
-            dumpErrors(response);
-        } else {
-            dumpErrors(response.response?.data ?? response);
-        }
-        return    
+        dumpErrors(response);
+        return
     }
 
     let fnName = tag.data("after-failed");

@@ -51,7 +51,6 @@ export const handleWizard = (tag) => {
 export const redirectTo = (tag, response) => {
     let redirectTo = window.location.href;
     let customUrl;
-
     if (tag.data("backurl") !== undefined) {
         redirectTo = tag.data("backurl");
     }
@@ -66,11 +65,12 @@ export const redirectTo = (tag, response) => {
     if (response.backUrl !== undefined && Utils.isURL(response.backUrl)) {
         redirectTo = response.backUrl;
     }
-
     if (response.data?.backUrl !== undefined && Utils.isURL(response.data.backUrl)) {
         redirectTo = response.data.backUrl;
     }
-
+    if (response.data.data?.backUrl !== undefined && Utils.isURL(response.data.data.backUrl)) {
+        redirectTo = response.data.data.backUrl;
+    }
     setTimeout(() => {
         if (redirectTo.includes("#")) {
             location.replace(redirectTo);
@@ -106,12 +106,18 @@ export const dumpMessages = (
     position = 'top-left',
     top = 40
 ) => {
-    if (messages.errors !== undefined) {
+    if (messages === undefined || messages === '') {
+        return;
+    } else if (messages.response !== undefined) {
+        dumpMessages(messages.response, type, ttl, position, top);
+    } else if (messages.errors !== undefined) {
         dumpMessages(messages.errors, type, ttl, position, top);
     } else if (messages.text !== undefined) {
         toast(messages.text, type, ttl, position, top);
     } else if (messages.message !== undefined) {
         dumpMessages(messages.message, type, ttl, position, top);
+    } else if (messages.data !== undefined) {
+        dumpMessages(messages.data, type, ttl, position, top);
     } else if (typeof messages === "object") {
         Object.values(messages).forEach(
             (message, index) => dumpMessages(message, type, ttl, position, (index * 70) + 40)
