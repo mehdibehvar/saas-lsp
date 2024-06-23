@@ -35,5 +35,5 @@ interface AuthHandlerInterface
 
     public function resetPassword(User $user, string $code, string $pass, string $repeatPass): Authed;
 
-    public function sendCode(NotificationChannel $notifType, User|null $user = null);
+    public function sendCode(NotificationChannel $notifType, ?User $user = null);
 }

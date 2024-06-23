@@ -21,9 +21,9 @@ use App\Core\User\Entities\User;
 
 class Authed
 {
-    public null|User $user = null;
+    public ?User $user = null;
 
-    public null|AuthToken $token;
+    public ?AuthToken $token;
 
     public bool $success = false;
 
