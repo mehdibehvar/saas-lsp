@@ -187,7 +187,7 @@ class ProductTransformer extends BaseTransformer
 
     public function addMeta(Product $product): array|Collection
     {
-        return (new ProductMetaTransformer($this->request))->transform($product->meta);
+        return (new ProductMetaTransformer($this->request))->transform($product);
     }
 
     public function addFinalPrice(Product $product): array|Collection

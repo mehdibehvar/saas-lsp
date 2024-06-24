@@ -74,7 +74,7 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
 
     public function getUrl(): string
     {
-        return $this->getMedia()->full_path;
+        return $this->getMedia()->full_path_url;
     }
 
     public function getMimeType(): string

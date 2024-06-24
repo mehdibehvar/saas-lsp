@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
+use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentMediaAdapterTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -140,6 +141,13 @@ class ProductItemTransformer extends BaseTransformer
 
         return $this->collection($publishedChildren, new self($this->request), 'publishedChildren');
     }
+
+//    public function includeAttachments(ProductItem $productItem): Collection
+//    {
+//        $attachments = $productItem->getMedia('*');
+//
+//        return $this->collection($attachments, new AttachmentMediaAdapterTransformer($this->request), 'attachments');
+//    }
 
     public function includeAttachments(ProductItem $productItem): Collection
     {

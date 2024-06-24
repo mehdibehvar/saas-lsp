@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App\Modules\CMS\Services;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\CMS\Entities\Hook;
 use GuzzleHttp\Client;
 use Illuminate\Support\Carbon;
@@ -78,13 +79,15 @@ class HookFileCacheManager
 
     public function fullPath(): string
     {
-        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, basename($this->hook->file));
+        $fileMedia = $this->hook->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
+        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, $fileMedia->file_name);
     }
 
     private function createCacheDownloadFile(): bool
     {
         $this->makeCacheDirectory();
-        $hookFileUrl = storage_url($this->hook->file);
+//        $hookFileUrl = storage_url($this->hook->file);
+        $hookFileUrl = $this->hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
         $guzzleClient = new Client();
 
         $response = $guzzleClient->get($hookFileUrl, [
