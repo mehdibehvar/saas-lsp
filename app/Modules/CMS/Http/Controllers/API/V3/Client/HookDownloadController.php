@@ -77,7 +77,6 @@ class HookDownloadController extends BaseClientAPIController
                 'short_link' => $sendHookFileService->getFileLink(),
             ]
         };
-        logger($responseData);
 
         return $this->response->success(\is_bool($responseData) ? [] : $responseData);
     }
