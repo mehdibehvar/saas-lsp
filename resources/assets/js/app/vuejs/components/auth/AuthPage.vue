@@ -7,7 +7,7 @@ import { defineComponent, ref, onBeforeMount } from "vue";
 import { authApi } from "../../../utilities/apiPath";
 import { get } from "../../../utilities/httpClient/httpClient";
 import { createIframe } from "../../../utilities/common";
-import { expireDays } from "./useAuth";
+import { URLS, expireDays } from "./useAuth";
 import PassCard from "./PassCard.vue";
 import RetriveCard from "./RetriveCard.vue";
 import { useAuthStore } from "../../stores/authStore";
@@ -25,7 +25,7 @@ defineComponent({
 const authStore = useAuthStore();
 ////refs////
 const isLoading = ref(false);
-const clientUrl=ref(process.env.CLIENT_URL)
+const clientUrl=ref(URLS.CLIENT_URL)
 const authSetting = ref({
     loginFields: {
         priority1: {

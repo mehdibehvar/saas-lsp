@@ -8,3 +8,8 @@ export const expireDays = (expireAt) => {
     const expiresInDays = timeDifference / (1000 * 60 * 60 * 24);
     return expiresInDays;
 };
+export const URLS={
+    CLIENT_URL:process.env.CLIENT_URL,
+    API_BASE_URL:process.env.API_BASE_URL,
+    APP_URL:process.env.APP_URL,
+}
