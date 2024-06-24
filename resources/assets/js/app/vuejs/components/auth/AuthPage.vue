@@ -22,12 +22,10 @@ defineComponent({
     },
 });
 
-const props = defineProps({
-    clientUrl: String,
-});
 const authStore = useAuthStore();
 ////refs////
 const isLoading = ref(false);
+const clientUrl=ref(process.env.CLIENT_URL)
 const authSetting = ref({
     loginFields: {
         priority1: {
@@ -110,7 +108,7 @@ const setCurrentCard = (data) => {
 
 onBeforeMount(() => {
     const target = document.getElementById('app');
-    createIframe(target, props.clientUrl);
+    createIframe(target, clientUrl.value);
     getAuthSetting();
 });
 </script>

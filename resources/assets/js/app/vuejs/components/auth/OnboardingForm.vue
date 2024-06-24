@@ -150,7 +150,7 @@ onMounted(() => {
 watch(selectedCity, (newCity) => {
     if (newCity) {
         const c = citiesList.value.find((c) => c.value == newCity);
-        cityCode.value = c ? JSON.stringify(c.key) : undefined;
+        cityCode.value = c ? c.key : undefined;
     }
 });
 watch(() => props.currentVerifideField, (newVal) => {
