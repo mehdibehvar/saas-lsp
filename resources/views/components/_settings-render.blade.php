@@ -78,10 +78,10 @@
                 </div>
             @elseif($setting->type->isFile())
                 <div class="col-sm-4">
-                    <v-uploader 
+                    <v-uploader
                     :simple-uploader="true"
-                    :has-preview="true" 
-                     entity-type="core_setting"
+                    :has-preview="true"
+                     entity-type="core_settings"
                      entity-id="{{ $setting->id }}"
                      thumb-class="full-width"
                      uploader-text="{{$setting->title}}"

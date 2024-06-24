@@ -36,4 +36,6 @@ interface MediaEntityContract
     public function getFileExtensionAttribute(): array|string;
 
     public function user(): BelongsTo;
+
+    public function getFullPathUrlAttribute(): string;
 }
