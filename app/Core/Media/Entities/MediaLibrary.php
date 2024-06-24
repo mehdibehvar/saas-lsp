@@ -33,7 +33,7 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
 {
     use CustomRelations;
 
-    protected $appends = ['full_path'];
+    protected $appends = ['full_path_url'];
 
     public function getSmallThumbnailAttribute(): string
     {
@@ -69,7 +69,7 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function getFullPathAttribute(): string
+    public function getFullPathUrlAttribute(): string
     {
         $baseURL = config('filesystems.disks.s3.url');
         $bucket = config('filesystems.disks.s3.bucket');

@@ -21,7 +21,9 @@ use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
+use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
+use League\Fractal\Resource\Item;
 
 class HookTransformer extends BaseTransformer
 {
@@ -59,6 +61,11 @@ class HookTransformer extends BaseTransformer
         $attachments = $hook->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeBanner(Hook $hook): Item
+    {
+        return $this->item($hook->banner_url, new ImageTransformer($this->request), 'banner');
     }
 
     public function addHookLogo(): ?string

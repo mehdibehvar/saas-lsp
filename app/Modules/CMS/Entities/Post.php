@@ -24,6 +24,8 @@ use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Term\Entities\HasTerm;
@@ -202,6 +204,15 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     public function getLikesAttribute()
     {
         return $this->meta['likes'] ?? 0;
+    }
+
+    public function getMainThumbnailAttribute()
+    {
+        $mediaThumbnail = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($mediaThumbnail) {
+            return $mediaThumbnail;
+        }
+        return $this->thumbnail;
     }
 
     public function getDislikesAttribute()

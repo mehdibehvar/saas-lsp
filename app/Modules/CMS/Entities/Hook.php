@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Entities\Persona;
@@ -63,6 +64,15 @@ class Hook extends BaseModel implements HasCoreMedia
 
     public function getBannerDownloadLinkAttribute(): string
     {
+        return Storage::url($this->attributes['banner']);
+    }
+
+    public function getBannerAttribute(): string
+    {
+        $mediaBanner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value);
+        if ($mediaBanner){
+            return $mediaBanner;
+        }
         return Storage::url($this->attributes['banner']);
     }
 
