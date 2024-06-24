@@ -1,3 +1,5 @@
+import { removeClass } from "../class-helpers";
+
 document.addEventListener('DOMContentLoaded', function() {
     var drawerSection = document.querySelector('.drawer-section');
     var drawerSectionBtn = document.querySelector('.drawer-section-btn');
@@ -16,11 +18,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function toggleDrawerSection(element) {
-        toggleClass(element, 'active');
+        $(element).toggleClass('active');
     }
 
     function closeDrawerSection(element) {
-        removeClass(element, 'active');
+        $(element).removeClass('active');
     }
 
     function addClickEvent(element, handler) {
