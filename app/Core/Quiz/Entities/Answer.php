@@ -3,6 +3,8 @@
 namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Database\Factories\AnswerFactory;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
@@ -37,12 +39,13 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  * @property Quiz $quiz
  * @property HasMany $logs
  */
-class Answer extends BaseModel implements ReactableInterface
+class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
 {
     use HasFactory;
     use SoftDeletes;
     use Reactable;
     use HasAttachment;
+    use InteractsWithCoreMedia;
 
     protected $table = 'quiz_answers';
 
