@@ -8,6 +8,7 @@ import DatePicker from 'vue3-persian-datetime-picker';
 import { createFieldsValidationSchema } from "./createValidation.js";
 import AutoComplete from "primevue/autocomplete";
 import { useOnboardingManagment } from "./useOnboardingManagment.js";
+import { lspOrigin } from "./useAuth.js";
 
 defineComponent({
     components: {
@@ -74,9 +75,8 @@ const handleSubmitForm = async (values, actions) => {
             endLoading(submitBtnRef.value);
             toast(response.message.text);
             let redirectPath = response.result.redirect_path;
-
             if (redirectPath == undefined) {
-                redirectPath = process.env.APP_URL;
+                redirectPath = process.env.APP_URL?process.env.APP_URL:lspOrigin;
             }
             window.location.href = `${redirectPath}`;
         } else {
