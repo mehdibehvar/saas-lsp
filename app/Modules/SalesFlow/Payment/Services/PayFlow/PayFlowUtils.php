@@ -106,4 +106,22 @@ class PayFlowUtils
             $this->payment->source_device
         );
     }
+
+    public function storeError(
+        PaymentErrorCode $errorCode,
+        ?string $errorMessage = null,
+        array $params = []
+    ): void {
+        $this->payment->params = $params;
+        $this->addErrorMessage($errorMessage ?? $errorCode->toPersian());
+        $this->payment->error_code = $errorCode;
+        $this->payment->save();
+    }
+
+    private function addErrorMessage(string $message): void
+    {
+        $errors                        = $this->payment->error_messages;
+        $errors[]                      = $message;
+        $this->payment->error_messages = $errors;
+    }
 }
