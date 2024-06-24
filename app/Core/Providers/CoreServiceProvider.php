@@ -207,6 +207,7 @@ class CoreServiceProvider extends ServiceProvider
         $translations = [
             'location' => 'Location/Resources/lang/',
             'bpms'     => 'BPMS/Resources/lang/',
+            'user'     => 'User/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);

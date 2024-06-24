@@ -42,7 +42,7 @@ class PasswordSetting
             $passPageConfigs = $this->fieldsConfig->getFieldConfig($field);
             $labels[]        = $passPageConfigs->label;
             $passPageConfigs->require = true;
-            $validation               = $this->fieldsConfig->getPattern($field) ?? [];
+            $validation               = $this->fieldsConfig->getPattern($field)?->toArray() ?? [];
         }
 
         asort($keys);

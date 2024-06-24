@@ -30,11 +30,11 @@ class FieldsConfig
     public function __construct()
     {
         $this->patterns = [
-            'email'    => new AuthFieldPattern('[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$', 'Valid email!'),
-            'username' => new AuthFieldPattern('[0a-z9._]{5,20}', 'Only lowercase character and digit, min len 5 and max is 20'),
-            'mobile'   => new AuthFieldPattern('[0-9]{9}', 'Start with 09 and 11 len'),
-            'phone'    => new AuthFieldPattern('[0-9]{9}', 'Start with 09 and 11 len'),
-            'password' => new AuthFieldPattern('^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*\W)(?!.* ).{8,16}$', 'Password must contain one digit from 1 to 9, one lowercase letter, one uppercase letter, one special character, no space, and it must be 8-16 characters long.'),
+            'email'    => new AuthFieldPattern('[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,9}$', __('user::user.validation.email')),
+            'username' => new AuthFieldPattern('[0a-z9._]{5,20}', __('user::user.validation.username')),
+            'mobile'   => new AuthFieldPattern('[0-9]{9}', __('user::user.validation.mobile')),
+            'phone'    => new AuthFieldPattern('[0-9]{9}', __('user::user.validation.phone')),
+            'password' => new AuthFieldPattern('^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*\W)(?!.* ).{8,16}$', __('user::user.validation.password')),
         ];
 
         $this->fieldsConfig = new FieldConfigsCollection([
