@@ -6,6 +6,7 @@ import { postData } from "../../../utilities/common.js";
 import { authApi } from "../../../utilities/apiPath.js";
 import { lspDomain, lspOrigin } from "./useAuth.js";
 import { useAuthStore } from "../../stores/authStore.js";
+import { deleteTokenCookies } from "../../../utilities/logout.js";
 export const useAuthManagment = (
     clientUrl,
     submitBtnRef,
@@ -28,7 +29,7 @@ export const useAuthManagment = (
 
             if (response.status) {
                 const { auth } = response.result;
-                Cookies.remove("token");
+                deleteTokenCookies()
                 Cookies.set("token", auth.token, {
                     expires: expireAt,
                     domain: lspDomain,

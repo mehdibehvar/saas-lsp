@@ -15,7 +15,7 @@ logoutBtn.on("click",async function () {
         console.log(error);
     }
 })
-function deleteTokenCookies() {
+export function deleteTokenCookies() {
     // Get all cookies
     var cookies = document.cookie.split(";");
     for (var i = 0; i < cookies.length; i++) {

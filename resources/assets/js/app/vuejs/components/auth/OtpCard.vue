@@ -11,6 +11,7 @@ import Button from './common/Button.vue';
 import { useOtpManagment } from './useOtpManagment';
 import OtpInputs from './common/OtpInputs.vue';
 import { useAuthStore } from '../../stores/authStore';
+import { deleteTokenCookies } from '../../../utilities/logout';
 const clientIframe=document.getElementById('client_iframe');
 const props = defineProps({
     prevCard: String,
@@ -44,7 +45,7 @@ const handleSubmit = async () => {
                return
             }
 
-            Cookies.remove("token");
+            deleteTokenCookies()
             Cookies.set("token", response.result.auth.token,{expires: expireAt,domain:lspDomain});
             endLoading(submitVerifFormBtn.value);
             postData(clientIframe,{token:response.result.auth.token,origin:lspOrigin},props.clientUrl)   
