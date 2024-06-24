@@ -7,7 +7,7 @@
                value="{{ safe_route('core.setting', ['module' => 'bpms', 'menu' => 'crm','tab'=>'sms-code']) }}">
         <h3 class="title">تعریف کد جدید</h3>
         <div class="input-group mt-2">
-            <input type="number" name="code" placeholder="کد">
+            <input type="number" required name="code" placeholder="کد">
             <input type="text" name="description" placeholder="توضیحات">
             <input type="hidden" name="entity_type" value="lms_products">
             <select name="entity_id" data-placeholder="انتخاب محصول" class="select2-standard mx-2"
@@ -16,7 +16,7 @@
         </div>
         <div class="col-12 mt-3">
             <div class="input textarea">
-                <textarea name="reply_text" rows="2"></textarea>
+                <textarea name="reply_text" required rows="2">{{setting('default_reply_sms_code_text')}}</textarea>
                 <label>متن پاسخ به کاربر ، پس از دریافت کد تعریف شده</label>
             </div>
         </div>
