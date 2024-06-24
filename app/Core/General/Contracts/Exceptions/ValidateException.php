@@ -28,6 +28,7 @@ class ValidateException extends BusinessException
     public function __construct(array $errors)
     {
         $this->errors = $errors;
+        parent::__construct($this->firstError(),$this->getStatusCode());
     }
 
     public function setStatusCode(int $code): self
@@ -42,13 +43,13 @@ class ValidateException extends BusinessException
         return $this->errors;
     }
 
-    public function getSatusCode(): int
+    public function getStatusCode(): int
     {
         return $this->statusCode;
     }
 
     public function firstError(): string
     {
-        return (string)collect(array_values($this->errors)[0])->first();
+        return (string) collect(array_values($this->errors)[0])->first();
     }
 }

@@ -29,7 +29,7 @@ use App\Core\Notify\Repositories\MassNotificationRepository;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Notify\Utilities\NotificationChannelChecker;
-use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property array<int> $userIds
@@ -78,7 +78,7 @@ class MassNotificationService
         $massRepo = resolve(MassNotificationRepository::class);
         $bundle = $this->massData->getTiming()?->getBundle();
         $data = [
-            'creator_id' => $massNotification->creator_id ?? UserService::userId(),
+            'creator_id' => $massNotification->creator_id ?? Auth::id(),
             'notification_id' => $notificationModel->id,
             'send_to' => $this->massData->getSendTo()->toArray(),
             'reject_for' => $this->massData->getRejectFor()?->toArray(),

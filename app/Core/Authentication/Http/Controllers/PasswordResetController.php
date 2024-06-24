@@ -24,8 +24,8 @@ use App\Core\Authentication\Validators\VerifyVerificationCodeValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class PasswordResetController
@@ -59,7 +59,7 @@ class PasswordResetController
     public function resetForm()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         if (!$user->canResetPassword()) {
             return WebResponse::redirect('dashboard');
         }
@@ -70,7 +70,7 @@ class PasswordResetController
     public function reset(Request $request)
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         if (!$user->canResetPassword()) {
             return JsonResponse::unprocessableEntity('شما دسترسی لازم را ندارید.');
         }

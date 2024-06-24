@@ -1,134 +1,92 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Entities;
 
+use App\Core\BPMS\Database\Factories\FollowupFactory;
+use App\Core\BPMS\Entities\Casts\FollowupPayload;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property-read integer $id
- *
- * @property integer $created_by
- * @property integer $task_id
- * @property integer $current_state_id
- * @property integer $next_state_id
- * @property integer $refer_to_id
- * @property integer $success_probability
- * @property string $result
- *
- * @property FollowupType $type
+ * @property int             $id
+ * @property int             $created_by
+ * @property int             $task_id
+ * @property int             $current_state_id
+ * @property int             $next_state_id
+ * @property int             $refer_to_id
+ * @property int             $success_probability
+ * @property string          $result
+ * @property FollowupType    $type
  * @property FollowupChannel $channel
- * @property array $payload
- *
- * @property Carbon $next_followup_date
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property Carbon $deleted_at
- *
- * @property-read Task $task
- * @property-read User $creator
- * @property-read ?User $referTo
- * @property-read WorkflowState $currentState
- * @property-read WorkflowState $nextState
+ * @property \App\Core\BPMS\Entities\ValueObjects\FollowupPayloadObject $payload
+ * @property Carbon          $next_followup_date
+ * @property Carbon          $created_at
+ * @property Carbon          $updated_at
+ * @property Carbon          $deleted_at
+ * @property Task            $task
+ * @property User            $creator
+ * @property ?User           $referTo
+ * @property WorkflowState   $currentState
+ * @property WorkflowState   $nextState
+ * Accessors
+ * @property-read string $description
  */
 class Followup extends BaseModel
 {
     use SoftDeletes;
+    use HasFactory;
 
     protected $table = 'bpms_followups';
 
     protected $guarded = ['id'];
 
     protected $casts = [
-        'channel' => FollowupChannel::class,
-        'type' => FollowupType::class,
+        'channel'             => FollowupChannel::class,
+        'type'                => FollowupType::class,
         'success_probability' => SuccessProbability::class,
-        'payload' => 'array',
+        'payload'             => FollowupPayload::class,
     ];
 
     protected $dates = ['next_followup_date'];
 
-    public function description(): string
+    protected function description(): Attribute
     {
-        if ($this->result) {
-            return $this->result;
-        }
-
-        if ($this->type->isNotice()) {
-            return $this->payload['content'] ?? '';
-        }
-
-        return '';
-    }
-
-    public function taskChangesLog(): string
-    {
-        if (!isset($this->payload['changes'])) {
-            return '';
-        }
-        $persianTaskMap = Task::toPersianAttributes();
-        $persianVariablesMap = $this->payload['variables'] ?? [];
-        $beforeUpdate = $this->payload['changes']['from'];
-        $changesLog = '';
-        foreach ($this->payload['changes']['to'] as $key => $changed) {
-            if (is_null($changed) && empty($beforeUpdate[$key])) {
-                continue;
-            }
-
-            if (isset($beforeUpdate[$key]) && $changed == $beforeUpdate[$key]) {
-                continue;
-            }
-
-            if (isset($beforeUpdate[$key]) && is_array($beforeUpdate[$key])) {
-                foreach ($beforeUpdate[$key] as $k => $value) {
-                    $name = $persianVariablesMap[str_replace('_', ' ', $k)] ?? $k;
-                    $to = $changed[$k] ?? 'null';
-                    $value = $value ?? 'null';
-                    if ($value == $to) {
-                        continue;
-                    }
-                    $changesLog .= $this->logToString($name, $value, $to);
+        return Attribute::make(
+            get: function (): string {
+                if ($this->result) {
+                    return $this->result;
                 }
-                continue;
-            }
 
-            if (is_array($changed)) {
-                foreach ($changed as $g => $value) {
-                    if (isset($beforeUpdate[$key][$g])) {
-                        continue;
-                    }
-                    $name = $persianVariablesMap[str_replace('_', ' ', $g)] ?? $g;
-                    $value = $value ?? 'null';
-                    $changesLog .= $this->logToString($name, 'null', $value);
+                if ($this->type->isNotice()) {
+                    return $this->payload->get('content', '');
                 }
-                continue;
-            }
 
-            $from = $beforeUpdate[$key] ?? 'null';
-            $to = $changed ?? 'null';
-            $name = $persianTaskMap[$key] ?? $key;
-            $changesLog .= $this->logToString($name, $from, $to);
-        }
-
-
-        return $changesLog;
-    }
-
-    private function logToString(string $key, string $old, string $new): string
-    {
-        return sprintf(
-            "%s <span class='text-primary-70'>$key</span> %s <span class='text-danger-70'>$old</span> %s <span class='text-success-70'>$new</span> %s <br />",
-            'مقدار',
-            'از',
-            'به',
-            'تغییر کرد.'
-        ) . PHP_EOL;
+                return '';
+            },
+        );
     }
 
     public function creator(): BelongsTo
@@ -154,5 +112,10 @@ class Followup extends BaseModel
     public function nextState(): BelongsTo
     {
         return $this->belongsTo(WorkflowState::class, 'next_state_id');
+    }
+
+    protected static function newFactory(): FollowupFactory
+    {
+        return FollowupFactory::new();
     }
 }

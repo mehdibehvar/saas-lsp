@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
@@ -29,6 +28,7 @@ use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductItemController extends BaseClientAPIController
 {
@@ -47,7 +47,7 @@ class ProductItemController extends BaseClientAPIController
         }
 
         $enrollment = $this->enrollmentRepository
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->where('entity_id', $request->product_id)
             ->where('entity_type', (new Product())->getMorphClass())
             ->first();
@@ -70,7 +70,7 @@ class ProductItemController extends BaseClientAPIController
         $model = $this->repository->find($id);
 
         $enrollment = $this->enrollmentRepository
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->where('entity_id', $model->product_id)
             ->where('entity_type', (new Product())->getMorphClass())
             ->first();

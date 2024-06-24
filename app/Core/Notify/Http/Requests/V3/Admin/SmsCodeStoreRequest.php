@@ -29,6 +29,14 @@ class SmsCodeStoreRequest extends BaseRequest
             'description' => 'nullable|string|max:200',
             'entity_id'   => 'required|exists:lms_products,id',
             'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+            'reply_text'  => 'required|string|max:300',
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'entity_id' => 'محصول آموزشی',
         ];
     }
 }

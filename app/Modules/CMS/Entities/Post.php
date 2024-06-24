@@ -24,6 +24,10 @@ use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -51,7 +55,6 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  * @property string     $content
  * @property string     $thumbnail
  * @property array      $seo
- * @property array      $media
  * @property array      $meta
  * @property array      $properties
  * @property PostStatus $status
@@ -65,13 +68,14 @@ use Qirolab\Laravel\Reactions\Traits\Reactable;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Post extends BaseModel implements ReactableInterface
+class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use HasTerm;
     use Reactable;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'cms_posts';
 
@@ -83,7 +87,6 @@ class Post extends BaseModel implements ReactableInterface
         'content',
         'thumbnail',
         'seo',
-        'media',
         'meta',
         'properties',
         'status',
@@ -203,6 +206,15 @@ class Post extends BaseModel implements ReactableInterface
         return $this->meta['likes'] ?? 0;
     }
 
+    public function getMainThumbnailAttribute()
+    {
+        $mediaThumbnail = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        if ($mediaThumbnail) {
+            return $mediaThumbnail;
+        }
+        return $this->thumbnail;
+    }
+
     public function getDislikesAttribute()
     {
         return $this->meta['dislikes'] ?? 0;
@@ -297,5 +309,10 @@ class Post extends BaseModel implements ReactableInterface
     protected static function newFactory()
     {
         return PostFactory::new();
+    }
+
+    public function getModuleName(): string
+    {
+        return 'cms';
     }
 }

@@ -100,11 +100,12 @@ abstract class BaseShortLinkRestoreCommand extends Command
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        return (new LinkData($shortLink->url))
-            ->setSlug(EventsUtility::getSlug($shortLink->entity))
-            ->setEntityType($shortLink->entity->getMorphClass())
-            ->setEntityId($shortLink->entity->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+        $dto = new LinkData($shortLink->url);
+        $dto->slug = EventsUtility::getSlug($shortLink->entity);
+        $dto->entityType = $shortLink->entity->getMorphClass();
+        $dto->entityId = $shortLink->entity->getKey();
+        $dto->domainId = $defaultDomain?->id;
+
+        return $dto;
     }
 }

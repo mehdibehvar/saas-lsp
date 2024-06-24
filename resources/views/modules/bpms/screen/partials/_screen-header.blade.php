@@ -30,6 +30,12 @@
             @endforeach
         </div>
         <div class="me-auto">
+            @if($userCanDistributeTheTask && $tasksCountWaitingForDistribution > 0)
+                <a class="distribution-btn" href="{{ route('bpms.workflow.manualDistributionScreen', $workflow->id) }}">
+                    <i class="si-arrows-expand-r fw-900 fs-22"></i>
+                    <span>منتظر توزیع <span class="text-danger int">{{ $tasksCountWaitingForDistribution }}</span> تسک</span>
+                </a>
+            @endif
             <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
                href="{{ safe_route('bpms.workflow.timeline', $workflow->type) }}"></a>
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
@@ -165,14 +171,34 @@
                 </button>
                 <button class="sm btn-white si-link-2-r" data-jsc="modal#modal-generate-social-link">
                 </button>
-                    <button class="sm btn-white icon collapse-all-tasks" data-tooltip="بستن همه تسک‌ها">
-                        <i class="si-maximize-2-flipped-r"></i>
-                        <i class="d-none si-maximize-flipped-r"></i>
-                    </button>
+                <button class="sm btn-white icon collapse-all-tasks" data-tooltip="بستن همه تسک‌ها">
+                    <i class="si-maximize-2-flipped-r"></i>
+                    <i class="d-none si-maximize-flipped-r"></i>
+                </button>
             </div>
         </div>
     </div>
 </section>
 
+<style>
+    .distribution-btn {
+        padding: 12px 20px;
+        border-radius: 100px;
+        background-color: var(--warning);
+        background-image: radial-gradient(93% 87% at 87% 89%, rgba(0, 0, 0, 0.23) 0%, transparent 86.18%), radial-gradient(66% 87% at 26% 20%, rgba(255, 255, 255, 0.41) 0%, rgba(255, 255, 255, 0) 69.79%, rgba(255, 255, 255, 0) 100%);
+        font-weight: bold;
+        border: 0;
+        font-size: 14px;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        cursor: pointer;
+    }
 
+    .distribution-btn .int {
+        font-size: 20px;
+    }
 
+    .distribution-btn i, .distribution-btn span {
+        vertical-align: middle;
+    }
+</style>

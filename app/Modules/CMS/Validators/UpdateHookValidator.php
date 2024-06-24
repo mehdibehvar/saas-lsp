@@ -36,13 +36,13 @@ class UpdateHookValidator extends EntityValidator
             'persona_ids'        => 'nullable|exists:core_personas,id',
             'status'             => ['required', Rule::in($validHookStatus)],
             'description'        => 'nullable',
-            'file'               => 'nullable',
-            'banner'             => 'nullable',
+//            'file'               => 'nullable',
+//            'banner'             => 'nullable',
             'login_required'     => 'nullable|in:on',
             'hook_download_type' => ['required', Rule::in($hookDownloadType)],
-            'full_name-field'     => 'nullable|string',
-            'email-field'        => 'required_without:mobile-field|nullable|string',
-            'mobile-field'       => 'required_without:email-field|nullable|string',
+            'full_name'     => 'nullable|string',
+            'email'        => 'required_without:mobile|nullable|string',
+            'mobile'       => 'required_without:email|nullable|string',
             'tags'               => 'nullable|exists:core_terms,id',
             'categories'         => 'nullable|exists:core_terms,id',
             'main_category'      => 'required|exists:core_terms,id',
@@ -51,8 +51,8 @@ class UpdateHookValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        if (!isset($this->requestData['email-field'])
-            && !isset($this->requestData['mobile-field'])
+        if (!isset($this->requestData['email'])
+            && !isset($this->requestData['mobile'])
         ) {
             $this->setError('ایمیل یا شماره تماس باید انتخاب شده باشند');
 

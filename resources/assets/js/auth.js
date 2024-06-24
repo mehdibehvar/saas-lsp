@@ -241,7 +241,7 @@ function submitLoginForm() {
 }
 
 function submitPreLoginForm() {
-    $('#pre-login').trigger('submit');
+    // $('#pre-login').trigger('submit');
 }
 
 function submitRegisterForm() {
@@ -249,7 +249,7 @@ function submitRegisterForm() {
 }
 
 function submitVerificationForm() {
-    $('#verification-form, #reset-verification-form').trigger('submit');
+    // $('#verification-form, #reset-verification-form').trigger('submit');
 }
 
 function submitResetForm() {

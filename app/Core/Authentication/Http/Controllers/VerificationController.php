@@ -28,8 +28,8 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class VerificationController
 {
@@ -53,8 +53,7 @@ class VerificationController
         if (TemporaryCode::existsValidCode($input)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
-
-        $otp = TemporaryCode::new($input, UserService::userId());
+        $otp = TemporaryCode::new($input, Auth::id());
 
         $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
 
@@ -72,10 +71,11 @@ class VerificationController
         );
 
         /** @var User $user */
-        $user               = UserService::user();
+        $user = Auth::user();
         $verificationFields = get_verification_fields();
-        if ((!\in_array('email', $verificationFields, true) || $user->emailVerified())
-            && (!\in_array('mobile', $verificationFields, true) || $user->mobileVerified())
+        if (
+            (!in_array('email', $verificationFields) || $user->email_verified) &&
+            (!in_array('mobile', $verificationFields) || $user->mobile_verified)
         ) {
             return WebResponse::redirect('dashboard');
         }
@@ -85,7 +85,7 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        if (!is_null($request->get('input'))) {
+        if (!is_null($request->get('input', null))) {
             $request['input'] = number_to_en(trim($request->get('input')));
             $mobile           = StringUtility::transformMobile($request['input']);
             if (is_valid_mobile($mobile)) {
@@ -100,8 +100,8 @@ class VerificationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        /** @var User $user */
-        $user = UserService::user();
+        /** @var User $user*/
+        $user = Auth::user();
         $data = $validator->only(['input', 'otp']);
 
         try {

@@ -4,8 +4,8 @@ namespace App\Core\Platform\Quickbar\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
-use App\Core\User\Facades\UserService;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class QuickbarLinks extends Component
@@ -20,7 +20,7 @@ class QuickbarLinks extends Component
             ->where('is_active', '=', true)
             ->where(function (Builder $query) {
                 $query->where('is_global', '=', true)
-                    ->orWhere('user_id', '=', UserService::userId());
+                    ->orWhere('user_id', '=', Auth::id());
             })
             ->orderBy('order')
             ->select(['icon_class', 'title', 'url', 'order', 'is_external'])

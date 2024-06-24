@@ -1,0 +1,507 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Media\Services\MediaLibrary;
+
+use App\Core\Access\Enums\RoleLevel;
+use App\Core\Media\DTOs\AddFileToModelDTO;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\DTOs\ClearAllMediaDTO;
+use App\Core\Media\DTOs\ClearMediaCollectionDTO;
+use App\Core\Media\DTOs\LoadAllMediaDTO;
+use App\Core\Media\DTOs\LoadMediaCollectionDTO;
+use App\Core\Media\DTOs\MoveMediaToModelDTO;
+use App\Core\Media\DTOs\StoreMediaDTO;
+use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
+use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
+use App\Core\Media\DTOs\StoreMultipleMediaForFileModelDTO;
+use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
+use App\Core\Media\DTOs\UpdateMediaDTO;
+use App\Core\Media\Entities\File;
+use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Exceptions\MediaExceptions;
+use App\Core\Media\Repositories\FileModelRepository;
+use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Media\Utilities\MediaFile;
+use App\Core\Media\Utilities\MimeTypeManager;
+use App\Core\Media\ValueObjects\Contracts\MediaCollectionValueObjectContract;
+use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
+use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
+use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response;
+
+class MediaLibraryServiceManager implements MediaService
+{
+    public function __construct(
+        private readonly FileModelRepository $fileModelRepository
+    )
+    {
+        $this->setMediaConfig();
+    }
+
+    /**
+     * Store new file for entity model.
+     *
+     * @throws ValidationException
+     * @throws \Exception
+     */
+    public function store(StoreMediaDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $this->runValidations($DTO->getFile()->getMimeType(), $DTO->getCollectionName());
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+
+        if ($DTO->getClearMedia()) {
+            $DTO->getCollectionName()
+                ? $realModel->clearMediaCollection($DTO->getCollectionName())
+                : $this->clearAll(new ClearAllMediaDTO(
+                entityType: $DTO->getEntityType(),
+                entityId: $DTO->getEntityId()
+            ));
+        }
+
+        $this->addFileToModel(new AddFileToModelDTO(
+            file: $DTO->getFile(),
+            entity: $realModel,
+            title: $DTO->getTitle(),
+            keyName: $DTO->getKeyName(),
+            collectionName: $DTO->getCollectionName(),
+            status: $DTO->getStatus()
+        ));
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $DTO->getEntityType(),
+            entityId: $DTO->getEntityId(),
+            collectionName: $DTO->getCollectionName()
+        ));
+    }
+
+    /**
+     * @throws ValidationException
+     * @throws \Exception
+     */
+    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $this->runValidations(MimeTypeManager::getMimeType($DTO->getFileUrl()), $DTO->getCollectionName());
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+
+        if ($DTO->getClearMedia()) {
+            $DTO->getCollectionName()
+                ? $realModel->clearMediaCollection($DTO->getCollectionName())
+                : $this->clearAll(new ClearAllMediaDTO(
+                entityType: $DTO->getEntityType(),
+                entityId: $DTO->getEntityId()
+            ));
+        }
+
+        $this->addFileToModelFromUrl($realModel, $DTO->getFileUrl(), $DTO->getCollectionName());
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $DTO->getEntityType(),
+            entityId: $DTO->getEntityId(),
+            collectionName: $DTO->getCollectionName()
+        ));
+    }
+
+    /**
+     * @throws ValidationException
+     * @throws \Exception
+     */
+    public function storeMultipleFromUrl(StoreMultipleMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
+
+        if ($DTO->getClearMedia()) {
+            $DTO->getCollectionName()
+                ? $realModel->clearMediaCollection($DTO->getCollectionName())
+                : $this->clearAll(new ClearAllMediaDTO(
+                entityType: $DTO->getEntityType(),
+                entityId: $DTO->getEntityId(),
+                checkAccess: false
+            ));
+        }
+
+        foreach ($DTO->getAttachments()->toArray() as $attachment) {
+//            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $attachment['collection_name']);
+            $this->addFileToModelFromUrl($realModel, $attachment);
+        }
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $DTO->getEntityType(),
+            entityId: $DTO->getEntityId(),
+            collectionName: $DTO->getCollectionName(),
+            checkAccess: false
+        ));
+    }
+
+    /**
+     * Store new file for file model to move them to entity model later.
+     *
+     * @throws ValidationException
+     */
+    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $this->runValidations($DTO->getFile()->getMimeType(), $DTO->getCollectionName());
+        $fileModel = $this->firstOrCreateFileModel($DTO->getUniqueId());
+
+        $this->addFileToModel(new AddFileToModelDTO(
+            file: $DTO->getFile(),
+            entity: $fileModel,
+            title: $DTO->getTitle(),
+            keyName: $DTO->getKeyName(),
+            collectionName: $DTO->getCollectionName(),
+            status: $DTO->getStatus()
+        ));
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $fileModel->getTable(),
+            entityId: $fileModel->id,
+            collectionName: $DTO->getCollectionName()
+        ));
+    }
+
+    /**
+     * Store multiple files for file model to move them to entity model later.
+     *
+     * @throws ValidationException
+     */
+    public function storeMultipleForFileModel(StoreMultipleMediaForFileModelDTO $DTO): ?MediaCollectionValueObjectContract
+    {
+        $this->firstOrCreateFileModel($DTO->getUniqueId());
+        $fileModel = $this->getFileModel($DTO->getUniqueId());
+        if (!$fileModel) {
+            return null;
+        }
+
+        foreach ($DTO->getFiles()->toArray() as $file) {
+            $this->runValidations($file->getMimeType(), $DTO->getCollectionName());
+            $this->addFileToModel(new AddFileToModelDTO(
+                file: $file->getFile(),
+                entity: $fileModel,
+                title: $file->getTitle(),
+                keyName: $file->getKeyName(),
+                collectionName: $DTO->getCollectionName(),
+                status: $file->getStatus()
+            ));
+        }
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $fileModel->getTable(),
+            entityId: $fileModel->id,
+            collectionName: $DTO->getCollectionName()
+        ));
+    }
+
+    /**
+     *  Assign media from file model to real model.
+     *
+     * @throws \Exception
+     */
+    public function assignToModel(AssignMediaToModelDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $this->validateCollectionName($DTO->getCollectionName());
+        $fileModel = $this->getFileModel($DTO->getUniqueId());
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+
+        if ($fileModel) {
+            $fileModel->media->each(static function ($media) use ($realModel, $DTO): void {
+                // Notice: Don't rename 'default', it's used in the media library package
+                $media->move($realModel, $DTO->getCollectionName() ?? $media->collection_name);
+            });
+        }
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $DTO->getEntityType(),
+            entityId: $DTO->getEntityId(),
+            collectionName: $DTO->getCollectionName()
+        ));
+    }
+
+    /**
+     * Move all media from source model to destination model.
+     *
+     * @throws \Exception
+     */
+    public function moveToModel(MoveMediaToModelDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $this->validateCollectionName($DTO->getCollectionName());
+        $srcModel = $this->getRealModel($DTO->getSrcEntityType(), $DTO->getSrcEntityId(), RoleLevel::Editor);
+        $destModel = $this->getRealModel($DTO->getDestEntityType(), $DTO->getDestEntityId(), RoleLevel::Editor);
+
+        if (!$srcModel || !$destModel) {
+            throw MediaExceptions::sourceModelNotFound();
+        }
+
+        $srcModel->media->each(static function ($media) use ($destModel, $DTO): void {
+            $media->move($destModel, $DTO->getCollectionName());
+        });
+
+        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+            entityType: $DTO->getDestEntityType(),
+            entityId: $DTO->getDestEntityId(),
+            collectionName: $DTO->getCollectionName()
+        ));
+    }
+
+    /**
+     * Load media collection from entity model.
+     */
+    public function loadMediaCollection(LoadMediaCollectionDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Reader, $DTO->getCheckAccess());
+        $mediaCollection = $realModel->getMedia($DTO->getCollectionName() ?? '*');
+
+        return new MediaLibraryCollectionValueObject($mediaCollection);
+    }
+
+    /**
+     * Load all media from entity model.
+     */
+    public function loadAllMedia(LoadAllMediaDTO $DTO): MediaCollectionValueObjectContract
+    {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Reader);
+        $mediaCollections = $realModel->getMedia('*');
+
+        return new MediaLibraryCollectionValueObject($mediaCollections);
+    }
+
+    /**
+     * Clear all media from entity model.
+     */
+    public function clearAll(ClearAllMediaDTO $DTO): void
+    {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, $DTO->getCheckAccess());
+        foreach (MediaCollectionEnum::getValues() as $mediaCollectionName) {
+            $realModel->clearMediaCollection($mediaCollectionName);
+        }
+    }
+
+    /**
+     * Clear media collection from entity model.
+     */
+    public function clearCollection(ClearMediaCollectionDTO $DTO): void
+    {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+        $realModel->clearMediaCollection($DTO->getCollectionName());
+    }
+
+    /**
+     * Delete media by id.
+     */
+    public function delete(string $uuid): void
+    {
+        $media = $this->getMediaByUUID($uuid);
+        $filePath = $media->getPath();
+        Storage::disk(config('media-library.disk_name'))->delete($filePath);
+        $media->delete();
+    }
+
+    /**
+     * Show media by id.
+     */
+    public function show(string $uuid): MediaValueObjectContract
+    {
+        return new MediaLibraryValueObject($this->getMediaByUUID($uuid));
+    }
+
+    /**
+     * Update only title and status of media.
+     */
+    public function update(UpdateMediaDTO $DTO): MediaValueObjectContract
+    {
+        $media = $this->getMediaByUUID($DTO->getUuid());
+
+        $media->update([
+            'title' => $DTO->getTitle(),
+            'status' => $DTO->getStatus()->value,
+        ]);
+
+        return new MediaLibraryValueObject($media);
+    }
+
+    private function addFileToModel(AddFileToModelDTO $DTO): void
+    {
+        if ($DTO->getFile()) {
+            $metaData = MediaFile::getMetaData($DTO->getFile());
+
+            if (!$DTO->getCollectionName()) {
+                $collectionName = $this->getDefaultMediaCollection($DTO->getFile());
+            } else {
+                $collectionName = $DTO->getCollectionName();
+            }
+
+            $media = $DTO->getEntity()?->addMedia($DTO->getFile())
+                ->withCustomProperties($metaData)
+                ->toMediaCollection($collectionName);
+
+            $media->update([
+                'title' => html_anti_xss($DTO->getTitle()),
+                'key_name' => html_anti_xss($DTO->getKeyName()),
+                'status' => $DTO->getStatus()->value,
+                'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
+                'path' => $media->getPath(),
+                'user_id' => Auth::id(),
+            ]);
+        }
+    }
+
+    private function addFileToModelFromUrl($model, $attachment): void
+    {
+        $collectionName = $attachment['collection_name'];
+        if ($attachment['url']) {
+            $metaData = MediaFile::getFileMetaDataFromUrl($attachment['url']);
+            if (!$collectionName) {
+                $mimeType = MimeTypeManager::getMimeType($attachment['url']);
+                $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
+            }
+            $media = $model?->addMediaFromUrl($attachment['url'])
+                ->withCustomProperties($metaData)
+                ->toMediaCollection($collectionName);
+            $media->update([
+                'title' => html_anti_xss($attachment['title']),
+                'status' => $attachment['status'],
+                'user_id' => $attachment['user_id'],
+            ]);
+        }
+    }
+
+    private function getFileModel(?string $uniqueId): ?File
+    {
+        if (!$uniqueId) {
+            return null;
+        }
+
+        //        if (!$fakeModel) {
+        //            throw new \Exception('Fake model not found');
+        //        }
+        return $this->fileModelRepository->where('unique_id', $uniqueId)->first();
+    }
+
+    private function firstOrCreateFileModel(?string $uniqueId): ?File
+    {
+        if ($uniqueId) {
+            return $this->fileModelRepository->firstOrCreate([
+                'unique_id' => $uniqueId,
+            ]);
+        }
+
+        return null;
+    }
+
+    /**
+     * @throws \Exception
+     */
+    private function getRealModel(string $entityType, int $entityId, RoleLevel $roleLevel, bool $checkAccess = true): Model
+    {
+        $entity = EntitiesMap::getEntity($entityType, $entityId);
+
+        if (!$entity) {
+            throw MediaExceptions::entityNotFound();
+        }
+
+        if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), Auth::user())) {
+            throw MediaExceptions::moduleAccessDenied();
+        }
+
+        return $entity;
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function runValidations(string $mimeType, ?string $collectionName, bool $checkAccess = true): void
+    {
+        if ($collectionName && $checkAccess) {
+            $this->validateCollectionName($collectionName);
+            $this->validateCollectionMimeType($mimeType, $collectionName);
+        }
+        if ($checkAccess) {
+            $this->validatePositionMimeType($mimeType);
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function validateCollectionName(?string $collectionName): void
+    {
+        if ($collectionName) {
+            Validator::make([
+                'collection_name' => $collectionName,
+            ], [
+                'collection_name' => ['string', 'in:' . implode(',', MediaCollectionEnum::getValues())],
+            ])->validate();
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function validateCollectionMimeType(string $mimeType, string $collectionName): void
+    {
+        $allowedMimeTypes = MimeTypeManager::getMediaCollectionMimeTypes(MediaCollectionEnum::from($collectionName))
+            ->toArray();
+        if (!empty($allowedMimeTypes) && !\in_array($mimeType, $allowedMimeTypes, true)) {
+            throw ValidationException::withMessages([
+                'file' => 'شما مجاز به آپلود فایل با این فرمت نمی باشید.',
+            ]);
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function validatePositionMimeType(string $mimeType): void
+    {
+        $allowedMimeTypes = MimeTypeManager::getMediaPositionMimeTypes()->toArray();
+
+        if ($allowedMimeTypes === ['*']) {
+            return;
+        }
+
+        if (!empty($allowedMimeTypes) && !\in_array($mimeType, $allowedMimeTypes, true)) {
+            throw ValidationException::withMessages([
+                'file' => 'This file type is not allowed for your position.',
+            ]);
+        }
+    }
+
+    private function getDefaultMediaCollection($file): string
+    {
+        $mimeType = $file->getMimeType();
+
+        return MimeTypeManager::getDefaultMediaCollection($mimeType);
+    }
+
+    private function getMediaByUUID(string $uuid): MediaLibrary
+    {
+        return MediaLibrary::query()
+            ->where('uuid', $uuid)
+            ->firstOrFail();
+    }
+
+    private function setMediaConfig(): void
+    {
+        ini_set('memory_limit', config('media.memory_limit'));
+    }
+}

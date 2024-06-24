@@ -15,7 +15,6 @@ class WorkflowStateFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'workflow_id' => 0,
             'name_en' => $this->faker->realText(rand(25, 45)),
             'name_fa' => $fakerFa->realText(rand(25, 45)),
             'payload' => ['color' => $this->faker->colorName],

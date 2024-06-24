@@ -7,7 +7,7 @@
                     <div class="mt-4 mb-2 mb-xl-0 row">
                         <div class="col-6">
                             <button type="button" class="btn sm b-0 w-100" data-jsc="ajax-request"
-                                    data-after-success="replace" data-target="#task-details"
+                                    data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
                                     data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $nextTask->id]) }}"}'>
                                 <i class="si-chevron-right-r"></i>
                                 <span>تسک بعدی</span>
@@ -16,7 +16,7 @@
                     </div>
                 @endif
                 <button class="reload-current-task d-none" data-jsc="ajax-request"
-                        data-after-success="replace" data-target="#task-details"
+                        data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
                         data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
                     بروزرسانی
                 </button>
@@ -32,6 +32,9 @@
                 @relativeInclude('notice._index')
                 @relativeInclude('task-data._index')
                 @relativeInclude('task-edit._index')
+                @if(null !== $task->user)
+                    @relativeInclude('user-edit._index')
+                @endif
             </div>
         </div>
     </div>

@@ -7,8 +7,8 @@ use App\Core\AutoAction\Validators\AutoActionValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AutoActionController
 {
@@ -22,7 +22,7 @@ class AutoActionController
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $action->created_by = UserService::userId();
+        $action->created_by = Auth::id();
         $action->event_id = $data['event'];
         $action->entity_type = $data['entity_type'];
         $action->entity_id = $data['entity_id'];

@@ -8,7 +8,7 @@ use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Repositories\AnswerRepository;
-use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Auth;
 
 class FileAnswer implements AnswerContract
 {
@@ -60,7 +60,7 @@ class FileAnswer implements AnswerContract
             'stream_service' => $data['stream_service'],
             'stream_id' => $data['stream_id'],
             'type' => AttachmentType::getTypeByName(strtoupper($data['type'])),
-            'created_by' => $data['user_id'] ?? UserService::userId(),
+            'created_by' => $data['user_id'] ?? Auth::id(),
             'payload' => json_encode($data['payload'] ?? []),
         ];
 

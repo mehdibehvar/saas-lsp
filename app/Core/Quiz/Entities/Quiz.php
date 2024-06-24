@@ -6,7 +6,6 @@ use App\Core\Quiz\Database\Factories\QuizFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read integer $id
@@ -89,7 +89,7 @@ class Quiz extends BaseModel
     public function currentUserAnswersheet(): HasOne
     {
         return $this->hasOne(Answersheet::class, 'quiz_id')
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->getWithRowNumber();
     }
 

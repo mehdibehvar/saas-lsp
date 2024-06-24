@@ -7,6 +7,7 @@ use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 
 class ShortLinkPolicy extends Policy
 {
@@ -14,7 +15,7 @@ class ShortLinkPolicy extends Policy
 
     protected string $module = 'shortlink';
 
-    public function view(User $user, BaseModel $entity): AccessResponse
+    public function view(User $user, BaseModelContract $entity): AccessResponse
     {
         if (!LinkShortener::isActive()) {
             return AccessResponse::deny(self::shortenerDisabled);
@@ -32,7 +33,7 @@ class ShortLinkPolicy extends Policy
         return parent::create($user);
     }
 
-    public function update(User $user, BaseModel $entity): AccessResponse
+    public function update(User $user, BaseModelContract $entity): AccessResponse
     {
         if (!LinkShortener::isActive()) {
             return AccessResponse::deny(self::shortenerDisabled);
@@ -41,7 +42,7 @@ class ShortLinkPolicy extends Policy
         return parent::update($user, $entity);
     }
 
-    public function delete(User $user, BaseModel $entity): AccessResponse
+    public function delete(User $user, BaseModelContract $entity): AccessResponse
     {
         if (!LinkShortener::isActive()) {
             return AccessResponse::deny(self::shortenerDisabled);

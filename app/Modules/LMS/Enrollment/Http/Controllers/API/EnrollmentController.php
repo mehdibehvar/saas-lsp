@@ -4,7 +4,6 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers\API;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\Api\V1\UserEnrollmentsResource;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -17,6 +16,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController extends Controller
 {
@@ -66,7 +66,7 @@ class EnrollmentController extends Controller
     {
         $enrollments = Enrollment::query()
             ->where('entity_type', (new Product())->getMorphClass())
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->whereNull('refunded_at')
             ->where('is_active', true)
             ->orderByDesc('last_log_date')
@@ -97,7 +97,7 @@ class EnrollmentController extends Controller
 
     public function accessToItem(Request $request, ProductItem $productItem)
     {
-        $chapterEnrollment = $this->userProductService->getEnrollment($productItem, UserService::user());
+        $chapterEnrollment = $this->userProductService->getEnrollment($productItem, Auth::user());
         if ($chapterEnrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,
@@ -106,7 +106,7 @@ class EnrollmentController extends Controller
         }
 
         $product = $productItem->product;
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if ($enrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,
@@ -124,7 +124,7 @@ class EnrollmentController extends Controller
     {
         $enrollment = Enrollment::query()
             ->where('id', $id)
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->firstOrFail();
 
         $chapterService = (new ProductItemNavigationService());
@@ -137,7 +137,7 @@ class EnrollmentController extends Controller
     {
         $enrollment = Enrollment::query()
             ->where('id', $id)
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->firstOrFail();
 
         $type = EnrollmentLogType::Completed;
@@ -146,7 +146,7 @@ class EnrollmentController extends Controller
         }
 
         $chapterService = (new ProductItemNavigationService());
-        $course = $chapterService->resumeCourse($enrollment, UserService::user(), $type);
+        $course = $chapterService->resumeCourse($enrollment, Auth::user(), $type);
 
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }

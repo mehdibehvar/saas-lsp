@@ -11,10 +11,10 @@ use App\Core\Quiz\Http\Transformers\AnswersheetListTransformer;
 use App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer;
 use App\Core\Quiz\Services\AnswersheetService;
 use App\Core\Quiz\Validators\AnswersheetValidator;
-use App\Core\User\Facades\UserService;
 use App\Helpers\DynamicRepo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AnswersheetController
 {
@@ -41,7 +41,7 @@ class AnswersheetController
             ->userId($request->user_id)
             ->product($request->product_id)
             ->entity($entityType, $entityId)
-            ->accessMine(UserService::user())
+            ->accessMine(Auth::user())
             ->orderByFieldValue('status', [AnswersheetStatus::AwaitingCorrection])
             ->orderBy('id')
             ->with([
@@ -94,7 +94,7 @@ class AnswersheetController
         $data = $validator->only(['note']);
         $answersheet = Answersheet::query()->findOrFail($id);
 
-        resolve(AnswersheetService::class)->update($answersheet, UserService::user(), note: $data['note']);
+        resolve(AnswersheetService::class)->update($answersheet, Auth::user(), note: $data['note']);
 
         return JsonResponse::success('پاسخ نامه مورد نظر بروزرسانی شد.', ['backUrl' => route('core.quiz.answersheet.next', $answersheet->quiz_id)]);
     }
@@ -104,7 +104,7 @@ class AnswersheetController
         $answersheet = (new AnswersheetFilter())
             ->where('quiz_id', '=',$quizId)
             ->where('status', '=',AnswersheetStatus::AwaitingCorrection)
-            ->accessMine(UserService::user())
+            ->accessMine(Auth::user())
             ->first();
 
         $backUrl = route('core.quiz.answersheet.list');

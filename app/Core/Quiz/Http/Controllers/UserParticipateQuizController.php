@@ -10,8 +10,8 @@ use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Validators\UserParticipateQuizValidator;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserParticipateQuizController
 {
@@ -44,7 +44,7 @@ class UserParticipateQuizController
 
         $questions->load([
             'answers' => function ($query) {
-                $query->where('user_id', '=', UserService::userId());
+                $query->where('user_id', '=', Auth::id());
             }
         ]);
         $isUserParticipated = true;

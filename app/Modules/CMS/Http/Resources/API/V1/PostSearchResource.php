@@ -16,7 +16,7 @@ class PostSearchResource extends JsonResource
         return [
             'title' => $this->resource->title,
             'slug' => $this->resource->slug,
-            'thumbnail' => $this->resource->thumbnail,
+            'thumbnail' => $this->resource->main_thumbnail,
             'published_at' => $this->resource->published_at,
             // from meta
             'views' => $this->resource->views,

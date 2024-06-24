@@ -3,7 +3,7 @@ $ = window.jQuery || window.$
 import { toFaNumber as toFaNumberI, toEnNumber as toEnNumberI } from './app/number-formatters.js';
 import {Utils as UtilsI} from './app/utils.js';
 import { GalleryUtils } from './app/gallery-utils.js';
-import { toggleClass } from './app/class-helpers.js';
+import { addClass, removeClass, toggleClass } from './app/class-helpers.js';
 import { setQueryParam } from "./app/utilities/query-params";
 import { startDisableTimer } from './app/utilities/btn-disable-timer.js';
 import { showModalWithIframe } from './app/utilities/show-modal-with-iframe.js';
@@ -65,9 +65,11 @@ import './app/text-copy.js';
 import './app/custom-nestable.js';
 
 import './app/utilities/video-drm-text';
+
 /////utilities
 import './app/utilities/otp-paste-event.js';
 import './app/utilities/prevent-lazy-loading.js';
+
 // attach needed methods to global scope
 window.toFaNumber = toFaNumberI;
 window.toEnNumber = toEnNumberI;
@@ -77,3 +79,5 @@ window.toggleClass = toggleClass;
 window.setQueryParam = setQueryParam;
 window.startDisableTimer=startDisableTimer;
 window.showModalWithIframe=showModalWithIframe;
+window.addClass=addClass;
+window.removeClass=removeClass;

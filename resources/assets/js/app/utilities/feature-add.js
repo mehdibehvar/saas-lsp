@@ -1,6 +1,7 @@
+import { initCkeditor } from "../../plugins/ckeditor/ckeditor.js";
 import {request} from "./httpClient/httpClient";
-import Attachment from '../attachment.js';
 import {endLoading, startLoading} from "./loading.js";
+import { messages } from "./static-messages.js";
 
 const addFeatureForm = $("#add_feature");
 const saveBtn = addFeatureForm.find("button[type='submit']");
@@ -39,9 +40,11 @@ $(function () {
 
     $(document).on("click", "#add-supervisor", function () {
         let selectedUser = $("#supervisors_user_id").select2('data');
-        let selectedType = $("#feature-type").select2('data');
-        console.log(selectedUser, selectedType);
-
+        let selectedType = $("#supervisor-type").select2('data');
+        if (selectedUser.length===0) {
+            toast(messages.SELECT_USER,'danger');
+            return
+        }
         let newRow = `<div class="list-row grid mx-0">
                                     <div class="content mx-0">
                                         <div class="scrollable">
@@ -62,44 +65,7 @@ $(function () {
         $(this).closest(".list-row").remove();
     });
 });
-const selectedFiles = (form) => {
-    const matchedFiles = form.find('input[type="file"]');
-    const files = {};
 
-    Object.keys(matchedFiles).forEach((key) => {
-        const input = matchedFiles[key];
-        if (!isNaN(parseInt(key)) && input.files.length > 0) {
-            files[input.name] = input.files[0];
-        }
-    });
-
-    return files;
-};
-const uploadFiles = async(form) => {
-    const files = selectedFiles(form);
-
-    if (Object.keys(files).length === 0) {
-        return Promise.resolve([]);
-    }
-
-    const promises = Object.keys(files).map((fileName) => {
-        return new Promise((resolve, reject) => {
-            const attachment = new Attachment(form, fileName);
-
-            attachment.onSuccess((response) => {
-                resolve({name: fileName, response: JSON.stringify(response.data.data)});
-            });
-
-            attachment.onError((response) => {
-                reject({name: fileName, response: JSON.stringify(response.responseJSON.data)});
-            });
-
-            attachment.upload(files[fileName]);
-        });
-    });
-
-    return Promise.all(promises);
-};
 
 const handleSubmit = async(url, method, formPayload) => {
     try {
@@ -128,25 +94,13 @@ $(function () {
         e.preventDefault();
         const inputs = addFeatureForm.find('input[class="ordinary"]');
         const isMain = addFeatureForm.find('input[type="checkbox"]').is(':checked');
-        const description = addFeatureForm.find("textarea").val();
         const parent_id = addFeatureForm.find("#parent").val();
         const city_id = addFeatureForm.find("#city").val();
         let supervisors = getSupervisorsData();
-        function getSupervisorsData()
-        {
-            let supervisorsData = [];
-            $("#supervisor-container .list-row").each(function () {
-                let userId = $(this).find("input[name^='supervisors']").filter("[name$='[user_id]']").val();
-                let type = $(this).find("input[name^='supervisors']").filter("[name$='[type]']").val();
-                supervisorsData.push({user_id: userId, type: type});
-            });
-            return supervisorsData;
-        }
-
+        initCkeditor();
+        const description = addFeatureForm.find("textarea").val();
         try {
             startLoading(saveBtn)
-            const files = await uploadFiles(addFeatureForm);
-            const logo = files[0]?.response;
             const featureItems = featuresContent.find(".feature-item");
 
             inputs.each(function () {
@@ -160,7 +114,6 @@ $(function () {
                     ...inputObject,
                     description,
                     isMain,
-                    logo,
                     parent_id,
                     city_id,
                     supervisors,
@@ -194,3 +147,13 @@ $(function () {
     });
 });
 
+function getSupervisorsData()
+{
+    let supervisorsData = [];
+    $("#supervisor-container .list-row").each(function () {
+        let userId = $(this).find("input[name^='supervisors']").filter("[name$='[user_id]']").val();
+        let type = $(this).find("input[name^='supervisors']").filter("[name$='[type]']").val();
+        supervisorsData.push({user_id: userId, type: type});
+    });
+    return supervisorsData;
+}

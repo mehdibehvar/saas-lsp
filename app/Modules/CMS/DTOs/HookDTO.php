@@ -39,9 +39,9 @@ class HookDTO
 
     private ?string $shortDescription;
 
-    private ?string $file;
-
-    private ?string $banner;
+//    private ?string $file;
+//
+//    private ?string $banner;
 
     private array $tags;
 
@@ -53,6 +53,8 @@ class HookDTO
 
     private array $conditions;
 
+    private ?string $uniqueId = null;
+
     public static function fromRequest(Request $request): self
     {
         $hookDto               = new self();
@@ -63,16 +65,17 @@ class HookDTO
         $hookDto->status       = HookStatus::from($request->get('status'));
         $hookDto->description  = $request->get('description');
         $hookDto->shortDescription  = $request->get('short_description');
-        $hookDto->file         = $request->get('file');
-        $hookDto->banner       = $request->get('banner');
+//        $hookDto->file         = $request->get('file');
+//        $hookDto->banner       = $request->get('banner');
         $hookDto->tags         = $request->get('tags', []);
         $hookDto->categories   = $request->get('categories', []);
         $hookDto->mainCategory = (int) $request->get('main_category');
+        $hookDto->uniqueId     = $request->get('unique_id');
 
         $requiredLogin = !is_null($request->get('login_required'));
-        $fullNameField = $request->has('full_name-field') ? $hookDto->extractField($request->get('full_name-field')) : [];
-        $emailField    = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
-        $mobileField   = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
+        $fullNameField = $request->has('full_name') ? $hookDto->extractField($request->get('full_name')) : [];
+        $emailField    = $request->has('email') ? $hookDto->extractField($request->get('email')) : [];
+        $mobileField   = $request->has('mobile') ? $hookDto->extractField($request->get('mobile')) : [];
 
         $hookDto->conditions = [
             'required_login'     => $requiredLogin,
@@ -140,6 +143,11 @@ class HookDTO
     public function getConditions(): array
     {
         return $this->conditions;
+    }
+
+    public function getUniqueId(): ?string
+    {
+        return $this->uniqueId;
     }
 
     public function setHookId(int $hookId): self
@@ -226,29 +234,29 @@ class HookDTO
         return $this;
     }
 
-    public function getFile(): ?string
-    {
-        return $this->file;
-    }
-
-    public function setFile(?File $file): self
-    {
-        $this->file = $file;
-
-        return $this;
-    }
-
-    public function getBanner(): ?string
-    {
-        return $this->banner;
-    }
-
-    public function setBanner(?File $banner): self
-    {
-        $this->banner = $banner;
-
-        return $this;
-    }
+//    public function getFile(): ?string
+//    {
+//        return $this->file;
+//    }
+//
+//    public function setFile(?File $file): self
+//    {
+//        $this->file = $file;
+//
+//        return $this;
+//    }
+//
+//    public function getBanner(): ?string
+//    {
+//        return $this->banner;
+//    }
+//
+//    public function setBanner(?File $banner): self
+//    {
+//        $this->banner = $banner;
+//
+//        return $this;
+//    }
 
     public function getTags(): array
     {

@@ -13,9 +13,9 @@ use App\Core\Quiz\Http\Filters\QuizFilter;
 use App\Core\Quiz\Http\Transformers\QuizTransformer;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
-use App\Core\User\Facades\UserService;
 use App\Helpers\DynamicRepo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class QuizController
 {
@@ -25,7 +25,7 @@ class QuizController
             ->entityType($request->entity_type)
             ->type($request->type)
             ->product($request->product_id)
-            ->accessMine(UserService::user())
+            ->accessMine(Auth::user())
             ->with('entity.product')
             ->withCount([
                 'questions',
@@ -64,14 +64,14 @@ class QuizController
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
                 [
                     'is_wrapper' => $data['is_wrapper'] ?? (!$entityId ? 1 : 0),
-                    'created_by' => UserService::userId(),
+                    'created_by' => Auth::id(),
                     'type' => $data['type'] ?? QuizType::Hybrid->value,
                 ]
             )->fresh();
 
         $questions = (new QuestionFilter())
             ->where('quiz_id', '=', $quiz->id)
-            ->accessMine(UserService::user())
+            ->accessMine(Auth::user())
             ->with('attachments')
             ->latest()
             ->get();

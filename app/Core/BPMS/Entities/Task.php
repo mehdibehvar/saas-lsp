@@ -1,98 +1,117 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;
-use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\BPMS\Entities\Casts\TaskPayload;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\Shop\Entities\Product;
 use Carbon\Carbon;
+use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use InvalidArgumentException;
 
 /**
- * @property-read integer $id
- *
- * @property integer $created_by
- * @property integer $owner_id
- * @property integer $workflow_id
- * @property integer $state_id
- * @property integer $user_id
- * @property integer $failure_reason_id
- *
- * @property string $mobile
- * @property string $email
- * @property string $full_name
- * @property string $description
- *
- * @property-read string $entity_title
- * @property string $entity_type
- * @property integer $entity_id
- *
- * @property StatePosition $current_state_position
- * @property TaskPriority $priority
- * @property boolean $current_success_probability
- * @property array $variable_values
- * @property array $payload
- *
- * @property integer $payment_id
- * @property integer $income
- * @property integer $seconds_to_done
- * @property integer $followup_count
- *
- * @property Carbon $paid_at
- * @property Carbon $last_followup_date
- * @property Carbon $next_followup_date
- * @property Carbon $must_done_at
- * @property Carbon $finalized_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property Carbon $deleted_at
- *
- * @property-read ?User $owner
- * @property-read ?User $creator
- * @property-read ?User $user
- * @property-read Workflow $workflow
- * @property-read ?WorkflowState $state
- * @property-read ?BaseModel $entity
- * @property-read ?FailureReason $failureReason
- * @property-read ?Payment $payment
- * @property-read Collection<Followup> $followups
+ * @property int                  $id
+ * @property int                  $created_by
+ * @property int                  $owner_id
+ * @property int                  $workflow_id
+ * @property int                  $state_id
+ * @property int                  $user_id
+ * @property int                  $failure_reason_id
+ * @property string               $mobile
+ * @property string               $email
+ * @property string               $full_name
+ * @property string               $entity_type
+ * @property int                  $entity_id
+ * @property StatePosition        $current_state_position
+ * @property TaskPriority         $priority
+ * @property SuccessProbability   $current_success_probability
+ * @property bool                 $under_review
+ * @property array                $variable_values
+ * @property TaskPayloadObject    $payload
+ * @property int                  $payment_id
+ * @property int                  $income
+ * @property int                  $seconds_to_done
+ * @property int                  $followup_count
+ * @property Carbon               $paid_at
+ * @property Carbon               $last_followup_date
+ * @property Carbon               $next_followup_date
+ * @property Carbon               $must_done_at
+ * @property Carbon               $finalized_at
+ * @property Carbon               $created_at
+ * @property Carbon               $updated_at
+ * @property Carbon               $deleted_at
+ * @property ?User                $owner
+ * @property ?User                $creator
+ * @property ?User                $user
+ * @property Workflow             $workflow
+ * @property ?WorkflowState       $state
+ * @property ?BaseModel           $entity
+ * @property ?FailureReason       $failureReason
+ * @property ?Payment             $payment
+ * @property Collection<Followup> $followups
  *
  * Accessor
- * @property-read string $username
+ * @property string $username
+ * @property string $description
+ * @property string $entity_title
+ * @property string $entity_price
  *
  * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
 class Task extends BaseModel
 {
-    use SoftDeletes;
     use HasFactory;
+    use SoftDeletes;
+
+    public array $protectedFields = [
+        'mobile',
+        'email',
+        'full_name',
+    ];
 
     protected $table = 'bpms_tasks';
 
     protected $guarded = ['id'];
 
     protected $casts = [
-        'current_state_position' => StatePosition::class,
-        'priority' => TaskPriority::class,
+        'current_state_position'      => StatePosition::class,
+        'priority'                    => TaskPriority::class,
         'current_success_probability' => SuccessProbability::class,
-        'variable_values' => 'array',
-        'payload' => 'array',
+        'variable_values'             => 'array',
+        'payload'                     => TaskPayload::class,
+        'under_review'                => 'boolean',
     ];
 
     protected $dates = [
@@ -103,97 +122,20 @@ class Task extends BaseModel
         'finalized_at',
     ];
 
-    public array $protectedFields = [
-        'mobile',
-        'email',
-        'full_name',
-    ];
-
-    /**
-     * @param Workflow $workflow
-     * @param TaskDTO $taskData
-     * @return Task
-     */
-    public function prepareTask(Workflow $workflow, TaskDTO $taskData): Task
-    {
-        $state = null;
-        if (!is_null($taskData->getState())) {
-            /** @var null|WorkflowState $state */
-            $state = WorkflowState::query()->find($taskData->getState());
-        }
-
-        $changedVariables = $taskData->getVariableValues();
-        /*
-         * We need values that are not sent in the request not to be removed
-         *
-         * Otherwise, the items that have not changed will not be found
-         * We need to put the changed variables in the second parameter
-         */
-        $variablesThatHaveNotChanged = !empty($this->variable_values) ? array_diff($this->variable_values, $changedVariables) : [];
-
-        $this->workflow_id = $workflow->id;
-        $this->created_by = $taskData->getCreatorId();
-        $this->entity_type = $taskData->getEntityType();
-        $this->entity_id = $taskData->getEntityType() ? $taskData->getEntityId() : null;
-        $this->owner_id = $taskData->getOwner();
-        $this->state_id = $state->id ?? $workflow->defaultState()?->id;
-        $this->current_state_position = $state->position ?? StatePosition::Start;
-        $this->user_id = $taskData->getUserId();
-        $this->full_name = $taskData->getFullName();
-        $this->mobile = $taskData->getMobile();
-        $this->email = $taskData->getEmail();
-        $this->description = $taskData->getDescription();
-        $this->priority = $taskData->getPriority() ?? TaskPriority::Medium;
-        /*
-         * We need to put the changed variables in the second parameter
-         * Otherwise, the previous value of the variable will be stored
-         */
-        $this->variable_values = array_merge($variablesThatHaveNotChanged, $changedVariables);
-        $this->next_followup_date = $taskData->getNextFollowupDate();
-        $this->must_done_at = $this->must_done_at ?? now()->addSeconds($workflow->max_duration);
-        $this->payload = !empty($taskData->getPayload()) ? $taskData->getPayload() : $this->payload;
-        $this->failure_reason_id = $taskData->getFailureReasonId() ?? $this->failure_reason_id;
-        $this->payment_id = $taskData->getPaymentId() ?? $this->payment_id;
-        $this->paid_at = $taskData->getPaidAt() ?? $this->paid_at;
-        $this->income = $taskData->getIncome() ?? $this->income;
-        $this->seconds_to_done = $taskData->getSecondsToDone() ?? $this->seconds_to_done;
-        $this->current_state_position = $taskData->getCurrentSuccessProbability() ?? $this->current_state_position;
-        $this->last_followup_date = $taskData->getLastFollowupDate() ?? $this->last_followup_date;
-        $this->finalized_at = $taskData->getFinalizedAt() ?? $this->finalized_at;
-        $this->updated_at = $taskData->getUpdatedAt() ?? now();
-        $this->created_at = $taskData->getCreatedAt() ?? ($this->created_at ?? now());
-
-        return $this;
-    }
-
-    public static function toPersianAttributes(): array
-    {
-        return [
-            'full_name' => 'نام',
-            'mobile' => 'موبایل',
-            'email' => 'ایمیل',
-            'entity_title' => 'محصول',
-            'state' => 'وضعیت',
-            'owner' => 'مسئول پیگیری',
-            'next_followup_date' => 'تاریخ پیگیری بعدی',
-            'priority' => 'اولویت',
-        ];
-    }
-
     public function prepareFollowup(FollowupDTO $followupData): Followup
     {
-        $followup = new Followup();
-        $followup->created_by = $followupData->creatorId;
-        $followup->task_id = $this->id;
-        $followup->current_state_id = $this->state_id;
-        $followup->next_state_id = $followupData->stateId ?? $this->state_id;
-        $followup->refer_to_id = $followupData->referToId;
-        $followup->type = $followupData->type;
-        $followup->next_followup_date = $followupData->nextFollowupDate;
+        $followup                      = new Followup();
+        $followup->created_by          = $followupData->creatorId;
+        $followup->task_id             = $this->id;
+        $followup->current_state_id    = $this->state_id;
+        $followup->next_state_id       = $followupData->stateId ?? $this->state_id;
+        $followup->refer_to_id         = $followupData->referToId;
+        $followup->type                = $followupData->type;
+        $followup->next_followup_date  = $followupData->nextFollowupDate;
         $followup->success_probability = $followupData->successProbability;
-        $followup->result = $followupData->result;
-        $followup->channel = $followupData->channel;
-        $followup->payload = $followupData->payload;
+        $followup->result              = $followupData->result;
+        $followup->channel             = $followupData->channel;
+        $followup->payload             = $followupData->payload;
 
         return $followup;
     }
@@ -201,36 +143,6 @@ class Task extends BaseModel
     public function isDelayed(): bool
     {
         return $this->next_followup_date && $this->next_followup_date < now();
-    }
-
-    public function getUsernameAttribute()
-    {
-        return $this->full_name ?? ($this?->user->display_name ?? $this?->user->real_name);
-    }
-
-    public function getEntityTitle()
-    {
-        if (!$this->entity) {
-            return 'نامشخص';
-        }
-
-        return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
-    }
-
-    public function customToArray(): array
-    {
-        return [
-            'full_name' => $this->full_name,
-            'mobile' => $this->mobile,
-            'email' => $this->email,
-            'entity_title' => $this->getEntityTitle(),
-            'variable_values' => $this->variable_values,
-            'payload' => $this->payload,
-            'state' => $this->state->name_fa,
-            'owner' => $this->owner?->display_name,
-            'next_followup_date' => nice_date($this->next_followup_date, 'Y-m-d H:i:s'),
-            'priority' => $this->priority->toPersian(),
-        ];
     }
 
     public function getVariableValue(WorkflowVariable $variable): string
@@ -296,80 +208,112 @@ class Task extends BaseModel
         return $this->belongsTo(Payment::class, 'payment_id');
     }
 
-    public function scopeRelatedTask(Builder $query, ?int $userId, ?string $mobile, ?string $email): Builder
-    {
-        if (is_null($userId) && is_null($mobile) && is_null($email)) {
-            throw new InvalidArgumentException('The parameters are not valid');
-        }
-
-        return $query
-            ->where(function (Builder $query) use ($userId, $mobile, $email) {
-                $query
-                    ->when($userId, function (Builder $query) use ($userId) {
-                        $query->orWhere('user_id', '=', $userId);
-                    })
-                    ->when($mobile, function (Builder $query) use ($mobile) {
-                        $query->orWhere('mobile', '=', $mobile);
-                    })
-                    ->when($email, function (Builder $query) use ($email) {
-                        $query->orWhere('email', '=', $email);
-                    });
-            });
-    }
-
     public function scopeOnDateRange(Builder $query, DateRange $dateRange): Builder
     {
         return $query
-            ->where(function (Builder $query) use ($dateRange) {
+            ->where(static function (Builder $query) use ($dateRange): void {
                 $query
-                    ->where(function (Builder $query) use ($dateRange) {
+                    ->where(static function (Builder $query) use ($dateRange): void {
                         $query->whereNotNull('next_followup_date')
-                            ->whereBetween('next_followup_date', $dateRange->toArray());
+                            ->whereBetween('next_followup_date', $dateRange->toArray())
+                        ;
                     })
-                    ->orWhere(function (Builder $query) use ($dateRange) {
+                    ->orWhere(static function (Builder $query) use ($dateRange): void {
                         $query->whereNull('next_followup_date')
-                            ->whereBetween('last_followup_date', $dateRange->toArray());
-                    });
-            });
+                            ->whereBetween('last_followup_date', $dateRange->toArray())
+                        ;
+                    })
+                ;
+            })
+        ;
     }
 
     public function scopeLessThanDate(Builder $query, Carbon $date)
     {
         return $query
-            ->where(function (Builder $query) use ($date) {
+            ->where(static function (Builder $query) use ($date): void {
                 $query
-                    ->where(function (Builder $query) use ($date) {
+                    ->where(static function (Builder $query) use ($date): void {
                         $query->whereNotNull('next_followup_date')
-                            ->where('next_followup_date', '<', $date);
+                            ->where('next_followup_date', '<', $date)
+                        ;
                     })
-                    ->orWhere(function (Builder $query) use ($date) {
+                    ->orWhere(static function (Builder $query) use ($date): void {
                         $query->whereNull('next_followup_date')
-                            ->where('last_followup_date', '<', $date);
-                    });
-            });
+                            ->where('last_followup_date', '<', $date)
+                        ;
+                    })
+                ;
+            })
+        ;
     }
 
     public function scopeMoreThanDate(Builder $query, Carbon $date)
     {
         return $query
-            ->where(function (Builder $query) use ($date) {
+            ->where(static function (Builder $query) use ($date): void {
                 $query
-                    ->where(function (Builder $query) use ($date) {
+                    ->where(static function (Builder $query) use ($date): void {
                         $query->whereNotNull('next_followup_date')
-                            ->where('next_followup_date', '>', $date);
+                            ->where('next_followup_date', '>', $date)
+                        ;
                     })
-                    ->orWhere(function (Builder $query) use ($date) {
+                    ->orWhere(static function (Builder $query) use ($date): void {
                         $query->whereNull('next_followup_date')
-                            ->where('last_followup_date', '>', $date);
-                    });
-            });
+                            ->where('last_followup_date', '>', $date)
+                        ;
+                    })
+                ;
+            })
+        ;
     }
 
+    protected function username(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): string => $this->full_name ?? ($this->user?->full_name ?? ''),
+        );
+    }
 
     protected function description(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $value) => null !== $value ? html_anti_xss($value) : $value,
+            get: static fn (?string $value) => null !== $value ? html_anti_xss($value) : $value,
         );
+    }
+
+    protected function entityTitle(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return 'نامشخص';
+                }
+
+                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+            },
+        );
+    }
+
+    protected function entityPrice(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return null;
+                }
+
+                if ($this->entity_type === (new Product())->getTable()) {
+                    return $this->entity->variants()->min('price_percent');
+                }
+
+                return $this->entity->price;
+            },
+        );
+    }
+
+    protected static function newFactory(): TaskFactory
+    {
+        return TaskFactory::new();
     }
 }

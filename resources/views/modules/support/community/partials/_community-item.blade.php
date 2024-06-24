@@ -8,7 +8,7 @@
                             <span>{!! $community->icon_code !!}</span>
                         @endif
                         @if(!$community->icon_code && $community->icon_image)
-                            <img class="icon" src="{{ storage_url($community->icon_image) }}"
+                            <img class="icon" src="{{ $community->icon_image }}"
                                  alt="{{ $community->name_fa }}">
                         @endif
                         <span>

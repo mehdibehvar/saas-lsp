@@ -34,7 +34,7 @@ class ResponseBuilder
      *
      * @var array
      */
-    private array $data = [];
+    private array|object $data = [];
 
     /**
      * __construct.
@@ -50,12 +50,12 @@ class ResponseBuilder
     /**
      * setResult.
      *
-     * @param array $result
+     * @param array|object|null $data
      */
-    public function setResult(?array $result = null): self
+    public function setResult(array|object|null $result = null): self
     {
         $meta = null;
-        if (isset($result['meta']['pagination'])) {
+        if (is_array($result) && isset($result['meta']['pagination'])) {
             $meta = $result['meta'];
             unset($result['meta']);
         }
@@ -157,14 +157,15 @@ class ResponseBuilder
 
 
     /**
-     * @param array $data
+     * @param array|object $data
      * @return JsonResponse
      */
-    public function successfullyCreated(array $data = []): JsonResponse
+    public function successfullyCreated(array|object $data = []): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_CREATED);
         $this->setStatus(true);
         $this->setResult($data);
+        $this->setMessage('created');
 
         return $this->build();
     }
@@ -210,14 +211,18 @@ class ResponseBuilder
 
 
     /**
-     * @param array $data
+     * @param array|object $data
      * @return JsonResponse
      */
-    public function success(array $data = []): JsonResponse
+    public function success(array|object $data = [], ?string $message = null): JsonResponse
     {
         $this->setStatusCode(Response::HTTP_OK);
         $this->setStatus(true);
         $this->setResult($data);
+
+        if(!is_null($message)) {
+            $this->setMessage($message);
+        }
 
         return $this->build();
     }

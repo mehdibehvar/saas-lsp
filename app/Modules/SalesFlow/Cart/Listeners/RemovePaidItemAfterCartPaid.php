@@ -17,12 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
-use App\Core\User\Facades\UserService;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\CartItemDeleted;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use Illuminate\Support\Facades\Auth;
 
 class RemovePaidItemAfterCartPaid
 {
@@ -48,7 +48,7 @@ class RemovePaidItemAfterCartPaid
             }
 
             $sameCartItem->delete();
-            event(new CartItemDeleted($sameCartItem, $sameCart, UserService::user()));
+            event(new CartItemDeleted($sameCartItem, $sameCart, Auth::user()));
         }
     }
 

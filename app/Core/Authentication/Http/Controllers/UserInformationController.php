@@ -8,8 +8,8 @@ use App\Core\Authentication\Validators\EmailUpdateValidator;
 use App\Core\Authentication\Validators\MobileUpdateValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserInformationController
 {
@@ -26,19 +26,19 @@ class UserInformationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
+        $mobile = $validator->get('input');
         /** @var User $user */
-        $mobil = $validator->get('mobile');
-        $user = UserService::user();
-        $user->mobile =  $mobil;
+        $user = Auth::user();
+        $user->mobile = $mobile;
         $user->unVerifyMobile()->save();
 
-        if (TemporaryCode::existsValidCode($mobil)) {
+        if (TemporaryCode::existsValidCode($mobile)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp   = TemporaryCode::new($mobil, UserService::userId());
+        $otp   = TemporaryCode::new($mobile, Auth::id());
 
-        $isSent = OTPSender::send($otp, $mobil, $request->get('app_signature'));
+        $isSent = OTPSender::send($otp, $mobile, $request->get('app_signature'));
 
         if (false === $isSent) {
             return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
@@ -55,17 +55,17 @@ class UserInformationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        /** @var User $user */
         $email = number_to_en($validator->get('input'));
-        $user = UserService::user();
-        $user->email = $validator->get('input');
+        /** @var User $user */
+        $user = Auth::user();
+        $user->email = $email;
         $user->unVerifyEmail()->save();
 
         if (TemporaryCode::existsValidCode($email)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp   = TemporaryCode::new($email, UserService::userId());
+        $otp   = TemporaryCode::new($email, Auth::id());
 
         $isSent = OTPSender::send($otp, $email, $request->get('app_signature'));
 

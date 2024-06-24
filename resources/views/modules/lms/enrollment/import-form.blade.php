@@ -17,9 +17,9 @@
                 </div>
             </div>
             <div class="content padding">
-                @if(!empty($newEnrollments))
+                @if(session('message'))
                     <div class="col-12">
-                        <h4 class="text-success">{{ sizeof($newEnrollments) }} دانشجوی جدید ایجاد شد.</h4>
+                        <h4 class="text-success">{{ session('message') }}</h4>
                     </div>
                 @endif
                 <form class="ajax-form mt-2" method="post"
@@ -32,8 +32,8 @@
                             ایمپورتی انجام
                             نمی‌شود.</h4>
                     </div>
-                    <div class="col-md-3">
-                        <label class="btn sm w-100 position-relative">
+                    <div class="col-md-2">
+                        <label class="btn w-100 position-relative">
                             <i class="si-file-upload-r"></i>
                             فایل csv
                             <input type="file" name="file" class="d-none" required="required">

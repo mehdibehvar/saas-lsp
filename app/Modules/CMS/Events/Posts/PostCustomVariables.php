@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Events\Posts;
 
-use App\Core\User\Facades\UserService;
+use App\Core\User\Entities\User;
 
 trait PostCustomVariables
 {
@@ -31,10 +31,10 @@ trait PostCustomVariables
                 return $event->post->slug;
             },
             'post.creator.display_name' => static function (self $event) {
-                return $event->creator->display_name ?? UserService::find($event->post->creator_id)->display_name;
+                return $event->creator->display_name ?? User::find($event->post->creator_id)->display_name;
             },
             'post.author.display_name' => static function (self $event) {
-                return $event->author->display_name ?? UserService::find($event->post->author_id)->display_name;
+                return $event->author->display_name ?? User::find($event->post->author_id)->display_name;
             },
             'post.type' => static function (self $event) {
                 return $event->post->type->toPersian();

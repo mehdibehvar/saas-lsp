@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\HR\Shared\Entities;
 
 use App\Core\General\Utilities\Lang;
+use App\Core\Platform\Entities\Setting;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Database\factories\PositionFactory;
 use Illuminate\Database\Eloquent\Builder;

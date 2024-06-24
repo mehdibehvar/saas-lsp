@@ -10,7 +10,6 @@ use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\User\Facades\UserService;
 use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -31,6 +30,7 @@ use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Http\Filters\ReviewFilter;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -109,7 +109,7 @@ class ProductRichCollector extends RichCollector
     {
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        $prevItem = (new ProductItemNavigationService())->prevCourse($productItem, UserService::user());
+        $prevItem = (new ProductItemNavigationService())->prevCourse($productItem, Auth::user());
 
         if (!$prevItem) {
             $this->data['prev_item'] = null;
@@ -124,7 +124,7 @@ class ProductRichCollector extends RichCollector
     {
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        $nextItem = (new ProductItemNavigationService())->nextCourse($productItem, UserService::user());
+        $nextItem = (new ProductItemNavigationService())->nextCourse($productItem, Auth::user());
 
         if (!$nextItem) {
             $this->data['next_item'] = null;
@@ -141,7 +141,7 @@ class ProductRichCollector extends RichCollector
 
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        $prevChapter = $service->prevChapter($productItem, UserService::user());
+        $prevChapter = $service->prevChapter($productItem, Auth::user());
 
         if (!$prevChapter) {
             $this->data['prev_chapter'] = null;
@@ -149,7 +149,7 @@ class ProductRichCollector extends RichCollector
             return;
         }
 
-        $firstItem = $service->firstCourseOfChapter($prevChapter, UserService::user());
+        $firstItem = $service->firstCourseOfChapter($prevChapter, Auth::user());
         if ($firstItem) {
             $prevChapter->first_item = $firstItem;
         }
@@ -163,7 +163,7 @@ class ProductRichCollector extends RichCollector
 
         $productItem = $this->findProductItem($data['product_item_id']);
 
-        $nextChapter = $service->nextChapter($productItem, UserService::user());
+        $nextChapter = $service->nextChapter($productItem, Auth::user());
 
         if (!$nextChapter) {
             $this->data['next_chapter'] = null;
@@ -171,7 +171,7 @@ class ProductRichCollector extends RichCollector
             return;
         }
 
-        $firstItem = $service->firstCourseOfChapter($nextChapter, UserService::user());
+        $firstItem = $service->firstCourseOfChapter($nextChapter, Auth::user());
         if ($firstItem) {
             $nextChapter->first_item = $firstItem;
         }
@@ -181,7 +181,7 @@ class ProductRichCollector extends RichCollector
 
     public function chapterStats(Request $request, array $data)
     {
-        $userId = UserService::user()->id;
+        $userId = Auth::id();
         $product = Product::find($data['product_id']);
         $productItem = ProductItem::find($data['chapter_id']);
         $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
@@ -272,7 +272,7 @@ class ProductRichCollector extends RichCollector
 
     public function enrollmentSignalVisited(Request $request, array $data)
     {
-        $user = UserService::user();
+        $user = Auth::user();
 
         $enrollment = Enrollment::findByUserAndProduct($user->id, $data['product_id']);
 

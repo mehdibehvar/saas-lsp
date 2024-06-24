@@ -21,6 +21,7 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Services\AccessVerifier\Verifiers\Api\GloballyRouteAccessor as ApiGloballyRouteAccessor;
 use App\Services\AccessVerifier\Verifiers\Api\ShieldManagementRoutes;
 use App\Services\AccessVerifier\Verifiers\GuestUserDenieder;
+use App\Services\AccessVerifier\Verifiers\OnboardingDenieder;
 use App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor as PanelGloballyRouteAccessor;
 use App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier;
 use App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier;
@@ -45,8 +46,9 @@ class AccessManager
         $verifier = new PanelGloballyRouteAccessor();
         $verifier
             ->setNext(new GuestUserDenieder())
-            ->setNext(new UnverifiedMobileDenieder())
-            ->setNext(new UnverifiedEmailDenieder())
+            ->setNext(new OnboardingDenieder())
+            // ->setNext(new UnverifiedMobileDenieder())
+            // ->setNext(new UnverifiedEmailDenieder())
             ->setNext(new UserAccessVerifier())
             ->setNext(new OfficialAccessVerifier())
         ;

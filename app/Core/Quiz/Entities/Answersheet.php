@@ -6,7 +6,6 @@ use App\Core\Quiz\Database\Factories\AnswersheetFactory;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,6 +13,7 @@ use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -70,7 +70,7 @@ class Answersheet extends BaseModel
         return Answersheet::query()
             ->updateOrCreate([
                 'quiz_id' => $quiz->id,
-                'user_id' => UserService::userId(),
+                'user_id' => Auth::id(),
             ], [
                 'status' => AnswersheetStatus::Inprogress,
                 'ends_at' => now(),

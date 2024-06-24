@@ -21,7 +21,7 @@ class TaskFormTransformer extends BaseResourceTransformer
             'entity_type' => $this->resource->entity_type,
             'entity_id' => $this->resource->entity_id,
             'merged_entity_type_entity_id' => $this->resource->entity_type . '-' . $this->resource->entity_id,
-            'entity_title' => $this->resource->getEntityTitle(),
+            'entity_title' => $this->resource->entity_title,
             'owner_id' => $this->resource->owner_id,
             'owner_display_name' => $this->resource->owner?->display_name,
             'normalized_description' => !empty($this->resource->description) ?

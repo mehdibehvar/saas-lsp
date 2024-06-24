@@ -21,7 +21,7 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
-use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
 
 class UserPolicy extends Policy
 {
@@ -39,7 +39,7 @@ class UserPolicy extends Policy
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
     }
 
-    public function view(User $user, BaseModel $entity): AccessResponse
+    public function view(User $user, BaseModelContract $entity): AccessResponse
     {
         return has_min_access(RoleLevel::Editor, $this->module, $user)
             ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);

@@ -6,7 +6,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Paginator;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
@@ -27,6 +26,7 @@ use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Sentry\Laravel\Integration;
 
@@ -146,7 +146,7 @@ class ProductController extends Controller
 
     public function chaptersWithUserData(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if (!$enrollment) {
             return JsonResponse::forbidden('متاسفانه شما به این دوره یا سرفصل، دسترسی ندارید');
         }
@@ -193,11 +193,11 @@ class ProductController extends Controller
             return JsonResponse::notFound('سرفصل پیدا نشد');
         }
 
-        if ($this->userProductService->getEnrollment($chapter, UserService::user())) {
+        if ($this->userProductService->getEnrollment($chapter, Auth::user())) {
             return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 
-        $enrollment = Enrollment::findByUserAndProduct(UserService::userId(), $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if (!$enrollment) {
             return JsonResponse::forbidden('دسترسی ندارید');
         }
@@ -362,7 +362,7 @@ class ProductController extends Controller
             $this->prepareTerms(TermType::Tag, $request->get('tags'));
         }
 
-        $productSaveService = new ProductSaveService($productInfo, UserService::user());
+        $productSaveService = new ProductSaveService($productInfo, Auth::user());
         try {
             return DB::transaction(function () use ($productInfo, $request, $productSaveService) {
                 $product = $productSaveService->save();

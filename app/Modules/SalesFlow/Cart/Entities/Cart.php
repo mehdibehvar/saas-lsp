@@ -23,8 +23,6 @@ use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
-use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -72,48 +70,6 @@ class Cart extends BaseModel
         'hidden'        => 'boolean',
     ];
 
-    /**
-     * @throws CartException
-     */
-    public function pending(): self
-    {
-        if ($this->status->isPaid()) {
-            throw CartException::cartHasAlreadyPaid();
-        }
-
-        $this->status = CartStatus::PENDING;
-
-        return $this;
-    }
-
-    /**
-     * @throws CartException
-     */
-    public function paid(): self
-    {
-        if ($this->status->isPaid()) {
-            throw CartException::cartHasAlreadyPaid();
-        }
-
-        $this->status = CartStatus::PAID;
-
-        return $this;
-    }
-
-    /**
-     * @throws CartException
-     */
-    public function drafted(): self
-    {
-        if ($this->status->isPaid()) {
-            throw CartException::cartHasAlreadyPaid();
-        }
-
-        $this->status = CartStatus::DRAFT;
-
-        return $this;
-    }
-
     public function discountAmount(): Attribute
     {
         return new Attribute(
@@ -156,14 +112,6 @@ class Cart extends BaseModel
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class, 'cart_id');
-    }
-
-    public function successPayment(): Payment
-    {
-        return $this->payments
-            ->where('status', '=', PaymentStatus::PAID)
-            ->first()
-        ;
     }
 
     protected static function newFactory(): CartFactory

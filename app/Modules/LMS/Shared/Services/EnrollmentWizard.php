@@ -3,11 +3,11 @@
 namespace App\Modules\LMS\Shared\Services;
 
 use App\Core\Access\Facades\AccessService;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Entities\UserItem\UserItem;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use Illuminate\Support\Facades\Auth;
 use stdClass;
 
 class EnrollmentWizard
@@ -125,7 +125,7 @@ class EnrollmentWizard
     {
         $userItem = UserItem::query()
             ->with('product_item')
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->where('product_id', $this->product->id)
             ->latest('started_at')
             ->first();

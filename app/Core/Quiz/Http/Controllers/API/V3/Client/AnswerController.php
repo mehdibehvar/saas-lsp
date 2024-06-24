@@ -5,13 +5,13 @@ namespace App\Core\Quiz\Http\Controllers\API\V3\Client;
 use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
 use App\Core\Quiz\Services\QuestionService;
-use App\Core\User\Facades\UserService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AnswerController extends BaseClientAPIController
 {
@@ -26,7 +26,7 @@ class AnswerController extends BaseClientAPIController
     public function index(Request $request): JsonResponse
     {
         $answer = $this->repository
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->where('question_id', $request->question_id)
             ->first();
 
@@ -36,7 +36,7 @@ class AnswerController extends BaseClientAPIController
 
         $this->repository->newQuery()
             ->pushCriteria(new RequestCriteria($this->transformer, $request))
-            ->whereNot('user_id', UserService::userId());
+            ->whereNot('user_id', Auth::id());
 
         $collection = $this->repository->paginate($request->get('per_page'));
 
@@ -47,7 +47,7 @@ class AnswerController extends BaseClientAPIController
     {
         try {
             $answer = resolve(QuestionService::class)->answer(
-                UserService::user(),
+                Auth::user(),
                 $request->quiz_id,
                 $request->question_id,
                 $request->answer

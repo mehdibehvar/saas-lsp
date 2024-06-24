@@ -48,6 +48,7 @@ class CreateOrUpdateProductValidator extends EntityValidator
             'recommended_products'      => 'nullable|array',
             'recommended_products.*.id' => 'nullable|exists:shop_products,id',
             'gallery_images'            => 'nullable',
+            'unique_id'                 => 'string|size:32',
         ];
     }
 }

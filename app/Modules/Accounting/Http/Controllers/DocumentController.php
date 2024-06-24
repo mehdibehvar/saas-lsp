@@ -19,7 +19,6 @@ namespace App\Modules\Accounting\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
 use App\Modules\Accounting\Entities\AccountingAccount;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\Accounting\Entities\AccountingRecord;
@@ -29,6 +28,7 @@ use App\Modules\Accounting\Validators\DocumentValidator;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DocumentController
 {
@@ -54,13 +54,14 @@ class DocumentController
         $value             = $request->get('value', 'description1');
         $currentDocumentId = $request->get('currentDocument');
 
-        $data              = AccountingDocument::query()
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
+        $data = AccountingDocument::query()
+            ->when($searchKey, static function (Builder $query) use ($searchKey): void {
                 $query->where('id', '=', $searchKey)
                     ->orWhere('doc_id', '=', $searchKey)
-                    ->orWhereHas('user', function (Builder $query) use ($searchKey) {
+                    ->orWhereHas('user', static function (Builder $query) use ($searchKey): void {
                         $query->search($searchKey);
-                    });
+                    })
+                ;
             })
             ->when($currentDocumentId, static function (Builder $query) use ($currentDocumentId): void {
                 $query->where('id', '!=', $currentDocumentId);
@@ -97,7 +98,7 @@ class DocumentController
             'is_temporary', 'paid_at', 'records',
         ]);
 
-        $accountingDocument->created_by   = UserService::userId();
+        $accountingDocument->created_by   = Auth::user()->id;
         $accountingDocument->doc_id       = $data['doc_id'];
         $accountingDocument->type         = $data['type']         ?? null;
         $accountingDocument->parent_id    = $data['parent_id']    ?? null;
@@ -122,12 +123,14 @@ class DocumentController
         }
         AccountingRecord::query()->insert($records);
 
-        $accountingDocument->sum_amount = $accountingDocument->balanceAmount();
+        $accountingDocument->sum_amount = $accountingDocument->balance_amount;
         $accountingDocument->save();
 
         return JsonResponse::success(
             'سند با موفقیت ذخیره شد.',
-            ['backUrl' => route('accounting.document.edit', $accountingDocument->id)]
+            [
+                'backUrl' => route('accounting.document.edit', $accountingDocument->id),
+            ]
         );
     }
 

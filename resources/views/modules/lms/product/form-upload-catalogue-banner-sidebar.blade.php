@@ -88,7 +88,7 @@
                     </div>
                 </form>
             </div>
-            <div class="content tab-content padding-x">
+            <div class="content tab-content padding-x" >
                 <form class="ajax-form row align-items-stretch gy-2 gx-4" method="post"
                       action="{{ safe_route('lms.product.set-color.upload', $product->id) }}"
                       data-jsc="ajax-form"
@@ -101,7 +101,7 @@
                         <div class="card padding h-100 bg-secondary-3 gap-2">
                             <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
                             <div class="px-0">
-                                <div class="row">
+                                <div class="row" >
                                     @if($product->icon_single_color != '')
                                         <div class="col-12 padding-bottom">
                                             <div class="row justify-content-center">
@@ -111,7 +111,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col">
+                                        <div class="col-12">
                                             <a class="btn sm w-100" target="_blank"
                                                href="{{ $product->icon_single_color }}">دانلود</a>
                                         </div>
@@ -121,11 +121,14 @@
                                         </div>
                                     @endif
                                     <div class="col-lg">
-                                        <label class="btn sm w-100 position-relative">
-                                            آپلود
-                                            <input type="file" name="icon_single_color" id="icon_single_color"
-                                                   class="d-none">
-                                        </label>
+                                        <v-uploader
+                                            :simple-uploader="true"
+                                            entity-id="{{ $product->id}}"
+                                            entity-type="lms_products"
+                                            collection-name="icon"
+                                            clear-media="0"
+                                        ></v-uploader>
+
                                     </div>
                                 </div>
                             </div>
@@ -145,7 +148,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col">
+                                        <div class="col-12">
                                             <a class="btn sm w-100" target="_blank"
                                                href="{{ $product->icon_multi_color }}">دانلود</a>
                                         </div>
@@ -155,11 +158,13 @@
                                         </div>
                                     @endif
                                     <div class="col-lg">
-                                        <label class="btn sm w-100 position-relative">
-                                            آپلود
-                                            <input type="file" name="icon_multi_color" id="icon_multi_color"
-                                                   class="d-none">
-                                        </label>
+                                        <v-uploader
+                                            :simple-uploader="true"
+                                            entity-id="{{$product->id}}"
+                                            entity-type="lms_products"
+                                            collection-name="icon_multiple_color"
+                                            clear-media="0"
+                                        ></v-uploader>
                                     </div>
                                 </div>
                             </div>
@@ -309,27 +314,19 @@
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
                         <div class="row align-items-center">
-
                             <div class="col-12">
-                                <div class="input sm">
-                                    <input type="text" name="title" value="{{ $product->banner_url_title }}">
-                                    <label>عنوان</label>
-                                </div>
-                            </div>
+                                <v-uploader
+                                    :column-uploader="true"
+                                    uploader-text="تصویر بنر"
+                                    entity-id="{{$product->id}}"
+                                    entity-type="lms_products"
+                                    collection-name="banner"
 
-                            <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative">
-                                    <i class="si-image-download"></i>
-                                    انتخاب تصویر بنر
-                                    <input type="file" name="file" id="banner_file" class="d-none">
-                                </label>
+                                    :has-preview="true"
+                                    thumb-class="full-width"
+                                ></v-uploader>
                             </div>
-                            <div class="col-xl-6 col-sm-4 col-6">
-                                <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر
-                                </button>
-                            </div>
-
-                            <div class="col-xl-6 col-sm-4 col-6">
+                            <div class="col-12">
                                 @if(!empty($product->banner_url))
                                     <a class="btn-success w-100 sm" target="_blank"
                                        href="{{ $product->banner_url }}">دانلود</a>
@@ -338,12 +335,6 @@
                                     </button>
                                 @endif
                             </div>
-                            @if($product->banner_url)
-                                <div class="col-12">
-                                    <img class="w-100 border-radius-base"
-                                         src="{{ $product->banner_url }}" alt="">
-                                </div>
-                            @endif
                         </div>
 
                     </form>
@@ -366,27 +357,18 @@
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
                         <div class="row align-items-center">
-
                             <div class="col-12">
-                                <div class="input sm">
-                                    <input type="text" name="title" value="{{ $product->intro_video_title }}">
-                                    <label>عنوان</label>
-                                </div>
+                                <v-uploader
+                                    :column-uploader="true"
+                                    uploader-text="انتخاب ویدیو"
+                                    entity-id="{{$product->id}}"
+                                    entity-type="lms_products"
+                                    collection-name="video"
+                                    clear-media="0"
+                                    :has-preview="true"
+                                ></v-uploader>
                             </div>
-
-                            <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative">
-                                    <i class="si-play-circle"></i>
-                                    انتخاب ویدیو
-                                    <input type="file" name="file" id="banner_file" class="d-none">
-                                </label>
-                            </div>
-                            <div class="col-xl-6 col-sm-4 col-6">
-                                <button type="submit" class="btn-primary px-5 w-100 sm">آپلود ویدیو
-                                </button>
-                            </div>
-
-                            <div class="col-xl-6 col-sm-4 col-6">
+                            <div class="col-12">
                                 @if(!empty($product->intro_video))
                                     <a class="btn-success w-100 sm" target="_blank"
                                        href="{{ $product->intro_video }}">دانلود</a>
@@ -395,12 +377,7 @@
                                     </button>
                                 @endif
                             </div>
-                            @if(!empty($product->intro_video))
-                                <div class="col-12">
-                                    <video controls class="w-100 border-radius-base"
-                                           src="{{ $product?->intro_video }}" type="video/mp4"></video>
-                                </div>
-                            @endif
+
                         </div>
 
                     </form>
@@ -423,27 +400,17 @@
                         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
                         <div class="row align-items-center">
-
                             <div class="col-12">
-                                <div class="input sm">
-                                    <input type="text" name="title" value="{{ $product->catalogue_url_title }}">
-                                    <label>عنوان</label>
-                                </div>
+                                <v-uploader
+                                    :column-uploader="true"
+                                    uploader-text="انتخاب فایل PDF"
+                                    entity-id="{{ $product->id }}"
+                                    entity-type="lms_products"
+                                    collection="document"
+                                    clear-media="0"
+                                ></v-uploader>
                             </div>
-
-                            <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative">
-                                    <i class="si-image-download"></i>
-                                    انتخاب فایل PDF
-                                    <input type="file" name="file" id="catalogue_url" class="d-none">
-                                </label>
-                            </div>
-                            <div class="col-xl-6 col-sm-4 col-6">
-                                <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ
-                                </button>
-                            </div>
-
-                            <div class="col-xl-6 col-sm-4 col-6">
+                            <div class="col-12">
                                 @if(!empty($product->catalogue_url))
                                     <a class="btn-success w-100 sm" target="_blank"
                                        href="{{ $product->catalogue_url }}">دانلود</a>
@@ -463,5 +430,6 @@
 @endsection
 
 @section('footer')
+    @include('Script::vue-uploader')
     @include('Script::ckeditor')
 @endsection

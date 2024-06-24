@@ -2,7 +2,7 @@
 
 namespace App\Modules\LMS\QC\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
+
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\QC\Enums\ReviewType;
 use App\Modules\LMS\QC\Repositories\ReviewRepository;
@@ -10,6 +10,7 @@ use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
 use App\Modules\LMS\QC\Http\Requests\V3\Client\ReviewStoreRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends BaseClientAPIController
 {
@@ -32,7 +33,7 @@ class ReviewController extends BaseClientAPIController
     public function store(ReviewStoreRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $data['user_id'] = UserService::userId();
+        $data['user_id'] = Auth::id();
         $data['type'] = ReviewType::ItemReview;
 
         $model = $this->repository->create($data + ['status' => true]);

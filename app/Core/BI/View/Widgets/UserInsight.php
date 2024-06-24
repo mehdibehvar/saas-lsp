@@ -5,9 +5,9 @@ namespace App\Core\BI\View\Widgets;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\Support\Entities\Topic;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\Component;
 
 class UserInsight extends Component
@@ -15,7 +15,7 @@ class UserInsight extends Component
     public function render()
     {
         /** @var User $user */
-        $user = UserService::user();
+        $user = Auth::user();
         $data = [
             'coursesCount' => Enrollment::query()
                 ->where('user_id', '=', $user->id)

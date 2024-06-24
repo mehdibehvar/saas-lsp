@@ -1,10 +1,24 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Http\Controllers\BPMSSettingController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
@@ -21,185 +35,231 @@ use Illuminate\Support\Facades\Route;
 // Workflow screen:
 Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('to-screen', [WorkflowScreenController::class, 'toScreen'])
-            ->name('toScreen');
+            ->name('toScreen')
+        ;
 
         Route::get('{workflow:id}/screen', [WorkflowScreenController::class, 'screen'])
             ->can('view', 'workflow')
-            ->name('screen');
+            ->name('screen')
+        ;
 
         Route::post('{task:id}/task-modal', [TaskModalController::class, 'getModal'])
-            ->can('view', Task::class.',task')
-            ->name('followup.modal');
+            ->can('view', Task::class . ',task')
+            ->name('followup.modal')
+        ;
 
         Route::post('globally/search', [TaskGloballySearchController::class, 'search'])
             ->can('viewAny', Workflow::class)
-            ->name('globallySearch');
-    });
+            ->name('globallySearch')
+        ;
 
-Route::prefix('core/bpms/crm')
-    ->name('bpms.workflow.')
-    ->group(function () {
         Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
-            ->name('timeline');
-    });
+            ->name('timeline')
+        ;
+
+        Route::get('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistributionScreen'])
+            ->can('distributionTasks', Workflow::class . ',workflow')
+            ->name('manualDistributionScreen')
+        ;
+
+        Route::post('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistribution'])
+            ->can('distributionTasks', Workflow::class . ',workflow')
+            ->name('manualDistribution')
+        ;
+    })
+;
 
 // Task routes:
 Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('{workflow:id}/task/get-available-owners', [TaskController::class, 'getAvailableOwners'])
             ->can('create', Task::class)
-            ->name('task.available.owners');
+            ->name('task.available.owners')
+        ;
 
         Route::post('{workflow:id}/task/update-form', [TaskController::class, 'updateTaskForm'])
             ->can('create', Task::class)
-            ->name('task.updateForm');
+            ->name('task.updateForm')
+        ;
 
-        Route::post('{workflow:id}/task/add', [TaskController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/task/add', [TaskController::class, 'create'])
             ->can('create', Task::class)
-            ->name('task.store');
+            ->name('task.store')
+        ;
 
-        Route::post('{workflow:id}/task/{task:id}/edit', [TaskController::class, 'createOrUpdate'])
-            ->can('update', Task::class.',task')
-            ->name('task.update');
+        Route::post('{workflow:id}/task/{task:id}/edit', [TaskController::class, 'update'])
+            ->can('update', Task::class . ',task')
+            ->name('task.update')
+        ;
 
         Route::delete('task/{task:id}/delete', [TaskController::class, 'delete'])
-            ->can('delete', Task::class.',task')
-            ->name('task.delete');
+            ->can('delete', Task::class . ',task')
+            ->name('task.delete')
+        ;
 
         Route::patch('{workflow:id}/insert/tasks', [TaskController::class, 'insert'])
             ->can('canInsertTasks', 'workflow')
-            ->name('insert.tasks');
-    });
+            ->name('insert.tasks')
+        ;
+    })
+;
 
 // Followup route
 Route::prefix('core/bpms/workflow/{task:id}/followup')
     ->name('bpms.workflow.followup.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('add', [FollowupController::class, 'store'])
             ->can('create', Followup::class)
-            ->name('store');
+            ->name('store')
+        ;
 
         Route::post('refer', [FollowupController::class, 'refer'])
             ->can('create', Followup::class)
-            ->name('refer');
+            ->name('refer')
+        ;
 
         Route::post('coupon', [FollowupController::class, 'coupon'])
             ->can('create', Followup::class)
-            ->name('coupon');
+            ->name('coupon')
+        ;
 
         Route::post('send-message', [FollowupController::class, 'sendMessage'])
             ->can('create', Followup::class)
-            ->name('sendMessage');
-    });
+            ->name('sendMessage')
+        ;
+    })
+;
 
 // Workflow management routes:
 Route::prefix('core/bpms/workflow')
     ->name('bpms.workflow.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('list', [WorkflowController::class, 'list'])
             ->can('viewAny', Workflow::class)
-            ->name('list');
+            ->name('list')
+        ;
 
         Route::view('add', 'modules.bpms.workflow.form')
             ->can('create', Workflow::class)
-            ->name('add');
+            ->name('add')
+        ;
 
         Route::post('add', [WorkflowController::class, 'createOrUpdate'])
             ->can('create', Workflow::class)
-            ->name('store');
+            ->name('store')
+        ;
 
         Route::get('{workflow:id}/edit', [WorkflowController::class, 'edit'])
             ->can('update', 'workflow')
-            ->name('edit');
+            ->name('edit')
+        ;
 
         Route::post('{workflow:id}/edit', [WorkflowController::class, 'createOrUpdate'])
             ->can('update', 'workflow')
-            ->name('update');
+            ->name('update')
+        ;
 
         Route::post('{workflow:id}/delete', [WorkflowController::class, 'delete'])
             ->can('delete', 'workflow')
-            ->name('delete');
+            ->name('delete')
+        ;
 
         Route::post('{workflow:id}/toggle-default', [WorkflowController::class, 'toggleDefault'])
             ->can('update', 'workflow')
-            ->name('toggleDefault');
+            ->name('toggleDefault')
+        ;
 
         Route::post('{workflow:id}/upload-banner', [WorkflowController::class, 'uploadBanner'])
             ->can('update', 'workflow')
-            ->name('uploadBanner');
-    });
+            ->name('uploadBanner')
+        ;
+    })
+;
 
 // Workflow variables routes:
 Route::prefix('core/bpms/variable/{workflow:id}')
     ->name('bpms.variable.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('add', [WorkflowVariableController::class, 'createOrUpdate'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('store');
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store')
+        ;
 
         Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'createOrUpdate'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('update');
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update')
+        ;
 
         Route::post('{variable:id}/delete', [WorkflowVariableController::class, 'delete'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('delete');
-    });
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete')
+        ;
+    })
+;
 
 // Workflow states routes
 Route::prefix('core/bpms/state/{workflow:id}')
     ->name('bpms.state.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('add', [WorkflowStateController::class, 'createOrUpdate'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('store');
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store')
+        ;
 
         Route::post('{state:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('update');
+            ->can('update', Workflow::class . ',workflow')
+            ->name('update')
+        ;
 
         Route::post('{state:id}/delete', [WorkflowStateController::class, 'delete'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('delete');
+            ->can('update', Workflow::class . ',workflow')
+            ->name('delete')
+        ;
 
         Route::post('{state:id}/toggle', [WorkflowStateController::class, 'toggle'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('toggle');
-    });
+            ->can('update', Workflow::class . ',workflow')
+            ->name('toggle')
+        ;
+    })
+;
 
 // Workflow distribution routes
 Route::prefix('core/bpms/distribution/{workflow:id}')
     ->name('bpms.distributionPlan.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('store', [WorkflowDistributionPlanController::class, 'store'])
-            ->can('update', Workflow::class.',workflow')
-            ->name('store');
-    });
+            ->can('update', Workflow::class . ',workflow')
+            ->name('store')
+        ;
+    })
+;
 
 Route::prefix('core/bpms/state/{state:id}')
     ->name('bpms.state.action.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('action/updateForm', [WorkflowStateController::class, 'updateActionForm'])
-            ->can('updateActionForm', WorkflowState::class.',state')
-            ->name('updateForm');
-    });
+            ->can('updateActionForm', WorkflowState::class . ',state')
+            ->name('updateForm')
+        ;
+    })
+;
 
 // Failure reason routes:
 Route::prefix('core/bpms/failure-reason/{workflow:id}')
     ->name('bpms.failureReason.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('add', [WorkflowFailureReasonController::class, 'createOrUpdate'])
-            ->can('update', Workflow::class.',workflow')
+            ->can('update', Workflow::class . ',workflow')
             ->name('store');
 
         Route::post('{failureReason:id}/edit', [WorkflowFailureReasonController::class, 'createOrUpdate'])
-            ->can('update', Workflow::class.',workflow')
+            ->can('update', Workflow::class . ',workflow')
             ->name('update');
 
         Route::post('{failureReason:id}/delete', [WorkflowFailureReasonController::class, 'delete'])
-            ->can('update', Workflow::class.',workflow')
+            ->can('update', Workflow::class . ',workflow')
             ->name('delete');
     });

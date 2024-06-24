@@ -1,5 +1,5 @@
 version: '3'
-# name: ${CONTAINER_NAME}
+name: ${CONTAINER_NAME}
 services:
     app:
         build:
@@ -18,11 +18,15 @@ services:
             SERVICE_TAGS: ${APP_ENV}
             CONTAINER_ROLE: app
         working_dir: /var/www
+        links:
+            -   db
+        depends_on:
+            -   db
         volumes:
             - ./:/var/www
             - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini
         networks:
-            - app-network
+            - app_network
 
     webserver:
         image: nginx:1.22
@@ -38,7 +42,7 @@ services:
             - ./:/var/www
             - ./docker/nginx/conf.d/:/etc/nginx/conf.d/
         networks:
-            - app-network
+            - app_network
 
     db:
         image: mysql:latest
@@ -56,10 +60,10 @@ services:
             SERVICE_TAGS: ${APP_ENV}
             SERVICE_NAME: ${DB_DATABASE}
         volumes:
-            - ~/.dockertmp/lsp/mysql:/var/lib/mysql/
+            - dbdata:/var/lib/mysql/
             - ./docker/mysql/my.cnf:/etc/mysql/my.cnf
         networks:
-            - app-network
+            - app_network
 
     phpmyadmin:
         image: phpmyadmin:latest
@@ -80,7 +84,7 @@ services:
         volumes:
             - ./docker/phpmyadmin/config.user.inc.php:/etc/phpmyadmin/config.user.inc.php
         networks:
-            - app-network
+            - app_network
 
     redis:
         image: redis:latest
@@ -89,7 +93,7 @@ services:
         ports:
             - "${FORWARD_REDIS_PORT:-6379}:6379"
         networks:
-            - app-network
+            - app_network
 
     supervisor:
         build:
@@ -101,22 +105,23 @@ services:
             - ./:/var/www
             - ./supervisor.conf:/etc/supervisor/conf.d/supervisord.conf
         networks:
-            - app-network
+            - app_network
 
     node:
         image: node:lts-alpine
         container_name: ${CONTAINER_NAME}_node
         tty: true
+        user: "${UID}:${GID}"
         volumes:
             - ./:/var/www
         working_dir: /var/www
         links:
             - app
         networks:
-            - app-network
+            - app_network
 
 networks:
-    app-network:
+    app_network:
         driver: bridge
 volumes:
     dbdata:

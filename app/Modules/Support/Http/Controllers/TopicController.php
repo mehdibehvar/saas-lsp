@@ -21,7 +21,9 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Organization\Entities\OrganizationResource;
 use App\Modules\Support\Entities\Community;
@@ -36,13 +38,21 @@ use App\Modules\Support\Events\TopicLiked;
 use App\Modules\Support\Http\Filters\TopicsFilter;
 use App\Modules\Support\Validators\TopicValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TopicController
 {
+    public function __construct(
+        private MediaService $mediaService
+    )
+    {
+
+    }
+
     public function list(Request $request)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topics = (new TopicsFilter())
             ->withCount('replies')
             ->with(['creator', 'attachments', 'community', 'lastReplier', 'resolver'])
@@ -67,8 +77,8 @@ class TopicController
 
     public function screen(Topic $topic)
     {
-        $user = UserService::user();
-        $topic->load(['replies', 'entity', 'replies.replier', 'replies.attachments', 'attachments']);
+        $user = Auth::user();
+        $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
 
         $topic->addViews()->save();
         if ($user->id === $topic->creator_id) {
@@ -76,6 +86,12 @@ class TopicController
         }
 
         $userCanEditTopics = has_min_access(RoleLevel::Editor, 'support', $user);
+
+        $topic->attachment_url = $topic->getFirstMediaUrl(MediaCollectionEnum::SUPPORT->value);
+        $topic->replies->map(function ($reply) {
+            $reply->attachment_url = $reply->getFirstMediaUrl(MediaCollectionEnum::SUPPORT->value);
+        });
+
         if (! $userCanEditTopics) {
             return WebResponse::view(
                 'modules.support.topic.screen',
@@ -116,7 +132,7 @@ class TopicController
             return JsonResponse::unprocessableEntity($topicValidator->errorsForApi()[0]);
         }
 
-        $user = UserService::user();
+        $user = Auth::user();
         $data = $topicValidator->only([
             'entity_type', 'entity_id', 'title',
             'content', 'is_anonymous', 'section',
@@ -135,7 +151,7 @@ class TopicController
         $topic->title = $data['title'];
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
-        $topic->is_anonymous = (bool) ($data['is_anonymous'] ?? null);
+        $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);
         $topic->section = $data['section'] ?? TopicSection::TICKETING;
         $topic->community_id = $data['community'] ?? null;
         $topic->save();
@@ -149,11 +165,18 @@ class TopicController
                 ]);
         }
 
-        // $fileData   = json_decode($request->get('attachment') ?? "", true);
-        // $attachment = Attachment::createOrUpdate($fileData, $data['title']);
-        // if ($attachment instanceof Attachment) {
-        // $topic->attachments()->save($attachment);
-        // }
+        if ($topicValidator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $topicValidator->get('unique_id'),
+                entityId: $topic->id,
+                entityType: $topic->getMorphClass(),
+            ));
+        }
+//        $fileData   = json_decode($request->get('attachment') ?? "", true);
+//        $attachment = Attachment::createOrUpdate($fileData, $data['title']);
+//        if ($attachment instanceof Attachment) {
+//            $topic->attachments()->save($attachment);
+//        }
 
         if ($topic->wasRecentlyCreated) {
             event(new TopicCreated($topic, $user));
@@ -171,14 +194,14 @@ class TopicController
     {
         $topic->delete();
 
-        event(new TopicDeleted($topic, UserService::user()));
+        event(new TopicDeleted($topic, Auth::user()));
 
         return JsonResponse::success("تاپیک {$topic->title} حذف شد.");
     }
 
     public function close(Topic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $topic->close($user)->save();
 
         event(new TopicClosed($topic, $user));
@@ -188,7 +211,7 @@ class TopicController
 
     public function like(Topic $topic)
     {
-        $user = UserService::user();
+        $user = Auth::user();
         $isLiked = StoreLike::store($user, $topic);
         $html = WebResponse::view(
             'Component::like',

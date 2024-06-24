@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Facades\UserService;
 use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Criterias\UserActiveEnrollmentCriteria;
@@ -34,6 +33,7 @@ use App\Modules\LMS\Product\Repositories\ProductRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController extends BaseClientAPIController
 {
@@ -48,7 +48,7 @@ class EnrollmentController extends BaseClientAPIController
 
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => UserService::userId(),
+                'userId' => Auth::id(),
             ]))->where('entity_type', $request->type)
         ;
 
@@ -59,7 +59,7 @@ class EnrollmentController extends BaseClientAPIController
     {
         $this->repository->withCount('entity.publishedItemsExceptChapterAndHeading')
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-                'userId' => UserService::userId(),
+                'userId' => Auth::id(),
             ]))
         ;
 
@@ -71,11 +71,25 @@ class EnrollmentController extends BaseClientAPIController
         $user = resolve(UserRepository::class)->where('national_code', $request->national_code)->first();
 
         if (! $user) {
-            return $this->response->failed("<span>
+            return $this->response->success([
+                'message' => "<span>
  با تشکر از شما $request->full_name عزیز
-نام شما برای ثبت نام در این مرحله معرفی نشده است.
-برای اطلاعات بیشتر می توانید از طریق مدرسه خود پیگیری نمایید.
-</span>", Response::HTTP_FORBIDDEN);
+نام شما برای ثبت نام در این مرحله معرفی نشده است.<br>
+برای اطلاعات بیشتر می توانید از طریق مدرسه خود پیگیری نمایید.</span>",
+                'success' => false,
+                'show_button' => false,
+            ]);
+        }
+
+        $enrollment = resolve(EnrollmentRepository::class)->where('user_id', $user->id)->first();
+        if ($enrollment) {
+            return $this->response->success([
+                'message' => "<span>
+شما در یک دوره ثبت نام نموده‌اید، امکان ثبت دوره دیگری را ندارید.<br>
+ برای اطلاعات بیشتر می توانید از طریق مدرسه خود پیگیری نمایید.</span>",
+                'success' => false,
+                'show_button' => true,
+            ]);
         }
 
         try {
@@ -92,7 +106,11 @@ class EnrollmentController extends BaseClientAPIController
                 $request->ip()
             ));
         } catch (EnrollmentApplicationException $exception) {
-            return $this->response->failed($exception->getMessage(), Response::HTTP_FORBIDDEN);
+            return $this->response->success([
+                'message' => $exception->getMessage(),
+                'success' => false,
+                'show_button' => false,
+            ]);
         }
 
         if (! $user->display_name || ! $user->real_name) {
@@ -100,7 +118,11 @@ class EnrollmentController extends BaseClientAPIController
             resolve(UserRepository::class)->update([$column => $request->full_name], $user->id);
         }
 
-        return $this->response->setMessage("<span> با تشکر از شما $request->full_name عزیز<br>ثبت نام شما در دوره درخواستی انجام شد، <span class='fw-800'>نام کاربری</span> و <span class='fw-800'>رمز عبور</span> شما <span class='fw-800'>کد ملی</span> شماست.
-می توانید همین حالا وارد سایت شوید و دوره خود را شروع کنید.</span>")->success();
+        return $this->response->success([
+            'message' => "<span> با تشکر از شما $request->full_name عزیز<br>ثبت نام شما در دوره درخواستی انجام شد، <span class='fw-800'>نام کاربری</span> و <span class='fw-800'>رمز عبور</span> شما <span class='fw-800'>کد ملی</span> شماست.
+می توانید همین حالا وارد سایت شوید و دوره خود را شروع کنید.</span>",
+            'success' => true,
+            'show_button' => true
+        ]);
     }
 }

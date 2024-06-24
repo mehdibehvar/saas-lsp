@@ -37,16 +37,16 @@ use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
 use App\Core\Notify\Validators\MassNotificationValidator;
 use App\Core\Notify\Validators\TestMassNotificationValidator;
-use App\Core\User\Facades\UserService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class MassNotificationController extends Controller
 {
     public function add(Request $request)
     {
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
         $massNotifications = MassNotification::query()
             ->with(['creator', 'notification', 'notification.recipients', 'notification.items'])
             ->latest()
@@ -61,7 +61,7 @@ class MassNotificationController extends Controller
 
     public function editForm(Request $request, MassNotificationModel $massNotification)
     {
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
         $notificationContent = NotificationContentTransformer::make($request, $massNotification->notification);
         $massNotification = MassNotificationTransformer::make($request, $massNotification);
         $sendTo = MassJsonTransformer::make($request, (object)$massNotification->send_to);

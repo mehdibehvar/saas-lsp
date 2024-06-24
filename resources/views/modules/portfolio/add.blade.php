@@ -6,12 +6,15 @@
     @endcomponent
 @endsection
 @section('content')
+@php
+    $unique_id = create_unique_id();
+@endphp
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
           action="{{ safe_route('portfolio.api.admin.v3.portfolio.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
-        <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
+        <div  class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
                     <div class="item active">
@@ -107,7 +110,7 @@
 
                 </div>
             </section>
-            <section class="parent radius sm min-h-fit full--xl">
+            <section class="parent radius sm min-h-fit full--xl" >
 
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
@@ -131,7 +134,7 @@
                     </select>
                 </section>
 
-
+             <div id="app">
                 <section class="collapse">
                     <div class="header">
                         <span class="title">عکس اصلی</span>
@@ -141,11 +144,16 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-thumbnail">
-                                    <i class="si-folder-upload"></i>
-                                    انتخاب فایل عکس اصلی پروژه
-                                    <input type="file" name="thumbnail" id="file-thumbnail" class="d-none">
-                                </label>
+                                <v-uploader
+                                :simple-uploader="true"
+                                :has-preview="true"
+                                 unique-id="{{  $unique_id }}"
+                                 thumb-class="full-width"
+                                 uploader-text="عکس اصلی پروژه"
+                                 collection-name="image">
+                                 >
+                               </v-uploader>
+                               <input type="hidden" name="unique_id" value="{{  $unique_id }}">
                             </div>
                         </div>
                     </div>
@@ -160,16 +168,21 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <label class="btn sm w-100 position-relative" for="file-video">
-                                    <i class="si-folder-upload"></i>
-                                    انتخاب فایل ویدیوی اصلی پروژه
-                                    <input type="file" name="video" id="file-video" class="d-none">
-                                </label>
+                                <v-uploader
+                                :simple-uploader="true"
+                                :has-preview="true"
+                                 unique-id="{{  $unique_id }}"
+                                 thumb-class="full-width"
+                                 uploader-text="ویدیوی اصلی پروژه"
+                                 collection-name="video">
+                                 >
+                               </v-uploader>
+                               <input type="hidden" name="unique_id" value="{{  $unique_id }}">
                             </div>
                         </div>
                     </div>
                 </section>
-
+            </div>
                 <section class="simple ps-2">
                     <label class="title flex-shrink-0 ">
                         درصد پیشرفت

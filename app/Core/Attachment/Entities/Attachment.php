@@ -9,13 +9,13 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
-use App\Core\User\Facades\UserService;
 use App\Models\BaseModel;
 use App\Core\Attachment\Enums\AttachmentType;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Core\Attachment\Database\Factories\AttachmentFactory;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property int $id
@@ -69,7 +69,7 @@ class Attachment extends BaseModel
         $object->stream_service = $data['stream_service'];
         $object->stream_id = $data['stream_id'];
         $object->type = AttachmentType::getTypeByName(strtoupper($data['type']));
-        $object->created_by = $data['user_id'] ?? UserService::userId();
+        $object->created_by = $data['user_id'] ?? Auth::id();
         $object->payload = json_encode($data['payload'] ?? []);
         $object->save();
 
