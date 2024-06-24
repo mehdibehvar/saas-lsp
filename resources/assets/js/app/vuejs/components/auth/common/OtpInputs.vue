@@ -1,10 +1,9 @@
 <script setup>
-import { defineEmits, ref, onMounted } from 'vue';
-import Cookies from "js-cookie";
-import { Form } from 'vee-validate';
+import { defineEmits, ref, watch } from 'vue';
 
 const props = defineProps({
     otpCode: String,
+    resetOtpInputs:Boolean
 });
 const emit= defineEmits(['setOtpcode']);
 const otpCode = ref(Array(6).fill(''));
@@ -51,7 +50,9 @@ const handlePaste = (e) => {
     otpInputs[Math.min(digits.length, otpInputs.length) - 1].focus();
     handleSetOtp();
 }
-
+watch(()=>props.resetOtpInputs,(prev)=>{
+    otpCode.value=Array(6).fill('');
+})
 </script>
 
 <template>

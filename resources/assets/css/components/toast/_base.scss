@@ -31,6 +31,10 @@
         background: var(--danger);
         box-shadow: 0 0 44px var(--danger-40);
     }
+    &.warning{
+        background: var(--warning);
+        box-shadow: 0 0 44px var(--warning-40);
+    }
     &.lg{
         padding: 14px 32px;
         line-height: 40px;

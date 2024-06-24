@@ -7,7 +7,7 @@ import { defineComponent, ref, onBeforeMount } from "vue";
 import { authApi } from "../../../utilities/apiPath";
 import { get } from "../../../utilities/httpClient/httpClient";
 import { createIframe } from "../../../utilities/common";
-import { expireDays } from "./useAuth";
+import { URLS, expireDays } from "./useAuth";
 import PassCard from "./PassCard.vue";
 import RetriveCard from "./RetriveCard.vue";
 import { useAuthStore } from "../../stores/authStore";
@@ -22,12 +22,10 @@ defineComponent({
     },
 });
 
-const props = defineProps({
-    clientUrl: String,
-});
 const authStore = useAuthStore();
 ////refs////
 const isLoading = ref(false);
+const clientUrl=ref(URLS.CLIENT_URL)
 const authSetting = ref({
     loginFields: {
         priority1: {
@@ -110,7 +108,7 @@ const setCurrentCard = (data) => {
 
 onBeforeMount(() => {
     const target = document.getElementById('app');
-    createIframe(target, props.clientUrl);
+    createIframe(target, clientUrl.value);
     getAuthSetting();
 });
 </script>
@@ -144,7 +142,9 @@ onBeforeMount(() => {
                                 @goToCard="setCurrentCard" :help="otpHelp">
                             </OtpCard>
                             <PassCard v-if="currentCard === 'pass_card'" :prevCard="prevCard"
-                                :priority1="authSetting.loginFields.priority1" @goToCard="setCurrentCard"
+                                :priority1="authSetting.loginFields.priority1"
+                                 @goToCard="setCurrentCard"
+                                 @resetPrevCard="()=>prevCard.value='priority_one_card'"
                                 :clientUrl="clientUrl">
                             </PassCard>
                             <RetriveCard v-if="currentCard === 'retrive_card'" :prevCard="prevCard"

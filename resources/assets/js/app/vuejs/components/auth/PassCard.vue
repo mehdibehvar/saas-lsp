@@ -20,6 +20,7 @@ defineComponent({
     },
 });
 const sendTokenBtnRef = ref(null);
+const uniqueKeyErrorMsg = ref('');
 const {uniqueKey}=useAuthStore();
 const labelText=`رمز عبور (${uniqueKey}) را وارد کنید.`
 const emit = defineEmits(["goToCard"]);
@@ -28,9 +29,14 @@ const goToCard =async (cardName) => {
 }
 const handleGoToCard= async (cardName)=>{
     if (cardName==='otpCard') {
-        await sendToken({uniqueKey:uniqueKey});
+      const response=  await sendToken({uniqueKey:uniqueKey});
+      if (!response.status) {
+        uniqueKeyErrorMsg.value=response.errors;
+        return;
+      }
      }
      emit("goToCard", { cardName, uniqueKey });
+
 }
 const goToRetrive = (data) => {
     emit("goToCard", { cardName:data.cardName, uniqueKey:data.uniqueKey });
@@ -58,11 +64,15 @@ function onInvalidSubmit() {
                 <div class="inputs auth-inputs">
                     <InputGroup @goToRetrive="goToRetrive" fieldName="password" type="password" labelText="رمز عبور" ></InputGroup>
                 </div>
+                <InputGroup fieldName="unique_key" :justErrorMessage="true"></InputGroup>
                 <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                     <span>ادامه</span><i class="si-arrow-left-r"></i>
                 </button>
                 <Button  ref="sendTokenBtnRef" type="button" text="ورود با استفاده از کد یک بارمصرف" className="disabeled w-100 mt-2"
                     @click="handleGoToCard(otpBtnCard)" iconClass="si-comment-text-r mb-0  fs-20"></Button>
+                    <div v-if="uniqueKeyErrorMsg" class="d-flex flex-column gap-1 justify-content-center">
+                        <span v-for="error in uniqueKeyErrorMsg"  class="error-message">{{ error.message }}</span>
+                    </div>
 
             </div>
         </div>
