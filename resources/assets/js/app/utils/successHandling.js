@@ -6,9 +6,8 @@ export const handleSuccessAjaxRequest = (tag, response, isVThree) => {
     let target = findTargetTag(tag);
 
     tag.removeClass("spinner-left");
-    if (response.message !== undefined) {
-        dumpSuccessMessages(response.message)
-    }
+    dumpSuccessMessages(response);
+
     tag.css("opacity", 1);
     switch (action) {
         case "closure":
@@ -49,13 +48,7 @@ export const handleSuccessAjaxForm = (ajaxForm, response, isVThree) => {
         .find(".upload-progress")
         .remove();
 
-    if (isVThree) {
-        dumpSuccessMessages(response.data);
-    } else {
-        if (response.data.message) {
-            dumpSuccessMessages(response.data.message);
-        }
-    }
+    dumpSuccessMessages(response);
 
     switch (ajaxForm.afterSuccessAction) {
         case "closure":

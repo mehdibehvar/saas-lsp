@@ -38,7 +38,7 @@
                 @csrf
                 @method('PUT')
                 <div class="row padding flex-column">
-                @php($registerFields = (app('\App\Core\User\Services\Auth\AuthSetting'))->settings->registrationFields)
+                @php($registerFields = (\App\Core\User\Services\Auth\AuthSetting::getInstance())->settings->registrationFields)
                     @foreach($registerFields as $key => $field)
                     <?php
                         if(in_array($field->name, ['password', 'mobile'])) {

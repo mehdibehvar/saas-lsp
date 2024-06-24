@@ -6,9 +6,6 @@
     @endcomponent
 @endsection
 @section('content')
-@php
-    $unique_id = create_unique_id();
-@endphp
     <div class="dash-content">
         <section>
             <div class="header row">
@@ -20,9 +17,9 @@
                 </div>
             </div>
             <div class="content padding">
-                @if(!empty($newEnrollments))
+                @if(session('message'))
                     <div class="col-12">
-                        <h4 class="text-success">{{ sizeof($newEnrollments) }} دانشجوی جدید ایجاد شد.</h4>
+                        <h4 class="text-success">{{ session('message') }}</h4>
                     </div>
                 @endif
                 <form class="ajax-form mt-2" method="post"
@@ -35,15 +32,12 @@
                             ایمپورتی انجام
                             نمی‌شود.</h4>
                     </div>
-                    <div class="col-md-3" id="app">
-                        <v-uploader
-                        :simple-uploader="true"
-                        :has-drop-zone="false"
-                        unique-id="{{ $unique_id }}"
-                        uploader-text="فایل csv"
-                        collection-name="documents">
-                        </v-uploader>
-                        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+                    <div class="col-md-2">
+                        <label class="btn w-100 position-relative">
+                            <i class="si-file-upload-r"></i>
+                            فایل csv
+                            <input type="file" name="file" class="d-none" required="required">
+                        </label>
                     </div>
                     <div class="row my-3 align-items-center">
                         <div class="col-12">
