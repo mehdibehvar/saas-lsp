@@ -76,7 +76,7 @@ const handleSubmitForm = async (values, actions) => {
             toast(response.message.text);
             let redirectPath = response.result.redirect_path;
             if (redirectPath == undefined) {
-                redirectPath = URLS.APP_URL?URLS.APP_URL:lspOrigin;
+                redirectPath = URLS.APP_URL;
             }
             window.location.href = `${redirectPath}`;
         } else {
