@@ -4,7 +4,13 @@ import vue from '@vitejs/plugin-vue';
 import CompressionPlugin from 'vite-plugin-compression';
 import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
 import { appCssInputs, appJsInputs, chartsInputs, forClientsInputs, pagesInputs, pluginsCssInputs, pluginsJsInputs } from './vite-inputs';
-import path from 'path'
+import path from 'path';
+import dotenv from 'dotenv';
+import fs from 'fs';
+// مسیر فایل env لاراول را مشخص کنید
+const envPath = path.resolve(__dirname, './.env');
+// خواندن و پارس کردن فایل env
+const envConfig = dotenv.parse(fs.readFileSync(envPath));
 
 export default defineConfig({
     plugins: [
@@ -58,6 +64,11 @@ export default defineConfig({
                     'jquery': '$', // Make jQuery global
                 }
             }
+        }
+    },
+    define: {
+        'process.env': {
+            ...envConfig
         }
     }
 });

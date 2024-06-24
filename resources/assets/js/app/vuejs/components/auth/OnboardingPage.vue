@@ -51,7 +51,7 @@ const getAuthSetting = async () => {
         }
     } catch (error) {
         isLoading.value = false;
-        toast('خطایی رخ داده');
+        toast('خطایی رخ داده','danger');
         console.log(error);
     }
 };
