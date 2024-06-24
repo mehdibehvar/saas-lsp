@@ -138,7 +138,7 @@ class VerifyRequestHandler
             Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         }
 
-        $this->storeError(PaymentErrorCode::VERIFY_FAILED, $exception->getMessage(), $params);
+        $this->payFlowUtils->storeError(PaymentErrorCode::VERIFY_FAILED, $exception->getMessage(), $params);
         event(new PaymentFailed($this->payment, $this->payment->cart->user));
 
         return new PaymentTransferObject(
@@ -172,7 +172,7 @@ class VerifyRequestHandler
 
     private function handleConflictPrice(string $redirectUrl): PaymentTransferObject
     {
-        $this->storeError(PaymentErrorCode::PRICE_FAILED);
+        $this->payFlowUtils->storeError(PaymentErrorCode::PRICE_FAILED);
         event(new PaymentFailed($this->payment, $this->payment->cart->user));
 
         return new PaymentTransferObject(
@@ -188,17 +188,6 @@ class VerifyRequestHandler
         return $this->payment->amount !== $this->payment->cart->final_price;
     }
 
-    private function storeError(
-        PaymentErrorCode $errorCode,
-        ?string $errorMessage = null,
-        array $params = []
-    ): void {
-        $this->payment->params = $params;
-        $this->addErrorMessage($errorMessage ?? $errorCode->toPersian());
-        $this->payment->error_code = $errorCode;
-        $this->payment->save();
-    }
-
     private function updateToPaid(ReceiptInterface $receipt, array $params = []): void
     {
         $this->payment->ref_id      = $receipt->getReferenceId();
@@ -207,12 +196,5 @@ class VerifyRequestHandler
         $this->payment->verified_at = now();
         $this->payment->status      = PaymentStatus::PAID;
         $this->payment->save();
-    }
-
-    private function addErrorMessage(string $message): void
-    {
-        $errors                        = $this->payment->error_messages;
-        $errors[]                      = $message;
-        $this->payment->error_messages = $errors;
     }
 }
