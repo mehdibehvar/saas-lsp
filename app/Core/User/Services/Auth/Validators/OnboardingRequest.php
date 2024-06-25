@@ -55,7 +55,7 @@ class OnboardingRequest extends BaseRequest
         return $rules;
     }
 
-    private function getOtherRules(): array
+    protected function getOtherRules(): array
     {
         return [
             'name'          => self::NAME_RULES,

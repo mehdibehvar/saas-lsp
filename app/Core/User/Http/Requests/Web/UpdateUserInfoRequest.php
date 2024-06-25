@@ -25,33 +25,10 @@ use App\Http\Requests\BaseRequest;
 class UpdateUserInfoRequest extends OnboardingRequest
 {
 
-
     public function rules(): array
     {
-        return [
-            'name' => self::NAME_RULES,
-            'display_name' => self::NAME_RULES,
-            'national_code' => array_merge(
-                self::NATIONAL_CODE_RULES,
-                [
-                    new UniqueKeyUniqueRule()
-                ]
-            ),
-            'username' => array_merge(
-                self::USERNAME_RULES,
-                [
-                    new UniqueKeyUniqueRule()
-                ]
-            ),
-            'gender' => self::GENDER_RULES,
-            'city' => [
-                'nullable',
-                'int',
-                'exists:location_cities,id'
-            ],
-            'birth_date' => [
-                'nullable', 'date'
-            ]
-        ];
+        return array_merge(['birth_date' => [
+            'nullable', 'date'
+        ]], $this->getOtherRules());
     }
 }
