@@ -120,13 +120,6 @@ class MenuService
                         'min_access' => RoleLevel::Manager,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('core.reports'),
-                        'module'     => 'core', // TODO
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
@@ -182,13 +175,6 @@ class MenuService
                             'et'     => 'cms_posts',
                         ]),
                         'module'     => 'term',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('cms.reports'),
-                        'module'     => 'cms',
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
@@ -368,13 +354,6 @@ class MenuService
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('lms-reports'),
-                        'module'     => 'lms',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
@@ -410,13 +389,6 @@ class MenuService
                         'url'   => safe_route('hlms.answersheet.list', [
                             'type' => QuestionType::Descriptive->value,
                         ]),
-                        'module'     => 'hlms',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => '#',
                         'module'     => 'hlms',
                         'min_access' => RoleLevel::Supervisor,
                     ],
@@ -459,13 +431,6 @@ class MenuService
                             'et'     => 'support_topics',
                         ]),
                         'module'     => 'term',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('support.reports'),
-                        'module'     => 'support',
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
@@ -513,13 +478,6 @@ class MenuService
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => '#',
-                        'module'     => 'marketing',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
@@ -548,27 +506,6 @@ class MenuService
                         'url'        => safe_route('salesflow.coupon.list'),
                         'module'     => 'cart',
                         'min_access' => RoleLevel::Author,
-                    ],
-                    [
-                        'title'      => 'پرداخت‌ها',
-                        'icon'       => 'si-cash-r',
-                        'url'        => safe_route('salesflow.payment.list'),
-                        'module'     => 'payment',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
-                        'title'      => 'درگاه‌ها',
-                        'icon'       => 'si-arrow-swap-r',
-                        'url'        => safe_route('salesflow.gateway.list'),
-                        'module'     => 'payment',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => '#',
-                        'module'     => 'salesflow',
-                        'min_access' => RoleLevel::Supervisor,
                     ],
                     [
                         'title' => 'تنظیمات',
@@ -601,10 +538,17 @@ class MenuService
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => '#',
-                        'module'     => 'accounting',
+                        'title'      => 'پرداخت‌ها',
+                        'icon'       => 'si-cash-r',
+                        'url'        => safe_route('salesflow.payment.list'),
+                        'module'     => 'payment',
+                        'min_access' => RoleLevel::Supervisor,
+                    ],
+                    [
+                        'title'      => 'درگاه‌ها',
+                        'icon'       => 'si-arrow-swap-r',
+                        'url'        => safe_route('salesflow.gateway.list'),
+                        'module'     => 'payment',
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
@@ -643,13 +587,6 @@ class MenuService
                         'min_access' => RoleLevel::Supervisor,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('okb.reports'),
-                        'module'     => 'okb',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
@@ -685,13 +622,6 @@ class MenuService
                         'url'        => '#',
                         'module'     => 'organization',
                         'min_access' => RoleLevel::Editor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => '#',
-                        'module'     => 'organization',
-                        'min_access' => RoleLevel::Supervisor,
                     ],
                     [
                         'title' => 'تنظیمات',
@@ -752,13 +682,6 @@ class MenuService
                         'min_access' => RoleLevel::Editor,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('hr-reports'),
-                        'module'     => 'hr',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
@@ -802,13 +725,6 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('gamification-reports'),
-                        'module'     => 'bpms',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
@@ -844,13 +760,6 @@ class MenuService
                         'url'        => safe_route('gamification.gift.list'),
                         'module'     => 'gift',
                         'min_access' => RoleLevel::Editor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
-                        'url'        => safe_route('gamification-reports'),
-                        'module'     => 'gamification',
-                        'min_access' => RoleLevel::Supervisor,
                     ],
                     [
                         'title' => 'تنظیمات',
@@ -922,13 +831,6 @@ class MenuService
                     [
                         'title'      => 'ریپورت‌های کاربران',
                         'icon'       => 'si-alert-octagon-r',
-                        'url'        => '#',
-                        'module'     => 'messenger',
-                        'min_access' => RoleLevel::Supervisor,
-                    ],
-                    [
-                        'title'      => 'گزارشات',
-                        'icon'       => 'si-chart-line-r',
                         'url'        => '#',
                         'module'     => 'messenger',
                         'min_access' => RoleLevel::Supervisor,
