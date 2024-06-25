@@ -20,6 +20,8 @@ namespace App\Core\User\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Requests\Web\UpdateUserInfoRequest;
+use App\Core\User\Services\Auth\Validators\OnboardingRequest;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\UpdateEmailDirectlyValidator;
 use App\Core\User\Validators\UpdateMobileDirectlyValidator;
@@ -51,16 +53,12 @@ class UserUpdateController extends Controller
         return JsonResponse::success('رمزعبور بروزرسانی شد');
     }
 
-    public function updateInfo(Request $request)
+    public function updateInfo(UpdateUserInfoRequest $request)
     {
-        $validator = UpdateUserInfoValidator::validateOrFail($request->all());
         $currentUser = Auth::user();
 
         try {
-            $currentUser->update([
-                'real_name' => $validator->get('real_name'),
-                'display_name' => $validator->get('display_name'),
-            ]);
+            $currentUser->update($request->validated());
         } catch (\Exception $exception) {
             return JsonResponse::badRequest($exception->getMessage());
         }
