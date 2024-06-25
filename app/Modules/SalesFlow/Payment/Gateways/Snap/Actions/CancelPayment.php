@@ -48,7 +48,7 @@ class CancelPayment
         event(new GatewayResponseReceived(
             $payment,
             $response,
-            'Cancel payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            'Payment Canceled at: '.Carbon::now()->format('Y-m-d H:i:s')
         ));
 
         if (!isset($response['successful']) || !$response['successful'] || !isset($response['response']['transactionId'])) {
