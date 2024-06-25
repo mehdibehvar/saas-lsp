@@ -10,7 +10,7 @@ class LikesLogCast implements CastsAttributes
 {
     public function get($model, $key, $value, $attributes): LikesLogObject
     {
-        $userVotes = json_decode($value, true);
+        $userVotes = json_decode($value ?? '', true);
 
         return new LikesLogObject(
             $userVotes['user_votes'] ?? [],
@@ -29,9 +29,9 @@ class LikesLogCast implements CastsAttributes
         }
 
         return json_encode([
-                               'user_votes' => $value->user_votes,
-                               'mentor_votes' => $value->mentor_votes,
-                               'teacher_votes' => $value->teacher_votes,
-                           ], JSON_UNESCAPED_UNICODE);
+            'user_votes' => $value->user_votes,
+            'mentor_votes' => $value->mentor_votes,
+            'teacher_votes' => $value->teacher_votes,
+        ], JSON_UNESCAPED_UNICODE);
     }
 }
