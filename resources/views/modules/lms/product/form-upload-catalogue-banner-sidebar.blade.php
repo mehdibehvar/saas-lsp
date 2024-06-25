@@ -321,19 +321,10 @@
                                     entity-id="{{$product->id}}"
                                     entity-type="lms_products"
                                     collection-name="banner"
-
+                                    :show-downLoad-btn="true"
                                     :has-preview="true"
                                     thumb-class="full-width"
                                 ></v-uploader>
-                            </div>
-                            <div class="col-12">
-                                @if(!empty($product->banner_url))
-                                    <a class="btn-success w-100 sm" target="_blank"
-                                       href="{{ $product->banner_url }}">دانلود</a>
-                                @else
-                                    <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-                                    </button>
-                                @endif
                             </div>
                         </div>
 
