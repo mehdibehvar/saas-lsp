@@ -356,19 +356,11 @@
                                     entity-type="lms_products"
                                     collection-name="video"
                                     clear-media="0"
+                                    :show-downLoad-btn="true"
+                                    thumb-class="full-width"
                                     :has-preview="true"
                                 ></v-uploader>
                             </div>
-                            <div class="col-12">
-                                @if(!empty($product->intro_video))
-                                    <a class="btn-success w-100 sm" target="_blank"
-                                       href="{{ $product->intro_video }}">دانلود</a>
-                                @else
-                                    <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-                                    </button>
-                                @endif
-                            </div>
-
                         </div>
 
                     </form>
@@ -397,21 +389,13 @@
                                     uploader-text="انتخاب فایل PDF"
                                     entity-id="{{ $product->id }}"
                                     entity-type="lms_products"
+                                    :show-downLoad-btn="true"
                                     collection="document"
                                     clear-media="0"
+                                    thumb-class="full-width"
                                 ></v-uploader>
                             </div>
-                            <div class="col-12">
-                                @if(!empty($product->catalogue_url))
-                                    <a class="btn-success w-100 sm" target="_blank"
-                                       href="{{ $product->catalogue_url }}">دانلود</a>
-                                @else
-                                    <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-                                    </button>
-                                @endif
-                            </div>
                         </div>
-
                     </form>
                 </div>
             </section>
