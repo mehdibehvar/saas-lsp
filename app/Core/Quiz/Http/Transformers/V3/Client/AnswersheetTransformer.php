@@ -26,9 +26,13 @@ class AnswersheetTransformer extends BaseTransformer
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
 
-    public function includeCorrector(Answersheet $answersheet): Item
+    public function includeCorrector(Answersheet $answersheet): ?Item
     {
         $corrector = $answersheet->corrector;
+
+        if (! $corrector) {
+            return null;
+        }
 
         return $this->item($corrector, new UserTransformer($this->request), 'corrector');
     }
