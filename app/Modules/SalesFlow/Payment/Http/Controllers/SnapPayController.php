@@ -65,6 +65,8 @@ class SnapPayController
             $cartItem->delete();
             event(new CartItemDeleted($cartItem, $cartItem->cart, UserService::user()));
             $payment->refresh();
+            $payment->amount = $payment->cart->final_price;
+            $payment->save();
             resolve(UpdatePayment::class)->sendRequest($payment);
             DB::commit();
         } catch (\Exception|GuzzleException $e) {
