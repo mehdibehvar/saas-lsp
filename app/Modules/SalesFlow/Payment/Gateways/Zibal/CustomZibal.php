@@ -165,7 +165,7 @@ class CustomZibal extends Driver
             event(new GatewayResponseReceived(
                 $payment,
                 $body,
-                'Verify response at: '.Carbon::now()->format('Y-m-d H:i:s')
+                'Payment verified at: '.Carbon::now()->format('Y-m-d H:i:s')
             ));
         }
 
