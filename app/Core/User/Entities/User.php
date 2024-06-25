@@ -25,6 +25,7 @@ use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\General\Utilities\Lang;
 use App\Core\Location\Entities\Address;
+use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
@@ -451,6 +452,12 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     public function shopOrders(): HasMany
     {
         return $this->hasMany(ShopOrder::class, 'user_id');
+    }
+
+    // Since the name of our column is "city", the suffix "Model" was added to avoid conflict.
+    public function cityModel()
+    {
+        return $this->belongsTo(City::class, 'city');
     }
 
     public function conversations(): BelongsToMany

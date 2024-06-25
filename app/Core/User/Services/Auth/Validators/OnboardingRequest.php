@@ -22,19 +22,19 @@ use App\Http\Requests\BaseRequest;
 
 class OnboardingRequest extends BaseRequest
 {
-    private const NAME_RULES = ['nullable', 'string', 'min:3', 'max:100'];
+    protected const NAME_RULES = ['nullable', 'string', 'min:3', 'max:100'];
 
-    private const NATIONAL_CODE_RULES = ['nullable', 'string', 'min:10'];
+    protected const NATIONAL_CODE_RULES = ['nullable', 'string', 'min:10'];
 
-    private const USERNAME_RULES = ['nullable', 'string', 'min:3', 'max:100'];
+    protected const USERNAME_RULES = ['nullable', 'string', 'min:3', 'max:100'];
 
-    private const EMAIL_RULES = ['nullable', 'email'];
+    protected const EMAIL_RULES = ['nullable', 'email'];
 
-    private const MOBILE_RULES = ['nullable', 'numeric', 'mobile'];
+    protected const MOBILE_RULES = ['nullable', 'numeric', 'mobile'];
 
-    private const PASSWORD_RULES = ['nullable', 'min:5'];
+    protected const PASSWORD_RULES = ['nullable', 'min:5'];
 
-    private const GENDER_RULES = ['nullable', 'in:m,f'];
+    protected const GENDER_RULES = ['nullable', 'in:m,f'];
 
     public function rules(): array
     {
@@ -55,7 +55,7 @@ class OnboardingRequest extends BaseRequest
         return $rules;
     }
 
-    private function getOtherRules(): array
+    protected function getOtherRules(): array
     {
         return [
             'name'          => self::NAME_RULES,
@@ -96,6 +96,9 @@ class OnboardingRequest extends BaseRequest
                 'nullable',
                 'int',
                 'exists:location_cities,id'
+            ],
+            'birth_date' => [
+                'nullable', 'date'
             ]
         ];
     }
