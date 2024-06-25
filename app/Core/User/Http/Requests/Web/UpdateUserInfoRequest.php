@@ -27,8 +27,6 @@ class UpdateUserInfoRequest extends OnboardingRequest
 
     public function rules(): array
     {
-        return array_merge(['birth_date' => [
-            'nullable', 'date'
-        ]], $this->getOtherRules());
+        return $this->getOtherRules();
     }
 }

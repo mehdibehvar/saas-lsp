@@ -96,6 +96,9 @@ class OnboardingRequest extends BaseRequest
                 'nullable',
                 'int',
                 'exists:location_cities,id'
+            ],
+            'birth_date' => [
+                'nullable', 'date'
             ]
         ];
     }
