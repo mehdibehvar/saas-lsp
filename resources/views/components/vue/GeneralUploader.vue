@@ -11,6 +11,7 @@ import {
 } from "../../../assets/js/app/utilities/httpClient/httpClient";
 import UploadedFile from './UploadedFile.vue';
 import { uploadApi } from '../../../assets/js/app/utilities/apiPath';
+import DownloadBtn from './uploader/DownloadBtn.vue';
 defineComponent({
     componenets: {
         Loading,
@@ -36,6 +37,7 @@ const props = defineProps({
     keyName: String,
     hasUploadBtn: false,
     displayCheck:true,
+    showDownloadBtn:false,
 })
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -153,12 +155,14 @@ onMounted(() => {
 </script>
 <template>
     <div class="upload-component">
+        <!-- ///preview -->
         <div v-if="hasPreview" class="uploaded-file-frame">
             <Loading v-if="isLoading && !showSkeleton" :active="true" :can-cancel="false"
                 class="d-flex justify-content-center p-2" :is-full-page="false" :backgroundColor="'var(--primary-50)'"
                 :color="'#1a77f3'" />
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
+           <!-- ////uploader input -->
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
@@ -182,6 +186,7 @@ onMounted(() => {
                 </div>
             </label>
         </div>
+      
         <div v-else class="input-group column-uploader mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <input v-if="!simpleUploader" class="title-input" v-model="title" type="text" name="title"
                 placeholder="عنوان">
@@ -202,7 +207,9 @@ onMounted(() => {
                 </div>
             </label>
         </div>
-
+        <!-- ///download btn  -->
+         <DownloadBtn v-if="showDownloadBtn" :attachments="attachments"/>
+        <!-- ////drop-zone  -->
         <div v-if="hasDropZone" class="uploader-footer">
             <div class="pre-view">
                 <img :src="file ? previewUrl : thumbnailUrl" alt="File Preview" class="pre-thumb" />

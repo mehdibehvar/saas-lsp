@@ -100,7 +100,7 @@ class PayRequestHandler
         $errorMessage = $exception instanceof PurchaseFailedException
             ? $exception->getMessage()
             : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
-        $this->storeError(PaymentErrorCode::PAY_FAILED, $exception->getMessage());
+        $this->payFlowUtils->storeError(PaymentErrorCode::PAY_FAILED, $exception->getMessage());
         event(new PaymentFailed($this->payment, $this->payment->cart->user));
 
         return new PaymentTransferObject(

@@ -1,4 +1,5 @@
 import Cookies from "js-cookie";
+import { deleteTokenCookies } from "./logout";
 
 export const formatSizeUnits = (bytes) => {
     if (bytes >= 1073741824) {
@@ -51,7 +52,7 @@ const handleMessageEvent = (e) => {
     if (e.origin !== e.data.origin) {
         return;
     } else if (e.data.token) {
-        Cookies.remove("token");
+        deleteTokenCookies()
         Cookies.set("token", e.data.token);
     }
 };

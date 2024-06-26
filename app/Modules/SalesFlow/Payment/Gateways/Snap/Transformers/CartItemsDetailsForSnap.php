@@ -15,7 +15,7 @@ class CartItemsDetailsForSnap extends BaseResourceTransformer
         return [
             'id' => $this->resource->id,
             // Convert to rial
-            'amount' => $this->resource->final_price * 10,
+            'amount' => $this->resource->price * 10,
             'category' => $this->getEntityTypeToPersian($this->resource->entity_type),
             'count' => $this->resource->quantity,
             'name' => $this->resource->entity_title,

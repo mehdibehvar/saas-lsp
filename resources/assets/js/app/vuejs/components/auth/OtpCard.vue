@@ -11,6 +11,7 @@ import Button from './common/Button.vue';
 import { useOtpManagment } from './useOtpManagment';
 import OtpInputs from './common/OtpInputs.vue';
 import { useAuthStore } from '../../stores/authStore';
+import { deleteTokenCookies } from '../../../utilities/logout';
 const clientIframe=document.getElementById('client_iframe');
 const props = defineProps({
     prevCard: String,
@@ -22,7 +23,7 @@ const reSendTokenBtnRef = ref(null);
 const otpCode = ref(Array(6).fill(''));
 const submitVerifFormBtn = ref(null);
 const emit = defineEmits(["goToCard"]);
-const {countDownTimer,isBtnDisabled,startCountDown,resendCode,clearOtpInterval}=useOtpManagment()
+const {countDownTimer,resetOtpInputs,isBtnDisabled,startCountDown,resendCode,clearOtpInterval}=useOtpManagment()
 const goToCard = (cardName,uniqueKey,verifideField) => {
     emit("goToCard", {cardName,uniqueKey,verifideField});
 }
@@ -44,7 +45,7 @@ const handleSubmit = async () => {
                return
             }
 
-            Cookies.remove("token");
+            deleteTokenCookies()
             Cookies.set("token", response.result.auth.token,{expires: expireAt,domain:lspDomain});
             endLoading(submitVerifFormBtn.value);
             postData(clientIframe,{token:response.result.auth.token,origin:lspOrigin},props.clientUrl)   
@@ -78,7 +79,7 @@ onUnmounted(()=>{
         <div class="fields-frame">
             <small class="t-small mt-neg-12">کد فرستاده شده برای
                 ( <span class="user-login">{{ uniqueKey }}</span> ) را وارد کنید</small>
-            <OtpInputs @setOtpcode="handleSetOtp"></OtpInputs>
+            <OtpInputs @setOtpcode="handleSetOtp" :resetOtpInputs="resetOtpInputs"></OtpInputs>
             <button ref="submitVerifFormBtn" type="button" class="btn-primary w-100 btn-submit" @click="handleSubmit">
                 <span>ادامه</span><i class="si-arrow-left-r"></i>
             </button>

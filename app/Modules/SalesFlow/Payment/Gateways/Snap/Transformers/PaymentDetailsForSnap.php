@@ -21,7 +21,7 @@ class PaymentDetailsForSnap extends BaseResourceTransformer
                 (array)CartDetailsForSnap::make($this->request, $this->resource->cart)
             ],
             // Convert to rial
-            'amount' => $this->resource->amount * 10,
+            'amount' => $this->resource->cart->final_price * 10,
             'discountAmount' => $this->resource->cart->discount_amount * 10,
             'externalSourceAmount' => 0,
             'mobile' => "+98{$mobile}",

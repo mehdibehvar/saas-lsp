@@ -1,5 +1,4 @@
 // useAuth.js
-import axios from "axios";
 import { ref } from "vue";
 import { uploadApi } from "../../../utilities/apiPath";
 import { post } from "../../../utilities/httpClient/httpClient";
@@ -23,12 +22,12 @@ export const useOnboardingManagment = (apiKey) => {
                 onUploadProgress,
             });
             if (res.status) {
-                avatarUrl.value = res.url;
+                avatarUrl.value = res.result[0].url;
                 uploadPercent.value = 0;
                 toast("با موفقیت آپلود شد.");
             } else {
                 uploadPercent.value = 0;
-                toast(res.message.text,'errors');
+                toast(res.message.text,'danger');
             }
         } catch (error) {
             uploadPercent.value = 0;
