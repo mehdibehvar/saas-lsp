@@ -30,7 +30,8 @@ class StoreMediaDTO
         private readonly ?string                   $title = null,
         private readonly ?string                   $keyName = null,
         private ?MediaStatusEnum                   $status = null,
-        private readonly bool                      $clearMedia = true
+        private readonly bool                      $clearMedia = true,
+        private readonly bool                      $uploadStream = false
     ) {
         if (null === $this->status) {
             $this->status = MediaStatusEnum::ACTIVE;
@@ -75,5 +76,10 @@ class StoreMediaDTO
     public function getFile(): \SplFileInfo|UploadedFile
     {
         return $this->file;
+    }
+
+    public function getUploadStream(): bool
+    {
+        return $this->uploadStream;
     }
 }

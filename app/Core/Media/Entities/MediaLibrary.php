@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Entities;
 
+use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
@@ -74,5 +75,11 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
         $baseURL = config('filesystems.disks.s3.url');
         $bucket = config('filesystems.disks.s3.bucket');
         return "$baseURL/$bucket/{$this->getPath()}";
+    }
+
+
+    public function getStreamEmbedScriptAttribute(): ?string
+    {
+        return (new VideoStream())->getVideoPlayerScript($this->attributes['stream_id']);
     }
 }

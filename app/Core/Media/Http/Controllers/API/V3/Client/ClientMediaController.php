@@ -73,6 +73,7 @@ class ClientMediaController extends BaseClientAPIController
             title: $request->get('title'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
             clearMedia: (bool) $request->get('clear_media', true),
+            uploadStream: (bool) $request->get('upload_stream')
         ));
 
         return $this->response->success($media->toArray());

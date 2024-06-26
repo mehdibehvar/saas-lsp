@@ -38,4 +38,6 @@ interface MediaEntityContract
     public function user(): BelongsTo;
 
     public function getFullPathUrlAttribute(): string;
+
+    public function getStreamEmbedScriptAttribute(): ?string;
 }
