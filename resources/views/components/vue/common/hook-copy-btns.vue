@@ -1,3 +1,6 @@
+<script setup>
+</script>
+
 <template>
     <button class="btn sm copy-toast justify-content-between" data-jsc="copy" data-value="">
         <span class="truncate ltr"> form_short_code </span>
