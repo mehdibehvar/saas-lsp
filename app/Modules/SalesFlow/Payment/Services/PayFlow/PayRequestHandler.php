@@ -55,6 +55,10 @@ class PayRequestHandler
             return $this->payFlowUtils->managePaidRequest($redirectUrl, 'پرداخت شما قبلا انجام شده است');
         }
 
+        if ($this->payFlowUtils->isCartAlreadyPaid()) {
+            return $this->handleCartPaid($redirectUrl);
+        }
+
         if (!$this->payFlowUtils->isHashValid($hash)) {
             return $this->payFlowUtils->handleInvalidHash($redirectUrl);
         }
@@ -180,5 +184,19 @@ class PayRequestHandler
             $payment->transaction_id = $transactionId;
             $payment->save();
         };
+    }
+
+    private function handleCartPaid(string $redirectUrl): PaymentTransferObject
+    {
+        $errorMessage = 'سبد مورد نظر شما قبلا پرداخت شده است.';
+        $this->payFlowUtils->storeError(PaymentErrorCode::PAY_FAILED, $errorMessage);
+        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            $errorMessage,
+            $this->payment->source_device
+        );
     }
 }
