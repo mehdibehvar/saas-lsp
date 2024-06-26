@@ -166,7 +166,7 @@ class SnapPay extends Driver
             event(new GatewayResponseReceived(
                 $payment,
                 $response,
-                'Bearer token response at: '.Carbon::now()->format('Y-m-d H:i:s')
+                'Get bearer token at: '.Carbon::now()->format('Y-m-d H:i:s')
             ));
         }
 
@@ -196,7 +196,7 @@ class SnapPay extends Driver
             event(new GatewayResponseReceived(
                 $payment,
                 $response,
-                'Payment token response at: '.Carbon::now()->format('Y-m-d H:i:s')
+                'Get payment token at: '.Carbon::now()->format('Y-m-d H:i:s')
             ));
         }
 
@@ -224,7 +224,7 @@ class SnapPay extends Driver
             event(new GatewayResponseReceived(
                 $payment,
                 $response,
-                'Verify payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+                'Payment verified at: '.Carbon::now()->format('Y-m-d H:i:s')
             ));
         }
 

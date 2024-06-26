@@ -47,7 +47,7 @@ class UpdatePayment
         event(new GatewayResponseReceived(
             $payment,
             $response,
-            'Update payment response at: '.Carbon::now()->format('Y-m-d H:i:s')
+            'Payment updated at: '.Carbon::now()->format('Y-m-d H:i:s')
         ));
 
         if (!isset($response['successful']) || !$response['successful'] || !isset($response['response']['transactionId'])) {

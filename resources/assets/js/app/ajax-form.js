@@ -150,7 +150,6 @@ $(function () {
     );
     onchangeFormCheckBox.on("change", function () {
         const hiddenInputVal = this.checked == true ? 1 : 0;
-        console.log(hiddenInputVal);
         $(this)
             .prev('input[type="hidden"]:not([name="_token"]')
             .val(hiddenInputVal);

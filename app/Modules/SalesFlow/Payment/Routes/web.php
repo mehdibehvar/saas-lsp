@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Http\Middleware\VerifyCsrfToken;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Http\Controllers\GatewayController;
@@ -89,6 +90,7 @@ Route::prefix('salesflow/payment/{payment}')
         ;
 
         Route::any('verify', [PaymentController::class, 'verify'])
+            ->withoutMiddleware(VerifyCsrfToken::class)
             ->name('verify')
         ;
     })
