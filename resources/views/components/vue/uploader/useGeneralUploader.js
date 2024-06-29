@@ -3,12 +3,16 @@ import videoImgUrl from "@assets/img/media-sample/mp4.png";
 import thumbnailUrl from "@assets/img/thumbnail.png";
 import {
     del,
-    put,
+    put,get
 } from "@assets/js/app/utilities/httpClient/httpClient";
 import { useToast } from "vue-toastification";
-export default function useGeneralUploader() {
+import { uploadApi } from "../../../../assets/js/app/utilities/apiPath";
+import { messages } from "../../../../assets/js/app/utilities/static-messages";
+export default function useGeneralUploader(collectionName) {
     const previewUrl = ref("");
     const uploadedList = ref(null);
+    const uploaderConfig=ref({});
+    const validation=ref([]);
     const currentItemsId = ref([]);
     const vtoast = useToast();
     const isImage = (file) => {
@@ -76,14 +80,35 @@ export default function useGeneralUploader() {
     const checkIsInCurrent = (id) => {
         return currentItemsId.value.includes(id) ? true : false;
     };
-
+    const setValidation=(collectionName)=>{
+      validation.value=uploaderConfig.value[collectionName];
+    };
+    const getUploaderConfig= async ()=>{
+        try {
+            const response=await get(uploadApi("core.media.api.admin.v3.media.allowed_configs"));
+            if (response.status) {
+                uploaderConfig.value=response.result;
+                if (collectionName) {
+                    setValidation(collectionName);
+                }
+            } else {
+                vtoast.error(messages.SOMETHING_WENT_WRONG);
+            }
+            return response;
+        } catch (error) {
+            console.log(error);
+        }
+     }
     return {
         currentItemsId,
         previewUrl,
         uploadedList,
+        validation,
         checkIsInCurrent,
         setPreviewUrl,
         deleteItem,
         changeStatus,
+        getUploaderConfig,
+        setValidation
     };
 }

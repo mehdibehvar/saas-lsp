@@ -1,5 +1,5 @@
 <script setup>
-import { defineComponent, onMounted, ref, defineProps, defineEmits } from 'vue';
+import { defineComponent, onMounted, ref, defineProps, defineEmits, onBeforeMount } from 'vue';
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
@@ -7,6 +7,7 @@ import FooterInfo from './FooterInfo.vue';
 import { post } from "@assets/js/app/utilities/httpClient/httpClient";
 import { types } from '../static-data/data';
 import { uploadApi } from '@assets/js/app/utilities/apiPath';
+import useGeneralUploader from './useGeneralUploader';
 
 defineComponent({
     components: {
@@ -42,7 +43,7 @@ const attachment = ref({
     collectionName: ''
 });
 const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading,currentIdLoading } = useAttachmentManagement(props.entityType, props.entityId, attachment.value.collectionName);
-
+const {getUploaderConfig,validation,setValidation}=useGeneralUploader("video")
 const UPLOAD_ERROR_MESSAGE = "خطایی رخ داده است";
 const FILE_SELECTION_ERROR_MESSAGE = "فایل را انتخاب کنید.";
 const UPLOAD_SUCCESS_MESSAGE = "آپلود شد";
@@ -115,9 +116,11 @@ const uploadMedia = async (formData, uploadUrl) => {
 const changeAttachmentType = (type) => {
     attachment.value.title = types[type].placeholder + props.field.title;
     attachment.value.collectionName = types[type].collectionName;
+    setValidation(attachment.value.collectionName);
 };
 
 onMounted(() => {
+    getUploaderConfig();
     fetchAttachmentsList();
     changeAttachmentType('main_video');
 });
@@ -139,7 +142,7 @@ onMounted(() => {
             <label class="choose-file-btn btn position-relative">
                 <i class="icon si-cloud-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
-                <input ref="fileInput" upload="false" @change="handleFileChange" type="file" class="d-none">
+                <input ref="fileInput" :accept="validation?validation.join(','):''" upload="false" @change="handleFileChange" type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}</div>
                     <div id="progress_bar" class="progress">

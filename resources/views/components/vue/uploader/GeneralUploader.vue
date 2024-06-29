@@ -6,6 +6,7 @@ import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
+import DropZone from './DropZone.vue';
 import {
     post,
 } from "@assets/js/app/utilities/httpClient/httpClient";
@@ -36,8 +37,8 @@ const props = defineProps({
     columnUploader: Boolean,
     keyName: String,
     hasUploadBtn: false,
-    displayCheck:true,
-    showDownloadBtn:false,
+    displayCheck: true,
+    showDownloadBtn: false,
 })
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -48,17 +49,15 @@ const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
 const emit = defineEmits(["updateAttachments"]);
-const { uploadedList, previewUrl, checkIsInCurrent, setPreviewUrl, deleteItem, changeStatus } = useGeneralUploader(file);
+const { uploadedList, previewUrl, getUploaderConfig, validation, setPreviewUrl } = useGeneralUploader(props.collectionName);
 const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading, isLoadingListRow, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
 
 const setFile = (newFile) => {
     file.value = newFile;
     setPreviewUrl(file.value)
 };
-const handleDrop = (event) => {
-    event.preventDefault();
-    const droppedFile = event.dataTransfer.files[0];
-    setFile(droppedFile);
+const handleDrop = (newFile) => {
+    setFile(newFile);
     if (!props.hasUploadBtn) {
         handleUploadFile();
     }
@@ -85,8 +84,8 @@ const handleUpdateAttachmentsList = async (attachList) => {
     emit("updateAttachments", uploadedList.value);
 }
 const handleUploadFile = async (e) => {
-    if(file.value===null){
-        toast('فایل را انتخاب کنید.','danger')
+    if (file.value === null) {
+        toast('فایل را انتخاب کنید.', 'danger')
         return
     }
     const formData = new FormData();
@@ -108,7 +107,7 @@ const handleUploadFile = async (e) => {
         uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
         return;
     } else {
-        uploadUrl.value =uploadApi('core.media.api.admin.v3.media.store',{ entityType:props.entityType, entityId:props.entityId });
+        uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store', { entityType: props.entityType, entityId: props.entityId });
     }
     formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
     uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value)
@@ -144,12 +143,12 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
     }
 };
 onMounted(() => {
+    getUploaderConfig();
     if (!props.uniqueId) {
         fetchAttachmentsList();
     } else {
         showSkeleton.value = true
     }
-
 });
 
 </script>
@@ -162,11 +161,11 @@ onMounted(() => {
                 :color="'#1a77f3'" />
             <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
         </div>
-           <!-- ////uploader input -->
+        <!-- ////uploader input -->
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
                 :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
-            <input v-if="!simpleUploader" v-model="title"   type="text" name="title" :placeholder="'عنوان'">
+            <input v-if="!simpleUploader" v-model="title" type="text" name="title" :placeholder="'عنوان'">
             <label v-if="!simpleUploader && displayCheck" class="bg-white cursor-pointer">
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">
@@ -175,7 +174,8 @@ onMounted(() => {
                 <i class="icon si-cloud-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
-                <input ref="fileInput" upload="false" @change="handleFileChange"  type="file" class="d-none">
+                <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
+                    type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                     </div>
@@ -186,7 +186,7 @@ onMounted(() => {
                 </div>
             </label>
         </div>
-      
+
         <div v-else class="input-group column-uploader mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <input v-if="!simpleUploader" class="title-input" v-model="title" type="text" name="title"
                 placeholder="عنوان">
@@ -196,7 +196,8 @@ onMounted(() => {
                 <i class="icon si-cloud-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
-                <input ref="fileInput" upload="false" @change="handleFileChange" type="file" class="d-none">
+                <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
+                    type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                     </div>
@@ -208,20 +209,10 @@ onMounted(() => {
             </label>
         </div>
         <!-- ///download btn  -->
-         <DownloadBtn v-if="showDownloadBtn" :attachments="attachments"/>
-        <!-- ////drop-zone  -->
-        <div v-if="hasDropZone" class="uploader-footer">
-            <div class="pre-view">
-                <img :src="file ? previewUrl : thumbnailUrl" alt="File Preview" class="pre-thumb" />
-                <div class="info">
-                    <div class="progress-percent">{{ uploadPercent }}%</div>
-                </div>
-            </div>
-            <div class="drop-zone" @dragover.prevent @drop="handleDrop">
-                <p>فایل خود را اینجا قرار دهید یا دکمه انتخاب فایل را بزنید.</p>
-                <input type="file" ref="fileInput" id="vInputFile" style="display: none" @change="handleFileInput" />
-            </div>
-        </div>
+        <DownloadBtn v-if="showDownloadBtn" :attachments="attachments" />
+        <!-- Drop Zone -->
+        <DropZone v-if="hasDropZone" :file="file" :previewUrl="previewUrl" :uploadPercent="uploadPercent"
+            :validation="validation" @fileDropped="handleDrop" />
         <!-- ////list row section -->
         <ListRow :isLoading="isLoadingListRow" :currentIdLoading="currentIdLoading" :attachments="attachments"
             :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
@@ -269,20 +260,4 @@ onMounted(() => {
     margin-top: 2px;
 }
 
-.drop-zone {
-    border: 2px dashed #ccc;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    justify-content: center;
-
-    p {
-        margin: 0;
-    }
-
-    img {
-        max-width: 200px;
-        max-height: 200px;
-    }
-}
 </style>
