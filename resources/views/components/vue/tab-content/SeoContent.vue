@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from "vue";
-import { post } from '../../../assets/js/app/utilities/httpClient/httpClient';
+import { post } from '@assets/js/app/utilities/httpClient/httpClient';
 const formData = ref({});
 
 const handleSubmitForm = async () => {

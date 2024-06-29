@@ -1,6 +1,6 @@
 <script setup>
 import { defineComponent, onMounted, ref } from 'vue';
-import thumbnailUrl from '../../../assets/img/thumbnail.png'
+import thumbnailUrl from '@assets/img/thumbnail.png'
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
@@ -8,10 +8,10 @@ import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
 import {
     post,
-} from "../../../assets/js/app/utilities/httpClient/httpClient";
+} from "@assets/js/app/utilities/httpClient/httpClient";
 import UploadedFile from './UploadedFile.vue';
-import { uploadApi } from '../../../assets/js/app/utilities/apiPath';
-import DownloadBtn from './uploader/DownloadBtn.vue';
+import { uploadApi } from '@assets/js/app/utilities/apiPath';
+import DownloadBtn from './DownloadBtn.vue';
 defineComponent({
     componenets: {
         Loading,
@@ -175,7 +175,7 @@ onMounted(() => {
                 <i class="icon si-cloud-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
-                <input ref="fileInput" upload="false" @change="handleFileChange" :accept="accept" type="file" class="d-none">
+                <input ref="fileInput" upload="false" @change="handleFileChange"  type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                     </div>

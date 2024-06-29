@@ -4,9 +4,9 @@ import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
 import FooterInfo from './FooterInfo.vue';
-import { post } from "../../../assets/js/app/utilities/httpClient/httpClient";
-import { types } from './static-data/data';
-import { uploadApi } from '../../../assets/js/app/utilities/apiPath';
+import { post } from "@assets/js/app/utilities/httpClient/httpClient";
+import { types } from '../static-data/data';
+import { uploadApi } from '@assets/js/app/utilities/apiPath';
 
 defineComponent({
     components: {

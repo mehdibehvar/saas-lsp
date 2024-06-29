@@ -43,6 +43,7 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': '/resources/views/',
+            '@assets': '/resources/assets',
             vue: 'vue/dist/vue.esm-bundler.js',
             '$': 'jQuery',
             'ziggy-js': path.resolve('vendor/tightenco/ziggy'),

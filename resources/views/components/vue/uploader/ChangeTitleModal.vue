@@ -1,8 +1,9 @@
 <script setup>
 import InputText from 'primevue/inputtext';
 import {  ref } from 'vue';
-import { put } from '../../../assets/js/app/utilities/httpClient/httpClient';
+import { put } from '@assets/js/app/utilities/httpClient/httpClient';
 import { useToast } from 'vue-toastification';
+import { uploadApi } from '@assets/js/app/utilities/apiPath';
 const props = defineProps({
     currentTitle: String,
     showModal:String,
@@ -19,14 +20,15 @@ const handleChangeMediaTitle = async () => {
   const mediaId = props.currentId
   try {
     formButton.value.classList.toggle('spinner-left');
-      const response = await put(`/admin/v3/core/media/update/${mediaId}`, data);
+    // `/admin/v3/core/media/update/${mediaId}`
+      const response = await put(uploadApi('core.media.api.admin.v3.media.update',{ uuid:mediaId}), data);
       if (response.status) {
         emit("updateListTitle",response.result)
           vtoast.success("عنوان تغییر کرد");
           formButton.value.classList.toggle('spinner-left');
          emit('close');
       } else {
-          vtoast.error(res.message.text);
+          vtoast.error(response.message.text);
           formButton.value.classList.toggle('spinner-left');
       }
 
