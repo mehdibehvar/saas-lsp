@@ -59,7 +59,7 @@ class PayFlowUtils
 
     public function isHashValid(string $hash): bool
     {
-        return $this->hasher->isHashValid($hash, $this->payment);
+        return !empty($hash) && $this->hasher->isHashValid($hash, $this->payment);
     }
 
     public function handleInvalidHash(string $redirectUrl): PaymentTransferObject
