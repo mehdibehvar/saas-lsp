@@ -1,5 +1,5 @@
-@foreach($startItemTransformer['item']->attachments as $attachment)
-    @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
+@foreach($startItemTransformer['item']->getMedia('*') as $media)
+    @if($media->collection_name == \App\Core\Media\Enums\MediaCollectionEnum::VIDEO->value)
         <div class="video-screen"
              data-drm-text="{{ $startItemTransformer['enrollment']->user->mobile ?? $startItemTransformer['enrollment']->user->email }}"
              data-product-item-id="{{$startItemTransformer['item']['id']}}"
@@ -7,10 +7,10 @@
              data-prefix-domain="{{config('app.url')}}"
         >
             <!-- video player -->
-            @if(!is_null($attachment->stream_id))
-                @if($attachment->stream_embed_script)
+            @if(!is_null($media->stream_id))
+                @if($media->stream_embed_script)
                     <div id="slplayer" class="position-relative">
-                        {!!$attachment->stream_embed_script!!}
+                        {!!$media->stream_embed_script!!}
                     </div>
                 @else
                     <div class='mt-5 pt-5 text-center' style='color: #ec6d00;'>
@@ -26,7 +26,7 @@
                 @endif
             @else
                 <video id="video-js" class="video-js w-100 vjs-16-9" controls preload="auto">
-                    <source src="{{ str_replace('/dev', '', $attachment->full_url) }}" type="video/mp4" />
+                    <source src="{{ $media->full_path_url }}" type="video/mp4" />
                     <p class="vjs-no-js">
                         To view this video please enable JavaScript, and consider upgrading to a
                         web browser that
