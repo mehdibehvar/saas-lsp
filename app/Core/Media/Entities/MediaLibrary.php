@@ -27,6 +27,7 @@ use App\Models\Relations\CustomHasMany;
 use App\Models\Relations\CustomHasOne;
 use App\Models\Traits\CustomRelations;
 use Closure;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
@@ -78,8 +79,10 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
     }
 
 
-    public function getStreamEmbedScriptAttribute(): ?string
+    protected function streamEmbedScript(): Attribute
     {
-        return (new VideoStream())->getVideoPlayerScript($this->attributes['stream_id']);
+        return Attribute::make(
+            get: fn($value) => (new VideoStream())->getVideoPlayerScript($this->attributes['stream_id'])
+        );
     }
 }

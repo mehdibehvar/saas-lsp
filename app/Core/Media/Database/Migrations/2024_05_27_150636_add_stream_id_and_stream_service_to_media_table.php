@@ -23,8 +23,8 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('media', static function (Blueprint $table): void {
-            $table->string('stream_id')->nullable();
-            $table->string('stream_service')->nullable();
+            $table->string('stream_id')->nullable()->after('file_name');
+            $table->string('stream_service')->nullable()->after('file_name');
         });
     }
 
