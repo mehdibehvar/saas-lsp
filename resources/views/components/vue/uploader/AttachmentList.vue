@@ -1,6 +1,6 @@
 <script setup>
 import { useToast } from 'vue-toastification';
-import { put } from '../../../assets/js/app/utilities/httpClient/httpClient';
+import { put } from '@assets/js/app/utilities/httpClient/httpClient';
 import AttachmentListThumb from './AttachmentListThumb.vue';
 
 const props = defineProps({
@@ -19,7 +19,7 @@ const handleChangeMediaStatus = async (attachment) => {
     };
     const mediaId = attachment.id
     try {
-        const response = await put(`/admin/v3/core/media/update/${mediaId}`, data);
+        const response = await put(uploadApi('core.media.api.admin.v3.media.update',{ uuid:mediaId}), data);
         if (response.status) {
             emit("updateSingleAttachment", response.result);
             vtoast.success(response.result.status === "active" ? "وضعیت فعال شد." : "وضعیت غیر فعال شد.");

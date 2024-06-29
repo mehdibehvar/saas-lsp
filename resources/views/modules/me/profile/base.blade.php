@@ -86,7 +86,7 @@
                                     entity-type="users"
                                     entity-id="{{ $user->id }}"
                                     thumb-class="full-width"
-                                    collection-name="avatar_url"
+                                    collection-name="avatar"
                                     uploader-text="آپلود آواتار"
                                 >
                                 </v-uploader>
