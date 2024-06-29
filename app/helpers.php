@@ -591,7 +591,9 @@ if (! function_exists('html_anti_xss')) {
         $purifierConfig->set('Cache.DefinitionImpl', null);
         $purifier = new HTMLPurifier($purifierConfig);
 
-        return $purifier->purify($html);
+        $cleanHtml = $purifier->purify($html);
+
+        return htmlspecialchars_decode($cleanHtml, ENT_QUOTES);
     }
 }
 
