@@ -47,6 +47,10 @@ class PayRequestHandler
     {
         $redirectUrl = $this->payFlowUtils->getRedirectUrl();
 
+        if (empty($this->payment->cart)) {
+            return $this->payFlowUtils->handleDeletedCart($redirectUrl);
+        }
+
         if ($this->payFlowUtils->isPaymentAlreadyPaid()) {
             return $this->payFlowUtils->managePaidRequest($redirectUrl, 'پرداخت شما قبلا انجام شده است');
         }

@@ -75,6 +75,18 @@ class PayFlowUtils
         );
     }
 
+    public function handleDeletedCart(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::DELETED_CART);
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'خطا در روند پرداخت',
+            $this->payment->source_device
+        );
+    }
+
     public function managePaidRequest(string $redirectUrl, string $message, array $params = []): PaymentTransferObject
     {
         $user = $this->payment->cart->user;
