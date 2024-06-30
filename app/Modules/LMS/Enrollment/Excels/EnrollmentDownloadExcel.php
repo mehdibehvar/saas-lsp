@@ -44,7 +44,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
     ];
 
     private array $persianColumns = [
-        'id' => 'آیدی',
+        'id' => 'شناسه',
         'user_id' => 'آیدی کاربر',
         'real_name' => 'نام',
         'email' => 'ایمیل',
