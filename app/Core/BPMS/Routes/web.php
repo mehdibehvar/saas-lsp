@@ -19,6 +19,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Http\Controllers\API\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
@@ -152,7 +153,7 @@ Route::prefix('core/bpms/workflow')
             ->name('store')
         ;
 
-        Route::get('{workflow:id}/edit', [WorkflowController::class, 'edit'])
+        Route::get('{workflow:id}/edit', [EditWorkflowController::class, 'edit'])
             ->can('update', 'workflow')
             ->name('edit')
         ;
