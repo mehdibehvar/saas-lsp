@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,7 +25,6 @@ use Illuminate\Http\Request;
 
 class PostUpdatePartialDTO
 {
-
     private array $personaIds;
 
     private User $user;
@@ -48,25 +47,31 @@ class PostUpdatePartialDTO
 
     private ?string $mediaName;
 
+    private ?string $vocabularyEn;
+
+    private ?string $vocabularyFa;
+
     private ?int $mainCategory;
 
     private ?PostStatus $status;
 
     public static function fromRequest(Request $request): self
     {
-        $self               = new self();
-        $self->title        = $request->get('title');
-        $self->slug         = $request->get('slug');
-        $self->type         = $request->has('type') ? PostType::tryFrom($request->get('type')) : null;
-        $self->content      = $request->get('content');
-        $self->thumbnail    = $request->get('thumbnail');
-        $self->media        = $request->get('media');
-        $self->mediaName    = $request->get('media_name');
-        $self->tags         = $request->get('tags', []);
-        $self->categories   = $request->get('categories', []);
+        $self = new self();
+        $self->title = $request->get('title');
+        $self->slug = $request->get('slug');
+        $self->type = $request->has('type') ? PostType::tryFrom($request->get('type')) : null;
+        $self->content = $request->get('content');
+        $self->thumbnail = $request->get('thumbnail');
+        $self->media = $request->get('media');
+        $self->mediaName = $request->get('media_name');
+        $self->vocabularyEn = $request->get('vocabulary_en');
+        $self->vocabularyFa = $request->get('vocabulary_fa');
+        $self->tags = $request->get('tags', []);
+        $self->categories = $request->get('categories', []);
         $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
-        $self->status       = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
-        $self->personaIds   = $request->get('persona_ids', []);
+        $self->status = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
+        $self->personaIds = $request->get('persona_ids', []);
 
         return $self;
     }
@@ -225,9 +230,29 @@ class PostUpdatePartialDTO
         $this->personaIds = $personaIds;
     }
 
+    public function getVocabularyEn(): string
+    {
+        return $this->vocabularyEn;
+    }
+
+    public function setVocabularyEn(string $vocabularyEn): void
+    {
+        $this->vocabularyEn = $vocabularyEn;
+    }
+
+    public function getVocabularyFa(): string
+    {
+        return $this->vocabularyFa;
+    }
+
+    public function setVocabularyFa(string $vocabularyFa): void
+    {
+        $this->vocabularyFa = $vocabularyFa;
+    }
+
     public function isTypePodcastOrVideo(): bool
     {
-        if (!$this->getType()) {
+        if (! $this->getType()) {
             return false;
         }
 

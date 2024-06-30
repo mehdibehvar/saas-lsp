@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -38,15 +38,17 @@ class PostPartialUpdateService
 
     public function updateInfo(): Post
     {
-        if (!$this->partialDTO->getUser()) {
+        if (! $this->partialDTO->getUser()) {
             throw PostApplicationException::userIsRequired();
         }
 
-        $this->post->title       = $this->partialDTO->getTitle()      ?? $this->post->title;
-        $this->post->slug        = $this->partialDTO->getSlug()       ?? $this->post->slug;
-        $this->post->type        = $this->partialDTO->getType()       ?? $this->post->type;
-        $this->post->content     = $this->partialDTO->getContent()    ?? $this->post->content;
+        $this->post->title = $this->partialDTO->getTitle() ?? $this->post->title;
+        $this->post->slug = $this->partialDTO->getSlug() ?? $this->post->slug;
+        $this->post->type = $this->partialDTO->getType() ?? $this->post->type;
+        $this->post->content = $this->partialDTO->getContent() ?? $this->post->content;
         $this->post->persona_ids = $this->partialDTO->getPersonaIds() ?? $this->post->persona_ids;
+        $this->post->vocabulary_en = $this->partialDTO->getVocabularyEn() ?? $this->post->vocabulary_en;
+        $this->post->vocabulary_fa = $this->partialDTO->getVocabularyFa() ?? $this->post->vocabulary_fa;
         $this->post->save();
 
         $this->updateTerms($this->post);
@@ -58,7 +60,7 @@ class PostPartialUpdateService
 
     public function updateStatus(): bool
     {
-        if (!$this->partialDTO->getUser()) {
+        if (! $this->partialDTO->getUser()) {
             throw PostApplicationException::userIsRequired();
         }
 
@@ -79,14 +81,14 @@ class PostPartialUpdateService
 
     public function updateThumbnail(): ?string
     {
-        if (!$this->partialDTO->getThumbnail()) {
+        if (! $this->partialDTO->getThumbnail()) {
             return null;
         }
 
-        $thumbnail           = json_decode($this->partialDTO->getThumbnail(), true);
-        $thumbnail['type']   = 'thumbnail';
+        $thumbnail = json_decode($this->partialDTO->getThumbnail(), true);
+        $thumbnail['type'] = 'thumbnail';
         $attachmentThumbnail = Attachment::createOrUpdate($thumbnail);
-        $thumbnailFullUrl    = Storage::url($attachmentThumbnail->url);
+        $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
         $this->post->attachments()->attach($attachmentThumbnail);
         $this->post->thumbnail = $thumbnailFullUrl;
 

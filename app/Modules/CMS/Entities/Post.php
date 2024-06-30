@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -95,34 +95,36 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'persona_ids',
         'creator_id',
         'published_at',
+        'vocabulary_en',
+        'vocabulary_fa',
     ];
 
     protected $casts = [
-        'seo'          => 'array',
-        'type'         => PostType::class,
-        'status'       => PostStatus::class,
+        'seo' => 'array',
+        'type' => PostType::class,
+        'status' => PostStatus::class,
         'published_at' => 'datetime',
-        'meta'         => 'array',
-        'persona_ids'  => 'array',
+        'meta' => 'array',
+        'persona_ids' => 'array',
     ];
 
     public static function reactionOptions(): array
     {
         return [
             'view' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'count',
             ],
             'rate' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'avg',
             ],
             'like' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'count',
             ],
             'dislike' => [
-                'aggression'      => false,
+                'aggression' => false,
                 'aggression_type' => 'count',
             ],
         ];
@@ -134,10 +136,10 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         $meta = $this->meta;
 
         match ($type) {
-            'views'     => isset($meta['views']) ? $meta['views']         += $value : $meta['views']                 = $value,
-            'rates'     => isset($meta['rates']) ? $meta['rates']         += $value : $meta['rates']                 = $value,
-            'likes'     => isset($meta['likes']) ? $meta['likes']         += $value : $meta['likes']                 = $value,
-            'dislikes'  => isset($meta['dislikes']) ? $meta['dislikes']   += $value : $meta['dislikes']     = $value,
+            'views' => isset($meta['views']) ? $meta['views'] += $value : $meta['views'] = $value,
+            'rates' => isset($meta['rates']) ? $meta['rates'] += $value : $meta['rates'] = $value,
+            'likes' => isset($meta['likes']) ? $meta['likes'] += $value : $meta['likes'] = $value,
+            'dislikes' => isset($meta['dislikes']) ? $meta['dislikes'] += $value : $meta['dislikes'] = $value,
             'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
         };
 
@@ -159,8 +161,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return $this
             ->morphMany(Comment::class, 'entity')
-            ->where('status', CommentStatus::Approved->value)
-        ;
+            ->where('status', CommentStatus::Approved->value);
     }
 
     public function user(): BelongsTo
@@ -189,16 +190,16 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 
     public function setRatesAttribute($value): void
     {
-        $meta          = $this->meta;
+        $meta = $this->meta;
         $meta['rates'] = $value;
-        $this->meta    = $meta;
+        $this->meta = $meta;
     }
 
     public function setIsFeaturedAttribute(bool $value): void
     {
-        $meta                = $this->meta;
+        $meta = $this->meta;
         $meta['is_featured'] = $value;
-        $this->meta          = $meta;
+        $this->meta = $meta;
     }
 
     public function getLikesAttribute()
@@ -212,6 +213,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         if ($mediaThumbnail) {
             return $mediaThumbnail;
         }
+
         return $this->thumbnail;
     }
 
@@ -246,7 +248,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
 
     public function getDeadlineInPersianAttribute(): string
     {
-        if (null === $this->attributes['deadline']) {
+        if ($this->attributes['deadline'] === null) {
             return '';
         }
 
@@ -268,7 +270,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     public function getIsFeaturedAttribute(): bool
     {
         $postMeta = $this->meta;
-        if (isset($postMeta['is_featured']) && true === $postMeta['is_featured']) {
+        if (isset($postMeta['is_featured']) && $postMeta['is_featured'] === true) {
             return true;
         }
 
@@ -296,23 +298,21 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         return $query
             ->where(static function (Builder $query) use ($searchKey, $inClient): void {
                 $query
-                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
+                    ->when(! $inClient, static function (Builder $query) use ($searchKey): void {
                         $query->orWhere('id', '=', $searchKey);
                     })
                     ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('slug', 'LIKE', "%{$searchKey}%")
-                ;
-            })
-        ;
-    }
-
-    protected static function newFactory()
-    {
-        return PostFactory::new();
+                    ->orWhere('slug', 'LIKE', "%{$searchKey}%");
+            });
     }
 
     public function getModuleName(): string
     {
         return 'cms';
+    }
+
+    protected static function newFactory()
+    {
+        return PostFactory::new();
     }
 }
