@@ -44,7 +44,7 @@ class PaymentController
     public function pay(PaymentModel $payment, Request $request): View
     {
         $data = resolve(PayRequestHandler::class, compact('payment'))
-            ->pay($request->get('hash'))
+            ->pay($request->get('hash') ?? '')
         ;
 
         return WebResponse::view('redirect', $data->toArray());
