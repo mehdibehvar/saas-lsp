@@ -3,6 +3,6 @@ $(function () {
         const modal = $('#export-modal');
         let id = $(this).data('id');
         modal.css('display', 'flex');
-        modal.find('input[name="product_id"]').val(id);
+        modal.find('input[name="entity_id"]').val(id);
     });
 });

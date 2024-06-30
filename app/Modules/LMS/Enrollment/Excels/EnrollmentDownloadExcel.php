@@ -19,6 +19,7 @@ namespace App\Modules\LMS\Enrollment\Excels;
 
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
+use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -54,6 +55,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
     ];
 
     private array $columns;
+
     public function __construct(
         private Request $request,
     )
@@ -66,9 +68,9 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
         $repository = app(EnrollmentRepository::class);
         $enrollmentsQuery = $repository
             ->with(['user'])
-            ->where('entity_type', $this->request->get('entity_type', 'lms_products'))
+            ->where('entity_type', $this->request->get('entity_type', with(new LmsProduct)->getTable()))
             ->whereHas('entity', function ($query) {
-                return $query->where('id', $this->request->get('product_id'));
+                return $query->where('id', $this->request->get('entity_id'));
             });
 
         if ($this->request->filled('progress_percent')) {

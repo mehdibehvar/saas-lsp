@@ -67,7 +67,8 @@
                             <input type="text" name="ends_at" class="datepicker-end ltr">
                         </div>
                     </div>
-                    <input type="hidden" name="product_id" value="">
+                    <input type="hidden" name="entity_id" value="">
+                    <input type="hidden" name="entity_type" value="lms_products">
                     <div class="col-12 col-sm-4 me-auto d-flex">
                         <button type="submit" class="btn-primary px-5 me-auto">دریافت خروجی
                             <i class="si-file-download-r"></i>
