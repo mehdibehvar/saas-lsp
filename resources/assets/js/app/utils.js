@@ -5,6 +5,12 @@ import {findTargetTag, handleSuccessAjaxForm, handleSuccessAjaxRequest} from "./
 import {handleErrorAjaxForm, handleErrorAjaxRequest} from "./utils/errorHanlding";
 
 const handleAjaxForm = (ajaxForm) => {
+
+    if (ajaxForm.form.data('in-processing')) {
+        return
+    }
+    ajaxForm.form.data('in-processing', true)
+
     const isVThree = checkVThree(ajaxForm.form.attr('action'));
 
     if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
@@ -39,12 +45,14 @@ const handleAjaxForm = (ajaxForm) => {
     ajaxForm.onSuccess(
         (response) => {
             handleSuccessAjaxForm(ajaxForm, response, isVThree);
+            ajaxForm.form.data('in-processing', false);
         }
     );
 
     ajaxForm.onError(
         (response) => {
             handleErrorAjaxForm(ajaxForm, response, isVThree);
+            ajaxForm.form.data('in-processing', false);
         }
     );
 
@@ -56,6 +64,12 @@ const handleAjaxForm = (ajaxForm) => {
 };
 
 const handleAjaxRequest = async (tag) => {
+
+    if (tag.data('in-processing')) {
+        return
+    }
+    tag.data('in-processing', true)
+
     const closure = tag.data("before-send");
     if (closure && window[closure]) {
         window[closure]({ tag });
@@ -113,6 +127,8 @@ const handleAjaxRequest = async (tag) => {
     } catch (error) {
         console.error(error);
     }
+
+    tag.data('in-processing', false);
 };
 
 const isURL = (url) => {
