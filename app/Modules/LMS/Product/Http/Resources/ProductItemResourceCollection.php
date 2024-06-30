@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Resources;
 
 use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
@@ -57,16 +58,17 @@ class ProductItemResourceCollection extends JsonResource
 
     private function getMainVideo(): array
     {
-        $mainVideo = $this->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+//        $mainVideo = $this->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+        $mainVideo = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
         if (!$mainVideo) {
             return [];
         }
 
         return [
             'title'     => $mainVideo->title,
-            'full_url'  => storage_url($mainVideo->url),
+            'full_url'  => $mainVideo->getFullUrl(),
             'stream_id' => $mainVideo->stream_id,
-            'duration'  => $mainVideo->duration,
+            'duration'  => isset($mainVideo->meta['duration']) ? $mainVideo->meta['duration'] : 0,
         ];
     }
 

@@ -40,6 +40,16 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
         return $this->getMedia()->title;
     }
 
+    public function getStreamId(): ?string
+    {
+        return $this->getMedia()->stream_id;
+    }
+
+    public function getStreamType(): ?string
+    {
+        return $this->getMedia()->stream_Type;
+    }
+
     public function getKeyName(): ?string
     {
         return $this->getMedia()->key_name;
