@@ -1,10 +1,10 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import AttachmentList from './AttachmentList.vue';
 import { defineComponent } from 'vue';
 import Loading from 'vue-loading-overlay';
-import useAttachmentManagement from './useAttachmentManagement';
-import GeneralUploader from './GeneralUploader.vue';
+import useAttachmentManagement from '../uploader/useAttachmentManagement';
+import GeneralUploader from '../uploader/GeneralUploader.vue';
+import AttachmentList from '../uploader/AttachmentList.vue';
 defineComponent({
     componenets: {
         Loading

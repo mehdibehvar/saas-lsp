@@ -59,13 +59,25 @@ class PayFlowUtils
 
     public function isHashValid(string $hash): bool
     {
-        return $this->hasher->isHashValid($hash, $this->payment);
+        return !empty($hash) && $this->hasher->isHashValid($hash, $this->payment);
     }
 
     public function handleInvalidHash(string $redirectUrl): PaymentTransferObject
     {
         $this->storeError(PaymentErrorCode::HASH_FAILED);
         event(new PaymentFailed($this->payment, $this->payment->cart->user));
+
+        return new PaymentTransferObject(
+            $redirectUrl,
+            PaymentTransferObject::FAILED,
+            'خطا در روند پرداخت',
+            $this->payment->source_device
+        );
+    }
+
+    public function handleDeletedCart(string $redirectUrl): PaymentTransferObject
+    {
+        $this->storeError(PaymentErrorCode::DELETED_CART);
 
         return new PaymentTransferObject(
             $redirectUrl,

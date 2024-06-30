@@ -1,7 +1,7 @@
 <script setup>
-import thumbPdfUrl from '../../../assets/img/thumbnail-file.png'
-import thumbnailUrl from '../../../assets/img/thumbnail.png'
-import padcastImg from '../../../assets/img/media-sample/media1.png'
+import thumbPdfUrl from '@assets/img/thumbnail-file.png'
+import thumbnailUrl from '@assets/img/thumbnail.png'
+import padcastImg from '@assets/img/media-sample/media1.png'
 import { computed } from 'vue';
 
 const props = defineProps({

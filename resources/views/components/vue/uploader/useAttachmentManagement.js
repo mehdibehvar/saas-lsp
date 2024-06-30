@@ -3,10 +3,10 @@ import {
     del,
     get,
     put,
-} from "../../../assets/js/app/utilities/httpClient/httpClient";
+} from "@assets/js/app/utilities/httpClient/httpClient";
 import { useConfirm } from "primevue/useconfirm";
 import { useToast } from "vue-toastification";
-import { uploadApi } from "../../../assets/js/app/utilities/apiPath";
+import { uploadApi } from "@assets/js/app/utilities/apiPath";
 
 export default function useAttachmentManagement(
     entityType,

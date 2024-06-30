@@ -1,10 +1,10 @@
 import { ref } from "vue";
-import videoImgUrl from "../../../assets/img/media-sample/mp4.png";
-import thumbnailUrl from "../../../assets/img/thumbnail.png";
+import videoImgUrl from "@assets/img/media-sample/mp4.png";
+import thumbnailUrl from "@assets/img/thumbnail.png";
 import {
     del,
     put,
-} from "../../../assets/js/app/utilities/httpClient/httpClient";
+} from "@assets/js/app/utilities/httpClient/httpClient";
 import { useToast } from "vue-toastification";
 export default function useGeneralUploader() {
     const previewUrl = ref("");

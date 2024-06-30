@@ -1,14 +1,14 @@
 <script setup>
 import { ref, onMounted, defineComponent, watch } from "vue";
-import { get } from "../../../assets/js/app/utilities/httpClient/httpClient";
-import hookCopyBtns from "./hook-copy-btns.vue";
+import { get } from "@assets/js/app/utilities/httpClient/httpClient";
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import Paginator from 'primevue/paginator';
+import HookCopyBtns from "../common/hook-copy-btns.vue";
 
 defineComponent({
     components: {
-        hookCopyBtns,
+        HookCopyBtns,
         Loading
     }
 })

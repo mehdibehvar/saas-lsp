@@ -1,8 +1,8 @@
 <script setup>
 import { computed, defineComponent, ref } from 'vue';
 import Loading from "vue-loading-overlay";
-import { types } from './static-data/data';
-import { secondsToTimeFormat } from '../../../assets/js/app/utilities/common';
+import { types } from '../static-data/data';
+import { secondsToTimeFormat } from '@assets/js/app/utilities/common';
 
 defineComponent({
     componenets: {
