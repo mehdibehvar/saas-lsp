@@ -13,9 +13,11 @@ import {
 import UploadedFile from './UploadedFile.vue';
 import { uploadApi } from '@assets/js/app/utilities/apiPath';
 import DownloadBtn from './DownloadBtn.vue';
+import { messages } from '../../../../assets/js/app/utilities/static-messages';
+import UploadButton from './UploadButton.vue';
 defineComponent({
     componenets: {
-        Loading,
+        Loading, UploadButton, DownloadBtn, UploadedFile, ListRow
     }
 })
 const props = defineProps({
@@ -45,6 +47,7 @@ const uploadUrl = ref('');
 const file = ref(null);
 const showSkeleton = ref(false);
 const title = ref('');
+const fileChoosed=ref(false);
 const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
@@ -54,6 +57,7 @@ const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading, is
 
 const setFile = (newFile) => {
     file.value = newFile;
+    fileChoosed.value=true;
     setPreviewUrl(file.value)
 };
 const handleDrop = (newFile) => {
@@ -68,6 +72,14 @@ const handleFileChange = (event) => {
         handleUploadFile();
     }
 };
+const handleChooseFile = (e) => {
+    if (!title.value && !props.simpleUploader) {
+        vtoast.warning(messages.FILL_TITLE_FIRST);
+        return
+    }else{
+        fileInput.value.click();
+    }
+}
 const onUploadProgress = (progressEvent) => {
     const { loaded, total } = progressEvent;
     let percent = Math.floor((loaded * 100) / total);
@@ -85,7 +97,7 @@ const handleUpdateAttachmentsList = async (attachList) => {
 }
 const handleUploadFile = async (e) => {
     if (file.value === null) {
-        toast('فایل را انتخاب کنید.', 'danger')
+        vtoast.error(messages.CHOOSE_FILE)
         return
     }
     const formData = new FormData();
@@ -129,11 +141,12 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
             }
             isLoading.value = false;
             handleUpdateAttachmentsList(res.result);
-            // file.value=null;
+            fileChoosed.value=false;
         } else {
             isLoading.value = false;
             uploadPercent.value = 0;
             vtoast.error(res.message.text);
+            fileChoosed.value=false;
         }
     } catch (error) {
         isLoading.value = false;
@@ -163,15 +176,14 @@ onMounted(() => {
         </div>
         <!-- ////uploader input -->
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
-            <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
-                :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
             <input v-if="!simpleUploader" v-model="title" type="text" name="title" :placeholder="'عنوان'">
             <label v-if="!simpleUploader && displayCheck" class="bg-white cursor-pointer">
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">
             </label>
-            <label class="btn  position-relative" :class="[simpleUploader ? 'full-input' : '']">
-                <i class="icon si-cloud-upload-r"></i>
+            <div  @click="handleChooseFile"   class="btn  position-relative choose-file" :class="[simpleUploader ? 'full-input' : '']">
+                <i v-if="fileChoosed"  class="icon si-check-circle text-success"></i>
+                <i v-else class="icon si-folder-upload-r" ></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
                 <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
@@ -184,16 +196,18 @@ onMounted(() => {
                             v-if="uploadPercent > 0"></div>
                     </div>
                 </div>
-            </label>
+            </div>
+            <UploadButton :hasUploadBtn="hasUploadBtn" :simpleUploader="simpleUploader"
+                @uploadFile="handleUploadFile" />
         </div>
 
         <div v-else class="input-group column-uploader mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <input v-if="!simpleUploader" class="title-input" v-model="title" type="text" name="title"
                 placeholder="عنوان">
-            <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary"
-                :class="[simpleUploader ? 'fit-button' : '']">آپلود</button>
-            <label class="btn  position-relative" :class="[simpleUploader ? 'full-input' : '']">
-                <i class="icon si-cloud-upload-r"></i>
+            <div @click="handleChooseFile"  class="btn max-w-100  position-relative choose-file" 
+                :class="[simpleUploader ? 'full-input' : '']">
+                <i v-if="fileChoosed"  class="icon si-check-circle text-success"></i>
+                <i v-else class="icon si-folder-upload-r" ></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
                 <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
@@ -206,7 +220,9 @@ onMounted(() => {
                             v-if="uploadPercent > 0"></div>
                     </div>
                 </div>
-            </label>
+            </div>
+            <UploadButton :hasUploadBtn="hasUploadBtn" :simpleUploader="simpleUploader"
+                @uploadFile="handleUploadFile" />
         </div>
         <!-- ///download btn  -->
         <DownloadBtn v-if="showDownloadBtn" :attachments="attachments" />
@@ -259,5 +275,4 @@ onMounted(() => {
     display: flex;
     margin-top: 2px;
 }
-
 </style>
