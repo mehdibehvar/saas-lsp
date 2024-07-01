@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -57,21 +57,21 @@ class PostUpdatePartialDTO
 
     public static function fromRequest(Request $request): self
     {
-        $self = new self();
-        $self->title = $request->get('title');
-        $self->slug = $request->get('slug');
-        $self->type = $request->has('type') ? PostType::tryFrom($request->get('type')) : null;
-        $self->content = $request->get('content');
-        $self->thumbnail = $request->get('thumbnail');
-        $self->media = $request->get('media');
-        $self->mediaName = $request->get('media_name');
+        $self               = new self();
+        $self->title        = $request->get('title');
+        $self->slug         = $request->get('slug');
+        $self->type         = $request->has('type') ? PostType::tryFrom($request->get('type')) : null;
+        $self->content      = $request->get('content');
+        $self->thumbnail    = $request->get('thumbnail');
+        $self->media        = $request->get('media');
+        $self->mediaName    = $request->get('media_name');
         $self->vocabularyEn = $request->get('vocabulary_en');
         $self->vocabularyFa = $request->get('vocabulary_fa');
-        $self->tags = $request->get('tags', []);
-        $self->categories = $request->get('categories', []);
+        $self->tags         = $request->get('tags', []);
+        $self->categories   = $request->get('categories', []);
         $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
-        $self->status = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
-        $self->personaIds = $request->get('persona_ids', []);
+        $self->status       = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
+        $self->personaIds   = $request->get('persona_ids', []);
 
         return $self;
     }
@@ -252,7 +252,7 @@ class PostUpdatePartialDTO
 
     public function isTypePodcastOrVideo(): bool
     {
-        if (! $this->getType()) {
+        if (!$this->getType()) {
             return false;
         }
 

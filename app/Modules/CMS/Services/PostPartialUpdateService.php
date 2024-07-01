@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -38,15 +38,15 @@ class PostPartialUpdateService
 
     public function updateInfo(): Post
     {
-        if (! $this->partialDTO->getUser()) {
+        if (!$this->partialDTO->getUser()) {
             throw PostApplicationException::userIsRequired();
         }
 
-        $this->post->title = $this->partialDTO->getTitle() ?? $this->post->title;
-        $this->post->slug = $this->partialDTO->getSlug() ?? $this->post->slug;
-        $this->post->type = $this->partialDTO->getType() ?? $this->post->type;
-        $this->post->content = $this->partialDTO->getContent() ?? $this->post->content;
-        $this->post->persona_ids = $this->partialDTO->getPersonaIds() ?? $this->post->persona_ids;
+        $this->post->title         = $this->partialDTO->getTitle()        ?? $this->post->title;
+        $this->post->slug          = $this->partialDTO->getSlug()         ?? $this->post->slug;
+        $this->post->type          = $this->partialDTO->getType()         ?? $this->post->type;
+        $this->post->content       = $this->partialDTO->getContent()      ?? $this->post->content;
+        $this->post->persona_ids   = $this->partialDTO->getPersonaIds()   ?? $this->post->persona_ids;
         $this->post->vocabulary_en = $this->partialDTO->getVocabularyEn() ?? $this->post->vocabulary_en;
         $this->post->vocabulary_fa = $this->partialDTO->getVocabularyFa() ?? $this->post->vocabulary_fa;
         $this->post->save();
@@ -60,39 +60,55 @@ class PostPartialUpdateService
 
     public function updateStatus(): bool
     {
-        if (! $this->partialDTO->getUser()) {
-            throw PostApplicationException::userIsRequired();
-        }
-
-        $this->post->status = $this->partialDTO->getStatus();
-
-        if ($this->post->getOriginal('status') !== PostStatus::Published && $this->post->status === PostStatus::Published) {
-            $this->post->published_at = now();
-        }
-
-        $this->post->save();
-
-        if ($this->post->status === PostStatus::Published && $this->post->isDirty('status')) {
-            event(new PostPublished($this->post, $this->partialDTO->getUser()));
-        }
+        $this->validateUser();
+        $this->updatePostStatus();
+        $this->handlePostPublishingEvent();
 
         return true;
     }
 
     public function updateThumbnail(): ?string
     {
-        if (! $this->partialDTO->getThumbnail()) {
+        if (!$this->partialDTO->getThumbnail()) {
             return null;
         }
 
-        $thumbnail = json_decode($this->partialDTO->getThumbnail(), true);
-        $thumbnail['type'] = 'thumbnail';
+        $thumbnail           = json_decode($this->partialDTO->getThumbnail(), true);
+        $thumbnail['type']   = 'thumbnail';
         $attachmentThumbnail = Attachment::createOrUpdate($thumbnail);
-        $thumbnailFullUrl = Storage::url($attachmentThumbnail->url);
+        $thumbnailFullUrl    = Storage::url($attachmentThumbnail->url);
         $this->post->attachments()->attach($attachmentThumbnail);
         $this->post->thumbnail = $thumbnailFullUrl;
 
         return $thumbnailFullUrl;
+    }
+
+    private function validateUser(): void
+    {
+        if (!$this->partialDTO->getUser()) {
+            throw PostApplicationException::userIsRequired();
+        }
+    }
+
+    private function updatePostStatus(): void
+    {
+        $this->post->status = $this->partialDTO->getStatus();
+
+        if (PostStatus::Published
+            !== $this->post->getOriginal('status')
+            && PostStatus::Published === $this->post->status
+        ) {
+            $this->post->published_at = now();
+        }
+
+        $this->post->save();
+    }
+
+    private function handlePostPublishingEvent(): void
+    {
+        if (PostStatus::Published === $this->post->status && $this->post->isDirty('status')) {
+            event(new PostPublished($this->post, $this->partialDTO->getUser()));
+        }
     }
 
     private function updateTerms(Post $post): bool
