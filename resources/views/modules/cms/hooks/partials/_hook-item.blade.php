@@ -16,7 +16,9 @@
                                 data-tooltip="عضویت کاربر" class="si-user-plus-r"></i> </span>
                         <span class="subtitle"><span style="font-weight:bold;">امروز</span> :  {{ $hook->stats['today_downloads_count'] }} <i
                                 data-tooltip="دانلود" class="si-file-download-r"></i> <span class="op-30">|</span>{{ $hook->stats['today_lead_count'] }} <i
-                                data-tooltip="لید" class="si-smartphone-r"></i></span>
+                                data-tooltip="لید" class="si-smartphone-r"></i><span class="op-30">|</span>{{ $hook->stats['today_new_users_count'] }} <i
+                                data-tooltip="عضویت کاربر" class="si-user-plus-r"></i>
+                        </span>
                     </div>
                     <div class="mx-4">
                         <span class="badge-{{$hook->stats['conversion_rate_color']}} sm">%{{ $hook->stats['conversion_rate'] }}</span>

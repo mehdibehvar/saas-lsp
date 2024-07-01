@@ -5,7 +5,7 @@
             @php
                 $unique_id = create_unique_id();
             @endphp
-            <v-uploader  :has-upload-btn="true" :has-drop-zone="false" :refresh-after-upload="true" clear-media="0"
+            <v-uploader   :has-drop-zone="false" :refresh-after-upload="true" clear-media="0"
                 :unique-id="'{{ $unique_id }}'">
             </v-uploader>
         </div>

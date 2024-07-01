@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import LmsProductItemUploader from '../../../../../../components/vue/LmsProductItemUploader.vue';
+import LmsProductItemUploader from '../../../../../../components/vue/uploader/LmsProductItemUploader.vue';
 
 const props = defineProps({
   field: Object,

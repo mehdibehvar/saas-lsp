@@ -56,13 +56,13 @@ const app = createApp({
         "v-ckeditor": defineAsyncComponent(() => import("@/ckeditor.vue")),
         "v-lottory": defineAsyncComponent(() => import("@/Lottory.vue")),
         "v-tab-content": defineAsyncComponent(() =>
-            import("@/components/vue/TabContent.vue")
+            import("@/components/vue/tab-content/TabContent.vue")
         ),
         "v-uploader": defineAsyncComponent(() =>
-            import("@/components/vue/GeneralUploader.vue")
+            import("@/components/vue/uploader/GeneralUploader.vue")
         ),
         "v-confirmdialog": defineAsyncComponent(() =>
-            import("@/components/vue/ConfirmDialog.vue")
+            import("@/components/vue/common/ConfirmDialog.vue")
         ),
         'v-auth-page': defineAsyncComponent(() => import('../components/auth/AuthPage.vue')),
         'v-onboarding-page': defineAsyncComponent(() => import('../components/auth/OnboardingPage.vue')),

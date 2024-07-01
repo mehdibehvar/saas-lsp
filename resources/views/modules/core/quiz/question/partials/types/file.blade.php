@@ -10,7 +10,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>فرمت های قابل قبول</label>
-                <select name="payload[allowed_file_formats][]" multiple="multiple" class="select2">
+                <select name="payload[allowed_file_formats][]" multiple="multiple" class="select2" data-placeholder="پیوست چه فایل‌هایی مجاز است؟">
                     {{-- TODO: read from settings --}}
                     @foreach ([
         'png' => 'Png',

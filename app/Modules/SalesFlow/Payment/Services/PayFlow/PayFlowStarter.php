@@ -53,10 +53,11 @@ class PayFlowStarter
     {
         return Payment::query()
             ->updateOrCreate([
-                'cart_id'    => $this->cart->id,
-                'gateway_id' => $this->gateway->id,
-                'amount'     => $this->cart->final_price,
-                'status'     => PaymentStatus::UNPAID->value,
+                'cart_id'        => $this->cart->id,
+                'gateway_id'     => $this->gateway->id,
+                'amount'         => $this->cart->final_price,
+                'status'         => PaymentStatus::UNPAID->value,
+                'transaction_id' => null,
             ], [
                 'ip'            => $userIp,
                 'redirect_url'  => $redirectUrl,

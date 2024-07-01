@@ -55,6 +55,13 @@ class QuestionValidator extends EntityValidator
         ];
     }
 
+    protected function messages(): array
+    {
+        return [
+            'payload.allowed_file_formats' => 'نوع فایل‌های مجاز را از لیست موجود باید انتخاب کنید. امکان وارد کردن نوع، به صورت دستی نیست.'
+        ];
+    }
+
     public function hasCustomError(): bool
     {
         if ($this->get('type') != QuestionType::MultiChoice->value) {

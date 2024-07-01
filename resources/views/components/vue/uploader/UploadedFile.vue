@@ -1,7 +1,7 @@
 <script setup>
 import Loading from "vue-loading-overlay";
-import AttachmentListThumb from './AttachmentListThumb.vue';
-import { defineComponent, onMounted } from "vue";
+import { defineComponent} from "vue";
+import AttachmentListThumb from "./AttachmentListThumb.vue";
 defineComponent({
     componenets: {
         Loading,
