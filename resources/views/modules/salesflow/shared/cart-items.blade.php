@@ -4,7 +4,7 @@
         <div class="list-col sm">کدتخفیف</div>
         <div class="list-col sm">تعداد</div>
         <div class="list-col md">قیمت آیتم</div>
-        @isset($payment)
+        @if(isset($payment) && $payment->status->isPaid() && $payment->gateway->isSnapPay() && $items->count() > 1)
             <div class="d-flex align-items-center" style="opacity: 0">
                 <i class="si-trash"></i>
             </div>
@@ -22,7 +22,7 @@
             @if(isset($payment) && $payment->status->isPaid() && $payment->gateway->isSnapPay() && $items->count() > 1)
                 <div class="d-flex align-items-center">
                     <i class="si-trash cursor-pointer text-danger" data-tooltip="مرجوع کردن محصول {{ $item->entity_title }}"
-                       data-jsc="ajax-request" data-after-success="refresh"
+                       data-jsc="ajax-request" data-after-success="refresh" data-confirm="1"
                        data-ajax='{"route":"{{ route('salesflow.payment.updateSnapPay', ['payment' => $payment->id, 'cart_item' => $item->id]) }}"}'></i>
                 </div>
             @endif
