@@ -31,6 +31,7 @@ use ElfSundae\Laravel\Hashid\Facades\Hashid;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class BaseAuthAPIController extends BaseController
 {
@@ -220,7 +221,10 @@ class BaseAuthAPIController extends BaseController
             $name = $field->name;
 
             $data = $request->get($name) ?? $user->$name;
-            if($name == 'mobile' && null !== $data) {
+            if($name == 'password' && null !== $data) {
+                $user->password = Hash::make($data);
+            }
+            else if($name == 'mobile' && null !== $data) {
                 $user->mobile = StringUtility::transformMobile($data);
             } else {
                 $user->$name = (in_array($name, $needEnConversion) && null !== $data ? number_to_en($data) : $data);
