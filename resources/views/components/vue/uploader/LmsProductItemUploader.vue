@@ -1,5 +1,5 @@
 <script setup>
-import { defineComponent, onMounted, ref, defineProps, defineEmits } from 'vue';
+import { defineComponent, onMounted, ref, defineProps, defineEmits, onBeforeMount } from 'vue';
 import { useToast } from "vue-toastification";
 import Loading from "vue-loading-overlay";
 import useAttachmentManagement from './useAttachmentManagement';
@@ -7,6 +7,9 @@ import FooterInfo from './FooterInfo.vue';
 import { post } from "@assets/js/app/utilities/httpClient/httpClient";
 import { types } from '../static-data/data';
 import { uploadApi } from '@assets/js/app/utilities/apiPath';
+import useGeneralUploader from './useGeneralUploader';
+import UploadButton from './UploadButton.vue';
+import { messages } from '@assets/js/app/utilities/static-messages';
 
 defineComponent({
     components: {
@@ -31,6 +34,7 @@ const props = defineProps({
 
 const emit = defineEmits(["updateAttachments"]);
 
+const fileChoosed=ref(false);
 const vtoast = useToast();
 const uploadUrl = ref('');
 const file = ref(null);
@@ -42,13 +46,14 @@ const attachment = ref({
     collectionName: ''
 });
 const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading,currentIdLoading } = useAttachmentManagement(props.entityType, props.entityId, attachment.value.collectionName);
-
+const {getUploaderConfig,validation,setValidation}=useGeneralUploader("video")
 const UPLOAD_ERROR_MESSAGE = "خطایی رخ داده است";
 const FILE_SELECTION_ERROR_MESSAGE = "فایل را انتخاب کنید.";
 const UPLOAD_SUCCESS_MESSAGE = "آپلود شد";
 
 const setFile = (newFile) => {
     file.value = newFile;
+    fileChoosed.value=true;
 };
 
 const handleFileChange = (event) => {
@@ -57,7 +62,14 @@ const handleFileChange = (event) => {
         handleUploadFile();
     }
 };
-
+const handleChooseFile = (e) => {
+    if (!attachment.value.title) {
+        vtoast.warning(messages.FILL_TITLE_FIRST);
+        return
+    }else{
+        fileInput.value.click();
+    }
+}
 const onUploadProgress = (progressEvent) => {
     const { loaded, total } = progressEvent;
     let percent = Math.floor((loaded * 100) / total);
@@ -99,14 +111,17 @@ const uploadMedia = async (formData, uploadUrl) => {
 
         if (res.status) {
             isLoading.value = false;
+            fileChoosed.value=false;
             await handleUpdateAttachmentsList(res.result);
         } else {
             isLoading.value = false;
+            fileChoosed.value=false;
             uploadPercent.value = 0;
             vtoast.error(res.message.text);
         }
     } catch (error) {
         isLoading.value = false;
+        fileChoosed.value=false;
         uploadPercent.value = 0;
         vtoast.error(error.message ? error.message : UPLOAD_ERROR_MESSAGE);
     }
@@ -115,9 +130,11 @@ const uploadMedia = async (formData, uploadUrl) => {
 const changeAttachmentType = (type) => {
     attachment.value.title = types[type].placeholder + props.field.title;
     attachment.value.collectionName = types[type].collectionName;
+    setValidation(attachment.value.collectionName);
 };
 
 onMounted(() => {
+    getUploaderConfig();
     fetchAttachmentsList();
     changeAttachmentType('main_video');
 });
@@ -134,19 +151,21 @@ onMounted(() => {
     </div>
     <div class="upload-component">
         <div class="input-group mt-2">
-            <button v-if="hasUploadBtn" @click="handleUploadFile" type="button" class="text-primary">آپلود</button>
             <input v-model="attachment.title" type="text" name="title" :placeholder="attachment.title ? ' عنوان پیوست: ' + attachment.title : 'عنوان'">
-            <label class="choose-file-btn btn position-relative">
-                <i class="icon si-cloud-upload-r"></i>
+            <div  @click="handleChooseFile"  class="choose-file-btn btn position-relative">
+                <i v-if="fileChoosed"  class="icon si-check-circle text-success"></i>
+                <i v-else class="icon si-folder-upload-r" ></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
-                <input ref="fileInput" upload="false" @change="handleFileChange" type="file" class="d-none">
+                <input ref="fileInput" :accept="validation?validation.join(','):''" upload="false" @change="handleFileChange" type="file" class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}</div>
                     <div id="progress_bar" class="progress">
                         <div class="progress-bar" :style="{ width: uploadPercent + '%' }" v-if="uploadPercent > 0"></div>
                     </div>
                 </div>
-            </label>
+            </div>
+            <UploadButton :hasUploadBtn="hasUploadBtn" 
+            @uploadFile="handleUploadFile" />
         </div>
     </div>
     <Loading v-if="isLoading" :active="true" :can-cancel="false" class="d-flex justify-content-center p-2" :is-full-page="false" :backgroundColor="'var(--primary-50)'" :color="'#1a77f3'" />

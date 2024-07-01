@@ -9,7 +9,7 @@
                 </div>
             </div>
             <div class="p-3">
-                <v-uploader :has-preview="true" clear-media="1" entity-type="cms_posts" entity-id="1531">
+                <v-uploader  clear-media="1" entity-type="cms_posts" entity-id="1531">
                 </v-uploader>
                 <hr>
                 <h4 class="d-flex justify-content-end ps-3 text-center text-right">vue simple uploader component without
@@ -50,7 +50,7 @@
                 <hr>
                 <h4 class="d-flex justify-content-end ps-3 text-center text-right">vue uploader component with
                     drop zone</h4>
-                <v-uploader attachment-name="inputName" :has-drop-zone="true" clear-media="0" entity-type="cms_posts"
+                <v-uploader attachment-name="inputName" collection-name="gallery" :has-upload-btn="true" :has-drop-zone="true" clear-media="0" entity-type="cms_posts"
                     entity-id="1531">
                 </v-uploader>
 
