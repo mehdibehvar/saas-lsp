@@ -18,11 +18,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function toggleDrawerSection(element) {
-        $(element).toggleClass('active');
+        toggleClass(element,'.drawer-section','active');
     }
 
     function closeDrawerSection(element) {
-        $(element).removeClass('active');
+        removeClass(element,'.drawer-section','active');
     }
 
     function addClickEvent(element, handler) {
