@@ -34,8 +34,14 @@
 
     <div class="col-12">
         <div class="row">
-            <div class="col-xxl-7 col-xl-5 col-lg-4">
-                <textarea name="result" rows="2" placeholder="نتیجه پیگیری ..."></textarea>
+            <div class="col-xxl-7 col-xl-5 col-lg-4 d-flex flex-column gap-1">
+                <textarea name="result" rows="2" placeholder="نتیجه پیگیری ..." id="result-textarea-refer"></textarea>
+                <div class="d-flex flex-wrap gap-1">
+                    <button type="button" class="xs si-replay-r" data-jsc="replace-value" data-target="#result-textarea-refer" data-value=""></button>
+                    <button type="button" class="xs" data-jsc="replace-value" data-target="#result-textarea-refer" data-value="تماس گرفتم، پاسخگو نبودند">عدم پاسخگویی</button>
+                    <button type="button" class="xs" data-jsc="replace-value" data-target="#result-textarea-refer" data-value="تماس گرفتم، خاموش بودند">خاموش بود</button>
+                    <button type="button" class="xs" data-jsc="replace-value" data-target="#result-textarea-refer" data-value="شرایط مناسب نبود، درخواست تماس در زمان دیگری داشتند">درخواست تماس در روز دیگر</button>
+                </div>
             </div>
             <div class="col-xxl-5 col-xl-7 col-lg-8">
                 <div class="row">
