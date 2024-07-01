@@ -23,12 +23,12 @@ class MediaLibraryMetaDataValueObject extends AbstractMediaMetaDataValueObject
 {
     public function getOriginalWidth(): int
     {
-        return $this->metaData['width'] ?? 0;
+        return (int) $this->metaData['width'] ?? 0;
     }
 
     public function getOriginalHeight(): int
     {
-        return $this->metaData['height'] ?? 0;
+        return (int) $this->metaData['height'] ?? 0;
     }
 
     public function getDuration(): int|float
