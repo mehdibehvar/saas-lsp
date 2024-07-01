@@ -252,6 +252,7 @@ class FakeProtectedData extends Command
                 $this->isEmail($pfield) => 'email',
                 $this->isName($pfield) => 'name',
                 $this->isToken($pfield) => 'shuffleString',
+                $this->isDateTime($pfield) => 'dateTime',
                 $this->fakerHasMethod($this->fakerFa, $type) => $type,
                 $this->fakerHasMethod($this->fakerFa, $camelType) => $camelType,
                 default => null
@@ -368,5 +369,10 @@ class FakeProtectedData extends Command
             || str_contains($fieldName, 'password')
             || str_contains($fieldName, 'pass')
         );
+    }
+
+    private function isDateTime(string $fieldName): bool
+    {
+        return str_contains($fieldName, 'date');
     }
 }
