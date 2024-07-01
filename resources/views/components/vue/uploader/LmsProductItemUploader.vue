@@ -30,6 +30,10 @@ const props = defineProps({
     },
     uploadTypes: Object,
     field: Object,
+    uploadStream: {
+        type: Number,
+        default: 0
+    }
 });
 
 const emit = defineEmits(["updateAttachments"]);
@@ -93,6 +97,9 @@ const handleUploadFile = async () => {
     formData.append("file", file.value);
     formData.append('title', attachment.value.title);
     formData.append('collection_name', types[attachment.value.type].collectionName);
+    if (attachment.value.type === "main_video") {
+        formData.append("upload_stream", props.uploadStream);
+    }
     uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store', { entityType: props.entityType, entityId: props.entityId });
 
     formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
@@ -117,7 +124,7 @@ const uploadMedia = async (formData, uploadUrl) => {
             isLoading.value = false;
             fileChoosed.value=false;
             uploadPercent.value = 0;
-            vtoast.error(res.message.text);
+            vtoast.error(res.message.text?res.message.text:messages.SOMETHING_WENT_WRONG);
         }
     } catch (error) {
         isLoading.value = false;
