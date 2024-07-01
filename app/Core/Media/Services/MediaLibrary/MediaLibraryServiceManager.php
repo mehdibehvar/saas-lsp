@@ -31,10 +31,12 @@ use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaForFileModelDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\DTOs\UpdateMediaDTO;
+use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\File;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Exceptions\MediaExceptions;
+use App\Core\Media\Jobs\UploadToStreamServiceJob;
 use App\Core\Media\Repositories\FileModelRepository;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Utilities\MediaFile;
@@ -80,7 +82,7 @@ class MediaLibraryServiceManager implements MediaService
             ));
         }
 
-        $this->addFileToModel(new AddFileToModelDTO(
+        $media = $this->addFileToModel(new AddFileToModelDTO(
             file: $DTO->getFile(),
             entity: $realModel,
             title: $DTO->getTitle(),
@@ -88,6 +90,13 @@ class MediaLibraryServiceManager implements MediaService
             collectionName: $DTO->getCollectionName(),
             status: $DTO->getStatus()
         ));
+
+        if (
+            $DTO->getUploadStream()
+            && $DTO->getCollectionName() === MediaCollectionEnum::VIDEO->value
+        ) {
+            UploadToStreamServiceJob::dispatch($realModel, $media);
+        }
 
         return $this->loadMediaCollection(new LoadMediaCollectionDTO(
             entityType: $DTO->getEntityType(),
@@ -339,7 +348,7 @@ class MediaLibraryServiceManager implements MediaService
         return new MediaLibraryValueObject($media);
     }
 
-    private function addFileToModel(AddFileToModelDTO $DTO): void
+    private function addFileToModel(AddFileToModelDTO $DTO): ?MediaEntityContract
     {
         if ($DTO->getFile()) {
             $metaData = MediaFile::getMetaData($DTO->getFile());
@@ -362,7 +371,11 @@ class MediaLibraryServiceManager implements MediaService
                 'path' => $media->getPath(),
                 'user_id' => Auth::id(),
             ]);
+
+            return $media;
         }
+
+        return null;
     }
 
     private function addFileToModelFromUrl($model, $attachment): void
@@ -379,6 +392,8 @@ class MediaLibraryServiceManager implements MediaService
                 ->toMediaCollection($collectionName);
             $media->update([
                 'title' => html_anti_xss($attachment['title']),
+                'stream_id' => $attachment['stream_id'],
+                'stream_type' => $attachment['stream_type'],
                 'status' => $attachment['status'],
                 'user_id' => $attachment['user_id'],
             ]);
