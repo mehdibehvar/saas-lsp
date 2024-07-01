@@ -7,22 +7,22 @@ document.addEventListener('DOMContentLoaded', function() {
     if (drawerSectionBtn && drawerSection) {
         addClickEvent(drawerSectionBtn, function(event) {
             event.stopPropagation(); // جلوگیری از بسته شدن فوری دراور
-            toggleDrawerSection(drawerSection);
+            toggleDrawerSection('.drawer-section');
         });
 
         addClickEvent(document, function(event) {
             if (!isClickInsideElement(event, drawerSection) && !isClickInsideElement(event, drawerSectionBtn)) {
-                closeDrawerSection(drawerSection);
+                closeDrawerSection('.drawer-section');
             }
         });
     }
 
-    function toggleDrawerSection(element) {
-        toggleClass(element,'.drawer-section','active');
+    function toggleDrawerSection(target) {
+        toggleClass(drawerSectionBtn,target,'active');
     }
 
-    function closeDrawerSection(element) {
-        removeClass(element,'.drawer-section','active');
+    function closeDrawerSection(target) {
+        removeClass(drawerSectionBtn,target,'active');
     }
 
     function addClickEvent(element, handler) {
