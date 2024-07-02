@@ -94,7 +94,7 @@ class WorkflowScreenController
             ->setShowAny((bool) $validator->get('showAny'))
             ->setEntityType($validator->get('entity_type'))
             ->setEntityId($validator->get('entity_id'))
-            ->setDateRange($validator->get('date_range', collect(array_keys($allDateRanges))->first()))
+            ->setDateRange($validator->get('date_range', TaskDateRange::NextSevenDays->toString()))
             ->setFromDate($validator->get('from_date'))
             ->setToDate($validator->get('to_date'))
             ->setFailureReason($validator->get('failureReason'))
