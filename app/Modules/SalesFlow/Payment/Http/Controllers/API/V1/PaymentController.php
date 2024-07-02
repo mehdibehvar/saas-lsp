@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V1;
 
@@ -12,9 +25,8 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Http\Resources\PaymentResource;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayFlowStarter;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
-use Carbon\Carbon;
+use App\Modules\SalesFlow\Payment\Utilities\IsPaymentAccessible;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class PaymentController
 {
@@ -25,28 +37,31 @@ class PaymentController
         PayHasher $hasher
     ): \Illuminate\Http\JsonResponse {
         $payment = resolve(PayFlowStarter::class, compact('cart', 'gateway'))
-            ->init($request->ip(), $request->redirect_url);
+            ->init($request->ip(), $request->redirect_url)
+        ;
 
         $link = route(
             'payment.pay',
             [
                 'payment' => $payment->id,
-                'hash' => $hasher->makeHash($payment),
+                'hash'    => $hasher->makeHash($payment),
             ]
         );
-        $payment_id = $payment->id;
 
         return JsonResponse::success(
             'لینک پرداخت ارسال شد.',
-            compact('link', 'payment_id')
+            [
+                'link'       => $link,
+                'payment_id' => $payment->id,
+            ]
         );
     }
 
     public function check(Payment $payment, Request $request): \Illuminate\Http\JsonResponse
     {
-        $status = $request->get('page') === 'success' ? PaymentStatus::PAID : PaymentStatus::UNPAID;
+        $status = 'success' === $request->get('page') ? PaymentStatus::PAID : PaymentStatus::UNPAID;
 
-        if (! $this->isPaymentAccessible($payment, $status)) {
+        if (!IsPaymentAccessible::check($payment, $status)) {
             return JsonResponse::forbidden(
                 'زمان مجاز برای دسترسی به این صفحه تمام شده است.'
             );
@@ -56,14 +71,5 @@ class PaymentController
             'اطلاعات با موفقیت ارسال شد.',
             PaymentResource::make($payment)->toArray($request)
         );
-    }
-
-    private function isPaymentAccessible(Payment $payment, PaymentStatus $status): bool
-    {
-        return $payment->cart->user_id === Auth::user()->id &&
-            $payment->status === $status &&
-            ! Carbon::parse($payment->updated_at)
-                ->addMinutes(config('payment.check_payment_accessible_in_minute'))
-                ->isPast();
     }
 }
