@@ -77,7 +77,6 @@
                             <div class="col-md-4 col-6" id="app">
                                 <v-uploader
                                     :simple-uploader="true"
-                                    :has-preview="true"
                                     collection-name="media"
                                     unique-id="{{ $unique_id }}"
                                     thumb-class="full-width"
