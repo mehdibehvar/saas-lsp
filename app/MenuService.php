@@ -478,6 +478,17 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
+                        'title' => 'کدهای پیامکی',
+                        'icon'  => 'si-email-r',
+                        'url'   => safe_route('core.setting', [
+                            'module' => 'bpms',
+                            'menu'   => 'bpms',
+                            'tab'    => 'sms-code',
+                        ]),
+                        'module'     => 'bpms',
+                        'min_access' => RoleLevel::Supervisor,
+                    ],
+                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [

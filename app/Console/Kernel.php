@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
-use App\Core\Notify\Services\Notification\Commands\CheckSmsCodeNotification;
+use App\Core\Notify\Services\Notification\Commands\SmsCode\CheckSmsCodeNotification;
 use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\CMS\Console\CreateHookCacheFile;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
