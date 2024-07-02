@@ -1,12 +1,11 @@
-import { select2Standard, select2Template } from '../configs/select2-config';
-import { generateCouponCode } from '../app/randoms';
-import { initDatepicker } from '../plugins/datepicker/datepicker';
-import { toFaNumber } from '../app/number-formatters.js';
+import {select2Standard, select2Template} from '../configs/select2-config';
+import {generateCouponCode} from '../app/randoms';
+import {initDatepicker} from '../plugins/datepicker/datepicker';
+import {toFaNumber} from '../app/number-formatters.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
 const SELECTOR_TASK_ITEM = '.task-item';
-const SELECTOR_RELATED_TO = '.related_to';
 const SELECTOR_COUPON_FORM = '.coupon-form .reload-coupon-code';
 const SELECTOR_FA_NUMBER = '.fa-number';
 const SELECTOR_STATE = 'select[name=state], input[name=state]';
@@ -20,19 +19,6 @@ const SELECTOR_USERS_EDIT_BTN = '.tab-user-edit';
 const initializeSelect2 = () => {
     select2Template();
     select2Standard();
-
-    $(document).on('change', SELECTOR_RELATED_TO, function () {
-        updateRelatedTo($(this));
-    });
-};
-
-const updateRelatedTo = (_this) => {
-    const value = _this.val();
-    if (value === null) return;
-
-    const values = value.split(',');
-    _this.parent().find('input[name=entity_type]').val(values[0]);
-    _this.parent().find('input[name=entity_id]').val(values[1]);
 };
 
 const toggleCollapseTasks = (collapseState) => {
@@ -179,6 +165,5 @@ window.afterSelectedUser = afterSelectedUser;
 
 $(function () {
     initializeSelect2();
-    updateRelatedTo($(SELECTOR_RELATED_TO));
     initializeHandlers();
 });
