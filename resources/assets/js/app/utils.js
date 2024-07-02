@@ -146,6 +146,15 @@ const closeAllDropdown = () => {
 
 const getCsrfToken = () => $("meta[name=_token]").attr("content");
 
+const updateSelectRelatedTo = (_this) => {
+    const value = _this.val();
+    if (value === null) return;
+
+    const values = value.split(',');
+    _this.parent().find('input[name=entity_type]').val(values[0]);
+    _this.parent().find('input[name=entity_id]').val(values[1]);
+};
+
 export const Utils = {
     handleAjaxForm,
     handleAjaxRequest,
@@ -156,6 +165,7 @@ export const Utils = {
     closeAllFooters,
     closeAllDropdown,
     getCsrfToken,
-    redirectTo
+    redirectTo,
+    updateSelectRelatedTo,
 };
 

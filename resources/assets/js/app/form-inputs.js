@@ -1,4 +1,8 @@
 import {otpInput, submitOtpForm, updateOtpInput} from './otp';
+import {Utils} from "./utils";
+
+const SELECTOR_RELATED_TO = '.related_to';
+
 $(function() {
     $(document).on('keyup', '.jump-next-input', function (e) {
         e.preventDefault();
@@ -38,7 +42,7 @@ $(function() {
             _this.nextUntil('.jump-next-input').next('.jump-next-input').focus();
         }
         updateOtpInput();
-       
+
         if (otpInput.val().length == 6) {
             submitOtpForm($(this).closest('form'));
         }
@@ -85,5 +89,11 @@ $(function() {
 
     $('[name=title],[name=slug],[class^=datepicker],[type=color]').each(function (index, elm) {
         $(elm).attr('autocomplete', 'off');
+    });
+
+    Utils.updateSelectRelatedTo($(SELECTOR_RELATED_TO));
+
+    $(document).on('change', SELECTOR_RELATED_TO, function () {
+        Utils.updateSelectRelatedTo($(this));
     });
 });
