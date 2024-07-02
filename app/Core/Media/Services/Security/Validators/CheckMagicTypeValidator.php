@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Media\Services\Security\Validators;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\CheckMagicTypeValidatorService;
+use Symfony\Component\HttpFoundation\Response;
 
 class CheckMagicTypeValidator implements CheckMagicTypeValidatorService
 {
@@ -35,7 +37,7 @@ class CheckMagicTypeValidator implements CheckMagicTypeValidatorService
         $magicType = $fileSecurityDTO->getFile()->getClientMimeType();
 
         if ($mimeType !== $magicType) {
-            throw new \Exception('File is not safe');
+            throw new MediaSecurityExceptions('File is not safe', Response::HTTP_FORBIDDEN);
         }
     }
 }

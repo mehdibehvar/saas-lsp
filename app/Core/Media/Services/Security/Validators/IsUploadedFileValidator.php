@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Media\Services\Security\Validators;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\IsUploadedFileValidatorService;
+use Symfony\Component\HttpFoundation\Response;
 
 class IsUploadedFileValidator implements IsUploadedFileValidatorService
 {
@@ -33,6 +35,6 @@ class IsUploadedFileValidator implements IsUploadedFileValidatorService
             return true;
         }
 
-        throw new \Exception('File is not uploaded');
+        throw new MediaSecurityExceptions('File is not uploaded', Response::HTTP_FORBIDDEN);
     }
 }
