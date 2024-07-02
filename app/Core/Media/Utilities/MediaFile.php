@@ -26,8 +26,8 @@ class MediaFile
         $fileData = self::getFileMetaDataByGetId3($file);
 
         return [
-            'width' => $fileData['width'] ?? 0,
-            'height' => $fileData['height'] ?? 0,
+            'width' => (int) $fileData['width'] ?? 0,
+            'height' => (int) $fileData['height'] ?? 0,
             'duration' => $fileData['duration'] ?? 0,
         ];
     }
