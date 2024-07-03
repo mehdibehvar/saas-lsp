@@ -31,11 +31,13 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
 {
     public function transform(): array
     {
+        $defaultAvatar = Vite::asset('resources/assets/img/gravatar.jpeg');
+
         return [
             'id'               => $this->resource->id,
             'username'         => $this->resource->username,
             'mobile'           => $this->resource->mobile,
-            'user_avatar'      => $this->resource?->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg'),
+            'user_avatar'      => $this->resource?->user?->avatar_url ?? $defaultAvatar,
             'entity_title'     => $this->resource->entity_title,
             'entity_thumbnail' => $this->getEntityThumbnail(),
             'entity_price'     => $this->resource->entity_price ?? '-',
@@ -45,10 +47,14 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
 
     private function getEntityThumbnail(): string
     {
+        if (null === $this->resource->entity_type) {
+            return Vite::asset('resources/assets/img/logo-icon.svg');
+        }
+
         $thumbnail = match ($this->resource->entity_type) {
-            (new Product())->getTable()     => $this->resource->icon_multi_color,
-            (new ShopProduct())->getTable() => $this->resource?->main_image?->attachment?->full_url,
-            (new Course())->getTable()      => null,
+            (new Product())->getMorphClass()     => $this->resource->icon_multi_color,
+            (new ShopProduct())->getMorphClass() => $this->resource?->main_image?->attachment?->full_url,
+            (new Course())->getMorphClass()      => null,
         };
 
         return $thumbnail ?? Vite::asset('resources/assets/img/logo-icon.svg');
