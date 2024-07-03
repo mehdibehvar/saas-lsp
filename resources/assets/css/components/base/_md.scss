@@ -1,4 +1,11 @@
 .dash {
+    &-base{
+        &.sidebar-expanded{
+            .dash-navbar{
+                z-index: 100000000;
+            }
+        }
+    }
   &-navbar {
     height: var(--navbar-height-md);
   }

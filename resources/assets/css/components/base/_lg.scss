@@ -4,25 +4,16 @@
           .dash-sidebar{
               width: 0 !important;
               padding-right: 0;
-              padding-left: 1px;
+              padding-left: 0;
               opacity: 0;
               .accordion{
                   width: 0;
               }
           }
       }
-      &.sidebar-expanded{
+      &:not(.sidebar-expanded){
           .dash-sidebar{
-              // &:before{
-              //     position: fixed;
-              //     content: '';
-              //     background: rgb(2,0,36);
-              //     background: linear-gradient(0deg, rgba(238,245,254,0) 0%, var(--primary-7) 35%);
-              //     top: 0;
-              //     width: 240px;
-              //     height: 85px;
-              //     margin-right: calc(var(--base-gutter) * -1);
-              // }
+              padding-left: var(--base-gutter);
               > .header{
                   display: inline-flex;
                   .navbar-brand{
@@ -32,7 +23,6 @@
               }
           }
       }
-
   }
   &-navbar {
     .navbar-brand {
@@ -117,7 +107,7 @@
         }
       }
       &.drawer-section{
-        position: fixed !important;
+        position: fixed;
         left: -80%;
         top: 0;
         bottom: 0;
@@ -155,8 +145,9 @@
     top: 0;
     height: 100vh;
     box-shadow: 0 0 12px rgba(0,0,0,.1);
-    z-index: 2025;
+    z-index: 10000000;
     padding-top: 72px;
+      margin-top: 0;
   }
   &-stickybar {
     width: 50px;
