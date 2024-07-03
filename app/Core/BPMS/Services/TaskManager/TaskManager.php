@@ -142,7 +142,7 @@ class TaskManager
         $task->user_id                = $taskData->userId;
         $task->full_name              = $taskData->fullName;
         $task->mobile                 = $taskData->mobile;
-        $task->email                  = $taskData->email;
+        $task->email                  = $taskData->email ?? $task->email;
         $task->description            = $taskData->description;
         $task->priority               = $taskData->priority;
         /*
