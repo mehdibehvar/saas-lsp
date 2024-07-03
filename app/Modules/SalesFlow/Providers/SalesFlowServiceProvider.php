@@ -1,7 +1,23 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Providers;
 
+use App\Modules\SalesFlow\Cart\Commands\RegisterTaskAbandonedCart;
 use App\Modules\SalesFlow\Cart\Commands\CouponGenerator;
 use App\Modules\SalesFlow\Cart\Commands\UpdateFinalPriceOfCartItems;
 use App\Modules\SalesFlow\Payment\Commands\ActivateSnapGateway;
@@ -15,7 +31,7 @@ class SalesFlowServiceProvider extends ServiceProvider
 
     protected string $moduleNameLower = 'salesflow';
 
-    public function boot()
+    public function boot(): void
     {
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Cart/Database/Migrations'));
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Payment/Database/Migrations'));
@@ -28,12 +44,13 @@ class SalesFlowServiceProvider extends ServiceProvider
             CouponGenerator::class,
             ReverifyUnpaidPayments::class,
             ActivateSnapGateway::class,
+            RegisterTaskAbandonedCart::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Cart/OneTimeOperations'));
     }
 
-    public function register()
+    public function register(): void
     {
         $this->app->register(SalesFlowRouteServiceProvider::class);
         $this->app->register(SalesFlowEventsServiceProvider::class);
