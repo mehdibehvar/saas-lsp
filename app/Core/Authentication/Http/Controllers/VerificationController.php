@@ -30,9 +30,12 @@ use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class VerificationController
 {
+    private const VERIFICATION_FAILED = 'فرآیند تایید حساب انجام نشد، لطفا مجدد تلاش کنید.';
+
     public function send(Request $request)
     {
         if (!is_null($request->get('input'))) {
@@ -85,16 +88,15 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        if (!is_null($request->get('input', null))) {
-            $request['input'] = number_to_en(trim($request->get('input')));
-            $mobile           = StringUtility::transformMobile($request['input']);
+        $mobile = $request->get('input');
+        if (!is_null($mobile)) {
+            $mobile = StringUtility::transformMobile($mobile);
             if (is_valid_mobile($mobile)) {
                 $request['input'] = $mobile;
             }
         }
 
         $request['otp'] = number_to_en($request->get('otp'));
-
         $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
         if ($validator->hasErrors()) {
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
@@ -109,6 +111,10 @@ class VerificationController
             Verification::verifyUserInput($user, $data['input']);
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
+        } catch (\Throwable $e) {
+            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+
+            return JsonResponse::error(self::VERIFICATION_FAILED);
         }
 
         return JsonResponse::success(
