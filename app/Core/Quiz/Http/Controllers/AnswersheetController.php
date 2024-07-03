@@ -46,15 +46,20 @@ class AnswersheetController
             ->orderBy('id')
             ->with([
                 'quiz' => fn ($query) => $query
+                    ->withTrashed()
                     ->withCount('questions')
                     ->with(['entity' => function (MorphTo $morphTo) {
-                        $morphTo->morphWith([
-                            'lms_product_items' => ['product'],
+                        $morphTo->constrain([
+                            $morphTo->getModel()->mapMorphClass('lms_product_items') => function ($query) {
+                                $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
+                            },
                         ]);
                     }]),
                 'user'
             ])
             ->paginate();
+
+        dd($answersheets[0]['entity']);
 
         $answersheets = AnswersheetListTransformer::collection($request, $answersheets);
 
@@ -71,8 +76,10 @@ class AnswersheetController
             ->with([
                 'quiz' => fn ($query) => $query
                     ->with(['entity' => function (MorphTo $morphTo) {
-                        $morphTo->morphWith([
-                            'lms_product_items' => ['product'],
+                        $morphTo->constrain([
+                            $morphTo->getModel()->mapMorphClass('lms_product_items') => function ($query) {
+                                $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
+                            },
                         ]);
                     }, 'questions']),
                 'user',
