@@ -58,11 +58,11 @@ enum TaskDateRange: string
                 verta()->endWeek()->toCarbon()->format('YmdHis'),
             ]),
             self::NextSevenDays => implode(DateRange::DATE_SEPARATOR, [
-                now()->startOfDay()->format('YmdHis'),
+                now()->subMonths(2)->startOfDay()->format('YmdHis'),
                 now()->addDays(7)->endOfDay()->format('YmdHis'),
             ]),
             self::NextThirtyDay => implode(DateRange::DATE_SEPARATOR, [
-                now()->startOfDay()->format('YmdHis'),
+                now()->subMonths(2)->startOfDay()->format('YmdHis'),
                 now()->addDays(30)->endOfDay()->format('YmdHis'),
             ]),
             self::DelayedForMoreThanSevenDays => implode(DateRange::DATE_SEPARATOR, [
