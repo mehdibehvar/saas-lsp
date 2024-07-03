@@ -20,7 +20,6 @@ namespace App\Core\Media\Enums;
 enum MediaCollectionEnum: string
 {
     case IMAGES    = 'images';
-
     case IMAGE     = 'image';
     case LOGO      = 'logo';
     case BANNER    = 'banner';
@@ -43,6 +42,7 @@ enum MediaCollectionEnum: string
     case ICON      = 'icon';
     case ICON_MULTIPLE_COLOR     = 'icon_multiple_color';
 
+    case CKEDITOR = 'ckeditor';
     public static function getValues(): array
     {
         return collect(self::cases())->map(static fn ($case) => $case->value)->toArray();

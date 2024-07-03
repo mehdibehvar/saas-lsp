@@ -19,10 +19,12 @@ namespace App\Core\Media\Services\Security\Cleaners;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\MediaTypeEnum;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Cleaners\RandomPixelCleanerService;
 use App\Core\Media\Utilities\MimeTypeManager;
 use enshrined\svgSanitize\Sanitizer;
 use Illuminate\Http\UploadedFile;
+use Symfony\Component\HttpFoundation\Response;
 
 class RandomPixelCleaner implements RandomPixelCleanerService
 {
@@ -60,7 +62,7 @@ class RandomPixelCleaner implements RandomPixelCleanerService
             'image/gif'  => imagecreatefromgif($filePath),
             'image/bmp'  => imagecreatefrombmp($filePath),
             'image/webp' => imagecreatefromwebp($filePath),
-            default      => throw new \Exception('Unsupported image format')
+            default      => throw new MediaSecurityExceptions('Unsupported image format', Response::HTTP_FORBIDDEN)
         };
 
         // Get the image dimensions
@@ -95,7 +97,7 @@ class RandomPixelCleaner implements RandomPixelCleanerService
             'image/gif'  => imagegif($image, $filePath),
             'image/bmp'  => imagebmp($image, $filePath),
             'image/webp' => imagewebp($image, $filePath),
-            default      => throw new \Exception('Unsupported image format')
+            default      => throw new MediaSecurityExceptions('Unsupported image format', Response::HTTP_FORBIDDEN)
         };
 
         // Free up memory

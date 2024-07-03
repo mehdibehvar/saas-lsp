@@ -19,8 +19,10 @@ namespace App\Core\Media\Services\Security\Validators;
 
 use AMWScan\Scanner;
 use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\AMWScannerValidatorService;
 use Carbon\Carbon;
+use Symfony\Component\HttpFoundation\Response;
 
 class AMWScannerValidator implements AMWScannerValidatorService
 {
@@ -45,7 +47,7 @@ class AMWScannerValidator implements AMWScannerValidatorService
         $report = $scanner->run($options);
 
         if (\count($report->removed)) {
-            throw new \Exception('File is not safe');
+            throw new MediaSecurityExceptions('File is not safe', Response::HTTP_FORBIDDEN);
         }
     }
 

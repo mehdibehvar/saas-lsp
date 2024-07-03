@@ -20,6 +20,7 @@ namespace App\Exceptions;
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\Exceptions\MediaExceptions;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Helpers\ResponseBuilder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
@@ -98,7 +99,8 @@ class Handler extends ExceptionHandler
             $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
             $e instanceof ValidateException => $this->handleValidateException($request, $e),
             $e instanceof ValidationException => $this->handleValidationException($request, $e),
-            $e instanceof MediaExceptions => $this->handleMediaException($request, $e),
+            $e instanceof MediaExceptions
+            || $e instanceof MediaSecurityExceptions => $this->handleMediaException($request, $e),
             $e instanceof NotFoundHttpException
             && $request->is('api/*') => $this->handleHttpNotFoundException(),
             $e instanceof ModelNotFoundException
@@ -173,7 +175,7 @@ class Handler extends ExceptionHandler
      * @param MediaExceptions $exception
      * @return HttpJsonResponse|RedirectResponse
      */
-    protected function handleMediaException(Request $request, MediaExceptions $exception):
+    protected function handleMediaException(Request $request, MediaExceptions|MediaSecurityExceptions $exception):
     HttpJsonResponse|RedirectResponse
     {
 

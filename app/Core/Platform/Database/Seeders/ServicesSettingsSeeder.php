@@ -626,6 +626,16 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'نوع فایل های مجاز برای آپلود مدیا',
             'value' => json_encode($supportMimeTypes),
         ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::CKEDITOR->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای ckeditor',
+            'value' => json_encode(array_merge($imageMimeTypes, $videoMimeTypes, $audioMimeTypes)),
+        ]);
     }
 
     public function seedPositionMediaSettings(): void
