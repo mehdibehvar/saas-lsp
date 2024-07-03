@@ -19,8 +19,10 @@ namespace App\Core\Media\Services\Security\Validators;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\MediaTypeEnum;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\GetImageSizeValidatorService;
 use App\Core\Media\Utilities\MimeTypeManager;
+use Symfony\Component\HttpFoundation\Response;
 
 class GetImageSizeValidator implements GetImageSizeValidatorService
 {
@@ -37,7 +39,7 @@ class GetImageSizeValidator implements GetImageSizeValidatorService
                 $imageSize = getimagesize($fileSecurityDTO->getFilePath());
 
                 if (false === $imageSize) {
-                    throw new \Exception('File is not an image');
+                    throw new MediaSecurityExceptions('File is not an image', Response::HTTP_FORBIDDEN);
                 }
             }
         }

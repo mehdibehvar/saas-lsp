@@ -96,6 +96,6 @@ class MimeTypeManager
             return collect($defaultMimeTypes);
         }
 
-        return collect(json_decode(setting('media_position_mime_types_' . $position->id, $defaultMimeTypes)));
+        return collect(json_decode(setting('media_position_mime_types_' . $position->id, '')) ?? $defaultMimeTypes);
     }
 }

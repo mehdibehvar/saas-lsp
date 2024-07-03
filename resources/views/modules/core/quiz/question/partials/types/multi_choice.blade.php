@@ -11,7 +11,7 @@
                 @foreach ($question->payload['options'] as $key => $option)
                     <div class="col-12 option">
                         <div class="input-group">
-                            <label class="sm">گزینه {{ $key }}</label>
+                            <label class="sm">گزینه {{ $key + 1 }}</label>
                             <input type="text" name="payload[options][{{ $key }}][text]"
                                 value="{{ $option['text'] ?? '' }}">
                             <input type="hidden" class="is-correct" name="payload[options][{{ $key }}][is_correct]"
@@ -25,10 +25,10 @@
                     </div>
                 @endforeach
             @else
-                @foreach (range(1, 4) as $i)
+                @foreach (range(0, 3) as $i)
                     <div class="col-12 option ">
                         <div class="input-group">
-                            <label class="sm">گزینه {{ $i }}</label>
+                            <label class="sm">گزینه {{ $i + 1 }}</label>
                             <input type="text" name="payload[options][{{ $i }}][text]" value="">
                             <input type="hidden" class="is-correct" name="payload[options][{{ $i }}][is_correct]"
                                 value="0">

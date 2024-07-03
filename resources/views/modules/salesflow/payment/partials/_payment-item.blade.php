@@ -32,7 +32,7 @@
 
             @if($payment->status->isPaid() && $payment->gateway->isSnapPay())
                 <div class="mt-3">
-                    <button class="btn-danger" type="button" data-jsc="ajax-request" data-after-success="refresh"
+                    <button class="btn-danger" type="button" data-jsc="ajax-request" data-after-success="refresh" data-confirm="1"
                             data-ajax='{"route":"{{ safe_route('salesflow.payment.cancelSnapPay', ['payment' => $payment->id]) }}"}'>
                         لغو پرداخت اقساطی
                     </button>

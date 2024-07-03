@@ -26,7 +26,7 @@ class QuizController
             ->type($request->type)
             ->product($request->product_id)
             ->accessMine(Auth::user())
-            ->with('entity.product')
+            ->with(['entity' => fn ($query) => $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()])])
             ->withCount([
                 'questions',
                 'answersheets',

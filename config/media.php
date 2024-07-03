@@ -4,6 +4,7 @@ return [
     'default_driver' => env('MEDIA_DEFAULT_DRIVER', 'media-library'),
 
     'memory_limit' => env('MEDIA_MEMORY_LIMIT', '512M'),
+    'max_execution_time' => env('MEDIA_MAX_EXECUTION_TIME', '600'),
 
     'mime_types' => [
         'documents' => [

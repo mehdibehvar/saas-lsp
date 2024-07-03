@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Media\Services\Security\Validators;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\NullByteInFileNameValidatorService;
+use Symfony\Component\HttpFoundation\Response;
 
 class NullByteInFileNameValidator implements NullByteInFileNameValidatorService
 {
@@ -34,7 +36,7 @@ class NullByteInFileNameValidator implements NullByteInFileNameValidatorService
 
         $nullBytes->each(static function ($nullByte) use ($fileName): void {
             if (str_contains($fileName, $nullByte)) {
-                throw new \Exception('File is not safe');
+                throw new MediaSecurityExceptions('File is not safe', Response::HTTP_FORBIDDEN);
             }
         });
     }

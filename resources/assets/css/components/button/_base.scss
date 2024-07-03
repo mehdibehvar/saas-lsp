@@ -63,6 +63,23 @@ button,
         }
     }
 
+    &.xs {
+        padding: var(--btn-padding-xs);
+        font-size: var(--btn-font-size-xs);
+        line-height: var(--btn-line-height-xs);
+        font-weight: var(--btn-font-weight-xs);
+        img.icon{
+            width: var(--btn-font-size-xs);
+            height: var(--btn-font-size-xs);
+        }
+
+        &.icon,
+        i,
+        .icon {
+            font-size: var(--btn-icon-font-size-xs);
+        }
+    }
+
     &.rounded {
         border-radius: 50px;
     }

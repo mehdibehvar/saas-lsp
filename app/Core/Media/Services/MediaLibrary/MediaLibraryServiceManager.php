@@ -518,5 +518,6 @@ class MediaLibraryServiceManager implements MediaService
     private function setMediaConfig(): void
     {
         ini_set('memory_limit', config('media.memory_limit'));
+        ini_set('max_execution_time', config('media.max_execution_time'));
     }
 }

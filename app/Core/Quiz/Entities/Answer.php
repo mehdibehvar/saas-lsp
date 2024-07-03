@@ -93,7 +93,7 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
         }
 
         if (!is_null($point) && $this->question->type->needToBeCorrection()) {
-            $earnPercent = ($point * 100) / $this->question->max_point;
+            $earnPercent = $point > 0 ? ($point * 100) / $this->question->max_point : 0;
 
             if ($earnPercent >= $this::MIN_PERCENT_CORRECT) {
                 $this->status = AnswerStatus::Correct;

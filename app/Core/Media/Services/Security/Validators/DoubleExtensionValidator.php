@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Media\Services\Security\Validators;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
+use App\Core\Media\Exceptions\MediaSecurityExceptions;
 use App\Core\Media\Services\Contracts\Security\Validators\DoubleExtensionValidatorService;
+use Symfony\Component\HttpFoundation\Response;
 
 class DoubleExtensionValidator implements DoubleExtensionValidatorService
 {
@@ -33,7 +35,7 @@ class DoubleExtensionValidator implements DoubleExtensionValidatorService
 
         // Check if there are more than two parts (indicating double extension)
         if (\count($parts) > 2) {
-            throw new \Exception('File has double extension');
+            throw new MediaSecurityExceptions('File has double extension', Response::HTTP_FORBIDDEN);
         }
 
         return true;
