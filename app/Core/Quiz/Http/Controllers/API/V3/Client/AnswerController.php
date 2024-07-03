@@ -11,6 +11,7 @@ use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 class AnswerController extends BaseClientAPIController
@@ -53,7 +54,7 @@ class AnswerController extends BaseClientAPIController
                 $request->answer
             );
         } catch (QuizExceptions $exception) {
-            return $this->response->failed($exception->getMessage());
+            return $this->response->failed($exception->getMessage(), Response::HTTP_BAD_REQUEST);
         }
 
         return $this->response->success($this->transformer->transformOne($answer)->toArray());
