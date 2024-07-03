@@ -33,7 +33,7 @@ class ProductMetaTransformer extends BaseTransformer
             'slogan' => $meta['slogan'] ?? '',
             'banner_url' => $product->banner_url ? $imageTransformer->transform($product->banner_url) : null,
             'catalogue_url' => $product->catalogue_url ? $imageTransformer->transform($product->catalogue_url) : null,
-            'intro_video' => $product->intro_video ?? null,
+            'intro_video' => $product->intro_video ? ['url' => $product->intro_video] : null,
             'demo_video_urls' => $meta['demo_video_urls'] ?? [],
             'review_rate_avg' => $meta['review_rate_avg'] ?? 0,
             'icon_multi_color' => $product->icon_multi_color ? $imageTransformer->transform($product->icon_multi_color) : null,
