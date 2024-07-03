@@ -164,7 +164,7 @@ const getCsrfToken = () => $("meta[name=_token]").attr("content");
 
 const updateSelectRelatedTo = (_this) => {
     const value = _this.val();
-    if (value === null) return;
+    if (value === null || value === undefined) return;
 
     const values = value.split(',');
     _this.parent().find('input[name=entity_type]').val(values[0]);
