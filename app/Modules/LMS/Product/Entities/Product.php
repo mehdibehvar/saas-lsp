@@ -332,7 +332,7 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function getBannerUrlAttribute(): string
     {
-        $banner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+        $banner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value);
         if ($banner) {
             return $banner;
         }
