@@ -4,8 +4,8 @@
             <span class="title t-title md">{{ $topic->title }}</span>
             @if($userCanEditTopics)
                 <div class="actions">
-                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
-                    <a href="#" class="btn-circle sm si-cross-r" data-jsc="modal#action-modal"
+                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r" data-tooltip="ویرایش تاپیک"></a>
+                    <a href="#" class="btn-circle sm si-trash-2-r" data-jsc="modal#action-modal" data-tooltip="حذف تاپیک"
                        data-modal='{"action":"{{ safe_route('okb.topic.delete', $topic->id) }}","backurl":"{{ safe_route('okb.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
                 </div>
             @endif
@@ -47,32 +47,6 @@
                 <a href="#" data-jsc="close-edit" class="btn-circle sm si-cross-r"></a>
             </div>
         </div>
-        <form method="post" class="w-100" action="{{ safe_route('okb.topic.update', $topic->id) }}"
-              data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
-            @csrf
-            <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-
-            <div class="row">
-                <div class="col-12">
-                    <div class="input">
-                        <input type="text" name="title" value="{{ $topic->title }}">
-                        <label>عنوان</label>
-                    </div>
-                </div>
-                <div class="col-12">
-                    <textarea name="content" class="mini-editor" id="content"
-                              rows="4">{!! $topic->content !!}</textarea>
-                </div>
-                <div class="col-lg-6 col-12">
-                    <label class="btn w-100 full position-relative">
-                        <i class="si-paperclip-r"></i> پیوست
-                        <input type="file" name="attachment" class="d-none">
-                    </label>
-                </div>
-                <div class="col-12">
-                    <button class="btn btn-sm btn-primary">ذخیره</button>
-                </div>
-            </div>
-        </form>
+        @relativeInclude('_okb-form')
     </div>
 </section>

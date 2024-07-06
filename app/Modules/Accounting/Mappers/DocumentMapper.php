@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Accounting\Mappers;
 
 use App\Modules\Accounting\DTOs\DocumentDto;
@@ -9,7 +24,7 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 
 class DocumentMapper
 {
-    public static function map(AccountingDocument $document, DocumentDto $data): AccountingDocument
+    public static function entityMap(AccountingDocument $document, DocumentDto $data): AccountingDocument
     {
         $payment = self::getPaymentPaid($data);
 
@@ -33,11 +48,12 @@ class DocumentMapper
     {
         return $data->item->cart->payments
             ->where('status', '=', PaymentStatus::PAID)
-            ->first();
+            ->first()
+        ;
     }
 
     private static function newDocId()
     {
-        return \random_int(10000, 99999);
+        return random_int(10000, 99999);
     }
 }

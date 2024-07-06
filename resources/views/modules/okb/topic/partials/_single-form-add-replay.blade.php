@@ -6,18 +6,18 @@
     @php
     $unique_id = create_unique_id();
     @endphp
-    <textarea name="content" id="content" rows="1"></textarea>
+    <textarea class="mini-editor" name="content" id="content" rows="1"></textarea>
     <div class="container-fluid">
         <div class="row align-items-center justify-content-between mt-4">
-            <div class="col-lg-4 col-sm-6 col-12 px-0 ps-2 ps-sm-0" id="app">
+            <div class="col-lg-4 col-sm-6 col-12 px-0 ps-2 ps-sm-0">
                 <v-uploader
                 :simple-uploader="true"
                 uploader-text="پیوست"
                 collection-name="document"
                 unique-id="{{$unique_id}}"
                 >
-
                 </v-uploader>
+                <input type="hidden" name="unique_id" value="{{ $unique_id }}">
             </div>
             <div class="col-lg-2 cil-md-3 col-sm-4 col-6 px-0 pe-2 pe-sm-0">
                 <button id="btnSendReply" class="btn-primary w-100">ارسال</button>

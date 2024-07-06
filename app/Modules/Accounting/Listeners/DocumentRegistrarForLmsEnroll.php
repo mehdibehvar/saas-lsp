@@ -91,7 +91,7 @@ class DocumentRegistrarForLmsEnroll
             amount: $amount
         );
         $data->description1 = sprintf('سند پرداخت %s', $this->item->entity_title);
-        $document           = DocumentMapper::map(new AccountingDocument(), $data);
+        $document           = DocumentMapper::entityMap(new AccountingDocument(), $data);
         $document->save();
 
         return $document;
@@ -144,7 +144,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->getGateway()?->getMorphClass();
         $data->entityId   = $this->getGateway()?->getKey();
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -163,7 +163,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->getUserMorphClass();
         $data->entityId   = $this->user->getKey();
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -182,7 +182,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->getUserMorphClass();
         $data->entityId   = $this->user->getKey();
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -201,7 +201,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->item->entity->getMorphClass();
         $data->entityId   = $this->item->entity_id;
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -218,7 +218,7 @@ class DocumentRegistrarForLmsEnroll
             debtorAmount  : 0
         );
         $data->paymentAt = $this->getVerifiedAt();
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -237,7 +237,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->getGateway()?->getMorphClass();
         $data->entityId   = $this->getGateway()?->id;
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -293,7 +293,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->getUserMorphClass();
         $data->entityId   = $teacher->id;
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save()
         ;
     }
@@ -313,7 +313,7 @@ class DocumentRegistrarForLmsEnroll
         $data->paymentAt  = $this->getVerifiedAt();
         $data->entityType = $this->getUserMorphClass();
         $data->entityId   = $teacher->id;
-        RecordMapper::map(new AccountingRecord(), $data)
+        RecordMapper::entityMap(new AccountingRecord(), $data)
             ->save();
     }
 }
