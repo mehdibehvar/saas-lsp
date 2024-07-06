@@ -36,6 +36,7 @@ emit('update:show', false);
               :hasUploadBtn="true"
               entityType="lms_product_items"
               :entityId="fieldId.toString()"
+              :upload-stream="1"
             />
           </div>
         </div>
