@@ -117,25 +117,14 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            {{-- <div class="col-12">
-                                <a class="hoverable" target="_blank" href="{{ $brand->logo }}" data-tooltip="دانلود فایل">
-                                    <img class="w-100 border-radius-base" src="{{ $brand->logo }}" alt="دانلود فایل">
-                                </a>
-                            </div> --}}
                             <div class="col-12">
                                 <div id="app">
-                                    <v-uploader :simple-uploader="true" thumb-class="full-width" :has-preview="true"
-                                        :has-drop-zone="false" clear-media="1" entity-type="core_brands" collection-name="logo"
+                                    <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width" :has-preview="true"
+                                        clear-media="1" entity-type="core_brands" collection-name="logo"
                                         entity-id="{{ $brand->id }}">
                                     </v-uploader>
                                 </div>
 
-                            </div>
-                            <div class="col-12">
-                                <a href="{{ $brand->logo }}" target="_blank" class="btn btn-success sm w-100">
-                                    <i class="si-folder-download"></i>
-                                    دانلود فایل
-                                </a>
                             </div>
                         </div>
                     </div>

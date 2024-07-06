@@ -145,7 +145,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
         } else {
             isLoading.value = false;
             uploadPercent.value = 0;
-            vtoast.error(res.message.text);
+            vtoast.error(res.message.text?res.message.text:messages.SOMETHING_WENT_WRONG);
             fileChoosed.value=false;
         }
     } catch (error) {
