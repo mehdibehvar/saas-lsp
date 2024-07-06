@@ -59,8 +59,6 @@ class AnswersheetController
             ])
             ->paginate();
 
-        dd($answersheets[0]['entity']);
-
         $answersheets = AnswersheetListTransformer::collection($request, $answersheets);
 
         return WebResponse::view(
