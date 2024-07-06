@@ -22,10 +22,16 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\General\Contracts\EntityValidator;
+use App\Modules\HLMS\Entities\Course;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Survey\Entities\Survey;
 use Illuminate\Support\Facades\Auth;
 
 class WorkflowFormValidator extends EntityValidator
 {
+    private const INVALID_PRODUCT = 'محصول انتخاب شده معتبر نمی باشد';
+
     public function rules(): array
     {
         $entity_type = $this->get('entity_type');
@@ -34,10 +40,11 @@ class WorkflowFormValidator extends EntityValidator
         /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
         $exists   = $entity_type ? "exists:{$entity_type},id" : '';
+        $validEntityTypeValues = implode(',', $this->getValidEntityTypeValues());
 
         return array_merge(
             [
-                'entity_type'     => 'nullable|string|in:lms_products,hlms_courses,shop_products,survey_answersheets',
+                'entity_type'     => "nullable|string|in:$validEntityTypeValues",
                 'entity_id'       => "nullable|numeric|{$exists}",
                 'full_name'       => 'required|string|max:128',
                 'mobile'          => 'required|mobile',
@@ -75,6 +82,13 @@ class WorkflowFormValidator extends EntityValidator
         //  return true;
         // }
 
+        $entityType = $this->get('entity_id');
+        if (!in_array($entityType, $this->getValidEntityTypeValues(), true)) {
+            $this->setError(self::INVALID_PRODUCT);
+
+            return true;
+        }
+
         $taskData             = new TaskDTO($this->get('full_name'), (string) $this->get('mobile'));
         $taskData->entityType = $this->get('entity_type');
         $taskData->entityId   = $this->get('entity_id');
@@ -93,5 +107,15 @@ class WorkflowFormValidator extends EntityValidator
         }
 
         return false;
+    }
+
+    private function getValidEntityTypeValues(): array
+    {
+        return [
+            (new Product())->getTable(),
+            (new ShopProduct())->getTable(),
+            (new Course())->getTable(),
+            (new Survey())->getTable(),
+        ];
     }
 }
