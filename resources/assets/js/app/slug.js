@@ -1,6 +1,8 @@
 export const slugNormalizer = function (slug) {
+    console.log(slug);
     return slug.toLowerCase()
-        .replace(/[-,\,,|,?,*,&,%,(,),!,@,#,^,$,_,\s]{1,}/g, '-');
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '-');
 };
 
 $(function() {
@@ -9,10 +11,10 @@ $(function() {
     });
 
     $(document).on('change', '.slugify, input[name=slug]', function (e) {
-        $(this).val($(this).val().replace(/^-+|-+$/gm, ''));
+        $(this).val(slugNormalizer($(this).val()));
     });
 
     $('.slugify, input[name=slug]').each(function (index, elm) {
-        $(elm).val(slugNormalizer($(elm).val()))
+        $(elm).val(slugNormalizer($(elm).val()));
     });
 });
