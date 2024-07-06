@@ -48,22 +48,6 @@ export const createIframe = (target, src) => {
     iframe.height = '1';
     target.append(iframe);
 }
-const handleMessageEvent = (e) => {
-    if (e.origin !== e.data.origin) {
-        return;
-    } else if (e.data.token) {
-        deleteTokenCookies()
-        Cookies.set("token", e.data.token);
-    }
-};
-
-export const addMessageEventListener = () => {
-    window.addEventListener('message', handleMessageEvent);
-};
-
-export const removeMessageEventListener = () => {
-    window.removeEventListener('message', handleMessageEvent);
-};
 
 export const  secondsToTimeFormat=(time)=> {
     const seconds=Math.floor(time);
