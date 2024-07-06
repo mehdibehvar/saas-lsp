@@ -10,7 +10,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>تنظیم بازه طیف</label>
-                <input type="number" class="max_range_ratingbar" name="payload[max_range]" min="3" max="10"
+                <input type="number" data-min-max-number class="max_range_ratingbar" name="payload[max_range]" min="3" max="10"
                        value="{{ $question->payload['max_range'] ?? 10 }}">
             </div>
         </div>
