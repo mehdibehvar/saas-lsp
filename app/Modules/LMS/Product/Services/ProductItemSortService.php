@@ -35,6 +35,10 @@ class ProductItemSortService
             }
         }
 
+        if (empty($productItemIdsSorted)) {
+            return;
+        }
+
         $ids = [];
         $cases = '';
         foreach ($productItemIdsSorted as $position => $id) {
