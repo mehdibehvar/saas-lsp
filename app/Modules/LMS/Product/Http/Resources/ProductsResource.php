@@ -19,19 +19,25 @@ class ProductsResource extends JsonResource
         // TODO: refactor and moved campaign data
         $campaignData = [];
         $finalPrice = $this->resource->price;
-//        if ($request->routeIs('api.lms.product.find')) {
-            $campaign = CampaignService::lazyLoadCampaign(
-                new Collection([$this->resource])
+        $campaign = CampaignService::lazyLoadCampaign(
+            new Collection([$this->resource])
+        );
+        if ($campaign->first()?->primaryCampaign) {
+            $campaignData = $campaign->first()->primaryCampaign;
+            $finalPrice = CouponUtility::applyOnPrice(
+                $this->resource->price,
+                $campaignData['coupon_type'],
+                $campaignData['coupon_value'],
             );
-            if ($campaign->first()?->primaryCampaign) {
-                $campaignData = $campaign->first()->primaryCampaign;
-                $finalPrice = CouponUtility::applyOnPrice(
-                    $this->resource->price,
-                    $campaignData['coupon_type'],
-                    $campaignData['coupon_value'],
-                );
-            }
-//        }
+        }
+
+        $meta = $this->meta;
+        $meta['banner_url']['url'] = $this->banner_url;
+        $meta['banner_url']['title'] = $this->banner_url_title;
+        $meta['intro_video']['url'] = $this->intro_video;
+        $meta['intro_video']['title'] = $this->intro_video_title;
+        $meta['icon_multi_color'] = $this->icon_multi_color;
+        $meta['icon_single_color'] = $this->icon_single_color;
 
         return [
             'id' => $this->id,
@@ -65,7 +71,7 @@ class ProductsResource extends JsonResource
             'use_streaming' => $this->use_streaming,
             'sale_days' => $this->sale_days,
             'cycle_days' => $this->cycle_days,
-            'meta' => $this->meta,
+            'meta' => $meta,
             'seo' => $this->seo,
             'community_id' => $this->community_id,
             'creator_id' => $this->creator_id,
