@@ -5,10 +5,8 @@ const TARGET_ELEMENTS_NOT_FOUND = 'Target elements not found.';
 export const toggleClass = function (element, target, className) {
     element = getElement(element);
     if (!element) return logError(ELEMENT_NOT_FOUND);
-
     const targetElements = getTargetElements(element, target);
     if (targetElements === null) return;
-
     targetElements.forEach(elem => _toggleClass(elem, className));
 };
 

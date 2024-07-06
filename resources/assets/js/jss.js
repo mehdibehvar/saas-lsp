@@ -79,5 +79,3 @@ window.toggleClass = toggleClass;
 window.setQueryParam = setQueryParam;
 window.startDisableTimer=startDisableTimer;
 window.showModalWithIframe=showModalWithIframe;
-window.addClass=addClass;
-window.removeClass=removeClass;
