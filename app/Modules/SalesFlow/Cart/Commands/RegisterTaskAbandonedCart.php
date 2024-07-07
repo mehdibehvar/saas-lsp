@@ -93,7 +93,7 @@ class RegisterTaskAbandonedCart extends Command
         $this->cartRepo
             ->chunk(15, function ($results, $page) use ($workflow): void {
                 foreach ($results as $cart) {
-                    if (! $this->createTaskForAbandonedCart($cart)) {
+                    if (! $this->createTaskForAbandonedCart($cart, $workflow)) {
                         continue;
                     }
 
