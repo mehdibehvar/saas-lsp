@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section class="parent pb-5">
             <div class="row d-lg-none">
                 <div class="col-12 d-inline-flex justify-content-between">

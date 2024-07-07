@@ -18,12 +18,15 @@ declare(strict_types = 1);
 namespace App\Modules\OKB\Entities;
 
 use App\Core\General\Services\Like\Casts\LikesLogCast;
+use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\SuperType\Entities\SuperType;
+use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\OKB\Database\factories\OKBTopicFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -32,21 +35,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property int         $id
- * @property int         $creator_id
- * @property string      $super_type_id
- * @property string      $title
- * @property string      $content
- * @property string      $entity_type
- * @property int         $entity_id
- * @property int         $is_public
- * @property int         $views
- * @property int         $likes
- * @property json        $likes_log
- * @property array       $meta
- * @property null|Carbon $created_at
- * @property null|Carbon $updated_at
- * @property null|Carbon $deleted_at
+ * @property int            $id
+ * @property int            $creator_id
+ * @property string         $super_type_id
+ * @property string         $title
+ * @property string         $content
+ * @property string         $entity_type
+ * @property int            $entity_id
+ * @property int            $is_public
+ * @property int            $views
+ * @property int            $likes
+ * @property LikesLogObject $likes_log
+ * @property array          $meta
+ * @property null|Carbon    $created_at
+ * @property null|Carbon    $updated_at
+ * @property null|Carbon    $deleted_at
  *
  * relations
  * @property HasMany|OKBReply[] $replies
@@ -57,6 +60,7 @@ use Illuminate\Support\Carbon;
 class OKBTopic extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
+    use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
 
@@ -118,6 +122,19 @@ class OKBTopic extends BaseModel implements HasCoreMedia
         return Attribute::make(
             get: function (): int {
                 return $this->replies->count();
+            },
+        );
+    }
+
+    protected function entityTitle(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return 'نامشخص';
+                }
+
+                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
             },
         );
     }

@@ -29,10 +29,11 @@ use App\Core\Term\Entities\Term;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\OKB\Http\Filters\OKBTopicsFilter;
-use App\Modules\OKB\Validators\OKBTopicValidator;
+use App\Modules\OKB\Http\Requests\CreateOKBTopicRequest;
+use App\Modules\OKB\Http\Requests\UpdateOKBTopicRequest;
+use App\Modules\OKB\Mappers\OKBTopicMapper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class OKBTopicController
 {
@@ -65,7 +66,12 @@ class OKBTopicController
 
         return WebResponse::view(
             'modules.okb.topic.list',
-            compact('topics', 'customTypes', 'userCanAuthorTopics', 'userCanReadTopics')
+            compact(
+                'topics',
+                'customTypes',
+                'userCanAuthorTopics',
+                'userCanReadTopics',
+            )
         );
     }
 
@@ -79,25 +85,41 @@ class OKBTopicController
             $reply->document = $reply->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
         });
 
-        $userCanEditTopics = has_min_access(RoleLevel::Editor, 'topic', $user);
-        if (!$userCanEditTopics) {
-            return WebResponse::view(
-                'modules.okb.topic.screen',
-                compact('topic', 'userCanEditTopics', 'user')
-            );
+        $userCanEditTopics = has_min_access(RoleLevel::Editor, 'okb', $user);
+        $relatedTopics     = [];
+        if ($userCanEditTopics) {
+            $relatedTopics = OKBTopic::query()
+                ->where('id', '!=', $topic->id)
+                ->where('entity_type', '=', $topic->entity?->getMorphClass())
+                ->where('entity_id', '=', $topic->entity->id ?? null)
+                ->select(['id', 'title', 'likes'])
+                ->orderByDesc('updated_at')
+                ->limit(5)
+                ->get()
+            ;
         }
 
-        $relatedTopics = OKBTopic::query()
-            ->where('id', '!=', $topic->id)
-            ->where('entity_type', '=', $topic->entity?->getMorphClass())
-            ->where('entity_id', '=', $topic->entity->id ?? null)
-            ->select(['id', 'title', 'likes'])
-            ->orderByDesc('updated_at')
-            ->limit(5)
+        $customTypes = SuperType::query()
+            ->where('entity_type', '=', (new OKBTopic())->getMorphClass())
             ->get()
         ;
+        $categories = Term::query()
+            ->where('module', '=', 'OKBTopic')
+            ->get()
+        ;
+        $topicCategory = $topic->categories()->first();
 
-        return WebResponse::view('modules.okb.topic.screen', compact('topic', 'relatedTopics'));
+        return WebResponse::view(
+            'modules.okb.topic.screen',
+            compact(
+                'topic',
+                'relatedTopics',
+                'userCanEditTopics',
+                'customTypes',
+                'categories',
+                'topicCategory',
+            )
+        );
     }
 
     public function add()
@@ -117,51 +139,63 @@ class OKBTopicController
         );
     }
 
-    public function createOrUpdate(Request $request, OKBTopic $topic)
+    public function create(CreateOKBTopicRequest $request)
     {
-        $topicValidator = OKBTopicValidator::validateOrFail($request->all());
-        $user           = Auth::user();
-        $data           = $topicValidator->only([
-            'entity_type', 'entity_id', 'title',
-            'content', 'is_public', 'section',
-            'super_type', 'unique_id',
-        ]);
-
-        if (!$topic->exists) {
-            $topic->creator()->associate($user);
-        }
-
-        if (!$topic->exists && isset($data['entity_type'])) {
-            $entity = DB::table($data['entity_type'])->find($data['entity_id']);
-            $topic->entity()->associate($entity);
-        }
-
-        $topic->super_type_id = $data['super_type'] ?? $topic->super_type_id;
-        $topic->entity_type   = $data['entity_type'];
-        $topic->entity_id     = $data['entity_id'];
-        $topic->title         = $data['title'];
-        $topic->content       = $data['content'];
-        $topic->is_public     = (bool) ($data['is_public'] ?? 0);
+        $topicData = OKBTopicMapper::requestMap($request, Auth::user());
+        $topic     = OKBTopicMapper::entityMap(new OKBTopic(), $topicData);
         $topic->save();
+        $topic->categories()->sync($topicData->categoryId);
 
-        if (isset($data['unique_id'])) {
+        if (null !== $request->get('unique_id')) {
             $this->mediaService->assignToModel(
                 new AssignMediaToModelDTO(
-                    uniqueId: $data['unique_id'],
-                    entityId: $topic->id,
+                    uniqueId  : $request->get('unique_id'),
+                    entityId  : $topic->id,
                     entityType: $topic->getMorphClass()
                 )
             );
         }
 
-        return JsonResponse::success('تاپیک با موفقیت ذخیره شد');
+        return JsonResponse::success(
+            'تاپیک با موفقیت ذخیره شد',
+            [
+                'backUrl' => safe_route('okb.topic.screen', $topic->id),
+            ]
+        );
+    }
+
+    public function update(UpdateOKBTopicRequest $request, OKBTopic $topic)
+    {
+        $topicData = OKBTopicMapper::requestMap($request, Auth::user());
+        $topic     = OKBTopicMapper::entityMap($topic, $topicData);
+        $topic->save();
+        $topic->categories()->sync($topicData->categoryId);
+
+        if (null !== $request->get('unique_id')) {
+            $this->mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId  : $request->get('unique_id'),
+                    entityId  : $topic->id,
+                    entityType: $topic->getMorphClass()
+                )
+            );
+        }
+
+        return JsonResponse::success(
+            'تاپیک با موفقیت ذخیره شد',
+            [
+                'backUrl' => safe_route('okb.topic.screen', $topic->id),
+            ]
+        );
     }
 
     public function delete(OKBTopic $topic)
     {
         $topic->delete();
 
-        return JsonResponse::success("تاپیک {$topic->title} حذف شد.");
+        return JsonResponse::success(
+            sprintf('تاپیک %s با موفقیت حذف شد.', $topic->title),
+        );
     }
 
     public function close(OKBTopic $topic)

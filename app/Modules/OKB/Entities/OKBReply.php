@@ -1,18 +1,31 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\OKB\Entities;
 
+use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Traits\HasAttachment;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Services\Like\Casts\LikesLogCast;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\OKB\Database\factories\OKBReplyFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -20,19 +33,20 @@ use Illuminate\Support\Carbon;
  * @property int $replier_id
  * @property int $okb_topic_id
  * @property string content
- * @property int $likes
+ * @property int            $likes
  * @property LikesLogObject $likesLog
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property Carbon|null deleted_at
+ * @property null|Carbon    $created_at
+ * @property null|Carbon    $updated_at
+ * @property null|Carbon deleted_at
  *
  * relations
  * @property OKBTopic $topic
- * @property User $replier
+ * @property User     $replier
  */
 class OKBReply extends BaseModel implements HasCoreMedia
 {
-    use InteractsWithCoreMedia, HasFactory;
+    use HasFactory;
+    use InteractsWithCoreMedia;
 
     protected $table = 'okb_replies';
 
@@ -47,9 +61,9 @@ class OKBReply extends BaseModel implements HasCoreMedia
         return OKBReplyFactory::new();
     }
 
-    public static function new(OKBTopic $topic, User $replier, string $content): OKBReply
+    public static function new(OKBTopic $topic, User $replier, string $content): self
     {
-        $reply = new self;
+        $reply          = new self();
         $reply->content = $content;
         $reply->topic()->associate($topic);
         $reply->replier()->associate($replier);
@@ -68,13 +82,13 @@ class OKBReply extends BaseModel implements HasCoreMedia
         return $this->belongsTo(OKBTopic::class, 'okb_topic_id');
     }
 
-    public function isCreatedBy(User $user):bool
+    public function isCreatedBy(User $user): bool
     {
-        return $user->id == $this->replier_id;
+        return $user->id === $this->replier_id;
     }
 
-//    public function getModuleName(): string
-//    {
-//        return 'okb';
-//    }
+    //    public function getModuleName(): string
+    //    {
+    //        return 'okb';
+    //    }
 }

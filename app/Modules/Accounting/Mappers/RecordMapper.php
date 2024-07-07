@@ -22,7 +22,7 @@ use App\Modules\Accounting\Entities\AccountingRecord;
 
 class RecordMapper
 {
-    public static function map(AccountingRecord $record, RecordDto $data): AccountingRecord
+    public static function entityMap(AccountingRecord $record, RecordDto $data): AccountingRecord
     {
         $record->document_id     = $data->document->id;
         $record->account_id      = $data->accountId;

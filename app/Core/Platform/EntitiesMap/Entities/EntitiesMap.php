@@ -89,8 +89,12 @@ class EntitiesMap extends BaseModel
         return self::getMap()[$tableName] ?? null;
     }
 
-    public static function getEntity($entityType, $entityId): ?Model
+    public static function getEntity(?string $entityType, ?int $entityId): ?Model
     {
+        if (null === $entityType && null === $entityId) {
+            return null;
+        }
+
         $modelNamespace = self::getNamespaceModel($entityType);
         if (!$modelNamespace || !method_exists($modelNamespace, 'query')) {
             return null;
