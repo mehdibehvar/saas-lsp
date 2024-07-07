@@ -1,5 +1,3 @@
-import Cookies from "js-cookie";
-import { deleteTokenCookies } from "./logout";
 
 export const formatSizeUnits = (bytes) => {
     if (bytes >= 1073741824) {
@@ -31,7 +29,8 @@ export const generateRandomString = () => {
     return randomString;
 };
 
-export const postData = (iframe, data, target) => {
+export const postData = (iframe,data,target) => {
+    console.log("postData:",data,target);
     if (iframe) {
         iframe.contentWindow.postMessage(data, target);
     } else {
