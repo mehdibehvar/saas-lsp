@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace Database\Seeders;
 
+use App\Core\Access\Database\Seeders\UpdateUserPermissionsSeeder;
 use App\Core\Access\Entities\Role;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
@@ -63,6 +64,7 @@ class ProductionSeeder extends Seeder
         $this->call([
             PositionSeeder::class,
             UsersSeeder::class,
+            UpdateUserPermissionsSeeder::class
         ]);
 
         $this->call([
