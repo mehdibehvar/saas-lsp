@@ -9,3 +9,4 @@ import './app/dashboard/wizard';
 import './app/dashboard/lis-row';
 import './app/dashboard/drawer-section';
 import './app/dashboard/replace-value';
+import './app/dashboard/validator-min-max-number';
