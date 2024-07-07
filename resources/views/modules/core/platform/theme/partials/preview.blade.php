@@ -11,6 +11,7 @@
                 <div style="background: var(--primary-5)">۵</div>
                 <div style="background: var(--primary-7)">۷</div>
                 <div style="background: var(--primary-10)">۱۰</div>
+                <div style="background: var(--primary-13)">۱۳</div>
                 <div style="background: var(--primary-15)">۱۵</div>
                 <div style="background: var(--primary-20)">۲۰</div>
                 <div style="background: var(--primary-30)">۳۰</div>
@@ -19,6 +20,7 @@
                 <div style="background: var(--primary-60)">۶۰</div>
                 <div style="background: var(--primary-70)">۷۰</div>
                 <div style="background: var(--primary-85)">۸۵</div>
+                <div style="background: var(--primary-90)">۹۰</div>
             </div>
         </div>
     </div>
@@ -34,6 +36,7 @@
                 <div style="background: var(--secondary-5)">۵</div>
                 <div style="background: var(--secondary-7)">۷</div>
                 <div style="background: var(--secondary-10)">۱۰</div>
+                <div style="background: var(--secondary-13)">۱۳</div>
                 <div style="background: var(--secondary-15)">۱۵</div>
                 <div style="background: var(--secondary-20)">۲۰</div>
                 <div style="background: var(--secondary-30)">۳۰</div>
@@ -42,6 +45,7 @@
                 <div style="background: var(--secondary-60)">۶۰</div>
                 <div style="background: var(--secondary-70)">۷۰</div>
                 <div style="background: var(--secondary-85)">۸۵</div>
+                <div style="background: var(--secondary-90)">۹۰</div>
             </div>
         </div>
     </div>
@@ -57,6 +61,7 @@
                 <div style="background: var(--success-5)">۵</div>
                 <div style="background: var(--success-7)">۷</div>
                 <div style="background: var(--success-10)">۱۰</div>
+                <div style="background: var(--success-13)">۱۳</div>
                 <div style="background: var(--success-15)">۱۵</div>
                 <div style="background: var(--success-20)">۲۰</div>
                 <div style="background: var(--success-30)">۳۰</div>
@@ -65,6 +70,7 @@
                 <div style="background: var(--success-60)">۶۰</div>
                 <div style="background: var(--success-70)">۷۰</div>
                 <div style="background: var(--success-85)">۸۵</div>
+                <div style="background: var(--success-90)">۹۰</div>
             </div>
         </div>
     </div>
@@ -80,6 +86,7 @@
                 <div style="background: var(--warning-5)">۵</div>
                 <div style="background: var(--warning-7)">۷</div>
                 <div style="background: var(--warning-10)">۱۰</div>
+                <div style="background: var(--warning-13)">۱۳</div>
                 <div style="background: var(--warning-15)">۱۵</div>
                 <div style="background: var(--warning-20)">۲۰</div>
                 <div style="background: var(--warning-30)">۳۰</div>
@@ -88,6 +95,7 @@
                 <div style="background: var(--warning-60)">۶۰</div>
                 <div style="background: var(--warning-70)">۷۰</div>
                 <div style="background: var(--warning-85)">۸۵</div>
+                <div style="background: var(--warning-90)">۹۰</div>
             </div>
         </div>
     </div>
@@ -103,6 +111,7 @@
                 <div style="background: var(--danger-5)">۵</div>
                 <div style="background: var(--danger-7)">۷</div>
                 <div style="background: var(--danger-10)">۱۰</div>
+                <div style="background: var(--danger-13)">۱۳</div>
                 <div style="background: var(--danger-15)">۱۵</div>
                 <div style="background: var(--danger-20)">۲۰</div>
                 <div style="background: var(--danger-30)">۳۰</div>
@@ -111,6 +120,7 @@
                 <div style="background: var(--danger-60)">۶۰</div>
                 <div style="background: var(--danger-70)">۷۰</div>
                 <div style="background: var(--danger-85)">۸۵</div>
+                <div style="background: var(--danger-90)">۹۰</div>
             </div>
         </div>
     </div>
