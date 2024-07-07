@@ -44,7 +44,7 @@ class WorkflowFormValidator extends EntityValidator
 
         return array_merge(
             [
-                'entity_type'     => "nullable|string|in:$validEntityTypeValues",
+                'entity_type'     => "nullable|string|in:{$validEntityTypeValues}",
                 'entity_id'       => "nullable|numeric|{$exists}",
                 'full_name'       => 'required|string|max:128',
                 'mobile'          => 'required|mobile',
@@ -82,7 +82,7 @@ class WorkflowFormValidator extends EntityValidator
         //  return true;
         // }
 
-        $entityType = $this->get('entity_id');
+        $entityType = $this->get('entity_type');
         if (!in_array($entityType, $this->getValidEntityTypeValues(), true)) {
             $this->setError(self::INVALID_PRODUCT);
 
@@ -90,7 +90,7 @@ class WorkflowFormValidator extends EntityValidator
         }
 
         $taskData             = new TaskDTO($this->get('full_name'), (string) $this->get('mobile'));
-        $taskData->entityType = $this->get('entity_type');
+        $taskData->entityType = $entityType;
         $taskData->entityId   = $this->get('entity_id');
         $taskData->email      = $this->get('email');
 
@@ -112,10 +112,10 @@ class WorkflowFormValidator extends EntityValidator
     private function getValidEntityTypeValues(): array
     {
         return [
-            (new Product())->getTable(),
-            (new ShopProduct())->getTable(),
-            (new Course())->getTable(),
-            (new Survey())->getTable(),
+            (new Product())->getMorphClass(),
+            (new ShopProduct())->getMorphClass(),
+            (new Course())->getMorphClass(),
+            (new Survey())->getMorphClass(),
         ];
     }
 }
