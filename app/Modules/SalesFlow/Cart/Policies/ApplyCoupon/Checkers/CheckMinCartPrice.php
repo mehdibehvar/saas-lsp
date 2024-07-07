@@ -36,6 +36,6 @@ class CheckMinCartPrice extends ApplyChecker
             );
         }
 
-        return parent::handle($user, $coupon, $cart);
+        return parent::check($user, $coupon, $cart);
     }
 }

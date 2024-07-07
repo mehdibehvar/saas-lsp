@@ -33,6 +33,6 @@ class CheckCartBelongsToUser extends ApplyChecker
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
-        return parent::handle($user, $coupon, $cart);
+        return parent::check($user, $coupon, $cart);
     }
 }

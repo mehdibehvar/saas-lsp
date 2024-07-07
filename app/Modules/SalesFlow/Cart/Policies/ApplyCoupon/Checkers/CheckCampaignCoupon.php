@@ -33,14 +33,14 @@ class CheckCampaignCoupon extends ApplyChecker
     public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
     {
         if (!$this->isCampaignCoupon($coupon)) {
-            return parent::handle($user, $coupon, $cart);
+            return parent::check($user, $coupon, $cart);
         }
 
         if (!$this->isMarketingModuleActive() || !$this->isCampaignActive($coupon)) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
-        return parent::handle($user, $coupon, $cart);
+        return parent::check($user, $coupon, $cart);
     }
 
     private function isCampaignCoupon(Coupon $coupon): bool

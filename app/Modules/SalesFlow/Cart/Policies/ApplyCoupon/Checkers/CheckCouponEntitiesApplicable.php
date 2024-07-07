@@ -37,7 +37,7 @@ class CheckCouponEntitiesApplicable extends ApplyChecker
             );
         }
 
-        return parent::handle($user, $coupon, $cart);
+        return parent::check($user, $coupon, $cart);
     }
 
     private function isCouponApplicableToEntities(Coupon $coupon, Cart $cart): bool
