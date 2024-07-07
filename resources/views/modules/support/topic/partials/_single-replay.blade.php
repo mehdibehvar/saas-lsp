@@ -4,8 +4,8 @@
             <span class="title t-title md">{{ $topic->title }}</span>
             @if($userCanEditTopics)
                 <div class="actions">
-                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
-                    <a href="#" class="btn-circle sm si-cross-r" data-jsc="modal#action-modal"
+                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r" data-tooltip="ویرایش تاپیک"></a>
+                    <a href="#" class="btn-circle sm si-trash-2-r" data-jsc="modal#action-modal" data-tooltip="حذف تاپیک"
                        data-modal='{"action":"{{ safe_route('support.topic.delete', $topic->id) }}","backurl":"{{ safe_route('support.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
                 </div>
             @endif

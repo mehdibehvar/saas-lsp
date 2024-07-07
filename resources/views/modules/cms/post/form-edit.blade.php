@@ -15,11 +15,11 @@
                 <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
                 <div class="row d-lg-none">
                     <div class="col-12 d-flex align-items-center">
-                        <button class="btn-success sm me-2">
+                        <button type="submit" class="btn-success sm me-2">
                             <i class="si-check-circle d-none d-sm-inline-flex"></i>
                             ذخیره
                         </button>
-                        <button class="btn-circle sm si-filter-2 me-2 filter-btn drawer-section-btn"></button>
+                        <button type="button" class="btn-circle sm si-filter-2 me-2 filter-btn drawer-section-btn"></button>
                     </div>
                 </div>
                 <section>
@@ -110,7 +110,7 @@
                         </div>
                     </a>
                 </div>
-                <div class="content padding-x tab-content active" data-jsc="tabs">
+                <div class="content padding-x tab-content active">
                     @relativeInclude('partials._seo-tab')
                 </div>
                 <div class="content tab-content padding">

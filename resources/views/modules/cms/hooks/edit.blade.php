@@ -142,6 +142,7 @@
                             <div class="col-12">
                                 <v-uploader
                                     :simple-uploader="true"
+                                    :show-download-btn="true"
                                     collection-name="document"
                                     :has-preview="true"
                                     thumb-class="full-width"
@@ -149,15 +150,6 @@
                                     entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
-                            @if (!empty($transformer['hook']->file))
-                                <div class="col-12">
-                                    <a href="{{ $transformer['hook']->file }}"
-                                        class="btn btn-success sm w-100">
-                                        <i class="si-folder-download"></i>
-                                        دانلود فایل
-                                    </a>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </section>
@@ -174,20 +166,10 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            {{-- @if (!empty($transformer['hook']->banner))
-                                <div class="col-12">
-                                    <a class="hoverable" target="_blank"
-                                        href="{{ $transformer['hook']->banner }}"
-                                        data-tooltip="دانلود بنر">
-                                        <img class="w-100 border-radius-base"
-                                            src="{{ $transformer['hook']->banner }}"
-                                            alt="دانلود بنر">
-                                    </a>
-                                </div>
-                            @endif --}}
                             <div class="col-12">
                                 <v-uploader
                                  :simple-uploader="true"
+                                 :show-download-btn="true"
                                  thumb-class="full-width"
                                  :has-preview="true"
                                  :has-preview="true"
@@ -197,15 +179,6 @@
                                  entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
-                            @if (!empty($transformer['hook']->banner))
-                                <div class="col-12">
-                                    <a href="{{ $transformer['hook']->banner }}"
-                                        target="_blank" class="btn btn-success sm w-100">
-                                        <i class="si-folder-download"></i>
-                                        دانلود بنر
-                                    </a>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </section>
