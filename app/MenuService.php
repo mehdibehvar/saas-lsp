@@ -58,7 +58,7 @@ class MenuService
                         'title'      => 'فایل منیجر',
                         'icon'       => 'si-folder-open-r',
                         'url'        => safe_route('core.files.list'),
-                        'module'     => 'attachment',
+                        'module'     => 'media',
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
