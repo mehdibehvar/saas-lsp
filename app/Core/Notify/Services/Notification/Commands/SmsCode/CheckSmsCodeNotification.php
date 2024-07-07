@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Notify\Services\Notification\Commands\SmsCode;
 
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\Notify\Utilities\SmsProviderUtility;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
@@ -47,7 +48,7 @@ class CheckSmsCodeNotification extends Command
         }
 
         try {
-            $context = sms_provider();
+            $context = SmsProviderUtility::getSmsContext();
             $messages = $context->latestUnseenReceived();
             $bar = $this->output->createProgressBar(\count($messages));
 

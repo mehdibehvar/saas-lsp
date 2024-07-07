@@ -29,6 +29,7 @@ use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\SmsCode;
 use App\Core\Notify\Enums\NotificationChannel;
+use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Entities\User;
 use Illuminate\Console\Command;
@@ -44,11 +45,11 @@ class SmsCodeProcessor
     ) {
     }
 
-    public function process($smsCode, $message): void
+    public function process(SmsCode $smsCode, array $message): void
     {
         $smsCode->increment('received_count');
 
-        if ('create_task' === $smsCode->target_event) {
+        if (SmsCodeTargetEvent::CreateTask->value === $smsCode->target_event) {
             $this->generateTask($smsCode, $message, $this->workflow);
         }
 

@@ -51,8 +51,8 @@ class MessageProcessor
         $smsCodeProcessor->process($smsCode, $message);
     }
 
-    private function extractCode($message): ?string
+    private function extractCode(string $message): ?string
     {
-        return preg_replace('/[^0-9]/', '', number_to_en($message));
+        return preg_replace('/[^0-9]/', '', number_to_en(trim($message)));
     }
 }

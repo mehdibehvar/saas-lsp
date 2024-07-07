@@ -615,19 +615,6 @@ if (! function_exists('routes')) {
     }
 }
 
-if (! function_exists('sms_provider')) {
-    function sms_provider(): SmsContext
-    {
-        $provider = config('services.sms.provider');
-        $strategy = match ($provider) {
-            'sms.ir' => new SmsIrStrategy(),
-            'kavenegar' => new KavenegarStrategy(),
-            default => throw new \Exception('Strategy not found for this sms.'),
-        };
-
-        return new SmsContext($strategy);
-    }
-}
 if (! function_exists('device_is_mobile')) {
     function device_is_mobile(): bool
     {

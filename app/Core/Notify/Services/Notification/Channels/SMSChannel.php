@@ -35,7 +35,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     public function __construct()
     {
-        $this->smsContext = sms_provider();
+        $this->smsContext = resolve(SmsContext::class);
     }
 
     public function send(
