@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -73,9 +73,9 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     use HasAttachment;
     use HasFactory;
     use HasTerm;
+    use InteractsWithCoreMedia;
     use Reactable;
     use SoftDeletes;
-    use InteractsWithCoreMedia;
 
     protected $table = 'cms_posts';
 
@@ -100,48 +100,79 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     ];
 
     protected $casts = [
-        'seo' => 'array',
-        'type' => PostType::class,
-        'status' => PostStatus::class,
+        'seo'          => 'array',
+        'type'         => PostType::class,
+        'status'       => PostStatus::class,
         'published_at' => 'datetime',
-        'meta' => 'array',
-        'persona_ids' => 'array',
+        'meta'         => 'array',
+        'persona_ids'  => 'array',
     ];
+
+    public function getModuleName(): string
+    {
+        return 'cms';
+    }
 
     public static function reactionOptions(): array
     {
         return [
             'view' => [
-                'aggression' => false,
+                'aggression'      => false,
                 'aggression_type' => 'count',
             ],
             'rate' => [
-                'aggression' => false,
+                'aggression'      => false,
                 'aggression_type' => 'avg',
             ],
             'like' => [
-                'aggression' => false,
+                'aggression'      => false,
                 'aggression_type' => 'count',
             ],
             'dislike' => [
-                'aggression' => false,
+                'aggression'      => false,
                 'aggression_type' => 'count',
             ],
         ];
     }
 
+    public function scopeSearch(Builder $query, ?string $searchKey): Builder
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query->where(static function (Builder $query) use ($searchKey): void {
+            $query
+                ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+            ;
+        });
+    }
+
+    public function scopeSearchInClient(Builder $query, ?string $searchKey): Builder
+    {
+        if (empty($searchKey)) {
+            return $query;
+        }
+
+        return $query->where(static function (Builder $query) use ($searchKey): void {
+            $query
+                ->orWhere('id', '=', $searchKey)
+                ->orWhere('title', 'LIKE', "%{$searchKey}%")
+                ->orWhere('slug', 'LIKE', "%{$searchKey}%")
+            ;
+        });
+    }
+
     // Functions
     public function signal(string $type, int $value): self
     {
-        $meta = $this->meta;
+        $meta         = $this->meta;
+        $allowedTypes = ['views', 'rates', 'likes', 'dislikes', 'bookmarks'];
 
-        match ($type) {
-            'views' => isset($meta['views']) ? $meta['views'] += $value : $meta['views'] = $value,
-            'rates' => isset($meta['rates']) ? $meta['rates'] += $value : $meta['rates'] = $value,
-            'likes' => isset($meta['likes']) ? $meta['likes'] += $value : $meta['likes'] = $value,
-            'dislikes' => isset($meta['dislikes']) ? $meta['dislikes'] += $value : $meta['dislikes'] = $value,
-            'bookmarks' => isset($meta['bookmarks']) ? $meta['bookmarks'] += $value : $meta['bookmarks'] = $value,
-        };
+        if (\in_array($type, $allowedTypes, true)) {
+            $meta[$type] = ($meta[$type] ?? 0) + $value;
+        }
 
         $this->meta = $meta;
 
@@ -149,7 +180,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     }
 
     // Relations
-
     public function comments(): MorphMany
     {
         return $this->morphMany(Comment::class, 'entity');
@@ -161,7 +191,8 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return $this
             ->morphMany(Comment::class, 'entity')
-            ->where('status', CommentStatus::Approved->value);
+            ->where('status', CommentStatus::Approved->value)
+        ;
     }
 
     public function user(): BelongsTo
@@ -178,141 +209,122 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
-    public function getViewsAttribute()
-    {
-        return $this->meta['views'] ?? 0;
-    }
-
-    public function getRatesAttribute()
-    {
-        return $this->meta['rates'] ?? 0;
-    }
-
-    public function setRatesAttribute($value): void
-    {
-        $meta = $this->meta;
-        $meta['rates'] = $value;
-        $this->meta = $meta;
-    }
-
-    public function setIsFeaturedAttribute(bool $value): void
-    {
-        $meta = $this->meta;
-        $meta['is_featured'] = $value;
-        $this->meta = $meta;
-    }
-
-    public function getLikesAttribute()
-    {
-        return $this->meta['likes'] ?? 0;
-    }
-
-    public function getMainThumbnailAttribute()
-    {
-        $mediaThumbnail = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($mediaThumbnail) {
-            return $mediaThumbnail;
-        }
-
-        return $this->thumbnail;
-    }
-
-    public function getDislikesAttribute()
-    {
-        return $this->meta['dislikes'] ?? 0;
-    }
-
-    public function getCreatedAtInPersianAttribute(): string
-    {
-        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
-    }
-
-    public function getTotalCommentsAttribute(): string
-    {
-        return Lang::toPersian($this->comments->count());
-    }
-
-    public function getPostStatusInPersianAttribute(): string
-    {
-        $status = $this->attributes['status'];
-
-        return PostStatus::list()[$status];
-    }
-
-    public function getPostTypeInPersianAttribute(): string
-    {
-        $type = $this->attributes['type'];
-
-        return PostType::list()[$type];
-    }
-
-    public function getDeadlineInPersianAttribute(): string
-    {
-        if ($this->attributes['deadline'] === null) {
-            return '';
-        }
-
-        return DateTime::toJalaliWithPersianNumber($this->attributes['deadline']);
-    }
-
-    public function getPostContentWordCountAttribute(): bool|int|string
-    {
-        return Lang::toPersian(StringUtility::wordCount($this->attributes['content'] ?? ''));
-    }
-
-    public function getReadingTimeAttribute(): int
-    {
-        $wordPerMinute = 200;
-
-        return (int) ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / $wordPerMinute);
-    }
-
-    public function getIsFeaturedAttribute(): bool
-    {
-        $postMeta = $this->meta;
-        if (isset($postMeta['is_featured']) && $postMeta['is_featured'] === true) {
-            return true;
-        }
-
-        return false;
-    }
-
-    public function getPostAttachmentsAttribute()
-    {
-        $attachments = $this->attachments()->whereIn('type', [
-            AttachmentType::AUDIO,
-            AttachmentType::VIDEO,
-            AttachmentType::IMAGE,
-            AttachmentType::ATTACHMENT,
-        ])->toBase()->get();
-
-        return $attachments->groupBy('type');
-    }
-
-    public function scopeSearch(Builder $query, ?string $searchKey, bool $inClient = false): Builder
-    {
-        if (empty($searchKey)) {
-            return $query;
-        }
-
-        return $query
-            ->where(static function (Builder $query) use ($searchKey, $inClient): void {
-                $query
-                    ->when(! $inClient, static function (Builder $query) use ($searchKey): void {
-                        $query->orWhere('id', '=', $searchKey);
-                    })
-                    ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('slug', 'LIKE', "%{$searchKey}%");
-            });
-    }
-
-    public function getModuleName(): string
-    {
-        return 'cms';
-    }
-
-    protected static function newFactory()
+    protected static function newFactory(): PostFactory
     {
         return PostFactory::new();
+    }
+
+    protected function views(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) ($this->meta['views'] ?? 0)
+        );
+    }
+
+    protected function rates(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) ($this->meta['rates'] ?? 0),
+            set: fn ($value) => [
+                'meta' => array_merge($this->meta, [
+                    'rates' => $value,
+                ]),
+            ]
+        );
+    }
+
+    protected function isFeatured(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => isset($this->meta['is_featured']) && true === $this->meta['is_featured'],
+            set: fn ($value) => [
+                'meta' => array_merge($this->meta, [
+                    'is_featured' => $value,
+                ]),
+            ]
+        );
+    }
+
+    protected function likes(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) ($this->meta['likes'] ?? 0)
+        );
+    }
+
+    protected function mainThumbnail(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $mediaThumbnail = $this->getFirstMediaUrl(
+                    MediaCollectionEnum::IMAGE->value,
+                    MediaConversionEnum::MEDIUM_THUMBNAIL->value
+                );
+
+                return $mediaThumbnail ?: $this->thumbnail;
+            }
+        );
+    }
+
+    protected function dislikes(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) ($this->meta['dislikes'] ?? 0)
+        );
+    }
+
+    protected function createdAtInPersian(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => DateTime::toJalaliWithPersianNumber($this->attributes['created_at'])
+        );
+    }
+
+    protected function totalComments(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Lang::toPersian($this->comments->count())
+        );
+    }
+
+    protected function postStatusInPersian(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => PostStatus::list()[$this->attributes['status']]
+        );
+    }
+
+    protected function postTypeInPersian(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => PostType::list()[$this->attributes['type']]
+        );
+    }
+
+    protected function deadlineInPersian(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => null === $this->attributes['deadline'] ?
+                '' : DateTime::toJalaliWithPersianNumber($this->attributes['deadline'])
+        );
+    }
+
+    protected function readingTime(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) ceil(StringUtility::wordCount($this->attributes['content'] ?? '') / 200)
+        );
+    }
+
+    protected function postAttachments(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->attachments()->whereIn('type', [
+                AttachmentType::AUDIO,
+                AttachmentType::VIDEO,
+                AttachmentType::IMAGE,
+                AttachmentType::ATTACHMENT,
+            ])->get()->groupBy('type')
+        );
     }
 }
