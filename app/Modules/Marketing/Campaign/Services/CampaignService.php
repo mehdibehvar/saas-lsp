@@ -110,13 +110,6 @@ class CampaignService
     private static function getGlobalPrimaryCampaigns(): Collection
     {
         return self::getCommonCampaignQuery()
-            ->get()
-        ;
-    }
-
-    private static function getNonGlobalPrimaryCampaigns(): Collection
-    {
-        return self::getCommonCampaignQuery()
             ->doesntHave('coupons.couponEntities')
             ->get()
         ;
@@ -125,9 +118,16 @@ class CampaignService
     private static function getPrimaryCampaignForBanner(): Collection
     {
         $campaignTable = (new Campaign())->getTable();
+        $baseQuery = self::getCommonCampaignQuery()
+            ->where("{$campaignTable}.banner_display_state", '=', true);
 
-        return self::getCommonCampaignQuery()
-            ->where("{$campaignTable}.banner_display_state", '=', true)
+        $globalCampaign = (clone $baseQuery)
+            ->doesntHave('coupons.couponEntities')
             ->get();
+        if (!$globalCampaign->isEmpty()) {
+            return $globalCampaign;
+        }
+
+        return $baseQuery->get();
     }
 }
