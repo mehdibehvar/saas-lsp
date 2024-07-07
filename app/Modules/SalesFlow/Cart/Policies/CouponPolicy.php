@@ -47,7 +47,7 @@ class CouponPolicy extends Policy
             ->setNext(new CheckCampaignCoupon())
         ;
 
-        return $cartBelongsToUser->handle($user, $coupon, $cart);
+        return $cartBelongsToUser->check($user, $coupon, $cart);
     }
 
     public function unapply(User $user, Coupon $coupon, Cart $cart)
