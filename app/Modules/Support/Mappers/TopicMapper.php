@@ -53,7 +53,7 @@ class TopicMapper
             $topicData->section = TopicSection::from((int) $request->get('section'));
         }
         $topicData->communityId   = (int) $request->get('community_id');
-        $topicData->department    = $request->get('department');
+        $topicData->department    = (int) $request->get('department');
         $topicData->uniqueId      = $request->get('unique_id');
         $topicData->relatedEntity = EntitiesMap::getEntity(
             $request->get('entity_type'),
