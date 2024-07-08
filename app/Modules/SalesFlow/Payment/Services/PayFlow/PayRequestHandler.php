@@ -21,7 +21,6 @@ use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Transformers\PaymentDetailsForSnap;
 use Illuminate\Support\Facades\DB;
@@ -47,6 +46,22 @@ class PayRequestHandler
     {
         $redirectUrl = $this->payFlowUtils->getRedirectUrl();
 
+        $errorResponse = $this->validatePayment($hash, $redirectUrl);
+        if (null !== $errorResponse) {
+            return $errorResponse;
+        }
+
+        $this->payment->increment('try_count');
+
+        if ($this->isZeroAmount()) {
+            return $this->handleZeroAmountPayment($redirectUrl);
+        }
+
+        return $this->processPayment($redirectUrl);
+    }
+
+    private function validatePayment(string $hash, string $redirectUrl): ?PaymentTransferObject
+    {
         if (empty($this->payment->cart)) {
             return $this->payFlowUtils->handleDeletedCart($redirectUrl);
         }
@@ -63,13 +78,7 @@ class PayRequestHandler
             return $this->payFlowUtils->handleInvalidHash($redirectUrl);
         }
 
-        $this->payment->increment('try_count');
-
-        if ($this->isZeroAmount()) {
-            return $this->handleZeroAmountPayment($redirectUrl);
-        }
-
-        return $this->processPayment($redirectUrl);
+        return null;
     }
 
     private function isZeroAmount(): bool
@@ -105,11 +114,13 @@ class PayRequestHandler
     private function handlePaymentException(\Exception $exception, string $redirectUrl): PaymentTransferObject
     {
         Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
-        $errorMessage = $exception instanceof PurchaseFailedException
-            ? $exception->getMessage()
-            : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
         $this->payFlowUtils->storeError(PaymentErrorCode::PAY_FAILED, $exception->getMessage());
-        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+        $errorMessage = $this->payFlowUtils->dispatchPaymentFailed();
+        if (null === $errorMessage) {
+            $errorMessage = $exception instanceof PurchaseFailedException
+                ? $exception->getMessage()
+                : 'مشکل رخ داده است، لطفا مجددا تلاش کنید.';
+        }
 
         return new PaymentTransferObject(
             $redirectUrl,
@@ -188,15 +199,15 @@ class PayRequestHandler
 
     private function handleCartPaid(string $redirectUrl): PaymentTransferObject
     {
-        $errorMessage = 'سبد مورد نظر شما قبلا پرداخت شده است.';
-        $this->payFlowUtils->storeError(PaymentErrorCode::PAY_FAILED, $errorMessage);
-        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+        $defaultMessage = 'سبد مورد نظر شما قبلا پرداخت شده است.';
+        $this->payFlowUtils->storeError(PaymentErrorCode::PAY_FAILED, $defaultMessage);
+        $errorMessage = $this->payFlowUtils->dispatchPaymentFailed();
 
         return new PaymentTransferObject(
             $redirectUrl,
             PaymentTransferObject::FAILED,
-            $errorMessage,
-            $this->payment->source_device
+            $errorMessage ?? $defaultMessage,
+            $this->payment->source_device,
         );
     }
 }
