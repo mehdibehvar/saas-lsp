@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Modules\Support\Validators;
+namespace App\Modules\Support\Http\Requests;
 
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 use App\Modules\Support\Enums\TopicSection;
 
-class TopicValidator extends EntityValidator
+class CreateTopicRequest extends BaseRequest
 {
     public function rules(): array
     {

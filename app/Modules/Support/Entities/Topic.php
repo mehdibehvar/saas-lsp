@@ -86,8 +86,8 @@ class Topic extends BaseModel implements HasAttachmentContract, HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
-    use SoftDeletes;
     use InteractsWithCoreMedia;
+    use SoftDeletes;
 
     protected $table = 'support_topics';
 
@@ -109,16 +109,6 @@ class Topic extends BaseModel implements HasAttachmentContract, HasCoreMedia
     public function getUriAttribute()
     {
         return sprintf('/%s/%s', $this->id, $this->attributes['slug']);
-    }
-
-    // Functions
-    public function sluggable(): array
-    {
-        return [
-            'slug' => [
-                'source' => 'title',
-            ],
-        ];
     }
 
     public function resolve($reply): self
@@ -176,8 +166,12 @@ class Topic extends BaseModel implements HasAttachmentContract, HasCoreMedia
         return $this;
     }
 
-    public function reply(User $replier, string $content, ?Attachment $attachment = null, ?string $uniqueId = null): Reply
-    {
+    public function reply(
+        User $replier,
+        string $content,
+        ?Attachment $attachment = null,
+        ?string $uniqueId = null
+    ): Reply {
         $reply = Reply::new($this, $replier, $content, $attachment);
         if ($uniqueId) {
             $mediaService = resolve(MediaService::class);
@@ -245,7 +239,7 @@ class Topic extends BaseModel implements HasAttachmentContract, HasCoreMedia
     protected function content(): Attribute
     {
         return Attribute::make(
-            get: fn (string $value) => html_anti_xss($value),
+            get: static fn (string $value) => html_anti_xss($value),
         );
     }
 

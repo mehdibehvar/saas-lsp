@@ -23,7 +23,6 @@ use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Contracts\BaseModelContract;
-use App\Modules\Support\Entities\Topic;
 
 class TopicPolicy extends Policy
 {

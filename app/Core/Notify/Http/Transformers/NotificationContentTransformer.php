@@ -16,9 +16,11 @@ class NotificationContentTransformer extends BaseResourceTransformer
         $this->resource->loadMissing(['items']);
 
         return [
+            'id' => $this->resource->id,
             'channels' => $this->resource->channels,
             'title' => $this->resource->title,
             'subject' => $this->resource->subject ?? '',
+            'morphClass' => $this->resource->getMorphClass(),
             'content_sms' => $this->resource->items
                 ->where('channel', '=', NotificationChannel::SMS)
                 ->first()
