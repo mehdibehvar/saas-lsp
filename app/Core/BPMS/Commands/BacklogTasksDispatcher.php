@@ -72,7 +72,7 @@ class BacklogTasksDispatcher extends Command
                         /** @var Task $task */
                         $distributionPlan = $task->workflow->distribution_plan;
                         if (!$this->isRedistributionRequired(
-                            (int) $distributionPlan['redistribution_per_hour'] ?? 0,
+                            (int) ($distributionPlan['redistribution_per_hour'] ?? 0),
                             $task->next_followup_date
                         )) {
                             continue;
