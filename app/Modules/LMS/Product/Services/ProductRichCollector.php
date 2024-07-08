@@ -49,7 +49,8 @@ class ProductRichCollector extends RichCollector
                 'enrollments',
             ])
             ->with(['terms'])
-            ->onSale();
+            ->onSale()
+            ->dontList();
         $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('condition')) {
@@ -93,6 +94,7 @@ class ProductRichCollector extends RichCollector
                 'enrollments',
             ])
             ->with(array_merge(['terms'], $apiDTO->getWith()))
+            ->dontList()
             ->cloneQuery()
             ->where('slug', $data['id'])
             ->orWhere('id', $data['id'])

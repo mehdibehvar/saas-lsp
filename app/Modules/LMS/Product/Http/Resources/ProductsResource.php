@@ -106,6 +106,7 @@ class ProductsResource extends JsonResource
             'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
             'campaign_data' => $campaignData,
             'banner_url' => $this->banner_url,
+            'custom_landing' => $this->custom_landing,
         ];
     }
 

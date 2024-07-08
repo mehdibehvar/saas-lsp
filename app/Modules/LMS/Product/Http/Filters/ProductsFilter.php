@@ -86,7 +86,14 @@ class ProductsFilter extends EntityFilter
 
     public function onSale(): self
     {
-        $this->query->where('is_on_sale', '=', 1);
+        $this->query->where('is_on_sale', true);
+
+        return $this;
+    }
+
+    public function dontList(): self
+    {
+        $this->query->where('dont_list', false);
 
         return $this;
     }
