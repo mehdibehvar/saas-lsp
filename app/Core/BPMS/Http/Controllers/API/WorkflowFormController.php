@@ -45,10 +45,7 @@ class WorkflowFormController
 
     public function store(Workflow $workflow, Request $request, Task $task)
     {
-        $validator = WorkflowFormValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
+        $validator = WorkflowFormValidator::validateOrFail($request->all());
         $mobile = (string) $validator->get('mobile');
         $user   = TaskUtility::findUser(
             $mobile,
