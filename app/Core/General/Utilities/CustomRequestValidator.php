@@ -24,14 +24,26 @@ class CustomRequestValidator
     public static function registerFullNameValidation(): void
     {
         Validator::extend('fullName', static function ($attribute, $value) {
-            return CustomValidator::isFullNameValid($value);
+            try {
+                $fullName = (string) $value;
+            } catch (\Throwable $exception) {
+                return false;
+            }
+
+            return CustomValidator::isFullNameValid($fullName);
         });
     }
 
     public static function registerMobileValidation(): void
     {
         Validator::extend('mobile', static function ($attribute, $value) {
-            return CustomValidator::isMobileValid($value);
+            try {
+                $mobile = (string) $value;
+            } catch (\Throwable $exception) {
+                return false;
+            }
+
+            return CustomValidator::isMobileValid($mobile);
         });
     }
 }

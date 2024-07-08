@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,17 +34,17 @@ class WorkflowFormValidator extends EntityValidator
 
     public function rules(): array
     {
-        $entity_type = $this->get('entity_type');
-        $emailRule   = setting('crm_has_email_field', false) ? 'required' : 'nullable';
+        $entityType = $this->get('entity_type');
+        $emailRule  = setting('crm_has_email_field', false) ? 'required' : 'nullable';
 
         /** @var Workflow $workflow */
-        $workflow = request()->route('workflow');
-        $exists   = $entity_type ? "exists:{$entity_type},id" : '';
-        $validEntityTypeValues = implode(',', $this->getValidEntityTypeValues());
+        $workflow         = request()->route('workflow');
+        $exists           = \is_string($entityType) ? "exists:{$entityType},id" : '';
+        $validEntityTypes = implode(',', $this->getValidEntityTypes());
 
         return array_merge(
             [
-                'entity_type'     => "nullable|string|in:{$validEntityTypeValues}",
+                'entity_type'     => "nullable|string|in:{$validEntityTypes}",
                 'entity_id'       => "nullable|numeric|{$exists}",
                 'full_name'       => 'required|string|max:128',
                 'mobile'          => 'required|string|mobile',
@@ -66,7 +66,11 @@ class WorkflowFormValidator extends EntityValidator
 
         return array_merge(
             [
-                'time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم.',
+                'time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم',
+                'entity_type.string' => 'اطلاعات وارد شده صحیح نمی باشد',
+                'entity_type.in'     => 'اطلاعات وارد شده صحیح نمی باشد',
+                'entity_id.numeric'  => 'اطلاعات وارد شده صحیح نمی باشد',
+                'entity_id.exists'   => 'اطلاعات وارد شده صحیح نمی باشد',
             ],
             $workflow->errorMessagesVariablesValidation('variable_values.', true)
         );
@@ -83,7 +87,7 @@ class WorkflowFormValidator extends EntityValidator
         // }
 
         $entityType = $this->get('entity_type');
-        if (!in_array($entityType, $this->getValidEntityTypeValues(), true)) {
+        if (!\in_array($entityType, $this->getValidEntityTypes(), true)) {
             $this->setError(self::INVALID_PRODUCT);
 
             return true;
@@ -109,7 +113,7 @@ class WorkflowFormValidator extends EntityValidator
         return false;
     }
 
-    private function getValidEntityTypeValues(): array
+    private function getValidEntityTypes(): array
     {
         return [
             (new Product())->getMorphClass(),
