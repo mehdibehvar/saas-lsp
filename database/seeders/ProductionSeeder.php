@@ -17,9 +17,6 @@ declare(strict_types = 1);
 
 namespace Database\Seeders;
 
-use App\Core\Access\Database\Seeders\UpdateUserPermissionsSeeder;
-use App\Core\Access\Entities\Role;
-use App\Core\Access\Enums\RoleLevel;
 use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
 use App\Core\BPMS\Database\Seeders\BPMSSettingsSeeder;
 use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
@@ -31,20 +28,11 @@ use App\Core\Platform\Database\Seeders\ThemesTableSeeder;
 use App\Core\Platform\EntitiesMap\Database\Seeders\EntitiesMapTableSeeder;
 use App\Core\Platform\Event\Database\Seeders\EventsTableSeeder;
 use App\Core\Platform\Icon\Database\Seeders\IconSeeder;
-use App\Core\User\Entities\User;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
-use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Enums\EmployeeContractType;
-use App\Modules\HR\Shared\Enums\EmployeeStatus;
-use App\Modules\HR\Shared\Services\EmployeeService;
 use App\Modules\Marketing\Seo\Database\Seeders\SeoSettingsSeeder;
 use App\Modules\SalesFlow\Payment\Database\Seeders\GatewaySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Request;
 
 class ProductionSeeder extends Seeder
 {
@@ -64,7 +52,6 @@ class ProductionSeeder extends Seeder
         $this->call([
             PositionSeeder::class,
             UsersSeeder::class,
-            UpdateUserPermissionsSeeder::class
         ]);
 
         $this->call([
