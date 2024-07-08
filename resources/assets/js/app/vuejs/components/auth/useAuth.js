@@ -1,9 +1,11 @@
 export const lspDomain = window.location.hostname;
 export const lspOrigin = window.location.origin;
 
-const appUrl=process.env.APP_URL?process.env.APP_URL:lspOrigin;
-const apiBaseUrl=process.env.API_BASE_URL?process.env.API_BASE_URL:`${appUrl}/api`;
-const clientUrl=process.env.CLIENT_URL?process.env.CLIENT_URL:lspOrigin;
+const exposedEnvVariables=import.meta.env;
+
+const appUrl=exposedEnvVariables.APP_URL?exposedEnvVariables.APP_URL:lspOrigin;
+const apiBaseUrl=exposedEnvVariables.API_BASE_URL?exposedEnvVariables.API_BASE_URL:`${appUrl}/api`;
+const clientUrl=exposedEnvVariables.CLIENT_URL?exposedEnvVariables.CLIENT_URL:lspOrigin;
 
 export const URLS={
     CLIENT_URL:clientUrl,

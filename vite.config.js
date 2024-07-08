@@ -1,75 +1,84 @@
-import {defineConfig} from 'vite';
-import laravel from 'laravel-vite-plugin';
-import vue from '@vitejs/plugin-vue';
-import CompressionPlugin from 'vite-plugin-compression';
-import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
-import { appCssInputs, appJsInputs, chartsInputs, forClientsInputs, pagesInputs, pluginsCssInputs, pluginsJsInputs } from './vite-inputs';
-import path from 'path';
-import dotenv from 'dotenv';
-import fs from 'fs';
-// مسیر فایل env لاراول را مشخص کنید
-const envPath = path.resolve(__dirname, './.env');
-// خواندن و پارس کردن فایل env
-const envConfig = dotenv.parse(fs.readFileSync(envPath));
+import { defineConfig } from "vite";
+import laravel from "laravel-vite-plugin";
+import vue from "@vitejs/plugin-vue";
+import CompressionPlugin from "vite-plugin-compression";
+import ckeditor5 from "@ckeditor/vite-plugin-ckeditor5";
+import {
+    appCssInputs,
+    appJsInputs,
+    chartsInputs,
+    forClientsInputs,
+    pagesInputs,
+    pluginsCssInputs,
+    pluginsJsInputs,
+} from "./vite-inputs";
+import path from "path";
+import dotenv from "dotenv";
+
+// Load environment variables from .env file and put them in proccess.env
+dotenv.config();
 
 export default defineConfig({
     plugins: [
         ckeditor5({
-            theme: require.resolve('@ckeditor/ckeditor5-theme-lark')
+            theme: require.resolve("@ckeditor/ckeditor5-theme-lark"),
         }),
         vue(),
         laravel({
             input: [
-                  // css
-                  ...appCssInputs,
-                  ...pluginsCssInputs,
-                  // js
-                  ...appJsInputs,
-                  ...pagesInputs,
-                  ...chartsInputs,
-                  ...pluginsJsInputs,
-                  ///for clients
-                  ...forClientsInputs,
+                // css
+                ...appCssInputs,
+                ...pluginsCssInputs,
+                // js
+                ...appJsInputs,
+                ...pagesInputs,
+                ...chartsInputs,
+                ...pluginsJsInputs,
+                ///for clients
+                ...forClientsInputs,
             ],
             refresh: true,
         }),
         CompressionPlugin({
-            ext: '.gz', // Set the extension for compressed files
-            algorithm: 'gzip',
+            ext: ".gz", // Set the extension for compressed files
+            algorithm: "gzip",
             threshold: 307200, // Only compress files larger than 300kb
-            filter: '/\.(js|mjs|json|css|html|png)$/i'
+            filter: "/.(js|mjs|json|css|html|png)$/i",
         }),
     ],
     resolve: {
         alias: {
-            '@': '/resources/views/',
-            '@assets': '/resources/assets',
-            vue: 'vue/dist/vue.esm-bundler.js',
-            '$': 'jQuery',
-            'ziggy-js': path.resolve('vendor/tightenco/ziggy'),
-        }
+            "@": "/resources/views/",
+            "@assets": "/resources/assets",
+            vue: "vue/dist/vue.esm-bundler.js",
+            $: "jQuery",
+            "ziggy-js": path.resolve("vendor/tightenco/ziggy"),
+        },
     },
     optimizeDeps: {
         esbuildOptions: {
-            legalComments: 'none'
+            legalComments: "none",
         },
-        include: [
-            'vue',
-            'axios',
-        ]
+        include: ["vue", "axios"],
     },
     build: {
         rollupOptions: {
             output: {
                 globals: {
-                    'jquery': '$', // Make jQuery global
-                }
-            }
-        }
+                    jquery: "$", // Make jQuery global
+                },
+            },
+        },
     },
     define: {
-        'process.env': {
-            ...envConfig
-        }
-    }
+        "import.meta.env.APP_URL": JSON.stringify(
+            process.env.APP_URL
+        ),
+        "import.meta.env.API_BASE_URL": JSON.stringify(
+            process.env.API_BASE_URL
+        ),
+        "import.meta.env.CLIENT_URL": JSON.stringify(
+            process.env.CLIENT_URL
+        ),
+    },
 });
