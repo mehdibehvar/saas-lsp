@@ -30,7 +30,6 @@ export const generateRandomString = () => {
 };
 
 export const postData = (iframe,data,target) => {
-    console.log("postData:",data,target);
     if (iframe) {
         iframe.contentWindow.postMessage(data, target);
     } else {

@@ -13,6 +13,7 @@ $(function () {
     const handleMessageEvent = (e) => {
         console.log("eventlistener:",e);
         if (e.data.token) {
+        if (e.data.token) {
             setCookie("token", e.data.token);
         }
     };
@@ -21,6 +22,5 @@ $(function () {
         window.addEventListener("message", handleMessageEvent);
     };
     
-    activateDebuggerIfQueryParamExists('debug');
     addMessageEventListener();
 });
