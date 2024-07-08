@@ -82,6 +82,7 @@ class AdminMediaController extends BaseClientAPIController
             keyName: $request->get('key_name'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
             clearMedia: (bool) $request->get('clear_media', true),
+            uploadStream: (bool) $request->get('upload_stream')
         ));
 
         return $this->response->success($media->toArray());

@@ -483,6 +483,7 @@ class PositionSeeder extends Seeder
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
             'roles'     => $this->getRoleIds([
                 'quiz_editor',
+                'product_editor',
                 'media_manager'
             ]),
         ]);

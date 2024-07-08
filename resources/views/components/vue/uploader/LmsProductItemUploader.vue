@@ -31,8 +31,8 @@ const props = defineProps({
     uploadTypes: Object,
     field: Object,
     uploadStream: {
-        type: Number,
-        default: 0
+        type: Boolean,
+        default: false
     }
 });
 
@@ -171,7 +171,7 @@ onMounted(() => {
                     </div>
                 </div>
             </div>
-            <UploadButton :hasUploadBtn="hasUploadBtn" 
+            <UploadButton :hasUploadBtn="hasUploadBtn"
             @uploadFile="handleUploadFile" />
         </div>
     </div>
@@ -179,7 +179,7 @@ onMounted(() => {
     <FooterInfo
      @deleteSingleAttachment="deleteSingleAttachment"
      :currentIdLoading="currentIdLoading"
-     :collectionName="attachment.collectionName" 
+     :collectionName="attachment.collectionName"
      :attachments="attachments">
      </FooterInfo>
 </template>

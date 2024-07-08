@@ -28,6 +28,7 @@ use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\RedirectToLoginIfTokenIsExpired;
+use App\Http\Middleware\SetAPIGuard;
 use App\Http\Middleware\SetResponseCache;
 use App\Http\Middleware\TrackLastActiveAt;
 use App\Http\Middleware\TrimStrings;
@@ -97,6 +98,7 @@ class Kernel extends HttpKernel
             TrackLastActiveAt::class,
             AccessControl::class,
             AntiXssMiddleware::class,
+            SetAPIGuard::class,
         ],
     ];
 
