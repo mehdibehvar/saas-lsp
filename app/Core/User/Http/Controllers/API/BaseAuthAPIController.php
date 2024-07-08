@@ -239,6 +239,9 @@ class BaseAuthAPIController extends BaseController
                 ->where('name_en', 'user') //TODO: hardcode position name!
                 ->first()
             ;
+            if (! $defaultPosition) {
+                return $this->response->failed('پوزیشن پیش فرض وجود ندارد', Response::HTTP_NOT_FOUND);
+            }
 
             Employee::query()
                 ->firstOrCreate(
@@ -253,15 +256,7 @@ class BaseAuthAPIController extends BaseController
                     ]
                 );
 
-            $employeeDto = (new EmployeeDTO())
-                ->setFullName($user->display_name ?? 'نامشخص')
-                ->setMobile($user->mobile ?? 'نامشخص')
-                ->setPositionId($defaultPosition->id)
-                ->setStatus(EmployeeStatus::Hired->value)
-                ->setStartsAt(now());
-
-            $employeeService = new EmployeeService($user, $employeeDto);
-            $employeeService->assignPermissions($defaultPosition?->roles ?? []);
+            (new EmployeeService($user))->assignPermissions($defaultPosition->id);
         }
 
         return $this->response->success(

@@ -18,12 +18,15 @@ declare(strict_types = 1);
 namespace App\Modules\HR\Providers;
 
 use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Observers\EmployeeObserver;
+use App\Modules\HR\Shared\Observers\PositionObserver;
 use App\Providers\EventServiceProvider as BaseEventServiceProvider;
 
 class EventServiceProvider extends BaseEventServiceProvider
 {
     protected $observers = [
         Employee::class     => [EmployeeObserver::class],
+        Position::class     => [PositionObserver::class],
     ];
 }

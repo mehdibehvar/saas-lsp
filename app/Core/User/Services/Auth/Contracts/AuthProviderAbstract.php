@@ -264,16 +264,7 @@ abstract class AuthProviderAbstract
             )
         ;
 
-        $employeeDto = (new EmployeeDTO())
-            ->setFullName($user->display_name ?? 'نامشخص')
-            ->setMobile($user->mobile ?? 'نامشخص')
-            ->setPositionId($defaultPosition->id)
-            ->setStatus(EmployeeStatus::Hired->value)
-            ->setStartsAt(now())
-        ;
-
-        $employeeService = new EmployeeService($user, $employeeDto);
-        $employeeService->assignPermissions($defaultPosition?->roles ?? []);
+        (new EmployeeService($user))->assignPermissions($defaultPosition->id);
 
         return $this;
     }
