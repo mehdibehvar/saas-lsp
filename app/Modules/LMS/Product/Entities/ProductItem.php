@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Entities\Quiz;
@@ -81,7 +82,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /*Functions*/
     public function hasMainVideo(): bool
     {
-        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->count() > 0;
+        return !is_null($this->getFirstMedia(MediaCollectionEnum::VIDEO->value));
     }
 
     public function attachmentPayload(): array
@@ -96,7 +97,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function mainVideo()
     {
-        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->first();
+        return $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
     }
 
     public function next(): ?self
