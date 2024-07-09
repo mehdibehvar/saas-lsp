@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -45,8 +45,7 @@ class AdminMediaController extends BaseClientAPIController
     public function __construct(
         private readonly MediaService $mediaService,
         private readonly MediaConfigService $mediaConfigService
-    )
-    {
+    ) {
         parent::__construct(resolve(MediaRepository::class), resolve(MediaTransformer::class));
     }
 
