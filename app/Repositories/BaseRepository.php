@@ -38,6 +38,8 @@ abstract class BaseRepository extends BaseRepo
 
     private array $includes = [];
 
+    private array $whiteListOperators = ['>=', '<='];
+
     public function queryWithAppliesAndFilter(): QueryBuilder
     {
         $this->applyCriteria();
@@ -92,9 +94,9 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function where(string $column, mixed $value = null, string $operator = '='): self
+    public function where(string $column,string $operator = '=', mixed $value = null): self
     {
-        $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'value', 'operator')));
+        $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'operator', 'value')));
 
         return $this;
     }
@@ -225,7 +227,7 @@ abstract class BaseRepository extends BaseRepo
                         $paramName = $param->getName();
                         $reflectionProperty = $reflection->getProperty($paramName);
                         $paramValue = $reflectionProperty->getValue($c);
-                        $sanitizedParams = html_anti_xss_recursive($paramValue);
+                        $sanitizedParams = html_anti_xss_recursive($paramValue,$this->whiteListOperators);
                         $reflectionProperty->setValue($c, $sanitizedParams);
                     }
 
@@ -250,13 +252,13 @@ abstract class BaseRepository extends BaseRepo
         if ($query instanceof Model) {
             foreach ($query->getAttributes() as $key => $value) {
                 if (is_string($value)) {
-                    $query->$key = html_anti_xss($value);
+                    $query->$key = html_anti_xss($value,$this->whiteListOperators);
                 }
             }
         } elseif ($query instanceof DBALQueryBuilder) {
             foreach ($query->getBindings() as $key => $value) {
                 if (is_string($value)) {
-                    $query->setBinding($key, html_anti_xss($value));
+                    $query->setBinding($key, html_anti_xss($value,$this->whiteListOperators));
                 }
             }
         } elseif ($query instanceof Builder) {
@@ -264,7 +266,7 @@ abstract class BaseRepository extends BaseRepo
 
             $mustReplace = false;
             foreach ($columns as $key => $column) {
-                $secCol = html_anti_xss($column);
+                $secCol = html_anti_xss($column,$this->whiteListOperators);
                 $columns[$key] = $secCol;
                 if($secCol !== $column) {
                     $mustReplace = true;

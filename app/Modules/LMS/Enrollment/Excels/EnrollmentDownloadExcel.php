@@ -65,8 +65,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
 
     public function collection()
     {
-        //$repository       = app(EnrollmentRepository::class);
-        $repository = Enrollment::query();
+        $repository = resolve(EnrollmentRepository::class);
         $enrollmentsQuery = $repository->with(['user'])
             ->where('entity_type', $this->request->get('entity_type', with(new LmsProduct())->getTable()))
             ->whereHas('entity', fn($query) => $query->where('id', $this->request->get('entity_id')));
@@ -158,7 +157,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
                     return $query->where('id', $request->get('entity_id'));
                 })->first();
 
-            if (null !== $product){
+            if (null !== $product) {
                 $fileName = $product->entity->slug . '-';
             }
         }
