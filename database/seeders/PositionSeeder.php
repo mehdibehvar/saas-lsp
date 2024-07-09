@@ -271,7 +271,7 @@ class PositionSeeder extends Seeder
                 'survey_supervisor',
                 'seo_supervisor',
                 'salesflow_editor',
-                'crm_supervisor',
+                'bpms_supervisor',
                 'portfolio_manager',
                 'core_reader',
                 'quiz_author',
@@ -306,7 +306,7 @@ class PositionSeeder extends Seeder
                 'attachment_author',
                 'support_author',
                 'marketing_author',
-                'crm_author',
+                'bpms_author',
                 'banner_editor',
                 'media_manager'
             ]),
@@ -327,7 +327,7 @@ class PositionSeeder extends Seeder
                 'user_editor',
                 'location_editor',
                 'support_editor',
-                'crm_author',
+                'bpms_author',
                 'media_manager'
             ]),
         ]);
@@ -348,7 +348,7 @@ class PositionSeeder extends Seeder
                 'support_supervisor',
                 'salesflow_editor',
                 'user_author',
-                'crm_supervisor',
+                'bpms_supervisor',
                 'core_reader',
                 'attachment_author',
                 'persona_reader',
@@ -405,7 +405,7 @@ class PositionSeeder extends Seeder
                 'enrollment_author',
                 'support_supervisor',
                 'user_author',
-                'crm_supervisor',
+                'bpms_supervisor',
                 'core_reader',
                 'attachment_author',
                 'persona_reader',
@@ -429,7 +429,7 @@ class PositionSeeder extends Seeder
                 'user_editor',
                 'location_editor',
                 'support_editor',
-                'crm_author',
+                'bpms_author',
                 'media_manager'
             ]),
         ]);

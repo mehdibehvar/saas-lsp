@@ -77,13 +77,16 @@ class EmployeeController extends Controller
 
     public function createOrUpdate(Request $request)
     {
-        $addEmployeeValidator = AddEmployeeValidator::validateOrFail($request->all());
+        AddEmployeeValidator::validateOrFail($request->all());
         $employeeDto          = EmployeeDTO::fromRequest($request);
 
         $user = User::query()->find($request->get('user_id'));
 
-        $employeeService = new EmployeeService($user, $employeeDto);
-        $employeeService->save();
+        if(! $user) {
+            return JsonResponse::error('کارمندی با این شناسه یافت نشد.');
+        }
+
+        (new EmployeeService($user))->save($employeeDto);
 
         return JsonResponse::success('کارمند ذخیره شد', [
             'backUrl' => route('hr.employees.list'),

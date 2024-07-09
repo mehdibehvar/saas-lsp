@@ -30,9 +30,8 @@ return new class extends OneTimeOperation
             ->where('permissions', 'like', "%crm:%")
             ->chunkById(10, function ($users) {
             foreach ($users as $user) {
-                if(!empty($user?->employee?->position?->roles)) {
-                    (new EmployeeService($user, new EmployeeDTO))
-                        ->assignPermissions($user?->employee?->position?->roles);
+                if(!empty($user?->employee?->position)) {
+                    (new EmployeeService($user))->assignPermissions($user->employee->position->id);
                     echo '-';
                 }
             }

@@ -4,7 +4,7 @@ namespace App\Modules\HR\Shared\DTOs;
 
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
-use Illuminate\Support\Carbon;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class EmployeeDTO
@@ -101,7 +101,7 @@ class EmployeeDTO
         return $this->teamId;
     }
 
-    public function setTeamId(int $teamId): self
+    public function setTeamId(?int $teamId = null): self
     {
         $this->teamId = $teamId;
 
@@ -149,7 +149,7 @@ class EmployeeDTO
         return $this->supervisorEmployeeId;
     }
 
-    public function setSupervisorEmployeeId(int $supervisorEmployeeId): self
+    public function setSupervisorEmployeeId(?int $supervisorEmployeeId = null): self
     {
         $this->supervisorEmployeeId = $supervisorEmployeeId;
 
@@ -161,7 +161,7 @@ class EmployeeDTO
         return $this->description;
     }
 
-    public function setDescription(string $description): self
+    public function setDescription(?string $description = null): self
     {
         $this->description = $description;
 
@@ -197,7 +197,7 @@ class EmployeeDTO
         return $this->startsAt;
     }
 
-    public function setStartsAt(Carbon $startsAt): self
+    public function setStartsAt(?Carbon $startsAt = null): self
     {
         $this->startsAt = $startsAt;
 
@@ -209,7 +209,7 @@ class EmployeeDTO
         return $this->endsAt;
     }
 
-    public function setEndsAt(Carbon $endsAt): self
+    public function setEndsAt(?Carbon $endsAt = null): self
     {
         $this->endsAt = $endsAt;
 

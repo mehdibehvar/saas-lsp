@@ -82,8 +82,7 @@ class UserController extends Controller
         $this->userService->assignMediaToUser($validator, $createdUser);
         event(new UserRegistered($createdUser));
 
-        $employeeService = new EmployeeService($createdUser, EmployeeDTO::fromRequest($request));
-        $employeeService->save();
+        (new EmployeeService($createdUser))->save(EmployeeDTO::fromRequest($request));
 
         $this->userService->notifyUser($validator, $createdUser, $password);
 

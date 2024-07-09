@@ -107,14 +107,7 @@ class UsersSeeder extends Seeder
                     ]
                 );
 
-            $employeeDto = (new EmployeeDTO())
-                ->setFullName($user->display_name ?? $this->getUserInfoDefaultValue('display_name', $user->email, $user->mobile))
-                ->setMobile($user->mobile ?? $this->getUserInfoDefaultValue('mobile', $user->email, $user->mobile))
-                ->setPositionId($platformOwner->id)
-                ->setStatus(EmployeeStatus::Hired->value)
-                ->setStartsAt(now()->subDays(rand(5, 15)));
-            $employeeService = new EmployeeService($user, $employeeDto);
-            $employeeService->assignPermissions($platformOwner?->roles ?? []);
+            (new EmployeeService($user))->assignPermissions($platformOwner->id);
         }
     }
 

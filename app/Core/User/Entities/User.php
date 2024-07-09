@@ -259,17 +259,6 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         return self::findMany($employeeIds);
     }
 
-    public static function updateUserRolesWhoHasThePosition(Position $position, $roles): void
-    {
-        $employees = Employee::with('user')->where('position_id', $position->id)->get();
-
-        foreach ($employees as $employee) {
-            (new EmployeeService($employee->user, EmployeeDTO::fromRequest(Request::capture())))
-                ->assignPermissions($roles)
-            ;
-        }
-    }
-
     public static function generateRandomPassword(): string
     {
         return Str::random(6);
