@@ -71,14 +71,14 @@ export default defineConfig({
         },
     },
     define: {
-        "import.meta.env.APP_URL": JSON.stringify(
+        "import.meta.env.APP_URL": process.env.APP_URL ? JSON.stringify(
             process.env.APP_URL
-        ),
-        "import.meta.env.API_BASE_URL": JSON.stringify(
+        ):null,
+        "import.meta.env.API_BASE_URL": process.env.API_BASE_URL ? JSON.stringify(
             process.env.API_BASE_URL
-        ),
-        "import.meta.env.CLIENT_URL": JSON.stringify(
+        ):null,
+        "import.meta.env.CLIENT_URL": process.env.CLIENT_URL ? JSON.stringify(
             process.env.CLIENT_URL
-        ),
+        ):null,
     },
 });
