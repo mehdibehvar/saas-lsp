@@ -38,6 +38,8 @@ class PartialUpdatePostValidator extends EntityValidator
             'tags'          => 'nullable|exists:core_terms,id',
             'categories'    => 'nullable|exists:core_terms,id',
             'main_category' => 'nullable|exists:core_terms,id',
+            'vocabulary_fa' => 'nullable|string|max:100',
+            'vocabulary_en' => 'nullable|string|max:100',
             // TODO meta data
         ];
     }

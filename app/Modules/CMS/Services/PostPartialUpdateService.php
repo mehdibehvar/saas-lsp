@@ -42,11 +42,13 @@ class PostPartialUpdateService
             throw PostApplicationException::userIsRequired();
         }
 
-        $this->post->title       = $this->partialDTO->getTitle()      ?? $this->post->title;
-        $this->post->slug        = $this->partialDTO->getSlug()       ?? $this->post->slug;
-        $this->post->type        = $this->partialDTO->getType()       ?? $this->post->type;
-        $this->post->content     = $this->partialDTO->getContent()    ?? $this->post->content;
-        $this->post->persona_ids = $this->partialDTO->getPersonaIds() ?? $this->post->persona_ids;
+        $this->post->title         = $this->partialDTO->getTitle()        ?? $this->post->title;
+        $this->post->slug          = $this->partialDTO->getSlug()         ?? $this->post->slug;
+        $this->post->type          = $this->partialDTO->getType()         ?? $this->post->type;
+        $this->post->content       = $this->partialDTO->getContent()      ?? $this->post->content;
+        $this->post->persona_ids   = $this->partialDTO->getPersonaIds()   ?? $this->post->persona_ids;
+        $this->post->vocabulary_en = $this->partialDTO->getVocabularyEn() ?? $this->post->vocabulary_en;
+        $this->post->vocabulary_fa = $this->partialDTO->getVocabularyFa() ?? $this->post->vocabulary_fa;
         $this->post->save();
 
         $this->updateTerms($this->post);
@@ -58,21 +60,9 @@ class PostPartialUpdateService
 
     public function updateStatus(): bool
     {
-        if (!$this->partialDTO->getUser()) {
-            throw PostApplicationException::userIsRequired();
-        }
-
-        $this->post->status = $this->partialDTO->getStatus();
-
-        if ($this->post->getOriginal('status') !== PostStatus::Published && $this->post->status === PostStatus::Published) {
-            $this->post->published_at = now();
-        }
-
-        $this->post->save();
-
-        if ($this->post->status === PostStatus::Published && $this->post->isDirty('status')) {
-            event(new PostPublished($this->post, $this->partialDTO->getUser()));
-        }
+        $this->validateUser();
+        $this->updatePostStatus();
+        $this->handlePostPublishingEvent();
 
         return true;
     }
@@ -91,6 +81,34 @@ class PostPartialUpdateService
         $this->post->thumbnail = $thumbnailFullUrl;
 
         return $thumbnailFullUrl;
+    }
+
+    private function validateUser(): void
+    {
+        if (!$this->partialDTO->getUser()) {
+            throw PostApplicationException::userIsRequired();
+        }
+    }
+
+    private function updatePostStatus(): void
+    {
+        $this->post->status = $this->partialDTO->getStatus();
+
+        if (PostStatus::Published
+            !== $this->post->getOriginal('status')
+            && PostStatus::Published === $this->post->status
+        ) {
+            $this->post->published_at = now();
+        }
+
+        $this->post->save();
+    }
+
+    private function handlePostPublishingEvent(): void
+    {
+        if (PostStatus::Published === $this->post->status && $this->post->isDirty('status')) {
+            event(new PostPublished($this->post, $this->partialDTO->getUser()));
+        }
     }
 
     private function updateTerms(Post $post): bool

@@ -25,7 +25,6 @@ use Illuminate\Http\Request;
 
 class PostUpdatePartialDTO
 {
-
     private array $personaIds;
 
     private User $user;
@@ -48,6 +47,10 @@ class PostUpdatePartialDTO
 
     private ?string $mediaName;
 
+    private ?string $vocabularyEn;
+
+    private ?string $vocabularyFa;
+
     private ?int $mainCategory;
 
     private ?PostStatus $status;
@@ -62,6 +65,8 @@ class PostUpdatePartialDTO
         $self->thumbnail    = $request->get('thumbnail');
         $self->media        = $request->get('media');
         $self->mediaName    = $request->get('media_name');
+        $self->vocabularyEn = $request->get('vocabulary_en');
+        $self->vocabularyFa = $request->get('vocabulary_fa');
         $self->tags         = $request->get('tags', []);
         $self->categories   = $request->get('categories', []);
         $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
@@ -223,6 +228,26 @@ class PostUpdatePartialDTO
     public function setPersonaIds(array $personaIds): void
     {
         $this->personaIds = $personaIds;
+    }
+
+    public function getVocabularyEn(): string
+    {
+        return $this->vocabularyEn;
+    }
+
+    public function setVocabularyEn(string $vocabularyEn): void
+    {
+        $this->vocabularyEn = $vocabularyEn;
+    }
+
+    public function getVocabularyFa(): string
+    {
+        return $this->vocabularyFa;
+    }
+
+    public function setVocabularyFa(string $vocabularyFa): void
+    {
+        $this->vocabularyFa = $vocabularyFa;
     }
 
     public function isTypePodcastOrVideo(): bool
