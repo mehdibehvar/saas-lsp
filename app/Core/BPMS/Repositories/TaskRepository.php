@@ -41,7 +41,7 @@ class TaskRepository extends BaseRepository
         Workflow $workflow,
         TaskDTO $taskData,
         ?int $ignoreTaskId = null
-    ) {
+    ): ?Task {
         return $this
             ->pushCriteria(new RelatedTaskCriteria($taskData->userId, $taskData->mobile, $taskData->email))
             ->where('entity_type', $taskData->entityType)

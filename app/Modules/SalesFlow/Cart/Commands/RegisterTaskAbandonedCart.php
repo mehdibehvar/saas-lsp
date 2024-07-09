@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,15 +18,12 @@ declare(strict_types=1);
 namespace App\Modules\SalesFlow\Cart\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Services\CreateTask;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -42,6 +39,8 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 
 class RegisterTaskAbandonedCart extends Command
 {
+    private const ABANDONED_CART = 'abandoned-cart';
+
     /**
      * The name and signature of the console command.
      *
@@ -59,10 +58,11 @@ class RegisterTaskAbandonedCart extends Command
     private ProgressBar $progressBar;
 
     public function __construct(
-        private readonly CartRepository     $cartRepo,
+        private readonly CartRepository $cartRepo,
         private readonly WorkflowRepository $workflowRepo,
-        private readonly TaskRepository     $taskRepo,
-        private readonly Dispatcher         $dispatcher,
+        private readonly TaskRepository $taskRepo,
+        private readonly Dispatcher $dispatcher,
+        private readonly CreateTask $createTask,
     ) {
         parent::__construct();
         $this->progressBar = new ProgressBar(new ConsoleOutput());
@@ -76,7 +76,7 @@ class RegisterTaskAbandonedCart extends Command
     public function handle()
     {
         $from = (int) $this->argument('from');
-        $for = (int) $this->argument('for');
+        $for  = (int) $this->argument('for');
         $this->applyCartQuery($from, $for);
 
         $this->progressBar->start($this->cartRepo->count());
@@ -93,37 +93,26 @@ class RegisterTaskAbandonedCart extends Command
         $this->cartRepo
             ->chunk(15, function ($results, $page) use ($workflow): void {
                 foreach ($results as $cart) {
-                    if (! $this->createTaskForAbandonedCart($cart, $workflow)) {
+                    if (!$this->createTaskForAbandonedCart($cart, $workflow)) {
                         continue;
                     }
 
                     $this->progressBar->advance();
                 }
-            });
+            })
+        ;
 
         $this->info('');
 
         return SymfonyCommand::SUCCESS;
     }
 
-    private function generateTask(
-        TaskDTO $taskData,
-        Workflow $workflow,
-    ): ?Task {
-        $task = resolve(TaskManager::class)
-            ->prepare($workflow, $taskData);
-        $task->save();
-        $this->dispatcher->dispatch(new CreatedTask($task));
-        AutomaticTaskDispatcher::dispatch($task);
-
-        return $task;
-    }
-
     private function findMostExpensiveCartProduct(Cart $cart): ?Model
     {
         $mainItem = $cart->items
             ->sortByDesc('price')
-            ->first();
+            ->first()
+        ;
 
         return $mainItem?->entity;
     }
@@ -137,14 +126,14 @@ class RegisterTaskAbandonedCart extends Command
 
         /** @var CartItem $value */
         foreach ($cart->items as $key => $value) {
-            $desc .= '<br /> '.($key + 1).'- ';
+            $desc .= '<br /> ' . ($key + 1) . '- ';
             $desc .= sprintf(
                 '%s به قیمت %s',
                 $value->entity_title,
                 nice_price($value->price),
             );
         }
-        if (! empty($cart->payments)) {
+        if (!empty($cart->payments)) {
             $desc .= '<br />';
             foreach ($cart->payments as $payment) {
                 $desc .= '<br />';
@@ -173,32 +162,35 @@ class RegisterTaskAbandonedCart extends Command
                 'created_at',
                 Carbon::now()->addHours(-1 * $from),
                 '<='
-            );
+            )
+        ;
     }
 
     private function cartRelationsInjection(): void
     {
         $this->cartRepo
             ->with([
-                       'user',
-                       'items',
-                       'payments',
-                   ]);
+                'user',
+                'items',
+                'payments',
+            ])
+        ;
     }
 
     private function findAbandonedCartWorkflow(): ?BaseModelContract
     {
         return $this->workflowRepo
             ->where('type', WorkflowType::Sale)
-            ->where('name_en', 'abandoned-cart')
-            ->first();
+            ->where('name_en', self::ABANDONED_CART)
+            ->first()
+        ;
     }
 
-    private function createTaskForAbandonedCart(Cart $cart, Workflow $abandonedCartWorkflow): bool
+    private function createTaskForAbandonedCart(Cart $cart, Workflow $workflow): bool
     {
         if (null === $cart->user->mobile) {
             $this->warn(
-                $cart->user->id.
+                $cart->user->id .
                 ' has not mobile. tasks need mobile'
             );
 
@@ -211,14 +203,10 @@ class RegisterTaskAbandonedCart extends Command
         }
 
         $taskData = $this->getTaskData($cart, $mostExpensiveProduct);
-        $duplicatedTask = resolve(TaskRepository::class)
-            ->isThereATask($abandonedCartWorkflow, $taskData)
-        ;
-        if (null !== $duplicatedTask) {
-            return false;
-        }
 
-        if (null === $this->generateTask($taskData, $abandonedCartWorkflow)) {
+        try {
+            $this->createTask->execute($workflow, $taskData);
+        } catch (\RuntimeException $exception) {
             return false;
         }
 
@@ -227,13 +215,15 @@ class RegisterTaskAbandonedCart extends Command
 
     private function getTaskData(Cart $cart, BaseModelContract $targetModel): TaskDTO
     {
-        $taskData = new TaskDTO($cart->user->full_name, $cart->user->mobile);
-        $taskData->email = $cart->user->email;
-        $taskData->userId = $cart->user->id;
-        $taskData->entityType = $targetModel->getMorphClass();
-        $taskData->entityId = $targetModel->getKey();
-        $taskData->description = $this->generateTaskDescription($cart);
-        $taskData->variableValues = ['source' => 'cart'];
+        $taskData                 = new TaskDTO($cart->user->full_name, $cart->user->mobile);
+        $taskData->email          = $cart->user->email;
+        $taskData->userId         = $cart->user->id;
+        $taskData->entityType     = $targetModel->getMorphClass();
+        $taskData->entityId       = $targetModel->getKey();
+        $taskData->description    = $this->generateTaskDescription($cart);
+        $taskData->variableValues = [
+            'source' => 'cart',
+        ];
         $taskData->payload = new TaskPayloadObject("cart:{$cart->id}");
 
         return $taskData;
