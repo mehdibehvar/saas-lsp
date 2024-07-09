@@ -94,7 +94,7 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function where(string $column,string $operator = '=', mixed $value = null): self
+    public function where(string $column,mixed $operator, mixed $value = null): self
     {
         $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'operator', 'value')));
 
