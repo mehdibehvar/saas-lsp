@@ -25,6 +25,7 @@ use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
 use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
 use App\Core\Media\DTOs\UpdateMediaDTO;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Http\Requests\V3\Admin\IndexMediaRequest;
 use App\Core\Media\Http\Requests\V3\Admin\StoreFakeMediaRequest;
@@ -106,6 +107,10 @@ class AdminMediaController extends BaseClientAPIController
 
     public function update(string $uuid, UpdateMediaRequest $request): JsonResponse
     {
+        $mediaRecord = MediaLibrary::query()->where('uuid', $uuid)->firstOrFail();
+
+        $this->authorize('update', $mediaRecord);
+
         $media = $this->mediaService->update(new UpdateMediaDTO(
             uuid: $uuid,
             title: $request->input('title'),
@@ -117,6 +122,10 @@ class AdminMediaController extends BaseClientAPIController
 
     public function delete(string $uuid): JsonResponse
     {
+        $mediaRecord = MediaLibrary::query()->where('uuid', $uuid)->firstOrFail();
+
+        $this->authorize('delete', $mediaRecord);
+
         $this->mediaService->delete($uuid);
 
         return $this->response->success();
