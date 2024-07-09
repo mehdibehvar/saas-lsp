@@ -6,7 +6,7 @@
                 <i class="icon sm si-file-text-r"></i>
                 <span class="title">{{ $media->title }}</span>
                 <small
-                    class="subtitle me-auto">{{ $media->humanReadableSize }}</small>
+                    class="subtitle me-auto ltr">{{ $media->humanReadableSize }}</small>
             </div>
         </a>
     @endif

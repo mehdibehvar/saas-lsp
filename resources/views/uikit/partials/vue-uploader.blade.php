@@ -9,7 +9,7 @@
                 </div>
             </div>
             <div class="p-3">
-                <v-uploader  clear-media="1" entity-type="cms_posts" entity-id="1531">
+                <v-uploader clear-media="1" entity-type="cms_posts" entity-id="1531">
                 </v-uploader>
                 <hr>
                 <h4 class="d-flex justify-content-end ps-3 text-center text-right">vue simple uploader component without
@@ -37,6 +37,37 @@
                     </pre>
                 </details>
                 <hr>
+                <hr>
+                <h4 class="d-flex justify-content-end ps-3 text-center text-right">store-fake vue simple uploader
+                    component</h4>
+                <div class="row">
+                    <div class="col-8"></div>
+                    <div class="col-4 d-flex mb-3 mb-sm-0">
+                        @php
+                            $unique_id = create_unique_id();
+                        @endphp
+                        <v-uploader :simple-uploader="true" :max-file-size="2" unique-id="{{ $unique_id }}" collection-name="support"
+                            uploader-text="آپلود فایل">
+                        </v-uploader>
+                        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+                        <label class="t-subtitle me-3">حداکثر ۲ مگابایت</label>
+                    </div>
+                </div>
+                <details class="mt-2">
+                    <summary>View Code</summary>
+                    <pre>
+                        &lt;v-uploader 
+                            :simple-uploader="true"
+                            :has-drop-zone="false" 
+                            entity-type="cms_hooks"
+                            entity-id="13"
+                            uploader-text="آپلود لوگو"
+                            thumb-class="full-width"
+                            collection-name="documents"&gt;
+                        &lt;/v-uploader&gt;
+                    </pre>
+                </details>
+                <hr>
 
                 <h4 class="d-flex justify-content-end ps-3 text-center text-right">vue simple uploader component column
                     direction</h4>
@@ -50,8 +81,8 @@
                 <hr>
                 <h4 class="d-flex justify-content-end ps-3 text-center text-right">vue uploader component with
                     drop zone</h4>
-                <v-uploader attachment-name="inputName" collection-name="gallery" :has-upload-btn="true" :has-drop-zone="true" clear-media="0" entity-type="cms_posts"
-                    entity-id="1531">
+                <v-uploader attachment-name="inputName" collection-name="gallery" :has-upload-btn="true"
+                    :has-drop-zone="true" clear-media="0" entity-type="cms_posts" entity-id="1531">
                 </v-uploader>
 
                 <hr>

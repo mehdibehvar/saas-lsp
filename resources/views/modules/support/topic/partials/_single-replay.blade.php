@@ -18,9 +18,9 @@
                 <div class="vote-box d-inline-flex align-items-center">
                     @include('Component::like', ['entity' => $topic, 'route' => safe_route('support.topic.like', $topic->id)])
                 </div>
-                @if($topic->attachment_url)
+                @if($mediaUrl = $topic->getFirstMediaUrl(\App\Core\Media\Enums\MediaCollectionEnum::SUPPORT->value))
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
-                       href="{{ $topic->attachment_url }}">
+                       href="{{ $mediaUrl }}">
                         <i class="si-paperclip-r"></i>
                         <span>دانلود پیوست</span>
                     </a>
