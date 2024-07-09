@@ -107,7 +107,7 @@ class AdminMediaController extends BaseClientAPIController
 
     public function update(string $uuid, UpdateMediaRequest $request): JsonResponse
     {
-        $mediaRecord = MediaLibrary::query()->where('uuid', $uuid)->firstOrFail();
+        $mediaRecord = $this->repository->where('uuid', $uuid)->firstOrFail();
 
         $this->authorize('update', $mediaRecord);
 
@@ -122,7 +122,7 @@ class AdminMediaController extends BaseClientAPIController
 
     public function delete(string $uuid): JsonResponse
     {
-        $mediaRecord = MediaLibrary::query()->where('uuid', $uuid)->firstOrFail();
+        $mediaRecord = $this->repository->where('uuid', $uuid)->firstOrFail();
 
         $this->authorize('delete', $mediaRecord);
 
