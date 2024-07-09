@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Criteria;
 
-use Illuminate\Database\Eloquent\Builder;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
