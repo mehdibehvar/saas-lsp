@@ -23,13 +23,12 @@ use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
+use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class PayFlowUtils
 {
-    public const FAILED_AFTER_PAID_MESSAGE = '';
-
     public function __construct(
         private Payment $payment,
         private PayHasher $hasher
@@ -80,14 +79,29 @@ class PayFlowUtils
     public function handleInvalidHash(string $redirectUrl): PaymentTransferObject
     {
         $this->storeError(PaymentErrorCode::HASH_FAILED);
-        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+        $errorMessage = $this->dispatchPaymentFailed();
 
         return new PaymentTransferObject(
             $redirectUrl,
             PaymentTransferObject::FAILED,
-            'خطا در روند پرداخت',
+            $errorMessage ?? 'خطا در روند پرداخت',
             $this->payment->source_device
         );
+    }
+
+    public function dispatchPaymentFailed(): ?string
+    {
+        if (empty($this->payment->cart)) {
+            return 'سبد خرید حذف شده است.';
+        }
+
+        try {
+            event(new PaymentFailed($this->payment, $this->payment->cart->user));
+        } catch (CartException $exception) {
+            return $exception->getMessage();
+        }
+
+        return null;
     }
 
     public function handleDeletedCart(string $redirectUrl): PaymentTransferObject

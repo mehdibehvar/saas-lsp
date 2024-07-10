@@ -20,7 +20,6 @@ namespace App\Modules\SalesFlow\Payment\Services\PayFlow;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentErrorCode;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use App\Modules\SalesFlow\Payment\Events\PaymentFailed;
 use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -43,6 +42,10 @@ class VerifyRequestHandler
     public function verify(string $hash, array $params = [], int $tryTime = 0): PaymentTransferObject
     {
         $redirectUrl = $this->payFlowUtils->getRedirectUrl();
+
+        if (empty($this->payment->cart)) {
+            return $this->payFlowUtils->handleDeletedCart($redirectUrl);
+        }
 
         if (!$this->payFlowUtils->isHashValid($hash)) {
             return $this->payFlowUtils->handleInvalidHash($redirectUrl);
@@ -67,7 +70,11 @@ class VerifyRequestHandler
         if ($this->payFlowUtils->isPaymentAlreadyPaid()) {
             DB::commit();
 
-            return $this->payFlowUtils->managePaidRequest($redirectUrl, 'پرداخت با موفقیت انجام شد.', $params);
+            return $this->payFlowUtils->managePaidRequest(
+                $redirectUrl,
+                'پرداخت با موفقیت انجام شد.',
+                $params
+            );
         }
 
         try {
@@ -138,13 +145,17 @@ class VerifyRequestHandler
             Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         }
 
-        $this->payFlowUtils->storeError(PaymentErrorCode::VERIFY_FAILED, $exception->getMessage(), $params);
-        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+        $this->payFlowUtils->storeError(
+            PaymentErrorCode::VERIFY_FAILED,
+            $exception->getMessage(),
+            $params
+        );
+        $errorMessage = $this->payFlowUtils->dispatchPaymentFailed();
 
         return new PaymentTransferObject(
             $redirectUrl,
             PaymentTransferObject::FAILED,
-            'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.',
+            $errorMessage ?? 'مشکلی رخ داده است چناچه مبلغ از حسابتان کسر شده با پشتیبانی تماس بگیرید.',
             $this->payment->source_device
         );
     }
@@ -173,12 +184,12 @@ class VerifyRequestHandler
     private function handleConflictPrice(string $redirectUrl): PaymentTransferObject
     {
         $this->payFlowUtils->storeError(PaymentErrorCode::PRICE_FAILED);
-        event(new PaymentFailed($this->payment, $this->payment->cart->user));
+        $errorMessage = $this->payFlowUtils->dispatchPaymentFailed();
 
         return new PaymentTransferObject(
             $redirectUrl,
             PaymentTransferObject::FAILED,
-            'سبد خرید ویرایش شده است. لطفا مجددا پرداخت کنید.',
+            $errorMessage ?? 'سبد خرید ویرایش شده است. لطفا مجددا پرداخت کنید.',
             $this->payment->source_device
         );
     }
