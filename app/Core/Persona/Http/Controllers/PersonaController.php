@@ -50,10 +50,6 @@ class PersonaController
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
 
-        $personas->map(static function (Persona $persona): void {
-            $persona->image = $persona->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
-        });
-
         return WebResponse::view(
             'modules.core.persona.list',
             compact('personas')

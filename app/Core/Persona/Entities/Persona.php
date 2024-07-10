@@ -18,6 +18,8 @@ declare(strict_types = 1);
 namespace App\Core\Persona\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Database\Factories\PersonaFactory;
@@ -63,6 +65,10 @@ class Persona extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): string {
+                $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+                if ($mediaAvatar) {
+                    return $mediaAvatar;
+                }
                 return Storage::url($this->image ?? '');
             },
         );
