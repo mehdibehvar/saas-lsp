@@ -57,6 +57,24 @@
                                     <label class="ltr">slug</label>
                                 </div>
                             </div>
+                            <div class="col-12">
+                                <div class="input-group">
+                                    <label>پرسونا</label>
+                                    <select multiple name="persona_ids[]" id="personas_list" data-placeholder="این مقاله برای کدام پرسونا مناسب است؟
+"
+                                            class="select2-template"
+                                            data-ajax_url="{{ safe_route('core.persona.getForSelect') }}"
+                                            data-template="persona"
+                                            data-maximum-selection-length="1"
+                                    >
+                                        @foreach ($transformer['personas'] as $persona)
+                                            @if (in_array((string)$persona->id, $transformer['post']->persona_ids))
+                                                <option selected value="{{ $persona->id }}">{{ $persona->name }}</option>
+                                            @endif
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
                             <div class="col-12 mt-4">
                                 <textarea name="content" class="editor" cols="30" rows="10"
                                           data-et="{{ $transformer['post']->getMorphClass() }}"
@@ -168,6 +186,8 @@
                                     class="badge-primary-light sm me-2 fa-number">{{ $transformer['post']->type->toPersian() }}</span>
                         @endif
                     </span>
+                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+                        onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                 </div>
                 <div class="content collapse-content pb-0">
                     <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post"
@@ -278,41 +298,6 @@
                     </div>
                 </section>
             </form>
-            <section class="collapse @if (!is_null($transformer['post']->persona_ids)) collapsed @endif">
-                <div class="header">
-                    <span class="title">پرسونا
-                        @if (sizeof($transformer['post']->persona_ids) != 0)
-                            <span
-                                    class="badge-primary-light sm me-2 fa-number">{{ sizeof($transformer['post']->persona_ids) }}
-                                عدد</span>
-                        @endif
-                    </span>
-                    <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                          onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
-                </div>
-                <div class="content collapse-content">
-                    <form action="{{ safe_route('cms.post.partial.update', $transformer['post']->id) }}" method="post"
-                          data-jsc="ajax-form">
-                        @csrf
-                        @method('PUT')
-                        <input type="hidden" name="id" value="{{ $transformer['post']->id }}">
-                        @foreach ($transformer['personas'] as $persona)
-                            <div class="list hoverable-list p-xs t-sm scrollable">
-                                {{--                                <div class="card-checked"> --}}
-                                <label data-tooltip="{{ $persona->description }}">
-                                    <input class="hide" type="checkbox" name="persona_ids[]"
-                                           value="{{ $persona->id }}"
-                                           @if (in_array($persona->id, $transformer['post']->persona_ids)) checked="checked" @endif>
-                                    <span class="fw-700">{{ $persona->name }}</span>
-                                </label>
-                            </div>
-                        @endforeach
-                        <div class="padding">
-                            <button type="submit" class="btn-primary sm w-100">ذخیره</button>
-                        </div>
-                    </form>
-                </div>
-            </section>
             <section class="collapse @if (!is_null($transformer['post']->thumbnail)) collapsed @endif">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>

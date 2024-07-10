@@ -30,8 +30,8 @@ templates['users'] = {
     },
     template: function (data) {
         let avatar = data.avatarUrl != undefined ? '<img class="avatar" src="' + data.avatarUrl + '" /> ' : '';
-        const mobile=data.mobile ? data.mobile : "ندارد";
-        const email=data.email ? data.email : "ندارد";
+        const mobile = data.mobile ? data.mobile : "ندارد";
+        const email = data.email ? data.email : "ندارد";
         return `<div class="select2-template users-template">
            <div class="header">
                <span class="select2-custom-option"> ${avatar} ${data.displayName} </span>
@@ -88,6 +88,39 @@ templates['categories'] = {
     },
 };
 
+templates['persona'] = {
+    selection: function (data) {
+        if (data.text) {
+            return data.text;
+        }
+        if (data.name == undefined) {
+            return '';
+        }
+        let avatar = data.storage_image != undefined ? '<img class="avatar" src="' + data.storage_image + '" /> ' : '';
+        return '<span class="select2-custom-option">' + avatar + data.name + '</span>';
+    },
+    template: function (data) {
+        let avatar = data.storage_image != undefined ? '<img class="avatar" src="' + data.storage_image + '" /> ' : '';
+        return `<div class="select2-template users-template">
+           <div class="header">
+               <span class="select2-custom-option"> ${avatar} ${data.name} </span>
+           </div>
+        </div>`;
+    },
+    getResults: function (data) {
+        return {
+            results: data.map(item => {
+                return {
+                    id: item.id,
+                    image: item.image,
+                    storage_image: item.storage_image,
+                    name: item.name,
+                };
+            }),
+        };
+    },
+};
+
 templates['with-icon'] = {
     selection: function (data) {
         return `<div class='select2-template with-icon selected'><i class='icon ${data.class}'></i><span class='title'> ${data.title}</span> </div>`;
@@ -100,9 +133,9 @@ templates['with-icon'] = {
             results: data.map(item => {
 
                 return {
-                    id: item.icon ? item.icon+'_'+item.title+'_'+item.url : item.class,
-                    title: item.title?item.title:item.class,
-                    class:item.icon ? item.icon : item.class
+                    id: item.icon ? item.icon + '_' + item.title + '_' + item.url : item.class,
+                    title: item.title ? item.title : item.class,
+                    class: item.icon ? item.icon : item.class
                 };
             }),
         };

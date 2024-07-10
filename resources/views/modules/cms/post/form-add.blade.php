@@ -16,7 +16,7 @@
                     </div>
                 </div>
             </div>
-            <form class="content padding ajax-form" data-jsc="ajax-form" method="post"
+            <form class="content padding" data-jsc="ajax-form" method="post"
                   action="{{ safe_route('cms.post.create') }}" data-after-success="refresh">
                 @csrf
                 <div class="row justify-content-center pt-2 pt-sm-4 pt-lg-5">
@@ -32,6 +32,19 @@
                                 <div class="input-group ltr">
                                     <label>slug</label>
                                     <input type="text" name="slug" value="{{ old('slug') ?? '' }}">
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="input-group">
+                                    <label>پرسونا</label>
+                                    <select multiple name="persona_ids[]" id="personas_list" data-placeholder="این مقاله برای کدام پرسونا مناسب است؟
+"
+                                            class="select2-template"
+                                            data-ajax_url="{{ safe_route('core.persona.getForSelect') }}"
+                                            data-template="persona"
+                                            data-maximum-selection-length="1"
+                                    >
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -84,12 +97,6 @@
                             <div class="col-sm-7">
                                 <div class="input-group">
                                     <label>نویسنده</label>
-                                    {{--                                    <select name="author_id" id="" class="select2">--}}
-                                    {{--                                        @foreach($authors as $author)--}}
-                                    {{--                                            <option value="{{ $author->id }}"--}}
-                                    {{--                                                    @if($author->id == $currentUser->id) selected="selected" @endif>{{ $author->display_name }}</option>--}}
-                                    {{--                                        @endforeach--}}
-                                    {{--                                    </select>--}}
                                     <select name="author_id" class="select2_user_avatar"></select>
                                 </div>
                             </div>
@@ -104,28 +111,7 @@
                                 <textarea name="note" placeholder="نکات مهم برای نویسنده مقاله" rows="5"></textarea>
                             </div>
                         </div>
-                        <div class="line-separator">
-                            این مقاله برای کدام پرسونا مناسب است؟
-                        </div>
-                        <div class="row mb-3">
-                            @foreach($personas as $persona)
-                                <div class="col-12">
-                                    <div class="card-checked">
-                                        <div class="header">
-                                            <img class="avatar lg"
-                                                 src="{{ \Illuminate\Support\Facades\Storage::url($persona->image ?? '') }}"
-                                                 alt="">
-                                            <span class="title">{{ $persona->name }}</span>
-                                        </div>
-                                        <p class="text">{{ strip_tags($persona->description) }}</p>
-                                        <input class="hide" type="checkbox" name="persona_ids[]"
-                                               value="{{ $persona->id }}"
-                                               @if(!empty(old('persona_ids')) && in_array($persona->id, old('persona_ids'))) checked="checked" @endif>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                        <div class="col-12 text-center mb-3">
+                        <div class="col-12 text-center mb-3 mt-3">
                             <button type="submit" class="btn-primary px-5">ایجاد مقاله
                                 <i class="si-arrow-left-r"></i>
                             </button>
