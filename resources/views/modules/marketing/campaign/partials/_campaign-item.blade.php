@@ -12,7 +12,8 @@
                 <span class="subtitle fa-number">12 لینک کوتاه</span>
             </div>
         </div>
-        <div class="list-col sm justify-content-end align-items-end">
+        <div class="list-col sm">{{ $campaign->banner_display_state ? 'نمایش بنر' : 'عدم نمایش بنر' }}</div>
+        <div class="list-col md justify-content-end align-items-end">
             <span class="subtitle sm">از {{ nice_date($campaign->starts_at) }}</span>
             <span class="subtitle sm">تا {{ nice_date($campaign->ends_at) }}</span>
         </div>

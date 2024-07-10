@@ -44,13 +44,20 @@
             <textarea name="description" placeholder="توضیحات" rows="3">{{ $campaign->description ?? '' }}</textarea>
         </div>
 
-        <div class="col-12">
+        <div class="col-12 mb-4">
             <div class="row align-items-center">
-                <div class="col-sm-8">
+                <div class="col-sm-2">
                     <label>
                         <input class="switch" type="checkbox"
                                name="is_active" {{ isset($campaign) && $campaign->is_active ? 'checked' : '' }}>
                         <span>کمپین فعال شود</span>
+                    </label>
+                </div>
+                <div class="col-sm-6">
+                    <label>
+                        <input class="switch" type="checkbox"
+                               name="hide_banner" {{ isset($campaign) && !$campaign->banner_display_state ? 'checked' : '' }}>
+                        <span>عدم نمایش بنر در سایت</span>
                     </label>
                 </div>
                 <div class="col-sm-4 d-flex">
