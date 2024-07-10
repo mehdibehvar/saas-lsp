@@ -324,7 +324,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::VIDEO,
                 AttachmentType::IMAGE,
                 AttachmentType::ATTACHMENT,
-            ])->get()->groupBy('type')
+            ])->toBase()->get()->groupBy('type')
         );
     }
 }
