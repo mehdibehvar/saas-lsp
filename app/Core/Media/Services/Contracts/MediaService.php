@@ -40,12 +40,12 @@ interface MediaService
      *
      * @throws ValidationException
      */
-    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaCollectionValueObjectContract;
+    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaValueObjectContract;
 
     /**
      * Store new file for entity model.
      */
-    public function store(StoreMediaDTO $DTO): MediaCollectionValueObjectContract;
+    public function store(StoreMediaDTO $DTO): MediaValueObjectContract;
 
     /**
      * @throws ValidationException
