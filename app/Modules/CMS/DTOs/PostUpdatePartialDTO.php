@@ -25,7 +25,7 @@ use Illuminate\Http\Request;
 
 class PostUpdatePartialDTO
 {
-    private array $personaIds;
+    private ?array $personaIds;
 
     private User $user;
 
@@ -71,7 +71,7 @@ class PostUpdatePartialDTO
         $self->categories   = $request->get('categories', []);
         $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
         $self->status       = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
-        $self->personaIds   = $request->get('persona_ids', []);
+        $self->personaIds   = $request->get('persona_ids');
 
         return $self;
     }
@@ -220,7 +220,7 @@ class PostUpdatePartialDTO
         return $this->user;
     }
 
-    public function getPersonaIds(): array
+    public function getPersonaIds(): ?array
     {
         return $this->personaIds;
     }
@@ -230,7 +230,7 @@ class PostUpdatePartialDTO
         $this->personaIds = $personaIds;
     }
 
-    public function getVocabularyEn(): string
+    public function getVocabularyEn(): ?string
     {
         return $this->vocabularyEn;
     }
@@ -240,7 +240,7 @@ class PostUpdatePartialDTO
         $this->vocabularyEn = $vocabularyEn;
     }
 
-    public function getVocabularyFa(): string
+    public function getVocabularyFa(): ?string
     {
         return $this->vocabularyFa;
     }
