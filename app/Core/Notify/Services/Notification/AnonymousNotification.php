@@ -41,7 +41,9 @@ class AnonymousNotification
             }
         } catch (Exception $exception) {
             Log::error($exception->getMessage(), [
-                'api_key' => config('services.sms.api_key'),
+                'api_key_env' => env('SMS_API_KEY'),
+                'api_key_config' => config('services.sms.api_key'),
+                'api_key_settings' => setting('_env_sms_api_key'),
                 'sender' => config('services.sms.sender'),
                 'pattern' => config('services.sms.pattern'),
                 'channel' => $channel->value,
