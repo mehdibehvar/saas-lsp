@@ -77,7 +77,6 @@ class AjaxForm {
     }
 
     async submitToServer(files) {
-        const _this = this;
         const formPayload = new FormData(this.form[0]);
         if (files === undefined) {
             return;
@@ -90,7 +89,12 @@ class AjaxForm {
         try {
             const method = this.form.attr("method");
             const url = this.form.attr("action");
-            const response = await request(method, url, formPayload, {});
+            let headers = {};
+            if (this.form.attr('enctype') === "multipart/form-data"
+                && this.form.find('input[type="file"][upload="false"]').length > 0) {
+                headers = {"Content-Type": "multipart/form-data"};
+            }
+            const response = await request(method, url, formPayload, {headers: headers});
             if (response.status) {
                 this.onSuccessHandler(response);
             } else {
