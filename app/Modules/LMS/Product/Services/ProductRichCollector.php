@@ -215,8 +215,8 @@ class ProductRichCollector extends RichCollector
         }
 
         $chapters = isset($data['without_headers']) && $data['without_headers']
-            ? ProductItem::query()->has('publishedChildren')->with(['publishedChildren'])
-            : ProductItem::query()->with(['publishedChildren']);
+            ? ProductItem::query()->has('publishedChildren')->with(['publishedChildren', 'media'])
+            : ProductItem::query()->with(['publishedChildren', 'media']);
 
         $chapters = $chapters
             ->withCount(['publishedChildren'])

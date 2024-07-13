@@ -83,6 +83,7 @@ class EnrollmentController extends Controller
                     ]);
                 },
                 'entity.publishedItems',
+                'entity.media' //@TODO lms_products & lms_product_items already have media relations but if we use other relations, we should change this eager loading
             ]);
 
         UserEnrollmentsResource::collection($enrollments);
