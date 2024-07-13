@@ -2,11 +2,26 @@
 
 namespace App\Core\Notify\Strategies\Sms;
 
+use Exception;
+
 class SmsContext
 {
 
-    public function __construct(private readonly SmsStrategy $strategy)
+    private SmsStrategy $strategy;
+
+    public function __construct()
     {
+        $provider = config('services.sms.provider');
+        $this->strategy = $this->resolveStrategy($provider);
+    }
+
+    private function resolveStrategy(string $provider): SmsStrategy
+    {
+        return match ($provider) {
+            'sms.ir' => new SmsIrStrategy(),
+            'kavenegar' => new KavenegarStrategy(),
+            default => throw new Exception('Strategy not found for this SMS provider.'),
+        };
     }
 
     public function send(string $phoneNumber, string $message): self

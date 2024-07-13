@@ -28,6 +28,7 @@ use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
 use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
 use App\Core\Notify\Strategies\Sms\SmsContext;
 use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
+use App\Core\Notify\Utilities\SmsProviderUtility;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 {
@@ -35,7 +36,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     public function __construct()
     {
-        $this->smsContext = resolve(SmsContext::class);
+        $this->smsContext = new SmsContext();
     }
 
     public function send(
