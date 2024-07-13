@@ -20,7 +20,6 @@ export default function useAttachmentManagement(
     const vtoast = useToast();
     const confirm = useConfirm();
     const currentIdLoading = ref([]);
-
     const fetchAttachmentsList = async () => {
         try {
             isLoading.value = true;
@@ -139,7 +138,7 @@ export default function useAttachmentManagement(
                         : "وضعیت غیر فعال شد."
                 );
             } else {
-                vtoast.error(res.message.text);
+                vtoast.error(response.message.text);
                 currentIdLoading.value = currentIdLoading.value.filter(
                     function (item) {
                         return item !== mediaId;

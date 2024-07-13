@@ -1,22 +1,28 @@
 <script setup>
 import Loading from "vue-loading-overlay";
-import { defineComponent} from "vue";
+import { defineComponent } from "vue";
 import AttachmentListThumb from "./AttachmentListThumb.vue";
+
 defineComponent({
     componenets: {
         Loading,
     }
 })
+
 const props = defineProps({
-    attachments: Array,
     thumbClass: String,
-    isLoading: Boolean,
+    showSkeleton: Boolean,
+    uploadedFile: Object,
+    entityId: String,
+    entityType: String,
+    uniqueId: String,
+    collectionName: String,
 })
 
 </script>
+
 <template>
-    <div  v-for="item in attachments" :key="item.uri" class="uploaded-item " :class="thumbClass">
-        <AttachmentListThumb :attachment="item" className="uploaded-image" />
+    <div class="uploaded-item " :class="thumbClass">
+        <AttachmentListThumb :attachment="uploadedFile" className="uploaded-image" />
     </div>
 </template>
-<style scoped lang="scss"></style>

@@ -11,7 +11,6 @@ $(function () {
     }
 
     const handleMessageEvent = (e) => {
-        console.log("eventlistener:",e);
         if (e.data.token) {
             setCookie("token", e.data.token);
         }

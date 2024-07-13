@@ -24,13 +24,13 @@ const props = defineProps({
     entityId: String,
     entityType: String,
     uniqueId: String,
+    collectionName: String,
     clearMedia: String,
     simpleUploader: Boolean,
     hasDropZone: Boolean,
     attachmentName: String,
     thumbClass: String,
     defaultTitle: String,
-    collectionName: String,
     hasPreview: false,
     hasGallerylistrow: false,
     uploaderText: String,
@@ -47,17 +47,17 @@ const uploadUrl = ref('');
 const file = ref(null);
 const showSkeleton = ref(false);
 const title = ref('');
-const fileChoosed=ref(false);
+const fileChoosed = ref(false);
 const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
 const emit = defineEmits(["updateAttachments"]);
-const { uploadedList, previewUrl, getUploaderConfig, validation, setPreviewUrl } = useGeneralUploader(props.collectionName);
+const { uploadedFile,fetchUploadedFile,preViewLoading, previewUrl, getUploaderConfig, validation, setPreviewUrl } = useGeneralUploader(props.entityType,props.entityId,props.collectionName);
 const { attachments, fetchAttachmentsList, deleteSingleAttachment, isLoading, isLoadingListRow, currentIdLoading, handleChangeMediaStatus, updateListTitle } = useAttachmentManagement(props.entityType, props.entityId, props.collectionName);
 
 const setFile = (newFile) => {
     file.value = newFile;
-    fileChoosed.value=true;
+    fileChoosed.value = true;
     setPreviewUrl(file.value)
 };
 const handleDrop = (newFile) => {
@@ -76,7 +76,7 @@ const handleChooseFile = (e) => {
     if (!title.value && !props.simpleUploader) {
         vtoast.warning(messages.FILL_TITLE_FIRST);
         return
-    }else{
+    } else {
         fileInput.value.click();
     }
 }
@@ -87,13 +87,13 @@ const onUploadProgress = (progressEvent) => {
         uploadPercent.value = percent;
     }
 };
-const handleUpdateAttachmentsList = async (attachList) => {
+const handleUpdateAttachmentsList = async (response) => {
     uploadPercent.value = 0;
     previewUrl.value = thumbnailUrl;
     vtoast.success("آپلود شد");
-    uploadedList.value = attachList;
-    attachments.value = attachList;
-    emit("updateAttachments", uploadedList.value);
+    attachments.value = [...attachments.value,response];
+    uploadedFile.value = response;
+    // emit("updateAttachments", uploadedFile.value);
 }
 const handleUploadFile = async (e) => {
     if (file.value === null) {
@@ -127,6 +127,7 @@ const handleUploadFile = async (e) => {
 const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
     try {
         isLoading.value = true;
+        preViewLoading.value=true;
         const res = await post(uploadUrl, formData, {
             headers: {
                 "Content-Type": "multipart/form-data",
@@ -140,25 +141,31 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
                 return;
             }
             isLoading.value = false;
+            preViewLoading.value=false;
             handleUpdateAttachmentsList(res.result);
-            fileChoosed.value=false;
+            fileChoosed.value = false;
         } else {
             isLoading.value = false;
+            preViewLoading.value=false;
             uploadPercent.value = 0;
-            vtoast.error(res.message.text?res.message.text:messages.SOMETHING_WENT_WRONG);
-            fileChoosed.value=false;
+            vtoast.error(res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG);
+            fileChoosed.value = false;
         }
     } catch (error) {
-        isLoading.value = false;
-        uploadPercent.value = 0;
-        const message = error.message;
-        vtoast.error(message ? message : "خطایی رخ داده است");
+        console.log(error);
     }
 };
+const handlePreViewLoading=(status)=>{
+preViewLoading.value=status;
+}
 onMounted(() => {
     getUploaderConfig();
     if (!props.uniqueId) {
-        fetchAttachmentsList();
+        if (props.hasPreview) {
+            fetchUploadedFile()
+        }else if(props.hasGallerylistrow){
+           fetchAttachmentsList();
+        }
     } else {
         showSkeleton.value = true
     }
@@ -169,10 +176,13 @@ onMounted(() => {
     <div class="upload-component">
         <!-- ///preview -->
         <div v-if="hasPreview" class="uploaded-file-frame">
-            <Loading v-if="isLoading && !showSkeleton" :active="true" :can-cancel="false"
+            <Loading v-if="preViewLoading && !showSkeleton" :active="true" :can-cancel="false"
                 class="d-flex justify-content-center p-2" :is-full-page="false" :backgroundColor="'var(--primary-50)'"
                 :color="'#1a77f3'" />
-            <UploadedFile v-else :isLoading="isLoading" :attachments="attachments" :thumbClass="thumbClass" />
+            <UploadedFile v-else
+            :uploadedFile="uploadedFile"
+            @handlePreViewLoading="handlePreViewLoading"
+            :thumbClass="thumbClass" />
         </div>
         <!-- ////uploader input -->
         <div v-if="!columnUploader" class="input-group mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
@@ -181,9 +191,10 @@ onMounted(() => {
                 نمایش در گالری
                 <input type="checkbox" class="switch me-2" name="is_gallery_item" v-model="isDisplayed" value="true">
             </label>
-            <div  @click="handleChooseFile"   class="btn  position-relative choose-file" :class="[simpleUploader ? 'full-input' : '']">
-                <i v-if="fileChoosed"  class="icon si-check-circle text-success"></i>
-                <i v-else class="icon si-folder-upload-r" ></i>
+            <div @click="handleChooseFile" class="btn  position-relative choose-file"
+                :class="[simpleUploader ? 'full-input' : '']">
+                <i v-if="fileChoosed" class="icon si-check-circle text-success"></i>
+                <i v-else class="icon si-folder-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
                 <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
@@ -204,10 +215,10 @@ onMounted(() => {
         <div v-else class="input-group column-uploader mt-2" :class="[simpleUploader ? 'justify-content-between' : '']">
             <input v-if="!simpleUploader" class="title-input" v-model="title" type="text" name="title"
                 placeholder="عنوان">
-            <div @click="handleChooseFile"  class="btn max-w-100  position-relative choose-file" 
+            <div @click="handleChooseFile" class="btn max-w-100  position-relative choose-file"
                 :class="[simpleUploader ? 'full-input' : '']">
-                <i v-if="fileChoosed"  class="icon si-check-circle text-success"></i>
-                <i v-else class="icon si-folder-upload-r" ></i>
+                <i v-if="fileChoosed" class="icon si-check-circle text-success"></i>
+                <i v-else class="icon si-folder-upload-r"></i>
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
                 <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
@@ -225,14 +236,24 @@ onMounted(() => {
                 @uploadFile="handleUploadFile" />
         </div>
         <!-- ///download btn  -->
-        <DownloadBtn v-if="showDownloadBtn" :attachments="attachments" />
+        <DownloadBtn v-if="showDownloadBtn" :uploadedFile="uploadedFile" />
         <!-- Drop Zone -->
         <DropZone v-if="hasDropZone" :file="file" :previewUrl="previewUrl" :uploadPercent="uploadPercent"
             :validation="validation" @fileDropped="handleDrop" />
         <!-- ////list row section -->
-        <ListRow :isLoading="isLoadingListRow" :currentIdLoading="currentIdLoading" :attachments="attachments"
-            :hasGallerylistrow :rowStatusText @deleteSingleAttachment="deleteSingleAttachment"
-            @updateSingleAttachment="handleChangeMediaStatus" @updateListTitle="updateListTitle" />
+        <ListRow v-if="hasGallerylistrow"
+         :entityId
+         :entityType
+         :uniqueId
+         :collectionName
+         :isLoading="isLoadingListRow"
+         :attachments="attachments"
+         :currentIdLoading="currentIdLoading"
+         :hasGallerylistrow
+         :rowStatusText
+         @deleteSingleAttachment="deleteSingleAttachment"
+         @updateSingleAttachment="handleChangeMediaStatus"
+         @updateListTitle="updateListTitle" />
     </div>
 </template>
 

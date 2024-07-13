@@ -9,7 +9,7 @@ const props = defineProps({
   className: String
 });
 
-const mimeType = computed(() => props.attachment.mime_type);
+const mimeType = computed(() => props.attachment.mime_type || '');
 
 const checkMimeType = computed(() => {
   if (mimeType.value.startsWith('image/')) {
