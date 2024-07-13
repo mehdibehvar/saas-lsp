@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Entities;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -29,6 +30,10 @@ class SmsCode extends BaseModel
     protected $table = 'notification_sms_codes';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+      'target_event' => SmsCodeTargetEvent::class
+    ];
 
 
     public function assignedTasksCount():Attribute
