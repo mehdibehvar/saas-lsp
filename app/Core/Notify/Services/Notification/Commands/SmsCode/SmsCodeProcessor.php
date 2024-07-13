@@ -49,7 +49,7 @@ class SmsCodeProcessor
     {
         $smsCode->increment('received_count');
 
-        if (SmsCodeTargetEvent::CreateTask->value === $smsCode->target_event) {
+        if (SmsCodeTargetEvent::CreateTask === $smsCode->target_event) {
             $this->generateTask($smsCode, $message, $this->workflow);
         }
 
