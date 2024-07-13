@@ -1,4 +1,3 @@
-import Cookies from "js-cookie";
 import { get } from "./httpClient/httpClient";
 import { authApi } from "./apiPath";
 const logoutBtn=$('#logout_btn');
@@ -8,6 +7,8 @@ logoutBtn.on("click",async function () {
         if (response.status) {
             deleteTokenCookies()
             window.location.href = "/login";
+        }else if(response.response.status===403){
+            deleteTokenCookies();
         } else {
             toast('خطایی رخ داده', 'danger');
         }
