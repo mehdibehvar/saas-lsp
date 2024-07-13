@@ -27,32 +27,15 @@ class TextVariableInjector
         array $variables,
         mixed $model,
         string $text
-    ): string {
-        if (null === $model) {
-            return $text;
-        }
-
+    ): string
+    {
         foreach ($variables as $key => $closure) {
-            $text = str_replace($key, (string) $closure($model), $text);
+            if (null === $model) {
+                $text = str_replace($key, '', $text);
+                continue;
+            }
+            $text = str_replace($key, (string)$closure($model), $text);
         }
-
-        return $text;
-    }
-
-    /**
-     * @param array<key, \Closure> $variables
-     * @param null|array|object    $model
-     */
-    public static function injectWithEmptyReplacement(
-        array $variables,
-        mixed $model,
-        string $text
-    ): string {
-        foreach ($variables as $key => $closure) {
-            $replacement = null === $model ? '' : (string) $closure($model);
-            $text        = str_replace($key, $replacement, $text);
-        }
-
         return $text;
     }
 }
