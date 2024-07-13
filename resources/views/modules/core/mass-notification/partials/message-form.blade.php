@@ -13,7 +13,7 @@
                         <input type="text" name="title" value="{{ $notification->title ?? '' }}" placeholder="عنوان رو بنویسید..." required>
                     </div>
                 </div>
-                <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
+                <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null" :uniqueId="$uniqueId"
                                              :notification="$notificationContent ?? null">
                 </x-notification-content-form>
             </div>

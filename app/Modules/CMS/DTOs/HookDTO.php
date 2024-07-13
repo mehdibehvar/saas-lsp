@@ -19,7 +19,6 @@ namespace App\Modules\CMS\DTOs;
 
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class HookDTO
 {

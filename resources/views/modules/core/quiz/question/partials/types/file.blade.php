@@ -1,7 +1,11 @@
 <div class="col-lg-8 mb-5">
     <textarea name="question" class="editor" placeholder="متن سوال"
-        data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-        data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
+              @isset($question)
+                  data-et="{{ $question->getMorphClass() }}" data-ei="{{ $question->id }}"
+              @else
+                  data-unique_id="{{ $uniqueId }}"
+              @endisset
+             >{!! $question->question ?? '' !!}</textarea>
 </div>
 <div class="col-lg-4">
     <div class="row">

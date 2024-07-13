@@ -5,6 +5,7 @@
         <div class="container">
             <section class="parent">
 
+                @php($uniqueId = create_unique_id())
                 <!-- Filter Box -->
                 <section class="no-header">
                     <div class="content padding-x">
@@ -13,12 +14,12 @@
                               action="http://7learn.localhost/hlms/section/1/edit">
                             <div class="col-12 mb-5">
                                 <p class="ltr mb-2">Main CKEditor</p>
-                                <textarea name="content" class="editor"></textarea>
+                                <textarea name="content" class="editor" data-unique_id="{{ $uniqueId }}"></textarea>
                             </div>
 
                             <div class="col-12 mb-5">
                                 <p class="ltr mb-2">Mini CKEditor</p>
-                                <textarea name="content" class="mini-editor"></textarea>
+                                <textarea name="content" class="mini-editor" data-unique_id="{{ $uniqueId }}"></textarea>
                             </div>
 
                             <div class="col-12" id="app">

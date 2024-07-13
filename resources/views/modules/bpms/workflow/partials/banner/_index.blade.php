@@ -12,7 +12,7 @@
                              uploader-text="آپلود تصویر"
                              :simple-uploader="true"
                              :has-preview="true"
-                             entity-type="bpms_workflows"
+                             entity-type="{{ $workflow->getMorphClass() }}"
                              collection-name="banner"
                              thumb-class="full-width"
                              entity-id="{{ $workflow->id }}">

@@ -51,7 +51,6 @@
         <form method="post" class="w-100" action="{{ safe_route('okb.topic.reply.update', ['topic' => $topic->id, 'reply' => $reply->id]) }}"
               data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
             @csrf
-            <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
             <div class="row" id="app">
                 <div class="col-12">

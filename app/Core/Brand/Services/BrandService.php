@@ -17,8 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Services;
 
-use App\Core\Attachment\DTOs\UploadedFileDTO;
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Brand\DTOs\BrandUpdateOrCreateDTO;
 use App\Core\Brand\Entities\Brand;
@@ -90,7 +88,7 @@ class BrandService
             $mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $this->brandServiceDTO->getUniqueId(),
                 entityId: $brand->id,
-                entityType: 'core_brands'
+                entityType: $brand->getMorphClass(),
             ));
         }
 

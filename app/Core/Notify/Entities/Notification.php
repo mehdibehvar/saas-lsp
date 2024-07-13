@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Notify\Database\factories\NotificationFactory;
 use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationVisibility;
@@ -50,10 +52,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Collection<NotificationRecipient> $recipients
  * @property Collection<NotificationItem> $items
  */
-class Notification extends BaseModel
+class Notification extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'notify_notifications';
 

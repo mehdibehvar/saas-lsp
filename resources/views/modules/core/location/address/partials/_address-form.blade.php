@@ -2,7 +2,6 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{safe_route('core.location.address.save')}}">
     @csrf
-    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl" value="{{ safe_route('core.location.address.list') }}">
     @isset($address)
         <input type="hidden" name="address_id" value="{{$address->id}}">

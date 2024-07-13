@@ -61,6 +61,7 @@ class MassNotificationValidator extends NotificationContentValidator
             'bundle_delay' => 'required|numeric',
 
             'with_duplicate_users' => 'nullable|in:on',
+            'unique_id' => 'string|size:32',
         ]);
     }
 

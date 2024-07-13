@@ -12,7 +12,6 @@
           action="{{ isset($gift) ? safe_route('gamification.gift.update', $gift->id) :route('gamification.gift.store') }}">
         <section data-jsc="tabs">
             @csrf
-            <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
             <div class="header p-0 card-info sticky-header">
                 <a class="item active" href="#">

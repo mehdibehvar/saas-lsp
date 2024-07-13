@@ -87,7 +87,7 @@
                         <v-uploader
                             :simple-uploader="true"
                             entity-id="{{ $unit->id }}"
-                            entity-type="gamification_units"
+                            entity-type="{{ $unit->getMorphClass() }}"
                             uploader-text="تصویر ایکون"
                             collection-name="logo">
                         </v-uploader>

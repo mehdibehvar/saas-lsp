@@ -81,7 +81,7 @@
                     <v-uploader
                     :simple-uploader="true"
                     :has-preview="true"
-                     entity-type="core_settings"
+                     entity-type="{{ $setting->getMorphClass() }}"
                      entity-id="{{ $setting->id }}"
                      thumb-class="full-width"
                      uploader-text="{{$setting->title}}"

@@ -3,7 +3,6 @@
 namespace App\Core\Quiz\Http\Transformers\V3\Admin;
 
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\AnswerLog;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;

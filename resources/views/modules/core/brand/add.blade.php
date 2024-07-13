@@ -6,13 +6,11 @@
     @endcomponent
 @endsection
 @section('content')
-@php
-    $unique_id = create_unique_id();
-@endphp
+@php($uniqueId = create_unique_id())
     <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
           action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
-        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+        <input type="hidden" name="unique_id" value="{{  $uniqueId }}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
@@ -72,7 +70,7 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
-                            <textarea class="editor" name="description"
+                            <textarea class="editor" name="description" data-unique_id="{{ $uniqueId }}"
                                       placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
@@ -113,12 +111,11 @@
                                     :simple-uploader="true"
                                     :has-preview="true"
                                     :has-drop-zone="false"
-                                    :unique-id="'{{ $unique_id }}'"
+                                    :unique-id="'{{ $uniqueId }}'"
                                      thumb-class="full-width"
                                     collection-name="logo"
                                     >
                                     </v-uploader>
-                                    <input type="hidden" name="unique_id" value="{{  $unique_id }}">
                                 </div>
 
                             </div>

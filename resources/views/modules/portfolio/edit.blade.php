@@ -67,7 +67,9 @@
 
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات پروژه </label>
-                            <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ $transformer['portfolio']->description }}</textarea>
+                            <textarea class="editor" name="description"
+                                      data-et="{{ $transformer['portfolio']->getMorphClass() }}" data-ei="{{ $transformer['portfolio']->id }}"
+                                      placeholder="توضیحات برند را وارد کنید">{!! $transformer['portfolio']->description !!}</textarea>
                         </div>
 
                         <div class="col-12">
@@ -170,7 +172,7 @@
                                     thumb-class="full-width"
                                     collection-name="image"
                                     clear-media="0"
-                                    entity-type="portfolio_projects"
+                                    entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
                                     entity-id="{{$transformer['portfolio']->id}}"
                                  >
                                </v-uploader>
@@ -192,7 +194,7 @@
                                     :simple-uploader="true"
                                     :show-download-btn="true"
                                     :has-preview="true"
-                                    entity-type="portfolio_projects"
+                                    entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
                                     entity-id="{{$transformer['portfolio']->id}}"
                                     thumb-class="full-width"
                                     clear-media="0"

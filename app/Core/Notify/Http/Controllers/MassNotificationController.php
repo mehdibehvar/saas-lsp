@@ -23,6 +23,8 @@ use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastSevenDays;
 use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastThirtyDays;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationTiming;
@@ -121,6 +123,17 @@ class MassNotificationController extends Controller
             return JsonResponse::unprocessableEntity(
                 $e->getMessage(),
                 ['backUrl' => route('core.mass-notifications.add')]
+            );
+        }
+
+        if ($validator->get('unique_id')) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $validator->get('unique_id'),
+                    entityId: $massNotification->id,
+                    entityType: $massNotification->getMorphClass()
+                )
             );
         }
 

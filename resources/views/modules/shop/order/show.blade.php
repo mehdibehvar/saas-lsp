@@ -133,6 +133,7 @@
 
                                 <div class="col-12">
                                 <textarea class="editor" name="comment"
+                                          data-et="{{ $order->getMorphClass() }}" data-ei="{{ $order->id }}"
                                           placeholder="متن خود را بنویسید">{{ old('description') ?? '' }}</textarea>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between py-0 me-auto mt-1">

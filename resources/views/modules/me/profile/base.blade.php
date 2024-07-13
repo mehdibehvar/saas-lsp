@@ -83,7 +83,7 @@
                                 <v-uploader
                                     :simple-uploader="true"
                                     :has-preview="true"
-                                    entity-type="users"
+                                    entity-type="{{ $user->getMorphClass() }}"
                                     entity-id="{{ $user->id }}"
                                     thumb-class="full-width"
                                     collection-name="avatar"

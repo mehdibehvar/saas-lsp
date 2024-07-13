@@ -18,16 +18,13 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Controllers;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
-use App\Core\CustomStatus\Repositories\CustomStatusRepository;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Shop\Entities\Order;
-use App\Modules\Shop\Entities\OrderLog;
 use App\Modules\Shop\Enums\OrderLogType;
 use App\Modules\Shop\Http\Filters\OrderFilter;
 use App\Modules\Shop\Http\Resources\OrderResourceTransformer;
 use App\Modules\Shop\Repositories\OrderLogRepository;
-use App\Modules\Shop\Repositories\OrderRepository;
 use App\Modules\Shop\Validators\CreateOrderLogValidator;
 use App\Modules\Shop\Validators\UpdateTrackingCodeValidator;
 use Illuminate\Http\Request;

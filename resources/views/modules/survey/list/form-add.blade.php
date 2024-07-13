@@ -18,6 +18,8 @@
             </div>
             <form class="content padding ajax-form" method="post" action="{{route("survey.create")}}">
                 @csrf
+                @php($uniqueId = create_unique_id())
+                <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         @include("modules.survey.list.partials._errors")
@@ -39,7 +41,8 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <textarea name="content" class="mini-editor"></textarea>
+                                    <textarea name="content" class="mini-editor"
+                                              data-unique_id="{{ $uniqueId }}"></textarea>
                                 </div>
                                 <div class="col-12">
                                     <div class="line-separator first empty"></div>

@@ -4,9 +4,9 @@
     <div class="row">
         <div class="col-12">
             <label for="">راهنمایی شما برای این سوال</label>
-            <textarea name="corrected_answer" class="editor" placeholder="توضیحات">
-                {!! $answer->corrected_answer[0] ?? null !!}
-            </textarea>
+            <textarea name="corrected_answer" class="editor"
+                      data-et="{{ $answer->getMorphClass() }}" data-ei="{{ $answer->id }}"
+                      placeholder="توضیحات">{!! $answer->corrected_answer[0] ?? null !!}</textarea>
         </div>
 
         <div class="col-6">
@@ -16,9 +16,7 @@
             </div>
         </div>
         <div class="col-6">
-            <button type="submit" class="btn btn-primary">
-                ثبت
-            </button>
+            <button type="submit" class="btn btn-primary">ثبت</button>
         </div>
     </div>
 </form>

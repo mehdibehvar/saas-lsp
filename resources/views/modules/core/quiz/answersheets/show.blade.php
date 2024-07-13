@@ -31,9 +31,9 @@
                     <div class="row">
                         <div class="col-12">
                             <label for="">توضیحات تکمیلی شما به دانشجو در خصوص این تمرین</label>
-                            <textarea name="note" class="editor" placeholder="متن سوال">
-                                {!! $answersheet->note ?? '' !!}
-                            </textarea>
+                            <textarea name="note" class="editor"
+                                      data-et="{{ $answersheet->getMorphClass() }}" data-ei="{{ $answersheet->id }}"
+                                      placeholder="متن سوال">{!! $answersheet->note ?? '' !!}</textarea>
                         </div>
 
                         <div class="col-12 d-flex justify-content-end">

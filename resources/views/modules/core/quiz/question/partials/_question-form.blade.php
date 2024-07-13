@@ -6,7 +6,8 @@
     <input type="hidden" name="backurl"
         value="{{ safe_route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
     <input type="hidden" name="type" value="{{ $type->value }}">
-    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+    @php($uniqueId = create_unique_id())
+    <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
 
     @isset($isModal)
         <div class="header">

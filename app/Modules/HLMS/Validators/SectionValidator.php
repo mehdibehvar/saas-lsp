@@ -14,6 +14,7 @@ class SectionValidator extends EntityValidator
             'name_fa' => 'nullable|string|max:512',
             'content' => 'required|string',
             'is_active' => 'nullable',
+            'unique_id' => 'string|size:32'
         ];
     }
 }

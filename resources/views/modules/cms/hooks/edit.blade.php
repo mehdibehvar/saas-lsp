@@ -9,7 +9,6 @@
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
         action="{{ safe_route('cms.hook.update', $transformer['hook']->id) }}" data-after-success="refresh">
         @csrf
-        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
         <input type="hidden" name="id" value="{{ $transformer['hook']->id }}">
         <div id="app" class="dash-content p-stable flex-column flex-xl-row"
@@ -67,14 +66,17 @@
                                     می‌شود.</span>
                             </label>
                             <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count"
-                                data-label=".ckeditor-word-count-label-text" data-max-characters="200"
-                                placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
+                                      data-et="{{ $transformer['hook']->getMorphClass() }}" data-ei="{{ $transformer['hook']->id }}"
+                                      data-label=".ckeditor-word-count-label-text" data-max-characters="200"
+                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
                         </div>
 
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
                             <textarea class="editor" name="description" data-ei="{{ $transformer['hook']->id }}"
-                                data-et="{{ $transformer['hook']->getMorphClass() }}" placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
+                                      data-et="{{ $transformer['hook']->getMorphClass() }}"
+                                      data-et="{{ $transformer['hook']->getMorphClass() }}" data-ei="{{ $transformer['hook']->id }}"
+                                      placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
                         </div>
                         <div class="col-12">
                             <div class="input-group">
@@ -146,7 +148,7 @@
                                     collection-name="document"
                                     :has-preview="true"
                                     thumb-class="full-width"
-                                    entity-type="cms_hooks"
+                                    entity-type="{{ $transformer['hook']->getMorphClass() }}"
                                     entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
@@ -175,7 +177,7 @@
                                  :has-preview="true"
                                  collection-name="banner"
                                  clear-media="0"
-                                 entity-type="cms_hooks"
+                                 entity-type="{{ $transformer['hook']->getMorphClass() }}"
                                  entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>

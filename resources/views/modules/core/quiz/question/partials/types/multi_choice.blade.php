@@ -2,8 +2,12 @@
     <div class="row">
         <div class="col-12">
             <textarea name="question" class="editor" placeholder="متن سوال"
-        data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-        data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
+                      @isset($question)
+                          data-et="{{ $question->getMorphClass() }}" data-ei="{{ $question->id }}"
+                      @else
+                          data-unique_id="{{ $uniqueId }}"
+                      @endisset
+                     >{!! $question->question ?? '' !!}</textarea>
         </div>
     </div>
         <div class="row mt-4">
@@ -38,7 +42,7 @@
                     </div>
                 @endforeach
             @endisset
-        
+
             @if (!isset($question) || !$question->is_active)
                 <div class="col-12 mb-4 d-flex justify-content-end">
                     <button type="button" class="btn-success sm  my-2 add-option">
