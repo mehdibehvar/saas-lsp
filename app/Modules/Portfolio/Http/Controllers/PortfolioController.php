@@ -52,7 +52,7 @@ class PortfolioController extends Controller
         ]);
 
         if ($request->get('s')) {
-            $query->where('name', "%{$request->get('s')}%", 'LIKE');
+            $query->where('name', 'LIKE',"%{$request->get('s')}%");
         }
 
         if ((int) $request->get('category')) {

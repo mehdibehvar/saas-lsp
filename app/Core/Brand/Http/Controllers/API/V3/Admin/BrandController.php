@@ -135,7 +135,7 @@ class BrandController extends BaseAdminAPIController
             if ($brand->is_main) {
                 $this->repository
                     ->newQuery()
-                    ->where('id', $brand->id, '!=')
+                    ->where('id', '!=', $brand->id)
                     ->updateAll([
                         'is_main' => 0,
                     ]);

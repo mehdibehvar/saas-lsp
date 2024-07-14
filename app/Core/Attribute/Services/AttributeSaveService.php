@@ -99,7 +99,7 @@ class AttributeSaveService
         ;
 
         if ($this->serviceDTO->getAttributeId()) {
-            $query->where('id', $this->serviceDTO->getAttributeId(), '!=');
+            $query->where('id','!=', $this->serviceDTO->getAttributeId());
         }
 
         $existingAttrCount = $query->count();
