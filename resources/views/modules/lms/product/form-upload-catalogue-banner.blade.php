@@ -38,7 +38,7 @@
                                     class="title">{{ config('services.video_streaming.provider') }}</span>
                                 </div>
                             </a>
-                        @endif
+                        @endifz
                     </div>
                     {{--متادیتا--}}
                     @relativeInclude('partials._course_metadata_form', compact('product','meta'))

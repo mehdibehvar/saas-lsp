@@ -22,12 +22,6 @@
                         <span class="title">رنگ و آیکون</span>
                     </div>
                 </a>
-                <a class="item">
-                    <i class="icon si-trash-2"></i>
-                    <div class="text">
-                        <span class="title">حذف دوره</span>
-                    </div>
-                </a>
                 @if(!empty(config('services.video_streaming.api_key')))
                     <a class="item">
                         <i class="icon si-arrow-swap-r"></i>
@@ -37,6 +31,18 @@
                         </div>
                     </a>
                 @endif
+                <a class="item">
+                    <i class="icon si-credit-card"></i>
+                    <div class="text">
+                        <span class="title">لینک‌های پرداخت</span>
+                    </div>
+                </a>
+                <a class="item">
+                    <i class="icon si-trash-2"></i>
+                    <div class="text">
+                        <span class="title">حذف دوره</span>
+                    </div>
+                </a>
             </div>
             <div class="content padding-x tab-content active" data-jsc="tabs">
                 <form action="{{ safe_route('lms.product.metadata', $product->id) }}" method="post" data-jsc="ajax-form" class="ajax-form row gy-2 gx-4">
@@ -201,35 +207,6 @@
                     </div>
                 </form>
             </div>
-            <div class="content tab-content padding-x">
-                <div class="line-separator mt-0 h-fit">
-                        <span>
-                            وضعیت دوره‌:
-                            <span class="text-primary">
-                                {{ $product->status->toPersian() }}
-                            </span>
-                        </span>
-                </div>
-                <form action="{{ safe_route('lms.product.delete', $product->id) }}" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
-                      data-jsc="ajax-form"
-                      data-after-success="refresh">
-                    @csrf
-                    <input type="hidden" name="delete_code" value="{{ $deleteCode }}">
-                    <div class="col-xxxl-6 d-flex flex-column">
-                        <span class="t-title">برای حذف دوره کد تایید را وارد نمایید.</span>
-                        <small class="t-subtitle text-secondary-60">کد: {{ $deleteCode }}</small>
-                    </div>
-                    <div class="col-xxxl-4 col-8">
-                        <input class="text-center" type="text" name="delete_code_confirmation"
-                               placeholder="کد تایید حذف دوره را وارد نمایید">
-                    </div>
-                    <div class="col-xxxl-2 col-4">
-                        <button type="submit" class="btn-danger w-100"><i class="icon si-trash-2-r"></i>حذف
-                            دوره
-                        </button>
-                    </div>
-                </form>
-            </div>
             @if(!empty(config('services.video_streaming.api_key')))
                 <div class="content tab-content padding-x">
                     @if(empty($product->stream_id))
@@ -295,6 +272,64 @@
                     </form>
                 </div>
             @endif
+            <div class="content tab-content padding-x">
+                <form action="" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
+                      data-jsc="ajax-form"
+                      data-after-success="refresh">
+                    @csrf
+                    <div class="col-xxxl-6 d-flex justify-content-between align-items-center">
+                        <label class="fw-700"><span class="quickpay-line-count"></span>لینک پراخت (هر خط یک مورد)</label>
+                        <button class="btn-primary sm quickpay-add-link" data-value="prepay_discount|pay_link|title|subtitle|button_text">
+                            <i class="icon si-plus-r"></i>
+                            افزودن لینک
+                        </button>
+                    </div>
+                    <div class="col-12">
+                        <div class="input-group flex-column">
+                            <textarea style="flex: inherit !important; width: 100% !important;" name="quick_pay_link" rows="4" placeholder="insert your links ..." class="quickpay-textarea w-100 ltr"></textarea>
+                            <label class="w-100 justify-content-between py-1 py-md-0">
+                                <span class="fw-700">نمونه:</span>
+                                <span class="ltr text-secondary-85 lh-1-5">30|https://zarinpal.com/pay232|<bdi>پرداخت مرحله ای</bdi>|<bdi>با ۴۰٪ پیش پرداخت ثبت نام کنید</bdi>|<bdi>پیش پرداخت</bdi></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex flex-column">
+                        <div class="line-separator mt-0 h-fit"></div>
+                        <button type="submit" class="btn-success sm me-auto">
+                            <i class="si-diskette"></i> ذخیره
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="content tab-content padding-x">
+                <div class="line-separator mt-0 h-fit">
+                        <span>
+                            وضعیت دوره‌:
+                            <span class="text-primary">
+                                {{ $product->status->toPersian() }}
+                            </span>
+                        </span>
+                </div>
+                <form action="{{ safe_route('lms.product.delete', $product->id) }}" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
+                      data-jsc="ajax-form"
+                      data-after-success="refresh">
+                    @csrf
+                    <input type="hidden" name="delete_code" value="{{ $deleteCode }}">
+                    <div class="col-xxxl-6 d-flex flex-column">
+                        <span class="t-title">برای حذف دوره کد تایید را وارد نمایید.</span>
+                        <small class="t-subtitle text-secondary-60">کد: {{ $deleteCode }}</small>
+                    </div>
+                    <div class="col-xxxl-4 col-8">
+                        <input class="text-center" type="text" name="delete_code_confirmation"
+                               placeholder="کد تایید حذف دوره را وارد نمایید">
+                    </div>
+                    <div class="col-xxxl-2 col-4">
+                        <button type="submit" class="btn-danger w-100"><i class="icon si-trash-2-r"></i>حذف
+                            دوره
+                        </button>
+                    </div>
+                </form>
+            </div>
         </section>
         <section class="parent radius sm min-h-fit full--xl">
             <section class="collapse collapsed">
@@ -407,4 +442,38 @@
 @section('footer')
     @include('Script::vue-uploader')
     @include('Script::ckeditor')
+    <script type="module">
+        $(function() {
+
+            function quickpayLinesCount(){
+                let quickpayVal = $('.quickpay-textarea').val();
+                let lines = quickpayVal.split('\n').length; // تعداد خطوط موجود در textarea
+                if (quickpayVal.trim() === "") {
+                    $('.quickpay-line-count').text(0)
+                } else {
+                    $('.quickpay-line-count').text(lines)
+                }
+            }
+
+            $('.quickpay-textarea').on('input', function() {
+                quickpayLinesCount();
+            });
+
+            quickpayLinesCount();
+
+            $('.quickpay-add-link').click(function (e){
+                e.preventDefault();
+                let target = $('.quickpay-textarea');
+                let value = $(this).data('value');
+                let currentVal = target.val();
+                if (currentVal.trim() === "") {
+                    target.val(value);
+                } else {
+                    target.val(target.val() + '\n' + value);
+                }
+                quickpayLinesCount(); // برای به‌روزرسانی تعداد خطوط بلافاصله
+            });
+        });
+
+    </script>
 @endsection
