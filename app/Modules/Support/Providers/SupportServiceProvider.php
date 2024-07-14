@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\Support\Providers;
 
 use App\Core\Platform\View\SettingModules;
+use App\Modules\Support\View\EntityLink;
 use App\Modules\Support\View\SupportSettingModule;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
@@ -47,6 +49,7 @@ class SupportServiceProvider extends ServiceProvider
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'OneTimeOperations'));
 
         SettingModules::addModule('support', SupportSettingModule::class);
+        Blade::component('entity-link', EntityLink::class);
     }
 
     /**

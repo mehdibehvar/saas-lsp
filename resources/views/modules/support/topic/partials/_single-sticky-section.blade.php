@@ -15,27 +15,7 @@
 
         <section class="padding">
             <div class="section-cta">
-                @php($modelData = config('support.model_map'))
-                @if($topic->entity && isset($modelData[$topic->entity->getTable()]))
-                    @php($entityData = $modelData[$topic->entity->getTable()])
-                    <a href="{{ isset($entityData['route']) && $entityData['route'] ? route($entityData['route'], $topic->entity->id) : '' }}"
-                       class="video">
-                        <i class="icon xl si-play-circle"></i>
-                        <div class="text">
-                            <span class="t-title md">مشاهده جلسه</span>
-                            @if(isset($entityData['property']))
-                                <span class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->{$entityData['property']} }}</span>
-                            @endif
-                        </div>
-                    </a>
-                @else
-                    <div class="video">
-                        <i class="icon xl si-play-circle"></i>
-                        <div class="text">
-                            <span class="t-title md">نامشخص</span>
-                        </div>
-                    </div>
-                @endif
+                <x-entity-link :topic="$topic" />
                 <div class="footer">
                     <div class="text">
                         <i class="icon si-play"></i>
