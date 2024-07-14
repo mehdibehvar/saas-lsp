@@ -70,15 +70,6 @@ class BrandService
         if ($brand->is_main) {
             $this->updateOtherBrandIsMainToFalse($brand);
         }
-//        $logo = $this->saveLogo($brand);
-//        if ($logo) {
-//            $brand = $this->brandRepository
-//                ->newQuery()
-//                ->update([
-//                    'logo' => $logo->url,
-//                ], $brand->id)
-//            ;
-//        }
 
         $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
         $this->insertOrUpdateBrandSupervisors($this->brandServiceDTO->getSupervisors(), $brand);
@@ -109,42 +100,12 @@ class BrandService
         if ($brand->is_main) {
             $this->updateOtherBrandIsMainToFalse($brand);
         }
-//        $logo = $this->saveLogo($brand);
-//        if ($logo) {
-//            $brand = $this->brandRepository
-//                ->newQuery()
-//                ->update([
-//                    'logo' => $logo->url,
-//                ], $brand->id)
-//            ;
-//        }
 
         $this->insertOrUpdateBrandContactInfo($this->brandServiceDTO->getBrandContactInfo(), $brand);
         $this->insertOrUpdateBrandSupervisors($this->brandServiceDTO->getSupervisors(), $brand);
 
         return $brand;
     }
-
-//    private function saveLogo(Brand $brand): ?Attachment
-//    {
-//        if (!$this->brandServiceDTO->getLogo()) {
-//            return null;
-//        }
-//
-//        if (!$this->getUserId()) {
-//            throw BrandApplicationException::userIdIsRequired();
-//        }
-//
-//        $fileData     = json_decode($this->brandServiceDTO->getLogo(), true);
-//        $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
-//        $uploadedFile
-//            ->setTitle($brand->name_en)
-//            ->setEntityType($brand->getMorphClass())
-//            ->setEntityId($brand->getKey())
-//        ;
-//
-//        return $this->attachmentRepository->updateOrCreate($uploadedFile->toArray());
-//    }
 
     private function prepareData(?Brand $brand = null): array
     {

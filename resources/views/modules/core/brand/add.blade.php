@@ -7,7 +7,7 @@
 @endsection
 @section('content')
 @php($uniqueId = create_unique_id())
-    <form id="add_feature" class="ajax-form dash-content p-0" method="POST"
+    <form id="add_feature" class="dash-content p-0" method="POST"
           action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="unique_id" value="{{  $uniqueId }}">
