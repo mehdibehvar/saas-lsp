@@ -41,6 +41,7 @@ const props = defineProps({
     hasUploadBtn: false,
     displayCheck: true,
     showDownloadBtn: false,
+    maxFileSize:Number
 })
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -67,10 +68,19 @@ const handleDrop = (newFile) => {
     }
 };
 const handleFileChange = (event) => {
-    setFile(event.target.files[0]);
-    if (!props.hasUploadBtn) {
-        handleUploadFile();
+  const selectedFile = event.target.files[0];
+  if (selectedFile) {
+    // Check if file size exceeds the limit
+    if (props.maxFileSize && selectedFile.size > props.maxFileSize * 1024 * 1024) {
+        console.log(selectedFile.size );
+      vtoast.error(`فایل باید حداکثر ${props.maxFileSize }MB باشد`);
+      return;
     }
+    setFile(selectedFile);
+    if (!props.hasUploadBtn) {
+      handleUploadFile();
+    }
+  }
 };
 const handleChooseFile = (e) => {
     if (!title.value && !props.simpleUploader) {
@@ -187,7 +197,7 @@ onMounted(() => {
                 {{ uploaderText ? uploaderText : 'انتخاب فایل' }}
                 <!-- ///attribute upload = false is because we do not want this input be selected by ajax-form logic in jss -->
                 <input ref="fileInput" :accept="validation.join(',')" upload="false" @change="handleFileChange"
-                    type="file" class="d-none">
+                    type="file"   class="d-none">
                 <div v-if="uploadPercent > 0" class="upload-progress media">
                     <div id="progress_bar_percent" class="progress-percent"> % {{ uploadPercent }}
                     </div>
