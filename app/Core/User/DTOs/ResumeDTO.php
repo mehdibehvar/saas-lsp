@@ -1,151 +1,114 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\DTOs;
 
+use App\Core\User\Entities\User;
+use App\Core\User\Enums\ResumeLevel;
 use App\Core\User\Enums\ResumeStatus;
+use App\Core\User\Enums\ResumeType;
 
 class ResumeDTO
 {
-    private ?int $status;
-    private ?string $bannerUrl;
-    private ?string $fullName;
-    private ?string $position;
-    private ?string $description;
-    private ?string $whatsapp;
-    private ?string $telegram;
-    private ?string $github;
-    private ?string $dribble;
-    private ?string $gitlab;
-    private ?string $linkedin;
-    private ?string $x;
-    private ?string $instagram;
-    private ?string $website;
-    private ?string $mobile;
-    private ?string $landlineNumber;
-    private ?string $email;
-    private ?string $address;
-    private ?string $avatarUrl;
+    public ?string $bannerUrl = null;
 
-    public function __construct(private array $requestData)
-    {
-        $this->status = $this->requestData['status'] ?? null;
-        $this->bannerUrl = $this->requestData['banner_url'] ?? null;
-        $this->fullName = $this->requestData['full_name'] ?? null;
-        $this->position = $this->requestData['position'] ?? null;
-        $this->description = $this->requestData['description'] ?? null;
-        $this->whatsapp = $this->requestData['whatsapp'] ?? null;
-        $this->telegram = $this->requestData['telegram'] ?? null;
-        $this->github = $this->requestData['github'] ?? null;
-        $this->dribble = $this->requestData['dribble'] ?? null;
-        $this->gitlab = $this->requestData['gitlab'] ?? null;
-        $this->linkedin = $this->requestData['linkedin'] ?? null;
-        $this->x = $this->requestData['x'] ?? null;
-        $this->instagram = $this->requestData['instagram'] ?? null;
-        $this->website = $this->requestData['website'] ?? null;
-        $this->mobile = $this->requestData['mobile'] ?? null;
-        $this->landlineNumber = $this->requestData['landline_number'] ?? null;
-        $this->email = $this->requestData['email'] ?? null;
-        $this->address = $this->requestData['address'] ?? null;
-        $this->avatarUrl = $this->requestData['avatar_url'] ?? null;
+    public ?string $fullName = null;
 
-//        $this->experiences = $this->requestData[''] ?? null;
-//        $this->languages = $this->requestData[''] ?? null;
-//        $this->education = $this->requestData[''] ?? null;
-//        $this->skills = $this->requestData[''] ?? null;
-//        $this->courses = $this->requestData[''] ?? null;
-//        $this->certifications = $this->requestData[''] ?? null;
-//        $this->portfolio = $this->requestData[''] ?? null;
-//        $this->contactInfo = $this->requestData[''] ?? null;
-//        $this->socialInfo = $this->requestData[''] ?? null;
-    }
+    public ?string $position = null;
 
-    public function getStatus(): ?ResumeStatus
-    {
-        return ResumeStatus::tryFrom($this->status);
-    }
+    public ?string $description = null;
 
-    public function getBannerUrl(): ?string
-    {
-        return $this->bannerUrl;
-    }
+    public ?string $shortDescription = null;
 
-    public function getFullName(): ?string
-    {
-        return $this->fullName;
-    }
+    public ?string $whatsapp = null;
 
-    public function getPosition(): ?string
-    {
-        return $this->position;
-    }
+    public ?string $telegram = null;
 
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
+    public ?string $github = null;
 
-    public function getExperiences(): array
-    {
-        return [];
-    }
+    public ?string $dribble = null;
 
-    public function getLanguages(): array
-    {
-        return [];
-    }
+    public ?string $gitlab = null;
 
-    public function getEducation(): array
-    {
-        return [];
-    }
+    public ?string $linkedin = null;
 
-    public function getSkills(): array
-    {
-        return [];
-    }
+    public ?string $x = null;
 
-    public function getCourses(): array
-    {
-        return [];
-    }
+    public ?string $instagram = null;
 
-    public function getCertifications(): array
-    {
-        return [];
-    }
+    public ?string $website = null;
 
-    public function getPortfolio(): array
-    {
-        return [];
+    public ?string $mobile = null;
+
+    public ?string $landlineNumber = null;
+
+    public ?string $email = null;
+
+    public ?string $address = null;
+
+    public ?string $avatarUrl = null;
+
+    public ResumeLevel $level;
+
+    public ?ResumeStatus $status = null;
+
+    public array $experiences = [];
+
+    public array $languages = [];
+
+    public array $education = [];
+
+    public array $skills = [];
+
+    public array $courses = [];
+
+    public array $certifications = [];
+
+    public array $portfolio = [];
+
+    public function __construct(
+        public User $user,
+        public ResumeType $type
+    ) {
+        $this->level = ResumeLevel::Junior;
     }
 
     public function getContactInfo(): array
     {
         return [
-            'mobile' => $this->mobile,
+            'mobile'         => $this->mobile,
             'landlineNumber' => $this->landlineNumber,
-            'email' => $this->email,
-            'address' => $this->address,
+            'email'          => $this->email,
+            'address'        => $this->address,
         ];
     }
 
     public function getSocialInfo(): array
     {
         return [
-            'whatsapp' => $this->whatsapp,
-            'telegram' => $this->telegram,
-            'github' => $this->github,
-            'dribble' => $this->dribble,
-            'gitlab' => $this->gitlab,
-            'linkedin' => $this->linkedin,
-            'x' => $this->x,
+            'whatsapp'  => $this->whatsapp,
+            'telegram'  => $this->telegram,
+            'github'    => $this->github,
+            'dribble'   => $this->dribble,
+            'gitlab'    => $this->gitlab,
+            'linkedin'  => $this->linkedin,
+            'x'         => $this->x,
             'instagram' => $this->instagram,
-            'website' => $this->website,
+            'website'   => $this->website,
         ];
-    }
-
-    public function getAvatarUrl(): ?string
-    {
-        return $this->avatarUrl;
     }
 }
