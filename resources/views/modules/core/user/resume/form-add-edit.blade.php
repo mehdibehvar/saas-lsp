@@ -173,7 +173,18 @@
 
 
                             <div class="line-separator">
-                                توضیحات
+                                معرفی کوتاه
+                            </div>
+
+                            <div class="row align-items-center">
+                                <div class="col-md-12">
+                                   <textarea class="text-editor" name="short_description"
+                                             placeholder="معرفی کوتاه را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
+                                </div>
+                            </div>
+
+                            <div class="line-separator">
+                                توضیحات کامل
                             </div>
 
                             <div class="row align-items-center">
