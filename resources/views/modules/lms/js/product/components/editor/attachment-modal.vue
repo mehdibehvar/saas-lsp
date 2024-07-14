@@ -29,20 +29,20 @@ emit('update:show', false);
         </div>
         <div>
           <div class="row">
-            <LmsProductItemUploader 
+            <LmsProductItemUploader
               :uploadTypes="uploadTypes"
               :field="props.field"
               clearMedia="0"
               :hasUploadBtn="true"
               entityType="lms_product_items"
               :entityId="fieldId.toString()"
-              :upload-stream="1"
+              :upload-stream="true"
             />
           </div>
         </div>
       </div>
     </div>
   </template>
-  
 
-  
+
+
