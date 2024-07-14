@@ -81,6 +81,7 @@ class CampaignService
                     ->on("{$couponTable}.owner_id", '=', "{$campaignTable}.id")
                     ->where("{$couponTable}.owner_type", '=', $campaignTable)
                     ->where("{$couponTable}.available_count", '>', 0)
+                    ->whereDate("{$couponTable}.expires_at", '>', now())
                 ;
             })
             ->where("{$campaignTable}.is_active", '=', true)
