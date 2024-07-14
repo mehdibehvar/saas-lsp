@@ -64,6 +64,17 @@ class UsersSeeder extends Seeder
                 'email_verified'  => true,
             ],
         ],
+        [
+            'real_name' => 'tester',
+            'display_name' => 'tester',
+            'email'        => 'planettesterr@gmail.com',
+            'mobile'       => '09005029564',
+            'password'     => 'planet66967524',
+            'meta'         => [
+                'mobile_verified' => true,
+                'email_verified'  => true,
+            ],
+        ],
     ];
 
     /**

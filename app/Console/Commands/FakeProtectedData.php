@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Core\Platform\EntitiesMap\Services\FetchEntitiesMapService;
+use Database\Seeders\UsersSeeder;
 use Faker\Generator;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -71,9 +72,11 @@ class FakeProtectedData extends Command
     public function handle()
     {
         $this->fakerFa = \Faker\Factory::create('fa_IR');
-        
+
         $dangrousFields = $this->getDangerousFields();
         $checked        = $this->checkEntities($dangrousFields);
+
+        $this->call('db:seed', ['--class' => UsersSeeder::class]);
 
         return Command::SUCCESS;
     }
