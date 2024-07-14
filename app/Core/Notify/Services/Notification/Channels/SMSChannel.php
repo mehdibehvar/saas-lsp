@@ -25,10 +25,7 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\SMSChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
-use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
 use App\Core\Notify\Strategies\Sms\SmsContext;
-use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
-use App\Core\Notify\Utilities\SmsProviderUtility;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 {
