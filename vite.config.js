@@ -46,7 +46,7 @@ export default defineConfig({
             algorithm: "gzip",
             threshold: 307200, // Only compress files larger than 300kb
             filter: '/\.(js|mjs|json|css|html|png)$/i'
-        })
+        }),
     ],
     resolve: {
         alias: {
