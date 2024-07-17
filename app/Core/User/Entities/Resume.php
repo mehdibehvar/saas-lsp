@@ -137,7 +137,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['whatsapp'] ?? null;
+                return $this->social_info['whatsapp'] ?? null;
             }
         );
     }
@@ -146,7 +146,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['telegram'] ?? null;
+                return $this->social_info['telegram'] ?? null;
             }
         );
     }
@@ -155,7 +155,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['github'] ?? null;
+                return $this->social_info['github'] ?? null;
             }
         );
     }
@@ -164,7 +164,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['dribble'] ?? null;
+                return $this->social_info['dribble'] ?? null;
             }
         );
     }
@@ -173,7 +173,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['gitlab'] ?? null;
+                return $this->social_info['gitlab'] ?? null;
             }
         );
     }
@@ -182,7 +182,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['linkedin'] ?? null;
+                return $this->social_info['linkedin'] ?? null;
             }
         );
     }
@@ -191,7 +191,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['x'] ?? null;
+                return $this->social_info['x'] ?? null;
             }
         );
     }
@@ -200,7 +200,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['instagram'] ?? null;
+                return $this->social_info['instagram'] ?? null;
             }
         );
     }
@@ -209,7 +209,7 @@ class Resume extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): ?string {
-                return $this->contact_info['website'] ?? null;
+                return $this->social_info['website'] ?? null;
             }
         );
     }
