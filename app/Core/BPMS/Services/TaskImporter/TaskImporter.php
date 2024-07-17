@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Services\TaskImporter;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
@@ -49,15 +50,15 @@ class TaskImporter
          * @see \App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs
          */
         Cookie::forget(config('utmLog.utm_log_cookie_name'));
-        $records            = $this->importerDTO->getRecords();
-        $countOfOwners      = \count($this->importerDTO->getAvailableOwnerIds());
+        $records = $this->importerDTO->getRecords();
+        $countOfOwners = \count($this->importerDTO->getAvailableOwnerIds());
         $dispatchedDuration = $this->importerDTO->getDispatcherDuration();
-        $duration           = $dispatchedDuration / \count($records);
+        $duration = $dispatchedDuration / \count($records);
 
         $now = now();
         foreach ($records as $i => $record) {
-            $indexOfOwner                 = $i % $countOfOwners;
-            $record['owner_id']           = $this->importerDTO->getAvailableOwnerIds()[$indexOfOwner];
+            $indexOfOwner = $i % $countOfOwners;
+            $record['owner_id'] = $this->importerDTO->getAvailableOwnerIds()[$indexOfOwner];
             $record['last_followup_date'] = $now->toDateTimeString();
             $record['next_followup_date'] = $now->toDateTimeString();
             $now->addMinutes($duration * 60);
@@ -65,8 +66,8 @@ class TaskImporter
             DB::beginTransaction();
 
             try {
-                $creator         = $this->getCreator($record);
-                $record          = $this->normalizeRecord($record);
+                $creator = $this->getCreator($record);
+                $record = $this->normalizeRecord($record);
                 $recordValidator = ImportTaskValidator::fromRequest($record);
                 if ($this->isInvalidTask($recordValidator, $record)) {
                     DB::rollBack();
@@ -74,7 +75,7 @@ class TaskImporter
                         "رکورد شماره {$i} حاوی اطلاعات نادرست می باشد.",
                         [
                             'your_information' => $record,
-                            'errors'           => $recordValidator->errors(),
+                            'errors' => $recordValidator->errors(),
                         ]
                     );
                     $importerState->incrementInvalidTasksCount();
@@ -102,8 +103,7 @@ class TaskImporter
                 }
 
                 $task = resolve(TaskManager::class)
-                    ->prepare($this->workflow, $taskData)
-                ;
+                    ->prepare($this->workflow, $taskData);
                 $task->save();
                 event(new CreatedTask($task, $creator));
             } catch (\Exception|\TypeError $e) {
@@ -125,33 +125,33 @@ class TaskImporter
 
     private function getTaskData($record, $creator, $entityType = null, $entityId = null): TaskDTO
     {
-        $taskData                            = new TaskDTO($record['full_name'], $record['mobile']);
-        $taskData->creatorId                 = $creator->getKey();
-        $taskData->owner                     = $record['owner_id']                    ?? null;
-        $taskData->stateId                   = $record['state_id']                    ?? null;
-        $taskData->userId                    = $record['user_id']                     ?? null;
-        $taskData->failureReasonId           = $record['failure_reason_id']           ?? null;
-        $taskData->email                     = $record['email']                       ?? null;
-        $taskData->entityType                = $entityType                            ?? ($record['entity_type'] ?? null);
-        $taskData->entityId                  = $entityId                              ?? ($record['entity_id'] ?? null);
-        $taskData->description               = $record['description']                 ?? null;
-        $taskData->priority                  = $record['priority']                    ?? null;
-        $taskData->variableValues            = $record['variable_values']             ?? null;
+        $taskData = new TaskDTO($record['full_name'], $record['mobile']);
+        $taskData->creatorId = $creator->getKey();
+        $taskData->owner = $record['owner_id'] ?? null;
+        $taskData->stateId = $record['state_id'] ?? null;
+        $taskData->userId = $record['user_id'] ?? null;
+        $taskData->failureReasonId = $record['failure_reason_id'] ?? null;
+        $taskData->email = $record['email'] ?? null;
+        $taskData->entityType = $entityType ?? ($record['entity_type'] ?? null);
+        $taskData->entityId = $entityId ?? ($record['entity_id'] ?? null);
+        $taskData->description = $record['description'] ?? null;
+        $taskData->priority = $record['priority'] !== null ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
+        $taskData->variableValues = $record['variable_values'] ?? null;
         $payloadData = new TaskPayloadObject(
             $record['payload']['source'] ?? 'ثبت دستی',
             $record['payload']['timeToCall'] ?? null
         );
         $taskData->payload = $payloadData->setOtherData($record['payload'] ?? []);
-        $taskData->paymentId                 = $record['cart_id']                     ?? null;
-        $taskData->paidAt                    = $record['paid_at']                     ?? null;
-        $taskData->income                    = $record['income']                      ?? null;
-        $taskData->secondsToDone             = $record['seconds_to_done']             ?? null;
+        $taskData->paymentId = $record['cart_id'] ?? null;
+        $taskData->paidAt = $record['paid_at'] ?? null;
+        $taskData->income = $record['income'] ?? null;
+        $taskData->secondsToDone = $record['seconds_to_done'] ?? null;
         $taskData->currentSuccessProbability = $record['current_success_probability'] ?? null;
-        $taskData->lastFollowupDate          = $record['last_followup_date']          ?? null;
-        $taskData->nextFollowupDate          = $record['next_followup_date']          ?? null;
-        $taskData->finalizedAt               = $record['finalized_at']                ?? null;
-        $taskData->createdAt                 = $record['created_at']                  ?? null;
-        $taskData->updatedAt                 = $record['updated_at']                  ?? null;
+        $taskData->lastFollowupDate = $record['last_followup_date'] ?? null;
+        $taskData->nextFollowupDate = $record['next_followup_date'] ?? null;
+        $taskData->finalizedAt = $record['finalized_at'] ?? null;
+        $taskData->createdAt = $record['created_at'] ?? null;
+        $taskData->updatedAt = $record['updated_at'] ?? null;
 
         return $taskData;
     }
@@ -159,7 +159,7 @@ class TaskImporter
     private function normalizeRecord(array $record): array
     {
         foreach ($record as $key => $value) {
-            if ('NULL' === $value || empty($value)) {
+            if ($value === 'NULL' || empty($value)) {
                 $record[$key] = null;
 
                 continue;
@@ -171,41 +171,39 @@ class TaskImporter
                 continue;
             }
 
-            if ('variable_values' === $key && \is_string($value)) {
+            if ($key === 'variable_values' && \is_string($value)) {
                 $record[$key] = json_decode($value, true);
 
                 continue;
             }
 
-            if ('payload' === $key && \is_string($value)) {
+            if ($key === 'payload' && \is_string($value)) {
                 $record[$key] = json_decode($value, true);
 
                 continue;
             }
 
             if (\in_array($key, ['mobile', 'owner_mobile'], true)) {
-                $record[$key] = StringUtility::transformMobile($value);
-                $columnName   = 'mobile' === $key ? 'user_id' : 'owner_id';
-                if (!empty($recored[$columnName])) {
+                $record[$key] = StringUtility::transformMobile((string) $value);
+                $columnName = $key === 'mobile' ? 'user_id' : 'owner_id';
+                if (! empty($recored[$columnName])) {
                     continue;
                 }
                 $record[$columnName] = User::query()
                     ->where('mobile', $record[$key])
                     ->first(['id'])
-                    ?->id
-                ;
+                    ?->id;
             }
 
             if (\in_array($key, ['email', 'owner_email'], true)) {
-                $columnName = 'email' === $key ? 'user_id' : 'owner_id';
-                if (!empty($recored[$columnName])) {
+                $columnName = $key === 'email' ? 'user_id' : 'owner_id';
+                if (! empty($recored[$columnName])) {
                     continue;
                 }
                 $record[$columnName] = User::query()
                     ->where('email', $value)
                     ->first(['id'])
-                    ?->id
-                ;
+                    ?->id;
             }
 
             if (\in_array($key, [
@@ -228,7 +226,7 @@ class TaskImporter
             return true;
         }
 
-        return !empty($record['workflow_id'])
+        return ! empty($record['workflow_id'])
             && $record['workflow_id'] !== $this->workflow->id;
     }
 
@@ -239,7 +237,7 @@ class TaskImporter
         }
 
         $user = User::query()->find($record['created_by']);
-        if (null !== $user) {
+        if ($user !== null) {
             return $user;
         }
 
@@ -249,7 +247,7 @@ class TaskImporter
     private function isDuplicated(TaskDTO $taskData): bool
     {
         return $this->workflow->prevent_duplicates
-            && null !== resolve(TaskRepository::class)
-                ->isThereATask($this->workflow, $taskData);
+            && resolve(TaskRepository::class)
+                ->isThereATask($this->workflow, $taskData) !== null;
     }
 }
