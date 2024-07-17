@@ -15,7 +15,6 @@ import {
 import path from 'path';
 import dotenv from 'dotenv';
 import fs from 'fs';
-import eslintPlugin from 'vite-plugin-eslint';
 // مسیر فایل env لاراول را مشخص کنید
 const envPath = path.resolve(__dirname, './.env');
 // خواندن و پارس کردن فایل env
@@ -46,13 +45,8 @@ export default defineConfig({
             ext: ".gz", // Set the extension for compressed files
             algorithm: "gzip",
             threshold: 307200, // Only compress files larger than 300kb
-            filter: "/.(js|mjs|json|css|html|png)$/i",
-        }),
-        eslintPlugin({
-            cache: false,
-            include: ['resources/**/*.js', 'resources/**/*.jsx', 'resources/**/*.ts', 'resources/**/*.tsx', 'resources/**/*.vue'],
-            exclude: ['node_modules'],
-        }),
+            filter: '/\.(js|mjs|json|css|html|png)$/i'
+        })
     ],
     resolve: {
         alias: {
