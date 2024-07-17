@@ -42,7 +42,7 @@ class NotificationTransformer extends BaseResourceTransformer
             'recipients_count' => $recipientCount,
             'recipients_sent_count' => $recipientsSentCount,
             'percentage_notification_sent' => $percentageNotificationCount,
-            'last_sent_notify' => $this->resource->status->isSent()
+            'last_sent_notify' => $this->resource->status->isSent() && ! empty($lastSentRecipient?->sent_at)
                 ? nice_date($lastSentRecipient->sent_at, '%d %B Y H:i') : '_',
             'items' => NotificationItemTransformer::collection($this->request, $this->resource->items)
         ];

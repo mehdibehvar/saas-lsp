@@ -24,7 +24,7 @@ class NotificationItemTransformer extends BaseResourceTransformer
             'message' => $this->resource->message,
             'channel' => $this->resource->channel,
             'payload' => $this->resource->payload,
-            'sent_at' => $this->resource->status->isSent()
+            'sent_at' => $this->resource->status->isSent() && ! empty($lastSentRecipient?->sent_at)
                 ? nice_date($lastSentRecipient->sent_at, '%d %B Y H:i') : '_',
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,

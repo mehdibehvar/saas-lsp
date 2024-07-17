@@ -20,6 +20,7 @@ namespace App\Core\Notify\Services\Notification\Contracts;
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\Enums\NotificationTemplateType;
 use App\Core\Notify\Services\Notification\Exceptions\MissingIdentifierOnlineTemplateException;
+use App\Core\Notify\Utilities\NotificationVariables;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Facades\App;
 
@@ -110,7 +111,11 @@ abstract class BaseNotificationTemplate
             $templateMessage = str_replace("{{{$key}}}", $value, $templateMessage);
         }
 
-        return TextVariableInjector::inject(config('notification.variables'), $this->recipientData, $templateMessage);
+        return TextVariableInjector::inject(
+            NotificationVariables::getAll(),
+            $this->recipientData,
+            $templateMessage
+        );
     }
 
     /**
@@ -124,7 +129,11 @@ abstract class BaseNotificationTemplate
             $templateMessage = str_replace("{{{$key}}}", (string) $value, $templateMessage);
         }
 
-        return TextVariableInjector::inject(config('notification.variables'), $this->recipientData, $templateMessage);
+        return TextVariableInjector::inject(
+            NotificationVariables::getAll(),
+            $this->recipientData,
+            $templateMessage
+        );
     }
 
     public function setRecipientData(array $recipientData): self

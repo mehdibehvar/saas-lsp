@@ -35,6 +35,7 @@ use App\Core\Notify\Http\Transformers\MassNotificationTransformer;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
+use App\Core\Notify\Utilities\NotificationVariables;
 use App\Core\Notify\Validators\MassNotificationValidator;
 use App\Core\Notify\Validators\TestMassNotificationValidator;
 use Carbon\Carbon;
@@ -52,10 +53,11 @@ class MassNotificationController extends Controller
             ->latest()
             ->paginate((int) $request->get('p', config('pagination.default_per_page')));
         $massNotifications = MassNotificationTransformer::collection($request, $massNotifications);
+        $notificationVariables = NotificationVariables::getAll();
 
         return WebResponse::view(
             'modules.core.mass-notification.form',
-            compact('massNotifications', 'currentUser')
+            compact('massNotifications', 'currentUser', 'notificationVariables')
         );
     }
 
