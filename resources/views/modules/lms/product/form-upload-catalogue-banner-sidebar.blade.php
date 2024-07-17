@@ -273,10 +273,11 @@
                 </div>
             @endif
             <div class="content tab-content padding-x">
-                <form action="" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
+                <form action="{{ safe_route('lms.product.quick-pay', $product->id) }}" method="post" class="ajax-form row gy-2 gx-4 align-items-end justify-content-start"
                       data-jsc="ajax-form"
                       data-after-success="refresh">
                     @csrf
+                    @method('put')
                     <div class="col-xxxl-6 d-flex justify-content-between align-items-center">
                         <label class="fw-700"><span class="quickpay-line-count"></span>لینک پراخت (هر خط یک مورد)</label>
                         <button class="btn-primary sm quickpay-add-link" data-value="prepay_discount|pay_link|title|subtitle|button_text">
@@ -286,7 +287,7 @@
                     </div>
                     <div class="col-12">
                         <div class="input-group flex-column">
-                            <textarea style="flex: inherit !important; width: 100% !important;" name="quick_pay_link" rows="4" placeholder="insert your links ..." class="quickpay-textarea w-100 ltr"></textarea>
+                            <textarea style="flex: inherit !important; width: 100% !important;" name="quick_pay_link" rows="4" placeholder="insert your links ..." class="quickpay-textarea w-100 ltr">{!! $quickPayLinks !!}</textarea>
                             <label class="w-100 justify-content-between py-1 py-md-0">
                                 <span class="fw-700">نمونه:</span>
                                 <span class="ltr text-secondary-85 lh-1-5">30|https://zarinpal.com/pay232|<bdi>پرداخت مرحله ای</bdi>|<bdi>با ۴۰٪ پیش پرداخت ثبت نام کنید</bdi>|<bdi>پیش پرداخت</bdi></span>
