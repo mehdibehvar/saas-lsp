@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Client;
 
+use App\Core\General\Utilities\OrNull;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
@@ -111,7 +112,7 @@ class PaymentController extends BaseClientAPIController
     {
         $entity = EntitiesMap::getEntity(
             $request->get('entity_type'),
-            $request->get('entity_id')
+            OrNull::intOrNull($request->get('entity_id'))
         );
         $backUrl = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
