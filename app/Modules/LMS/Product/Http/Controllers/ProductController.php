@@ -23,6 +23,7 @@ use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
 use App\Modules\LMS\Product\Jobs\ProductToStreamJob;
+use App\Modules\LMS\Product\Services\ProductQuickPayService;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
@@ -178,10 +179,12 @@ class ProductController extends Controller
         $productStatService = new ProductStatService($product);
         $uploadedVideosCountToStreamService = $productStatService->uploadedMainVideosToStreamServiceCount();
         $mainVideosCount = $productStatService->productItemsThatHaveMainVideoCount();
+        $quickPayLinks = ProductQuickPayService::implode($product->meta['quick_pay_link'] ?? []);
 
         return WebResponse::view(
             'modules.lms.product.form-upload-catalogue-banner-sidebar',
-            compact('seo', 'meta', 'product', 'deleteCode', 'channels', 'uploadedVideosCountToStreamService', 'mainVideosCount')
+            compact('seo', 'meta', 'product', 'deleteCode', 'channels',
+                'uploadedVideosCountToStreamService', 'mainVideosCount', 'quickPayLinks')
         );
     }
 
@@ -340,6 +343,16 @@ class ProductController extends Controller
         $product->seo = $seo;
         $product->description = $request->get('description');
         $product->save();
+
+        return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
+    }
+
+    public function quickPay(Request $request, Product $product)
+    {
+        $meta = $product->meta;
+        $meta['quick_pay_link'] = ProductQuickPayService::explode($request->quick_pay_link);
+
+        $product->update(['meta' => $meta]);
 
         return JsonResponse::success('اطلاعات با موفقیت ذخیره شد');
     }
