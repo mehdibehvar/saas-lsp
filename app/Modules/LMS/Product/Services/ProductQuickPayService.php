@@ -4,6 +4,19 @@ namespace App\Modules\LMS\Product\Services;
 
 class ProductQuickPayService
 {
+    public static function validate(?string $quickPayLinks = null): bool
+    {
+        $quickPayLines = array_filter($quickPayLinks ? explode(PHP_EOL, $quickPayLinks) : []);
+
+        foreach ($quickPayLines as $quickPayLine) {
+            if (count(explode('|', $quickPayLine)) !== 5) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static function explode(?string $quickPayLinks = null): array
     {
         $quickPayLines = array_filter($quickPayLinks ? explode(PHP_EOL, $quickPayLinks) : []);

@@ -27,6 +27,7 @@ use App\Modules\LMS\Product\Services\ProductQuickPayService;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
 use App\Modules\LMS\Product\Validators\Product\DeleteProductValidator;
+use App\Modules\LMS\Product\Validators\Product\QuickPayProductValidator;
 use App\Modules\LMS\Product\Validators\Product\SetColorValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadBannerValidator;
 use App\Modules\LMS\Product\Validators\Product\UploadCatalogueValidator;
@@ -349,6 +350,8 @@ class ProductController extends Controller
 
     public function quickPay(Request $request, Product $product)
     {
+        QuickPayProductValidator::validateOrFail($request->all());
+
         $meta = $product->meta;
         $meta['quick_pay_link'] = ProductQuickPayService::explode($request->quick_pay_link);
 
