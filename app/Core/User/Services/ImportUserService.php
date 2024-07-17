@@ -87,9 +87,9 @@ class ImportUserService
             'real_name' => $record['name'] ?? null,
             'display_name' => $record['name'] ?? null,
             'mobile' => $mobile,
-            'email' => $record['email'] ?? null,
+            'email' => empty($record['email']) ? null : $record['email'],
             'username' => $record['username'] ?? ($mobile ?? null),
-            'national_code' => number_to_en($this->getNationalCode($record['national_code'] ?? '')),
+            'national_code' => empty($record['national_code']) ? null: $this->getNationalCode($record['national_code']),
             'gender' => $this->getGender($record),
             'birth_date' => $birthDate,
             'created_at' => now(),
@@ -161,7 +161,7 @@ class ImportUserService
 
     private function validateNationalCode(string $nationalCode): ?string
     {
-        return empty($nationalCode) || ! is_valid_national_code($nationalCode) ? null : $nationalCode;
+        return ! is_valid_national_code($nationalCode) ? null : $nationalCode;
     }
 
     private function padNationalCode(?string $nationalCode): ?string
@@ -170,6 +170,6 @@ class ImportUserService
             return $nationalCode;
         }
 
-        return str_pad($nationalCode, 10, '0', STR_PAD_LEFT);
+        return number_to_en(str_pad($nationalCode, 10, '0', STR_PAD_LEFT));
     }
 }
