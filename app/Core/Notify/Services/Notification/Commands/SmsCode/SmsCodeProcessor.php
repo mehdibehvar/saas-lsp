@@ -67,7 +67,7 @@ class SmsCodeProcessor
         ;
 
         $user = $this->repositoryService->getUserRepository()
-            ->where('mobile', '%' . $mobile . '%', 'like')
+            ->where('mobile','like', '%' . $mobile . '%')
             ->first()
         ;
 
@@ -112,7 +112,7 @@ class SmsCodeProcessor
         $inputs = [
             NotificationChannel::SMS->value => $mobile,
         ];
-        $text = TextVariableInjector::injectWithEmptyReplacement([
+        $text = TextVariableInjector::inject([
             '#user.full_name#' => static fn (User $user) => $user->full_name,
         ], $user, $text);
 
