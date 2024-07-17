@@ -68,7 +68,7 @@ export const redirectTo = (tag, response) => {
     if (response.data?.backUrl !== undefined && Utils.isURL(response.data.backUrl)) {
         redirectTo = response.data.backUrl;
     }
-    if (response.data.data?.backUrl !== undefined && Utils.isURL(response.data.data.backUrl)) {
+    if (response.data?.data?.backUrl !== undefined && Utils.isURL(response.data.data.backUrl)) {
         redirectTo = response.data.data.backUrl;
     }
     setTimeout(() => {
