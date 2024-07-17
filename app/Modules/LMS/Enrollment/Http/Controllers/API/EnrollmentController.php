@@ -26,7 +26,7 @@ class EnrollmentController extends Controller
     public function __construct()
     {
         $this->enrollmentRichCollector = new EnrollmentRichCollector();
-        $this->userProductService = new UserProductService();
+        $this->userProductService      = new UserProductService();
     }
 
     public function rich(Request $request)
@@ -36,7 +36,7 @@ class EnrollmentController extends Controller
 
     public function list(Request $request)
     {
-        $apiDto = APIDTO::fromRequest($request);
+        $apiDto      = APIDTO::fromRequest($request);
         $enrollments = $apiDto->filterInstance(new EnrollmentFilter());
 
         if ($request->has('order_by')) {
@@ -50,9 +50,9 @@ class EnrollmentController extends Controller
 
     public function find(Request $request, $id)
     {
-        $apiDto = APIDTO::fromRequest($request);
+        $apiDto           = APIDTO::fromRequest($request);
         $enrollmentFilter = new EnrollmentFilter();
-        $enrollment = $enrollmentFilter
+        $enrollment       = $enrollmentFilter
             ->with($apiDto->getWith())
             ->cloneQuery()
             ->whereNull('refunded_at')
@@ -79,10 +79,10 @@ class EnrollmentController extends Controller
                         'items as published_items_count_without_chapters_and_headings' => function ($query) {
                             $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                                 ->whereNotNull('published_at');
-                        }
+                        },
                     ]);
                 },
-                'entity.publishedItems'
+                'entity.publishedItems',
             ]);
 
         UserEnrollmentsResource::collection($enrollments);
@@ -106,6 +106,10 @@ class EnrollmentController extends Controller
         }
 
         $product = $productItem->product;
+        if (null == $product) {
+            return JsonResponse::error('دوره مورد نظر در دسترس نیست!');
+        }
+
         $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if ($enrollment) {
             return JsonResponse::success('', [
@@ -128,8 +132,8 @@ class EnrollmentController extends Controller
             ->firstOrFail();
 
         $chapterService = (new ProductItemNavigationService());
-        $chapter = $chapterService->firstChapterOfProduct($enrollment->entity);
-        $course = $chapterService->firstCourseOfChapter($chapter);
+        $chapter        = $chapterService->firstChapterOfProduct($enrollment->entity);
+        $course         = $chapterService->firstCourseOfChapter($chapter);
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }
 
@@ -146,7 +150,7 @@ class EnrollmentController extends Controller
         }
 
         $chapterService = (new ProductItemNavigationService());
-        $course = $chapterService->resumeCourse($enrollment, Auth::user(), $type);
+        $course         = $chapterService->resumeCourse($enrollment, Auth::user(), $type);
 
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }
