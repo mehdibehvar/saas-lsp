@@ -4,39 +4,41 @@ namespace App\Core\User\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/** @property \App\Core\User\Entities\Resume $resource */
 class UserResumeCollection extends JsonResource
 {
     public function toArray($request)
     {
         return [
-            'id' => $this->id,
-            'user_id' => $this->user_id,
-            'type' => $this->type,
-            'level' => $this->level,
-            'target' => $this->target,
-            'status' => $this->status,
-            'avatar_url' => $this->avatar_url,
-            'banner_url' => $this->banner_url,
-            'full_name' => $this->full_name,
-            'position' => $this->position,
-            'description' => $this->description,
-            'experiences' => $this->experiences,
-            'languages' => $this->languages,
-            'education' => $this->education,
-            'skills' => $this->skills,
-            'courses' => $this->courses,
-            'certifications' => $this->certifications,
-            'portfolio' => $this->portfolio,
-            'contact_info' => $this->contact_info,
-            'social_info' => $this->social_info,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            'id' => $this->resource->id,
+            'user_id' => $this->resource->user_id,
+            'type' => $this->resource->type,
+            'level' => $this->resource->level,
+            'target' => $this->resource->target,
+            'status' => $this->resource->status,
+            'avatar_url' => $this->resource->avatar_url,
+            'banner_url' => $this->resource->banner_url,
+            'full_name' => $this->resource->full_name,
+            'position' => $this->resource->position,
+            'description' => $this->resource->description,
+            'short_description' => $this->resource->short_description,
+            'experiences' => $this->resource->experiences,
+            'languages' => $this->resource->languages,
+            'education' => $this->resource->education,
+            'skills' => $this->resource->skills,
+            'courses' => $this->resource->courses,
+            'certifications' => $this->resource->certifications,
+            'portfolio' => $this->resource->portfolio,
+            'contact_info' => $this->resource->contact_info,
+            'social_info' => $this->resource->social_info,
+            'created_at' => $this->resource->created_at,
+            'updated_at' => $this->resource->updated_at,
             'path' => $this->getResumePath(),
         ];
     }
 
     private function getResumePath(): string
     {
-        return sprintf("%s/%s", $this->type->value, $this->user->slug);
+        return sprintf("%s/%s", $this->resource->type->value, $this->resource->user->slug);
     }
 }
