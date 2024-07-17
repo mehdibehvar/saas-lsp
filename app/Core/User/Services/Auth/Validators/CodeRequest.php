@@ -29,6 +29,7 @@ class CodeRequest extends BaseRequest
                 'required',
                 'string',
                 new UniqueKeyRule(),
+                new EmailOrMobileRule(),
             ],
             'auth_type' => 'nullable|in:' . implode(',', array_column(AuthType::cases(), 'value')),
         ];
