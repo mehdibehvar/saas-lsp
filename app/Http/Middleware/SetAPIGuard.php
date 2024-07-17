@@ -24,7 +24,7 @@ class SetAPIGuard
 {
     public function handle(Request $request, \Closure $next)
     {
-        if ($request->is('api/*')) {
+        if ($request->is('api/*') && !$request->is('api/v1/auth/*')) {
             Auth::shouldUse('api');
         }
 
