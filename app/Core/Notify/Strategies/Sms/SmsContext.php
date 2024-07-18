@@ -54,4 +54,9 @@ class SmsContext
     {
         return $this->strategy->latestUnseenReceived($count ?? config('notification.default_unseen_count'));
     }
+
+    public function latestReceived(?int $count = null): array
+    {
+        return $this->strategy->latestReceived($count ?? config('notification.default_unseen_count'));
+    }
 }
