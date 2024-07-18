@@ -40,6 +40,7 @@ use App\Modules\Support\Validators\TopicValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class TopicController
 {
@@ -149,6 +150,7 @@ class TopicController
 
         $topic->creator_id ??= $user->id;
         $topic->title = $data['title'];
+        $topic->slug = slugify($data['title']);
         $topic->content = $data['content'];
         $topic->status = TopicStatus::OPENED;
         $topic->is_anonymous = (bool)($data['is_anonymous'] ?? null);

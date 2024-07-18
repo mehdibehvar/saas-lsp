@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,7 @@ namespace App\Core\Notify\Services\Notification\Contracts;
 
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\Enums\EmailTheme;
+use App\Core\Notify\Utilities\NotificationVariables;
 use Illuminate\Mail\Attachment;
 
 abstract class EmailTemplateAbstract extends BaseNotificationTemplate
@@ -61,7 +62,11 @@ abstract class EmailTemplateAbstract extends BaseNotificationTemplate
 
     public function getMailSubject(): string
     {
-        return TextVariableInjector::inject(config('notification.variables'), $this->recipientData, $this->mailSubject);
+        return TextVariableInjector::inject(
+            NotificationVariables::getAll(),
+            $this->recipientData,
+            $this->mailSubject
+        );
     }
 
     public function getTheme(): EmailTheme

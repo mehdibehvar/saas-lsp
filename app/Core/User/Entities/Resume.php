@@ -1,34 +1,66 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Enums\ResumeLevel;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
 use App\Models\BaseModel;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Resume extends BaseModel
+/**
+ * @property int          $id
+ * @property int          $user_id
+ * @property ResumeType   $type
+ * @property ResumeLevel  $level
+ * @property string       $target
+ * @property ResumeStatus $status
+ * @property string       $avatar_url
+ * @property string       $banner_url
+ * @property string       $full_name
+ * @property string       $position
+ * @property string       $description
+ * @property string       $short_description
+ * @property int          $score
+ * @property array        $experiences
+ * @property array        $languages
+ * @property array        $education
+ * @property array        $skills
+ * @property array        $courses
+ * @property array        $certifications
+ * @property array        $portfolio
+ * @property array        $contact_info
+ * @property array        $social_info
+ * @property Carbon       $created_at
+ * @property Carbon       $updated_at
+ */
+class Resume extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
+
     public $table = 'user_resumes';
 
     public $guarded = [
-        'id'
-    ];
-
-    protected $casts = [
-        'type' => ResumeType::class,
-        'level' => ResumeLevel::class,
-        'status' => ResumeStatus::class,
-        'experiences' => 'array',
-        'languages' => 'array',
-        'education' => 'array',
-        'skills' => 'array',
-        'courses' => 'array',
-        'certifications' => 'array',
-        'portfolio' => 'array',
-        'contact_info' => 'array',
-        'social_info' => 'array',
+        'id',
     ];
 
     public array $protectedFields = [
@@ -37,7 +69,22 @@ class Resume extends BaseModel
         'full_name',
         'education',
         'contact_info',
-        'description'
+        'description',
+    ];
+
+    protected $casts = [
+        'type'           => ResumeType::class,
+        'level'          => ResumeLevel::class,
+        'status'         => ResumeStatus::class,
+        'experiences'    => 'array',
+        'languages'      => 'array',
+        'education'      => 'array',
+        'skills'         => 'array',
+        'courses'        => 'array',
+        'certifications' => 'array',
+        'portfolio'      => 'array',
+        'contact_info'   => 'array',
+        'social_info'    => 'array',
     ];
 
     public static function findByUserId(int $id): ?self
@@ -50,68 +97,120 @@ class Resume extends BaseModel
         return $this->belongsTo(User::class);
     }
 
-    public function getMobileAttribute()
+    public function mobile(): Attribute
     {
-        return $this->contact_info['mobile'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->contact_info['mobile'] ?? null;
+            }
+        );
     }
 
-    public function getLandlineNumberAttribute()
+    public function landlineNumber(): Attribute
     {
-        return $this->contact_info['landlineNumber'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->contact_info['landlineNumber'] ?? null;
+            }
+        );
     }
 
-    public function getEmailAttribute()
+    public function email(): Attribute
     {
-        return $this->contact_info['email'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->contact_info['email'] ?? null;
+            }
+        );
     }
 
-    public function getAddressAttribute()
+    public function address(): Attribute
     {
-        return $this->contact_info['address'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->contact_info['address'] ?? null;
+            }
+        );
     }
 
-    public function getWhatsappAttribute()
+    public function whatsapp(): Attribute
     {
-        return $this->social_info['whatsapp'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['whatsapp'] ?? null;
+            }
+        );
     }
 
-    public function getTelegramAttribute()
+    public function telegram(): Attribute
     {
-        return $this->social_info['telegram'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['telegram'] ?? null;
+            }
+        );
     }
 
-    public function getGithubAttribute()
+    public function github(): Attribute
     {
-        return $this->social_info['github'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['github'] ?? null;
+            }
+        );
     }
 
-    public function getDribbleAttribute()
+    public function dribble(): Attribute
     {
-        return $this->social_info['dribble'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['dribble'] ?? null;
+            }
+        );
     }
 
-    public function getGitlabAttribute()
+    public function gitlab(): Attribute
     {
-        return $this->social_info['gitlab'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['gitlab'] ?? null;
+            }
+        );
     }
 
-    public function getLinkedinAttribute()
+    public function linkedin(): Attribute
     {
-        return $this->social_info['linkedin'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['linkedin'] ?? null;
+            }
+        );
     }
 
-    public function getXAttribute()
+    public function x(): Attribute
     {
-        return $this->social_info['x'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['x'] ?? null;
+            }
+        );
     }
 
-    public function getInstagramAttribute()
+    public function instagram(): Attribute
     {
-        return $this->social_info['instagram'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['instagram'] ?? null;
+            }
+        );
     }
 
-    public function getWebsiteAttribute()
+    public function website(): Attribute
     {
-        return $this->social_info['website'] ?? null;
+        return Attribute::make(
+            get: function (): ?string {
+                return $this->social_info['website'] ?? null;
+            }
+        );
     }
 }

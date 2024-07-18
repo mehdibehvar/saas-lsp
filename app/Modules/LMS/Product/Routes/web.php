@@ -73,6 +73,10 @@ Route::prefix('lms/product')->name('lms.product.')->group(static function (): vo
         ->name('metadata')
     ;
 
+    Route::put('{product:id}/quick-pay', [ProductController::class, 'quickPay'])
+        ->name('quick-pay')
+    ;
+
     Route::post('{product:id}/delete', [ProductController::class, 'delete'])
         ->name('delete')
     ;

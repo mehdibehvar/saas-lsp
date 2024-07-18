@@ -254,14 +254,14 @@ class MenuService
                         'title'      => 'محصولات',
                         'url'        => safe_route('lms.product.list'),
                         'module'     => 'product',
-                        'min_access' => RoleLevel::Reader,
+                        'min_access' => RoleLevel::Supervisor,
                     ],
                     $this->lmsSuperType > 0 ? [
                         'title'      => 'مسیر شغلی',
                         'icon'       => 'si-route-r',
                         'url'        => safe_route('lms.career-path.list'),
                         'module'     => 'product',
-                        'min_access' => RoleLevel::Reader,
+                        'min_access' => RoleLevel::Supervisor,
                     ] : [],
                     [
                         'title'      => 'دانشجویان',

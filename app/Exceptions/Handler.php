@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -91,7 +91,7 @@ class Handler extends ExceptionHandler
      * @return HttpJsonResponse|ResponseAlias
      * @throws Throwable
      */
-    public function render($request, Throwable $e): ResponseAlias|HttpJsonResponse|AnonymousResourceCollection|RedirectResponse|Response
+    public function render($request, Throwable $e): ResponseAlias | HttpJsonResponse | AnonymousResourceCollection | RedirectResponse | Response
     {
         $debugInfo = config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [];
 
@@ -111,7 +111,6 @@ class Handler extends ExceptionHandler
         };
     }
 
-
     /**
      * Handle LSPInvalidData exceptions.
      *
@@ -120,8 +119,7 @@ class Handler extends ExceptionHandler
      * @return HttpJsonResponse|AnonymousResourceCollection|RedirectResponse
      */
     protected function handleLSPInvalidDataException(Request $request, LSPInvalidData $exception):
-    HttpJsonResponse|AnonymousResourceCollection|RedirectResponse
-    {
+    HttpJsonResponse | AnonymousResourceCollection | RedirectResponse {
         if ($request->ajax() || $request->is('api/*')) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -137,8 +135,7 @@ class Handler extends ExceptionHandler
      * @return HttpJsonResponse|RedirectResponse
      */
     protected function handleValidateException(Request $request, ValidateException $exception):
-    HttpJsonResponse|RedirectResponse
-    {
+    HttpJsonResponse | RedirectResponse {
         if ($request->ajax() || $request->is('api/*')) {
             $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
             $response->setStatus($exception->getStatusCode());
@@ -157,8 +154,7 @@ class Handler extends ExceptionHandler
      * @return HttpJsonResponse|RedirectResponse
      */
     protected function handleValidationException(Request $request, ValidationException $exception):
-    HttpJsonResponse|RedirectResponse
-    {
+    HttpJsonResponse | RedirectResponse {
         if ($request->ajax() || $request->is('api/*')) {
             $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
 
@@ -175,9 +171,8 @@ class Handler extends ExceptionHandler
      * @param MediaExceptions $exception
      * @return HttpJsonResponse|RedirectResponse
      */
-    protected function handleMediaException(Request $request, MediaExceptions|MediaSecurityExceptions $exception):
-    HttpJsonResponse|RedirectResponse
-    {
+    protected function handleMediaException(Request $request, MediaExceptions | MediaSecurityExceptions $exception):
+    HttpJsonResponse | RedirectResponse {
 
         if ($request->ajax() || $request->is('api/*')) {
             $response = resolve(ResponseBuilder::class);
@@ -208,7 +203,7 @@ class Handler extends ExceptionHandler
      *
      * @return HttpJsonResponse|AnonymousResourceCollection
      */
-    protected function handleHttpNotFoundException(): HttpJsonResponse|AnonymousResourceCollection
+    protected function handleHttpNotFoundException(): HttpJsonResponse | AnonymousResourceCollection
     {
         return JsonResponse::notFound('Route not found');
     }
@@ -222,7 +217,7 @@ class Handler extends ExceptionHandler
      */
     protected function handleHttpResponseException(Request $request, HttpResponseException $exception): HttpJsonResponse
     {
-        $message = $exception->getResponse()->getData()->message;
+        $message    = $exception->getResponse()->getData()->message;
         $statusCode = $exception->getResponse()->getStatusCode();
 
         if ($request->is('api/*/v3/*')) {
@@ -244,6 +239,14 @@ class Handler extends ExceptionHandler
     protected function handleGenericException(Request $request, Throwable $exception, array $debugInfo)
     {
         if ($request->ajax() || $request->is('api/*')) {
+            if (app()->runningInConsole()) {
+                Integration::captureUnhandledException($exception);
+            } else {
+                dispatch(function () use ($exception): void {
+                    Integration::captureUnhandledException($exception);
+                })->afterResponse();
+            }
+
             $defaultMessage = sprintf(
                 config('app.default_message_error', '%s'),
                 Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]

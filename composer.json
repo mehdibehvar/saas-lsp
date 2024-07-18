@@ -16,7 +16,6 @@
         "bmitch/churn-php": "^1.7",
         "creativeorange/gravatar": "^1.0",
         "cryptommer/smsir": "^1.1",
-        "cviebrock/eloquent-sluggable": "^9.0",
         "darkaonline/l5-swagger": "^8.4",
         "doctrine/dbal": "^3.6",
         "elfsundae/laravel-hashid": "^1.7",

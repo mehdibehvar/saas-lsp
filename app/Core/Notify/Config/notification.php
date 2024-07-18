@@ -32,11 +32,5 @@ return [
         'api_key' => env('KAVENEGAR_API_KEY'),
         'sender'  => env('KAVENEGAR_SENDER'),
     ],
-    'variables' => [
-        '#user.id#' => fn (array $userInfo) => $userInfo['user_id'] ?? null,
-        '#user.mobile#' => fn (array $userInfo) => $userInfo['mobile'] ?? null,
-        '#user.email#' => fn (array $userInfo) => $userInfo['email'] ?? null,
-        '#user.username#' => fn (array $userInfo) => $userInfo['username'] ?? null,
-        '#user.full_name#' => fn (array $userInfo) => $userInfo['full_name'] ?? null,
-    ],
+    'variables' => [],
 ];
