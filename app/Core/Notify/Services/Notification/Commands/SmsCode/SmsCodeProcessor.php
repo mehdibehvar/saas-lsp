@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare (strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,14 +32,16 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Entities\User;
-use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
+use Sentry\Laravel\Integration;
 use Symfony\Component\Console\Helper\ProgressBar;
 
 class SmsCodeProcessor
 {
+    private bool $sendDuplicateMsgResponse = true;
+
     public function __construct(
         private readonly SmsCodeRepositoryService $repositoryService,
-        private readonly Command $command,
         private readonly Workflow $workflow,
         private readonly ProgressBar $bar
     ) {
@@ -50,10 +52,34 @@ class SmsCodeProcessor
         $smsCode->increment('received_count');
 
         if (SmsCodeTargetEvent::CreateTask === $smsCode->target_event) {
-            $this->generateTask($smsCode, $message, $this->workflow);
+            try {
+                $this->generateTask($smsCode, $message, $this->workflow);
+            } catch (\Exception $error) {
+                //TODO: must integrate this code in one service
+                //TODO: remove duplicate in error handler
+                Log::error(
+                    $error->getMessage(),
+                    $error->getTrace()
+                );
+
+                if (app()->runningInConsole()) {
+                    Integration::captureUnhandledException($error);
+                } else {
+                    dispatch(function () use ($error): void {
+                        Integration::captureUnhandledException($error);
+                    })->afterResponse();
+                }
+            }
         }
 
         $this->bar->advance();
+    }
+
+    public function disableDuplicateMsg(): self
+    {
+        $this->sendDuplicateMsgResponse = false;
+
+        return $this;
     }
 
     private function generateTask(SmsCode $smsCode, array $message, Workflow $workflow): void
@@ -67,12 +93,14 @@ class SmsCodeProcessor
         ;
 
         $user = $this->repositoryService->getUserRepository()
-            ->where('mobile','like', '%' . $mobile . '%')
+            ->where('mobile', 'like', '%' . $mobile . '%')
             ->first()
         ;
 
         if (null !== $prevTask) {
-            $this->send($mobile, 'Duplicate SMS Code', setting('duplicate_reply_sms_code_text'), $user);
+            if ($this->sendDuplicateMsgResponse) {
+                $this->send($mobile, 'Duplicate SMS Code', setting('duplicate_reply_sms_code_text'), $user);
+            }
 
             return;
         }
@@ -113,7 +141,7 @@ class SmsCodeProcessor
             NotificationChannel::SMS->value => $mobile,
         ];
         $text = TextVariableInjector::inject([
-            '#user.full_name#' => static fn (User $user) => $user->full_name,
+            '#user.full_name#' => static fn(User $user) => $user->full_name,
         ], $user, $text);
 
         $content    = (new NotificationContent([NotificationChannel::SMS->value], $title))->setSmsContent($text);
