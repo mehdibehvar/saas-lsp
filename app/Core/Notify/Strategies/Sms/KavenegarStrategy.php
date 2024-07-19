@@ -72,4 +72,14 @@ class KavenegarStrategy implements SmsStrategy
 
         return KavenegarCollectionDTO::fromArray($data)->take($count)->toArray();
     }
+
+    public function latestReceived(int $count): array
+    {
+        $data = $this->api->Receive($this->senderNumber, isread: 1);
+        if (null === $data) {
+            return [];
+        }
+
+        return KavenegarCollectionDTO::fromArray($data)->take($count)->toArray();
+    }
 }

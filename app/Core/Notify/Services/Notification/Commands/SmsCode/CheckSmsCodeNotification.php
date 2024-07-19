@@ -49,12 +49,18 @@ class CheckSmsCodeNotification extends Command
 
         try {
             $context = resolve(SmsContext::class);
-            $messages = $context->latestUnseenReceived();
-            $bar = $this->output->createProgressBar(\count($messages));
+            $newMessages = $context->latestUnseenReceived();
+            $latestMessage = $context->latestReceived();
+            $bar = $this->output->createProgressBar(\count($newMessages) + count($latestMessage));
 
-            $messageProcessor = new MessageProcessor($this->repositoryService, $this, $workflow, $bar);
+            $messageProcessor = new MessageProcessor($this->repositoryService, $workflow, $bar);
 
-            foreach ($messages as $message) {
+            foreach ($newMessages as $message) {
+                $messageProcessor->process($message);
+            }
+
+            $messageProcessor->disableDuplicateMsg();
+            foreach ($latestMessage as $message) {
                 $messageProcessor->process($message);
             }
 

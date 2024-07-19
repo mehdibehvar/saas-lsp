@@ -23,9 +23,10 @@ use Symfony\Component\Console\Helper\ProgressBar;
 
 class MessageProcessor
 {
+    private bool $sendDuplicateMsgResponse = true;
+
     public function __construct(
         private readonly SmsCodeRepositoryService $repositoryService,
-        private readonly Command $command,
         private readonly Workflow $workflow,
         private readonly ProgressBar $bar
     ) {
@@ -47,8 +48,19 @@ class MessageProcessor
             return;
         }
 
-        $smsCodeProcessor = new SmsCodeProcessor($this->repositoryService, $this->command, $this->workflow, $this->bar);
+        $smsCodeProcessor = new SmsCodeProcessor($this->repositoryService, $this->workflow, $this->bar);
+        if(!$this->sendDuplicateMsgResponse) {
+            $smsCodeProcessor->disableDuplicateMsg();
+        }
+        
         $smsCodeProcessor->process($smsCode, $message);
+    }
+
+    public function disableDuplicateMsg(): self
+    {
+        $this->sendDuplicateMsgResponse = false;
+
+        return $this;
     }
 
     private function extractCode(string $message): ?string
