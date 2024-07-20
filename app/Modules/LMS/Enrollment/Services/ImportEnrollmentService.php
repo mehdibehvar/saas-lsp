@@ -103,7 +103,7 @@ class ImportEnrollmentService
             $enrollment['user'] = $this->getUser($enrollment['email'], $enrollment['mobile'])
                 ?? $enrollment['email']
                 ?? $enrollment['mobile'];
-            $enrollment['entity'] = $this->getEntity((int)$enrollment['course_id']);
+            $enrollment['entity'] = $this->getEntity((int) $enrollment['course_id']);
             $enrollments[]        = $enrollment;
         }
 
@@ -132,11 +132,11 @@ class ImportEnrollmentService
 
         return collect($records)->map(function ($record) {
             return [
-                'mobile'    => $this->transformMobile($record['mobile'] ?? null),
-                'email'     => $record['email']         ?? null,
-                'course_id' => $record['course_id'] ?? null,
-                'price'     => $this->normalizePrice($record['price'] ?? 0),
-                'paid_at'   => $this->parsePaidAt($record['paid_at'] ?? null),
+                'mobile'    => empty($record['mobile']) ? null : $this->transformMobile($record['mobile']),
+                'email'     => empty($record['email']) ? null : $record['email'],
+                'course_id' => empty($record['course_id']) ? null : $record['course_id'],
+                'price'     => empty($record['price']) ? 0 : $this->normalizePrice($record['price']),
+                'paid_at'   => empty($record['paid_at']) ? null : $this->parsePaidAt($record['paid_at']),
             ];
         });
     }
