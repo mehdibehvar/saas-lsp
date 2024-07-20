@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services;
 
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\DTOs\ResumeDTO;
 use App\Core\User\Entities\Resume;
 use App\Core\User\Mappers\ResumeMapper;
@@ -25,7 +27,8 @@ use App\Core\User\Repositories\ResumeRepository;
 class SaveResume
 {
     public function __construct(
-        private ResumeRepository $resumeRepository
+        private ResumeRepository $resumeRepository,
+        private MediaService     $mediaService
     ) {
     }
 
@@ -34,6 +37,16 @@ class SaveResume
         $resume = $this->findResume($data) ?? new Resume();
         $resume = ResumeMapper::entityMap($resume, $data);
         $resume->save();
+
+        if (null !== $data->uniqueId) {
+            $this->mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $data->uniqueId,
+                    entityId: $resume->id,
+                    entityType: $resume->getMorphClass(),
+                )
+            );
+        }
 
         return $resume;
     }

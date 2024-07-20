@@ -52,6 +52,7 @@ class ResumeMapper
         $data->email            = $request->get('email')             ?? null;
         $data->address          = $request->get('address')           ?? null;
         $data->avatarUrl        = $request->get('avatar_url')        ?? null;
+        $data->uniqueId         = $request->get('unique_id')         ?? null;
 
         return $data;
     }
