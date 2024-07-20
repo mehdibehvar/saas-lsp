@@ -13,18 +13,14 @@
     </label>
 </div>
 <div class="col-12 mb-3">
-    @php
-        $unique_id = create_unique_id();
-    @endphp
     @if (isset($question))
         <v-uploader :simple-uploader="true" uploader-text="پیوست" entity-id="{{ $question->id }}"
-            entity-type="quiz_questions" collection-name="document">
+            entity-type="{{ $question->getMorphClass() }}" collection-name="document">
         </v-uploader>
     @else
         <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="document"
-            unique-id="{{ $unique_id }}">
+            unique-id="{{ $uniqueId }}">
         </v-uploader>
-        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
     @endif
     @if (isset($question) && $question->document)
         <div class="d-flex justify-content-end align-items-center mt-1 gap-1">

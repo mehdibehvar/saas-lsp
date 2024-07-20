@@ -4,7 +4,6 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;

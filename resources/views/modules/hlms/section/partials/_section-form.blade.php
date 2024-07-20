@@ -2,6 +2,8 @@
       @isset($section) data-after-success="refresh" @else data-after-success="replace" data-target="#course-content" @endisset data-jsc="ajax-form"
       action="{{ isset($section) ? safe_route('hlms.section.update', $section->id) : safe_route('hlms.section.store') }}">
     @csrf
+    @php($uniqueId = create_unique_id())
+    <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
     <input type="hidden" name="lesson_id" value="{{ $lesson->id }}">
 
     <div class="col-lg-6 col-12">
@@ -19,8 +21,13 @@
     </div>
 
     <div class="col-12">
-        <textarea name="content" class="editor" data-ei="{{ $section->id ?? '' }}"
-                  data-et="{{ isset($section) ? $section->getMorphClass() : '' }}">{!! $section->content ?? '' !!}</textarea>
+        <textarea name="content" class="editor"
+                  @isset($section)
+                      data-et="{{ $section->getMorphClass() }}" data-ei="{{ $section->id }}"
+                  @else
+                      data-unique_id="{{ $uniqueId }}"
+                  @endisset
+        >{!! $section->content ?? '' !!}</textarea>
     </div>
 
     <div class="col-12 mt-3">

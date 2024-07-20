@@ -6,9 +6,6 @@
     @endcomponent
 @endsection
 @section('content')
-    @php
-        $unique_id = create_unique_id();
-    @endphp
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
@@ -22,8 +19,9 @@
             <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
                 action="{{ safe_route('support.topic.store') }}">
                 @csrf
-                <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{ safe_route('support.topic.list') }}">
+                @php($uniqueId = create_unique_id())
+                <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
                     <div class="col-xl-9">
@@ -68,16 +66,16 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea class="mini-editor" name="content" rows="3" placeholder="متن تاپیک"></textarea>
+                                <textarea class="mini-editor" name="content" rows="3"
+                                          data-unique_id="{{ $uniqueId }}" placeholder="متن تاپیک"></textarea>
                             </div>
                             <div class=" col-md-4 col-4" id="app">
                                 <v-uploader
                                     :simple-uploader="true"
-                                    unique-id="{{ $unique_id }}"
+                                    unique-id="{{ $uniqueId }}"
                                     collection-name="support"
                                     uploader-text="پیوست">
                                 </v-uploader>
-                                <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                             </div>
                             <div class="col-4 col-4 me-auto d-flex">
                                 <button type="submit" class="btn-primary px-5 me-auto">ایجاد تاپیک

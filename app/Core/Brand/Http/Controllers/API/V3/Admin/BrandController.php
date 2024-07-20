@@ -26,8 +26,6 @@ use App\Core\Brand\Repositories\BrandContactInfoRepository;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Brand\Services\BrandService;
 use App\Core\General\Contracts\Exceptions\BusinessException;
-use App\Core\Media\DTOs\AssignMediaToModelDTO;
-use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Controllers\BaseAdminAPIController;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -41,8 +39,7 @@ class BrandController extends BaseAdminAPIController
         private BrandTransformer           $brandTransformer,
         private BrandContactInfoRepository $contactInfoRepo,
         private AttachmentRepository       $attachmentRepository,
-    )
-    {
+    ) {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
 

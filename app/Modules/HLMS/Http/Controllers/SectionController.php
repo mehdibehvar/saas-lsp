@@ -4,6 +4,8 @@ namespace App\Modules\HLMS\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Quiz\Entities\Quiz;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Entities\Section;
@@ -30,7 +32,7 @@ class SectionController
         );
     }
 
-    public function createOrUpdate(Request $request, Section $section)
+    public function createOrUpdate(Request $request, Section $section, MediaService $mediaService)
     {
         $validator = SectionValidator::validateOrFail($request->all());
         $data = $validator->only([
@@ -51,7 +53,22 @@ class SectionController
         if (!$inCourseScreen) {
             return JsonResponse::success('محتوا مورد نظر با موفقیت ذخیره شد.');
         }
-        $html = Course::getCourseContent($section->lesson->module->course, $section->lesson->module_id, $section->lesson_id, $section->id);
+        $html = Course::getCourseContent(
+            $section->lesson->module->course,
+            $section->lesson->module_id,
+            $section->lesson_id,
+            $section->id
+        );
+
+        if (null !== $validator->get('unique_id')) {
+            $mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $validator->get('unique_id'),
+                    entityId: $section->id,
+                    entityType: $section->getMorphClass(),
+                )
+            );
+        }
 
         return JsonResponse::success(
             'محتوا مورد نظر با موفقیت ذخیره شد.',

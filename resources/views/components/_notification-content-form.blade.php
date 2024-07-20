@@ -35,6 +35,11 @@
                 <div class="col-12 email mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <label>محتوای ایمیل</label>
                     <textarea name="content_mail" style="height:auto"
+                              @isset($notification)
+                                  data-et="{{ $notification->getMorphClass() }}" data-ei="{{ $notification->id }}"
+                              @else
+                                  data-unique_id="{{ $uniqueId }}"
+                              @endisset
                               class="mini-editor">{!! $notification->content_mail ?? '' !!}</textarea>
                 </div>
                 <div class="col-12 sms mb-3 {{ isset($notification) && in_array('sms', $notification->channels) ? '' : 'd-none' }}">
@@ -44,11 +49,23 @@
                 </div>
                 <div class="col-12 telegram my-3 {{ isset($notification) && in_array('telegram', $notification->channels) ? '' : 'd-none' }}">
                     <label>محتوای پیغام تلگرام</label>
-                    <textarea name="content_telegram" style="height:auto">{!! $notification->content_telegram ?? '' !!}</textarea>
+                    <textarea name="content_telegram" class="mini-editor"
+                              @isset($notification)
+                                  data-et="{{ $notification->getMorphClass() }}" data-ei="{{ $notification->id }}"
+                              @else
+                                  data-unique_id="{{ $uniqueId }}"
+                              @endisset
+                              style="height:auto">{!! $notification->content_telegram ?? '' !!}</textarea>
                 </div>
                 <div class="col-12 inapp {{ isset($notification) && in_array('inapp', $notification->channels) ? '' : 'd-none' }}">
                     <label>محتوای پیغام سیستم</label>
-                    <textarea name="content_app" style="height:auto">{!! $notification->content_app ?? '' !!}</textarea>
+                    <textarea name="content_app" class="mini-editor"
+                              @isset($notification)
+                                  data-et="{{ $notification->getMorphClass() }}" data-ei="{{ $notification->id }}"
+                              @else
+                                  data-unique_id="{{ $uniqueId }}"
+                              @endisset
+                              style="height:auto">{!! $notification->content_app ?? '' !!}</textarea>
                 </div>
             </div>
         </div>

@@ -5,8 +5,9 @@
 <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
       action="{{ isset($topic) ? safe_route('okb.topic.update', $topic->id) : safe_route('okb.topic.store') }}">
     @csrf
-    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl" value="{{ safe_route('okb.topic.list') }}">
+    @php($uniqueId = create_unique_id())
+    <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
 
     <div class="row mt-2 mb-3 align-items-center">
 
@@ -41,7 +42,13 @@
             </div>
         </div>
         <div class="col-12">
-            <textarea class="mini-editor" name="content" rows="4" placeholder="متن تاپیک">{!! $topic->content ?? '' !!}</textarea>
+            <textarea class="mini-editor" name="content" rows="4"
+                      @isset($topic)
+                          data-et="{{ $topic->getMorphClass() }}" data-ei="{{ $topic->id }}"
+                      @else
+                          data-unique_id="{{ $uniqueId }}"
+                      @endisset
+                      placeholder="متن تاپیک">{!! $topic->content ?? '' !!}</textarea>
         </div>
         <div class="col-12">
             <select data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"

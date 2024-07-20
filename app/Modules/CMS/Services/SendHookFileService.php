@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services;
 
-use App\Criteria\OrWhereCriteria;
 use App\Criteria\WhereCriteria;
 use App\Modules\CMS\DTOs\HookDownloadDTO;
 use App\Modules\CMS\Entities\HookDownload;

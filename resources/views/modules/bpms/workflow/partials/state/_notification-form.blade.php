@@ -8,6 +8,8 @@
     <input type="hidden" name="event" value="{{ $event->id }}">
     <input type="hidden" name="entity_type" value="{{ $state->getMorphClass() }}">
     <input type="hidden" name="entity_id" value="{{ $state->id }}">
+    @php($uniqueId = create_unique_id())
+    <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
 
     @include('components.event-conditions', ['conditions' => $conditions, 'entity' => $eventNotification ?? null])
 
@@ -30,7 +32,7 @@
             <input type="text" name="title" value="{{ $eventNotification->title ?? '' }}">
         </div>
     </div>
-    <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
+    <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null" :uniqueId="$uniqueId"
                                  :notification="$eventNotification->notification ?? null">
     </x-notification-content-form>
 

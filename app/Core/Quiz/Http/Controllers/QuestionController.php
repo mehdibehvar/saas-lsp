@@ -2,7 +2,6 @@
 
 namespace App\Core\Quiz\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
@@ -67,9 +66,6 @@ class QuestionController
                 entityType: $question->getMorphClass(),
             ));
         }
-//        $fileData = json_decode($validator->get('file'), true);
-//        $attachment = Attachment::createOrUpdate($fileData);
-//        $question?->attachments()->sync($attachment);
 
         return JsonResponse::success('سوال با موفقیت ذخیره شد.');
     }

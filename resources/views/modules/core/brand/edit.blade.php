@@ -10,7 +10,6 @@
         action="{{ safe_route('core.brand.api.admin.v3.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
-        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
@@ -80,7 +79,9 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
-                            <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
+                            <textarea class="editor" name="description"
+                                      data-et="{{ $brand->getMorphClass() }}" data-ei="{{ $brand->id }}"
+                                      placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <div class="text">
@@ -120,7 +121,7 @@
                             <div class="col-12">
                                 <div id="app">
                                     <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width" :has-preview="true"
-                                        clear-media="1" entity-type="core_brands" collection-name="logo"
+                                        clear-media="1" entity-type="{{ $brand->getMorphClass() }}" collection-name="logo"
                                         entity-id="{{ $brand->id }}">
                                     </v-uploader>
                                 </div>

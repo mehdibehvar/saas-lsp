@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,6 @@ use App\Modules\CMS\DTOs\HookDTO;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
-use App\Modules\CMS\Exceptions\Business\HookApplicationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
@@ -33,7 +32,7 @@ class HookService
     private MediaService $mediaService;
 
     public function __construct(
-        private HookDTO $hookDTO,
+        private HookDTO        $hookDTO,
         private TermRepository $termRepository
     ) {
         $this->mediaService = resolve(MediaService::class);
@@ -50,29 +49,29 @@ class HookService
 
     private function createHook(): Hook
     {
-//        $file = $this->addFileAttachment();
-//        if (!$file) {
-//            throw HookApplicationException::fileAttachmentIsRequired();
-//        }
+        //        $file = $this->addFileAttachment();
+        //        if (!$file) {
+        //            throw HookApplicationException::fileAttachmentIsRequired();
+        //        }
 
-//        $banner = $this->addBannerAttachments();
-//        if (!$banner) {
-//            throw HookApplicationException::bannerAttachmentIsRequired();
-//        }
+        //        $banner = $this->addBannerAttachments();
+        //        if (!$banner) {
+        //            throw HookApplicationException::bannerAttachmentIsRequired();
+        //        }
 
         $hook = null;
         DB::transaction(function () use (&$hook) {
             $data = $this->prepareData();
 
             $hook = Hook::query()->create($data);
-//            $hook->attachments()->sync([
-//                $file->id,
-//                $banner->id,
-//            ]);
+            //            $hook->attachments()->sync([
+            //                $file->id,
+            //                $banner->id,
+            //            ]);
 
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $this->hookDTO->getUniqueId(),
-                entityId: $hook->id,
+                uniqueId  : $this->hookDTO->getUniqueId(),
+                entityId  : $hook->id,
                 entityType: $hook->getMorphClass(),
             ));
 
@@ -86,13 +85,13 @@ class HookService
 
     private function updateHook(): ?Hook
     {
-        $hook   = Hook::query()->where('id', $this->hookDTO->getHookId())->first();
-//        $file   = $this->updateFile($hook);
-//        $banner = $this->updateBanner($hook);
-        $data   = $this->prepareData();
+        $hook = Hook::query()->where('id', $this->hookDTO->getHookId())->first();
+        //        $file   = $this->updateFile($hook);
+        //        $banner = $this->updateBanner($hook);
+        $data = $this->prepareData();
         $hook->update($data);
 
-//        $hook->attachments()->sync([$file->id, $banner->id]);
+        //        $hook->attachments()->sync([$file->id, $banner->id]);
 
         $this->termRepository->syncTerms($hook, $this->hookDTO->getTags(), $this->hookDTO->getCategories(), $this->hookDTO->getMainCategory());
 
@@ -101,76 +100,76 @@ class HookService
         return Hook::find($this->hookDTO->getHookId());
     }
 
-//    private function updateFile(Hook $hook): Attachment
-//    {
-//        $file = $hook->attachments()->whereJsonContains('payload->type', 'file')->first();
-//        if ($this->hookDTO->getFile()) {
-//            $file = $this->addFileAttachment();
-//        }
-//
-//        if (!$file) {
-//            throw HookApplicationException::fileAttachmentIsRequired();
-//        }
-//
-//        return $file;
-//    }
-//
-//    private function updateBanner(Hook $hook): Attachment
-//    {
-//        $banner = $hook->attachments()->whereJsonContains('payload->type', 'banner')->first();
-//        if ($this->hookDTO->getBanner()) {
-//            $banner = $this->addBannerAttachments();
-//        }
-//
-//        if (!$banner) {
-//            throw HookApplicationException::bannerAttachmentIsRequired();
-//        }
-//
-//        return $banner;
-//    }
+    //    private function updateFile(Hook $hook): Attachment
+    //    {
+    //        $file = $hook->attachments()->whereJsonContains('payload->type', 'file')->first();
+    //        if ($this->hookDTO->getFile()) {
+    //            $file = $this->addFileAttachment();
+    //        }
+    //
+    //        if (!$file) {
+    //            throw HookApplicationException::fileAttachmentIsRequired();
+    //        }
+    //
+    //        return $file;
+    //    }
+    //
+    //    private function updateBanner(Hook $hook): Attachment
+    //    {
+    //        $banner = $hook->attachments()->whereJsonContains('payload->type', 'banner')->first();
+    //        if ($this->hookDTO->getBanner()) {
+    //            $banner = $this->addBannerAttachments();
+    //        }
+    //
+    //        if (!$banner) {
+    //            throw HookApplicationException::bannerAttachmentIsRequired();
+    //        }
+    //
+    //        return $banner;
+    //    }
 
-//    private function addFileAttachment(): ?Attachment
-//    {
-//        if (!$this->hookDTO->getFile()) {
-//            return null;
-//        }
-//
-//        $file            = json_decode($this->hookDTO->getFile(), true);
-//        $file['payload'] = [
-//            'type' => 'file',
-//        ];
-//
-//        return Attachment::createOrUpdate($file);
-//    }
-//
-//    private function addBannerAttachments(): ?Attachment
-//    {
-//        if (!$this->hookDTO->getBanner()) {
-//            return null;
-//        }
-//
-//        $banner            = json_decode($this->hookDTO->getBanner(), true);
-//        $banner['payload'] = [
-//            'type' => 'banner',
-//        ];
-//
-//        return Attachment::createOrUpdate($banner);
-//    }
+    //    private function addFileAttachment(): ?Attachment
+    //    {
+    //        if (!$this->hookDTO->getFile()) {
+    //            return null;
+    //        }
+    //
+    //        $file            = json_decode($this->hookDTO->getFile(), true);
+    //        $file['payload'] = [
+    //            'type' => 'file',
+    //        ];
+    //
+    //        return Attachment::createOrUpdate($file);
+    //    }
+    //
+    //    private function addBannerAttachments(): ?Attachment
+    //    {
+    //        if (!$this->hookDTO->getBanner()) {
+    //            return null;
+    //        }
+    //
+    //        $banner            = json_decode($this->hookDTO->getBanner(), true);
+    //        $banner['payload'] = [
+    //            'type' => 'banner',
+    //        ];
+    //
+    //        return Attachment::createOrUpdate($banner);
+    //    }
 
     private function prepareData(): array
     {
         return [
-            'title_fa'    => $this->hookDTO->getTitleFa(),
-            'title_en'    => $this->hookDTO->getTitleEn(),
-            'slug'        => $this->hookDTO->getSlug(),
-            'persona_id'  => $this->hookDTO->getPersonaID(),
-            'status'      => $this->hookDTO->getStatus(),
+            'title_fa' => $this->hookDTO->getTitleFa(),
+            'title_en' => $this->hookDTO->getTitleEn(),
+            'slug' => $this->hookDTO->getSlug(),
+            'persona_id' => $this->hookDTO->getPersonaID(),
+            'status' => $this->hookDTO->getStatus(),
             'description' => $this->hookDTO->getDescription(),
             'short_description' => $this->hookDTO->getShortDescription(),
-//            'file'        => $fileUri,
-//            'banner'      => $bannerUri,
-            'fields'      => [
-                'inputs'     => $this->hookDTO->getInputs(),
+            //  'file'        => $fileUri,
+            //  'banner'      => $bannerUri,
+            'fields' => [
+                'inputs' => $this->hookDTO->getInputs(),
                 'conditions' => $this->hookDTO->getConditions(),
             ],
         ];

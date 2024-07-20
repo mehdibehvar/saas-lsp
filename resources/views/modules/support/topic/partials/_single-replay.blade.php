@@ -49,7 +49,6 @@
         <form method="post" class="w-100" action="{{ safe_route('support.topic.update', $topic->id) }}"
               data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
             @csrf
-            <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
             <div class="row">
                 <div class="col-12">

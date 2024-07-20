@@ -96,6 +96,7 @@ $(function () {
         const isMain = addFeatureForm.find('input[type="checkbox"]').is(':checked');
         const parent_id = addFeatureForm.find("#parent").val();
         const city_id = addFeatureForm.find("#city").val();
+        const unique_id = addFeatureForm.find("input[name=unique_id]").val();
         let supervisors = getSupervisorsData();
         initCkeditor();
         const description = addFeatureForm.find("textarea").val();
@@ -117,6 +118,7 @@ $(function () {
                     parent_id,
                     city_id,
                     supervisors,
+                    unique_id,
                 };
             });
 
@@ -138,6 +140,7 @@ $(function () {
                     formData = {...formData, ...featureObject};
                 });
             }
+            console.log(formData)
 
             await handleSubmit(url, method, formData);
         } catch (error) {

@@ -1,5 +1,6 @@
-<form class="col-12 my-4 d-none form-question" enctype="multipart/form-data" method="post" data-after-success="refresh"
-    data-jsc="ajax-form" action="{{ safe_route('support.topic.store') }}">
+<form class="col-12 my-4 d-none form-question" enctype="multipart/form-data" method="post"
+      data-after-success="refresh" data-jsc="ajax-form"
+      action="{{ safe_route('support.topic.store') }}">
     @csrf
     @php
         $unique_id = create_unique_id();
@@ -16,7 +17,9 @@
             </div>
         </div>
         <div class="col-12">
-            <textarea class="mini-editor" name="content"></textarea>
+            <textarea class="mini-editor" name="content"
+                      data-et="{{ $startItemTransformer['item']->getMorphClass() }}"
+                      data-ei="{{ $startItemTransformer['item']->id }}"></textarea>
         </div>
         <div class="col-12 mb-1 mb-sm-3">
             <label>

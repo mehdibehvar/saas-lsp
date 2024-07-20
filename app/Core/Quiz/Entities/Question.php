@@ -42,7 +42,10 @@ use Illuminate\Support\Facades\Auth;
  */
 class Question extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, SoftDeletes, HasAttachment, InteractsWithCoreMedia;
+    use HasFactory;
+    use SoftDeletes;
+    use HasAttachment;
+    use InteractsWithCoreMedia;
 
     protected $table = 'quiz_questions';
 
@@ -195,19 +198,14 @@ class Question extends BaseModel implements HasCoreMedia
     public function question(): Attribute
     {
         return Attribute::make(
-            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 
     public function answerDescription(): Attribute
     {
         return Attribute::make(
-            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
-
-//    public function getModuleName(): string
-//    {
-//        return 'quiz';
-//    }
 }

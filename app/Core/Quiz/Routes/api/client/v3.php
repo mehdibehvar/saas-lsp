@@ -3,7 +3,6 @@
 use App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerController;
 use App\Core\Quiz\Http\Controllers\API\V3\Client\QuestionController;
 use App\Core\Quiz\Http\Controllers\API\V3\Client\QuizController;
-use App\Core\Quiz\Http\Controllers\API\V3\Client\AnswerLogController;
 use App\Core\Quiz\Http\Controllers\API\V3\Client\AnswersheetController;
 use Illuminate\Support\Facades\Route;
 

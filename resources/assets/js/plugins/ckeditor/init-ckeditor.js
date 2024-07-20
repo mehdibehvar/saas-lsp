@@ -190,9 +190,6 @@ if (document.getElementById('initCkeditor_script')) {
     );
 
     options.fileUploadAdapter = {
-        uploaderUrl: initItems.storage_url,
-        uploaderApiKey: initItems.storage_jwt_token,
-        storeAttachmentUrl: initItems.endpoint_store,
         bearer_token: initItems.token,
     }
 }
@@ -401,9 +398,6 @@ if (document.getElementById('initCkeditor_script')) {
     );
 
     miniOptions.fileUploadAdapter = {
-        uploaderUrl: initItems.storage_url,
-        uploaderApiKey: initItems.storage_jwt_token,
-        storeAttachmentUrl: initItems.endpoint_store,
         bearer_token: initItems.token,
     }
 }

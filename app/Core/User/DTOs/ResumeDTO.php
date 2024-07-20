@@ -80,6 +80,8 @@ class ResumeDTO
 
     public array $portfolio = [];
 
+    public ?string $uniqueId = null;
+
     public function __construct(
         public User $user,
         public ResumeType $type

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,11 +32,10 @@ class BrandStoreRequest extends BaseRequest
             'parent_id'            => 'nullable|exists:core_brands,id',
             'city_id'              => 'nullable|exists:location_cities,id',
             'order'                => 'required|int',
-//            'logo'                 => 'required',
             'description'          => 'nullable|string|min:10',
             'supervisors'          => 'nullable|array',
             'unique_id'            => 'string|size:32',
-            'supervisors.*.user_id'=> 'required|exists:users,id',
+            'supervisors.*.user_id' => 'required|exists:users,id',
             'supervisors.*.type'   => ['required', Rule::enum(BrandSupervisorType::class)],
         ];
     }
