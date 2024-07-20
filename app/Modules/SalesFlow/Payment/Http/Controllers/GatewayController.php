@@ -62,11 +62,11 @@ class GatewayController
         );
         $gateway->auth_info->add(
             'isDiscountAvailable',
-            $validator->get('isDiscountAvailable', false) && $isInstallmentPaymentAvailable
+            ($validator->get('isDiscountAvailable') ?? false) && $isInstallmentPaymentAvailable
         );
         $gateway->auth_info->add(
             'feePercentage',
-            (bool) $validator->get('feePercentage', false)
+            $validator->get('feePercentage') ?? 0
         );
         $gateway->save();
 
