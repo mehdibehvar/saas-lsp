@@ -136,7 +136,7 @@ class TaskImporter
         $taskData->entityType                = $entityType                            ?? ($record['entity_type'] ?? null);
         $taskData->entityId                  = $entityId                              ?? ($record['entity_id'] ?? null);
         $taskData->description               = $record['description']                 ?? null;
-        $taskData->priority                  = $record['priority']                    ?? null;
+        $taskData->priority = $record['priority'] !== null ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
         $taskData->variableValues            = $record['variable_values']             ?? null;
         $payloadData = new TaskPayloadObject(
             $record['payload']['source'] ?? 'ثبت دستی',
@@ -185,7 +185,7 @@ class TaskImporter
             }
 
             if (\in_array($key, ['mobile', 'owner_mobile'], true)) {
-                $record[$key] = StringUtility::transformMobile($value);
+                $record[$key] = StringUtility::transformMobile((string) $value);
                 $columnName   = 'mobile' === $key ? 'user_id' : 'owner_id';
                 if (!empty($recored[$columnName])) {
                     continue;
