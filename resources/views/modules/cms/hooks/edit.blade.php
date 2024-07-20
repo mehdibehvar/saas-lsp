@@ -143,7 +143,7 @@
                                 <v-uploader
                                     :simple-uploader="true"
                                     :show-download-btn="true"
-                                    collection-name="document"
+                                    collection-name="attachment"
                                     :has-preview="true"
                                     thumb-class="full-width"
                                     entity-type="cms_hooks"

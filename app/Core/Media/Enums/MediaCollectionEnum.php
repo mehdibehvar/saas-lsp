@@ -19,30 +19,26 @@ namespace App\Core\Media\Enums;
 
 enum MediaCollectionEnum: string
 {
-    case IMAGES    = 'images';
-    case IMAGE     = 'image';
-    case LOGO      = 'logo';
-    case BANNER    = 'banner';
-    case AVATAR    = 'avatar';
-    case VIDEOS    = 'videos';
-    case VIDEO     = 'video';
-    case GALLERY   = 'gallery';
-    case DOCUMENTS = 'documents';
-
-    case DOCUMENT  = 'document';
-    case AUDIOS    = 'audios';
-    case AUDIO     = 'audio';
-    case ARCHIVES  = 'archives';
-    case DEFAULT   = 'default';
-
-    case MEDIA     = 'media';
-
-    case SUPPORT   = 'support';
-
-    case ICON      = 'icon';
-    case ICON_MULTIPLE_COLOR     = 'icon_multiple_color';
-
-    case CKEDITOR = 'ckeditor';
+    case IMAGES              = 'images';
+    case IMAGE               = 'image';
+    case LOGO                = 'logo';
+    case BANNER              = 'banner';
+    case AVATAR              = 'avatar';
+    case VIDEOS              = 'videos';
+    case VIDEO               = 'video';
+    case GALLERY             = 'gallery';
+    case DOCUMENTS           = 'documents';
+    case DOCUMENT            = 'document';
+    case ATTACHMENT          = 'attachment';
+    case AUDIOS              = 'audios';
+    case AUDIO               = 'audio';
+    case ARCHIVES            = 'archives';
+    case DEFAULT             = 'default';
+    case MEDIA               = 'media';
+    case SUPPORT             = 'support';
+    case ICON                = 'icon';
+    case ICON_MULTIPLE_COLOR = 'icon_multiple_color';
+    case CKEDITOR            = 'ckeditor';
     public static function getValues(): array
     {
         return collect(self::cases())->map(static fn ($case) => $case->value)->toArray();

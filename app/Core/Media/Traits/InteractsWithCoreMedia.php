@@ -58,6 +58,10 @@ trait InteractsWithCoreMedia
             ->singleFile();
 
         $this
+            ->addMediaCollection(MediaCollectionEnum::ATTACHMENT->value)
+            ->singleFile();
+
+        $this
             ->addMediaCollection(MediaCollectionEnum::AVATAR->value)
             ->singleFile();
 
