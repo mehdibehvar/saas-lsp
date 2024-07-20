@@ -381,7 +381,7 @@ class ServicesSettingsSeeder extends Seeder
             'audio/x-ms-asf',
         ];
 
-        $attachmentMimeTypes = [
+        $documentMimeTypes = [
             'application/pdf',
             'application/msword',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -409,11 +409,7 @@ class ServicesSettingsSeeder extends Seeder
             'application/vnd.oasis.opendocument.text-web-template',
         ];
 
-        $documentMimeTypes = [
-            // Archive Formats
-            'application/zip',
-            'application/vnd.rar',
-
+        $attachmentMimeTypes = [
             // Document Formats
             'application/msword',
             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -637,7 +633,7 @@ class ServicesSettingsSeeder extends Seeder
         ], [
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود تک پیوست',
-            'value' => json_encode($attachmentMimeTypes),
+            'value' => json_encode(array_merge($archiveMimeTypes, $attachmentMimeTypes)),
         ]);
 
         Setting::query()->firstOrCreate([
