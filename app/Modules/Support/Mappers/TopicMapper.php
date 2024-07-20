@@ -52,12 +52,12 @@ class TopicMapper
         if (null !== $request->get('section')) {
             $topicData->section = TopicSection::from((int) $request->get('section'));
         }
-        $topicData->communityId   = (int) $request->get('community_id');
-        $topicData->department    = (int) $request->get('department');
+        $topicData->communityId   = null !== $request->get('community') ? (int) $request->get('community') : null;
+        $topicData->department    = null !== $request->get('department') ? (int) $request->get('department') : null;
         $topicData->uniqueId      = $request->get('unique_id');
         $topicData->relatedEntity = EntitiesMap::getEntity(
             $request->get('entity_type'),
-            (int) $request->get('entity_id')
+            (null !== $request->get('entity_id') ? (int) $request->get('entity_id') : null)
         );
 
         return $topicData;
