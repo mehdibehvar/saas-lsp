@@ -48,12 +48,7 @@ Route::prefix('support/topic')
             ->name('store')
         ;
 
-        Route::post('update', [TopicController::class, 'update'])
-            ->can('update', Topic::class)
-            ->name('update')
-        ;
-
-        Route::post('{topic}/edit', [TopicController::class, 'createOrUpdate'])
+        Route::post('{topic}/edit', [TopicController::class, 'update'])
             ->can('update', 'topic')
             ->name('update')
         ;
