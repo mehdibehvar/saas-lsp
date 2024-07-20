@@ -20,22 +20,22 @@ namespace App\Core\General\Utilities;
 class TextVariableInjector
 {
     /**
-     * @param array<key, \Closure> $variables
-     * @param null|array|object    $model
+     * @param  array<key, \Closure>  $variables
+     * @param  null|array|object  $model
      */
     public static function inject(
-        array $variables,
-        mixed $model,
+        array  $variables,
+        mixed  $model,
         string $text
-    ): string
-    {
+    ): string {
         foreach ($variables as $key => $closure) {
             if (null === $model) {
                 $text = str_replace($key, '', $text);
                 continue;
             }
-            $text = str_replace($key, (string)$closure($model), $text);
+            $text = str_replace($key, (string) $closure($model), $text);
         }
+
         return $text;
     }
 }
