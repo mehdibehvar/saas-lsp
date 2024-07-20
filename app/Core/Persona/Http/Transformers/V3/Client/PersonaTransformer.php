@@ -12,7 +12,12 @@ class PersonaTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'attachments',
+        'media'
 	];
+
+    protected array $defaultIncludes = [
+        'media'
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [

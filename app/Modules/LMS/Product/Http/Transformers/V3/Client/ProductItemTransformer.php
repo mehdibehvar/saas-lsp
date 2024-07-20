@@ -53,10 +53,12 @@ class ProductItemTransformer extends BaseTransformer
         'children',
         'publishedChildren',
         'attachments',
+        'media'
     ];
 
     protected array $defaultIncludes = [
         'log',
+        'media'
     ];
 
     protected array $fieldsTransformer = [

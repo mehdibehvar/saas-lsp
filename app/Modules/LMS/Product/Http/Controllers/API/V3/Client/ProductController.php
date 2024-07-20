@@ -60,17 +60,6 @@ class ProductController extends BaseClientAPIController
             ->where('slug', $slug)
             ->with([
                 'log',
-                'items',
-                'media',
-                'items.media',
-                'comments',
-                'comments.user',
-                'community',
-                'coupons',
-                'userFaculty',
-                'productGifts',
-                'enrollments',
-                'terms'
             ])
             ->firstOrFail();
 
