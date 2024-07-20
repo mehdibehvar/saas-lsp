@@ -42,7 +42,7 @@ class CKEditorUploadAdapter {
                 url = uploadApi('core.media.api.admin.v3.media.fake_store');
                 formData.append("unique_id", this.options.unique_id);
             } else {
-                throw "File data is invalid";
+                throw Error("form data is invalid");
             }
 
             request("POST", url, formData, {

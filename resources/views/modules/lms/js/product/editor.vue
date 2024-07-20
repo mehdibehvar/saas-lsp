@@ -255,7 +255,7 @@
     </div>
   </section>
   <cp-heading-modal ref="heading-modal"/>
-  <cp-chapter-modal ref="chapter-modal"/>
+  <cp-chapter-modal :productId="productId" ref="chapter-modal"/>
   <cp-attachment-modal
    v-if="showAttachModal" 
     @update:show="showAttachModal = $event"

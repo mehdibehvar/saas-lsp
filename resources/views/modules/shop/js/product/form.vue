@@ -10,15 +10,10 @@ import SuggestedProducts from "./components/SuggestedProducts.vue";
 import ConfirmDialog from "primevue/confirmdialog";
 import {useConfirm} from "primevue/useconfirm";
 import ImageGallery from "./components/ImageGallery.vue";
-
-import {
-    editor,
-    editorConfig,
-    textEditorConfig,
-} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
-
+import Cookies from "js-cookie";
 import {ref, onMounted, defineComponent} from "vue";
 import axios from "axios";
+import VueCkeditor from "../../../../components/vue/common/VueCkeditor.vue";
 
 defineComponent({
     components: {
@@ -31,12 +26,15 @@ defineComponent({
         ImageGallery,
         SuggestedProducts,
         AddPrice,
+        VueCkeditor
+
     },
 });
 const props = defineProps({
     actionForm: String,
     statuses: Array,
     productId: Number,
+    uniqueId:String,
 });
 const confirm = useConfirm();
 const authToken = ref("");
@@ -57,7 +55,7 @@ const fields = ref({
     category_id: '',
     short_description: "",
     long_description: {
-        full: {}
+        full: ""
     },
     status: "",
     attributes: [],
@@ -70,7 +68,7 @@ const fields = ref({
 const variantModalRef = ref(null);
 
 onMounted(async () => {
-    authToken.value = $cookies.get("token");
+    authToken.value = Cookies.get("token");;
     if (props.actionForm === "update") {
         isLoading.value = true;
         fields.value = await getProduct();
@@ -321,6 +319,14 @@ const handleVariantStored = (variantData) => {
 const handleVariantUpdate = ({index, data}) => {
     fields.value.variants[index] = data;
 };
+// update long description
+const updateDescription = (newDescription) => {
+  fields.value.long_description.full = newDescription;
+};
+//update short description
+const updateShortDescription = (newDescription) => {
+  fields.value.short_description = newDescription;
+};
 </script>
 
 <template>
@@ -399,23 +405,25 @@ const handleVariantUpdate = ({index, data}) => {
                                     <label class="my-2 fw-700"
                                     >توضیحات کوتاه محصول</label
                                     >
-                                    <ckeditor
-                                        dir="rtl"
-                                        :editor="editor"
-                                        v-model="fields.short_description"
-                                        :config="textEditorConfig"
-                                        placeholder="توضیحات کوتاه قلاب را وارد کنید"
-                                    ></ckeditor>
+                                    <VueCkeditor editor-type="mini" v-if="productId" 
+                                     :entity-id="JSON.stringify(productId)"
+                                      entity-type="shop_products" 
+                                      :description="fields.short_description" 
+                                     @update:description="updateShortDescription"
+                                     placeholder="توضیحات کوتاه قلاب را وارد کنید"
+                                      ></VueCkeditor>
+                                    <VueCkeditor editor-type="mini" v-else :unique-id="uniqueId"
+                                     :description="fields.short_description" 
+                                      @update:description="updateShortDescription"
+                                     placeholder="توضیحات کوتاه قلاب را وارد کنید"
+                                      ></VueCkeditor>
                                 </div>
                                 <div class="col-12 vue-full-editor">
                                     <label class="my-2 fw-700"
                                     >توضیحات کامل محصول</label
                                     >
-                                    <ckeditor
-                                        :editor="editor"
-                                        :config="editorConfig"
-                                        v-model="fields.long_description.full"
-                                    ></ckeditor>
+                                    <VueCkeditor v-if="productId"  :entity-id="JSON.stringify(productId)" entity-type="shop_products" :description="fields.long_description.full" @update:description="updateDescription" ></VueCkeditor>
+                                    <VueCkeditor v-else :unique-id="uniqueId" :description="fields.long_description.full" @update:description="updateDescription" ></VueCkeditor>
                                 </div>
                                 <AddPrice
                                     :categoryId="categoryId"

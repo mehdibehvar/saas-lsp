@@ -24,7 +24,7 @@
 
                             <div class="col-12" id="app">
                                 <p class="ltr mb-2">Load CKEditor using VUE</p>
-                                <v-ckeditor></v-ckeditor>
+                                <v-ckeditor entity-id="1" entity-type="lms_products"  description="sfvfvvev"></v-ckeditor>
                             </div>
 
                         </form>
