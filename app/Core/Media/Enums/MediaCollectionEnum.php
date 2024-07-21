@@ -30,6 +30,7 @@ enum MediaCollectionEnum: string
     case DOCUMENTS           = 'documents';
     case DOCUMENT            = 'document';
     case ATTACHMENT          = 'attachment';
+    case ATTACHMENTS         = 'attachments';
     case AUDIOS              = 'audios';
     case AUDIO               = 'audio';
     case ARCHIVES            = 'archives';

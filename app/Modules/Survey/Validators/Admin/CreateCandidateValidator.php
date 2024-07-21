@@ -15,6 +15,7 @@ class CreateCandidateValidator extends EntityValidator
             'entity_type' => 'nullable',
             'entity_id' => 'nullable',
             'custom_voices' => 'nullable|array',
+            'unique_id' => 'string|size:32'
         ];
     }
 }
