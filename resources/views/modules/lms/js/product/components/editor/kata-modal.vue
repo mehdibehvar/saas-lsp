@@ -18,9 +18,8 @@
                                  optionValue="id" class="w-full md:w-20rem"/>
                 </div>
                 <div class="editor-box">
-                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
-                              v-model="fields.description"
-                              :config="editorConfig"></ckeditor>
+                              <VueCkeditor v-show="showEditor" :entity-id="productId" entity-type="lms_products"
+                              @update:description="updateDescription"></VueCkeditor>
                 </div>
             </div>
             <div class="footer">
@@ -32,12 +31,16 @@
 </template>
 
 <script>
-import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+import VueCkeditor from "../../../../../../components/vue/common/VueCkeditor.vue";
 import MultiSelect from 'primevue/multiselect';
 
 export default {
+    props: {
+        productId: String,
+    },
     components: {
         MultiSelect,
+        VueCkeditor,
     },
     data() {
         return this.initialState();
@@ -45,8 +48,6 @@ export default {
     methods: {
         initialState() {
             return {
-                editor,
-                editorConfig,
                 actionForm: 'create',
                 showEditor: false,
                 assessment_types: [],
@@ -98,6 +99,9 @@ export default {
             await this.$nextTick();
             this.showEditor = true;
             this.assessment_types = this.$parent.$data.fields.assessment_types;
+        },
+        updateDescription(newDescription) {
+            this.fields.description = newDescription;
         },
     }
 }

@@ -25,9 +25,6 @@
                 <div class="editor-box">
                     <VueCkeditor v-show="showEditor" :entity-id="productId" entity-type="lms_products"
                         @update:description="updateDescription"></VueCkeditor>
-                    <!-- <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
-                              v-model="fields.description"
-                              :config="editorConfig"></ckeditor> -->
                 </div>
             </div>
             <div class="footer">
@@ -43,7 +40,7 @@ import VueCkeditor from "../../../../../../components/vue/common/VueCkeditor.vue
 
 export default {
     props: {
-        productId: Number,
+        productId: String,
     },
     components: {
         VueCkeditor,
@@ -61,7 +58,7 @@ export default {
                 wrapperIndex: 0,
                 fields: {
                     title: '',
-                    description: 'null',
+                    description: null,
                     type: 1,
                 }
             }
@@ -142,7 +139,6 @@ export default {
         },
         updateDescription(newDescription) {
             this.fields.description = newDescription;
-            console.log(this.fields);
         },
     }
 }

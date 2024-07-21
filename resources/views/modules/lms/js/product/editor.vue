@@ -254,15 +254,15 @@
       </div>
     </div>
   </section>
-  <cp-heading-modal ref="heading-modal"/>
+  <cp-heading-modal :productId="productId" ref="heading-modal"/>
   <cp-chapter-modal :productId="productId" ref="chapter-modal"/>
   <cp-attachment-modal
    v-if="showAttachModal" 
     @update:show="showAttachModal = $event"
      :field="modalData" :uploadTypes="fields.upload_types"
       ref="attachment-modal" />
-  <cp-item-modal ref="item-modal"/>
-  <cp-kata-modal ref="kata-modal"/>
+  <cp-item-modal :productId="productId" ref="item-modal"/>
+  <cp-kata-modal :productId="productId" ref="kata-modal"/>
 </template>
 
 <script>
