@@ -68,7 +68,7 @@ class MediaLibraryServiceManager implements MediaService
      * @throws ValidationException
      * @throws \Exception
      */
-    public function store(StoreMediaDTO $DTO): MediaCollectionValueObjectContract
+    public function store(StoreMediaDTO $DTO): MediaValueObjectContract
     {
         $this->runValidations($DTO->getFile()->getMimeType(), $DTO->getCollectionName());
         $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
@@ -98,11 +98,12 @@ class MediaLibraryServiceManager implements MediaService
             UploadToStreamServiceJob::dispatch($realModel, $media);
         }
 
-        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
-            entityType: $DTO->getEntityType(),
-            entityId: $DTO->getEntityId(),
-            collectionName: $DTO->getCollectionName()
-        ));
+        return $this->show($media->uuid);
+//        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+//            entityType: $DTO->getEntityType(),
+//            entityId: $DTO->getEntityId(),
+//            collectionName: $DTO->getCollectionName()
+//        ));
     }
 
     /**
@@ -168,12 +169,12 @@ class MediaLibraryServiceManager implements MediaService
      *
      * @throws ValidationException
      */
-    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaCollectionValueObjectContract
+    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaValueObjectContract
     {
         $this->runValidations($DTO->getFile()->getMimeType(), $DTO->getCollectionName());
         $fileModel = $this->firstOrCreateFileModel($DTO->getUniqueId());
 
-        $this->addFileToModel(new AddFileToModelDTO(
+        $media = $this->addFileToModel(new AddFileToModelDTO(
             file: $DTO->getFile(),
             entity: $fileModel,
             title: $DTO->getTitle(),
@@ -182,11 +183,13 @@ class MediaLibraryServiceManager implements MediaService
             status: $DTO->getStatus()
         ));
 
-        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
-            entityType: $fileModel->getTable(),
-            entityId: $fileModel->id,
-            collectionName: $DTO->getCollectionName()
-        ));
+        return $this->show($media->uuid);
+
+//        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
+//            entityType: $fileModel->getTable(),
+//            entityId: $fileModel->id,
+//            collectionName: $DTO->getCollectionName()
+//        ));
     }
 
     /**

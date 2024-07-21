@@ -6,7 +6,7 @@ import { useToast } from 'vue-toastification';
 import { uploadApi } from '@assets/js/app/utilities/apiPath';
 const props = defineProps({
     currentTitle: String,
-    showModal:String,
+    showModal:Boolean,
     currentId:String,
 })
 const title = ref(props.currentTitle);
