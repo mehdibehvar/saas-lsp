@@ -153,6 +153,17 @@ class PositionSeeder extends Seeder
             'meta'      => '{"min_salary": 0, "max_salary": 0}',
             'roles'     => $this->getRoleIds(['user_supervisor', 'media_manager']),
         ]);
+
+        Position::query()->updateOrCreate([
+            'id' => 46,
+        ], [
+            'name_en'   => 'web_master',
+            'name_fa'   => 'وب مستر',
+            'is_hiring' => 0,
+            'hidden'    => false,
+            'meta'      => '{"min_salary": 0, "max_salary": 0}',
+            'roles'     => $this->roles->filter(fn ($role) => ! str($role->name_en)->contains(['bpms','accounting','salesflow','platform']))->pluck('id')->toArray(),
+        ]);
     }
 
     private function createHumanResourcePositions(): void
