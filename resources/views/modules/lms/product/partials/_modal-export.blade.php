@@ -62,9 +62,9 @@
                     <div class="col-lg-12">
                         <div class="input-group">
                             <label>بازه ثبت نام</label>
-                            <input type="text" name="starts_at" class="datepicker-start ltr">
+                            <input type="text" name="starts_at" value="{{now()->subYears(5)}}" class="datepicker-start ltr">
                             <label class="min-w-fit">تا</label>
-                            <input type="text" name="ends_at" class="datepicker-end ltr">
+                            <input type="text" name="ends_at" value="{{now()}}" class="datepicker-end ltr">
                         </div>
                     </div>
                     <input type="hidden" name="entity_id" value="">

@@ -29,7 +29,7 @@ class ExportEnrollmentController extends Controller
     {
         return Excel::download(
             new EnrollmentDownloadExcel($request),
-            sprintf('%s.%s', Str::random(12), 'xlsx'),
+            sprintf('%s.%s', EnrollmentDownloadExcel::fileName($request), 'xlsx'),
             'Xlsx',
         );
     }

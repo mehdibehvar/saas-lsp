@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Excels;
 
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use Illuminate\Http\Request;
@@ -43,31 +44,31 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
     ];
 
     private array $persianColumns = [
-        'id'               => 'شناسه',
-        'user_id'          => 'آیدی کاربر',
-        'real_name'        => 'نام',
-        'email'            => 'ایمیل',
-        'mobile'           => 'شماره موبایل',
+        'id' => 'شناسه',
+        'user_id' => 'آیدی کاربر',
+        'real_name' => 'نام',
+        'email' => 'ایمیل',
+        'mobile' => 'شماره موبایل',
         'progress_percent' => 'درصد پیشرفت',
-        'pay_amount'       => 'مبلغ پرداختی',
-        'created_at'       => 'تاریخ ثبت نام',
+        'pay_amount' => 'مبلغ پرداختی',
+        'created_at' => 'تاریخ ثبت نام',
     ];
 
     private array $columns;
 
     public function __construct(
         private Request $request
-    ) {
+    )
+    {
         $this->columns = $this->request->get('columns', $this->defaultColumns);
     }
 
     public function collection()
     {
-        $repository       = app(EnrollmentRepository::class);
+        $repository = resolve(EnrollmentRepository::class);
         $enrollmentsQuery = $repository->with(['user'])
             ->where('entity_type', $this->request->get('entity_type', with(new LmsProduct())->getTable()))
-            ->whereHas('entity', fn ($query) => $query->where('id', $this->request->get('entity_id')))
-        ;
+            ->whereHas('entity', fn($query) => $query->where('id', $this->request->get('entity_id')));
 
         $enrollmentsQuery = $this->applyFilters($enrollmentsQuery);
 
@@ -78,7 +79,7 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
 
     public function headings(): array
     {
-        return array_map(fn ($column) => $this->persianColumns[$column], $this->columns);
+        return array_map(fn($column) => $this->persianColumns[$column], $this->columns);
     }
 
     public function styles(Worksheet $sheet): array
@@ -87,15 +88,13 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
             ->getFill()
             ->setFillType('solid')
             ->getStartColor()
-            ->setARGB('CCCCCC')
-        ;
+            ->setARGB('CCCCCC');
 
         $sheet->setRightToLeft(true);
 
         $sheet->getStyle('A:K')
             ->getAlignment()
-            ->setHorizontal(Alignment::HORIZONTAL_CENTER)
-        ;
+            ->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
         return [
             1 => [
@@ -146,5 +145,26 @@ class EnrollmentDownloadExcel implements FromCollection, WithHeadings, ShouldAut
         });
 
         return collect($data);
+    }
+
+    public static function fileName(Request $request): string
+    {
+        $fileName = 'enrollments-';
+        if ($request->filled('entity_id')) {
+            $repository = app(EnrollmentRepository::class);
+            $product = $repository->where('entity_type', $request->get('entity_type', with(new LmsProduct())->getTable()))
+                ->whereHas('entity', function ($query) use ($request) {
+                    return $query->where('id', $request->get('entity_id'));
+                })->first();
+
+            if (null !== $product) {
+                $fileName = $product->entity->slug . '-';
+            }
+        }
+        $fileName .= !$request->filled('columns') ? 'full' :
+            (count($request->get('columns')) == 2 ? implode('-', $request->get('columns')) :
+                'cond');
+
+        return $fileName;
     }
 }
