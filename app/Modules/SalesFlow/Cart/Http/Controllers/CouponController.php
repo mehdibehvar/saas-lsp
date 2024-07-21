@@ -63,8 +63,8 @@ class CouponController
         $validator      = CouponValidator::validateOrFail($request->all());
         $expiresAt      = $validator->get('expires_at');
         $expiresAt      = $expiresAt ? Carbon::parse($expiresAt) : null;
-        $availableCount = $validator->get('capacity')
-            - ($coupon->paidCarts()->count() + $coupon->paidItems()->count());
+        $capacity       = (int) $validator->get('capacity');
+        $availableCount = max($capacity - ($coupon->paidCarts()->count() + $coupon->paidItems()->count()), 0);
 
         $data = new CouponData(
             Auth::user()->id,
