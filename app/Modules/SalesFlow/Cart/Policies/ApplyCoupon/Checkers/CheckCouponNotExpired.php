@@ -23,16 +23,21 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\ApplyChecker;
 
-class CheckCouponIsActive extends ApplyChecker
+class CheckCouponNotExpired extends ApplyChecker
 {
     private const ACCESS_DENY = 'کدتخفیف شما منقضی شده است';
 
     public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
     {
-        if (!$coupon->isActive()) {
+        if ($this->isExpired($coupon)) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
         return parent::check($user, $coupon, $cart);
+    }
+
+    private function isExpired(Coupon $coupon): bool
+    {
+        return null !== $coupon->expires_at && $coupon->expires_at <= now();
     }
 }
