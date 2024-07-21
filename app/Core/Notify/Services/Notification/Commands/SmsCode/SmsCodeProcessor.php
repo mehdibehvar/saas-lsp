@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,8 +32,7 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\User\Entities\User;
-use Illuminate\Support\Facades\Log;
-use Sentry\Laravel\Integration;
+use Illuminate\Console\Command;
 use Symfony\Component\Console\Helper\ProgressBar;
 
 class SmsCodeProcessor
@@ -42,6 +41,7 @@ class SmsCodeProcessor
 
     public function __construct(
         private readonly SmsCodeRepositoryService $repositoryService,
+        private readonly Command $command,
         private readonly Workflow $workflow,
         private readonly ProgressBar $bar
     ) {
@@ -52,24 +52,7 @@ class SmsCodeProcessor
         $smsCode->increment('received_count');
 
         if (SmsCodeTargetEvent::CreateTask === $smsCode->target_event) {
-            try {
-                $this->generateTask($smsCode, $message, $this->workflow);
-            } catch (\Exception $error) {
-                //TODO: must integrate this code in one service
-                //TODO: remove duplicate in error handler
-                Log::error(
-                    $error->getMessage(),
-                    $error->getTrace()
-                );
-
-                if (app()->runningInConsole()) {
-                    Integration::captureUnhandledException($error);
-                } else {
-                    dispatch(function () use ($error): void {
-                        Integration::captureUnhandledException($error);
-                    })->afterResponse();
-                }
-            }
+            $this->generateTask($smsCode, $message, $this->workflow);
         }
 
         $this->bar->advance();
@@ -93,7 +76,7 @@ class SmsCodeProcessor
         ;
 
         $user = $this->repositoryService->getUserRepository()
-            ->where('mobile', 'like', '%' . $mobile . '%')
+            ->where('mobile', '=', $mobile)
             ->first()
         ;
 
@@ -135,13 +118,13 @@ class SmsCodeProcessor
         }
     }
 
-    private function send(string $mobile, string $title, string $text, $user): void
+    private function send(string $mobile, string $title, string $text, ?User $user): void
     {
         $inputs = [
             NotificationChannel::SMS->value => $mobile,
         ];
         $text = TextVariableInjector::inject([
-            '#user.full_name#' => static fn(User $user) => $user->full_name,
+            '#user.full_name#' => static fn (User $user) => $user->full_name,
         ], $user, $text);
 
         $content    = (new NotificationContent([NotificationChannel::SMS->value], $title))->setSmsContent($text);
