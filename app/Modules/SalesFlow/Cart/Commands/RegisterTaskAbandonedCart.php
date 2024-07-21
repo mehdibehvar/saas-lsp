@@ -155,14 +155,12 @@ class RegisterTaskAbandonedCart extends Command
             ->whereNot('status', CartStatus::PAID->value)
             ->where(
                 'created_at',
-                Carbon::now()->addHours(-1 * ($from + $for)),
-                '>='
-            )
+                '>=',
+                Carbon::now()->addHours(-1 * ($from + $for)))
             ->where(
                 'created_at',
-                Carbon::now()->addHours(-1 * $from),
-                '<='
-            )
+                '<=',
+                Carbon::now()->addHours(-1 * $from))
         ;
     }
 

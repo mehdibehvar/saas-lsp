@@ -38,7 +38,7 @@ abstract class BaseRepository extends BaseRepo
 
     private array $includes = [];
 
-    private array $whiteListOperators = ['>=', '<='];
+    private array $whiteListOperators = ['>=', '<=', '<', '>'];
 
     public function queryWithAppliesAndFilter(): QueryBuilder
     {
