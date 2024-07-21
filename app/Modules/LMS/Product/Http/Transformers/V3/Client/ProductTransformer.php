@@ -52,10 +52,12 @@ class ProductTransformer extends BaseTransformer
         'mentorFaculty',
         'mainTeacherFaculty',
         'productGifts',
+        'media'
     ];
 
     protected array $defaultWithCounts = [
         'publishedItemsExceptChapterAndHeading',
+        'media'
     ];
 
     protected array $additionalFields = [

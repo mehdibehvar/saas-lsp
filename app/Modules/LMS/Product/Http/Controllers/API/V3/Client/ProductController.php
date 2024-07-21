@@ -58,7 +58,9 @@ class ProductController extends BaseClientAPIController
 
         $model = $this->repository
             ->where('slug', $slug)
-            ->with(['log'])
+            ->with([
+                'log',
+            ])
             ->firstOrFail();
 
         $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();

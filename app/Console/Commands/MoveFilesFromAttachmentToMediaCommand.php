@@ -32,7 +32,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'media:move-files-from-attachment {--clearMedia=}';
+    protected $signature = 'media:move-files-from-attachment {--clearMedia=} {--entityType=}';
 
     /**
      * The console command description.
@@ -51,11 +51,15 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     {
         $this->info('Moving files from attachment to media table...');
         $clearMedia = !($this->option('clearMedia') === 'false');
+        $entityType = $this->option('entityType');
 
         $hasAttachments = HasAttachment::query()
             ->select('entity_type', 'entity_id')
             ->whereNotIn('transfer_status', ['transferred', 'pending', 'skipped'])
             ->orWhereNull('transfer_status')
+            ->when($entityType, function ($query, $entityType) {
+                return $query->where('entity_type', $entityType);
+            })
             ->groupBy('entity_type', 'entity_id')
             ->get();
 
@@ -97,6 +101,10 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             }
         });
 
+        if ($entityType && $entityType !== 'lms_products'){
+            $this->info('Finished.');
+            return 1;
+        }
         $lmsProducts = Product::query()->whereNotNull('meta')->get();
         $this->counts += $lmsProducts->count();
         $lmsProducts->each(function ($lmsProduct) use ($clearMedia) {

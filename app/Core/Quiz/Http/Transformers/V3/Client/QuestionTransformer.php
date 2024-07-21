@@ -16,11 +16,13 @@ class QuestionTransformer extends BaseTransformer
 		'quiz',
 		'answers',
 		'attachments',
+        'media',
         'currentUserAnswer'
 	];
 
     protected array $defaultIncludes = [
-        'attachments'
+        'attachments',
+        'media'
     ];
 
     protected array $fieldsTransformer = [

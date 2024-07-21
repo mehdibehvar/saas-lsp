@@ -39,7 +39,7 @@ class RollbackMoveFilesFromAttachmentToMediaCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'media:rollback-move-files-from-attachment {--clearMedia=}';
+    protected $signature = 'media:rollback-move-files-from-attachment {--clearMedia=} {--entityType=}';
 
     /**
      * The console command description.
@@ -57,11 +57,20 @@ class RollbackMoveFilesFromAttachmentToMediaCommand extends Command
     public function handle()
     {
         $this->info('Rollback moving files from attachment to media table with pending status...');
+        $entityType = $this->option('entityType');
 
         HasAttachment::query()
             ->select('entity_type', 'entity_id')
             ->whereIn('transfer_status', ['pending'])
+            ->when(!is_null($entityType), function ($query, $entityType) {
+                return $query->where('entity_type', $entityType);
+            })
             ->update(['transfer_status' => 'retrying']);
+
+        if ($entityType && $entityType !== 'lms_products'){
+            $this->info('Finished.');
+            return 1;
+        }
 
         $lmsProducts = Product::query()->whereIn('meta->transfer_status', ['pending'])->get();
 
