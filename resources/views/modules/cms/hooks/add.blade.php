@@ -129,7 +129,7 @@
                                 clear-media="0"
                                 unique-id="{{ $uniqueId }}"
                                 thumb-class="full-width"
-                                collection-name="document">
+                                collection-name="attachment">
                                 </v-uploader>
                             </div>
                         </div>

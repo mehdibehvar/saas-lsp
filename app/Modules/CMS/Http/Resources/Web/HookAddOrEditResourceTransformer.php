@@ -89,7 +89,7 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
         $hook                = $this->resource;
         $hook->term_ids      = $hook->terms->pluck('id')->all();
         $hook->landing_url   = UrlParser::parse($hook, setting('hook_url_variabled'));
-        $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::ATTACHMENT->value);
         $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
 
 

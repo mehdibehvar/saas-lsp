@@ -302,7 +302,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             return MediaCollectionEnum::BANNER->value;
         }
         if ($hasAttachment->entity_type == 'cms_hooks' && $attachmentPayload['type'] == 'file') {
-            return MediaCollectionEnum::DOCUMENT->value;
+            return MediaCollectionEnum::ATTACHMENT->value;
         }
         if ($hasAttachment->entity_type == 'cms_posts' && $attachment && $attachment->type->value == 'thumbnail') {
             return MediaCollectionEnum::IMAGE->value;

@@ -79,7 +79,7 @@ class HookFileCacheManager
 
     public function fullPath(): string
     {
-        $fileMedia = $this->hook->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
+        $fileMedia = $this->hook->getFirstMedia(MediaCollectionEnum::ATTACHMENT->value);
         return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, $fileMedia->file_name);
     }
 
@@ -87,7 +87,7 @@ class HookFileCacheManager
     {
         $this->makeCacheDirectory();
 //        $hookFileUrl = storage_url($this->hook->file);
-        $hookFileUrl = $this->hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
+        $hookFileUrl = $this->hook->getFirstMediaUrl(MediaCollectionEnum::ATTACHMENT->value);
         $guzzleClient = new Client();
 
         $response = $guzzleClient->get($hookFileUrl, [

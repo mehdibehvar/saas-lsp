@@ -90,7 +90,6 @@ class HookController extends Controller
             ;
             $hook->leads_chart     = (new HookSparkChartGeneratorService($hook))->generate();
             $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
-            //            $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENTS->value);
             $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
         }
 
@@ -132,7 +131,7 @@ class HookController extends Controller
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
-        $fileMedia = $hook->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
+        $fileMedia = $hook->getFirstMedia(MediaCollectionEnum::ATTACHMENT->value);
         if (!$fileMedia || !RemoteFile::exists($fileMedia->getFullUrl())) {
             abort(404, 'فایل مورد نظر وجود ندارد');
         }
