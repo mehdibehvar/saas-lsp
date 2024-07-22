@@ -96,8 +96,12 @@ class TaskValidator extends EntityValidator
         ;
         if ($workflow->prevent_duplicates && null === $task && null !== $duplicatedTask) {
             $applicant     = Auth::user();
-            $applicantName = $applicant?->full_name ?? $taskData->fullName;
-            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
+            $description = sprintf(
+                '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
+                $applicant?->full_name ?? $taskData->fullName,
+                $workflow->name_fa
+            );
+            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
             $this->setError(
                 WebResponse::viewRender(
                     'modules.bpms.components._task-error-message',

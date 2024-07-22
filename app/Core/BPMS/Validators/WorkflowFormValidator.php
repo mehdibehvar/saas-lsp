@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -102,9 +102,13 @@ class WorkflowFormValidator extends EntityValidator
             ->isThereATask($workflow, $taskData)
         ;
         if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
-            $applicant     = Auth::user();
-            $applicantName = $applicant?->full_name ?? $taskData->fullName;
-            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
+            $applicant   = Auth::user();
+            $description = sprintf(
+                '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
+                $applicant?->full_name ?? $taskData->fullName,
+                $workflow->name_fa
+            );
+            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
             $this->setError('درخواست شما پیش از این ثبت شده است');
 
             return true;

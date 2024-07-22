@@ -10,7 +10,7 @@ class DuplicateTaskRequested
     public function __construct(
         public readonly Task $duplicatedTask,
         public readonly TaskDTO $taskData,
-        public readonly string $applicantName
+        public readonly string $description
     ) {
     }
 }

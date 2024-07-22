@@ -148,7 +148,12 @@ class TaskController
             ->all();
 
         $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
-        $importerState   = (new TaskImporter($workflow, $taskImporterDto, $user))->handle();
+        $importerService   = resolve(TaskImporter::class, [
+            'workflow' => $workflow,
+            'importerDTO' => $taskImporterDto,
+            'currentUser' => $user,
+        ]);
+        $importerState   = $importerService->handle();
         $messages        = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
