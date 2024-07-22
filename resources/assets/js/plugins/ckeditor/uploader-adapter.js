@@ -20,7 +20,7 @@ class CKEditorUploadAdapter {
                         }
                     );
 
-                    resolve({default: response['result'][0]['url']});
+                    resolve({default: response?.result.url});
                 })
         );
     }

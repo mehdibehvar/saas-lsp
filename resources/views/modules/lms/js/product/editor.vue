@@ -292,7 +292,7 @@ export default {
     AutoComplete,
   },
   props: {
-    productId: Number,
+    productId: String,
   },
   data() {
     return {
