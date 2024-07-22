@@ -23,6 +23,8 @@ class BaseAPIController extends BaseController
 
     public function keyValList(string $field, Request $request): JsonResponse
     {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
         $collection = $this->repository->simplePaginate($request->get('per_page'), ['id', $field]);
 
         return $this->response->success((new KeyValTransformer($request, $field))->transform($collection));
