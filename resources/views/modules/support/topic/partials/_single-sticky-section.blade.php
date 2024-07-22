@@ -12,10 +12,28 @@
                 </div>
             @endif
         </div>
-
         <section class="padding">
             <div class="section-cta">
-                <x-entity-link :topic="$topic" />
+                @if(!empty($topic->entity_route_data))
+                    <a href="{{ safe_route($topic->entity_route_data['route'], $topic->entity_route_data['params']) }}"
+                       class="video">
+                        <i class="icon xl si-play-circle"></i>
+                        <div class="text">
+                            <span class="t-title md">مشاهده جلسه</span>
+                            @if($topic->entity_route_data['property'])
+                                <span
+                                    class="subtitle t-text text-secondary-70 truncate">{{ $topic->entity->{$topic->entity_route_data['property']} }}</span>
+                            @endif
+                        </div>
+                    </a>
+                @else
+                    <div class="video">
+                        <i class="icon xl si-play-circle"></i>
+                        <div class="text">
+                            <span class="t-title md">نامشخص</span>
+                        </div>
+                    </div>
+                @endif
                 <div class="footer">
                     <div class="text">
                         <i class="icon si-play"></i>
