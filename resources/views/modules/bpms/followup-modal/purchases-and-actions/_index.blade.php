@@ -6,7 +6,7 @@
             <span class="title">خریدها و اقدامات کاربر</span>
         </div>
 
-        <div class="p-0 gap-0">
+        <div class="">
             @if(count($followupManager->enrollments) > 0)
                 @foreach($followupManager->enrollments as $enrollment)
                     @relativeInclude('_enrollment-item')
