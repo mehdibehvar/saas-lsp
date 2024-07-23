@@ -48,11 +48,11 @@ class MessageProcessor
             return;
         }
 
-        $smsCodeProcessor = new SmsCodeProcessor($this->repositoryService, $this->workflow, $this->bar);
+        $smsCodeProcessor = resolve(SmsCodeProcessor::class, ['workflow' => $this->workflow, 'bar' => $this->bar]);
         if(!$this->sendDuplicateMsgResponse) {
             $smsCodeProcessor->disableDuplicateMsg();
         }
-        
+
         $smsCodeProcessor->process($smsCode, $message);
     }
 

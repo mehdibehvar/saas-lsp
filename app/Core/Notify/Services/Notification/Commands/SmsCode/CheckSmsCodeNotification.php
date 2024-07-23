@@ -53,7 +53,7 @@ class CheckSmsCodeNotification extends Command
             $latestMessage = $context->latestReceived();
             $bar = $this->output->createProgressBar(\count($newMessages) + count($latestMessage));
 
-            $messageProcessor = new MessageProcessor($this->repositoryService, $workflow, $bar);
+            $messageProcessor = resolve(MessageProcessor::class, ['workflow' => $workflow, 'bar' => $bar]);
 
             foreach ($newMessages as $message) {
                 $messageProcessor->process($message);
