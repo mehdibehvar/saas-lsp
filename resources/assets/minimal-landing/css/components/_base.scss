@@ -35,6 +35,7 @@ body{
             gap: var(--base-gutter);
             padding: var(--base-gutter) var(--base-gutter) var(--base-gutter) calc(var(--base-gutter)/2);
             height: var(--navbar-height);
+            z-index: 1;
             .brand{
                 img{
                     width: 120px;
@@ -43,14 +44,27 @@ body{
                 }
             }
         }
-        > .content {
+        > .content, .content-child , .content-card{
             display: flex;
             flex-direction: column;
             align-items: stretch;
             gap: var(--base-gutter);
             padding: var(--base-gutter);
             overflow: hidden;
+            &.gap-sm{
+                gap: calc(var(--base-gutter) / 2);
+            }
+        }
+        > .content {
             padding-bottom: 200px;
+        }
+        .content-child{
+            padding: 0;
+        }
+        .content-card{
+            gap: var(--base-gutter);
+            background: var(--secondary-5);
+            border-radius: var(--base-radius);
         }
     }
 }
