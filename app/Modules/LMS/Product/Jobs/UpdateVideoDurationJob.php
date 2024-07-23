@@ -34,6 +34,8 @@ class UpdateVideoDurationJob implements ShouldQueue
             'payload' => $payload,
         ]);
 
-        UpdateChapterDurationJob::dispatch($this->productItem->parent);
+        if ($this->productItem->parent) {
+            UpdateChapterDurationJob::dispatch($this->productItem->parent);
+        }
     }
 }
