@@ -34,11 +34,7 @@ class RegisterFollowupDuplicatedRequest
         $followupDTO->payload->duplicatedRequestData = array_filter(
             resolve(TaskManager::class)->customToArray($task)
         );
-        $followupDTO->result = sprintf(
-            '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
-            $event->applicantName,
-            $event->duplicatedTask->workflow->name_fa
-        );
+        $followupDTO->result = $event->description;
         $followup = $event->duplicatedTask->prepareFollowup($followupDTO);
         $followup->save();
     }
