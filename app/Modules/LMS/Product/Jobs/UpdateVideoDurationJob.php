@@ -4,6 +4,7 @@ namespace App\Modules\LMS\Product\Jobs;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -34,7 +35,7 @@ class UpdateVideoDurationJob implements ShouldQueue
             'payload' => $payload,
         ]);
 
-        if ($this->productItem->parent) {
+        if ($this->productItem->parent && ProductItemType::Chapter === $this->productItem->parent->type) {
             UpdateChapterDurationJob::dispatch($this->productItem->parent);
         }
     }
