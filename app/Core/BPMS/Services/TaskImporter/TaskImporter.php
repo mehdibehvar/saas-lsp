@@ -265,7 +265,7 @@ class TaskImporter
 
     private function getDefaultDescription(): string
     {
-        return trans('bpms::import-tasks.first_followup_description', [
+        return trans('bpms::import-tasks.default_description', [
             'product' => TaskUtility::getRelatedEntityTitle($this->getRelatedEntity()),
             'date' => nice_date($this->carbon->now()),
         ]);
