@@ -30,6 +30,7 @@ class ProductParamService
                 'mainTeacherFaculty' => fn ($query) => $query->with('employee.position', 'resume')
             ], $this->productParamDTO->getWith()))
             ->search($this->productParamDTO->getSearchKey())
+            ->dontList()
             ->onSale()
             ->superType($this->productParamDTO->getSuperType())
             ->terms($this->productParamDTO->getCategories())

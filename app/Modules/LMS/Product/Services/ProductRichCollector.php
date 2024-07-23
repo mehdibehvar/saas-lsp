@@ -94,7 +94,6 @@ class ProductRichCollector extends RichCollector
                 'enrollments',
             ])
             ->with(array_merge(['terms'], $apiDTO->getWith()))
-            ->dontList()
             ->cloneQuery()
             ->where('slug', $data['id'])
             ->orWhere('id', $data['id'])

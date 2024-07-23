@@ -81,7 +81,7 @@ class Employee extends BaseModel
         return Employee::query()
             ->where('user_id', $userId)
             ->where(function (Builder $query) use ($positionIds) {
-                $jsonPositionIds = json_encode($positionIds);
+                $jsonPositionIds = json_encode(array_map(fn ($id) => (string) $id, $positionIds));
                 $query->whereIn('position_id', $positionIds)
                     ->orWhereRaw("JSON_OVERLAPS(other_positions, '{$jsonPositionIds}')");
             })
