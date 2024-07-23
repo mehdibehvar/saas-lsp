@@ -4,8 +4,12 @@
     display: flex;
     video{
         width: 100%;
+        &::-webkit-media-controls-fullscreen-button {
+            display: none;
+        }
     }
 }
+
 .cover-section{
     position: relative;
     .overlay{
