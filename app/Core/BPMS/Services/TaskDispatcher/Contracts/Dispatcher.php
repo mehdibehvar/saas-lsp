@@ -24,7 +24,8 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\BPMS\Services\TaskDispatcher\DateRangeSelector;
+use App\Core\BPMS\Mappers\FollowupMapper;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DateRangeSelector;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -198,14 +199,14 @@ abstract class Dispatcher
             $preferredTimeToCall = sprintf('ساعت ترجیحی تماس با کاربر %s می باشد.', $preferredTimeToCall) . '<br />';
         }
 
-        $followupDTO         = new FollowupDTO(FollowupType::Dispatch);
+        $followupDTO         = new FollowupDTO($this->task, FollowupType::Refer);
         $followupDTO->result = $preferredTimeToCall . sprintf(
             'تسک مورد نظر توسط سیستم توزیع به %s ارجاع داده شد.',
             $referTo->display_name
         );
         $followupDTO->nextFollowupDate = $nextFollowupDate;
         $followupDTO->referToId        = $referTo->id;
-        $followup                      = $this->task->prepareFollowup($followupDTO);
+        $followup                      = FollowupMapper::entityMap(new Followup(), $followupDTO);
         $followup->save();
 
         $this->task->owner_id = $referTo->id;

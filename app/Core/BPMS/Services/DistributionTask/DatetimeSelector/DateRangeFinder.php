@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,33 +15,29 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\TaskDispatcher;
+namespace App\Core\BPMS\Services\DistributionTask\DatetimeSelector;
 
 use App\Core\BPMS\DTOs\DateRange;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 
-class DateRangeSelector
+class DateRangeFinder
 {
-    private const MAX_TASK_IN_ONE_HOUR = 7;
-
-    private array $distributionPlan;
-
-    public function __construct(array $distributionPlan)
-    {
-        $this->distributionPlan = $distributionPlan;
+    public function __construct(
+        private readonly array $distributionPlan
+    ) {
     }
 
     public function availableDateRange(?Carbon $startAt = null): DateRange
     {
-        $now     = $startAt ?? now();
+        $now = $startAt ?? now();
         $counter = 0;
 
         while ($counter < 7) {
-            $day       = (0 !== $counter) ? $now->copy()->addDay() : $now->copy();
+            $day = (0 !== $counter) ? $now->copy()->addDay() : $now->copy();
             $rangeTime = $this->getAvailableRangeTimeForDay($day);
 
-            if (!$this->isValidRangeTime($rangeTime)) {
+            if (! $this->isValidRangeTime($rangeTime)) {
                 ++$counter;
 
                 continue;
@@ -51,7 +47,9 @@ class DateRangeSelector
                 $startRange = $this->calculateStartRange($now, (int) $rangeTime['start']);
 
                 if ($this->isValidRange($startRange, $day->copy()->setHour($rangeTime['end']))) {
-                    return new DateRange($startRange, $day->copy()->setHour($rangeTime['end'])->startOfHour());
+                    return new DateRange($startRange, $day->copy()
+                        ->setHour($rangeTime['end'])
+                        ->startOfHour());
                 }
             }
 
@@ -61,51 +59,7 @@ class DateRangeSelector
         throw new \RuntimeException('Available date range not found!');
     }
 
-    public function availableHours(DateRange $dateRange): array
-    {
-        $hours      = [];
-        $startRange = clone $dateRange->start;
-        $endRange   = clone $dateRange->end;
-        if ($startRange->isToday() && $startRange < now()->addHours($this->propagationDelay())) {
-            $startRange = now()->addHours($this->propagationDelay());
-        }
-        while ($startRange->addMinute() <= $endRange) {
-            $hours[] = $startRange->format('H');
-            $startRange->addHour();
-        }
-
-        return array_map('intval', $hours);
-    }
-
-    public function isSelectedHoursFull(array $availableHours, array $followerHourMap): bool
-    {
-        foreach ($availableHours as $hour) {
-            if (!isset($followerHourMap[$hour]) || $followerHourMap[$hour] < self::MAX_TASK_IN_ONE_HOUR) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    public function getFollowerMostIdleMinute(array $followerMinuteMap): int
-    {
-        $availableMinute = $this->availableMinutes();
-        if (empty($followerMinuteMap)) {
-            // When the user has no tasks at this hour.
-            return Arr::random($availableMinute);
-        }
-
-        foreach ($availableMinute as $minute) {
-            if (!isset($followerMinuteMap[$minute])) {
-                return $minute;
-            }
-        }
-
-        return (int) array_key_first($followerMinuteMap);
-    }
-
-    public function getPreferredTimeToCall(): string
+    private function getPreferredTimeToCall(): string
     {
         if (empty($this->task->payload->timeToCall)) {
             return '';
@@ -125,14 +79,14 @@ class DateRangeSelector
             return true;
         }
 
-        list($start, $end) = explode('-', $preferredTimeToCall);
+        [$start, $end] = explode('-', $preferredTimeToCall);
 
         if ($preferredTimeToCall['end'] < $rangeTime['start'] || $preferredTimeToCall['start'] > $rangeTime['end']) {
             return false;
         }
 
         $rangeTime['start'] = max($rangeTime['start'], $start);
-        $rangeTime['end']   = min($rangeTime['end'], $end);
+        $rangeTime['end'] = min($rangeTime['end'], $end);
 
         return true;
     }
@@ -145,19 +99,6 @@ class DateRangeSelector
         }
 
         return $startRange;
-    }
-
-    private function availableMinutes(): array
-    {
-        $minutes = [];
-        $step    = 60 / self::MAX_TASK_IN_ONE_HOUR;
-        $counter = $step;
-        while ($counter <= 60) {
-            $minutes[] = (int) $counter;
-            $counter += $step;
-        }
-
-        return $minutes;
     }
 
     private function propagationDelay(): int

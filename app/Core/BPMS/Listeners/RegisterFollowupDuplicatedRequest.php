@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,21 +21,26 @@ use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Services\CreateFollowup;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 
 class RegisterFollowupDuplicatedRequest
 {
+    public function __construct(
+        private readonly CreateFollowup $createFollowup,
+    ) {
+    }
+
     public function handle(DuplicateTaskRequested $event): void
     {
         $task = new Task();
         $task = resolve(TaskManager::class)
             ->prepare($event->duplicatedTask->workflow, $event->taskData, $task);
-        $followupDTO = new FollowupDTO(FollowupType::AutoAction);
+        $followupDTO = new FollowupDTO($event->duplicatedTask, FollowupType::AutoAction);
         $followupDTO->payload->duplicatedRequestData = array_filter(
             resolve(TaskManager::class)->customToArray($task)
         );
         $followupDTO->result = $event->description;
-        $followup = $event->duplicatedTask->prepareFollowup($followupDTO);
-        $followup->save();
+        $this->createFollowup->execute($followupDTO);
     }
 }

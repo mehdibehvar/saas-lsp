@@ -13,12 +13,12 @@
 
                 <div class="col-lg-6 col-12">
                     <div class="input-group">
-                        <label>اولویت اول الگوریتم توزیع</label>
-                        <select name="distribution_plan[algorithm_1]" class="distribution-plan-algorithm-1">
+                        <label>الگوریتم انتخاب دریافت کننده تسک</label>
+                        <select name="distribution_plan[owner_selector]" class="distribution-plan-algorithm-1">
                             <option value="">غیرفعال</option>
-                            @foreach($dispatchers as $dispatcher)
-                                <option {{ $dispatcher->isSelectedFor('algorithm_1', $distributionPlan) ? 'selected' : '' }}
-                                    value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @foreach($ownerSelectors as $selector)
+                                <option {{ $selector->isSelectedFor($distributionPlan) ? 'selected' : '' }}
+                                    value="{{ $selector->value }}">{{ $selector->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -26,12 +26,12 @@
 
                 <div class="col-12 col-md-6">
                     <div class="input-group">
-                        <label>اولویت دوم الگوریتم توزیع</label>
-                        <select name="distribution_plan[algorithm_2]" class="distribution-plan-algorithm-2">
+                        <label>الگوریتم انتخاب زمان توزیع</label>
+                        <select name="distribution_plan[datetime_selector]" class="distribution-plan-algorithm-2">
                             <option value="">غیرفعال</option>
-                            @foreach($dispatchers as $dispatcher)
-                                <option {{ $dispatcher->isSelectedFor('algorithm_2', $distributionPlan) ? 'selected' : '' }}
-                                        value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @foreach($datetimeSelectors as $selector)
+                                <option {{ $selector->isSelectedFor($distributionPlan) ? 'selected' : '' }}
+                                        value="{{ $selector->value }}">{{ $selector->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -58,13 +58,13 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-12 col-md-6 d-none">
+                <div class="col-12 d-none">
                     <div class="input-group">
                         <label>مسئول توزیع</label>
                         <select id="distribution_manager" name="distribution_manager" data-template="users" class="select2-template"
                                 data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
-                            @if(isset($workflow) && $workflow->distribution_manager)
-                                <option value="{{ $workflow->distribution_manager_id }}">{{ $workflow->distribution_manager->full_name }}</option>
+                            @if(isset($workflow) && $workflow->distributionManager)
+                                <option value="{{ $workflow->distribution_manager_id }}" selected>{{ $workflow->distributionManager->full_name }}</option>
                             @endif
                         </select>
                     </div>
@@ -79,7 +79,7 @@
                     </div>
                 </div>
 
-                <div class="col-12">
+                <div class="col-12 col-md-6">
                     <div class="input-group">
                         <label>مقدار تاخیر در توزیع تسک</label>
                         @php($propagationDelay = $distributionPlan['propagation_delay'] ?? 0)
@@ -89,6 +89,14 @@
                             <option {{ $propagationDelay == 3 ? 'selected' : '' }} value="3">سه ساعت</option>
                             <option {{ $propagationDelay == 12 ? 'selected' : '' }} value="12">۱۲ ساعت</option>
                         </select>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="input-group">
+                        <label>حداکثر تعداد تسک‌های یک نیرو در ساعت</label>
+                        <input type="number" id="max_hourly_task" name="distribution_plan[max_hourly_task]"
+                               value="{{ $distributionPlan['max_hourly_task'] ?? 0 }}"/>
                     </div>
                 </div>
 

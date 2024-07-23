@@ -18,12 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Http\Requests\WorkflowRequest;
+use App\Core\BPMS\Http\Requests\WorkflowDistributionPlanRequest;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 
 class WorkflowDistributionPlanController
 {
-    public function store(Workflow $workflow, WorkflowRequest $request)
+    public function store(Workflow $workflow, WorkflowDistributionPlanRequest $request)
     {
         $workflow->distribution_plan       = $request->get('distribution_plan');
         $workflow->distribution_manager_id = $request->get('distribution_manager');

@@ -21,7 +21,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\General\Utilities\TextVariableInjector;
@@ -111,7 +111,7 @@ class SmsCodeProcessor
         $task = resolve(TaskManager::class)->prepare($workflow, $taskData);
         $task->save();
         event(new CreatedTask($task));
-        AutomaticTaskDispatcher::dispatch($task);
+        resolve(TaskDispatcher::class)->dispatch($task);
 
         if (null !== $smsCode->reply_text) {
             $this->send($mobile, 'Check Sms Code Reply', $smsCode->reply_text, $user);

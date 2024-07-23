@@ -22,14 +22,15 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class CreateTask
 {
     public function __construct(
-        private readonly Dispatcher $dispatcher
+        private readonly Dispatcher $dispatcher,
+        private readonly TaskDispatcher $taskDispatcher
     ) {
     }
 
@@ -47,7 +48,7 @@ class CreateTask
         ;
         $task->save();
         $this->dispatcher->dispatch(new CreatedTask($task));
-        AutomaticTaskDispatcher::dispatch($task);
+        $this->taskDispatcher->dispatch($task);
 
         return $task;
     }

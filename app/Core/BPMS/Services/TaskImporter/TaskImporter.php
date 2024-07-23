@@ -154,11 +154,10 @@ class TaskImporter
         $taskData->description               = $record['description']                 ?? $this->getDefaultDescription();
         $taskData->priority = $record['priority'] !== null ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
         $taskData->variableValues            = $record['variable_values']             ?? null;
-        $payloadData = new TaskPayloadObject(
-            $record['payload']['source'] ?? 'ثبت دستی',
-            $record['payload']['timeToCall'] ?? null
-        );
-        $taskData->payload = $payloadData->setOtherData($record['payload'] ?? []);
+        $taskData->payload
+            ->setSource($record['payload']['source'] ?? 'ثبت دستی')
+            ->setTimeToCall($record['payload']['timeToCall'] ?? null)
+            ->setOtherData($record['payload'] ?? []);
         $taskData->paymentId                 = $record['cart_id']                     ?? null;
         $taskData->paidAt                    = $record['paid_at']                     ?? null;
         $taskData->income                    = $record['income']                      ?? null;

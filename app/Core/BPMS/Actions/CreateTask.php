@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,7 @@ use App\Core\AutoAction\Contracts\Action;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
@@ -29,6 +29,11 @@ use App\Models\BaseModel;
 
 class CreateTask implements Action
 {
+    public function __construct(
+        private TaskDispatcher $taskDispatcher
+    ) {
+    }
+
     public function handle(BusinessEvent $event, ?BaseModel $actionEntity = null): void
     {
         if (!$actionEntity instanceof WorkflowState) {
@@ -51,6 +56,6 @@ class CreateTask implements Action
         $task->save();
 
         event(new CreatedTask($task, $actor));
-        AutomaticTaskDispatcher::dispatch($task);
+        $this->taskDispatcher->dispatch($task);
     }
 }

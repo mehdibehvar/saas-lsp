@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Controllers;
+namespace App\Modules\Support\Http\Controllers;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\WebResponse;

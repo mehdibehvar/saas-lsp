@@ -24,7 +24,7 @@ class WorkflowStateRepository extends BaseRepository
         return WorkflowState::class;
     }
 
-    public function firstMiddleState(Workflow $workflow): WorkflowState
+    public function firstMiddleState(Workflow $workflow): ?WorkflowState
     {
         return $workflow
             ->states

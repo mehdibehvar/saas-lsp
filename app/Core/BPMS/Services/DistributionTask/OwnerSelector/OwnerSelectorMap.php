@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector;
+
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\LastFollower;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\LeastLead;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Manual;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\MostIdle;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Random;
+
+enum OwnerSelectorMap: string
+{
+    case Random       = 'random';
+    case LastFollower = 'last_follower';
+    case LeastLead    = 'least_lead';
+    case MostIdle     = 'most_idle';
+    case Manual       = 'manual';
+
+    public function toPersian(): string
+    {
+        return match ($this) {
+            self::Random       => 'توزیع رندم',
+            self::LastFollower => 'آخرین پیگیری کننده کاربر',
+            self::LeastLead    => 'کمترین دارنده سرنخ',
+            self::MostIdle     => 'خلوت ترین فرد',
+            self::Manual       => 'ارسال مستقیم به مسئول توزیع',
+        };
+    }
+
+    public function getSelectorClass(): string
+    {
+        return match ($this) {
+            self::Random       => Random::class,
+            self::LastFollower => LastFollower::class,
+            self::LeastLead    => LeastLead::class,
+            self::MostIdle     => MostIdle::class,
+            self::Manual       => Manual::class,
+        };
+    }
+
+    public function isSelectedFor(?array $distributionPlan): bool
+    {
+        if (empty($distributionPlan)) {
+            return false;
+        }
+
+        return (!isset($distributionPlan['owner_selector']) && $this->isDefault())
+            || isset($distributionPlan['owner_selector']) && $distributionPlan['owner_selector'] === $this->value;
+    }
+
+    public function isDefault(): bool
+    {
+        return self::LastFollower === $this;
+    }
+}

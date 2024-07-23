@@ -1,15 +1,16 @@
 <?php
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rules\RequiredIf;
 
-class FollowupReferValidator extends EntityValidator
+class CreateFollowupRequest extends BaseRequest
 {
     public function rules(): array
     {
@@ -17,25 +18,32 @@ class FollowupReferValidator extends EntityValidator
         $state = WorkflowState::query()->find($this->get('state'));
 
         return [
-            'refer_to_id' => 'required|numeric|exists:users,id',
+            'channel' => 'required|string|in:'.implode(',', array_column(FollowupChannel::cases(), 'value')),
             'state' => 'required|numeric|exists:bpms_workflow_states,id',
+            'result' => 'required|string',
             'success_probability' => 'required|in:'.implode(',', array_column(SuccessProbability::cases(), 'value')),
             'priority' => 'required|in:'.implode(',', array_column(TaskPriority::cases(), 'value')),
-            'result' => 'required|string',
             'next_followup_date' => [
                 'nullable',
-                new RequiredIf(fn() => !in_array(
+                new RequiredIf(fn () => ! in_array(
                     $state->position,
                     array_merge(StatePosition::finalFailed(), [StatePosition::FinalSuccess])
                 )),
-                'date'
+                'date',
             ],
             'failureReason' => [
                 'nullable',
-                new RequiredIf(fn() => in_array($state->position, StatePosition::finalFailed())),
+                new RequiredIf(fn () => in_array($state->position, StatePosition::finalFailed())),
                 'numeric',
-                'exists:bpms_workflow_failure_reasons,id'
-            ]
+                'exists:bpms_workflow_failure_reasons,id',
+            ],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'failureReason' => 'دلیل شکست',
         ];
     }
 }
