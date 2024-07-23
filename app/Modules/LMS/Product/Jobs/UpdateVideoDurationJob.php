@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Jobs;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -25,7 +26,9 @@ class UpdateVideoDurationJob implements ShouldQueue
             $payload = json_decode($payload, true);
         }
 
-        $payload['attachment_duration_sum'] = $this->productItem->attachments()->sum('duration');
+        $payload['attachment_duration_sum'] = $this->productItem->media()
+            ->where('collection_name', MediaCollectionEnum::VIDEO->value)
+            ->sum('custom_properties->duration');
 
         $this->productItem->update([
             'payload' => $payload,
