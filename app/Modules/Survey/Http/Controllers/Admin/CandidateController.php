@@ -19,6 +19,8 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
@@ -88,6 +90,17 @@ class CandidateController extends Controller
     {
         $storeSurveyValidator = CreateCandidateValidator::validateOrFail($request->all());
         $candidate            = Candidate::create($storeSurveyValidator->validated());
+
+        if ($storeSurveyValidator->get('unique_id')) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $storeSurveyValidator->get('unique_id'),
+                    entityId: $candidate->id,
+                    entityType: $candidate->getMorphClass(),
+                )
+            );
+        }
 
         return JsonResponse::success('کاندیدا با موفقیت ذخیره شد');
     }

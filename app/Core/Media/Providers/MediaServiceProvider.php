@@ -56,12 +56,17 @@ use App\Core\Media\Services\Security\Validators\GetImageSizeValidator;
 use App\Core\Media\Services\Security\Validators\IsUploadedFileValidator;
 use App\Core\Media\Services\Security\Validators\NullByteInFileNameValidator;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class MediaServiceProvider extends ServiceProvider
 {
+    protected string $moduleName = 'Media';
+
     public function boot(): void
     {
         $this->loadMigrationsFrom(core_path('Media/Database/Migrations'));
+
+        OneTimeOperationManager::loadOperationsFrom(core_path('Media/OneTimeOperations'));
     }
 
     public function register(): void
