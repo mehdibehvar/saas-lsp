@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -51,16 +51,20 @@ class EventServiceProvider extends ServiceProvider
         Event::listen(function (MediaUploadedEvent $event) {
             $listenerClass = match ($event->media->model_type) {
                 (new ProductItem())->getMorphClass() => $this->handleLMSProductMedia($event),
+                default => null,
             };
 
-            $this->runListener($listenerClass, $event);
+            if ($listenerClass) {
+                $this->runListener($listenerClass, $event);
+            }
         });
     }
 
-    private function handleLMSProductMedia(MediaUploadedEvent $event): string
+    private function handleLMSProductMedia(MediaUploadedEvent $event): ?string
     {
         return match ($event->media->collection_name) {
             MediaCollectionEnum::VIDEO->value => ProductItemVideoUploadedListener::class,
+            default => null,
         };
     }
 
