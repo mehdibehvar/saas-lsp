@@ -39,7 +39,7 @@ class GetImageSizeValidator implements GetImageSizeValidatorService
                 $imageSize = getimagesize($fileSecurityDTO->getFilePath());
 
                 if (false === $imageSize) {
-                    throw new MediaSecurityExceptions('File is not an image', Response::HTTP_FORBIDDEN);
+                    throw new MediaSecurityExceptions('فایل ارسال شده از نوع تصویر نمیباشد.', Response::HTTP_BAD_REQUEST);
                 }
             }
         }

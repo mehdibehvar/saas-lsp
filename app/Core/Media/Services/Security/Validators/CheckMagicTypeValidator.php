@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -31,13 +31,32 @@ class CheckMagicTypeValidator implements CheckMagicTypeValidatorService
      */
     public function handle(FileSecurityDTO $fileSecurityDTO): void
     {
-        $finfo    = finfo_open(FILEINFO_MIME_TYPE);
+        $finfo = finfo_open(FILEINFO_MIME_TYPE);
         $mimeType = finfo_file($finfo, $fileSecurityDTO->getTmpFilePath());
         finfo_close($finfo);
         $magicType = $fileSecurityDTO->getFile()->getClientMimeType();
 
-        if ($mimeType !== $magicType) {
-            throw new MediaSecurityExceptions('File is not safe', Response::HTTP_FORBIDDEN);
+        if (! $this->isSafeFileMimeType($mimeType, $magicType)) {
+            throw MediaSecurityExceptions::fileIsNotSafe('Code: Magic type');
         }
+    }
+
+    private function isSafeFileMimeType(string $mimeType, string $magicType): bool
+    {
+        if (
+            in_array($mimeType, ['application/x-zip-compressed', 'application/zip'])
+            && in_array($magicType, ['application/x-zip-compressed', 'application/zip'])
+        ) {
+            return true;
+        }
+
+        if (
+            in_array($mimeType, ['application/rar', 'application/x-rar', 'application/x-rar-compressed', 'application/x-compressed'])
+            && in_array($magicType, ['application/rar', 'application/x-rar', 'application/x-rar-compressed', 'application/x-compressed'])
+        ) {
+            return true;
+        }
+
+        return $mimeType === $magicType;
     }
 }

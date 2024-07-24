@@ -35,7 +35,7 @@ class DoubleExtensionValidator implements DoubleExtensionValidatorService
 
         // Check if there are more than two parts (indicating double extension)
         if (\count($parts) > 2) {
-            throw new MediaSecurityExceptions('File has double extension', Response::HTTP_FORBIDDEN);
+            throw new MediaSecurityExceptions('لطفا در نام فایل ارسال شده تنها برای پسوند فایل از نقطه استفاده نمایید.', Response::HTTP_BAD_REQUEST);
         }
 
         return true;
