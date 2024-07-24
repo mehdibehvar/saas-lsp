@@ -43,16 +43,18 @@ class CheckMagicTypeValidator implements CheckMagicTypeValidatorService
 
     private function isSafeFileMimeType(string $mimeType, string $magicType): bool
     {
+        $zipMimeTypes = ['application/x-zip-compressed', 'application/zip'];
         if (
-            in_array($mimeType, ['application/x-zip-compressed', 'application/zip'])
-            && in_array($magicType, ['application/x-zip-compressed', 'application/zip'])
+            in_array($mimeType, $zipMimeTypes)
+            && in_array($magicType, $zipMimeTypes)
         ) {
             return true;
         }
 
+        $rarMimeTypes = ['application/rar', 'application/x-rar', 'application/x-rar-compressed', 'application/x-compressed'];
         if (
-            in_array($mimeType, ['application/rar', 'application/x-rar', 'application/x-rar-compressed', 'application/x-compressed'])
-            && in_array($magicType, ['application/rar', 'application/x-rar', 'application/x-rar-compressed', 'application/x-compressed'])
+            in_array($mimeType, $rarMimeTypes)
+            && in_array($magicType, $rarMimeTypes)
         ) {
             return true;
         }
