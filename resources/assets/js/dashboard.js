@@ -10,3 +10,4 @@ import './app/dashboard/lis-row';
 import './app/dashboard/drawer-section';
 import './app/dashboard/replace-value';
 import './app/dashboard/validator-min-max-number';
+import './app/dashboard/in-play-display-form';

@@ -659,6 +659,12 @@
             border-color: var(--success-20);
         }
 
+        &.secondary {
+            background: var(--secondary-2);
+            border-color: var(--secondary-13);
+        }
+
+
     }
 
     &-wizard {
