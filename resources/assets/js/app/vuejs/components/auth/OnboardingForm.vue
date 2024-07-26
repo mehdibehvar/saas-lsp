@@ -8,11 +8,12 @@ import DatePicker from 'vue3-persian-datetime-picker';
 import { createFieldsValidationSchema } from "./createValidation.js";
 import AutoComplete from "primevue/autocomplete";
 import { useOnboardingManagment } from "./useOnboardingManagment.js";
-import { URLS, lspOrigin } from "./useAuth.js";
+import { URLS } from "./useAuth.js";
+import InputGroup from "./common/InputGroup.vue";
 
 defineComponent({
     components: {
-        DatePicker, AutoComplete
+        DatePicker, AutoComplete,InputGroup
     }
 });
 const props = defineProps({
@@ -29,7 +30,6 @@ const goToCard = (cardName, uniqueKey) => {
 };
 const schema = createFieldsValidationSchema(props.registrationFields);
 const submitBtnRef = ref(null);
-const submitInfoBtn = ref(null);
 const confirmEmailBtn = ref(null);
 const confirmMobileBtn = ref(null);
 const date = ref('');
@@ -244,10 +244,12 @@ watch(() => props.currentVerifideField, (newVal) => {
                             موبایل</button>
                     </div>
                 </div>
-                <div v-if="field.name === 'password'" class="input lg">
-                    <Field autocomplete="new-password" :name="field.name" type="password" class="ltr en-number" />
+                <!-- <div v-if="field.name === 'password'" class="input lg">
+                    <Field autocomplete="new-password" :name="field.name" v-model="password" type="password" class="ltr en-number" />
                     <label>{{ field.configs.label }}</label>
-                </div>
+                </div> -->
+                <InputGroup v-if="field.name === 'password'" :showforgetButton="false" :hasErrorField="false" fieldName="password" type="password" :labelText="field.configs.label" ></InputGroup>
+
                 <div v-if="shouldShowField(field)" class="input lg"
                     :class="[field.name === 'display_name' ? 'focus' : '']">
                     <Field autocomplete="off" :name="field.name"

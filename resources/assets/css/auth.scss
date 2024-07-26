@@ -261,14 +261,24 @@ input:-webkit-autofill {
     }
 }
 /////onboarding
-.auth-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 0 !important;
+.on-boarding-page {
+    .auth-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 0 !important;
 
-    .error-message {
-        padding: 0;
-        color: var(--danger);
-        font-size: 14px;
+        .error-message {
+            padding: 0;
+            color: var(--danger);
+            font-size: 14px;
+        }
+
+        @media (max-width:575.98px) {
+         .input{
+            label{
+                top: 8px;
+            }
+         }
+        }
     }
 }
