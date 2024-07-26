@@ -22,7 +22,7 @@ export const useOnboardingManagment = (apiKey) => {
                 onUploadProgress,
             });
             if (res.status) {
-                avatarUrl.value = res.result[0].url;
+                avatarUrl.value = res.result.url;
                 uploadPercent.value = 0;
                 toast("با موفقیت آپلود شد.");
             } else {
