@@ -162,6 +162,12 @@ class Kernel extends ConsoleKernel
                 ->withoutOverlapping()
             ;
         }
+
+        $schedule->call(static fn () => Artisan::call('task:fix-call-conflict'))
+            ->everyTenMinutes()
+            ->name("Synchronizing the owners of a user's tasks")
+            ->withoutOverlapping()
+        ;
     }
 
     /**
