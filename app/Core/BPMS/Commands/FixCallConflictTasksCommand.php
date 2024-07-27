@@ -7,6 +7,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Console\Command;
@@ -26,8 +27,9 @@ class FixCallConflictTasksCommand extends Command
     private int $updatedTasksCount = 0;
 
     public function __construct(
-        private readonly TaskRepository $taskRepository,
-        private readonly UserRepository $userRepository,
+        private readonly WorkflowRepository $workflowRepository,
+        private readonly TaskRepository     $taskRepository,
+        private readonly UserRepository     $userRepository,
     ) {
         parent::__construct();
 
@@ -111,7 +113,7 @@ class FixCallConflictTasksCommand extends Command
     {
         $topOwner = Followup::query()
             ->selectRaw('created_by, count(id) as followup_count')
-            ->where('type', '!=', FollowupType::AutoAction)
+            ->whereNotIn('type', [FollowupType::AutoAction, FollowupType::Dispatch, FollowupType::TaskChanges])
             ->whereNotNull('created_by')
             ->whereHas('task', function (Builder $query) use ($data) {
                 $query->where($data->identifier_type, '=', $data->identifier);
@@ -127,7 +129,11 @@ class FixCallConflictTasksCommand extends Command
     {
         return Task::query()
             ->whereIn('id', $taskIds)
+            ->whereNotIn('owner_id', $this->workflowRepository->allWorkflowManagerIds())
             ->whereNotNull('owner_id')
+            ->whereHas('followups', function (Builder $query) {
+                $query->whereNotIn('type', [FollowupType::AutoAction, FollowupType::Dispatch, FollowupType::TaskChanges]);
+            })
             ->orderByDesc('created_at')
             ->select(['owner_id'])
             ->first()
