@@ -19,15 +19,13 @@ namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportTaskValidator;
 use App\Core\General\Utilities\StringUtility;
@@ -46,6 +44,7 @@ class TaskImporter
         private readonly TaskImporterDTO $importerDTO,
         private readonly User $currentUser,
         private readonly Carbon $carbon,
+        private readonly CreateTask $createTask,
     ) {
     }
 
@@ -92,30 +91,8 @@ class TaskImporter
                     continue;
                 }
                 $taskData = $this->getTaskData($record, $creator);
-                $duplicatedTask = $this->findDuplicated($taskData);
-                if (null !== $duplicatedTask && $this->workflow->prevent_duplicates) {
-                    DB::rollBack();
-                    Log::error(
-                        "رکورد شماره {$i} تکراری می باشد.",
-                        $record
-                    );
-                    $importerState->incrementDuplicatedTasksCount();
-                    $importerState->addDuplicatedTask($i);
-                    event(
-                        new DuplicateTaskRequested(
-                            $duplicatedTask,
-                            $taskData,
-                            trans('bpms::import-tasks.duplicated_task')
-                        )
-                    );
+                $task = $this->createTask->execute($taskData);
 
-                    continue;
-                }
-
-                $task = resolve(TaskManager::class)
-                    ->prepare($this->workflow, $taskData)
-                ;
-                $task->save();
                 event(new CreatedTask($task, $creator));
                 event(new ManuallyCreatedTask(
                     $task,

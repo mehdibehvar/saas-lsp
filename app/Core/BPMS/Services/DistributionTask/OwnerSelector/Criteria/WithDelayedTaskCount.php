@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria;
 
 use App\Core\BPMS\Enums\StatePosition;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;

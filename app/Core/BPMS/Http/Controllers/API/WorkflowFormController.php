@@ -17,19 +17,14 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Http\Controllers\API;
 
-use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Http\Requests\WorkflowFormRequest;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
+use App\Core\BPMS\Mappers\TaskMapper;
+use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
-use App\Core\BPMS\Utilities\TaskUtility;
-use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\StringUtility;
-use Illuminate\Http\Request;
 
 class WorkflowFormController
 {
@@ -46,32 +41,25 @@ class WorkflowFormController
 
     public function store(
         Workflow $workflow,
-        Request $request,
-        Task $task,
+        WorkflowFormRequest $request,
+        CreateTask $createTask,
         TaskDispatcher $taskDispatcher
     ) {
-        $validator = WorkflowFormValidator::validateOrFail($request->all());
-        $mobile    = StringUtility::transformMobile($validator->get('mobile'));
-        $user      = TaskUtility::findUser($mobile, $validator->get('email'));
+        $taskData = TaskMapper::requestMap(
+            $workflow,
+            $request,
+            html_anti_xss($request->get('description', ''))
+        );
 
-        $taskData                 = new TaskDTO($validator->get('full_name'), $mobile);
-        $taskData->email          = $validator->get('email');
-        $taskData->userId         = $user?->id;
-        $taskData->entityType     = $validator->get('entity_type');
-        $taskData->entityId       = $validator->get('entity_id');
-        $taskData->variableValues = html_anti_xss($validator->get('variable_values'));
-        $taskData->description    = html_anti_xss($validator->get('description', ''));
-        $taskData->payload
-            ->setSource($validator->get('source', 'فرم مشاوره محصولات آموزشی'))
-            ->setTimeToCall($validator->get('time2call'));
+        try {
+            $task = $createTask->execute($taskData);
+        } catch (\RuntimeException $exception) {
+            return JsonResponse::unprocessableEntity('درخواست شما پیش از این ثبت شده است');
+        }
 
-        $task = resolve(TaskManager::class)
-            ->prepare($workflow, $taskData, $task)
-        ;
-        $task->save();
-        event(new CreatedTask($task));
         $taskDispatcher->dispatch($task);
-        $task = $task->fresh();
+        $task->refresh();
+        event(new CreatedTask($task));
 
         return JsonResponse::success(
             'درخواست مشاوره شما با موفقیت ثبت شد.',

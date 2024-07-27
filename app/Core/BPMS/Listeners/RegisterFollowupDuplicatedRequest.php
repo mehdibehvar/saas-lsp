@@ -21,8 +21,9 @@ use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateFollowup;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Utilities\TaskUtility;
 
 class RegisterFollowupDuplicatedRequest
 {
@@ -33,14 +34,13 @@ class RegisterFollowupDuplicatedRequest
 
     public function handle(DuplicateTaskRequested $event): void
     {
-        $task = new Task();
-        $task = resolve(TaskManager::class)
-            ->prepare($event->duplicatedTask->workflow, $event->taskData, $task);
-        $followupDTO = new FollowupDTO($event->duplicatedTask, FollowupType::AutoAction);
-        $followupDTO->payload->duplicatedRequestData = array_filter(
-            resolve(TaskManager::class)->customToArray($task)
+        $task = TaskMapper::entityMap(new Task(), $event->taskData);
+
+        $followupData = new FollowupDTO($event->duplicatedTask, FollowupType::AutoAction);
+        $followupData->payload->duplicatedRequestData = array_filter(
+            TaskUtility::toArray($task)
         );
-        $followupDTO->result = $event->description;
-        $this->createFollowup->execute($followupDTO);
+        $followupData->result = $event->description;
+        $this->createFollowup->execute($followupData);
     }
 }

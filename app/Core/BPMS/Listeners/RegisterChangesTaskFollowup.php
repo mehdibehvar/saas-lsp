@@ -21,7 +21,7 @@ use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\CreateFollowup;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 
 class RegisterChangesTaskFollowup
@@ -48,8 +48,8 @@ class RegisterChangesTaskFollowup
         $followupDTO->stateId          = $event->task->state_id;
         $followupDTO->referToId        = $event->task->owner_id;
         $followupDTO->payload->changes = [
-            'from' => resolve(TaskManager::class)->customToArray($event->beforeUpdate),
-            'to'   => resolve(TaskManager::class)->customToArray($event->task),
+            'from' => TaskUtility::toArray($event->beforeUpdate),
+            'to'   => TaskUtility::toArray($event->task),
         ];
         $followupDTO->payload->variables = $event->beforeUpdate->workflow
             ->variables()

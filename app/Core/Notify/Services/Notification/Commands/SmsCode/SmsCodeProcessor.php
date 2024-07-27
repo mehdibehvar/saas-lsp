@@ -21,8 +21,8 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\DTOs\NotificationContent;
@@ -89,7 +89,7 @@ class SmsCodeProcessor
         }
 
         $fullName              = null !== $user ? $user->full_name : '';
-        $taskData              = new TaskDTO($fullName, $mobile);
+        $taskData              = new TaskDTO($workflow, $fullName, $mobile);
         $taskData->entityType  = $smsCode->entity_type;
         $taskData->entityId    = $smsCode->entity_id;
         $taskData->description = sprintf(
@@ -108,8 +108,8 @@ class SmsCodeProcessor
             $taskData->userId = $user->id;
         }
 
-        $task = resolve(TaskManager::class)->prepare($workflow, $taskData);
-        $task->save();
+        $task = resolve(CreateTask::class)->execute($taskData);
+
         event(new CreatedTask($task));
         resolve(TaskDispatcher::class)->dispatch($task);
 

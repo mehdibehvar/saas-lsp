@@ -26,7 +26,7 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\CreateFollowup;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -135,7 +135,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
     {
         $followupDTO                                 = new FollowupDTO($primaryTask, FollowupType::AutoAction);
         $followupDTO->payload->duplicatedRequestData = array_filter(
-            resolve(TaskManager::class)->customToArray($duplicatedTask)
+            TaskUtility::toArray($duplicatedTask)
         );
         $followupDTO->result = self::DUPLICATE_TASK_DELETED_DESCRIPTION;
         $this->createFollowup->execute($followupDTO);

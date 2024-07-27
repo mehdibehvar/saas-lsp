@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\DTOs;
 
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
@@ -69,8 +70,9 @@ class TaskDTO implements Arrayable
     public ?Carbon $createdAt = null;
 
     public function __construct(
-        public readonly string $fullName,
-        public readonly string $mobile
+        public readonly Workflow $workflow,
+        public readonly string   $fullName,
+        public readonly string   $mobile
     ) {
         $this->payload = new TaskPayloadObject('ثبت دستی');
     }

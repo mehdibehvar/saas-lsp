@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Utilities;
 
+use App\Core\BPMS\Entities\Task;
 use App\Core\User\Entities\User;
 use App\Models\Contracts\BaseModelContract;
 
@@ -31,5 +32,21 @@ class TaskUtility
         }
 
         return $entity->title ?? ($entity->name_fa ?? ($entity->title_fa ?? 'نامشخص'));
+    }
+
+    public static function toArray(Task $task): array
+    {
+        return [
+            'full_name'          => $task->full_name,
+            'mobile'             => $task->mobile,
+            'email'              => $task->email,
+            'entity_title'       => $task->entity_title,
+            'variable_values'    => $task->variable_values,
+            'payload'            => $task->payload,
+            'state'              => $task->state->name_fa,
+            'owner'              => $task->owner?->display_name,
+            'next_followup_date' => nice_date($task->next_followup_date, 'Y-m-d H:i:s'),
+            'priority'           => $task->priority->toPersian(),
+        ];
     }
 }

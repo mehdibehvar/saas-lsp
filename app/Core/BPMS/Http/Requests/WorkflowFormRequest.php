@@ -15,23 +15,17 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
-use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Events\DuplicateTaskRequested;
-use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Survey\Entities\Survey;
-use Illuminate\Support\Facades\Auth;
 
-class WorkflowFormValidator extends EntityValidator
+class WorkflowFormRequest extends BaseRequest
 {
-    private const INVALID_PRODUCT = 'محصول انتخاب شده معتبر نمی باشد';
-
     public function rules(): array
     {
         $entityType = $this->get('entity_type');
@@ -69,52 +63,12 @@ class WorkflowFormValidator extends EntityValidator
                 'time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم',
                 'entity_type.string' => 'اطلاعات وارد شده صحیح نمی باشد',
                 'entity_type.in'     => 'اطلاعات وارد شده صحیح نمی باشد',
+                'entity_type.in'  => 'محصول انتخاب شده معتبر نمی باشد',
                 'entity_id.numeric'  => 'اطلاعات وارد شده صحیح نمی باشد',
                 'entity_id.exists'   => 'اطلاعات وارد شده صحیح نمی باشد',
             ],
             $workflow->errorMessagesVariablesValidation('variable_values.', true)
         );
-    }
-
-    public function hasCustomError(): bool
-    {
-        /** @var Workflow $workflow */
-        $workflow = request()->route('workflow');
-
-        // if ($workflow->isTimeToCallOutOfRange($this->get('time2call'))) {
-        //  $this->setError('متاسفانه در این بازه زمانی امکان پیگیری درخواست شما وجود ندارد.');
-        //  return true;
-        // }
-
-        $entityType = $this->get('entity_type');
-        if (!\in_array($entityType, $this->getValidEntityTypes(), true)) {
-            $this->setError(self::INVALID_PRODUCT);
-
-            return true;
-        }
-
-        $taskData             = new TaskDTO($this->get('full_name'), (string) $this->get('mobile'));
-        $taskData->entityType = $entityType;
-        $taskData->entityId   = $this->get('entity_id');
-        $taskData->email      = $this->get('email');
-
-        $duplicatedTask = resolve(TaskRepository::class)
-            ->isThereATask($workflow, $taskData)
-        ;
-        if ($workflow->prevent_duplicates && null !== $duplicatedTask) {
-            $applicant   = Auth::user();
-            $description = sprintf(
-                '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
-                $applicant?->full_name ?? $taskData->fullName,
-                $workflow->name_fa
-            );
-            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
-            $this->setError('درخواست شما پیش از این ثبت شده است');
-
-            return true;
-        }
-
-        return false;
     }
 
     private function getValidEntityTypes(): array

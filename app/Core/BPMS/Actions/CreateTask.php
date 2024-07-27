@@ -21,8 +21,8 @@ use App\Core\AutoAction\Contracts\Action;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Services\CreateTask as CreateTaskService;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Models\BaseModel;
@@ -30,7 +30,8 @@ use App\Models\BaseModel;
 class CreateTask implements Action
 {
     public function __construct(
-        private TaskDispatcher $taskDispatcher
+        private TaskDispatcher    $taskDispatcher,
+        private CreateTaskService $createTask
     ) {
     }
 
@@ -44,18 +45,23 @@ class CreateTask implements Action
         if (null === $actor) {
             return;
         }
-        $taskData             = new TaskDTO($actor->mobile, $actor->display_name);
+        $taskData             = new TaskDTO(
+            workflow: $actionEntity->workflow,
+            fullName  : $actor->display_name,
+            mobile    : $actor->mobile
+        );
         $taskData->stateId    = $actionEntity->id;
         $taskData->entityType = $eventEntity?->getMorphClass();
         $taskData->entityId   = $eventEntity?->getKey();
         $taskData->creatorId  = $actor->id;
         $taskData->email      = $actor->email;
-        $task                 = resolve(TaskManager::class)
-            ->prepare($actionEntity->workflow, $taskData)
-        ;
-        $task->save();
 
-        event(new CreatedTask($task, $actor));
-        $this->taskDispatcher->dispatch($task);
+        try {
+            $task = $this->createTask->execute($taskData);
+            $this->taskDispatcher->dispatch($task);
+            $task->refresh();
+            event(new CreatedTask($task, $actor));
+        } catch (\RuntimeException $exception) {
+        }
     }
 }

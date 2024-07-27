@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,6 +24,7 @@ use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -63,6 +64,7 @@ class RegisterTaskAbandonedCart extends Command
         private readonly TaskRepository $taskRepo,
         private readonly Dispatcher $dispatcher,
         private readonly CreateTask $createTask,
+        private readonly TaskDispatcher $taskDispatcher
     ) {
         parent::__construct();
         $this->progressBar = new ProgressBar(new ConsoleOutput());
@@ -156,11 +158,13 @@ class RegisterTaskAbandonedCart extends Command
             ->where(
                 'created_at',
                 '>=',
-                Carbon::now()->addHours(-1 * ($from + $for)))
+                Carbon::now()->addHours(-1 * ($from + $for))
+            )
             ->where(
                 'created_at',
                 '<=',
-                Carbon::now()->addHours(-1 * $from))
+                Carbon::now()->addHours(-1 * $from)
+            )
         ;
     }
 
@@ -200,20 +204,29 @@ class RegisterTaskAbandonedCart extends Command
             return false;
         }
 
-        $taskData = $this->getTaskData($cart, $mostExpensiveProduct);
+        $taskData = $this->getTaskData($workflow, $cart, $mostExpensiveProduct);
 
         try {
-            $this->createTask->execute($workflow, $taskData);
+            $task = $this->createTask->execute($taskData);
         } catch (\RuntimeException $exception) {
             return false;
         }
 
+        $this->taskDispatcher->dispatch($task);
+
         return true;
     }
 
-    private function getTaskData(Cart $cart, BaseModelContract $targetModel): TaskDTO
-    {
-        $taskData                 = new TaskDTO($cart->user->full_name, $cart->user->mobile);
+    private function getTaskData(
+        Workflow $workflow,
+        Cart $cart,
+        BaseModelContract $targetModel
+    ): TaskDTO {
+        $taskData                 = new TaskDTO(
+            workflow: $workflow,
+            fullName: $cart->user->full_name,
+            mobile: $cart->user->mobile,
+        );
         $taskData->email          = $cart->user->email;
         $taskData->userId         = $cart->user->id;
         $taskData->entityType     = $targetModel->getMorphClass();

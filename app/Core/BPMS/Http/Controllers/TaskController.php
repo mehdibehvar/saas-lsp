@@ -22,14 +22,18 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Http\Requests\CreateTaskRequest;
+use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
+use App\Core\BPMS\Mappers\TaskMapper;
+use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
-use App\Core\BPMS\Utilities\TaskUtility;
+use App\Core\BPMS\Services\UpdateTask;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;
-use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
@@ -84,49 +88,68 @@ class TaskController
         return JsonResponse::success('', compact('data'));
     }
 
-    public function create(Workflow $workflow, Task $task, Request $request)
-    {
-        $validator = TaskValidator::validateOrFail($request->all());
-
+    public function create(
+        Workflow $workflow,
+        CreateTaskRequest $request,
+        CreateTask $createTask,
+        TaskRepository $taskRepository,
+        TaskDispatcher $taskDispatcher
+    ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
-        $user   = TaskUtility::findUser(
-            $mobile,
-            $validator->get('email'),
-            $validator->get('user'),
-        );
+        $taskData = TaskMapper::requestMap($workflow, $request, sprintf(
+            'این تسک در تاریخ %s توسط %s بصورت دستی ایجاد شد.',
+            nice_date($this->carbon->now()),
+            $currentUser->full_name
+        ));
 
-        $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
-        $task = $this->taskManager->prepare($workflow, $taskData, $task);
-        $task->save();
+        try {
+            $task = $createTask->execute($taskData);
+        } catch (\RuntimeException $exception) {
+            $duplicatedTask = $taskRepository->isThereATask($taskData);
+            $htmlMessage = WebResponse::viewRender(
+                'modules.bpms.components._task-error-message',
+                compact('duplicatedTask')
+            );
+
+            return JsonResponse::unprocessableEntity($htmlMessage);
+        }
+
+        $taskDispatcher->dispatch($task);
+        $task->refresh();
         event(new ManuallyCreatedTask(
             $task,
             $currentUser,
-            html_anti_xss($validator->get('description', ''))
+            html_anti_xss($request->get('description', ''))
         ));
 
         return JsonResponse::success(self::TASK_CREATED_SUCCESS_MESSAGE);
     }
 
-    public function update(Workflow $workflow, Task $task, Request $request)
-    {
+    public function update(
+        Workflow $workflow,
+        Task $task,
+        UpdateTaskRequest $request,
+        UpdateTask $updateTask,
+        TaskRepository $taskRepository
+    ) {
         $beforeUpdate = clone $task;
-        $validator    = TaskValidator::validateOrFail($request->all());
         $currentUser  = Auth::user();
-
-        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
-        $user   = TaskUtility::findUser(
-            $mobile,
-            $validator->get('email'),
-            $validator->get('user'),
-        );
-
-        $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
-        $taskData->description = $task->description;
+        $taskData = TaskMapper::requestMap($workflow, $request, $task->description);
         $taskData->payload = $task->payload;
-        $task = $this->taskManager->prepare($workflow, $taskData, $task);
-        $task->save();
+
+        try {
+            $task = $updateTask->execute($task, $taskData);
+        } catch (\RuntimeException $exception) {
+            $duplicatedTask = $taskRepository->isThereATask($taskData);
+            $htmlMessage = WebResponse::viewRender(
+                'modules.bpms.components._task-error-message',
+                compact('duplicatedTask')
+            );
+
+            return JsonResponse::unprocessableEntity($htmlMessage);
+        }
+
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));
 
         return JsonResponse::success(self::TASK_UPDATED_SUCCESS_MESSAGE);
