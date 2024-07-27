@@ -21,6 +21,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
@@ -116,7 +117,12 @@ class TaskImporter
                 ;
                 $task->save();
                 event(new CreatedTask($task, $creator));
-                event(new ManuallyCreatedTask($task, $creator, $this->getFirstFollowupDescription($creator, $task)));
+                event(new ManuallyCreatedTask(
+                    $task,
+                    $creator,
+                    $this->getFirstFollowupDescription($creator, $task),
+                    FollowupType::Dispatch,
+                ));
             } catch (\Exception|\TypeError $e) {
                 $now->subMinutes($duration * 60);
                 DB::rollBack();

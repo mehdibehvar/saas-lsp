@@ -25,6 +25,7 @@ enum FollowupType: string
     case AutoAction  = 'auto_action';
     case Notice      = 'notice';
     case TaskChanges = 'task_changes';
+    case Dispatch    = 'dispatch';
 
     public function toPersian()
     {
@@ -35,6 +36,7 @@ enum FollowupType: string
             self::AutoAction  => 'ثبت سیستمی',
             self::Notice      => 'ارسال پیام',
             self::TaskChanges => 'بروزرسانی',
+            self::Dispatch    => 'توزیع',
         };
     }
 
@@ -47,6 +49,7 @@ enum FollowupType: string
             self::AutoAction  => 'si-processor-r',
             self::Notice      => 'si-comment-text-r',
             self::TaskChanges => 'si-server-r',
+            self::Dispatch    => 'si-user-alert-r',
         };
     }
 
