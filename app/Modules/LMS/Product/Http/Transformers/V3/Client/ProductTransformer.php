@@ -40,6 +40,7 @@ class ProductTransformer extends BaseTransformer
     protected array $availableIncludes = [
         'publishedItems',
         'terms',
+        'category',
         'items',
         'chapters',
         'enrollments',
@@ -85,6 +86,13 @@ class ProductTransformer extends BaseTransformer
         $terms = $product->terms;
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
+    }
+
+    public function includeCategory(Product $product): Item
+    {
+        $category = $product->category;
+
+        return $this->item($category, new TermTransformer($this->request), 'category');
     }
 
     public function includeItems(Product $product): Collection

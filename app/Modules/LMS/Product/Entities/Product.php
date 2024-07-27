@@ -25,6 +25,7 @@ use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Entities\Persona;
+use App\Core\Term\Entities\HasTerm;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -110,6 +111,7 @@ class Product extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasTerm;
 
     public $table = 'lms_products';
 
@@ -552,11 +554,6 @@ class Product extends BaseModel implements HasCoreMedia
         return (int) ($this->meta['attachment_duration_sum'] ?? 0);
     }
 
-    public function getCategoryAttribute()
-    {
-        return $this->terms->where('id', $this->attributes['category_id'] ?? null)->first() ?? null;
-    }
-
     // Scopes
     public function scopeCourses($query)
     {
@@ -716,6 +713,11 @@ class Product extends BaseModel implements HasCoreMedia
             ->orderByDesc('value')
             ->limit(1)
         ;
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Term::class);
     }
 
     public function getModuleName(): string
