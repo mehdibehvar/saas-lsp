@@ -38,9 +38,6 @@ class UpdateChapterDurationJob implements ShouldQueue
     public function __construct(
         private readonly ProductItem $chapter
     ) {
-        if (ProductItemType::Chapter !== $this->chapter->type) {
-            throw new \InvalidArgumentException('Product item must be chapter');
-        }
     }
 
     public function handle(): void

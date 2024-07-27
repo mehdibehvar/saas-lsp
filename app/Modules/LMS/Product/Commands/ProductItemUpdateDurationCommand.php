@@ -31,11 +31,6 @@ class ProductItemUpdateDurationCommand extends Command
 
     protected $description = 'Update video duration items of product';
 
-    public function __construct()
-    {
-        parent::__construct();
-    }
-
     public function handle(): void
     {
         $productItems = ProductItem::all();
