@@ -126,5 +126,8 @@ onBeforeMount(() => {
          }
         }
     }
+ .vpd-day{
+     border: none!important;;
+     }
 }
 </style>

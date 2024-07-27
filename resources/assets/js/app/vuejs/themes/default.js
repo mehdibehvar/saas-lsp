@@ -81,7 +81,13 @@ app.use(PrimeVue, { ripple: true });
 app.use(pinia);
 app.use(ConfirmationService);
 app.config.globalProperties.toast = useToast();
-app.component('DatePicker', Vue3PersianDatetimePicker)
+app.use(Vue3PersianDatetimePicker, {
+    name: 'DatePicker',
+    props: {
+     color: "var(--primary)",
+     border: 'none',
+    }
+  })
 app.mount("#app");
 
 export default app;
