@@ -9,7 +9,6 @@ import {
     get,
 } from "../../../utilities/httpClient/httpClient";
 import OnboardingForm from "./OnboardingForm.vue";
-import { expireDays } from "./useAuth";
 import { useAuthStore } from "../../stores/authStore";
 
 defineComponent({
@@ -51,7 +50,7 @@ const getAuthSetting = async () => {
         }
     } catch (error) {
         isLoading.value = false;
-        toast('خطایی رخ داده','danger');
+        toast('خطایی رخ داده', 'danger');
         console.log(error);
     }
 };
@@ -60,8 +59,8 @@ const setCurrentCard = (data) => {
     currentCard.value = data.cardName;
     console.log(data);
 
-    if(data.verifideField){
-        currentVerifideField.value=data.verifideField;
+    if (data.verifideField) {
+        currentVerifideField.value = data.verifideField;
     }
     if (data.uniqueKey) {
         authStore.setUniqueKey(data.uniqueKey);
@@ -75,7 +74,7 @@ onBeforeMount(() => {
 </script>
 
 <template>
-    <div class="container">
+    <div class="container on-boarding-page">
         <div class="row justify-content-center">
             <div class="col-xl-6 col-lg-7 col-md-9">
                 <div class="card">
@@ -91,14 +90,11 @@ onBeforeMount(() => {
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
-                            <OnboardingForm
-                             v-show="currentCard === 'onboarding_card'"
-                             :apiKey="apiKey"
-                             :userInfo="userInfo" @goToCard="setCurrentCard"
-                             :registrationFields="authSetting.registrationFields"
-                             :currentVerifideField="currentVerifideField"
-                            />
-                            <OtpCard prevCard="onboarding_card"  v-if="currentCard === 'otpCard'"
+                            <OnboardingForm v-show="currentCard === 'onboarding_card'" :apiKey="apiKey"
+                                :userInfo="userInfo" @goToCard="setCurrentCard"
+                                :registrationFields="authSetting.registrationFields"
+                                :currentVerifideField="currentVerifideField" />
+                            <OtpCard prevCard="onboarding_card" v-if="currentCard === 'otpCard'"
                                 @goToCard="setCurrentCard">
                             </OtpCard>
                         </div>
@@ -110,15 +106,28 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss">
-.auth-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 0 !important;
+.on-boarding-page {
+    .auth-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 0 !important;
 
-    .error-message {
-        padding: 0;
-        color: var(--danger);
-        font-size: 14px;
+        .error-message {
+            padding: 0;
+            color: var(--danger);
+            font-size: 14px;
+        }
+
+        @media (max-width:575.98px) {
+         .input{
+            label{
+                top: 8px;
+            }
+         }
+        }
     }
+ .vpd-day{
+     border: none!important;;
+     }
 }
 </style>
