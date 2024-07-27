@@ -19,6 +19,7 @@ namespace App\Modules\Portfolio\Http\Resources\Web;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Term\Entities\Term;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
@@ -28,6 +29,8 @@ use Illuminate\Support\Carbon;
 class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
 {
     private ?Collection $categories = null;
+
+    private ?Term $category = null;
 
     private ?Collection $tags = null;
 
@@ -41,6 +44,7 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
     {
         return [
             'portfolio'  => $this->portfolio(),
+            'category'   => $this->getCategory(),
             'categories' => [
                 'all'                      => $this->getCategories(),
                 'portfolio-categories-ids' => $this->resource->categories->pluck('id')->toArray(),
@@ -80,6 +84,18 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
     public function setCategories(?Collection $categories = null): self
     {
         $this->categories = $categories;
+
+        return $this;
+    }
+
+    public function getCategory(): ?Term
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?Term $category = null): self
+    {
+        $this->category = $category;
 
         return $this;
     }

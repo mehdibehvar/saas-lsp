@@ -108,7 +108,6 @@ class PortfolioService
         $this->termRepository->syncTerms(
             $portfolio,
             $this->portfolioServiceDTO->getTags(),
-            $this->portfolioServiceDTO->getCategories(),
             $this->portfolioServiceDTO->getMainCategory()
         );
 
@@ -141,7 +140,6 @@ class PortfolioService
         $this->termRepository->syncTerms(
             $portfolio,
             $this->portfolioServiceDTO->getTags(),
-            $this->portfolioServiceDTO->getCategories(),
             $this->portfolioServiceDTO->getMainCategory()
         );
         if ($this->portfolioServiceDTO->getAttributes()) {

@@ -40,28 +40,29 @@ class TermRepository extends BaseRepository
         return Term::class;
     }
 
-    public function syncTerms(Model $targetModel, array $tags, array $categories, ?int $mainCategory = null)
+    public function syncTerms(Model $targetModel, array $tags = null, int $mainCategory = null)
     {
         $terms = [];
 
-        if ($mainCategory && ! in_array($mainCategory, $categories, true)) {
-            $categories[] = $mainCategory;
-        }
+        $categories[] = $mainCategory;
 
         foreach ($categories as $categoryId) {
             $terms[] = [
-                'term_id' => (int) $categoryId,
+                'term_id' => (int)$categoryId,
                 'term_type' => TermType::Category->value,
                 'is_main' => $mainCategory === $categoryId,
             ];
         }
 
-        foreach ($tags as $tagId) {
-            $terms[] = [
-                'term_id' => (int) $tagId,
-                'term_type' => TermType::Tag->value,
-            ];
+        if ($tags !== null) {
+            foreach ($tags as $tagId) {
+                $terms[] = [
+                    'term_id' => (int)$tagId,
+                    'term_type' => TermType::Tag->value,
+                ];
+            }
         }
+
 
         return $targetModel->terms()->sync($terms);
     }

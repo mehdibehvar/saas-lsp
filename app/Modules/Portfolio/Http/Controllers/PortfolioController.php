@@ -22,6 +22,7 @@ use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeEntity;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\Entities\Portfolio;
@@ -66,9 +67,11 @@ class PortfolioController extends Controller
 
         $categories = $this->termRepository
             ->where('type', TermType::Category->value)
+            ->where('module',TermModule::Portfolio->value)
             ->orderBy('id', 'DESC')
             ->all(['id', 'name_fa', 'type'])
         ;
+
 
         $transformer = new PortfolioListResourceTransformer($request, $portfolios);
         $transformer = $transformer
@@ -85,14 +88,18 @@ class PortfolioController extends Controller
             $query->orderByDesc('id');
         }]);
 
-        $terms       = $this->termRepository->orderBy('id', 'DESC')->all(['id', 'name_fa', 'type']);
-        $categories  = $terms->where('type', TermType::Category->value);
-        $tags        = $terms->where('type', TermType::Tag->value);
+        $category    = $this->termRepository
+            ->where('id',$request->get('category_id',$portfolio?->mainCategory?->id))
+            ->first();
+        $terms       = $this->termRepository->orderBy('id', 'DESC');
+        $categories  = $terms->where('type', TermType::Category->value)->where('module',TermModule::Portfolio->value)->get();
+        $tags        = $terms->where('type', TermType::Tag->value)->get();
         $brands      = $this->brandRepository->all(['id', 'name_fa']);
         $attributes  = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
         $gallery     = $portfolio->attachments->where('type', AttachmentType::GALLERY);
         $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
             ->setCategories($categories)
+            ->setCategory($category)
             ->setTags($tags)
             ->setBrands($brands)
             ->setAttributes($attributes)

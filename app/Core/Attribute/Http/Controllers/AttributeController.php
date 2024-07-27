@@ -49,7 +49,7 @@ class AttributeController extends Controller
         $categories = Term::query()
             ->select(['id', 'name_fa', 'type'])
             ->where('type', TermType::Category->value)
-            ->where('module', TermModule::Shop->value)
+            ->where('module', $request->get('menu',TermModule::Shop->value))
             ->latest()
             ->get()
         ;

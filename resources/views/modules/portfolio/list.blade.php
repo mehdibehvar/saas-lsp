@@ -20,7 +20,8 @@
                             <select name="category" class="select2">
                                 <option value="">انتخاب کنید ...</option>
                                 @foreach($transformer['categories'] as $category)
-                                    <option value="{{ $category->id }}" {{ request()->get('category') == $category->id ? 'selected' : '' }}>{{ $category->name_fa }}</option>
+                                    <option
+                                        value="{{ $category->id }}" {{ request()->get('category') == $category->id ? 'selected' : '' }}>{{ $category->name_fa }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -32,15 +33,21 @@
                 </div>
 
                 <div class="col-md-4 ltr me-auto d-flex">
-                    <a href="{{ safe_route('portfolio.add') }}" class="btn btn-success sm m-1">
-                        <i class="si-plus-r"></i>
-                        افزودن پروژه
-                    </a>
-
-                    <a href="{{ safe_route('core.attribute.list', ['entity' =>'portfolio', 'template' => 'attribute']) }}" class="btn btn-success sm m-1" target="_blank">
-                        <i class="si-plus-r"></i>
-                        افزودن ویژگی
-                    </a>
+                    <div class="dropdown left rtl border-radius-50 d-block">
+                        <button class="btn btn-success sm m-1">
+                            افزودن پروژه
+                            <i class="si-arrow-bottom-r"></i>
+                        </button>
+                        <div class="menu md p-2 gap-2">
+                            @foreach($transformer['categories'] as $category)
+                                <a href="{{ safe_route('portfolio.add',['category_id'=>$category->id]) }}"
+                                   class="btn sm justify-content-between"
+                                >
+                                    {{ $category->name_fa }}
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="content">
@@ -60,7 +67,6 @@
         </section>
     </div>
 @endsection
-
 @section('modals')
     @include('Component::action-modal')
 @endsection

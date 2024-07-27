@@ -34,9 +34,7 @@ class PortfolioUpdateOrCreateDTO
 
     private int $mainCategory;
 
-    private array $categories;
-
-    private array $tags;
+    private ?array $tags;
 
     private array $attributes;
 
@@ -69,7 +67,6 @@ class PortfolioUpdateOrCreateDTO
         $self->endDate         = $request->get('end_date');
         $self->description     = $request->get('description');
         $self->mainCategory    = (int) $request->get('main_category');
-        $self->categories      = $request->get('categories');
         $self->tags            = $request->get('tags');
         $self->attributes      = $request->get('attributes', []);
         $self->status          = PortfolioStatus::tryFrom((int) $request->get('status'));
@@ -201,24 +198,13 @@ class PortfolioUpdateOrCreateDTO
         return $this;
     }
 
-    public function getCategories(): array
-    {
-        return $this->categories;
-    }
 
-    public function setCategories(array $categories): self
-    {
-        $this->categories = $categories;
-
-        return $this;
-    }
-
-    public function getTags(): array
+    public function getTags(): ?array
     {
         return $this->tags;
     }
 
-    public function setTags(array $tags): self
+    public function setTags(?array $tags): self
     {
         $this->tags = $tags;
 
