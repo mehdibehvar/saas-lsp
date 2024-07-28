@@ -30,7 +30,7 @@ use App\Core\BPMS\Notifications\FollowupNotification;
 use App\Core\BPMS\Services\CreateFollowup;
 use App\Core\BPMS\Validators\FollowupSendMessageValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\General\Utilities\StringUtility;
+use App\Core\General\Utilities\OrNull;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -54,7 +54,7 @@ class FollowupController
 
         $priority                = $request->get('priority');
         $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
-        $task->failure_reason_id = StringUtility::normalizeInteger($request->get('failureReason'));
+        $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
         $task->save();
 
         return JsonResponse::success(

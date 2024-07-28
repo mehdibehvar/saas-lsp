@@ -67,13 +67,4 @@ class StringUtility
 
         return $mobile;
     }
-
-    public static function normalizeInteger(mixed $value): ?int
-    {
-        if (!is_numeric($value)) {
-            return null;
-        }
-
-        return (int) $value;
-    }
 }

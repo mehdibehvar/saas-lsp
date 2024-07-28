@@ -9,6 +9,7 @@ use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Utilities\TaskUtility;
+use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ class TaskMapper
         $user = TaskUtility::findUser(
             $mobile,
             $request->get('email'),
-            StringUtility::normalizeInteger($request->get('user'))
+            OrNull::intOrNull($request->get('user'))
         );
 
         $taskData = new TaskDTO(
@@ -38,7 +39,7 @@ class TaskMapper
         $taskData->email = $request->get('email');
         $taskData->userId = $user?->id;
         $taskData->entityType = $request->get('entity_type');
-        $taskData->entityId = StringUtility::normalizeInteger($request->get('entity_id'));
+        $taskData->entityId = OrNull::intOrNull($request->get('entity_id'));
         $taskData->variableValues = $request->get('variable_values');
         $taskData->stateId          = $request->get('state');
         $taskData->owner            = $request->get('owner');

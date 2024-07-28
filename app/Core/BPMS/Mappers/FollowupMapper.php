@@ -23,7 +23,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\SuccessProbability;
-use App\Core\General\Utilities\StringUtility;
+use App\Core\General\Utilities\OrNull;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -55,13 +55,13 @@ class FollowupMapper
     ): FollowupDTO {
         $followupData                     = new FollowupDTO($task, $type);
         $followupData->creatorId          = $creator->id;
-        $followupData->stateId            = StringUtility::normalizeInteger($request->get('state'));
-        $followupData->referToId          = StringUtility::normalizeInteger($request->get('refer_to_id'));
+        $followupData->stateId            = OrNull::intOrNull($request->get('state'));
+        $followupData->referToId          = OrNull::intOrNull($request->get('refer_to_id'));
         $followupData->result             = $request->get('result');
         $channel                          = $request->get('channel');
         $followupData->channel            = null !== $channel ? FollowupChannel::from($channel) : null;
         $followupData->successProbability = SuccessProbability::from(
-            StringUtility::normalizeInteger($request->get('success_probability'))
+            OrNull::intOrNull($request->get('success_probability'))
         );
         $nextFollowupDate               = $request->get('next_followup_date');
         $followupData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($nextFollowupDate) : null;
