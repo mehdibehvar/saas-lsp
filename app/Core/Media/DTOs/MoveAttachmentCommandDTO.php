@@ -84,4 +84,9 @@ class MoveAttachmentCommandDTO
     {
         return collect($this->toArray());
     }
+
+    public function toObject(): object
+    {
+        return (object) $this->toArray();
+    }
 }

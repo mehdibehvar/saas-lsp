@@ -51,7 +51,7 @@ interface MediaService
      * @throws ValidationException
      * @throws \Exception
      */
-    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract;
+    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectContract;
 
     /**
      * Store multiple files for fake model to move them to entity model later.

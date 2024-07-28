@@ -44,7 +44,7 @@ class MoveAttachmentCommandCollectionDTO
     public function toCollection(): Collection
     {
         return $this->moveAttachmentCommandDTOs->map(function ($moveAttachmentCommandDTO) {
-            return $moveAttachmentCommandDTO->toCollection();
+            return $moveAttachmentCommandDTO->toObject();
         });
     }
 }
