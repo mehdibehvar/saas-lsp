@@ -41,14 +41,15 @@ class CreateTask
     {
         $duplicatedTask = $this->findDuplicatedTask($taskData);
         if (null !== $duplicatedTask) {
-            $description = sprintf(
-                '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
-                $currentUser?->full_name ?? $taskData->fullName,
-                $taskData->workflow->name_fa
-            );
+            $description = trans('bpms::followup-messages.duplicated_task', [
+                'user' => $currentUser?->full_name ?? $taskData->fullName,
+                'form' => $taskData->workflow->name_fa,
+            ]);
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
 
-            throw new \RuntimeException('پیش از این یک تسک مشابه تسک شما در سیستم ثبت شده است');
+            throw new \RuntimeException(
+                trans('bpms::error-messages.task_data_duplicated')
+            );
         }
 
         $task = TaskMapper::entityMap(new Task(), $taskData);

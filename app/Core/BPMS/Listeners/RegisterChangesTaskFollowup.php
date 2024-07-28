@@ -39,11 +39,10 @@ class RegisterChangesTaskFollowup
         }
         $followupDTO                   = new FollowupDTO($event->beforeUpdate, FollowupType::TaskChanges);
         $followupDTO->creatorId        = $actor?->id;
-        $followupDTO->result           = sprintf(
-            'این تسک توسط %s در تاریخ %s بروزرسانی شد.',
-            $actor?->display_name,
-            nice_date(now())
-        );
+        $followupDTO->result = trans('bpms::followup-messages.task_changes_followup_description', [
+            'editor' => $actor?->display_name,
+            'date' => nice_date(now())
+        ]);
         $followupDTO->nextFollowupDate = $event->task->next_followup_date;
         $followupDTO->stateId          = $event->task->state_id;
         $followupDTO->referToId        = $event->task->owner_id;

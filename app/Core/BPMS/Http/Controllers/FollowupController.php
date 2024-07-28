@@ -57,7 +57,9 @@ class FollowupController
         $task->failure_reason_id = StringUtility::normalizeInteger($request->get('failureReason'));
         $task->save();
 
-        return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
+        return JsonResponse::success(
+            trans('bpms::success-messages.followup_created')
+        );
     }
 
     public function refer(
@@ -78,7 +80,9 @@ class FollowupController
         $task->failure_reason_id = $request->get('failureReason');
         $task->save();
 
-        return JsonResponse::success('پیگیری با موفقیت ثبت شد.');
+        return JsonResponse::success(
+            trans('bpms::success-messages.followup_created')
+        );
     }
 
     public function coupon(
@@ -121,10 +125,12 @@ class FollowupController
 
         $followupDTO            = new FollowupDTO($task, FollowupType::Coupon);
         $followupDTO->creatorId = $user->id;
-        $followupDTO->result    = sprintf('کد تخفیف %s برای کاربر ثبت شد.', $coupon->label);
+        $followupDTO->result    = trans('bpms::followup-messages.coupon_followup_registered', ['label' => $coupon->label]);
         $createFollowup->execute($followupDTO);
 
-        return JsonResponse::success('کد تخفیف با موفقیت ثبت شد.');
+        return JsonResponse::success(
+            trans('bpms::success-messages.followup_created')
+        );
     }
 
     public function sendMessage(Task $task, Request $request, CreateFollowup $createFollowup)
@@ -145,7 +151,9 @@ class FollowupController
             // TODO: Generate Application url.
         }
 
-        return JsonResponse::success('پیام ارسال شد.');
+        return JsonResponse::success(
+            trans('bpms::success-messages.followup_created')
+        );
     }
 
     private function sendNotification(Followup $followup): void

@@ -43,10 +43,6 @@ use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
 {
-    private const TASK_CREATED_SUCCESS_MESSAGE = 'تسک با موفقیت ذخیره شد.';
-    private const TASK_UPDATED_SUCCESS_MESSAGE = 'تسک با موفقیت بروزرسانی شد.';
-    private const TASK_DELETED_SUCCESS_MESSAGE = 'تسک با موفقیت حذف شد.';
-
     public function __construct(private readonly TaskManager $taskManager)
     {
     }
@@ -61,7 +57,10 @@ class TaskController
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
 
-        return JsonResponse::success('', compact('html'));
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_stored'),
+            compact('html')
+        );
     }
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
@@ -97,11 +96,11 @@ class TaskController
     ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $taskData = TaskMapper::requestMap($workflow, $request, sprintf(
-            'این تسک در تاریخ %s توسط %s بصورت دستی ایجاد شد.',
-            nice_date($this->carbon->now()),
-            $currentUser->full_name
-        ));
+        $description = trans('bpms::followup-messages.created_task_manually', [
+            'date' => nice_date($this->carbon->now()),
+            'creator' => $currentUser->full_name,
+        ]);
+        $taskData = TaskMapper::requestMap($workflow, $request, $description);
 
         try {
             $task = $createTask->execute($taskData);
@@ -123,7 +122,9 @@ class TaskController
             html_anti_xss($request->get('description', ''))
         ));
 
-        return JsonResponse::success(self::TASK_CREATED_SUCCESS_MESSAGE);
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_stored')
+        );
     }
 
     public function update(
@@ -152,14 +153,18 @@ class TaskController
 
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));
 
-        return JsonResponse::success(self::TASK_UPDATED_SUCCESS_MESSAGE);
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_stored')
+        );
     }
 
     public function delete(Task $task)
     {
         $task->delete();
 
-        return JsonResponse::success(self::TASK_DELETED_SUCCESS_MESSAGE);
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_deleted')
+        );
     }
 
     public function insert(Workflow $workflow, Request $request)

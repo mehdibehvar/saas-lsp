@@ -54,7 +54,9 @@ class WorkflowFormController
         try {
             $task = $createTask->execute($taskData);
         } catch (\RuntimeException $exception) {
-            return JsonResponse::unprocessableEntity('درخواست شما پیش از این ثبت شده است');
+            return JsonResponse::unprocessableEntity(
+                trans('bpms::error-messages.task_data_duplicated')
+            );
         }
 
         $taskDispatcher->dispatch($task);
@@ -62,7 +64,7 @@ class WorkflowFormController
         event(new CreatedTask($task));
 
         return JsonResponse::success(
-            'درخواست مشاوره شما با موفقیت ثبت شد.',
+            trans('bpms::success-messages.consultation_request_successfully_registered'),
             [
                 'next_followup_date' => $task->next_followup_date?->format('Y-m-d H:i:s'),
                 'owner'              => $task->owner?->display_name,

@@ -79,7 +79,7 @@ class TaskImporter
                 if ($this->isInvalidTask($recordValidator, $record)) {
                     DB::rollBack();
                     Log::error(
-                        "رکورد شماره {$i} حاوی اطلاعات نادرست می باشد.",
+                        trans('bpms::error-messages.invalid_record_excel', ['number' => $i]),
                         [
                             'your_information' => $record,
                             'errors'           => $recordValidator->errors(),
