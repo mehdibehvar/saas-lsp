@@ -42,8 +42,14 @@ class FollowupPayload implements CastsAttributes
         return $payloadObject->setOtherData($payload);
     }
 
-    private function serializePayload(FollowupPayloadObject $value): string
+    private function serializePayload(FollowupPayloadObject $value): ?string
     {
-        return json_encode($value->toArray(), JSON_UNESCAPED_UNICODE);
+        $arrayVal = array_filter($value->toArray());
+
+        if (empty($arrayVal)) {
+            return null;
+        }
+
+        return json_encode($arrayVal, JSON_UNESCAPED_UNICODE);
     }
 }

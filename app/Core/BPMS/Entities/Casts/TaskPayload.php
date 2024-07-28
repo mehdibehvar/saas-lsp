@@ -27,6 +27,12 @@ class TaskPayload implements CastsAttributes
             throw new \InvalidArgumentException('The value passed is invalid');
         }
 
-        return json_encode($value->toArray(), JSON_UNESCAPED_UNICODE);
+        $arrayVal = array_filter($value->toArray());
+
+        if (empty($arrayVal)) {
+            return null;
+        }
+
+        return json_encode($arrayVal, JSON_UNESCAPED_UNICODE);
     }
 }

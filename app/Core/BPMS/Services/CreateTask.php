@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Services;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
@@ -47,9 +48,7 @@ class CreateTask
             ]);
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
 
-            throw new \RuntimeException(
-                trans('bpms::error-messages.task_data_duplicated')
-            );
+            throw DuplicateTaskException::duplicated($duplicatedTask);
         }
 
         $task = TaskMapper::entityMap(new Task(), $taskData);

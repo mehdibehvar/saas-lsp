@@ -22,10 +22,10 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Http\Requests\CreateTaskRequest;
 use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
 use App\Core\BPMS\Mappers\TaskMapper;
-use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
@@ -49,10 +49,10 @@ class TaskController
 
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
-        $currentUser  = Auth::user();
+        $currentUser = Auth::user();
         $taskPriority = TaskPriority::cases();
-        $user         = User::query()->find($request->get('user'));
-        $html         = WebResponse::viewRender(
+        $user = User::query()->find($request->get('user'));
+        $html = WebResponse::viewRender(
             'modules.bpms.components._task-form',
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
@@ -65,9 +65,9 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey         = $request->get('s');
+        $searchKey = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedPositions  = Position::query()
+        $allowedPositions = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
             ->toArray();
@@ -88,11 +88,10 @@ class TaskController
     }
 
     public function create(
-        Workflow $workflow,
+        Workflow          $workflow,
         CreateTaskRequest $request,
-        CreateTask $createTask,
-        TaskRepository $taskRepository,
-        TaskDispatcher $taskDispatcher
+        CreateTask        $createTask,
+        TaskDispatcher    $taskDispatcher
     ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
@@ -104,8 +103,8 @@ class TaskController
 
         try {
             $task = $createTask->execute($taskData);
-        } catch (\RuntimeException $exception) {
-            $duplicatedTask = $taskRepository->isThereATask($taskData);
+        } catch (DuplicateTaskException $exception) {
+            $duplicatedTask = $exception->duplicatedTask;
             $htmlMessage = WebResponse::viewRender(
                 'modules.bpms.components._task-error-message',
                 compact('duplicatedTask')
@@ -128,21 +127,20 @@ class TaskController
     }
 
     public function update(
-        Workflow $workflow,
-        Task $task,
+        Workflow          $workflow,
+        Task              $task,
         UpdateTaskRequest $request,
-        UpdateTask $updateTask,
-        TaskRepository $taskRepository
+        UpdateTask        $updateTask,
     ) {
         $beforeUpdate = clone $task;
-        $currentUser  = Auth::user();
+        $currentUser = Auth::user();
         $taskData = TaskMapper::requestMap($workflow, $request, $task->description);
         $taskData->payload = $task->payload;
 
         try {
             $task = $updateTask->execute($task, $taskData);
-        } catch (\RuntimeException $exception) {
-            $duplicatedTask = $taskRepository->isThereATask($taskData);
+        } catch (DuplicateTaskException $exception) {
+            $duplicatedTask = $exception->duplicatedTask;
             $htmlMessage = WebResponse::viewRender(
                 'modules.bpms.components._task-error-message',
                 compact('duplicatedTask')
@@ -170,19 +168,19 @@ class TaskController
     public function insert(Workflow $workflow, Request $request)
     {
         $validator = ImportBulkTasksValidator::validateOrFail($request->all());
-        $user      = Auth::user();
-        $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
+        $user = Auth::user();
+        $rows = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
             ->getRows()
             ->all();
 
         $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
-        $importerService   = resolve(TaskImporter::class, [
+        $importerService = resolve(TaskImporter::class, [
             'workflow' => $workflow,
             'importerDTO' => $taskImporterDto,
             'currentUser' => $user,
         ]);
-        $importerState   = $importerService->handle();
-        $messages        = $this->taskManager->generateImportMessages($importerState);
+        $importerState = $importerService->handle();
+        $messages = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
     }

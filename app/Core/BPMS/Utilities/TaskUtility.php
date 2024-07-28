@@ -8,6 +8,7 @@ use App\Models\Contracts\BaseModelContract;
 
 class TaskUtility
 {
+    // TODO: Refactor
     public static function findUser(?string $mobile, ?string $email, ?int $userId = null): ?User
     {
         if (!empty($userId)) {
@@ -25,6 +26,7 @@ class TaskUtility
         return $user ?? null;
     }
 
+    // TODO: Refactor
     public static function getRelatedEntityTitle(?BaseModelContract $entity): string
     {
         if (null === $entity) {
@@ -34,6 +36,7 @@ class TaskUtility
         return $entity->title ?? ($entity->name_fa ?? ($entity->title_fa ?? 'نامشخص'));
     }
 
+    // TODO: Refactor
     public static function toArray(Task $task): array
     {
         return [
