@@ -148,7 +148,7 @@ Route::prefix('core/bpms/workflow')
             ->name('add')
         ;
 
-        Route::post('add', [WorkflowController::class, 'createOrUpdate'])
+        Route::post('add', [WorkflowController::class, 'create'])
             ->can('create', Workflow::class)
             ->name('store')
         ;
@@ -158,7 +158,7 @@ Route::prefix('core/bpms/workflow')
             ->name('edit')
         ;
 
-        Route::post('{workflow:id}/edit', [WorkflowController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/edit', [WorkflowController::class, 'update'])
             ->can('update', 'workflow')
             ->name('update')
         ;
@@ -171,11 +171,6 @@ Route::prefix('core/bpms/workflow')
         Route::post('{workflow:id}/toggle-default', [WorkflowController::class, 'toggleDefault'])
             ->can('update', 'workflow')
             ->name('toggleDefault')
-        ;
-
-        Route::post('{workflow:id}/upload-banner', [WorkflowController::class, 'uploadBanner'])
-            ->can('update', 'workflow')
-            ->name('uploadBanner')
         ;
     })
 ;

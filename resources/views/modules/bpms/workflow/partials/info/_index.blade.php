@@ -64,7 +64,7 @@
                         </div>
                     </div>
 
-                    <div class="col-12">
+                    <div class="col-md-4 col-12">
                         <label>
                             <input class="switch" type="checkbox" name="prevent_duplicates"
                                 {{ isset($workflow) && !$workflow->prevent_duplicates ? 'checked' : ''  }}>
@@ -72,18 +72,25 @@
                         </label>
                     </div>
 
+                    <div class="col-md-4 col-12">
+                        <label>
+                            <input class="switch" type="checkbox" name="merge_finals_in_one_column"
+                                {{ isset($workflow) && $workflow->merge_finals_in_one_column ? 'checked' : ''  }}>
+                            <span>ادغام ستون های وضعیت پایانی</span>
+                        </label>
+                    </div>
+
+                    <div class="col-md-4 col-12">
+                        <label>
+                            <input class="switch" type="checkbox" name="fix_call_conflict"
+                                {{ isset($workflow) && $workflow->fix_call_conflict ? 'checked' : ''  }}>
+                            <span>جلوگیری از تداخل پیگیری های یک کاربر با چند کالسنتر</span>
+                        </label>
+                    </div>
+
                     <div class="col-12">
                         <div class="row align-items-center">
-                            <div class="col-lg-4">
-                                <label>
-                                    <input class="switch" type="checkbox" name="merge_finals_in_one_column"
-                                        {{ isset($workflow) && $workflow->merge_finals_in_one_column ? 'checked' : ''  }}>
-                                    <span>ادغام ستون های وضعیت پایانی</span>
-                                </label>
-                            </div>
-                            <div class="col-lg-8 d-flex">
-                                <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
-                            </div>
+                            <button class="px-5 btn-success me-auto" type="submit">ذخیره</button>
                         </div>
                     </div>
                 </div>

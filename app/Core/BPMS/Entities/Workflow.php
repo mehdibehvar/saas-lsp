@@ -41,7 +41,6 @@ use Illuminate\Support\Carbon;
  * @property int          $distribution_manager_id
  * @property string       $name_en
  * @property string       $name_fa
- * @property string       $banner_url
  * @property int          $max_duration               in seconds
  * @property int          $expiration_days
  * @property WorkflowType $type
@@ -50,6 +49,7 @@ use Illuminate\Support\Carbon;
  * @property bool         $is_default
  * @property bool         $prevent_duplicates
  * @property bool         $merge_finals_in_one_column
+ * @property bool         $fix_call_conflict
  * @property Carbon       $deleted_at
  * @property Carbon       $created_at
  * @property Carbon       $updated_at
@@ -82,6 +82,7 @@ class Workflow extends BaseModel implements HasCoreMedia
         'is_default'                 => 'boolean',
         'prevent_duplicates'         => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
+        'fix_call_conflict' => 'boolean',
     ];
 
     public function getAllowedInitiators()

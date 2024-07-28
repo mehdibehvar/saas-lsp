@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rules\Unique;
 
-class WorkflowValidator extends EntityValidator
+class UpdateWorkflowRequest extends BaseRequest
 {
     public function rules(): array
     {
