@@ -621,4 +621,78 @@ return [
             'flag'    => 'computer.svg',
         ],
     ],
+    'prepared-message' => [
+        [
+            'name_fa' => 'عضویت کاربر جدید',
+            'code' => '#new-user-registration#',
+        ],
+        [
+            'name_fa' => 'فراموشی رمز عبور',
+            'code' => '#password-recovery#',
+        ],
+        [
+            'name_fa' => 'ثبت نام موفق در دوره',
+            'code' => '#successful-enrollment-in-course#',
+        ],
+        [
+            'name_fa' => 'پرداخت موفق',
+            'code' => '#successful-payment#',
+        ],
+        [
+            'name_fa' => 'پرداخت ناموفق',
+            'code' => '#failed-payment#',
+        ],
+        [
+            'name_fa' => 'کد تخفیف گروهی',
+            'code' => '#group-discount-code#',
+        ],
+        [
+            'name_fa' => 'اعلام نتایج آزمون',
+            'code' => '#exam-results-announcement#',
+        ],
+        [
+            'name_fa' => 'جلسه مشاوره',
+            'code' => '#counseling-session#',
+        ],
+        [
+            'name_fa' => 'کد اعتبار سنجی',
+            'code' => '#validation-code#',
+        ],
+        [
+            'name_fa' => 'ویرایش اطلاعات',
+            'code' => '#edit-information#',
+        ],
+        [
+            'name_fa' => 'تکمیل اطلاعات',
+            'code' => '#complete-information#',
+        ],
+        [
+            'name_fa' => 'تایید شماره موبایل',
+            'code' => '#mobile-number-confirmation#',
+        ],
+        [
+            'name_fa' => 'تایید ایمیل',
+            'code' => '#email-confirmation#',
+        ],
+        [
+            'name_fa' => 'پیشنهاد دوره',
+            'code' => '#course-offer#',
+        ],
+        [
+            'name_fa' => 'پاسخ پشتیبانی',
+            'code' => '#support-response#',
+        ],
+        [
+            'name_fa' => 'ثبت بازخورد دوره',
+            'code' => '#course-feedback-submission#',
+        ],
+        [
+            'name_fa' => 'اطلاع رسانی ایونت آموزشی',
+            'code' => '#educational-event-notification#',
+        ],
+        [
+            'name_fa' => 'اطلاع رسانی لایو',
+            'code' => '#live-notification#',
+        ],
+    ],
 ];

@@ -51,16 +51,13 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text">
+                            <label class="d-flex text-secondary-60 mb-4 ckeditor-term-count-label-text">
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title"
-                                    data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما
-                                    می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده
-                                    می‌شود.</span>
+                                <span class="title" data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
                             </label>
                             <textarea class="text-editor" name="short_description"
-                                      data-max-characters="200" data-unique_id="{{ $uniqueId }}"
-                                      data-label=".ckeditor-word-count-label-text" data-class="ckeditor-word-count"
+                                      data-unique_id="{{ $uniqueId }}"
+                                      data-class="ckeditor-term-count" data-label=".ckeditor-term-count-label-text" data-term-max="200"
                                       placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">

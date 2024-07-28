@@ -434,8 +434,7 @@ textarea:not(.select2-search__field, .editable),
         max-height: 100%;
         border-radius: 0 !important;
 
-        &:not(label, input[type="radio"], input[type="checkbox"]),
-        &.full {
+        &:not(label, input[type="radio"], input[type="checkbox"],.w-0), &.full {
             flex: 1 1 auto;
             width: 1% !important;
             min-width: 0;

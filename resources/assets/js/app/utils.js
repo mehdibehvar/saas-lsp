@@ -152,7 +152,7 @@ const closeNotStableModals = () => {
 
 const closeAllFooters = () => {
     $(".list-row").removeClass("active");
-    $(".list-row .footer").hide().removeClass("active");
+    $(".list-row > .footer").hide().removeClass("active");
     $(".list-row [data-jsc^=footer]").removeClass("active");
 };
 
