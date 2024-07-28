@@ -31,6 +31,19 @@
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
                             <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="input-group">
+                                        <label>نوع محصول</label>
+                                        <select name="type" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach ($productTransformer['productTypes'] as $key => $type)
+                                                <option value="{{ $key }}"
+                                                    {{ $key == $productTransformer['product']['type']?->value ? 'selected' : '' }}>
+                                                    {{ $type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="col-xl-6">
                                     <div class="input">
                                         <input type="text" name="title"
@@ -134,23 +147,6 @@
                                         </select>
                                     </div>
                                 </div>
-
-                                @if (!empty($productTransformer['productSuperTypeSetting']->toArray()))
-                                    <div class="col-xl-6">
-                                        <div class="input-group">
-                                            <label>سوپر تایپ محصولات آموزشی </label>
-                                            <select name="supertype" id="">
-                                                <option value="">هیچکدام</option>
-                                                @foreach ($productTransformer['productSuperTypeSetting'] as $superType)
-                                                    <option value="{{ $superType->id }}"
-                                                        {{ $superType->id == $productTransformer['product']['supertype'] ? 'selected' : '' }}>
-                                                        {{ $superType->name_fa }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                @endif
-
                                 @if (!empty($productTransformer['personas']->toArray()))
                                     <div class="col-xl-6">
                                         <div class="input-group">
@@ -176,19 +172,6 @@
                                                 <option value="{{ $key }}"
                                                     {{ $key == $productTransformer['product']['support_type'] || $key == 'no-support' ? 'selected' : '' }}>
                                                     {{ $value }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6">
-                                    <div class="input-group">
-                                        <label>نوع محصول</label>
-                                        <select name="type" id="">
-                                            <option value="">انتخاب کنید ...</option>
-                                            @foreach ($productTransformer['productTypes'] as $key => $type)
-                                                <option value="{{ $key }}"
-                                                    {{ $key == $productTransformer['product']['type']?->value ? 'selected' : '' }}>
-                                                    {{ $type }}</option>
                                             @endforeach
                                         </select>
                                     </div>
