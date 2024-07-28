@@ -36,7 +36,7 @@ class NullByteInFileNameValidator implements NullByteInFileNameValidatorService
 
         $nullBytes->each(static function ($nullByte) use ($fileName): void {
             if (str_contains($fileName, $nullByte)) {
-                throw new MediaSecurityExceptions('File is not safe', Response::HTTP_FORBIDDEN);
+                throw MediaSecurityExceptions::fileIsNotSafe('Code: Null byte');
             }
         });
     }

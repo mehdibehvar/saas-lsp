@@ -62,7 +62,7 @@ class RandomPixelCleaner implements RandomPixelCleanerService
             'image/gif'  => imagecreatefromgif($filePath),
             'image/bmp'  => imagecreatefrombmp($filePath),
             'image/webp' => imagecreatefromwebp($filePath),
-            default      => throw new MediaSecurityExceptions('Unsupported image format', Response::HTTP_FORBIDDEN)
+            default      => throw new MediaSecurityExceptions('فرمت تصویر آپلود شده پشتیبانی نمیشود.', Response::HTTP_BAD_REQUEST)
         };
 
         // Get the image dimensions
@@ -97,7 +97,7 @@ class RandomPixelCleaner implements RandomPixelCleanerService
             'image/gif'  => imagegif($image, $filePath),
             'image/bmp'  => imagebmp($image, $filePath),
             'image/webp' => imagewebp($image, $filePath),
-            default      => throw new MediaSecurityExceptions('Unsupported image format', Response::HTTP_FORBIDDEN)
+            default      => throw new MediaSecurityExceptions('فرمت تصویر آپلود شده پشتیبانی نمیشود.', Response::HTTP_BAD_REQUEST)
         };
 
         // Free up memory

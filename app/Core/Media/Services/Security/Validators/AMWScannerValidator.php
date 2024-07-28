@@ -47,7 +47,7 @@ class AMWScannerValidator implements AMWScannerValidatorService
         $report = $scanner->run($options);
 
         if (\count($report->removed)) {
-            throw new MediaSecurityExceptions('File is not safe', Response::HTTP_FORBIDDEN);
+            throw MediaSecurityExceptions::fileIsNotSafe('Code: AMW');
         }
     }
 

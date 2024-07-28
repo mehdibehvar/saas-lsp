@@ -35,6 +35,6 @@ class IsUploadedFileValidator implements IsUploadedFileValidatorService
             return true;
         }
 
-        throw new MediaSecurityExceptions('File is not uploaded', Response::HTTP_FORBIDDEN);
+        throw new MediaSecurityExceptions('فایل بر روی سرور آپلود نشده است. لطفا مجددا تلاش نمایید و یا با پشتیبانی تماس حاصل فرمایید.', Response::HTTP_BAD_REQUEST);
     }
 }

@@ -440,6 +440,8 @@ class ServicesSettingsSeeder extends Seeder
 
         $archiveMimeTypes = [
             'application/zip',
+            'application/rar',
+            'application/x-zip-compressed',
             'application/x-rar-compressed',
             'application/x-tar',
             'application/x-7z-compressed',

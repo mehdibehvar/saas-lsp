@@ -19,6 +19,10 @@ const props = defineProps({
         Boolean,
         default: false
     },
+    hasErrorField:{
+        Boolean,
+        default: true
+    }
 
 });
 const { uniqueKey } = useAuthStore();
@@ -66,7 +70,7 @@ onMounted(() => {
             فراموش کردید؟
         </a>
     </div>
-    <ErrorMessage class="error-message" :name="fieldName" />
+    <ErrorMessage v-if="hasErrorField" class="error-message" :name="fieldName" />
 </template>
 
 <style lang="scss">
