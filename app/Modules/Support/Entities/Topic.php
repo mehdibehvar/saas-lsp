@@ -32,9 +32,6 @@ use App\Modules\Support\Database\Factories\TopicFactory;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
 use App\Modules\Support\Utility\TopicUtility;
-use Cviebrock\EloquentSluggable\Sluggable;
-use HTMLPurifier;
-use HTMLPurifier_Config;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -90,7 +87,6 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
-    use Sluggable;
     use SoftDeletes;
     use InteractsWithCoreMedia;
 
@@ -114,16 +110,6 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
     public function getUriAttribute()
     {
         return sprintf('/%s/%s', $this->id, $this->attributes['slug']);
-    }
-
-    // Functions
-    public function sluggable(): array
-    {
-        return [
-            'slug' => [
-                'source' => 'title',
-            ],
-        ];
     }
 
     public function resolve($reply): self
