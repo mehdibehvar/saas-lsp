@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,14 +17,20 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Providers;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Events\MediaUploadedEvent;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Listeners\ProductItemVideoUploadedListener;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Event;
 use App\Core\Media\Events\EntityStored;
 use App\Core\Media\Listeners\AssignMediaToModel;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\Support\Services\CreateTopic;
 use App\Modules\Support\Services\UpdateTopic;
-use Illuminate\Foundation\Support\Providers\EventServiceProvider as BaseEventServiceProvider;
 
-class EventServiceProvider extends BaseEventServiceProvider
+class EventServiceProvider extends ServiceProvider
+
 {
     protected $listen = [
         EntityStored::class => [
@@ -41,5 +47,32 @@ class EventServiceProvider extends BaseEventServiceProvider
         };
         CreateTopic::addEventHandler($eventHandler);
         UpdateTopic::addEventHandler($eventHandler);
+
+        Event::listen(function (MediaUploadedEvent $event) {
+            $listenerClass = match ($event->media->model_type) {
+                (new ProductItem())->getMorphClass() => $this->handleLMSProductMedia($event),
+                default => null,
+            };
+
+            if ($listenerClass) {
+                $this->runListener($listenerClass, $event);
+            }
+        });
+    }
+
+    private function handleLMSProductMedia(MediaUploadedEvent $event): ?string
+    {
+        return match ($event->media->collection_name) {
+            MediaCollectionEnum::VIDEO->value => ProductItemVideoUploadedListener::class,
+            default => null,
+        };
+    }
+
+    private function runListener($listenerClass, $event): void
+    {
+        if (class_exists($listenerClass) && method_exists($listenerClass, 'handle')) {
+            $listenerInstance = new $listenerClass();
+            $listenerInstance->handle($event);
+        }
     }
 }

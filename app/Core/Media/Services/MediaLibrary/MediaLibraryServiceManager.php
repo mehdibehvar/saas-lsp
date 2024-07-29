@@ -35,6 +35,7 @@ use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\File;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Events\MediaUploadedEvent;
 use App\Core\Media\Exceptions\MediaExceptions;
 use App\Core\Media\Jobs\UploadToStreamServiceJob;
 use App\Core\Media\Repositories\FileModelRepository;
@@ -97,6 +98,8 @@ class MediaLibraryServiceManager implements MediaService
         ) {
             UploadToStreamServiceJob::dispatch($realModel, $media);
         }
+
+        event(new MediaUploadedEvent($media));
 
         return $this->show($media->uuid);
 //        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
