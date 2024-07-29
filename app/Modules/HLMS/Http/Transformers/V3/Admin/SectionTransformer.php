@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -20,6 +21,7 @@ class SectionTransformer extends BaseTransformer
 		'userSections',
 		'quizzes',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -61,29 +63,40 @@ class SectionTransformer extends BaseTransformer
 
         return $this->item($lesson, new LessonTransformer($this->request), 'lesson');
     }
-    public function includeCreator(Section $section): Item
+
+    public function includeCreator(Section $section): Item
     {
         $creator = $section->creator;
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeUserSections(Section $section): Collection
+
+    public function includeUserSections(Section $section): Collection
     {
         $userSections = $section->userSections;
 
         return $this->collection($userSections, new UserSectionTransformer($this->request), 'userSections');
     }
-    public function includeQuizzes(Section $section): Collection
+
+    public function includeQuizzes(Section $section): Collection
     {
         $quizzes = $section->quizzes;
 
         return $this->collection($quizzes, new QuizTransformer($this->request), 'quizzes');
     }
-    public function includeAttachments(Section $section): Collection
+
+    public function includeAttachments(Section $section): Collection
     {
         $attachments = $section->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Section $section): Collection
+    {
+        $media = $section->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

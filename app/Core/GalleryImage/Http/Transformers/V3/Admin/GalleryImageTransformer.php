@@ -2,6 +2,7 @@
 
 namespace App\Core\GalleryImage\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -15,7 +16,8 @@ class GalleryImageTransformer extends BaseTransformer
     ];
 
     protected array $defaultIncludes = [
-        'attachment'
+        'attachment',
+        'media'
     ];
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
@@ -53,6 +55,13 @@ class GalleryImageTransformer extends BaseTransformer
         $attachment = $galleryImage->attachment;
 
         return $this->item($attachment, new AttachmentTransformer($this->request), 'attachment');
+    }
+
+    public function includeMedia(GalleryImage $galleryImage): Item
+    {
+        $media = $galleryImage->media;
+
+        return $this->item($media, new MediaTransformer($this->request), 'media');
     }
 
 }

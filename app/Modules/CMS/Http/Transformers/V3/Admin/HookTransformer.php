@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
@@ -58,5 +59,12 @@ class HookTransformer extends BaseTransformer
         $attachments = $hook->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Hook $hook): Collection
+    {
+        $media = $hook->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 }

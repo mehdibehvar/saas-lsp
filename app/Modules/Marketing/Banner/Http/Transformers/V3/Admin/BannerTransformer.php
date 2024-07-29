@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Marketing\Banner\Http\Transformers\V3\Admin;
 
 use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Modules\Marketing\Banner\Entities\Banner;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
@@ -26,6 +27,7 @@ class BannerTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
         'attachments',
+        'media'
     ];
 
     /** You can un-comment fields that want never present:
@@ -39,10 +41,10 @@ class BannerTransformer extends BaseTransformer
     /** You can un-comment fields that want never present:
      * 'ends_at',
      * ];*/
-    public function includeAttachments(Banner $banner): Collection
+    public function includeMedia(Banner $banner): Collection
     {
-        $attachments = $banner->attachments;
+        $media = $banner->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 }

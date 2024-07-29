@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -23,6 +24,7 @@ class ProductTransformer extends BaseTransformer
 		'publishedDemoItems',
 		'community',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -145,6 +147,13 @@ class ProductTransformer extends BaseTransformer
         $attachments = $product->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Product $product): Collection
+    {
+        $media = $product->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

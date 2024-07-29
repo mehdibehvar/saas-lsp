@@ -2,6 +2,7 @@
 
 namespace App\Modules\HLMS\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -20,6 +21,7 @@ class SectionTransformer extends BaseTransformer
 		'userSections',
 		'quizzes',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -88,6 +90,13 @@ class SectionTransformer extends BaseTransformer
         $attachments = $section->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Section $section): Collection
+    {
+        $medias = $section->media;
+
+        return $this->collection($medias, new MediaTransformer($this->request), 'medias');
     }
 
 }

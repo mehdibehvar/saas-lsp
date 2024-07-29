@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -23,6 +24,7 @@ class PostTransformer extends BaseTransformer
 		'approvedComments',
 		'user',
 		'attachments',
+        'media',
 		'reactions',
 	];
 
@@ -126,6 +128,13 @@ class PostTransformer extends BaseTransformer
         $attachments = $post->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Post $post): Collection
+    {
+        $media = $post->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 //    public function includeReactions(Post $post): Collection

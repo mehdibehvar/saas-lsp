@@ -2,6 +2,7 @@
 
 namespace App\Core\Quiz\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -16,6 +17,7 @@ class QuestionTransformer extends BaseTransformer
 		'quiz',
 		'answers',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -51,17 +53,26 @@ class QuestionTransformer extends BaseTransformer
 
         return $this->item($quiz, new QuizTransformer($this->request), 'quiz');
     }
-    public function includeAnswers(Question $question): Collection
+
+    public function includeAnswers(Question $question): Collection
     {
         $answers = $question->answers;
 
         return $this->collection($answers, new AnswerTransformer($this->request), 'answers');
     }
-    public function includeAttachments(Question $question): Collection
+
+    public function includeAttachments(Question $question): Collection
     {
         $attachments = $question->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Question $question): Collection
+    {
+        $media = $question->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

@@ -19,6 +19,7 @@ namespace App\Core\Brand\Http\Transformers\V3\Client;
 
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Brand\Entities\Brand;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 
@@ -28,6 +29,7 @@ class BrandTransformer extends BaseTransformer
 
     protected array $defaultIncludes = [
         'attachments',
+        'media',
         'contactInfos',
     ];
 
@@ -36,6 +38,13 @@ class BrandTransformer extends BaseTransformer
         $attachments = $brand->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Brand $brand): Collection
+    {
+        $media = $brand->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function includeContactInfos(Brand $brand): Collection

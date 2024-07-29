@@ -2,6 +2,7 @@
 
 namespace App\Modules\OKB\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -16,6 +17,7 @@ class OKBReplyTransformer extends BaseTransformer
 		'replier',
 		'topic',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -64,6 +66,13 @@ class OKBReplyTransformer extends BaseTransformer
         $attachments = $oKBReply->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(OKBReply $oKBReply): Collection
+    {
+        $media = $oKBReply->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

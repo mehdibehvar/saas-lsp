@@ -57,4 +57,11 @@ class QuestionTransformer extends BaseTransformer
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
+
+    public function includeMedia(Question $question): Collection
+    {
+        $media = $question->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
 }

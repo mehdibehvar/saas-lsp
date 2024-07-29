@@ -2,6 +2,7 @@
 
 namespace App\Core\BPMS\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -24,6 +25,7 @@ class WorkflowTransformer extends BaseTransformer
 		'tasks',
 		'failureReasons',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -116,6 +118,13 @@ class WorkflowTransformer extends BaseTransformer
         $attachments = $workflow->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Workflow $workflow): Collection
+    {
+        $media = $workflow->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

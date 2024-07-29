@@ -2,6 +2,7 @@
 
 namespace App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -15,6 +16,7 @@ class PageMetaTransformer extends BaseTransformer
 		'creator',
 		'updater',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -66,6 +68,13 @@ class PageMetaTransformer extends BaseTransformer
         $attachments = $pageMeta->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(PageMeta $pageMeta): Collection
+    {
+        $media = $pageMeta->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

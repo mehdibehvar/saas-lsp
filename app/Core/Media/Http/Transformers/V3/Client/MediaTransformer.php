@@ -17,16 +17,41 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Http\Transformers\V3\Client;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Collection;
 
 class MediaTransformer extends BaseTransformer
 {
-    protected array $additionalFields = [
-        'full_url'
+    protected $data = [];
+
+    protected array $valueObjectExcludes = [
+        'user',
+        'key_name'
     ];
 
-    public function addFullUrl($model): string
+    public function transform($model): array|Collection|null
     {
-        return $model->full_path_url;
+        $data = (new MediaLibraryValueObject($model))->toArray();
+
+        $this->data = $this->unsetExcludes($data);
+
+        return $this->data;
+    }
+
+    public function unsetExcludes(array $data): array
+    {
+        foreach ($this->valueObjectExcludes as $valueObjectExclude) {
+            unset($data[$valueObjectExclude]);
+        }
+
+        if (!in_array($data['collection_name'], MediaCollectionEnum::getStreamableCollections()))
+        {
+            unset($data['stream_id']);
+            unset($data['stream_type']);
+        }
+
+        return $data;
     }
 }

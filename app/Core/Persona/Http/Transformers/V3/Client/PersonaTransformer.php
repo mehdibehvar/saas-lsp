@@ -2,6 +2,7 @@
 
 namespace App\Core\Persona\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -48,6 +49,13 @@ class PersonaTransformer extends BaseTransformer
         $attachments = $persona->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Persona $persona): Collection
+    {
+        $media = $persona->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

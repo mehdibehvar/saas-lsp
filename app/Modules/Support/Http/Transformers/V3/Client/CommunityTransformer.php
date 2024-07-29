@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
@@ -16,6 +17,7 @@ class CommunityTransformer extends BaseTransformer
 		'parent',
 		'children',
 		'attachments',
+        'media'
 	];
 
     protected array $fieldsTransformer = [
@@ -48,6 +50,13 @@ class CommunityTransformer extends BaseTransformer
         $attachments = $community->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Community $community): Collection
+    {
+        $media = $community->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

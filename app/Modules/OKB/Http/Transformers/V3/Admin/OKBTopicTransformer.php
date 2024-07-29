@@ -2,6 +2,7 @@
 
 namespace App\Modules\OKB\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -18,6 +19,7 @@ class OKBTopicTransformer extends BaseTransformer
 		'customType',
 		'entity',
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -89,6 +91,13 @@ class OKBTopicTransformer extends BaseTransformer
         $attachments = $oKBTopic->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(OKBTopic $oKBTopic): Collection
+    {
+        $media = $oKBTopic->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

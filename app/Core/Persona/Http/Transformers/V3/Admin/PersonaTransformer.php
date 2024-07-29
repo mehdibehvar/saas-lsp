@@ -2,6 +2,7 @@
 
 namespace App\Core\Persona\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -12,6 +13,7 @@ class PersonaTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -43,6 +45,13 @@ class PersonaTransformer extends BaseTransformer
         $attachments = $persona->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(Persona $persona): Collection
+    {
+        $media = $persona->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

@@ -6,6 +6,7 @@ use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Bank\Http\Transformers\V3\Client\BankAccountTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
 use App\Core\Location\Http\Transformers\V3\Client\AddressTransformer;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\User\Entities\User;
 use League\Fractal\Resource\Item;
 use App\Modules\Calendar\Http\Transformers\V3\Client\OccasionTransformer;
@@ -65,6 +66,7 @@ class UserTransformer extends BaseTransformer
         'messages',
         'replies',
         'attachments',
+        'media',
         'tasksToFollow',
         'tasks',
     ];
@@ -204,6 +206,13 @@ class UserTransformer extends BaseTransformer
         $attachments = $user->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(User $user): Collection
+    {
+        $media = $user->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function includeTasksToFollow(User $user): Collection

@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -43,6 +44,7 @@ class UserTransformer extends BaseTransformer
 		'replies',
 		'notifications',
 		'attachments',
+        'media',
 		'tasksToFollow',
 		'tasks',
 	];
@@ -209,6 +211,13 @@ class UserTransformer extends BaseTransformer
         $attachments = $user->attachments;
 
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    }
+
+    public function includeMedia(User $user): Collection
+    {
+        $media = $user->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function includeTasksToFollow(User $user): Collection
