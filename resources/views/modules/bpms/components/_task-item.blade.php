@@ -38,6 +38,9 @@
                 <i class="si-call-calling-r"></i>
             </div>
             <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                @if( $task->priority === 'emergency')
+                <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
+                @endif
                 {{ $task->priority->toPersian() }}
             </small>
         </div>

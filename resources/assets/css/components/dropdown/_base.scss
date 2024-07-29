@@ -94,6 +94,15 @@
 
         &.lg {
             min-width: 300px;
+            .alert{
+                .t-text{
+                    display: inline-block;
+                    width: 300px;
+                    white-space: normal;
+                    overflow-wrap: break-word;
+                    text-align: justify;
+                }
+            }
         }
 
         &.xl {

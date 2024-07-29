@@ -36,6 +36,21 @@
                     <span>منتظر توزیع <span class="text-danger int">{{ $tasksCountWaitingForDistribution }}</span> تسک</span>
                 </a>
             @endif
+        
+            <button class="btn-circle transparent position-relative dropdown left ">
+                <span class="xs badge-danger  rounded position-absolute top-0 end-neg-0">3</span>
+                <i class="icon si-bell-r"></i>
+                <div class="menu lg  p-2">
+                <p class="alert light pe-2">
+                    <i class="icon si-alert-circle-r text-danger"></i>
+                   <span class="t-text fs-14">
+                        شما <strong class="text-danger">3</strong> تسک اورژانسی و <strong class="text-danger">7</strong> تسک عقب افتاده دارید.
+                       لطفا آنها را با اولویت پیگیری کنید.
+                   </span>
+                </p>
+                </div>
+            </button>
+
             <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
                href="{{ safe_route('bpms.workflow.timeline', $workflow->type) }}"></a>
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
