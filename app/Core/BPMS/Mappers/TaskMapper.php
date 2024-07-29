@@ -56,12 +56,12 @@ class TaskMapper
         $taskData->entityType       = $request->get('entity_type');
         $taskData->entityId         = OrNull::intOrNull($request->get('entity_id'));
         $taskData->variableValues   = $request->get('variable_values');
-        $taskData->stateId          = $request->get('state');
-        $taskData->owner            = $request->get('owner');
+        $taskData->stateId          = OrNull::intOrNull($request->get('state'));
+        $taskData->ownerId          = OrNull::intOrNull($request->get('owner'));
         $nextFollowupDate           = $request->get('next_followup_date');
         $taskData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($request->get('next_followup_date')) : null;
         $priority                   = $request->get('priority');
-        $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : null;
+        $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::Medium;
         $taskData->description      = $description;
         $taskData->payload
             ->setSource($request->get('source', 'فرم مشاوره محصولات آموزشی'))
@@ -79,11 +79,11 @@ class TaskMapper
             $state = WorkflowState::query()->find($taskData->stateId);
         }
         $task->workflow_id            = $taskData->workflow->id;
-        $task->created_by             = $taskData->creator->id;
+        $task->created_by             = $taskData->creator?->id;
         $task->entity_type            = $taskData->entityType;
         $task->entity_id              = $taskData->entityType ? $taskData->entityId : null;
-        $task->owner_id               = $taskData->owner;
-        $task->state_id               = $state->id                     ?? $taskData->workflow->defaultState()?->id;
+        $task->owner_id               = $taskData->ownerId;
+        $task->state_id               = $state->id ?? $taskData->workflow->defaultState()?->id;
         $task->current_state_position = $state->position ?? StatePosition::Start;
         $task->user_id                = $taskData->userId;
         $task->full_name              = $taskData->fullName;
@@ -97,7 +97,7 @@ class TaskMapper
          * Otherwise, the items that have not changed will not be found
          * We need to put the changed variables in the second parameter
          */
-        $task->variable_values    = array_replace_recursive($taskData->variableValues ?? [], $task->variable_values);
+        $task->variable_values    = array_replace_recursive($taskData->variableValues ?? [], $task->variable_values ?? []);
         $task->next_followup_date = $taskData->nextFollowupDate;
         $task->must_done_at ??= now()->addSeconds($taskData->workflow->max_duration);
         $task->payload                = !empty($taskData->payload) ? $taskData->payload : $task->payload;

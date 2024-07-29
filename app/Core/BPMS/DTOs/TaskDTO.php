@@ -40,7 +40,7 @@ class TaskDTO implements Arrayable
 
     public ?int $stateId = null;
 
-    public ?int $owner = null;
+    public ?int $ownerId = null;
 
     public ?Carbon $nextFollowupDate = null;
 

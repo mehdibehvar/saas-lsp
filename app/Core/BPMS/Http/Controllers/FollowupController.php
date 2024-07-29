@@ -76,8 +76,8 @@ class FollowupController
         $createFollowup->execute($followupData);
 
         $task->priority          = $request->get('priority', $task->priority);
-        $task->owner_id          = $request->get('refer_to_id');
-        $task->failure_reason_id = $request->get('failureReason');
+        $task->owner_id          = OrNull::intOrNull($request->get('refer_to_id'));
+        $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
         $task->save();
 
         return JsonResponse::success(

@@ -138,7 +138,7 @@ class TaskImporter
             mobile: $record['mobile']
         );
         $taskData->creator         = $creator;
-        $taskData->owner           = $record['owner_id']   ?? null;
+        $taskData->ownerId         = $record['owner_id']   ?? null;
         $taskData->stateId         = $record['state_id'] ?? null;
         $taskData->userId          = $user?->id;
         $taskData->failureReasonId = $record['failure_reason_id']   ?? null;
