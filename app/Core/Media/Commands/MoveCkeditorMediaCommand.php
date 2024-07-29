@@ -140,7 +140,7 @@ class MoveCkeditorMediaCommand extends Command
             $userId = $userColumn && $record->{$userColumn} ? $record->{$userColumn} : null;
             $attachments = collect($links)->map(function ($link) use ($record, $userColumn, $userId){
                 return new MoveAttachmentCommandDTO(
-                    url: $link,
+                    url: trim($link),
                     userId: $userId,
                     collectionName: MediaCollectionEnum::CKEDITOR->value,
                 );
