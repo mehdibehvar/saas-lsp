@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -43,16 +43,17 @@ use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
 {
-    public function __construct(private readonly TaskManager $taskManager)
-    {
+    public function __construct(
+        private readonly TaskManager $taskManager
+    ) {
     }
 
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
-        $currentUser = Auth::user();
+        $currentUser  = Auth::user();
         $taskPriority = TaskPriority::cases();
-        $user = User::query()->find($request->get('user'));
-        $html = WebResponse::viewRender(
+        $user         = User::query()->find($request->get('user'));
+        $html         = WebResponse::viewRender(
             'modules.bpms.components._task-form',
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
@@ -65,12 +66,13 @@ class TaskController
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
-        $searchKey = $request->get('s');
+        $searchKey         = $request->get('s');
         $allowedInitiators = $workflow->allowed_initiators;
-        $allowedPositions = Position::query()
+        $allowedPositions  = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
 
         $data = User::query()
             ->whereHas('employee', static function (Builder $query) use ($allowedPositions): void {
@@ -79,24 +81,26 @@ class TaskController
                         foreach ($allowedPositions as $positionId) {
                             $query->orWhereJsonContains('other_positions', "{$positionId}");
                         }
-                    });
+                    })
+                ;
             })
             ->search($searchKey)
-            ->paginate($request->get('p', config('pagination.default_per_page')));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return JsonResponse::success('', compact('data'));
     }
 
     public function create(
-        Workflow          $workflow,
+        Workflow $workflow,
         CreateTaskRequest $request,
-        CreateTask        $createTask,
-        TaskDispatcher    $taskDispatcher
+        CreateTask $createTask,
+        TaskDispatcher $taskDispatcher
     ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
         $description = trans('bpms::followup-messages.created_task_manually', [
-            'date' => nice_date(now()),
+            'date'    => nice_date(now()),
             'creator' => $currentUser->full_name,
         ]);
         $taskData = TaskMapper::requestMap($workflow, $request, $description, $currentUser);
@@ -105,7 +109,7 @@ class TaskController
             $task = $createTask->execute($taskData);
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
-            $htmlMessage = WebResponse::viewRender(
+            $htmlMessage    = WebResponse::viewRender(
                 'modules.bpms.components._task-error-message',
                 compact('duplicatedTask')
             );
@@ -127,14 +131,14 @@ class TaskController
     }
 
     public function update(
-        Workflow          $workflow,
-        Task              $task,
+        Workflow $workflow,
+        Task $task,
         UpdateTaskRequest $request,
-        UpdateTask        $updateTask,
+        UpdateTask $updateTask,
     ) {
         $beforeUpdate = clone $task;
-        $currentUser = Auth::user();
-        $taskData = TaskMapper::requestMap(
+        $currentUser  = Auth::user();
+        $taskData     = TaskMapper::requestMap(
             workflow: $workflow,
             request: $request,
             description: $request->get('description', $task->description),
@@ -146,7 +150,7 @@ class TaskController
             $task = $updateTask->execute($task, $taskData);
         } catch (DuplicateTaskException $exception) {
             $duplicatedTask = $exception->duplicatedTask;
-            $htmlMessage = WebResponse::viewRender(
+            $htmlMessage    = WebResponse::viewRender(
                 'modules.bpms.components._task-error-message',
                 compact('duplicatedTask')
             );
@@ -173,19 +177,20 @@ class TaskController
     public function insert(Workflow $workflow, Request $request)
     {
         $validator = ImportBulkTasksValidator::validateOrFail($request->all());
-        $user = Auth::user();
-        $rows = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
+        $user      = Auth::user();
+        $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
             ->getRows()
-            ->all();
+            ->all()
+        ;
 
         $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
         $importerService = resolve(TaskImporter::class, [
-            'workflow' => $workflow,
+            'workflow'    => $workflow,
             'importerDTO' => $taskImporterDto,
             'currentUser' => $user,
         ]);
         $importerState = $importerService->handle();
-        $messages = $this->taskManager->generateImportMessages($importerState);
+        $messages      = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
     }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -222,7 +222,7 @@ class RegisterTaskAbandonedCart extends Command
         Cart $cart,
         BaseModelContract $targetModel
     ): TaskDTO {
-        $taskData                 = new TaskDTO(
+        $taskData = new TaskDTO(
             workflow: $workflow,
             fullName: $cart->user->full_name,
             mobile: $cart->user->mobile,

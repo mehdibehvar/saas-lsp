@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,9 +25,13 @@ use Illuminate\Support\Carbon;
 class TaskManager
 {
     private const DISTRIBUTED_TASKS_MESSAGE = '%d تسک توزیع گردید.';
+
     private const STORED_TASKS_MESSAGE = '%d تسک ذخیره شد.';
+
     private const DUPLICATED_TASKS_MESSAGE = '%d تسک تکراری بود. شناسه ها: %s';
+
     private const INVALID_TASKS_MESSAGE = '%d تسک حاوی اطلاعات اشتباه بود. شناسه ها: %s';
+
     private const FAILED_TASKS_MESSAGE = '%d تسک ذخیره نشد. شناسه ها: %s';
 
     public function __construct(
@@ -41,7 +45,8 @@ class TaskManager
             ->setDispatcherDuration($validator->get('dispatcher_duration'))
             ->setAvailableOwnerIds($validator->get('owners'))
             ->setEntityType($validator->get('entity_type'))
-            ->setEntityId($validator->get('entity_id'));
+            ->setEntityId($validator->get('entity_id'))
+        ;
     }
 
     public function generateImportMessages(TaskImporterState $importerState): array

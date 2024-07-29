@@ -27,8 +27,8 @@ class WorkflowDistributionPlanRequest extends BaseRequest
 {
     public function rules(): array
     {
-        $userTable = (new User())->getTable();
-        $ownerSelectors = implode(',', array_column(OwnerSelectorMap::cases(), 'value'));
+        $userTable         = (new User())->getTable();
+        $ownerSelectors    = implode(',', array_column(OwnerSelectorMap::cases(), 'value'));
         $datetimeSelectors = implode(',', array_column(DatetimeSelectorMap::cases(), 'value'));
 
         return [
@@ -42,7 +42,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                     fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
                 ),
             ],
-            'distribution_manager'                => [
+            'distribution_manager' => [
                 'nullable',
                 'numeric',
                 "exists:{$userTable},id",
@@ -50,7 +50,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                     fn () => $this->get('distribution_plan')['owner_selector'] === OwnerSelectorMap::Manual->value
                 ),
             ],
-            'distribution_plan.owner_candidates'  => [
+            'distribution_plan.owner_candidates' => [
                 'nullable',
                 'array',
                 new RequiredIf(

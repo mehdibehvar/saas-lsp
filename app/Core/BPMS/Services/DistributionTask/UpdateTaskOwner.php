@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Services\DistributionTask;
 
 use App\Core\BPMS\DTOs\FollowupDTO;
@@ -29,32 +44,34 @@ class UpdateTaskOwner
     }
 
     private function getFollowupData(
-        Task   $task,
-        User   $owner,
+        Task $task,
+        User $owner,
         Carbon $nextFollowupDate
     ): FollowupDTO {
-        $followupData = new FollowupDTO($task, FollowupType::Refer);
-        $followupData->result = $this->preferredTimeToCallMessage($task).' '
-            .trans('bpms::dispatcher.dispatched', ['owner' => $owner->full_name]);
+        $followupData         = new FollowupDTO($task, FollowupType::Dispatch);
+        $followupData->result = $this->preferredTimeToCallMessage($task) . ' '
+            . trans('bpms::dispatcher.dispatched', [
+                'owner' => $owner->full_name,
+            ]);
         $followupData->nextFollowupDate = $nextFollowupDate;
-        $followupData->referToId = $owner->id;
+        $followupData->referToId        = $owner->id;
 
         return $followupData;
     }
 
     private function updateTask(
-        User   $owner,
-        Task   $task,
+        User $owner,
+        Task $task,
         Carbon $nextFollowupDate
     ): void {
         $firstMiddleState = $this->stateRepository->firstMiddleState($task->workflow);
         if (null === $firstMiddleState) {
             Log::error("Workflow {$task->workflow->name_en} does not have a middle position state.");
         }
-        $task->state_id = $firstMiddleState->id ?? $task->state_id;
+        $task->state_id               = $firstMiddleState->id       ?? $task->state_id;
         $task->current_state_position = $firstMiddleState->position ?? $task->current_state_position;
-        $task->owner_id = $owner->id;
-        $task->next_followup_date = $nextFollowupDate;
+        $task->owner_id               = $owner->id;
+        $task->next_followup_date     = $nextFollowupDate;
         $task->save();
     }
 

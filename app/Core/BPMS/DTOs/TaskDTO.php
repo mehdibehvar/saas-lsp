@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -72,8 +72,8 @@ class TaskDTO implements Arrayable
 
     public function __construct(
         public readonly Workflow $workflow,
-        public readonly string   $fullName,
-        public readonly string   $mobile
+        public readonly string $fullName,
+        public readonly string $mobile
     ) {
         $this->payload = new TaskPayloadObject('ثبت دستی');
     }

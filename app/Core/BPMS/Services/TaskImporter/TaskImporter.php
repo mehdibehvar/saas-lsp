@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,14 +18,12 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
-use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportTaskValidator;
@@ -81,7 +79,9 @@ class TaskImporter
                 if ($this->isInvalidTask($recordValidator, $record)) {
                     DB::rollBack();
                     Log::error(
-                        trans('bpms::error-messages.invalid_record_excel', ['number' => $i]),
+                        trans('bpms::error-messages.invalid_record_excel', [
+                            'number' => $i,
+                        ]),
                         [
                             'your_information' => $record,
                             'errors'           => $recordValidator->errors(),
@@ -93,7 +93,7 @@ class TaskImporter
                     continue;
                 }
                 $taskData = $this->getTaskData($record, $creator);
-                $task = $this->createTask->execute($taskData);
+                $task     = $this->createTask->execute($taskData);
 
                 event(new CreatedTask($task, $creator));
                 event(new ManuallyCreatedTask(
@@ -106,6 +106,7 @@ class TaskImporter
                 $importerState->incrementDuplicatedTasksCount();
                 $importerState->addDuplicatedTask($i);
                 DB::commit();
+
                 continue;
             } catch (\Exception|\TypeError $exception) {
                 $now->subMinutes($duration * 60);
@@ -113,6 +114,7 @@ class TaskImporter
                 Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
                 $importerState->incrementFailedTasksCount();
                 $importerState->addFailedTask($i);
+
                 continue;
             }
             DB::commit();
@@ -135,31 +137,32 @@ class TaskImporter
             fullName: $record['full_name'],
             mobile: $record['mobile']
         );
-        $taskData->creator                   = $creator;
-        $taskData->owner                     = $record['owner_id']                    ?? null;
-        $taskData->stateId                   = $record['state_id']                    ?? null;
-        $taskData->userId                    = $user?->id;
-        $taskData->failureReasonId           = $record['failure_reason_id']           ?? null;
-        $taskData->email                     = $record['email']                       ?? null;
-        $taskData->entityType                = $this->importerDTO->getEntityType()    ?? ($record['entity_type'] ?? null);
-        $taskData->entityId                  = $this->importerDTO->getEntityId()      ?? ($record['entity_id'] ?? null);
-        $taskData->description               = $record['description']                 ?? $this->getDefaultDescription();
-        $taskData->priority = $record['priority'] !== null ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
-        $taskData->variableValues            = $record['variable_values']             ?? null;
+        $taskData->creator         = $creator;
+        $taskData->owner           = $record['owner_id']   ?? null;
+        $taskData->stateId         = $record['state_id'] ?? null;
+        $taskData->userId          = $user?->id;
+        $taskData->failureReasonId = $record['failure_reason_id']   ?? null;
+        $taskData->email           = $record['email']                         ?? null;
+        $taskData->entityType      = $this->importerDTO->getEntityType() ?? ($record['entity_type'] ?? null);
+        $taskData->entityId        = $this->importerDTO->getEntityId()     ?? ($record['entity_id'] ?? null);
+        $taskData->description     = $record['description']             ?? $this->getDefaultDescription();
+        $taskData->priority        = null !== $record['priority'] ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
+        $taskData->variableValues  = $record['variable_values'] ?? null;
         $taskData->payload
             ->setSource($record['payload']['source'] ?? 'ثبت دستی')
             ->setTimeToCall($record['payload']['timeToCall'] ?? null)
-            ->setOtherData($record['payload'] ?? []);
-        $taskData->paymentId                 = $record['cart_id']                     ?? null;
-        $taskData->paidAt                    = $record['paid_at']                     ?? null;
-        $taskData->income                    = $record['income']                      ?? null;
-        $taskData->secondsToDone             = $record['seconds_to_done']             ?? null;
+            ->setOtherData($record['payload'] ?? [])
+        ;
+        $taskData->paymentId                 = $record['cart_id']                                     ?? null;
+        $taskData->paidAt                    = $record['paid_at']                                        ?? null;
+        $taskData->income                    = $record['income']                                         ?? null;
+        $taskData->secondsToDone             = $record['seconds_to_done']                         ?? null;
         $taskData->currentSuccessProbability = $record['current_success_probability'] ?? null;
-        $taskData->lastFollowupDate          = $record['last_followup_date']          ?? null;
-        $taskData->nextFollowupDate          = $record['next_followup_date']          ?? null;
-        $taskData->finalizedAt               = $record['finalized_at']                ?? null;
-        $taskData->createdAt                 = $record['created_at']                  ?? null;
-        $taskData->updatedAt                 = $record['updated_at']                  ?? null;
+        $taskData->lastFollowupDate          = $record['last_followup_date']                   ?? null;
+        $taskData->nextFollowupDate          = $record['next_followup_date']                   ?? null;
+        $taskData->finalizedAt               = $record['finalized_at']                              ?? null;
+        $taskData->createdAt                 = $record['created_at']                                  ?? null;
+        $taskData->updatedAt                 = $record['updated_at']                                  ?? null;
 
         return $taskData;
     }
@@ -258,7 +261,7 @@ class TaskImporter
     {
         return trans('bpms::import-tasks.default_description', [
             'product' => TaskUtility::getRelatedEntityTitle($this->getRelatedEntity()),
-            'date' => nice_date($this->carbon->now()),
+            'date'    => nice_date($this->carbon->now()),
         ]);
     }
 
@@ -266,8 +269,8 @@ class TaskImporter
     {
         return trans('bpms::import-tasks.first_followup_description', [
             'creator' => $creator->full_name,
-            'date' => nice_date($this->carbon->now()),
-            'owner' => $task->owner?->full_name ?? 'نامشخص'
+            'date'    => nice_date($this->carbon->now()),
+            'owner'   => $task->owner?->full_name ?? 'نامشخص',
         ]);
     }
 

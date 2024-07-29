@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -37,11 +37,11 @@ class RegisterChangesTaskFollowup
         if ($event->beforeUpdate->toArray() === $event->task->toArray()) {
             return;
         }
-        $followupDTO                   = new FollowupDTO($event->beforeUpdate, FollowupType::TaskChanges);
-        $followupDTO->creatorId        = $actor?->id;
-        $followupDTO->result = trans('bpms::followup-messages.task_changes_followup_description', [
+        $followupDTO            = new FollowupDTO($event->beforeUpdate, FollowupType::TaskChanges);
+        $followupDTO->creatorId = $actor?->id;
+        $followupDTO->result    = trans('bpms::followup-messages.task_changes_followup_description', [
             'editor' => $actor?->display_name,
-            'date' => nice_date(now())
+            'date'   => nice_date(now()),
         ]);
         $followupDTO->nextFollowupDate = $event->task->next_followup_date;
         $followupDTO->stateId          = $event->task->state_id;

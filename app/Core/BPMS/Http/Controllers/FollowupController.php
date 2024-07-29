@@ -125,7 +125,9 @@ class FollowupController
 
         $followupDTO            = new FollowupDTO($task, FollowupType::Coupon);
         $followupDTO->creatorId = $user->id;
-        $followupDTO->result    = trans('bpms::followup-messages.coupon_followup_registered', ['label' => $coupon->label]);
+        $followupDTO->result    = trans('bpms::followup-messages.coupon_followup_registered', [
+            'label' => $coupon->label,
+        ]);
         $createFollowup->execute($followupDTO);
 
         return JsonResponse::success(

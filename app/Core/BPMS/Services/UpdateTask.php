@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -29,7 +29,7 @@ use Illuminate\Contracts\Events\Dispatcher;
 class UpdateTask
 {
     public function __construct(
-        private readonly Dispatcher     $dispatcher,
+        private readonly Dispatcher $dispatcher,
         private readonly TaskDispatcher $taskDispatcher,
         private readonly TaskRepository $taskRepository,
     ) {
@@ -43,7 +43,7 @@ class UpdateTask
         $duplicatedTask = $this->taskRepository->isThereATask($taskData, $task->id);
         if (null !== $duplicatedTask) {
             $description = trans('bpms::followup-messages.duplicated_task', [
-                'user' => $currentUser?->full_name ?? $taskData->fullName,
+                'user' => $taskData->creator?->full_name ?? $taskData->fullName,
                 'form' => $taskData->workflow->name_fa,
             ]);
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -33,9 +33,11 @@ class MostIdle implements DatetimeSelectorStrategy
 
     public function select(Task $task, User $owner): Carbon
     {
-        $plan = $task->workflow->distribution_plan;
+        $plan       = $task->workflow->distribution_plan;
         $timeFinder = resolve(MostIdleTimeFinder::class, [
-            'dateRangeSelector' => resolve(DateRangeFinder::class, ['distributionPlan' => $plan]),
+            'dateRangeSelector' => resolve(DateRangeFinder::class, [
+                'distributionPlan' => $plan,
+            ]),
             'maxHourlyTask' => $plan['max_hourly_task'] ?? 0,
         ]);
 

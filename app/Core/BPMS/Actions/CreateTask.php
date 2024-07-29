@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,7 +30,7 @@ use App\Models\BaseModel;
 class CreateTask implements Action
 {
     public function __construct(
-        private TaskDispatcher    $taskDispatcher,
+        private TaskDispatcher $taskDispatcher,
         private CreateTaskService $createTask
     ) {
     }
@@ -45,7 +45,7 @@ class CreateTask implements Action
         if (null === $actor) {
             return;
         }
-        $taskData             = new TaskDTO(
+        $taskData = new TaskDTO(
             workflow: $actionEntity->workflow,
             fullName  : $actor->display_name,
             mobile    : $actor->mobile
@@ -53,7 +53,7 @@ class CreateTask implements Action
         $taskData->stateId    = $actionEntity->id;
         $taskData->entityType = $eventEntity?->getMorphClass();
         $taskData->entityId   = $eventEntity?->getKey();
-        $taskData->creator  = $actor;
+        $taskData->creator    = $actor;
         $taskData->email      = $actor->email;
 
         try {

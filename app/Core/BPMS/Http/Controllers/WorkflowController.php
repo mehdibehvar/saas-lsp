@@ -106,7 +106,7 @@ class WorkflowController
         if ($workflow->is_default) {
             return JsonResponse::unprocessableEntity(
                 trans('bpms::error-messages.workflow_toggle_default_failed', [
-                    'type' => $workflow->type->toPersian()
+                    'type' => $workflow->type->toPersian(),
                 ])
             );
         }
@@ -124,7 +124,7 @@ class WorkflowController
 
         return JsonResponse::success(
             trans('bpms::success-messages.default_workflow_toggled', [
-                'type' => $workflow->type->toPersian()
+                'type' => $workflow->type->toPersian(),
             ])
         );
     }

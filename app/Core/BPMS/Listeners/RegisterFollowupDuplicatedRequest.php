@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -36,7 +36,7 @@ class RegisterFollowupDuplicatedRequest
     {
         $task = TaskMapper::entityMap(new Task(), $event->taskData);
 
-        $followupData = new FollowupDTO($event->duplicatedTask, FollowupType::AutoAction);
+        $followupData                                 = new FollowupDTO($event->duplicatedTask, FollowupType::AutoAction);
         $followupData->payload->duplicatedRequestData = array_filter(
             TaskUtility::toArray($task)
         );

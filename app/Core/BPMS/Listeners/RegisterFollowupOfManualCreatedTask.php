@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Listeners;
 
 use App\Core\BPMS\DTOs\FollowupDTO;
-use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Services\CreateFollowup;
 

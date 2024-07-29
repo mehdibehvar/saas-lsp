@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,29 +25,29 @@ use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 class TaskDispatcher
 {
     public function __construct(
-        private readonly OwnerSelector    $ownerSelector,
+        private readonly OwnerSelector $ownerSelector,
         private readonly DatetimeSelector $followupDateSelector,
-        private readonly UpdateTaskOwner  $updateTaskOwner,
+        private readonly UpdateTaskOwner $updateTaskOwner,
     ) {
     }
 
     public function dispatch(Task $task): void
     {
-        if (! $this->existsDistributionPlan($task)) {
+        if (!$this->existsDistributionPlan($task)) {
             throw new \RuntimeException(
                 trans('bpms::dispatcher.distribution_plan_not_exists')
             );
         }
 
         if ($this->isDistributionPlanManual($task)) {
-            $task->owner_id = null;
+            $task->owner_id           = null;
             $task->next_followup_date = null;
             $task->save();
 
             return;
         }
 
-        $owner = $this->ownerSelector->select($task);
+        $owner            = $this->ownerSelector->select($task);
         $nextFollowupDate = $this->followupDateSelector->select($task, $owner);
 
         $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
@@ -57,7 +57,7 @@ class TaskDispatcher
     {
         $plan = $task->workflow->distribution_plan;
 
-        if (empty($plan) || ! \is_array($plan)) {
+        if (empty($plan) || !\is_array($plan)) {
             return false;
         }
 
@@ -70,8 +70,7 @@ class TaskDispatcher
         }
 
         return isset($plan['datetime_selector'])
-            && isset($plan['hours'])
-            && isset($plan['owner_candidates']);
+            && isset($plan['hours'], $plan['owner_candidates']);
     }
 
     private function isDistributionPlanManual(Task $task): bool

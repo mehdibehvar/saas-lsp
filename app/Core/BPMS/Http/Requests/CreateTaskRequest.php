@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,7 +32,7 @@ class CreateTaskRequest extends BaseRequest
         $entityType = $this->get('entity_type');
 
         /** @var Workflow $workflow */
-        $workflow = request()->route('workflow');
+        $workflow         = request()->route('workflow');
         $validEntityTypes = implode(',', $this->getValidEntityTypes());
 
         return array_merge(

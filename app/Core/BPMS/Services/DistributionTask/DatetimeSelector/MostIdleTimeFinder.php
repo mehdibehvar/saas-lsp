@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Services\DistributionTask\DatetimeSelector;
 
 use App\Core\BPMS\DTOs\DateRange;
@@ -16,16 +31,16 @@ class MostIdleTimeFinder
     private const HOUR = 'H';
 
     public function __construct(
-        private readonly TaskRepository    $taskRepository,
+        private readonly TaskRepository $taskRepository,
         protected readonly DateRangeFinder $dateRangeSelector,
-        private readonly int               $maxHourlyTask = 0,
+        private readonly int $maxHourlyTask = 0,
     ) {
     }
 
     public function find(User $owner, ?DateRange $dateRange = null): Carbon
     {
-        $dateRange = $dateRange ?? $this->dateRangeSelector->availableDateRange();
-        $availableHours = $this->availableHours($dateRange);
+        $dateRange ??= $this->dateRangeSelector->availableDateRange();
+        $availableHours     = $this->availableHours($dateRange);
         $tasksGroupedByHour = $this->getOwnerTasksMap($owner, $dateRange, self::HOUR);
         if ($this->isSelectedHoursFull($availableHours, $tasksGroupedByHour)) {
             $dateRange = $this->dateRangeSelector->availableDateRange(
@@ -34,22 +49,23 @@ class MostIdleTimeFinder
 
             return $this->find($owner, $dateRange);
         }
-        $hour = $this->getFollowerMostIdleHour($availableHours, $tasksGroupedByHour);
+        $hour              = $this->getFollowerMostIdleHour($availableHours, $tasksGroupedByHour);
         $followerMinuteMap = $this->getOwnerTasksMap($owner, $dateRange, self::MINUTE);
-        $minute = $this->getOwnerMostIdleMinute($followerMinuteMap);
+        $minute            = $this->getOwnerMostIdleMinute($followerMinuteMap);
 
         return $dateRange->start
             ->setHour($hour)
             ->setMinute($minute)
-            ->startOfMinute();
+            ->startOfMinute()
+        ;
     }
 
     private function availableMinutes(): array
     {
-        $minutes = [];
+        $minutes         = [];
         $taskCountInHour = $this->maxHourlyTask > 0 ? $this->maxHourlyTask : 6;
-        $step = 60 / $taskCountInHour;
-        $counter = $step;
+        $step            = 60 / $taskCountInHour;
+        $counter         = $step;
         while ($counter <= 60) {
             $minutes[] = (int) $counter;
             $counter += $step;
@@ -60,9 +76,9 @@ class MostIdleTimeFinder
 
     private function availableHours(DateRange $dateRange): array
     {
-        $hours = [];
+        $hours      = [];
         $startRange = $dateRange->start->copy();
-        $endRange = $dateRange->end->copy();
+        $endRange   = $dateRange->end->copy();
         if ($startRange->isToday() && $startRange < now()->addHours($this->propagationDelay())) {
             $startRange = now()->addHours($this->propagationDelay());
         }
@@ -77,7 +93,7 @@ class MostIdleTimeFinder
     private function getFollowerMostIdleHour(array $availableHours, array $followerHourMap): int
     {
         foreach ($availableHours as $hour) {
-            if (! isset($followerHourMap[$hour])) {
+            if (!isset($followerHourMap[$hour])) {
                 return $hour;
             }
         }
@@ -92,7 +108,7 @@ class MostIdleTimeFinder
         }
 
         foreach ($availableHours as $hour) {
-            if (! isset($followerHourMap[$hour]) || $followerHourMap[$hour] < $this->maxHourlyTask) {
+            if (!isset($followerHourMap[$hour]) || $followerHourMap[$hour] < $this->maxHourlyTask) {
                 return false;
             }
         }
@@ -119,7 +135,8 @@ class MostIdleTimeFinder
             ->pushCriteria(
                 resolve(OwnerTasksOnDateRange::class, compact('owner', 'dateRange'))
             )
-            ->get(['next_followup_date']);
+            ->get(['next_followup_date'])
+        ;
     }
 
     private function groupedTasks(mixed $ownerTasks, string $groupBy): array
@@ -131,7 +148,8 @@ class MostIdleTimeFinder
             ->map(static function ($item) {
                 return $item->count();
             })
-            ->toArray();
+            ->toArray()
+        ;
     }
 
     private function getOwnerMostIdleMinute(array $followerMinuteMap): int
@@ -143,7 +161,7 @@ class MostIdleTimeFinder
         }
 
         foreach ($availableMinute as $minute) {
-            if (! isset($followerMinuteMap[$minute])) {
+            if (!isset($followerMinuteMap[$minute])) {
                 return $minute;
             }
         }
