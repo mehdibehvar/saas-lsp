@@ -30,3 +30,6 @@
         </div>
     @endisset
 </div>
+<div class="col-12">
+    @include('Component::in-play-display-form')
+</div>
