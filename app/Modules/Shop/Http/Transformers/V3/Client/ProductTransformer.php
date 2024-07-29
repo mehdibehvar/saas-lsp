@@ -19,6 +19,7 @@ namespace App\Modules\Shop\Http\Transformers\V3\Client;
 
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\GalleryImage\Http\Transformers\V3\Client\GalleryImageTransformer;
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\Organization\Http\Transformers\V3\Client\BrandTransformer;
 use App\Modules\Shop\Entities\Product;
@@ -41,6 +42,7 @@ class ProductTransformer extends BaseTransformer
         'attributes',
         'other_images',
         'variants',
+        'media'
     ];
 
     public function includeCategory(Product $product): Item
@@ -75,5 +77,12 @@ class ProductTransformer extends BaseTransformer
         $tags = $product->otherImages;
 
         return $this->collection($tags, new GalleryImageTransformer($this->request));
+    }
+
+    public function includeMedia(Product $product): Collection
+    {
+        $media = $product->media;
+
+        return $this->collection($media, new MediaTransformer($this->request));
     }
 }

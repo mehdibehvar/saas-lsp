@@ -54,4 +54,12 @@ enum MediaCollectionEnum: string
             self::BANNER->value,
         ];
     }
+
+    public static function getStreamableCollections(): array
+    {
+        return [
+            self::VIDEO,
+            self::VIDEOS
+        ];
+    }
 }
