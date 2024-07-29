@@ -17,40 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Http\Transformers\V3\Client;
 
-use App\Core\ActionLog\Entities\ActionLog;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Item;
 
 class MediaTransformer extends BaseTransformer
 {
-    protected array $availableIncludes = [
-        'user',
-        'entity',
+    protected array $additionalFields = [
+        'full_url'
     ];
 
-    /** You can un-comment fields that want never present:
-     * 'action',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'action',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'action',
-     * ];*/
-    public function includeUser(ActionLog $actionLog): Item
+    public function addFullUrl($model): string
     {
-        $user = $actionLog->user;
-
-        return $this->item($user, new UserTransformer($this->request), 'user');
-    }
-
-    public function includeEntity(ActionLog $actionLog): Item
-    {
-        $entity = $actionLog->entity;
-
-        return $this->item($entity, new self($this->request), 'entity');
+        return $model->full_path_url;
     }
 }

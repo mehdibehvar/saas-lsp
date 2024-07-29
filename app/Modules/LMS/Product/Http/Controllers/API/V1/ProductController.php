@@ -196,7 +196,7 @@ class ProductController extends Controller
             return JsonResponse::unprocessableEntity($chapterValidator->errorsForApi()[0]);
         }
 
-        $with = array_unique(array_merge(['publishedChildren.product', 'publishedChildren.attachments', 'attachments'], $chapterValidator->getWith()));
+        $with = array_unique(array_merge(['publishedChildren.product', 'publishedChildren.media', 'media'], $chapterValidator->getWith()));
 
         $chapter = ProductItem::query()->with($with)->find($chapterId);
         if (!$chapter) {

@@ -17,7 +17,6 @@ class QuestionValidator extends EntityValidator
             'payload.max_range' => 'nullable|numeric|min:3|max:10',
             'max_point' => 'nullable|numeric|min:0|max:10',
             'group' => 'nullable|string|max:128',
-            'media' => 'nullable|string|max:256',
             'answer_description' => 'nullable|string',
             'difficulty_level' => 'nullable|in:' . implode(',', array_column(DifficultyLevel::cases(), 'value')),
             'is_survey' => 'nullable|in:on',

@@ -24,7 +24,6 @@ use Illuminate\Support\Facades\Auth;
  * @property integer $quiz_id
  * @property string $group
  * @property string $question
- * @property string $media
  * @property string $answer_description
  * @property integer $max_point
  * @property boolean $is_survey
