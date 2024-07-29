@@ -41,11 +41,13 @@ class TaskRepository extends BaseRepository
         ?int $ignoreTaskId = null
     ): ?Task {
         return $this
+            ->newQuery()
             ->pushCriteria(new RelatedTaskCriteria($taskData->userId, $taskData->mobile, $taskData->email))
             ->where('entity_type', $taskData->entityType)
             ->where('entity_id', $taskData->entityId)
             ->whereHas('workflow', static function (Builder $query) use ($taskData): void {
-                $query->where('type', '=', $taskData->workflow->type);
+                $query->where('type', '=', $taskData->workflow->type)
+                    ->where('prevent_duplicates', '=', true);
             })
             ->when(null !== $ignoreTaskId, static function (Builder $query) use ($ignoreTaskId): void {
                 $query->where('id', '!=', $ignoreTaskId);

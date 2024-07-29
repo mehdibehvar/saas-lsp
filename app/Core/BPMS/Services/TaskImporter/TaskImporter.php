@@ -24,10 +24,12 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportTaskValidator;
+use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
@@ -100,13 +102,17 @@ class TaskImporter
                     $this->getFirstFollowupDescription($creator, $task),
                     FollowupType::Dispatch,
                 ));
-            } catch (\Exception|\TypeError $e) {
+            } catch (DuplicateTaskException $exception) {
+                $importerState->incrementDuplicatedTasksCount();
+                $importerState->addDuplicatedTask($i);
+                DB::commit();
+                continue;
+            } catch (\Exception|\TypeError $exception) {
                 $now->subMinutes($duration * 60);
                 DB::rollBack();
-                Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+                Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
                 $importerState->incrementFailedTasksCount();
                 $importerState->addFailedTask($i);
-
                 continue;
             }
             DB::commit();
@@ -119,11 +125,20 @@ class TaskImporter
 
     private function getTaskData($record, $creator): TaskDTO
     {
-        $taskData                            = new TaskDTO($record['full_name'], $record['mobile']);
-        $taskData->creatorId                 = $creator->getKey();
+        $user = TaskUtility::findUser(
+            $record['mobile'],
+            $record['email'] ?? null,
+            OrNull::intOrNull($record['user_id'])
+        );
+        $taskData = new TaskDTO(
+            workflow: $this->workflow,
+            fullName: $record['full_name'],
+            mobile: $record['mobile']
+        );
+        $taskData->creator                   = $creator;
         $taskData->owner                     = $record['owner_id']                    ?? null;
         $taskData->stateId                   = $record['state_id']                    ?? null;
-        $taskData->userId                    = $record['user_id']                     ?? null;
+        $taskData->userId                    = $user?->id;
         $taskData->failureReasonId           = $record['failure_reason_id']           ?? null;
         $taskData->email                     = $record['email']                       ?? null;
         $taskData->entityType                = $this->importerDTO->getEntityType()    ?? ($record['entity_type'] ?? null);
@@ -237,12 +252,6 @@ class TaskImporter
         }
 
         return $this->currentUser;
-    }
-
-    private function findDuplicated(TaskDTO $taskData): ?Task
-    {
-        return resolve(TaskRepository::class)
-            ->isThereATask($this->workflow, $taskData);
     }
 
     private function getDefaultDescription(): string

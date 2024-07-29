@@ -58,7 +58,7 @@ class TaskController
         );
 
         return JsonResponse::success(
-            trans('bpms::success-messages.task_stored'),
+            '',
             compact('html')
         );
     }
@@ -96,10 +96,10 @@ class TaskController
         /** @var User $currentUser */
         $currentUser = Auth::user();
         $description = trans('bpms::followup-messages.created_task_manually', [
-            'date' => nice_date($this->carbon->now()),
+            'date' => nice_date(now()),
             'creator' => $currentUser->full_name,
         ]);
-        $taskData = TaskMapper::requestMap($workflow, $request, $description);
+        $taskData = TaskMapper::requestMap($workflow, $request, $description, $currentUser);
 
         try {
             $task = $createTask->execute($taskData);
@@ -134,7 +134,12 @@ class TaskController
     ) {
         $beforeUpdate = clone $task;
         $currentUser = Auth::user();
-        $taskData = TaskMapper::requestMap($workflow, $request, $task->description);
+        $taskData = TaskMapper::requestMap(
+            workflow: $workflow,
+            request: $request,
+            description: $request->get('description', $task->description),
+            creator: $currentUser
+        );
         $taskData->payload = $task->payload;
 
         try {

@@ -23,7 +23,6 @@ use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCand
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithLeadTasksCount;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
-use App\Criteria\FieldsSelection;
 
 class LeastLead implements OwnerSelectorStrategy
 {
@@ -34,13 +33,11 @@ class LeastLead implements OwnerSelectorStrategy
 
     public function select(Task $task): User
     {
-        $fields          = ['id', 'display_name'];
         $ownerCandidates = $task->workflow->distribution_plan['owner_candidates'];
         $owners          = $this->ownerRepository
-            ->pushCriteria(resolve(FieldsSelection::class, compact('fields')))
             ->pushCriteria(resolve(JustOwnerCandidates::class, compact('ownerCandidates')))
             ->pushCriteria(resolve(WithLeadTasksCount::class))
-            ->get()
+            ->get(['id', 'display_name'])
         ;
 
         if ($owners->isEmpty()) {

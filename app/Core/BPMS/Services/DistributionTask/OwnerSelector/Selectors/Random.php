@@ -22,7 +22,6 @@ use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
-use App\Criteria\FieldsSelection;
 use App\Criteria\InRandomOrder;
 
 class Random implements OwnerSelectorStrategy
@@ -37,17 +36,12 @@ class Random implements OwnerSelectorStrategy
         $ownerCandidates = $task->workflow->distribution_plan['owner_candidates'];
         $owner           = $this->ownerRepository
             ->pushCriteria(
-                resolve(FieldsSelection::class, [
-                    'fields' => ['id', 'display_name'],
-                ])
-            )
-            ->pushCriteria(
                 resolve(JustOwnerCandidates::class, compact('ownerCandidates'))
             )
             ->pushCriteria(
                 resolve(InRandomOrder::class)
             )
-            ->first()
+            ->first(['id', 'display_name'])
         ;
 
         if (null === $owner) {

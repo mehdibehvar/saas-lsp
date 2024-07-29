@@ -50,6 +50,7 @@ class TaskUtility
             'owner'              => $task->owner?->display_name,
             'next_followup_date' => nice_date($task->next_followup_date, 'Y-m-d H:i:s'),
             'priority'           => $task->priority->toPersian(),
+            'description'        => $task->description,
         ];
     }
 }

@@ -21,7 +21,7 @@ class TaskPayload implements CastsAttributes
         return $payloadObject->setOtherData($payload);
     }
 
-    public function set($model, string $key, $value, array $attributes)
+    public function set($model, string $key, $value, array $attributes): ?string
     {
         if (! $value instanceof TaskPayloadObject) {
             throw new \InvalidArgumentException('The value passed is invalid');

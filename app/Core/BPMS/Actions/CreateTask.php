@@ -53,7 +53,7 @@ class CreateTask implements Action
         $taskData->stateId    = $actionEntity->id;
         $taskData->entityType = $eventEntity?->getMorphClass();
         $taskData->entityId   = $eventEntity?->getKey();
-        $taskData->creatorId  = $actor->id;
+        $taskData->creator  = $actor;
         $taskData->email      = $actor->email;
 
         try {

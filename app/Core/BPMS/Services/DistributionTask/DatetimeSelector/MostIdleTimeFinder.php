@@ -6,7 +6,6 @@ use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\Criteria\OwnerTasksOnDateRange;
 use App\Core\User\Entities\User;
-use App\Criteria\FieldsSelection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 
@@ -120,12 +119,7 @@ class MostIdleTimeFinder
             ->pushCriteria(
                 resolve(OwnerTasksOnDateRange::class, compact('owner', 'dateRange'))
             )
-            ->pushCriteria(
-                resolve(FieldsSelection::class, [
-                    'fields' => ['next_followup_date'],
-                ])
-            )
-            ->get();
+            ->get(['next_followup_date']);
     }
 
     private function groupedTasks(mixed $ownerTasks, string $groupBy): array

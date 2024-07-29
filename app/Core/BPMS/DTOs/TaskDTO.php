@@ -20,12 +20,13 @@ namespace App\Core\BPMS\DTOs;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 
 class TaskDTO implements Arrayable
 {
-    public ?int $creatorId = null;
+    public ?User $creator = null;
 
     public ?string $email = null;
 

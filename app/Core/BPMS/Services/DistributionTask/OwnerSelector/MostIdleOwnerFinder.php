@@ -6,7 +6,6 @@ use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDelayedTaskCount;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDoingTaskCount;
-use App\Criteria\FieldsSelection;
 
 class MostIdleOwnerFinder
 {
@@ -17,15 +16,13 @@ class MostIdleOwnerFinder
 
     public function find(DateRange $dateRange, array $availableOwnerIds)
     {
-        $fields          = ['id', 'display_name'];
         $owners          = $this->ownerRepository
-            ->pushCriteria(resolve(FieldsSelection::class, compact('fields')))
             ->pushCriteria(resolve(JustOwnerCandidates::class, [
                 'ownerCandidates' => $availableOwnerIds
             ]))
             ->pushCriteria(resolve(WithDoingTaskCount::class, compact('dateRange')))
             ->pushCriteria(resolve(WithDelayedTaskCount::class))
-            ->get()
+            ->get(['id', 'display_name'])
         ;
 
         if ($owners->isEmpty()) {

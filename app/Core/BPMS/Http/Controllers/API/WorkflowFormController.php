@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Controllers\API;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Http\Requests\WorkflowFormRequest;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\Mappers\TaskMapper;
@@ -53,7 +54,7 @@ class WorkflowFormController
 
         try {
             $task = $createTask->execute($taskData);
-        } catch (\RuntimeException $exception) {
+        } catch (DuplicateTaskException $exception) {
             return JsonResponse::unprocessableEntity(
                 trans('bpms::error-messages.task_data_duplicated')
             );

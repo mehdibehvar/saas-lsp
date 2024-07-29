@@ -61,7 +61,7 @@ class TaskDispatcher
             return false;
         }
 
-        if (null === ($plan['owner_selector'] ?? null)) {
+        if (!isset($plan['owner_selector'])) {
             return false;
         }
 
@@ -69,9 +69,9 @@ class TaskDispatcher
             return true;
         }
 
-        return ($plan['datetime_selector'] ?? null) === null
-            && ($plan['hours'] ?? null) !== null
-            && ($plan['owner_candidates'] ?? null) !== null;
+        return isset($plan['datetime_selector'])
+            && isset($plan['hours'])
+            && isset($plan['owner_candidates']);
     }
 
     private function isDistributionPlanManual(Task $task): bool

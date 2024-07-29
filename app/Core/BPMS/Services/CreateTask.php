@@ -40,10 +40,10 @@ class CreateTask
      */
     public function execute(TaskDTO $taskData): Task
     {
-        $duplicatedTask = $this->findDuplicatedTask($taskData);
+        $duplicatedTask = $this->taskRepository->isThereATask($taskData);
         if (null !== $duplicatedTask) {
             $description = trans('bpms::followup-messages.duplicated_task', [
-                'user' => $currentUser?->full_name ?? $taskData->fullName,
+                'user' => $taskData->creator?->full_name ?? $taskData->fullName,
                 'form' => $taskData->workflow->name_fa,
             ]);
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
@@ -55,14 +55,5 @@ class CreateTask
         $task->save();
 
         return $task;
-    }
-
-    private function findDuplicatedTask(TaskDTO $taskData): ?Task
-    {
-        if (!$taskData->workflow->prevent_duplicates) {
-            return null;
-        }
-
-        return $this->taskRepository->isThereATask($taskData);
     }
 }

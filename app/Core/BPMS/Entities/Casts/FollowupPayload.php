@@ -13,7 +13,7 @@ class FollowupPayload implements CastsAttributes
         return $this->deserializePayload($value);
     }
 
-    public function set($model, string $key, $value, array $attributes): string
+    public function set($model, string $key, $value, array $attributes): ?string
     {
         if (! $value instanceof FollowupPayloadObject) {
             throw new InvalidArgumentException('The value passed is invalid');
