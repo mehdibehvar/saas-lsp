@@ -29,7 +29,8 @@ const configureEditor = (elm, config, minHeight) => {
                 const dataId = elm.getAttribute('data-id');
                 const dataClass = elm.getAttribute('data-class');
                 const dataLabel = elm.getAttribute('data-label');
-                const dataMaxCharacters = elm.getAttribute('data-max-characters');
+                const dataTermMax = elm.getAttribute('data-term-max');
+                const dataTermType = elm.getAttribute('data-term-type');
 
                 if (dataId !== undefined) {
                     writer.setAttribute('id', dataId, editorRoot);
@@ -38,7 +39,8 @@ const configureEditor = (elm, config, minHeight) => {
                     writer.addClass(dataClass, editorRoot);
                 }
                 writer.setAttribute('data-label', dataLabel, editorRoot);
-                writer.setAttribute('data-max-characters', dataMaxCharacters, editorRoot);
+                writer.setAttribute('data-term-max', dataTermMax, editorRoot);
+                writer.setAttribute('data-term-type', dataTermType, editorRoot);
             });
 
             if (editorName) {

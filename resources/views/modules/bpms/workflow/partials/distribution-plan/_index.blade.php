@@ -39,7 +39,7 @@
 
                 <div class="col-12">
                     <div class="input-group">
-                        <label>دریافت کنندگان مجاز تسک های سیستمی</label>
+                        <label>تسک‌های ورودی بین چه کسانی توزیع شوند ؟</label>
                         <select id="owner_candidates" name="distribution_plan[owner_candidates][]"
                                 multiple class="select2-standard"
                                 data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
@@ -49,7 +49,15 @@
                         </select>
                     </div>
                 </div>
-
+                <div class="col-12">
+                    <div class="input-group">
+                        <label>چه کسانی امکان ایمپورت از اکسل را دارند ؟</label>
+                        <select id="authorized_importers" name="distribution_plan[authorized_importers][]"
+                                multiple class="select2-standard"
+                                data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                        </select>
+                    </div>
+                </div>
                 <div class="col-12 col-md-6 d-none">
                     <div class="input-group">
                         <label>مسئول توزیع</label>

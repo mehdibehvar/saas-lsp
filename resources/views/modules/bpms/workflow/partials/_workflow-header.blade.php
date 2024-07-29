@@ -15,12 +15,16 @@
         <i class="icon si-calendar-note-r"></i>
         <span class="title">برنامه توزیع</span>
     </div>
+    <div class="item cursor-pointer {{ $tab == 'preparedMessages' ? 'active' : '' }}">
+        <i class="icon si-comment-text-r"></i>
+        <span class="title">پیام‌های آماده</span>
+    </div>
     <div class="item cursor-pointer {{ $tab == 'failureReason' ? 'active' : '' }}">
         <i class="icon si-list-unordered-5-r"></i>
         <span class="title">دلایل شکست</span>
     </div>
-    <div class="item cursor-pointer {{ $tab == 'banner' ? 'active' : '' }}">
-        <i class="icon si-image-3"></i>
-        <span class="title">بنر</span>
+    <div class="item cursor-pointer {{ $tab == 'landing' ? 'active' : '' }}">
+        <i class="icon si-laptop-r"></i>
+        <span class="title">لندینگ</span>
     </div>
 </div>

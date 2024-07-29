@@ -277,3 +277,7 @@
     color: var(--base-color) !important;
     opacity: .6 !important;
  }
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove{
+    background: var(--primary-7) !important;
+    color: var(--primary-30) !important;
+}
