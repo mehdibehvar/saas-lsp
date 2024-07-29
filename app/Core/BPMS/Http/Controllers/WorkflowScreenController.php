@@ -102,7 +102,7 @@ class WorkflowScreenController
         ;
 
         $relatedWorkflows = Workflow::query()
-            ->select('name_fa', 'id')
+            ->select(['name_fa', 'id'])
             ->withCount([
                 'tasks' => static fn ($query) => $searchService->execute($query, $params)
                     ->whereNot('current_state_position', 'LIKE', '%final%'),
@@ -115,7 +115,7 @@ class WorkflowScreenController
         $workflow->load(['variables', 'states', 'failureReasons']);
         $tasks = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
-            ->with(['user', 'owner', 'entity', 'state'])
+            ->with(['user', 'user.media', 'owner', 'entity', 'state'])
             ->orderByDesc('priority')
             ->orderBy('next_followup_date')
             ->limit(1500)
