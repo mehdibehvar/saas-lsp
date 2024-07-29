@@ -12,7 +12,7 @@
                     data-ajax_url="{{ safe_route('core.user.getForSelect') }}" data-jsc="ajax-request-onChange"
                     data-after-success="closure" data-fn="afterSelectedUser" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
-                @if(isset($task) && $taskInfo->user_id)
+                @if(isset($task) && $task->user)
                     <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>
                 @elseif(isset($user) && $user->id)
                     <option value="{{ $user->id }}">{{ $user->display_name }}</option>

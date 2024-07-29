@@ -159,7 +159,8 @@ class FollowupManager
     protected function loadEnrollments(): self
     {
         $this->enrollments = Enrollment::query()
-            ->with(['entity', 'user'])
+            ->with(['entity', 'user', 'entity.media'])
+            ->has('entity')
             ->where(function (Builder $query): void {
                 $query->where('user_id', '=', $this->task->user_id)
                     ->orWhereHas('user', function (Builder $query): void {
