@@ -27,6 +27,8 @@ class ProductDTO
     private ?int $prepayment;
     private ?int $installmentCount;
     private int $isOnSale;
+    private int $dontList;
+    private ?string $customLanding;
     private array $interviewerIds;
     private bool $isProtected;
     private ?array $freeAccess;
@@ -62,6 +64,8 @@ class ProductDTO
         $updateProduct->prepayment = $data['prepayment'] ?? null;
         $updateProduct->installmentCount = $data['installment_count'] ?? null;
         $updateProduct->isOnSale = isset($data['is_on_sale']);
+        $updateProduct->dontList = isset($data['dont_list']);
+        $updateProduct->customLanding = $data['custom_landing'];
         $updateProduct->isProtected = isset($data['is_protected']);
         $updateProduct->freeAccess = $data['free_access'] ?? [];
         $updateProduct->streamService = $data['stream_service'] ?? null;
@@ -187,6 +191,16 @@ class ProductDTO
     public function getIsOnSale(): int
     {
         return $this->isOnSale;
+    }
+
+    public function getDontList(): int
+    {
+        return $this->dontList;
+    }
+
+    public function getCustomLanding(): ?string
+    {
+        return $this->customLanding;
     }
 
     public function getInterviewerIds(): array

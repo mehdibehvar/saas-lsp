@@ -82,8 +82,11 @@ use Illuminate\Support\Facades\Vite;
  * @property string banner_url
  * @property string catalogue_url
  * @property bool is_on_sale
+ * @property bool dont_list
  * @property array interviewer_ids
  * @property int requires_crm
+ * @property int creator_id
+ * @property string custom_landing
  * @property Carbon created_at
  * @property Carbon updated_at
  * @property bool required_interview
@@ -124,6 +127,7 @@ class Product extends BaseModel implements HasCoreMedia
         'meta'             => 'array',
         'seo'              => 'array',
         'is_on_sale'       => 'boolean',
+        'dont_list'        => 'boolean',
         'required_adviser' => 'boolean',
     ];
 
@@ -142,9 +146,9 @@ class Product extends BaseModel implements HasCoreMedia
         'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
         'tags', 'gift_products', 'estimated_time', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
-        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
+        'banner_url', 'catalogue_url', 'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id',
+        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing'
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection

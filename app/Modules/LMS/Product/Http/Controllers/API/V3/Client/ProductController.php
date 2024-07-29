@@ -30,6 +30,7 @@ use App\Modules\Marketing\Campaign\Services\CampaignService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends BaseClientAPIController
@@ -62,6 +63,13 @@ class ProductController extends BaseClientAPIController
                 'log',
             ])
             ->firstOrFail();
+
+        if ($model->custom_landing) {
+            return $this->response->clientRedirectTo($model->custom_landing, Response::HTTP_MOVED_PERMANENTLY);
+        }
+        if ($model->dont_list && (! Auth::check() || ! Auth::user()->hasPosition('employee'))) {
+            return $this->response->notFound();
+        }
 
         $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();
 

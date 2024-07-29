@@ -225,6 +225,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'max_discount_percent' => $this->product->max_discount_percent,
             'status' => $this->product->status,
             'is_on_sale' => $this->product->is_on_sale,
+            'dont_list' => $this->product->dont_list,
             'interviewer_ids' => $this->product->interviewer_ids,
             'persona_ids' => $this->product->persona_ids ?? [],
             'free_access' => $this->product->free_access ?? [],
@@ -236,6 +237,7 @@ class AddAndEditProductFormResourceTransformer extends BaseResourceTransformer
             'community_id' => $this->product->community_id,
             'creator_id' => $this->product->creator_id,
             'faculty' => $faculty,
+            'custom_landing' => $this->product->custom_landing,
             'created_at' => $this->product->created_at,
             'updated_at' => $this->product->updated_at,
         ];

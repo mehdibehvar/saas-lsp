@@ -78,6 +78,7 @@ class ProductsResource extends JsonResource
             'max_discount_percent' => $this->max_discount_percent,
             'status'               => $this->status,
             'is_on_sale'           => $this->is_on_sale,
+            'dont_list'           => $this->dont_list,
             'interviewer_ids'      => $this->interviewer_ids,
             'persona_ids'          => $this->persona_ids,
             'free_access'          => $this->free_access,
@@ -106,6 +107,7 @@ class ProductsResource extends JsonResource
             'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
             'campaign_data' => $campaignData,
             'banner_url' => $this->banner_url,
+            'custom_landing' => $this->custom_landing,
         ];
     }
 

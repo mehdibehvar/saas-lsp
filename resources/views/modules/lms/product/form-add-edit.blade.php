@@ -45,6 +45,13 @@
                                         <label>slug</label>
                                     </div>
                                 </div>
+                                <div class="col-xl-12">
+                                    <div class="input ltr">
+                                        <input type="text" name="custom_landing"
+                                               value="{{ $productTransformer['product']['custom_landing'] }}">
+                                        <label>آدرس لندینگ جایگزین</label>
+                                    </div>
+                                </div>
                                 <div class="col-lg-6">
                                     <div class="input-group">
                                         <label for="ms-categories">دسته بندی</label>
@@ -378,6 +385,13 @@
                                     <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale"
                                         {{ $productTransformer['product']['is_on_sale'] == 1 ? 'checked' : '' }}>
                                     فعال بودن وضعیت فروش
+                                </label>
+                            </div>
+                            <div class="col-xl-4 col-sm-6">
+                                <label>
+                                    <input class="switch" type="checkbox" name="dont_list" id="dont_list"
+                                            {{ $productTransformer['product']['dont_list'] == 1 ? 'checked' : '' }}>
+                                    عدم نمایش در سایت
                                 </label>
                             </div>
                             <div class="col-12 mt-4">
