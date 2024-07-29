@@ -12,6 +12,7 @@ import PassCard from "./PassCard.vue";
 import RetriveCard from "./RetriveCard.vue";
 import { useAuthStore } from "../../stores/authStore";
 import Cookies from "js-cookie";
+import ErrorMsg from "./common/ErrorMsg.vue";
 
 defineComponent({
     components: {
@@ -19,12 +20,14 @@ defineComponent({
         OtpCard,
         PriorityOneCard,
         PriorityTwoCard,
+        ErrorMsg
     },
 });
 
 const authStore = useAuthStore();
 ////refs////
 const isLoading = ref(false);
+const showErrorMsg = ref(false);
 const clientUrl=ref(URLS.CLIENT_URL)
 const authSetting = ref({
     loginFields: {
@@ -88,6 +91,7 @@ const getAuthSetting = async () => {
             const err = response.message.text ? response.message.text : defaultError;
             toast(err, 'danger');
             isLoading.value = false;
+            showErrorMsg.value=true;
         }
     } catch (error) {
         isLoading.value = false;
@@ -125,11 +129,12 @@ onBeforeMount(() => {
                             </div>
                         </a>
                     </div>
+                    <ErrorMsg v-if="showErrorMsg"></ErrorMsg>
                     <!-- /////login cards -->
-                    <div class="content align-items-center">
+                    <div v-else class="content align-items-center">
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
-                        <div v-if="!isLoading">
+                        <div  v-if="!isLoading">
                             <PriorityOneCard :clientUrl="clientUrl" v-if="currentCard === 'priority_one_card'"
                                 :priority1="authSetting.loginFields.priority1" :authTitle="authSetting.authTitle"
                                 @goToCard="setCurrentCard">
