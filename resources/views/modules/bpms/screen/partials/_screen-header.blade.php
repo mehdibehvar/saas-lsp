@@ -40,11 +40,11 @@
             @if(($emergencyTasksCount + $delayedTasksCount) > 0 )
                 <button class="btn-circle transparent position-relative dropdown left ">
                     <span class="xs badge-danger  rounded circle position-absolute"
-                          style="top:4px;right:7px">{{ $emergencyTasksCount + $delayedTasksCount }}</span>
+                          style="top:2px;right:4px">{{ $emergencyTasksCount + $delayedTasksCount }}</span>
                     <i class="icon si-bell-r"></i>
                     <div class="menu lg  p-2">
-                        <p class="alert bg-transparent pe-2">
-                           <span class="t-text">
+                        <p class="alert-text">
+                           <span>
                             <i class="icon fs-20 si-alert-circle text-danger"></i>
                                 <span>
                                     شما <strong class="text-danger">{{ $emergencyTasksCount }}</strong> تسک اورژانسی و <strong
