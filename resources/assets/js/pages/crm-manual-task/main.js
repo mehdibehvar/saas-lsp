@@ -4,12 +4,13 @@ document.addEventListener('DOMContentLoaded', () => {
     initTable();
 
     $(document).on('change', 'input[name=tasks]', function () {
-        let value = this.value,
+        let _this = $(this),
+            value = _this.val(),
             tasksInput = $('input[type=hidden][name=task_ids]'),
             taskIds = tasksInput.val()?.split(',');
         taskIds = taskIds.filter(n => n);
 
-        if ($(this).prop('checked')) {
+        if (_this.prop('checked')) {
             taskIds.push(value)
         } else {
             let index = taskIds.indexOf(value);
@@ -19,5 +20,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         tasksInput.val(taskIds.join(','));
+    });
+
+    $(document).on('change', '#select-all-tr-checkbox', function () {
+       let _this = $(this),
+           tasksInput = $('input[type=hidden][name=task_ids]'),
+           inputs = _this.closest('#task-table').find('input[name=tasks]');
+
+        if (_this.prop('checked')) {
+            let values = $.map(inputs, function (elm) {
+                return elm.value;
+            });
+            tasksInput.val(values.join(','))
+        } else {
+            tasksInput.val('')
+        }
     });
 });
