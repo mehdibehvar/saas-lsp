@@ -20,9 +20,8 @@
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">توضیحات</label>
-                                <ckeditor dir="rtl" :editor="editor"
-                                          v-model="fields.description"
-                                          :config="{contentsLangDirection : 'rtl', language: 'fa'}"></ckeditor>
+                                <VueCkeditor v-show="showEditor" :entity-id="JSON.stringify(entityId)" entity-type="surveys"
+                                @update:description="updateDescription"></VueCkeditor>
                             </div>
                             <div class="content">
                                 <label class="fs-14 fw-700">متن دکمه</label>
@@ -57,14 +56,18 @@
 </template>
 
 <script>
-import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
 import Dialog from "primevue/dialog";
 import Button from "primevue/button";
+import VueCkeditor from "../../../../../components/vue/common/VueCkeditor.vue";
 
 export default {
     components: {
         'Dialog': Dialog,
         'Button': Button,
+        VueCkeditor
+    },
+    props:{
+        entityId:Number
     },
     data() {
         return this.initialState();
@@ -72,8 +75,6 @@ export default {
     methods: {
         initialState() {
             return {
-                editor,
-                editorConfig,
                 listIndex: null,
                 actionForm: 'create',
                 itemsCount: 0,
@@ -110,7 +111,10 @@ export default {
             this.listIndex = itemsCount;
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
-        }
+        },
+        updateDescription(newDescription) {
+            this.fields.description = newDescription;
+        },
     }
 }
 </script>

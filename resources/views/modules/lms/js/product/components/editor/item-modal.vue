@@ -15,9 +15,8 @@
                     <input type="text" name="title" v-model="fields.title">
                 </div>
                 <div class="editor-box">
-                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
-                              v-model="fields.description"
-                              :config="editorConfig"></ckeditor>
+                              <VueCkeditor v-show="showEditor" :entity-id="productId" entity-type="lms_products"
+                              @update:description="updateDescription"></VueCkeditor>
                 </div>
                 <label>
                     <input :true-value="1" :false-value="0" type="checkbox" class="switch" v-model="fields.is_demo">
@@ -33,17 +32,21 @@
 </template>
 
 <script>
-import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+import VueCkeditor from "../../../../../../components/vue/common/VueCkeditor.vue";
 
 export default {
+    props: {
+        productId: String,
+    },
+    components: {
+        VueCkeditor,
+  },
     data() {
         return this.initialState();
     },
     methods: {
         initialState() {
             return {
-                editor,
-                editorConfig,
                 showEditor: false,
                 actionForm: 'create',
                 wrapperIndex: 0,
@@ -103,7 +106,10 @@ export default {
             Object.assign(this.$data.fields, fields);
             this.wrapperIndex = wrapperIndex;
             this.itemIndex = itemIndex;
-        }
+        },
+        updateDescription(newDescription) {
+            this.fields.description = newDescription;
+        },
     }
 }
 </script>

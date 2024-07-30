@@ -14,10 +14,10 @@ const configureEditor = (elm, config, minHeight) => {
         if (elm.getAttribute('data-et') !== undefined) {
             editorConfig.fileUploadAdapter.entity_type = elm.getAttribute('data-et');
             editorConfig.fileUploadAdapter.entity_id = elm.getAttribute('data-ei');
-        }
-
-        if (elm.getAttribute('data-unique_id') !== undefined) {
+        } else if (elm.getAttribute('data-unique_id') !== undefined) {
             editorConfig.fileUploadAdapter.unique_id = elm.getAttribute('data-unique_id');
+        }else{
+            throw Error("form data not valid")
         }
     }
 

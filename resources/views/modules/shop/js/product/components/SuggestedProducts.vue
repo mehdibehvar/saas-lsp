@@ -71,7 +71,7 @@ const searchRecommendProduct = (event) => {
                     <span>{{ product.category?.name_fa }}</span>
                 </div>
                 <div>
-                    <span>{{product.variants[0].price_percent.human}}</span>
+                    <span>{{product.variants[0]?.price_percent.human}}</span>
                 </div>
                 <div>
                     <button class="btn" @click="deleteRecommendProduct(index)">
