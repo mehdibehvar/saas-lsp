@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,14 +17,15 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
-use App\Core\BPMS\Validators\WorkflowUploadBannerValidator;
-use App\Core\BPMS\Validators\WorkflowValidator;
+use App\Core\BPMS\Http\Requests\CreateWorkflowRequest;
+use App\Core\BPMS\Http\Requests\UpdateWorkflowRequest;
+use App\Core\BPMS\Mappers\WorkflowMapper;
+use App\Core\BPMS\Services\CreateWorkflow;
+use App\Core\BPMS\Services\UpdateWorkflow;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -57,33 +58,36 @@ class WorkflowController
         );
     }
 
-    public function createOrUpdate(Request $request, Workflow $workflow)
-    {
-        $validator         = WorkflowValidator::validateOrFail($request->all());
-        $duplicatePossible = (bool) $validator->get('prevent_duplicates', false);
-        $workflow->created_by ??= Auth::id();
-        $workflow->type                       = $validator->get('type');
-        $workflow->name_fa                    = $validator->get('name_fa');
-        $workflow->name_en                    = $validator->get('name_en');
-        $workflow->max_duration               = $validator->get('max_duration') * 60 * 60;
-        $workflow->workflow_manager           = $validator->get('workflow_manager');
-        $workflow->allowed_initiators         = $validator->get('allowed_initiators');
-        $workflow->merge_finals_in_one_column = (bool) $validator->get('merge_finals_in_one_column', false);
-        $workflow->prevent_duplicates         = !$duplicatePossible;
-        $workflow->save();
-
-        if ($validator->get('unique_id')) {
-            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $validator->get('unique_id'),
-                entityId: $workflow->id,
-                entityType: $workflow->getMorphClass()
-            ));
-        }
+    public function create(
+        CreateWorkflowRequest $request,
+        CreateWorkflow $createWorkflow
+    ) {
+        $workflow = $createWorkflow->execute(
+            WorkflowMapper::requestMap($request, Auth::user())
+        );
 
         return JsonResponse::success(
             'فرایند با موفقیت ذخیره شد.',
             [
                 'backUrl' => route('bpms.workflow.edit', $workflow->getKey()),
+            ]
+        );
+    }
+
+    public function update(
+        UpdateWorkflowRequest $request,
+        Workflow $workflow,
+        UpdateWorkflow $updateWorkflow
+    ) {
+        $workflow = $updateWorkflow->execute(
+            $workflow,
+            WorkflowMapper::requestMap($request, Auth::user())
+        );
+
+        return JsonResponse::success(
+            trans('bpms::success-messages.workflow_stored'),
+            [
+                'backUrl' => safe_route('bpms.workflow.edit', $workflow->getKey()),
             ]
         );
     }
@@ -123,26 +127,5 @@ class WorkflowController
                 $workflow->type->toPersian()
             )
         );
-    }
-
-    public function uploadBanner(Workflow $workflow, Request $request)
-    {
-        $validator = WorkflowUploadBannerValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
-        $fileData                = json_decode($validator->get('banner'), true);
-        $fileData['entity_type'] = $workflow->getMorphClass();
-        $fileData['entity_id']   = $workflow->id;
-        $banner                  = Attachment::createOrUpdate($fileData, $workflow->name_en);
-        if (null === $banner) {
-            return JsonResponse::unprocessableEntity('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
-        }
-        $workflow->banner_url = $banner->url;
-        $workflow->save();
-        $workflow->attachments()->sync($banner);
-
-        return JsonResponse::success('بنر با موفقیت بارگزاری شد.');
     }
 }

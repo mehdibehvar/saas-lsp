@@ -74,6 +74,12 @@ class FixCallConflictTasksCommand extends Command
                 WHERE current_state_position NOT LIKE '%final%'
                   AND user_id IS NOT NULL
                   AND deleted_at IS NULL
+                  AND EXISTS(
+                    SELECT * FROM `bpms_workflows`
+                    WHERE
+                      `bpms_tasks`.`workflow_id` = `bpms_workflows`.`id`
+                      AND `fix_call_conflict` = 1
+                  )
                 GROUP BY user_id
                 HAVING task_count > 1
                    AND COUNT(DISTINCT owner_id) > 1
@@ -88,6 +94,12 @@ class FixCallConflictTasksCommand extends Command
                 WHERE current_state_position NOT LIKE '%final%'
                   AND mobile IS NOT NULL
                   AND deleted_at IS NULL
+                  AND EXISTS(
+                    SELECT * FROM `bpms_workflows`
+                    WHERE
+                      `bpms_tasks`.`workflow_id` = `bpms_workflows`.`id`
+                      AND `fix_call_conflict` = 1
+                  )
                 GROUP BY mobile
                 HAVING task_count > 1
                    AND COUNT(DISTINCT owner_id) > 1
@@ -102,6 +114,12 @@ class FixCallConflictTasksCommand extends Command
                 WHERE current_state_position NOT LIKE '%final%'
                   AND email IS NOT NULL
                   AND deleted_at IS NULL
+                  AND EXISTS(
+                    SELECT * FROM `bpms_workflows`
+                    WHERE
+                      `bpms_tasks`.`workflow_id` = `bpms_workflows`.`id`
+                      AND `fix_call_conflict` = 1
+                  )
                 GROUP BY email
                 HAVING task_count > 1
                    AND COUNT(DISTINCT owner_id) > 1
