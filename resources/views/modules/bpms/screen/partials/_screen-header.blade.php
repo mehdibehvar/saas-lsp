@@ -38,14 +38,16 @@
             @endif
         
             <button class="btn-circle transparent position-relative dropdown left ">
-                <span class="xs badge-danger  rounded position-absolute top-0 end-neg-0">3</span>
+                <span class="xs badge-danger  rounded circle position-absolute" style="top:4px;right:7px">9</span>
                 <i class="icon si-bell-r"></i>
                 <div class="menu lg  p-2">
-                <p class="alert light pe-2">
-                    <i class="icon si-alert-circle-r text-danger"></i>
-                   <span class="t-text fs-14">
-                        شما <strong class="text-danger">3</strong> تسک اورژانسی و <strong class="text-danger">7</strong> تسک عقب افتاده دارید.
+                <p class="alert bg-transparent pe-2">
+                   <span class="t-text">
+                    <i class="icon fs-20 si-alert-circle text-danger"></i>
+                        <span>
+                            شما <strong class="text-danger">3</strong> تسک اورژانسی و <strong class="text-danger">7</strong> تسک عقب افتاده دارید.
                        لطفا آنها را با اولویت پیگیری کنید.
+                        </span>
                    </span>
                 </p>
                 </div>
