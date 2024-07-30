@@ -1,22 +1,15 @@
 <?php
 
-namespace App\Console\Commands;
+namespace App\Core\Media\Commands;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
-use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Core\Media\DTOs\MoveAttachmentCommandCollectionDTO;
 use App\Core\Media\DTOs\MoveAttachmentCommandDTO;
-use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
-use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Media\Utilities\MediaFile;
-use App\Core\Media\Utilities\MimeTypeManager;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;

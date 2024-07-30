@@ -19,6 +19,7 @@ namespace App\Core\Media\Services\MediaLibrary;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Media\DTOs\AddFileToModelDTO;
+use App\Core\Media\DTOs\AddFileToModelFromUrlDTO;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\DTOs\ClearAllMediaDTO;
 use App\Core\Media\DTOs\ClearMediaCollectionDTO;
@@ -113,10 +114,10 @@ class MediaLibraryServiceManager implements MediaService
      * @throws ValidationException
      * @throws \Exception
      */
-    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract
+    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectContract
     {
-        $this->runValidations(MimeTypeManager::getMimeType($DTO->getFileUrl()), $DTO->getCollectionName());
-        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+//        $this->runValidations(MimeTypeManager::getMimeType($DTO->getFileUrl()), $DTO->getCollectionName());
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
 
         if ($DTO->getClearMedia()) {
             $DTO->getCollectionName()
@@ -127,13 +128,17 @@ class MediaLibraryServiceManager implements MediaService
             ));
         }
 
-        $this->addFileToModelFromUrl($realModel, $DTO->getFileUrl(), $DTO->getCollectionName());
-
-        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
-            entityType: $DTO->getEntityType(),
-            entityId: $DTO->getEntityId(),
-            collectionName: $DTO->getCollectionName()
+        $media = $this->addFileToModelFromUrl($realModel, new AddFileToModelFromUrlDTO(
+            url: $DTO->getFileUrl(),
+            title: $DTO->getTitle(),
+            userId: $DTO->getUserId(),
+            collectionName: $DTO->getCollectionName(),
+            status: $DTO->getStatus(),
+            streamId: $DTO->getStreamId(),
+            streamType: $DTO->getStreamType(),
         ));
+
+        return $this->show($media->uuid);
     }
 
     /**
@@ -156,7 +161,15 @@ class MediaLibraryServiceManager implements MediaService
 
         foreach ($DTO->getAttachments()->toArray() as $attachment) {
 //            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $attachment['collection_name']);
-            $this->addFileToModelFromUrl($realModel, $attachment);
+            $this->addFileToModelFromUrl($realModel, new AddFileToModelFromUrlDTO(
+                url: $attachment['url'],
+                title: $attachment['title'],
+                userId: $attachment['user_id'],
+                collectionName: $attachment['collection_name'],
+                status: $attachment['status'],
+                streamId: $attachment['stream_id'],
+                streamType: $attachment['stream_type'],
+            ));
         }
 
         return $this->loadMediaCollection(new LoadMediaCollectionDTO(
@@ -384,26 +397,28 @@ class MediaLibraryServiceManager implements MediaService
         return null;
     }
 
-    private function addFileToModelFromUrl($model, $attachment): void
+    private function addFileToModelFromUrl($model, AddFileToModelFromUrlDTO $attachment): ?MediaEntityContract
     {
-        $collectionName = $attachment['collection_name'];
-        if ($attachment['url']) {
-            $metaData = MediaFile::getFileMetaDataFromUrl($attachment['url']);
+        $media = null;
+        $collectionName = $attachment->getCollectionName();
+        if ($attachment->getUrl()) {
+            $metaData = MediaFile::getFileMetaDataFromUrl($attachment->getUrl());
             if (!$collectionName) {
-                $mimeType = MimeTypeManager::getMimeType($attachment['url']);
+                $mimeType = MimeTypeManager::getMimeType($attachment->getUrl());
                 $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
             }
-            $media = $model?->addMediaFromUrl($attachment['url'])
+            $media = $model?->addMediaFromUrl($attachment->getUrl())
                 ->withCustomProperties($metaData)
                 ->toMediaCollection($collectionName);
             $media->update([
-                'title' => html_anti_xss($attachment['title']),
-                'stream_id' => $attachment['stream_id'],
-                'stream_type' => $attachment['stream_type'],
-                'status' => $attachment['status'],
-                'user_id' => $attachment['user_id'],
+                'title' => html_anti_xss($attachment->getTitle()),
+                'stream_id' => $attachment->getStreamId(),
+                'stream_service' => $attachment->getStreamType(),
+                'status' => $attachment->getStatus(),
+                'user_id' => $attachment->getUserId(),
             ]);
         }
+        return $media;
     }
 
     private function getFileModel(?string $uniqueId): ?File

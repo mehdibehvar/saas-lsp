@@ -17,6 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Providers;
 
+use App\Core\Media\Commands\MoveCkeditorMediaCommand;
+use App\Core\Media\Commands\MoveFilesFromAttachmentToMediaCommand;
+use App\Core\Media\Commands\RollbackMoveFilesFromAttachmentToMediaCommand;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Repositories\Contracts\MediaRepository;
@@ -65,6 +68,12 @@ class MediaServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(core_path('Media/Database/Migrations'));
+
+        $this->commands(
+            MoveCkeditorMediaCommand::class,
+            MoveFilesFromAttachmentToMediaCommand::class,
+            RollbackMoveFilesFromAttachmentToMediaCommand::class
+        );
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Media/OneTimeOperations'));
     }
