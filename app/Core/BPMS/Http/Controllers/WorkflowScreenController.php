@@ -132,7 +132,8 @@ class WorkflowScreenController
                 'current_state_position',
                 [StatePosition::FinalFailed, StatePosition::FinalClosed, StatePosition::FinalSuccess]
             )
-            ->count();
+            ->count()
+        ;
         $delayedTasksCount = $tasks
             ->whereNotNull('next_followup_date')
             ->where('next_followup_date', '<', now())
@@ -140,7 +141,8 @@ class WorkflowScreenController
                 'current_state_position',
                 [StatePosition::FinalFailed, StatePosition::FinalClosed, StatePosition::FinalSuccess]
             )
-            ->count();
+            ->count()
+        ;
 
         return WebResponse::view(
             'modules.bpms.screen.index',
