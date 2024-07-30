@@ -36,22 +36,26 @@
                     <span>منتظر توزیع <span class="text-danger int">{{ $tasksCountWaitingForDistribution }}</span> تسک</span>
                 </a>
             @endif
-        
-            <button class="btn-circle transparent position-relative dropdown left ">
-                <span class="xs badge-danger  rounded circle position-absolute" style="top:4px;right:7px">9</span>
-                <i class="icon si-bell-r"></i>
-                <div class="menu lg  p-2">
-                <p class="alert bg-transparent pe-2">
-                   <span class="t-text">
-                    <i class="icon fs-20 si-alert-circle text-danger"></i>
-                        <span>
-                            شما <strong class="text-danger">3</strong> تسک اورژانسی و <strong class="text-danger">7</strong> تسک عقب افتاده دارید.
-                       لطفا آنها را با اولویت پیگیری کنید.
-                        </span>
-                   </span>
-                </p>
-                </div>
-            </button>
+
+            @if(($emergencyTasksCount + $delayedTasksCount) > 0 )
+                <button class="btn-circle transparent position-relative dropdown left ">
+                    <span class="xs badge-danger  rounded circle position-absolute"
+                          style="top:4px;right:7px">{{ $emergencyTasksCount + $delayedTasksCount }}</span>
+                    <i class="icon si-bell-r"></i>
+                    <div class="menu lg  p-2">
+                        <p class="alert bg-transparent pe-2">
+                           <span class="t-text">
+                            <i class="icon fs-20 si-alert-circle text-danger"></i>
+                                <span>
+                                    شما <strong class="text-danger">{{ $emergencyTasksCount }}</strong> تسک اورژانسی و <strong
+                                        class="text-danger">{{ $delayedTasksCount }}</strong> تسک عقب افتاده دارید.
+                               لطفا آنها را با اولویت پیگیری کنید.
+                                </span>
+                           </span>
+                        </p>
+                    </div>
+                </button>
+            @endif
 
             <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
                href="{{ safe_route('bpms.workflow.timeline', $workflow->type) }}"></a>
