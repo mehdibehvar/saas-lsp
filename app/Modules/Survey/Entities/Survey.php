@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\Survey\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
 use App\Modules\Survey\Enums\SurveyItemType;
 use App\Modules\Survey\Enums\SurveyStatus;
@@ -26,9 +28,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Survey extends BaseModel
+class Survey extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
+    use InteractsWithCoreMedia;
 
     protected $guarded = ['id'];
     protected $casts   = [

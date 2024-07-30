@@ -3,6 +3,8 @@
 namespace App\Modules\Survey\Http\Controllers\Admin;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Controllers\Controller;
 use App\Modules\Survey\DTOs\Admin\CreateSurveyItemDTO;
 use App\Modules\Survey\DTOs\Admin\UpdateSurveyItemDTO;
@@ -32,6 +34,17 @@ class SurveyItemController extends Controller
         $surveyItem = new SurveyItem($createSurveyItemDTO->getCreationData());
         $survey->items()->save($surveyItem);
         $this->storeOption($survey, $surveyItem, $createSurveyItemDTO);
+
+        if ($storeSurveyItemValidator->get('unique_id')) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $storeSurveyItemValidator->get('unique_id'),
+                    entityId: $surveyItem->id,
+                    entityType: $surveyItem->getMorphClass(),
+                )
+            );
+        }
 
         return JsonResponse::success('سوال با موفقیت ذخیره شد', [
             'id' => $surveyItem->id,
