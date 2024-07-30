@@ -15,7 +15,6 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Modules\LMS\Product\Http\Controllers\CareerPathController;
 use App\Modules\LMS\Product\Http\Controllers\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\ProductOpusController;
 use Illuminate\Support\Facades\Route;
@@ -88,12 +87,6 @@ Route::prefix('lms/product')->name('lms.product.')->group(static function (): vo
     Route::get('get-for-select', [ProductController::class, 'getForSelect'])
         ->name('getForSelect')
     ;
-});
-
-Route::prefix('lms/career-path')->name('lms.career-path.')->group(static function (): void {
-    Route::get('list', [CareerPathController::class, 'index'])->name('list');
-    Route::get('add', [CareerPathController::class, 'add'])->name('add');
-    Route::get('{careerPath:id}/edit', [CareerPathController::class, 'edit'])->name('edit');
 });
 
 Route::prefix('lms/opus')->name('lms.opus.')->group(static function (): void {
