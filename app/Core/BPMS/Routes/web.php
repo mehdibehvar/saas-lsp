@@ -19,7 +19,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Http\Controllers\API\EditWorkflowController;
+use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
@@ -184,12 +184,12 @@ Route::prefix('core/bpms/workflow')
 Route::prefix('core/bpms/variable/{workflow:id}')
     ->name('bpms.variable.')
     ->group(static function (): void {
-        Route::post('add', [WorkflowVariableController::class, 'createOrUpdate'])
+        Route::post('add', [WorkflowVariableController::class, 'create'])
             ->can('update', Workflow::class . ',workflow')
             ->name('store')
         ;
 
-        Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'createOrUpdate'])
+        Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'update'])
             ->can('update', Workflow::class . ',workflow')
             ->name('update')
         ;

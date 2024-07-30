@@ -6,6 +6,7 @@ use App\Core\BPMS\Database\Factories\WorkflowVariableFactory;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\JsonEncodingException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
