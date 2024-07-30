@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
+use Illuminate\Validation\Rule;
 
-class WorkflowVariableValidator extends EntityValidator
+class CreateWorkflowVariableRequest extends BaseRequest
 {
     public function rules(): array
     {
@@ -20,10 +21,22 @@ class WorkflowVariableValidator extends EntityValidator
             'state_id' => 'nullable|in:' . implode(',', $workflow->states->pluck('id')->toArray()),
             'description' => 'nullable|string',
             'payload' => 'nullable|array',
+            'payload.choices' => [
+                'nullable',
+                Rule::requiredIf(fn () => $this->get('type') === WorkflowVariablesType::Select->value),
+            ],
             'direction' => 'nullable|in:ltr,rtl',
             'display_in_client_form' => 'nullable|in:on',
             'is_key' => 'nullable|in:on',
             'is_required' => 'nullable|in:on',
+        ];
+    }
+
+
+    public function messages(): array
+    {
+        return [
+            'payload.choices.required' => 'موارد قابل انتخاب را مشخص کنید',
         ];
     }
 }
