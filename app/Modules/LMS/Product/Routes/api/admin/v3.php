@@ -15,8 +15,6 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\CareerPathController;
-use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\CareerPathItemController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\ProductController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\ProductItemController;
 use App\Modules\LMS\Product\Http\Controllers\API\V3\Admin\ProductOpusController;
@@ -39,24 +37,6 @@ Route::prefix('product-item')->name('product-item.')->middleware('auth:api')->gr
     Route::post('/', [ProductItemController::class, 'store'])->name('store');
     Route::put('/{id}', [ProductItemController::class, 'update'])->name('update');
     Route::delete('/{id}', [ProductItemController::class, 'delete'])->name('delete');
-});
-Route::prefix('career-path-item')->name('career-path-item.')->middleware('auth:api')->group(static function (): void {
-    Route::get('/', [CareerPathItemController::class, 'index'])->name('index');
-    Route::get('/{id}', [CareerPathItemController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [CareerPathItemController::class, 'keyValList'])->name('keyValList');
-    Route::patch('/{id}', [CareerPathItemController::class, 'signal'])->name('signal');
-    Route::post('/', [CareerPathItemController::class, 'store'])->name('store');
-    Route::put('/{id}', [CareerPathItemController::class, 'update'])->name('update');
-    Route::delete('/{id}', [CareerPathItemController::class, 'delete'])->name('delete');
-});
-Route::prefix('career-path')->name('career-path.')->middleware('auth:api')->group(static function (): void {
-    Route::get('/', [CareerPathController::class, 'index'])->name('index');
-    Route::get('/{id}', [CareerPathController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [CareerPathController::class, 'keyValList'])->name('keyValList');
-    Route::patch('/{id}', [CareerPathController::class, 'signal'])->name('signal');
-    Route::post('/', [CareerPathController::class, 'store'])->name('store');
-    Route::put('/{id}', [CareerPathController::class, 'update'])->name('update');
-    Route::delete('/{id}', [CareerPathController::class, 'delete'])->name('delete');
 });
 
 Route::prefix('opus')->name('opus.')->middleware('auth:api')->group(static function (): void {

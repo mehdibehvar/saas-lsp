@@ -256,13 +256,6 @@ class MenuService
                         'module'     => 'product',
                         'min_access' => RoleLevel::Supervisor,
                     ],
-                    $this->lmsSuperType > 0 ? [
-                        'title'      => 'مسیر شغلی',
-                        'icon'       => 'si-route-r',
-                        'url'        => safe_route('lms.career-path.list'),
-                        'module'     => 'product',
-                        'min_access' => RoleLevel::Supervisor,
-                    ] : [],
                     [
                         'title'      => 'دانشجویان',
                         'icon'       => 'si-user-square-r',
