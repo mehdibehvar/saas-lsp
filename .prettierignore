@@ -1,0 +1,3 @@
+storage/debugbar/**/*.json
+resources/assets/js/plugins/**/*.js
+resources/assets/js/plugins/**/*.css

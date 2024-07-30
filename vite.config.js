@@ -1,8 +1,8 @@
-import { defineConfig } from "vite";
-import laravel from "laravel-vite-plugin";
-import vue from "@vitejs/plugin-vue";
-import CompressionPlugin from "vite-plugin-compression";
-import ckeditor5 from "@ckeditor/vite-plugin-ckeditor5";
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import vue from '@vitejs/plugin-vue';
+import CompressionPlugin from 'vite-plugin-compression';
+import ckeditor5 from '@ckeditor/vite-plugin-ckeditor5';
 import {
     appCssInputs,
     appJsInputs,
@@ -10,13 +10,15 @@ import {
     forClientsInputs,
     pagesInputs,
     pluginsCssInputs,
-    pluginsJsInputs,
-} from "./vite-inputs";
-import path from "path";
-import dotenv from "dotenv";
-
-// Load environment variables from .env file and put them in proccess.env
-dotenv.config();
+    pluginsJsInputs
+} from './vite-inputs';
+import path from 'path';
+import dotenv from 'dotenv';
+import fs from 'fs';
+// مسیر فایل env لاراول را مشخص کنید
+const envPath = path.resolve(__dirname, './.env');
+// خواندن و پارس کردن فایل env
+const envConfig = dotenv.parse(fs.readFileSync(envPath));
 
 export default defineConfig({
     plugins: [
@@ -43,7 +45,7 @@ export default defineConfig({
             ext: ".gz", // Set the extension for compressed files
             algorithm: "gzip",
             threshold: 307200, // Only compress files larger than 300kb
-            filter: "/.(js|mjs|json|css|html|png)$/i",
+            filter: '/\.(js|mjs|json|css|html|png)$/i'
         }),
     ],
     resolve: {
@@ -73,12 +75,12 @@ export default defineConfig({
     define: {
         "import.meta.env.APP_URL": process.env.APP_URL ? JSON.stringify(
             process.env.APP_URL
-        ):null,
+        ) : null,
         "import.meta.env.API_BASE_URL": process.env.API_BASE_URL ? JSON.stringify(
             process.env.API_BASE_URL
-        ):null,
+        ) : null,
         "import.meta.env.CLIENT_URL": process.env.CLIENT_URL ? JSON.stringify(
             process.env.CLIENT_URL
-        ):null,
+        ) : null,
     },
 });
