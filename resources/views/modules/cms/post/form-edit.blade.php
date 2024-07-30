@@ -331,8 +331,8 @@
     @include('Script::vue-uploader')
     @include('Script::date-picker')
     @include('Script::ckeditor')
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/cms/form-edit-post.js') }}"></script>
 @endsection
 @section('modals')
     @include('Component::action-modal')
-    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/cms/form-edit-post.js') }}"></script>
 @endsection
