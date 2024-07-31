@@ -155,7 +155,8 @@ const reloadCurrentTask = (data) => {
 
 const taskAfterFailedAction = (data) => {
     const response = data.response;
-    data.tag.find('#response-message').html('<div class="alert bg-danger" style="line-height:34px">' + response.message + '</div>');
+    data.tag.find('#response-message').html('<div class="alert bg-danger" '
+        + 'style="line-height:34px">' + (response.message.text ?? response.message) + '</div>');
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
