@@ -73,7 +73,7 @@ class ProductItemResourceCollection extends JsonResource
 
     private function getAttachmentsWithout(string ...$type): array
     {
-        $otherMedia = $this->media()->whereNotIn('collection_name', $type)->get();
+        $otherMedia = $this->media->whereNotIn('collection_name', $type);
 
         $otherMedia->map(function ($media) {
             $media->full_url = $media->getFullUrl();

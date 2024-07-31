@@ -21,7 +21,7 @@ class ProductEditorController extends Controller
 {
     public function rich(Request $request, Product $product)
     {
-        $allItems = $this->getAllItemsAsFlat($product, [], false, ['attachments']);
+        $allItems = $this->getAllItemsAsFlat($product, false, ['media']);
         $allItems['items_type'] = ProductItemType::casesWithName();
         $allItems['items_type_in_persian'] = [
             ProductItemType::Video->toPersian() => ProductItemType::Video->value,
@@ -369,7 +369,7 @@ class ProductEditorController extends Controller
         return $items;
     }
 
-    public function getAllItemsAsFlat(Product $product, array $types = [], $justPublished = false, array $with = [], $withStats = true): array
+    public function getAllItemsAsFlat(Product $product, $justPublished = false, array $with = [], $withStats = true): array
     {
         $stats = [];
         if ($withStats) {
@@ -407,9 +407,17 @@ class ProductEditorController extends Controller
                     $items = $items->get();
                 }
 
-                $item->items = $items->each(function ($item) use ($with, $product) {
-                    $item->chapter_url = $item->chapter_url;
-                    $item->item_url = $item->item_url;
+                $firstItemOfChapter = $items->first();
+
+                $item->items = $items->each(function ($item) use ($with, $product, $firstItemOfChapter) {
+
+                    $item->chapter_url = is_null($item->parent_id) ?
+                        route('course.chapter', [$product->slug, $item->id]) :
+                        route('course.chapter', [$product->slug, $item->parent_id]);
+                    $item->item_url = is_null($item->parent_id)
+                        ? route('course.item', [$product->slug, $item->id, $firstItemOfChapter?->id])
+                        : route('course.item', [$product->slug, $item->parent_id, $item->id]);
+
                     $item->watch_item_link = route('course.item', [$product->slug, $item->parent_id, $item->id]);
                     $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
                     if (!empty($with) and !is_null($with)) {

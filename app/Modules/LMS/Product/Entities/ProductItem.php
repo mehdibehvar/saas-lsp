@@ -396,22 +396,6 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return (int)($payload['attachment_duration_sum'] ?? 0);
     }
 
-    public function getChapterUrlAttribute(): string
-    {
-        if (null === $this->parent_id) {
-            return route('course.chapter', [$this->product->slug, $this->id]);
-        }
-
-        return route('course.chapter', [$this->product->slug, $this->parent_id]);
-    }
-
-    public function getItemUrlAttribute(): string
-    {
-        return is_null($this->parent_id)
-            ? route('course.item', [$this->product->slug, $this->id, $this->firstItemOfChapter()?->id])
-            : route('course.item', [$this->product->slug, $this->parent_id, $this->id]);
-    }
-
     /* Relations */
     public function scopePublished($query)
     {
