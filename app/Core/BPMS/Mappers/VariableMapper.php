@@ -40,7 +40,7 @@ class VariableMapper
         $variable->state_id = $variableData->stateId;
         $variable->type = $variableData->type;
         $variable->name_fa = $variableData->nameFa;
-        $variable->name_en = $variableData->nameFa;
+        $variable->name_en = $variableData->nameEn;
         $variable->validation = $variableData->validation;
         $variable->description = $variableData->description;
         $variable->payload = $variableData->payload;

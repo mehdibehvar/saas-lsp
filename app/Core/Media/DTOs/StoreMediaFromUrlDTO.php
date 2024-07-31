@@ -23,7 +23,12 @@ class StoreMediaFromUrlDTO
         private readonly int $entityId,
         private readonly string $entityType,
         private readonly string $fileUrl,
+        private readonly ?string $title = null,
+        private readonly ?int $userId = null,
         private readonly ?string $collectionName = null,
+        private readonly string $status = 'active',
+        private readonly ?string $streamId = null,
+        private readonly ?string $streamType = null,
         private readonly bool $clearMedia = true
     ) {
     }
@@ -51,5 +56,30 @@ class StoreMediaFromUrlDTO
     public function getFileUrl(): string
     {
         return $this->fileUrl;
+    }
+
+    public function getTitle(): ?string
+    {
+        return $this->title;
+    }
+
+    public function getUserId(): ?int
+    {
+        return $this->userId;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getStreamId(): ?string
+    {
+        return $this->streamId;
+    }
+
+    public function getStreamType(): ?string
+    {
+        return $this->streamType;
     }
 }

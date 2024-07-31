@@ -38,10 +38,10 @@ class RouteServiceProvider extends ServiceProvider
     protected $qcNamespace = 'modules\LMS\QC\Http\Controllers';
 
     protected $mapRoutesModule = [
-        'Product' => ['v3'],
+        'Product'    => ['v3'],
         'Enrollment' => ['v3'],
-        'QC' => ['v3'],
-        'Faculty' => ['v3'],
+        'QC'         => ['v3'],
+        'Faculty'    => ['v3'],
     ];
 
     /**
@@ -107,13 +107,7 @@ class RouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->namespace($this->productNamesapce)
-            ->group(module_path('LMS', 'Product/Routes/api/v1/product.php'))
-        ;
-
-        Route::prefix('api/v1')
-            ->middleware('api')
-            ->namespace($this->productNamesapce)
-            ->group(module_path('LMS', 'Product/Routes/api/v1/career_path.php'))
+            ->group(module_path('LMS', 'Product/Routes/api/v1.php'))
         ;
 
         Route::prefix('api')
@@ -137,7 +131,6 @@ class RouteServiceProvider extends ServiceProvider
         Route::prefix('api')
             ->middleware('api')
             ->namespace($this->sharedNamespace)
-            ->group(module_path('LMS', 'Shared/Routes/web.php'))
-        ;
+            ->group(module_path('LMS', 'Shared/Routes/web.php'));
     }
 }

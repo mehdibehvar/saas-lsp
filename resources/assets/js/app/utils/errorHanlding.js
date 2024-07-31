@@ -30,7 +30,7 @@ export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     if (fnName && window[fnName]) {
         window[fnName]({
             tag: ajaxForm.form,
-            response: response.response.data ?? response,
+            response: response?.response?.data ?? response,
         });
     }
 

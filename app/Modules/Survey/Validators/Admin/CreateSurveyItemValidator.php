@@ -21,6 +21,7 @@ class CreateSurveyItemValidator extends EntityValidator
             'validation_rules' => ['required', 'array'],
             'payload' => 'required|array',
             'payload.cta_btn_text' => 'required|string|max:50',
+            'unique_id' => 'string|size:32'
         ];
         if ($type == SurveyItemType::ShortText->value ||
             $type == SurveyItemType::LongText->value ||

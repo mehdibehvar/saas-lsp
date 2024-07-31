@@ -23,9 +23,8 @@
                     <input type="text" v-model="fields.title" name="title">
                 </div>
                 <div class="editor-box">
-                    <ckeditor dir="rtl" v-if="showEditor" :editor="editor"
-                              v-model="fields.description"
-                              :config="editorConfig"></ckeditor>
+                    <VueCkeditor v-show="showEditor" :entity-id="productId" entity-type="lms_products"
+                        @update:description="updateDescription"></VueCkeditor>
                 </div>
             </div>
             <div class="footer">
@@ -36,9 +35,16 @@
 </template>
 
 <script>
-import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+import { editor, editorConfig } from "@/../assets/js/plugins/ckeditor/init-ckeditor";
+import VueCkeditor from "../../../../../../components/vue/common/VueCkeditor.vue";
 
 export default {
+    props: {
+        productId: String,
+    },
+    components: {
+        VueCkeditor,
+  },
     data() {
         return this.initialState();
     },
@@ -71,7 +77,7 @@ export default {
             let parentData = self.$parent.$data;
             parentData.isLoading = true;
             if (this.actionForm === 'edit') {
-                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, {...this.fields}, {
+                axios.put(`/api/v1/lms/product-item/${self.fields.id}/update`, { ...this.fields }, {
                     headers: {
                         'Authorization': `Bearer ${parentData.authToken}`
                     }
@@ -96,7 +102,7 @@ export default {
             }
 
 
-            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, {...this.fields}, {
+            axios.post(`/api/v1/lms/product/${self.$parent.$props.productId}/chapter`, { ...this.fields }, {
                 headers: {
                     'Authorization': `Bearer ${parentData.authToken}`
                 }
@@ -130,7 +136,10 @@ export default {
             this.actionForm = 'edit';
             Object.assign(this.$data.fields, fields);
             this.wrapperIndex = wrapperIndex;
-        }
+        },
+        updateDescription(newDescription) {
+            this.fields.description = newDescription;
+        },
     }
 }
 </script>

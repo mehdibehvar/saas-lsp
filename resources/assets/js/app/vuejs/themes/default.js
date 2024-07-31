@@ -53,7 +53,7 @@ const app = createApp({
         "v-widget-manager": defineAsyncComponent(() =>
             import("@/modules/dashboard/js/WidgetManager.vue")
         ),
-        "v-ckeditor": defineAsyncComponent(() => import("@/ckeditor.vue")),
+        "v-ckeditor": defineAsyncComponent(() => import("@/components/vue/common/VueCkeditor.vue")),
         "v-lottory": defineAsyncComponent(() => import("@/Lottory.vue")),
         "v-tab-content": defineAsyncComponent(() =>
             import("@/components/vue/tab-content/TabContent.vue")

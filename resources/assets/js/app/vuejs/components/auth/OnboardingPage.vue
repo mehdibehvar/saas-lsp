@@ -10,6 +10,7 @@ import {
 } from "../../../utilities/httpClient/httpClient";
 import OnboardingForm from "./OnboardingForm.vue";
 import { useAuthStore } from "../../stores/authStore";
+import ErrorMsg from "./common/ErrorMsg.vue";
 
 defineComponent({
     components: {
@@ -24,6 +25,7 @@ const authStore = useAuthStore();
 
 ////refs////
 const isLoading = ref(false);
+const showErrorMsg = ref(false);
 const currentVerifideField = ref('');
 const authSetting = ref({
     registrationFields: {},
@@ -45,12 +47,11 @@ const getAuthSetting = async () => {
             userInfo.value = userInfoRes.result;
             isLoading.value = false;
         } else {
-            // toast('خطایی رخ داده', 'danger');
             isLoading.value = false;
+            showErrorMsg.value=true;
         }
     } catch (error) {
         isLoading.value = false;
-        toast('خطایی رخ داده', 'danger');
         console.log(error);
     }
 };
@@ -85,8 +86,10 @@ onBeforeMount(() => {
                             </div>
                         </a>
                     </div>
+                    <ErrorMsg v-if="showErrorMsg"></ErrorMsg>
+
                     <!-- /////onboarding card -->
-                    <div class="content pt-0">
+                    <div v-else class="content pt-0">
                         <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
                             :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
                         <div v-if="!isLoading">
