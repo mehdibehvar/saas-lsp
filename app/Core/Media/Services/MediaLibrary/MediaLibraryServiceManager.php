@@ -135,7 +135,7 @@ class MediaLibraryServiceManager implements MediaService
             collectionName: $DTO->getCollectionName(),
             status: $DTO->getStatus(),
             streamId: $DTO->getStreamId(),
-            streamType: $DTO->getStreamType(),
+            streamService: $DTO->getStreamService(),
         ));
 
         return $this->show($media->uuid);
@@ -168,7 +168,7 @@ class MediaLibraryServiceManager implements MediaService
                 collectionName: $attachment['collection_name'],
                 status: $attachment['status'],
                 streamId: $attachment['stream_id'],
-                streamType: $attachment['stream_type'],
+                streamService: $attachment['stream_service'],
             ));
         }
 
@@ -413,7 +413,7 @@ class MediaLibraryServiceManager implements MediaService
             $media->update([
                 'title' => html_anti_xss($attachment->getTitle()),
                 'stream_id' => $attachment->getStreamId(),
-                'stream_service' => $attachment->getStreamType(),
+                'stream_service' => $attachment->getStreamService(),
                 'status' => $attachment->getStatus(),
                 'user_id' => $attachment->getUserId(),
             ]);

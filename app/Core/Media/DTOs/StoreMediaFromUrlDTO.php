@@ -20,16 +20,16 @@ namespace App\Core\Media\DTOs;
 class StoreMediaFromUrlDTO
 {
     public function __construct(
-        private readonly int $entityId,
-        private readonly string $entityType,
-        private readonly string $fileUrl,
+        private readonly int     $entityId,
+        private readonly string  $entityType,
+        private readonly string  $fileUrl,
         private readonly ?string $title = null,
-        private readonly ?int $userId = null,
+        private readonly ?int    $userId = null,
         private readonly ?string $collectionName = null,
-        private readonly string $status = 'active',
+        private readonly string  $status = 'active',
         private readonly ?string $streamId = null,
-        private readonly ?string $streamType = null,
-        private readonly bool $clearMedia = true
+        private readonly ?string $streamService = null,
+        private readonly bool    $clearMedia = true
     ) {
     }
 
@@ -78,8 +78,8 @@ class StoreMediaFromUrlDTO
         return $this->streamId;
     }
 
-    public function getStreamType(): ?string
+    public function getStreamService(): ?string
     {
-        return $this->streamType;
+        return $this->streamService;
     }
 }
