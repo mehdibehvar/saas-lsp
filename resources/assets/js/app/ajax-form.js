@@ -18,7 +18,9 @@ class AjaxForm {
             this.reset();
             this.beforeFilesUploadHandler();
 
-            const uploadedFiles = await this.uploadFiles().catch((error)=>this.onFailedFileUploadHandler(error));
+            const uploadedFiles = await this.uploadFiles().catch((error) =>
+                this.onFailedFileUploadHandler(error)
+            );
 
             this.afterFilesUploadHandler();
             await this.submitToServer(uploadedFiles);
@@ -28,7 +30,9 @@ class AjaxForm {
     }
 
     selectedFiles() {
-        const matchedFiles = this.form.find('input[type="file"]:not([upload="false"])');
+        const matchedFiles = this.form.find(
+            'input[type="file"]:not([upload="false"])'
+        );
         const files = {};
         Object.keys(matchedFiles).forEach(function (key) {
             if (!isNaN(parseInt(key))) {
@@ -57,13 +61,13 @@ class AjaxForm {
                         toast(response.data.data.message);
                         resolve({
                             name: fileName,
-                            response:JSON.stringify(response.data.data),
+                            response: JSON.stringify(response.data.data),
                         });
                     });
                     attachment.onError(function (response) {
                         reject({
                             name: fileName,
-                            response:JSON.stringify(response.data),
+                            response: JSON.stringify(response.data),
                         });
                     });
                     attachment.upload(files[fileName]);
@@ -73,7 +77,6 @@ class AjaxForm {
     }
 
     async submitToServer(files) {
-        const _this = this;
         const formPayload = new FormData(this.form[0]);
         if (files === undefined) {
             return;
@@ -83,11 +86,15 @@ class AjaxForm {
                 formPayload.set(file.name, file.response);
             }
         });
-
         try {
             const method = this.form.attr("method");
             const url = this.form.attr("action");
-            const response = await request(method, url, formPayload, {});
+            let headers = {};
+            if (this.form.attr('enctype') === "multipart/form-data"
+                && this.form.find('input[type="file"][upload="false"]').length > 0) {
+                headers = {"Content-Type": "multipart/form-data"};
+            }
+            const response = await request(method, url, formPayload, {headers: headers});
             if (response.status) {
                 this.onSuccessHandler(response);
             } else {
@@ -141,5 +148,14 @@ $(function () {
     $(document).on("change", "[data-jsc=ajax-form-onChange]", function (e) {
         e.preventDefault();
         $(this).trigger("submit");
+    });
+    const onchangeFormCheckBox = $("[data-jsc=ajax-form-onChange]").find(
+        'input[type="checkbox"]'
+    );
+    onchangeFormCheckBox.on("change", function () {
+        const hiddenInputVal = this.checked == true ? 1 : 0;
+        $(this)
+            .prev('input[type="hidden"]:not([name="_token"]')
+            .val(hiddenInputVal);
     });
 });

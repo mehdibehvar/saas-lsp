@@ -68,12 +68,13 @@ class CreateShortLink implements ShouldQueue
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        return (new LinkData(EventsUtility::getUrl($entity)))
-            ->setSlug(EventsUtility::getSlug($entity))
-            ->setEntityType($entity->getMorphClass())
-            ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+        $dto = new LinkData(EventsUtility::getUrl($entity));
+        $dto->slug = EventsUtility::getSlug($entity);
+        $dto->entityType = $entity->getMorphClass();
+        $dto->entityId = $entity->getKey();
+        $dto->domainId = $defaultDomain?->id;
+
+        return $dto;
     }
 
     private function validateEvent($event): void

@@ -66,7 +66,7 @@ class SuperTypeController
         $payload['color'] = $validator->get('color');
         $payload['icon']  = $validator->get('icon');
 
-        $superType->creator_id  = Auth::user()->id;
+        $superType->creator_id  = Auth::id();
         $superType->name_en     = $data['name_en'];
         $superType->name_fa     = $data['name_fa'];
         $superType->entity_type = $data['entity_type'];

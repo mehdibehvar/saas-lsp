@@ -20,7 +20,6 @@ namespace App\Core\Brand\Http\Controllers\API\V3\Client;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Http\Controllers\BaseClientAPIController;
-use Illuminate\Http\JsonResponse;
 
 class BrandController extends BaseClientAPIController
 {

@@ -38,7 +38,7 @@
                                     class="title">{{ config('services.video_streaming.provider') }}</span>
                                 </div>
                             </a>
-                        @endif
+                        @endifz
                     </div>
                     {{--متادیتا--}}
                     @relativeInclude('partials._course_metadata_form', compact('product','meta'))
@@ -81,7 +81,7 @@
                                                 <v-uploader
                                                     :simple-uploader="true"
                                                     entity-id="{{$product->id}}"
-                                                    entity-type="lms_products"
+                                                    entity-type="{{ $product->getMorphClass() }}"
                                                     collection-name="icon"
                                                     clear-media="0"
                                                 ></v-uploader>
@@ -117,7 +117,7 @@
                                                 <v-uploader
                                                     :simple-uploader="true"
                                                     entity-id="{{$product->id}}"
-                                                    entity-type="lms_products"
+                                                    entity-type="{{ $product->getMorphClass() }}"
                                                     collection-name="icon_multiple_color"
                                                     clear-media="0"
                                                 ></v-uploader>

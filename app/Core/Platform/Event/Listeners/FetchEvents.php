@@ -73,7 +73,7 @@ class FetchEvents
             $reflection = (new ReflectionClass($class));
 
             return $reflection->implementsInterface($interface) && ! $reflection->isAbstract();
-        }catch (Exception | ReflectionException $e) {
+        } catch (Exception | ReflectionException $e) {
             return false;
         }
     }
@@ -90,7 +90,8 @@ class FetchEvents
 
         foreach ($reflection as $param) {
             $type = $param->getType();
-            if (! class_exists($type->getName())) {
+            if (! class_exists($type->getName()
+               && ! is_subclass_of($type->getName(), \UnitEnum::class))) {
                 continue;
             }
             $obj = resolve($type->getName());

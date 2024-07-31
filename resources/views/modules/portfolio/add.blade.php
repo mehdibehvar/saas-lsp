@@ -177,7 +177,6 @@
                                  collection-name="video">
                                  >
                                </v-uploader>
-                               <input type="hidden" name="unique_id" value="{{  $unique_id }}">
                             </div>
                         </div>
                     </div>

@@ -18,6 +18,8 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Entities;
 
 use App\Core\CustomStatus\Entities\CustomStatus;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -26,8 +28,10 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\Shop\Enums\OrderPaymentStatus;
 use App\Modules\Shop\Enums\OrderShipmentMethod;
 
-class Order extends BaseModel
+class Order extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
+
     protected $table = 'shop_orders';
 
     protected $guarded = ['id'];

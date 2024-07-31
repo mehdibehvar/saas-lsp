@@ -1,7 +1,11 @@
 <div class="col-lg-8">
     <textarea name="question" class="editor" placeholder="متن سوال"
-              data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-              data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
+              @isset($question)
+                  data-et="{{ $question->getMorphClass() }}" data-ei="{{ $question->id }}"
+              @else
+                  data-unique_id="{{ $uniqueId }}"
+              @endisset
+             >{!! $question->question ?? '' !!}</textarea>
 </div>
 
 <div class="col-lg-4">
@@ -10,7 +14,7 @@
         <div class="col-12">
             <div class="input-group">
                 <label>تنظیم بازه طیف</label>
-                <input type="number" class="max_range_ratingbar" name="payload[max_range]" min="3" max="10"
+                <input type="number" data-min-max-number class="max_range_ratingbar" name="payload[max_range]" min="3" max="10"
                        value="{{ $question->payload['max_range'] ?? 10 }}">
             </div>
         </div>

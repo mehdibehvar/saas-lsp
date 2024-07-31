@@ -1,55 +1,50 @@
 import {AUTH_TAB_CONTENT, ERROR_RENDER_MESSAGE, checkVThree} from "./consts";
 import {toast} from "../toast";
 import {findTargetTag} from "./successHandling";
-import {dumpErrors, handleWizard} from "./helpers";
+import {dumpErrors, handleWizard, redirectTo} from "./helpers";
 
 export const handleErrorAjaxForm = (ajaxForm, response, isVThree) => {
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
     ajaxForm.form.find(".upload-progress").remove();
     ajaxForm.reset();
 
-    if (ajaxForm.form.data('after-success') === 'wizard' && AUTH_TAB_CONTENT && response.status === 423) {
-        const registerTab = AUTH_TAB_CONTENT.find('.item.left');
-        AUTH_TAB_CONTENT.find("[type=button]").removeClass("spinner-left");
-        registerTab.trigger('click');
-        dumpErrors(response.response.data);
+    if (ajaxForm.form.data('after-success') == 'wizard' && response.response.status == 422) {
+        dumpErrors(response);
         return;
     }
-
     if (ajaxForm.form.data('stable') === true) {
         return;
     }
 
-    ajaxForm.form.closest(".wizard-item").hide().fadeOut();
-    const wizard = $(ajaxForm.form.attr("data-wizard"));
-    $(wizard).hide().fadeIn()
-        .css('display', "-webkit-flex")
-        .css('display', "flex");
+    if (ajaxForm.form.attr("data-wizard") !== undefined) {
+        ajaxForm.form.closest(".wizard-item").hide().fadeOut();
+        $(ajaxForm.form.attr("data-wizard"))
+            .hide()
+            .fadeIn()
+            .css('display', "-webkit-flex")
+            .css('display', "flex");
+    }
+
 
     const fnName = ajaxForm.form.data("after-failed");
     if (fnName && window[fnName]) {
         window[fnName]({
             tag: ajaxForm.form,
-            response: response.response.data ?? response,
+            response: response?.response?.data ?? response,
         });
     }
 
     if (ajaxForm.form.data('action') === 'refresh') {
-        let backUrl = isVThree ? response.backUrl : response.data.backUrl;
-        setTimeout(() => location.replace(backUrl), 700);
+        redirectTo(ajaxForm.form, response);
         return;
     }
 
     if (ajaxForm.form.data('action') === 'replace') {
-        toast(ERROR_RENDER_MESSAGE, "danger");
+        dumpErrors(ERROR_RENDER_MESSAGE);
         return;
     }
 
-    if (isVThree) {
-        dumpErrors(response);
-    } else {
-        dumpErrors(response.response.data);
-    }
+    dumpErrors(response);
     ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
 };
 
@@ -61,6 +56,8 @@ export const handleErrorAjaxRequest = (tag, response) => {
 
     if (tag.data("after-success") === 'wizard') {
         handleWizard(tag);
+        dumpErrors(response);
+        return
     }
 
     let fnName = tag.data("after-failed");
@@ -78,7 +75,7 @@ export const handleErrorAjaxRequest = (tag, response) => {
         setTimeout(() => location.replace(response.data.backUrl), 700);
     }
 
-    if (data.action == "replace") {
+    if (tag.data("after-success") === 'replace') {
         dumpErrors(ERROR_RENDER_MESSAGE);
         return;
     }

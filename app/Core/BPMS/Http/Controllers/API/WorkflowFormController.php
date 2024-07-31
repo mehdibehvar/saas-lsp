@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -28,6 +28,7 @@ use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\WorkflowFormValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\General\Utilities\StringUtility;
 use Illuminate\Http\Request;
 
 class WorkflowFormController
@@ -45,15 +46,10 @@ class WorkflowFormController
 
     public function store(Workflow $workflow, Request $request, Task $task)
     {
-        $validator = WorkflowFormValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-        $mobile = (string) $validator->get('mobile');
-        $user   = TaskUtility::findUser(
-            $mobile,
-            $validator->get('email'),
-        );
+        $validator = WorkflowFormValidator::validateOrFail($request->all());
+        $mobile    = StringUtility::transformMobile($validator->get('mobile'));
+        $user      = TaskUtility::findUser($mobile, $validator->get('email'));
+
         $taskData                 = new TaskDTO($validator->get('full_name'), $mobile);
         $taskData->email          = $validator->get('email');
         $taskData->userId         = $user?->id;
@@ -61,13 +57,14 @@ class WorkflowFormController
         $taskData->entityId       = $validator->get('entity_id');
         $taskData->variableValues = $validator->get('variable_values');
         $taskData->description    = html_anti_xss($validator->get('description', ''));
-        $taskData->payload = new TaskPayloadObject(
+        $taskData->payload        = new TaskPayloadObject(
             $validator->get('source', 'فرم مشاوره محصولات آموزشی'),
             $validator->get('time2call')
         );
 
         $task = resolve(TaskManager::class)
-            ->prepare($workflow, $taskData, $task);
+            ->prepare($workflow, $taskData, $task)
+        ;
         $task->save();
         event(new CreatedTask($task));
         AutomaticTaskDispatcher::dispatch($task);

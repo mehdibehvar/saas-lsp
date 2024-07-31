@@ -29,7 +29,9 @@ class KavenegarStrategy implements SmsStrategy
 
     public function __construct()
     {
-        $this->apiKey        = config('services.sms.api_key');
+        // TODO: read api key from config
+        //$this->apiKey        = config('services.sms.api_key');
+        $this->apiKey        = setting('_env_sms_api_key');
         $this->senderNumber  = config('services.sms.sender');
         $this->templateToken = config('services.sms.pattern');
         $this->api           = new KavenegarApi($this->apiKey);
@@ -64,6 +66,16 @@ class KavenegarStrategy implements SmsStrategy
     public function latestUnseenReceived(int $count): array
     {
         $data = $this->api->Receive($this->senderNumber, isread: 0);
+        if (null === $data) {
+            return [];
+        }
+
+        return KavenegarCollectionDTO::fromArray($data)->take($count)->toArray();
+    }
+
+    public function latestReceived(int $count): array
+    {
+        $data = $this->api->Receive($this->senderNumber, isread: 1);
         if (null === $data) {
             return [];
         }

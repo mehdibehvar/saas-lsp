@@ -12,7 +12,9 @@
                     <div class="input-group">
                         <label>رویداد</label>
                         <select name="event" id="event" data-jsc="ajax-request-onChange" class="select2"
-                                data-after-success="replace" data-target="#notificationConditionForm"
+                                data-after-success="closure"
+                                data-fn="updateNotificationContent"
+                                data-target="#notificationConditionForm"
                                 data-ajax_request='{"route":"{{ safe_route('core.eventNotification.updateForm') }}"}'>
                             <option value="">انتخاب رویداد</option>
                             @foreach($events as $id => $name_fa)

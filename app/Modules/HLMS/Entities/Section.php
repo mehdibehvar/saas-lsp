@@ -3,6 +3,8 @@
 namespace App\Modules\HLMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Traits\HasQuiz;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\SectionFactory;
@@ -31,9 +33,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read User $creator
  * @property-read Collection|UserSection[] $userSections
  */
-class Section extends BaseModel
+class Section extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, SoftDeletes, HasQuiz, HasAttachment;
+    use HasFactory;
+    use SoftDeletes;
+    use HasQuiz;
+    use HasAttachment;
+    use InteractsWithCoreMedia;
 
     protected $table = 'hlms_sections';
 

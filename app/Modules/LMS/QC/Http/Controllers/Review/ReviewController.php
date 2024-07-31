@@ -25,8 +25,10 @@ class ReviewController extends Controller
         $reviewsFilter = new ReviewFilter();
         $reviewQuery = $reviewsFilter
             ->with(['user', 'entity' => function (MorphTo $morphTo) {
-                $morphTo->morphWith([
-                    ProductItem::class => ['product'],
+                $morphTo->constrain([
+                    $morphTo->getModel()->mapMorphClass('lms_product_items') => function ($query) {
+                        $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
+                    },
                 ]);
             }])
             ->search($request->get('s'))

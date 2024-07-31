@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Cart\Entities\ValueObjects;
 
@@ -9,8 +22,6 @@ use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\LMS\Product\Entities\Product as LmsProduct;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Survey\Entities\SurveyItem;
-use App\Modules\Survey\Enums\SurveyItemType;
-use Illuminate\Database\Eloquent\Collection;
 
 class MustHaveEntities
 {
@@ -19,17 +30,17 @@ class MustHaveEntities
     ) {
     }
 
-    /* Construct name */
+    // Construct name
     public static function fromArray(?array $data): self
     {
-        if ($data === null) {
+        if (null === $data) {
             return self::empty();
         }
 
         $result = [];
         foreach ($data as $entity) {
-            [$entityType, $entityId] = explode(',', $entity);
-            if (! in_array($entityType, self::validEntityTypes(), true)) {
+            list($entityType, $entityId) = explode(',', $entity);
+            if (!\in_array($entityType, self::validEntityTypes(), true)) {
                 throw new LSPInvalidData('پارامتر ارسال شده معتبر نمی باشد.');
             }
             $result[$entityType][] = $entityId;
@@ -38,7 +49,7 @@ class MustHaveEntities
         return new self($result);
     }
 
-    /* Construct name */
+    // Construct name
     public static function empty(): self
     {
         return new self([]);
@@ -46,17 +57,16 @@ class MustHaveEntities
 
     public function isEmpty(): bool
     {
-        if (empty($this->entities())) {
+        $entities = $this->entities();
+        if (empty($entities)) {
             return true;
         }
 
-        foreach ($this->entities() as $ids) {
-            if (is_array($ids) && ! empty($ids)) {
-                return false;
-            }
-        }
+        $nonEmptyEntities = array_filter($entities, static function ($ids) {
+            return \is_array($ids) && !empty($ids);
+        });
 
-        return true;
+        return empty($nonEmptyEntities);
     }
 
     public function entities(): array

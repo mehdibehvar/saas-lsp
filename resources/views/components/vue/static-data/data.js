@@ -15,7 +15,7 @@ export const types = {
         'icon': 'si-paperclip-2-r',
         'placeholder': 'پیوست برای ',
         'accept': '',
-        'collectionName': "document"
+        'collectionName': "attachments"
     },
     'answer': {
         'icon': 'si-paperclip-2-r',

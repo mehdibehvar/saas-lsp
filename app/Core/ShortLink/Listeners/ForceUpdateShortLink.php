@@ -89,12 +89,13 @@ class ForceUpdateShortLink implements ShouldQueue
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        return (new LinkData($url))
-            ->setSlug(EventsUtility::getSlug($entity))
-            ->setEntityType($entity->getMorphClass())
-            ->setEntityId($entity->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+        $dto = new LinkData($url);
+        $dto->slug = EventsUtility::getSlug($entity);
+        $dto->entityType = $entity->getMorphClass();
+        $dto->entityId = $entity->getKey();
+        $dto->domainId = $defaultDomain?->id;
+
+        return $dto;
     }
 
     private function isEventInEntityList(BusinessEvent $event): bool

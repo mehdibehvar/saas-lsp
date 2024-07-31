@@ -41,7 +41,7 @@ class AnswerLog extends BaseModel
     {
         $answerLog = new self;
         $answerLog->answer_id = $answer->getKey();
-        $answerLog->user_id = Auth::user()->id ?? $answer->user_id;
+        $answerLog->user_id = Auth::id() ?? $answer->user_id;
         $answerLog->point = $answer->point;
         $answerLog->answer = $answer->answer;
         $answerLog->corrected_answer = $answer->corrected_answer;

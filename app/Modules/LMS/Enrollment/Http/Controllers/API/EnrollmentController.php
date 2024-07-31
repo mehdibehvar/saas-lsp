@@ -26,7 +26,7 @@ class EnrollmentController extends Controller
     public function __construct()
     {
         $this->enrollmentRichCollector = new EnrollmentRichCollector();
-        $this->userProductService = new UserProductService();
+        $this->userProductService      = new UserProductService();
     }
 
     public function rich(Request $request)
@@ -36,7 +36,7 @@ class EnrollmentController extends Controller
 
     public function list(Request $request)
     {
-        $apiDto = APIDTO::fromRequest($request);
+        $apiDto      = APIDTO::fromRequest($request);
         $enrollments = $apiDto->filterInstance(new EnrollmentFilter());
 
         if ($request->has('order_by')) {
@@ -50,9 +50,9 @@ class EnrollmentController extends Controller
 
     public function find(Request $request, $id)
     {
-        $apiDto = APIDTO::fromRequest($request);
+        $apiDto           = APIDTO::fromRequest($request);
         $enrollmentFilter = new EnrollmentFilter();
-        $enrollment = $enrollmentFilter
+        $enrollment       = $enrollmentFilter
             ->with($apiDto->getWith())
             ->cloneQuery()
             ->whereNull('refunded_at')
@@ -66,7 +66,7 @@ class EnrollmentController extends Controller
     {
         $enrollments = Enrollment::query()
             ->where('entity_type', (new Product())->getMorphClass())
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->whereNull('refunded_at')
             ->where('is_active', true)
             ->orderByDesc('last_log_date')
@@ -79,10 +79,11 @@ class EnrollmentController extends Controller
                         'items as published_items_count_without_chapters_and_headings' => function ($query) {
                             $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                                 ->whereNotNull('published_at');
-                        }
+                        },
                     ]);
                 },
-                'entity.publishedItems'
+                'entity.publishedItems',
+                'entity.media' //@TODO lms_products & lms_product_items already have media relations but if we use other relations, we should change this eager loading
             ]);
 
         UserEnrollmentsResource::collection($enrollments);
@@ -106,7 +107,11 @@ class EnrollmentController extends Controller
         }
 
         $product = $productItem->product;
-        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
+        if (null == $product) {
+            return JsonResponse::error('دوره مورد نظر در دسترس نیست!');
+        }
+
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if ($enrollment) {
             return JsonResponse::success('', [
                 'has_access' => true,
@@ -124,12 +129,12 @@ class EnrollmentController extends Controller
     {
         $enrollment = Enrollment::query()
             ->where('id', $id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->firstOrFail();
 
         $chapterService = (new ProductItemNavigationService());
-        $chapter = $chapterService->firstChapterOfProduct($enrollment->entity);
-        $course = $chapterService->firstCourseOfChapter($chapter);
+        $chapter        = $chapterService->firstChapterOfProduct($enrollment->entity);
+        $course         = $chapterService->firstCourseOfChapter($chapter);
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }
 
@@ -137,7 +142,7 @@ class EnrollmentController extends Controller
     {
         $enrollment = Enrollment::query()
             ->where('id', $id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->firstOrFail();
 
         $type = EnrollmentLogType::Completed;
@@ -146,7 +151,7 @@ class EnrollmentController extends Controller
         }
 
         $chapterService = (new ProductItemNavigationService());
-        $course = $chapterService->resumeCourse($enrollment, Auth::user(), $type);
+        $course         = $chapterService->resumeCourse($enrollment, Auth::user(), $type);
 
         return JsonResponse::success('', ($course?->toArray() ?? []));
     }

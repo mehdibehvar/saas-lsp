@@ -49,10 +49,13 @@
                                 <input type="text" name="title" class="ltr" v-model="fields.video" placeholder="url">
                             </div>
                         </div>
-                        <div class="col-12">
-                            <ckeditor dir="rtl" :editor="editor"
-                                      v-model="fields.content"
-                                      :config="editorConfig"></ckeditor>
+                        <div v-if="candidate" class="col-12">
+                            <VueCkeditor  :entity-id="candidate.id" entity-type="survey_candidates"
+                            @update:description="updateDescription"></VueCkeditor>
+                        </div>
+                        <div v-else class="col-12">
+                            <VueCkeditor   :unique-id="uniqueId"
+                            @update:description="updateDescription"></VueCkeditor>
                         </div>
                         <div class="row align-items-center">
                             <div class="col-12">
@@ -117,10 +120,11 @@ import {editor, editorConfig} from "@/../assets/js/plugins/ckeditor/init-ckedito
 import Loading from 'vue-loading-overlay';
 import 'vue-loading-overlay/dist/vue-loading.css';
 import AutoComplete from "primevue/autocomplete";
+import VueCkeditor from "../../../../components/vue/common/VueCkeditor.vue";
 
 export default {
     components: {
-        AutoComplete,
+        AutoComplete,VueCkeditor,
         'v-loading': Loading,
     },
     props: {
@@ -128,6 +132,7 @@ export default {
         candidate: Object,
         candidateType: Object,
         selectedEntity: Object,
+        uniqueId:String
     },
     data() {
         return {
@@ -153,6 +158,8 @@ export default {
         }
     },
     mounted() {
+        console.log(this.$props.candidateType);
+        
         if (this.$props.actionForm === 'update') {
             this.fields = this.$props.candidate;
             this.changeEntity();
@@ -244,6 +251,9 @@ export default {
             self.entityIds = [];
             self.selectedEntityId = null;
             self.fields.entity_id = null;
+        },
+        updateDescription(newDescription) {
+            this.fields.content = newDescription;            
         }
     }
 }

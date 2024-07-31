@@ -46,7 +46,7 @@ class CartController extends Controller
         }
 
         $cart = (new CartFilter(Cart::query()))
-            ->where('user_id', '=', Auth::user()->id)
+            ->where('user_id', '=', Auth::id())
             ->where('hidden', '=', false)
             ->whereIn('status', [CartStatus::DRAFT, CartStatus::PENDING])
             ->with($cartValidator->getWith())

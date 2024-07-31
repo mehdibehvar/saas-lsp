@@ -52,7 +52,7 @@ class PostController extends Controller
             'deadline'    => $createPostDTO->getDeadline(),
             'author_id'   => $createPostDTO->getAuthorId(),
             'note'        => $createPostDTO->getNote(),
-            'creator_id'  => Auth::user()->id,
+            'creator_id'  => Auth::id(),
             'meta'        => [
                 'is_featured' => false,
             ],
@@ -64,7 +64,7 @@ class PostController extends Controller
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $createPostDTO->getUniqueId(),
                 entityId: $post->id,
-                entityType: 'core_posts'
+                entityType: $post->getMorphClass()
             ));
         }
 

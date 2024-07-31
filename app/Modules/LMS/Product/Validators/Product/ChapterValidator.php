@@ -9,6 +9,7 @@ class ChapterValidator extends EntityValidator
     private array $acceptedRelations = [
         'product',
         'attachments',
+        'media',
         'publishedChildren',
         'publishedChildren.attachments',
         'parent',

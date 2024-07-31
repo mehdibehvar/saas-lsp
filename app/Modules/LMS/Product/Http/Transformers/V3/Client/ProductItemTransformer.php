@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductItemPayloadTransformer;
@@ -51,11 +51,12 @@ class ProductItemTransformer extends BaseTransformer
         'rootItem',
         'children',
         'publishedChildren',
-        'attachments',
+        'media'
     ];
 
     protected array $defaultIncludes = [
         'log',
+        'media'
     ];
 
     protected array $fieldsTransformer = [
@@ -141,11 +142,11 @@ class ProductItemTransformer extends BaseTransformer
         return $this->collection($publishedChildren, new self($this->request), 'publishedChildren');
     }
 
-    public function includeAttachments(ProductItem $productItem): Collection
+    public function includeMedia(ProductItem $productItem): Collection
     {
-        $attachments = $productItem->attachments;
+        $media = $productItem->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function addLocked($model): bool

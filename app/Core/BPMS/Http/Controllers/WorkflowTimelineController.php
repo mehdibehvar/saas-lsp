@@ -29,8 +29,8 @@ class WorkflowTimelineController
 {
     public function timeline(string $type, TimelineService $timelineService)
     {
-        $currentUser = Auth::user();
-        $timeline = $timelineService->prepareData($type, $currentUser->id);
+        $currentUser   = Auth::user();
+        $timeline      = $timelineService->prepareData($type, $currentUser->id);
         $timelineStats = (new TimelineStats($type, $currentUser))->prepareData();
         $dataRange     = $timeline->currentLevel()->dateRange();
         $tasks         = Task::query()

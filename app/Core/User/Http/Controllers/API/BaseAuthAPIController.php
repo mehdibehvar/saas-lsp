@@ -21,10 +21,17 @@ use App\Core\User\Services\Auth\Validators\OnboardingRequest;
 use App\Core\User\Services\Auth\Validators\RegisterRequest;
 use App\Core\User\Services\Auth\Validators\ResetPasswordRequest;
 use App\Http\Controllers\BaseController;
+use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
+use App\Modules\HR\Shared\Enums\EmployeeStatus;
+use App\Modules\HR\Shared\Services\EmployeeService;
 use ElfSundae\Laravel\Hashid\Facades\Hashid;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class BaseAuthAPIController extends BaseController
 {
@@ -35,7 +42,7 @@ class BaseAuthAPIController extends BaseController
 
     public function authSetting()
     {
-        $setting = resolve(AuthSetting::class);
+        $setting = AuthSetting::getInstance();
 
         return $this->response->success($setting->settings);
     }
@@ -204,7 +211,7 @@ class BaseAuthAPIController extends BaseController
     public function onboarding(OnboardingRequest $request)
     {
         $user   = Auth::user();
-        $authSetting = app(AuthSetting::class)->settings;
+        $authSetting = (AuthSetting::getInstance())->settings;
 
         $needEnConversion = [
             'national_code',
@@ -214,7 +221,10 @@ class BaseAuthAPIController extends BaseController
             $name = $field->name;
 
             $data = $request->get($name) ?? $user->$name;
-            if($name == 'mobile' && null !== $data) {
+            if($name == 'password' && null !== $data) {
+                $user->password = Hash::make($data);
+            }
+            else if($name == 'mobile' && null !== $data) {
                 $user->mobile = StringUtility::transformMobile($data);
             } else {
                 $user->$name = (in_array($name, $needEnConversion) && null !== $data ? number_to_en($data) : $data);
@@ -222,6 +232,32 @@ class BaseAuthAPIController extends BaseController
         }
 
         $user->save();
+
+        if(!$user->employee()->exists()) {
+            //TODO: this module must not lock to Employee! AND HR
+            $defaultPosition = Position::query()
+                ->where('name_en', 'user') //TODO: hardcode position name!
+                ->first()
+            ;
+            if (! $defaultPosition) {
+                return $this->response->failed('پوزیشن پیش فرض وجود ندارد', Response::HTTP_NOT_FOUND);
+            }
+
+            Employee::query()
+                ->firstOrCreate(
+                    ['user_id' => $user->id],
+                    [
+                        'full_name'     => $user->real_name ?? $user->display_name ?? 'نامشخص',
+                        'user_id'       => $user->id,
+                        'salary'        => 0,
+                        'contract_type' => EmployeeContractType::FullTime->value,
+                        'status'        => EmployeeStatus::Hired->value,
+                        'position_id'   => $defaultPosition->id,
+                    ]
+                );
+
+            (new EmployeeService($user))->assignPermissions($defaultPosition->id);
+        }
 
         return $this->response->success(
             (new UserTransformer($request))->transformOne($user)->toArray(),

@@ -26,18 +26,19 @@ class UpdateCampaignShortLinks
         $utmCampaign = $campaign->slug;
         foreach ($campaign->shortLinks as $shortLink) {
             $url = URLTools::addQueryParams($url, ['utm_campaign' => $utmCampaign, 'utm_source' => $shortLink->source->value]);
-            $linkData = (new LinkData($url))
-                ->setEntityType($campaign->getMorphClass())
-                ->setEntityId($campaign->id)
-                ->setSource($shortLink->source)
-                ->setCreatorId($shortLink->created_by)
-                ->setDomainId($shortLink->domain_id);
+
+            $dto = new LinkData($url);
+            $dto->entityType = $campaign->getMorphClass();
+            $dto->entityId = $campaign->getKey();
+            $dto->source = $shortLink->source;
+            $dto->creatorId = $shortLink->created_by;
+            $dto->domainId = $shortLink->domain_id;
 
             try {
-                $this->shortener->update($shortLink, $linkData);
+                $this->shortener->update($shortLink, $dto);
             } catch (ShortenerExceptions $e) {
                 Log::error($e->getMessage(), array_merge(
-                    $linkData->toArray(),
+                    $dto->toArray(),
                     debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
                 ));
             }

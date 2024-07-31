@@ -20,9 +20,11 @@ namespace App\Core\Access\Entities;
 use App\Core\Access\Database\Factories\RoleFactory;
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\Access\Exceptions\Business\PermissionApplicationException;
+use App\Core\Platform\Entities\Platform;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -94,5 +96,10 @@ class Role extends BaseModel
     protected static function newFactory()
     {
         return RoleFactory::new();
+    }
+
+    public function module(): BelongsTo
+    {
+        return $this->belongsTo(Platform::class);
     }
 }

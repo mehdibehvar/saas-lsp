@@ -10,29 +10,25 @@ enum RoleLevel: int
     case Author = 20;
     case Reader = 10;
 
-    public static function getRoleLevelByPermissions($permissions)
+    public static function getRoleLevelByPermissions($permissions): ?self
     {
-        $manager = self::getManagerPermissions();
-        $supervisor = self::getSupervisorPermissions();
-        $editor = self::getEditorPermissions();
-        $author = self::getAuthorPermissions();
-        $reader = self::getReaderPermissions();
+        foreach (self::cases() as $case) {
+            if (self::compareArrays($case->permissions(), $permissions)) {
+                return $case;
+            }
+        }
+        return null;
+    }
 
-        if ($permissions == $manager) {
-            return self::Manager;
-        }
-        if ($permissions == $supervisor) {
-            return self::Supervisor;
-        }
-        if ($permissions == $editor) {
-            return self::Editor;
-        }
-        if ($permissions == $author) {
-            return self::Author;
-        }
-        if ($permissions == $reader) {
-            return self::Reader;
-        }
+    public function permissions(): array
+    {
+        return match ($this) {
+            self::Manager => self::getManagerPermissions(),
+            self::Supervisor => self::getSupervisorPermissions(),
+            self::Editor => self::getEditorPermissions(),
+            self::Author => self::getAuthorPermissions(),
+            self::Reader => self::getReaderPermissions(),
+        };
     }
 
 
@@ -94,5 +90,13 @@ enum RoleLevel: int
             PermissionType::Read->value,
             PermissionType::List->value,
         ];
+    }
+
+    private static function compareArrays(array $array1, array $array2): bool
+    {
+        sort($array1);
+        sort($array2);
+
+        return $array1 === $array2;
     }
 }

@@ -659,6 +659,12 @@
             border-color: var(--success-20);
         }
 
+        &.secondary {
+            background: var(--secondary-2);
+            border-color: var(--secondary-13);
+        }
+
+
     }
 
     &-wizard {
@@ -1253,7 +1259,7 @@
             }
         }
 
-        .scrollable+* {
+        .scrollable+*:not(.me-0) {
             margin-right: calc(var(--base-gutter) * 2) !important;
         }
 
@@ -1367,7 +1373,7 @@
             }
         }
 
-        .separator {
+        .separator:not(.dropdown .menu .separator) {
             font-size: 26px;
             margin-left: calc(var(--base-gutter) * 1.5);
             padding-left: calc(var(--base-gutter) * .75);

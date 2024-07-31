@@ -18,7 +18,12 @@ class GatewayConfigs
 
     public static function isInstallmentPaymentAvailable(Gateway $gateway): bool
     {
-        return $gateway->auth_info->get('isInstallmentPaymentAvailable', false);
+        return (bool) $gateway->auth_info->get('isInstallmentPaymentAvailable', false);
+    }
+
+    public static function isDiscountAvailable(Gateway $gateway): bool
+    {
+        return (bool) $gateway->auth_info->get('isDiscountAvailable', false);
     }
 
     public static function getFeePercentage(Gateway $gateway): float

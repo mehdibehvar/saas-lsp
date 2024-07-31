@@ -19,6 +19,7 @@ namespace App\Modules\LMS\Enrollment\Http\Transformers\V3\Client;
 
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
 use App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
@@ -92,9 +93,14 @@ class EnrollmentTransformer extends BaseTransformer
         return $this->item($cart, new CartTransformer($this->request), 'cart');
     }
 
-    public function includeEntity(Enrollment $enrollment): Item
+    public function includeEntity(Enrollment $enrollment): ?Item
     {
         $entity = $enrollment->entity;
+
+        // TODO some enrollment type is product_item. maybe remove that
+        if ($entity instanceof ProductItem) {
+            return null;
+        }
 
         return $this->item($entity, new ProductTransformer($this->request), 'entity');
     }

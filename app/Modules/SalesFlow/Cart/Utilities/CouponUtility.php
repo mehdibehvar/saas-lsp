@@ -1,27 +1,38 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\SalesFlow\Cart\Utilities;
 
-use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 
 class CouponUtility
 {
     public static function applyOnPrice(
-        int|float $price,
-        string|CouponType $couponType,
+        float|int $price,
+        CouponType|string $couponType,
         int $couponValue
-    ): int|float {
-        if (is_string($couponType)) {
+    ): float|int {
+        if (\is_string($couponType)) {
             $couponType = CouponType::from($couponType);
         }
 
-        if ($couponType === CouponType::PERCENT) {
+        if (CouponType::PERCENT === $couponType) {
             return max(floor($price - (($price * $couponValue) / 100)), 0);
         }
 
@@ -32,10 +43,11 @@ class CouponUtility
     {
         $cart->loadMissing(['items', 'items.coupon']);
         $coupons = [$cart->coupon];
+
         /** @var CartItem $item */
         foreach ($cart->items as $item) {
             // Ignore duplicate
-            if (in_array($item->coupon, $coupons)) {
+            if (\in_array($item->coupon, $coupons, true)) {
                 continue;
             }
             $coupons[] = $item->coupon;

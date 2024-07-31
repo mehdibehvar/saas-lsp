@@ -2,12 +2,12 @@
 
 namespace App\Core\Quiz\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\LongTextTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Question;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use League\Fractal\Resource\NullResource;
 
 class QuestionTransformer extends BaseTransformer
@@ -15,12 +15,12 @@ class QuestionTransformer extends BaseTransformer
     protected array $availableIncludes = [
 		'quiz',
 		'answers',
-		'attachments',
+        'media',
         'currentUserAnswer'
 	];
 
     protected array $defaultIncludes = [
-        'attachments'
+        'media'
     ];
 
     protected array $fieldsTransformer = [
@@ -51,10 +51,10 @@ class QuestionTransformer extends BaseTransformer
         return $this->item($answer, new AnswerTransformer($this->request), 'currentUserAnswer');
     }
 
-    public function includeAttachments(Question $question): Collection
+    public function includeMedia(Question $question): Collection
     {
-        $attachments = $question->attachments;
+        $media = $question->relationLoaded('media') ? $question->getRelation('media') : [];
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 }

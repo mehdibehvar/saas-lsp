@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,6 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
-use App\Models\BaseModel;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Modules\Support\Entities\Reply;
@@ -54,7 +53,7 @@ class OKBReplyPolicy extends Policy
 
     public function verify(User $user, Topic $topic, Reply $reply)
     {
-        if ($topic->status === TopicStatus::RESOLVED) {
+        if (TopicStatus::RESOLVED === $topic->status) {
             return AccessResponse::deny('شما قبلا پاسخ تیکت را انتخاب کرده اید.');
         }
 

@@ -71,7 +71,7 @@ class RegisterAccountingDocument implements ShouldQueue
             /** @var CartItem $item */
             foreach ($items as $item) {
                 match (\get_class($item->entity)) {
-                    LMSProduct::class  => RegisterAccountingDocumentForLmsEnrollment::dispatch($item, $user),
+                    LMSProduct::class  => DocumentRegistrarForLmsEnroll::dispatch($item, $user),
                     HLMSCourse::class  => RegisterAccountingDocumentForHlmsEnrollment::dispatch($item, $user),
                     ShopProduct::class => RegisterAccountingDocumentForShop::dispatch($item, $user),
                 };

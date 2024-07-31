@@ -38,6 +38,7 @@ class GatewayTransformer extends BaseTransformer
 
     protected array $additionalFields = [
         'isInstallmentPaymentAvailable',
+        'isDiscountAvailable',
         'thumbnail',
     ];
 
@@ -57,8 +58,17 @@ class GatewayTransformer extends BaseTransformer
         return GatewayConfigs::isInstallmentPaymentAvailable($gateway);
     }
 
+    public function addIsDiscountAvailable(Gateway $gateway): string
+    {
+        return GatewayConfigs::isDiscountAvailable($gateway);
+    }
+
     public function addThumbnail(Gateway $gateway): string
     {
-        return Vite::asset("resources/assets/img/gateways/{$gateway->driver}.svg");
+        try {
+            return Vite::asset("resources/assets/img/gateways/{$gateway->driver}.svg");
+        } catch (\Exception $exception) {
+            return Vite::asset("resources/assets/img/gateways/default.svg");
+        }
     }
 }

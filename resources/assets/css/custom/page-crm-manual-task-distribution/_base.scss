@@ -1,0 +1,16 @@
+.page-crm-manual-task-distribution{
+    #form-task-disable{
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--base-gutter);
+        text-align: center;
+        padding: calc(var(--base-gutter) * 1.5);
+        color: white;
+        background: rgba(8,25,43,.85);
+        z-index: 1000;
+    }
+}

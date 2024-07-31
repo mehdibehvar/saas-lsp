@@ -2,7 +2,7 @@
     @relativeInclude('partials._video')
     <div class="padding">
         @relativeInclude('partials._content')
-        @if(!empty($startItemTransformer['item']->attachments->whereNotIn('type', [\App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO])->toArray()))
+        @if(!empty($startItemTransformer['item']->media->whereNotIn('collection_name', [\App\Core\Media\Enums\MediaCollectionEnum::VIDEO->value])->toArray()))
             @relativeInclude('partials._attachment')
         @endif
     </div>

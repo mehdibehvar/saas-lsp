@@ -33,7 +33,14 @@
         </div>
         <span class="title text-success d-none d-md-inline-flex">{{ $product->status->toPersian() }}</span>
         {{--        '<span class="title text-secondary-70 d-none d-md-inline-flex">در حال آماده سازی</span>' --}}
+
         <a target="_blank" href="" class="row-icon btn-circle sm si-eye"></a>
+        <span class="dropdown left rtl border-radius-50 d-block">
+            <button class="row-icon btn-circle sm si-file-download-r"></button>
+            <div class="menu lg p-2 gap-2">
+                @relativeInclude('_excel-btns',['product' => $product])
+            </div>
+        </span>
         <a target="_blank" href="{{ safe_route('lms.product.catalogue-and-banner.form', $product->id) }}"
            class="row-icon btn-circle sm si-info"></a>
         <a target="_blank" data-tooltip="آثار"

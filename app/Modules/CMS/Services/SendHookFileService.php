@@ -17,8 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Services;
 
-use App\Criteria\OrWhereCriteria;
-use App\Criteria\WhereCriteria;
 use App\Modules\CMS\DTOs\HookDownloadDTO;
 use App\Modules\CMS\Entities\HookDownload;
 use App\Modules\CMS\Events\HookDownloads\HookDownloadCreated;
@@ -74,30 +72,18 @@ class SendHookFileService
     private function findHookDownloadFile(): ?HookDownload
     {
         $query = $this->hookDownloadRepo
-            ->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'hook_id',
-                'value'  => $this->sendHookFileDTO->getHookId(),
-            ]));
+            ->where('hook_id', '=', $this->sendHookFileDTO->getHookId());
 
         if($this->sendHookFileDTO->getUserId()){
-            $query->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'user_id',
-                'value'  => $this->sendHookFileDTO->getUserId(),
-            ]));
+            $query->where('user_id', '=', $this->sendHookFileDTO->getUserId());
         }
 
         if($this->sendHookFileDTO->getMobile()){
-            $query->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'mobile',
-                'value'  => $this->sendHookFileDTO->getMobile(),
-            ]));
+            $query->where('mobile', '=', $this->sendHookFileDTO->getMobile());
         }
 
         if($this->sendHookFileDTO->getEmail()){
-            $query->pushCriteria(resolve(WhereCriteria::class, [
-                'column' => 'email',
-                'value'  => $this->sendHookFileDTO->getEmail(),
-            ]));
+            $query->where('email', '=', $this->sendHookFileDTO->getEmail());
         }
 
         return $query->first();

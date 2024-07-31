@@ -17,6 +17,9 @@
     .min-w-0#{$media}{
         min-width: 0 !important;
     }
+    .max-w-inherit#{$media}{
+        max-width: inherit !important;
+    }
     .max-w-fit#{$media}{
         max-width: fit-content !important;
     }
@@ -28,5 +31,8 @@
     }
     .w-fit#{$media}{
         width: fit-content !important;
+    }
+    .flex-none#{$media}{
+        flex: none !important;
     }
 }

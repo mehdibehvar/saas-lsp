@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable">
+    <div class="dash-content p-stable" id="app">
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
                 @relativeInclude('partials._setting-tab', ['isActive' => !request()->filled('tab'), 'title' => 'تنظیمات
@@ -27,6 +27,7 @@
 @endsection
 
 @section('footer')
+    @include('Script::vue-template')
     @include('Script::date-picker')
     <script type="module">
         $(document).ready(function () {

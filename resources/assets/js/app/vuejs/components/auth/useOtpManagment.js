@@ -6,6 +6,7 @@ import { authApi } from "../../../utilities/apiPath";
 export const useOtpManagment = () => {
     const countDownTimer = ref(120);
     const intervalId = ref(null);
+    const resetOtpInputs = ref(false);
     const isBtnDisabled = ref(true);
     const startCountDown = () => {
         if (intervalId.value) {
@@ -24,6 +25,7 @@ export const useOtpManagment = () => {
         clearInterval(intervalId.value);
     }
     const resendCode = async (uniqueKey,reSendTokenBtnRef) => {
+        resetOtpInputs.value=!resetOtpInputs.value;
         try {
             startLoading(reSendTokenBtnRef.value)
             const response = await post(authApi.SENDTOKEN, { unique_key: uniqueKey });
@@ -42,7 +44,7 @@ export const useOtpManagment = () => {
         }
     }
     return {
-        countDownTimer,
+        countDownTimer,resetOtpInputs,
         isBtnDisabled,startCountDown,resendCode,clearOtpInterval
     };
 };

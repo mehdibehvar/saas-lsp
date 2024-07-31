@@ -6,7 +6,7 @@
     @isset($shortLink)
         @method('PUT')
     @endisset
-    <input type="hidden" name="backurl" value="{{ safe_route('core.shortlink.list') }}">
+    <input type="hidden" name="backurl" value="{{ safe_route('core.shortlink.list', ['tab' => request()->get('tab', 'manually')]) }}">
 
     <div class="col-12">
         <div class="input-group">
@@ -30,26 +30,33 @@
         <div class="row">
             <div class="col-3">
                 <div class="input-group">
-                    <select name="domain_id" class="select2-standard" data-dir="ltr"
-                            data-ajax_url="{{ safe_route('core.shortlink.domains') }}"
-                            data-placeholder="Choose domain" {{ isset($shortLink) ? 'disabled' : '' }}>
-                        @isset($shortLink)
-                            <option value="{{ $shortLink->domain_id }}"
-                                    selected>{{ getUrlHost($shortLink->short_url) }}</option>
-                        @elseif(!is_null($defaultDomain))
-                            <option selected value="{{ $defaultDomain->id }}">{{ $defaultDomain->name }}</option>
-                        @endisset
-                    </select>
+                    @if($shortLink)
+                        <select name="domain_id"
+                                data-placeholder="Choose domain">
+                                <option selected value="{{ $shortLink->domain_id }}">{{ getUrlHost($shortLink->short_url) }}</option>
+                        </select>
+                    @else
+                        <select name="domain_id" class="select2-standard" data-dir="ltr"
+                                data-ajax_url="{{ safe_route('core.shortlink.domains') }}"
+                                data-placeholder="Choose domain">
+                                @if(!is_null($defaultDomain))
+                                    <option selected value="{{ $defaultDomain->id }}">{{ $defaultDomain->name }}</option>
+                                @endif
+                        </select>
+                    @endif
                     <input type="text" placeholder="a7kh" style="max-width: 100px"
                            name="slug" value="{{ $shortLink->slug ?? '' }}">
                 </div>
             </div>
-            <div class="col-7">
+            <div class="col-6">
                 <input type="text" name="url" placeholder="{{ client_url('your/long/url/here') }}"
                        value="{{ $shortLink->url ?? '' }}">
             </div>
             <div class="col-2">
-                <button type="submit" class="btn btn-primary w-100">Create</button>
+                <input type="text" name="budget" placeholder="بودجه(تومان)" value="{{ $shortLink->budget ?? '' }}">
+            </div>
+            <div class="col-1">
+                <button type="submit" class="btn btn-primary w-100">{{ $btnName }}</button>
             </div>
         </div>
     </div>

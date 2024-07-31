@@ -32,6 +32,10 @@ interface MediaValueObjectContract
 
     public function getTitle(): ?string;
 
+    public function getStreamId(): ?string;
+
+    public function getStreamType(): ?string;
+
     public function getKeyName(): ?string;
 
     public function getUser(): array;

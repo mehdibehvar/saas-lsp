@@ -33,7 +33,7 @@ class ReviewController extends BaseClientAPIController
     public function store(ReviewStoreRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $data['user_id'] = Auth::user()->id;
+        $data['user_id'] = Auth::id();
         $data['type'] = ReviewType::ItemReview;
 
         $model = $this->repository->create($data + ['status' => true]);

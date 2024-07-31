@@ -18,8 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadStoreRequest;
-use App\Modules\CMS\Http\Requests\V3\Admin\HookDownloadUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\HookDownloadTransformer;
 use App\Modules\CMS\Repositories\HookDownloadRepository;
 

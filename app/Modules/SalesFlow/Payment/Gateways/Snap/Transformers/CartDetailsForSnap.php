@@ -27,7 +27,7 @@ class CartDetailsForSnap extends BaseResourceTransformer
             'shippingAmount' => 0,
             'taxAmount' => 0,
             // Convert to rial
-            'totalAmount' => $this->resource->final_price * 10,
+            'totalAmount' => $this->resource->total_price * 10,
             'cartItems' => $cartItems,
         ];
     }

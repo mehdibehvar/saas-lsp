@@ -276,4 +276,12 @@ class ResponseBuilder
 
         return $this->build();
     }
+
+    public function clientRedirectTo(string $link, int $code): JsonResponse
+    {
+        $this->setStatusCode(Response::HTTP_MULTI_STATUS);
+        $this->setResult(['redirect' => $link, 'code' => $code]);
+
+        return $this->build();
+    }
 }

@@ -5,11 +5,11 @@ import CKEditor from "@ckeditor/ckeditor5-vue";
 import Toast, { useToast } from "vue-toastification";
 import "./custom-toast-style.scss";
 import PrimeVue from "primevue/config";
-import { createPinia, PiniaVuePlugin } from "pinia";
+import { createPinia } from "pinia";
 import "primevue/resources/themes/saga-blue/theme.css";
-import 'primevue/resources/primevue.min.css';
-import 'primeicons/primeicons.css';
-import ConfirmationService from 'primevue/confirmationservice';
+import "primevue/resources/primevue.min.css";
+import "primeicons/primeicons.css";
+import ConfirmationService from "primevue/confirmationservice";
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker'
 
 const pinia = createPinia();
@@ -19,7 +19,7 @@ const vtoastOptions = {
     closeOnClick: true,
     pauseOnFocusLoss: true,
     pauseOnHover: true,
-    draggable: true,
+    draggable: false,
     draggablePercent: 0.6,
     showCloseButtonOnHover: false,
     hideProgressBar: true,
@@ -53,16 +53,16 @@ const app = createApp({
         "v-widget-manager": defineAsyncComponent(() =>
             import("@/modules/dashboard/js/WidgetManager.vue")
         ),
-        "v-ckeditor": defineAsyncComponent(() => import("@/ckeditor.vue")),
+        "v-ckeditor": defineAsyncComponent(() => import("@/components/vue/common/VueCkeditor.vue")),
         "v-lottory": defineAsyncComponent(() => import("@/Lottory.vue")),
         "v-tab-content": defineAsyncComponent(() =>
-            import("@/components/vue/TabContent.vue")
+            import("@/components/vue/tab-content/TabContent.vue")
         ),
         "v-uploader": defineAsyncComponent(() =>
-            import("@/components/vue/GeneralUploader.vue")
+            import("@/components/vue/uploader/GeneralUploader.vue")
         ),
         "v-confirmdialog": defineAsyncComponent(() =>
-            import("@/components/vue/ConfirmDialog.vue")
+            import("@/components/vue/common/ConfirmDialog.vue")
         ),
         'v-auth-page': defineAsyncComponent(() => import('../components/auth/AuthPage.vue')),
         'v-onboarding-page': defineAsyncComponent(() => import('../components/auth/OnboardingPage.vue')),
@@ -82,7 +82,13 @@ app.use(PrimeVue, { ripple: true });
 app.use(pinia);
 app.use(ConfirmationService);
 app.config.globalProperties.toast = useToast();
-app.component('DatePicker', Vue3PersianDatetimePicker)
-app.mount('#app');
+app.use(Vue3PersianDatetimePicker, {
+    name: 'DatePicker',
+    props: {
+     color: "var(--primary)",
+     border: 'none',
+    }
+  })
+app.mount("#app");
 
 export default app;

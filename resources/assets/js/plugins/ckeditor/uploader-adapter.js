@@ -1,4 +1,5 @@
-import { request } from "../../app/utilities/httpClient/httpClient";
+import {request} from "../../app/utilities/httpClient/httpClient";
+import {uploadApi} from "../../app/utilities/apiPath";
 
 class CKEditorUploadAdapter {
     constructor(loader, options) {
@@ -19,16 +20,7 @@ class CKEditorUploadAdapter {
                         }
                     );
 
-                    await this.storeAttachment({
-                        file: response.data.data,
-                        title: file.name,
-                        entity_type: this.options.entity_type,
-                        entity_id: this.options.entity_id,
-                    }).then(null, function () {
-                        reject("اطلاعات فایل ذخیره نشد!");
-                    });
-
-                    resolve({ default: response.data.data.url });
+                    resolve({default: response?.result.url});
                 })
         );
     }
@@ -38,10 +30,21 @@ class CKEditorUploadAdapter {
             const loader = this.loader;
             let formData = new FormData();
             formData.append("file", file);
-            formData.append("api_key", this.options.uploaderApiKey);
-            formData.append("entity_type", this.options.entity_type);
-            formData.append("entity_id", this.options.entity_id);
-            const url = this.options.uploaderUrl + "/process.php";
+            formData.append("collection_name", "ckeditor")
+            let url;
+            if (this.options.entity_type) {
+                url = uploadApi(
+                    'core.media.api.admin.v3.media.store',
+                    {entityType: this.options.entity_type, entityId: this.options.entity_id}
+                );
+                formData.append("clear_media", 0)
+            } else if (this.options.unique_id) {
+                url = uploadApi('core.media.api.admin.v3.media.fake_store');
+                formData.append("unique_id", this.options.unique_id);
+            } else {
+                throw Error("form data is invalid");
+            }
+
             request("POST", url, formData, {
                 headers: {
                     "Content-Type": false,
@@ -72,8 +75,8 @@ class CKEditorUploadAdapter {
                 .catch((error) => {
                     reject(
                         error.response &&
-                            error.response.data &&
-                            error.response.data.error
+                        error.response.data &&
+                        error.response.data.error
                             ? error.response.data.error.message
                             : "آپلود انجام نشد!"
                     );
@@ -81,25 +84,6 @@ class CKEditorUploadAdapter {
         });
     }
 
-    async storeAttachment(data) {
-        try {
-            const response = await request(
-                "POST",
-                this.options.storeAttachmentUrl,
-                data
-            );
-
-            return "اطلاعات فایل با موفقیت در دیتابیس ذخیره شد.";
-        } catch (error) {
-            return error &&
-                error.response &&
-                error.response.data &&
-                error.response.data.error
-                ? error.response.data.error.message
-                : "اطلاعات فایل در دیتابیس ذخیره نشد!";
-        }
-    }
-    // Aborts the upload process.
     abort() {
         if (this.xhr) {
             this.xhr.abort();

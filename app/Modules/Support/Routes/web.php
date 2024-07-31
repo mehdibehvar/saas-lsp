@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Core\BPMS\Http\Controllers\PresentTopicController;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
@@ -27,27 +28,27 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('support/topic')
     ->name('support.topic.')
     ->group(static function (): void {
-        Route::get('list', [TopicController::class, 'list'])
+        Route::get('list', [PresentTopicController::class, 'list'])
             ->can('viewAny', Topic::class)
             ->name('list')
         ;
 
-        Route::get('{topic}/screen', [TopicController::class, 'screen'])
+        Route::get('{topic}/screen', [PresentTopicController::class, 'screen'])
             ->can('view', 'topic')
             ->name('screen')
         ;
 
-        Route::get('add', [TopicController::class, 'add'])
+        Route::get('add', [PresentTopicController::class, 'add'])
             ->can('create', Topic::class)
             ->name('add')
         ;
 
-        Route::post('add', [TopicController::class, 'createOrUpdate'])
+        Route::post('add', [TopicController::class, 'create'])
             ->can('create', Topic::class)
             ->name('store')
         ;
 
-        Route::post('{topic}/edit', [TopicController::class, 'createOrUpdate'])
+        Route::post('{topic}/edit', [TopicController::class, 'update'])
             ->can('update', 'topic')
             ->name('update')
         ;

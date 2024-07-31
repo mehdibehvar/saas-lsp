@@ -87,14 +87,13 @@
                                                 @if (true)
                                                     <input type="hidden" class="switch me-2" name="is_displayed"
                                                         value="false">
-                                                    <input type="checkbox" class="switch me-2" name="is_displayed"
-                                                        value="true"
+                                                    <input type="checkbox" class="switch me-2" 
                                                         @if (false) checked="checked" @endif>
                                                 @elseif(false)
                                                     <input type="hidden" class="switch me-2" name="is_gallery_item"
                                                         value="false">
-                                                    <input type="checkbox" class="switch me-2" name="is_gallery_item"
-                                                        value="true"
+                                                    <input type="checkbox" class="switch me-2" 
+                                                     
                                                         @if (false) checked="checked" @endif>
                                                 @else
                                                     ----

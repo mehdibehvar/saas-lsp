@@ -9,9 +9,9 @@
                 </div>
             </div>
             <div id="app">
-                <v-tab-content gallery-entity-id="1531" gallery-entity-type="cms_posts" content-entity-id="1"
+                {{-- <v-tab-content gallery-entity-id="1531" gallery-entity-type="cms_posts" content-entity-id="1"
                     content-entity-type="lms_products" disable-tabs="[1]">
-                </v-tab-content>
+                </v-tab-content> --}}
                 {{-- :api-key="{{ @json_encode(generateStorageJWTToken(auth()->id())) }}" --}}
             </div>
         </section>

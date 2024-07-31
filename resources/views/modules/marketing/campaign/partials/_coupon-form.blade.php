@@ -66,13 +66,13 @@
                     </div>
                 </div>
 
-                <div class="col-12">
+                <div class="col-12 mb-4">
                     <button type="submit" class="btn-primary px-4">ذخیره</button>
                 </div>
 
             </form>
         @else
-            <div class="alert bg-warning">در ابتدا باید اطلاعات کمپین را وارد کنید.</div>
+            <div class="alert bg-warning mb-4">در ابتدا باید اطلاعات کمپین را وارد کنید.</div>
         @endif
     </div>
 </div>

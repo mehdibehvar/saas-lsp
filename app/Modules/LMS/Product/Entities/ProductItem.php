@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Entities\Quiz;
@@ -81,7 +82,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     /*Functions*/
     public function hasMainVideo(): bool
     {
-        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->count() > 0;
+        return !is_null($this->getFirstMedia(MediaCollectionEnum::VIDEO->value));
     }
 
     public function attachmentPayload(): array
@@ -96,7 +97,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function mainVideo()
     {
-        return $this->attachments()->where('type', AttachmentType::MAIN_VIDEO)->first();
+        return $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
     }
 
     public function next(): ?self
@@ -193,7 +194,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function currentUserNotes()
     {
-        return $this->userNotes(Auth::user()->id);
+        return $this->userNotes(Auth::id());
     }
 
     public function togglePublish(): void
@@ -329,7 +330,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->where('product_item_id', $this->id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->first()
             ?->progress_percent ?? 0;
     }
@@ -475,7 +476,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function log(): HasOne
     {
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
-            ->where('user_id', Auth::user()->id);
+            ->where('user_id', Auth::id());
     }
 
     public function enrollmentLog(): HasOne

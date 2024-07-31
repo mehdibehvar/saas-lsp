@@ -38,6 +38,6 @@ _ide_helper.php
 /public/uploaders
 /public/vendor
 queue.pid
-
+/resources/assets/js/ziggy.js
 /config/client
 switcher-databases.php

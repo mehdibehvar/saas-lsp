@@ -23,7 +23,7 @@
                         @csrf
                         <label class="btn btn-rounded sm ms-4">
                             <input type="hidden" name="is_expanded" value="0">
-                            <input type="checkbox" class="switch" name="is_expanded" value="1"
+                            <input type="checkbox" class="switch" 
                                    @if($module->is_expanded) checked="checked" @endif>
                             باز شده
                         </label>
@@ -35,7 +35,7 @@
                         @csrf
                         <label class="btn btn-rounded sm ms-4">
                             <input type="hidden" name="is_active" value="0">
-                            <input type="checkbox" class="switch" name="is_active" value="1"
+                            <input type="checkbox" class="switch" 
                                    @if($module->is_active) checked="checked" @endif>
                             فعال
                         </label>

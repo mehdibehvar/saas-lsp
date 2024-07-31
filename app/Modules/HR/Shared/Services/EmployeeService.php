@@ -14,39 +14,38 @@ use App\Modules\HR\Shared\Entities\Position;
 
 class EmployeeService
 {
-    public function __construct(private readonly User $user, private readonly EmployeeDTO $employeeDTO)
+    public function __construct(private readonly User $user)
     {
     }
 
-    public function save(): bool
+    public function save(EmployeeDTO $employeeDTO): void
     {
         $employee = Employee::findByUserId($this->user->id);
-        $mainPositionRoles = $this->getMainPositionRoles();
-        $otherPositionsRoles = $this->getOtherPositionsRoles();
 
-        if (!$employee) {
-            return $this->createEmployee($mainPositionRoles, $otherPositionsRoles);
+        if (! $employee) {
+            $this->createEmployee($employeeDTO);
+            return;
         }
 
-        return $this->updateEmployee($employee, $mainPositionRoles, $otherPositionsRoles);
+        $this->updateEmployee($employee, $employeeDTO);
     }
 
-    public function assignPermissions(array $rolesIDs): bool
+    public function assignPermissions(int $mainPositionId, array $otherPositionsId = []): bool
     {
-        $roles = Role::query()->findMany($rolesIDs);
+        $mainPositionRoles = $this->getMainPositionRoles($mainPositionId);
+        $otherPositionsRoles = $this->getOtherPositionsRoles($otherPositionsId);
+        $rolesIDs = $this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles);
+
+        $roles = Role::query()->with('module.children')->findMany($rolesIDs);
+
         $permissions = [];
 
         foreach ($roles as $role) {
-            if (!$role->module_id) {
+            if (! $role->module) {
                 continue;
             }
-            if (! ($parent = Platform::find($role->module_id))) {
-                continue;
-            }
-            $subModules = Platform::query()
-                ->where('parent_id', $parent->id)
-                ->where('type', PlatformType::SubModule)
-                ->get();
+
+            $subModules = $role->module->children->where('type', PlatformType::SubModule);
 
             //Giving module permission to the user
             foreach ($role->permissions as $permission) {
@@ -62,70 +61,60 @@ class EmployeeService
             }
         }
 
-        return User::query()->find($this->user->id)->update([
+        return $this->user->update([
             'permissions' => array_values(array_unique($permissions)),
         ]);
     }
 
-    private function createEmployee(array $mainPositionRoles, array $otherPositionsRoles): bool
+    private function createEmployee(EmployeeDTO $employeeDTO): void
     {
-        $data = $this->prepareEmployeeData();
+        $data = $this->prepareEmployeeData($employeeDTO);
         $data['user_id'] = $this->user->id;
 
         $employee = Employee::query()->create($data);
 
-        if ($this->employeeDTO->getUniqueId()) {
+        if ($employeeDTO->getUniqueId()) {
             $mediaService = resolve(MediaService::class);
             $mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $this->employeeDTO->getUniqueId(),
+                uniqueId: $employeeDTO->getUniqueId(),
                 entityId: $employee->user_id,
                 entityType: 'users'
             ));
         }
-
-
-        return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }
 
-    private function updateEmployee(Employee $employee, array $mainPositionRoles, array $otherPositionsRoles): bool
+    private function updateEmployee(Employee $employee, EmployeeDTO $employeeDTO): void
     {
-        $data = $this->prepareEmployeeData();
+        $data = $this->prepareEmployeeData($employeeDTO);
 
         $employee->update($data);
-
-        return $this->assignPermissions($this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles));
     }
 
-    private function getMainPositionRoles(): array
+    private function getMainPositionRoles(int $mainPositionId): array
     {
-        return Position::query()
-            ->find($this->employeeDTO->getPositionId())
-            ->roles ?? [];
+        return Position::query()->find($mainPositionId)->roles ?? [];
     }
 
-    private function getOtherPositionsRoles(): array
+    private function getOtherPositionsRoles(array $otherPositionsId = []): array
     {
-        return Position::query()
-            ->whereIn('id', $this->employeeDTO->getOtherPositions())
-            ->pluck('roles')
-            ->toArray();
+        return Position::query()->whereIn('id', $otherPositionsId)->pluck('roles')->toArray();
     }
 
-    private function prepareEmployeeData(): array
+    private function prepareEmployeeData(EmployeeDTO $employeeDTO): array
     {
         return [
-            'full_name' => $this->employeeDTO->getFullName(),
-            'infos' => $this->employeeDTO->getInfo(),
-            'team_id' => $this->employeeDTO->getTeamId(),
-            'position_id' => $this->employeeDTO->getPositionId(),
-            'other_positions' => $this->employeeDTO->getOtherPositions(),
-            'contract_type' => $this->employeeDTO->getContractType(),
-            'supervisor_employee_id' => $this->employeeDTO->getSupervisorEmployeeId(),
-            'description' => $this->employeeDTO->getDescription(),
-            'salary' => $this->employeeDTO->getSalary(),
-            'starts_at' => $this->employeeDTO->getStartsAt(),
-            'ends_at' => $this->employeeDTO->getEndsAt(),
-            'status' => $this->employeeDTO->getStatus()
+            'full_name' => $employeeDTO->getFullName(),
+            'infos' => $employeeDTO->getInfo(),
+            'team_id' => $employeeDTO->getTeamId(),
+            'position_id' => $employeeDTO->getPositionId(),
+            'other_positions' => $employeeDTO->getOtherPositions(),
+            'contract_type' => $employeeDTO->getContractType(),
+            'supervisor_employee_id' => $employeeDTO->getSupervisorEmployeeId(),
+            'description' => $employeeDTO->getDescription(),
+            'salary' => $employeeDTO->getSalary(),
+            'starts_at' => $employeeDTO->getStartsAt(),
+            'ends_at' => $employeeDTO->getEndsAt(),
+            'status' => $employeeDTO->getStatus()
         ];
     }
 

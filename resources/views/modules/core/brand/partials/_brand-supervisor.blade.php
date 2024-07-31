@@ -9,7 +9,7 @@
         </div>
         <div class="col-xl-12 col-sm-4">
             <label for="feature-type">نوع</label>
-            <select name="type" class="select2 feature-select2" id="feature-type">
+            <select name="type" class="select2 feature-select2" id="supervisor-type">
                 @foreach($brandSupervisorsTypes as $type)
                     <option value="{{ $type['id'] }}">{{ $type['name_fa'] }}</option>
                 @endforeach

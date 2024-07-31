@@ -28,7 +28,8 @@ export const appJsInputs = [
     'resources/assets/js/auth.js',
     'resources/assets/js/pages/lms-product-screen.js',
     'resources/assets/js/pages/video-player-handler.js',
-    'resources/assets/js/pages/workflow-tasks.js',
+    'resources/assets/js/pages/crm-tasks.js',
+    'resources/assets/js/pages/crm-manual-task/main.js',
     'resources/assets/js/app/utilities/apiPath.js',
 ];
 export const pagesInputs = [
@@ -40,7 +41,10 @@ export const pagesInputs = [
     'resources/assets/js/pages/shop-order-form.js',
     'resources/assets/js/pages/shop-product-list.js',
     'resources/assets/js/pages/lms/lms-add-faculty.js',
+    'resources/assets/js/pages/lms/lms-product-list.js',
     'resources/assets/js/pages/bpms/bpms-setting.js',
+    'resources/assets/js/pages/bpms/bpms-form.js',
+    'resources/assets/js/pages/cms/form-edit-post.js',
 ];
 
 export const chartsInputs = [
@@ -87,6 +91,7 @@ export const forClientsInputs = [
     'resources/assets/css/clients/hook/shortcode-native/style.scss',
     'resources/assets/js/plugins/ckeditor/ckeditor.css',
     'resources/assets/css/clients/mini-landing/style.scss',
+    'resources/assets/css/auth.scss',
     // Ckeditor - for clients (Temporary)
     'resources/assets/js/clients-pageEditor.js',
     'resources/assets/js/clients-base.js',

@@ -29,7 +29,7 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
     {
         $hook                = $this->resource->toArray();
         $hook['short_links'] = null;
-        $conversionRate = (0 !== $this->resource->lead_count)
+        $conversionRate      = (0 !== $this->resource->lead_count)
             ? (string) PercentageCalculation::part($this->resource->lead_count)->whole($this->resource->views)->calculate()
             : '0';
         $data = [
@@ -60,9 +60,10 @@ class HookListResourceTransformerCollection extends BaseResourceTransformer
                 'lead_count'            => (string) $this->resource->lead_count,
                 'today_lead_count'      => (string) $this->resource->today_lead_count,
                 'new_users_count'       => (string) $this->resource->new_users_count,
+                'today_new_users_count' => (string) $this->resource->today_new_users_count,
                 'views'                 => (string) $this->resource->views,
                 'conversion_rate'       => $conversionRate,
-                'conversion_rate_color' => HookStatsConversionRateColor::getCssClass((int)$conversionRate),
+                'conversion_rate_color' => HookStatsConversionRateColor::getCssClass((int) $conversionRate),
                 'today_downloads_count' => (string) $this->resource->today_downloads_count,
                 'leads_chart'           => $this->resource->leads_chart,
             ],

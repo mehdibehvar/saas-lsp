@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Utilities;
 
 use App\Core\User\Entities\User;
+use App\Models\Contracts\BaseModelContract;
 
 class TaskUtility
 {
@@ -21,5 +22,14 @@ class TaskUtility
         }
 
         return $user ?? null;
+    }
+
+    public static function getRelatedEntityTitle(?BaseModelContract $entity): string
+    {
+        if (null === $entity) {
+            return 'نامشخص';
+        }
+
+        return $entity->title ?? ($entity->name_fa ?? ($entity->title_fa ?? 'نامشخص'));
     }
 }

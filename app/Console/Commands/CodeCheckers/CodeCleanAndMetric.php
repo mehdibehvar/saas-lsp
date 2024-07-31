@@ -111,7 +111,6 @@ class CodeCleanAndMetric extends Command
 
             $files = array_diff($output, $deletedFiles);
         }
-
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 

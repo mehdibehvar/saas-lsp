@@ -2,7 +2,7 @@
 @section('title', 'ورود به سایت')
 @section('content')
     <div class="section-auth" id="app">
-            <v-auth-page client-url={{client_url()}}>
+            <v-auth-page>
             </v-auth-page>
     </div>
 @endsection

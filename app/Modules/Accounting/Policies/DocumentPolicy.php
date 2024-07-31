@@ -6,7 +6,6 @@ use App\Core\Access\Enums\RoleLevel;
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
-use App\Models\BaseModel;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Payment\Entities\Payment;

@@ -64,6 +64,17 @@ class UsersSeeder extends Seeder
                 'email_verified'  => true,
             ],
         ],
+        [
+            'real_name' => 'tester',
+            'display_name' => 'tester',
+            'email'        => 'planettesterr@gmail.com',
+            'mobile'       => '09005029564',
+            'password'     => 'planet66967524',
+            'meta'         => [
+                'mobile_verified' => true,
+                'email_verified'  => true,
+            ],
+        ],
     ];
 
     /**
@@ -98,7 +109,7 @@ class UsersSeeder extends Seeder
                 ->firstOrCreate(
                     ['user_id' => $user->id],
                     [
-                        'full_name' => $user->real_name,
+                        'full_name' => $user->real_name ?? $this->getUserInfoDefaultValue('real_name', $user->email, $user->mobile),
                         'user_id' => $user->id,
                         'salary' => 1000000,
                         'contract_type' => EmployeeContractType::FullTime->value,
@@ -107,14 +118,17 @@ class UsersSeeder extends Seeder
                     ]
                 );
 
-            $employeeDto = (new EmployeeDTO())
-                ->setFullName($user->display_name)
-                ->setMobile($user->mobile)
-                ->setPositionId($platformOwner->id)
-                ->setStatus(EmployeeStatus::Hired->value)
-                ->setStartsAt(now()->subDays(rand(5, 15)));
-            $employeeService = new EmployeeService($user, $employeeDto);
-            $employeeService->assignPermissions($platformOwner?->roles ?? []);
+            (new EmployeeService($user))->assignPermissions($platformOwner->id);
         }
+    }
+
+    private function getUserInfoDefaultValue(string $field, ?string $email = null, ?string $mobile = null)
+    {
+        $usersData = collect($this->usersData);
+        $user = $usersData->first(function ($user) use ($email, $mobile) {
+            return $user['email'] === $email || $user['mobile'] === $mobile;
+        });
+
+        return $user[$field] ?? null;
     }
 }

@@ -17,7 +17,6 @@ class QuestionValidator extends EntityValidator
             'payload.max_range' => 'nullable|numeric|min:3|max:10',
             'max_point' => 'nullable|numeric|min:0|max:10',
             'group' => 'nullable|string|max:128',
-            'media' => 'nullable|string|max:256',
             'answer_description' => 'nullable|string',
             'difficulty_level' => 'nullable|in:' . implode(',', array_column(DifficultyLevel::cases(), 'value')),
             'is_survey' => 'nullable|in:on',
@@ -52,6 +51,13 @@ class QuestionValidator extends EntityValidator
             'payload.min_file_size' => 'حداقل اندازه فایل',
             'payload.max_words' => 'حداکثر تعداد کلمات',
             'payload.min_words' => 'حداقل تعداد کلمات',
+        ];
+    }
+
+    protected function messages(): array
+    {
+        return [
+            'payload.allowed_file_formats' => 'نوع فایل‌های مجاز را از لیست موجود باید انتخاب کنید. امکان وارد کردن نوع، به صورت دستی نیست.'
         ];
     }
 

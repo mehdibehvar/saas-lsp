@@ -2,9 +2,7 @@
 
 namespace App\Core\Quiz\Http\Transformers;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Resources\BaseResourceTransformer;
-use Carbon\Carbon;
 
 class AnswersheetShowTransformer extends BaseResourceTransformer
 {

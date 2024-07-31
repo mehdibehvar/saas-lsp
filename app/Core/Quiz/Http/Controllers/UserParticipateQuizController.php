@@ -44,7 +44,7 @@ class UserParticipateQuizController
 
         $questions->load([
             'answers' => function ($query) {
-                $query->where('user_id', '=', Auth::user()->id);
+                $query->where('user_id', '=', Auth::id());
             }
         ]);
         $isUserParticipated = true;

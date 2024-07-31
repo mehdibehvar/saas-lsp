@@ -8,7 +8,6 @@ use App\Core\Authentication\Validators\EmailUpdateValidator;
 use App\Core\Authentication\Validators\MobileUpdateValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
-use App\Core\User\Facades\UserService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -37,7 +36,7 @@ class UserInformationController
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp   = TemporaryCode::new($mobile, UserService::userId());
+        $otp   = TemporaryCode::new($mobile, Auth::id());
 
         $isSent = OTPSender::send($otp, $mobile, $request->get('app_signature'));
 
@@ -66,7 +65,7 @@ class UserInformationController
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp   = TemporaryCode::new($email, UserService::userId());
+        $otp   = TemporaryCode::new($email, Auth::id());
 
         $isSent = OTPSender::send($otp, $email, $request->get('app_signature'));
 

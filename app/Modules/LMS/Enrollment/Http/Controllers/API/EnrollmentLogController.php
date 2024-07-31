@@ -17,6 +17,7 @@ use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentLogController extends Controller
 {
@@ -32,7 +33,7 @@ class EnrollmentLogController extends Controller
         $latestEnrollmentLog = EnrollmentLog::query()
             ->with(['productItem'])
             ->where('enrollment_id', $enrollment->id)
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->orderByDesc('updated_at')
             ->first();
 
@@ -168,31 +169,5 @@ class EnrollmentLogController extends Controller
             'next_item' => $nextItem,
             'logs_count' => $logsCount,
         ]);
-    }
-
-    public function addNotExistedProductItemLog(Enrollment $enrollment, $enrollmentLogs): array
-    {
-        $productItems = ProductItem::query()->where('product_id', $enrollment->entity->id)->pluck('id')->toArray();
-
-        $notExistedProductItemLogs = array_diff($productItems, $enrollmentLogs->keys()->toArray());
-
-        foreach ($notExistedProductItemLogs as $log) {
-            $enrollmentLogs[$log] = [
-                'product_item' => ProductItem::find($log),
-            ];
-        }
-
-        return $enrollmentLogs->sortKeys()->toArray();
-    }
-
-    private function getTheNextKeyValue(&$logs)
-    {
-        reset($logs);
-
-        while (key($logs) !== 5 && next($logs)) {
-        }
-
-        next($logs);
-        return key($logs);
     }
 }

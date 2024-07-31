@@ -25,6 +25,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class VideoToStreamJob implements ShouldQueue
 {
@@ -36,7 +37,7 @@ class VideoToStreamJob implements ShouldQueue
     private VideoStream $videoStream;
 
     public function __construct(
-        private readonly Attachment $attachment,
+        private readonly Media   $media,
         private readonly Product $product
     ) {
         $this->videoStream = new VideoStream();
@@ -46,11 +47,11 @@ class VideoToStreamJob implements ShouldQueue
     {
         $response = $this->videoStream->createVideo(
             $this->product->stream_id,
-            $this->attachment->title,
-            storage_url($this->attachment->url)
+            $this->media->title,
+            $this->media->getFullUrl()
         );
 
-        return $this->attachment
+        return $this->media
             ->update([
                 'stream_id'      => $response->getVideoId(),
                 'stream_service' => $this->product->stream_service,

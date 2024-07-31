@@ -19,7 +19,7 @@ namespace App\Core\Platform\EntitiesMap\Entities;
 
 use App\Core\General\Utilities\DBUtilities;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Contracts\BaseModelContract;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 
@@ -89,8 +89,12 @@ class EntitiesMap extends BaseModel
         return self::getMap()[$tableName] ?? null;
     }
 
-    public static function getEntity($entityType, $entityId): ?Model
+    public static function getEntity(?string $entityType, ?int $entityId): ?BaseModelContract
     {
+        if (null === $entityId || null === $entityType) {
+            return null;
+        }
+
         $modelNamespace = self::getNamespaceModel($entityType);
         if (!$modelNamespace || !method_exists($modelNamespace, 'query')) {
             return null;

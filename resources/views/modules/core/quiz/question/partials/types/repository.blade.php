@@ -1,7 +1,11 @@
 <div class="col-lg-8">
     <textarea name="question" class="editor" placeholder="متن سوال"
-        data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-        data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
+              @isset($question)
+                  data-et="{{ $question->getMorphClass() }}" data-ei="{{ $question->id }}"
+              @else
+                  data-unique_id="{{ $uniqueId }}"
+              @endisset
+             >{!! $question->question ?? '' !!}</textarea>
 </div>
 <div class="col-lg-4">
  <div class="row">
@@ -34,8 +38,12 @@
         <p class="mt-3">درصورتی که پاسخ صحیح را بصورت ویدئویی ضبط کرده‌اید آن را از آیکون آپلود ویدئو در نوار
             بالای ادیتور در متن قرار دهید.</p>
         <textarea name="answer_description" class="editor" placeholder="پاسخ صحیح این سوال را وارد نمایید"
-            data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-            data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->answer_description ?? '' !!}</textarea>
+                  @isset($question)
+                      data-et="{{ $question->getMorphClass() }}" data-ei="{{ $question->id }}"
+                  @else
+                      data-unique_id="{{ $uniqueId }}"
+                  @endisset
+            >{!! $question->answer_description ?? '' !!}</textarea>
         <div class="col-lg-6 col-12 mt-3">
             <div class="input-group">
                 <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>

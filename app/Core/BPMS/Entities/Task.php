@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Entities;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Casts\TaskPayload;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
@@ -27,6 +28,7 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\Shop\Entities\Product;
 use Carbon\Carbon;
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -50,8 +52,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string               $mobile
  * @property string               $email
  * @property string               $full_name
- * @property string               $description
- * @property string               $entity_title
  * @property string               $entity_type
  * @property int                  $entity_id
  * @property StatePosition        $current_state_position
@@ -59,7 +59,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property SuccessProbability   $current_success_probability
  * @property bool                 $under_review
  * @property array                $variable_values
- * @property \App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject $payload
+ * @property TaskPayloadObject    $payload
  * @property int                  $payment_id
  * @property int                  $income
  * @property int                  $seconds_to_done
@@ -72,7 +72,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon               $created_at
  * @property Carbon               $updated_at
  * @property Carbon               $deleted_at
- *
  * @property ?User                $owner
  * @property ?User                $creator
  * @property ?User                $user
@@ -84,7 +83,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Collection<Followup> $followups
  *
  * Accessor
- * @property-read string $username
+ * @property string $username
+ * @property string $description
+ * @property string $entity_title
+ * @property string $entity_price
  *
  * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
@@ -141,19 +143,6 @@ class Task extends BaseModel
     public function isDelayed(): bool
     {
         return $this->next_followup_date && $this->next_followup_date < now();
-    }
-
-    public function entityTitle(): Attribute
-    {
-        return new Attribute(
-            get: function () {
-                if (null === $this->entity) {
-                    return 'نامشخص';
-                }
-
-                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
-            },
-        );
     }
 
     public function getVariableValue(WorkflowVariable $variable): string
@@ -290,6 +279,36 @@ class Task extends BaseModel
     {
         return Attribute::make(
             get: static fn (?string $value) => null !== $value ? html_anti_xss($value) : $value,
+        );
+    }
+
+    protected function entityTitle(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return 'نامشخص';
+                }
+
+                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+            },
+        );
+    }
+
+    protected function entityPrice(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                if (null === $this->entity) {
+                    return null;
+                }
+
+                if ($this->entity_type === (new Product())->getTable()) {
+                    return $this->entity->variants()->min('price_percent');
+                }
+
+                return $this->entity->price;
+            },
         );
     }
 

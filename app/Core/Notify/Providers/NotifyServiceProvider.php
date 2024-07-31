@@ -19,6 +19,9 @@ namespace App\Core\Notify\Providers;
 
 use App\Core\Notify\Services\Notification\Commands\NotificationScanner;
 use App\Core\Notify\Services\Notification\Commands\RetryFailedNotification;
+use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
+use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
+use App\Core\Notify\Strategies\Sms\SmsStrategy;
 use App\Core\Notify\View\NotificationContentForm;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
@@ -28,6 +31,15 @@ class NotifyServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->register(NotifyEventServiceProvider::class);
+        $this->app->bind(SmsStrategy::class, static function () {
+            $provider = config('services.sms.provider');
+
+            return match ($provider) {
+                'sms.ir'    => new SmsIrStrategy(),
+                'kavenegar' => new KavenegarStrategy(),
+                default     => throw new \Exception('Strategy not found for this SMS provider.'),
+            };
+        });
 
         $this->mergeConfigFrom(core_path('Notify/Config/notification.php'), 'notification');
     }

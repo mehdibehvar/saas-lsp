@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\Survey\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -29,9 +31,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class SurveyItem extends BaseModel
+class SurveyItem extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
+    use InteractsWithCoreMedia;
 
     protected $guarded = ['id'];
 

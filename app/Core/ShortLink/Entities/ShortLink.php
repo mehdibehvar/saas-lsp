@@ -21,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property int $entity_id
  * @property int $created_by
  * @property ShortLinkSource $source
+ * @property int $budget
  *
  * @property Carbon $created_at
  * @property Carbon $updated_at

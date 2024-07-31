@@ -20,6 +20,7 @@ class GatewayTransformer extends BaseResourceTransformer
             'textarea_auth_info' => $this->resource->auth_info->serialize(),
             'feePercentage' => GatewayConfigs::getFeePercentage($this->resource),
             'isInstallmentPaymentAvailable' => GatewayConfigs::isInstallmentPaymentAvailable($this->resource),
+            'isDiscountAvailable' => GatewayConfigs::isDiscountAvailable($this->resource),
         ];
     }
 }

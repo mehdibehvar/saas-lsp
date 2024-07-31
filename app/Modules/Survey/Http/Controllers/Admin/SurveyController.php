@@ -4,6 +4,8 @@ namespace App\Modules\Survey\Http\Controllers\Admin;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\Survey\DTOs\Admin\CreateSurveyDTO;
 use App\Modules\Survey\DTOs\Admin\UpdateSurveyDTO;
@@ -59,6 +61,17 @@ class SurveyController extends Controller
 
         if ($survey->type == SurveyType::SmartForm->value) {
             $survey->candidates()->sync($createSurveyDTO->getCandidates());
+        }
+
+        if ($storeSurveyValidator->get('unique_id')) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $storeSurveyValidator->get('unique_id'),
+                    entityId: $survey->id,
+                    entityType: $survey->getMorphClass(),
+                )
+            );
         }
 
         return WebResponse::redirectSuccess('survey.list', 'پرسشنامه با موفقیت ثبت شد');

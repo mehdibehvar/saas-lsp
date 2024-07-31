@@ -40,7 +40,7 @@ class OnboardingDenieder extends BaseVerifier
         }
 
         $user    = Auth::user();
-        $setting = app(AuthSetting::class)->settings;
+        $setting = (AuthSetting::getInstance())->settings;
         foreach ($setting->registrationFields as $field) {
             $name = $field->name;
             if ($field->configs->require && is_null($user->$name)) {

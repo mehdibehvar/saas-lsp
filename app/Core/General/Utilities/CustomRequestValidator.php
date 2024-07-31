@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,15 +23,35 @@ class CustomRequestValidator
 {
     public static function registerFullNameValidation(): void
     {
-        Validator::extend('fullName', static function ($attribute, $value) {
-            return CustomValidator::isFullNameValid($value);
-        });
+        Validator::extend(
+            'fullName',
+            static function ($attribute, $value) {
+                try {
+                    $fullName = (string) $value;
+                } catch (\Throwable $exception) {
+                    return false;
+                }
+
+                return CustomValidator::isFullNameValid($fullName);
+            },
+            'نام وارد شده معتبر نمی باشد'
+        );
     }
 
     public static function registerMobileValidation(): void
     {
-        Validator::extend('mobile', static function ($attribute, $value) {
-            return CustomValidator::isMobileValid($value);
-        });
+        Validator::extend(
+            'mobile',
+            static function ($attribute, $value) {
+                try {
+                    $mobile = (string) $value;
+                } catch (\Throwable $exception) {
+                    return false;
+                }
+
+                return CustomValidator::isMobileValid($mobile);
+            },
+            'شماره موبایل وارد شده معتبر نمی باشد'
+        );
     }
 }

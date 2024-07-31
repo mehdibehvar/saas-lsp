@@ -71,4 +71,14 @@ class SmsIrStrategy implements SmsStrategy
 
         return SmsIrCollectionDTO::fromArray($data)->toArray();
     }
+
+    public function latestReceived(int $count): array
+    {
+        $data = $this->api->Report()->TodayReceived($count)->Data;
+        if (null === $data) {
+            return [];
+        }
+
+        return SmsIrCollectionDTO::fromArray($data)->toArray();
+    }
 }

@@ -21,7 +21,7 @@ class CustomValidator
 {
     public static function isMobileValid(string $mobile): bool
     {
-        return (bool)preg_match('/^(\\+98|0)?9\\d{9}$/', $mobile);
+        return (bool) preg_match('/^(\\+98|0)?9\\d{9}$/', $mobile);
     }
 
     public static function isFullNameValid(string $fullName): bool
@@ -35,6 +35,13 @@ class CustomValidator
             return false;
         }
 
-        return (bool)filter_var($email, FILTER_VALIDATE_EMAIL);
+        return (bool) filter_var($email, FILTER_VALIDATE_EMAIL);
+    }
+
+    public static function isJalaliDateValid(string $date): bool
+    {
+        $pattern = '/^(13|14)\d{2}\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])$/';
+
+        return (bool) preg_match($pattern, $date);
     }
 }

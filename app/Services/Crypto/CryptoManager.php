@@ -27,7 +27,7 @@ class CryptoManager implements CryptoService
             default => $this->getAESMethodKeyIv(),
         };
 
-        return base64_encode(openssl_encrypt($value, $encryptMethod->value, $key, 0, $iv));
+        return openssl_encrypt($value, $encryptMethod->value, $key, 0, $iv);
     }
 
     public function decrypt(string $hash, ?EncryptMethodEnum $encryptMethod = null): string
@@ -38,7 +38,7 @@ class CryptoManager implements CryptoService
             default => $this->getAESMethodKeyIv(),
         };
 
-        return openssl_decrypt(base64_decode($hash), $encryptMethod->value, $key, 0, $iv);
+        return openssl_decrypt($hash, $encryptMethod->value, $key, 0, $iv);
     }
 
     private function getAESMethodKeyIv(): array

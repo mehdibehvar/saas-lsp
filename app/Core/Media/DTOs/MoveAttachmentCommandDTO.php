@@ -27,6 +27,8 @@ class MoveAttachmentCommandDTO
         private readonly ?int $userId = null,
         private readonly ?string $collectionName = null,
         private readonly string $status = 'active',
+        private readonly ?string $streamId = null,
+        private readonly ?string $streamType = null,
     ) {
     }
 
@@ -55,11 +57,23 @@ class MoveAttachmentCommandDTO
         return $this->status;
     }
 
+    public function getStreamId(): ?string
+    {
+        return $this->streamId;
+    }
+
+    public function getStreamType(): ?string
+    {
+        return $this->streamType;
+    }
+
     public function toArray(): array
     {
         return [
             'url' => $this->url,
             'title' => $this->title,
+            'stream_id' => $this->streamId,
+            'stream_type' => $this->streamType,
             'user_id' => $this->userId,
             'collection_name' => $this->collectionName,
             'status' => $this->status,
@@ -69,5 +83,10 @@ class MoveAttachmentCommandDTO
     public function toCollection(): Collection
     {
         return collect($this->toArray());
+    }
+
+    public function toObject(): object
+    {
+        return (object) $this->toArray();
     }
 }

@@ -24,8 +24,8 @@ class WhereCriteria implements CriteriaInterface
 {
     public function __construct(
         private string $column,
+        private mixed $operator,
         private mixed $value = null,
-        private string $operator = '='
     ) {
     }
 

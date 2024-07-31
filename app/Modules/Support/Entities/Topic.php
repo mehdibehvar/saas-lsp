@@ -31,9 +31,6 @@ use App\Models\BaseModel;
 use App\Modules\Support\Database\Factories\TopicFactory;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
-use Cviebrock\EloquentSluggable\Sluggable;
-use HTMLPurifier;
-use HTMLPurifier_Config;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -85,13 +82,12 @@ use Illuminate\Support\Carbon;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
+class Topic extends BaseModel implements HasAttachmentContract, HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
-    use Sluggable;
-    use SoftDeletes;
     use InteractsWithCoreMedia;
+    use SoftDeletes;
 
     protected $table = 'support_topics';
 
@@ -113,16 +109,6 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
     public function getUriAttribute()
     {
         return sprintf('/%s/%s', $this->id, $this->attributes['slug']);
-    }
-
-    // Functions
-    public function sluggable(): array
-    {
-        return [
-            'slug' => [
-                'source' => 'title',
-            ],
-        ];
     }
 
     public function resolve($reply): self
@@ -180,9 +166,13 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
         return $this;
     }
 
-    public function reply(User $replier, string $content, ?Attachment $attachment = null, ?string $uniqueId = null): Reply
-    {
-        $reply = Reply::new ($this, $replier, $content, $attachment);
+    public function reply(
+        User $replier,
+        string $content,
+        ?Attachment $attachment = null,
+        ?string $uniqueId = null
+    ): Reply {
+        $reply = Reply::new($this, $replier, $content, $attachment);
         if ($uniqueId) {
             $mediaService = resolve(MediaService::class);
             $mediaService->assignToModel(new AssignMediaToModelDTO(
@@ -249,17 +239,12 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
     protected function content(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => html_anti_xss($value),
+            get: static fn (string $value) => html_anti_xss($value),
         );
     }
 
     protected static function newFactory()
     {
-        return TopicFactory::new ();
+        return TopicFactory::new();
     }
-
-//    public function getModuleName(): string
-//    {
-//        return 'support';
-//    }
 }

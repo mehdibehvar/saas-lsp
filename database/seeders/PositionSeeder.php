@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -68,7 +68,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'bpm_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'bpm_manager', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -79,7 +79,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'bpm_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'bpm_editor', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -90,7 +90,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 0, "max_salary": 0}',
-            'roles'     => $this->getRoleIds(['accounting_author', 'okb_author']),
+            'roles'     => $this->getRoleIds(['accounting_author', 'okb_author', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -129,7 +129,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 0, "max_salary": 0}',
-            'roles'     => $this->getRoleIds(['no_access']),
+            'roles'     => $this->getRoleIds(['no_access', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -140,7 +140,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 0, "max_salary": 0}',
-            'roles'     => $this->getRoleIds(['platform_supervisor']),
+            'roles'     => $this->getRoleIds(['platform_supervisor', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -151,7 +151,18 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 0, "max_salary": 0}',
-            'roles'     => $this->getRoleIds(['user_supervisor']),
+            'roles'     => $this->getRoleIds(['user_supervisor', 'media_manager']),
+        ]);
+
+        Position::query()->updateOrCreate([
+            'id' => 46,
+        ], [
+            'name_en'   => 'web_master',
+            'name_fa'   => 'وب مستر',
+            'is_hiring' => 0,
+            'hidden'    => false,
+            'meta'      => '{"min_salary": 0, "max_salary": 0}',
+            'roles'     => $this->roles->filter(fn ($role) => ! str($role->name_en)->contains(['bpms','accounting','salesflow','platform']))->pluck('id')->toArray(),
         ]);
     }
 
@@ -165,7 +176,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'hr_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'hr_manager', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -176,7 +187,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'hr_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'hr_editor', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -187,7 +198,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -198,7 +209,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'media_manager']),
         ]);
     }
 
@@ -212,7 +223,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'okb_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'okb_manager', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -223,7 +234,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'okb_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'okb_editor', 'media_manager']),
         ]);
     }
 
@@ -237,7 +248,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'accounting_manager']),
+            'roles'     => $this->getRoleIds(['okb_author', 'accounting_manager', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -248,7 +259,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'accounting_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'accounting_author', 'media_manager']),
         ]);
     }
 
@@ -262,7 +273,32 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'marketing_manager', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor', 'crm_manager', 'portfolio_manager']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'marketing_manager',
+                'cms_supervisor',
+                'shop_supervisor',
+                'lms_author',
+                'support_supervisor',
+                'survey_supervisor',
+                'seo_supervisor',
+                'salesflow_editor',
+                'bpms_supervisor',
+                'portfolio_manager',
+                'core_reader',
+                'quiz_author',
+                'shortlink_author',
+                'user_author',
+                'media_author',
+                'notification_supervisor',
+                'persona_author',
+                'project_author',
+                'utmlog_supervisor',
+                'location_editor',
+                'enrollment_editor',
+                'banner_supervisor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -273,7 +309,19 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'salesflow_author']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'salesflow_author',
+                'cms_author',
+                'core_reader',
+                'shortlink_author',
+                'media_author',
+                'support_author',
+                'marketing_author',
+                'bpms_author',
+                'banner_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -284,7 +332,16 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'salesflow_author']),
+            'roles'     => $this->getRoleIds([
+                'core_reader',
+                'okb_author',
+                'salesflow_author',
+                'user_editor',
+                'location_editor',
+                'support_editor',
+                'bpms_author',
+                'media_manager'
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -295,7 +352,23 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'marketing_editor', 'cms_supervisor', 'lms_author', 'support_supervisor', 'survey_supervisor', 'salesflow_editor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'marketing_editor',
+                'lms_reader',
+                'enrollment_author',
+                'support_supervisor',
+                'salesflow_editor',
+                'user_author',
+                'bpms_supervisor',
+                'core_reader',
+                'media_author',
+                'persona_reader',
+                'location_editor',
+                'notification_editor',
+                'support_author',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -306,7 +379,14 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_editor', 'pageeditor_editor', 'support_editor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'cms_editor',
+                'pageeditor_editor',
+                'support_editor',
+                'media_manager',
+                'comment_editor'
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -317,7 +397,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'pageeditor_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'pageeditor_editor', 'media_manager', 'comment_editor']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -328,7 +408,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -339,7 +419,19 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'salesflow_editor', 'bpms_manager']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'enrollment_author',
+                'support_supervisor',
+                'user_author',
+                'bpms_supervisor',
+                'core_reader',
+                'media_author',
+                'persona_reader',
+                'location_editor',
+                'support_author',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -350,7 +442,15 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'bpms_author', 'salesflow_author', 'cart_editor']),
+            'roles'     => $this->getRoleIds([
+                'core_reader',
+                'okb_author',
+                'user_editor',
+                'location_editor',
+                'support_editor',
+                'bpms_author',
+                'media_manager'
+            ]),
         ]);
     }
 
@@ -364,7 +464,13 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'hlms_manager', 'support_author', 'cms_author']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'hlms_manager',
+                'support_author',
+                'cms_author',
+                'media_manager'
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -375,7 +481,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['hlms_supervisor']),
+            'roles'     => $this->getRoleIds(['hlms_supervisor', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -386,7 +492,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['hlms_webmaster']),
+            'roles'     => $this->getRoleIds(['hlms_webmaster', 'media_manager']),
         ]);
     }
 
@@ -400,7 +506,11 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['no_access']),
+            'roles'     => $this->getRoleIds([
+                'quiz_editor',
+                'product_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -411,7 +521,12 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'support_editor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'support_editor',
+                'quiz_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -422,7 +537,12 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'support_author']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'support_author',
+                'quiz_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -433,7 +553,12 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'support_supervisor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'support_supervisor',
+                'quiz_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -444,7 +569,15 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'support_manager', 'cms_author', 'lms_editor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'support_manager',
+                'cms_author',
+                'lms_editor',
+                'quiz_editor',
+                'faculty_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -455,7 +588,18 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'lms_manager', 'support_author', 'cms_author', 'product_manager', 'enrollment_manager', 'assessment_manager']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'lms_manager',
+                'support_author',
+                'cms_author',
+                'product_manager',
+                'enrollment_manager',
+                'assessment_manager',
+                'quiz_editor',
+                'faculty_editor',
+                'media_manager',
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -466,7 +610,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'qc_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'qc_editor', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -477,7 +621,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'media_manager']),
         ]);
     }
 
@@ -491,7 +635,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'media_manager']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -502,7 +646,14 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_manager', 'support_editor', 'pageeditor_editor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'cms_manager',
+                'support_editor',
+                'pageeditor_editor',
+                'media_manager',
+                'comment_editor'
+            ]),
         ]);
 
         Position::query()->updateOrCreate([
@@ -513,7 +664,14 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_editor', 'support_editor', 'pageeditor_editor']),
+            'roles'     => $this->getRoleIds([
+                'okb_author',
+                'cms_editor',
+                'support_editor',
+                'pageeditor_editor',
+                'media_manager',
+                'comment_editor'
+            ]),
         ]);
     }
 
@@ -550,7 +708,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['cms_manager', 'core_editor', 'support_author', 'okb_author', 'survey_editor', 'portfolio_manager']),
+            'roles'     => $this->getRoleIds(['cms_manager', 'core_editor', 'support_author', 'okb_author', 'survey_editor', 'portfolio_manager', 'media_manager', 'comment_supervisor']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -561,7 +719,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_author']),
+            'roles'     => $this->getRoleIds(['okb_author', 'cms_author', 'media_manager', 'comment_editor']),
         ]);
 
         Position::query()->updateOrCreate([
@@ -572,7 +730,7 @@ class PositionSeeder extends Seeder
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
-            'roles'     => $this->getRoleIds(['okb_author', 'cms_editor']),
+            'roles'     => $this->getRoleIds(['okb_author', 'cms_editor', 'media_manager', 'comment_editor']),
         ]);
     }
 

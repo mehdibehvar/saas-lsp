@@ -1,0 +1,26 @@
+input:not(input[type=radio],input[type=checkbox]) {
+    width: 100%;
+    border: solid 1px var(--input-border);
+    border-radius: var(--input-radius);
+    height: var(--input-height);
+    background-color: var(--input-bg);
+    color: var(--base-color);
+    padding: var(--input-padding);
+}
+input {
+    -moz-font-feature-settings: inherit;
+    -webkit-font-feature-settings: inherit;
+    font-feature-settings: inherit;
+    line-height: var(--input-line-height);
+    border: 0;
+    font-weight: var(--input-font-weight);
+    font-size: var(--input-font-size);
+    outline: 0;
+    margin: 0;
+    font-family: inherit;
+}
+label{
+    font-size: 18px;
+    line-height: var(--input-line-height-sm);
+    font-weight: var(--input-font-weight);
+}

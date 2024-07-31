@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\Shop\Repositories;
 
-use App\Modules\Shop\Entities\Order;
 use App\Modules\Shop\Entities\OrderLog;
 use App\Repositories\BaseRepository;
 

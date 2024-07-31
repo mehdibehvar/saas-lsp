@@ -49,7 +49,7 @@ $unique_id = create_unique_id();
                                             :simple-uploader="true"
                                             :has-drop-zone="false"
                                             uploader-text="آپلود تصویر"
-                                            entity-type="core_personas"
+                                            entity-type="{{ $persona->getMorphClass() }}"
                                             entity-id="{{ $persona->id }}"
                                             collection-name="image"
                                         >

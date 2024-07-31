@@ -2,8 +2,6 @@
 
 namespace App\Modules\CMS\Enums;
 
-use Barryvdh\Debugbar\Facades\Debugbar;
-
 enum HookStatsConversionRateColor: int
 {
     case Ten = 10;

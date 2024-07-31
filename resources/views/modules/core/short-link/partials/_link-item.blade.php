@@ -39,7 +39,7 @@
     </div>
     <div class="footer edit-form" style="display: none;">
         <div class="mt-3">
-            @relativeInclude('_link-form', ['shortLink' => $shortLink])
+            @relativeInclude('_link-form', ['shortLink' => $shortLink, 'btnName' => 'ویرایش'])
         </div>
     </div>
 </div>

@@ -13,7 +13,7 @@
                         <input type="text" name="title" value="{{ $notification->title ?? '' }}" placeholder="عنوان رو بنویسید..." required>
                     </div>
                 </div>
-                <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null"
+                <x-notification-content-form :customVariableKeys="$customVariableKeys ?? null" :uniqueId="$uniqueId"
                                              :notification="$notificationContent ?? null">
                 </x-notification-content-form>
             </div>
@@ -26,7 +26,7 @@
                     <label class="lg">متغیرهای قابل استفاده در متن:</label>
                 </div>
                 <div class="col-12">
-                    @foreach(array_keys(config('notification.variables')) as $varName)
+                    @foreach(array_keys($notificationVariables) as $varName)
                         <div data-jsc="copy" data-value="{{ $varName }}"
                              class="badge-primary mb-1 rounded sm ltr hoverable cursor-pointer copy-toast">
                             {{ $varName }}

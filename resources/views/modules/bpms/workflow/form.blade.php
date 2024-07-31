@@ -15,8 +15,9 @@
             @relativeInclude('partials.variable._index')
             @relativeInclude('partials.state._index')
             @relativeInclude('partials.distribution-plan._index')
+            @relativeInclude('partials.prepared-messages._index')
             @relativeInclude('partials.failure-reason._index')
-            @relativeInclude('partials.banner._index')
+            @relativeInclude('partials.landing._index')
         </section>
     </div>
 @endsection
@@ -24,3 +25,6 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
+@push('scripts')
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-form.js')}}" type="module"></script>
+@endpush

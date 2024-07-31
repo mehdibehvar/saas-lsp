@@ -2,7 +2,6 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{safe_route('core.bank.account.save')}}">
     @csrf
-    <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl" value="{{ safe_route('core.bank.account.list') }}">
     @isset($account)
         <input type="hidden" name="bank_account_id" value="{{$account->id}}">

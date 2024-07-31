@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -33,7 +33,7 @@ class AuthService implements AuthHandlerInterface
 
     public function __construct(
         private string $uniqueKey,
-        private null | AuthType $type = null
+        private ?AuthType $type = null
     ) {
         $uniqueKey = number_to_en(trim($uniqueKey));
         $mobile    = StringUtility::transformMobile($uniqueKey);
@@ -46,9 +46,9 @@ class AuthService implements AuthHandlerInterface
         }
 
         $this->provider = match ($this->type) {
-            AuthType::OTP => new OTP($uniqueKey),
+            AuthType::OTP      => new OTP($uniqueKey),
             AuthType::Password => new Password($uniqueKey),
-        // AuthType::Social => new Social(),
+            // AuthType::Social => new Social(),
             default => throw new AuthException('Invalid auth type!')
         };
     }
@@ -95,7 +95,7 @@ class AuthService implements AuthHandlerInterface
         return $this->provider->resetPassword($user, $code, $pass, $repeatePass);
     }
 
-    public function sendCode(NotificationChannel $notifType, User | null $user = null)
+    public function sendCode(NotificationChannel $notifType, ?User $user = null)
     {
         return $this->provider->sendCode($notifType, $user);
     }

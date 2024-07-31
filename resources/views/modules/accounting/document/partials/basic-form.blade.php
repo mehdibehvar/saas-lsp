@@ -80,14 +80,14 @@
                                     <span>مجموع: </span>
                                     <span class="record-count fa-number">{{ isset($accountingDocument) ? $accountingDocument->records->count() : 1 }} رکورد</span>
                                     <span id="balance" class="me-4">
-                                        (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balanceAmount()) : 0 }}</span>)
+                                        (اختلاف‌ : <span>{{ isset($accountingDocument) ? number_format($accountingDocument->balance_amount) : 0 }}</span>)
                                     </span>
                                 </th>
                                 <td id="sum_debtor" class="text-danger ltr fa-number">
-                                    {{ isset($accountingDocument) ? number_format($accountingDocument->sumDebtorAmountRecords()) : 0 }}
+                                    {{ isset($accountingDocument) ? number_format($accountingDocument->sum_debtor_amount_records) : 0 }}
                                 </td>
                                 <td id="sum_creditor" class="text-success ltr fa-number">
-                                    {{ isset($accountingDocument) ? number_format($accountingDocument->sumCreditorAmountRecords()) : 0 }}
+                                    {{ isset($accountingDocument) ? number_format($accountingDocument->sum_creditor_amount_records) : 0 }}
                                 </td>
                             </tr>
                             </tbody>

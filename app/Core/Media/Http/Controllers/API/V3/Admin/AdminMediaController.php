@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,6 +25,7 @@ use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
 use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
 use App\Core\Media\DTOs\UpdateMediaDTO;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Http\Requests\V3\Admin\IndexMediaRequest;
 use App\Core\Media\Http\Requests\V3\Admin\StoreFakeMediaRequest;
@@ -45,8 +46,7 @@ class AdminMediaController extends BaseClientAPIController
     public function __construct(
         private readonly MediaService $mediaService,
         private readonly MediaConfigService $mediaConfigService
-    )
-    {
+    ) {
         parent::__construct(resolve(MediaRepository::class), resolve(MediaTransformer::class));
     }
 
@@ -82,6 +82,7 @@ class AdminMediaController extends BaseClientAPIController
             keyName: $request->get('key_name'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
             clearMedia: (bool) $request->get('clear_media', true),
+            uploadStream: (bool) $request->get('upload_stream')
         ));
 
         return $this->response->success($media->toArray());
@@ -106,6 +107,10 @@ class AdminMediaController extends BaseClientAPIController
 
     public function update(string $uuid, UpdateMediaRequest $request): JsonResponse
     {
+        $mediaRecord = $this->repository->where('uuid', $uuid)->firstOrFail();
+
+        $this->authorize('update', $mediaRecord);
+
         $media = $this->mediaService->update(new UpdateMediaDTO(
             uuid: $uuid,
             title: $request->input('title'),
@@ -117,6 +122,10 @@ class AdminMediaController extends BaseClientAPIController
 
     public function delete(string $uuid): JsonResponse
     {
+        $mediaRecord = $this->repository->where('uuid', $uuid)->firstOrFail();
+
+        $this->authorize('delete', $mediaRecord);
+
         $this->mediaService->delete($uuid);
 
         return $this->response->success();

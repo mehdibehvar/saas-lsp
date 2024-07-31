@@ -24,6 +24,7 @@ use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
 use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
@@ -33,7 +34,7 @@ use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Media\Providers\MediaServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
-use App\Core\Notify\Services\Notification\Commands\CheckSmsCodeNotification;
+use App\Core\Notify\Services\Notification\Commands\SmsCode\CheckSmsCodeNotification;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -115,6 +116,7 @@ class CoreServiceProvider extends ServiceProvider
             V3GeneratorCommand::class,
             CheckSmsCodeNotification::class,
             ClientCacheCleanerCommand::class,
+            FixCallConflictTasksCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,
@@ -203,6 +205,7 @@ class CoreServiceProvider extends ServiceProvider
         $translations = [
             'location' => 'Location/Resources/lang/',
             'bpms'     => 'BPMS/Resources/lang/',
+            'user'     => 'User/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);

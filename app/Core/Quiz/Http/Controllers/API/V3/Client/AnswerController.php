@@ -11,6 +11,8 @@ use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Auth;
 
 class AnswerController extends BaseClientAPIController
 {
@@ -25,7 +27,7 @@ class AnswerController extends BaseClientAPIController
     public function index(Request $request): JsonResponse
     {
         $answer = $this->repository
-            ->where('user_id', UserService::userId())
+            ->where('user_id', Auth::id())
             ->where('question_id', $request->question_id)
             ->first();
 
@@ -35,7 +37,7 @@ class AnswerController extends BaseClientAPIController
 
         $this->repository->newQuery()
             ->pushCriteria(new RequestCriteria($this->transformer, $request))
-            ->whereNot('user_id', UserService::userId());
+            ->whereNot('user_id', Auth::id());
 
         $collection = $this->repository->paginate($request->get('per_page'));
 
@@ -46,13 +48,13 @@ class AnswerController extends BaseClientAPIController
     {
         try {
             $answer = resolve(QuestionService::class)->answer(
-                UserService::user(),
+                Auth::user(),
                 $request->quiz_id,
                 $request->question_id,
                 $request->answer
             );
         } catch (QuizExceptions $exception) {
-            return $this->response->failed($exception->getMessage());
+            return $this->response->failed($exception->getMessage(), Response::HTTP_BAD_REQUEST);
         }
 
         return $this->response->success($this->transformer->transformOne($answer)->toArray());

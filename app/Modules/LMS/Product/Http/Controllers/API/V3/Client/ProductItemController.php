@@ -47,7 +47,7 @@ class ProductItemController extends BaseClientAPIController
         }
 
         $enrollment = $this->enrollmentRepository
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->where('entity_id', $request->product_id)
             ->where('entity_type', (new Product())->getMorphClass())
             ->first();
@@ -70,7 +70,7 @@ class ProductItemController extends BaseClientAPIController
         $model = $this->repository->find($id);
 
         $enrollment = $this->enrollmentRepository
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->where('entity_id', $model->product_id)
             ->where('entity_type', (new Product())->getMorphClass())
             ->first();

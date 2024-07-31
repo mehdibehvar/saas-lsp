@@ -33,6 +33,7 @@ class PostResource extends JsonResource
                 'rates' => $this->rates,
                 'attachments' => $this->postAttachments,
                 'related_posts' => $this->related_posts,
+                'thumbnail' => $this->main_thumbnail
             ]
         );
     }

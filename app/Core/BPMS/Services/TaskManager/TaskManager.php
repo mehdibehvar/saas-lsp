@@ -121,17 +121,6 @@ class TaskManager
             /** @var null|WorkflowState $state */
             $state = WorkflowState::query()->find($taskData->stateId);
         }
-
-        $changedVariables = $taskData->variableValues ?? [];
-        /*
-         * We need values that are not sent in the request not to be removed
-         *
-         * Otherwise, the items that have not changed will not be found
-         * We need to put the changed variables in the second parameter
-         */
-        $variablesThatHaveNotChanged = !empty($task->variable_values)
-            ? array_diff($task->variable_values, $changedVariables) : [];
-
         $task->workflow_id            = $workflow->id;
         $task->created_by             = $taskData->creatorId;
         $task->entity_type            = $taskData->entityType;
@@ -142,14 +131,16 @@ class TaskManager
         $task->user_id                = $taskData->userId;
         $task->full_name              = $taskData->fullName;
         $task->mobile                 = $taskData->mobile;
-        $task->email                  = $taskData->email;
+        $task->email                  = $taskData->email ?? $task->email;
         $task->description            = $taskData->description;
         $task->priority               = $taskData->priority;
         /*
+         * We need values that are not sent in the request not to be removed
+         *
+         * Otherwise, the items that have not changed will not be found
          * We need to put the changed variables in the second parameter
-         * Otherwise, the previous value of the variable will be stored
          */
-        $task->variable_values    = array_merge($variablesThatHaveNotChanged, $changedVariables);
+        $task->variable_values    = array_replace_recursive($taskData->variableValues ?? [], $task->variable_values ?? []);
         $task->next_followup_date = $taskData->nextFollowupDate;
         $task->must_done_at ??= $this->carbon->now()->addSeconds($workflow->max_duration);
         $task->payload                = !empty($taskData->payload) ? $taskData->payload : $task->payload;

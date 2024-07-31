@@ -19,6 +19,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
@@ -54,14 +55,19 @@ Route::prefix('core/bpms/workflow')
             ->can('viewAny', Workflow::class)
             ->name('globallySearch')
         ;
-    })
-;
 
-Route::prefix('core/bpms/crm')
-    ->name('bpms.workflow.')
-    ->group(static function (): void {
         Route::get('{type}/focus', [WorkflowTimelineController::class, 'timeline'])
             ->name('timeline')
+        ;
+
+        Route::get('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistributionScreen'])
+            ->can('distributionTasks', Workflow::class . ',workflow')
+            ->name('manualDistributionScreen')
+        ;
+
+        Route::post('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistribution'])
+            ->can('distributionTasks', Workflow::class . ',workflow')
+            ->name('manualDistribution')
         ;
     })
 ;
@@ -142,17 +148,17 @@ Route::prefix('core/bpms/workflow')
             ->name('add')
         ;
 
-        Route::post('add', [WorkflowController::class, 'createOrUpdate'])
+        Route::post('add', [WorkflowController::class, 'create'])
             ->can('create', Workflow::class)
             ->name('store')
         ;
 
-        Route::get('{workflow:id}/edit', [WorkflowController::class, 'edit'])
+        Route::get('{workflow:id}/edit', [EditWorkflowController::class, 'edit'])
             ->can('update', 'workflow')
             ->name('edit')
         ;
 
-        Route::post('{workflow:id}/edit', [WorkflowController::class, 'createOrUpdate'])
+        Route::post('{workflow:id}/edit', [WorkflowController::class, 'update'])
             ->can('update', 'workflow')
             ->name('update')
         ;
@@ -166,11 +172,6 @@ Route::prefix('core/bpms/workflow')
             ->can('update', 'workflow')
             ->name('toggleDefault')
         ;
-
-        Route::post('{workflow:id}/upload-banner', [WorkflowController::class, 'uploadBanner'])
-            ->can('update', 'workflow')
-            ->name('uploadBanner')
-        ;
     })
 ;
 
@@ -178,12 +179,12 @@ Route::prefix('core/bpms/workflow')
 Route::prefix('core/bpms/variable/{workflow:id}')
     ->name('bpms.variable.')
     ->group(static function (): void {
-        Route::post('add', [WorkflowVariableController::class, 'createOrUpdate'])
+        Route::post('add', [WorkflowVariableController::class, 'create'])
             ->can('update', Workflow::class . ',workflow')
             ->name('store')
         ;
 
-        Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'createOrUpdate'])
+        Route::post('{variable:id}/edit', [WorkflowVariableController::class, 'update'])
             ->can('update', Workflow::class . ',workflow')
             ->name('update')
         ;

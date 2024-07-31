@@ -101,6 +101,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
         if (null === $user) {
             $user = $newUser;
             event(new UserRegistered($user));
+            $this->assignPositionPermisions($user);
             $resp->message = self::WELLCOME_MSG;
         }
         $this->userVerifications($user);

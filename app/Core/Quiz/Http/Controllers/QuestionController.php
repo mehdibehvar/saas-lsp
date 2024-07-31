@@ -2,7 +2,6 @@
 
 namespace App\Core\Quiz\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
@@ -43,14 +42,13 @@ class QuestionController
         $data = $validator->only([
             'max_point', 'group', 'answer_description',
             'type', 'question', 'payload', 'is_survey',
-            'media', 'difficulty_level', 'do_shared', 'unique_id'
+            'difficulty_level', 'do_shared', 'unique_id'
         ]);
 
         $question->quiz_id = $quiz->id;
         $question->type = $data['type'];
         $question->question = $data['question'];
         $question->group = $data['group'] ?? null;
-        $question->media = $data['media'] ?? null;
         $question->answer_description = $data['answer_description'] ?? null;
         // [OptionsShape([['text' => 'string', 'is_correct' => 0|1], ...])]
         $question->payload = $data['payload'] ?? null;
@@ -64,12 +62,9 @@ class QuestionController
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $data['unique_id'],
                 entityId: $question->id,
-                entityType: Question::class,
+                entityType: $question->getMorphClass(),
             ));
         }
-//        $fileData = json_decode($validator->get('file'), true);
-//        $attachment = Attachment::createOrUpdate($fileData);
-//        $question?->attachments()->sync($attachment);
 
         return JsonResponse::success('سوال با موفقیت ذخیره شد.');
     }

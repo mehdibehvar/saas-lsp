@@ -54,8 +54,7 @@ class HookController extends Controller
 {
     public function __construct(
         private TermRepository $termRepository
-    )
-    {
+    ) {
     }
 
     public function list(Request $request)
@@ -70,13 +69,19 @@ class HookController extends Controller
         ;
 
         foreach ($hooks->items() as $hook) {
-            $hook->file_downloads_sum    = (int) $hook->downloads()->sum('count');
-            $hook->lead_count            = (int) $hook->downloads()->count();
-            $hook->today_lead_count      = (int) $hook->downloads()->whereBetween('updated_at', [
+            $hook->file_downloads_sum = (int) $hook->downloads()->sum('count');
+            $hook->lead_count         = (int) $hook->downloads()->count();
+            $hook->today_lead_count   = (int) $hook->downloads()->whereBetween('updated_at', [
                 Carbon::today()->startOfDay(),
                 Carbon::today()->endOfDay(),
             ])->count();
             $hook->new_users_count       = (int) $hook->downloads()->where('new_user', 1)->count();
+            $hook->today_new_users_count = (int) $hook->downloads()->where('new_user', 1)
+                ->whereBetween('created_at', [
+                    Carbon::today()->startOfDay(),
+                    Carbon::today()->endOfDay(),
+                ])->count()
+            ;
             $hook->today_downloads_count = (int) $hook->downloads()
                 ->whereBetween('updated_at', [
                     Carbon::today()->startOfDay(),
@@ -85,7 +90,6 @@ class HookController extends Controller
             ;
             $hook->leads_chart     = (new HookSparkChartGeneratorService($hook))->generate();
             $hook->latest_download = $hook->downloads()->orderBy('updated_at', 'desc')->first();
-//            $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::DOCUMENTS->value);
             $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
         }
 
@@ -109,8 +113,6 @@ class HookController extends Controller
             ->transform()
         ;
 
-
-
         if ($request->is('*/edit')) {
             return WebResponse::view('modules.cms.hooks.edit', compact('transformer'));
         }
@@ -129,7 +131,8 @@ class HookController extends Controller
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
-        if (!RemoteFile::exists(storage_url($hook->file))) {
+        $fileMedia = $hook->getFirstMedia(MediaCollectionEnum::ATTACHMENT->value);
+        if (!$fileMedia || !RemoteFile::exists($fileMedia->getFullUrl())) {
             abort(404, 'فایل مورد نظر وجود ندارد');
         }
 
@@ -137,35 +140,36 @@ class HookController extends Controller
         $hookDownload        = HookDownload::query()->findOrFail($decodedHash[0]);
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
+        $fileName = $fileMedia->original_name ?? $fileMedia->file_name;
 
         if ($downloadType === HookDownloadType::Displayable->value) {
-            return response()->redirectTo(storage_url($hook->file));
+            return response()->redirectTo($fileMedia->getFullUrl());
         }
 
         try {
             $hookCacheFileService = new HookFileCacheManager($hook);
-            if ($hookCacheFileService->cacheDownloadFileExists()) {
-                $fileName = basename($hookCacheFileService->fullPath());
-
-                return response()->streamDownload(static function () use ($hookCacheFileService): void {
-                    echo file_get_contents($hookCacheFileService->fullPath());
-                }, $fileName, [
-                    'Content-Type'        => pathinfo($hookCacheFileService->fullPath())['extension'],
-                    'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
-                ]);
+            if (!$hookCacheFileService->cacheDownloadFileExists()) {
+                $hookCacheFileService->create();
             }
+
+            return response()->streamDownload(static function () use ($hookCacheFileService): void {
+                echo file_get_contents($hookCacheFileService->fullPath());
+            }, $fileName, [
+                'Content-Type'        => pathinfo($hookCacheFileService->fullPath())['extension'],
+                'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            ]);
         } catch (\Exception $exception) {
             Log::error('HookController:download', [$exception->getMessage()]);
+            abort(500);
         }
-        $hookCacheFileService->create();
-        $fileName = basename($hook->file);
-
-        return response()->streamDownload(static function () use ($hook): void {
-            echo file_get_contents(storage_url($hook->file));
-        }, $fileName, [
-            'Content-Type'        => pathinfo(storage_url($hook->file))['extension'],
-            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
-        ]);
+        //        $hookCacheFileService->create();
+        //
+        //        return response()->streamDownload(static function () use ($hook): void {
+        //            echo file_get_contents(storage_url($hook->file));
+        //        }, $fileName, [
+        //            'Content-Type' => pathinfo(storage_url($hook->file))['extension'],
+        //            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        //        ]);
     }
 
     public function create(Request $request)

@@ -67,7 +67,9 @@
 
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات پروژه </label>
-                            <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ $transformer['portfolio']->description }}</textarea>
+                            <textarea class="editor" name="description"
+                                      data-et="{{ $transformer['portfolio']->getMorphClass() }}" data-ei="{{ $transformer['portfolio']->id }}"
+                                      placeholder="توضیحات برند را وارد کنید">{!! $transformer['portfolio']->description !!}</textarea>
                         </div>
 
                         <div class="col-12">
@@ -162,33 +164,18 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            {{-- <div class="col-12">
-                                <a class="hoverable" target="_blank"
-                                    href="{{ $transformer['portfolio']->thumbnail_uri }}"
-                                    data-tooltip="دانلود فایل">
-                                    <img class="w-100 border-radius-base"
-                                        src="{{ $transformer['portfolio']->thumbnail_uri }}"
-                                        alt="دانلود فایل">
-                                </a>
-                            </div> --}}
                             <div class="col-12" >
                                 <v-uploader
                                     :simple-uploader="true"
+                                    :show-download-btn="true"
                                     :has-preview="true"
                                     thumb-class="full-width"
                                     collection-name="image"
                                     clear-media="0"
-                                    entity-type="portfolio_projects"
+                                    entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
                                     entity-id="{{$transformer['portfolio']->id}}"
                                  >
                                </v-uploader>
-                            </div>
-                            <div class="col-12">
-                                <a href="{{ $transformer['portfolio']->thumbnail_uri }}" target="_blank"
-                                    class="btn btn-success sm w-100">
-                                    <i class="si-folder-download"></i>
-                                    دانلود فایل
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -205,23 +192,15 @@
                             <div class="col-12">
                                 <v-uploader
                                     :simple-uploader="true"
+                                    :show-download-btn="true"
                                     :has-preview="true"
-                                    entity-type="portfolio_projects"
+                                    entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
                                     entity-id="{{$transformer['portfolio']->id}}"
                                     thumb-class="full-width"
                                     clear-media="0"
                                     collection-name="video">
                                  >
                                </v-uploader>
-                            </div>
-                            <div class="col-12">
-                                @if (!empty($transformer['portfolio']->video_uri))
-                                    <a class="btn-success w-100 sm" target="_blank"
-                                        href="{{ $transformer['portfolio']->video_uri }}">دانلود</a>
-                                @else
-                                    <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-                                    </button>
-                                @endif
                             </div>
                         </div>
                     </div>

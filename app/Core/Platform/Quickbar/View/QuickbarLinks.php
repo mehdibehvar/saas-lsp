@@ -20,7 +20,7 @@ class QuickbarLinks extends Component
             ->where('is_active', '=', true)
             ->where(function (Builder $query) {
                 $query->where('is_global', '=', true)
-                    ->orWhere('user_id', '=', Auth::user()->id);
+                    ->orWhere('user_id', '=', Auth::id());
             })
             ->orderBy('order')
             ->select(['icon_class', 'title', 'url', 'order', 'is_external'])

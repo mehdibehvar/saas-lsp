@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,7 @@ namespace App\Core\Media\Http\Requests\V3\Admin;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
+use App\Core\Media\Rules\FileNameSize;
 use App\Http\Requests\BaseRequest;
 
 class StoreMediaRequest extends BaseRequest
@@ -26,12 +27,12 @@ class StoreMediaRequest extends BaseRequest
     public function rules()
     {
         return [
-            'file'            => 'required|file',
-            'collection_name' => 'string|in:' . implode(',', MediaCollectionEnum::getValues()),
-            'clear_media'     => 'boolean',
-            'title'           => 'string|max:191',
-            'status'          => 'string|in:' . implode(',', MediaStatusEnum::getValues()),
-            'key_name'             => 'string',
+            'file' => ['required', 'file', new FileNameSize()],
+            'collection_name' => ['string', 'in:' . implode(',', MediaCollectionEnum::getValues())],
+            'clear_media' => ['boolean'],
+            'title' => ['string', 'max:191'],
+            'status' => ['string', 'in:' . implode(',', MediaStatusEnum::getValues())],
+            'key_name' => ['string'],
         ];
     }
 }

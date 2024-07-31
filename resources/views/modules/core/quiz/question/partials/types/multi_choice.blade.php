@@ -2,8 +2,12 @@
     <div class="row">
         <div class="col-12">
             <textarea name="question" class="editor" placeholder="متن سوال"
-        data-et="{{ isset($question) ? $question->getMorphClass() : '' }}"
-        data-ei="{{ isset($question) ? $question->id : '' }}">{!! $question->question ?? '' !!}</textarea>
+                      @isset($question)
+                          data-et="{{ $question->getMorphClass() }}" data-ei="{{ $question->id }}"
+                      @else
+                          data-unique_id="{{ $uniqueId }}"
+                      @endisset
+                     >{!! $question->question ?? '' !!}</textarea>
         </div>
     </div>
         <div class="row mt-4">
@@ -11,7 +15,7 @@
                 @foreach ($question->payload['options'] as $key => $option)
                     <div class="col-12 option">
                         <div class="input-group">
-                            <label class="sm">گزینه {{ $key }}</label>
+                            <label class="sm">گزینه {{ $key + 1 }}</label>
                             <input type="text" name="payload[options][{{ $key }}][text]"
                                 value="{{ $option['text'] ?? '' }}">
                             <input type="hidden" class="is-correct" name="payload[options][{{ $key }}][is_correct]"
@@ -25,10 +29,10 @@
                     </div>
                 @endforeach
             @else
-                @foreach (range(1, 4) as $i)
+                @foreach (range(0, 3) as $i)
                     <div class="col-12 option ">
                         <div class="input-group">
-                            <label class="sm">گزینه {{ $i }}</label>
+                            <label class="sm">گزینه {{ $i + 1 }}</label>
                             <input type="text" name="payload[options][{{ $i }}][text]" value="">
                             <input type="hidden" class="is-correct" name="payload[options][{{ $i }}][is_correct]"
                                 value="0">
@@ -38,7 +42,7 @@
                     </div>
                 @endforeach
             @endisset
-        
+
             @if (!isset($question) || !$question->is_active)
                 <div class="col-12 mb-4 d-flex justify-content-end">
                     <button type="button" class="btn-success sm  my-2 add-option">

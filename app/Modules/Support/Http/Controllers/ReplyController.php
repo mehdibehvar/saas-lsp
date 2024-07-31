@@ -1,8 +1,22 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Support\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\Like\StoreLike;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -21,19 +35,12 @@ class ReplyController
     public function reply(Request $request, Topic $topic)
     {
         // TODO: authorize
-        if (!$request->is('api/*')) {
-            $replyValidator = ReplyValidator::validateOrFail($request->all());
-        } else {
-            $replyValidator = ReplyValidator::fromRequest($request->all());
-            if ($replyValidator->hasErrors() or $replyValidator->hasCustomError()) {
-                return JsonResponse::unprocessableEntity($replyValidator->errorsForApi()[0]);
-            }
-        }
-        $replier = Auth::user();
+        $replyValidator = ReplyValidator::validateOrFail($request->all());
+        $replier        = Auth::user();
 
-//        $fileData = json_decode($replyValidator->get('attachment'), true);
-//        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
-//        $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
+        //        $fileData = json_decode($replyValidator->get('attachment'), true);
+        //        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
+        //        $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
         $reply = $topic->reply($replier, $replyValidator->get('content'), null, $replyValidator->get('unique_id'));
 
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
@@ -43,11 +50,11 @@ class ReplyController
     {
         $replyValidator = ReplyValidator::validateOrFail($request->all());
 
-//        $fileData = json_decode($replyValidator->get('attachment'), true);
-//        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ' . $topic->title);
-//        if ($attachment) {
-//            $reply->attachments()->save($attachment);
-//        }
+        //        $fileData = json_decode($replyValidator->get('attachment'), true);
+        //        $attachment = Attachment::createOrUpdate($fileData, ' فایل ضمیمه پاسخ' . $topic->title);
+        //        if ($attachment) {
+        //            $reply->attachments()->save($attachment);
+        //        }
         $reply->content = $replyValidator->get('content');
         $reply->save();
 
@@ -72,14 +79,22 @@ class ReplyController
         }
 
         $isLiked = StoreLike::store($user, $reply);
-        $html = WebResponse::view(
+        $html    = WebResponse::view(
             'Component::like',
-            ['entity' => $reply, 'route' => route('support.topic.reply.like', ['reply' => $reply->id, 'topic' => $topic->id])]
+            [
+                'entity' => $reply,
+                'route'  => route('support.topic.reply.like', [
+                    'reply' => $reply->id,
+                    'topic' => $topic->id,
+                ]),
+            ]
         )->render();
 
         $isLiked ? event(new ReplyLiked($reply, $user)) : event(new ReplyDisliked($reply, $user));
 
-        return JsonResponse::success('ثبت شد', ['html' => $html]);
+        return JsonResponse::success('ثبت شد', [
+            'html' => $html,
+        ]);
     }
 
     public function verify(Topic $topic, Reply $reply)

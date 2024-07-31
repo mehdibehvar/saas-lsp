@@ -19,7 +19,6 @@ namespace App\Modules\CMS\DTOs;
 
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class HookDTO
 {
@@ -73,9 +72,9 @@ class HookDTO
         $hookDto->uniqueId     = $request->get('unique_id');
 
         $requiredLogin = !is_null($request->get('login_required'));
-        $fullNameField = $request->has('full_name-field') ? $hookDto->extractField($request->get('full_name-field')) : [];
-        $emailField    = $request->has('email-field') ? $hookDto->extractField($request->get('email-field')) : [];
-        $mobileField   = $request->has('mobile-field') ? $hookDto->extractField($request->get('mobile-field')) : [];
+        $fullNameField = $request->has('full_name') ? $hookDto->extractField($request->get('full_name')) : [];
+        $emailField    = $request->has('email') ? $hookDto->extractField($request->get('email')) : [];
+        $mobileField   = $request->has('mobile') ? $hookDto->extractField($request->get('mobile')) : [];
 
         $hookDto->conditions = [
             'required_login'     => $requiredLogin,

@@ -19,13 +19,14 @@ namespace App\Repositories;
 
 use App\Criteria\WhereCriteria;
 use App\Criteria\WhereInCriteria;
-use Doctrine\DBAL\Query\QueryBuilder;
+use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
+use Spatie\QueryBuilder\QueryBuilder;
 
 abstract class BaseRepository extends BaseRepo
 {
@@ -37,6 +38,8 @@ abstract class BaseRepository extends BaseRepo
 
     private array $includes = [];
 
+    private array $whiteListOperators = ['>=', '<=', '<', '>'];
+
     public function queryWithAppliesAndFilter(): QueryBuilder
     {
         $this->applyCriteria();
@@ -46,8 +49,7 @@ abstract class BaseRepository extends BaseRepo
             ->allowedFilters([...$this->filters])
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
-            ->allowedIncludes($this->includes)
-        ;
+            ->allowedIncludes($this->includes);
     }
 
     public function queryWithAppliesAndWithoutFilters(): QueryBuilder
@@ -92,9 +94,9 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function where(string $column, mixed $value = null, string $operator = '='): self
+    public function where(string $column,mixed $operator, mixed $value = null): self
     {
-        $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'value', 'operator')));
+        $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'operator', 'value')));
 
         return $this;
     }
@@ -154,10 +156,10 @@ abstract class BaseRepository extends BaseRepo
 
         foreach ($relations as $relation) {
             if (str($relation)->contains('.')) {
-                $with        = str($relation)->beforeLast('.')->value();
-                $withCount   = str($relation)->afterLast('.')->value();
+                $with = str($relation)->beforeLast('.')->value();
+                $withCount = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
-                    $with => static fn ($query) => $query->withCount($withCount),
+                    $with => static fn($query) => $query->withCount($withCount),
                 ]);
             } else {
                 $this->model = $this->model->withCount($relation);
@@ -225,7 +227,7 @@ abstract class BaseRepository extends BaseRepo
                         $paramName = $param->getName();
                         $reflectionProperty = $reflection->getProperty($paramName);
                         $paramValue = $reflectionProperty->getValue($c);
-                        $sanitizedParams = html_anti_xss_recursive($paramValue);
+                        $sanitizedParams = html_anti_xss_recursive($paramValue,$this->whiteListOperators);
                         $reflectionProperty->setValue($c, $sanitizedParams);
                     }
 
@@ -242,29 +244,29 @@ abstract class BaseRepository extends BaseRepo
     /**
      * Sanitize query to prevent XSS attacks
      *
-     * @param Builder|Model|QueryBuilder $query
-     * @return Builder|Model|QueryBuilder
+     * @param Builder|Model|DBALQueryBuilder $query
+     * @return Builder|Model|DBALQueryBuilder
      */
-    protected function sanitizeQuery($query): Builder|Model|QueryBuilder
+    protected function sanitizeQuery($query): Builder|Model|DBALQueryBuilder
     {
         if ($query instanceof Model) {
             foreach ($query->getAttributes() as $key => $value) {
                 if (is_string($value)) {
-                    $query->$key = html_anti_xss($value);
+                    $query->$key = html_anti_xss($value,$this->whiteListOperators);
                 }
             }
-        } elseif ($query instanceof QueryBuilder) {
+        } elseif ($query instanceof DBALQueryBuilder) {
             foreach ($query->getBindings() as $key => $value) {
                 if (is_string($value)) {
-                    $query->setBinding($key, html_anti_xss($value));
+                    $query->setBinding($key, html_anti_xss($value,$this->whiteListOperators));
                 }
             }
         } elseif ($query instanceof Builder) {
             $columns = $query->getModel()->getConnection()->getSchemaBuilder()->getColumnListing($query->getModel()->getTable());
-            
+
             $mustReplace = false;
             foreach ($columns as $key => $column) {
-                $secCol = html_anti_xss($column);
+                $secCol = html_anti_xss($column,$this->whiteListOperators);
                 $columns[$key] = $secCol;
                 if($secCol !== $column) {
                     $mustReplace = true;

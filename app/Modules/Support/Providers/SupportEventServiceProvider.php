@@ -17,12 +17,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Providers;
 
+use App\Models\Contracts\BaseModelContract;
 use App\Modules\Support\Events\ReplyCreated;
 use App\Modules\Support\Events\TopicCreated;
 use App\Modules\Support\Events\TopicVerified;
 use App\Modules\Support\Listeners\MarkTopicAsReplied;
 use App\Modules\Support\Listeners\MarkTopicAsResolved;
 use App\Modules\Support\Listeners\SendTopicNotifications;
+use App\Modules\Support\Services\CreateTopic;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider;
 
 class SupportEventServiceProvider extends EventServiceProvider
@@ -32,4 +34,15 @@ class SupportEventServiceProvider extends EventServiceProvider
         ReplyCreated::class => [MarkTopicAsReplied::class, SendTopicNotifications::class],
         TopicVerified::class => [MarkTopicAsResolved::class],
     ];
+
+    public function boot()
+    {
+        parent::boot();
+
+        CreateTopic::addEventHandler(
+            function (BaseModelContract $topic, object $topicData) {
+                return new TopicCreated($topic, $topicData->creator);
+            }
+        );
+    }
 }

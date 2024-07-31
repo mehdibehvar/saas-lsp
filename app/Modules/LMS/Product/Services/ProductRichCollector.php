@@ -49,7 +49,8 @@ class ProductRichCollector extends RichCollector
                 'enrollments',
             ])
             ->with(['terms'])
-            ->onSale();
+            ->onSale()
+            ->dontList();
         $products = $apiDto->filterInstance($productsFilter);
 
         if ($request->has('condition')) {
@@ -181,7 +182,7 @@ class ProductRichCollector extends RichCollector
 
     public function chapterStats(Request $request, array $data)
     {
-        $userId = Auth::user()->id;
+        $userId = Auth::id();
         $product = Product::find($data['product_id']);
         $productItem = ProductItem::find($data['chapter_id']);
         $enrollment = Enrollment::findByUserAndProduct($userId, $product->id);
@@ -215,8 +216,8 @@ class ProductRichCollector extends RichCollector
         }
 
         $chapters = isset($data['without_headers']) && $data['without_headers']
-            ? ProductItem::query()->has('publishedChildren')->with(['publishedChildren'])
-            : ProductItem::query()->with(['publishedChildren']);
+            ? ProductItem::query()->has('publishedChildren')->with(['publishedChildren', 'media'])
+            : ProductItem::query()->with(['publishedChildren', 'media']);
 
         $chapters = $chapters
             ->withCount(['publishedChildren'])

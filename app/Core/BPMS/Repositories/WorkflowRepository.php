@@ -37,4 +37,13 @@ class WorkflowRepository extends BaseRepository
     {
         return Workflow::class;
     }
+
+    public function allWorkflowManagerIds(): array
+    {
+        return $this
+            ->select(['workflow_manager'])
+            ->distinct()
+            ->pluck('workflow_manager')
+            ->toArray();
+    }
 }

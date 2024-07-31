@@ -19,6 +19,7 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
@@ -52,10 +53,12 @@ class ProductTransformer extends BaseTransformer
         'mentorFaculty',
         'mainTeacherFaculty',
         'productGifts',
+        'media'
     ];
 
     protected array $defaultWithCounts = [
         'publishedItemsExceptChapterAndHeading',
+        'media'
     ];
 
     protected array $additionalFields = [
@@ -140,6 +143,13 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
+    public function includeMedia(Product $product): Collection
+    {
+        $media = $product->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
+
     public function includePrimaryCoupon(Product $product): Item
     {
         $primaryCoupon = $product->primaryCoupon()->first();
@@ -187,7 +197,7 @@ class ProductTransformer extends BaseTransformer
 
     public function addMeta(Product $product): array|Collection
     {
-        return (new ProductMetaTransformer($this->request))->transform($product->meta);
+        return (new ProductMetaTransformer($this->request))->transform($product);
     }
 
     public function addFinalPrice(Product $product): array|Collection

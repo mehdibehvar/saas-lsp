@@ -24,8 +24,10 @@ use App\Core\Media\Services\Security\FileSecurity;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Spatie\MediaLibrary\Conversions\Conversion;
 use Spatie\MediaLibrary\InteractsWithMedia as InteractsWithMediaLibrary;
 use Spatie\MediaLibrary\MediaCollections\FileAdder;
+use Spatie\MediaLibrary\MediaCollections\MediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -53,6 +55,10 @@ trait InteractsWithCoreMedia
 
         $this
             ->addMediaCollection(MediaCollectionEnum::DOCUMENT->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::ATTACHMENT->value)
             ->singleFile();
 
         $this
@@ -170,5 +176,30 @@ trait InteractsWithCoreMedia
 
         $moduleName = Str::snake($moduleName);
         return Str::lower($moduleName);
+    }
+
+    public function registerAllMediaConversions(Media $media = null): void
+    {
+        $this->registerMediaCollections();
+
+        collect($this->mediaCollections)->each(function (MediaCollection $mediaCollection) use ($media) {
+            $actualMediaConversions = $this->mediaConversions;
+
+            $this->mediaConversions = [];
+
+            ($mediaCollection->mediaConversionRegistrations)($media);
+
+            $preparedMediaConversions = collect($this->mediaConversions)
+                ->each(fn (Conversion $conversion) => $conversion->performOnCollections($mediaCollection->name))
+                ->values()
+                ->toArray();
+
+            $this->mediaConversions = [
+                ...(is_array($actualMediaConversions) ? $actualMediaConversions : []),
+                ...(is_array($preparedMediaConversions) ? $preparedMediaConversions : []),
+            ];
+        });
+
+        $this->registerMediaConversions($media);
     }
 }

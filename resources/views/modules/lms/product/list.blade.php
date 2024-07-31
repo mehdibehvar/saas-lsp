@@ -38,5 +38,11 @@
         </section>
     </div>
 @endsection
+@section('modals')
+    @include('Component::action-modal')
+    @relativeInclude('partials._modal-export')
+@endsection
 @section('footer')
+    @include('Script::date-picker')
+    <script src="{{ Vite::asset('resources/assets/js/pages/lms/lms-product-list.js')}}" type="module"></script>
 @endsection

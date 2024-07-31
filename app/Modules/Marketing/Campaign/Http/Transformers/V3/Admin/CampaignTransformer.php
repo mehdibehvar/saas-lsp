@@ -1,16 +1,29 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin;
 
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\SalesFlow\Cart\Utilities\CouponUtility;
+use App\Core\ShortLink\Http\Transformers\V3\Admin\ShortLinkTransformer;
+use App\Modules\Marketing\Campaign\Entities\Campaign;
+use App\Modules\Marketing\UtmLog\Http\Transformers\V3\Admin\UtmLogTransformer;
+use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
-use App\Modules\Marketing\Campaign\Entities\Campaign;
-use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CouponTransformer;
-use App\Core\ShortLink\Http\Transformers\V3\Admin\ShortLinkTransformer;
-use App\Modules\Marketing\UtmLog\Http\Transformers\V3\Admin\UtmLogTransformer;
 
 class CampaignTransformer extends BaseTransformer
 {
@@ -25,7 +38,7 @@ class CampaignTransformer extends BaseTransformer
     ];
 
     protected array $fieldsTransformer = [
-        'min_cart_price' => PriceTransformer::class
+        'min_cart_price' => PriceTransformer::class,
     ];
 
     public function includeCoupons(Campaign $campaign): Collection
@@ -51,11 +64,10 @@ class CampaignTransformer extends BaseTransformer
 
     public function addDiscountAmount(Campaign $campaign): array|Collection|string
     {
-        if ($campaign->coupon_type === 'percent') {
+        if ('percent' === $campaign->coupon_type) {
             return "{$campaign->coupon_value}٪ تخفیف";
         }
 
         return (new PriceTransformer($this->request))->transform($campaign->coupon_value);
     }
-
 }

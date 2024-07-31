@@ -73,15 +73,12 @@ class CareerPositionController extends Controller
             if ($addCareerPositionValidator->get('position_id')) {
                 $position = Position::find($addCareerPositionValidator->get('position_id'));
                 $position->update($data);
-                $updatedPosition = Position::find($addCareerPositionValidator->get('position_id'));
-                User::updateUserRolesWhoHasThePosition($updatedPosition, $updatedPosition->roles);
 
                 return JsonResponse::success('عنوان شغلی بروزرسانی شد');
             }
 
-            $position = Position::create($data);
+            Position::create($data);
 
-            User::updateUserRolesWhoHasThePosition($position, $addCareerPositionValidator->get('roles'));
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }

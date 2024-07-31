@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -39,8 +39,16 @@ class AnonymousNotification
                 NotificationSender::channel($channel->value)
                     ->send($data, $data->getChannelTemplate($channel));
             }
-        } catch (Exception $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        } catch (Exception $exception) {
+            Log::error($exception->getMessage(), [
+                'api_key_env' => env('SMS_API_KEY'),
+                'api_key_config' => config('services.sms.api_key'),
+                'api_key_settings' => setting('_env_sms_api_key'),
+                'sender' => config('services.sms.sender'),
+                'pattern' => config('services.sms.pattern'),
+                'channel' => $channel->value,
+                'inputs' => $data->getInputs(),
+            ]);
 
             return false;
         }

@@ -32,5 +32,5 @@
 
 @push('scripts')
     @include('Script::date-picker')
-    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/workflow-tasks.js') }}"></script>
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/crm-tasks.js') }}"></script>
 @endpush

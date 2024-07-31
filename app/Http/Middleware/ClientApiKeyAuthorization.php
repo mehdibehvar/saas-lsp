@@ -28,13 +28,13 @@ class ClientApiKeyAuthorization
         }
 
         $appUrl = $this->getAppUrl();
-        if ($appUrl['http'] == $request->getSchemeAndHttpHost() or $appUrl['https'] == $request->getSchemeAndHttpHost()) {
+        if ($appUrl['http'] == $request->getSchemeAndHttpHost() || $appUrl['https'] == $request->getSchemeAndHttpHost()) {
             return $next($request);
         }
 
         $clientKeys = $this->getClientKeys();
 
-        if (!$request->hasHeader('Api-Key') or !in_array($request->header('Api-Key'), $clientKeys)) {
+        if (!$request->hasHeader('Api-Key') || !in_array($request->header('Api-Key'), $clientKeys)) {
             return JsonResponse::forbidden('You need to pass Api-Key to get access to apis');
         }
 
@@ -80,7 +80,7 @@ class ClientApiKeyAuthorization
 
     private function getAppUrl(): array
     {
-        $appUrl = env('APP_URL');
+        $appUrl = config('app.url');
 
         $urls = [];
         if (str_contains($appUrl, 'https')) {

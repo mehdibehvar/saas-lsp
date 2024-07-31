@@ -25,7 +25,7 @@ use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\General\Contracts\EntityValidator;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\User\Facades\UserService;
+use Illuminate\Support\Facades\Auth;
 
 class TaskValidator extends EntityValidator
 {
@@ -95,9 +95,13 @@ class TaskValidator extends EntityValidator
             ->isThereATask($workflow, $taskData, $task?->id)
         ;
         if ($workflow->prevent_duplicates && null === $task && null !== $duplicatedTask) {
-            $applicant     = UserService::user();
-            $applicantName = $applicant?->full_name ?? $taskData->fullName;
-            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $applicantName));
+            $applicant     = Auth::user();
+            $description = sprintf(
+                '%s در فرم %s مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
+                $applicant?->full_name ?? $taskData->fullName,
+                $workflow->name_fa
+            );
+            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
             $this->setError(
                 WebResponse::viewRender(
                     'modules.bpms.components._task-error-message',

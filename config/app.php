@@ -186,10 +186,10 @@ return [
          */
         Laravel\Socialite\SocialiteServiceProvider::class,
         Creativeorange\Gravatar\GravatarServiceProvider::class,
-        Cviebrock\EloquentSluggable\ServiceProvider::class,
-        \Qirolab\Laravel\Reactions\ReactionsServiceProvider::class,
+        Qirolab\Laravel\Reactions\ReactionsServiceProvider::class,
         Maatwebsite\Excel\ExcelServiceProvider::class,
         ElfSundae\Laravel\Hashid\HashidServiceProvider::class,
+        App\Providers\HorizonServiceProvider::class,
         /*
          * Application Service Providers...
          */
@@ -202,9 +202,9 @@ return [
         App\Providers\TelescopeServiceProvider::class,
         App\Providers\FacadesServiceProvider::class,
         App\Providers\BladeServiceProvider::class,
-        \App\Core\Switcher\Services\SwitcherServiceProvider::class,
-        \App\Services\HashId\HashIdServiceProvider::class,
-        \App\Services\Crypto\CryptoServiceProvider::class,
+        App\Core\Switcher\Services\SwitcherServiceProvider::class,
+        App\Services\HashId\HashIdServiceProvider::class,
+        App\Services\Crypto\CryptoServiceProvider::class,
     ],
 
     /*
@@ -221,9 +221,9 @@ return [
     'aliases' => Facade::defaultAliases()
         ->merge([
             // 'ExampleClass' => App\Example\ExampleClass::class,
-            'Socialite' => \Laravel\Socialite\Facades\Socialite::class,
-            'UserService' => \App\Core\User\Facades\UserService::class,
-            'AccessService' => \App\Core\Access\Facades\AccessService::class,
+            'Socialite' => Laravel\Socialite\Facades\Socialite::class,
+            'UserService' => App\Core\User\Facades\UserService::class,
+            'AccessService' => App\Core\Access\Facades\AccessService::class,
             'Gravatar' => Creativeorange\Gravatar\Facades\Gravatar::class,
             'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         ])->toArray(),

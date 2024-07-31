@@ -4,8 +4,8 @@
             <span class="title t-title md">{{ $topic->title }}</span>
             @if($userCanEditTopics)
                 <div class="actions">
-                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r"></a>
-                    <a href="#" class="btn-circle sm si-cross-r" data-jsc="modal#action-modal"
+                    <a href="#" data-jsc="edit" class="btn-circle sm si-edit-3-r" data-tooltip="ویرایش تاپیک"></a>
+                    <a href="#" class="btn-circle sm si-trash-2-r" data-jsc="modal#action-modal" data-tooltip="حذف تاپیک"
                        data-modal='{"action":"{{ safe_route('support.topic.delete', $topic->id) }}","backurl":"{{ safe_route('support.topic.list') }}","header":"حذف تاپیک","message":"آیا قصد دارید این تاپیک را حذف کنید؟","btn":"حذف"}'></a>
                 </div>
             @endif
@@ -18,9 +18,9 @@
                 <div class="vote-box d-inline-flex align-items-center">
                     @include('Component::like', ['entity' => $topic, 'route' => safe_route('support.topic.like', $topic->id)])
                 </div>
-                @if($topic->attachment_url)
+                @if($mediaUrl = $topic->getFirstMediaUrl(\App\Core\Media\Enums\MediaCollectionEnum::SUPPORT->value))
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
-                       href="{{ $topic->attachment_url }}">
+                       href="{{ $mediaUrl }}">
                         <i class="si-paperclip-r"></i>
                         <span>دانلود پیوست</span>
                     </a>
@@ -49,7 +49,6 @@
         <form method="post" class="w-100" action="{{ safe_route('support.topic.update', $topic->id) }}"
               data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
             @csrf
-            <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
 
             <div class="row">
                 <div class="col-12">

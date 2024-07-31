@@ -2,7 +2,7 @@
     <div class="dash-sidebar accordions">
         <div class="header">
             <i class="btn-circle sidebar-toggle si-menu-r" onclick="$('body').toggleClass('sidebar-expanded')"></i>
-            <a href="" class="navbar-brand" style="background-image: url({{ setting('logo_url') }})"></a>
+            <a href="/" class="navbar-brand" style="background-image: url({{ setting('logo_url') }})"></a>
         </div>
 
         @foreach ($menus as $menu)

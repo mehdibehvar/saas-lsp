@@ -107,7 +107,7 @@
                                 @if (request()->is('*/edit'))
                                     <v-uploader
                                         :simple-uploader="true"
-                                        entity-type="users"
+                                        entity-type="{{ $employee['user']->getMorphClass() }}"
                                         entity-id="{{  $employee['user']->id}}"
                                         collection-name="avatar"
                                         uploader-text="تصویر پرسنلی">

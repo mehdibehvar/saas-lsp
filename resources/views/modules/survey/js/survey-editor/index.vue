@@ -165,7 +165,7 @@
     <cp-url ref="url" @store-item="storeItem" @update-item="updateItem"/>
     <cp-rating ref="rating" @store-item="storeItem" @update-item="updateItem"/>
     <cp-file ref="file" @store-item="storeItem" @update-item="updateItem"/>
-    <cp-page ref="page" @store-item="storeItem" @update-item="updateItem"/>
+    <cp-page ref="page" :entityId="surveyId" @store-item="storeItem" @update-item="updateItem"/>
     <cp-welcome-page ref="welcomePage" @store-item="storeItem" @update-item="updateItem"/>
     <cp-thanks-page ref="thanksPage" @store-item="storeItem" @update-item="updateItem"/>
     <cp-select-candidate-page ref="selectCandidate" @store-item="storeItem" @update-item="updateItem"/>

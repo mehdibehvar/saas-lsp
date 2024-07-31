@@ -70,34 +70,45 @@ export const plugins = [
 
 let wordCount = {
     onUpdate: stats => {
-        $('.ckeditor-word-count.ck-focused').each(function (){
+        $('.ckeditor-term-count.ck-focused').each(function (){
             const ckContent = $(this);
             const ckEditor = $(ckContent).closest('.ck-editor');
             const ckToolbar =  $(ckEditor).find('.ck-toolbar');
-            const labelParent = $(ckContent).data( 'label' );
-            const maxCharacters = $(ckContent).data('max-characters');
+            const labelParent = $(ckContent).data('label');
+            const termMax = $(ckContent).data('term-max');
+            const termType = $(ckContent).data('term-type');
+            let statsType;
+            let statsTitle;
+            if (typeof termType !== 'undefined' && termType === 'words') {
+                statsType = stats.words;
+                statsTitle = 'جمله';
+            } else {
+                statsType = stats.characters;
+                statsTitle = 'کاراکتر';
+            }
+
             const labelTitle = $(labelParent).find('.title');
             const labelTitleStableText = $(labelTitle).data('stable-text');
             const labelIcon = $(labelParent).find('.icon');
-            const isLimitExceeded = stats.characters > maxCharacters;
+            const isLimitExceeded = statsType > termMax;
 
             $(labelTitle).removeClass('text-danger')
             $(labelIcon).removeClass('text-danger')
             $(ckEditor).css('--ck-focus-ring','').css('--ck-color-base-border','')
             $(ckToolbar).css('background','').css('--ck-color-toolbar-border','')
 
-            if ( stats.characters === 0 ) {
-                $(labelTitle).html(`شما می‌توانید ${ toFaNumber(maxCharacters) } کاراکتر بنویسید${labelTitleStableText}`);
+            if ( statsType === 0 ) {
+                $(labelTitle).html(`${labelTitleStableText} (${ toFaNumber(termMax) } ${statsTitle})`);
             }
             else if ( isLimitExceeded ) {
-                $(labelTitle).html(`شما ${ toFaNumber(stats.characters - maxCharacters) } کاراکتر بیشتر از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+                $(labelTitle).html(`${labelTitleStableText} (${ toFaNumber(statsType)+' از '+toFaNumber(termMax)+' '+statsTitle })`);
                 $(labelTitle).addClass('text-danger')
                 $(labelIcon).addClass('text-danger')
                 $(ckEditor).css('--ck-focus-ring','solid 1px var(--danger)').css('--ck-color-base-border','var(--danger)')
                 $(ckToolbar).css('background','var(--danger-3)').css('--ck-color-toolbar-border','var(--danger)')
             }
             else{
-                $(labelTitle).html(`شما ${ toFaNumber(stats.characters) } از ${ toFaNumber(maxCharacters) } کاراکتر را نوشته‌اید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.`);
+                $(labelTitle).html(`${labelTitleStableText} (${ toFaNumber(statsType)+' از '+toFaNumber(termMax)+' '+statsTitle })`);
             }
         })
     }
@@ -190,9 +201,6 @@ if (document.getElementById('initCkeditor_script')) {
     );
 
     options.fileUploadAdapter = {
-        uploaderUrl: initItems.storage_url,
-        uploaderApiKey: initItems.storage_jwt_token,
-        storeAttachmentUrl: initItems.endpoint_store,
         bearer_token: initItems.token,
     }
 }
@@ -401,9 +409,6 @@ if (document.getElementById('initCkeditor_script')) {
     );
 
     miniOptions.fileUploadAdapter = {
-        uploaderUrl: initItems.storage_url,
-        uploaderApiKey: initItems.storage_jwt_token,
-        storeAttachmentUrl: initItems.endpoint_store,
         bearer_token: initItems.token,
     }
 }

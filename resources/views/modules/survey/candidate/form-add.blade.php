@@ -7,9 +7,14 @@
 @endsection
 @section('content')
     <div class="dash-content" id="app">
-        <v-candidate-form action-form="create"
-                          :candidate-type='@json($candidateType)'
-        ></v-candidate-form>
+        @php
+        $unique_id = create_unique_id();
+    @endphp
+    <v-candidate-form 
+    action-form="create"
+    :unique-id="'{{ $unique_id }}'"
+    :candidate-type='@json($candidateType)'>
+    </v-candidate-form>
     </div>
 @endsection
 @section('footer')

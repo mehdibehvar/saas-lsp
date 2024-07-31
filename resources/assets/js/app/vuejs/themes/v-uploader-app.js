@@ -26,10 +26,10 @@ const vtoastOptions = {
 const uploaderApp = createApp({
     components: {
         "v-uploader": defineAsyncComponent(() =>
-            import("@/components/vue/GeneralUploader.vue")
+            import("@/components/vue/uploader/GeneralUploader.vue")
         ),
         "v-confirmdialog": defineAsyncComponent(() =>
-            import("@/components/vue/ConfirmDialog.vue")
+            import("@/components/vue/common/ConfirmDialog.vue")
         ),
     },
 });

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,28 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\WorkflowVariablesType;
-use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Http\Filters\WorkflowFilter;
-use App\Core\BPMS\Services\TaskDispatcher\Dispatchers;
-use App\Core\BPMS\Validators\WorkflowUploadBannerValidator;
-use App\Core\BPMS\Validators\WorkflowValidator;
-use App\Core\Comment\Events\CommentCreated;
+use App\Core\BPMS\Http\Requests\CreateWorkflowRequest;
+use App\Core\BPMS\Http\Requests\UpdateWorkflowRequest;
+use App\Core\BPMS\Mappers\WorkflowMapper;
+use App\Core\BPMS\Services\CreateWorkflow;
+use App\Core\BPMS\Services\UpdateWorkflow;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Media\DTOs\AssignMediaToModelDTO;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
-use App\Core\User\Events\UserRegistered;
-use App\Modules\HLMS\Events\EnrolledHLMSCourse;
-use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
-use App\Modules\Support\Events\TopicCreated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -52,9 +40,13 @@ class WorkflowController
     public function list(Request $request)
     {
         $workflows = (new WorkflowFilter())
-            ->with(['states' => static function ($query): void {
-                $query->withCount('tasks');
-            }, 'variables', 'manager'])
+            ->with([
+                'states' => static function ($query): void {
+                    $query->withCount('tasks');
+                },
+                'variables',
+                'manager',
+            ])
             ->search($request->get('s'))
             ->orderByDesc('created_at')
             ->paginate(config('pagination.default_per_page'))
@@ -66,81 +58,37 @@ class WorkflowController
         );
     }
 
-    public function edit(Workflow $workflow, Request $request)
-    {
-        $workflow->load([
-            'states',
-            'variables' => static function ($query): void {
-                $query->with(['state'])->orderBy('state_id')
-                    ->orderByDesc('id')
-                ;
-            },
-            'states.eventNotifications',
-            'states.autoActions',
-            'media'
-        ]);
-        $dispatchers          = Dispatchers::cases();
-        $variableTypes        = WorkflowVariablesType::cases();
-        $event                = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
-        $conditions           = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
-        $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys(ChangedTaskWorkflowState::class);
-        $columns              = $event->payload['columns'];
-        $workflowStateEvents  = Event::query()
-            ->whereIn('event', [
-                UserRegistered::class, TopicCreated::class, CommentCreated::class,
-                EnrolledHLMSCourse::class, EnrolledLMSProduct::class,
-            ])
-            ->pluck('name_fa', 'id')->toArray()
-        ;
-        $workflow->banner = $workflow->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-
-        $positions = Position::query()
-            ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
-            ->get(['name_fa', 'name_en'])
-        ;
-
-        return WebResponse::view(
-            'modules.bpms.workflow.form',
-            compact(
-                'customVariableKeys',
-                'columns',
-                'workflow',
-                'event',
-                'workflowStateEvents',
-                'conditions',
-                'positions',
-                'dispatchers',
-                'variableTypes',
-            )
+    public function create(
+        CreateWorkflowRequest $request,
+        CreateWorkflow $createWorkflow
+    ) {
+        $workflow = $createWorkflow->execute(
+            WorkflowMapper::requestMap($request, Auth::user())
         );
-    }
-
-    public function createOrUpdate(Request $request, Workflow $workflow)
-    {
-        $validator = WorkflowValidator::validateOrFail($request->all());
-        $duplicateTaskPossible = $validator->get('prevent_duplicates', false);
-        $workflow->created_by ??= Auth::user()->id;
-        $workflow->type                       = $validator->get('type');
-        $workflow->name_fa                    = $validator->get('name_fa');
-        $workflow->name_en                    = $validator->get('name_en');
-        $workflow->max_duration               = $validator->get('max_duration');
-        $workflow->workflow_manager           = $validator->get('workflow_manager');
-        $workflow->allowed_initiators         = $validator->get('allowed_initiators');
-        $workflow->merge_finals_in_one_column = $validator->get('merge_finals_in_one_column', false);
-        $workflow->prevent_duplicates         = !$duplicateTaskPossible;
-        $workflow->save();
-
-        if ($validator->get('unique_id')) {
-            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $validator->get('unique_id'),
-                entityId: $workflow->id,
-                entityType: 'bpms_workflows'
-            ));
-        }
 
         return JsonResponse::success(
             'فرایند با موفقیت ذخیره شد.',
-            ['backUrl' => route('bpms.workflow.edit', $workflow->getKey())]
+            [
+                'backUrl' => route('bpms.workflow.edit', $workflow->getKey()),
+            ]
+        );
+    }
+
+    public function update(
+        UpdateWorkflowRequest $request,
+        Workflow $workflow,
+        UpdateWorkflow $updateWorkflow
+    ) {
+        $workflow = $updateWorkflow->execute(
+            $workflow,
+            WorkflowMapper::requestMap($request, Auth::user())
+        );
+
+        return JsonResponse::success(
+            trans('bpms::success-messages.workflow_stored'),
+            [
+                'backUrl' => safe_route('bpms.workflow.edit', $workflow->getKey()),
+            ]
         );
     }
 
@@ -165,7 +113,9 @@ class WorkflowController
         Workflow::query()
             ->where('id', '!=', $workflow->id)
             ->where('type', '=', $workflow->type)
-            ->update(['is_default' => false])
+            ->update([
+                'is_default' => false,
+            ])
         ;
 
         $workflow->is_default = true;
@@ -177,26 +127,5 @@ class WorkflowController
                 $workflow->type->toPersian()
             )
         );
-    }
-
-    public function uploadBanner(Workflow $workflow, Request $request)
-    {
-        $validator = WorkflowUploadBannerValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
-        $fileData                = json_decode($validator->get('banner'), true);
-        $fileData['entity_type'] = $workflow->getMorphClass();
-        $fileData['entity_id']   = $workflow->id;
-        $banner                  = Attachment::createOrUpdate($fileData, $workflow->name_en);
-        if (null === $banner) {
-            return JsonResponse::unprocessableEntity('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
-        }
-        $workflow->banner_url = $banner->url;
-        $workflow->save();
-        $workflow->attachments()->sync($banner);
-
-        return JsonResponse::success('بنر با موفقیت بارگزاری شد.');
     }
 }

@@ -10,7 +10,6 @@ import '../../js/app/uploader.js';
 
 import '../../js/app/toast.js'
 
-
 $(document).ready(function() {
     //tabs
     $('.tabs > *').eq(0).addClass('active');

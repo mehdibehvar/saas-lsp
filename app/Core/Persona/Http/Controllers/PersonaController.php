@@ -36,10 +36,8 @@ use Illuminate\Http\Request;
 class PersonaController
 {
     public function __construct(
-        private readonly MediaService $mediaService
-    )
-    {
-
+        private readonly MediaService $mediaService,
+    ) {
     }
 
     public function list(Request $request)
@@ -51,10 +49,6 @@ class PersonaController
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
-
-        $personas->map(function (Persona $persona) {
-            $persona->image = $persona->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
-        });
 
         return WebResponse::view(
             'modules.core.persona.list',
@@ -89,16 +83,16 @@ class PersonaController
                 entityType: $persona->getMorphClass(),
             ));
         }
-//        $fileData = json_decode($personaValidator->get('image'), true);
-//        if ($fileData) {
-//            $fileData['entity_type'] = $persona->getMorphClass();
-//            $fileData['entity_id']   = $persona->getKey();
-//            $image                   = Attachment::createOrUpdate($fileData, $persona->name);
-//
-//            $persona->image = $image->url ?? null;
-//            $persona->save();
-//            $persona->attachments()->sync($image);
-//        }
+        //        $fileData = json_decode($personaValidator->get('image'), true);
+        //        if ($fileData) {
+        //            $fileData['entity_type'] = $persona->getMorphClass();
+        //            $fileData['entity_id']   = $persona->getKey();
+        //            $image                   = Attachment::createOrUpdate($fileData, $persona->name);
+        //
+        //            $persona->image = $image->url ?? null;
+        //            $persona->save();
+        //            $persona->attachments()->sync($image);
+        //        }
 
         return JsonResponse::success('پرسونا با موفقیت ذخیره شد.');
     }
@@ -130,5 +124,16 @@ class PersonaController
         $persona->save();
 
         return WebResponse::redirectSuccess('core.persona.list', 'اطلاعات شما با موفقیت ثبت شد.');
+    }
+
+    public function getForSelect(Request $request)
+    {
+        $data = (new PersonaFilter())
+            ->search($request->get('s'))
+            ->latest()
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
+
+        return JsonResponse::success('', compact('data'));
     }
 }

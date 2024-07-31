@@ -22,10 +22,10 @@
                 ?>
             <i class="icon sm {{ $itemIcon }} {{ request()->url() == safe_route('course.item',[$startItemTransformer['product']->slug,$startItemTransformer['chapter']->id,$chapterItem->id]) ? 'text-primary-70' : (!is_null($chapterItem->log) && (!is_null($chapterItem->log->completed_at)) ? 'text-success-70' : 'text-secondary-30') }}"></i>
             <span class="truncate text-secondary">{{ $chapterItem->title }}</span>
-            @foreach($chapterItem->attachments as $attachment)
-                @if($attachment->type == \App\Core\Attachment\Enums\AttachmentType::MAIN_VIDEO)
+            @foreach($chapterItem->getMedia('*') as $media)
+                @if($media->collection_name == \App\Core\Media\Enums\MediaCollectionEnum::VIDEO->value)
                     <span class="info d-none d-lg-flex">
-                            <span>{{ convert_seconds_to_persian_time($attachment->duration) }}</span>
+                            <span>{{ isset($media->custom_properties['duration']) ? convert_seconds_to_persian_time($media->custom_properties['duration']) : 'نامشخص' }}</span>
                         </span>
                 @endif
             @endforeach

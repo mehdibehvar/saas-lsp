@@ -45,7 +45,7 @@
         <v-uploader
             :simple-uploader="true"
             uploader-text="تصویر آیکون"
-            entity-type="support_communities"
+            entity-type="{{ $community->getMorphClass() }}"
             collection-name="icon"
             :entity-id="{{ $community->id}}">
         </v-uploader>

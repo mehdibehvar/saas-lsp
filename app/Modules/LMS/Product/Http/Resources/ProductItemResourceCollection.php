@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Resources;
 
 use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
@@ -49,7 +50,7 @@ class ProductItemResourceCollection extends JsonResource
             'items_count'             => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
             'main_video'              => $this->getMainVideo(),
-            'other_attachments'       => $this->getAttachmentsWithout(AttachmentType::MAIN_VIDEO),
+            'other_attachments'       => $this->getAttachmentsWithout(MediaCollectionEnum::VIDEO->value, MediaCollectionEnum::IMAGE->value),
             'watch_item_link'         => route('course.item', [$this->product->slug, $this->parent_id, $this->id]),
             'locked'                  => $this->locked,
         ];
@@ -57,33 +58,27 @@ class ProductItemResourceCollection extends JsonResource
 
     private function getMainVideo(): array
     {
-        $mainVideo = $this->attachments->where('type', AttachmentType::MAIN_VIDEO)->first();
+        $mainVideo = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
         if (!$mainVideo) {
             return [];
         }
 
         return [
             'title'     => $mainVideo->title,
-            'full_url'  => storage_url($mainVideo->url),
+            'full_url'  => $mainVideo->getFullUrl(),
             'stream_id' => $mainVideo->stream_id,
-            'duration'  => $mainVideo->duration,
+            'duration'  => isset($mainVideo->meta['duration']) ? $mainVideo->meta['duration'] : 0,
         ];
     }
 
-    private function getAttachmentsWithout(AttachmentType ...$type): array
+    private function getAttachmentsWithout(string ...$type): array
     {
-        $otherAttachments = $this->attachments->whereNotIn('type', $type)->toArray();
+        $otherMedia = $this->media()->whereNotIn('collection_name', $type)->get();
 
-        foreach ($otherAttachments as $key => $attachment) {
-            if (null !== $attachment && null === $otherAttachments[$key]['url']) {
-                $otherAttachments[$key]['full_url'] = '';
+        $otherMedia->map(function ($media) {
+            $media->full_url = $media->getFullUrl();
+        });
 
-                continue;
-            }
-
-            $otherAttachments[$key]['full_url'] = storage_url($otherAttachments[$key]['url']);
-        }
-
-        return $otherAttachments;
+        return $otherMedia->toArray();
     }
 }

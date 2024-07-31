@@ -19,18 +19,17 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
+use App\Core\General\Utilities\Lang;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\General\Utilities\Lang;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
@@ -39,7 +38,6 @@ use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
-use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
 use Illuminate\Database\Eloquent\Builder;
@@ -50,12 +48,12 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 
@@ -84,8 +82,11 @@ use Illuminate\Support\Facades\Vite;
  * @property string banner_url
  * @property string catalogue_url
  * @property bool is_on_sale
+ * @property bool dont_list
  * @property array interviewer_ids
  * @property int requires_crm
+ * @property int creator_id
+ * @property string custom_landing
  * @property Carbon created_at
  * @property Carbon updated_at
  * @property bool required_interview
@@ -107,25 +108,26 @@ class Product extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
-    use SoftDeletes;
     use InteractsWithCoreMedia;
+    use SoftDeletes;
 
     public $table = 'lms_products';
 
     public $perPage = 100;
 
     protected $casts = [
-        'pre_reqs' => 'array',
-        'status' => ProductStatus::class,
-        'type' => ProductType::class,
-        'tags' => 'array',
-        'interviewer_ids' => 'array',
-        'gift_products' => 'array',
-        'free_access' => 'array',
-        'persona_ids' => 'array',
-        'meta' => 'array',
-        'seo' => 'array',
-        'is_on_sale' => 'boolean',
+        'pre_reqs'         => 'array',
+        'status'           => ProductStatus::class,
+        'type'             => ProductType::class,
+        'tags'             => 'array',
+        'interviewer_ids'  => 'array',
+        'gift_products'    => 'array',
+        'free_access'      => 'array',
+        'persona_ids'      => 'array',
+        'meta'             => 'array',
+        'seo'              => 'array',
+        'is_on_sale'       => 'boolean',
+        'dont_list'        => 'boolean',
         'required_adviser' => 'boolean',
     ];
 
@@ -144,24 +146,20 @@ class Product extends BaseModel implements HasCoreMedia
         'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
         'tags', 'gift_products', 'estimated_time', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
-        'banner_url', 'catalogue_url', 'is_on_sale', 'interviewer_ids', 'use_streaming',
+        'banner_url', 'catalogue_url', 'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id',
+        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing'
     ];
-
-    protected static function newFactory(): ProductFactory
-    {
-        return ProductFactory::new();
-    }
 
     public static function getOnSaleProducts($type = 'all'): Collection
     {
         return self::query()
             ->where('is_on_sale', '=', true)
-            ->when($type !== null && $type !== 'all', static function (Builder $query) use ($type): void {
+            ->when(null !== $type && 'all' !== $type, static function (Builder $query) use ($type): void {
                 $query->where('type', '=', $type);
             })
-            ->get();
+            ->get()
+        ;
     }
 
     public static function getOnSaleProductAndChapters(): Collection
@@ -181,14 +179,16 @@ class Product extends BaseModel implements HasCoreMedia
             ->where('is_on_sale', '=', true)
             ->where('starts_at', '<', Carbon::now()->addHours($hours))
             ->where('starts_at', '>', Carbon::now()->subHours(2))
-            ->first();
+            ->first()
+        ;
     }
 
     public static function getForSelect(?string $searchKey = null): array
     {
         return self::search($searchKey)
             ->get(['title', 'id'])
-            ->toArray();
+            ->toArray()
+        ;
     }
 
     // Functions
@@ -202,17 +202,17 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function isPurchasable(): bool
     {
-        return $this->status !== ProductStatus::InProgress;
+        return ProductStatus::InProgress !== $this->status;
     }
 
     public function isCompleted(): bool
     {
-        return $this->status === ProductStatus::Completed || $this->status === ProductStatus::Archived;
+        return ProductStatus::Completed === $this->status || ProductStatus::Archived === $this->status;
     }
 
     public function isFree(): bool
     {
-        return $this->price === 0;
+        return 0 === $this->price;
     }
 
     public function canBeDemoed(): bool
@@ -232,45 +232,6 @@ class Product extends BaseModel implements HasCoreMedia
         return $this->items()->nonChapter()->published()->get()->count() > 0;
     }
 
-    public function organizedChapters(): array
-    {
-        $allItems = $this->items->where('deleted_at', null)->sortBy('order');
-
-        $chapterItems = $allItems->whereIn('type', [ProductItemType::Chapter, ProductItemType::Heading]);
-        $organizedChapters = [];
-        foreach ($chapterItems as $chapter) {
-            $organizedChapters[$chapter->id] = $chapter;
-        }
-        foreach ($organizedChapters as $chapter) {
-            $chapterChildren = [];
-            foreach ($allItems as $item) {
-                if ($item->parent_id === $chapter->id) {
-                    $chapterChildren[] = $item;
-                }
-            }
-            $chapter->children = $chapterChildren;
-        }
-
-        return $organizedChapters;
-    }
-
-    public function isStarted(): bool
-    {
-        return Carbon::now()->gte($this->starts_at);
-    }
-
-    public function isAvailableForEnrollment(Enrollment $enrollment): bool
-    {
-        if (empty($this->sale_starts_at) || $this->isStarted()) {
-            return true;
-        }
-        if ($enrollment->created_at->gte($this->sale_starts_at) && $enrollment->created_at->lt($this->starts_at)) {
-            return false;
-        }
-
-        return true;
-    }
-
     public function assignTo(User $user): int
     {
         $userProductService = new UserProductService();
@@ -285,18 +246,18 @@ class Product extends BaseModel implements HasCoreMedia
     public function itemsCount(string $itemType): int
     {
         // TODO: cache results
-        $product_item_types = $this->items->groupBy(static function ($item, $key) {
+        $productItemTypes = $this->items->groupBy(static function ($item, $key) {
             return $item->type->key();
         })->map(static function ($item, $key) {
             return \count($item);
         })->toArray();
 
-        return \array_key_exists($itemType, $product_item_types) ? $product_item_types[$itemType] : 0;
+        return \array_key_exists($itemType, $productItemTypes) ? $productItemTypes[$itemType] : 0;
     }
 
     public function firstItem($type = null): ?Model
     {
-        if ($type === null) {
+        if (null === $type) {
             $type = ProductItemType::Video;
         }
 
@@ -308,12 +269,12 @@ class Product extends BaseModel implements HasCoreMedia
         $productTable = $this->getTable();
 
         return $this->customHasMany(
-            Product::class,
-            fn ($query) => $query->join(
+            self::class,
+            static fn ($query) => $query->join(
                 'lms_products as p2',
-                fn ($join) => $join->on(fn ($query) => $query
-                    ->whereRaw(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CAST(p2.id AS CHAR))"))
-                    ->orWhereRaw(DB::raw("JSON_CONTAINS($productTable.gift_products->'$.products', CONCAT('\"' ,CAST(p2.id AS CHAR), '\"'))")))
+                static fn ($join) => $join->on(static fn ($query) => $query
+                    ->whereRaw(DB::raw("JSON_CONTAINS({$productTable}.gift_products->'$.products', CAST(p2.id AS CHAR))"))
+                    ->orWhereRaw(DB::raw("JSON_CONTAINS({$productTable}.gift_products->'$.products', CONCAT('\"' ,CAST(p2.id AS CHAR), '\"'))")))
             )->select('p2.*'),
             'id',
             'gift_products.products'
@@ -351,9 +312,9 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setOverallReviewAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                    = $this->meta;
         $meta['review_rate_avg'] = ceil(round((float) $value, 1));
-        $this->meta = $meta;
+        $this->meta              = $meta;
     }
 
     public function getGiftProductsIdsAttribute(): array
@@ -368,16 +329,15 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setBannerUrlAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta               = $this->meta;
         $meta['banner_url'] = $value;
-        $this->meta = $meta;
+        $this->meta         = $meta;
     }
 
     public function getBannerUrlAttribute(): string
     {
-        $banner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($banner)
-        {
+        $banner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value);
+        if ($banner) {
             return $banner;
         }
 
@@ -387,8 +347,7 @@ class Product extends BaseModel implements HasCoreMedia
     public function getBannerUrlTitleAttribute(): string
     {
         $banner = $this->getFirstMedia(MediaCollectionEnum::BANNER->value);
-        if ($banner)
-        {
+        if ($banner) {
             return $banner['title'] ?? '';
         }
 
@@ -397,16 +356,15 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setCatalogueUrlAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                  = $this->meta;
         $meta['catalogue_url'] = $value;
-        $this->meta = $meta;
+        $this->meta            = $meta;
     }
 
     public function getCatalogueUrlAttribute(): string
     {
         $catalogue = $this->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
-        if ($catalogue)
-        {
+        if ($catalogue) {
             return $catalogue;
         }
 
@@ -416,8 +374,7 @@ class Product extends BaseModel implements HasCoreMedia
     public function getCatalogueUrlTitleAttribute(): string
     {
         $catalogue = $this->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
-        if ($catalogue)
-        {
+        if ($catalogue) {
             return $catalogue['title'] ?? '';
         }
 
@@ -426,16 +383,15 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setIntroVideoAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                = $this->meta;
         $meta['intro_video'] = $value;
-        $this->meta = $meta;
+        $this->meta          = $meta;
     }
 
     public function getIntroVideoAttribute(): string
     {
         $video = $this->getFirstMediaUrl(MediaCollectionEnum::VIDEO->value);
-        if ($video)
-        {
+        if ($video) {
             return $video;
         }
 
@@ -445,8 +401,7 @@ class Product extends BaseModel implements HasCoreMedia
     public function getIntroVideoTitleAttribute(): string
     {
         $video = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-        if ($video)
-        {
+        if ($video) {
             return $video['title'] ?? '';
         }
 
@@ -455,9 +410,9 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setColorAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta          = $this->meta;
         $meta['color'] = $value;
-        $this->meta = $meta;
+        $this->meta    = $meta;
     }
 
     public function getColorAttribute()
@@ -468,8 +423,7 @@ class Product extends BaseModel implements HasCoreMedia
     public function getIconAttribute()
     {
         $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($icon)
-        {
+        if ($icon) {
             return $icon;
         }
 
@@ -478,16 +432,15 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setIconSingleColorAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                      = $this->meta;
         $meta['icon_single_color'] = $value;
-        $this->meta = $meta;
+        $this->meta                = $meta;
     }
 
     public function getIconSingleColorAttribute(): string
     {
         $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($icon)
-        {
+        if ($icon) {
             return $icon;
         }
 
@@ -496,16 +449,15 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function setIconMultiColorAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta                     = $this->meta;
         $meta['icon_multi_color'] = $value;
-        $this->meta = $meta;
+        $this->meta               = $meta;
     }
 
     public function getIconMultiColorAttribute(): string
     {
         $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($icon)
-        {
+        if ($icon) {
             return $icon;
         }
 
@@ -523,8 +475,8 @@ class Product extends BaseModel implements HasCoreMedia
             ProductStatus::InProgress->value => '<span class="row-status text-secondary">در حال آماده سازی</span>',
             //            ProductStatus::Presale->value => '<span class="row-status text-info">پیش ثبت نام</span>',
             ProductStatus::InProgress->value => '<span class="row-status text-warning">در حال برگزاری</span>',
-            ProductStatus::Completed->value => '<span class="row-status text-success">تکمیل شده</span>',
-            ProductStatus::Archived->value => '<span class="row-status text-danger">آرشیو شده</span>',
+            ProductStatus::Completed->value  => '<span class="row-status text-success">تکمیل شده</span>',
+            ProductStatus::Archived->value   => '<span class="row-status text-danger">آرشیو شده</span>',
         ];
 
         return $badges[$this->status->value];
@@ -572,22 +524,22 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function getIsProtectedAttribute(): bool
     {
-        return ! empty($this->attributes['product_spot_id']);
+        return !empty($this->attributes['product_spot_id']);
     }
 
     public function getIconTagSmallAttribute(): string
     {
-        return "<i class='fs-7 ".($this->category->meta('icon_class') ?? 'fa fa-graduation-cap')."' style='color:".($this->category->meta('light_color') ?? '#cccccc')."'></i>";
+        return "<i class='fs-7 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
     }
 
     public function getIconTagAttribute(): string
     {
-        return "<i class='fs-5 ".($this->category->meta('icon_class') ?? 'fa fa-graduation-cap')."' style='color:".($this->category->meta('light_color') ?? '#cccccc')."'></i>";
+        return "<i class='fs-5 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
     }
 
     public function getIconTagLargeAttribute(): string
     {
-        return "<i class='fs-3 ".($this->category->meta('icon_class') ?? 'fa fa-graduation-cap')."' style='color:".($this->category->meta('light_color') ?? '#cccccc')."'></i>";
+        return "<i class='fs-3 " . ($this->category->meta('icon_class') ?? 'fa fa-graduation-cap') . "' style='color:" . ($this->category->meta('light_color') ?? '#cccccc') . "'></i>";
     }
 
     public function getMainPriceInPersianAttribute(): string
@@ -646,7 +598,7 @@ class Product extends BaseModel implements HasCoreMedia
         return $query
             ->where(static function (Builder $query) use ($searchKey, $inClient): void {
                 $query
-                    ->when(! $inClient, static function (Builder $query) use ($searchKey): void {
+                    ->when(!$inClient, static function (Builder $query) use ($searchKey): void {
                         $query->orWhere('id', '=', $searchKey);
                     })
                     ->orWhere('slug', 'like', "%{$searchKey}%")
@@ -654,14 +606,17 @@ class Product extends BaseModel implements HasCoreMedia
                     ->orWhere('supertype', $searchKey)
                     ->orWhere('stream_service', 'like', "%{$searchKey}%")
                     ->orWhere('price', 'like', "%{$searchKey}%")
-                    ->orWhere('age_range', 'like', "%{$searchKey}%");
-            });
+                    ->orWhere('age_range', 'like', "%{$searchKey}%")
+                ;
+            })
+        ;
     }
 
     public function terms(): MorphToMany
     {
         return $this->morphToMany(Term::class, 'entity', 'termmables')
-            ->withPivot(['is_main', 'term_type']);
+            ->withPivot(['is_main', 'term_type'])
+        ;
     }
 
     public function items(): HasMany
@@ -673,7 +628,8 @@ class Product extends BaseModel implements HasCoreMedia
     {
         return $this->items()
             ->where('type', '=', ProductItemType::Chapter)
-            ->orderBy('order');
+            ->orderBy('order')
+        ;
     }
 
     public function publishedItems(): HasMany
@@ -704,7 +660,8 @@ class Product extends BaseModel implements HasCoreMedia
     public function log(): MorphOne
     {
         return $this->morphOne(Enrollment::class, 'entity')
-            ->where('user_id', UserService::userId());
+            ->where('user_id', Auth::id())
+        ;
     }
 
     public function comments(): MorphMany
@@ -721,7 +678,8 @@ class Product extends BaseModel implements HasCoreMedia
     {
         return $this->belongsToMany(User::class, 'lms_product_faculty', 'product_id', 'user_id')
             ->withPivot(['type', 'level', 'is_main', 'share'])
-            ->withTimestamps();
+            ->withTimestamps()
+        ;
     }
 
     public function teacherFaculty(): BelongsToMany
@@ -737,7 +695,8 @@ class Product extends BaseModel implements HasCoreMedia
     public function mainTeacherFaculty(): BelongsToMany
     {
         return $this->userFaculty()->where('lms_product_faculty.type', FacultyType::Teacher)
-            ->where('lms_product_faculty.is_main', true);
+            ->where('lms_product_faculty.is_main', true)
+        ;
     }
 
     public function coupons(): MorphToMany
@@ -749,16 +708,23 @@ class Product extends BaseModel implements HasCoreMedia
     {
         return $this->coupons()
             ->where('available_count', '>', 0)
-            ->orWhere(function (Builder $query) {
+            ->orWhere(static function (Builder $query): void {
                 $query->orWhereNull('must_have_entities')
-                    ->orWhereJsonContains('must_have_entities', []);
+                    ->orWhereJsonContains('must_have_entities', [])
+                ;
             })
             ->orderByDesc('value')
-            ->limit(1);
+            ->limit(1)
+        ;
     }
 
     public function getModuleName(): string
     {
         return 'lms';
+    }
+
+    protected static function newFactory(): ProductFactory
+    {
+        return ProductFactory::new();
     }
 }

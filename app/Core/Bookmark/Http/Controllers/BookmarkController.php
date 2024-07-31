@@ -19,7 +19,7 @@ class BookmarkController
             ->updateOrCreate([
                 'entity_type' => $data['entity_type'],
                 'entity_id' => $data['entity_id'],
-                'user_id' => Auth::user()->id,
+                'user_id' => Auth::id(),
             ], [
                 'ip' => $request->ip(),
                 'note' => $data['note'],

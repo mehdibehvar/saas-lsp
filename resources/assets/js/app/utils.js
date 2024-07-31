@@ -5,6 +5,12 @@ import {findTargetTag, handleSuccessAjaxForm, handleSuccessAjaxRequest} from "./
 import {handleErrorAjaxForm, handleErrorAjaxRequest} from "./utils/errorHanlding";
 
 const handleAjaxForm = (ajaxForm) => {
+
+    if (ajaxForm.form.data('in-processing')) {
+        return
+    }
+    ajaxForm.form.data('in-processing', true)
+
     const isVThree = checkVThree(ajaxForm.form.attr('action'));
 
     if (ajaxForm.form.find(".just-validate-error-field").length > 0) {
@@ -32,19 +38,21 @@ const handleAjaxForm = (ajaxForm) => {
             ajaxForm.form.find("button:not([type=button]),[type=submit]").removeClass("spinner-left");
             ajaxForm.form.find("input[type=file]").addClass("is-invalid");
             ajaxForm.form.find(".upload-progress").remove();
-            dumpErrors(error.response?.message)
+            dumpErrors(error)
         }
     );
 
     ajaxForm.onSuccess(
         (response) => {
             handleSuccessAjaxForm(ajaxForm, response, isVThree);
+            ajaxForm.form.data('in-processing', false);
         }
     );
 
     ajaxForm.onError(
         (response) => {
             handleErrorAjaxForm(ajaxForm, response, isVThree);
+            ajaxForm.form.data('in-processing', false);
         }
     );
 
@@ -56,6 +64,12 @@ const handleAjaxForm = (ajaxForm) => {
 };
 
 const handleAjaxRequest = async (tag) => {
+
+    if (tag.data('in-processing')) {
+        return
+    }
+    tag.data('in-processing', true)
+
     const closure = tag.data("before-send");
     if (closure && window[closure]) {
         window[closure]({ tag });
@@ -113,6 +127,8 @@ const handleAjaxRequest = async (tag) => {
     } catch (error) {
         console.error(error);
     }
+
+    tag.data('in-processing', false);
 };
 
 const isURL = (url) => {
@@ -136,7 +152,7 @@ const closeNotStableModals = () => {
 
 const closeAllFooters = () => {
     $(".list-row").removeClass("active");
-    $(".list-row .footer").hide().removeClass("active");
+    $(".list-row > .footer").hide().removeClass("active");
     $(".list-row [data-jsc^=footer]").removeClass("active");
 };
 
@@ -145,6 +161,15 @@ const closeAllDropdown = () => {
 };
 
 const getCsrfToken = () => $("meta[name=_token]").attr("content");
+
+const updateSelectRelatedTo = (_this) => {
+    const value = _this.val();
+    if (value === null || value === undefined) return;
+
+    const values = value.split(',');
+    _this.parent().find('input[name=entity_type]').val(values[0]);
+    _this.parent().find('input[name=entity_id]').val(values[1]);
+};
 
 export const Utils = {
     handleAjaxForm,
@@ -156,6 +181,7 @@ export const Utils = {
     closeAllFooters,
     closeAllDropdown,
     getCsrfToken,
-    redirectTo
+    redirectTo,
+    updateSelectRelatedTo,
 };
 

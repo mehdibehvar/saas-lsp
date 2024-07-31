@@ -62,17 +62,16 @@ class CreateShortLinkForHookFile implements ShouldQueue
     {
         $defaultDomain = DomainUtility::getDefault();
 
-        $data = (new LinkData($downloadUrl))
-            ->setEntityType($hook->getMorphClass())
-            ->setEntityId($hook->getKey())
-            ->setDomainId($defaultDomain?->id)
-        ;
+        $dto = new LinkData($downloadUrl);
+        $dto->entityType = $hook->getMorphClass();
+        $dto->entityId = $hook->getKey();
+        $dto->domainId = $defaultDomain?->id;
 
         if ($shortLink) {
-            $data->setSlug($shortLink->slug);
+            $dto->slug = $shortLink->slug;
         }
 
-        return $data;
+        return $dto;
     }
 
     private function updateExistingShortLink(string $downloadBaseUrl, Hook $hook): bool

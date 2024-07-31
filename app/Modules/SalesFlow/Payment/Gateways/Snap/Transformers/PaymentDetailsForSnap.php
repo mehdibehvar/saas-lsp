@@ -15,18 +15,17 @@ class PaymentDetailsForSnap extends BaseResourceTransformer
         $user = $this->resource->cart->user;
         $mobile = $user->mobile;
         $mobile = ltrim($mobile, 0);
-        $itemsCount = $this->resource->cart->items->count();
 
         return [
             'cartList' => [
                 (array)CartDetailsForSnap::make($this->request, $this->resource->cart)
             ],
             // Convert to rial
-            'amount' => $this->resource->amount * 10,
+            'amount' => $this->resource->cart->final_price * 10,
             'discountAmount' => $this->resource->cart->discount_amount * 10,
             'externalSourceAmount' => 0,
             'mobile' => "+98{$mobile}",
-            'transactionId' => "{$user->id}{$this->resource->id}{$this->resource->cart_id}{$itemsCount}",
+            'transactionId' => "{$this->resource->id}{$this->resource->try_count}",
         ];
     }
 }

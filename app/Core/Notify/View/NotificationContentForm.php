@@ -15,6 +15,7 @@ class NotificationContentForm extends Component
     public function __construct(
         private readonly ?object $notification = null,
         private readonly ?array  $customVariableKeys = null,
+        public readonly string $uniqueId = '',
     ) {
     }
 

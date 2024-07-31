@@ -55,8 +55,7 @@ class CompleteImportUsers implements ShouldQueue
             'position_id' => $positionId
         ]);
 
-        (new EmployeeService($user, EmployeeDTO::fromRequest(Request::capture())))
-            ->assignPermissions(Position::find($positionId)->roles);
+        (new EmployeeService($user))->assignPermissions($positionId);
     }
 
     private function isUserExist(array $userData): bool

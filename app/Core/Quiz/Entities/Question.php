@@ -17,13 +17,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read integer $id
  * @property integer $quiz_id
  * @property string $group
  * @property string $question
- * @property string $media
  * @property string $answer_description
  * @property integer $max_point
  * @property boolean $is_survey
@@ -41,7 +41,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Question extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, SoftDeletes, HasAttachment, InteractsWithCoreMedia;
+    use HasFactory;
+    use SoftDeletes;
+    use HasAttachment;
+    use InteractsWithCoreMedia;
 
     protected $table = 'quiz_questions';
 
@@ -174,7 +177,7 @@ class Question extends BaseModel implements HasCoreMedia
 
     public function currentUserAnswer(): HasOne
     {
-        return $this->hasOne(Answer::class, 'question_id')->where('user_id', UserService::userId());
+        return $this->hasOne(Answer::class, 'question_id')->where('user_id', Auth::id());
     }
 
     public function createdAtInPersian(): Attribute
@@ -194,19 +197,14 @@ class Question extends BaseModel implements HasCoreMedia
     public function question(): Attribute
     {
         return Attribute::make(
-            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 
     public function answerDescription(): Attribute
     {
         return Attribute::make(
-            get: fn(string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
-
-//    public function getModuleName(): string
-//    {
-//        return 'quiz';
-//    }
 }

@@ -16,11 +16,11 @@
                     </div>
                 </div>
             </div>
+            @php($uniqueId = create_unique_id())
             <form class="content padding ajax-form" method="post" action="{{ safe_route('core.user.resume.save', $user->id) }}"
                 data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
-                <input type="hidden" name="api_key"
-                       value="<?= generateStorageJWTToken(\Illuminate\Support\Facades\Auth::user()->id) ?>">
+                <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
                 <div class="row justify-content-center">
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
@@ -31,7 +31,7 @@
                                             uploader-text="آپلود تصویر"
                                             :simple-uploader="true"
                                             collection-name="avatar"
-                                            entity-type="users"
+                                            entity-type="{{ $user->getMorphClass() }}"
                                             entity-id="{{ $user->id }}">
                                         </v-uploader>
                                     </div>
@@ -173,12 +173,29 @@
 
 
                             <div class="line-separator">
-                                توضیحات
+                                معرفی کوتاه
                             </div>
 
                             <div class="row align-items-center">
                                 <div class="col-md-12">
-                                    <textarea name="description" class="editor">{{ $resume->description ?? '' }}</textarea>
+                                   <textarea class="text-editor" name="short_description"
+                                             placeholder="معرفی کوتاه را وارد کنید">{!! $resume->short_description ?? '' !!}</textarea>
+                                </div>
+                            </div>
+
+                            <div class="line-separator">
+                                توضیحات کامل
+                            </div>
+
+                            <div class="row align-items-center">
+                                <div class="col-md-12">
+                                    <textarea name="description" class="editor"
+                                              @isset($resume)
+                                                  data-et="{{ $resume->getMorphClass() }}" data-ei="{{ $resume->id }}"
+                                              @else
+                                                  data-unique_id="{{ $uniqueId }}"
+                                              @endisset
+                                    >{!! $resume->description ?? '' !!}</textarea>
                                 </div>
 
                             </div>

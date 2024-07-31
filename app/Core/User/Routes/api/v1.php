@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,7 @@ declare(strict_types = 1);
 use App\Core\User\Http\Controllers\API\V1\UserActionController;
 use App\Core\User\Http\Controllers\API\V1\UserInformationController;
 use App\Core\User\Http\Controllers\API\V1\UserResumeController;
-use App\Core\User\Http\Controllers\UserController;
+use App\Core\User\Http\Controllers\UserUpdateController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\ChapterEnrollmentController;
 use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentController;
 use Illuminate\Support\Facades\Route;
@@ -30,9 +30,9 @@ Route::prefix('user')->middleware('auth:sanctum')->group(static function (): voi
     Route::get('enrollments', [EnrollmentController::class, 'getEnrollments']);
     Route::get('chapter-enrollments', [ChapterEnrollmentController::class, 'getUserChapterEnrollments']);
     Route::get('stats', [UserInformationController::class, 'getStats']);
-//    Route::put('resume-banner', [UserActionController::class, 'uploadResumeBanner']);
-    Route::put('update-password', [UserController::class, 'updatePassword'])->name('update-password');
-//    Route::put('upload-profile-image', [UserActionController::class, 'uploadProfileImage']);
+    //    Route::put('resume-banner', [UserActionController::class, 'uploadResumeBanner']);
+    Route::put('update-password', [UserUpdateController::class, 'updatePassword'])->name('update-password');
+    //    Route::put('upload-profile-image', [UserActionController::class, 'uploadProfileImage']);
 
     Route::put('send-otp-for-mobile-number', [UserActionController::class, 'sendOtpForMobileNumber']);
     Route::put('verify-mobile-verification-code', [UserActionController::class, 'verifyCodeForUpdatingMobileNumber']);

@@ -125,7 +125,7 @@ class EnrollmentWizard
     {
         $userItem = UserItem::query()
             ->with('product_item')
-            ->where('user_id', Auth::user()->id)
+            ->where('user_id', Auth::id())
             ->where('product_id', $this->product->id)
             ->latest('started_at')
             ->first();

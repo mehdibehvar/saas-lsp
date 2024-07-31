@@ -6,6 +6,7 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Utilities\Paginator;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Enums\TermType;
+use App\Helpers\ResponseBuilder;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
@@ -25,6 +26,7 @@ use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\LMS\Product\Validators\Product\ChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrCreateProductValidator;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -110,7 +112,15 @@ class ProductController extends Controller
             'id' => $id,
         ]);
 
-        return JsonResponse::success('', $this->productRichCollector->result('find'));
+        $product = $this->productRichCollector->result('find');
+        if (isset($product['custom_landing'])) {
+            return (new ResponseBuilder($request))->clientRedirectTo($product['custom_landing'], Response::HTTP_MOVED_PERMANENTLY);
+        }
+        if (isset($product['dont_list']) && $product['dont_list'] && (! Auth::check() || ! Auth::user()->hasPosition('employee'))) {
+            return JsonResponse::notFound('دوره مورد نظر یافت نشد.');
+        }
+
+        return JsonResponse::success('', $product);
     }
 
     public function param(Request $request)
@@ -146,8 +156,8 @@ class ProductController extends Controller
 
     public function chaptersWithUserData(Request $request, Product $product)
     {
-        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
-        if (!$enrollment) {
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
+        if (! $enrollment) {
             return JsonResponse::forbidden('متاسفانه شما به این دوره یا سرفصل، دسترسی ندارید');
         }
 
@@ -186,7 +196,7 @@ class ProductController extends Controller
             return JsonResponse::unprocessableEntity($chapterValidator->errorsForApi()[0]);
         }
 
-        $with = array_unique(array_merge(['publishedChildren.product', 'publishedChildren.attachments', 'attachments'], $chapterValidator->getWith()));
+        $with = array_unique(array_merge(['publishedChildren.product', 'publishedChildren.media', 'media'], $chapterValidator->getWith()));
 
         $chapter = ProductItem::query()->with($with)->find($chapterId);
         if (!$chapter) {
@@ -197,7 +207,7 @@ class ProductController extends Controller
             return JsonResponse::success('', (new ChapterResourceCollection($chapter))->toArray($request));
         }
 
-        $enrollment = Enrollment::findByUserAndProduct(Auth::user()->id, $product->id);
+        $enrollment = Enrollment::findByUserAndProduct(Auth::id(), $product->id);
         if (!$enrollment) {
             return JsonResponse::forbidden('دسترسی ندارید');
         }

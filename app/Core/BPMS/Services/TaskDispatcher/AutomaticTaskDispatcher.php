@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Services\TaskDispatcher;
 
+use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\TaskDispatcher\Contracts\Dispatcher;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\CustomDispatcher;
 use App\Core\BPMS\Services\TaskDispatcher\Dispatchers\RandomDispatcher;
-use Carbon\Carbon;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class AutomaticTaskDispatcher
@@ -14,9 +29,9 @@ class AutomaticTaskDispatcher
     use Dispatchable;
 
     public function __construct(
-        protected Task    $task,
-        protected ?Carbon $dispatcherAt = null,
-        protected ?array  $availableOwnerIds = null,
+        protected Task $task,
+        protected ?DateRange $dateRange = null,
+        protected ?array $availableOwnerIds = null,
     ) {
     }
 
@@ -27,11 +42,11 @@ class AutomaticTaskDispatcher
             return;
         }
 
-        if (null !== $this->dispatcherAt && null !== $this->availableOwnerIds) {
+        if (null !== $this->dateRange && null !== $this->availableOwnerIds) {
             $dispatched = (new CustomDispatcher(
                 $this->task,
                 $workflow->distribution_plan,
-                $this->dispatcherAt,
+                $this->dateRange,
                 $this->availableOwnerIds
             ))->dispatch();
             if ($dispatched) {
@@ -60,7 +75,7 @@ class AutomaticTaskDispatcher
             return null;
         }
 
-        $dispatcher = Dispatchers::from($dispatcherKey);
+        $dispatcher      = Dispatchers::from($dispatcherKey);
         $dispatcherClass = $dispatcher->getClass();
 
         return new $dispatcherClass($this->task, $distributionPlan);

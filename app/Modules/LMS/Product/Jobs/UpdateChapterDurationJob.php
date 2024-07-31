@@ -19,6 +19,7 @@ namespace App\Modules\LMS\Product\Jobs;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Entities\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Bus\Queueable;
@@ -37,9 +38,6 @@ class UpdateChapterDurationJob implements ShouldQueue
     public function __construct(
         private readonly ProductItem $chapter
     ) {
-        if (ProductItemType::Chapter !== $this->chapter->type) {
-            throw new \InvalidArgumentException('Product item must be chapter');
-        }
     }
 
     public function handle(): void
@@ -50,22 +48,19 @@ class UpdateChapterDurationJob implements ShouldQueue
             $parentPayload = json_decode($parentPayload, true);
         }
 
-        $parentChildrenIds = ProductItem::query()
+        $productItems = ProductItem::query()
+            ->with('media')
             ->where('parent_id', $this->chapter->id)
-            ->pluck('id')
-            ->toArray() ?? []
-        ;
-        $attachmentsIds = HasAttachment::query()
-            ->where('entity_type', 'lms_product_items')
-            ->whereIn('entity_id', $parentChildrenIds)
-            ->pluck('attachment_id')
-            ->toArray()
-        ;
+            ->get();
 
-        $parentPayload['attachment_duration_sum'] = Attachment::query()
-            ->whereIn('id', $attachmentsIds)
-            ->sum('duration') ?? 0
-        ;
+        $attachmentDurationSum = 0;
+        $productItems->each(function ($productItem) use (&$attachmentDurationSum){
+            $attachmentDurationSum += $productItem->media()
+                ->where('collection_name', MediaCollectionEnum::VIDEO->value)
+                ->sum('custom_properties->duration');
+        });
+
+        $parentPayload['attachment_duration_sum'] = $attachmentDurationSum;
 
         $this->chapter->update([
             'payload' => $parentPayload,

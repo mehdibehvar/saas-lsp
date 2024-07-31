@@ -192,7 +192,7 @@ class Course extends BaseModel
                 $query->where('is_active', '=', 1);
             },
             'logs' => function ($query) {
-                $query->where('user_id', '=', Auth::user()->id);
+                $query->where('user_id', '=', Auth::id());
             }
         ]);
     }

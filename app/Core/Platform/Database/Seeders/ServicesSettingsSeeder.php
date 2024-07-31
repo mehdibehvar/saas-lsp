@@ -409,8 +409,39 @@ class ServicesSettingsSeeder extends Seeder
             'application/vnd.oasis.opendocument.text-web-template',
         ];
 
+        $attachmentMimeTypes = [
+            // Document Formats
+            'application/msword',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/vnd.ms-powerpoint',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+            'application/vnd.ms-powerpoint',
+            'application/vnd.openxmlformats-officedocument.presentationml.slideshow',
+            'text/plain',
+            'application/x-subrip',
+            'application/pdf',
+
+            // Audio Formats
+            'audio/ogg',
+
+            // Image Formats
+            'image/jpeg',
+            'image/jpeg',
+            'image/gif',
+            'image/png',
+            'image/webp',
+            'image/svg+xml',
+
+            // Spreadsheet Formats
+            'application/vnd.ms-excel',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'text/csv',
+        ];
+
         $archiveMimeTypes = [
             'application/zip',
+            'application/rar',
+            'application/x-zip-compressed',
             'application/x-rar-compressed',
             'application/x-tar',
             'application/x-7z-compressed',
@@ -583,7 +614,7 @@ class ServicesSettingsSeeder extends Seeder
             'hidden' => 1,
         ], [
             'type' => SettingType::Json,
-            'title' => 'نوع فایل های مجاز برای آپلود فایل',
+            'title' => 'نوع فایل های مجاز برای آپلود داکیومنت',
             'value' => json_encode($documentMimeTypes),
         ]);
 
@@ -593,8 +624,28 @@ class ServicesSettingsSeeder extends Seeder
             'hidden' => 1,
         ], [
             'type' => SettingType::Json,
-            'title' => 'نوع فایل های مجاز برای آپلود تک فایل',
+            'title' => 'نوع فایل های مجاز برای آپلود تک داکیومنت',
             'value' => json_encode($documentMimeTypes),
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::ATTACHMENT->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود تک پیوست',
+            'value' => json_encode(array_merge($archiveMimeTypes, $attachmentMimeTypes)),
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::ATTACHMENTS->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود پیوست ها',
+            'value' => json_encode(array_merge($archiveMimeTypes, $attachmentMimeTypes)),
         ]);
 
         Setting::query()->firstOrCreate([
@@ -625,6 +676,16 @@ class ServicesSettingsSeeder extends Seeder
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای آپلود مدیا',
             'value' => json_encode($supportMimeTypes),
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::CKEDITOR->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای ckeditor',
+            'value' => json_encode(array_merge($imageMimeTypes, $videoMimeTypes, $audioMimeTypes)),
         ]);
     }
 

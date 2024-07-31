@@ -18,14 +18,22 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportTaskValidator;
 use App\Core\General\Utilities\StringUtility;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
+use App\Models\Contracts\BaseModelContract;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -37,6 +45,7 @@ class TaskImporter
         private readonly Workflow $workflow,
         private readonly TaskImporterDTO $importerDTO,
         private readonly User $currentUser,
+        private readonly Carbon $carbon,
     ) {
     }
 
@@ -54,7 +63,7 @@ class TaskImporter
         $dispatchedDuration = $this->importerDTO->getDispatcherDuration();
         $duration           = $dispatchedDuration / \count($records);
 
-        $now = now();
+        $now = $this->carbon->now();
         foreach ($records as $i => $record) {
             $indexOfOwner                 = $i % $countOfOwners;
             $record['owner_id']           = $this->importerDTO->getAvailableOwnerIds()[$indexOfOwner];
@@ -82,14 +91,9 @@ class TaskImporter
 
                     continue;
                 }
-                $taskData = $this->getTaskData(
-                    $record,
-                    $creator,
-                    $this->importerDTO->getEntityType(),
-                    $this->importerDTO->getEntityId()
-                );
-
-                if ($this->isDuplicated($taskData)) {
+                $taskData = $this->getTaskData($record, $creator);
+                $duplicatedTask = $this->findDuplicated($taskData);
+                if (null !== $duplicatedTask && $this->workflow->prevent_duplicates) {
                     DB::rollBack();
                     Log::error(
                         "رکورد شماره {$i} تکراری می باشد.",
@@ -97,6 +101,13 @@ class TaskImporter
                     );
                     $importerState->incrementDuplicatedTasksCount();
                     $importerState->addDuplicatedTask($i);
+                    event(
+                        new DuplicateTaskRequested(
+                            $duplicatedTask,
+                            $taskData,
+                            trans('bpms::import-tasks.duplicated_task')
+                        )
+                    );
 
                     continue;
                 }
@@ -106,6 +117,12 @@ class TaskImporter
                 ;
                 $task->save();
                 event(new CreatedTask($task, $creator));
+                event(new ManuallyCreatedTask(
+                    $task,
+                    $creator,
+                    $this->getFirstFollowupDescription($creator, $task),
+                    FollowupType::Dispatch,
+                ));
             } catch (\Exception|\TypeError $e) {
                 $now->subMinutes($duration * 60);
                 DB::rollBack();
@@ -123,7 +140,7 @@ class TaskImporter
         return $importerState;
     }
 
-    private function getTaskData($record, $creator, $entityType = null, $entityId = null): TaskDTO
+    private function getTaskData($record, $creator): TaskDTO
     {
         $taskData                            = new TaskDTO($record['full_name'], $record['mobile']);
         $taskData->creatorId                 = $creator->getKey();
@@ -132,10 +149,10 @@ class TaskImporter
         $taskData->userId                    = $record['user_id']                     ?? null;
         $taskData->failureReasonId           = $record['failure_reason_id']           ?? null;
         $taskData->email                     = $record['email']                       ?? null;
-        $taskData->entityType                = $entityType                            ?? ($record['entity_type'] ?? null);
-        $taskData->entityId                  = $entityId                              ?? ($record['entity_id'] ?? null);
-        $taskData->description               = $record['description']                 ?? null;
-        $taskData->priority                  = $record['priority']                    ?? null;
+        $taskData->entityType                = $this->importerDTO->getEntityType()    ?? ($record['entity_type'] ?? null);
+        $taskData->entityId                  = $this->importerDTO->getEntityId()      ?? ($record['entity_id'] ?? null);
+        $taskData->description               = $record['description']                 ?? $this->getDefaultDescription();
+        $taskData->priority = $record['priority'] !== null ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
         $taskData->variableValues            = $record['variable_values']             ?? null;
         $payloadData = new TaskPayloadObject(
             $record['payload']['source'] ?? 'ثبت دستی',
@@ -184,7 +201,7 @@ class TaskImporter
             }
 
             if (\in_array($key, ['mobile', 'owner_mobile'], true)) {
-                $record[$key] = StringUtility::transformMobile($value);
+                $record[$key] = StringUtility::transformMobile((string) $value);
                 $columnName   = 'mobile' === $key ? 'user_id' : 'owner_id';
                 if (!empty($recored[$columnName])) {
                     continue;
@@ -246,10 +263,31 @@ class TaskImporter
         return $this->currentUser;
     }
 
-    private function isDuplicated(TaskDTO $taskData): bool
+    private function findDuplicated(TaskDTO $taskData): ?Task
     {
-        return $this->workflow->prevent_duplicates
-            && null !== resolve(TaskRepository::class)
-                ->isThereATask($this->workflow, $taskData);
+        return resolve(TaskRepository::class)
+            ->isThereATask($this->workflow, $taskData);
+    }
+
+    private function getDefaultDescription(): string
+    {
+        return trans('bpms::import-tasks.default_description', [
+            'product' => TaskUtility::getRelatedEntityTitle($this->getRelatedEntity()),
+            'date' => nice_date($this->carbon->now()),
+        ]);
+    }
+
+    private function getFirstFollowupDescription(User $creator, $task): string
+    {
+        return trans('bpms::import-tasks.first_followup_description', [
+            'creator' => $creator->full_name,
+            'date' => nice_date($this->carbon->now()),
+            'owner' => $task->owner?->full_name ?? 'نامشخص'
+        ]);
+    }
+
+    private function getRelatedEntity(): ?BaseModelContract
+    {
+        return EntitiesMap::getEntity($this->importerDTO->getEntityType(), $this->importerDTO->getEntityId());
     }
 }

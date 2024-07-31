@@ -20,7 +20,8 @@ class GenerateMetaDataCommand extends Command
         'Enums', 'Events', 'Exception', 'Exceptions', 'Jobs', 'Listeners', 'Notifications',
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
         'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View', 'MigrationShahreBabak',
-        'DTOs', 'Commands', 'OneTimeOperations', 'Repositories', 'Criteria', 'Excel', 'Utility', 'Observers'
+        'DTOs', 'Commands', 'OneTimeOperations', 'Repositories', 'Criteria', 'Excel', 'Utility', 'Observers',
+        'Mappers'
     ];
 
     protected const CORE = 'core';

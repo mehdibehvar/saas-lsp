@@ -6,13 +6,11 @@
     @endcomponent
 @endsection
 @section('content')
-@php
-    $unique_id = create_unique_id();
-@endphp
+@php($uniqueId = create_unique_id())
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post" action="{{ safe_route('cms.hook.create') }}"
         data-after-success="refresh">
         @csrf
-        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
+        <input type="hidden" name="unique_id" value="{{  $uniqueId }}">
         <input type="hidden" name="backurl" value="">
         <div  class="dash-content p-stable flex-column flex-xl-row"
             style="margin-bottom: calc(var(--gutter) * 15)">
@@ -53,20 +51,19 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text">
+                            <label class="d-flex text-secondary-60 mb-4 ckeditor-term-count-label-text">
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title"
-                                    data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما
-                                    می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده
-                                    می‌شود.</span>
+                                <span class="title" data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
                             </label>
-                            <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count"
-                                data-label=".ckeditor-word-count-label-text" data-max-characters="200"
-                                placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
+                            <textarea class="text-editor" name="short_description"
+                                      data-unique_id="{{ $uniqueId }}"
+                                      data-class="ckeditor-term-count" data-label=".ckeditor-term-count-label-text" data-term-max="200"
+                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
-                            <textarea class="editor" name="description" placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
+                            <textarea class="editor" name="description" data-unique_id="{{ $uniqueId }}"
+                                      placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         </div>
 
                         <div class="col-12">
@@ -127,12 +124,11 @@
                                 :simple-uploader="true"
                                 :has-preview="true"
                                 clear-media="0"
-                                unique-id="{{ $unique_id }}"
+                                unique-id="{{ $uniqueId }}"
                                 thumb-class="full-width"
-                                collection-name="document">
+                                collection-name="attachment">
                                 </v-uploader>
                             </div>
-                            <input type="hidden" name="unique_id" value="{{  $unique_id }}">
                         </div>
                     </div>
                 </section>
@@ -151,7 +147,7 @@
                                   clear-media="0"
                                   collection-name="banner"
                                   :has-preview="true"
-                                  :unique-id="'{{ $unique_id }}'"
+                                  :unique-id="'{{ $uniqueId }}'"
                                >
                                 </v-uploader>
                             </div>

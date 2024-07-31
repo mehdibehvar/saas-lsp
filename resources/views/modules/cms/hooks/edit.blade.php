@@ -9,7 +9,6 @@
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post"
         action="{{ safe_route('cms.hook.update', $transformer['hook']->id) }}" data-after-success="refresh">
         @csrf
-        <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
         <input type="hidden" name="backurl" value="">
         <input type="hidden" name="id" value="{{ $transformer['hook']->id }}">
         <div id="app" class="dash-content p-stable flex-column flex-xl-row"
@@ -59,22 +58,22 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
-                            <label class="d-flex text-secondary-60 mb-4 ckeditor-word-count-label-text">
+                            <label class="d-flex text-secondary-60 mb-4 ckeditor-term-count-label-text">
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title"
-                                    data-stable-text="، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود.">شما
-                                    می‌توانید ۲۰۰ کاراکتر بنویسید، این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده
-                                    می‌شود.</span>
+                                <span class="title" data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
                             </label>
-                            <textarea class="text-editor" name="short_description" data-class="ckeditor-word-count"
-                                data-label=".ckeditor-word-count-label-text" data-max-characters="200"
-                                placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
+                            <textarea class="text-editor" name="short_description"
+                                      data-et="{{ $transformer['hook']->getMorphClass() }}" data-ei="{{ $transformer['hook']->id }}"
+                                      data-class="ckeditor-term-count" data-label=".ckeditor-term-count-label-text" data-term-max="200"
+                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
                         </div>
 
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
                             <textarea class="editor" name="description" data-ei="{{ $transformer['hook']->id }}"
-                                data-et="{{ $transformer['hook']->getMorphClass() }}" placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
+                                      data-et="{{ $transformer['hook']->getMorphClass() }}"
+                                      data-et="{{ $transformer['hook']->getMorphClass() }}" data-ei="{{ $transformer['hook']->id }}"
+                                      placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
                         </div>
                         <div class="col-12">
                             <div class="input-group">
@@ -142,22 +141,14 @@
                             <div class="col-12">
                                 <v-uploader
                                     :simple-uploader="true"
-                                    collection-name="document"
+                                    :show-download-btn="true"
+                                    collection-name="attachment"
                                     :has-preview="true"
                                     thumb-class="full-width"
-                                    entity-type="cms_hooks"
+                                    entity-type="{{ $transformer['hook']->getMorphClass() }}"
                                     entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
-                            @if (!empty($transformer['hook']->file))
-                                <div class="col-12">
-                                    <a href="{{ $transformer['hook']->file }}"
-                                        class="btn btn-success sm w-100">
-                                        <i class="si-folder-download"></i>
-                                        دانلود فایل
-                                    </a>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </section>
@@ -174,38 +165,19 @@
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
-                            {{-- @if (!empty($transformer['hook']->banner))
-                                <div class="col-12">
-                                    <a class="hoverable" target="_blank"
-                                        href="{{ $transformer['hook']->banner }}"
-                                        data-tooltip="دانلود بنر">
-                                        <img class="w-100 border-radius-base"
-                                            src="{{ $transformer['hook']->banner }}"
-                                            alt="دانلود بنر">
-                                    </a>
-                                </div>
-                            @endif --}}
                             <div class="col-12">
                                 <v-uploader
                                  :simple-uploader="true"
+                                 :show-download-btn="true"
                                  thumb-class="full-width"
                                  :has-preview="true"
                                  :has-preview="true"
                                  collection-name="banner"
                                  clear-media="0"
-                                 entity-type="cms_hooks"
+                                 entity-type="{{ $transformer['hook']->getMorphClass() }}"
                                  entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
-                            @if (!empty($transformer['hook']->banner))
-                                <div class="col-12">
-                                    <a href="{{ $transformer['hook']->banner }}"
-                                        target="_blank" class="btn btn-success sm w-100">
-                                        <i class="si-folder-download"></i>
-                                        دانلود بنر
-                                    </a>
-                                </div>
-                            @endif
                         </div>
                     </div>
                 </section>

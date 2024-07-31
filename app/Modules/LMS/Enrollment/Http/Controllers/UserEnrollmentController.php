@@ -191,7 +191,7 @@ class UserEnrollmentController
         }
 
         $item->load([
-            'attachments',
+            'media',
             'reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)->orderByDesc('id'),
             'topics' => fn ($query) => $query->with(['lastReplier', 'resolver', 'creator'])->orderByDesc('id')
         ])->loadCount($eagerCount);

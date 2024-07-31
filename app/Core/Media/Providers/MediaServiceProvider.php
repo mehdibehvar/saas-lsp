@@ -17,6 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Providers;
 
+use App\Core\Media\Commands\MoveCkeditorMediaCommand;
+use App\Core\Media\Commands\MoveFilesFromAttachmentToMediaCommand;
+use App\Core\Media\Commands\RollbackMoveFilesFromAttachmentToMediaCommand;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Repositories\Contracts\MediaRepository;
@@ -56,17 +59,29 @@ use App\Core\Media\Services\Security\Validators\GetImageSizeValidator;
 use App\Core\Media\Services\Security\Validators\IsUploadedFileValidator;
 use App\Core\Media\Services\Security\Validators\NullByteInFileNameValidator;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class MediaServiceProvider extends ServiceProvider
 {
+    protected string $moduleName = 'Media';
+
     public function boot(): void
     {
         $this->loadMigrationsFrom(core_path('Media/Database/Migrations'));
+
+        $this->commands(
+            MoveCkeditorMediaCommand::class,
+            MoveFilesFromAttachmentToMediaCommand::class,
+            RollbackMoveFilesFromAttachmentToMediaCommand::class
+        );
+
+        OneTimeOperationManager::loadOperationsFrom(core_path('Media/OneTimeOperations'));
     }
 
     public function register(): void
     {
         $this->app->register(RouteServiceProvider::class);
+        $this->app->register(EventServiceProvider::class);
 
         // Media
         $this->app->bind(MediaRepository::class, MediaLibraryRepository::class);

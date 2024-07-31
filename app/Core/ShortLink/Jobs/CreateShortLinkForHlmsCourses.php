@@ -7,6 +7,7 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
+use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Modules\HLMS\Entities\Course;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -42,13 +43,14 @@ class CreateShortLinkForHlmsCourses
 
         foreach ($coursesWithoutShortLinks as $course) {
             $url = UrlParser::parse($course, setting('hlms_course_url_variabled'));
-            $data = (new LinkData($url))
-                ->setSlug('h' . base_convert($course->id, 10, 32))
-                ->setEntityType($course->getMorphClass())
-                ->setEntityId($course->id)
-                ->setDomainId($defaultDomain?->id);
 
-            $this->shortener->createAndSkipDuplicateSlug($data);
+            $dto = new LinkData($url);
+            $dto->slug = EventsUtility::getSlug($course);
+            $dto->entityType = $course->getMorphClass();
+            $dto->entityId = $course->getKey();
+            $dto->domainId = $defaultDomain?->id;
+
+            $this->shortener->createAndSkipDuplicateSlug($dto);
         }
     }
 }

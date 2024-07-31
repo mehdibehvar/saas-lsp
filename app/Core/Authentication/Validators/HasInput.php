@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,45 +23,61 @@ trait HasInput
 {
     public function hasCustomError(): bool
     {
-        $input           = (string) $this->get('input');
+        $input = (string) $this->get('input');
         $userLoginFields = get_user_login_fields();
 
-        if (1 === \count($userLoginFields) && \in_array('email', $userLoginFields, true) && !is_valid_email($input)) {
-            $this->setError('شما تنها به وسیله ایمیل می‌توانید وارد شوید!');
-
+        if ($this->isSingleFieldInvalid(
+            'email',
+            $userLoginFields,
+            $input,
+            'شما تنها به وسیله ایمیل می‌توانید وارد شوید!'
+        )) {
             return true;
         }
 
-        if (1 === \count($userLoginFields) && \in_array('mobile', $userLoginFields, true) && !is_valid_mobile($input)) {
-            $this->setError('شما تنها به وسیله موبایل می‌توانید وارد شوید!');
-
+        if ($this->isSingleFieldInvalid(
+            'mobile',
+            $userLoginFields,
+            $input,
+            'شما تنها به وسیله موبایل می‌توانید وارد شوید!'
+        )) {
             return true;
         }
 
-        if (\in_array('national_code', $userLoginFields, true) && is_valid_national_code($input)) {
-            if (User::query()->where('national_code', '=', $input)->exists()) {
-                return false;
-            }
+        if ($this->isValidUserField('national_code', $input)) {
+            return false;
         }
 
-        if (\in_array('email', $userLoginFields, true) && is_valid_email($input)) {
-            if (User::query()->where('email', '=', $input)->exists()) {
-                return false;
-            }
+        if ($this->isValidUserField('email', $input)) {
+            return false;
         }
 
-        if (\in_array('mobile', $userLoginFields, true) && is_valid_mobile($input)) {
-            if (User::query()->where('mobile', '=', $input)->exists()) {
-                return false;
-            }
+        if ($this->isValidUserField('mobile', $input)) {
+            return false;
         }
 
-        if (\in_array('username', $userLoginFields, true) || \in_array('national_code', $userLoginFields, true)) {
-            if (User::query()->where('username', '=', $input)
-                ->orWhere('national_code', '=', $input)->exists()) {
-                return false;
-            }
+        if ($this->isUsernameOrNationalCodeValid($userLoginFields, $input)) {
+            return false;
         }
+
+        if ($this->isFieldNotAllowed(
+            'email',
+            $userLoginFields,
+            $input,
+            'ورود با ایمیل امکان پذیر نیست!'
+        )) {
+            return true;
+        }
+
+        if ($this->isFieldNotAllowed(
+            'mobile',
+            $userLoginFields,
+            $input,
+            'ورود با موبایل امکان پذیر نیست!'
+        )) {
+            return true;
+        }
+
         $this->setStatusCode(423);
         $this->setError('شما در سایت عضو نیستید ابتدا در سایت عضو شوید.');
 
@@ -73,5 +89,56 @@ trait HasInput
         return [
             'input' => auth_label(),
         ];
+    }
+
+    private function isSingleFieldInvalid(
+        string $field,
+        array $userLoginFields,
+        string $input,
+        string $errorMessage
+    ): bool {
+        if (1 === \count($userLoginFields)
+            && \in_array($field, $userLoginFields, true)
+            && ! $this->isValidField($field, $input)
+        ) {
+            $this->setError($errorMessage);
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private function isValidField(string $field, string $input): bool
+    {
+        $validationFunction = 'is_valid_'.$field;
+
+        return $validationFunction($input);
+    }
+
+    private function isValidUserField(string $field, string $input): bool
+    {
+        return \in_array($field, get_user_login_fields(), true)
+            && $this->isValidField($field, $input)
+            && User::query()->where($field, '=', $input)->exists();
+    }
+
+    private function isUsernameOrNationalCodeValid(array $userLoginFields, string $input): bool
+    {
+        return (\in_array('username', $userLoginFields, true) || \in_array('national_code', $userLoginFields, true))
+            && User::query()->where('username', '=', $input)
+                ->orWhere('national_code', '=', $input)
+                ->exists();
+    }
+
+    private function isFieldNotAllowed(string $field, array $userLoginFields, string $input, string $errorMessage): bool
+    {
+        if (! \in_array($field, $userLoginFields, true) && $this->isValidField($field, $input)) {
+            $this->setError($errorMessage);
+
+            return true;
+        }
+
+        return false;
     }
 }

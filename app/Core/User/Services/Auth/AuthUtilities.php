@@ -48,19 +48,19 @@ class AuthUtilities
         return null;
     }
 
-    public static function authWithCookie(Request $request)
+    public static function authWithCookie(Request $request): void
     {
-        if(Auth::check()) {
-            return;
-        }
-        
-        $token = PersonalAccessToken::findToken($request->cookie('token'));
-        if(is_null($token)) {
+        if (Auth::check()) {
             return;
         }
 
-        $user  = $token->tokenable;
-        if($user) {
+        $token = PersonalAccessToken::findToken($request->cookie('token'));
+        if (null === $token) {
+            return;
+        }
+
+        $user = $token->tokenable;
+        if ($user) {
             Auth::login($user);
         }
     }

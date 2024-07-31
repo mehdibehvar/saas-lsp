@@ -7,6 +7,7 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Utilities\DomainUtility;
+use App\Core\ShortLink\Utilities\EventsUtility;
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Cache;
@@ -42,13 +43,14 @@ class CreateShortLinkForSupportTopics
 
         foreach ($topicWithoutShortLinks as $topic) {
             $url = UrlParser::parse($topic, setting('support_topic_url_variabled'));
-            $data = (new LinkData($url))
-                ->setSlug('t' . base_convert($topic->id, 10, 32))
-                ->setEntityType($topic->getMorphClass())
-                ->setEntityId($topic->id)
-                ->setDomainId($defaultDomain?->id);
 
-            $this->shortener->createAndSkipDuplicateSlug($data);
+            $dto = new LinkData($url);
+            $dto->slug = EventsUtility::getSlug($topic);
+            $dto->entityType = $topic->getMorphClass();
+            $dto->entityId = $topic->getKey();
+            $dto->domainId = $defaultDomain?->id;
+
+            $this->shortener->createAndSkipDuplicateSlug($dto);
         }
     }
 }

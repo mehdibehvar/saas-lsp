@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Controllers\API\V3\Client;
 
-use App\Criteria\WhereCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Product\Criterias\GroupByTypeAndCountCriteria;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTypeTransformer;

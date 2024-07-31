@@ -35,6 +35,7 @@ use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class EventNotificationController extends Controller
 {
@@ -124,7 +125,7 @@ class EventNotificationController extends Controller
         $notification = resolve(NotificationCreator::class)
             ->handle($notificationData, $notification ?? null);
 
-        $eventNotification->creator_id       = UserService::userId();
+        $eventNotification->creator_id       = Auth::id();
         $eventNotification->event_id         = $event->id;
         $eventNotification->notification_id  = $notification->id;
         $eventNotification->entity_type      = $validator->get('entity_type');

@@ -23,6 +23,8 @@ use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastSevenDays;
 use App\Core\General\Services\CustomSelect\Selectors\UserOfTheLastThirtyDays;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Notify\DTOs\MassNotificationData;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationTiming;
@@ -35,32 +37,35 @@ use App\Core\Notify\Http\Transformers\MassNotificationTransformer;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Core\Notify\Services\MassNotification\Exceptions\MassException;
 use App\Core\Notify\Services\MassNotification\MassNotificationService;
+use App\Core\Notify\Utilities\NotificationVariables;
 use App\Core\Notify\Validators\MassNotificationValidator;
 use App\Core\Notify\Validators\TestMassNotificationValidator;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class MassNotificationController extends Controller
 {
     public function add(Request $request)
     {
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
         $massNotifications = MassNotification::query()
             ->with(['creator', 'notification', 'notification.recipients', 'notification.items'])
             ->latest()
             ->paginate((int) $request->get('p', config('pagination.default_per_page')));
         $massNotifications = MassNotificationTransformer::collection($request, $massNotifications);
+        $notificationVariables = NotificationVariables::getAll();
 
         return WebResponse::view(
             'modules.core.mass-notification.form',
-            compact('massNotifications', 'currentUser')
+            compact('massNotifications', 'currentUser', 'notificationVariables')
         );
     }
 
     public function editForm(Request $request, MassNotificationModel $massNotification)
     {
-        $currentUser = UserService::user();
+        $currentUser = Auth::user();
         $notificationContent = NotificationContentTransformer::make($request, $massNotification->notification);
         $massNotification = MassNotificationTransformer::make($request, $massNotification);
         $sendTo = MassJsonTransformer::make($request, (object)$massNotification->send_to);
@@ -118,6 +123,17 @@ class MassNotificationController extends Controller
             return JsonResponse::unprocessableEntity(
                 $e->getMessage(),
                 ['backUrl' => route('core.mass-notifications.add')]
+            );
+        }
+
+        if ($validator->get('unique_id')) {
+            $mediaService = resolve(MediaService::class);
+            $mediaService->assignToModel(
+                new AssignMediaToModelDTO(
+                    uniqueId: $validator->get('unique_id'),
+                    entityId: $massNotification->id,
+                    entityType: $massNotification->getMorphClass()
+                )
             );
         }
 

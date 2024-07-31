@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import LmsProductItemUploader from '../../../../../../components/vue/LmsProductItemUploader.vue';
+import LmsProductItemUploader from '../../../../../../components/vue/uploader/LmsProductItemUploader.vue';
 
 const props = defineProps({
   field: Object,
@@ -17,7 +17,7 @@ emit('update:show', false);
 </script>
 
   <template>
-    <div class="modal stable show" id="attachment-modal">
+    <div class="modal lg stable show" id="attachment-modal">
       <div class="card" id="item_attachments_frm">
         <div class="header text-primary">
           <i class="icon si-paperclip-r"></i>
@@ -29,19 +29,20 @@ emit('update:show', false);
         </div>
         <div>
           <div class="row">
-            <LmsProductItemUploader 
+            <LmsProductItemUploader
               :uploadTypes="uploadTypes"
               :field="props.field"
               clearMedia="0"
               :hasUploadBtn="true"
               entityType="lms_product_items"
               :entityId="fieldId.toString()"
+              :upload-stream="true"
             />
           </div>
         </div>
       </div>
     </div>
   </template>
-  
 
-  
+
+

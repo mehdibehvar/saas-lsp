@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
-use App\Core\Notify\Services\Notification\Commands\CheckSmsCodeNotification;
+use App\Core\Notify\Services\Notification\Commands\SmsCode\CheckSmsCodeNotification;
 use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\CMS\Console\CreateHookCacheFile;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
@@ -155,14 +155,19 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
         ;
 
-        if ((bool)setting('is_enabled_check_sms_code_command'))
-        {
+        if ((bool) setting('is_enabled_check_sms_code_command')) {
             $schedule->call(static fn () => Artisan::call('notification:check-sms-code'))
-                ->cron('*/'.(int)setting('time_check_for_new_sms_code').' * * * *')
+                ->cron('*/' . (int) setting('time_check_for_new_sms_code') . ' * * * *')
                 ->name('Notification check sms code')
                 ->withoutOverlapping()
             ;
         }
+
+        $schedule->call(static fn () => Artisan::call('task:fix-call-conflict'))
+            ->everyTenMinutes()
+            ->name("Synchronizing the owners of a user's tasks")
+            ->withoutOverlapping()
+        ;
     }
 
     /**

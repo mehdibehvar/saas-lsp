@@ -54,7 +54,7 @@ class CouponDataMigrator extends Command
             'type' => CouponType::AMOUNT->value,
             'value' => $coupon->amount,
             'capacity' => $coupon->limit,
-            'available_count' => $coupon->available_count,
+            'available_count' => max($coupon->available_count, 0),
             'min_cart_price' => $coupon->minimum_spend,
             'is_grouped' => $coupon->grouped,
             'source' => null,

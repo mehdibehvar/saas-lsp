@@ -80,7 +80,7 @@ class ProductController extends Controller
                 $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                     uniqueId: $productDTO->getUniqueId(),
                     entityId: $product->id,
-                    entityType: 'shop_products'
+                    entityType: $product->getMorphClass()
                 ));
             }
         }

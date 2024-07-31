@@ -31,6 +31,7 @@ use App\Modules\Portfolio\Http\Transformers\V3\Admin\PortfolioTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
 use App\Modules\Portfolio\Services\PortfolioService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 class PortfolioController extends BaseAdminAPIController
 {
@@ -77,7 +78,7 @@ class PortfolioController extends BaseAdminAPIController
 
         try {
             $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
-            $portfolioService->setUserId(UserService::userId());
+            $portfolioService->setUserId(Auth::id());
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
@@ -93,7 +94,7 @@ class PortfolioController extends BaseAdminAPIController
 
         try {
             $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
-            $portfolioService->setUserId(UserService::userId());
+            $portfolioService->setUserId(Auth::id());
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
@@ -109,7 +110,7 @@ class PortfolioController extends BaseAdminAPIController
 
         try {
             $portfolioService = new PortfolioService($portfolioServiceDTO, $this->portfolioRepository, $this->termRepository, $this->attachmentRepository);
-            $portfolioService->setUserId(UserService::userId());
+            $portfolioService->setUserId(Auth::id());
             $portfolioService->saveGallery();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());

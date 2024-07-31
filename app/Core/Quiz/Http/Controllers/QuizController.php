@@ -4,7 +4,6 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;
@@ -26,7 +25,7 @@ class QuizController
             ->type($request->type)
             ->product($request->product_id)
             ->accessMine(Auth::user())
-            ->with('entity.product')
+            ->with(['entity' => fn ($query) => $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()])])
             ->withCount([
                 'questions',
                 'answersheets',
@@ -64,7 +63,7 @@ class QuizController
                 ['entity_type' => $entityType, 'entity_id' => $entityId],
                 [
                     'is_wrapper' => $data['is_wrapper'] ?? (!$entityId ? 1 : 0),
-                    'created_by' => Auth::user()->id,
+                    'created_by' => Auth::id(),
                     'type' => $data['type'] ?? QuizType::Hybrid->value,
                 ]
             )->fresh();

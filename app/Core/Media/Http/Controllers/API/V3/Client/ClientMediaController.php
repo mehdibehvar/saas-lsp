@@ -25,6 +25,7 @@ use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
 use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
 use App\Core\Media\DTOs\UpdateMediaDTO;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Http\Requests\V3\Client\ClearMediaRequest;
 use App\Core\Media\Http\Requests\V3\Client\IndexMediaRequest;
@@ -73,6 +74,7 @@ class ClientMediaController extends BaseClientAPIController
             title: $request->get('title'),
             status: $request->get('status') ? MediaStatusEnum::from($request->get('status')) : null,
             clearMedia: (bool) $request->get('clear_media', true),
+            uploadStream: (bool) $request->get('upload_stream')
         ));
 
         return $this->response->success($media->toArray());
@@ -93,6 +95,10 @@ class ClientMediaController extends BaseClientAPIController
 
     public function update(string $uuid, UpdateMediaRequest $request): JsonResponse
     {
+        $mediaRecord = $this->repository->where('uuid', $uuid)->firstOrFail();
+
+        $this->authorize('update', $mediaRecord);
+
         $media = $this->mediaService->update(new UpdateMediaDTO(
             uuid: $uuid,
             title: $request->input('title'),
@@ -111,6 +117,10 @@ class ClientMediaController extends BaseClientAPIController
 
     public function delete(string $uuid): JsonResponse
     {
+        $mediaRecord = $this->repository->where('uuid', $uuid)->firstOrFail();
+
+        $this->authorize('delete', $mediaRecord);
+
         $this->mediaService->delete($uuid);
 
         return $this->response->success();
