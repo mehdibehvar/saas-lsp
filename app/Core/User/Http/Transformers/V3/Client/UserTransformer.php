@@ -22,7 +22,6 @@ use App\Transformers\BaseTransformer;
 use App\Transformers\DateTimeTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
-use App\Modules\LMS\Faculty\Http\Transformers\V3\Client\ProductFacultyTransformer;
 
 class UserTransformer extends BaseTransformer
 {
@@ -52,7 +51,6 @@ class UserTransformer extends BaseTransformer
     ];
 
     protected array $availableIncludes = [
-        'faculty',
         'employee',
         'assessments',
         'enrollments',
@@ -109,13 +107,6 @@ class UserTransformer extends BaseTransformer
     // 	'payment_sum',
     // 	'payment_avg',
     // ];
-
-    public function includeFaculty(User $user): Item
-    {
-        $faculty = $user->faculty;
-
-        return $this->item($faculty, new ProductFacultyTransformer($this->request), 'faculty');
-    }
 
     public function includeEmployee(User $user): Item
     {

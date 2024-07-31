@@ -5,8 +5,6 @@ namespace App\Modules\Migration\DataMigrator;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\LMS\Faculty\Entities\Faculty;
-use App\Modules\LMS\Faculty\Enums\Status;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductStreamService;
@@ -102,8 +100,6 @@ class ProductsDataMigrator extends Command
             'tags' => $product->tags,
             'gift_products' => $product->gift_products,
             'estimated_time' => $product->estimated_time,
-            'teachers' => json_encode($teachers),
-            'mentors' => json_encode($mentors),
             'price' => $product->price,
             'max_discount_percent' => $product->max_discount_percent,
             'status' => $this->convertWordpressProductStatus($product->status),
@@ -147,7 +143,6 @@ class ProductsDataMigrator extends Command
             'user_id' => $mentor->user_id,
             'type' => $mentor->is_assistant == 1 ? 'assistant' : 'mentor',
             'level' => $this->convertOldMentorLevelToNewOne($mentor->level),
-            'status' => Status::Active->value,
             'created_at' => $mentor->created_at,
             'updated_at' => $mentor->updated_at,
         ];
@@ -178,10 +173,6 @@ class ProductsDataMigrator extends Command
         unset($mentor['user_id']);
         unset($mentor['id']);
         try {
-            Faculty::query()->firstOrCreate([
-                'user_id' => $userId
-            ], $mentor);
-
             $mentorAsUser = User::find($userId);
             if (!$mentorAsUser) {
                 return;
@@ -209,14 +200,6 @@ class ProductsDataMigrator extends Command
     {
         foreach ($teachers as $teacher) {
             if (!is_null($teacher['id'])) {
-                Faculty::query()->firstOrCreate([
-                    'user_id' => $teacher['id']
-                ], [
-                    'type' => 'teacher',
-                    'level' => 'senior',
-                    'status' => Status::Active->value,
-                ]);
-
                 $teacherAsUser = User::find($teacher['id']);
                 if (!$teacherAsUser) {
                     continue;
