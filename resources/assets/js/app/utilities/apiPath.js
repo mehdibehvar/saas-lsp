@@ -11,7 +11,8 @@ export const authApi={
     RETRIVEPASS: route('v3.auth.resetPassword'),
 }
 export const publicApi={
-    GETCITIES:route('core.location.city.getForSelect')
+    GETCITIES:route('core.location.city.getForSelect'),
+    GETTASKSNUMBER:"route('name of tasks api')"
 }
 export const uploadApi=(apiName,parameters)=>{
     return route(apiName,parameters)
