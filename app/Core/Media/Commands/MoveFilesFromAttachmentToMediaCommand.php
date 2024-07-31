@@ -82,7 +82,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                     collectionName: $collectionName,
                     status: $status,
                     streamId: $attachment->stream_id,
-                    streamType: $attachment->stream_type
+                    streamService: $attachment->stream_service
                 );
             })?->filter()->toArray() ?? [];
             if (!empty($attachmentsArray)) {

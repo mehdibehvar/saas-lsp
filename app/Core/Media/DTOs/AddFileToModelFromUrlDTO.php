@@ -24,13 +24,13 @@ use Illuminate\Http\UploadedFile;
 class AddFileToModelFromUrlDTO
 {
     public function __construct(
-        private readonly string $url,
+        private readonly string  $url,
         private readonly ?string $title = null,
-        private readonly ?int $userId = null,
+        private readonly ?int    $userId = null,
         private readonly ?string $collectionName = null,
-        private readonly string $status = 'active',
+        private readonly string  $status = 'active',
         private readonly ?string $streamId = null,
-        private readonly ?string $streamType = null,
+        private readonly ?string $streamService = null,
     ) {
     }
 
@@ -64,8 +64,8 @@ class AddFileToModelFromUrlDTO
         return $this->streamId;
     }
 
-    public function getStreamType(): ?string
+    public function getStreamService(): ?string
     {
-        return $this->streamType;
+        return $this->streamService;
     }
 }
