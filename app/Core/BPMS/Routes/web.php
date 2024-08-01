@@ -112,7 +112,7 @@ Route::prefix('core/bpms/workflow')
 Route::prefix('core/bpms/workflow/{task:id}/followup')
     ->name('bpms.workflow.followup.')
     ->group(static function (): void {
-        Route::post('add', [FollowupController::class, 'store'])
+        Route::post('add', [FollowupController::class, 'create'])
             ->can('create', Followup::class)
             ->name('store')
         ;

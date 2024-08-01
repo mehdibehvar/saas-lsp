@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\BPMS\Http\Requests;
+
+use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\TaskPriority;
+use App\Http\Requests\BaseRequest;
+use App\Modules\HLMS\Entities\Course;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Shop\Entities\Product as ShopProduct;
+use App\Modules\Survey\Entities\Survey;
+
+class UpdateTaskRequest extends BaseRequest
+{
+    public function rules(): array
+    {
+        $entityType = $this->get('entity_type');
+
+        /** @var Workflow $workflow */
+        $workflow = request()->route('workflow');
+        $validEntityTypes = implode(',', $this->getValidEntityTypes());
+
+        return array_merge(
+            [
+                'owner'    => 'required|numeric|exists:users,id',
+                'priority' => [
+                    'required',
+                    'string',
+                    'in:' . implode(',', array_column(TaskPriority::cases(), 'value')),
+                ],
+                'next_followup_date' => 'required|date',
+                'description'        => 'nullable|max:512',
+                'entity_type'        => [
+                    'required',
+                    'string',
+                    "in:{$validEntityTypes}",
+                ],
+                'entity_id'       => "required|numeric|exists:{$entityType},id",
+                'user'            => 'nullable|integer|exists:users,id',
+                'full_name'       => 'required|string|max:128',
+                'mobile'          => 'required|mobile',
+                'email'           => 'nullable|email|max:255',
+                'state'           => 'required|numeric|exists:bpms_workflow_states,id',
+                'variable_values' => 'nullable|array',
+            ],
+            $workflow->variablesValidation('variable_values.')
+        );
+    }
+
+    public function messages(): array
+    {
+        /** @var Workflow $workflow */
+        $workflow = request()->route('workflow');
+
+        return array_merge(
+            $workflow->errorMessagesVariablesValidation('variable_values.'),
+            [
+                'entity_type.required' => 'انتخاب محصول الزامی می باشد.',
+                'entity_id.required'   => 'انتخاب محصول الزامی می باشد.',
+            ]
+        );
+    }
+
+    private function getValidEntityTypes(): array
+    {
+        return [
+            (new Product())->getMorphClass(),
+            (new ShopProduct())->getMorphClass(),
+            (new Course())->getMorphClass(),
+            (new Survey())->getMorphClass(),
+        ];
+    }
+}

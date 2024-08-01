@@ -15,11 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\BPMS\Http\Controllers\PresentTopicController;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Http\Controllers\CommunityController;
+use App\Modules\Support\Http\Controllers\PresentTopicController;
 use App\Modules\Support\Http\Controllers\ReplyController;
 use App\Modules\Support\Http\Controllers\SupportReportController;
 use App\Modules\Support\Http\Controllers\TopicController;

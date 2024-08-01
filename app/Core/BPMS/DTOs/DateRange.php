@@ -63,4 +63,9 @@ class DateRange implements Arrayable
 
         return self::custom($start, $end);
     }
+
+    public static function today(): self
+    {
+        return new self(Carbon::now()->startOfDay(), Carbon::now()->endOfDay());
+    }
 }
