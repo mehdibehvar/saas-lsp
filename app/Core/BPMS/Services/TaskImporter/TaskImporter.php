@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,6 +23,7 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
+use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
@@ -32,6 +33,7 @@ use App\Core\General\Utilities\StringUtility;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Models\Contracts\BaseModelContract;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -45,6 +47,7 @@ class TaskImporter
         private readonly User $currentUser,
         private readonly Carbon $carbon,
         private readonly CreateTask $createTask,
+        private readonly Dispatcher $dispatcher,
     ) {
     }
 
@@ -121,6 +124,10 @@ class TaskImporter
             $importerState->incrementStoredTasksCount();
             $importerState->incrementDispatchedTasksCount();
         }
+
+        $this->dispatcher->dispatch(
+            new TasksImported($importerState)
+        );
 
         return $importerState;
     }
