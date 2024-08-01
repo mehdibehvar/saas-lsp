@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
@@ -45,9 +46,7 @@ class Random implements OwnerSelectorStrategy
         ;
 
         if (null === $owner) {
-            throw new \RuntimeException(
-                trans('bpms::dispatcher.owner_not_fount')
-            );
+            throw DispatchException::ownerNotFound();
         }
 
         return $owner;

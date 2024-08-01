@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -31,9 +31,9 @@ class MostIdleTimeFinder
     private const HOUR = 'H';
 
     public function __construct(
-        private readonly TaskRepository $taskRepository,
+        private readonly TaskRepository    $taskRepository,
         protected readonly DateRangeFinder $dateRangeSelector,
-        private readonly int $maxHourlyTask = 0,
+        private readonly int               $maxHourlyTask = 0,
     ) {
     }
 
@@ -79,8 +79,8 @@ class MostIdleTimeFinder
         $hours      = [];
         $startRange = $dateRange->start->copy();
         $endRange   = $dateRange->end->copy();
-        if ($startRange->isToday() && $startRange < now()->addHours($this->propagationDelay())) {
-            $startRange = now()->addHours($this->propagationDelay());
+        if ($startRange->isToday() && $startRange < now()->addHours($this->dateRangeSelector->propagationDelay())) {
+            $startRange = now()->addHours($this->dateRangeSelector->propagationDelay());
         }
         while ($startRange->addMinute() <= $endRange) {
             $hours[] = $startRange->format('H');

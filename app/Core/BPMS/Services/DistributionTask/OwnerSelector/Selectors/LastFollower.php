@@ -21,6 +21,7 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Repositories\FollowupRepository;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\LastFollowerCriteria;
 use App\Core\User\Entities\User;
 
@@ -49,9 +50,7 @@ class LastFollower implements OwnerSelectorStrategy
         $owner = $followup?->task?->owner;
 
         if (null === $owner) {
-            throw new \RuntimeException(
-                trans('bpms::dispatcher.owner_not_fount')
-            );
+            throw DispatchException::ownerNotFound();
         }
 
         return $owner;

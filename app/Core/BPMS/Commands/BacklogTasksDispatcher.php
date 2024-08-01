@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Commands;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
@@ -78,7 +79,11 @@ class BacklogTasksDispatcher extends Command
                         )) {
                             continue;
                         }
-                        $this->taskDispatcher->dispatch($task);
+                        try {
+                            $this->taskDispatcher->dispatch($task);
+                        } catch (DispatchException $exception) {
+                            $this->warn($exception->getMessage());
+                        }
                         $this->progressBar->advance();
                     }
                 },

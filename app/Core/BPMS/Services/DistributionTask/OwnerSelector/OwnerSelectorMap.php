@@ -31,6 +31,16 @@ enum OwnerSelectorMap: string
     case MostIdle     = 'most_idle';
     case Manual       = 'manual';
 
+    public static function default(): self
+    {
+        return self::LastFollower;
+    }
+
+    public function isDefault(): bool
+    {
+        return self::default() === $this;
+    }
+
     public function toPersian(): string
     {
         return match ($this) {
@@ -61,10 +71,5 @@ enum OwnerSelectorMap: string
 
         return (!isset($distributionPlan['owner_selector']) && $this->isDefault())
             || isset($distributionPlan['owner_selector']) && $distributionPlan['owner_selector'] === $this->value;
-    }
-
-    public function isDefault(): bool
-    {
-        return self::LastFollower === $this;
     }
 }

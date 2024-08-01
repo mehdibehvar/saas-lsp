@@ -23,14 +23,12 @@ use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class CreateTask
 {
     public function __construct(
         private readonly Dispatcher $dispatcher,
-        private readonly TaskDispatcher $taskDispatcher,
         private readonly TaskRepository $taskRepository,
     ) {
     }

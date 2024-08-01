@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector;
 
 use App\Core\BPMS\DTOs\DateRange;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDelayedTaskCount;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDoingTaskCount;
@@ -41,9 +42,7 @@ class MostIdleOwnerFinder
         ;
 
         if ($owners->isEmpty()) {
-            throw new \RuntimeException(
-                trans('bpms::dispatcher.owner_not_fount')
-            );
+            throw DispatchException::ownerNotFound();
         }
 
         $owners->each(static function ($owner): void {

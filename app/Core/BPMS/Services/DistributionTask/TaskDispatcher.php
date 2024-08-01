@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Services\DistributionTask;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelector;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 
@@ -34,9 +35,7 @@ class TaskDispatcher
     public function dispatch(Task $task): void
     {
         if (!$this->existsDistributionPlan($task)) {
-            throw new \RuntimeException(
-                trans('bpms::dispatcher.distribution_plan_not_exists')
-            );
+            throw DispatchException::planDoesNotExists();
         }
 
         if ($this->isDistributionPlanManual($task)) {
@@ -69,8 +68,7 @@ class TaskDispatcher
             return true;
         }
 
-        return isset($plan['datetime_selector'])
-            && isset($plan['hours'], $plan['owner_candidates']);
+        return isset($plan['datetime_selector'], $plan['hours'], $plan['owner_candidates']);
     }
 
     private function isDistributionPlanManual(Task $task): bool

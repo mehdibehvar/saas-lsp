@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\DistributionTask\DatetimeSelector;
 
 use App\Core\BPMS\DTOs\DateRange;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use Illuminate\Support\Carbon;
 
 class DateRangeFinder
@@ -55,7 +56,12 @@ class DateRangeFinder
             ++$counter;
         }
 
-        throw new \RuntimeException('Available date range not found!');
+        throw DispatchException::availableDateRangeNotFound();
+    }
+
+    public function propagationDelay(): int
+    {
+        return (int) ($this->distributionPlan['propagation_delay'] ?? 0);
     }
 
     private function getPreferredTimeToCall(): string
@@ -98,11 +104,6 @@ class DateRangeFinder
         }
 
         return $startRange;
-    }
-
-    private function propagationDelay(): int
-    {
-        return (int) ($this->distributionPlan['propagation_delay'] ?? 0);
     }
 
     private function isValidRangeTime(array $rangeTime): bool

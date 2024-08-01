@@ -24,6 +24,7 @@ use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -212,7 +213,11 @@ class RegisterTaskAbandonedCart extends Command
             return false;
         }
 
-        $this->taskDispatcher->dispatch($task);
+        try {
+            $this->taskDispatcher->dispatch($task);
+        } catch (DispatchException $exception) {
+            $this->warn($exception->getMessage());
+        }
 
         return true;
     }

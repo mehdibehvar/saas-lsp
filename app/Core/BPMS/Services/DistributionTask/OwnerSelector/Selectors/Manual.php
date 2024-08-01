@@ -26,7 +26,7 @@ class Manual implements OwnerSelectorStrategy
     public function select(Task $task): User
     {
         throw new \RuntimeException(
-            trans('bpms::dispatcher.owner_not_fount')
+            trans('bpms::dispatcher.owner_not_found')
         );
     }
 }

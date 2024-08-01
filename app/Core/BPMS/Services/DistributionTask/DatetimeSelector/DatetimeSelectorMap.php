@@ -29,6 +29,16 @@ enum DatetimeSelectorMap: string
     case AfterOnDay   = 'after_one_day';
     case MostIdle     = 'most_idle';
 
+    public static function default(): self
+    {
+        return self::InTheMoment;
+    }
+
+    public function isDefault(): bool
+    {
+        return self::default() === $this;
+    }
+
     public function toPersian(): string
     {
         return match ($this) {
@@ -57,10 +67,5 @@ enum DatetimeSelectorMap: string
 
         return (!isset($distributionPlan['datetime_selector']) && $this->isDefault())
             || isset($distributionPlan['datetime_selector']) && $distributionPlan['datetime_selector'] === $this->value;
-    }
-
-    public function isDefault(): bool
-    {
-        return self::InTheMoment === $this;
     }
 }
