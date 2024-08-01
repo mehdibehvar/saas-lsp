@@ -114,6 +114,7 @@ class WorkflowScreenController
 
         $workflow->load(['variables', 'states', 'failureReasons']);
         $tasks = $searchService->execute(Task::query(), $params)
+            ->where('workflow_id', '=', $workflow->id)
             ->withCount(['followups'])
             ->with(['user', 'user.media', 'owner', 'entity', 'state'])
             ->orderByDesc('priority')

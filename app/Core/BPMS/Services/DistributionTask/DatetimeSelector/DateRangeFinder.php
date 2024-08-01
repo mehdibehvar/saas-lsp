@@ -34,7 +34,7 @@ class DateRangeFinder
         $counter = 0;
 
         while ($counter < 7) {
-            $day = (0 !== $counter) ? $now->copy()->addDay() : $now->copy();
+            $day = (0 !== $counter) ? $now->copy()->addDays($counter) : $now->copy();
             $rangeTime = $this->getAvailableRangeTimeForDay($day);
 
             if (! $this->isValidRangeTime($rangeTime)) {
@@ -44,7 +44,7 @@ class DateRangeFinder
             }
 
             if ($this->applyPreferredTimeIfValid($rangeTime)) {
-                $startRange = $this->calculateStartRange($now, (int) $rangeTime['start']);
+                $startRange = $this->calculateStartRange($day, (int) $rangeTime['start']);
 
                 if ($this->isValidRange($startRange, $day->copy()->setHour($rangeTime['end']))) {
                     return new DateRange($startRange, $day->copy()
