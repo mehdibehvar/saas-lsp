@@ -39,7 +39,7 @@ class MostIdleTimeFinder
 
     public function find(User $owner, ?DateRange $dateRange = null): Carbon
     {
-        $dateRange ??= $this->dateRangeSelector->availableDateRange();
+        $dateRange          ??= $this->dateRangeSelector->availableDateRange();
         $availableHours     = $this->availableHours($dateRange);
         $tasksGroupedByHour = $this->getOwnerTasksMap($owner, $dateRange, self::HOUR);
         if ($this->isSelectedHoursFull($availableHours, $tasksGroupedByHour)) {

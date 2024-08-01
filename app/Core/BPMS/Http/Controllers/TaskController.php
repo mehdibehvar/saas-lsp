@@ -27,8 +27,6 @@ use App\Core\BPMS\Http\Requests\CreateTaskRequest;
 use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateTask;
-use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
-use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Services\UpdateTask;
@@ -96,7 +94,6 @@ class TaskController
         Workflow $workflow,
         CreateTaskRequest $request,
         CreateTask $createTask,
-        TaskDispatcher $taskDispatcher
     ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
@@ -118,21 +115,8 @@ class TaskController
             return JsonResponse::unprocessableEntity($htmlMessage);
         }
 
-        event(
-            new ManuallyCreatedTask(
-                $task,
-                $currentUser,
-                html_anti_xss($request->get('description', ''))
-            )
-        );
-
-        try {
-            $taskDispatcher->dispatch($task);
-        } catch (DispatchException $exception) {
-            return JsonResponse::unprocessableEntity(
-                $exception->getMessage()
-            );
-        }
+        $followupDescription = html_anti_xss($request->get('description', ''));
+        event(new ManuallyCreatedTask($task, $currentUser, $followupDescription));
 
         return JsonResponse::success(
             trans('bpms::success-messages.task_stored')
