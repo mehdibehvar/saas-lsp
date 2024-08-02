@@ -2,7 +2,7 @@
     <div class="card">
         <div class="header">
             <i class="icon si-file-download"></i>
-            <span>استخراج اطلاعات تسک های فرایند(<span class="text-success">اکسل</span>)</span>
+            <span>استخراج اطلاعات تسک های فرایند در اکسل</span>
             <i class="close si-cross-r"></i>
         </div>
         <div class="content">
@@ -83,21 +83,17 @@
                 </div>
 
                 <div class="col-12">
-                    <div class="input-group last-follow-up-date">
+                    <div class="input-group align-items-center last-follow-up-date">
                         <label>بازه آخرین پیگیری</label>
-                        <span class="mx-2">
                             <input type="text" name="followup_start_date" class="datepicker  datepicker-start sm" placeholder="تاریخ شروع"
                                >
-                        </span>
-                        <span class="mx-2">
                             <input type="text" name="followup_end_date" class="datepicker datepicker-end sm" placeholder="تاریخ پایان"
                                >
-                        </span>
                     </div>
                 </div>
                 
                 <div class="footer col-12 me-auto d-flex align-items-center">
-                    <div class="text-primary p-2">
+                    <div class="text-primary gray p-2">
                         <span class="update-target tasks-number">۱۲۳</span>
                         <span>مورد</span>
                     </div>
