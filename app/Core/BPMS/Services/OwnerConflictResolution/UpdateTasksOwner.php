@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\Services\FixCallConflict;
+namespace App\Core\BPMS\Services\OwnerConflictResolution;
 
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;

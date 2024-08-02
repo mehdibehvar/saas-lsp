@@ -3,6 +3,10 @@
       data-after-failed="taskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
+    @if($workflow->fix_call_conflict)
+        <input type="hidden" name="validate_call_conflict_route"
+               value="{{ safe_route('bpms.workflow.task.validate-call-conflict', $workflow->id) }}">
+    @endif
     <div id="response-message"></div>
 
     <div class="col-xxl-4 col-md-6">
@@ -122,7 +126,8 @@
             <span data-jsc="modal#action-modal" class="text-danger cursor-pointer fs-14"
                   data-modal='{"action":"{{ safe_route('bpms.workflow.task.delete', $taskInfo->id) }}","method":"delete","backurl":"{{ safe_route('bpms.workflow.screen', $workflow->id) }}","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'>حذف تسک</span>
         @endif
-        <button type="submit" class="btn-primary px-5 me-auto">
+        <button type="submit" class="btn-primary px-5 me-auto"
+            {{ $workflow->fix_call_conflict && ! isset($taskInfo) ? 'disabled="disabled"' : '' }}>
             <span>ذخیره</span><i class="si-arrow-left-r"></i>
         </button>
     </div>

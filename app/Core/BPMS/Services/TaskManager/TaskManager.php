@@ -24,15 +24,15 @@ use Illuminate\Support\Carbon;
 
 class TaskManager
 {
-    private const DISTRIBUTED_TASKS_MESSAGE = '%d تسک توزیع گردید.';
+    private const STORED_TASKS_MESSAGE = '%d تسک ذخیره و توزیع گردید.';
 
-    private const STORED_TASKS_MESSAGE = '%d تسک ذخیره شد.';
+    private const DUPLICATED_TASKS_MESSAGE = '%d تسک تکراری بود. سطرهای: %s';
 
-    private const DUPLICATED_TASKS_MESSAGE = '%d تسک تکراری بود. شناسه ها: %s';
+    private const INVALID_TASKS_MESSAGE = '%d تسک حاوی اطلاعات اشتباه بود. سطرهای: %s';
 
-    private const INVALID_TASKS_MESSAGE = '%d تسک حاوی اطلاعات اشتباه بود. شناسه ها: %s';
+    private const FAILED_TASKS_MESSAGE = '%d تسک ذخیره نشد. سطرهای: %s';
 
-    private const FAILED_TASKS_MESSAGE = '%d تسک ذخیره نشد. شناسه ها: %s';
+    private const CALL_CONFLICT_MESSAGE = '%d تسک تداخل پیگیری داشت. سطرهای: %s';
 
     public function __construct(
         private readonly Carbon $carbon
@@ -52,7 +52,6 @@ class TaskManager
     public function generateImportMessages(TaskImporterState $importerState): array
     {
         $messages = [
-            sprintf(self::DISTRIBUTED_TASKS_MESSAGE, $importerState->getDispatchedTasksCount()),
             sprintf(self::STORED_TASKS_MESSAGE, $importerState->getStoredTasksCount()),
         ];
 
@@ -63,14 +62,14 @@ class TaskManager
                 $importerState->getImplodedDuplicatedTasksIds()
             );
         }
-        if ($importerState->getInvalidTasksCount()) {
+        if ($importerState->getInvalidTasksCount() > 0) {
             $messages[] = sprintf(
                 self::INVALID_TASKS_MESSAGE,
                 $importerState->getInvalidTasksCount(),
                 $importerState->getImplodedFailedTasksIds()
             );
         }
-        if ($importerState->getFailedTasksCount()) {
+        if ($importerState->getFailedTasksCount() > 0) {
             $messages[] = sprintf(
                 self::FAILED_TASKS_MESSAGE,
                 $importerState->getFailedTasksCount(),

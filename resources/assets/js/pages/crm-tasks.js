@@ -2,6 +2,8 @@ import {select2Standard, select2Template} from '../configs/select2-config';
 import {generateCouponCode} from '../app/randoms';
 import {initDatepicker} from '../plugins/datepicker/datepicker';
 import {toFaNumber} from '../app/number-formatters.js';
+import {request} from "../app/utilities/httpClient/httpClient";
+import {dumpErrors} from "../app/utils/helpers";
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -15,6 +17,13 @@ const SELECTOR_LEVELS_MENU = '.levels .menu .level, .levels .item';
 const SELECTOR_USERS_REFER = 'select.users-refer';
 const SELECTOR_USERS_EDIT = '.open-tab-user-edit';
 const SELECTOR_USERS_EDIT_BTN = '.tab-user-edit';
+const CREATE_TASK_FORM = '#create_task form';
+const CREATE_TASK_USER_INPUT = '#create_task form select[name=user]';
+const CREATE_TASK_MOBILE_INPUT = '#create_task form input[name=mobile]';
+const CREATE_TASK_EMAIL_INPUT = '#create_task form input[name=email]';
+const CREATE_TASK_OWNER_INPUT = '#create_task form select[name=owner]';
+const CREATE_TASK_NAME_INPUT = '#create_task form input[name=full_name]';
+const CALL_CONFLICT_ROUTE = '#create_task form input[name=validate_call_conflict_route]';
 
 const initializeSelect2 = () => {
     select2Template();
@@ -120,6 +129,57 @@ const initializeHandlers = () => {
             .find(SELECTOR_USERS_EDIT_BTN)
             .trigger('click');
     });
+
+    $(document).on(
+        'change',
+        CREATE_TASK_USER_INPUT + ','
+        + CREATE_TASK_MOBILE_INPUT + ','
+        + CREATE_TASK_OWNER_INPUT + ','
+        + CREATE_TASK_EMAIL_INPUT + ','
+        + CREATE_TASK_NAME_INPUT,
+        async function () {
+            let form = $(CREATE_TASK_FORM);
+            if (form.data('in-processing')) {
+                return
+            }
+            form.data('in-processing', true)
+
+            let user = $(CREATE_TASK_USER_INPUT).val(),
+                mobile = $(CREATE_TASK_MOBILE_INPUT).val(),
+                email = $(CREATE_TASK_EMAIL_INPUT).val(),
+                owner = $(CREATE_TASK_OWNER_INPUT).val(),
+                name = $(CREATE_TASK_NAME_INPUT).val(),
+                route = $(CALL_CONFLICT_ROUTE).val(),
+                data = {
+                    user: user,
+                    mobile: mobile,
+                    email: email,
+                    owner: owner,
+                    full_name: name,
+                };
+
+            if (route === undefined) {
+                form.data('in-processing', false);
+                return;
+            }
+
+            if (!name || !mobile || !owner) {
+                form.data('in-processing', false);
+                return;
+            }
+
+            const response = await request('post', route, data, {});
+            if (response.status === 200) {
+                $('#response-message').html('');
+                form.find('button[type=submit]').attr('disabled', false)
+            } else {
+                dumpErrors(response)
+                form.find('button[type=submit]').attr('disabled', true)
+            }
+
+            form.data('in-processing', false);
+        }
+    )
 };
 
 const afterLoadTaskModal = (data) => {
@@ -135,6 +195,7 @@ const afterLoadTaskModal = (data) => {
 const afterSelectedUser = (data) => {
     const target = data.tag.data('target');
     $(target).html(data.response.html);
+    $(CREATE_TASK_MOBILE_INPUT).trigger('change')
     initDatepicker();
     initializeSelect2();
 };

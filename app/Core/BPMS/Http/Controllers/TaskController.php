@@ -25,8 +25,10 @@ use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Http\Requests\CreateTaskRequest;
 use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
+use App\Core\BPMS\Http\Requests\ValidateCallConflictRequest;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Services\UpdateTask;
@@ -94,6 +96,7 @@ class TaskController
         Workflow $workflow,
         CreateTaskRequest $request,
         CreateTask $createTask,
+        TaskAssignmentGuard $taskAssignmentGuard
     ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
@@ -102,6 +105,11 @@ class TaskController
             'creator' => $currentUser->full_name,
         ]);
         $taskData = TaskMapper::requestMap($workflow, $request, $description, $currentUser);
+
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+        if (!$guardResponse->isValid) {
+            return JsonResponse::unprocessableEntity($guardResponse->message);
+        }
 
         try {
             $task = $createTask->execute($taskData);
@@ -128,6 +136,7 @@ class TaskController
         Task $task,
         UpdateTaskRequest $request,
         UpdateTask $updateTask,
+        TaskAssignmentGuard $taskAssignmentGuard
     ) {
         $beforeUpdate = clone $task;
         $currentUser  = Auth::user();
@@ -138,6 +147,11 @@ class TaskController
             creator: $currentUser
         );
         $taskData->payload = $task->payload;
+
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+        if (!$guardResponse->isValid) {
+            return JsonResponse::unprocessableEntity($guardResponse->message);
+        }
 
         try {
             $task = $updateTask->execute($task, $taskData);
@@ -186,5 +200,20 @@ class TaskController
         $messages      = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
+    }
+
+    public function validateCallConflict(
+        Workflow $workflow,
+        ValidateCallConflictRequest $request,
+        TaskAssignmentGuard $taskAssignmentGuard,
+    ) {
+        $taskData      = TaskMapper::requestMap($workflow, $request);
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+
+        if (!$guardResponse->isValid) {
+            return JsonResponse::unprocessableEntity($guardResponse->message);
+        }
+
+        return JsonResponse::success('');
     }
 }

@@ -1,7 +1,11 @@
 <?php
 
-namespace App\Core\BPMS\Services\FixCallConflict;
+namespace App\Core\BPMS\Services\OwnerConflictResolution;
 
+use App\Core\BPMS\DTOs\UserIdentifierDTO;
+use App\Core\BPMS\Services\OwnerFinder\OwnerFinder;
+use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Output\ConsoleOutput;
 
@@ -16,8 +20,8 @@ class FixCallConflict
     public function __construct(
         private readonly UpdateTasksOwner $updateTasksOwner,
         private readonly OwnerFinder      $ownerFinder,
+        private readonly UserRepository   $userRepository,
     ) {
-
     }
 
     public function fix(): int
@@ -61,7 +65,7 @@ class FixCallConflict
             return;
         }
         $taskIds = explode(',', $data->task_ids);
-        $owner = $this->ownerFinder->find($data, $taskIds);
+        $owner = $this->findOwner($data);
         if (null === $owner) {
             return;
         }
@@ -79,5 +83,19 @@ class FixCallConflict
         $uniqueOwnerIds = array_unique(explode(',', $data->owner_ids));
 
         return count($uniqueOwnerIds) > 1;
+    }
+
+    private function findOwner(object $data): ?User
+    {
+        $userIdentifier = new UserIdentifierDTO($data->identifier_type, $data->identifier);
+        $ownerId = $this->ownerFinder->find([$userIdentifier])?->ownerId;
+        if (null === $ownerId) {
+            return null;
+        }
+
+        return $this->userRepository
+            ->newQuery()
+            ->where('id', '=', $ownerId)
+            ->first();
     }
 }
