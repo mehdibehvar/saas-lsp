@@ -28,6 +28,10 @@ enum TaskPriority: string
     {
         return self::Medium === $this;
     }
+    public function isEmergency(): bool
+    {
+        return $this == self::Emergency;
+    }
 
     public function toPersian(): string
     {

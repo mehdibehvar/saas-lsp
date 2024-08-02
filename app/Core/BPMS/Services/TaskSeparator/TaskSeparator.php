@@ -11,7 +11,7 @@ class TaskSeparator
 
     public function __construct(private Workflow $workflow, private Collection $tasks)
     {
-        $this->separatedTasks = new Collection;
+        $this->separatedTasks = new Collection();
     }
 
     public function separate(): Collection

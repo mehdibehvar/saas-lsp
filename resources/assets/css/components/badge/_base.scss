@@ -31,6 +31,12 @@
       &.rounded{
           border-radius: 50px !important;
       }
+
+    &.circle{
+      width: 21px;
+      height: 21px;
+      padding: 8px 4px 4px 4px;
+    }
   }
 }
 .badge{

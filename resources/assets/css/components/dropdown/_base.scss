@@ -94,6 +94,18 @@
 
         &.lg {
             min-width: 300px;
+            .alert-text{
+                    display: inline-block;
+                    width: 300px;
+                    white-space: normal;
+                    overflow-wrap: break-word;
+                    text-align: justify;
+                    line-height: 30px;
+                    .icon{
+                        position: relative;
+                        top: 4px;
+                    }
+            }
         }
 
         &.xl {

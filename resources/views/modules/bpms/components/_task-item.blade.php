@@ -1,6 +1,7 @@
-<div class="board-list-card task-item h-100 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
-     data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
-     data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
+<div
+    class="board-list-card task-item h-100 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
+    data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
+    data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header">
         <div class="avatar-info lg">
             <img class="avatar"
@@ -38,6 +39,9 @@
                 <i class="si-call-calling-r"></i>
             </div>
             <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                @if($task->priority->isEmergency())
+                    <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
+                @endif
                 {{ $task->priority->toPersian() }}
             </small>
         </div>

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,6 +22,7 @@ use App\Core\BPMS\Criteria\WaitingForDistribution;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Http\Requests\ManualDistributionRequest;
@@ -81,9 +82,9 @@ class WorkflowScreenController
     }
 
     public function screen(
-        Workflow $workflow,
-        Request $request,
-        SearchService $searchService,
+        Workflow       $workflow,
+        Request        $request,
+        SearchService  $searchService,
         TaskRepository $taskRepository
     ) {
         $validator     = WorkflowScreenValidator::validateOrFail($request->all());
@@ -123,8 +124,25 @@ class WorkflowScreenController
             ->get()
         ;
         $separatedTasks = (new TaskSeparator($workflow, $tasks))->separate();
-        $owner          = $request->filled('owner') ? User::query()->find($request->get('owner')) : null;
-        $user           = Auth::user();
+        $owner = $request->filled('owner') ? User::query()->find($request->get('owner')) : null;
+        $user = Auth::user();
+        $emergencyTasksCount = $tasks
+            ->where('priority', '=', TaskPriority::Emergency)
+            ->whereNotIn(
+                'current_state_position',
+                [StatePosition::FinalFailed, StatePosition::FinalClosed, StatePosition::FinalSuccess]
+            )
+            ->count()
+        ;
+        $delayedTasksCount = $tasks
+            ->whereNotNull('next_followup_date')
+            ->where('next_followup_date', '<', now())
+            ->whereNotIn(
+                'current_state_position',
+                [StatePosition::FinalFailed, StatePosition::FinalClosed, StatePosition::FinalSuccess]
+            )
+            ->count()
+        ;
 
         return WebResponse::view(
             'modules.bpms.screen.index',
@@ -137,6 +155,8 @@ class WorkflowScreenController
                     'taskPriority',
                     'owner',
                     'canInsertTasks',
+                    'emergencyTasksCount',
+                    'delayedTasksCount',
                 ),
                 [
                     'totalTasks'                  => $tasks->count(),
