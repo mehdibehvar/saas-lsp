@@ -22,13 +22,13 @@ use Illuminate\Support\Collection;
 class MoveAttachmentCommandDTO
 {
     public function __construct(
-        private readonly string $url,
+        private readonly string  $url,
         private readonly ?string $title = null,
-        private readonly ?int $userId = null,
+        private readonly ?int    $userId = null,
         private readonly ?string $collectionName = null,
-        private readonly string $status = 'active',
+        private readonly string  $status = 'active',
         private readonly ?string $streamId = null,
-        private readonly ?string $streamType = null,
+        private readonly ?string $streamService = null,
     ) {
     }
 
@@ -62,9 +62,9 @@ class MoveAttachmentCommandDTO
         return $this->streamId;
     }
 
-    public function getStreamType(): ?string
+    public function getStreamService(): ?string
     {
-        return $this->streamType;
+        return $this->streamService;
     }
 
     public function toArray(): array
@@ -73,7 +73,7 @@ class MoveAttachmentCommandDTO
             'url' => $this->url,
             'title' => $this->title,
             'stream_id' => $this->streamId,
-            'stream_type' => $this->streamType,
+            'stream_service' => $this->streamService,
             'user_id' => $this->userId,
             'collection_name' => $this->collectionName,
             'status' => $this->status,

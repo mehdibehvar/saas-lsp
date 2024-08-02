@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -67,7 +67,7 @@ class WorkflowController
         );
 
         return JsonResponse::success(
-            'فرایند با موفقیت ذخیره شد.',
+            trans('bpms::success-messages.workflow_stored'),
             [
                 'backUrl' => route('bpms.workflow.edit', $workflow->getKey()),
             ]
@@ -96,17 +96,18 @@ class WorkflowController
     {
         $workflow->delete();
 
-        return JsonResponse::success('فرایند با موفقیت حذف شد.');
+        return JsonResponse::success(
+            trans('bpms::success-messages.workflow_deleted')
+        );
     }
 
     public function toggleDefault(Workflow $workflow)
     {
         if ($workflow->is_default) {
             return JsonResponse::unprocessableEntity(
-                sprintf(
-                    'این ورکفلو هم اکنون ورکفلو پیشفرض در تایپ %s می باشد.',
-                    $workflow->type->toPersian()
-                )
+                trans('bpms::error-messages.workflow_toggle_default_failed', [
+                    'type' => $workflow->type->toPersian(),
+                ])
             );
         }
 
@@ -122,10 +123,9 @@ class WorkflowController
         $workflow->save();
 
         return JsonResponse::success(
-            sprintf(
-                'ورکفلو مورد نظر به عنوان ورکفلو پیشفرض در تایپ %s انتخاب شد.',
-                $workflow->type->toPersian()
-            )
+            trans('bpms::success-messages.default_workflow_toggled', [
+                'type' => $workflow->type->toPersian(),
+            ])
         );
     }
 }

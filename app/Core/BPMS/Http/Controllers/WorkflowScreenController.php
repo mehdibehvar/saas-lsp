@@ -28,7 +28,7 @@ use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Http\Requests\ManualDistributionRequest;
 use App\Core\BPMS\Http\Resources\WaitingForDistributionTasks;
 use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Core\BPMS\Services\TaskSeparator\TaskSeparator;
@@ -188,8 +188,12 @@ class WorkflowScreenController
         );
     }
 
-    public function manualDistribution(Workflow $workflow, ManualDistributionRequest $request, TaskRepository $taskRepository)
-    {
+    public function manualDistribution(
+        Workflow $workflow,
+        ManualDistributionRequest $request,
+        TaskRepository $taskRepository,
+        ManualDispatcher $manualDispatcher
+    ) {
         $taskIds   = explode(',', $request->get('task_ids'));
         $dateRange = new DateRange(
             now(),
@@ -203,7 +207,7 @@ class WorkflowScreenController
         $distributedTasksCount = 0;
         $chosenOwners          = [];
         foreach ($tasks as $task) {
-            AutomaticTaskDispatcher::dispatch($task, $dateRange, $request->get('owners'));
+            $manualDispatcher->dispatch($task, $dateRange, $request->get('owners'));
             if (null === $task->owner_id) {
                 continue;
             }

@@ -34,7 +34,7 @@ interface MediaValueObjectContract
 
     public function getStreamId(): ?string;
 
-    public function getStreamType(): ?string;
+    public function getStreamService(): ?string;
 
     public function getKeyName(): ?string;
 

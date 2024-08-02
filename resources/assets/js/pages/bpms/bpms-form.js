@@ -1,10 +1,5 @@
 function updateDistributionPlanForm(selectedAlgorithm) {
     if (selectedAlgorithm === 'manual') {
-        $('.distribution-plan-algorithm-2')
-            .attr('disabled', true)
-            .parent().parent()
-            .addClass('d-none');
-
         $('#owner_candidates')
             .attr('disabled', true)
             .parent().parent()
@@ -15,11 +10,6 @@ function updateDistributionPlanForm(selectedAlgorithm) {
             .parent().parent()
             .removeClass('d-none');
     } else {
-        $('.distribution-plan-algorithm-2')
-            .attr('disabled', false)
-            .parent().parent()
-            .removeClass('d-none');
-
         $('#owner_candidates')
             .attr('disabled', false)
             .parent().parent()

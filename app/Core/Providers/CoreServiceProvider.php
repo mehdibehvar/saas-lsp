@@ -20,12 +20,7 @@ namespace App\Core\Providers;
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
-use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
-use App\Core\BPMS\Commands\BacklogTasksDispatcher;
-use App\Core\BPMS\Commands\FetchTaskUserId;
-use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
-use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
-use App\Core\BPMS\View\BPMSSettingModule;
+use App\Core\BPMS\Providers\BPMSServiceProvider;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
@@ -76,6 +71,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(AutoActionPoliciesServiceProvider::class);
         $this->app->register(BIServiceProvider::class);
         $this->app->register(LanguageServiceProvider::class);
+        $this->app->register(BPMSServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
@@ -108,17 +104,12 @@ class CoreServiceProvider extends ServiceProvider
             FetchEvents::class,
             FetchEntitiesMap::class,
             UpdateEntityTypeColumns::class,
-            RegisterTaskPaymentInfoCommand::class,
-            AbandonedTasksDispatcher::class,
-            BacklogTasksDispatcher::class,
-            FetchTaskUserId::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
             CheckSmsCodeNotification::class,
             ClientCacheCleanerCommand::class,
-            FixCallConflictTasksCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,
@@ -129,8 +120,6 @@ class CoreServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
-
-        SettingModules::addModule('bpms', BPMSSettingModule::class);
     }
 
     private function enforceMorphMap(): void
@@ -147,7 +136,6 @@ class CoreServiceProvider extends ServiceProvider
             'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
             'shortLink'  => 'ShortLink/Config/shortLink.php',
-            'workflow'   => 'BPMS/Config/workflow.php',
             'streaming'  => 'General/Services/VideoStream/Config/streaming.php',
         ];
         foreach ($configs as $name => $path) {
@@ -183,7 +171,6 @@ class CoreServiceProvider extends ServiceProvider
             'GalleryImage/Database/Migrations',
             'Bookmark/Database/Migrations',
             'RelatedEntity/Database/Migrations',
-            'BPMS/Database/Migrations',
             'AutoAction/Database/Migrations',
             'CustomStatus/Database/Migrations',
             'Brand/Database/Migrations',
@@ -208,7 +195,6 @@ class CoreServiceProvider extends ServiceProvider
     {
         $translations = [
             'location' => 'Location/Resources/lang/',
-            'bpms'     => 'BPMS/Resources/lang/',
             'user'     => 'User/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {

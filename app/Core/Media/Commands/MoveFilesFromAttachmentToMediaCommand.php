@@ -76,13 +76,13 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
                 $status = isset($attachment->payload['status']) && $attachment->payload['status'] == false ? MediaStatusEnum::INACTIVE->value : MediaStatusEnum::ACTIVE->value;
                 return new MoveAttachmentCommandDTO(
-                    url: $attachment->full_url,
+                    url: $this->getValidFullUrl($attachment->url),
                     title: $attachment->title,
                     userId: $attachment->created_by,
                     collectionName: $collectionName,
                     status: $status,
                     streamId: $attachment->stream_id,
-                    streamType: $attachment->stream_type
+                    streamService: $attachment->stream_service
                 );
             })?->filter()->toArray() ?? [];
             if (!empty($attachmentsArray)) {
@@ -111,7 +111,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                }
 
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $lmsProduct->catalogue_url,
+                    url: $this->getValidFullUrl($lmsProduct->catalogue_url),
                     title: $lmsProduct->catalogue_url_title,
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::DOCUMENT->value
@@ -125,7 +125,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $lmsProduct->intro_video,
+                    url: $this->getValidFullUrl($lmsProduct->intro_video),
                     title: $lmsProduct->intro_video_title,
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::VIDEO->value
@@ -139,7 +139,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $lmsProduct->banner_url,
+                    url: $this->getValidFullUrl($lmsProduct->banner_url),
                     title: $lmsProduct->banner_url_title,
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::BANNER->value
@@ -153,7 +153,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $lmsProduct->icon_single_color,
+                    url: $this->getValidFullUrl($lmsProduct->icon_single_color),
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::ICON->value
                 );
@@ -166,7 +166,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $lmsProduct->icon_multi_color,
+                    url: $this->getValidFullUrl($lmsProduct->icon_multi_color),
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::ICON_MULTIPLE_COLOR->value
                 );
@@ -325,12 +325,11 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         return MediaCollectionEnum::DEFAULT->value;
     }
 
-    function getFileSizeFromUrl($url)
+    private function getValidFullUrl(string $url): string
     {
-        $headers = get_headers($url, true);
-        if (isset($headers['Content-Length'])) {
-            return $headers['Content-Length'];
+        if (is_valid_url($url)) {
+            return urlencode($url);
         }
-        return null;
+        return urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
     }
 }

@@ -81,7 +81,7 @@ class CkeditorMoveFileJob implements ShouldQueue
                     collectionName: $attachment->collection_name,
                     status: $attachment->status,
                     streamId: $attachment->stream_id,
-                    streamType: $attachment->stream_type,
+                    streamService: $attachment->stream_service,
                     clearMedia: false
                 ));
 

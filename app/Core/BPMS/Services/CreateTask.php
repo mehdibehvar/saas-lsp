@@ -19,44 +19,39 @@ namespace App\Core\BPMS\Services;
 
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Events\DuplicateTaskRequested;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\TaskDispatcher\AutomaticTaskDispatcher;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class CreateTask
 {
     public function __construct(
-        private readonly Dispatcher $dispatcher
+        private readonly Dispatcher $dispatcher,
+        private readonly TaskRepository $taskRepository,
     ) {
     }
 
     /**
      * @throws \RuntimeException
      */
-    public function execute(Workflow $workflow, TaskDTO $taskData): Task
+    public function execute(TaskDTO $taskData): Task
     {
-        if ($this->isDuplicated($workflow, $taskData)) {
-            throw new \RuntimeException('پیش از این یک تسک مشابه تسک شما در سیستم ثبت شده است');
+        $duplicatedTask = $this->taskRepository->isThereATask($taskData);
+        if (null !== $duplicatedTask) {
+            $description = trans('bpms::followup-messages.duplicated_task', [
+                'user' => $taskData->creator?->full_name ?? $taskData->fullName,
+                'form' => $taskData->workflow->name_fa,
+            ]);
+            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
+
+            throw DuplicateTaskException::duplicated($duplicatedTask);
         }
 
-        $task = resolve(TaskManager::class)
-            ->prepare($workflow, $taskData)
-        ;
+        $task = TaskMapper::entityMap(new Task(), $taskData);
         $task->save();
-        $this->dispatcher->dispatch(new CreatedTask($task));
-        AutomaticTaskDispatcher::dispatch($task);
 
         return $task;
-    }
-
-    private function isDuplicated(Workflow $workflow, TaskDTO $taskData): bool
-    {
-        return $workflow->prevent_duplicates
-            && null !== resolve(TaskRepository::class)
-                ->isThereATask($workflow, $taskData)
-        ;
     }
 }

@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\DateRange;
-use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Casts\TaskPayload;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Enums\StatePosition;
@@ -121,24 +120,6 @@ class Task extends BaseModel
         'must_done_at',
         'finalized_at',
     ];
-
-    public function prepareFollowup(FollowupDTO $followupData): Followup
-    {
-        $followup                      = new Followup();
-        $followup->created_by          = $followupData->creatorId;
-        $followup->task_id             = $this->id;
-        $followup->current_state_id    = $this->state_id;
-        $followup->next_state_id       = $followupData->stateId ?? $this->state_id;
-        $followup->refer_to_id         = $followupData->referToId;
-        $followup->type                = $followupData->type;
-        $followup->next_followup_date  = $followupData->nextFollowupDate;
-        $followup->success_probability = $followupData->successProbability;
-        $followup->result              = $followupData->result;
-        $followup->channel             = $followupData->channel;
-        $followup->payload             = $followupData->payload;
-
-        return $followup;
-    }
 
     public function isDelayed(): bool
     {

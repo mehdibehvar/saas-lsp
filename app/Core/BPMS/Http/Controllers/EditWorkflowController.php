@@ -20,7 +20,8 @@ namespace App\Core\BPMS\Http\Controllers;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
-use App\Core\BPMS\Services\TaskDispatcher\Dispatchers;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
@@ -48,7 +49,8 @@ class EditWorkflowController
             'states.autoActions',
             'media',
         ]);
-        $dispatchers         = Dispatchers::cases();
+        $ownerSelectors      = OwnerSelectorMap::cases();
+        $datetimeSelectors   = DatetimeSelectorMap::cases();
         $variableTypes       = WorkflowVariablesType::cases();
         $event               = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
         $conditions          = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
@@ -81,7 +83,8 @@ class EditWorkflowController
                 'workflowStateEvents',
                 'conditions',
                 'positions',
-                'dispatchers',
+                'ownerSelectors',
+                'datetimeSelectors',
                 'variableTypes',
             )
         );
