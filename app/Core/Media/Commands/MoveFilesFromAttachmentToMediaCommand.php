@@ -94,7 +94,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             }
         });
 
-        if ($entityType && $entityType !== 'lms_products'){
+        if ($entityType && $entityType !== 'lms_products') {
             $this->info('Finished.');
             return 1;
         }
@@ -328,8 +328,11 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     private function getValidFullUrl(string $url): string
     {
         if (is_valid_url($url)) {
-            return urlencode($url);
+            $urlEncoded = urlencode($url);
+        } else {
+            $urlEncoded = urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
         }
-        return urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
+
+        return str_replace(['%3A', '%2F'], [':', '/'], $urlEncoded);
     }
 }
