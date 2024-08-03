@@ -169,7 +169,7 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return Attribute::make(
             get: function (string|null $value = null) {
-                if (! $value) {
+                if (empty($value)) {
                     return [];
                 }
                 $answer = [];
@@ -185,7 +185,7 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return Attribute::make(
             get: function (string|null $value = null) {
-                if (! $value) {
+                if (empty($value)) {
                     return [];
                 }
                 $answer = [];
