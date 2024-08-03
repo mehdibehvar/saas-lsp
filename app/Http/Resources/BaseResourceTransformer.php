@@ -32,7 +32,18 @@ abstract class BaseResourceTransformer
 
     public function __get(string $name): mixed
     {
+        if (property_exists($this, $name)) {
+            return $this->{$name};
+        }
         return $this->resource->{$name};
+    }
+
+    public function __call(string $name, array $arguments)
+    {
+        if (method_exists($this, $name)) {
+            $this->{$name}($arguments);
+        }
+        return $this->resource->{$name}($arguments);
     }
 
     public static function collection(

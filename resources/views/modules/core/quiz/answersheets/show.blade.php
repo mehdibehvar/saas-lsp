@@ -32,7 +32,7 @@
                         <div class="col-12">
                             <label for="">توضیحات تکمیلی شما به دانشجو در خصوص این تمرین</label>
                             <textarea name="note" class="editor"
-                                      data-et="{{ $answersheet->getMorphClass() }}" data-ei="{{ $answersheet->id }}"
+                                      data-et="{{ $answersheet->entity_type }}" data-ei="{{ $answersheet->id }}"
                                       placeholder="متن سوال">{!! $answersheet->note ?? '' !!}</textarea>
                         </div>
 
