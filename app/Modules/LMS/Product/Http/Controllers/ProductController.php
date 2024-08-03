@@ -18,6 +18,7 @@ use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
@@ -68,6 +69,13 @@ class ProductController extends Controller
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
 
+        // Get counts for each product type
+        $productTypeCounts = [];
+        foreach (ProductType::cases() as $productType) {
+            $productTypeCounts[$productType->name] = Product::where('type','=', $productType->value)->count();
+        }
+
+
         foreach ($products as $product) {
             $product->main_teacher = $product->mainTeacherFaculty->first();
         }
@@ -75,10 +83,11 @@ class ProductController extends Controller
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
                 'products' => $products,
+                'productTypeCounts' => $productTypeCounts,
             ]);
         }
 
-        return WebResponse::view('modules.lms.product.list', compact('products'));
+        return WebResponse::view('modules.lms.product.list', compact('products', 'productTypeCounts'));
     }
 
     public function search(Request $request)
