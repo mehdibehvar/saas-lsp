@@ -48,13 +48,13 @@
             <div class="input-group">
                 <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
                 <select name="payload[correct_answer_display_time]">
-                    <option value="false">عدم نمایش پاسخ به کاربر</option>
-                    <option value="0">بلافاصله پس از ارسال پاسخ</option>
-                    <option value="3600">یک ساعت پس از ارسال پاسخ</option>
-                    <option value="10800">سه ساعت پس از ارسال پاسخ</option>
-                    <option value="21600">شش ساعت پس از ارسال پاسخ</option>
-                    <option value="43200">یک روز پس از ارسال پاسخ</option>
-                    <option value="129600">سه روز پس از ارسال پاسخ</option>
+                    <option value="false" {{ $question && $question->payload['correct_answer_display_time'] === 'false' ? 'selected' : '' }}>عدم نمایش پاسخ به کاربر</option>
+                    <option value="0" {{ $question && $question->payload['correct_answer_display_time'] === '0' ? 'selected' : '' }}>بلافاصله پس از ارسال پاسخ</option>
+                    <option value="3600" {{ $question && $question->payload['correct_answer_display_time'] === '3600' ? 'selected' : '' }}>یک ساعت پس از ارسال پاسخ</option>
+                    <option value="10800" {{ $question && $question->payload['correct_answer_display_time'] === '10800' ? 'selected' : '' }}>سه ساعت پس از ارسال پاسخ</option>
+                    <option value="21600" {{ $question && $question->payload['correct_answer_display_time'] === '21600' ? 'selected' : '' }}>شش ساعت پس از ارسال پاسخ</option>
+                    <option value="43200" {{ $question && $question->payload['correct_answer_display_time'] === '43200' ? 'selected' : '' }}>یک روز پس از ارسال پاسخ</option>
+                    <option value="129600" {{ $question && $question->payload['correct_answer_display_time'] === '129600' ? 'selected' : '' }}>سه روز پس از ارسال پاسخ</option>
                 </select>
             </div>
         </div>
