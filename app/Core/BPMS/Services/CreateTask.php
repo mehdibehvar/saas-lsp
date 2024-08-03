@@ -23,6 +23,7 @@ use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class CreateTask
@@ -30,28 +31,34 @@ class CreateTask
     public function __construct(
         private readonly Dispatcher $dispatcher,
         private readonly TaskRepository $taskRepository,
+        private readonly TaskAssignmentGuard $taskAssignmentGuard,
     ) {
     }
 
     /**
-     * @throws \RuntimeException
+     * @throws DuplicateTaskException
      */
     public function execute(TaskDTO $taskData): Task
     {
         $duplicatedTask = $this->taskRepository->isThereATask($taskData);
         if (null !== $duplicatedTask) {
-            $description = trans('bpms::followup-messages.duplicated_task', [
-                'user' => $taskData->creator?->full_name ?? $taskData->fullName,
-                'form' => $taskData->workflow->name_fa,
-            ]);
-            event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
-
-            throw DuplicateTaskException::duplicated($duplicatedTask);
+            $this->duplicateHandler($taskData, $duplicatedTask);
         }
 
         $task = TaskMapper::entityMap(new Task(), $taskData);
         $task->save();
 
         return $task;
+    }
+
+    private function duplicateHandler(TaskDTO $taskData, Task $duplicatedTask): void
+    {
+        $description = trans('bpms::followup-messages.duplicated_task', [
+            'user' => $taskData->creator?->full_name ?? $taskData->fullName,
+            'form' => $taskData->workflow->name_fa,
+        ]);
+        event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
+
+        throw DuplicateTaskException::duplicated($duplicatedTask);
     }
 }

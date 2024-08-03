@@ -37,34 +37,7 @@
                 </a>
             @endif
 
-            @if(($emergencyTasksCount + $delayedTasksCount) > 0 )
-                <button class="btn-circle transparent position-relative dropdown left ">
-                    <span class="xs badge-danger rounded circle position-absolute"
-                          style='top:2px;right:4px;font-feature-settings: "ss02";-moz-font-feature-settings: "ss02";'>
-                        {{ $emergencyTasksCount + $delayedTasksCount }}
-                    </span>
-                    <i class="icon si-bell-r"></i>
-                    <div class="menu lg  p-2">
-                        <p class="alert-text">
-                           <span style='font-feature-settings: "ss02";-moz-font-feature-settings: "ss02";'>
-                            <i class="icon fs-20 si-alert-circle text-danger" style='display: inline-block;'></i>
-                               @if(request('showAny', false) || request('owner', false))
-                                   <span>
-                                       <strong class="text-danger">{{ $emergencyTasksCount }}</strong> اورژانسی و
-                                       <strong class="text-danger">{{ $delayedTasksCount }}</strong> تسک عقب افتاده است.
-                                   </span>
-                               @else
-                                   <span>
-                                    شما <strong class="text-danger">{{ $emergencyTasksCount }}</strong> تسک اورژانسی و <strong
-                                           class="text-danger">{{ $delayedTasksCount }}</strong> تسک عقب افتاده دارید.
-                                   لطفا آنها را با اولویت پیگیری کنید.
-                                    </span>
-                               @endif
-                           </span>
-                        </p>
-                    </div>
-                </button>
-            @endif
+            @relativeInclude('alert-box')
 
             <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
                href="{{ safe_route('bpms.workflow.timeline', $workflow->type) }}"></a>

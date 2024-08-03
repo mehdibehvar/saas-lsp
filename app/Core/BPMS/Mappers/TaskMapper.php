@@ -35,7 +35,7 @@ class TaskMapper
     public static function requestMap(
         Workflow $workflow,
         Request $request,
-        ?string $description,
+        ?string $description = null,
         ?User $creator = null,
     ): TaskDTO {
         $mobile = StringUtility::transformMobile($request->get('mobile'));
@@ -83,7 +83,7 @@ class TaskMapper
         $task->entity_type            = $taskData->entityType;
         $task->entity_id              = $taskData->entityType ? $taskData->entityId : null;
         $task->owner_id               = $taskData->ownerId;
-        $task->state_id               = $state->id ?? $taskData->workflow->defaultState()?->id;
+        $task->state_id               = $state->id                     ?? $taskData->workflow->defaultState()?->id;
         $task->current_state_position = $state->position ?? StatePosition::Start;
         $task->user_id                = $taskData->userId;
         $task->full_name              = $taskData->fullName;

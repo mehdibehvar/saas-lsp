@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -80,18 +80,7 @@ class TaskImporter
                 $record          = $this->normalizeRecord($record);
                 $recordValidator = ImportTaskValidator::fromRequest($record);
                 if ($this->isInvalidTask($recordValidator, $record)) {
-                    DB::rollBack();
-                    Log::error(
-                        trans('bpms::error-messages.invalid_record_excel', [
-                            'number' => $i,
-                        ]),
-                        [
-                            'your_information' => $record,
-                            'errors'           => $recordValidator->errors(),
-                        ]
-                    );
-                    $importerState->incrementInvalidTasksCount();
-                    $importerState->addInvalidTask($i);
+                    $this->handleInvalidTask($i, $record, $recordValidator, $importerState);
 
                     continue;
                 }
@@ -108,6 +97,7 @@ class TaskImporter
             } catch (DuplicateTaskException $exception) {
                 $importerState->incrementDuplicatedTasksCount();
                 $importerState->addDuplicatedTask($i);
+                // Commit transaction for register followup duplicated request.
                 DB::commit();
 
                 continue;
@@ -122,7 +112,6 @@ class TaskImporter
             }
             DB::commit();
             $importerState->incrementStoredTasksCount();
-            $importerState->incrementDispatchedTasksCount();
         }
 
         $this->dispatcher->dispatch(
@@ -145,7 +134,7 @@ class TaskImporter
             mobile: $record['mobile']
         );
         $taskData->creator         = $creator;
-        $taskData->ownerId         = $record['owner_id']   ?? null;
+        $taskData->ownerId         = $record['owner_id'] ?? null;
         $taskData->stateId         = $record['state_id'] ?? null;
         $taskData->userId          = $user?->id;
         $taskData->failureReasonId = $record['failure_reason_id']   ?? null;
@@ -284,5 +273,25 @@ class TaskImporter
     private function getRelatedEntity(): ?BaseModelContract
     {
         return EntitiesMap::getEntity($this->importerDTO->getEntityType(), $this->importerDTO->getEntityId());
+    }
+
+    private function handleInvalidTask(
+        int|string $i,
+        array $record,
+        ImportTaskValidator $recordValidator,
+        TaskImporterState $importerState
+    ): void {
+        DB::rollBack();
+        Log::error(
+            trans('bpms::error-messages.invalid_record_excel', [
+                'number' => $i,
+            ]),
+            [
+                'your_information' => $record,
+                'errors'           => $recordValidator->errors(),
+            ]
+        );
+        $importerState->incrementInvalidTasksCount();
+        $importerState->addInvalidTask($i);
     }
 }

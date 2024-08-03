@@ -21,6 +21,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
@@ -109,7 +110,11 @@ class SmsCodeProcessor
             $taskData->userId = $user->id;
         }
 
-        $task = resolve(CreateTask::class)->execute($taskData);
+        try {
+            $task = resolve(CreateTask::class)->execute($taskData);
+        } catch (DuplicateTaskException $exception) {
+            return;
+        }
 
         event(new CreatedTask($task));
 

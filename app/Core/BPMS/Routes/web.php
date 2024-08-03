@@ -96,6 +96,11 @@ Route::prefix('core/bpms/workflow')
             ->name('task.update')
         ;
 
+        Route::post('{workflow:id}/validate-call-conflict', [TaskController::class, 'validateCallConflict'])
+            ->can('create', Task::class)
+            ->name('task.validate-call-conflict')
+        ;
+
         Route::delete('task/{task:id}/delete', [TaskController::class, 'delete'])
             ->can('delete', Task::class . ',task')
             ->name('task.delete')
