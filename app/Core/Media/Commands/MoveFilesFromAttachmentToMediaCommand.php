@@ -327,7 +327,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
     private function getValidFullUrl(string $url): string
     {
-        if (is_valid_url($url)) {
+        if (str_contains($url, 'http')) {
             return urlencode($url);
         }
         return urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
