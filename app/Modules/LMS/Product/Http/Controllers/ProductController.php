@@ -50,6 +50,10 @@ class ProductController extends Controller
 
     public function list(Request $request)
     {
+        if (!$request->filled('type')){
+            return redirect()->route('lms.product.list',['type'=> ProductType::Offline->value]);
+        }
+
         $productsFilter = new ProductsFilter();
         $products = $productsFilter
             ->withCount([
