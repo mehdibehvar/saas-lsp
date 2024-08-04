@@ -19,10 +19,12 @@ namespace App\Modules\Marketing\Campaign\Mappers;
 
 use App\Modules\Marketing\Campaign\DTOs\CampaignData;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class CampaignMapper
 {
-    public static function map(CampaignData $data, Campaign $campaign): Campaign
+    public static function entityMap(CampaignData $data, Campaign $campaign): Campaign
     {
         $campaign->title                = $data->title;
         $campaign->slug                 = $data->slug;
@@ -34,5 +36,21 @@ class CampaignMapper
         $campaign->ends_at              = $data->endsAt->endOfDay();
 
         return $campaign;
+    }
+
+    public static function requestMap(Request $request): CampaignData
+    {
+        $data      = new CampaignData(
+            slug       : $request->get('slug'),
+            title      : $request->get('title'),
+            landingUrl : $request->get('landing_url'),
+            description: (string) $request->get('description'),
+            startsAt   : Carbon::parse($request->get('starts_at')),
+            endsAt     : Carbon::parse($request->get('ends_at')),
+        );
+        $data->isActive           = (bool) $request->get('is_active');
+        $data->bannerDisplayState = !$request->get('hide_banner');
+
+        return $data;
     }
 }
