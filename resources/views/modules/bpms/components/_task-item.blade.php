@@ -37,6 +37,9 @@
             <div class="board-badge bg-secondary-7 text-secondary-85">
                 <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
                 <i class="si-call-calling-r"></i>
+                @if(null !== $task->current_success_probability)
+                    <img src="{{ $task->current_success_probability->toImage() }}" alt="{{ $task->current_success_probability->toPersian() }}">
+                @endif
             </div>
             <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
                 @if($task->priority->isEmergency())
