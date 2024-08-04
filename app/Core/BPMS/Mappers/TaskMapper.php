@@ -18,11 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Mappers;
 
 use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Utilities\SourceReader;
 use App\Core\BPMS\Repositories\WorkflowStateRepository;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
@@ -64,16 +67,22 @@ class TaskMapper
         $priority                   = $request->get('priority');
         $taskData->priority         = null !== $priority ? TaskPriority::from($request->get('priority')) : TaskPriority::Medium;
         $taskData->description      = $description;
+        $source                     = $request->get('source');
+        $taskData->sourceTitle      = SourceReader::extractTitle($source);
+
+        list($taskData->sourceType, $taskData->sourceId) = SourceReader::extractEntity($source);
         $taskData->payload
-            ->setSource($request->get('source', 'فرم مشاوره محصولات آموزشی'))
             ->setTimeToCall($request->get('time2call'))
         ;
 
         return $taskData;
     }
 
-    public static function entityMap(Task $task, TaskDTO $taskData): Task
-    {
+    public static function entityMap(
+        Task $task,
+        TaskDTO $taskData,
+        ?Source $source = null
+    ): Task {
         $state = null;
         if (null !== $taskData->stateId) {
             /** @var null|WorkflowState $state */
@@ -98,10 +107,20 @@ class TaskMapper
          * Otherwise, the items that have not changed will not be found
          * We need to put the changed variables in the second parameter
          */
-        $task->variable_values    = array_replace_recursive($taskData->variableValues ?? [], $task->variable_values ?? []);
+        $task->variable_values = array_replace_recursive(
+            $taskData->variableValues ?? [],
+            $task->variable_values    ?? []
+        );
+        $payloadData = array_replace_recursive(
+            $taskData->payload->toArray(),
+            $task->payload->toArray()
+        );
+        $task->payload = (new TaskPayloadObject($payloadData['timeToCall']))
+            ->setOtherData($payloadData)
+        ;
         $task->next_followup_date = $taskData->nextFollowupDate;
         $task->must_done_at ??= now()->addSeconds($taskData->workflow->max_duration);
-        $task->payload                = !empty($taskData->payload) ? $taskData->payload : $task->payload;
+        $task->source_id    ??= $source?->id;
         $task->failure_reason_id      = $taskData->failureReasonId                ?? $task->failure_reason_id;
         $task->payment_id             = $taskData->paymentId                             ?? $task->payment_id;
         $task->paid_at                = $taskData->paidAt                                   ?? $task->paid_at;

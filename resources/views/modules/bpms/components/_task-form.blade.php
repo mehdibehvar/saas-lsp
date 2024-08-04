@@ -7,6 +7,9 @@
         <input type="hidden" name="validate_call_conflict_route"
                value="{{ safe_route('bpms.workflow.task.validate-call-conflict', $workflow->id) }}">
     @endif
+    @if(!isset($taskInfo))
+        <input type="hidden" name="source" value="ثبت دستی">
+    @endif
     <div id="response-message"></div>
 
     <div class="col-xxl-4 col-md-6">

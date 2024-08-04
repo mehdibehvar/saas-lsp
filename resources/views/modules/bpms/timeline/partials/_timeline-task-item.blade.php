@@ -1,6 +1,6 @@
 @php($isMinimal = isset($mode) && $mode == 'minimal')
 <div
-    class="board-list-card task-item mt-4 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $isMinimal ? 'collapsed op-70 hover-op-1' : '' }}"
+    class="board-list-card task-item mt-4 {{ $task->is_delayed && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $isMinimal ? 'collapsed op-70 hover-op-1' : '' }}"
     data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
     data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header {{ $isMinimal ? 'ps-2' : 'padding-s' }}">
@@ -24,7 +24,7 @@
             {{ $task->priority->toPersian() }}
         </small>
         @if($task->next_followup_date)
-            <span class="board-badge md {{ $task->isDelayed() ? 'bg-danger-7 text-danger-85' : 'bg-primary-7 text-primary-85' }}"
+            <span class="board-badge md {{ $task->is_delayed ? 'bg-danger-7 text-danger-85' : 'bg-primary-7 text-primary-85' }}"
                   data-tooltip="{{ nice_date($task->next_followup_date, '%d %B Y H:i') }}">
                 {{ nice_remaining_time($task->next_followup_date) }}
             </span>

@@ -66,6 +66,12 @@ class TaskDTO implements Arrayable
 
     public ?int $finalizedAt = null;
 
+    public ?string $sourceTitle = null;
+
+    public ?string $sourceType = null;
+
+    public ?int $sourceId = null;
+
     public ?Carbon $updatedAt = null;
 
     public ?Carbon $createdAt = null;
@@ -75,7 +81,7 @@ class TaskDTO implements Arrayable
         public readonly string $fullName,
         public readonly string $mobile
     ) {
-        $this->payload = new TaskPayloadObject('ثبت دستی');
+        $this->payload = new TaskPayloadObject();
     }
 
     public function toArray()

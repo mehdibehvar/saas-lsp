@@ -50,11 +50,12 @@ class CreateTask implements Action
             fullName  : $actor->display_name,
             mobile    : $actor->mobile
         );
-        $taskData->stateId    = $actionEntity->id;
-        $taskData->entityType = $eventEntity?->getMorphClass();
-        $taskData->entityId   = $eventEntity?->getKey();
-        $taskData->creator    = $actor;
-        $taskData->email      = $actor->email;
+        $taskData->stateId     = $actionEntity->id;
+        $taskData->entityType  = $eventEntity?->getMorphClass();
+        $taskData->entityId    = $eventEntity?->getKey();
+        $taskData->creator     = $actor;
+        $taskData->email       = $actor->email;
+        $taskData->sourceTitle = 'اقدامات اتوماتیک';
 
         try {
             $task = $this->createTask->execute($taskData);

@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -65,7 +64,7 @@ class RegisterTaskAbandonedCart extends Command
         private readonly TaskRepository $taskRepo,
         private readonly Dispatcher $dispatcher,
         private readonly CreateTask $createTask,
-        private readonly TaskDispatcher $taskDispatcher
+        private readonly TaskDispatcher $taskDispatcher,
     ) {
         parent::__construct();
         $this->progressBar = new ProgressBar(new ConsoleOutput());
@@ -232,15 +231,14 @@ class RegisterTaskAbandonedCart extends Command
             fullName: $cart->user->full_name,
             mobile: $cart->user->mobile,
         );
-        $taskData->email          = $cart->user->email;
-        $taskData->userId         = $cart->user->id;
-        $taskData->entityType     = $targetModel->getMorphClass();
-        $taskData->entityId       = $targetModel->getKey();
-        $taskData->description    = $this->generateTaskDescription($cart);
-        $taskData->variableValues = [
-            'source' => 'cart',
-        ];
-        $taskData->payload = new TaskPayloadObject("cart:{$cart->id}");
+        $taskData->email       = $cart->user->email;
+        $taskData->userId      = $cart->user->id;
+        $taskData->entityType  = $targetModel->getMorphClass();
+        $taskData->entityId    = $targetModel->getKey();
+        $taskData->description = $this->generateTaskDescription($cart);
+        $taskData->sourceTitle = 'سبد رها شده';
+        $taskData->sourceType  = $cart->getMorphClass();
+        $taskData->sourceId    = $cart->id;
 
         return $taskData;
     }
