@@ -24,6 +24,7 @@ use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
 use App\Modules\LMS\Product\Jobs\ProductToStreamJob;
+use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductQuickPayService;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
@@ -37,11 +38,16 @@ use App\Modules\Support\Entities\Community;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    public function __construct(private ProductRepository $productRepository)
+    {
+    }
+
     public function list(Request $request)
     {
         $productsFilter = new ProductsFilter();
@@ -69,11 +75,14 @@ class ProductController extends Controller
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
 
-        // Get counts for each product type
-        $productTypeCounts = [];
-        foreach (ProductType::cases() as $productType) {
-            $productTypeCounts[$productType->name] = Product::where('type','=', $productType->value)->count();
-        }
+        $productTypeCounts = $this->productRepository->select('type', DB::raw('count(*) as count'))
+            ->groupBy('type')
+            ->pluck('count', 'type')
+            ->toArray();
+
+        $productTypeCounts = collect(ProductType::cases())->mapWithKeys(function ($productType) use ($productTypeCounts) {
+            return [$productType->name => $productTypeCounts[$productType->value] ?? 0];
+        })->toArray();
 
 
         foreach ($products as $product) {
