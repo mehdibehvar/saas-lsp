@@ -5,7 +5,7 @@
               @else
                   data-unique_id="{{ $uniqueId }}"
               @endisset
-             >{!! $question->question ?? '' !!}</textarea>
+             >{!! htmlentities($question->question ?? '', ENT_QUOTES, 'UTF-8') !!}</textarea>
 </div>
 <div class="col-lg-4">
  <div class="row">
@@ -43,7 +43,7 @@
                   @else
                       data-unique_id="{{ $uniqueId }}"
                   @endisset
-            >{!! $question->answer_description ?? '' !!}</textarea>
+            >{!! htmlentities($question->answer_description ?? '', ENT_QUOTES, 'UTF-8') !!}</textarea>
         <div class="col-lg-6 col-12 mt-3">
             <div class="input-group">
                 <label>تاخیر زمانی نمایش پاسخ صحیح به کاربر</label>
