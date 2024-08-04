@@ -36,6 +36,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -70,6 +71,7 @@ use Illuminate\Support\Carbon;
 class Enrollment extends BaseModel
 {
     use HasFactory;
+    use SoftDeletes;
 
     /**
      * In month.
@@ -96,6 +98,10 @@ class Enrollment extends BaseModel
         'is_active' => 'boolean',
         'payload'   => 'array',
         'type'      => EnrollmentType::class,
+    ];
+
+    protected $hidden = [
+        'unique_user_id_entity_type_entity_id_md5'
     ];
 
     public static function gift(Product $product, User $user, self $giftedBy): self
