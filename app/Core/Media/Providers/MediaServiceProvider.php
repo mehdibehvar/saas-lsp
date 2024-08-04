@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Providers;
 
+use App\Core\Media\Commands\CalculateMediaDurationCommand;
 use App\Core\Media\Commands\MoveCkeditorMediaCommand;
 use App\Core\Media\Commands\MoveFilesFromAttachmentToMediaCommand;
 use App\Core\Media\Commands\RollbackMoveFilesFromAttachmentToMediaCommand;
@@ -72,7 +73,8 @@ class MediaServiceProvider extends ServiceProvider
         $this->commands(
             MoveCkeditorMediaCommand::class,
             MoveFilesFromAttachmentToMediaCommand::class,
-            RollbackMoveFilesFromAttachmentToMediaCommand::class
+            RollbackMoveFilesFromAttachmentToMediaCommand::class,
+            CalculateMediaDurationCommand::class
         );
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Media/OneTimeOperations'));
