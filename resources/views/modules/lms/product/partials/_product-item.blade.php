@@ -2,7 +2,7 @@
     <div class="list-row sm grid">
     <div class="content">
         <div class="scrollable">
-            <img src="{{ !empty($product->icon_multi_color) ? $product->icon_multi_color : Vite::asset('resources/assets/img/logo-icon.svg') }}"
+            <img src="{{ !empty($product->icon_multi_color) ? $product->icon_multi_color : Vite::asset('resources/assets/img/product-icon.svg') }}"
                  alt="{{ $product->title }}" data-tooltip="آیدی: {{ to_persian($product->id) }}"
                  class="avatar lg border-radius-0">
             <div class="list-col lg">
