@@ -4,10 +4,11 @@
             <div class="list-col lg m-0">
                 <div class="title">
                     <div class="d-flex flex-column align-items-start">
-                        <div>
+                        <div class="d-flex align-items-center">
                             <i class="si-copy-r ms-auto cursor-pointer fs-18" data-tooltip="کپی لینک کوتاه"
                                data-jsc="copy" data-value="{{ $shortLink->short_url }}"></i>
-                            {{ getUrlWithoutProtocol($shortLink->short_url) }}
+                           <span> {{ getUrlWithoutProtocol($shortLink->short_url) }}</span>
+                          <span class="subtitle ps-1">(تایتل لینک شورتنر)</span>
                         </div>
                         <div class="subtitle fs-12">
                             <i class="si-copy-r ms-auto cursor-pointer fs-15" data-tooltip="کپی لینک"
