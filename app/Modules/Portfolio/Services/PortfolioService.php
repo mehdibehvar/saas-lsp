@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,25 +21,56 @@ use App\Core\Attachment\DTOs\UploadedFileDTO;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Repositories\AttachmentRepository;
+use App\Core\Attribute\Entities\Attribute;
+use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Term\Enums\TermModule;
+use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
+use App\Modules\Portfolio\Enums\PortfolioStatus;
 use App\Modules\Portfolio\Exceptions\Business\PortfolioApplicationException;
+use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
+use App\Modules\Portfolio\Utility\PortfolioUtility;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Prettus\Validator\Exceptions\ValidatorException;
 
 class PortfolioService
 {
-    private ?int $userId = null;
+    private PortfolioUpdateOrCreateDTO $portfolioServiceDTO;
 
     public function __construct(
-        private PortfolioUpdateOrCreateDTO $portfolioServiceDTO,
-        private PortfolioRepository $portfolioRepository,
-        private TermRepository $termRepository,
-        private AttachmentRepository $attachmentRepository
-    ) {}
+        private readonly Request              $request,
+        private readonly PortfolioRepository  $portfolioRepository,
+        private readonly TermRepository       $termRepository,
+        private readonly AttachmentRepository $attachmentRepository,
+    )
+    {
+
+        $this->portfolioServiceDTO = new PortfolioUpdateOrCreateDTO(
+            name: $this->request->get('name'),
+            url: $this->request->get('url'),
+            startDate: $this->request->get('start_date'),
+            endDate: $this->request->get('end_date'),
+            description: $this->request->get('description'),
+            mainCategory: (int)$this->request->get('main_category'),
+            attributes: $this->request->get('attributes', []),
+            status: PortfolioStatus::tryFrom((int)$this->request->get('status')),
+            brandId: (int)$this->request->get('brand_id'),
+            progressPercent: (int)$this->request->get('progress_percent'),
+            tags: $this->request->get('tags'),
+            thumbnail: $this->request->get('thumbnail'),
+            video: $this->request->get('video'),
+            uniqueId: $this->request->get('unique_id'),
+        );
+    }
+
 
     public function save(): Portfolio
     {
@@ -50,60 +81,10 @@ class PortfolioService
         return $this->create();
     }
 
-    public function setUserId(int $userId): self
-    {
-        $this->userId = $userId;
-
-        return $this;
-    }
-
-    public function getUserId(): ?int
-    {
-        return $this->userId;
-    }
-
-    public function saveGallery(): ?Attachment
-    {
-        $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
-        if (!$portfolio) {
-            throw PortfolioApplicationException::portfolioNotFound();
-        }
-
-        $galleryFile = $this->portfolioServiceDTO->getGalleryFile();
-        if (!$galleryFile) {
-            return null;
-        }
-
-        $galleryFile  = json_decode($this->portfolioServiceDTO->getGalleryFile(), true);
-        $this->validateFile($galleryFile);
-        $uploadedFile = new UploadedFileDTO($galleryFile, $this->getUserId());
-        $uploadedFile
-            ->setEntityType($portfolio->getMorphClass())
-            ->setEntityId($portfolio->getKey())
-            ->setTitle($this->portfolioServiceDTO->getGalleryFileTitle())
-            ->setType(AttachmentType::GALLERY)
-        ;
-
-        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
-    }
-
-    public function gallery(): Collection
-    {
-        $portfolio = $this->portfolioRepository->find($this->portfolioServiceDTO->getPortfolioId());
-        if (!$portfolio) {
-            throw PortfolioApplicationException::portfolioNotFound();
-        }
-
-        $portfolio->load(['attachments' => function ($query) {
-            $query->orderByDesc('id');
-        }]);
-
-        return $portfolio->attachments->where('type', AttachmentType::GALLERY);
-    }
 
     private function create(): Portfolio
     {
-        $data      = $this->prepareData();
+        $data = $this->prepare();
         $portfolio = $this->portfolioRepository->create($data);
         $this->termRepository->syncTerms(
             $portfolio,
@@ -124,8 +105,6 @@ class PortfolioService
                 entityType: $portfolio->getMorphClass(),
             ));
         }
-//        $thumbnail = $this->saveThumbnail($portfolio);
-//        $mainVideo = $this->saveMainVideo($portfolio);
 
         return $this->portfolioRepository->find($portfolio->id);
     }
@@ -146,27 +125,27 @@ class PortfolioService
             $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
         }
 
-        $data      = $this->prepareData($portfolio);
+        $data = $this->prepare($portfolio);
         $thumbnail = $this->saveThumbnail($portfolio);
         $mainVideo = $this->saveMainVideo($portfolio);
 
         $data['thumbnail_uri'] = $thumbnail?->url ?? $portfolio->thumbnail_uri;
-        $data['video_uri']     = $mainVideo?->url ?? $portfolio->video_uri;
+        $data['video_uri'] = $mainVideo?->url ?? $portfolio->video_uri;
 
         return $this->portfolioRepository->update($data, $portfolio->id);
     }
 
-    private function prepareData(Portfolio $portfolio = null): array
+    private function prepare(Portfolio $portfolio = null): array
     {
         return [
-            'status'           => $this->portfolioServiceDTO->getStatus()                    ?? $portfolio?->status,
-            'name'             => $this->portfolioServiceDTO->getName()                        ?? $portfolio?->name,
-            'start_date'       => $this->portfolioServiceDTO->getStartDate()             ?? $portfolio?->start_date,
-            'end_date'         => $this->portfolioServiceDTO->getEndDate()                 ?? $portfolio?->end_date,
-            'url'              => $this->portfolioServiceDTO->getUrl()                          ?? $portfolio?->url,
-            'description'      => $this->portfolioServiceDTO->getDescription()          ?? $portfolio?->description,
+            'status' => $this->portfolioServiceDTO->getStatus() ?? $portfolio?->status,
+            'name' => $this->portfolioServiceDTO->getName() ?? $portfolio?->name,
+            'start_date' => $this->portfolioServiceDTO->getStartDate() ?? $portfolio?->start_date,
+            'end_date' => $this->portfolioServiceDTO->getEndDate() ?? $portfolio?->end_date,
+            'url' => $this->portfolioServiceDTO->getUrl() ?? $portfolio?->url,
+            'description' => $this->portfolioServiceDTO->getDescription() ?? $portfolio?->description,
             'progress_percent' => $this->portfolioServiceDTO->getProgressPercent() ?? $portfolio?->progress_percent,
-            'brand_id'         => $this->portfolioServiceDTO->getBrandId()                 ?? $portfolio?->brand_id,
+            'brand_id' => $this->portfolioServiceDTO->getBrandId() ?? $portfolio?->brand_id,
         ];
     }
 
@@ -176,13 +155,12 @@ class PortfolioService
             return null;
         }
 
-        $fileData     = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
-        $this->validateFile($fileData);
-        $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
+        $fileData = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
+        PortfolioUtility::validateFile($fileData);
+        $uploadedFile = new UploadedFileDTO($fileData, Auth::id());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
-            ->setEntityId($portfolio->getKey())
-        ;
+            ->setEntityId($portfolio->getKey());
 
         return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
@@ -193,27 +171,14 @@ class PortfolioService
             return null;
         }
 
-        $fileData     = json_decode($this->portfolioServiceDTO->getVideo(), true);
-        $this->validateFile($fileData);
-        $uploadedFile = new UploadedFileDTO($fileData, $this->getUserId());
+        $fileData = json_decode($this->portfolioServiceDTO->getVideo(), true);
+        PortfolioUtility::validateFile($fileData);
+        $uploadedFile = new UploadedFileDTO($fileData, Auth::id());
         $uploadedFile
             ->setEntityType($portfolio->getMorphClass())
-            ->setEntityId($portfolio->getKey())
-        ;
+            ->setEntityId($portfolio->getKey());
 
         return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 
-    private function validateFile(array $file): bool
-    {
-        $extension = $file['extension'];
-
-        if(
-            !in_array($extension, config('portfolio.image-allowed-extensions'), true)
-            && !in_array($extension, config('portfolio.video-allowed-extensions'), true)){
-            throw PortfolioApplicationException::galleryItemExtensionIsNotValid();
-        }
-
-        return true;
-    }
 }
