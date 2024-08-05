@@ -4,11 +4,10 @@ namespace App\Modules\SalesFlow\Payment\Gateways\Snap\Actions;
 
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Gateways\Snap\Exceptions\SnapPayException;
-use App\Modules\SalesFlow\Payment\Gateways\Snap\SnapPay;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 
-class EligiblePayment
+class EligiblePayment extends BaseSnapAction
 {
     protected object $client;
 
@@ -25,25 +24,16 @@ class EligiblePayment
      */
     public function sendRequest(float $amount): array
     {
-        $settings = config('payment.drivers.snappay');
-        $gatewayModel = Gateway::query()
-            ->where('is_active', '=', true)
-            ->where('driver', '=', 'snappay')
-            ->first();
+        $gatewayModel = $this->findSnapPayGateway();
         if (null === $gatewayModel) {
             throw SnapPayException::failedResponse('امکان پرداخت اقساطی وجود ندارد.');
         }
-        $settings = array_merge($settings, $gatewayModel->auth_info->toArray());
-        $gateway = resolve(SnapPay::class, ['settings' => $settings]);
-
+        $gateway = $this->resolveSnapPay($gatewayModel);
         $response = $this->client->request(
             'GET',
             config('payment.drivers.snappay.merchantEligibleUrl'),
             [
-                'headers' => [
-                    'Authorization' => "Bearer {$gateway->getBearerToken()}",
-                    'Content-Type' => 'application/x-www-form-urlencoded',
-                ],
+                'headers' => $this->getHeaders($gateway, 'application/x-www-form-urlencoded'),
                 'query' => [
                     // Convert to rial.
                     'amount' => $amount * 10

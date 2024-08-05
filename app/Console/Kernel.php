@@ -168,6 +168,14 @@ class Kernel extends ConsoleKernel
             ->name("Synchronizing the owners of a user's tasks")
             ->withoutOverlapping()
         ;
+
+        if ((bool) setting('is_enabled_check_snappay_payments')) {
+            $schedule->call(static fn () => Artisan::call('payment:check-snap-payments'))
+                ->cron('*/' . (int) setting('time_check_for_snappay_payments') . ' * * * *')
+                ->name("Checked SnapPay payments")
+                ->withoutOverlapping()
+            ;
+        }
     }
 
     /**
