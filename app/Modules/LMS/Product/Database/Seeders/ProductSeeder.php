@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Database\Seeders;
 
 use App\Core\Term\Entities\Term;
-use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -352,8 +351,6 @@ class ProductSeeder extends Seeder
 
     private function persistToDatabase(array $fakeData, $product)
     {
-        $teacherIds = Faculty::query()->pluck('id');
-
         foreach ($fakeData['headings'] as $headingOrder => $heading) {
             ProductItem::query()
                 ->firstOrCreate(['title' => $heading['title']], [

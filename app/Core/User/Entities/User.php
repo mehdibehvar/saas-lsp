@@ -45,7 +45,6 @@ use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
@@ -377,12 +376,6 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
             ->withPivot(['type', 'level', 'is_main', 'share'])
             ->withTimestamps()
         ;
-    }
-
-    // TODO remove this relation after run migration
-    public function faculty(): HasOne
-    {
-        return $this->hasOne(Faculty::class, 'user_id');
     }
 
     public function employee(): HasOne
