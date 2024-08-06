@@ -6,7 +6,7 @@ use App\Core\Access\Enums\RoleLevel;
 use Illuminate\Http\Request;
 use Closure;
 
-class TelescopeAuthorize
+class SpatieAuthorize
 {
     public function handle(Request $request, Closure $next)
     {
