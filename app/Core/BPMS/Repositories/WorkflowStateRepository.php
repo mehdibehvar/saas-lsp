@@ -48,4 +48,14 @@ class WorkflowStateRepository extends BaseRepository
             ->first()
         ;
     }
+
+    public function firstStartState(Workflow $workflow): ?WorkflowState
+    {
+        return $workflow
+            ->states
+            ->where('position', '=', StatePosition::Start)
+            ->sortBy('id')
+            ->first()
+        ;
+    }
 }
