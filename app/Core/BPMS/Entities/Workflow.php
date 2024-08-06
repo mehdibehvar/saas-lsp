@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
-use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -125,14 +124,6 @@ class Workflow extends BaseModel implements HasCoreMedia
                 || ($this->distribution_plan['algorithm_2'] ?? false)
             )
             && ($this->distribution_plan['hours'] ?? false);
-    }
-
-    public function defaultState(): ?WorkflowState
-    {
-        return $this->states()
-            ->where('position', '=', StatePosition::Start)
-            ->first()
-        ;
     }
 
     public function variablesValidation(string $prefixKeys = '', bool $isClientSide = false): array

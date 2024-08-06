@@ -13,7 +13,7 @@ class UpdateStateTaskDuplicateRequest
         $duplicatedTask = $event->duplicatedTask;
         $duplicatedTaskState = $duplicatedTask->state;
         // If the task state was not failed or closed, the state of the task should not change.
-        if (!$duplicatedTaskState->position->isFinalFailed()) {
+        if ($duplicatedTaskState->position->isStart()) {
             return;
         }
 

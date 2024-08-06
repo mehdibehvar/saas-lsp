@@ -23,6 +23,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Repositories\WorkflowStateRepository;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\StringUtility;
@@ -83,7 +84,7 @@ class TaskMapper
         $task->entity_type            = $taskData->entityType;
         $task->entity_id              = $taskData->entityType ? $taskData->entityId : null;
         $task->owner_id               = $taskData->ownerId;
-        $task->state_id               = $state->id                     ?? $taskData->workflow->defaultState()?->id;
+        $task->state_id               = self::getStateId($taskData, $state);
         $task->current_state_position = $state->position ?? StatePosition::Start;
         $task->user_id                = $taskData->userId;
         $task->full_name              = $taskData->fullName;
@@ -113,5 +114,17 @@ class TaskMapper
         $task->created_at             = $taskData->createdAt                             ?? ($task->created_at ?? now());
 
         return $task;
+    }
+
+    private static function getStateId(TaskDTO $taskData, ?WorkflowState $state = null): ?int
+    {
+        if (null === $state) {
+            return resolve(WorkflowStateRepository::class)
+                ->firstStartState($taskData->workflow)
+                ?->id
+            ;
+        }
+
+        return $state->id;
     }
 }

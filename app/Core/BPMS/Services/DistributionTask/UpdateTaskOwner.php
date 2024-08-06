@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\DistributionTask;
 
+use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
@@ -64,12 +65,9 @@ class UpdateTaskOwner
         Task $task,
         Carbon $nextFollowupDate
     ): void {
-        $firstMiddleState = $this->stateRepository->firstMiddleState($task->workflow);
-        if (null === $firstMiddleState) {
-            Log::error("Workflow {$task->workflow->name_en} does not have a middle position state.");
-        }
-        $task->state_id               = $firstMiddleState->id       ?? $task->state_id;
-        $task->current_state_position = $firstMiddleState->position ?? $task->current_state_position;
+        $state = $this->getState($task);
+        $task->state_id               = $state->id       ?? $task->state_id;
+        $task->current_state_position = $state->position ?? $task->current_state_position;
         $task->owner_id               = $owner->id;
         $task->next_followup_date     = $nextFollowupDate;
         $task->save();
@@ -99,5 +97,22 @@ class UpdateTaskOwner
         }
 
         return $task->payload->timeToCall;
+    }
+
+    private function getState(Task $task): WorkflowState
+    {
+        $state = $task->state;
+        if (null === $state) {
+            $state = $this->stateRepository->firstStartState($task->workflow);
+        }
+        if ($state->position->isFinalFailed()) {
+            $state = $this->stateRepository->firstMiddleState($task->workflow);
+        }
+
+        if (null === $state) {
+            Log::error("Workflow {$task->workflow->name_en} does not have a start position state.");
+        }
+
+        return $state;
     }
 }
