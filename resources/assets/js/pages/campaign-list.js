@@ -20,7 +20,8 @@ $(document).ready(function () {
                 loader.css('display', 'block');
                 await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId))
                 .then(res => {
-                    if (res.status >= 200 && res.status < 300) {
+                    if ((typeof res.status === "boolean" && res.status === true)
+                        || res.status >= 200 && res.status < 300) {
                         loader.css('display', 'none');
                         isLoadingDiv.css('display', 'block');
                         let shortLinks = res.result;
