@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -50,7 +50,7 @@ class ConditionComponent implements CriteriaComponentInterface
             foreach ($fields as $row) {
                 try {
                     list($field, $value) = explode(':', $row);
-                    $searchData[$field] = $value;
+                    $searchData[$field]  = $value;
                 } catch (\Exception $e) {
                     // Surround offset error
                 }
@@ -60,70 +60,15 @@ class ConditionComponent implements CriteriaComponentInterface
         return $searchData;
     }
 
-    protected function parserFieldsSearch(
-        array $fields = [],
-        ?array $searchFields = null,
-        ?array $dataKeys = null
-    ): array {
-        if (null !== $searchFields && \count($searchFields)) {
-            $acceptedConditions = config('repository.criteria.acceptedConditions', [
-                '=',
-                'like',
-            ]);
-            $originalFields = $fields;
-            $fields = [];
-
-            foreach ($searchFields as $index => $field) {
-                $field_parts = explode(':', $field);
-                $temporaryCondition = $originalFields[$field_parts[0]] ?? false;
-
-                if ($temporaryCondition && 2 === \count($field_parts)) {
-                    if (\in_array($field_parts[1], $acceptedConditions, true)) {
-                        unset($originalFields[$temporaryCondition]);
-                        $field = $field_parts[0];
-                        $condition = $field_parts[1];
-                        if (str_starts_with($condition, 'not') && $temporaryCondition !== $condition) {
-                            throw new \Exception("repository dont support {$condition} operator for `{$field}` filter");
-                        }
-                        $originalFields[$field] = $condition;
-                        $searchFields[$index] = $field;
-                    }
-                }
-            }
-
-            if (null !== $dataKeys && \count($dataKeys)) {
-                $searchFields = array_unique(array_merge($dataKeys, $searchFields));
-            }
-
-            foreach ($originalFields as $field => $condition) {
-                if (is_numeric($field)) {
-                    $field = $condition;
-                    $condition = '=';
-                }
-                if (\in_array($field, $searchFields, true)) {
-                    $fields[$field] = $condition;
-                }
-            }
-
-            if (0 === \count($fields)) {
-                throw new \Exception(trans('repository::criteria.fields_not_accepted', [
-                    'field' => implode(',', $searchFields),
-                ]));
-            }
-        }
-
-        return $fields;
-    }
-
     private function applySearchConditions($model, array $fieldsSearchable)
     {
-        $search = $this->request->get(config('repository.criteria.params.search', 'search'));
+        $search       = $this->request->get(config('repository.criteria.params.search', 'search'));
         $searchFields = $this->request->get(config('repository.criteria.params.searchFields', 'searchFields'));
-        $searchJoin = $this->request->get(config('repository.criteria.params.searchJoin', 'searchJoin'));
+        $searchJoin   = $this->request->get(config('repository.criteria.params.searchJoin', 'searchJoin'));
 
         $searchFields = \is_array($searchFields) || null === $searchFields ? $searchFields : explode(';', $searchFields);
-        $searchData = $this->parserSearchData($search);
-        $fields = $this->parserFieldsSearch($fieldsSearchable, $searchFields, array_keys($searchData));
+        $searchData   = $this->parserSearchData($search);
+        $fields       = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
 
         $modelForceAndWhere = 'and' === strtolower($searchJoin);
 
@@ -136,7 +81,7 @@ class ConditionComponent implements CriteriaComponentInterface
         foreach ($fields as $field => $condition) {
             $not = false;
             if (str_starts_with($condition, 'not_')) {
-                $not = true;
+                $not       = true;
                 $condition = str_replace('not_', '', $condition);
             }
             $value = $this->getSearchValue($field, $condition, $search, $searchData);
@@ -152,7 +97,7 @@ class ConditionComponent implements CriteriaComponentInterface
         if (isset($searchData[$field])) {
             return $this->formatSearchValue($field, $condition, $searchData[$field]);
         }
-        if (null !== $search && ! \in_array($condition, ['in', 'between'], true)) {
+        if (null !== $search && !\in_array($condition, ['in', 'between'], true)) {
             return $this->formatSearchValue($field, $condition, $search);
         }
 
@@ -189,13 +134,14 @@ class ConditionComponent implements CriteriaComponentInterface
         bool $isFirstField,
         bool $not,
     ): void {
-        $relation = $this->getRelation($field);
-        $method = $isFirstField || $modelForceAndWhere ? 'where' : 'orWhere';
+        $relation  = $this->getRelation($field);
+        $method    = $isFirstField || $modelForceAndWhere ? 'where' : 'orWhere';
         $condition = trim(strtolower($condition));
 
         if ($relation) {
-            $query->{$method.'Has'}(
-                $relation, fn ($query) => $this->applyFieldCondition($query, $field, $condition, $value, $method, $not)
+            $query->{$method . 'Has'}(
+                $relation,
+                fn ($query) => $this->applyFieldCondition($query, $field, $condition, $value, $method, $not)
             );
 
             return;
@@ -208,7 +154,7 @@ class ConditionComponent implements CriteriaComponentInterface
     {
         if (stripos($field, '.')) {
             $explode = explode('.', $field);
-            $field = array_pop($explode);
+            $field   = array_pop($explode);
 
             return implode('.', $explode);
         }
@@ -230,16 +176,16 @@ class ConditionComponent implements CriteriaComponentInterface
             $method .= 'Not';
         }
         if ('in' === $condition) {
-            $query->{$method.'In'}($modelTableName.'.'.$field, $value);
+            $query->{$method . 'In'}($modelTableName . '.' . $field, $value);
 
             return;
         }
         if ('between' === $condition) {
-            $query->{$method.'Between'}($modelTableName.'.'.$field, $value);
+            $query->{$method . 'Between'}($modelTableName . '.' . $field, $value);
 
             return;
         }
 
-        $query->{$method}($modelTableName.'.'.$field, $condition, $value);
+        $query->{$method}($modelTableName . '.' . $field, $condition, $value);
     }
 }
