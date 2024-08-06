@@ -53,7 +53,7 @@
                        value="{{ $shortLink->url ?? '' }}">
             </div>
             <div class="col-4 col-sm-2">
-                <input type="text" name="budget" placeholder="       بودجه(تومان)" value="{{ $shortLink->budget ?? '' }}">
+                <input type="text" name="budget" placeholder="     بودجه به تومان" value="{{ $shortLink->budget ?? '' }}">
             </div>
             <div class="col-8">
                 <input type="text" class="rtl" name="title" placeholder="این لینک برای چی ساخته شده؟" value="">
