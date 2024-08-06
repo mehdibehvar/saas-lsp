@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,16 +19,17 @@ namespace App\Core\ShortLink\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\General\Utilities\OrNull;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Enums\ShortLinkSource;
 use App\Core\ShortLink\Http\Filters\ShortLinkFilter;
+use App\Core\ShortLink\Http\Requests\ShortLinkRequest;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\DomainParams;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
 use App\Core\ShortLink\Services\LinkShortener\Exceptions\ShortenerExceptions;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
 use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
 use App\Core\ShortLink\Utilities\DomainUtility;
-use App\Core\ShortLink\Validator\ShortLinkValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -62,24 +63,25 @@ class ShortLinkController
         );
     }
 
-    public function createOrUpdate(Request $request, ShortLink $shortLink, LinkShortener $shortener)
-    {
-        $validator = ShortLinkValidator::validateOrFail($request->all());
-
+    public function createOrUpdate(
+        ShortLinkRequest $request,
+        ShortLink $shortLink,
+        LinkShortener $shortener,
+    ) {
         $user      = Auth::user();
 
-        $dto      = new LinkData($validator->get('url'));
-        $dto->slug = $validator->get('slug');
-        $dto->creatorId = $user->id;
-        $dto->source = ShortLinkSource::find($validator->get('source'));
-        $dto->domainId = (int) $validator->get('domain_id');
-        $dto->budget = $validator->get('budget');
+        $linkData      = new LinkData($request->get('url'));
+        $linkData->slug = $request->get('slug');
+        $linkData->creatorId = $user->id;
+        $linkData->source = ShortLinkSource::find($request->get('source'));
+        $linkData->domainId = (int) $request->get('domain_id');
+        $linkData->budget = OrNull::intOrNull($request->get('budget'));
 
         try {
             if ($shortLink->exists) {
-                $shortener->update($shortLink, $dto);
+                $shortener->update($shortLink, $linkData);
             } else {
-                $shortener->create($dto);
+                $shortener->create($linkData);
             }
         } catch (ShortenerExceptions $e) {
             return JsonResponse::error($e->getMessage());

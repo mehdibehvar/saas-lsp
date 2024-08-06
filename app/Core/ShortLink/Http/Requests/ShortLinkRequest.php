@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\ShortLink\Validator;
+namespace App\Core\ShortLink\Http\Requests;
 
-use App\Core\General\Contracts\EntityValidator;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Enums\ShortLinkSource;
+use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
 
-class ShortLinkValidator extends EntityValidator
+class ShortLinkRequest extends BaseRequest
 {
     public function rules(): array
     {
