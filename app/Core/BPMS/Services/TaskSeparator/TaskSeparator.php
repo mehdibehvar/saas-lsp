@@ -16,7 +16,7 @@ class TaskSeparator
 
     public function separate(): Collection
     {
-        foreach ($this->workflow->states as $state) {
+        foreach ($this->workflow->states->sortBy('order') as $state) {
             if ($this->workflow->merge_finals_in_one_column && $state->position->isFinal()) {
                 continue;
             }
