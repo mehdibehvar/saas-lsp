@@ -21,12 +21,16 @@ use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Security\FileSecurity;
+use App\Core\Media\Utilities\MediaFile;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\Conversions\Conversion;
+use Spatie\MediaLibrary\Downloaders\DefaultDownloader;
 use Spatie\MediaLibrary\InteractsWithMedia as InteractsWithMediaLibrary;
+use Spatie\MediaLibrary\MediaCollections\Exceptions\InvalidUrl;
 use Spatie\MediaLibrary\MediaCollections\FileAdder;
+use Spatie\MediaLibrary\MediaCollections\FileAdderFactory;
 use Spatie\MediaLibrary\MediaCollections\MediaCollection;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Symfony\Component\HttpFoundation\File\File;
@@ -131,6 +135,48 @@ trait InteractsWithCoreMedia
         }
 
         return $this->addMediaLibrary($file);
+    }
+
+
+    /**
+     * Add a remote file to the media library.
+     *
+     *
+     *
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileCannotBeAdded
+     */
+    public function addMediaFromUrl(string $url, array|string ...$allowedMimeTypes): FileAdder
+    {
+        if (! Str::startsWith($url, ['http://', 'https://'])) {
+            throw InvalidUrl::doesNotStartWithProtocol($url);
+        }
+
+        $downloader = config('media-library.media_downloader', DefaultDownloader::class);
+        $temporaryFile = (new $downloader())->getTempFile($url);
+        $this->guardAgainstInvalidMimeType($temporaryFile, $allowedMimeTypes);
+
+        $filename = basename(parse_url($url, PHP_URL_PATH));
+        $filename = urldecode($filename);
+
+        if ($filename === '') {
+            $filename = 'file';
+        }
+
+        if (! Str::contains($filename, '.')) {
+            $mediaExtension = explode('/', mime_content_type($temporaryFile));
+            $filename = "{$filename}.{$mediaExtension[1]}";
+        }
+
+        /** @var FileAdder $fileAdder */
+        $fileAdder = app(FileAdderFactory::class)
+            ->create($this, $temporaryFile)
+            ->usingName(pathinfo($filename, PATHINFO_FILENAME))
+            ->usingFileName($filename);
+
+        $metaData = MediaFile::getMetaData($temporaryFile);
+        $fileAdder->withCustomProperties($metaData);
+
+        return $fileAdder;
     }
 
     private function getOriginalSizes(?Media $media = null): array
