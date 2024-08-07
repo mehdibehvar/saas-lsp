@@ -17,11 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services;
 
+use App\Core\BPMS\DTOs\SourceEntityDTO;
 use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Mappers\SourceMapper;
 use App\Core\BPMS\Mappers\TaskMapper;
+use App\Core\BPMS\Repositories\SourceEntityRepository;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -32,6 +35,8 @@ class CreateTask
         private readonly Dispatcher $dispatcher,
         private readonly TaskRepository $taskRepository,
         private readonly TaskAssignmentGuard $taskAssignmentGuard,
+        private readonly StoreSource $storeSource,
+        private readonly SourceEntityRepository $sourceEntityRepo,
     ) {
     }
 
@@ -45,8 +50,29 @@ class CreateTask
             $this->duplicateHandler($taskData, $duplicatedTask);
         }
 
-        $task = TaskMapper::entityMap(new Task(), $taskData);
+        $source = $this->storeSource->execute(
+            SourceMapper::createDTO($taskData->sourceTitle)
+        );
+
+        $task = TaskMapper::entityMap(
+            task    : new Task(),
+            taskData: $taskData,
+            source  : ($source)
+        );
         $task->save();
+
+        if (null === $taskData->sourceType || null === $taskData->sourceId) {
+            return $task;
+        }
+
+        $sourceData = new SourceEntityDTO(
+            taskId    : $task->id,
+            entityType: $taskData->sourceType,
+            entityId  : $taskData->sourceId
+        );
+        $this->sourceEntityRepo
+            ->firstOrCreate($sourceData->toArray())
+        ;
 
         return $task;
     }

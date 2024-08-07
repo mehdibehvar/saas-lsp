@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BI\Http\Controllers;
 
 use App\Core\Access\Enums\RoleLevel;
@@ -19,44 +34,49 @@ class DashboardController extends Controller
     public function redirectToDefault()
     {
         /** @var User $user */
-        $user = Auth::user();
+        $user           = Auth::user();
         $pinedDashboard = $user->getSetting('pined_dashboard');
-        /** @var Dashboard $defaultDashboard */
+        // @var Dashboard $defaultDashboard
         if ($pinedDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
                 ->where('slug', '=', $pinedDashboard)
                 ->where('is_active', '=', true)
                 ->where('show_in_menu', true)
-                ->first();
+                ->first()
+            ;
         }
-        if (! isset($defaultDashboard) || ! $defaultDashboard) {
+        if (!isset($defaultDashboard) || !$defaultDashboard) {
             $defaultDashboard = Dashboard::query()
                 ->userHaveAccess($user)
                 ->where('is_active', '=', true)
                 ->where('show_in_menu', true)
                 ->orderBy('order')
-                ->first();
+                ->first()
+            ;
         }
-        if (! $defaultDashboard) {
+        if (!$defaultDashboard) {
             // We are sure of the existence of this dashboard because it was created in Seeders.
             $defaultDashboard = Dashboard::query()
                 ->where('slug', '=', 'user')
-                ->first();
+                ->first()
+            ;
         }
 
         return WebResponse::redirectWithParameter(
             'dashboard.screen',
-            ['dashboard' => $defaultDashboard->slug],
+            [
+                'dashboard' => $defaultDashboard->slug,
+            ],
         );
     }
 
     public function screen(Dashboard $dashboard)
     {
-        $user = Auth::user();
-        $userIsManager = has_min_access(RoleLevel::Manager, 'dashboard', $user);
+        $user             = Auth::user();
+        $userIsManager    = has_min_access(RoleLevel::Manager, 'dashboard', $user);
         $currentDashboard = $dashboard;
-        $dashboards = collect([$dashboard]);
+        $dashboards       = collect([$dashboard]);
 
         if ($dashboard->show_in_menu) {
             $dashboards = Dashboard::query()
@@ -64,7 +84,8 @@ class DashboardController extends Controller
                 ->where('is_active', '=', true)
                 ->where('show_in_menu', true)
                 ->orderBy('order')
-                ->get();
+                ->get()
+            ;
         }
 
         $widgets = WidgetService::checkRequiredModules($dashboard)->pluck('slug');
@@ -97,8 +118,12 @@ class DashboardController extends Controller
 
         return WebResponse::redirectWithParameter(
             'dashboard.screen',
-            ['dashboard' => $dashboard->slug],
-            ['success' => 'داشبورد با موفقیت پین شد.']
+            [
+                'dashboard' => $dashboard->slug,
+            ],
+            [
+                'success' => 'داشبورد با موفقیت پین شد.',
+            ]
         );
     }
 }

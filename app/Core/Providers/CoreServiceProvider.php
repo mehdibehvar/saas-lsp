@@ -29,7 +29,7 @@ use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Media\Providers\MediaServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
-use App\Core\Notify\Services\Notification\Commands\SmsCode\CheckSmsCodeNotification;
+use App\Core\Notify\Services\SmsCode\Commands\CheckSmsCodeCommand;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -108,8 +108,9 @@ class CoreServiceProvider extends ServiceProvider
             V3GeneratorCommand::class,
             UpdateShortLink::class,
             UpdateHookDownloadFileShortLink::class,
-            CheckSmsCodeNotification::class,
+            CheckSmsCodeCommand::class,
             ClientCacheCleanerCommand::class,
+            CheckSmsCodeCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,

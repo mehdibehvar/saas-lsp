@@ -21,4 +21,5 @@ return [
     'task_description'                  => 'این تسک در تاریخ :date توسط :creator بصورت دستی ایجاد شد.',
     'task_changes_followup_description' => 'این تسک توسط :editor در تاریخ :date بروزرسانی شد.',
     'duplicated_task'                   => ':user در فرم :form مجددا برای این تسک با اطلاعات زیر درخواست داده است.',
+    'sms_code_task_description'         => 'این تسک در تاریخ :date به دلیل مطابقت پیدا کردن با اس ام اس کد :code بصورت خودکار توسط سیستم ثبت شد.',
 ];
