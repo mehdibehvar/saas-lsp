@@ -42,7 +42,7 @@ class BPMSSettingModule implements ModuleSettings
     {
         $module   = 'bpms';
         $smsCodes = $this->smsCodeRepository
-            ->withCount(['smsCodes'])
+            ->withCount(['smsCodes', 'tasks'])
             ->latest()
             ->get()
         ;

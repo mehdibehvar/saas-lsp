@@ -17,14 +17,14 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Entities;
 
+use App\Core\BPMS\Entities\SourceEntity;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Traits\HasSource;
 use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -44,8 +44,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * Relations
  * @property \App\Models\Contracts\BaseModelContract $entity
- * @property \App\Core\Notify\Entities\ReceivedSms $receivedMessages
- * @property \App\Core\Notify\Entities\ReceivedSms $smsCodes
+ * @property \Illuminate\Database\Eloquent\Collection<ReceivedSms> $receivedMessages
+ * @property \Illuminate\Database\Eloquent\Collection<ReceivedSms> $smsCodes
+ * @property \Illuminate\Database\Eloquent\Collection<Task> $tasks
  */
 class SmsCodeConfig extends BaseModel
 {
@@ -60,19 +61,11 @@ class SmsCodeConfig extends BaseModel
         'target_event' => SmsCodeTargetEvent::class,
     ];
 
-    public function assignedTasksCount(): Attribute
+    public function tasks(): MorphToMany
     {
-        return Attribute::make(
-            get: function ($value, array $attributes) {
-                return Task::query()
-                    ->whereHas('sourceEntities', function (Builder $query) use ($attributes) {
-                        return $query
-                            ->where('entity_type', '=', $this->getMorphClass())
-                            ->where('entity_id', '=', $this->id);
-                    })
-                    ->count();
-            }
-        );
+        $table = (new SourceEntity())->getTable();
+
+        return $this->morphToMany(Task::class, 'entity', $table);
     }
 
     public function entity(): MorphTo
