@@ -93,6 +93,11 @@ class SnapPay extends Driver
         return $response;
     }
 
+    public function getSetting(string $key)
+    {
+
+    }
+
     /**
      * Generate the payment's receipt.
      *

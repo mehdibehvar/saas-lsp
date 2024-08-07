@@ -21,6 +21,7 @@ use App\Modules\SalesFlow\Cart\Commands\RegisterTaskAbandonedCart;
 use App\Modules\SalesFlow\Cart\Commands\CouponGenerator;
 use App\Modules\SalesFlow\Cart\Commands\UpdateFinalPriceOfCartItems;
 use App\Modules\SalesFlow\Payment\Commands\ActivateSnapGateway;
+use App\Modules\SalesFlow\Payment\Commands\CheckSnapPayments;
 use App\Modules\SalesFlow\Payment\Commands\ReverifyUnpaidPayments;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
@@ -47,6 +48,7 @@ class SalesFlowServiceProvider extends ServiceProvider
             ReverifyUnpaidPayments::class,
             ActivateSnapGateway::class,
             RegisterTaskAbandonedCart::class,
+            CheckSnapPayments::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Cart/OneTimeOperations'));

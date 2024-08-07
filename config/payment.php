@@ -414,7 +414,12 @@ return [
                 'SNAP_PAY_UPDATE_URL',
                 'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/update'
             ),
+            'getStatus' => env(
+                'SNAP_PAY_GET_STATUS',
+                'https://fms-gateway-staging.apps.public.okd4.teh-1.snappcloud.io/api/online/payment/v1/status'
+            ),
             'callbackUrl' => '',
+            'settle_status' => env('SNAP_PAY_SETTLE_STATUS', 'SETTLE'),
             'username' => env('SNAP_PAY_USERNAME', '7-learn-purchase'),
             'password' => env('SNAP_PAY_PASSWORD', 'OobPzn8E7g^vTtTW'),
             'client_id' => env('SNAP_PAY_CLIENT_ID', '7-learn'),
