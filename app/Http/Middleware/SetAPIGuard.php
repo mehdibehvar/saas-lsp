@@ -26,6 +26,8 @@ class SetAPIGuard
     {
         if ($request->is('api/*') && !$request->is('api/v1/auth/*')) {
             Auth::shouldUse('api');
+            // TODO remove this section after merge : https://github.com/laravel/sanctum/pull/532
+            Auth::id();
         }
 
         return $next($request);
