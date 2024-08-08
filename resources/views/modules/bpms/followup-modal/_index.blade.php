@@ -26,7 +26,6 @@
             <div class="pe-0 pe-lg-4 tab-contents">
                 @relativeInclude('dossier._dossier')
                 @relativeInclude('open-tasks._index')
-                @relativeInclude('refer._index')
                 @relativeInclude('purchases-and-actions._index')
                 @relativeInclude('coupon._index')
                 @relativeInclude('notice._index')

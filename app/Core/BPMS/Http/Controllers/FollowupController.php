@@ -49,34 +49,12 @@ class FollowupController
         CreateFollowupRequest $request,
         CreateFollowup $createFollowup
     ) {
-        $followupData = FollowupMapper::requestMap($request, $task, Auth::user());
+        $type = null !== $request->get('refer_to_id') ? FollowupType::Refer : FollowupType::Followup;
+        $followupData = FollowupMapper::requestMap($request, $task, Auth::user(), $type);
         $createFollowup->execute($followupData);
 
         $priority                = $request->get('priority');
         $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
-        $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
-        $task->save();
-
-        return JsonResponse::success(
-            trans('bpms::success-messages.followup_created')
-        );
-    }
-
-    public function refer(
-        Task $task,
-        CreateReferFollowupRequest $request,
-        CreateFollowup $createFollowup
-    ) {
-        $followupData = FollowupMapper::requestMap(
-            request: $request,
-            task: $task,
-            creator: Auth::user(),
-            type: FollowupType::Refer
-        );
-        $createFollowup->execute($followupData);
-
-        $task->priority          = $request->get('priority', $task->priority);
-        $task->owner_id          = OrNull::intOrNull($request->get('refer_to_id'));
         $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
         $task->save();
 
