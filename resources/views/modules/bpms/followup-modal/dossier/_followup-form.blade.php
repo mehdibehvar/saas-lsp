@@ -1,6 +1,6 @@
 <form class="list-row-simple bg-secondary-7 m-0 user-file-form d-none"
       method="POST" action="{{ safe_route('bpms.workflow.followup.store', $task->id) }}"
-      data-jsc="ajax-form" {{--data-after-success="refresh"--}} data-after-success="closure" data-fn="reloadCurrentTask">
+      data-jsc="ajax-form" data-after-success="refresh" {{--data-after-success="closure" data-fn="reloadCurrentTask"--}}>
     @csrf
     <input type="hidden" name="backurl" value="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
 
