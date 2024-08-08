@@ -64,6 +64,13 @@
                         </div>
                     </div>
 
+                    <div class="col-12 align-self-start">
+                        <div class="input-group">
+                            <label>پیام خوش آمدگویی در بالای فرم سمت سایت</label>
+                            <input name="welcome_message" type="text" value="{{ $workflow->welcome_message ?? '' }}" />
+                        </div>
+                    </div>
+
                     <div class="col-md-4 col-12">
                         <label>
                             <input class="switch" type="checkbox" name="prevent_duplicates"

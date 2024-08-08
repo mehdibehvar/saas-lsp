@@ -26,6 +26,7 @@ class WorkflowMapper
         $duplicatePossible = (bool) $request->get('prevent_duplicates', false);
         $workflowData->preventDuplicates = ! $duplicatePossible;
         $workflowData->fixCallConflict = (bool) $request->get('fix_call_conflict', false);
+        $workflowData->welcomeMessage = $request->get('welcome_message') ?? '';
 
         return $workflowData;
     }
@@ -42,6 +43,7 @@ class WorkflowMapper
         $workflow->merge_finals_in_one_column = $workflowData->mergeFinalsInOneColumn;
         $workflow->prevent_duplicates = $workflowData->preventDuplicates;
         $workflow->fix_call_conflict = $workflowData->fixCallConflict;
+        $workflow->welcome_message = $workflowData->welcomeMessage;
 
         return $workflow;
     }
