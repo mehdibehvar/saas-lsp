@@ -23,6 +23,7 @@ use App\Core\BPMS\Services\OwnerFinder\OwnerFinderResponse;
 use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
+use Illuminate\Support\Facades\Auth;
 
 class TaskAssignmentGuard
 {
@@ -104,9 +105,9 @@ class TaskAssignmentGuard
 
         return new TaskAssignmentResponse(
             false,
-            trans('bpms::error-messages.top_owner_conflict', [
-                'topOwner'      => $topOwner->full_name,
-                'selectedOwner' => $selectedOwner->full_name,
+            trans('bpms::error-messages.owner_conflict', [
+                'owner'      => $topOwner->full_name,
+                'invalid_owner' => $selectedOwner->id === Auth::id() ? 'شما' : $selectedOwner->full_name,
             ])
         );
     }
@@ -119,9 +120,9 @@ class TaskAssignmentGuard
 
         return new TaskAssignmentResponse(
             false,
-            trans('bpms::error-messages.first_owner_conflict', [
-                'firstOwner'    => $firstOwner->full_name,
-                'selectedOwner' => $selectedOwner->full_name,
+            trans('bpms::error-messages.owner_conflict', [
+                'owner'      => $firstOwner->full_name,
+                'invalid_owner' => $selectedOwner->id === Auth::id() ? 'شما' : $selectedOwner->full_name,
             ])
         );
     }

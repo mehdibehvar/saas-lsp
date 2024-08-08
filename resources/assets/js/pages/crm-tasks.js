@@ -173,7 +173,8 @@ const initializeHandlers = () => {
                 $('#response-message').html('');
                 form.find('button[type=submit]').attr('disabled', false)
             } else {
-                dumpErrors(response)
+                let data = {response: response.response.data, tag: form};
+                taskAfterFailedAction(data)
                 form.find('button[type=submit]').attr('disabled', true)
             }
 

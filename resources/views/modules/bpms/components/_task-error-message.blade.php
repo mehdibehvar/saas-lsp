@@ -7,7 +7,7 @@
 
 {{ sprintf('مسئول تسک: %s', $duplicatedTask->owner?->display_name) }}
 
-{{ sprintf('| %d پیگیری انجام شده <br />', $duplicatedTask->followup_count) }}
+{{ sprintf('| %d پیگیری انجام شده', $duplicatedTask->followup_count) }} <br />
 
 {{ sprintf('آخرین پیگیری %s بوده است.', nice_date($duplicatedTask->next_followup_date)) }}
 
