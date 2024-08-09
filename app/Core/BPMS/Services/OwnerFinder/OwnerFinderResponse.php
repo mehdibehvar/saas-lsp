@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,7 @@ class OwnerFinderResponse
 {
     public function __construct(
         public string $ownerType,
-        public int $ownerId,
+        public int    $ownerId,
     ) {
     }
 }

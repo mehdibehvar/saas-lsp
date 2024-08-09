@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,12 +22,15 @@ use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\WorkflowRepository;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 
-class OwnerFinder
+class MainOwnerFinder
 {
     public function __construct(
         private readonly WorkflowRepository $workflowRepository,
+        private readonly OwnerRepository    $ownerRepository,
     ) {
     }
 
@@ -52,11 +55,27 @@ class OwnerFinder
     /**
      * @param array<UserIdentifierDTO> $userIdentifiers
      */
+    public function findOwner(array $userIdentifiers): ?User
+    {
+        $ownerId = $this->find($userIdentifiers)?->ownerId;
+        if (null === $ownerId) {
+            return null;
+        }
+
+        return $this->ownerRepository
+            ->newQuery()
+            ->where('id', '=', $ownerId)
+            ->first();
+    }
+
+    /**
+     * @param array<UserIdentifierDTO> $userIdentifiers
+     */
     private function findTopOwnerIdForUser(array $userIdentifiers): ?int
     {
         return Followup::query()
             ->selectRaw('created_by, count(id) as followup_count')
-            ->whereNotIn('type', [FollowupType::AutoAction, FollowupType::Dispatch, FollowupType::TaskChanges])
+            ->whereIn('type', [FollowupType::Followup, FollowupType::Refer, FollowupType::Coupon, FollowupType::Notice])
             ->whereNotNull('created_by')
             ->whereHas('task', static function (Builder $query) use ($userIdentifiers): void {
                 foreach ($userIdentifiers as $counter => $userIdentifier) {

@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\OwnerConflictResolution;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Services\OwnerFinder\OwnerFinder;
+use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\OwnerFinder\OwnerFinderResponse;
 use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
@@ -27,8 +27,8 @@ use App\Core\User\Repositories\UserRepository;
 class TaskAssignmentGuard
 {
     public function __construct(
-        private readonly OwnerFinder $ownerFinder,
-        private readonly UserRepository $userRepository,
+        private readonly MainOwnerFinder $ownerFinder,
+        private readonly UserRepository  $userRepository,
     ) {
     }
 
