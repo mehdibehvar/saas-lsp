@@ -48,6 +48,8 @@ use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -58,7 +60,8 @@ use Symfony\Component\HttpFoundation\Response;
 class MediaLibraryServiceManager implements MediaService
 {
     public function __construct(
-        private readonly FileModelRepository $fileModelRepository
+        private readonly FileModelRepository $fileModelRepository,
+        private readonly UserRepository $userRepository
     )
     {
         $this->setMediaConfig();
@@ -402,20 +405,32 @@ class MediaLibraryServiceManager implements MediaService
         $media = null;
         $collectionName = $attachment->getCollectionName();
         if ($attachment->getUrl()) {
-            $metaData = MediaFile::getFileMetaDataFromUrl($attachment->getUrl());
+            $originalName = MediaFile::getMediaOriginalNameFromUrl($attachment->getUrl());
             if (!$collectionName) {
                 $mimeType = MimeTypeManager::getMimeType($attachment->getUrl());
                 $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
             }
+
+            /**
+             * @Important Notice: Please don't use withCustomProperties for addMediaFromUrl method,
+             * it's used in the InteractsWithCoreMedia trait
+             * */
             $media = $model?->addMediaFromUrl($attachment->getUrl())
-                ->withCustomProperties($metaData)
+//                ->withCustomProperties($metaData)
                 ->toMediaCollection($collectionName);
+
+            $userId = null;
+            if ($this->userRepository->where('id', '=', $attachment->getUserId())->count() > 0) {
+                $userId = $attachment->getUserId();
+            }
             $media->update([
                 'title' => html_anti_xss($attachment->getTitle()),
                 'stream_id' => $attachment->getStreamId(),
                 'stream_service' => $attachment->getStreamService(),
                 'status' => $attachment->getStatus(),
-                'user_id' => $attachment->getUserId(),
+                'user_id' => $userId,
+                'original_name' => $originalName,
+                'path' => $media->getPath(),
             ]);
         }
         return $media;

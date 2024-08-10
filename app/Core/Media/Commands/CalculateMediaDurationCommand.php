@@ -73,23 +73,23 @@ class CalculateMediaDurationCommand extends Command
      */
     public function handle()
     {
-        $media = MediaLibrary::query()
-            ->whereIn('collection_name', [
-                MediaCollectionEnum::VIDEOS->value,
-                MediaCollectionEnum::VIDEO->value
-            ])
-            ->where('custom_properties->duration', 0)
-            ->orderByDesc('id')
-            ->get();
-
-        $this->withProgressBar($media, function (MediaLibrary $mediaRecord) {
-            $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($mediaRecord->full_path_url);
-            $mediaRecord->custom_properties = $metaData;
-            $mediaRecord->save();
-
-            if ($mediaRecord->model_type === (new ProductItem())->getMorphClass()) {
-                UpdateVideoDurationJob::dispatch($mediaRecord->model);
-            }
-        });
+//        $media = MediaLibrary::query()
+//            ->whereIn('collection_name', [
+//                MediaCollectionEnum::VIDEOS->value,
+//                MediaCollectionEnum::VIDEO->value
+//            ])
+//            ->where('custom_properties->duration', 0)
+//            ->orderByDesc('id')
+//            ->get();
+//
+//        $this->withProgressBar($media, function (MediaLibrary $mediaRecord) {
+//            $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($mediaRecord->full_path_url);
+//            $mediaRecord->custom_properties = $metaData;
+//            $mediaRecord->save();
+//
+//            if ($mediaRecord->model_type === (new ProductItem())->getMorphClass()) {
+//                UpdateVideoDurationJob::dispatch($mediaRecord->model);
+//            }
+//        });
     }
 }

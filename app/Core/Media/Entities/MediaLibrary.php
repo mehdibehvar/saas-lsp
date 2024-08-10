@@ -29,11 +29,13 @@ use App\Models\Traits\CustomRelations;
 use Closure;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class MediaLibrary extends Media implements MediaEntityContract, BaseModelContract
 {
     use CustomRelations;
+    use SoftDeletes;
 
     protected $appends = ['full_path_url'];
 
