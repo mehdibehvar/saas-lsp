@@ -108,7 +108,6 @@ onBeforeMount(() => {
     </div>
 </template>
 <style lang="scss">
-
 ////vue app
 .section-auth {
     .error-message {
@@ -335,8 +334,9 @@ onBeforeMount(() => {
                 .city-input {
                     border: none !important;
                     padding: 0;
-                    div.p-autocomplete{
-                        border-left: none!important;
+
+                    div.p-autocomplete {
+                        border-left: none !important;
                     }
                 }
 
@@ -401,7 +401,18 @@ onBeforeMount(() => {
                 }
             }
         }
+
+        @media (max-width:575.98px) {
+            .auth-inputs {
+                .auth-field {
+                    .field-label {
+                        &.top-sm-neg-2 {
+                            top: -2px !important;
+                        }
+                    }
+                }
+            }
+        }
     }
 }
-
 </style>

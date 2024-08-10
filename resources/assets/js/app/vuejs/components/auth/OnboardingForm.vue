@@ -246,7 +246,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                     <Field autocomplete="new-password" :name="field.name" v-model="password" type="password" class="ltr en-number" />
                     <label>{{ field.configs.label }}</label>
                 </div> -->
-                <InputGroup v-if="field.name === 'password'" :showforgetButton="false" :hasErrorField="false" fieldName="password" type="password" :labelText="field.configs.label" labelClass="right-30" ></InputGroup>
+                <InputGroup v-if="field.name === 'password'" :showforgetButton="false" :hasErrorField="false" fieldName="password" type="password" :labelText="field.configs.label" labelClass="right-30 top-sm-neg-2" ></InputGroup>
 
                 <div v-if="shouldShowField(field)" class="input lg"
                     :class="[field.name === 'display_name' ? 'focus' : '']">
