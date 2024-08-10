@@ -19,8 +19,8 @@ namespace BPM\Database\Migrations;
 
 use App\Core\BPMS\DTOs\SourceEntityDTO;
 use App\Core\BPMS\Entities\Source;
+use App\Core\BPMS\Entities\SourceEntity;
 use App\Core\BPMS\Mappers\SourceMapper;
-use App\Core\BPMS\Repositories\SourceEntityRepository;
 use App\Core\BPMS\Services\StoreSource;
 use App\Core\BPMS\Utilities\SourceReader;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -61,15 +61,14 @@ return new class () extends Migration {
             return $source;
         }
 
-        resolve(SourceEntityRepository::class)
-            ->firstOrCreate(
-                new SourceEntityDTO(
-                    taskId    : $item->id,
-                    entityType: $entityType,
-                    entityId  : (int) $entityId
-                )
-            )
-        ;
+        $sourceData = new SourceEntityDTO(
+            taskId    : $item->id,
+            entityType: $entityType,
+            entityId  : (int) $entityId
+        );
+        $table = (new SourceEntity())->getTable();
+        DB::table($table)
+            ->updateOrInsert($sourceData->toArray());
 
         return $source;
     }
@@ -85,7 +84,7 @@ return new class () extends Migration {
 
             return;
         }
-        list($entityType, $entityId) = SourceReader::extractEntity($source);
+        [$entityType, $entityId] = SourceReader::extractEntity($source);
 
         if ('cart' === $entityType) {
             $entityType = (new Cart())->getMorphClass();

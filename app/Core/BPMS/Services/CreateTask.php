@@ -65,14 +65,13 @@ class CreateTask
             return $task;
         }
 
+        $sourceData = new SourceEntityDTO(
+            taskId    : $task->id,
+            entityType: $taskData->entityType,
+            entityId  : $taskData->entityId
+        );
         $this->sourceEntityRepo
-            ->firstOrCreate(
-                new SourceEntityDTO(
-                    taskId    : $task->id,
-                    entityType: $taskData->entityType,
-                    entityId  : $taskData->entityId
-                )
-            )
+            ->firstOrCreate($sourceData->toArray())
         ;
 
         return $task;
