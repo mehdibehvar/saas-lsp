@@ -49,6 +49,7 @@ use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -59,7 +60,8 @@ use Symfony\Component\HttpFoundation\Response;
 class MediaLibraryServiceManager implements MediaService
 {
     public function __construct(
-        private readonly FileModelRepository $fileModelRepository
+        private readonly FileModelRepository $fileModelRepository,
+        private readonly UserRepository $userRepository
     )
     {
         $this->setMediaConfig();
@@ -418,7 +420,7 @@ class MediaLibraryServiceManager implements MediaService
                 ->toMediaCollection($collectionName);
 
             $userId = null;
-            if (User::query()->where('id', $attachment->getUserId())->exists()) {
+            if ($this->userRepository->where('id', '=', $attachment->getUserId())->count() > 0) {
                 $userId = $attachment->getUserId();
             }
             $media->update([
