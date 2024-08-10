@@ -14,10 +14,10 @@ class DescriptiveAnswer implements AnswerContract
 
         $wordCount = str_word_count($rawString, 0, 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی');
 
-        $maxWords = $question->payload['max_words'] ?? 0;
+//        $maxWords = $question->payload['max_words'] ?? 0;
         $minWords = $question->payload['min_words'] ?? 0;
 
-        if ($wordCount > $maxWords || $wordCount < $minWords) {
+        if (/*$wordCount > $maxWords ||*/ $wordCount < $minWords) {
             throw QuizExceptions::invalidWordCount();
         }
 

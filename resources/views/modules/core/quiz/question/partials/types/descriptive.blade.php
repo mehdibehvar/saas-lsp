@@ -17,12 +17,12 @@
             </div>
         </div>
 
-        <div class="col-12">
-            <div class="input-group">
-                <label>حداکثر تعداد کلمات</label>
-                <input type="number" name="payload[max_words]" value="{{ $question->payload['max_words'] ?? 1000 }}" min="0">
-            </div>
-        </div>
+{{--        <div class="col-12">--}}
+{{--            <div class="input-group">--}}
+{{--                <label>حداکثر تعداد کلمات</label>--}}
+{{--                <input type="number" name="payload[max_words]" value="{{ $question->payload['max_words'] ?? 1000 }}" min="0">--}}
+{{--            </div>--}}
+{{--        </div>--}}
     </div>
 </div>
 <div class="col-12">
