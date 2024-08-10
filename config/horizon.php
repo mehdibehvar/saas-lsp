@@ -70,7 +70,11 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => [
+        'web',
+        \App\Http\Middleware\Authenticate::class,
+        \App\Http\Middleware\SpatieAuthorize::class,
+    ],
 
     /*
     |--------------------------------------------------------------------------

@@ -79,7 +79,7 @@ return [
         'web',
         //Authorize::class,
         Authenticate::class,
-        \App\Http\Middleware\TelescopeAuthorize::class,
+        \App\Http\Middleware\SpatieAuthorize::class,
     ],
 
     /*
