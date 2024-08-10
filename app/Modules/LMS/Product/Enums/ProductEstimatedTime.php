@@ -8,6 +8,8 @@ enum ProductEstimatedTime: int
 {
     use EnumHasPersianListTrait;
 
+    case ADay = 1;
+    case ThreeDay = 3;
     case AWeek = 7;
     case TwoWeek = 14;
     case OneMonth = 30;
@@ -26,6 +28,8 @@ enum ProductEstimatedTime: int
     public function toPersian(): string
     {
         return match ($this) {
+            self::ADay => 'یک روز',
+            self::ThreeDay => 'سه روز',
             self::AWeek => 'یک هفته',
             self::TwoWeek => 'دو هفته',
             self::OneMonth => '۱ ماه',
