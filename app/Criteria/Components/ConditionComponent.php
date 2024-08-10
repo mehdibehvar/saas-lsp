@@ -70,7 +70,7 @@ class ConditionComponent implements CriteriaComponentInterface
         $searchData   = $this->parserSearchData($search);
         $fields       = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
 
-        $modelForceAndWhere = 'and' === strtolower($searchJoin);
+        $modelForceAndWhere = $searchJoin && 'and' === strtolower($searchJoin);
 
         return $model->where(fn ($query) => $this->applySearchQuery($query, $fields, $search, $searchData, $modelForceAndWhere));
     }
