@@ -44,7 +44,7 @@ const { sendToken } = useAuthManagment('', '', sendTokenBtnRef, goToCard);
 const handleGoToRetriveCard = () => {
     if (props.priority === 'password') {
         
-        if (fieldVal.value==='') {
+        if (fieldVal.value==='' | fieldVal.value===" ") {
          toast("موبایل یا ایمیل خود را وارد نمایید و سپس دکمه فراموش کردم را بزنید.","danger")
          return
         }
