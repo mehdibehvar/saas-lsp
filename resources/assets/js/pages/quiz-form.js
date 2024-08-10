@@ -110,7 +110,7 @@ $(function () {
         );
         html.find("input").val("");
         html.find("label")
-            .html("گزینه " + id)
+            .html("گزینه " + (Number(id) + 1))
             .trigger("change");
 
         html.find('.si-check-r').removeClass('bg-success-10')
@@ -153,7 +153,7 @@ $(function () {
                     );
                 $(option)
                     .find("label")
-                    .html("گزینه " + currentId);
+                    .html("گزینه " + (Number(currentId) + 1));
             }
         });
 
