@@ -34,6 +34,8 @@ class StoreSource
             return null;
         }
 
-        return $this->sourceRepository->firstOrCreate($sourceData);
+        return $this->sourceRepository
+            ->firstOrCreate($sourceData->toArray())
+        ;
     }
 }

@@ -21,7 +21,6 @@ use App\Core\BPMS\DTOs\SourceEntityDTO;
 use App\Core\BPMS\Entities\Source;
 use App\Core\BPMS\Entities\SourceEntity;
 use App\Core\BPMS\Mappers\SourceMapper;
-use App\Core\BPMS\Services\StoreSource;
 use App\Core\BPMS\Utilities\SourceReader;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Migrations\Migration;
@@ -48,29 +47,27 @@ return new class () extends Migration {
     {
     }
 
-    public function getSource(
+    public function getSourceId(
         object $item,
         ?string $title,
         ?string $entityType,
         $entityId,
-    ): ?Source {
-        $source = resolve(StoreSource::class)
-            ->execute(SourceMapper::createDTO(title: $title))
-        ;
+    ): ?int {
+        $sourceId = $this->firstOrCreateSource($title);
         if (null === $entityType || null === $entityId) {
-            return $source;
+            return $sourceId;
         }
-
-        $sourceData = new SourceEntityDTO(
+        $sourceRelationData = new SourceEntityDTO(
             taskId    : $item->id,
             entityType: $entityType,
             entityId  : (int) $entityId
         );
-        $table = (new SourceEntity())->getTable();
-        DB::table($table)
-            ->updateOrInsert($sourceData->toArray());
+        $sourceRelationTable = (new SourceEntity())->getTable();
+        DB::table($sourceRelationTable)
+            ->updateOrInsert($sourceRelationData->toArray())
+        ;
 
-        return $source;
+        return $sourceId;
     }
 
     private function handleItem(mixed $item): void
@@ -90,14 +87,14 @@ return new class () extends Migration {
             $entityType = (new Cart())->getMorphClass();
         }
         $title  = $this->getTitle($source);
-        $source = $this->getSource(
+        $sourceId = $this->getSourceId(
             item      : $item,
             title     : $title,
             entityType: $entityType,
             entityId  : $entityId,
         );
 
-        $this->updateTask($item, $payload, $source?->id);
+        $this->updateTask($item, $payload, $sourceId);
     }
 
     private function updateTask(object $item, array $payload, ?int $sourceId = null): void
@@ -124,5 +121,26 @@ return new class () extends Migration {
         }
 
         return $title;
+    }
+
+    private function firstOrCreateSource(?string $title): ?int
+    {
+        if (null === $title) {
+            return null;
+        }
+        $sourceData = SourceMapper::createDTO(title: $title);
+        $source = (new Source())->getTable();
+        $sourceId = DB::table($source)
+            ->where('title', '=', $sourceData->title)
+            ->first(['id'])
+            ?->id
+        ;
+        if (null === $sourceId) {
+            $sourceId = DB::table($source)
+                ->insertGetId($sourceData->toArray())
+            ;
+        }
+
+        return $sourceId;
     }
 };
