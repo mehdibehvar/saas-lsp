@@ -17,38 +17,39 @@ declare(strict_types = 1);
 
 namespace App\Criteria;
 
+use App\Criteria\Components\CriteriaComponentFactory;
+use App\Criteria\Components\CriteriaComponentInterface;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
-class RequestCriteria extends \Prettus\Repository\Criteria\RequestCriteria
+class RequestCriteria implements CriteriaInterface
 {
+    private CriteriaComponentInterface $conditionComponent;
+
+    private CriteriaComponentInterface $withComponent;
+
+    private CriteriaComponentInterface $orderComponent;
+
+    private CriteriaComponentInterface $filterComponent;
+
     public function __construct(
-        public BaseTransformer $transformer,
-        Request $request
+        private BaseTransformer $transformer,
+        private Request $request
     ) {
-        parent::__construct($request);
+        $this->conditionComponent = CriteriaComponentFactory::createConditionComponent($request);
+        $this->withComponent      = CriteriaComponentFactory::createWithComponent($transformer, $request);
+        $this->orderComponent     = CriteriaComponentFactory::createOrderComponent($transformer, $request);
+        $this->filterComponent    = CriteriaComponentFactory::createFilterComponent($transformer, $request);
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
-        $defaultIncludes = $this->transformer->getDefaultIncludes();
-        $includes        = explode(',', $this->request->get('includes', ''));
-        $excludes        = explode(',', $this->request->get('excludes', ''));
-        $includes        = array_unique(array_merge($defaultIncludes, $includes));
+        $model = $this->conditionComponent->execute($model, $repository);
+        $model = $this->orderComponent->execute($model, $repository);
+        $model = $this->filterComponent->execute($model, $repository);
 
-        $withItems = collect(array_diff($includes, $excludes))->map(static function ($i) {
-            return Str::camel($i);
-        })->filter()->values()->toArray();
-
-        $defaultWithsCount = $this->transformer->getDefaultWithCounts();
-        $withsCount        = explode(',', $this->request->get('withCount', ''));
-        $withsCount        = array_filter(array_unique(array_merge($defaultWithsCount, $withsCount)));
-        $this->request->query->set('withCount', '');
-
-        $model = $repository->withCount($withsCount)->with($withItems)->getModel();
-
-        return parent::apply($model, $repository);
+        return $this->withComponent->execute($model, $repository);
     }
 }

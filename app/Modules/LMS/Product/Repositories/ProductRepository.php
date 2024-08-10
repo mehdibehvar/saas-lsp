@@ -34,15 +34,17 @@ class ProductRepository extends BaseRepository
         'starts_at'            => 'like',
         'category_id'          => '=',
         'pre_reqs'             => 'like',
-        'tags'                 => 'like',
         'estimated_time'       => 'like',
         'price'                => '=',
         'max_discount_percent' => 'like',
-        'status'               => 'like',
+        'status'               => 'in',
         'is_on_sale'           => '=',
         'required_interview'   => '=',
         'use_streaming'        => '=',
         'creator_id'           => '=',
+        'terms.slug'           => 'not_in',
+        'tags.slug'            => 'not_in',
+        'categories.slug'      => 'not_in',
     ];
 
     public function model()
