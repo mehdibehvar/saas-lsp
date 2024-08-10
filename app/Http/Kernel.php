@@ -90,15 +90,14 @@ class Kernel extends HttpKernel
         ],
 
         'api' => [
+            SetAPIGuard::class,
             EnsureFrontendRequestsAreStateful::class,
             ClientApiKeyAuthorization::class,
             'throttle:api',
-            //    'throttle:1,1',
             SubstituteBindings::class,
             TrackLastActiveAt::class,
             AccessControl::class,
             AntiXssMiddleware::class,
-            SetAPIGuard::class,
         ],
     ];
 
