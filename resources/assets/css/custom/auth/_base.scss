@@ -1,4 +1,4 @@
-.section-auth{
+.section-auth {
     background: white;
     position: relative;
     width: 100%;
@@ -10,7 +10,8 @@
     background: var(--auth-bg);
     z-index: 1;
     --before-width: 60%;
-    &:before{
+
+    &:before {
         content: '';
         position: absolute;
         left: 0;
@@ -21,47 +22,59 @@
         z-index: -1;
         transition: all ease-in-out .15s;
     }
-    &.bg-right{
+
+    &.bg-right {
         --before-width: 60%;
     }
-    &.bg-left{
+
+    &.bg-left {
         --before-width: 40%;
     }
-    .card{
+
+    .card {
         text-align: center;
         padding: 0;
-        > .header{
+
+        >.header {
             background: transparent;
             padding: 0;
-            .input-group > * {
+
+            .input-group>* {
                 width: 50%;
                 max-width: 50%;
             }
         }
-        > .content{
-            padding:50px;
-            .icon{
+
+        >.content {
+            padding: 50px;
+
+            .icon {
                 font-size: 60px;
                 margin-bottom: 8px;
             }
-            .title{
+
+            .title {
                 font-size: 21px;
                 font-weight: 700;
             }
-            .subtitle{
+
+            .subtitle {
                 margin: -4px 0 24px;
                 color: var(--secondary-70);
             }
-            .inputs{
+
+            .inputs {
                 display: -webkit-flex;
                 display: flex;
                 justify-content: center;
                 gap: calc(var(--base-gutter) * .75);
-                &.number{
-                    .input{
+
+                &.number {
+                    .input {
                         width: 56px;
                     }
-                    input{
+
+                    input {
                         text-align: center;
                         direction: ltr;
                         font-size: 28px !important;
@@ -74,48 +87,5 @@
             }
         }
     }
-    .tab-content{
-        &.active{
-            .icon {
-                animation: heartBeat 2s ease-in-out;
-            }
-        }
-    }
-    .hero{
-        display: -webkit-flex;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        height: 100%;
-        color: white;
-        opacity: .15;
-        .icon{
-            font-size: 100px;
-        }
-        .title{
-            font-size: 50px;
-        }
-        .subtitle{
-            font-size: 17px;
-            font-weight: 300;
-        }
-    }
-}
-@keyframes heartBeat {
-    0% {
-        transform: scale(1);
-    }
-    14% {
-        transform: scale(1.3);
-    }
-    28% {
-        transform: scale(1);
-    }
-    42% {
-        transform: scale(1.3);
-    }
-    70% {
-        transform: scale(1);
-    }
+
 }

@@ -20,16 +20,3 @@ const props = defineProps({
         </span>
     </label>
 </template>
-
-<style lang="scss">
-.card-label {
-    gap: 4px;
-    .btn{
-        background: var(--btn-bg-hover);
-        &-circle{
-            width: 32px;
-            height: 32px;
-        }
-    }
-}
-</style>
