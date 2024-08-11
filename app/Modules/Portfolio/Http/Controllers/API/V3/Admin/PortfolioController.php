@@ -45,7 +45,6 @@ class PortfolioController extends BaseAdminAPIController
         private readonly TermRepository        $termRepository,
         private readonly AttachmentRepository  $attachmentRepository,
         private readonly AttachmentTransformer $attachmentTransformer,
-        private readonly BrandRepository       $brandRepository,
     )
     {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
@@ -55,20 +54,19 @@ class PortfolioController extends BaseAdminAPIController
     public function store(PortfolioStoreRequest $request): JsonResponse
     {
 
-        //try {
+        try {
             $portfolioService = new PortfolioService(
                 $request,
                 $this->portfolioRepository,
                 $this->termRepository,
                 $this->attachmentRepository,
-                $this->brandRepository,
             );
             $model = $portfolioService->save();
-       /* } catch (BusinessException $businessException) {
+        } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
-        }*/
+        }
 
-        return $this->response->setMessage('پروژه با موفقیت ایجاد شد')->successfullyCreated($this->transformer->transformOne($model)->toArray());
+        return $this->response->success($this->transformer->transformOne($model)->toArray(), 'پروژه با موفقیت ایجاد شد');
     }
 
     public function update(int $portfolioId, PortfolioUpdateRequest $request): JsonResponse
@@ -80,14 +78,13 @@ class PortfolioController extends BaseAdminAPIController
                 $this->portfolioRepository,
                 $this->termRepository,
                 $this->attachmentRepository,
-                $this->brandRepository,
             );
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
             return $this->response->unprocessableEntity($businessException->getMessage());
         }
 
-        return $this->response->setMessage('تغییرات ذخیره شد')->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success($this->transformer->transformOne($model)->toArray(), 'تغییرات ذخیره شد');
     }
 
     public function gallery(int $portfolioId, PortfolioGalleryStoreRequest $request): JsonResponse
@@ -112,7 +109,7 @@ class PortfolioController extends BaseAdminAPIController
 
         $galleries = $portfolioService->gallery();
 
-        return $this->response->setMessage('اضافه شد')->successfullyCreated($this->attachmentTransformer->transformMany($galleries)->toArray());
+        return $this->response->success($this->attachmentTransformer->transformMany($galleries)->toArray(), 'اضافه شد');
     }
 
     public function delete(int $portfolioId): JsonResponse

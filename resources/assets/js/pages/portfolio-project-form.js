@@ -25,9 +25,7 @@ $(function () {
     let initialCategory = $("#category_filter").val();
     let preselectedIds = $("#attributes_list").data('preselected-ids');
 
-    if (typeof preselectedIds === 'string' && preselectedIds.length) {
-        preselectedIds = JSON.parse(preselectedIds);
-    } else {
+    if (typeof preselectedIds === 'string' && !preselectedIds.length) {
         preselectedIds = [];
     }
 

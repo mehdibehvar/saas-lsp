@@ -33,7 +33,7 @@
                 </div>
 
                 <div class="col-md-4 ltr me-auto d-flex">
-                    <div class="dropdown left rtl border-radius-50 d-block">
+                    <div class="dropdown left rtl d-block" style="background:unset">
                         <button class="btn btn-success sm m-1">
                             افزودن پروژه
                             <i class="si-arrow-bottom-r"></i>

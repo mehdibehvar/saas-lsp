@@ -81,7 +81,6 @@ class PortfolioService
         return $this->create();
     }
 
-
     private function create(): Portfolio
     {
         $data = $this->prepare();
@@ -89,6 +88,7 @@ class PortfolioService
         $this->termRepository->syncTerms(
             $portfolio,
             $this->portfolioServiceDTO->getTags(),
+            [],
             $this->portfolioServiceDTO->getMainCategory()
         );
 
@@ -119,6 +119,7 @@ class PortfolioService
         $this->termRepository->syncTerms(
             $portfolio,
             $this->portfolioServiceDTO->getTags(),
+            [],
             $this->portfolioServiceDTO->getMainCategory()
         );
         if ($this->portfolioServiceDTO->getAttributes()) {

@@ -40,7 +40,7 @@ class TermRepository extends BaseRepository
         return Term::class;
     }
 
-    public function syncTerms(Model $targetModel, array $tags = null, int $mainCategory = null)
+    public function syncTerms(Model $targetModel, array $tags, array $categories, ?int $mainCategory = null)
     {
         $terms = [];
 

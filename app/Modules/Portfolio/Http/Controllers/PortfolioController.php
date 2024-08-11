@@ -17,18 +17,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Portfolio\Http\Controllers;
 
-use App\Core\Attachment\Enums\AttachmentType;
-use App\Core\Attribute\Entities\Attribute;
-use App\Core\Attribute\Enums\AttributeEntity;
-use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\Entities\Portfolio;
-use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioListResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
+use App\Modules\Portfolio\Utility\PortfolioDataLoader;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -37,7 +33,6 @@ class PortfolioController extends Controller
     public function __construct(
         private readonly PortfolioRepository $portfolioRepository,
         private readonly TermRepository      $termRepository,
-        private BrandRepository $brandRepository,
     )
     {
     }
@@ -84,55 +79,13 @@ class PortfolioController extends Controller
 
     public function add(Request $request, Portfolio $portfolio)
     {
-        $portfolio->load(['categories', 'tags', 'attributes', 'attachments' => function ($query) {
-            $query->orderByDesc('id');
-        }]);
-
-        $category = $this->termRepository
-            ->where('id', $request->get('category_id', $portfolio?->mainCategory?->id))
-            ->first();
-        $terms = $this->termRepository->orderBy('id', 'DESC');
-        $categories = $terms->where('type', TermType::Category->value)->where('module', TermModule::Portfolio->value)->get();
-        $tags = $terms->where('type', TermType::Tag->value)->get();
-        $brands = $this->brandRepository->all(['id', 'name_fa']);
-        $attributes = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
-        $gallery = $portfolio->attachments->where('type', AttachmentType::GALLERY);
-        $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
-            ->setCategories($categories)
-            ->setCategory($category)
-            ->setTags($tags)
-            ->setBrands($brands)
-            ->setAttributes($attributes)
-            ->setGallery($gallery)
-            ->transform();
-
+        $transformer = resolve(PortfolioDataLoader::class)->load($request,$portfolio);
         return WebResponse::view('modules.portfolio.add', compact('transformer'));
     }
 
     public function edit(Request $request, Portfolio $portfolio)
     {
-        $portfolio->load(['categories', 'tags', 'attributes', 'attachments' => function ($query) {
-            $query->orderByDesc('id');
-        }]);
-
-        $category = $this->termRepository
-            ->where('id', $request->get('category_id', $portfolio?->mainCategory?->id))
-            ->first();
-        $terms = $this->termRepository->orderBy('id', 'DESC');
-        $categories = $terms->where('type', TermType::Category->value)->where('module', TermModule::Portfolio->value)->get();
-        $tags = $terms->where('type', TermType::Tag->value)->get();
-        $brands = $this->brandRepository->all(['id', 'name_fa']);
-        $attributes = Attribute::query()->where('entity', AttributeEntity::Portfolio)->get();
-        $gallery = $portfolio->attachments->where('type', AttachmentType::GALLERY);
-        $transformer = (new PortfolioAddOrEditResourceTransformer($request, $portfolio))
-            ->setCategories($categories)
-            ->setCategory($category)
-            ->setTags($tags)
-            ->setBrands($brands)
-            ->setAttributes($attributes)
-            ->setGallery($gallery)
-            ->transform();
-
+        $transformer = resolve(PortfolioDataLoader::class)->load($request,$portfolio);
         return WebResponse::view('modules.portfolio.edit', compact('transformer'));
     }
 
