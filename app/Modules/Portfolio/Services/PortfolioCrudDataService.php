@@ -15,7 +15,7 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\Portfolio\Utility;
+namespace App\Modules\Portfolio\Services;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attribute\Enums\AttributeEntity;
@@ -28,7 +28,7 @@ use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
 use Illuminate\Http\Request;
 
-class PortfolioDataLoader
+class PortfolioCrudDataService
 {
     public function __construct(
         private readonly TermRepository      $termRepository,

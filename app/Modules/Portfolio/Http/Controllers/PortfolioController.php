@@ -24,7 +24,7 @@ use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Http\Resources\Web\PortfolioListResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
-use App\Modules\Portfolio\Utility\PortfolioDataLoader;
+use App\Modules\Portfolio\Services\PortfolioCrudDataService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -79,13 +79,13 @@ class PortfolioController extends Controller
 
     public function add(Request $request, Portfolio $portfolio)
     {
-        $transformer = resolve(PortfolioDataLoader::class)->load($request,$portfolio);
+        $transformer = resolve(PortfolioCrudDataService::class)->load($request,$portfolio);
         return WebResponse::view('modules.portfolio.add', compact('transformer'));
     }
 
     public function edit(Request $request, Portfolio $portfolio)
     {
-        $transformer = resolve(PortfolioDataLoader::class)->load($request,$portfolio);
+        $transformer = resolve(PortfolioCrudDataService::class)->load($request,$portfolio);
         return WebResponse::view('modules.portfolio.edit', compact('transformer'));
     }
 
