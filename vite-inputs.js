@@ -3,6 +3,7 @@ export const appCssInputs = [
     'resources/assets/css/app.scss',
     'resources/assets/css/client-common-components.scss',
     'resources/assets/css/custom/hlms/style.scss',
+    'resources/assets/css/panel-auth.scss',
 ];
 
 export const pluginsCssInputs = [
