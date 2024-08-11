@@ -15,13 +15,15 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\DistributionTask;
+namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DateRangeFinder;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\MostIdleTimeFinder;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\MostIdleOwnerFinder;
+use App\Core\BPMS\Services\DistributionTask\UpdateTaskOwner;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
@@ -32,6 +34,7 @@ class ManualDispatcher
         private readonly UpdateTaskOwner     $updateTaskOwner,
         private readonly MostIdleOwnerFinder $mostIdleOwnerFinder,
         private readonly MainOwnerFinder     $mainOwnerFinder,
+        private readonly TaskRepository      $taskRepository,
     ) {
     }
 
@@ -51,6 +54,37 @@ class ManualDispatcher
         $nextFollowupDate = $timeFinder->find($owner, $dateRange);
 
         $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
+    }
+
+    public function bulkDispatch(BulkDispatchDTO $bulkDispatchData): BulkDispatchResponse
+    {
+        $distributedTC = 0;
+        $chosenOwners  = [];
+
+        $this->taskRepository
+            ->whereIn('id', $bulkDispatchData->taskIds)
+            ->chunk(
+                25,
+                function ($tasks) use (&$distributedTC, &$chosenOwners, $bulkDispatchData) {
+                    foreach ($tasks as $task) {
+                        $this->dispatch(
+                            $task,
+                            $bulkDispatchData->dateRange,
+                            $bulkDispatchData->owners
+                        );
+                        if (null === $task->owner_id) {
+                            continue;
+                        }
+                        ++$distributedTC;
+                        if (!\in_array($task->owner_id, $chosenOwners, true)) {
+                            $chosenOwners[] = $task->owner_id;
+                        }
+                    }
+                }
+            )
+        ;
+
+        return new BulkDispatchResponse($distributedTC, $chosenOwners);
     }
 
     private function findOwner(

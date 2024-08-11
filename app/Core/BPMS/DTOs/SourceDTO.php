@@ -24,7 +24,7 @@ class SourceDTO implements Arrayable
     public string $description = '';
 
     public function __construct(
-        public string $title
+        public string $title,
     ) {
     }
 

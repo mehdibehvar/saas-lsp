@@ -16,6 +16,7 @@ declare(strict_types = 1);
  */
 
 use App\Core\BPMS\Http\Controllers\API\WorkflowFormController;
+use App\Core\BPMS\Http\Controllers\API\WorkflowScreenController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('workflow')
@@ -25,5 +26,10 @@ Route::prefix('workflow')
 
         Route::post('{workflow:name_en}/store', [WorkflowFormController::class, 'store'])
             ->name('form.store')
+        ;
+
+        Route::get('{workflow:id}/load-more', [WorkflowScreenController::class, 'loadMoreTask'])
+            ->can('view', 'workflow')
+            ->name('loadMoreTask')
         ;
     });

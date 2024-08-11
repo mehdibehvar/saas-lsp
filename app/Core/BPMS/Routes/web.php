@@ -21,6 +21,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
+use App\Core\BPMS\Http\Controllers\ManualDistributionController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
 use App\Core\BPMS\Http\Controllers\TaskModalController;
@@ -60,12 +61,12 @@ Route::prefix('core/bpms/workflow')
             ->name('timeline')
         ;
 
-        Route::get('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistributionScreen'])
+        Route::get('{workflow}/manual-distribution', [ManualDistributionController::class, 'manualDistributionScreen'])
             ->can('distributionTasks', Workflow::class . ',workflow')
             ->name('manualDistributionScreen')
         ;
 
-        Route::post('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistribution'])
+        Route::post('{workflow}/manual-distribution', [ManualDistributionController::class, 'manualDistribution'])
             ->can('distributionTasks', Workflow::class . ',workflow')
             ->name('manualDistribution')
         ;

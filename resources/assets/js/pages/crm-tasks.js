@@ -3,6 +3,7 @@ import {generateCouponCode} from '../app/randoms';
 import {initDatepicker} from '../plugins/datepicker/datepicker';
 import {toFaNumber} from '../app/number-formatters.js';
 import {request} from "../app/utilities/httpClient/httpClient";
+import InfiniteScroll from "../app/utils/infinite-scroll";
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -23,6 +24,7 @@ const CREATE_TASK_EMAIL_INPUT = '#create_task form input[name=email]';
 const CREATE_TASK_OWNER_INPUT = '#create_task form select[name=owner]';
 const CREATE_TASK_NAME_INPUT = '#create_task form input[name=full_name]';
 const CALL_CONFLICT_ROUTE = '#create_task form input[name=validate_call_conflict_route]';
+const BOARD_LIST_CARDS = '.board-list-cards .simplebar-content-wrapper';
 
 const initializeSelect2 = () => {
     select2Template();
@@ -179,7 +181,14 @@ const initializeHandlers = () => {
 
             form.data('in-processing', false);
         }
-    )
+    );
+
+    new InfiniteScroll(BOARD_LIST_CARDS, {
+        boardListClass: '.board-list-cards',
+        contentSelector: '.simplebar-content',
+        targetSelector: '.target-selector',
+        offset: 120,
+    });
 };
 
 const afterLoadTaskModal = (data) => {

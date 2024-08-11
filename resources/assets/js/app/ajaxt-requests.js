@@ -19,4 +19,5 @@ $(function() {
 
         Utils.handleAjaxRequest($(this));
     });
+
 });
