@@ -92,7 +92,17 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
         return $this->getMedia()->mime_type;
     }
 
+    public function getExtension(): string
+    {
+        return $this->getMedia()->extension;
+    }
+
     public function getSize(): int|string
+    {
+        return $this->getMedia()->size;
+    }
+
+    public function getHumanReadableSize(): string
     {
         return $this->getMedia()->humanReadableSize;
     }

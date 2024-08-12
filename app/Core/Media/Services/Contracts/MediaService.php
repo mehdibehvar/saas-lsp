@@ -99,6 +99,11 @@ interface MediaService
     public function show(string $uuid): MediaValueObjectContract;
 
     /**
+     * Show media by id.
+     */
+    public function showByUniqueId(string $uniqueId): ?MediaValueObjectContract;
+
+    /**
      * Update only title and status of media.
      */
     public function update(UpdateMediaDTO $DTO): MediaValueObjectContract;
