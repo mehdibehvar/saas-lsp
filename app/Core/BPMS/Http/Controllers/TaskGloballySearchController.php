@@ -28,7 +28,8 @@ class TaskGloballySearchController
             ->setType(WorkflowType::from($type));
         $tasksSearchResult = $searchService->execute(Task::query(), $params)
             ->withCount(['followups'])
-            ->with(['user', 'owner', 'entity', 'state', 'workflow'])
+            ->has('workflow')
+            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
             ->orderBy('next_followup_date')
             ->get();
 

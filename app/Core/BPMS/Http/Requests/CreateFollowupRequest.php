@@ -21,6 +21,7 @@ class CreateFollowupRequest extends BaseRequest
             'channel' => 'required|string|in:'.implode(',', array_column(FollowupChannel::cases(), 'value')),
             'state' => 'required|numeric|exists:bpms_workflow_states,id',
             'result' => 'required|string',
+            'refer_to_id' => 'required|numeric|exists:users,id',
             'success_probability' => 'required|in:'.implode(',', array_column(SuccessProbability::cases(), 'value')),
             'priority' => 'required|in:'.implode(',', array_column(TaskPriority::cases(), 'value')),
             'next_followup_date' => [
@@ -44,6 +45,7 @@ class CreateFollowupRequest extends BaseRequest
     {
         return [
             'failureReason' => 'دلیل شکست',
+            'refer_to_id' => 'همکار',
         ];
     }
 }

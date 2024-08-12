@@ -24,7 +24,6 @@ use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Http\Requests\CreateFollowupRequest;
-use App\Core\BPMS\Http\Requests\CreateReferFollowupRequest;
 use App\Core\BPMS\Mappers\FollowupMapper;
 use App\Core\BPMS\Notifications\FollowupNotification;
 use App\Core\BPMS\Services\CreateFollowup;
@@ -49,7 +48,8 @@ class FollowupController
         CreateFollowupRequest $request,
         CreateFollowup $createFollowup
     ) {
-        $type = null !== $request->get('refer_to_id') ? FollowupType::Refer : FollowupType::Followup;
+        $referId = (int) $request->get('refer_to_id');
+        $type = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
         $followupData = FollowupMapper::requestMap($request, $task, Auth::user(), $type);
         $createFollowup->execute($followupData);
 

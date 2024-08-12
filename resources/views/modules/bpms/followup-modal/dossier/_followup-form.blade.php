@@ -57,7 +57,9 @@
                             <div class="input-group">
                                 <label>همکار</label>
                                 <select data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
-                                        name="refer_to_id" class="select2-template" data-template="users"></select>
+                                        name="refer_to_id" class="select2-template" data-template="users">
+                                    <option value="{{ $task->owner->id }}">{{ $task->owner->full_name }}</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-sm-6 col-lg-12">
