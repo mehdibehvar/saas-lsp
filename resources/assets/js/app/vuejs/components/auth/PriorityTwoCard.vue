@@ -40,7 +40,7 @@ function onInvalidSubmit({ values, errors, results }) {
         <FormHeader  ></FormHeader>
         <div class="fields-frame">
             <div class="auth-inputs">
-                <InputGroup fieldName="uniqueKey" :labelText="priority2.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
+                <InputGroup fieldInputClass="ps-0"  fieldName="uniqueKey" :labelText="priority2.field.configs.placeholder" iconClass="si-user-r fs-20"></InputGroup>
             </div>
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
                 <span>ورود</span><i class="si-arrow-left-r"></i>

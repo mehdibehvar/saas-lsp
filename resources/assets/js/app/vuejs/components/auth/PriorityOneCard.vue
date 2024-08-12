@@ -56,7 +56,7 @@ function onInvalidSubmit() {
         <div class="fields-frame">
             <div class="auth-inputs">
                 <!-- :labelText="priority1.field.configs.placeholder" -->
-                <InputGroup  :priority="priority1.authType" fieldName="uniqueKey"  @goToRetrive="goToRetrive" labelText="مثلا:09123456789" iconClass="si-user-r fs-20"></InputGroup>
+                <InputGroup  :priority="priority1.authType" fieldInputClass="ps-0"  fieldName="uniqueKey"  @goToRetrive="goToRetrive" labelText="مثلا:09123456789" iconClass="si-user-r fs-20"></InputGroup>
             </div> 
 
             <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">

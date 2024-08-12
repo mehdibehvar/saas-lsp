@@ -63,7 +63,7 @@ function onInvalidSubmit() {
             <div class="fields-frame pass-frame">
                 <Label :text="labelText" iconClass="si-lock-2 mb-0 fs-22"></Label>
                 <div class="auth-inputs">
-                    <InputGroup @goToRetrive="goToRetrive" fieldName="password" type="password" labelText="رمز عبور" labelClass="right-30">
+                    <InputGroup @goToRetrive="goToRetrive" fieldInputClass="ps-0"  fieldName="password" type="password" labelText="رمز عبور" labelClass="right-30">
                     </InputGroup>
                 </div>
                 <InputGroup fieldName="unique_key" :justErrorMessage="true"></InputGroup>

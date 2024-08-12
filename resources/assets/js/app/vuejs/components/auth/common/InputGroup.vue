@@ -9,6 +9,7 @@ const props = defineProps({
     fieldName: String,
     type: String,
     labelText: String,
+    fieldInputClass:String,
     iconClass: String,
     labelClass: String,
     priority: String,
@@ -67,10 +68,10 @@ onMounted(() => {
         <template v-if="type === 'password'">
             <i @click="handleShowPass" class="icon pass-icon  fs-20" :class="showPass"></i>
             <Field autocomplete="new-password" :name="fieldName" :type="showPass === 'si-eye-r' ? 'password' : 'text'"
-                class="ltr en-number" />
+                class="ltr en-number" :class="fieldInputClass"/>
         </template>
         <Field v-else :name="fieldName" v-model="fieldVal" v-slot="{ field }">
-            <input v-bind="field" :type="type" autocomplete="off" ref="inputRef" class="field-input ltr en-number" />
+            <input v-bind="field" :type="type" autocomplete="off" ref="inputRef" class="field-input ltr en-number" :class="fieldInputClass" />
         </Field>
         <label class="field-label" :class="labelClass">{{ labelText }}</label>
         <a v-if="showforgetButton" ref="sendTokenBtnRef" @click="handleGoToRetriveCard"

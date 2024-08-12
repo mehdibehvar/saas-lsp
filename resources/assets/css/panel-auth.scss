@@ -6,9 +6,9 @@
         font-size: 14px;
     }
 
-    //share
     .auth-field {
         position: relative;
+        gap: 0;
 
         .icon {
             position: absolute;
@@ -224,8 +224,9 @@
                 .city-input {
                     border: none !important;
                     padding: 0;
-                    div.p-autocomplete{
-                        border-left: none!important;
+
+                    div.p-autocomplete {
+                        border-left: none !important;
                     }
                 }
 
@@ -234,9 +235,11 @@
                         height: 56px !important;
                         border-radius: 0 5px 5px 0;
                         overflow: hidden;
-                         input{
-                            border-radius: var(--input-radius) 0 0 var(--input-radius) ;
-                         }
+
+                        input {
+                            border-radius: var(--input-radius) 0 0 var(--input-radius);
+                        }
+
                         label.vpd-icon-btn {
                             width: 54px;
                         }
@@ -288,7 +291,7 @@
                 }
             }
         }
-        
+
         @media (max-width:575.98px) {
             .auth-inputs {
                 .auth-field {
