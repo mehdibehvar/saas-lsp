@@ -38,6 +38,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 trait InteractsWithCoreMedia
 {
+    private $mediaTmpFile;
+
     use InteractsWithMediaLibrary {
         addMedia as protected addMediaLibrary;
     }
@@ -116,6 +118,7 @@ trait InteractsWithCoreMedia
     public function addMedia($file): FileAdder
     {
         if ($file instanceof UploadedFile) {
+            $this->mediaTmpFile = $file;
             // move file from /tmp to tmp driver
             Storage::disk('tmp')->putFileAs('', $file, $file->getClientOriginalName());
 
@@ -175,6 +178,7 @@ trait InteractsWithCoreMedia
 
         $metaData = MediaFile::getMetaData($temporaryFile);
         $fileAdder->withCustomProperties($metaData);
+        $this->mediaTmpFile = is_string($temporaryFile) ? new \Illuminate\Http\File($temporaryFile) : $temporaryFile;
 
         return $fileAdder;
     }
@@ -247,5 +251,10 @@ trait InteractsWithCoreMedia
         });
 
         $this->registerMediaConversions($media);
+    }
+
+    public function getMediaTmpFile()
+    {
+        return $this->mediaTmpFile;
     }
 }

@@ -322,12 +322,15 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         if ($hasAttachment->entity_type == 'lms_product_items' && $attachment && $attachment->type->value == 'voice') {
             return MediaCollectionEnum::AUDIO->value;
         }
+        if ($hasAttachment->entity_type == 'lms_products' && $attachment && $attachment->type->value == 'attachment') {
+            return MediaCollectionEnum::DOCUMENTS->value;
+        }
         return MediaCollectionEnum::DEFAULT->value;
     }
 
     private function getValidFullUrl(string $url): string
     {
-        if (is_valid_url($url)) {
+        if (is_valid_url($url) || isset(parse_url($url)['scheme'])) {
             $urlEncoded = urlencode($url);
         } else {
             $urlEncoded = urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
