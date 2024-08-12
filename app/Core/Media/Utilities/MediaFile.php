@@ -17,12 +17,15 @@ declare(strict_types=1);
 
 namespace App\Core\Media\Utilities;
 
-use App\Core\Media\Enums\MediaTypeEnum;
+use Illuminate\Http\File;
 
 class MediaFile
 {
     public static function getMetaData($file): array
     {
+        if (is_string($file)) {
+            $file = new File($file);
+        }
         $fileData = self::getFileMetaDataByGetId3($file);
 
         return [
