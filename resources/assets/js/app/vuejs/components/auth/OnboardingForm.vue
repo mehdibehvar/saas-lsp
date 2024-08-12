@@ -205,7 +205,7 @@ watch(() => props.currentVerifideField, (newVal) => {
                             </div>
                         </label>
                     </div>
-                    <img alt="user-avatar" class="avatar xxl" :src="avatarUrl">
+                    <img alt="user-avatar" class="avatar xxl fs-10" :src="avatarUrl">
                     <field name="avatar_url" type="hidden" v-model="avatarUrl" />
                 </div>
                 <div v-if="field.name === 'birth_date'">
