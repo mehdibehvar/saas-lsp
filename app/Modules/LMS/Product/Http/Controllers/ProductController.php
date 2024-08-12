@@ -79,15 +79,13 @@ class ProductController extends Controller
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
 
-        $productTypeCounts = $this->productRepository->select('type', DB::raw('count(*) as count'))
+        $productTypeCounts = $this->productRepository
+            ->select('type', DB::raw('count(*) as count'))
             ->groupBy('type')
             ->pluck('count', 'type')
             ->toArray();
 
-        $productTypeCounts = collect(ProductType::cases())->mapWithKeys(function ($productType) use ($productTypeCounts) {
-            return [$productType->name => $productTypeCounts[$productType->value] ?? 0];
-        })->toArray();
-
+        $menus = ProductType::listMenuHeader($productTypeCounts);
 
         foreach ($products as $product) {
             $product->main_teacher = $product->mainTeacherFaculty->first();
@@ -96,11 +94,10 @@ class ProductController extends Controller
         if ($request->ajax()) {
             return JsonResponse::json('', 200, [
                 'products' => $products,
-                'productTypeCounts' => $productTypeCounts,
             ]);
         }
 
-        return WebResponse::view('modules.lms.product.list', compact('products', 'productTypeCounts'));
+        return WebResponse::view('modules.lms.product.list', compact('products', 'menus'));
     }
 
     public function search(Request $request)
