@@ -174,19 +174,19 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             $attachmentsData = new MoveAttachmentCommandCollectionDTO(...array_filter($attachments));
             $this->moveLMSProductFiles($lmsProduct, $attachmentsData, $clearMedia);
         });
-//        $galleryImages = GalleryImage::query()->whereNotNull('attachment_id')->get();
-//        $this->counts += $galleryImages->count();
-//        $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$galleryImages->map(function ($galleryImage) {
-//            return new MoveAttachmentCommandDTO(
-//                url: $galleryImage->full_url,
-//                title: $galleryImage->title,
-//                userId: $galleryImage->created_by
-//            );
-//        })->toArray());
-//
-//        $galleryImages->each(function ($galleryImage) use ($clearMedia, $attachmentsData) {
-//            $this->moveFiles($galleryImage->id, $galleryImage->getTable(), $attachmentsData, $clearMedia);
-//        });
+        $galleryImages = GalleryImage::query()->whereNotNull('attachment_id')->get();
+        $this->counts += $galleryImages->count();
+        $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$galleryImages->map(function ($galleryImage) {
+            return new MoveAttachmentCommandDTO(
+                url: $galleryImage->full_url,
+                title: $galleryImage->title,
+                userId: $galleryImage->created_by
+            );
+        })->toArray());
+
+        $galleryImages->each(function ($galleryImage) use ($clearMedia, $attachmentsData) {
+            $this->moveFiles($galleryImage->id, $galleryImage->getTable(), $attachmentsData, $clearMedia);
+        });
 
         $this->info('Finished.');
     }
@@ -331,11 +331,25 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     private function getValidFullUrl(string $url): string
     {
         if (is_valid_url($url) || isset(parse_url($url)['scheme'])) {
-            $urlEncoded = urlencode($url);
+            $validUrl = $url;
         } else {
-            $urlEncoded = urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
+            $validUrl = rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/');
         }
 
+        while ($this->isUrlEncoded($validUrl)) {
+            $validUrl = urldecode($validUrl);
+        }
+        $urlEncoded = urlencode($validUrl);
+
         return str_replace(['%3A', '%2F'], [':', '/'], $urlEncoded);
+    }
+
+    private function isUrlEncoded($string): bool
+    {
+        // Decode the string
+        $decoded = urldecode($string);
+
+        // Check if the string changes after decoding
+        return $string !== $decoded || rawurlencode($decoded) === $string;
     }
 }
