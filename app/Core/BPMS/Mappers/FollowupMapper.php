@@ -53,10 +53,11 @@ class FollowupMapper
         User $creator,
         FollowupType $type = FollowupType::Followup
     ): FollowupDTO {
+        $referId                          = (int) $request->get('refer_to_id');
         $followupData                     = new FollowupDTO($task, $type);
         $followupData->creatorId          = $creator->id;
         $followupData->stateId            = OrNull::intOrNull($request->get('state'));
-        $followupData->referToId          = OrNull::intOrNull($request->get('refer_to_id'));
+        $followupData->referToId          = $task->owner_id !== $referId ? $referId : null;
         $followupData->result             = $request->get('result');
         $channel                          = $request->get('channel');
         $followupData->channel            = null !== $channel ? FollowupChannel::from($channel) : null;
