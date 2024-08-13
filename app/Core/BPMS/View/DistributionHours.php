@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -7,63 +22,67 @@ use Illuminate\View\Component;
 
 class DistributionHours extends Component
 {
+    public function __construct(
+        public array $distributionPlan,
+    ) {
+    }
+
     public function render()
     {
-        $days = [
-            [
-                'fa' => 'شنبه',
-                'en' => 'saturday',
-                'start' => $distributionPlan['hours']['saturday']['start'] ?? 9,
-                'end' => $distributionPlan['hours']['saturday']['start'] ?? 17,
-                'status' => ! isset($distributionPlan['hours']['saturday']['status']) || $distributionPlan['hours']['saturday']['status'] == 1 ? 1 : 0,
-            ],
-            [
-                'fa' => 'یکشنبه',
-                'en' => 'sunday',
-                'start' => $distributionPlan['hours']['sunday']['start'] ?? 9,
-                'end' => $distributionPlan['hours']['sunday']['start'] ?? 17,
-                'status' => ! isset($distributionPlan['hours']['sunday']['status']) || $distributionPlan['hours']['sunday']['status'] == 1 ? 1 : 0,
-            ],
-            [
-                'fa' => 'دوشنبه',
-                'en' => 'monday',
-                'start' => $distributionPlan['hours']['monday']['start'] ?? 9,
-                'end' => $distributionPlan['hours']['monday']['start'] ?? 17,
-                'status' => ! isset($distributionPlan['hours']['monday']['status']) || $distributionPlan['hours']['monday']['status'] == 1 ? 1 : 0,
-            ],
-            [
-                'fa' => 'سه شنبه',
-                'en' => 'tuesday',
-                'start' => $distributionPlan['hours']['tuesday']['start'] ?? 9,
-                'end' => $distributionPlan['hours']['tuesday']['start'] ?? 17,
-                'status' => ! isset($distributionPlan['hours']['tuesday']['status']) || $distributionPlan['hours']['tuesday']['status'] == 1 ? 1 : 0,
-            ],
-            [
-                'fa' => 'چهارشنبه',
-                'en' => 'wednesday',
-                'start' => $distributionPlan['hours']['wednesday']['start'] ?? 9,
-                'end' => $distributionPlan['hours']['wednesday']['start'] ?? 17,
-                'status' => ! isset($distributionPlan['hours']['wednesday']['status']) || $distributionPlan['hours']['wednesday']['status'] == 1 ? 1 : 0,
-            ],
-            [
-                'fa' => 'پنج شنبه',
-                'en' => 'thursday',
-                'start' => $distributionPlan['hours']['thursday']['start'] ?? 9,
-                'end' => $distributionPlan['hours']['thursday']['start'] ?? 14,
-                'status' => ! isset($distributionPlan['hours']['thursday']['status']) || $distributionPlan['hours']['thursday']['status'] == 1 ? 1 : 0,
-            ],
-            [
-                'fa' => 'جمعه',
-                'en' => 'friday',
-                'start' => $distributionPlan['hours']['friday']['start'] ?? '',
-                'end' => $distributionPlan['hours']['friday']['start'] ?? '',
-                'status' => isset($distributionPlan['hours']['friday']['status']) && $distributionPlan['hours']['friday']['status'] == 1 ? 1 : 0,
-            ],
-        ];
+        $days = $this->getDays();
 
         return WebResponse::view(
             'modules.bpms.workflow.partials.distribution-plan.hours',
             compact('days')
         );
+    }
+
+    private function getDays(): array
+    {
+        $weekDays = [
+            'saturday'  => 'شنبه',
+            'sunday'    => 'یکشنبه',
+            'monday'    => 'دوشنبه',
+            'tuesday'   => 'سه شنبه',
+            'wednesday' => 'چهارشنبه',
+            'thursday'  => 'پنج شنبه',
+            'friday'    => 'جمعه',
+        ];
+
+        $days = [];
+
+        foreach ($weekDays as $enName => $faName) {
+            $days[] = $this->getDayDetails($enName, $faName);
+        }
+
+        return $days;
+    }
+
+    private function getDayDetails(string $enName, string $faName): array
+    {
+        $defaultEndTime   = 'thursday' === $enName ? 14 : 17;
+        $defaultStartTime = 9;
+
+        $dayPlan = $this->distributionPlan['hours'][$enName] ?? [];
+
+        return [
+            'fa'     => $faName,
+            'en'     => $enName,
+            'start'  => $dayPlan['start'] ?? $defaultStartTime,
+            'end'    => $dayPlan['end']     ?? ('friday' === $enName ? '' : $defaultEndTime),
+            'status' => $this->getDayStatus($dayPlan, $enName),
+        ];
+    }
+
+    private function getDayStatus(array $dayPlan, string $enName): int
+    {
+        $isFriday = 'friday' === $enName;
+        $status   = (int) ($dayPlan['status'] ?? 0);
+
+        if ($isFriday) {
+            return !empty($dayPlan) && 1 === $status ? 1 : 0;
+        }
+
+        return empty($dayPlan) || 1 === $status ? 1 : 0;
     }
 }
