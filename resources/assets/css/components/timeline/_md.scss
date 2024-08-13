@@ -1,0 +1,15 @@
+.timeline-flow{
+    &-parent{
+        .timeline-col{
+            &.content{
+                padding: var(--row-padding-y) calc(var(--bullet-size)* 2) var(--row-padding-y) var(--row-padding-y);
+                margin-right: calc(var(--bullet-size)* 1.75* -1);
+            }
+        }
+    }
+    &-row{
+        .timeline{
+            right: calc(var(--bullet-size) / 2 * -1);
+        }
+    }
+}
