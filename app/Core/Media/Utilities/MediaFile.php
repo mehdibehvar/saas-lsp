@@ -95,87 +95,83 @@ class MediaFile
         ];
     }
 
-//    public static function getFileMetaDataFromUrl(string $fileUrl): array
-//    {
-//        $mediaType = MimeTypeManager::getMediaType($fileUrl);
-//
-//        if (MediaTypeEnum::IMAGE === $mediaType) {
-//            $imageDimensions = self::getImageDimensionsFromUrl($fileUrl);
-//            $width = $imageDimensions['width'];
-//            $height = $imageDimensions['height'];
-//            return [
-//                'width' => $width,
-//                'height' => $height,
-//                'duration' => 0,
-//            ];
-//        }
-//
-//        if (MediaTypeEnum::VIDEO === $mediaType || MediaTypeEnum::AUDIO === $mediaType) {
-//            $videoOrAudioMetaData = self::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl);
-//            $width = $videoOrAudioMetaData['width'];
-//            $height = $videoOrAudioMetaData['height'];
-//            $duration = $videoOrAudioMetaData['duration'];
-//            return [
-//                'width' => $width,
-//                'height' => $height,
-//                'duration' => $duration,
-//            ];
-//        }
-//
-//        return [
-//            'width' => 0,
-//            'height' => 0,
-//            'duration' => 0,
-//        ];
-//    }
+    public static function getFileMetaDataFromUrl(string $fileUrl): array
+    {
+        $mediaType = MimeTypeManager::getMediaType($fileUrl);
 
-//    public static function getImageDimensionsFromUrl(string $imageUrl): array
-//    {
-//        $width = $height = 0;
-//
-//        $imageInfo = getimagesize($imageUrl);
-//
-//        if (false !== $imageInfo) {
-//            $width = $imageInfo[0];
-//            $height = $imageInfo[1];
-//        }
-//
-//        return [
-//            'width' => $width,
-//            'height' => $height,
-//        ];
-//    }
+        if (MediaTypeEnum::IMAGE === $mediaType) {
+            $imageDimensions = self::getImageDimensionsFromUrl($fileUrl);
+            $width = $imageDimensions['width'];
+            $height = $imageDimensions['height'];
+            return [
+                'width' => $width,
+                'height' => $height,
+                'duration' => 0,
+            ];
+        }
 
-//    /**
-//     * Get only video and audio file dimensions and duration from URL using FFMPEG.
-//     *
-//     * @param string $fileUrl
-//     */
-//    public static function getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl): array
-//    {
-//        $cmd = "ffmpeg -i {$fileUrl} 2>&1 | grep Duration";
-//        exec($cmd, $output);
-//
-//        $width = $height = $duration = 0;
-//        if (!empty($output)) {
-//            $line = $output[0];
-//            preg_match('/Duration: (.*?),/', $line, $matches);
-//            preg_match('/(\d+)x(\d+)/', $line, $matches);
-//            if (isset($matches[1])) {
-//                $duration = $matches[1];
-//            }
-//            if (isset($matches[1], $matches[2])) {
-//                $width = (int)$matches[1];
-//                $height = (int)$matches[2];
-//            }
-//        }
-//
-//        return [
-//            'width' => $width,
-//            'height' => $height,
-//            'duration' => $duration,
-//        ];
-//    }
+        if (MediaTypeEnum::VIDEO === $mediaType || MediaTypeEnum::AUDIO === $mediaType) {
+            $videoOrAudioMetaData = self::getVideoOrAudioMetaDataFromUrlUsingFFPROBE($fileUrl);
+            $width = $videoOrAudioMetaData['width'];
+            $height = $videoOrAudioMetaData['height'];
+            $duration = $videoOrAudioMetaData['duration'];
+            return [
+                'width' => $width,
+                'height' => $height,
+                'duration' => $duration,
+            ];
+        }
+
+        return [
+            'width' => 0,
+            'height' => 0,
+            'duration' => 0,
+        ];
+    }
+
+    public static function getImageDimensionsFromUrl(string $imageUrl): array
+    {
+        $width = $height = 0;
+
+        $imageInfo = getimagesize($imageUrl);
+
+        if (false !== $imageInfo) {
+            $width = $imageInfo[0];
+            $height = $imageInfo[1];
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+        ];
+    }
+
+    /**
+     * Get only video and audio file dimensions and duration from URL using FFMPEG.
+     *
+     * @param string $fileUrl
+     */
+    public static function getVideoOrAudioMetaDataFromUrlUsingFFPROBE($fileUrl): array
+    {
+        $cmd = "ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,duration -of json $fileUrl";
+        $output = shell_exec($cmd);
+        $metaData = json_decode($output, true);
+
+        $width = $height = $duration = 0;
+        if (!empty($metaData) && isset($metaData['streams'][0])) {
+            $videoInfo = $metaData['streams'][0];
+
+            $width = isset($videoInfo['width']) ? $videoInfo['width'] : 0;
+            $height = isset($videoInfo['height']) ? $videoInfo['height'] : 0;
+            $duration = isset($videoInfo['duration']) ? $videoInfo['duration'] : 0;
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+            'duration' => $duration,
+        ];
+    }
 
     public static function getMediaOriginalNameFromUrl(string $url): ?string
     {
