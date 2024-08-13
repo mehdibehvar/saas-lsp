@@ -42,7 +42,7 @@
             <a class="btn-circle transparent si-crosshair-r" data-tooltip="Focus mode"
                href="{{ safe_route('bpms.workflow.timeline', $workflow->type) }}"></a>
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
-                    onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
+                    onclick="toggleClass(this, '.board-list.toggle', 'active');$('form input[name=s]').focus()"></button>
         </div>
     </div>
     <div class="content bg-primary-13 p-2 pt-3">

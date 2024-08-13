@@ -9,8 +9,8 @@
     <div class="dash-content">
         <section class="transparent d-flex align-items-center">
             <h1 class="page-title text-center mt-5">پرداخت ناموفق</h1>
-            @isset($code)
-                <p class="alert bg-danger">{{ $code }}</p>
+            @isset($message)
+                <p class="alert bg-danger">{{ $message }}</p>
             @endisset
             <div class="col-6">
                 <div class="card padding-md align-items-center text-center py-5">

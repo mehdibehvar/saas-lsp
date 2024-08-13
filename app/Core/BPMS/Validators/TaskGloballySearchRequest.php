@@ -3,9 +3,9 @@
 namespace App\Core\BPMS\Validators;
 
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 
-class TaskGloballySearchValidator extends EntityValidator
+class TaskGloballySearchRequest extends BaseRequest
 {
     public function rules(): array
     {

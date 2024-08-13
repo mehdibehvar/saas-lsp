@@ -55,6 +55,7 @@ class FollowupController
 
         $priority                = $request->get('priority');
         $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
+        $task->owner_id          = $referId;
         $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
         $task->save();
 
