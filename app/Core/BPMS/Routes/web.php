@@ -122,11 +122,6 @@ Route::prefix('core/bpms/workflow/{task:id}/followup')
             ->name('store')
         ;
 
-        Route::post('refer', [FollowupController::class, 'refer'])
-            ->can('create', Followup::class)
-            ->name('refer')
-        ;
-
         Route::post('coupon', [FollowupController::class, 'coupon'])
             ->can('create', Followup::class)
             ->name('coupon')

@@ -16,6 +16,7 @@ class WorkflowResource extends JsonResource
             'id' => $this->resource->id,
             'name_en' => $this->resource->name_en,
             'name_fa' => $this->resource->name_fa,
+            'welcome_message' => $this->resource->welcome_message,
             'variables' => WorkflowVariablesResource::collection($this->resource->variables)
         ];
     }

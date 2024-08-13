@@ -40,6 +40,7 @@ use Illuminate\Support\Carbon;
  * @property int          $distribution_manager_id
  * @property string       $name_en
  * @property string       $name_fa
+ * @property string       $welcome_message
  * @property int          $max_duration               in seconds
  * @property int          $expiration_days
  * @property WorkflowType $type

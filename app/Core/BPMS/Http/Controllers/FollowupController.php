@@ -24,7 +24,6 @@ use App\Core\BPMS\Enums\FollowupChannel;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Http\Requests\CreateFollowupRequest;
-use App\Core\BPMS\Http\Requests\CreateReferFollowupRequest;
 use App\Core\BPMS\Mappers\FollowupMapper;
 use App\Core\BPMS\Notifications\FollowupNotification;
 use App\Core\BPMS\Services\CreateFollowup;
@@ -49,34 +48,13 @@ class FollowupController
         CreateFollowupRequest $request,
         CreateFollowup $createFollowup
     ) {
-        $followupData = FollowupMapper::requestMap($request, $task, Auth::user());
+        $referId = (int) $request->get('refer_to_id');
+        $type = $task->owner_id !== $referId ? FollowupType::Refer : FollowupType::Followup;
+        $followupData = FollowupMapper::requestMap($request, $task, Auth::user(), $type);
         $createFollowup->execute($followupData);
 
         $priority                = $request->get('priority');
         $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
-        $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
-        $task->save();
-
-        return JsonResponse::success(
-            trans('bpms::success-messages.followup_created')
-        );
-    }
-
-    public function refer(
-        Task $task,
-        CreateReferFollowupRequest $request,
-        CreateFollowup $createFollowup
-    ) {
-        $followupData = FollowupMapper::requestMap(
-            request: $request,
-            task: $task,
-            creator: Auth::user(),
-            type: FollowupType::Refer
-        );
-        $createFollowup->execute($followupData);
-
-        $task->priority          = $request->get('priority', $task->priority);
-        $task->owner_id          = OrNull::intOrNull($request->get('refer_to_id'));
         $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
         $task->save();
 

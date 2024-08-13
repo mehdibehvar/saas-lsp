@@ -14,6 +14,7 @@ class WorkflowDTO
     public bool $preventDuplicates = false;
     public bool $mergeFinalsInOneColumn = false;
     public bool $fixCallConflict = false;
+    public string $welcomeMessage = '';
 
     public function __construct(
         public readonly User $creator,

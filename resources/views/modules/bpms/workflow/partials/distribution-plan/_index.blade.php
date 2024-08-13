@@ -101,41 +101,7 @@
                 </div>
 
                 <div class="col-12 mt-4">
-                    <h4 class="mb-3">ساعات توزیع</h4>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="row text-secondary-70">
-                                <div class="col-lg-2"></div>
-                                <div class="col-lg-2">روز</div>
-                                <div class="col-lg-2">ساعت شروع</div>
-                                <div class="col-lg-2"></div>
-                                <div class="col-lg-2">ساعت پایان</div>
-                                <div class="col-lg-2"></div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            @foreach(['saturday' => 'شنبه', 'sunday' => 'یکشنبه', 'monday' => 'دوشنبه', 'tuesday' => 'سه شنبه', 'wednesday' => 'چهارشنبه', 'thursday' => 'پنج شنبه', 'friday' => 'جمعه'] as $name => $fa)
-                                <div class="row align-items-center mb-3">
-                                    <div class="col-lg-2"></div>
-                                    <div class="col-lg-2">
-                                        <input type="checkbox" name="distribution_plan[hours][{{ $name }}][status]"
-                                               id="{{ $name }}" value="1" {{ isset($distributionPlan['hours'][$name]['status']) && $distributionPlan['hours'][$name]['status'] == 1 ? 'checked' : '' }}>
-                                        <label for="{{ $name }}">{{ $fa }}</label>
-                                    </div>
-                                    <div class="col-lg-2">
-                                        <input type="number" name="distribution_plan[hours][{{ $name }}][start]"
-                                               value="{{ $distributionPlan['hours'][$name]['start'] ?? '' }}">
-                                    </div>
-                                    <div class="col-lg-2 text-center">...</div>
-                                    <div class="col-lg-2">
-                                        <input type="number" name="distribution_plan[hours][{{ $name }}][end]"
-                                               value="{{ $distributionPlan['hours'][$name]['end'] ?? '' }}">
-                                    </div>
-                                    <div class="col-lg-2"></div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
+                    <x-distribution-hours />
                 </div>
 
                 <div class="col-12 mb-5 d-flex">

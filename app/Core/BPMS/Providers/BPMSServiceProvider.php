@@ -8,7 +8,9 @@ use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\BPMS\View\BPMSSettingModule;
+use App\Core\BPMS\View\DistributionHours;
 use App\Core\Platform\View\SettingModules;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
 class BPMSServiceProvider extends ServiceProvider
@@ -30,6 +32,11 @@ class BPMSServiceProvider extends ServiceProvider
                 BacklogTasksDispatcher::class,
                 AbandonedTasksDispatcher::class,
                 RegisterTaskPaymentInfoCommand::class,
+            ]
+        );
+        Blade::components(
+            [
+                DistributionHours::class,
             ]
         );
 

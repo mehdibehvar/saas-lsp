@@ -1,6 +1,6 @@
-<form class="list-row-simple bg-secondary-7 m-0 user-file-form d-none"
+<form class="list-row-simple bg-secondary-7 m-0 user-file-form"
       method="POST" action="{{ safe_route('bpms.workflow.followup.store', $task->id) }}"
-      data-jsc="ajax-form" {{--data-after-success="refresh"--}} data-after-success="closure" data-fn="reloadCurrentTask">
+      data-jsc="ajax-form" data-after-success="refresh" {{--data-after-success="closure" data-fn="reloadCurrentTask"--}}>
     @csrf
     <input type="hidden" name="backurl" value="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
 
@@ -33,7 +33,7 @@
         <div class="col-12">
             <div class="row">
                 <div class="col-lg-4 col-xl-5 col-xxl-7 d-flex flex-column gap-1">
-                    <textarea name="result" placeholder="نتیجه پیگیری ..." id="result-textarea"></textarea>
+                    <textarea name="result" rows="3" placeholder="نتیجه پیگیری ..." id="result-textarea"></textarea>
                     <div class="d-flex flex-wrap gap-1">
                         <button type="button" class="btn-white xs si-replay-r" data-jsc="replace-value" data-target="#result-textarea" data-value=""></button>
                         <button type="button" class="btn-white xs" data-jsc="replace-value" data-target="#result-textarea" data-value="تماس گرفتم، پاسخگو نبودند">عدم پاسخگویی</button>
@@ -50,6 +50,15 @@
                                     @foreach($followupChannels as $case)
                                         <option value="{{ $case->value }}">{{ $case->toPersian() }}</option>
                                     @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-lg-12">
+                            <div class="input-group">
+                                <label>همکار</label>
+                                <select data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                                        name="refer_to_id" class="select2-template" data-template="users">
+                                    <option value="{{ $task->owner->id }}">{{ $task->owner->full_name }}</option>
                                 </select>
                             </div>
                         </div>
