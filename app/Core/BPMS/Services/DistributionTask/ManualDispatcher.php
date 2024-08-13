@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,21 +22,25 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DateRangeFinder;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\MostIdleTimeFinder;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\MostIdleOwnerFinder;
+use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
+use App\Core\BPMS\Utilities\UserIdentifier;
+use App\Core\User\Entities\User;
 
 class ManualDispatcher
 {
     public function __construct(
-        private readonly UpdateTaskOwner $updateTaskOwner,
-        private readonly MostIdleOwnerFinder $ownerFinder,
+        private readonly UpdateTaskOwner     $updateTaskOwner,
+        private readonly MostIdleOwnerFinder $mostIdleOwnerFinder,
+        private readonly MainOwnerFinder     $mainOwnerFinder,
     ) {
     }
 
     public function dispatch(
-        Task $task,
+        Task      $task,
         DateRange $dateRange,
-        array $availableOwnerIds
+        array     $availableOwnerIds
     ): void {
-        $owner      = $this->ownerFinder->find($dateRange, $availableOwnerIds);
+        $owner      = $this->findOwner($task, $dateRange, $availableOwnerIds);
         $plan       = $task->workflow->distribution_plan;
         $timeFinder = resolve(MostIdleTimeFinder::class, [
             'dateRangeSelector' => resolve(DateRangeFinder::class, [
@@ -47,5 +51,19 @@ class ManualDispatcher
         $nextFollowupDate = $timeFinder->find($owner, $dateRange);
 
         $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
+    }
+
+    private function findOwner(
+        Task      $task,
+        DateRange $dateRange,
+        array     $availableOwnerIds
+    ): User {
+        if (! $task->workflow->fix_call_conflict) {
+            return $this->mostIdleOwnerFinder->find($dateRange, $availableOwnerIds);
+        }
+        $userIdentifiers = UserIdentifier::fromTask($task);
+        $owner = $this->mainOwnerFinder->findOwner($userIdentifiers);
+
+        return $owner ?? $this->mostIdleOwnerFinder->find($dateRange, $availableOwnerIds);
     }
 }
