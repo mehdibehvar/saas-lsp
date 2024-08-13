@@ -20,15 +20,15 @@ namespace App\Core\Notify\Http\Controllers\API\V3\Admin;
 use App\Core\Notify\Http\Requests\V3\Admin\SmsCodeStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Admin\SmsCodeUpdateRequest;
 use App\Core\Notify\Http\Transformers\V3\Admin\SmsCodeTransformer;
-use App\Core\Notify\Repositories\SmsCodeRepository;
+use App\Core\Notify\Repositories\SmsCodeConfigRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
-class SmsCodeController extends BaseAdminAPIController
+class SmsCodeConfigController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(SmsCodeRepository::class), resolve(SmsCodeTransformer::class));
+        parent::__construct(resolve(SmsCodeConfigRepository::class), resolve(SmsCodeTransformer::class));
     }
 
     public function store(SmsCodeStoreRequest $request): JsonResponse

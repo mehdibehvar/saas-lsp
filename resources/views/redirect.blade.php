@@ -72,7 +72,7 @@
 <div>
     @php($webDevice = \App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice::WEB->value)
     @if($form === 'callback')
-        <h3 class="text-center {{$status === 1 ? 'green' : 'red'}}">{{$message}}</h3>
+        <h3 class="text-center {{$status === 1 ? 'green' : 'red'}}">{{$code}}</h3>
         <p class="text-center">در صورت منتقل نشدن به {{$device === $webDevice ? 'سایت' : 'اپلیکیشن'}}روی دکمه زیر کلیک کنید ...</p>
         @if($device === $webDevice)
             <button class="my-button" onclick="submitForm()" href="{{$action}}">بازگشت به سایت</button>

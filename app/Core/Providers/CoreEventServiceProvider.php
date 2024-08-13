@@ -17,10 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\Providers;
 
+use App\Core\BPMS\Listeners\GenerateSmsCodeTask;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
+use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
+use App\Core\Notify\Services\SmsCode\Listeners\SubmitUserResponse;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Events\AnswerCorrected;
@@ -51,24 +54,67 @@ use App\Providers\EventServiceProvider;
 class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        AnswerCorrected::class     => [UpdateAnswersheet::class],
-        AnswerStored::class        => [UpdateAnswersheet::class],
-        RateIsGiven::class         => [ApplyRateToEntityType::class],
-        PostCreated::class         => [CreateShortLink::class],
-        PostUpdated::class         => [CreateShortLink::class, UpdateShortLink::class],
-        ProductCreated::class      => [CreateShortLink::class],
-        ProductUpdated::class      => [CreateShortLink::class, UpdateShortLink::class],
-        CourseCreated::class       => [CreateShortLink::class],
-        CourseUpdated::class       => [CreateShortLink::class, UpdateShortLink::class],
-        HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class, CreateHookFileCache::class],
-        HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class, UpdateHookFileCache::class],
-        HookDownloadCreated::class => [SendDownloadHookFile::class],
+        AnswerCorrected::class     => [
+            UpdateAnswersheet::class,
+        ],
+        AnswerStored::class        => [
+            UpdateAnswersheet::class,
+        ],
+        RateIsGiven::class         => [
+            ApplyRateToEntityType::class,
+        ],
+        PostCreated::class         => [
+            CreateShortLink::class,
+        ],
+        PostUpdated::class         => [
+            CreateShortLink::class,
+            UpdateShortLink::class,
+        ],
+        ProductCreated::class      => [
+            CreateShortLink::class
+        ],
+        ProductUpdated::class      => [
+            CreateShortLink::class,
+            UpdateShortLink::class
+        ],
+        CourseCreated::class       => [
+            CreateShortLink::class
+        ],
+        CourseUpdated::class       => [
+            CreateShortLink::class,
+            UpdateShortLink::class,
+        ],
+        HookCreated::class         => [
+            CreateShortLink::class,
+            CreateShortLinkForHookFile::class,
+            CreateHookFileCache::class,
+        ],
+        HookUpdated::class         => [
+            ForceUpdateShortLink::class,
+            CreateShortLinkForHookFile::class,
+            UpdateHookFileCache::class,
+        ],
+        HookDownloadCreated::class => [
+            SendDownloadHookFile::class
+        ],
+        NewSmsCodeReceived::class  => [
+            //SubmitUserResponse::class,
+            GenerateSmsCodeTask::class,
+        ],
     ];
 
     protected $observers = [
-        User::class     => [UserObserver::class],
-        Answer::class   => [AnswerObserver::class],
-        Question::class => [QuestionObserver::class],
-        Brand::class    => [BrandObserver::class],
+        User::class     => [
+            UserObserver::class,
+        ],
+        Answer::class   => [
+            AnswerObserver::class,
+        ],
+        Question::class => [
+            QuestionObserver::class,
+        ],
+        Brand::class    => [
+            BrandObserver::class,
+        ],
     ];
 }

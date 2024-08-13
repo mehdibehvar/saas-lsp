@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,13 +18,13 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Notify\Repositories\SmsCodeRepository;
+use App\Core\Notify\Repositories\SmsCodeConfigRepository;
 use App\Core\Platform\Contracts\ModuleSettings;
 
 class BPMSSettingModule implements ModuleSettings
 {
     public function __construct(
-        private SmsCodeRepository $smsCodeRepository
+        private SmsCodeConfigRepository $smsCodeRepository
     ) {
     }
 
@@ -40,8 +40,9 @@ class BPMSSettingModule implements ModuleSettings
 
     public function content(): string
     {
-        $module = 'bpms';
+        $module   = 'bpms';
         $smsCodes = $this->smsCodeRepository
+            ->withCount(['smsCodes', 'tasks'])
             ->latest()
             ->get()
         ;

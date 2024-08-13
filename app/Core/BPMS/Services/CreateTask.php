@@ -45,7 +45,10 @@ class CreateTask
             $this->duplicateHandler($taskData, $duplicatedTask);
         }
 
-        $task = TaskMapper::entityMap(new Task(), $taskData);
+        $task = TaskMapper::entityMap(
+            task    : new Task(),
+            taskData: $taskData,
+        );
         $task->save();
 
         return $task;

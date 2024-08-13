@@ -15,20 +15,17 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Repositories;
+namespace App\Core\BPMS\Repositories;
 
-use App\Core\Notify\Entities\SmsCode;
+use App\Core\BPMS\Entities\SourceEntity;
 use App\Repositories\BaseRepository;
 
-class SmsCodeRepository extends BaseRepository
+class SourceEntityRepository extends BaseRepository
 {
-    protected $fieldSearchable = [
-        'id'   => '=',
-        'code' => 'in',
-    ];
+    protected $fieldSearchable = [];
 
     public function model()
     {
-        return SmsCode::class;
+        return SourceEntity::class;
     }
 }

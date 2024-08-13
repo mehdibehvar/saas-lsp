@@ -17,18 +17,22 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Requests\V3\Admin;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\Notify\Entities\SmsCodeConfig;
 use App\Http\Requests\BaseRequest;
+use App\Modules\LMS\Product\Entities\Product;
 
 class SmsCodeStoreRequest extends BaseRequest
 {
     public function rules()
     {
+        $lmsProductTable    = (new Product())->getTable();
+        $smsCodeConfigTable = (new SmsCodeConfig())->getTable();
+
         return [
-            'code'        => 'required|numeric|unique:notification_sms_codes',
+            'code'        => "required|numeric|unique:{$smsCodeConfigTable}",
             'description' => 'nullable|string|max:200',
-            'entity_id'   => 'required|exists:lms_products,id',
-            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+            'entity_id'   => "required|exists:{$lmsProductTable},id",
+            'entity_type' => "nullable|string|in:{$lmsProductTable}",
             'reply_text'  => 'required|string|max:300',
         ];
     }
