@@ -6,7 +6,6 @@ import PriorityTwoCard from "./PriorityTwoCard.vue";
 import { defineComponent, ref, onBeforeMount } from "vue";
 import { authApi } from "../../../utilities/apiPath";
 import { get } from "../../../utilities/httpClient/httpClient";
-import { createIframe } from "../../../utilities/common";
 import { URLS, expireDays } from "./useAuth";
 import PassCard from "./PassCard.vue";
 import RetriveCard from "./RetriveCard.vue";
@@ -14,6 +13,7 @@ import { useAuthStore } from "../../stores/authStore";
 import Cookies from "js-cookie";
 import ErrorMsg from "./common/ErrorMsg.vue";
 import '@assets/css/panel-auth.scss';
+
 defineComponent({
     components: {
         Loading,
@@ -28,7 +28,8 @@ const authStore = useAuthStore();
 ////refs////
 const isLoading = ref(false);
 const showErrorMsg = ref(false);
-const clientUrl = ref(URLS.CLIENT_URL)
+const clientUrl = ref(URLS.CLIENT_URL);
+
 const authSetting = ref({
     loginFields: {
         priority1: {
@@ -111,13 +112,13 @@ const setCurrentCard = (data) => {
 }
 
 onBeforeMount(() => {
-    const target = document.getElementById('app');
-    createIframe(target, clientUrl.value);
     getAuthSetting();
 });
+
 </script>
 
 <template>
+    <iframe :src="clientUrl" frameborder="0" id="client_iframe" width="1" height="1" sandbox="allow-scripts allow-same-origin"></iframe>
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-xxxl-4 col-xxl-5 col-xl-6 col-lg-7 col-md-9">

@@ -57,6 +57,12 @@ const handleGoToRetriveCard = () => {
     }
 }
 
+onMounted(() => {
+    if (inputRef.value) {
+        inputRef.value.focus();
+        // authField.value.classList.add('focus');
+    }
+});
 </script>
 
 <template>
