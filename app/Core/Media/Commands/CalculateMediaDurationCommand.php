@@ -42,7 +42,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 class CalculateMediaDurationCommand extends Command
 {
     private int $progress = 1;
-    private int $counts = 0;
+
+    private array $failedUrls = [];
 
     public function __construct(
         private readonly MediaService $mediaService
@@ -84,6 +85,10 @@ class CalculateMediaDurationCommand extends Command
 
         $this->withProgressBar($media, function (MediaLibrary $mediaRecord) {
             $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFPROBE($mediaRecord->full_path_url);
+            if ($metaData['duration'] === 0) {
+                $this->failedUrls[] = $mediaRecord->full_path_url;
+                dump($this->failedUrls);
+            }
             $mediaRecord->custom_properties = $metaData;
             $mediaRecord->save();
 
