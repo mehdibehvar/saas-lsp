@@ -1,6 +1,6 @@
 <div
     class="board-list-card task-item h-100
-    {{ $task->isDelayed() && !$task->state->position->isFinal() ? ' delayed ' : '' }}
+    {{ $task->is_delayed && !$task->state->position->isFinal() ? ' delayed ' : '' }}
     {{ $task->state->position->getUIClass() }}
     {{ $task->state->position->isFinal() ? ' collapsed' : '' }}"
     data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
@@ -63,7 +63,7 @@
                     {{ $task->last_followup_date ? nice_date($task->last_followup_date, '%d %B Y H:i') : '' }}
                 </span>
             @else
-                <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}"
+                <span class="{{ $task->is_delayed ? 'text-danger' : '' }}"
                       data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
                     {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
                 </span>
