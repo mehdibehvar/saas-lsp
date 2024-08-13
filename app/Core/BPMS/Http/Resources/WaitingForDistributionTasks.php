@@ -41,7 +41,7 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
             'entity_title'     => $this->resource->entity_title,
             'entity_thumbnail' => $this->getEntityThumbnail(),
             'entity_price'     => $this->resource->entity_price ?? '-',
-            'source'           => $this->getSource(),
+            'source'           => $this->resource->source?->title     ?? '-',
         ];
     }
 
@@ -58,18 +58,5 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
         };
 
         return $thumbnail ?? Vite::asset('resources/assets/img/logo-icon.svg');
-    }
-
-    private function getSource(): string
-    {
-        if (null === $this->resource->payload->source) {
-            return '-';
-        }
-
-        if (str_contains($this->resource->payload->source, 'landing')) {
-            return 'لندینگ دوره';
-        }
-
-        return $this->resource->payload->source;
     }
 }

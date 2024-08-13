@@ -24,7 +24,6 @@ class TaskPayloadObject implements Arrayable
     private array $additionalData = [];
 
     public function __construct(
-        public string $source,
         public ?string $timeToCall = null,
     ) {
     }
@@ -39,13 +38,6 @@ class TaskPayloadObject implements Arrayable
     public function get(string $key): mixed
     {
         return $this->additionalData[$key] ?? null;
-    }
-
-    public function setSource(string $source): self
-    {
-        $this->source = $source;
-
-        return $this;
     }
 
     public function setTimeToCall(?string $timeToCall): self
@@ -67,21 +59,22 @@ class TaskPayloadObject implements Arrayable
             return $this;
         }
 
-        foreach ($data as $key => $value) {
+        foreach (array_unique($data) as $key => $value) {
             $this->addItem($key, $value);
         }
 
         return $this;
     }
 
-    public function toArray()
+    public function toArray(): array
     {
-        return array_merge(
-            [
-                'source'     => $this->source,
-                'timeToCall' => $this->timeToCall,
-            ],
-            $this->additionalData
+        return array_unique(
+            array_merge(
+                [
+                    'timeToCall' => $this->timeToCall,
+                ],
+                $this->additionalData
+            )
         );
     }
 }

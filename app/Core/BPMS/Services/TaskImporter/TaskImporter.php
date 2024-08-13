@@ -26,6 +26,7 @@ use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\StoreSource;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportTaskValidator;
 use App\Core\General\Utilities\OrNull;
@@ -48,6 +49,7 @@ class TaskImporter
         private readonly Carbon $carbon,
         private readonly CreateTask $createTask,
         private readonly Dispatcher $dispatcher,
+        private readonly StoreSource $storeSource
     ) {
     }
 
@@ -144,8 +146,8 @@ class TaskImporter
         $taskData->description     = $record['description']             ?? $this->getDefaultDescription();
         $taskData->priority        = null !== $record['priority'] ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
         $taskData->variableValues  = $record['variable_values'] ?? null;
+        $taskData->sourceTitle     = 'ورودی اکسل';
         $taskData->payload
-            ->setSource($record['payload']['source'] ?? 'ثبت دستی')
             ->setTimeToCall($record['payload']['timeToCall'] ?? null)
             ->setOtherData($record['payload'] ?? [])
         ;

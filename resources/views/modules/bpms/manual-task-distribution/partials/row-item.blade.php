@@ -15,7 +15,9 @@
     <td class="text-center">
         <span class="t-subtitle">{{ $task->entity_price }}</span>
     </td>
-    <td class="text-center">{{ $task->source }}</td>
+    <td class="text-center">
+        <span class="mark">{{ $task->source }}</span>
+    </td>
     <td class="text-center">
         <button class="btn-circle xs si-trash transparent" data-jsc="modal#action-modal"
                 data-modal='{"action":"{{ route('bpms.workflow.task.delete', $task->id) }}","method":"delete","header":"حذف تسک","message":"آیا قصد دارید این تسک را حذف کنید؟","btn":"حذف"}'></button>
