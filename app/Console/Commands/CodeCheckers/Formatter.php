@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,122 +23,165 @@ use Utilities\DirectoriesHelper;
 
 class Formatter extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'code:run-formatters {fixAction=with-fix} {files?}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'code formatter';
+    protected $description = 'Code formatter';
 
-    /**
-     * list of all formatters commands.
-     *
-     * @var string[]
-     */
-    private $formatters = [
+    private array $formatters = [
         'vendor/bin/php-cs-fixer --config=standards/formatter/.php-cs-fixer.dist.php %s %s',
         'vendor/bin/phpcbf --standard=standards/formatter/slevomat_ruleset.xml --extensions=php --tab-width=4 -sp %s',
         'vendor/bin/phpcs --standard=standards/formatter/slevomat_ruleset.xml --extensions=php --tab-width=4 -sp %s',
     ];
 
-    private $retryLog = [];
+    private array $retryLog = [];
 
-    /**
-     * Create a new command instance.
-     */
     public function __construct()
     {
         parent::__construct();
     }
 
-    /**
-     * Execute the console command.
-     *
-     * @return mixed
-     */
-    public function handle(
-        DirectoriesHelper $directoriesHelper
-    ) {
+    public function handle(DirectoriesHelper $directoriesHelper)
+    {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 
-        $allDirs   = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
+        $directories = $this->getDirectoriesToCheck($directoriesHelper);
         $fixAction = $this->argument('fixAction') === 'with-fix' ? 'fix' : '';
 
-        foreach ($this->formatters as $linter) {
-            if (count(explode('%s', $linter)) > 2) {
-                $linter = sprintf($linter, $fixAction, '%s');
-            }
-            $this->info('run formatter: ' . $linter);
-            $command = base_path($linter);
-
-            $files       = $this->argument('files');
-            $errors = [];
-            if (!empty($files)) {
-                if (is_string($files)) {
-                    $files = [$files];
-                }
-
-                foreach ($files as $file) {
-                    $error = $this->runFormatter($file, $command);
-                    if (!is_null($error)) {
-                        $errors[] = $error;
-                    }
-                }
-            } else {
-                foreach ($allDirs as $dir) {
-                    $error = $this->runFormatter($dir, $command);
-                    if (!is_null($error)) {
-                        $errors[] = $error;
-                    }
-                }
-            }
-
-            // $this->info($process->getOutput());
-            if(!empty($errors)) {
-                $this->warn('We have '.count($errors) .' errors:');
-                $this->error(implode("\n - ", $errors));
-                return 1; // EXIT code 1
-            }
-            $this->info('--------------------------------------------------------------------------------------------');
-            $this->info('--------------------------------------------------------------------------------------------');
+        foreach ($this->formatters as $formatter) {
+            $this->runFormatterOnDirectories($formatter, $directories, $fixAction);
         }
     }
 
-    private function runFormatter($fileOrDirectory, $command): ?string
+    private function getDirectoriesToCheck(DirectoriesHelper $directoriesHelper): array
     {
-        $this->info(' ------ >>> run on: ' . $fileOrDirectory);
+        $files = $this->argument('files');
 
-        $formatterCommand = explode(' ', sprintf($command, $fileOrDirectory));
-
-        $process = new Process($formatterCommand);
-        $process->run();
-
-        if (!$process->isSuccessful()) {
-            if (strpos($command, 'phpcbf') !== false) {
-                $result = explode("\n", trim($process->getOutput()));
-                if ((int) substr(trim($result[8]), -1) === 0) {
-                    return null;
-                }
-            }
-
-            // throw new ProcessFailedException($process);
-            if(!isset($this->retryLog[$fileOrDirectory])) {
-                $this->retryLog[$fileOrDirectory] = $fileOrDirectory;
-                return $this->runFormatter($fileOrDirectory, $command);
-            }
-            $this->error($process->getOutput());
-
-            return $process->getOutput();
+        if (empty($files)) {
+            return $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
         }
 
-        return null;
+        return (array) $files;
+    }
+
+    private function runFormatterOnDirectories(
+        string $formatter,
+        array  $directories,
+        string $fixAction
+    ): void {
+        $formatterCommandTemplate = $this->prepareFormatterCommandTemplate($formatter, $fixAction);
+        $this->info('Running formatter: '.$formatterCommandTemplate);
+
+        $errors = [];
+
+        foreach ($directories as $directory) {
+            $error = $this->runFormatter($directory, $formatterCommandTemplate);
+            if ($error !== null) {
+                $errors[] = $error;
+            }
+        }
+
+        $this->handleErrors($errors);
+    }
+
+    private function prepareFormatterCommandTemplate(
+        string $formatter,
+        string $fixAction
+    ): string {
+        return count(explode('%s', $formatter)) > 2
+            ? sprintf($formatter, $fixAction, '%s')
+            : sprintf($formatter, '%s');
+    }
+
+    private function runFormatter(
+        string $fileOrDirectory,
+        string $commandTemplate
+    ): ?string {
+        $this->info(' ------ >>> Running on: '.$fileOrDirectory);
+
+        $command = $this->createProcessCommand($fileOrDirectory, $commandTemplate);
+        $process = new Process($command);
+        $process->run();
+
+        if ($process->isSuccessful()) {
+            return null;
+        }
+
+        return $this->handleFailedProcess(
+            $fileOrDirectory,
+            $commandTemplate,
+            $process
+        );
+    }
+
+    private function createProcessCommand(
+        string $fileOrDirectory,
+        string $commandTemplate
+    ): array {
+        return explode(' ', sprintf($commandTemplate, $fileOrDirectory));
+    }
+
+    private function handleFailedProcess(
+        string  $fileOrDirectory,
+        string  $commandTemplate,
+        Process $process
+    ): ?string {
+        if ($this->shouldRetryProcess($commandTemplate, $process)) {
+            return $this->retryProcess($fileOrDirectory, $commandTemplate);
+        }
+
+        $this->error($process->getOutput());
+
+        return $process->getOutput();
+    }
+
+    private function shouldRetryProcess(
+        string  $commandTemplate,
+        Process $process
+    ): bool {
+        return str_contains($commandTemplate, 'phpcbf')
+            && $this->isRetryable($process->getOutput());
+    }
+
+    private function isRetryable(string $output): bool
+    {
+        $result = explode("\n", trim($output));
+
+        return (int) substr(trim($result[8]), -1) !== 0;
+    }
+
+    private function retryProcess(string $fileOrDirectory, string $commandTemplate): ?string
+    {
+        if (isset($this->retryLog[$fileOrDirectory])) {
+            return null;
+        }
+
+        $this->retryLog[$fileOrDirectory] = $fileOrDirectory;
+
+        return $this->runFormatter($fileOrDirectory, $commandTemplate);
+    }
+
+    private function handleErrors(array $errors): void
+    {
+        if (empty($errors)) {
+            $this->info(str_repeat('-', 92));
+
+            return;
+        }
+
+        $this->warn('We have '.count($errors).' errors:');
+        $this->error(implode("\n - ", $errors));
+
+        $resp = $this->choice(
+            "We have an error! Do you want to continue?",
+            [
+                'y' => 'yes',
+                'n' => 'no',
+            ]
+        );
+
+        if ($resp === 'n') {
+            exit(parent::FAILURE);
+        }
     }
 }

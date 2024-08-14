@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,71 +24,71 @@ use Utilities\DirectoriesHelper;
 
 class ChurnChecker extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'code:churn-checker {files?}';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
     protected $description = 'Helps discover good candidates for refactoring';
 
-    /**
-     * Create a new command instance.
-     */
     public function __construct()
     {
         parent::__construct();
     }
 
-    /**
-     * Execute the console command.
-     *
-     * @return mixed
-     */
-    public function handle(
-        DirectoriesHelper $directoriesHelper
-    ) {
+    public function handle(DirectoriesHelper $directoriesHelper)
+    {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 
-        $dirs = $this->argument('files');
-        if (empty($dirs)) {
-            $dirs = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
-        }
+        $dirs = $this->getDirectoriesToCheck($directoriesHelper);
+        $commandTemplate = 'vendor/bin/churn run -c standards/churn.yml %s';
 
-        $cheker = 'vendor/bin/churn run -c standards/churn.yml %s';
-        $this->info('run formatter: ' . $cheker);
-        $command = base_path($cheker);
+        $this->info('Running churn checker with template: ' . $commandTemplate);
 
         foreach ($dirs as $dir) {
-            if (strpos('Docs', $dir) !== false) {
+            if ($this->shouldSkipDirectory($dir)) {
                 continue;
             }
 
-            $this->info(' ------ >>> run on: ' . $dir);
-
-            $formatterCommand = explode(' ', sprintf($command, $dir));
-
-            $process = new Process($formatterCommand);
-            $process->run();
-
-            if (! $process->isSuccessful()) {
-                $this->error('you need refactor some code!');
-                throw new ProcessFailedException($process);
-            }
-
-            $result = explode("\n", trim($process->getOutput()));
-            if (\count($result) > 8) {
-                $this->warn($process->getOutput());
-            }
+            $this->info('------ >>> Running on: ' . $dir);
+            $this->runChurnChecker($dir, $commandTemplate);
         }
 
         $this->info('Done');
+    }
+
+    private function getDirectoriesToCheck(DirectoriesHelper $directoriesHelper): array
+    {
+        $dirs = $this->argument('files');
+
+        if (empty($dirs)) {
+            return $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
+        }
+
+        return (array) $dirs;
+    }
+
+    private function shouldSkipDirectory(string $dir): bool
+    {
+        return str_contains($dir, 'Docs');
+    }
+
+    private function runChurnChecker(string $dir, string $commandTemplate): void
+    {
+        $command = explode(' ', sprintf(base_path($commandTemplate), $dir));
+        $process = new Process($command);
+        $process->run();
+
+        if (! $process->isSuccessful()) {
+            $this->error('You need to refactor some code!');
+            throw new ProcessFailedException($process);
+        }
+
+        $this->handleProcessOutput($process->getOutput());
+    }
+
+    private function handleProcessOutput(string $output): void
+    {
+        $result = explode("\n", trim($output));
+        if (count($result) > 8) {
+            $this->warn($output);
+        }
     }
 }
