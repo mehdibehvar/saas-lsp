@@ -23,6 +23,13 @@ document.addEventListener('DOMContentLoaded', function() {
             return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
         }
 
+        inPlayDisplayFormVideo.addEventListener('loadedmetadata', function() {
+            const startTime = this.getAttribute('data-start-time');
+            if (startTime) {
+                this.currentTime = parseFloat(startTime);
+            }
+        });
+
         inPlayDisplayFormVideo.addEventListener('timeupdate', function() {
             const currentTime = inPlayDisplayFormVideo.currentTime;
             inPlayDisplayFormTimeDisplayResult.textContent = formatTime(currentTime);

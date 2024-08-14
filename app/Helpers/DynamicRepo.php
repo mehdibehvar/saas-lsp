@@ -19,6 +19,15 @@ class DynamicRepo
         };
     }
 
+    public static function getModel(string $modelType, string $modelId = null)
+    {
+        if ($modelId) {
+            return self::get($modelType)->find($modelId);
+        }
+
+        return null;
+    }
+
     public static function getTitle(string $modelType, string $modelId = null)
     {
         $column = match($modelType) {

@@ -4,6 +4,7 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Http\Filters\AnswersheetFilter;
@@ -26,9 +27,10 @@ class AnswersheetController
             [$entityType, $entityId] = str($request->product_id)->explode(',')->toArray();
         }
 
-        $title = '';
-        if ($entityType) {
-            $title = DynamicRepo::getTitle($entityType, $entityId);
+        $title = EntitiesMap::toPersian($entityType);
+        if ($entityId) {
+            $entity = DynamicRepo::getModel($entityType, $entityId);
+            $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
         }
 
         if ($entityType === 'lms_product_items' && isset($entity)) {

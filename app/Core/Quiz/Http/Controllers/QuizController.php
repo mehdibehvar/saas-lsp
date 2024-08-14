@@ -4,6 +4,8 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;
@@ -51,7 +53,13 @@ class QuizController
         $entityType = $data['entity_type'];
         $entityId = $data['entity_id'] ?? null;
 
-        $title = DynamicRepo::getTitle($entityType, $entityId);
+        $title = EntitiesMap::toPersian($entityType);
+        $media = null;
+        if ($entityId) {
+            $entity = DynamicRepo::getModel($entityType, $entityId);
+            $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
+            $media = $entity->getFirstMedia(MediaCollectionEnum::VIDEO->value);
+        }
 
         if ($entityType === 'lms_product_items' && isset($entity)) {
             $productTitle = DynamicRepo::getTitle('lms_products', $entity->product_id);
@@ -77,7 +85,7 @@ class QuizController
 
         return WebResponse::view(
             'modules.core.quiz.form',
-            compact('quiz', 'questions', 'title')
+            compact('quiz', 'questions', 'title', 'media')
         );
     }
 
