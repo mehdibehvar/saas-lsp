@@ -572,6 +572,6 @@ return [
         'problem'               => 'مسئله',
         'issue'                 => 'موضوع',
         'attachment'            => 'فایل ضمیمه',
-        'next_followup_date'    => 'زمان پیگیری',
+        'next_followup_date'    => 'زمان پیگیری بعدی',
     ],
 ];
