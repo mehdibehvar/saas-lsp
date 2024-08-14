@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,212 +24,195 @@ use RecursiveIteratorIterator;
 
 class CodeCleanAndMetric extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'code:run-all-chekers-linters {for=diff} {path=./} {fixAction=with-fix} ';
+    protected $signature = 'code:run-all-checkers-linters {for=diff} {path=./} {fixAction=with-fix}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Run linters, formatter and php-metrix generator';
+    protected $description = 'Run linters, formatter, and PHP metrics generator';
 
-    /**
-     * Create a new command instance.
-     */
     public function __construct()
     {
         parent::__construct();
     }
 
-    /**
-     * Execute the console command.
-     *
-     * @return mixed
-     */
     public function handle()
     {
-        $files = [];
-        if ($this->argument('for') === 'diff') {
-            // Last changes
-            exec('git config --global --add safe.directory ' . base_path());
-            exec('git status --porcelain | sed s/^...//', $output);
+        $files = $this->getFilesToCheck();
 
-            if (count($output) === 0) {
-                // Last commit changes
-                exec('git diff --name-only HEAD HEAD~1', $output);
-            }
-            exec('git ls-files -d', $deletedFiles);
+        if (count($files) === 0) {
+            $this->error('No files found to check! You can change your command arguments.');
 
-            $files = array_diff($output, $deletedFiles);
-        } elseif ($this->argument('for') === 'path') {
-            $path = $this->argument('path');
-            if (strpos($path, base_path()) === false) {
-                $path = base_path($path);
-            }
-
-            if (is_file($path)) {
-                $files[] = $path;
-            } else {
-                $rii   = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($path));
-                $files = [];
-
-                foreach ($rii as $file) {
-                    if ($file->isDir()) {
-                        continue;
-                    }
-
-                    if ($file->getExtension() === 'php') {
-                        $files[] = $file->getPathname();
-                    }
-                }
-            }
-        } elseif (str_contains($this->argument('for'), 'lastcommit')) {
-            // Last commit changes
-            $headCnt = explode('lastcommit', $this->argument('for'))[1] ?? 1;
-            if ((int) $headCnt <= 0) {
-                $headCnt = 1;
-            }
-
-            exec('git diff --name-only HEAD HEAD~' . $headCnt, $output);
-            exec('git ls-files -d', $deletedFiles);
-
-            $files = array_diff($output, $deletedFiles);
-        } elseif (str_contains($this->argument('for'), 'lastmerge')) {
-            // Last commit changes
-            $headCnt = explode('lastmerge', $this->argument('for'))[1] ?? 1;
-            if ((int) $headCnt <= 0) {
-                $headCnt = 1;
-            }
-
-            exec('git diff --name-only HEAD $(git log --pretty=format:"%H" --merges -n ' . $headCnt . ')', $output);
-            exec('git ls-files -d', $deletedFiles);
-
-            $files = array_diff($output, $deletedFiles);
-        }
-        ini_set('memory_limit', '-1');
-        ini_set('max_execution_time', '0');
-
-        $this->info('start check and clean codes .......');
-
-        foreach ($files as $key => $value) {
-            $value = trim(explode('->', $value)[0]);
-
-            if (!file_exists($value)) {
-                unset($files[$key]);
-            } else if (Str::is('*.php', $value) === false) {
-                unset($files[$key]);
-            } elseif (
-                strpos($value, 'Console/Commands/CodeCheckers')
-                || strpos($value, 'ecs.php') !== false
-                || strpos($value, 'standards/') === 0
-            ) {
-                unset($files[$key]);
-            } else if (is_dir($value)) {
-                unset($files[$key]);
-            } else {
-                $files[$key] = $value;
-            }
-        }
-
-        if (count($files) == 0) {
-            $this->error('No files found to check! you can change your command args');
             return;
         }
 
-        $this->info(count($files) . ' file found to check...');
+        $this->info(count($files).' file(s) found to check...');
+        $this->runLinters($files);
+        $this->runModelMethodChecker($files);
+        $this->checkImports();
+        $this->runFormatters($files);
+        $this->runChurnChecker($files);
 
-        // $this->info('run install extensions');
-        // $this->call('install:extensions');
+        $this->info('success');
+    }
 
+    private function getFilesToCheck(): array
+    {
+        $files = [];
+
+        switch ($this->argument('for')) {
+            case 'diff':
+                $files = $this->getDiffFiles();
+                break;
+            case 'path':
+                $files = $this->getFilesFromPath($this->argument('path'));
+                break;
+            case (Str::startsWith($this->argument('for'), 'lastcommit')):
+                $headCnt = $this->getCommitOrMergeCount('lastcommit');
+                $files = $this->getFilesFromCommitDiff($headCnt);
+                break;
+            case (Str::startsWith($this->argument('for'), 'lastmerge')):
+                $headCnt = $this->getCommitOrMergeCount('lastmerge');
+                $files = $this->getFilesFromMergeDiff($headCnt);
+                break;
+        }
+
+        return $this->filterValidPhpFiles($files);
+    }
+
+    private function getDiffFiles(): array
+    {
+        exec('git config --global --add safe.directory '.base_path());
+        exec('git status --porcelain | sed s/^...//', $output);
+        if (count($output) === 0) {
+            exec('git diff --name-only HEAD HEAD~1', $output);
+        }
+        exec('git ls-files -d', $deletedFiles);
+
+        return array_diff($output, $deletedFiles);
+    }
+
+    private function getFilesFromPath(string $path): array
+    {
+        $absolutePath = ! str_contains($path, base_path()) ? base_path($path) : $path;
+        if (is_file($absolutePath)) {
+            return [$absolutePath];
+        }
+
+        $rii = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($absolutePath)
+        );
+        $files = [];
+        foreach ($rii as $file) {
+            if ($file->isDir() || $file->getExtension() !== 'php') {
+                continue;
+            }
+            $files[] = $file->getPathname();
+        }
+
+        return $files;
+    }
+
+    private function getCommitOrMergeCount(string $type): int
+    {
+        $count = explode($type, $this->argument('for'))[1] ?? 1;
+
+        return max(1, (int) $count);
+    }
+
+    private function getFilesFromCommitDiff(int $headCnt): array
+    {
+        exec('git diff --name-only HEAD HEAD~'.$headCnt, $output);
+        exec('git ls-files -d', $deletedFiles);
+
+        return array_diff($output, $deletedFiles);
+    }
+
+    private function getFilesFromMergeDiff(int $headCnt): array
+    {
+        exec(
+            'git diff --name-only HEAD $(git log --pretty=format:"%H" --merges -n '.$headCnt.')',
+            $output
+        );
+        exec('git ls-files -d', $deletedFiles);
+
+        return array_diff($output, $deletedFiles);
+    }
+
+    private function filterValidPhpFiles(array $files): array
+    {
+        return array_filter($files, function ($file) {
+            if (! file_exists($file) || is_dir($file)) {
+                return false;
+            }
+            if (Str::is('*.php', $file) === false) {
+                return false;
+            }
+            if (str_contains($file, 'Console/Commands/CodeCheckers')
+                || str_contains($file, 'ecs.php')
+                || str_starts_with($file, 'standards/')) {
+                return false;
+            }
+
+            return true;
+        });
+    }
+
+    private function runLinters(array $files): void
+    {
         $this->info('run all linters');
         $status = $this->call('code:run-linters', [
             'fixAction' => $this->argument('fixAction'),
-            'files'     => $files,
+            'files' => $files,
         ]);
+        $this->handleCommandStatus($status);
+    }
 
-        if ($status !== 0) {
-            $resp = $this->choice(
-                "we have error! do you want continue?",
-                [
-                    'y' => 'yes',
-                    'n' => 'no',
-                ]
-            );
-
-            if ($resp == 'n') {
-                return 1;
-            }
-        }
-
+    private function runModelMethodChecker(array $files): void
+    {
         $this->info('check model if exists: model-method:checker');
         $status = $this->call('model-method:checker', [
-            'files'     => $files,
+            'files' => $files,
         ]);
+        $this->handleCommandStatus($status);
+    }
 
-        if ($status !== 0) {
-            $resp = $this->choice(
-                "we have error! do you want continue?",
-                [
-                    'y' => 'yes',
-                    'n' => 'no',
-                ]
-            );
-
-            if ($resp == 'n') {
-                return 1;
-            }
-        }
-
+    private function checkImports(): void
+    {
         $this->info('check all imports: check:imports -w');
-        $status = $this->call('check:imports', [
-            '-w'
-        ]);
-        if ($status !== 0) {
-            $resp = $this->choice(
-                "we have error! do you want continue?",
-                [
-                    'y' => 'yes',
-                    'n' => 'no',
-                ]
-            );
+        $status = $this->call('check:imports', ['-w']);
+        $this->handleCommandStatus($status);
+    }
 
-            if ($resp == 'n') {
-                return 1;
-            }
-        }
-
+    private function runFormatters(array $files): void
+    {
         $this->info('run all formatters');
         $status = $this->call('code:run-formatters', [
             'fixAction' => $this->argument('fixAction'),
-            'files'     => $files,
-        ]);
-        if ($status !== 0) {
-            $resp = $this->choice(
-                "we have error! do you want continue?",
-                [
-                    'y' => 'yes',
-                    'n' => 'no',
-                ]
-            );
-
-            if ($resp == 'n') {
-                return 1;
-            }
-        }
-
-        $this->info('run churn checker:');
-        $this->call('code:churn-checker', [
             'files' => $files,
         ]);
+        $this->handleCommandStatus($status);
+    }
 
-        // $this->info('run php-metrix generatror');
-        // $this->call('run:php-metrix');
+    private function runChurnChecker(array $files): void
+    {
+        $this->info('run churn checker:');
+        $this->call('code:churn-checker', ['files' => $files]);
+    }
 
-        $this->info('success');
+    private function handleCommandStatus(int $status): void
+    {
+        if ($status === 0) {
+            return;
+        }
+
+        $resp = $this->choice(
+            "We have an error! Do you want to continue?",
+            [
+                'y' => 'yes',
+                'n' => 'no',
+            ]
+        );
+
+        if ($resp === 'n') {
+            exit(parent::FAILURE);
+        }
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,30 +23,14 @@ use Utilities\DirectoriesHelper;
 
 class Linter extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'code:run-linters {fixAction=with-fix} {files?}';
 
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'run all linters';
+    protected $description = 'Run all linters';
 
-    /**
-     * @var array linters list of all linters commands
-     */
-    private array $linters = [];
+    private array $linters;
 
-    private $retryLog = [];
+    private array $retryLog = [];
 
-    /**
-     * Create a new command instance.
-     */
     public function __construct()
     {
         parent::__construct();
@@ -65,75 +49,123 @@ class Linter extends Command
         ];
     }
 
-    /**
-     * Execute the console command.
-     *
-     * @return mixed
-     */
-    public function handle(
-        DirectoriesHelper $directoriesHelper
-    ) {
+    public function handle(DirectoriesHelper $directoriesHelper)
+    {
         ini_set('memory_limit', '-1');
 
-        $dirs = $this->argument('files');
-        if (empty($dirs)) {
-            $dirs = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
+        $dirs = $this->getDirectoriesToLint($directoriesHelper);
+        $fixAction = $this->getFixAction();
+
+        foreach ($this->linters as $linter) {
+            $this->runLinterOnDirectories($linter, $dirs, $fixAction);
         }
 
-        $fixAction   = $this->argument('fixAction') === 'with-fix' ? '--fix' : '';
-        $errors = [];
-
-        foreach ($this->linters as $index => $linter) {
-            $linter = str_replace('[[--fix]]', $fixAction, $linter);
-            $this->info('run linter: ' . $linter);
-
-            foreach ($dirs as $dir) {
-                if (strpos('Docs', $dir) !== false) {
-                    continue;
-                }
-
-                $error = $this->runLinter($dir, $linter);
-                if (!is_null($error)) {
-                    $errors[] = $error;
-                }
-            }
-
-            if (!empty($errors)) {
-                $this->warn('We have ' . count($errors) . ' errors:');
-                $this->error(implode("\n - ", $errors));
-                return parent::FAILURE; // EXIT code 1
-            }
-
-            $this->info('--------------------------------------------------------------------------------------------');
-            $this->info('--------------------------------------------------------------------------------------------');
-        }
-
-        $this->info('linters done');
+        $this->info('Linters completed successfully.');
     }
 
-    private function runLinter($fileOrDirectory, $linter): ?string
+    private function getDirectoriesToLint(DirectoriesHelper $directoriesHelper): array
+    {
+        $files = $this->argument('files');
+
+        if (empty($files)) {
+            return $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
+        }
+
+        return (array) $files;
+    }
+
+    private function getFixAction(): string
+    {
+        return $this->argument('fixAction') === 'with-fix' ? '--fix' : '';
+    }
+
+    private function runLinterOnDirectories(
+        string $linter,
+        array  $dirs,
+        string $fixAction
+    ): void {
+        $linterCommandTemplate = str_replace('[[--fix]]', $fixAction, $linter);
+        $this->info('Running linter: '.$linterCommandTemplate);
+
+        $errors = [];
+
+        foreach ($dirs as $dir) {
+            if ($this->shouldSkipDirectory($dir)) {
+                continue;
+            }
+
+            $error = $this->runLinter($dir, $linterCommandTemplate);
+            if ($error !== null) {
+                $errors[] = $error;
+            }
+        }
+
+        $this->handleErrors($errors);
+    }
+
+    private function shouldSkipDirectory(string $dir): bool
+    {
+        return str_contains($dir, 'Docs');
+    }
+
+    private function runLinter(string $fileOrDirectory, string $linter): ?string
     {
         // $fixConst = "find %s -type f -name '*.php' -not -path 'app/Docs/*' -not -path 'app/Console/*' -exec sed -i 's/const/const/g'  {} \\;";
+        $this->info(' ------ >>> Running on: '.$fileOrDirectory);
 
-        $this->info(' ------ >>> run on: ' . $fileOrDirectory);
-
-        // $fixConstCommand = [sprintf($fixConst, $fileOrDirectory)];
-        $linterCommand = explode(' ', sprintf($linter, $fileOrDirectory));
-
+        $linterCommand = $this->prepareLinterCommand($fileOrDirectory, $linter);
         $process = new Process($linterCommand);
         $process->run();
 
-        if (!$process->isSuccessful()) {
-            if (!isset($this->retryLog[$fileOrDirectory])) {
-                $this->retryLog[$fileOrDirectory] = $fileOrDirectory;
-                return $this->runLinter($fileOrDirectory, $linter);
-            }
-            $this->error($process->getOutput());
-
-            return $process->getOutput();
+        if (! $process->isSuccessful()) {
+            return $this->handleFailedProcess($fileOrDirectory, $linter, $process);
         }
 
-        unset($process, $fileOrDirectory, $fixConstProcess, $fixConstCommand, $linterCommand);
         return null;
+    }
+
+    private function prepareLinterCommand(string $fileOrDirectory, string $linter): array
+    {
+        // $fixConstCommand = [sprintf($fixConst, $fileOrDirectory)];
+        return explode(' ', sprintf($linter, $fileOrDirectory));
+    }
+
+    private function handleFailedProcess(
+        string  $fileOrDirectory,
+        string  $linter,
+        Process $process
+    ): ?string {
+        if (! isset($this->retryLog[$fileOrDirectory])) {
+            $this->retryLog[$fileOrDirectory] = true;
+
+            return $this->runLinter($fileOrDirectory, $linter);
+        }
+
+        $this->error($process->getOutput());
+
+        return $process->getOutput();
+    }
+
+    private function handleErrors(array $errors): void
+    {
+        if (empty($errors)) {
+            $this->info(str_repeat('-', 92));
+
+            return;
+        }
+        $this->warn('We have '.count($errors).' errors:');
+        $this->error(implode("\n - ", $errors));
+
+        $resp = $this->choice(
+            "We have an error! Do you want to continue?",
+            [
+                'y' => 'yes',
+                'n' => 'no',
+            ]
+        );
+
+        if ($resp === 'n') {
+            exit(parent::FAILURE);
+        }
     }
 }
