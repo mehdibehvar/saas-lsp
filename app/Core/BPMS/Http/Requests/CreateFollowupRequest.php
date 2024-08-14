@@ -44,8 +44,10 @@ class CreateFollowupRequest extends BaseRequest
     public function attributes(): array
     {
         return [
+            'success_probability' => 'احتمال موفقیت',
             'failureReason' => 'دلیل شکست',
             'refer_to_id' => 'همکار',
+            'result' => 'نتیجه پیگیری',
         ];
     }
 }
