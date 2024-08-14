@@ -6,7 +6,10 @@
             <i class="close si-cross-r"></i>
         </div>
         <div class="content">
-            <form class="row export-task-form update-live-form" >
+            <form class="row export-task-form update-live-form ajax-form"
+                  action="{{ safe_route('core.bpms.api.admin.v3.workflow-export.store') }}"
+                  method="post" data-jsc="ajax-form" data-after-success="refresh">
+                <input type="hidden" name="workflow_id" value="{{ $workflowId }}">
 
                 <div class="col-12">
                     <div class="input-group step">
@@ -14,19 +17,19 @@
                         <div class="d-flex align-items-center flex-wrap">
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="stage_lead">
+                                    <input type="checkbox" name="state[]" value="start">
                                     سر نخ
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="stage_negotiation">
+                                    <input type="checkbox" name="state[]" value="middle">
                                     در حال مذاکره
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="stage_success" value="true">
+                                    <input type="checkbox" name="state[]" value="final-success">
                                     موفق
                                 </label>
                             </span>
@@ -40,31 +43,31 @@
                         <div class="d-flex flex-wrap">
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" checked name="field_mobile">
+                                    <input type="checkbox" checked name="column[]" value="mobile" exculde="true">
                                     موبایل
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" checked name="field_username">
+                                    <input type="checkbox" checked name="column[]" value="full_name" exculde="true">
                                     نام کاربر
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="field_email">
+                                    <input type="checkbox" name="column[]" value="email" exculde="true">
                                     ایمیل
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" checked name="field_followup_count">
+                                    <input type="checkbox" checked name="column[]" value="followup_count" exculde="true">
                                     تعداد پیگیری
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="field_last_followup_date">
+                                    <input type="checkbox" name="column[]" value="last_followup_date" exculde="true">
                                     تاریخ آخرین پیگیری
                                 </label>
                             </span>
@@ -75,7 +78,7 @@
                 <div class="col-12">
                     <div class="input-group products">
                         <label>فیلتر محصول</label>
-                        <select name="products_filter" id="update-form-select2" multiple class="select2-standard"
+                        <select name="entity[]" id="update-form-select2" multiple class="select2-standard"
                             data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"
                             data-placeholder="همه محصولات (می تواند چند محصول انتخاب شود)">
                         </select>
@@ -85,19 +88,17 @@
                 <div class="col-12">
                     <div class="input-group align-items-center last-follow-up-date">
                         <label>بازه آخرین پیگیری</label>
-                            <input type="text" name="followup_start_date" class="datepicker  datepicker-start sm" placeholder="تاریخ شروع"
-                               >
-                            <input type="text" name="followup_end_date" class="datepicker datepicker-end sm" placeholder="تاریخ پایان"
-                               >
+                            <input type="text" name="followup_start_date" class="datepicker  datepicker-start sm" placeholder="تاریخ شروع">
+                            <input type="text" name="followup_end_date" class="datepicker datepicker-end sm" placeholder="تاریخ پایان">
                     </div>
                 </div>
                 
                 <div class="footer col-12 me-auto d-flex align-items-center">
                     <div class="text-primary gray p-2">
-                        <span class="update-target tasks-number">۱۲۳</span>
+                        <span class="update-target tasks-number">0</span>
                         <span>مورد</span>
                     </div>
-                    <button type="submit" class="btn-primary px-5 me-auto">
+                    <button class="btn-primary px-5 me-auto">
                         <span>دریافت خروجی</span><i class="si-arrow-left-r"></i>
                     </button>
                 </div>

@@ -11,9 +11,9 @@ use Illuminate\Http\JsonResponse;
 
 class TaskController extends BaseAdminAPIController
 {
-    public function __construct()
+    public function __construct(TaskRepository $repository, TaskTransformer $transformer)
     {
-        parent::__construct(resolve(TaskRepository::class), resolve(TaskTransformer::class));
+        parent::__construct($repository, $transformer);
     }
 
     /* // in base controller we have index method

@@ -21,6 +21,8 @@ use App\Core\Announcement\Entities\Announcement;
 use App\Core\Announcement\Policies\AnnouncementPolicy;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Policies\AttachmentPolicy;
+use App\Core\BPMS\Entities\WorkflowExport;
+use App\Core\BPMS\Policies\WorkflowExportPolicy;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Policies\MediaPolicy;
@@ -84,6 +86,7 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         WorkflowState::class => StatePolicy::class,
         ShortLink::class => ShortLinkPolicy::class,
         MediaEntityContract::class => MediaPolicy::class,
+        WorkflowExport::class => WorkflowExportPolicy::class,
     ];
 
     public function boot(): void

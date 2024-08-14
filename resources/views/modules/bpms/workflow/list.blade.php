@@ -34,9 +34,7 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @relativeInclude('partials._modal-export-task-info')
 @endsection
 @push('scripts')
-@include('Script::update-live-form')
 @include('Script::date-picker')
 @endpush

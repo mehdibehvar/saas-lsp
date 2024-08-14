@@ -180,6 +180,12 @@ class Kernel extends ConsoleKernel
             ->name('Monitoring delayed task')
             ->withoutOverlapping()
         ;
+
+        $schedule->call(static fn () => Artisan::call('workflow:excel_delete'))
+            ->everyTwoHours()
+            ->name('remove excel exported workflow task')
+            ->withoutOverlapping()
+        ;
     }
 
     /**

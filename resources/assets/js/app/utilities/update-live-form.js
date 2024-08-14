@@ -1,46 +1,32 @@
-import { publicApi } from "./apiPath.js";
-import { request } from "./httpClient/httpClient";
-import { endLoading, startLoading } from "./loading.js";
+import {publicApi} from "./apiPath.js";
+import {request} from "./httpClient/httpClient";
+import {endLoading, startLoading} from "./loading.js";
 
 $(function () {
     const updateTarget = $('.update-target');
-    const targetParent=updateTarget.parent()
+    const targetParent = updateTarget.parent()
     const updateTasksNumber = async (url, method) => {
+        const formPayload = document.querySelector('.update-live-form');
 
-        const selectedItems = $('#update-form-select2').select2('data');
+        const json = formDataToJson(formPayload);
 
-        const formPayload = $('.update-live-form').serializeArray();
-        const payload = {};
-        formPayload.forEach(item => {
-            if (item.name === 'products_filter') {
-                payload['products_filter'] = selectedItems.map((item => item.id));
-            } else {
-                payload[item.name] = item.value;
-            }
-        });
-
-        try {
-            startLoading(targetParent, 'spinner-right');
-            updateTarget.hide()
-            const response = await request(method, url, payload);
-            if (response.status) {
-                endLoading(targetParent, 'spinner-right');
-                updateTarget.show()
-                $('.tasks-number').text(response.data.tasknum);
-            } else {
-                endLoading(targetParent, 'spinner-right');
-                updateTarget.show()
-                toast(response.message.text, 'danger');
-            }
-        } catch (error) {
-            console.log(error);
-            throw Error("update live form error")
+        startLoading(targetParent, 'spinner-right');
+        updateTarget.hide()
+        const response = await request(method, url, json);
+        if (response.status) {
+            endLoading(targetParent, 'spinner-right');
+            updateTarget.show()
+            $('.tasks-number').text(response.data.result.count);
+        } else {
+            endLoading(targetParent, 'spinner-right');
+            updateTarget.show()
+            toast(response.message.text+'<br>'+response.errors.map(obj => obj.message).join('<br>'), 'danger');
         }
     }
     const triggerUpdate = () => {
         updateTasksNumber(publicApi.GETTASKSNUMBER, "post");
     };
-    $('.update-live-form input, .update-live-form select').on('change', triggerUpdate);
+    $('.update-live-form input:not([exculde="true"]), .update-live-form select:not([exculde="true"])').on('change', triggerUpdate);
 
     const observeGDateChange = (element) => {
         const observer = new MutationObserver((mutations) => {
@@ -51,10 +37,42 @@ $(function () {
             });
         });
 
-        observer.observe(element, { attributes: true });
+        observer.observe(element, {attributes: true});
     };
 
     $('.update-live-form .datepicker').each(function () {
         observeGDateChange(this);
     });
+
+    function update(data, keys, value) {
+        if (keys.length === 0) return value;
+
+        let key = keys.shift();
+
+        if (key === undefined || key === '') {
+            data = data || [];
+            key = data.length;
+        } else if (!isNaN(key)) {
+            key = +key;
+            data = data || [];
+        } else {
+            data = data || {};
+        }
+
+        data[key] = update(data[key], keys, value);
+        return data;
+    }
+
+    function formDataToJson(form) {
+        return Array.from((new FormData(form)).entries()).reduce((data, [field, value]) => {
+            let [_, prefix, keys] = field.match(/^([^\[]+)((?:\[[^\]]*\])*)/);
+
+            if (keys) {
+                keys = Array.from(keys.matchAll(/\[([^\]]*)\]/g), m => m[1]);
+                value = update(data[prefix], keys, value);
+            }
+            data[prefix] = value;
+            return data;
+        }, {});
+    }
 });
