@@ -5,7 +5,7 @@ namespace App\Core\Quiz\Http\Transformers;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Resources\BaseResourceTransformer;
 
-class QuizTransformer extends BaseResourceTransformer
+class QuizListTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
