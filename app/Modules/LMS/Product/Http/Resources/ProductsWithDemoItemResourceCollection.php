@@ -56,6 +56,7 @@ class ProductsWithDemoItemResourceCollection extends JsonResource
             'icon_single_color' => $this->icon_single_color,
             'published_demo_items' => ProductItemResourceCollection::collection($this->publishedDemoItems),
             'community' => $product['community'] ?? null,
+            'banner_url' => $this->banner_url,
         ];
     }
 
