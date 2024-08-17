@@ -174,6 +174,12 @@ class Kernel extends ConsoleKernel
                 ->withoutOverlapping()
             ;
         }
+
+        $schedule->call(static fn () => Artisan::call('task:delayed-monitoring'))
+            ->everyThirtyMinutes()
+            ->name('Monitoring delayed task')
+            ->withoutOverlapping()
+        ;
     }
 
     /**

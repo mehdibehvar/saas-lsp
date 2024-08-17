@@ -23,15 +23,18 @@ use Kavenegar\KavenegarApi;
 class KavenegarStrategy implements SmsStrategy
 {
     private KavenegarApi $api;
+
     private string $apiKey;
+
     private string $senderNumber;
+
     private string $templateToken;
 
     public function __construct()
     {
-        $this->apiKey        = config('services.sms.api_key') ?? '';
-        $this->senderNumber  = config('services.sms.sender');
-        $this->templateToken = config('services.sms.pattern');
+        $this->apiKey        = config('services.sms.api_key', '');
+        $this->senderNumber  = config('services.sms.sender', '');
+        $this->templateToken = config('services.sms.pattern', '');
         $this->api           = new KavenegarApi($this->apiKey);
     }
 

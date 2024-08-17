@@ -201,12 +201,12 @@ Route::prefix('core/bpms/variable/{workflow:id}')
 Route::prefix('core/bpms/state/{workflow:id}')
     ->name('bpms.state.')
     ->group(static function (): void {
-        Route::post('add', [WorkflowStateController::class, 'createOrUpdate'])
+        Route::post('add', [WorkflowStateController::class, 'create'])
             ->can('update', Workflow::class . ',workflow')
             ->name('store')
         ;
 
-        Route::post('{state:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
+        Route::post('{state:id}/edit', [WorkflowStateController::class, 'update'])
             ->can('update', Workflow::class . ',workflow')
             ->name('update')
         ;

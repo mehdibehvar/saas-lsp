@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Providers;
 
 use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
 use App\Core\BPMS\Commands\BacklogTasksDispatcher;
+use App\Core\BPMS\Commands\DelayedTaskMonitoringCommand;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
@@ -47,6 +48,7 @@ class BPMSServiceProvider extends ServiceProvider
                 BacklogTasksDispatcher::class,
                 AbandonedTasksDispatcher::class,
                 RegisterTaskPaymentInfoCommand::class,
+                DelayedTaskMonitoringCommand::class,
             ]
         );
         Blade::components(

@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Database\Factories;
 
 use App\Core\BPMS\Entities\Workflow;
@@ -15,11 +30,11 @@ class WorkflowFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'type' => $this->faker->randomElement(WorkflowType::cases())->value,
-            'name_en' => $this->faker->realText(rand(25, 45)),
-            'name_fa' => $fakerFa->realText(rand(25, 45)),
-            'max_duration' => rand(1, 9) * 60 * 60,
+            'type'            => $this->faker->randomElement(WorkflowType::cases())->value,
+            'name_en'         => $this->faker->realText(random_int(25, 45)),
+            'name_fa'         => $fakerFa->realText(random_int(25, 45)),
+            'max_duration'    => random_int(1, 9) * 60 * 60,
+            'welcome_message' => $this->faker->realText(random_int(25, 45)),
         ];
     }
 }
-

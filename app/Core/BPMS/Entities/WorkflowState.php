@@ -19,34 +19,41 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
+use App\Core\BPMS\Enums\DelayedActionType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\Notify\Traits\HasEventNotification;
+use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property int                          $id
- * @property int                          $workflow_id
- * @property int                          $max_duration            in seconds
- * @property string                       $name_en
- * @property string                       $name_fa
- * @property string                       $docs
- * @property int                          $order
- * @property StatePosition                $position
- * @property array                        $payload
- * @property array                        $allowed_owners
- * @property array                        $failure_reasons
- * @property bool                         $is_active
- * @property bool                         $has_success_probability
- * @property Carbon                       $deleted_at
- * @property Carbon                       $created_at
- * @property Carbon                       $updated_at
+ * @property int                $id
+ * @property int                $workflow_id
+ * @property int                $max_duration            in seconds
+ * @property string             $name_en
+ * @property string             $name_fa
+ * @property string             $docs
+ * @property int                $order
+ * @property int                $max_delayed             in seconds
+ * @property ?DelayedActionType $delayed_action_type
+ * @property StatePosition      $position
+ * @property array              $payload
+ * @property array              $allowed_owners
+ * @property array              $failure_reasons
+ * @property bool               $is_active
+ * @property bool               $has_success_probability
+ *
+ * Dates
+ * @property Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ *
+ * Relations
  * @property Workflow                     $workflow
  * @property Collection<Task>             $tasks
  * @property Collection<WorkflowVariable> $variables
@@ -54,8 +61,8 @@ use Illuminate\Support\Carbon;
 class WorkflowState extends BaseModel
 {
     use HasAutoAction;
-    use HasFactory;
     use HasEventNotification;
+    use HasFactory;
     use SoftDeletes;
 
     protected $table = 'bpms_workflow_states';
@@ -64,21 +71,13 @@ class WorkflowState extends BaseModel
 
     protected $casts = [
         'position'                => StatePosition::class,
+        'delayed_action_type'     => DelayedActionType::class,
         'payload'                 => 'array',
         'allowed_owners'          => 'array',
         'failure_reasons'         => 'array',
         'has_success_probability' => 'boolean',
         'is_active'               => 'boolean',
     ];
-
-    public function nextOrder()
-    {
-        $lastOrder = self::query()->where('workflow_id', '=', $this->workflow_id)
-            ->orderByDesc('order')->first()?->order
-        ;
-
-        return $lastOrder ? ++$lastOrder : 1;
-    }
 
     public function getAllowedOwners(?Collection $positions = null)
     {
@@ -113,7 +112,7 @@ class WorkflowState extends BaseModel
         return $this->hasMany(WorkflowVariable::class, 'state_id');
     }
 
-    protected static function newFactory()
+    protected static function newFactory(): WorkflowStateFactory
     {
         return WorkflowStateFactory::new();
     }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,6 +26,8 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\CreateFollowup;
+use App\Core\BPMS\Services\ReferTaskToManager;
+use App\Core\BPMS\Services\ReferTaskToSystem;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -42,8 +44,10 @@ use Illuminate\Support\Facades\Log;
 class RegisterTaskPaymentInfo implements ShouldQueue
 {
     public function __construct(
-        private TaskRepository $taskRepository,
-        private CreateFollowup $createFollowup
+        private readonly TaskRepository     $taskRepository,
+        private readonly CreateFollowup     $createFollowup,
+        private readonly ReferTaskToManager $referTaskToManager,
+        private readonly ReferTaskToSystem  $referTaskToSystem
     ) {
     }
 
@@ -58,8 +62,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         /** @var Payment $payment */
         $payment = $cart->payments()
             ->where('status', '=', PaymentStatus::PAID)
-            ->first()
-        ;
+            ->first();
 
         if (null === $payment || CartStatus::PAID !== $cart->status) {
             return;
@@ -98,8 +101,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
             ->whereHas('workflow', static function (Builder $query): void {
                 $query->where('type', '=', WorkflowType::Sale);
             })
-            ->get()
-        ;
+            ->get();
     }
 
     private function getPrimaryTaskAndDeleteDuplicateTasks(Collection $tasks): Task
@@ -117,7 +119,7 @@ class RegisterTaskPaymentInfo implements ShouldQueue
 
     private function deleteDuplicateTask(Task $duplicatedTask, Task $primaryTask): void
     {
-        $followupDTO                                 = new FollowupDTO($primaryTask, FollowupType::AutoAction);
+        $followupDTO = new FollowupDTO($primaryTask, FollowupType::AutoAction);
         $followupDTO->payload->duplicatedRequestData = array_filter(
             TaskUtility::toArray($duplicatedTask)
         );
@@ -141,7 +143,16 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         }
 
         $this->taskToUnderReview($primaryTask, trans('bpms::task-payment-info.multiple_tasks_description'));
-        $this->referTaskToManager($primaryTask, $finalSuccessState);
+        $this->referTaskToManager->refer(
+            $primaryTask,
+            trans(
+                'bpms::task-payment-info.refer_under_review_task_to_manager',
+                [
+                    'owner' => $primaryTask->workflow->manager->full_name,
+                ]
+            ),
+            $finalSuccessState,
+        );
         $this->updateTaskStateToSucceed($primaryTask, $finalSuccessState, $payment);
     }
 
@@ -150,13 +161,12 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         return WorkflowState::query()
             ->where('workflow_id', '=', $task->workflow_id)
             ->where('position', '=', StatePosition::FinalSuccess)
-            ->first()
-        ;
+            ->first();
     }
 
     private function taskToUnderReview(Task $task, string $description): void
     {
-        $followupDTO         = new FollowupDTO($task, FollowupType::AutoAction);
+        $followupDTO = new FollowupDTO($task, FollowupType::AutoAction);
         $followupDTO->result = $description;
         $this->createFollowup->execute($followupDTO);
 
@@ -164,35 +174,20 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         $task->save();
     }
 
-    private function referTaskToManager(Task $task, WorkflowState $finalSuccessState): void
-    {
-        $followupDTO            = new FollowupDTO($task, FollowupType::Refer);
-        $followupDTO->referToId = $task->workflow->workflow_manager;
-        $followupDTO->result    = sprintf(
-            trans('bpms::task-payment-info.refer_under_review_task_to_manager'),
-            $task->workflow->manager->full_name
-        );
-        $followupDTO->stateId = $finalSuccessState->id;
-        $this->createFollowup->execute($followupDTO);
-
-        $task->owner_id = $task->workflow->workflow_manager;
-        $task->save();
-    }
-
     private function updateTaskStateToSucceed(Task $task, WorkflowState $finalSuccessState, Payment $payment): void
     {
-        $followupDTO          = new FollowupDTO($task, FollowupType::AutoAction);
-        $followupDTO->result  = trans('bpms::task-payment-info.task_success_description');
+        $followupDTO = new FollowupDTO($task, FollowupType::AutoAction);
+        $followupDTO->result = trans('bpms::task-payment-info.task_success_description');
         $followupDTO->stateId = $finalSuccessState->id;
         $this->createFollowup->execute($followupDTO);
 
         $task->update([
-            'payment_id'             => $payment->id,
-            'paid_at'                => $payment->verified_at,
-            'income'                 => $payment->amount,
-            'state_id'               => $finalSuccessState->id                     ?? $task->state_id,
-            'current_state_position' => $finalSuccessState->position ?? $task->current_state_position,
-        ]);
+                          'payment_id' => $payment->id,
+                          'paid_at' => $payment->verified_at,
+                          'income' => $payment->amount,
+                          'state_id' => $finalSuccessState->id ?? $task->state_id,
+                          'current_state_position' => $finalSuccessState->position ?? $task->current_state_position,
+                      ]);
     }
 
     private function handleSingleTask(Task $task, Payment $payment): void
@@ -211,37 +206,35 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         $ownerFollowups = $task->followups->whereNotNull('created_by');
 
         if (0 === $ownerFollowups->count()) {
-            $this->referTaskToSystem(
+            $this->referTaskToSystem->refer(
                 $task,
+                trans('bpms::task-payment-info.single_task_no_followup_description'),
                 $finalSuccessState,
-                trans('bpms::task-payment-info.single_task_no_followup_description')
             );
         } elseif ($task->state->position->isFinalFailed()) {
-            $this->referTaskToSystem(
+            $this->referTaskToSystem->refer(
                 $task,
+                trans('bpms::task-payment-info.single_task_final_failed_description'),
                 $finalSuccessState,
-                trans('bpms::task-payment-info.single_task_final_failed_description')
             );
         } elseif ($ownerFollowups->groupBy('created_by')->count() > 1) {
             $this->taskToUnderReview(
                 $task,
                 trans('bpms::task-payment-info.single_task_multiple_employees_description')
             );
-            $this->referTaskToManager($task, $finalSuccessState);
+            $this->referTaskToManager->refer(
+                $task,
+                trans(
+                    'bpms::task-payment-info.refer_under_review_task_to_manager',
+                    [
+                        'owner' => $task->workflow->manager->full_name,
+                    ]
+                ),
+                $finalSuccessState,
+            );
         }
         $this->updateTaskStateToSucceed($task, $finalSuccessState, $payment);
 
         DB::commit();
-    }
-
-    private function referTaskToSystem(Task $task, WorkflowState $finalSuccessState, string $description): void
-    {
-        $followupDTO          = new FollowupDTO($task, FollowupType::Refer);
-        $followupDTO->result  = $description;
-        $followupDTO->stateId = $finalSuccessState->id;
-        $this->createFollowup->execute($followupDTO);
-
-        $task->owner_id = null;
-        $task->save();
     }
 }
