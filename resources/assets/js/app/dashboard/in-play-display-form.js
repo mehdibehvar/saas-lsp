@@ -38,21 +38,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
         inPlayDisplayFormSwitchElement.addEventListener('change', function() {
             const isChecked = inPlayDisplayFormSwitchElement.checked;
-            displayElement.classList.toggle('primary', isChecked);
-            displayElement.classList.toggle('secondary', !isChecked);
-            inPlayDisplayFormBadgeElement.classList.toggle('badge-primary', isChecked);
-            inPlayDisplayFormBadgeElement.classList.toggle('badge-secondary-light', !isChecked);
-
-            if (isChecked) {
-                inPlayDisplayFormVideo.controls = true;
-            } else {
-                inPlayDisplayFormVideo.controls = false;
-                inPlayDisplayFormVideo.pause();
-            }
+            inPlayDisplayUpdate(isChecked)
         });
 
         // Initial state: disable video controls
-        inPlayDisplayFormVideo.controls = false;
+        inPlayDisplayUpdate(inPlayDisplayFormSwitchElement.checked)
 
         // Check if the video is playing when trying to close the modal
         if (closeButton) {
@@ -78,6 +68,20 @@ document.addEventListener('DOMContentLoaded', function() {
             });
 
             observer.observe(modalElement, { attributes: true });
+        }
+
+        function inPlayDisplayUpdate(isChecked) {
+            displayElement.classList.toggle('primary', isChecked);
+            displayElement.classList.toggle('secondary', !isChecked);
+            inPlayDisplayFormBadgeElement.classList.toggle('badge-primary', isChecked);
+            inPlayDisplayFormBadgeElement.classList.toggle('badge-secondary-light', !isChecked);
+
+            if (isChecked) {
+                inPlayDisplayFormVideo.controls = true;
+            } else {
+                inPlayDisplayFormVideo.controls = false;
+                inPlayDisplayFormVideo.pause();
+            }
         }
     });
 });

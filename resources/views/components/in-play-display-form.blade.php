@@ -7,7 +7,7 @@
     </video>
     <div class="footer px-2 pb-2">
         <label>
-            <input type="checkbox" class="switch">
+            <input type="checkbox" class="switch" {{ isset($question->payload['inplay_second']) ? 'checked' : '' }}>
             نمایش در حین پخش
         </label>
         <span class="badge-secondary-light sm rounded ltr badge">
