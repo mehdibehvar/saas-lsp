@@ -174,19 +174,19 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             $attachmentsData = new MoveAttachmentCommandCollectionDTO(...array_filter($attachments));
             $this->moveLMSProductFiles($lmsProduct, $attachmentsData, $clearMedia);
         });
-        $galleryImages = GalleryImage::query()->whereNotNull('attachment_id')->get();
-        $this->counts += $galleryImages->count();
-        $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$galleryImages->map(function ($galleryImage) {
-            return new MoveAttachmentCommandDTO(
-                url: $galleryImage->full_url,
-                title: $galleryImage->title,
-                userId: $galleryImage->created_by
-            );
-        })->toArray());
-
-        $galleryImages->each(function ($galleryImage) use ($clearMedia, $attachmentsData) {
-            $this->moveFiles($galleryImage->id, $galleryImage->getTable(), $attachmentsData, $clearMedia);
-        });
+//        $galleryImages = GalleryImage::query()->whereNotNull('attachment_id')->get();
+//        $this->counts += $galleryImages->count();
+//        $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$galleryImages->map(function ($galleryImage) {
+//            return new MoveAttachmentCommandDTO(
+//                url: $galleryImage->full_url,
+//                title: $galleryImage->title,
+//                userId: $galleryImage->created_by
+//            );
+//        })->toArray());
+//
+//        $galleryImages->each(function ($galleryImage) use ($clearMedia, $attachmentsData) {
+//            $this->moveFiles($galleryImage->id, $galleryImage->getTable(), $attachmentsData, $clearMedia);
+//        });
 
         $this->info('Finished.');
     }
