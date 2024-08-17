@@ -34,7 +34,6 @@ class TerminologyPostsMostUsedTagsCriteria implements CriteriaInterface
                 },
             ])
             ->orderBy('posts_count', 'desc')
-            ->limit(7)
-        ;
+            ->limit(7);
     }
 }
