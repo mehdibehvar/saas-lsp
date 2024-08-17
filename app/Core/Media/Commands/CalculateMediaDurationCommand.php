@@ -92,7 +92,7 @@ class CalculateMediaDurationCommand extends Command
             $mediaRecord->custom_properties = $metaData;
             $mediaRecord->save();
 
-            if ($mediaRecord->model_type === (new ProductItem())->getMorphClass()) {
+            if ($mediaRecord->model_type === (new ProductItem())->getMorphClass() && $mediaRecord->model) {
                 UpdateVideoDurationJob::dispatch($mediaRecord->model);
             }
         });

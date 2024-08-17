@@ -77,7 +77,7 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
     {
         $baseURL = config('filesystems.disks.s3.url');
         $bucket = config('filesystems.disks.s3.bucket');
-        return "$baseURL/$bucket/{$this->getPath()}";
+        return "$baseURL/$bucket/{$this->path}";
     }
 
 
