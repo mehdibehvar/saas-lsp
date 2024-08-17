@@ -331,11 +331,26 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     private function getValidFullUrl(string $url): string
     {
         if (is_valid_url($url) || isset(parse_url($url)['scheme'])) {
-            $urlEncoded = urlencode($url);
+            $validUrl = $url;
         } else {
-            $urlEncoded = urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
+            $validUrl = rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/');
         }
 
+        // Some url in core_attachments database encoded more than 2 times, we need to get raw url and then encode it
+        while ($this->isUrlEncoded($validUrl)) {
+            $validUrl = urldecode($validUrl);
+        }
+        $urlEncoded = urlencode($validUrl);
+
         return str_replace(['%3A', '%2F'], [':', '/'], $urlEncoded);
+    }
+
+    private function isUrlEncoded($string): bool
+    {
+        // Decode the string
+        $decoded = urldecode($string);
+
+        // Check if the string changes after decoding
+        return $string !== $decoded || rawurlencode($decoded) === $string;
     }
 }
