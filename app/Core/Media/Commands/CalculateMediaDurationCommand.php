@@ -41,16 +41,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class CalculateMediaDurationCommand extends Command
 {
-    private int $progress = 1;
-
     private array $failedUrls = [];
-
-    public function __construct(
-        private readonly MediaService $mediaService
-    )
-    {
-        parent::__construct();
-    }
 
     /**
      * The name and signature of the console command.
@@ -87,7 +78,6 @@ class CalculateMediaDurationCommand extends Command
             $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFPROBE($mediaRecord->full_path_url);
             if ($metaData['duration'] === 0) {
                 $this->failedUrls[] = $mediaRecord->full_path_url;
-                dump($this->failedUrls);
             }
             $mediaRecord->custom_properties = $metaData;
             $mediaRecord->save();
@@ -96,5 +86,7 @@ class CalculateMediaDurationCommand extends Command
                 UpdateVideoDurationJob::dispatch($mediaRecord->model);
             }
         });
+
+        dump($this->failedUrls);
     }
 }
