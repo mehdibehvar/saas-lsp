@@ -336,6 +336,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             $validUrl = rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/');
         }
 
+        // Some url in core_attachments database encoded more than 2 times, we need to get raw url and then encode it
         while ($this->isUrlEncoded($validUrl)) {
             $validUrl = urldecode($validUrl);
         }
