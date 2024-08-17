@@ -18,6 +18,7 @@ declare(strict_types = 1);
 use App\Modules\CMS\Http\Controllers\API\V3\Client\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\PostController;
+use App\Modules\CMS\Http\Controllers\API\V3\Client\TerminologyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('post')->name('post.')->group(static function (): void {
@@ -34,4 +35,10 @@ Route::prefix('hook')->name('hook.')->group(static function (): void {
 
 Route::prefix('hook-download')->name('hook-download.')->group(static function (): void {
     Route::post('/{id}', [HookDownloadController::class, 'store'])->name('store');
+});
+
+Route::prefix('terminology')->name('terminology.')->group(static function (): void {
+    Route::get('/', [TerminologyController::class, 'index'])->name('index');
+    Route::get('/count', [TerminologyController::class, 'terminologyPostsCount'])->name('count');
+    Route::get('/tags', [TerminologyController::class, 'mostUsedTerminologyPostsTags'])->name('tags');
 });
