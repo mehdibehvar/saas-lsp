@@ -22,13 +22,8 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 
 class TerminologyPostsMostUsedTagsCriteria implements CriteriaInterface
 {
-    public function __construct()
-    {
-    }
-
     public function apply($model, RepositoryInterface $repository)
     {
-        //        if(null()) return  $model;
         return $model
             ->where([
                 'type' => 'tag',
