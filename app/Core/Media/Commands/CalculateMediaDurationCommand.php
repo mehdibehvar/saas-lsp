@@ -41,15 +41,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class CalculateMediaDurationCommand extends Command
 {
-    private int $progress = 1;
-    private int $counts = 0;
-
-    public function __construct(
-        private readonly MediaService $mediaService
-    )
-    {
-        parent::__construct();
-    }
+    private array $failedUrls = [];
 
     /**
      * The name and signature of the console command.
@@ -73,23 +65,28 @@ class CalculateMediaDurationCommand extends Command
      */
     public function handle()
     {
-//        $media = MediaLibrary::query()
-//            ->whereIn('collection_name', [
-//                MediaCollectionEnum::VIDEOS->value,
-//                MediaCollectionEnum::VIDEO->value
-//            ])
-//            ->where('custom_properties->duration', 0)
-//            ->orderByDesc('id')
-//            ->get();
-//
-//        $this->withProgressBar($media, function (MediaLibrary $mediaRecord) {
-//            $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($mediaRecord->full_path_url);
-//            $mediaRecord->custom_properties = $metaData;
-//            $mediaRecord->save();
-//
-//            if ($mediaRecord->model_type === (new ProductItem())->getMorphClass()) {
-//                UpdateVideoDurationJob::dispatch($mediaRecord->model);
-//            }
-//        });
+        $media = MediaLibrary::query()
+            ->whereIn('collection_name', [
+                MediaCollectionEnum::VIDEOS->value,
+                MediaCollectionEnum::VIDEO->value
+            ])
+            ->where('custom_properties->duration', 0)
+            ->orderByDesc('id')
+            ->get();
+
+        $this->withProgressBar($media, function (MediaLibrary $mediaRecord) {
+            $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFPROBE($mediaRecord->full_path_url);
+            if ($metaData['duration'] === 0) {
+                $this->failedUrls[] = $mediaRecord->full_path_url;
+            }
+            $mediaRecord->custom_properties = $metaData;
+            $mediaRecord->save();
+
+            if ($mediaRecord->model_type === (new ProductItem())->getMorphClass() && $mediaRecord->model) {
+                UpdateVideoDurationJob::dispatch($mediaRecord->model);
+            }
+        });
+
+        dump($this->failedUrls);
     }
 }
