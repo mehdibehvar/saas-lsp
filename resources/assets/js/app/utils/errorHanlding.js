@@ -82,10 +82,15 @@ export const handleErrorAjaxRequest = (tag, response) => {
     setTimeout(() => location.replace(response.data.backUrl), 700);
   }
 
-  if (tag.data('after-success') === 'replace') {
-    dumpErrors(ERROR_RENDER_MESSAGE);
-    return;
-  }
+
+    if (response.response.data.data.backUrl) {
+        setTimeout(() => location.replace(response.response.data.data.backUrl), 700);
+    }
+
+    if (tag.data("after-success") === 'replace') {
+        dumpErrors(ERROR_RENDER_MESSAGE);
+        return;
+    }
 
   if (response) {
     dumpErrors(response);
