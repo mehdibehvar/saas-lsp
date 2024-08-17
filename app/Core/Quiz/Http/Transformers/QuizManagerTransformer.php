@@ -19,7 +19,7 @@ class QuizManagerTransformer extends BaseResourceTransformer
     public function transform(): array
     {
         return [
-            'quiz' => $this,
+            'quiz' => $this->resource,
             'page_title' => $this->getPageTitle(),
             'media' => $this->getMedia(),
             'questions_count' => $this->questions->count(),
