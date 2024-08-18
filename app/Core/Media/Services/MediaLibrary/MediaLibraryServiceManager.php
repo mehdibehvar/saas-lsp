@@ -375,6 +375,21 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     /**
+     * Show media by id.
+     */
+    public function showByUniqueId(string $uniqueId): ?MediaValueObjectContract
+    {
+        $file = File::query()->where('unique_id', $uniqueId)->first();
+        if (! $file) {
+            return null;
+        }
+        if (! ($media = $file->media->firstOrFail())) {
+            return null;
+        }
+        return new MediaLibraryValueObject($media);
+    }
+
+    /**
      * Update only title and status of media.
      */
     public function update(UpdateMediaDTO $DTO): MediaValueObjectContract

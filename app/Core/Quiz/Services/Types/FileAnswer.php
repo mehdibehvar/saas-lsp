@@ -2,38 +2,40 @@
 
 namespace App\Core\Quiz\Services\Types;
 
-use App\Core\Attachment\Enums\AttachmentType;
-use App\Core\Attachment\Repositories\AttachmentRepository;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Exceptions\QuizExceptions;
-use App\Core\Quiz\Repositories\AnswerRepository;
-use Illuminate\Support\Facades\Auth;
 
 class FileAnswer implements AnswerContract
 {
+    private $media;
+
     public function __construct(
-        private AttachmentRepository $attachmentRepository,
-        private AnswerRepository $answerRepository,
+        private MediaService $mediaService,
     ) {
     }
 
     public function validate(Question $question, mixed $answer): bool
     {
-        $fileData = json_decode($answer, true);
+        $this->media = $this->mediaService->showByUniqueId($answer);
 
-        if (empty($answer)) {
+        if (! $this->media) {
             throw QuizExceptions::invalidFileData();
         }
 
+        $extension = $this->media->getExtension();
+        $size = $this->media->getSize();
+
         if (
-            (($question->payload['max_file_size'] ?? 0) * 1000) < $fileData['size'] ||
-            (($question->payload['min_file_size'] ?? 0) * 1000) > $fileData['size']
+            (($question->payload['max_file_size'] ?? 0) * 1000) < $size ||
+            (($question->payload['min_file_size'] ?? 0) * 1000) > $size
         ) {
             throw QuizExceptions::invalidFileSize();
         }
 
-        if (! in_array($fileData['extension'], $question->payload['allowed_file_formats'] ?? [])) {
+        if (! in_array($extension, $question->payload['allowed_file_formats'] ?? [])) {
             throw QuizExceptions::invalidFileType();
         }
 
@@ -42,30 +44,15 @@ class FileAnswer implements AnswerContract
 
     public function normalizeAnswer(mixed $answer): array
     {
-        $fileData = json_decode($answer, true);
-
-        return $fileData['url'] ? [$fileData['url']] : [];
+        return [$this->media->getUrl()];
     }
 
     public function action(Answer $answer, mixed $data): void
     {
-        $data = json_decode($data, true);
-
-        $answer->attachments()->forceDelete();
-
-        $attachmentData = [
-            'url' => $data['uri'],
-            'size' => $data['size'] ?? 0,
-            'duration' => $data['duration'],
-            'stream_service' => $data['stream_service'],
-            'stream_id' => $data['stream_id'],
-            'type' => AttachmentType::getTypeByName(strtoupper($data['type'])),
-            'created_by' => $data['user_id'] ?? Auth::id(),
-            'payload' => json_encode($data['payload'] ?? []),
-        ];
-
-        $attachment = $this->attachmentRepository->create($attachmentData);
-
-        $this->answerRepository->sync($answer->id, 'attachments', $attachment);
+        $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+            uniqueId: $data,
+            entityId: $answer->id,
+            entityType: $answer->getMorphClass(),
+        ));
     }
 }

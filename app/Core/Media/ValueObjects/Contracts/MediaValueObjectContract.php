@@ -46,7 +46,11 @@ interface MediaValueObjectContract
 
     public function getMimeType(): string;
 
+    public function getExtension(): string;
+
     public function getSize(): int|string;
+
+    public function getHumanReadableSize(): string;
 
     public function getMetaData(): MediaMetaDataValueObjectContract;
 
