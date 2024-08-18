@@ -4,15 +4,17 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Http\Filters\QuestionFilter;
 use App\Core\Quiz\Http\Filters\QuizFilter;
-use App\Core\Quiz\Http\Transformers\QuizTransformer;
+use App\Core\Quiz\Http\Transformers\QuizListTransformer;
+use App\Core\Quiz\Http\Transformers\QuizManagerTransformer;
 use App\Core\Quiz\Validators\QuizManagerValidator;
 use App\Core\Quiz\Validators\QuizValidator;
-use App\Helpers\DynamicRepo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -34,7 +36,7 @@ class QuizController
             ->withSum('answersheets', 'point')
             ->paginate();
 
-        $quizzes = QuizTransformer::collection($request, $quizzes);
+        $quizzes = QuizListTransformer::collection($request, $quizzes);
 
         return WebResponse::view(
             'modules.core.quiz.list',
@@ -51,12 +53,6 @@ class QuizController
         $entityType = $data['entity_type'];
         $entityId = $data['entity_id'] ?? null;
 
-        $title = DynamicRepo::getTitle($entityType, $entityId);
-
-        if ($entityType === 'lms_product_items' && isset($entity)) {
-            $productTitle = DynamicRepo::getTitle('lms_products', $entity->product_id);
-            $title = $productTitle.' ('.$title.')';
-        }
 
         $quiz = Quiz::query()
             ->updateOrCreate(
@@ -75,10 +71,9 @@ class QuizController
             ->latest()
             ->get();
 
-        return WebResponse::view(
-            'modules.core.quiz.form',
-            compact('quiz', 'questions', 'title')
-        );
+        $transform = (new QuizManagerTransformer($request, $quiz, $questions))->transform();
+
+        return WebResponse::view('modules.core.quiz.form', $transform);
     }
 
     public function update(Request $request, Quiz $quiz)

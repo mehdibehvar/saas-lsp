@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Helpers\DynamicRepo;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class ImportBulkTasksValidator extends EntityValidator
 {
@@ -55,7 +55,7 @@ class ImportBulkTasksValidator extends EntityValidator
 
         list($entityType, $entityId) = explode(',', $this->requestData['product_id']);
 
-        $entity = DynamicRepo::get($entityType)->find($entityId);
+        $entity = EntitiesMap::getEntity($entityType, (int) $entityId);
 
         if ($entityId && $entityType && !$entity) {
             $this->setError('دوره انتخاب شده پیدا نشد');

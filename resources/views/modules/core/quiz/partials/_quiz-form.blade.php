@@ -1,5 +1,5 @@
 <form class="content" method="post" data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ safe_route('core.quiz.update', $quiz->getKey()) }}">
+      action="{{ safe_route('core.quiz.update', $quiz->id) }}">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ safe_route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
