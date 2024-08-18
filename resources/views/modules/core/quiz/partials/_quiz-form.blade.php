@@ -22,6 +22,9 @@
                             @endforeach
                         </select>
                     </div>
+                    @if(! $quiz->difficulty_level)
+                        <span class="text-danger">سختی آزمون را انتخاب کنید</span>
+                    @endif
                 </div>
 
                 <div class="col-xl-4 col-lg-6">
@@ -38,6 +41,9 @@
                         <input type="number" name="max_duration" min="0"
                                value="{{ isset($quiz->max_duration) ? ceil($quiz->max_duration / 60) : '' }}">
                     </div>
+                    @if(! $quiz->max_duration)
+                        <span class="text-danger">مدت زمان آزمون را وارد کنید</span>
+                    @endif
                 </div>
             </div>
         </div>

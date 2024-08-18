@@ -43,7 +43,7 @@
                 @endforeach
             @endisset
 
-            @if (!isset($question) || !$question->is_active)
+            @if (!isset($question) || !$quiz->is_active)
                 <div class="col-12 mb-4 d-flex justify-content-end">
                     <button type="button" class="btn-success sm  my-2 add-option">
                         <i class="icon si-plus-r"></i>
