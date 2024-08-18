@@ -22,13 +22,21 @@ enum ProductType: int
     {
         return match ($this) {
             self::Online => 'آنلاین',
-            self::Offline => 'آفلاین (ویدیویی)',
-            self::Webinar => 'وبینار (لایو)',
+            self::Offline => 'ویدیویی',
+            self::Webinar => 'وبینار',
             self::Onsite => 'حضوری',
             self::Conference => 'همایش',
             self::DigitalProduct => 'محصول دیجیتال',
             self::Roadmap => 'مسیر یادگیری',
             self::Channel => 'کانال',
+//            self::Online => 'آنلاین',
+//            self::Offline => 'آفلاین (ویدیویی)',
+//            self::Webinar => 'وبینار (لایو)',
+//            self::Onsite => 'حضوری',
+//            self::Conference => 'همایش',
+//            self::DigitalProduct => 'محصول دیجیتال',
+//            self::Roadmap => 'مسیر یادگیری',
+//            self::Channel => 'کانال',
         };
     }
 
