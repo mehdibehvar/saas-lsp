@@ -1,5 +1,4 @@
-
-import { axiosInstance } from "./http.interceptor";
+import { axiosInstance } from './http.interceptor';
 
 export const post = async (url, data, configs) => {
   try {
@@ -10,7 +9,7 @@ export const post = async (url, data, configs) => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const get = async (url, data, configs) => {
   try {
@@ -20,7 +19,7 @@ export const get = async (url, data, configs) => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const put = async (url, data, configs) => {
   try {
@@ -31,7 +30,7 @@ export const put = async (url, data, configs) => {
     console.log(error);
     return error;
   }
-}
+};
 
 export const del = async (url, data, configs) => {
   try {
@@ -42,21 +41,19 @@ export const del = async (url, data, configs) => {
     console.log(error);
     return error;
   }
-}
+};
 
 export const request = async (method, url, data, configs) => {
   try {
-    const response = await axiosInstance.request(
-      {
-        url: url,
-        method: method,
-        data: data,
-        ...configs
-      }
-    );
+    const response = await axiosInstance.request({
+      url: url,
+      method: method,
+      data: data,
+      ...configs,
+    });
     const result = response;
     return result;
   } catch (error) {
     return error;
   }
-}
+};

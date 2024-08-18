@@ -1,38 +1,49 @@
 let templates = [];
 
 templates['default'] = {
-    selection: undefined,
-    template: undefined,
-    getResults: function (data) {
+  selection: undefined,
+  template: undefined,
+  getResults: function (data) {
+    return {
+      results: data.map((item) => {
         return {
-            results: data.map(item => {
-                return {
-                    id: item.key,
-                    text: item.value,
-                };
-            }),
+          id: item.key,
+          text: item.value,
         };
-    },
+      }),
+    };
+  },
 };
 
 templates['users'] = {
-    selection: function (data) {
-        if (data.text) {
-            return data.text;
-        }
+  selection: function (data) {
+    if (data.text) {
+      return data.text;
+    }
 
-        if (data.displayName == undefined) {
-            return '';
-        }
+    if (data.displayName == undefined) {
+      return '';
+    }
 
-        let avatar = data.avatarUrl != undefined ? '<img class="avatar" src="' + data.avatarUrl + '" /> ' : '';
-        return '<span class="select2-custom-option">' + avatar + data.displayName + '</span>';
-    },
-    template: function (data) {
-        let avatar = data.avatarUrl != undefined ? '<img class="avatar" src="' + data.avatarUrl + '" /> ' : '';
-        const mobile = data.mobile ? data.mobile : "ندارد";
-        const email = data.email ? data.email : "ندارد";
-        return `<div class="select2-template users-template">
+    let avatar =
+      data.avatarUrl != undefined
+        ? '<img class="avatar" src="' + data.avatarUrl + '" /> '
+        : '';
+    return (
+      '<span class="select2-custom-option">' +
+      avatar +
+      data.displayName +
+      '</span>'
+    );
+  },
+  template: function (data) {
+    let avatar =
+      data.avatarUrl != undefined
+        ? '<img class="avatar" src="' + data.avatarUrl + '" /> '
+        : '';
+    const mobile = data.mobile ? data.mobile : 'ندارد';
+    const email = data.email ? data.email : 'ندارد';
+    return `<div class="select2-template users-template">
            <div class="header">
                <span class="select2-custom-option"> ${avatar} ${data.displayName} </span>
                <span class="text"> <i class="si-smartphone-r icon"></i>${mobile}</span>
@@ -42,104 +53,121 @@ templates['users'] = {
               <span class="text">${email}</span>
             </div>
         </div>`;
-    },
-    getResults: function (data) {
+  },
+  getResults: function (data) {
+    return {
+      results: data.map((item) => {
         return {
-            results: data.map(item => {
-                return {
-                    id: item.id,
-                    avatarUrl: item.avatar_url,
-                    displayName: item.display_name,
-                    mobile: item.mobile,
-                    email: item.email,
-                };
-            }),
+          id: item.id,
+          avatarUrl: item.avatar_url,
+          displayName: item.display_name,
+          mobile: item.mobile,
+          email: item.email,
         };
-    },
+      }),
+    };
+  },
 };
 
 templates['simple-users'] = {
-    selection: templates['users']['selection'],
-    template: function (data) {
-        let avatar = data.avatarUrl != undefined ? '<img class="avatar" src="' + data.avatarUrl + '" /> ' : '';
+  selection: templates['users']['selection'],
+  template: function (data) {
+    let avatar =
+      data.avatarUrl != undefined
+        ? '<img class="avatar" src="' + data.avatarUrl + '" /> '
+        : '';
 
-        return '<div class="select2-custom-option">' + avatar + data.displayName + '</div>';
-    },
-    getResults: templates['users']['getResults'],
+    return (
+      '<div class="select2-custom-option">' +
+      avatar +
+      data.displayName +
+      '</div>'
+    );
+  },
+  getResults: templates['users']['getResults'],
 };
 
 templates['categories'] = {
-    selection: undefined,
-    template: undefined,
-    getResults: function (data) {
-        if (data.length == 0) {
-            var startButton = document.getElementById("start");
-            $("#create-category").css('display', 'inline-flex');
-            startButton.style.display = 'none';
-        }
+  selection: undefined,
+  template: undefined,
+  getResults: function (data) {
+    if (data.length == 0) {
+      var startButton = document.getElementById('start');
+      $('#create-category').css('display', 'inline-flex');
+      startButton.style.display = 'none';
+    }
+    return {
+      results: data.map((item) => {
         return {
-            results: data.map(item => {
-                return {
-                    id: item.id,
-                    text: item.id + ' > ' + item.name_fa,
-                };
-            }),
+          id: item.id,
+          text: item.id + ' > ' + item.name_fa,
         };
-    },
+      }),
+    };
+  },
 };
 
 templates['persona'] = {
-    selection: function (data) {
-        if (data.text) {
-            return data.text;
-        }
-        if (data.name == undefined) {
-            return '';
-        }
-        let avatar = data.storage_image != undefined ? '<img class="avatar" src="' + data.storage_image + '" /> ' : '';
-        return '<span class="select2-custom-option">' + avatar + data.name + '</span>';
-    },
-    template: function (data) {
-        let avatar = data.storage_image != undefined ? '<img class="avatar" src="' + data.storage_image + '" /> ' : '';
-        return `<div class="select2-template users-template">
+  selection: function (data) {
+    if (data.text) {
+      return data.text;
+    }
+    if (data.name == undefined) {
+      return '';
+    }
+    let avatar =
+      data.storage_image != undefined
+        ? '<img class="avatar" src="' + data.storage_image + '" /> '
+        : '';
+    return (
+      '<span class="select2-custom-option">' + avatar + data.name + '</span>'
+    );
+  },
+  template: function (data) {
+    let avatar =
+      data.storage_image != undefined
+        ? '<img class="avatar" src="' + data.storage_image + '" /> '
+        : '';
+    return `<div class="select2-template users-template">
            <div class="header">
                <span class="select2-custom-option"> ${avatar} ${data.name} </span>
            </div>
         </div>`;
-    },
-    getResults: function (data) {
+  },
+  getResults: function (data) {
+    return {
+      results: data.map((item) => {
         return {
-            results: data.map(item => {
-                return {
-                    id: item.id,
-                    image: item.image,
-                    storage_image: item.storage_image,
-                    name: item.name,
-                };
-            }),
+          id: item.id,
+          image: item.image,
+          storage_image: item.storage_image,
+          name: item.name,
         };
-    },
+      }),
+    };
+  },
 };
 
 templates['with-icon'] = {
-    selection: function (data) {
-        return `<div class='select2-template with-icon selected'><i class='icon ${data.class}'></i><span class='title'> ${data.title}</span> </div>`;
-    },
-    template: function (data) {
-        return `<div class='select2-template with-icon'> <i class='icon ${data.class}'></i><span class='title'> ${data.title}</span></div>`;
-    },
-    getResults: function (data) {
+  selection: function (data) {
+    return `<div class='select2-template with-icon selected'><i class='icon ${data.class}'></i><span class='title'> ${data.title}</span> </div>`;
+  },
+  template: function (data) {
+    return `<div class='select2-template with-icon'> <i class='icon ${data.class}'></i><span class='title'> ${data.title}</span></div>`;
+  },
+  getResults: function (data) {
+    return {
+      results: data.map((item) => {
         return {
-            results: data.map(item => {
-
-                return {
-                    id: item.icon ? item.icon + '_' + item.title + '_' + item.url : item.class,
-                    title: item.title ? item.title : item.class,
-                    class: item.icon ? item.icon : item.class
-                };
-            }),
+          id: item.icon
+            ? item.icon + '_' + item.title + '_' + item.url
+            : item.class,
+          title: item.title ? item.title : item.class,
+          class: item.icon ? item.icon : item.class,
         };
-    },
+      }),
+    };
+  },
 };
 
 export default templates;

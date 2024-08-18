@@ -1,13 +1,13 @@
-.tabs{
+.tabs {
   display: flex;
   align-items: center;
   list-style: none;
-  gap: calc(var(--base-gutter) * .5);
+  gap: calc(var(--base-gutter) * 0.5);
   > * {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--base-gutter) * .5);
+    gap: calc(var(--base-gutter) * 0.5);
     font-size: var(--input-font-size-sm);
     font-weight: var(--input-font-weight);
     line-height: var(--input-line-height);
@@ -15,20 +15,20 @@
     border: solid 1px var(--secondary-5);
     border-radius: var(--base-radius);
     width: 33.3333%;
-    &.active{
+    &.active {
       background: var(--primary);
       border-color: var(--primary);
       color: white;
     }
-    i{
+    i {
       font-size: 20px;
     }
   }
 }
-.tab-content{
+.tab-content {
   padding-top: var(--base-gutter);
   display: none;
-  &.active{
+  &.active {
     display: block;
   }
 }

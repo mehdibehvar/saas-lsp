@@ -1,80 +1,75 @@
-.srhide{
-    display: none;
+.srhide {
+  display: none;
 }
-@import "components/spinner/base";
-@import "components/toast/base";
-@import "../js/plugins/highlight/highlight.css";
-@import "components/page-editor/base";
-@import "components/promotion/base";
-@import "components/countdown-timer/base";
+@import 'components/spinner/base';
+@import 'components/toast/base';
+@import '../js/plugins/highlight/highlight.css';
+@import 'components/page-editor/base';
+@import 'components/promotion/base';
+@import 'components/countdown-timer/base';
 @media (max-width: 1599.98px) {
-    //components
-    @import "components/spinner/xxxl";
-    @import "components/toast/xxxl";
-    @import "components/page-editor/xxxl";
-    @import "components/promotion/xxxl";
-
+  //components
+  @import 'components/spinner/xxxl';
+  @import 'components/toast/xxxl';
+  @import 'components/page-editor/xxxl';
+  @import 'components/promotion/xxxl';
 }
 
 @media (max-width: 1399.98px) {
-    //components
-    @import "components/spinner/xxl";
-    @import "components/toast/xxl";
-    @import "components/page-editor/xxl";
-    @import "components/promotion/xxl";
-
+  //components
+  @import 'components/spinner/xxl';
+  @import 'components/toast/xxl';
+  @import 'components/page-editor/xxl';
+  @import 'components/promotion/xxl';
 }
 
 @media (max-width: 1199.98px) {
-    //components
-    @import "components/spinner/xl";
-    @import "components/toast/xl";
-    @import "components/page-editor/xl";
-    @import "components/promotion/xl";
+  //components
+  @import 'components/spinner/xl';
+  @import 'components/toast/xl';
+  @import 'components/page-editor/xl';
+  @import 'components/promotion/xl';
 }
 
 @media (max-width: 991.98px) {
-    //components
-    @import "components/spinner/lg";
-    @import "components/toast/lg";
-    @import "components/page-editor/lg";
-    @import "components/promotion/lg";
-
+  //components
+  @import 'components/spinner/lg';
+  @import 'components/toast/lg';
+  @import 'components/page-editor/lg';
+  @import 'components/promotion/lg';
 }
 
 @media (max-width: 767.98px) {
-    //components
-    @import "components/spinner/md";
-    @import "components/toast/md";
-    @import "components/page-editor/md";
-    @import "components/promotion/md";
-
+  //components
+  @import 'components/spinner/md';
+  @import 'components/toast/md';
+  @import 'components/page-editor/md';
+  @import 'components/promotion/md';
 }
 
 @media (max-width: 575.98px) {
-    //components
-    @import "components/spinner/sm";
-    @import "components/toast/sm";
-    @import "components/page-editor/sm";
-    @import "components/promotion/sm";
-    @import "components/countdown-timer/sm";
+  //components
+  @import 'components/spinner/sm';
+  @import 'components/toast/sm';
+  @import 'components/page-editor/sm';
+  @import 'components/promotion/sm';
+  @import 'components/countdown-timer/sm';
 }
 
 @media (max-width: 399.98px) {
-    //components
-    @import "components/spinner/xs";
-    @import "components/toast/xs";
-    @import "components/page-editor/xs";
-    @import "components/promotion/xs";
-
+  //components
+  @import 'components/spinner/xs';
+  @import 'components/toast/xs';
+  @import 'components/page-editor/xs';
+  @import 'components/promotion/xs';
 }
-body{
-    -moz-font-feature-settings: "ss02";
-    -webkit-font-feature-settings: "ss02";
-    font-feature-settings: "ss02";
+body {
+  -moz-font-feature-settings: 'ss02';
+  -webkit-font-feature-settings: 'ss02';
+  font-feature-settings: 'ss02';
 }
-input{
-    -moz-font-feature-settings: inherit;
-    -webkit-font-feature-settings: inherit;
-    font-feature-settings:inherit;
+input {
+  -moz-font-feature-settings: inherit;
+  -webkit-font-feature-settings: inherit;
+  font-feature-settings: inherit;
 }

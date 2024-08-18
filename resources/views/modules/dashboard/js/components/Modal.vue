@@ -1,5 +1,5 @@
 <template>
-  <div class="modal stable" :class="{show: showModal}" v-if="showModal">
+  <div class="modal stable" :class="{ show: showModal }" v-if="showModal">
     <div class="card">
       <div class="header">
         <span>{{ data.header_title }}</span>
@@ -14,7 +14,10 @@
             <template v-if="item.type === 'text'">
               <span class="fa-number">{{ item.value }}</span>
             </template>
-            <star-rate v-if="item.type === 'rate'" :rate="item.value"></star-rate>
+            <star-rate
+              v-if="item.type === 'rate'"
+              :rate="item.value"
+            ></star-rate>
           </div>
         </div>
       </div>
@@ -22,18 +25,18 @@
   </div>
 </template>
 <script>
-import StarRate from "./partials/StarRate.vue";
+import StarRate from './partials/StarRate.vue';
 
 export default {
   name: 'Modal',
-  components: {StarRate},
+  components: { StarRate },
   props: {
     showModal: Boolean,
-    data: Object
+    data: Object,
   },
   updated() {
     $('.fa-number').each(function (index, elm) {
-      $(elm).text(toFaNumber($(elm).text()))
+      $(elm).text(toFaNumber($(elm).text()));
     });
   },
   methods: {
@@ -41,9 +44,7 @@ export default {
       this.$emit('close', false);
     },
   },
-}
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

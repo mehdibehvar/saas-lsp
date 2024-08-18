@@ -1,39 +1,39 @@
-import {initTable} from './modules/table.js';
+import { initTable } from './modules/table.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    initTable();
+  initTable();
 
-    $(document).on('change', 'input[name=tasks]', function () {
-        let _this = $(this),
-            value = _this.val(),
-            tasksInput = $('input[type=hidden][name=task_ids]'),
-            taskIds = tasksInput.val()?.split(',');
-        taskIds = taskIds.filter(n => n);
+  $(document).on('change', 'input[name=tasks]', function () {
+    let _this = $(this),
+      value = _this.val(),
+      tasksInput = $('input[type=hidden][name=task_ids]'),
+      taskIds = tasksInput.val()?.split(',');
+    taskIds = taskIds.filter((n) => n);
 
-        if (_this.prop('checked')) {
-            taskIds.push(value)
-        } else {
-            let index = taskIds.indexOf(value);
-            if (index !== -1) {
-                taskIds.splice(index, 1);
-            }
-        }
+    if (_this.prop('checked')) {
+      taskIds.push(value);
+    } else {
+      let index = taskIds.indexOf(value);
+      if (index !== -1) {
+        taskIds.splice(index, 1);
+      }
+    }
 
-        tasksInput.val(taskIds.join(','));
-    });
+    tasksInput.val(taskIds.join(','));
+  });
 
-    $(document).on('change', '#select-all-tr-checkbox', function () {
-       let _this = $(this),
-           tasksInput = $('input[type=hidden][name=task_ids]'),
-           inputs = _this.closest('#task-table').find('input[name=tasks]');
+  $(document).on('change', '#select-all-tr-checkbox', function () {
+    let _this = $(this),
+      tasksInput = $('input[type=hidden][name=task_ids]'),
+      inputs = _this.closest('#task-table').find('input[name=tasks]');
 
-        if (_this.prop('checked')) {
-            let values = $.map(inputs, function (elm) {
-                return elm.value;
-            });
-            tasksInput.val(values.join(','))
-        } else {
-            tasksInput.val('')
-        }
-    });
+    if (_this.prop('checked')) {
+      let values = $.map(inputs, function (elm) {
+        return elm.value;
+      });
+      tasksInput.val(values.join(','));
+    } else {
+      tasksInput.val('');
+    }
+  });
 });

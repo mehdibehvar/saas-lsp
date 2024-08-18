@@ -1,28 +1,27 @@
 <script setup>
-import ConfirmDialog from "primevue/confirmdialog";
-import { defineComponent } from "vue";
+import ConfirmDialog from 'primevue/confirmdialog';
+import { defineComponent } from 'vue';
 
 defineComponent({
-    componenets: {
-        ConfirmDialog
-    }
-})
-
+  componenets: {
+    ConfirmDialog,
+  },
+});
 </script>
 <template>
-    <ConfirmDialog />
+  <ConfirmDialog />
 </template>
-<style  lang="scss">
+<style lang="scss">
 .p-dialog {
-    .p-dialog-footer {
-        display: flex;
-        justify-content: space-between;
-    }
+  .p-dialog-footer {
+    display: flex;
+    justify-content: space-between;
+  }
 
-    .p-dialog-content {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
+  .p-dialog-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 </style>

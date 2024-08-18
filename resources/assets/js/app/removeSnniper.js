@@ -1,12 +1,9 @@
+$(function () {
+  $('#lazyImage').on('load', function () {
+    removeSnniper();
+  });
 
-$(function(){
-    $('#lazyImage').on( "load", function() {
-        removeSnniper()
-      } );
-
-      function removeSnniper(t) {
-        GalleryUtils.changedGalleryScreen();
-    }
-})
-
-   
+  function removeSnniper(t) {
+    GalleryUtils.changedGalleryScreen();
+  }
+});

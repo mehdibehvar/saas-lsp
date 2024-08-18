@@ -1,18 +1,19 @@
 $subClass: 'ls-client-hook-';
-@import "./clients/hook/landing/partials";
-@import "./clients/hook/landing/components";
-@import "./clients/hook/landing/responsive";
-body{
-    font-family: 'Modam';
-    color: var(--secondary);
-    -webkit-text-size-adjust: 100%;
-    -webkit-tap-highlight-color: transparent;
-    width: 100%;
+@import './clients/hook/landing/partials';
+@import './clients/hook/landing/components';
+@import './clients/hook/landing/responsive';
+body {
+  font-family: 'Modam';
+  color: var(--secondary);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  width: 100%;
 }
-body, html{
-    width: 100%;
-    overflow-x: hidden;
+body,
+html {
+  width: 100%;
+  overflow-x: hidden;
 }
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }

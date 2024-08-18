@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, defineEmits, ref } from "vue";
+import { defineProps, defineEmits, ref } from 'vue';
 import { Form } from 'vee-validate';
 import { createValidationSchema } from "./createValidation.js";
 import { useAuthManagment } from "./useAuthManagment.js";
@@ -8,12 +8,12 @@ import InputGroup from "./common/InputGroup.vue";
 import FormHeader from "./common/FormHeader.vue";
 
 const props = defineProps({
-    authTitle: String,
-    priority1: Object,
-    clientUrl: String,
+  authTitle: String,
+  priority1: Object,
+  clientUrl: String,
 });
 
-const emit = defineEmits(["goToCard"]);
+const emit = defineEmits(['goToCard']);
 
 const submitBtnRef = ref(null);
 const sendTokenBtnRef = ref(null);
@@ -21,19 +21,23 @@ const sendTokenBtnRef = ref(null);
 const schema = createValidationSchema(props.priority1);
 
 const goToCard = (cardName, uniqueKey) => {
-    emit("goToCard", { cardName, uniqueKey });
-}
+  emit('goToCard', { cardName, uniqueKey });
+};
 const goToRetrive = (data) => {
-    emit("goToCard", { cardName:data.cardName, uniqueKey:data.uniqueKey });
-}
-const { sendToken } = useAuthManagment(props.clientUrl, submitBtnRef, sendTokenBtnRef, goToCard);
+  emit('goToCard', { cardName: data.cardName, uniqueKey: data.uniqueKey });
+};
+const { sendToken } = useAuthManagment(
+  props.clientUrl,
+  submitBtnRef,
+  sendTokenBtnRef,
+  goToCard,
+);
 const handleGoToPassCard = (values) => {
-    goToCard('pass_card', values.uniqueKey)
+  goToCard('pass_card', values.uniqueKey);
+};
+function onInvalidSubmit() {
+  toast('لطفا فرم را بادقت پر کنید.', 'warning');
 }
-function onInvalidSubmit() { 
-    toast("لطفا فرم را بادقت پر کنید.", 'warning');
-}
-
 </script>
 
 <template>
@@ -59,10 +63,13 @@ function onInvalidSubmit() {
                 <InputGroup  :priority="priority1.authType" fieldInputClass="ps-0"  fieldName="uniqueKey"  @goToRetrive="goToRetrive" labelText="مثلا:09123456789" iconClass="si-user-r fs-20"></InputGroup>
             </div> 
 
-            <button ref="submitBtnRef" type="submit" class="btn-primary w-100 btn-submit">
-                <span>ورود</span><i class="si-arrow-left-r"></i>
-            </button>
-        </div>
-    </Form>
+      <button
+        ref="submitBtnRef"
+        type="submit"
+        class="btn-primary w-100 btn-submit"
+      >
+        <span>ورود</span><i class="si-arrow-left-r"></i>
+      </button>
+    </div>
+  </Form>
 </template>
-

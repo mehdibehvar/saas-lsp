@@ -5,16 +5,14 @@
 </template>
 
 <script>
-import StarRate from "../partials/StarRate.vue";
+import StarRate from '../partials/StarRate.vue';
 export default {
-  name: "CardRate",
-  components: {StarRate},
+  name: 'CardRate',
+  components: { StarRate },
   props: {
-    subtitles: Array
-  }
-}
+    subtitles: Array,
+  },
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

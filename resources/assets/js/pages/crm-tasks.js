@@ -27,157 +27,177 @@ const CALL_CONFLICT_ROUTE = '#create_task form input[name=validate_call_conflict
 const BOARD_LIST_CARDS = '.board-list-cards .simplebar-content-wrapper';
 
 const initializeSelect2 = () => {
-    select2Template();
-    select2Standard();
+  select2Template();
+  select2Standard();
 };
 
 const toggleCollapseTasks = (collapseState) => {
-    if (collapseState === 'add-class') {
-        $('.board-list-card').addClass('collapsed');
-        return 'remove-class';
-    } else {
-        $('.board-list-card').removeClass('collapsed');
-        return 'add-class';
-    }
+  if (collapseState === 'add-class') {
+    $('.board-list-card').addClass('collapsed');
+    return 'remove-class';
+  } else {
+    $('.board-list-card').removeClass('collapsed');
+    return 'add-class';
+  }
 };
 
 const handleStateChange = (_this) => {
-    const value = _this.val();
-    const form = _this.closest('form');
-    const isNeedToHideFollowupDate = _this.find('option[value=' + value + ']').hasClass('hidden-followup-date') || _this.hasClass('hidden-followup-date');
-    const isNeedToReplaceFollowupDate = _this.find('option[value=' + value + ']').hasClass('replace-followup-date') || _this.hasClass('replace-followup-date');
+  const value = _this.val();
+  const form = _this.closest('form');
+  const isNeedToHideFollowupDate =
+    _this
+      .find('option[value=' + value + ']')
+      .hasClass('hidden-followup-date') ||
+    _this.hasClass('hidden-followup-date');
+  const isNeedToReplaceFollowupDate =
+    _this
+      .find('option[value=' + value + ']')
+      .hasClass('replace-followup-date') ||
+    _this.hasClass('replace-followup-date');
 
-    if (isNeedToHideFollowupDate) {
-        form.find('input[name=next_followup_date]').addClass('d-none');
-        form.find('select[name=failureReason]').addClass('d-none');
-    } else {
-        form.find('input[name=next_followup_date]').removeClass('d-none');
-    }
+  if (isNeedToHideFollowupDate) {
+    form.find('input[name=next_followup_date]').addClass('d-none');
+    form.find('select[name=failureReason]').addClass('d-none');
+  } else {
+    form.find('input[name=next_followup_date]').removeClass('d-none');
+  }
 
-    if (isNeedToReplaceFollowupDate) {
-        form.find('input[name=next_followup_date]').addClass('d-none');
-        form.find('select[name=failureReason]').removeClass('d-none');
-    } else if (!isNeedToHideFollowupDate) {
-        form.find('input[name=next_followup_date]').removeClass('d-none');
-        form.find('select[name=failureReason]').addClass('d-none');
-    }
+  if (isNeedToReplaceFollowupDate) {
+    form.find('input[name=next_followup_date]').addClass('d-none');
+    form.find('select[name=failureReason]').removeClass('d-none');
+  } else if (!isNeedToHideFollowupDate) {
+    form.find('input[name=next_followup_date]').removeClass('d-none');
+    form.find('select[name=failureReason]').addClass('d-none');
+  }
 };
 
 const initializeHandlers = () => {
-    let collapseAllTasksState = 'add-class';
+  let collapseAllTasksState = 'add-class';
 
-    $(document).on('click', '.collapse-all-tasks', function () {
-        $(this).children().toggleClass('d-none');
-        collapseAllTasksState = toggleCollapseTasks(collapseAllTasksState);
-        $(this).attr('data-tooltip', collapseAllTasksState === 'add-class' ? TOOLTIP_SHOW_TASKS : TOOLTIP_HIDE_TASKS);
-    });
+  $(document).on('click', '.collapse-all-tasks', function () {
+    $(this).children().toggleClass('d-none');
+    collapseAllTasksState = toggleCollapseTasks(collapseAllTasksState);
+    $(this).attr(
+      'data-tooltip',
+      collapseAllTasksState === 'add-class'
+        ? TOOLTIP_SHOW_TASKS
+        : TOOLTIP_HIDE_TASKS,
+    );
+  });
 
-    $(document).on('click', SELECTOR_TASK_ITEM, function () {
-        const target = $(this).data('target');
-        $(target).addClass('show').show();
-    });
+  $(document).on('click', SELECTOR_TASK_ITEM, function () {
+    const target = $(this).data('target');
+    $(target).addClass('show').show();
+  });
 
-    $(document).on('click', SELECTOR_COUPON_FORM, function (e) {
-        e.preventDefault();
-        e.stopPropagation();
+  $(document).on('click', SELECTOR_COUPON_FORM, function (e) {
+    e.preventDefault();
+    e.stopPropagation();
 
-        const label = $(this).parent().parent().find('input[name=label]');
-        label.val(generateCouponCode(label.data('name')));
-    });
+    const label = $(this).parent().parent().find('input[name=label]');
+    label.val(generateCouponCode(label.data('name')));
+  });
 
-    $(SELECTOR_FA_NUMBER).each(function (index, elm) {
-        $(elm).text(toFaNumber($(elm).text()));
-    });
+  $(SELECTOR_FA_NUMBER).each(function (index, elm) {
+    $(elm).text(toFaNumber($(elm).text()));
+  });
 
-    $(document).on('change', SELECTOR_STATE, function () {
-        handleStateChange($(this));
-    });
+  $(document).on('change', SELECTOR_STATE, function () {
+    handleStateChange($(this));
+  });
 
-    $(document).on('click', SELECTOR_TABS_MODAL, function (e) {
-        e.preventDefault();
-        const parent = $(this).closest("[data-jsc=tabs-modal]");
-        parent.find('.board-tabs-vertical .item').removeClass('active');
-        $(this).addClass('active');
-        parent.find(".tab-contents > .tab-content").removeClass('active');
-        parent.find(".tab-contents > .tab-content:eq(" + (($(this).index()) - 1) + ")").addClass('active');
-    });
+  $(document).on('click', SELECTOR_TABS_MODAL, function (e) {
+    e.preventDefault();
+    const parent = $(this).closest('[data-jsc=tabs-modal]');
+    parent.find('.board-tabs-vertical .item').removeClass('active');
+    $(this).addClass('active');
+    parent.find('.tab-contents > .tab-content').removeClass('active');
+    parent
+      .find('.tab-contents > .tab-content:eq(' + ($(this).index() - 1) + ')')
+      .addClass('active');
+  });
 
-    $(document).on('change', SELECTOR_SHOW_ALL_TASK, function () {
-        if (this.checked) {
-            $('.tasks > div:not(:first-child)').addClass('d-none');
-            $('.tasks > div.other-task').removeClass('d-none');
-        } else {
-            $('.tasks > div.other-task').addClass('d-none');
-            $('.tasks > div:not(:first-child):not(.other-task)').removeClass('d-none');
-        }
-    });
+  $(document).on('change', SELECTOR_SHOW_ALL_TASK, function () {
+    if (this.checked) {
+      $('.tasks > div:not(:first-child)').addClass('d-none');
+      $('.tasks > div.other-task').removeClass('d-none');
+    } else {
+      $('.tasks > div.other-task').addClass('d-none');
+      $('.tasks > div:not(:first-child):not(.other-task)').removeClass(
+        'd-none',
+      );
+    }
+  });
 
-    $(document).on('click', SELECTOR_LEVELS_MENU, function () {
-        const target = $(this).data('target');
-        $('.all-progress .progress-level').addClass('d-none');
-        $('.all-progress .' + target).removeClass('d-none');
-    });
+  $(document).on('click', SELECTOR_LEVELS_MENU, function () {
+    const target = $(this).data('target');
+    $('.all-progress .progress-level').addClass('d-none');
+    $('.all-progress .' + target).removeClass('d-none');
+  });
 
-    $(document).on('change', SELECTOR_USERS_REFER, function () {
-        const name = $(this).find('option:selected').text();
-        $(this).closest('form').find('textarea[name=result]').val('انتقال به ' + name);
-    });
+  $(document).on('change', SELECTOR_USERS_REFER, function () {
+    const name = $(this).find('option:selected').text();
+    $(this)
+      .closest('form')
+      .find('textarea[name=result]')
+      .val('انتقال به ' + name);
+  });
 
-    $(document).on('click', SELECTOR_USERS_EDIT, function () {
-        $(this)
-            .parent()
-            .parent()
-            .find(SELECTOR_USERS_EDIT_BTN)
-            .trigger('click');
-    });
+  $(document).on('click', SELECTOR_USERS_EDIT, function () {
+    $(this).parent().parent().find(SELECTOR_USERS_EDIT_BTN).trigger('click');
+  });
 
-    $(document).on(
-        'change',
-        CREATE_TASK_USER_INPUT + ','
-        + CREATE_TASK_MOBILE_INPUT + ','
-        + CREATE_TASK_OWNER_INPUT + ','
-        + CREATE_TASK_EMAIL_INPUT + ','
-        + CREATE_TASK_NAME_INPUT,
-        async function () {
-            let form = $(CREATE_TASK_FORM);
-            if (form.data('in-processing')) {
-                return
-            }
-            form.data('in-processing', true)
+  $(document).on(
+    'change',
+    CREATE_TASK_USER_INPUT +
+      ',' +
+      CREATE_TASK_MOBILE_INPUT +
+      ',' +
+      CREATE_TASK_OWNER_INPUT +
+      ',' +
+      CREATE_TASK_EMAIL_INPUT +
+      ',' +
+      CREATE_TASK_NAME_INPUT,
+    async function () {
+      let form = $(CREATE_TASK_FORM);
+      if (form.data('in-processing')) {
+        return;
+      }
+      form.data('in-processing', true);
 
-            let user = $(CREATE_TASK_USER_INPUT).val(),
-                mobile = $(CREATE_TASK_MOBILE_INPUT).val(),
-                email = $(CREATE_TASK_EMAIL_INPUT).val(),
-                owner = $(CREATE_TASK_OWNER_INPUT).val(),
-                name = $(CREATE_TASK_NAME_INPUT).val(),
-                route = $(CALL_CONFLICT_ROUTE).val(),
-                data = {
-                    user: user,
-                    mobile: mobile,
-                    email: email,
-                    owner: owner,
-                    full_name: name,
-                };
+      let user = $(CREATE_TASK_USER_INPUT).val(),
+        mobile = $(CREATE_TASK_MOBILE_INPUT).val(),
+        email = $(CREATE_TASK_EMAIL_INPUT).val(),
+        owner = $(CREATE_TASK_OWNER_INPUT).val(),
+        name = $(CREATE_TASK_NAME_INPUT).val(),
+        route = $(CALL_CONFLICT_ROUTE).val(),
+        data = {
+          user: user,
+          mobile: mobile,
+          email: email,
+          owner: owner,
+          full_name: name,
+        };
 
-            if (route === undefined) {
-                form.data('in-processing', false);
-                return;
-            }
+      if (route === undefined) {
+        form.data('in-processing', false);
+        return;
+      }
 
-            if (!name || !mobile || !owner) {
-                form.data('in-processing', false);
-                return;
-            }
+      if (!name || !mobile || !owner) {
+        form.data('in-processing', false);
+        return;
+      }
 
-            const response = await request('post', route, data, {});
-            if (response.status === 200) {
-                $('#response-message').html('');
-                form.find('button[type=submit]').attr('disabled', false)
-            } else {
-                let data = {response: response.response.data, tag: form};
-                taskAfterFailedAction(data)
-                form.find('button[type=submit]').attr('disabled', true)
-            }
+      const response = await request('post', route, data, {});
+      if (response.status === 200) {
+        $('#response-message').html('');
+        form.find('button[type=submit]').attr('disabled', false);
+      } else {
+        let data = { response: response.response.data, tag: form };
+        taskAfterFailedAction(data);
+        form.find('button[type=submit]').attr('disabled', true);
+      }
 
             form.data('in-processing', false);
         }
@@ -192,16 +212,16 @@ const initializeHandlers = () => {
 };
 
 const afterLoadTaskModal = (data) => {
-    const target = data.tag.data('target');
-    $(target).html(data.response.html);
-    if ($(target).is(':hidden')) {
-        $(target).fadeIn(200).css('display', 'flex');
-    }
-    initDatepicker();
-    initializeSelect2();
-    $('form.coupon-form.new input[name=label]').each(function (index, elm) {
-        $(elm).val(generateCouponCode($(elm).data('name')));
-    });
+  const target = data.tag.data('target');
+  $(target).html(data.response.html);
+  if ($(target).is(':hidden')) {
+    $(target).fadeIn(200).css('display', 'flex');
+  }
+  initDatepicker();
+  initializeSelect2();
+  $('form.coupon-form.new input[name=label]').each(function (index, elm) {
+    $(elm).val(generateCouponCode($(elm).data('name')));
+  });
 };
 
 const taskModalLoading = (data) => {
@@ -212,31 +232,37 @@ const taskModalLoading = (data) => {
 };
 
 const afterSelectedUser = (data) => {
-    const target = data.tag.data('target');
-    $(target).html(data.response.html);
-    $(CREATE_TASK_MOBILE_INPUT).trigger('change')
-    initDatepicker();
-    initializeSelect2();
+  const target = data.tag.data('target');
+  $(target).html(data.response.html);
+  $(CREATE_TASK_MOBILE_INPUT).trigger('change');
+  initDatepicker();
+  initializeSelect2();
 };
 
 const reloadCurrentTask = (data) => {
-    const tab = $(data.tag).data('tab');
-    const reloadBtn = $('.reload-current-task');
-    const ajaxData = reloadBtn.data('ajax');
-    let route = ajaxData.route;
+  const tab = $(data.tag).data('tab');
+  const reloadBtn = $('.reload-current-task');
+  const ajaxData = reloadBtn.data('ajax');
+  let route = ajaxData.route;
 
-    if (tab) {
-        route = route + '?tab=' + tab;
-        ajaxData.route = route;
-        reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
-    }
-    reloadBtn.trigger("click");
+  if (tab) {
+    route = route + '?tab=' + tab;
+    ajaxData.route = route;
+    reloadBtn.attr('data-ajax', JSON.stringify(ajaxData));
+  }
+  reloadBtn.trigger('click');
 };
 
 const taskAfterFailedAction = (data) => {
-    const response = data.response;
-    data.tag.find('#response-message').html('<div class="alert bg-danger" '
-        + 'style="line-height:34px">' + (response.message.text ?? response.message) + '</div>');
+  const response = data.response;
+  data.tag
+    .find('#response-message')
+    .html(
+      '<div class="alert bg-danger" ' +
+        'style="line-height:34px">' +
+        (response.message.text ?? response.message) +
+        '</div>',
+    );
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
@@ -246,6 +272,6 @@ window.afterSelectedUser = afterSelectedUser;
 window.taskModalLoading = taskModalLoading;
 
 $(function () {
-    initializeSelect2();
-    initializeHandlers();
+  initializeSelect2();
+  initializeHandlers();
 });

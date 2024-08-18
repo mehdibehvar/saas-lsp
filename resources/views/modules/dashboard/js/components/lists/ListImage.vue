@@ -1,17 +1,15 @@
 <template>
-  <img class="avatar lg" :src="item.src" :title="item.alt" :alt="item.alt">
+  <img class="avatar lg" :src="item.src" :title="item.alt" :alt="item.alt" />
 </template>
 
 <script>
 export default {
-  name: "ListImage",
+  name: 'ListImage',
   props: {
     item: Object,
-    length: Number
+    length: Number,
   },
-}
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

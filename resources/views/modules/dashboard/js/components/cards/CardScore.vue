@@ -3,7 +3,7 @@
     <div class="text" v-for="subtitle in subtitles">
       <span class="title text-center">{{ subtitle.title }}</span>
       <div class="subtitle text-center">
-        <span>{{subtitle.value}}</span>
+        <span>{{ subtitle.value }}</span>
       </div>
     </div>
   </div>
@@ -11,13 +11,11 @@
 
 <script>
 export default {
-  name: "CardScore",
+  name: 'CardScore',
   props: {
-    subtitles: Array
-  }
-}
+    subtitles: Array,
+  },
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

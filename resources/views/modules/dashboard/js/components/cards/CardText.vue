@@ -8,13 +8,11 @@
 
 <script>
 export default {
-  name: "CardText",
+  name: 'CardText',
   props: {
-    subtitles: Array
-  }
-}
+    subtitles: Array,
+  },
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

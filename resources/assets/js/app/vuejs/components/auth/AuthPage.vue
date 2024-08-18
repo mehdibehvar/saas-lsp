@@ -15,13 +15,13 @@ import ErrorMsg from "./common/ErrorMsg.vue";
 import '@assets/css/panel-auth.scss';
 
 defineComponent({
-    components: {
-        Loading,
-        OtpCard,
-        PriorityOneCard,
-        PriorityTwoCard,
-        ErrorMsg
-    },
+  components: {
+    Loading,
+    OtpCard,
+    PriorityOneCard,
+    PriorityTwoCard,
+    ErrorMsg,
+  },
 });
 
 const authStore = useAuthStore();
@@ -31,42 +31,42 @@ const showErrorMsg = ref(false);
 const clientUrl = ref(URLS.CLIENT_URL);
 
 const authSetting = ref({
-    loginFields: {
-        priority1: {
-            help: "",
-            authType: "",
-            field: {
-                name: "",
-                validation: {
-                    pattern: "",
-                    message: ""
-                },
-                configs: {
-                    placeholder: "",
-                    label: "",
-                    require: true
-                }
-            }
+  loginFields: {
+    priority1: {
+      help: '',
+      authType: '',
+      field: {
+        name: '',
+        validation: {
+          pattern: '',
+          message: '',
         },
-        priority2: {
-            authType: "",
-            field: {
-                name: "",
-                validation: [],
-                configs: {
-                    placeholder: "",
-                    label: "",
-                    require: false
-                }
-            }
-        }
+        configs: {
+          placeholder: '',
+          label: '',
+          require: true,
+        },
+      },
     },
-    authTitle: "",
-    otp: {
-        enable: true,
-        codeLen: 6
+    priority2: {
+      authType: '',
+      field: {
+        name: '',
+        validation: [],
+        configs: {
+          placeholder: '',
+          label: '',
+          require: false,
+        },
+      },
     },
-    expireAt: ""
+  },
+  authTitle: '',
+  otp: {
+    enable: true,
+    codeLen: 6,
+  },
+  expireAt: '',
 });
 const currentInitial = Cookies.get('currentCard') ? Cookies.get('currentCard') : "priority_one_card"
 const currentCard = ref(currentInitial);
@@ -75,13 +75,13 @@ let otpHelp = ref('');
 const defaultError = 'متاسفانه مشکلی پیش آمده است. لطفا مجدد تلاش کنید.';
 
 const getAuthSetting = async () => {
-    try {
-        isLoading.value = true;
-        const response = await get(authApi.SETTING);
-        if (response.status) {
-            authSetting.value = response.result;
-            authStore.setExpireAt(expireDays(authSetting.value.expireAt))
-            isLoading.value = false;
+  try {
+    isLoading.value = true;
+    const response = await get(authApi.SETTING);
+    if (response.status) {
+      authSetting.value = response.result;
+      authStore.setExpireAt(expireDays(authSetting.value.expireAt));
+      isLoading.value = false;
 
             otpHelp = authSetting.value.loginFields.priority1.help;
             if (authSetting.value.loginFields.priority2.authType == 'otp') {

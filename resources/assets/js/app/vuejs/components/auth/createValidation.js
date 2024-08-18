@@ -1,6 +1,5 @@
 import * as yup from 'yup';
 
-
 export const createValidationSchema = (priority) => {
     const schemaObject = {};
         if (priority==='password') {
@@ -11,30 +10,35 @@ export const createValidationSchema = (priority) => {
     return yup.object(schemaObject);
 };
 export const createFieldsValidationSchema = (fields) => {
-    const schemaObject = {};
-    if (typeof fields === 'object' && !Array.isArray(fields) && fields !== null) {
-        fields = Object.values(fields);
+  const schemaObject = {};
+  if (typeof fields === 'object' && !Array.isArray(fields) && fields !== null) {
+    fields = Object.values(fields);
+  }
+
+  fields.forEach((field) => {
+    let validator = yup.string();
+
+    if (field.require) {
+      validator = validator.required('وارد کردن این گزینه الزامی است.');
+
+      if (field.validation && field.validation.pattern) {
+        validator.matches(
+          new RegExp(field.validation.pattern),
+          field.validation.message,
+        );
+      }
     }
 
-    fields.forEach(field => {
-        let validator = yup.string();
+    if (!field.require && field.validation && field.validation.pattern) {
+      validator = validator.matches(
+        new RegExp(field.validation.pattern),
+        field.validation.message,
+      );
+    }
 
-        if (field.require) {
-            validator = validator.required('وارد کردن این گزینه الزامی است.');
-            
-            if (field.validation && field.validation.pattern){
-                validator.matches(new RegExp(field.validation.pattern), field.validation.message);
-            }
-            
-        }
-
-      if (!field.require && field.validation && field.validation.pattern) {
-            validator = validator.matches(new RegExp(field.validation.pattern), field.validation.message);
-        }
-
-        schemaObject[field.name] = validator;
-    });
-    return yup.object().shape(schemaObject);
+    schemaObject[field.name] = validator;
+  });
+  return yup.object().shape(schemaObject);
 };
 export const createRetriveValidationSchema = () => {
     return yup.object({

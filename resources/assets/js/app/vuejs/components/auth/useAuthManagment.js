@@ -9,44 +9,44 @@ import { useAuthStore } from "../../stores/authStore.js";
 import { deleteTokenCookies } from "../../../utilities/logout.js";
 import { messages } from "../../../utilities/static-messages.js";
 export const useAuthManagment = (
-    clientUrl,
-    submitBtnRef,
-    sendTokenBtnRef,
-    goToCard
+  clientUrl,
+  submitBtnRef,
+  sendTokenBtnRef,
+  goToCard,
 ) => {
-    const clientIframe = document.getElementById("client_iframe");
-    const { expireAt } = useAuthStore();
-    const authRequest = async (method, url, data, btnRef, actions) => {
-        try {
-            startLoading(btnRef.value);
-            let response;
-            if (method === "post") {
-                response = await post(url, data);
-            } else if (method === "put") {
-                response = await put(url, data);
-            } else {
-                throw new Error(`Unsupported method: ${method}`);
-            }
+  const clientIframe = document.getElementById('client_iframe');
+  const { expireAt } = useAuthStore();
+  const authRequest = async (method, url, data, btnRef, actions) => {
+    try {
+      startLoading(btnRef.value);
+      let response;
+      if (method === 'post') {
+        response = await post(url, data);
+      } else if (method === 'put') {
+        response = await put(url, data);
+      } else {
+        throw new Error(`Unsupported method: ${method}`);
+      }
 
-            if (response.status) {
-                const { auth } = response.result;
-                deleteTokenCookies()
-                Cookies.set("token", auth.token, {
-                    expires: expireAt,
-                    domain: lspDomain,
-                });
+      if (response.status) {
+        const { auth } = response.result;
+        deleteTokenCookies();
+        Cookies.set('token', auth.token, {
+          expires: expireAt,
+          domain: lspDomain,
+        });
 
-                endLoading(btnRef.value);
+        endLoading(btnRef.value);
 
-                postData(
-                    clientIframe,
-                    { token: auth.token, origin: lspOrigin },
-                    clientUrl
-                );
+        postData(
+          clientIframe,
+          { token: auth.token, origin: lspOrigin },
+          clientUrl,
+        );
 
-                toast(response.message.text);
-                Cookies.remove("currentCard");
-                Cookies.remove("uniqueKey");
+        toast(response.message.text);
+        Cookies.remove('currentCard');
+        Cookies.remove('uniqueKey');
 
                 const redirectPath = response.result.redirect_path;
                 window.location.href = `${redirectPath}`;

@@ -1,10 +1,10 @@
-.board{
-    &-tabs-vertical{
-        position: relative;
-        > * {
-            &:before{
-                display: none;
-            }
-        }
+.board {
+  &-tabs-vertical {
+    position: relative;
+    > * {
+      &:before {
+        display: none;
+      }
     }
+  }
 }
