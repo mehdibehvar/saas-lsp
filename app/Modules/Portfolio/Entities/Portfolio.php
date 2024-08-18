@@ -78,8 +78,4 @@ class Portfolio extends BaseModel implements HasCoreMedia
         ]);
     }
 
-//    public function getModuleName(): string
-//    {
-//        return 'portfolio';
-//    }
 }

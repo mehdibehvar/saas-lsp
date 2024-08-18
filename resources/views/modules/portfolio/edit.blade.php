@@ -14,7 +14,7 @@
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                <input type="hidden" name="backurl" value="">
+                <input type="hidden" name="backurl" value="{{safe_route('portfolio.list')}}">
                 <div class="col-12 col-xl-9">
                     <section class="parent min-h-fit">
                         <div class="header p-0 card-info responsive-md">
@@ -90,6 +90,17 @@
                                 </div>
                                 <div class="col-sm-12">
                                     @relativeInclude('partials._attribute',['selectedIds'=>$transformer['attributes']['portfolio-attributes-ids']])
+                                </div>
+                                <div class="col-sm-12">
+                                    <div>
+                                        <span class="title">گالری تصاویر</span>
+                                    </div>
+                                    <v-uploader :has-upload-btn="true" row-status-text="نمایش" clear-media="0"
+                                                :has-gallerylistrow="true"
+                                                entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
+                                                collection-name="media"
+                                                entity-id="{{ $transformer['portfolio']->id }}">
+                                    </v-uploader>
                                 </div>
                             </div>
                         </div>
@@ -173,12 +184,15 @@
                             </div>
                         </section>
 
-                        <section class="simple ps-2">
-                            <label class="title flex-shrink-0 ">
+                        <section class="simple ps-2 d-block">
+                            <label class="title w-full w-100">
                                 درصد پیشرفت
                             </label>
-                            <input type="number" name="progress_percent" max="100" min="0"
-                                   value="{{ $transformer['portfolio']->progress_percent }}">
+                            <div class="d-flex w-full w-100">
+                                <input type="range" min="1" max="100" name="progress_percent"
+                                       value="{{ $transformer['portfolio']->progress_percent }}"
+                                       oninput="this.previousElementSibling.value = this.value">
+                            </div>
                         </section>
                     </section>
                 </div>

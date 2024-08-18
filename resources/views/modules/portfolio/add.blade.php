@@ -13,7 +13,7 @@
           action="{{ safe_route('portfolio.api.admin.v3.portfolio.store') }}" data-after-success="refresh">
         @csrf
         <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-        <input type="hidden" name="backurl" value="">
+        <input type="hidden" name="backurl" value="{{safe_route('portfolio.list')}}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
@@ -79,6 +79,17 @@
                         </div>
                         <div class="col-sm-12">
                             @relativeInclude('partials._attribute')
+                        </div>
+                        <div class="col-sm-12">
+                            <div>
+                                <span class="title">گالری تصاویر</span>
+                            </div>
+                            <v-uploader :has-upload-btn="true" row-status-text="نمایش" clear-media="0"
+                                        :has-gallerylistrow="true"
+                                        unique-id="{{  $unique_id }}"
+                                        collection-name="media"
+                            >
+                            </v-uploader>
                         </div>
                     </div>
 
@@ -156,11 +167,14 @@
                         </div>
                     </section>
                 </div>
-                <section class="simple ps-2">
-                    <label class="title flex-shrink-0 ">
+                <section class="simple ps-2 d-block">
+                    <label class="title w-full w-100">
                         درصد پیشرفت
                     </label>
-                    <input type="number" name="progress_percent" max="100" min="0" value="0">
+                    <div class="d-flex w-full w-100">
+                        <input type="range" min="1" max="100" name="progress_percent" value="0"
+                               oninput="this.previousElementSibling.value = this.value">
+                    </div>
                 </section>
 
             </section>
