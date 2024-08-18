@@ -228,5 +228,13 @@ class WidgetTableSeeder extends Seeder
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'lead-boxes'], [
+            'title' => 'باکس‌های لیدهای فروش',
+            'required_modules' => ['bpms'],
+            'order' => 11,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
+        ]);
     }
 }

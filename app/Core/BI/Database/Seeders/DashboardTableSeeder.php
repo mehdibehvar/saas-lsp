@@ -22,6 +22,7 @@ class DashboardTableSeeder extends Seeder
         $this->teacherDashboard();
         $this->teacherSaleDashboard();
         $this->mentorDashboard();
+        $this->saleDashboard();
     }
 
     private function userDashboard()
@@ -135,6 +136,24 @@ class DashboardTableSeeder extends Seeder
             $widgetFirstId => ['order' => 1],
             $widgetSecondId => ['order' => 2],
             $widgetThirdId => ['order' => 3],
+        ], false);
+    }
+
+    private function saleDashboard()
+    {
+        /** @var Dashboard $dashboard */
+        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'sale'], [
+            'name_fa' => 'داشبورد فروش',
+            'name_en' => 'sale dashboard',
+            'order' => 1,
+            'is_active' => 1,
+            'allowed_roles' => ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
+            'allowed_users' => [],
+        ]);
+
+        $widgetFirstId = Widget::query()->where('slug', 'lead-boxes')->first('id')->id;
+        $dashboard->widgets()->sync([
+            $widgetFirstId => ['order' => 1],
         ], false);
     }
 }
