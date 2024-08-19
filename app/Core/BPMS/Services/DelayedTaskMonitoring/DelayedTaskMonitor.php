@@ -71,6 +71,7 @@ class DelayedTaskMonitor
 
     private function handleTasks(array|Collection $tasks): void
     {
+        /** @var \App\Core\BPMS\Entities\Task $task */
         foreach ($tasks as $task) {
             $task
                 ->state

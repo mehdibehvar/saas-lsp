@@ -42,7 +42,7 @@ class StateMapper
         $data->payload     = array_filter([
             'color' => $request->get('color'),
         ]);
-        $data->docs              = html_anti_xss($request->get('docs') ?? '');
+        $data->docs              = html_anti_xss($request->get('docs')) ?? '';
         $data->maxDelayed        = ((int) $request->get('max_delayed_in_hour') ?? 0) * 3600;
         $data->delayedActionType = null !== $delayedActionType ? DelayedActionType::from($delayedActionType) : null;
         $data->isActive          = (bool) ($request->get('is_active') ?? false);
