@@ -22,96 +22,40 @@ enum ProductType: int
     {
         return match ($this) {
             self::Online => 'آنلاین',
-            self::Offline => 'آفلاین (ویدیویی)',
-            self::Webinar => 'وبینار (لایو)',
+            self::Offline => 'ویدیویی',
+            self::Webinar => 'وبینار',
             self::Onsite => 'حضوری',
             self::Conference => 'همایش',
             self::DigitalProduct => 'محصول دیجیتال',
             self::Roadmap => 'مسیر یادگیری',
             self::Channel => 'کانال',
+//            self::Online => 'آنلاین',
+//            self::Offline => 'آفلاین (ویدیویی)',
+//            self::Webinar => 'وبینار (لایو)',
+//            self::Onsite => 'حضوری',
+//            self::Conference => 'همایش',
+//            self::DigitalProduct => 'محصول دیجیتال',
+//            self::Roadmap => 'مسیر یادگیری',
+//            self::Channel => 'کانال',
         };
     }
 
     public static function migrationComment(): string
     {
-        return implode('; ', array_map(fn($case) => "{$case->value} => {$case->name}", static::cases()));
+        return implode('; ', array_map(fn ($case) => "{$case->value} => {$case->name}", static::cases()));
     }
 
     public static function listMenuHeader(array $productTypeCounts): array
     {
-        $otherCount = 0;
-        foreach ($productTypeCounts as $key => $count) {
-            if (in_array($key, [
-                self::DigitalProduct->name,
-                self::Roadmap->name,
-                self::Channel->name
-            ])) {
-                $otherCount += $count;
-            }
+        $array = [];
+        foreach ($productTypeCounts as $type => $count) {
+            $type = self::tryFrom($type);
+            $array[] = [
+                'name' => $type->toPersian(),
+                'value' => $type->value,
+                'count' => $count,
+            ];
         }
-        return [
-            [
-                'name_en' => self::Offline->name,
-                'name_fa' => 'ویدئویی',
-                'value' => self::Offline->value,
-            ],
-            [
-                'name_en' => self::Online->name,
-                'name_fa' => 'آنلاین',
-                'value' => self::Online->value,
-            ],
-            [
-                'name_en' => self::Onsite->name,
-                'name_fa' => 'حضوری',
-                'value' => self::Onsite->value,
-            ],
-            [
-                'name_en' => self::Webinar->name,
-                'name_fa' => 'وبینار',
-                'value' => self::Webinar->value,
-            ],
-            [
-                'name_en' => self::Conference->name,
-                'name_fa' => 'همایش',
-                'value' => self::Conference->value,
-            ],
-            [
-                'name_en' => 'other',
-                'name_fa' => 'سایر',
-                'value' => 'other',
-                'count' => $otherCount,
-                "children" => [
-                    [
-                        'name_en' => self::DigitalProduct->name,
-                        'name_fa' => 'محصول دیجیتال',
-                        'value' => self::DigitalProduct->value,
-                    ],
-                    [
-                        'name_en' => self::Roadmap->name,
-                        'name_fa' => 'مسیر یادگیری',
-                        'value' => self::Roadmap->value,
-                    ],
-                    [
-                        'name_en' => self::Channel->name,
-                        'name_fa' => 'کانال',
-                        'value' => self::Channel->value,
-                    ]
-                ]
-            ],
-        ];
-    }
-
-    public static function listMenuAdd(): array
-    {
-        $menus = self::listMenuHeader([]);
-        foreach ($menus as $index => $item) {
-            if ($item['name_en'] === 'other') {
-                $children = $item['children'];
-                array_splice($menus, $index, 1); // Remove 'other' item
-                array_splice($menus, $index, 0, $children); // Insert children at the position of 'other'
-                break;
-            }
-        }
-        return $menus;
+        return $array;
     }
 }
