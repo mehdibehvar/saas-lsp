@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Term\Criteria;
 
+use App\Core\Term\Enums\TermType;
+use App\Modules\CMS\Enums\PostType;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
@@ -26,14 +28,15 @@ class TerminologyPostsMostUsedTagsCriteria implements CriteriaInterface
     {
         return $model
             ->where([
-                'type' => 'tag',
+                'type' => TermType::Tag,
             ])
             ->withCount([
                 'posts' => static function ($query): void {
-                    $query->where('type', 'terminology');
+                    $query->where('type', '=', PostType::Terminology);
                 },
             ])
             ->orderBy('posts_count', 'desc')
-            ->limit(7);
+            ->limit(7)
+        ;
     }
 }

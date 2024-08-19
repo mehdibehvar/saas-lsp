@@ -23,7 +23,7 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 class TerminologyPostsByWordCriteria implements CriteriaInterface
 {
     public function __construct(
-        private ?string $letter = null
+        private string $letter
     ) {
     }
 
@@ -36,10 +36,6 @@ class TerminologyPostsByWordCriteria implements CriteriaInterface
      */
     public function apply($model, RepositoryInterface $repository)
     {
-        if (null === $this->letter) {
-            return $model;
-        }
-
         return $model
             ->where('vocabulary_en', 'like', $this->letter . '%')
         ;

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,20 +23,15 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 class TerminologyPostsByTagCriteria implements CriteriaInterface
 {
     public function __construct(
-        private ?string $tag = null
-    ) {
+        private string $tag
+    ){
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
-        if (null === $this->tag) {
-            return $model;
-        }
-
         return $model
             ->whereHas('tags', function ($query): void {
-                $query->where('slug', $this->tag);
-            })
-        ;
+                $query->where('slug', '=', $this->tag);
+            });
     }
 }

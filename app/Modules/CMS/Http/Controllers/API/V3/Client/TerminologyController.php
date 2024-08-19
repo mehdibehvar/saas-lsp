@@ -50,12 +50,16 @@ class TerminologyController extends BaseClientAPIController
      */
     public function index(Request $request): JsonResponse
     {
-        $this->terminologyRepository
+        $model = $this->terminologyRepository
             ->terminology()
             ->pushCriteria(new RequestCriteria($this->terminologyTransformer, $request))
-            ->pushCriteria(new TerminologyPostsByWordCriteria($request->get('letter')))
-            ->pushCriteria(new TerminologyPostsByTagCriteria($request->get('tag')))
         ;
+        if ($request->get('letter')) {
+            $model->pushCriteria(new TerminologyPostsByWordCriteria($request->get('letter')));
+        }
+        if ($request->get('tag')) {
+            $model->pushCriteria(new TerminologyPostsByTagCriteria($request->get('tag')));
+        }
         $collection = $this->terminologyRepository->paginate($request->get('per_page'));
 
         return $this->response->success($this->terminologyTransformer->transformMany($collection));
@@ -70,7 +74,7 @@ class TerminologyController extends BaseClientAPIController
     {
         $postsCount = $this->terminologyRepository
             ->terminology()
-            ->pushCriteria(TerminologyPostsCountsCriteria::class)->all()
+            ->pushCriteria(TerminologyPostsCountsCriteria::class)->first()
         ;
 
         return $this->response->success($postsCount);
