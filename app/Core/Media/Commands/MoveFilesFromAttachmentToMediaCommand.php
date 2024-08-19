@@ -25,7 +25,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'media:move-files-from-attachment {--clearMedia=} {--entityType=}';
+    protected $signature = 'media:move-files-from-attachment {--clearMedia=} {--entityType=} {--entityId=}';
 
     /**
      * The console command description.
@@ -45,6 +45,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         $this->info('Moving files from attachment to media table...');
         $clearMedia = !($this->option('clearMedia') === 'false');
         $entityType = $this->option('entityType');
+        $entityId = $this->option('entityId');
 
         $hasAttachments = HasAttachment::query()
             ->select('entity_type', 'entity_id')
@@ -52,6 +53,9 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             ->orWhereNull('transfer_status')
             ->when($entityType, function ($query, $entityType) {
                 return $query->where('entity_type', $entityType);
+            })
+            ->when($entityId, function ($query, $entityId) {
+                return $query->where('entity_id', $entityId);
             })
             ->groupBy('entity_type', 'entity_id')
             ->get();

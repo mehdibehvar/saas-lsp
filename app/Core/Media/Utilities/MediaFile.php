@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App\Core\Media\Utilities;
 
+use App\Core\Media\Enums\MediaTypeEnum;
 use Illuminate\Http\File;
 
 class MediaFile
@@ -26,7 +27,11 @@ class MediaFile
         if (is_string($file)) {
             $file = new File($file);
         }
+        $mimeType = mime_content_type($file->getRealPath());
         $fileData = self::getFileMetaDataByGetId3($file);
+        if ((str_starts_with($mimeType, 'video') || str_starts_with($mimeType, 'audio')) && $fileData['width'] === 0) {
+            $fileData = self::getVideoOrAudioMetaDataFromUrlUsingFFPROBE($file->getRealPath());
+        }
 
         return [
             'width' => (int) $fileData['width'] ?? 0,
@@ -48,7 +53,10 @@ class MediaFile
             ];
         }
 
-        if (str_starts_with($fileData['mime_type'], 'video')) {
+        if (
+            str_starts_with($fileData['mime_type'], 'video')
+            && isset($fileData['video']['resolution_x'], $fileData['video']['resolution_y'], $fileData['playtime_seconds'])
+        ) {
             return [
                 'width' => $fileData['video']['resolution_x'],
                 'height' => $fileData['video']['resolution_y'],
@@ -56,7 +64,10 @@ class MediaFile
             ];
         }
 
-        if (str_starts_with($fileData['mime_type'], 'audio')) {
+        if (
+            str_starts_with($fileData['mime_type'], 'audio')
+            && isset($fileData['playtime_seconds'])
+        ) {
             return [
                 'width' => 0,
                 'height' => 0,
@@ -150,14 +161,14 @@ class MediaFile
     }
 
     /**
-     * Get only video and audio file dimensions and duration from URL using FFMPEG.
+     * Get only video and audio file dimensions and duration from URL using FFPROBE.
      *
-     * @param string $fileUrl
+     * @param string $filePath
      */
-    public static function getVideoOrAudioMetaDataFromUrlUsingFFPROBE(string $fileUrl): array
+    public static function getVideoOrAudioMetaDataFromUrlUsingFFPROBE(string $filePath): array
     {
         for ($i = 0; $i <= 2 ; $i++ ) {
-            $cmd = "ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,duration -of json $fileUrl";
+            $cmd = "ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,duration -of json $filePath";
             $output = shell_exec($cmd);
             $metaData = json_decode($output, true);
             if (!empty($metaData)) {
