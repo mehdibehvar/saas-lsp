@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Http\Controllers\API\V3\Admin;
 
 use App\Core\BPMS\Criteria\WorkflowExportedTaskCriteria;
+use App\Core\BPMS\DTOs\WorkflowExportDTO;
 use App\Core\BPMS\Http\Requests\V3\Admin\WorkflowExportRequest;
 use App\Core\BPMS\Jobs\WorkflowExportExcelJob;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -25,7 +26,7 @@ class WorkflowExportController extends BaseAdminAPIController
     public function count(WorkflowExportRequest $request): JsonResponse
     {
         $count = $this->taskRepository
-            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, ['filters' => $request->validated()]))
+            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, ['dto' => WorkflowExportDTO::fromArray($request->validated())]))
             ->count();
 
         return $this->response->success(['count' => $count]);
@@ -34,7 +35,7 @@ class WorkflowExportController extends BaseAdminAPIController
     public function store(WorkflowExportRequest $request): JsonResponse
     {
         $count = $this->taskRepository
-            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, ['filters' => $request->validated()]))
+            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, ['dto' => WorkflowExportDTO::fromArray($request->validated())]))
             ->count();
 
         $workflowExport = $this->repository->create([

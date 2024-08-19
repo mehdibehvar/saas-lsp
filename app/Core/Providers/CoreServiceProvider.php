@@ -21,13 +21,6 @@ use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\BPMS\Providers\BPMSServiceProvider;
-use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
-use App\Core\BPMS\Commands\BacklogTasksDispatcher;
-use App\Core\BPMS\Commands\FetchTaskUserId;
-use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
-use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
-use App\Core\BPMS\Commands\WorkflowExportExcelDeleteCommand;
-use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
@@ -117,8 +110,6 @@ class CoreServiceProvider extends ServiceProvider
             UpdateHookDownloadFileShortLink::class,
             CheckSmsCodeCommand::class,
             ClientCacheCleanerCommand::class,
-            FixCallConflictTasksCommand::class,
-            WorkflowExportExcelDeleteCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,

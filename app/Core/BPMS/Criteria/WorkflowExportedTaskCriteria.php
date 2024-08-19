@@ -17,31 +17,32 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Criteria;
 
+use App\Core\BPMS\DTOs\WorkflowExportDTO;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
 class WorkflowExportedTaskCriteria implements CriteriaInterface
 {
-    public function __construct(private array $filters)
+    public function __construct(private WorkflowExportDTO $dto)
     {
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
         $query = $model
-            ->select($this->filters['column'])
-            ->where('workflow_id', $this->filters['workflow_id'])
-            ->whereIn('current_state_position', $this->filters['state']);
+            ->select($this->dto->column)
+            ->where('workflow_id', $this->dto->workflowId)
+            ->whereIn('current_state_position', $this->dto->state);
 
-        if (! empty($this->filters['entities_type'])) {
-            $query->whereIn('entity_type', $this->filters['entities_type'])
-                ->whereIn('entity_id', $this->filters['entities_id']);
+        if (! empty($this->dto->entities_type)) {
+            $query->whereIn('entity_type', $this->dto->entities_type)
+                ->whereIn('entity_id', $this->dto->entitiesId);
         }
-        if (! empty($this->filters['followup_start_date'])) {
-            $query->where('last_followup_date', '>=', $this->filters['followup_start_date']);
+        if (! empty($this->dto->followupStartDate)) {
+            $query->where('last_followup_date', '>=', $this->dto->followupStartDate);
         }
-        if (! empty($this->filters['followup_end_date'])) {
-            $query->where('last_followup_date', '<', $this->filters['followup_end_date']);
+        if (! empty($this->dto->followupEndDate)) {
+            $query->where('last_followup_date', '<', $this->dto->followupEndDate);
         }
 
         return $query;

@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Jobs;
 
 use App\Core\BPMS\Criteria\WorkflowExportedTaskCriteria;
+use App\Core\BPMS\DTOs\WorkflowExportDTO;
 use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Excel\WorkflowExportExcel;
 use App\Core\BPMS\Repositories\TaskRepository;
@@ -23,7 +24,9 @@ class WorkflowExportExcelJob implements ShouldQueue
     public function handle(): void
     {
         $query = resolve(TaskRepository::class)
-            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, ['filters' => $this->workflowExport->filters]));
+            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, [
+                'dto' => WorkflowExportDTO::fromArray($this->workflowExport->filters)
+            ]));
 
         $data = [];
         $query->chunk(100, function ($tasks) use (&$data) {

@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Providers;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TasksImported;
@@ -18,6 +19,7 @@ use App\Core\BPMS\Listeners\UpdateStateTaskDuplicateRequest;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\BPMS\Observers\TaskObserver;
 use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
+use App\Core\BPMS\Policies\WorkflowExportPolicy;
 use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\Support\Events\TopicCreated;
@@ -44,5 +46,6 @@ class EventServiceProvider extends ServiceProvider
     protected $observers = [
         Followup::class => [FollowupObserver::class],
         Task::class     => [TaskObserver::class],
+        WorkflowExport::class => WorkflowExportPolicy::class,
     ];
 }

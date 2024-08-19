@@ -2,16 +2,20 @@
 
 namespace App\Core\BPMS\Http\Requests\V3\Admin;
 
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Http\Requests\BaseRequest;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Validation\Rule;
 
 class WorkflowExportRequest extends BaseRequest
 {
     public function rules()
     {
+        $workflowTable = (new Workflow())->getTable();
+        $lmsProductTable = (new Product())->getTable();
         return [
-            'workflow_id' => ['required', 'exists:bpms_workflows,id'],
+            'workflow_id' => ['required', "exists:$workflowTable,id"],
             'state' => ['required', 'array'],
             'state.*' => ['required', Rule::enum(StatePosition::class)],
             'column' => ['required', 'array'],
@@ -19,7 +23,7 @@ class WorkflowExportRequest extends BaseRequest
             'entities_type' => ['nullable', 'array'],
             'entities_type.*' => ['required', 'string', 'in:lms_products'],
             'entities_id' => ['nullable', 'array'],
-            'entities_id.*' => ['required', 'string', 'exists:lms_products,id'],
+            'entities_id.*' => ['required', 'string', "exists:$lmsProductTable,id"],
             'followup_start_date' => ['nullable', 'date_format:Y-m-d'],
             'followup_end_date' => ['nullable', 'date_format:Y-m-d'],
         ];

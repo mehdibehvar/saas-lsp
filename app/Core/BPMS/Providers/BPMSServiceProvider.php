@@ -23,6 +23,7 @@ use App\Core\BPMS\Commands\DelayedTaskMonitoringCommand;
 use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
+use App\Core\BPMS\Commands\WorkflowExportExcelDeleteCommand;
 use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\BPMS\View\DistributionHours;
 use App\Core\Platform\View\SettingModules;
@@ -49,6 +50,7 @@ class BPMSServiceProvider extends ServiceProvider
                 AbandonedTasksDispatcher::class,
                 RegisterTaskPaymentInfoCommand::class,
                 DelayedTaskMonitoringCommand::class,
+                WorkflowExportExcelDeleteCommand::class,
             ]
         );
         Blade::components(
