@@ -25,6 +25,7 @@ use App\Core\Notify\Strategies\Sms\SmsStrategy;
 use App\Core\Notify\View\NotificationContentForm;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
 class NotifyServiceProvider extends ServiceProvider
 {
@@ -54,6 +55,8 @@ class NotifyServiceProvider extends ServiceProvider
         Blade::components([
             'notification-content-form' => NotificationContentForm::class,
         ]);
+
+        OneTimeOperationManager::loadOperationsFrom(core_path('Notify/OneTimeOperations'));
     }
 
     /**
