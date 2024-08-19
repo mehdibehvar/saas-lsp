@@ -27,15 +27,18 @@ class WorkflowPolicy extends Policy
 {
     protected string $module = 'bpms';
 
-    public function canInsertTasks(?User $user, Workflow $workflow)
+    public function canInsertTasks(User $user, Workflow $workflow)
     {
-        return $user->id === $workflow->workflow_manager || $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager'])
+        return $user->id === $workflow->workflow_manager
+            || \in_array($user->id, $workflow->authorizedImporters->pluck('id')->toArray(), true)
+            || $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager'])
             ? AccessResponse::allow() : AccessResponse::deny(parent::forbiddenMessage);
     }
 
-    public function distributionTasks(?User $user, Workflow $workflow)
+    public function distributionTasks(User $user, Workflow $workflow)
     {
-        return $user->id === $workflow->distribution_manager_id || $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager'])
+        return \in_array($user->id, $workflow->distributionManagers->pluck('id')->toArray(), true)
+            || $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager'])
             ? AccessResponse::allow() : AccessResponse::deny(parent::forbiddenMessage);
     }
 

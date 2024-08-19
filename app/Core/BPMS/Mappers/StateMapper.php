@@ -59,7 +59,6 @@ class StateMapper
         $state->payload             = $stateData->payload;
         $state->docs                = $stateData->docs;
         $state->max_duration        = $stateData->maxDuration;
-        $state->allowed_owners      = $stateData->allowedOwners;
         $state->is_active           = $stateData->isActive;
         $state->delayed_action_type = $stateData->delayedActionType;
         $state->max_delayed         = $stateData->maxDelayed;

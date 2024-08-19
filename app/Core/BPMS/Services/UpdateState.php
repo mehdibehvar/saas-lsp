@@ -23,12 +23,19 @@ use App\Core\BPMS\Mappers\StateMapper;
 
 class UpdateState
 {
+    public function __construct(
+        private readonly StateAssignment $assignment,
+    ) {
+    }
+
     public function execute(
         WorkflowState $workflowState,
         StateDTO $stateDTO
     ): WorkflowState {
         $state = StateMapper::entityMap($workflowState, $stateDTO);
         $state->save();
+
+        $this->assignment->assignAllowedOwners($state, $stateDTO->allowedOwners);
 
         return $state;
     }

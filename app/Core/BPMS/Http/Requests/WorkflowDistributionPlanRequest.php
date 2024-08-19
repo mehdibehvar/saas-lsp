@@ -42,22 +42,27 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                     fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
                 ),
             ],
-            'distribution_manager' => [
+            'distribution_managers' => [
                 'nullable',
-                'numeric',
-                "exists:{$userTable},id",
+                'array',
                 new RequiredIf(
                     fn () => $this->get('distribution_plan')['owner_selector'] === OwnerSelectorMap::Manual->value
                 ),
             ],
-            'distribution_plan.owner_candidates' => [
+            'distribution_managers.*' => [
+                'numeric',
+                "exists:{$userTable},id",
+            ],
+            'owner_candidates' => [
                 'nullable',
                 'array',
                 new RequiredIf(
                     fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
                 ),
             ],
-            'distribution_plan.owner_candidates.*'      => "numeric|exists:{$userTable},id",
+            'owner_candidates.*'                        => "numeric|exists:{$userTable},id",
+            'authorized_importers'                      => 'nullable|array',
+            'authorized_importers.*'                    => "numeric|exists:{$userTable},id",
             'distribution_plan.redistribution_per_hour' => 'required|numeric|min:0',
             'distribution_plan.propagation_delay'       => 'required|numeric|min:0',
             'distribution_plan.hours'                   => 'nullable|array',
@@ -71,6 +76,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
     {
         return [
             'distribution_manager' => 'مسئول توزیع',
+            'authorized_importers' => 'مسئول ایمپورت تسک',
         ];
     }
 
@@ -81,7 +87,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
             'distribution_plan.owner_selector.required'          => 'الگوریتم انتخاب دریافت کننده تسک را مشخص کنید',
             'distribution_plan.datetime_selector.required'       => 'الگوریتم انتخاب زمان توزیع را مشخص کنید',
             'distribution_plan.distribution_manager.exists'      => 'مسئول توزیع اشتباه انتخاب شده است',
-            'distribution_plan.owner_candidates.required'        => 'دریافت کنندگان مجاز را مشخص کنید',
+            'owner_candidates.required'                          => 'دریافت کنندگان مجاز را مشخص کنید',
             'distribution_plan.redistribution_per_hour.required' => 'مقدار ارجاع به دیگری در صورت به تاخیر افتاده تسک را مشخص کنید',
             'distribution_plan.propagation_delay.required'       => 'مقدار تاخیر در توزیع تسک را مشخص کنید',
         ];

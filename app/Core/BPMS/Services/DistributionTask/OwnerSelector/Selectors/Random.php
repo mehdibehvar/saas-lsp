@@ -34,8 +34,12 @@ class Random implements OwnerSelectorStrategy
 
     public function select(Task $task): User
     {
-        $ownerCandidates = $task->workflow->distribution_plan['owner_candidates'];
-        $owner           = $this->ownerRepository
+        $ownerCandidates = $task->workflow
+            ->ownerCandidates
+            ->pluck('id')
+            ->toArray()
+        ;
+        $owner = $this->ownerRepository
             ->pushCriteria(
                 resolve(JustOwnerCandidates::class, compact('ownerCandidates'))
             )

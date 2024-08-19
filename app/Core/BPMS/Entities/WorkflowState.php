@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
+use App\Core\BPMS\Enums\AssignmentType;
 use App\Core\BPMS\Enums\DelayedActionType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\Notify\Traits\HasEventNotification;
@@ -27,23 +28,25 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property int                $id
- * @property int                $workflow_id
- * @property int                $max_duration            in seconds
- * @property string             $name_en
- * @property string             $name_fa
- * @property string             $docs
- * @property int                $order
- * @property int                $max_delayed             in seconds
- * @property ?DelayedActionType $delayed_action_type
+ * @property int    $id
+ * @property int    $workflow_id
+ * @property int    $max_duration in seconds
+ * @property int    $max_delayed  in seconds
+ * @property string $name_en
+ * @property string $name_fa
+ * @property string $docs
+ * @property int    $order
+ *
+ * Casts
  * @property StatePosition      $position
+ * @property ?DelayedActionType $delayed_action_type
  * @property array              $payload
- * @property array              $allowed_owners
  * @property array              $failure_reasons
  * @property bool               $is_active
  * @property bool               $has_success_probability
@@ -57,6 +60,7 @@ use Illuminate\Support\Carbon;
  * @property Workflow                     $workflow
  * @property Collection<Task>             $tasks
  * @property Collection<WorkflowVariable> $variables
+ * @property Collection<Position>         $allowedOwners
  */
 class WorkflowState extends BaseModel
 {
@@ -73,28 +77,21 @@ class WorkflowState extends BaseModel
         'position'                => StatePosition::class,
         'delayed_action_type'     => DelayedActionType::class,
         'payload'                 => 'array',
-        'allowed_owners'          => 'array',
         'failure_reasons'         => 'array',
         'has_success_probability' => 'boolean',
         'is_active'               => 'boolean',
     ];
 
-    public function getAllowedOwners(?Collection $positions = null)
+    public function allowedOwners(): BelongsToMany
     {
-        if ($positions) {
-            return $positions->whereIn('name_en', $this->allowed_owners);
-        }
-
-        if (isset($this->relations['allowedOwners']) && $this->relations['allowedOwners']) {
-            return $this->relations['allowedOwners'];
-        }
-
-        $this->relations['allowedOwners'] = Position::query()
-            ->whereIn('name_en', $this->allowed_owners)
-            ->get(['name_fa', 'name_en'])
+        return $this->belongsToMany(
+            Position::class,
+            Assignment::TABLE,
+            'state_id',
+            'position_id',
+        )
+            ->where('type', '=', AssignmentType::StateAllowedOwners)
         ;
-
-        return $this->relations['allowedOwners'];
     }
 
     public function workflow(): BelongsTo

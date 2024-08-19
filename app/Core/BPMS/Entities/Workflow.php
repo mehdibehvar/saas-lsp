@@ -19,16 +19,17 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
+use App\Core\BPMS\Enums\AssignmentType;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
@@ -37,14 +38,12 @@ use Illuminate\Support\Carbon;
  * @property int          $id
  * @property int          $workflow_manager
  * @property int          $created_by
- * @property int          $distribution_manager_id
  * @property string       $name_en
  * @property string       $name_fa
  * @property string       $welcome_message
  * @property int          $max_duration               in seconds
  * @property int          $expiration_days
  * @property WorkflowType $type
- * @property array        $allowed_initiators
  * @property array        $distribution_plan
  * @property bool         $is_default
  * @property bool         $prevent_duplicates
@@ -62,6 +61,10 @@ use Illuminate\Support\Carbon;
  * @property Collection<WorkflowVariable> $variables
  * @property Collection<Task>             $tasks
  * @property Collection<FailureReason>    $failureReasons
+ * @property Collection<Position>         $allowedInitiators
+ * @property Collection<User>             $ownerCandidates
+ * @property Collection<User>             $distributionManagers
+ * @property Collection<User>             $authorizedImporters
  */
 class Workflow extends BaseModel implements HasCoreMedia
 {
@@ -77,55 +80,12 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     protected $casts = [
         'type'                       => WorkflowType::class,
-        'allowed_initiators'         => 'array',
         'distribution_plan'          => 'array',
         'is_default'                 => 'boolean',
         'prevent_duplicates'         => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
         'fix_call_conflict'          => 'boolean',
     ];
-
-    public function getAllowedInitiators()
-    {
-        if (isset($this->relations['allowedInitiators']) && $this->relations['allowedInitiators']) {
-            return $this->relations['allowedInitiators'];
-        }
-
-        $this->relations['allowedInitiators'] = Position::query()
-            ->whereIn('name_en', $this->allowed_initiators)
-            ->get(['name_fa', 'name_en'])
-        ;
-
-        return $this->relations['allowedInitiators'];
-    }
-
-    public function getDistributionPlanOwnerCandidates()
-    {
-        if (isset($this->relations['distributionPlanOwnerCandidates'])
-            && $this->relations['distributionPlanOwnerCandidates']
-        ) {
-            return $this->relations['distributionPlanOwnerCandidates'];
-        }
-
-        $this->relations['distributionPlanOwnerCandidates'] = Employee::query()
-            ->whereIn('user_id', $this->distribution_plan['owner_candidates'] ?? [])
-            ->active()
-            ->select(['user_id', 'full_name'])
-            ->get()
-        ;
-
-        return $this->relations['distributionPlanOwnerCandidates'];
-    }
-
-    public function hasDistributionPlan(): bool
-    {
-        return $this->distribution_plan
-            && (
-                ($this->distribution_plan['algorithm_1'] ?? false)
-                || ($this->distribution_plan['algorithm_2'] ?? false)
-            )
-            && ($this->distribution_plan['hours'] ?? false);
-    }
 
     public function variablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
     {
@@ -178,9 +138,9 @@ class Workflow extends BaseModel implements HasCoreMedia
         return true;
     }
 
-    public function creator(): BelongsTo
+    public function getModuleName(): string
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return 'bpms';
     }
 
     public function manager(): BelongsTo
@@ -188,9 +148,57 @@ class Workflow extends BaseModel implements HasCoreMedia
         return $this->belongsTo(User::class, 'workflow_manager');
     }
 
-    public function distributionManager(): BelongsTo
+    public function allowedInitiators(): BelongsToMany
     {
-        return $this->belongsTo(User::class, 'distribution_manager_id');
+        return $this->belongsToMany(
+            Position::class,
+            Assignment::TABLE,
+            'workflow_id',
+            'position_id',
+        )
+            ->where('type', '=', AssignmentType::WorkflowAllowedInitiators)
+        ;
+    }
+
+    public function ownerCandidates(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            Assignment::TABLE,
+            'workflow_id',
+            'user_id',
+        )
+            ->where('type', '=', AssignmentType::WorkflowOwnerCandidates)
+        ;
+    }
+
+    public function authorizedImporters(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            Assignment::TABLE,
+            'workflow_id',
+            'user_id',
+        )
+            ->where('type', '=', AssignmentType::WorkflowAuthorizedImporters)
+        ;
+    }
+
+    public function distributionManagers(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            User::class,
+            Assignment::TABLE,
+            'workflow_id',
+            'user_id',
+        )
+            ->where('type', '=', AssignmentType::WorkflowDistributionManagers)
+        ;
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function states(): HasMany
@@ -205,7 +213,9 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     public function primaryVariable(): HasMany
     {
-        return $this->variables()->where('is_key', '=', true);
+        return $this->variables()
+            ->where('is_key', '=', true)
+        ;
     }
 
     public function tasks(): HasMany
@@ -216,11 +226,6 @@ class Workflow extends BaseModel implements HasCoreMedia
     public function failureReasons(): HasMany
     {
         return $this->hasMany(FailureReason::class, 'workflow_id');
-    }
-
-    public function getModuleName(): string
-    {
-        return 'bpms';
     }
 
     protected static function newFactory(): WorkflowFactory

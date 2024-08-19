@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -29,16 +29,16 @@ use App\Core\User\Entities\User;
 class TaskDispatcher
 {
     public function __construct(
-        private readonly OwnerSelector    $ownerSelector,
+        private readonly OwnerSelector $ownerSelector,
         private readonly DatetimeSelector $followupDateSelector,
-        private readonly UpdateTaskOwner  $updateTaskOwner,
-        private readonly MainOwnerFinder  $mainOwnerFinder,
+        private readonly UpdateTaskOwner $updateTaskOwner,
+        private readonly MainOwnerFinder $mainOwnerFinder,
     ) {
     }
 
     public function dispatch(Task $task): void
     {
-        if (! $this->existsDistributionPlan($task)) {
+        if (!$this->existsDistributionPlan($task)) {
             throw DispatchException::planDoesNotExists();
         }
 
@@ -50,29 +50,10 @@ class TaskDispatcher
             return;
         }
 
-        $owner = $this->findOwner($task);
+        $owner            = $this->findOwner($task);
         $nextFollowupDate = $this->followupDateSelector->select($task, $owner);
 
         $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
-    }
-
-    private function existsDistributionPlan(Task $task): bool
-    {
-        $plan = $task->workflow->distribution_plan;
-
-        if (empty($plan) || ! \is_array($plan)) {
-            return false;
-        }
-
-        if (! isset($plan['owner_selector'])) {
-            return false;
-        }
-
-        if ($plan['owner_selector'] === OwnerSelectorMap::Manual->value) {
-            return true;
-        }
-
-        return isset($plan['datetime_selector'], $plan['hours'], $plan['owner_candidates']);
     }
 
     private function isDistributionPlanManual(Task $task): bool
@@ -82,12 +63,43 @@ class TaskDispatcher
 
     private function findOwner(Task $task): User
     {
-        if (! $task->workflow->fix_call_conflict) {
+        if (!$task->workflow->fix_call_conflict) {
             return $this->ownerSelector->select($task);
         }
         $userIdentifiers = UserIdentifier::fromTask($task);
-        $owner = $this->mainOwnerFinder->findOwner($userIdentifiers);
+        $owner           = $this->mainOwnerFinder->findOwner($userIdentifiers);
 
         return $owner ?? $this->ownerSelector->select($task);
+    }
+
+    private function existsDistributionPlan(Task $task): bool
+    {
+        $plan = $task->workflow->distribution_plan;
+
+        if ($this->isInvalidPlan($plan)) {
+            return false;
+        }
+
+        if ($this->isManualSelector($plan)) {
+            return true;
+        }
+
+        return $this->hasValidDatetimeSelector($plan, $task);
+    }
+
+    private function isInvalidPlan(?array $plan): bool
+    {
+        return empty($plan) || !\is_array($plan) || !isset($plan['owner_selector']);
+    }
+
+    private function isManualSelector(array $plan): bool
+    {
+        return $plan['owner_selector'] === OwnerSelectorMap::Manual->value;
+    }
+
+    private function hasValidDatetimeSelector(array $plan, Task $task): bool
+    {
+        return isset($plan['datetime_selector'], $plan['hours'])
+            && !$task->workflow->ownerCandidates->isEmpty();
     }
 }

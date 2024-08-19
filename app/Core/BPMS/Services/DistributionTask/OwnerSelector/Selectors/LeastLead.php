@@ -34,8 +34,12 @@ class LeastLead implements OwnerSelectorStrategy
 
     public function select(Task $task): User
     {
-        $ownerCandidates = $task->workflow->distribution_plan['owner_candidates'];
-        $owners          = $this->ownerRepository
+        $ownerCandidates = $task->workflow
+            ->ownerCandidates
+            ->pluck('id')
+            ->toArray()
+        ;
+        $owners = $this->ownerRepository
             ->pushCriteria(resolve(JustOwnerCandidates::class, compact('ownerCandidates')))
             ->pushCriteria(resolve(WithLeadTasksCount::class))
             ->get(['id', 'display_name'])

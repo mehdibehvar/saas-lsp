@@ -41,9 +41,9 @@ class UpdateStateRequest extends BaseRequest
             'docs'                => 'nullable|string',
             'max_duration'        => 'required|numeric',
             'allowed_owners'      => 'required|array',
-            'allowed_owners.*'    => 'string|exists:hr_positions,name_en',
+            'allowed_owners.*'    => 'numeric|exists:hr_positions,id',
             'is_active'           => 'nullable|in:on',
-            'order' => 'required|numeric',
+            'order'               => 'required|numeric',
         ];
     }
 
@@ -54,6 +54,7 @@ class UpdateStateRequest extends BaseRequest
             'max_delayed_in_hour' => 'میزان عقب افتادگی تسک',
             'docs'                => 'توضیحات',
             'order'               => 'ترتیب نمایش',
+            'allowed_owners'      => 'افراد مجاز',
         ];
     }
 }

@@ -34,7 +34,11 @@ class LastFollower implements OwnerSelectorStrategy
 
     public function select(Task $task): User
     {
-        $ownerCandidates = $task->workflow->distribution_plan['owner_candidates'];
+        $ownerCandidates = $task->workflow
+            ->ownerCandidates
+            ->pluck('id')
+            ->toArray()
+        ;
 
         /** @var Followup $followup */
         $followup = $this->followupRepository

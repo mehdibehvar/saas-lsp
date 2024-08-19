@@ -41,10 +41,10 @@
                         <div class="input-group">
                             <label>ایجاد کنندگان مجاز</label>
                             <select name="allowed_initiators[]" multiple id="allowed_initiators"
-                                    class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
-                                @if(isset($workflow) && $workflow->allowed_initiators)
-                                    @foreach($workflow->getAllowedInitiators() as $position)
-                                        <option value="{{ $position->name_en }}" selected="selected">{{ $position->name_fa }}</option>
+                                    class="select2-standard" data-ajax_url="{{ safe_route('hr.position.getForSelect', ['key' => 'id']) }}">
+                                @if(isset($workflow) && $workflow->allowedInitiators)
+                                    @foreach($workflow->allowedInitiators as $position)
+                                        <option value="{{ $position->id }}" selected="selected">{{ $position->name_fa }}</option>
                                     @endforeach
                                 @endif
                             </select>

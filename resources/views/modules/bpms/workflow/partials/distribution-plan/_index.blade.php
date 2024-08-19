@@ -18,7 +18,7 @@
                             <option value="">غیرفعال</option>
                             @foreach($ownerSelectors as $selector)
                                 <option {{ $selector->isSelectedFor($distributionPlan) ? 'selected' : '' }}
-                                    value="{{ $selector->value }}">{{ $selector->toPersian() }}</option>
+                                        value="{{ $selector->value }}">{{ $selector->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -40,11 +40,11 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>تسک‌های ورودی بین چه کسانی توزیع شوند ؟</label>
-                        <select id="owner_candidates" name="distribution_plan[owner_candidates][]"
+                        <select id="owner_candidates" name="owner_candidates[]"
                                 multiple class="select2-standard"
                                 data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
-                            @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
-                                <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
+                            @foreach($workflow->ownerCandidates as $user)
+                                <option selected value="{{ $user->id }}">{{ $user->full_name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -52,20 +52,24 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>چه کسانی امکان ایمپورت از اکسل را دارند ؟</label>
-                        <select id="authorized_importers" name="distribution_plan[authorized_importers][]"
+                        <select id="authorized_importers" name="authorized_importers[]"
                                 multiple class="select2-standard"
                                 data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                            @foreach($workflow->authorizedImporters as $importer)
+                                <option selected value="{{ $importer->id }}">{{ $importer->full_name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col-12 d-none">
                     <div class="input-group">
-                        <label>مسئول توزیع</label>
-                        <select id="distribution_manager" name="distribution_manager" data-template="users" class="select2-template"
+                        <label>مسئولان توزیع</label>
+                        <select id="distribution_manager" name="distribution_managers[]" multiple
+                                data-template="users" class="select2-template"
                                 data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
-                            @if(isset($workflow) && $workflow->distributionManager)
-                                <option value="{{ $workflow->distribution_manager_id }}" selected>{{ $workflow->distributionManager->full_name }}</option>
-                            @endif
+                            @foreach($workflow->distributionManagers as $manager)
+                                <option value="{{ $manager->id }}" selected>{{ $manager->full_name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -59,7 +59,7 @@ class WorkflowScreenController
             ->first()
         ;
 
-        if (! $workflow) {
+        if (!$workflow) {
             return WebResponse::redirectFailed(
                 'bpms.workflow.list',
                 sprintf('فرایندی از نوع %s یافت نشد!', $type)
@@ -76,10 +76,10 @@ class WorkflowScreenController
     }
 
     public function screen(
-        Workflow              $workflow,
+        Workflow $workflow,
         WorkflowScreenRequest $request,
-        WorkflowRepository    $workflowRepository,
-        TaskRepository        $taskRepository
+        WorkflowRepository $workflowRepository,
+        TaskRepository $taskRepository
     ) {
         $user             = Auth::user();
         $taskPriority     = TaskPriority::cases();
