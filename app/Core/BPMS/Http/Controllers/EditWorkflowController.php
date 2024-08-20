@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\DelayedActionType;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
@@ -39,7 +40,9 @@ class EditWorkflowController
     public function edit(Workflow $workflow)
     {
         $workflow->load([
-            'states',
+            'states' => static function ($query): void {
+                $query->orderBy('order');
+            },
             'variables' => static function ($query): void {
                 $query->with(['state'])->orderBy('state_id')
                     ->orderByDesc('id')
@@ -52,6 +55,7 @@ class EditWorkflowController
         $ownerSelectors      = OwnerSelectorMap::cases();
         $datetimeSelectors   = DatetimeSelectorMap::cases();
         $variableTypes       = WorkflowVariablesType::cases();
+        $delayedActionTypes  = DelayedActionType::cases();
         $event               = BusinessEventUtil::getEvent(ChangedTaskWorkflowState::class);
         $conditions          = BusinessEventUtil::getConditions(ChangedTaskWorkflowState::class);
         $customVariableKeys  = BusinessEventUtil::getCustomVariableKeys(ChangedTaskWorkflowState::class);
@@ -86,6 +90,7 @@ class EditWorkflowController
                 'ownerSelectors',
                 'datetimeSelectors',
                 'variableTypes',
+                'delayedActionTypes',
             )
         );
     }

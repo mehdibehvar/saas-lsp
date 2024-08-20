@@ -1,62 +1,62 @@
-<form
-        action="{{ isset($state) ? safe_route('bpms.state.update', ['workflow' => $workflow->id, 'state' => $state->id]) : safe_route('bpms.state.store', $workflow->id) }}"
-        method="post" data-jsc="ajax-form" data-after-success="refresh">
+<form action="{{ isset($state)
+                ? safe_route('bpms.state.update', ['workflow' => $workflow->id, 'state' => $state->id])
+                : safe_route('bpms.state.store', $workflow->id) }}"
+      method="post" data-jsc="ajax-form" data-after-success="refresh">
     @csrf
 
     <div class="row">
-        <div class="col-sm-6">
+        <div class="col-sm-5 col-12">
             <div class="input-group">
                 <label>عنوان فارسی</label>
                 <input type="text" name="name_fa" value="{{ $state->name_fa ?? '' }}">
             </div>
         </div>
 
-        <div class="col-sm-6">
+        <div class="col-sm-5 col-12">
             <div class="input-group">
                 <label>عنوان انگلیسی</label>
                 <input type="text" name="name_en" class="ltr" value="{{ $state->name_en ?? '' }}">
             </div>
         </div>
 
-        <div class="col-12">
-            <label class="fw-700 ms-4 position-relative lh-1" style="top: -15px">انتخاب رنگ</label>
-            <input type="radio" name="color" class="color-check" value="rgb(255, 255, 255)"
-                   style="--bg: rgb(255, 255, 255)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(255, 255, 255)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(233, 233, 233)"
-                   style="--bg: rgb(233, 233, 233)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(233, 233, 233)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(238,205,235)" style="--bg: rgb(238,205,235)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,205,235)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(224,205,238)" style="--bg: rgb(224,205,238)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(224,205,238)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(209,205,238)" style="--bg: rgb(209,205,238)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(209,205,238)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(205,224,238)" style="--bg: rgb(205,224,238)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,224,238)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(205,224,238)" style="--bg: rgb(205,224,238)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,224,238)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(226,238,205)" style="--bg: rgb(226,238,205)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(226,238,205)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(205,238,222)" style="--bg: rgb(205,238,222)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,238,222)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(205,238,232)" style="--bg: rgb(205,238,232)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(205,238,232)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(241,241,202)" style="--bg: rgb(241,241,202)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(241,241,202)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(238,227,205)" style="--bg: rgb(238,227,205)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,227,205)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(238,207,205)" style="--bg: rgb(238,207,205)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(238,207,205)' ? 'checked' : '' }}>
-            <input type="radio" name="color" class="color-check" value="rgb(241, 188, 188)"
-                   style="--bg: rgb(241, 188, 188)"
-                    {{ isset($state->payload['color']) && $state->payload['color'] == 'rgb(241, 188, 188)' ? 'checked' : '' }}>
+        <div class="col-sm-2 col-12">
+            <div class="input-group">
+                <label style="min-width: auto">ترتیب نمایش</label>
+                <input type="number" name="order" class="ltr" value="{{ $state->order ?? '' }}">
+            </div>
         </div>
 
-        <div class="col-sm-6 col-12">
+        <div class="col-md-9 col-12">
+            <div class="input-group">
+                <label class="">انتخاب رنگ</label>
+                <div class="d-flex gap-2 align-items-center">
+                    @foreach([
+                        'rgb(255, 255, 255)',
+                        'rgb(233, 233, 233)',
+                        'rgb(238,205,235)',
+                        'rgb(224,205,238)',
+                        'rgb(209,205,238)',
+                        'rgb(205,224,238)',
+                        'rgb(205,224,238)',
+                        'rgb(226,238,205)',
+                        'rgb(205,238,222)',
+                        'rgb(205,238,232)',
+                        'rgb(241,241,202)',
+                        'rgb(238,227,205)',
+                        'rgb(238,207,205)',
+                        'rgb(241, 188, 188)',
+                    ] as $color)
+                        <input type="radio" name="color" class="color-check" value="{{ $color }}" style="--bg: {{ $color }}"
+                            {{ ($state->payload['color'] ?? '') == $color ? 'checked' : '' }}>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-12">
             <div class="input-group">
                 <label>موقعیت</label>
-                <select name="position" class="">
+                <select name="position" class="select2">
                     @foreach(\App\Core\BPMS\Enums\StatePosition::cases() as $case)
                         <option {{ isset($state) && $state->position == $case ? 'selected' : '' }}
                                 value="{{ $case->value }}">{{ $case->toPersian() }}</option>
@@ -65,11 +65,28 @@
             </div>
         </div>
 
-        <div class="col-sm-6 col-12">
+        <div class="col-md-4 col-12">
             <div class="input-group">
                 <label>حداکثر زمان انجام (ساعت)</label>
-                <input type="text" class="ltr" name="max_duration"
-                       value="{{ isset($state->max_duration) ? $state->max_duration / 3600 : '' }}">
+                <input type="number" class="ltr" name="max_duration"
+                       value="{{ isset($state->max_duration) ? $state->max_duration / 3600 : 0 }}">
+            </div>
+        </div>
+
+        <div class="col-md-8 col-12">
+            <div class="input-group row">
+                <label class="col-2">اقدام خودکار</label>
+                <select class="col-3" name="delayed_action_type">
+                    <option value="">غیرفعال</option>
+                    @foreach($delayedActionTypes as $type)
+                        <option {{ isset($state) && $state->delayed_action_type == $type ? 'selected' : '' }}
+                                value="{{ $type->value }}">{{ $type->toPersian() }}</option>
+                    @endforeach
+                </select>
+                <label class="col-2">پس از</label>
+                <input class="col-2" type="number" name="max_delayed_in_hour"
+                       value="{{ isset($state->max_delayed) ? ($state->max_delayed / 3600) : 0 }}">
+                <label class="col-3" style="">ساعت عقب افتادگی</label>
             </div>
         </div>
 

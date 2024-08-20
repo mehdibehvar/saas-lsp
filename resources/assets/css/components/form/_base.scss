@@ -663,8 +663,8 @@ input[type="range"] {
 }
 
 input[type="radio"].color-check {
-    height: 46px !important;
-    width: 46px !important;
+    height: 40px !important;
+    width: 40px !important;
     background: var(--bg) !important;
     border-color: var(--bg) !important;
     border-radius: 4px !important;
@@ -676,7 +676,7 @@ input[type="radio"].color-check {
 
     &:checked {
         background-size: 24px !important;
-        background-position: 11px 13px !important;
+        background-position: 8px 9px !important;
     }
 }
 

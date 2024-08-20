@@ -22,6 +22,6 @@ return [
     'single_task_multiple_employees_description' => 'این تسک بعد از خرید کاربر به این دلیل که بیش از یک کارمند تسک را پیگیری کرده بودند، در دست بررسی قرار گرفت.',
     'task_success_description'                   => 'با توجه به خرید دوره توسط کاربر وضعیت این تسک به پایانی موفق تغییر پیدا کرد.',
     'duplicate_task_deleted_description'         => 'یک تسک با مشخصات زیر بعد از خرید کاربر به دلیل تکراری بودن حذف شد.',
-    'refer_under_review_task_to_manager'         => 'این تسک برای بررسی عامل موفق به %s ارجاع داده شد.',
+    'refer_under_review_task_to_manager'         => 'این تسک برای بررسی عامل موفق به :owner ارجاع داده شد.',
     'error_no_final_success_state'               => 'Workflow :workflow does not have a final success state.',
 ];
