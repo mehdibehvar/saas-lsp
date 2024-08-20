@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Http\Requests\BaseRequest;

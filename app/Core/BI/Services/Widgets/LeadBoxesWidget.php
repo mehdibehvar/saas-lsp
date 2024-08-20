@@ -26,6 +26,7 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 
 class LeadBoxesWidget extends BaseWidget
 {
@@ -130,7 +131,9 @@ class LeadBoxesWidget extends BaseWidget
             ->whereHas('workflow', fn ($query) => $query
                 ->where('type', WorkflowType::Sale)
             )
-            ->where('current_state_position', StatePosition::FinalSuccess)
+            ->whereHas('state', function (Builder $query) {
+                $query->where('position', '=', StatePosition::FinalSuccess);
+            })
             ->whereBetween('finalized_at', [$startDate, $endDate])
             ->count();
     }

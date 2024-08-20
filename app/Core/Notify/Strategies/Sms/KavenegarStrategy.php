@@ -29,9 +29,7 @@ class KavenegarStrategy implements SmsStrategy
 
     public function __construct()
     {
-        // TODO: read api key from config
-        //$this->apiKey        = config('services.sms.api_key');
-        $this->apiKey        = setting('_env_sms_api_key');
+        $this->apiKey        = config('services.sms.api_key') ?? '';
         $this->senderNumber  = config('services.sms.sender');
         $this->templateToken = config('services.sms.pattern');
         $this->api           = new KavenegarApi($this->apiKey);

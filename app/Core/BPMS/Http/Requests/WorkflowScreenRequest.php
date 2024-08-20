@@ -15,12 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
-use App\Core\BPMS\DTOs\DateRange;
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 
-class WorkflowScreenValidator extends EntityValidator
+class WorkflowScreenRequest extends BaseRequest
 {
     public function rules(): array
     {
@@ -30,32 +29,10 @@ class WorkflowScreenValidator extends EntityValidator
         ];
     }
 
-    public function hasCustomError(): bool
-    {
-        return $this->validateDateRange();
-    }
-
     public function attributes(): array
     {
         return [
             'entity_type' => 'محصول',
         ];
-    }
-
-    private function validateDateRange(): bool
-    {
-        $dateRange = $this->get('date_range');
-        if (empty($dateRange)) {
-            return false;
-        }
-
-        $dateRange = explode(DateRange::DATE_SEPARATOR, $dateRange);
-        if (isset($dateRange[0], $dateRange[1])) {
-            return false;
-        }
-
-        $this->setError('فیلتر اعمال شده معتبر نمی باشد.');
-
-        return true;
     }
 }

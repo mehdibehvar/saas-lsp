@@ -44,7 +44,7 @@ class FollowupDTO
 
     public function __construct(
         public Task $task,
-        public FollowupType $type
+        public FollowupType $type,
     ) {
         $this->payload = new FollowupPayloadObject();
     }

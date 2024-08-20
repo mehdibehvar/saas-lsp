@@ -30,10 +30,10 @@
             @endforeach
         </div>
         <div class="me-auto">
-            @if($userCanDistributeTheTask && $tasksCountWaitingForDistribution > 0)
+            @if($userCanDistributeTheTask && $tCWaitingForDispatch > 0)
                 <a class="distribution-btn" href="{{ route('bpms.workflow.manualDistributionScreen', $workflow->id) }}">
                     <i class="si-arrows-expand-r fw-900 fs-22"></i>
-                    <span>منتظر توزیع <span class="text-danger int">{{ $tasksCountWaitingForDistribution }}</span> تسک</span>
+                    <span>منتظر توزیع <span class="text-danger int">{{ $tCWaitingForDispatch }}</span> تسک</span>
                 </a>
             @endif
 
@@ -49,103 +49,90 @@
         <div class="row align-items-center gx-2">
             <div class="col-lg-9">
                 <div class="row gx-2">
-                    <div class="col-xxl-4 col-lg-4 col-sm-5 d-flex gap-2">
-                        <form action="{{ url()->current() }}"
-                              class="sticky-action bottom-start position-relative start-0 bottom-0">
-                            @if (request()->has('showAny'))
-                                <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                            @endif
-                            <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
-                            <div class="action-content card md p-4 gap-1">
-                                <div class="p-0 gap-1">
-                                    <select data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" data-class="sm"
-                                            class="related_to select2-standard" data-placeholder="انتخاب محصول">
-                                        @if (!empty($relatedEntity))
-                                            <option value="{{ $relatedEntity->id }}" selected
-                                            >{{ $relatedEntity->title ?? ($relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null)) }}</option>
-                                        @endif
-                                    </select>
-                                    <select name="failureReason" class="select2-sm" data-placeholder="انتخاب دلیل شکست">
-                                        <option value=""></option>
-                                        @foreach ($workflow->failureReasons as $failureReason)
-                                            <option
-                                                {{ request('failureReason') == $failureReason->id ? 'selected' : '' }}
-                                                value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
-                                        @endforeach
-                                    </select>
-                                    <input type="hidden" name="entity_type" value="{{ $relatedEntity->id ?? '' }}">
-                                    <input type="hidden" name="entity_id" value="{{ $relatedEntity->tableName ?? '' }}">
-                                    <div class="d-flex gap-1 flex-column flex-sm-row">
-                                        <input type="text" name="from_date" value="{{ request('from_date') }}"
-                                               class="datepicker w-100 w-md-50 sm ltr text-center"
-                                               placeholder="از تاریخ">
-                                        <input type="text" name="to_date" value="{{ request('to_date') }}"
-                                               class="datepicker w-100 w-md-50 sm ltr text-center"
-                                               placeholder="تا تاریخ">
-                                    </div>
-                                    <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
-                                    <div class="d-flex gap-1">
-                                        <button type="submit" class="btn-primary sm w-50">اعمال فیلتر</button>
-                                        <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}"
-                                           class="btn-danger sm w-50">حذف
-                                            فیلتر</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
-                        <form action="{{ url()->current() }}" data-jsc="submit-onChange" class="flex-grow-1">
-                            @if (request()->has('showAny'))
-                                <input type="hidden" name="showAny" value="{{ request('showAny') }}">
-                            @endif
-                            <select name="date_range" class="sm select2-sm-solid">
-                                @foreach ($allDateRanges as $value => $label)
-                                    <option {{ $dateRangeParam == $value ? 'selected' : '' }}
-                                            value="{{ $value }}">{{ $label }}</option>
-                                @endforeach
-                            </select>
-                        </form>
-                    </div>
-                    <div class="col-xxl-8 col-lg-8 col-sm-7 gap-2">
-                        <div class="flex-grow-1 row gx-2">
-                            @if($userHaveMinAccessSupervisor)
-                                <div class="col-xxl-5 col-lg-6 col-md-5 col-7">
-                                    <form action="{{ url()->current() }}" data-jsc="submit-onChange">
-                                        <input type="hidden" name="showAny" value="1">
-                                        <select data-placeholder="پیگیری کننده‌ها" name="owner"
-                                                class="select2-template" data-template="simple-users"
-                                                data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
-                                                data-class="sm b-0" data-dropdown-class="b-0">
-                                            @if (!is_null($owner))
-                                                <option value="{{ $owner->id }}"
-                                                        selected>{{ $owner->display_name }}</option>
+                    <div class="flex-grow-1 row gx-2">
+                        <div class="col-1">
+                            <form action="{{ url()->current() }}"
+                                  class="sticky-action bottom-start position-relative start-0 bottom-0">
+                                @if (request()->has('showAny'))
+                                    <input type="hidden" name="showAny" value="{{ request('showAny') }}">
+                                @endif
+                                <button type="button" class="sm action-btn btn-white si-filter-2 w-100"></button>
+                                <div class="action-content card md p-4 gap-1">
+                                    <div class="p-0 gap-1">
+                                        <select data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" data-class="sm"
+                                                class="related_to select2-standard" data-placeholder="انتخاب محصول">
+                                            @if (!empty($relatedEntity))
+                                                <option value="{{ $relatedEntity->id }}" selected
+                                                >{{ $relatedEntity->title ?? ($relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null)) }}</option>
                                             @endif
                                         </select>
-                                    </form>
+                                        <select name="failureReason" class="select2-sm" data-placeholder="انتخاب دلیل شکست">
+                                            <option value=""></option>
+                                            @foreach ($workflow->failureReasons as $failureReason)
+                                                <option
+                                                    {{ request('failureReason') == $failureReason->id ? 'selected' : '' }}
+                                                    value="{{ $failureReason->id }}">{{ $failureReason->reason }}</option>
+                                            @endforeach
+                                        </select>
+                                        <input type="hidden" name="entity_type" value="{{ $relatedEntity->id ?? '' }}">
+                                        <input type="hidden" name="entity_id" value="{{ $relatedEntity->tableName ?? '' }}">
+                                        <div class="d-flex gap-1 flex-column flex-sm-row">
+                                            <input type="text" name="from_date" value="{{ request('from_date') }}"
+                                                   class="datepicker w-100 w-md-50 sm ltr text-center"
+                                                   placeholder="از تاریخ">
+                                            <input type="text" name="to_date" value="{{ request('to_date') }}"
+                                                   class="datepicker w-100 w-md-50 sm ltr text-center"
+                                                   placeholder="تا تاریخ">
+                                        </div>
+                                        <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
+                                        <div class="d-flex gap-1">
+                                            <button type="submit" class="btn-primary sm w-50">اعمال فیلتر</button>
+                                            <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}"
+                                               class="btn-danger sm w-50">حذف
+                                                فیلتر</a>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="col-xxl-3 col-lg-4 col-md-4 col-5">
-                                    @if (request('showAny') == 1)
-                                        <a class="btn-white sm w-100"
-                                           href="{{ safe_route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
-                                            <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
-                                        </a>
-                                    @else
-                                        <a class="btn-white sm icon w-100"
-                                           href="{{ safe_route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
-                                            همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
-                                        </a>
-                                    @endif
-                                </div>
-                            @endif
-                            @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
-                                <div class="col-lg-2 col-md-3 d-none d-md-flex">
-                                    <a class="sm btn btn-outline-danger w-100"
-                                       href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
-                                        <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
-                                        <i class="si-cross-r"></i>
-                                    </a>
-                                </div>
-                            @endif
+                            </form>
                         </div>
+                        @if($userHaveMinAccessSupervisor)
+                            <div class="col-xxl-5 col-lg-6 col-md-5 col-7">
+                                <form action="{{ url()->current() }}" data-jsc="submit-onChange">
+                                    <input type="hidden" name="showAny" value="1">
+                                    <select data-placeholder="پیگیری کننده‌ها" name="owner"
+                                            class="select2-template" data-template="simple-users"
+                                            data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
+                                            data-class="sm b-0" data-dropdown-class="b-0">
+                                        @if (!is_null($owner))
+                                            <option value="{{ $owner->id }}"
+                                                    selected>{{ $owner->display_name }}</option>
+                                        @endif
+                                    </select>
+                                </form>
+                            </div>
+                            <div class="col-xxl-3 col-lg-4 col-md-4 col-5">
+                                @if (request('showAny') == 1)
+                                    <a class="btn-white sm w-100"
+                                       href="{{ safe_route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 0])) }}">
+                                        <span class="d-none d-sm-flex ms-neg-6">تسک‌های</span> من
+                                    </a>
+                                @else
+                                    <a class="btn-white sm icon w-100"
+                                       href="{{ safe_route('bpms.workflow.screen', array_merge(request()->except('owner'), ['workflow' => $workflow->id, 'showAny' => 1])) }}">
+                                        همه <span class="d-none d-sm-flex me-neg-6">تسک‌ها</span>
+                                    </a>
+                                @endif
+                            </div>
+                        @endif
+                        @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
+                            <div class="col-lg-2 col-md-3 d-none d-md-flex">
+                                <a class="sm btn btn-outline-danger w-100"
+                                   href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
+                                    <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
+                                    <i class="si-cross-r"></i>
+                                </a>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>

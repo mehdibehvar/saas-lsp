@@ -79,7 +79,7 @@ class TaskDTO implements Arrayable
     public function __construct(
         public readonly Workflow $workflow,
         public readonly string $fullName,
-        public readonly string $mobile
+        public readonly string $mobile,
     ) {
         $this->payload = new TaskPayloadObject();
     }

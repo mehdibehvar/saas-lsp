@@ -22,4 +22,9 @@ return [
             'limit' => env('WORKFLOW_TIMELINE_TASKS_LIMIT', 5),
         ],
     ],
+    'screen' => [
+        'pagination' => [
+            'per_page' => env('WORKFLOW_SCREEN_PAGINATION_PER_PAGE', 20),
+        ],
+    ],
 ];

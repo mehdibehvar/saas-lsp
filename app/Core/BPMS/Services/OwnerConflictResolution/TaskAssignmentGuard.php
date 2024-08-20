@@ -29,60 +29,76 @@ class TaskAssignmentGuard
 {
     public function __construct(
         private readonly MainOwnerFinder $ownerFinder,
-        private readonly UserRepository  $userRepository,
+        private readonly UserRepository $userRepository,
     ) {
     }
 
     public function validate(TaskDTO $taskData): TaskAssignmentResponse
     {
-        if (null === $taskData->ownerId || !$this->activeFixCallConflict($taskData)) {
+        if ($this->shouldAllowAssignment($taskData)) {
             return new TaskAssignmentResponse(true);
         }
 
-        $selectedOwner   = $this->getOwner($taskData->ownerId);
-        $userIdentifiers = UserIdentifier::fromTaskData($taskData);
-        $ownerFinder     = $this->ownerFinder->find($userIdentifiers);
+        $selectedOwner       = $this->getOwnerWithId($taskData->ownerId);
+        $ownerFinderResponse = $this->getOwnerFinderResponse($taskData);
 
-        if (null === $ownerFinder) {
-            return new TaskAssignmentResponse(true);
+        if ($this->hasOwnerConflict($ownerFinderResponse, $selectedOwner->id)) {
+            return $this->resolveConflict($ownerFinderResponse, $selectedOwner);
         }
 
-        if ($this->existsTopOwnerConflict($ownerFinder, $taskData)) {
-            return $this->topOwnerConflict($ownerFinder, $selectedOwner);
+        return new TaskAssignmentResponse(true);
+    }
+
+    private function hasOwnerConflict(
+        ?OwnerFinderResponse $ownerFinderResponse,
+        int $selectedOwnerId
+    ): bool {
+        return null !== $ownerFinderResponse && (
+            $this->existsTopOwnerConflict($ownerFinderResponse, $selectedOwnerId)
+                || $this->existsFirstOwnerConflict($ownerFinderResponse, $selectedOwnerId)
+        );
+    }
+
+    private function resolveConflict(
+        ?OwnerFinderResponse $ownerFinderResponse,
+        User $selectedOwner
+    ): TaskAssignmentResponse {
+        if ($this->existsTopOwnerConflict($ownerFinderResponse, $selectedOwner->id)) {
+            return $this->topOwnerConflict($ownerFinderResponse, $selectedOwner);
         }
 
-        if ($this->existsFirstOwnerConflict($ownerFinder, $taskData)) {
-            return $this->firstOwnerConflict($ownerFinder, $selectedOwner);
+        if ($this->existsFirstOwnerConflict($ownerFinderResponse, $selectedOwner->id)) {
+            return $this->firstOwnerConflict($ownerFinderResponse, $selectedOwner);
         }
 
         return new TaskAssignmentResponse(true);
     }
 
     private function existsTopOwnerConflict(
-        OwnerFinderResponse $ownerFinder,
-        TaskDTO $taskData
+        OwnerFinderResponse $ownerFinderResponse,
+        int $selectedOwnerId
     ): bool {
-        if ('topOwner' !== $ownerFinder->ownerType) {
+        if ('topOwner' !== $ownerFinderResponse->ownerType) {
             return false;
         }
 
-        return null               !== $ownerFinder->ownerId
-            && $taskData->ownerId !== $ownerFinder->ownerId;
+        return null             !== $ownerFinderResponse->ownerId
+            && $selectedOwnerId !== $ownerFinderResponse->ownerId;
     }
 
     private function existsFirstOwnerConflict(
-        OwnerFinderResponse $ownerFinder,
-        TaskDTO $taskData
+        OwnerFinderResponse $ownerFinderResponse,
+        int $selectedOwnerId
     ): bool {
-        if ('firstOwner' !== $ownerFinder->ownerType) {
+        if ('firstOwner' !== $ownerFinderResponse->ownerType) {
             return false;
         }
 
-        return null               !== $ownerFinder->ownerId
-            && $taskData->ownerId !== $ownerFinder->ownerId;
+        return null             !== $ownerFinderResponse->ownerId
+            && $selectedOwnerId !== $ownerFinderResponse->ownerId;
     }
 
-    private function getOwner(int $ownerId): User
+    private function getOwnerWithId(int $ownerId): User
     {
         $owner = $this->userRepository
             ->newQuery()
@@ -98,30 +114,30 @@ class TaskAssignmentGuard
     }
 
     private function topOwnerConflict(
-        ?OwnerFinderResponse $ownerFinder,
+        ?OwnerFinderResponse $ownerFinderResponse,
         User $selectedOwner
     ): TaskAssignmentResponse {
-        $topOwner = $this->getOwner($ownerFinder->ownerId);
+        $topOwner = $this->getOwnerWithId($ownerFinderResponse->ownerId);
 
         return new TaskAssignmentResponse(
             false,
             trans('bpms::error-messages.owner_conflict', [
-                'owner'      => $topOwner->full_name,
+                'owner'         => $topOwner->full_name,
                 'invalid_owner' => $selectedOwner->id === Auth::id() ? 'شما' : $selectedOwner->full_name,
             ])
         );
     }
 
     private function firstOwnerConflict(
-        ?OwnerFinderResponse $ownerFinder,
+        ?OwnerFinderResponse $ownerFinderResponse,
         User $selectedOwner
     ): TaskAssignmentResponse {
-        $firstOwner = $this->getOwner($ownerFinder->ownerId);
+        $firstOwner = $this->getOwnerWithId($ownerFinderResponse->ownerId);
 
         return new TaskAssignmentResponse(
             false,
             trans('bpms::error-messages.owner_conflict', [
-                'owner'      => $firstOwner->full_name,
+                'owner'         => $firstOwner->full_name,
                 'invalid_owner' => $selectedOwner->id === Auth::id() ? 'شما' : $selectedOwner->full_name,
             ])
         );
@@ -130,5 +146,17 @@ class TaskAssignmentGuard
     private function activeFixCallConflict(TaskDTO $taskData): bool
     {
         return $taskData->workflow->fix_call_conflict;
+    }
+
+    private function shouldAllowAssignment(TaskDTO $taskData): bool
+    {
+        return null === $taskData->ownerId || !$this->activeFixCallConflict($taskData);
+    }
+
+    private function getOwnerFinderResponse(TaskDTO $taskData): ?OwnerFinderResponse
+    {
+        return $this->ownerFinder->find(
+            UserIdentifier::fromTaskData($taskData)
+        );
     }
 }

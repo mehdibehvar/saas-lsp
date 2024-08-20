@@ -24,4 +24,5 @@ return [
     'workflow_deleted'                             => 'فرایند با موفقیت حذف شد',
     'default_workflow_toggled'                     => 'ورکفلو مورد نظر به عنوان ورکفلو پیشفرض در تایپ :type انتخاب شد',
     'banner_uploaded'                              => 'بنر با موفقیت بارگزاری شد',
+    'manual_distribution'                          => ':tasks_count تسک موفق برای :owner_count نفر ارسال شد.',
 ];

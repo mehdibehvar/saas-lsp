@@ -82,7 +82,7 @@ class Workflow extends BaseModel implements HasCoreMedia
         'is_default'                 => 'boolean',
         'prevent_duplicates'         => 'boolean',
         'merge_finals_in_one_column' => 'boolean',
-        'fix_call_conflict' => 'boolean',
+        'fix_call_conflict'          => 'boolean',
     ];
 
     public function getAllowedInitiators()
@@ -223,7 +223,7 @@ class Workflow extends BaseModel implements HasCoreMedia
         return 'bpms';
     }
 
-    protected static function newFactory()
+    protected static function newFactory(): WorkflowFactory
     {
         return WorkflowFactory::new();
     }

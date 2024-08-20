@@ -58,7 +58,7 @@
             <span>{{ $task->owner->display_name }}</span>
         @endif
         <div class="subtitle sm me-auto">
-            @if($task->current_state_position->isFinal())
+            @if($task->state->position->isFinal())
                 <span data-tooltip="{{ $task->last_followup_date ? nice_remaining_time($task->last_followup_date) : '' }}">
                     {{ $task->last_followup_date ? nice_date($task->last_followup_date, '%d %B Y H:i') : '' }}
                 </span>

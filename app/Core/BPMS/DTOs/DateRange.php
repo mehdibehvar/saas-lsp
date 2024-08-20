@@ -26,7 +26,7 @@ class DateRange implements Arrayable
 
     public function __construct(
         public Carbon $start,
-        public Carbon $end
+        public Carbon $end,
     ) {
     }
 

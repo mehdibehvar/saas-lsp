@@ -33,7 +33,7 @@
                         <table class="striped primary header-sm" id="task-table">
                             @relativeInclude('partials.table-header')
                             <tbody>
-                            @foreach($tasksWaitingForDistribution as $task)
+                            @foreach($tWaitingForDispatch as $task)
                                 @relativeInclude('partials.row-item')
                             @endforeach
                             </tbody>

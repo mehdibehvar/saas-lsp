@@ -18,7 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Repositories;
 
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
+use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Repositories\BaseRepository;
+use Illuminate\Database\Eloquent\Builder;
 
 class WorkflowRepository extends BaseRepository
 {
@@ -44,6 +49,25 @@ class WorkflowRepository extends BaseRepository
             ->select(['workflow_manager'])
             ->distinct()
             ->pluck('workflow_manager')
-            ->toArray();
+            ->toArray()
+        ;
+    }
+
+    public function relatedWorkflows(
+        WorkflowType $type,
+        CRMSearchParams $params,
+    ) {
+        return $this->model()::query()
+            ->withCount(
+                [
+                    'tasks' => static fn ($query) => resolve(SearchService::class)->execute($query, $params)
+                        ->whereHas('state', function (Builder $query) {
+                            $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+                        }),
+                ]
+            )
+            ->where('type', '=', $type)
+            ->get(['name_fa', 'id'])
+        ;
     }
 }

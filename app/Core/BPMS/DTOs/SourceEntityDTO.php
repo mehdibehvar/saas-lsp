@@ -24,7 +24,7 @@ class SourceEntityDTO implements Arrayable
     public function __construct(
         public int $taskId,
         public string $entityType,
-        public int $entityId
+        public int $entityId,
     ) {
     }
 
