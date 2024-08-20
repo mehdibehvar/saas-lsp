@@ -69,7 +69,9 @@
                                 <label>همکار</label>
                                 <select data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}"
                                         name="refer_to_id" class="select2-template" data-template="users">
-                                    <option value="{{ $task->owner->id }}">{{ $task->owner->full_name }}</option>
+                                    @if(null !== $task->owner)
+                                        <option value="{{ $task->owner->id }}">{{ $task->owner->full_name }}</option>
+                                    @endif
                                 </select>
                             </div>
                         </div>

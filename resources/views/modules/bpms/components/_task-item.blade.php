@@ -56,6 +56,8 @@
         @if($task->owner)
             <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
             <span>{{ $task->owner->display_name }}</span>
+        @else
+            <span>بدون پیگیری کننده</span>
         @endif
         <div class="subtitle sm me-auto">
             @if($task->state->position->isFinal())
