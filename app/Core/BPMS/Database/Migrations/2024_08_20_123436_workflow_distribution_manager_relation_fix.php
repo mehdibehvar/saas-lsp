@@ -75,6 +75,7 @@ return new class() extends Migration {
 
         DB::table('bpms_workflow_state_assignments')
             ->where('type', '=', AssignmentType::WorkflowDistributionManagers->value)
-            ->delete();
+            ->delete()
+        ;
     }
 };

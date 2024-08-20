@@ -80,6 +80,9 @@ return new class() extends Migration {
                             ->toArray()
                         ;
 
+                        if (empty($positionNames)) {
+                            continue;
+                        }
                         DB::table('bpms_workflows')
                             ->where('id', '=', $workflow->id)
                             ->update(

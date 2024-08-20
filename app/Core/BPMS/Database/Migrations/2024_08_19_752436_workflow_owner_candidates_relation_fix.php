@@ -30,6 +30,9 @@ return new class() extends Migration {
                 20,
                 static function ($workflows): void {
                     foreach ($workflows as $workflow) {
+                        if (empty($workflow->distribution_plan)) {
+                            continue;
+                        }
                         $distributionPlan = json_decode($workflow->distribution_plan, true);
                         $ownerCandidates  = array_filter($distributionPlan['owner_candidates'] ?? []);
                         if (empty($ownerCandidates)) {
@@ -80,6 +83,10 @@ return new class() extends Migration {
                         $distributionPlan                     = json_decode($workflow->distribution_plan, true);
                         $distributionPlan['owner_candidates'] = $ownerIds;
 
+                        if (empty($distributionPlan)) {
+                            continue;
+                        }
+
                         DB::table('bpms_workflows')
                             ->where('id', '=', $workflow->id)
                             ->update(
@@ -95,6 +102,7 @@ return new class() extends Migration {
 
         DB::table('bpms_workflow_state_assignments')
             ->where('type', '=', AssignmentType::WorkflowOwnerCandidates->value)
-            ->delete();
+            ->delete()
+        ;
     }
 };

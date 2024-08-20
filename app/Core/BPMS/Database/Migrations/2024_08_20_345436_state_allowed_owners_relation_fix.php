@@ -30,6 +30,9 @@ return new class() extends Migration {
                 20,
                 static function ($states): void {
                     foreach ($states as $state) {
+                        if (empty($state->allowed_owners)) {
+                            continue;
+                        }
                         $allowedOwners = json_decode($state->allowed_owners, true);
                         foreach ($allowedOwners as $allowedOwnerName) {
                             $positionId = DB::table('hr_positions')
