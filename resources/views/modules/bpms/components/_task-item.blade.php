@@ -3,7 +3,8 @@
     {{ $task->is_delayed && !$task->state->position->isFinal() ? ' delayed ' : '' }}
     {{ $task->state->position->getUIClass() }}
     {{ $task->state->position->isFinal() ? ' collapsed' : '' }}"
-    data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
+    data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal"
+    data-target="#task-details" data-before-send="taskModalLoading"
     data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header">
         <div class="avatar-info lg">

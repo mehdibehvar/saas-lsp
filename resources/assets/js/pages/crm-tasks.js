@@ -204,6 +204,13 @@ const afterLoadTaskModal = (data) => {
     });
 };
 
+const taskModalLoading = (data) => {
+    const tag = data.tag,
+        target = $(tag.data('target'))
+
+    target.html('<div class="d-flex h-100"><span class="spinner lg m-auto text-center"></span></div>');
+};
+
 const afterSelectedUser = (data) => {
     const target = data.tag.data('target');
     $(target).html(data.response.html);
@@ -236,6 +243,7 @@ window.reloadCurrentTask = reloadCurrentTask;
 window.taskAfterFailedAction = taskAfterFailedAction;
 window.afterLoadTaskModal = afterLoadTaskModal;
 window.afterSelectedUser = afterSelectedUser;
+window.taskModalLoading = taskModalLoading;
 
 $(function () {
     initializeSelect2();

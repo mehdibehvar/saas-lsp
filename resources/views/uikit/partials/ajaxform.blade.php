@@ -38,8 +38,8 @@
             </select>
         </div>
         <div class="mt-3">
-            <button class="btn" data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal"
-                data-target="#task-details"
+            <button class="btn" data-jsc="ajax-request" data-before-send="modalLoading"
+                    data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
                 data-ajax='{"route": "{{ route('bpms.workflow.followup.modal', ['task' => 1]) }}"}'>
                 data ajax request
             </button>
