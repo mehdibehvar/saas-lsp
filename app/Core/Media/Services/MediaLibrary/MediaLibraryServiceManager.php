@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Media\Services\MediaLibrary;
 
 use App\Core\Access\Enums\RoleLevel;
+use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Media\DTOs\AddFileToModelDTO;
 use App\Core\Media\DTOs\AddFileToModelFromUrlDTO;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
@@ -50,6 +51,7 @@ use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -161,19 +163,19 @@ class MediaLibraryServiceManager implements MediaService
         DB::transaction(function () use ($DTO) {
             $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
 
-            if ($DTO->getClearMedia()) {
-                $DTO->getCollectionName()
-                    ? $realModel->clearMediaCollection($DTO->getCollectionName())
-                    : $this->clearAll(new ClearAllMediaDTO(
-                    entityType: $DTO->getEntityType(),
-                    entityId: $DTO->getEntityId(),
-                    checkAccess: false
-                ));
-            }
+//            if ($DTO->getClearMedia()) {
+//                $DTO->getCollectionName()
+//                    ? $realModel->clearMediaCollection($DTO->getCollectionName())
+//                    : $this->clearAll(new ClearAllMediaDTO(
+//                    entityType: $DTO->getEntityType(),
+//                    entityId: $DTO->getEntityId(),
+//                    checkAccess: false
+//                ));
+//            }
 
             foreach ($DTO->getAttachments()->toArray() as $attachment) {
 //            $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $attachment['collection_name']);
-                $this->addFileToModelFromUrl($realModel, new AddFileToModelFromUrlDTO(
+                $media = $this->addFileToModelFromUrl($realModel, new AddFileToModelFromUrlDTO(
                     url: $attachment['url'],
                     title: $attachment['title'],
                     userId: $attachment['user_id'],
@@ -182,6 +184,8 @@ class MediaLibraryServiceManager implements MediaService
                     streamId: $attachment['stream_id'],
                     streamService: $attachment['stream_service'],
                 ));
+
+                $this->acknowledgeAttachment($realModel, $attachment, $media->id);
             }
         });
 
@@ -600,5 +604,37 @@ class MediaLibraryServiceManager implements MediaService
         Cache::remember('remove_tmp_file_' . $media->id, now()->addDay(), function () use ($file) {
             return $file->getRealPath();
         });
+    }
+
+    //@TODO: Remove this method and usages after move media command is removed and unnecessary
+    private function acknowledgeAttachment($entity, array $attachment, int $mediaId): void
+    {
+        if ($entity->getMorphClass() === (new Product())->getMorphClass()) {
+            $collectionName = $attachment['collection_name'];
+            $attachmentType = match($collectionName) {
+                MediaCollectionEnum::DOCUMENT->value => 'catalogue',
+                MediaCollectionEnum::VIDEO->value => 'intro_video',
+                MediaCollectionEnum::BANNER->value => 'banner',
+                MediaCollectionEnum::ICON->value => 'icon_single_color',
+                MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => 'icon_multi_color',
+                default => null,
+            };
+            if (!$attachmentType) {
+                return;
+            }
+            $meta = $entity->meta;
+            $meta['media_id'][$attachmentType] = $mediaId;
+            $entity->meta = $meta;
+            $entity->save();
+            return;
+        }
+        HasAttachment::query()
+            ->where([
+                'entity_id' => $entity->id,
+                'attachment_id' => $attachment['attachment_id'],
+                'entity_type' => $entity->getMorphClass(),
+            ])->update([
+                'media_id' => $mediaId,
+            ]);
     }
 }
