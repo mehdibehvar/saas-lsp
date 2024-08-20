@@ -3,6 +3,7 @@
 namespace App\Core\Attachment\Entities;
 
 use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -30,6 +31,11 @@ class HasAttachment extends BaseModel
 
     public function attachment(): HasOne
     {
-        return $this->hasOne(Attachment::class, 'attachment_id', 'id');
+        return $this->hasOne(Attachment::class, 'id', 'attachment_id');
+    }
+
+    public function media(): HasOne
+    {
+        return $this->hasOne(MediaLibrary::class, 'id', 'media_id');
     }
 }

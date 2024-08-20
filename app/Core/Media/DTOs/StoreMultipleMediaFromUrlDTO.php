@@ -24,7 +24,7 @@ class StoreMultipleMediaFromUrlDTO
         private readonly string $entityType,
         private readonly MoveAttachmentCommandCollectionDTO $attachments,
         private readonly ?string $collectionName = null,
-        private readonly bool $clearMedia = true
+//        private readonly bool $clearMedia = true
     ) {
     }
 
@@ -43,10 +43,10 @@ class StoreMultipleMediaFromUrlDTO
         return $this->collectionName;
     }
 
-    public function getClearMedia(): bool
-    {
-        return $this->clearMedia;
-    }
+//    public function getClearMedia(): bool
+//    {
+//        return $this->clearMedia;
+//    }
 
     public function getAttachments(): MoveAttachmentCommandCollectionDTO
     {

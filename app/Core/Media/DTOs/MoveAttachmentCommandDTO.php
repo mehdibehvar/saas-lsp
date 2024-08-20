@@ -29,6 +29,7 @@ class MoveAttachmentCommandDTO
         private readonly string  $status = 'active',
         private readonly ?string $streamId = null,
         private readonly ?string $streamService = null,
+        private readonly ?int    $attachmentId = null,
     ) {
     }
 
@@ -67,6 +68,11 @@ class MoveAttachmentCommandDTO
         return $this->streamService;
     }
 
+    public function getAttachmentId(): ?int
+    {
+        return $this->attachmentId;
+    }
+
     public function toArray(): array
     {
         return [
@@ -77,6 +83,7 @@ class MoveAttachmentCommandDTO
             'user_id' => $this->userId,
             'collection_name' => $this->collectionName,
             'status' => $this->status,
+            'attachment_id' => $this->attachmentId,
         ];
     }
 
