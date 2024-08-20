@@ -22,7 +22,7 @@ class PercentageCalculation
         return $this;
     }
 
-    public function calculate(): int
+    public function calculate(?int $precision = null): float
     {
         if ($this->part == 0 || $this->whole == 0) {
             return 0;
@@ -33,7 +33,10 @@ class PercentageCalculation
         if ($percentage < 1) {
             return 1;
         }
+        if ($percentage > 100) {
+            return 100;
+        }
 
-        return (floor($percentage) > 100) ? 100 : $percentage;
+        return $precision ? round($percentage, $precision) : floor($percentage);
     }
 }

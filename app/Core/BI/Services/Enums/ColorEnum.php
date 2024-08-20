@@ -45,4 +45,14 @@ enum ColorEnum: string
     {
         return Arr::map(self::cases(), fn (self $case) => $case->toVarName());
     }
+
+    public static function convert(string $colorName)
+    {
+        $key = str($colorName)->studly()->value();
+        if (! empty(array_filter(self::cases(), fn ($enum) => $enum->name === $key))) {
+            return constant("self::$key");
+        }
+
+        return self::convert(str($colorName)->before('-')->value());
+    }
 }
