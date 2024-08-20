@@ -86,6 +86,20 @@
                 </div>
 
                 <div class="col-12">
+                    <div class="input-group users">
+                        <label>کارشناس فروش</label>
+                        <select name="owners_id[]" id="users" data-placeholder="کارشناس فروش (می تواند چند کارشناس انتخاب شود)"
+                                class="select2-template" multiple
+                                data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                        </select>
+{{--                        <select name="users_id[]" id="update-form-select2" multiple class="select2-standard"--}}
+{{--                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}"--}}
+{{--                                data-placeholder="کارشناس فروش (می تواند چند کارشناس انتخاب شود)">--}}
+{{--                        </select>--}}
+                    </div>
+                </div>
+
+                <div class="col-12">
                     <div class="input-group align-items-center last-follow-up-date">
                         <label>بازه آخرین پیگیری</label>
                             <input type="text" name="followup_start_date" class="datepicker  datepicker-start sm" placeholder="تاریخ شروع">

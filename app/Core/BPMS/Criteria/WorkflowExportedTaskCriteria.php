@@ -34,9 +34,14 @@ class WorkflowExportedTaskCriteria implements CriteriaInterface
             ->where('workflow_id', $this->dto->workflowId)
             ->whereIn('current_state_position', $this->dto->state);
 
-        if (! empty($this->dto->entities_type)) {
-            $query->whereIn('entity_type', $this->dto->entities_type)
-                ->whereIn('entity_id', $this->dto->entitiesId);
+        if (! empty($this->dto->entitiesType)) {
+            foreach ($this->dto->entitiesType as $index => $entityType) {
+                $query->where(fn ($query) => $query->where('entity_type', $entityType)
+                    ->where('entity_id', $this->dto->entitiesId[$index]));
+            }
+        }
+        if (! empty($this->dto->ownersId)) {
+            $query->whereIn('owner_id', $this->dto->ownersId);
         }
         if (! empty($this->dto->followupStartDate)) {
             $query->where('last_followup_date', '>=', $this->dto->followupStartDate);

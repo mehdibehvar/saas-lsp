@@ -24,6 +24,7 @@ class WorkflowExportDTO
     public array $column;
     public array $entitiesType;
     public array $entitiesId;
+    public array $ownersId;
     public ?string $followupStartDate;
     public ?string $followupEndDate;
 
@@ -35,6 +36,7 @@ class WorkflowExportDTO
         $object->column = $filters['column'];
         $object->entitiesType = $filters['entities_type'];
         $object->entitiesId = $filters['entities_id'];
+        $object->ownersId = $filters['owners_id'] ?? [];
         $object->followupStartDate = $filters['followup_start_date'];
         $object->followupEndDate = $filters['followup_end_date'];
 
