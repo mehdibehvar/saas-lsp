@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,8 +20,9 @@ namespace App\Core\Notify\Services\SmsCode\Events;
 class NewSmsCodeReceived
 {
     public function __construct(
-        public readonly int $smsCodeConfigId,
-        public readonly int $receivedSmsId,
+        public readonly int  $smsCodeConfigId,
+        public readonly int  $receivedSmsId,
+        public readonly bool $withoutUserResponse = false,
     ) {
     }
 }

@@ -17,13 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Providers;
 
-use App\Core\BPMS\Listeners\GenerateSmsCodeTask;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
-use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
-use App\Core\Notify\Services\SmsCode\Listeners\SubmitUserResponse;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Events\AnswerCorrected;
@@ -96,10 +93,6 @@ class CoreEventServiceProvider extends EventServiceProvider
         ],
         HookDownloadCreated::class => [
             SendDownloadHookFile::class
-        ],
-        NewSmsCodeReceived::class  => [
-            //SubmitUserResponse::class,
-            GenerateSmsCodeTask::class,
         ],
     ];
 

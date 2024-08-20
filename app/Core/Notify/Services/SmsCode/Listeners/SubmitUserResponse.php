@@ -43,6 +43,10 @@ class SubmitUserResponse implements ShouldQueue
 
     public function handle(NewSmsCodeReceived $event): void
     {
+        if ($event->withoutUserResponse) {
+            return;
+        }
+
         /** @var SmsCodeConfig $smsCodeConfig */
         $smsCodeConfig = $this->smsCodeRepository
             ->newQuery()

@@ -28,7 +28,7 @@ use Symfony\Component\Console\Helper\ProgressBar;
 
 class CheckSmsCodeCommand extends Command
 {
-    protected $signature = 'notification:check-sms-code';
+    protected $signature = 'notification:check-sms-code {wur=false}';
 
     protected $description = 'Check received sms code to create crm tasks';
 
@@ -42,6 +42,10 @@ class CheckSmsCodeCommand extends Command
     public function handle(): int
     {
         $this->info('Starting ...');
+        $withoutUserResponse = $this->argument('wur');
+        if ('true' === $withoutUserResponse) {
+            $this->messageHandler->withoutUserResponse();
+        }
 
         try {
             $messages = $this->messageReceiver->read();

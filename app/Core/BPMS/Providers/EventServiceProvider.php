@@ -8,6 +8,7 @@ use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Listeners\FixCallConflict;
+use App\Core\BPMS\Listeners\GenerateSmsCodeTask;
 use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Listeners\RegisterFollowupDuplicatedRequest;
 use App\Core\BPMS\Listeners\RegisterFollowupOfManualCreatedTask;
@@ -16,6 +17,7 @@ use App\Core\BPMS\Listeners\UpdateNextFollowupDateAfterDuplicatedRequest;
 use App\Core\BPMS\Listeners\UpdateStateTaskDuplicateRequest;
 use App\Core\BPMS\Observers\FollowupObserver;
 use App\Core\BPMS\Observers\TaskObserver;
+use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
 use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\Support\Events\TopicCreated;
@@ -34,6 +36,9 @@ class EventServiceProvider extends ServiceProvider
         ],
         ManuallyCreatedTask::class => [RegisterFollowupOfManualCreatedTask::class],
         TasksImported::class => [FixCallConflict::class],
+        NewSmsCodeReceived::class  => [
+            GenerateSmsCodeTask::class,
+        ],
     ];
 
     protected $observers = [
