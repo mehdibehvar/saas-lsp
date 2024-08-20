@@ -86,6 +86,13 @@ class MoveFileFromOldStorageJob implements ShouldQueue
             $entityMeta['transfer_status'] = 'failed';
             $attachmentType = $entityMeta['transfer_attachment_type'];
             $transferError = $entityMeta['transfer_error'] ?? [];
+
+            // Delete transfer error for media that has been transferred successfully
+            $deleteTransferErrorKeys = isset($entity->meta['media_id']) ? array_keys($entity->meta['media_id']) : [];
+            foreach ($deleteTransferErrorKeys as $deleteTransferErrorKey) {
+                unset($transferError[$deleteTransferErrorKey]);
+            }
+
             $entityMeta['transfer_error'] = array_merge($transferError, [
                 $attachmentType => $exception->getMessage()
             ]);
