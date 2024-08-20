@@ -170,6 +170,9 @@ class MediaFile
         for ($i = 0; $i <= 2 ; $i++ ) {
             $cmd = "ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,duration -of json $filePath";
             $output = shell_exec($cmd);
+            if (!$output) {
+                continue;
+            }
             $metaData = json_decode($output, true);
             if (!empty($metaData)) {
                 break;

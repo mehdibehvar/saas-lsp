@@ -612,7 +612,7 @@ class MediaLibraryServiceManager implements MediaService
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
     private function acknowledgeAttachment($entity, array $attachment, int $mediaId): void
     {
-        if ($entity->getMorphClass() === (new Product())->getMorphClass()) {
+        if (!isset($attachment['attachment_id']) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
             $attachmentType = $this->getLMSProductAttachmentType($attachment['collection_name']);
             if (!$attachmentType) {
                 return;
@@ -635,7 +635,7 @@ class MediaLibraryServiceManager implements MediaService
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
     private function startAcknowledgeAttachment($entity, array $attachment): void
     {
-        if ($entity->getMorphClass() === (new Product())->getMorphClass()) {
+        if (!isset($attachment['attachment_id']) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
             $attachmentType = $this->getLMSProductAttachmentType($attachment['collection_name']);
             if (!$attachmentType) {
                 return;
@@ -664,7 +664,7 @@ class MediaLibraryServiceManager implements MediaService
             MediaCollectionEnum::BANNER->value => 'banner',
             MediaCollectionEnum::ICON->value => 'icon_single_color',
             MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => 'icon_multi_color',
-            default => null,
+            default => 'unknown',
         };
     }
 }
