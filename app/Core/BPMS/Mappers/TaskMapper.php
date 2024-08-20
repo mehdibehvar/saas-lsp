@@ -121,16 +121,16 @@ class TaskMapper
         $task->next_followup_date = $taskData->nextFollowupDate;
         $task->must_done_at ??= now()->addSeconds($taskData->workflow->max_duration);
         $task->source_id    ??= $source?->id;
-        $task->failure_reason_id      = $taskData->failureReasonId                ?? $task->failure_reason_id;
-        $task->payment_id             = $taskData->paymentId                             ?? $task->payment_id;
-        $task->paid_at                = $taskData->paidAt                                   ?? $task->paid_at;
-        $task->income                 = $taskData->income                                    ?? $task->income;
-        $task->seconds_to_done        = $taskData->secondsToDone                    ?? $task->seconds_to_done;
-        $task->current_state_position = $taskData->currentSuccessProbability ?? $task->current_state_position;
-        $task->last_followup_date     = $taskData->lastFollowupDate              ?? $task->last_followup_date;
-        $task->finalized_at           = $taskData->finalizedAt                         ?? $task->finalized_at;
-        $task->updated_at             = $taskData->updatedAt                             ?? now();
-        $task->created_at             = $taskData->createdAt                             ?? ($task->created_at ?? now());
+        $task->failure_reason_id           = $taskData->failureReasonId ?? $task->failure_reason_id;
+        $task->payment_id                  = $taskData->paymentId ?? $task->payment_id;
+        $task->paid_at                     = $taskData->paidAt ?? $task->paid_at;
+        $task->income                      = $taskData->income ?? $task->income;
+        $task->seconds_to_done             = $taskData->secondsToDone ?? $task->seconds_to_done;
+        $task->current_success_probability = $taskData->currentSuccessProbability ?? $task->current_success_probability;
+        $task->last_followup_date          = $taskData->lastFollowupDate ?? $task->last_followup_date;
+        $task->finalized_at                = $taskData->finalizedAt ?? $task->finalized_at;
+        $task->updated_at                  = $taskData->updatedAt ?? now();
+        $task->created_at                  = $taskData->createdAt ?? ($task->created_at ?? now());
 
         return $task;
     }

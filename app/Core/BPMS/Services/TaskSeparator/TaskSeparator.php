@@ -102,7 +102,7 @@ class TaskSeparator
     {
         return $baseQuery
             ->withCount(['followups'])
-            ->with(['user', 'user.media', 'owner', 'entity', 'state'])
+            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'entity.media', 'state'])
         ;
     }
 
