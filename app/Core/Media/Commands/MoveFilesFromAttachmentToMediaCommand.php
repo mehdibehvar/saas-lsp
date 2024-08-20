@@ -75,7 +75,10 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
         $hasAttachments->each(function ($hasAttachment) {
             $realModel = $this->getRealModel($hasAttachment->entity_type, $hasAttachment->entity_id);
-            $attachmentsArray = $realModel?->attachments?->map(function ($attachment) use ($hasAttachment) {
+            $attachmentsArray = $realModel?->attachments()
+                ->whereDoesntHave('media')
+                ->get()
+                ->map(function ($attachment) use ($hasAttachment) {
 //                $fileSize = $this->getFileSizeFromUrl($attachment->full_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;

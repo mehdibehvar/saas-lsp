@@ -3,10 +3,12 @@
 namespace App\Core\Attachment\Entities;
 
 use App\Core\General\Services\VideoStream\VideoStream;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
 use App\Models\BaseModel;
@@ -191,5 +193,10 @@ class Attachment extends BaseModel
     public function getStreamEmbedScriptAttribute(): ?string
     {
         return (new VideoStream())->getVideoPlayerScript($this->attributes['stream_id']);
+    }
+
+    public function media(): HasOneThrough
+    {
+        return $this->hasOneThrough(MediaLibrary::class, HasAttachment::class, 'attachment_id', 'id', 'id', 'media_id');
     }
 }

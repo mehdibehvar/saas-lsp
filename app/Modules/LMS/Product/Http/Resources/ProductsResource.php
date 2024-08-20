@@ -52,9 +52,8 @@ class ProductsResource extends JsonResource
         $meta['intro_video']['title'] = $this->intro_video_title;
         $meta['icon_multi_color'] = $this->icon_multi_color;
         $meta['icon_single_color'] = $this->icon_single_color;
-        if (isset($meta['media_id'])) {
-            unset($meta['media_id']);
-        }
+
+        unset($meta['media_id']);
 
 
         return [

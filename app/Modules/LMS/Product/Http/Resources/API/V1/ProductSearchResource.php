@@ -14,9 +14,8 @@ class ProductSearchResource extends JsonResource
     {
         $meta = $this->resource->meta;
 
-        if (isset($meta['media_id'])) {
-            unset($meta['media_id']);
-        }
+        unset($meta['media_id']);
+
         return [
             'slug' => $this->resource->slug,
             'title' => $this->resource->title,
