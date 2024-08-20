@@ -21,6 +21,7 @@ use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -58,7 +59,8 @@ class MoveFileFromOldStorageJob implements ShouldQueue
         $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
         $entity = EntitiesMap::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
         if (
-            Schema::hasColumn($entityType, 'meta')
+            $this->storeMultipleMediaFromUrlDTO->getUpdateEntityTable()
+            && Schema::hasColumn($entityType, 'meta')
             && isset($entity->meta['transfer_status'])
             && $entity->meta['transfer_status'] === 'pending'
         ) {
@@ -67,6 +69,7 @@ class MoveFileFromOldStorageJob implements ShouldQueue
             unset($entityMeta['transfer_error']);
             unset($entityMeta['transfer_attachment_type']);
             $entity->update(['meta' => $entityMeta]);
+            return;
         }
 
         $entity->attachments()->update([
@@ -75,13 +78,17 @@ class MoveFileFromOldStorageJob implements ShouldQueue
         ]);
     }
 
-    public function failed($exception = null)
+    public function failed($exception = null): void
     {
         logger()->channel('media')->error($exception);
         $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
         $entity = EntitiesMap::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
 
-        if (Schema::hasColumn($entityType, 'meta') && isset($entity->meta['transfer_status'])) {
+        if (
+            $this->storeMultipleMediaFromUrlDTO->getUpdateEntityTable()
+            && Schema::hasColumn($entityType, 'meta')
+            && isset($entity->meta['transfer_status'])
+        ) {
             $entityMeta = $entity->meta;
             $entityMeta['transfer_status'] = 'failed';
             $attachmentType = $entityMeta['transfer_attachment_type'];
@@ -97,6 +104,7 @@ class MoveFileFromOldStorageJob implements ShouldQueue
                 $attachmentType => $exception->getMessage()
             ]);
             $entity->update(['meta' => $entityMeta]);
+            return;
         }
 
         HasAttachment::query()

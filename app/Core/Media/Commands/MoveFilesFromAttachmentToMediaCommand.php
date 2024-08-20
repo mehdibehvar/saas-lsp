@@ -269,7 +269,8 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                     new StoreMultipleMediaFromUrlDTO(
                         entityId: $product->id,
                         entityType: $product->getMorphClass(),
-                        attachments: $attachments
+                        attachments: $attachments,
+                        updateEntityTable: true
                     )
                 );
                 $productMeta['transfer_status'] = 'pending';

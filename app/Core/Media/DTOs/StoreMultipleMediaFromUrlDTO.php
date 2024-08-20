@@ -24,6 +24,8 @@ class StoreMultipleMediaFromUrlDTO
         private readonly string $entityType,
         private readonly MoveAttachmentCommandCollectionDTO $attachments,
         private readonly ?string $collectionName = null,
+        // Check to update core_entity_has_attachment table or meta column of entity table
+        private readonly bool $updateEntityTable = false
 //        private readonly bool $clearMedia = true
     ) {
     }
@@ -51,5 +53,10 @@ class StoreMultipleMediaFromUrlDTO
     public function getAttachments(): MoveAttachmentCommandCollectionDTO
     {
         return $this->attachments;
+    }
+
+    public function getUpdateEntityTable(): bool
+    {
+        return $this->updateEntityTable;
     }
 }
