@@ -20,7 +20,7 @@ namespace App\Core\BPMS\DTOs;
 class WorkflowExportDTO
 {
     public int $workflowId;
-    public array $state;
+    public array $statesId;
     public array $column;
     public array $entitiesType;
     public array $entitiesId;
@@ -32,7 +32,7 @@ class WorkflowExportDTO
     {
         $object = new self();
         $object->workflowId = (int) $filters['workflow_id'];
-        $object->state = $filters['state'];
+        $object->statesId = $filters['states_id'];
         $object->column = $filters['column'];
         $object->entitiesType = $filters['entities_type'];
         $object->entitiesId = $filters['entities_id'];

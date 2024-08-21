@@ -31,7 +31,7 @@ class WorkflowExportExcelDeleteCommand extends Command
         $this->info('Starting ...');
 
         $disableDownloadHour = config('workflow.workflow_export_disable_download_hour');
-        $query = $this->repository->where('created_at', '>=', Carbon::now()->subHours($disableDownloadHour));
+        $query = $this->repository->where('created_at', '<', Carbon::now()->subHours($disableDownloadHour));
 
         $total = $query->count();
         $this->progressBar->start($total);

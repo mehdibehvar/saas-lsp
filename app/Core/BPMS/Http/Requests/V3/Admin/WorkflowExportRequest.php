@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Http\Requests\V3\Admin;
 
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;
@@ -14,14 +15,15 @@ class WorkflowExportRequest extends BaseRequest
     public function rules()
     {
         $workflowTable = (new Workflow())->getTable();
+        $workflowStateTable = (new WorkflowState())->getTable();
         $lmsProductTable = (new Product())->getTable();
         $userTable = (new User())->getTable();
         return [
             'workflow_id' => ['required', "exists:$workflowTable,id"],
-            'state' => ['required', 'array'],
-            'state.*' => ['required', Rule::enum(StatePosition::class)],
+            'states_id' => ['required', 'array'],
+            'states_id.*' => ['required', "exists:$workflowStateTable,id"],
             'column' => ['required', 'array'],
-            'column.*' => ['required', 'string', 'in:mobile,email,full_name,followup_count,last_followup_date'],
+            'column.*' => ['required', 'string', 'in:mobile,email,full_name,followup_count,last_followup_date,state_name,entity_name'],
             'entities_type' => ['nullable', 'array'],
             'entities_type.*' => ['required', 'string', "in:$lmsProductTable"],
             'entities_id' => ['nullable', 'array'],
@@ -47,8 +49,8 @@ class WorkflowExportRequest extends BaseRequest
     {
         return [
             'workflow_id' => 'فرآیند',
-            'state' => 'مرحله',
-            'state.*' => 'مرحله',
+            'states_id' => 'مرحله',
+            'states_id.*' => 'مرحله',
             'column' => 'فیلدهای خروجی',
             'column.*' => 'فیلدهای خروجی',
             'entity' => 'فیلتر محصول',

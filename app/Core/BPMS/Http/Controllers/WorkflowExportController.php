@@ -46,9 +46,11 @@ class WorkflowExportController
             ->paginate();
 
         $workflowExports = WorkflowExportTransformer::collection($request, $workflowExports);
+        $states = $workflow->states->sortBy('order');
 
         return WebResponse::view('modules.bpms.workflow-export.index', [
-            'workflowId' => $workflow->id,
+            'workflow' => $workflow,
+            'states' => $states,
             'workflowExports' => $workflowExports
         ]);
     }

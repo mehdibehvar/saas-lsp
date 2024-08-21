@@ -18,21 +18,32 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Http\Transformers;
 
 use App\Http\Resources\BaseResourceTransformer;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * @property Carbon $created_at
+ */
 class WorkflowExportTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
         $disableDownloadHour = config('workflow.workflow_export_disable_download_hour');
 
+        $filePathExist = Storage::disk('public')->exists($this->filePath);
+
+        $disableDownload = $this->created_at->addHours($disableDownloadHour)->isPast();
+
+        $diff = $this->created_at->addHours($disableDownloadHour)->shortAbsoluteDiffForHumans(now());
+
         return [
             'user_name' => $this->user->full_name,
             'download_url' => route('bpms.workflowExport.download', $this->id),
             'record_count' => $this->record_count.' رکورد',
             'created_at' => verta($this->created_at)->format('%d %B %Y ساعت H:i'),
-            'disableDownload' => ! Storage::disk('public')->exists($this->filePath) ||
-                $this->created_at->addHours($disableDownloadHour)->isPast(),
+            'disableDownload' => ! $filePathExist || $disableDownload,
+            'tooltip' => (! $filePathExist && ! $disableDownload) ?
+                'در حال ایجاد فایل اکسل' : (! $filePathExist || $disableDownload ? 'منقضی شده' : "$diff تا منقضی شدن")
         ];
     }
 }

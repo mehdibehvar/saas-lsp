@@ -15,20 +15,21 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
     private array $collection = [];
     private array $columns = [];
     private array $persianColumns = [
-        'row' => 'ردیف',
         'mobile' => 'موبایل',
         'full_name' => 'نام کاربر',
         'email' => 'ایمیل',
         'followup_count' => 'تعداد پیگیری',
         'last_followup_date' => 'تاریخ آخرین پیگیری',
+        'state_name' => 'مرحله',
+        'entity_name' => 'محصول',
     ];
 
     public function array(): array
     {
         $data = [];
 
-        foreach ($this->collection as $index => $collection) {
-            $data[] = $this->transferData($index, $collection);
+        foreach ($this->collection as $collection) {
+            $data[] = $this->transferData($collection);
         }
 
         return $data;
@@ -52,8 +53,6 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
 
     public function setColumns(array $columns): self
     {
-        array_unshift($columns, 'row');
-
         $this->columns = $columns;
 
         return $this;
@@ -66,13 +65,13 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
         return $this;
     }
 
-    private function transferData(int $index, object $collection): array
+    private function transferData(object $collection): array
     {
         $data = [];
         foreach ($this->columns as $column) {
             $method = str($column)->camel()->value();
             $value = method_exists($this, $method) ?
-                $this->{$method}($index, $collection) :
+                $this->{$method}($collection) :
                 $collection->{$column};
 
             $data[$column] = $value;
@@ -81,12 +80,18 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
         return $data;
     }
 
-    private function row(int $index, object $collection)
+    private function stateName(object $collection): ?string
     {
-        return $index + 1;
+        return $collection?->state?->name_fa;
     }
 
-    private function lastFollowupDate(int $index, object $collection)
+
+    private function entityName(object $collection): ?string
+    {
+        return $collection?->entity?->title;
+    }
+
+    private function lastFollowupDate(object $collection): string
     {
         return verta($collection->last_followup_date)->format('Y-m-d H:i:s');
     }

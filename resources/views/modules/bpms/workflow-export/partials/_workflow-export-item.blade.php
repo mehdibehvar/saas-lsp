@@ -17,7 +17,7 @@
         </div>
 
         <a href="{{ $workflowExport->download_url }}" {{$workflowExport->disableDownload ? 'disabled="true"' : ''}}
-        download="download" class="row-icon btn-circle sm si-file-download"></a>
+        download="download" class="row-icon btn-circle sm si-file-download" data-tooltip="{{ $workflowExport->tooltip }}"></a>
     </div>
 </div>
 </div>

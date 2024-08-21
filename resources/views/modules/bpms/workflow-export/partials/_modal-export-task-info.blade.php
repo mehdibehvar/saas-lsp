@@ -2,37 +2,27 @@
     <div class="card">
         <div class="header">
             <i class="icon si-file-download"></i>
-            <span>استخراج اطلاعات تسک های فرایند در اکسل</span>
+            <span>استخراج اطلاعات تسک های فرایند {{ $workflow->name_fa }}</span>
             <i class="close si-cross-r"></i>
         </div>
         <div class="content">
             <form class="row export-task-form update-live-form ajax-form"
                   action="{{ safe_route('core.bpms.api.admin.v3.workflow-export.store') }}"
                   method="post" data-jsc="ajax-form" data-after-success="refresh">
-                <input type="hidden" name="workflow_id" value="{{ $workflowId }}">
+                <input type="hidden" name="workflow_id" value="{{ $workflow->id }}">
 
                 <div class="col-12">
                     <div class="input-group step">
                         <label>مرحله</label>
                         <div class="d-flex align-items-center flex-wrap">
-                            <span class="mx-2 pt-1">
-                                <label>
-                                    <input type="checkbox" name="state[]" value="start">
-                                    سر نخ
-                                </label>
-                            </span>
-                            <span class="mx-2 pt-1">
-                                <label>
-                                    <input type="checkbox" name="state[]" value="middle">
-                                    در حال مذاکره
-                                </label>
-                            </span>
-                            <span class="mx-2 pt-1">
-                                <label>
-                                    <input type="checkbox" name="state[]" value="final-success">
-                                    موفق
-                                </label>
-                            </span>
+                            @foreach($states as $state)
+                                <span class="mx-2 pt-1">
+                                    <label>
+                                        <input type="checkbox" name="states_id[]" value="{{ $state->id }}">
+                                        {{ $state->name_fa }}
+                                    </label>
+                                </span>
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -63,6 +53,18 @@
                                 <label>
                                     <input type="checkbox" checked name="column[]" value="followup_count" exculde="true">
                                     تعداد پیگیری
+                                </label>
+                            </span>
+                            <span class="mx-2 pt-1">
+                                <label>
+                                    <input type="checkbox" name="column[]" value="state_name" exculde="true">
+                                    نام مرحله
+                                </label>
+                            </span>
+                            <span class="mx-2 pt-1">
+                                <label>
+                                    <input type="checkbox" name="column[]" value="entity_name" exculde="true">
+                                    نام محصول
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
