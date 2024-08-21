@@ -18,6 +18,7 @@ export default class InfiniteScroll {
                     const tag = _elm.closest(this.options.boardListClass || '.board-list-cards');
 
                     if (this.isInProcessing(tag) || this.isAjaxCompleted(tag)) return;
+                    this.addLoading(tag)
                     this.setInProcessing(tag, true);
 
                     const data = this.parseAjaxData(tag);
@@ -43,8 +44,7 @@ export default class InfiniteScroll {
                         this.setInProcessing(tag, false);
                     }
                 })
-            }
-        );
+            });
     }
 
     shouldLoadMoreContent(_elm) {
@@ -76,8 +76,21 @@ export default class InfiniteScroll {
         tag.data('page', tag.data('page') + 1);
     }
 
+    addLoading(tag) {
+        const target = this.findTargetTag(tag);
+        target.append('<span class="spinner d-flex justify-content-center w-100"></span>');
+        target.trigger("change");
+    }
+
+    removeLoading(tag) {
+        const target = this.findTargetTag(tag);
+        target.find('.spinner').remove();
+        target.trigger("change");
+    }
+
     contentUpdater(tag, html) {
         const target = this.findTargetTag(tag);
+        this.removeLoading(tag);
         target.append(html);
         target.trigger("change");
     }
@@ -87,6 +100,7 @@ export default class InfiniteScroll {
     }
 
     markAjaxAsCompleted(tag) {
+        this.removeLoading(tag);
         tag.attr('data-jsc', '');
         tag.attr('data-ajax', '');
     }

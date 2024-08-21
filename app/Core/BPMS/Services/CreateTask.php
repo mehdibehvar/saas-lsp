@@ -57,7 +57,7 @@ class CreateTask
         $task = TaskMapper::entityMap(
             task    : new Task(),
             taskData: $taskData,
-            source  : ($source)
+            source  : $source
         );
         $task->save();
 

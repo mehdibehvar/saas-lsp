@@ -10,9 +10,12 @@ class UpdateNextFollowupDateAfterDuplicatedRequest
     {
         $duplicatedTask = $event->duplicatedTask;
         $workflow = $duplicatedTask->workflow;
-        $duplicatedTask->next_followup_date = now()->addHours(
-            $workflow->distribution_plan['propagation_delay'] ?? 1
-        );
+        $duplicatedTask->next_followup_date = now()
+            ->addMinutes(5)
+            ->addHours(
+                $workflow->distribution_plan['propagation_delay'] ?? 1
+            )
+        ;
         $duplicatedTask->save();
     }
 }
