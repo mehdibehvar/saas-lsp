@@ -155,7 +155,7 @@ class TaskSeparator
         $tasks     = $this->loadRelations($baseQuery)
             ->orderByDesc('priority')
             ->orderBy(
-                $state->position->isFinal() ? 'next_followup_date' : 'last_followup_date',
+                $state->position->isFinal() ? 'last_followup_date' : 'next_followup_date',
                 $state->position->isFinal() ? 'desc' : 'asc'
             )
             ->limit(config('workflow.screen.pagination.per_page'))

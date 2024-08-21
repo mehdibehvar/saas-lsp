@@ -36,6 +36,9 @@ class DuplicatedRequestDataTransformer extends BaseResourceTransformer
         $duplicatedTaskData = [];
 
         foreach ($this->resource->duplicatedRequestData as $key => $value) {
+            if (in_array($key, ['variable_values', 'payload'])) {
+                continue;
+            }
             $persianKey           = $persianTaskMap[$key] ?? $key;
             $duplicatedTaskData[] = [
                 'key'   => $persianKey,
