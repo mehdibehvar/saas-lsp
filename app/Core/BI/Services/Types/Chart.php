@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BI\Services\Types;
 
 use App\Core\BI\Services\Enums\ColorEnum;
@@ -8,25 +23,26 @@ use Illuminate\Support\Collection;
 class Chart extends BaseType
 {
     private array $datasets = [];
+
     private array $yaxis = [];
 
     public function __construct()
     {
         $this->options = [
             'chart' => [
-                'height' => 380,
-                'width' => '100%',
+                'height'  => 380,
+                'width'   => '100%',
                 'toolbar' => [
                     'show' => false,
                 ],
                 'stacked' => false,
-                'zoom' => [
+                'zoom'    => [
                     'enabled' => true,
                 ],
                 'fontFamily' => 'iransansx-fanum',
-                'foreColor' => '#373d3f',
-//                'locales' => ["fa_local"],
-//                'defaultLocale' => 'fa',
+                'foreColor'  => '#373d3f',
+                //                'locales' => ["fa_local"],
+                //                'defaultLocale' => 'fa',
             ],
 
             'plotOptions' => [
@@ -38,18 +54,18 @@ class Chart extends BaseType
             'series' => [],
 
             'dataLabels' => [
-                'enabled' => false
+                'enabled' => false,
             ],
 
             'labels' => [],
 
             'title' => [
-                'text' => [],
-                'align' => 'center'
+                'text'  => [],
+                'align' => 'center',
             ],
 
             'subtitle' => [
-                'text' => '',
+                'text'  => '',
                 'align' => 'center',
             ],
 
@@ -62,8 +78,8 @@ class Chart extends BaseType
             'grid' => [
                 'xaxis' => [
                     'lines' => [
-                        'show' => false
-                    ]
+                        'show' => false,
+                    ],
                 ],
                 'yaxis' => [
                     'lines' => [
@@ -73,56 +89,56 @@ class Chart extends BaseType
             ],
 
             'tooltip' => [
-                'show' => true,
-                'shared' => true
+                'show'   => true,
+                'shared' => true,
             ],
 
             'markers' => [
                 'size' => 4,
-//                'colors' => [],
-                'strokeColors' => "#fff",
-                'strokeWidth' => 2,
-                'strokeOpacity' => 0.9,
-                'strokeDashArray' => 0,
-                'fillOpacity' => 1,
-                'shape' => "circle",
-                'radius' => 3,
+                //                'colors' => [],
+                'strokeColors'       => '#fff',
+                'strokeWidth'        => 2,
+                'strokeOpacity'      => 0.9,
+                'strokeDashArray'    => 0,
+                'fillOpacity'        => 1,
+                'shape'              => 'circle',
+                'radius'             => 3,
                 'showNullDataPoints' => true,
-                'hover' => [
+                'hover'              => [
                     'size' => 7,
                 ],
             ],
 
             'stroke' => [
-                'show' => true,
+                'show'  => true,
                 'curve' => 'smooth',
                 'width' => 4,
             ],
 
             'legend' => [
-                'show' => true,
-                'position' => 'bottom',
+                'show'            => true,
+                'position'        => 'bottom',
                 'horizontalAlign' => 'center',
-                'fontSize' => '14px',
-                'markers' => [
-                    'width' => 12,
-                    'height' => 12,
+                'fontSize'        => '14px',
+                'markers'         => [
+                    'width'       => 12,
+                    'height'      => 12,
                     'strokeWidth' => 0,
                     'strokeColor' => '#fff',
-                    'fillColors' => 'undefined',
-                    'radius' => 12,
-                    'offsetX' => 8,
-                    'offsetY' => 0
+                    'fillColors'  => 'undefined',
+                    'radius'      => 12,
+                    'offsetX'     => 8,
+                    'offsetY'     => 0,
                 ],
                 'itemMargin' => [
                     'horizontal' => 16,
-                    'vertical' => 14
+                    'vertical'   => 14,
                 ],
                 'onItemClick' => [
-                    'toggleDataSeries' => true
+                    'toggleDataSeries' => true,
                 ],
                 'onItemHover' => [
-                    'highlightDataSeries' => true
+                    'highlightDataSeries' => true,
                 ],
             ],
         ];
@@ -150,15 +166,6 @@ class Chart extends BaseType
         return $this;
     }
 
-    private function setType(?string $type = null): void
-    {
-        $this->setOption([
-            'chart' => [
-                'type' => $type,
-            ],
-        ]);
-    }
-
     public function setColors(array $colors): self
     {
         $this->setOption([
@@ -179,33 +186,23 @@ class Chart extends BaseType
         return $this;
     }
 
-    private function setSeries(array $series): void
-    {
-        $this->setOption([
-            'series' => $series,
-        ]);
-
-        if ($this->yaxis) {
-            $this->setOption([
-                'yaxis' => $this->yaxis,
-            ]);
-        }
-    }
-
-    public function setDataset(string $name, string $type, array|Collection $data, ColorEnum $color = ColorEnum::Success): self
+    public function setDataset(string $name, string $type, array|Collection $data, ColorEnum|string $color = ColorEnum::Success): self
     {
         if ($data instanceof Collection) {
             $data = $data->toArray();
         }
 
-        if (in_array($type, ['donut', 'pie'])) {
+        if (\in_array($type, ['donut', 'pie'], true)) {
             $this->setType($type);
             $this->setSeries($data);
+
             return $this;
         }
 
-        $this->yaxis($name, $color);
-        $color = $color->toVarName();
+        $this->yaxis($name);
+        if ($color instanceof ColorEnum) {
+            $color = $color->toVarName();
+        }
         $dataset = compact('name', 'type', 'data', 'color');
 
         $this->datasets[] = $dataset;
@@ -248,7 +245,7 @@ class Chart extends BaseType
                         'show' => true,
                     ],
                 ],
-            ]
+            ],
         ]);
 
         return $this;
@@ -263,18 +260,18 @@ class Chart extends BaseType
                         'show' => true,
                     ],
                 ],
-            ]
+            ],
         ]);
 
         return $this;
     }
 
-    public function yaxis(string $name, ColorEnum $color): self
+    public function yaxis(string $name): self
     {
         $this->yaxis[] = [
-            'show' => false,
+            'show'       => false,
             'seriesName' => $name,
-            'axisTicks' => [
+            'axisTicks'  => [
                 'show' => true,
             ],
         ];
@@ -297,7 +294,7 @@ class Chart extends BaseType
     {
         $this->setOption([
             'dataLabels' => [
-                'enabled' => true
+                'enabled' => true,
             ],
         ]);
 
@@ -308,7 +305,7 @@ class Chart extends BaseType
     {
         $this->setOption([
             'legend' => [
-                'show' => true,
+                'show'     => true,
                 'position' => $position,
             ],
         ]);
@@ -321,7 +318,7 @@ class Chart extends BaseType
         $this->setOption([
             'xaxis' => [
                 'labels' => [
-                    'trim' => true
+                    'trim' => true,
                 ],
             ],
         ]);
@@ -333,7 +330,7 @@ class Chart extends BaseType
     {
         $this->setOption([
             'yaxis' => [
-                'show' => true
+                'show' => true,
             ],
         ]);
 
@@ -361,5 +358,27 @@ class Chart extends BaseType
         ]);
 
         return $this;
+    }
+
+    private function setType(?string $type = null): void
+    {
+        $this->setOption([
+            'chart' => [
+                'type' => $type,
+            ],
+        ]);
+    }
+
+    private function setSeries(array $series): void
+    {
+        $this->setOption([
+            'series' => $series,
+        ]);
+
+        if ($this->yaxis) {
+            $this->setOption([
+                'yaxis' => $this->yaxis,
+            ]);
+        }
     }
 }
