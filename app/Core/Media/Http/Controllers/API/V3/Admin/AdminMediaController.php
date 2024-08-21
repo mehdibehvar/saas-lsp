@@ -114,7 +114,8 @@ class AdminMediaController extends BaseClientAPIController
         $media = $this->mediaService->update(new UpdateMediaDTO(
             uuid: $uuid,
             title: $request->input('title'),
-            status: $request->input('status') ? MediaStatusEnum::from($request->input('status')) : null
+            status: $request->input('status') ? MediaStatusEnum::from($request->input('status')) : null,
+            keyName: $request->input('key_name')
         ));
 
         return $this->response->success($media->toArray());

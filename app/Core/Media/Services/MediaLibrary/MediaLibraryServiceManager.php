@@ -406,6 +406,7 @@ class MediaLibraryServiceManager implements MediaService
         $media->update([
             'title' => $DTO->getTitle(),
             'status' => $DTO->getStatus()->value,
+            'key_name' => $DTO->getKeyName()
         ]);
 
         return new MediaLibraryValueObject($media);
