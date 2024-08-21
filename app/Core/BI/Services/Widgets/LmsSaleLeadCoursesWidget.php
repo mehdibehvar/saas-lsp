@@ -112,7 +112,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
                     ->where('type', WorkflowType::Sale)
             )
             ->where('entity_type', 'lms_products')
-            ->where('finalized_at', '>=', now()->subMonths(3))
+            ->where('created_at', '>=', now()->subMonths(3))
             ->groupBy('entity_id', 'aggregate')
             ->having('count', '>', 10)
             ->orderBy('count')
