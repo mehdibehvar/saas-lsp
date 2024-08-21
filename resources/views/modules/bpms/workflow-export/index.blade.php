@@ -2,7 +2,7 @@
 @section('title', 'استخراج اکسل')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [safe_route('bpms.workflow.list', ) => 'فرآیندها', 'استخراج اکسل'])
+        @slot('items', [safe_route('bpms.workflow.list', ) => 'فرآیندها', 'استخراج اکسل ('.$workflow->name_fa.')'])
     @endcomponent
 @endsection
 @section('content')

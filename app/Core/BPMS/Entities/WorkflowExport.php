@@ -26,11 +26,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property int $id
  * @property int $user_id
+ * @property int $workflow_id
  * @property array $filters
  * @property int $record_count
  * @property Carbon $created_at
  * @property Carbon $updated_at
  * @property User $user
+ * @property Workflow $workflow
  *
  * * Accessor
  * * @property string filePath
@@ -48,6 +50,11 @@ class WorkflowExport extends BaseModel
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function workflow(): BelongsTo
+    {
+        return $this->belongsTo(Workflow::class);
     }
 
     protected function filePath(): Attribute

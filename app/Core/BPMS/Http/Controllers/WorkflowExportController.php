@@ -42,6 +42,7 @@ class WorkflowExportController
     {
         $workflowExports = $this->workflowExportRepository
             ->with(['user'])
+            ->where('workflow_id', $workflow->id)
             ->orderBy('id', 'desc')
             ->paginate();
 

@@ -40,6 +40,7 @@ class WorkflowExportController extends BaseAdminAPIController
 
         $workflowExport = $this->repository->create([
             'user_id' => Auth::id(),
+            'workflow_id' => $request->workflow_id,
             'filters' => $request->validated(),
             'record_count' => $count
         ]);
