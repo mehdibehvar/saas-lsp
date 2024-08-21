@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -31,7 +31,6 @@ use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
-use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
 
@@ -72,11 +71,6 @@ class EditWorkflowController
             MediaConversionEnum::MEDIUM_THUMBNAIL->value
         );
 
-        $positions = Position::query()
-            ->whereIn('name_en', array_merge(...$workflow->states->pluck('allowed_owners')->toArray()))
-            ->get(['name_fa', 'name_en'])
-        ;
-
         return WebResponse::view(
             'modules.bpms.workflow.form',
             compact(
@@ -86,7 +80,6 @@ class EditWorkflowController
                 'event',
                 'workflowStateEvents',
                 'conditions',
-                'positions',
                 'ownerSelectors',
                 'datetimeSelectors',
                 'variableTypes',

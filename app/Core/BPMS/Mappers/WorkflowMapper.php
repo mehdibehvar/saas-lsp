@@ -34,14 +34,14 @@ class WorkflowMapper
             nameEn : $request->get('name_en'),
             nameFa : $request->get('name_fa'),
         );
-        $workflowData->maxDuration       = ((int) $request->get('max_duration')) * 60 * 60;
-        $workflowData->workflowManager   = OrNull::intOrNull($request->get('workflow_manager'));
-        $workflowData->allowedInitiators = $request->get('allowed_initiators');
+        $workflowData->maxDuration            = ((int) $request->get('max_duration')) * 60 * 60;
+        $workflowData->workflowManager        = OrNull::intOrNull($request->get('workflow_manager'));
+        $workflowData->allowedInitiators      = $request->get('allowed_initiators');
         $workflowData->mergeFinalColumns = (bool) $request->get('merge_finals_in_one_column', false);
-        $duplicatePossible               = (bool) $request->get('prevent_duplicates', false);
-        $workflowData->preventDuplicates = !$duplicatePossible;
-        $workflowData->fixCallConflict   = (bool) $request->get('fix_call_conflict', false);
-        $workflowData->welcomeMessage    = $request->get('welcome_message') ?? '';
+        $duplicatePossible                    = (bool) $request->get('prevent_duplicates', false);
+        $workflowData->preventDuplicates      = !$duplicatePossible;
+        $workflowData->fixCallConflict        = (bool) $request->get('fix_call_conflict', false);
+        $workflowData->welcomeMessage         = $request->get('welcome_message') ?? '';
 
         return $workflowData;
     }
@@ -54,7 +54,6 @@ class WorkflowMapper
         $workflow->name_en                    = $workflowData->nameEn;
         $workflow->max_duration               = $workflowData->maxDuration;
         $workflow->workflow_manager           = $workflowData->workflowManager;
-        $workflow->allowed_initiators         = $workflowData->allowedInitiators;
         $workflow->merge_finals_in_one_column = $workflowData->mergeFinalColumns;
         $workflow->prevent_duplicates         = $workflowData->preventDuplicates;
         $workflow->fix_call_conflict          = $workflowData->fixCallConflict;

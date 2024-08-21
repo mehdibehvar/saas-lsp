@@ -94,10 +94,10 @@
             <div class="input-group">
                 <label>افراد مجاز</label>
                 <select name="allowed_owners[]" multiple class="select2-standard"
-                        data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
-                    @if(isset($state) && $state->allowed_owners && count($state->allowed_owners) > 0)
-                        @foreach($state->getAllowedOwners($positions) as $position)
-                            <option value="{{ $position->name_en }}"
+                        data-ajax_url="{{ safe_route('hr.position.getForSelect', ['key' => 'id']) }}">
+                    @if(isset($state) && $state->allowedOwners)
+                        @foreach($state->allowedOwners as $position)
+                            <option value="{{ $position->id }}"
                                     selected="selected">{{ $position->name_fa }}</option>
                         @endforeach
                     @endif

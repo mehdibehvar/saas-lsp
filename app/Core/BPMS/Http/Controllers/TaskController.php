@@ -68,7 +68,10 @@ class TaskController
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
         $searchKey         = $request->get('s');
-        $allowedInitiators = $workflow->allowed_initiators;
+        $allowedInitiators = $workflow->allowedInitiators
+            ->pluck('name_en')
+            ->toArray()
+        ;
         $allowedPositions  = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')

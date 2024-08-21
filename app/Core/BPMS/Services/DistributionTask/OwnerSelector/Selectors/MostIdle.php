@@ -32,7 +32,11 @@ class MostIdle implements OwnerSelectorStrategy
 
     public function select(Task $task): User
     {
-        $ownerCandidates = $task->workflow->distribution_plan['owner_candidates'];
+        $ownerCandidates = $task->workflow
+            ->ownerCandidates
+            ->pluck('id')
+            ->toArray()
+        ;
 
         return $this->ownerFinder->find(DateRange::today(), $ownerCandidates);
     }
