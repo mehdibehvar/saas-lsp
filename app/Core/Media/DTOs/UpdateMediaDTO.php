@@ -24,7 +24,8 @@ class UpdateMediaDTO
     public function __construct(
         private string $uuid,
         private ?string $title = null,
-        private ?MediaStatusEnum $status = null
+        private ?MediaStatusEnum $status = null,
+        private ?string $keyName = null
     ) {
         if (null === $status) {
             $this->status = MediaStatusEnum::from(MediaStatusEnum::ACTIVE->value);
@@ -44,5 +45,10 @@ class UpdateMediaDTO
     public function getStatus(): MediaStatusEnum
     {
         return $this->status;
+    }
+
+    public function getKeyName(): ?string
+    {
+        return $this->keyName;
     }
 }

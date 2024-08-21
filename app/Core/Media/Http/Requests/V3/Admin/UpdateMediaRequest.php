@@ -25,8 +25,9 @@ class UpdateMediaRequest extends BaseRequest
     public function rules()
     {
         return [
-            'title'  => 'string|max:191',
-            'status' => 'string|in:' . implode(',', MediaStatusEnum::getValues()),
+            'title'  => ['string', 'max:191'],
+            'status' => ['string', 'in:' . implode(',', MediaStatusEnum::getValues())],
+            'key_name' => ['sometimes', 'nullable', 'string', 'max:191'],
         ];
     }
 }
