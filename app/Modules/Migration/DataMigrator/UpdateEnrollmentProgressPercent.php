@@ -55,7 +55,9 @@ class UpdateEnrollmentProgressPercent extends Command
             ProductItemType::Chapter,
         ])->count();
 
-        $progressPercent = PercentageCalculation::part($enrollmentLogCount)->whole($productItemCount)->calculate();
+        $progressPercent = (int) PercentageCalculation::part($enrollmentLogCount)
+            ->whole($productItemCount)
+            ->calculate();
 
         Enrollment::query()
             ->where('id', $enrollment->id)

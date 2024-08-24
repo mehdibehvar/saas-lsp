@@ -8,6 +8,7 @@ use App\Core\BI\Services\Types\Structure;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 abstract class BaseWidget
 {

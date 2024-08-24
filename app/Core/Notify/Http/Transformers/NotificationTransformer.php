@@ -19,7 +19,7 @@ class NotificationTransformer extends BaseResourceTransformer
             ->whereIn('status', [NotificationRecipientStatus::SENT, NotificationRecipientStatus::READ])
             ->count()
         ;
-        $percentageNotificationCount = PercentageCalculation::part($recipientsSentCount)
+        $percentageNotificationCount = (int) PercentageCalculation::part($recipientsSentCount)
             ->whole($recipientCount)
             ->calculate()
         ;

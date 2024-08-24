@@ -28,7 +28,7 @@ use App\Core\BPMS\Enums\WorkflowType;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 
-class LeadBoxesWidget extends BaseWidget
+class LmsSaleLeadBoxesWidget extends BaseWidget
 {
     public function structure(): Structure
     {
@@ -108,7 +108,7 @@ class LeadBoxesWidget extends BaseWidget
             ->whereHas('workflow', fn ($query) => $query
                 ->where('type', WorkflowType::Sale)
             )
-            ->whereBetween('created_at', [$startDate, $endDate])
+            ->whereBetween('finalized_at', [$startDate, $endDate])
             ->count();
     }
 

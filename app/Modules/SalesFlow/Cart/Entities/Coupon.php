@@ -171,7 +171,7 @@ class Coupon extends BaseModel
 
     public function getAvailableCountPercentAttribute(): int
     {
-        return PercentageCalculation::part($this->capacity - $this->available_count)
+        return (int) PercentageCalculation::part($this->capacity - $this->available_count)
             ->whole($this->capacity)
             ->calculate();
     }
