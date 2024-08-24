@@ -23,7 +23,7 @@ class WorkflowExportRequest extends BaseRequest
             'states_id' => ['required', 'array'],
             'states_id.*' => ['required', "exists:$workflowStateTable,id"],
             'column' => ['required', 'array'],
-            'column.*' => ['required', 'string', 'in:mobile,email,full_name,followup_count,last_followup_date,state_name,entity_name'],
+            'column.*' => ['required', 'string', 'in:mobile,email,full_name,followup_count,last_followup_date,owner_name,state_name,entity_name'],
             'entities_type' => ['nullable', 'array'],
             'entities_type.*' => ['required', 'string', "in:$lmsProductTable"],
             'entities_id' => ['nullable', 'array'],

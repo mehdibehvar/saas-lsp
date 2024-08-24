@@ -18,6 +18,7 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
         'mobile' => 'موبایل',
         'full_name' => 'نام کاربر',
         'email' => 'ایمیل',
+        'owner_name' => 'مسئول تسک',
         'followup_count' => 'تعداد پیگیری',
         'last_followup_date' => 'تاریخ آخرین پیگیری',
         'state_name' => 'مرحله',
@@ -78,6 +79,11 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
         }
 
         return $data;
+    }
+
+    private function ownerName(object $collection): ?string
+    {
+        return $collection?->owner?->full_name;
     }
 
     private function stateName(object $collection): ?string
