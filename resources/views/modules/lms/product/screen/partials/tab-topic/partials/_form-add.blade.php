@@ -2,9 +2,11 @@
       data-after-success="refresh" data-jsc="ajax-form"
       action="{{ safe_route('support.topic.store') }}">
     @csrf
+    
     @php
         $unique_id = create_unique_id();
     @endphp
+
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="entity_type" value="lms_product_items">
     <input type="hidden" name="entity_id" value="{{ $startItemTransformer['item']->id }}">
