@@ -43,7 +43,7 @@ abstract class BaseResourceTransformer
         if (method_exists($this, $name)) {
             $this->{$name}($arguments);
         }
-        return $this->resource->{$name}($arguments);
+        return $this->resource->{$name}(...$arguments);
     }
 
     public static function collection(

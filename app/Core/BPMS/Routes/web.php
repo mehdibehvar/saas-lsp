@@ -18,10 +18,12 @@ declare(strict_types = 1);
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\ManualDistributionController;
+use App\Core\BPMS\Http\Controllers\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
 use App\Core\BPMS\Http\Controllers\TaskModalController;
@@ -259,4 +261,18 @@ Route::prefix('core/bpms/failure-reason/{workflow:id}')
         Route::post('{failureReason:id}/delete', [WorkflowFailureReasonController::class, 'delete'])
             ->can('update', Workflow::class . ',workflow')
             ->name('delete');
+    });
+
+Route::prefix('core/bpms/workflow-export/')
+    ->name('bpms.workflowExport.')
+    ->group(static function (): void {
+        Route::get('{workflow}', [WorkflowExportController::class, 'index'])
+            ->can('workflowExport', Workflow::class . ',workflow')
+            ->name('index')
+        ;
+
+        Route::get('{workflowExport}/download', [WorkflowExportController::class, 'download'])
+            ->can('download', WorkflowExport::class . ',workflowExport')
+            ->name('download')
+        ;
     });

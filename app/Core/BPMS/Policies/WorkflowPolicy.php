@@ -46,4 +46,9 @@ class WorkflowPolicy extends Policy
     {
         return $entity->workflow_manager === $user->id;
     }
+
+    public function workflowExport(User $user, Workflow $workflow): bool
+    {
+        return $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager']);
+    }
 }

@@ -110,7 +110,6 @@ class CoreServiceProvider extends ServiceProvider
             UpdateHookDownloadFileShortLink::class,
             CheckSmsCodeCommand::class,
             ClientCacheCleanerCommand::class,
-            CheckSmsCodeCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,
