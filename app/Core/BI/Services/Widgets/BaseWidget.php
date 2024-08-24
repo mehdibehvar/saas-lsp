@@ -8,6 +8,7 @@ use App\Core\BI\Services\Types\Structure;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 abstract class BaseWidget
 {
@@ -98,5 +99,23 @@ abstract class BaseWidget
             'month' => 365 + (int) verta()->format('L'),
             'day' => verta()->daysInMonth,
         };
+    }
+
+    protected function convertToModel(Collection|array $data, array $mapper): Collection
+    {
+        $collect = collect();
+        foreach ($data as $item) {
+            $object = [];
+            foreach ($mapper as $key => $attribute) {
+                if (is_callable($attribute)) {
+                    $object[$key] = $attribute($item);
+                } else {
+                    $object[$key] = data_get($item, $attribute);
+                }
+            }
+            $collect->push(collect($object));
+        }
+
+        return $collect;
     }
 }

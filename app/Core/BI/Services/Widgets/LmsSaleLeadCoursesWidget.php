@@ -29,12 +29,12 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\General\Utilities\PriceFormatter;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 {
+    private Collection $collection;
     private Collection $result;
 
     private array $states = [];
@@ -60,26 +60,30 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $this->states = $this->transformState($states);
 
         $this->result = $this->getTaskData($groupByColumn);
+
+        $this->collection = $this->convertToModel($this->result, [
+            'course' => 'entity.title_short',
+            ...Arr::pluck($this->states, 'key_alias', 'key_alias'),
+            'course_price' => 'entity.price',
+        ]);
     }
 
     public function chart(): Chart
     {
-        list($labels, $datasets) = $this->transformChartData();
-
         $chart = (new Chart())
-            ->setLabels($labels)
+            ->setLabels($this->collection->pluck('course')->toArray())
             ->isStacked();
 
-        foreach ($this->states as $case) {
-            $dataset = $datasets[$case['key_alias']] ?? [];
-            if (empty(array_filter($dataset, static fn ($item) => 0 !== $item))) {
+        foreach ($this->states as $state) {
+            $dataset = $this->collection->pluck($state['key_alias']);
+            if ($dataset->filter()->isEmpty()) {
                 continue;
             }
             $chart->setDataset(
-                $case['name'],
+                $state['name'],
                 'column',
-                $dataset,
-                $case['color']
+                $dataset->toArray(),
+                $state['color']
             );
         }
 
@@ -90,7 +94,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
     {
         $head = ['دوره', ...Arr::pluck($this->states, 'name'), 'درصد تبدیل', 'جمع ردیف'];
 
-        $rawData = $this->collectRawData();
+        $rawData = $this->collectRawData($head);
         $rows = $this->transformTableData($rawData);
 
         return (new Table())
@@ -113,18 +117,20 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
             ->where('entity_type', 'lms_products')
             ->where('created_at', '>=', now()->subMonths(3))
             ->groupBy('entity_id')
-            ->having('total_count', '>', 10)
-            ->orderBy('entity_id');
+            ->having('total', '>', 10);
 
         $totalStatement = [];
         foreach ($this->states as $state) {
             $statement = "COUNT(CASE WHEN $groupBy = '{$state['key']}' THEN 1 END)";
             $totalStatement[] = $statement;
-            $query->selectRaw("$statement as {$state['key_alias']}_count");
+            $query->selectRaw("$statement as {$state['key_alias']}");
+            if ($state['order_by_success']) {
+                $query->orderByDesc($state['key_alias']);
+            }
         }
 
         $totalStatement = implode(' + ', $totalStatement);
-        $query->selectRaw("$totalStatement as total_count");
+        $query->selectRaw("$totalStatement as total");
 
         return $query->get();
     }
@@ -153,7 +159,8 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
                 'name' => $state instanceof StatePosition ? $state->toUserSidePersian() : $state['name_fa'],
                 'color' => $state instanceof StatePosition ? ColorEnum::convert($state->colorClass()) : $state['payload']['color'],
                 'state' => $state instanceof StatePosition ? $state : $state['position'],
-                'key_alias' => str($state instanceof StatePosition ? $state->value : $state['id'])->replace('-', '_')->value()
+                'key_alias' => str($state instanceof StatePosition ? $state->value : 'id_'.$state['id'])->replace('-', '_')->value(),
+                'order_by_success' => $state instanceof StatePosition ? $state->isFinalSuccess() : $state['position']->isFinalSuccess(),
             ];
         }
 
@@ -172,21 +179,21 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         return $aggregate;
     }
 
-    private function getRateConvert(Model $model, array $successAggregate, array $finalAggregate): float
+    private function getRateConvert(object $object, array $successAggregate, array $finalAggregate): float
     {
         $success = 0;
         foreach ($successAggregate as $item) {
-            $success += $model->{$item.'_count'};
+            $success += $object->{$item};
         }
         $final = 0;
         foreach ($finalAggregate as $item) {
-            $final += $model->{$item.'_count'};
+            $final += $object->{$item};
         }
 
         return PercentageCalculation::part($success)->whole($final)->calculate(2);
     }
 
-    private function collectRawData(): array
+    private function collectRawData(array &$head): array
     {
         $finalAggregate = $this->getAggregateByStatePosition($this->states, [
             StatePosition::FinalClosed,
@@ -206,13 +213,23 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 
             $row[] = $record->entity->title_short;
             foreach ($this->states as $case) {
-                $column = $case['key_alias'].'_count';
+                $column = $case['key_alias'];
                 $row[] = $record->{$column};
             }
             $row[] = $this->getRateConvert($record, $successAggregate, $finalAggregate);
             $row[] = $record->entity->price;
-            $row[] = $record->total_count;
+            $row[] = $record->total;
             $rows[] = $row;
+        }
+
+        foreach ($rows as $index => $row) {
+            foreach ($row as $key => $value) {
+                $dataset = data_get($rows, "*.$key");
+                if (empty(array_filter($dataset))) {
+                    unset($head[$key]);
+                    unset($rows[$index][$key]);
+                }
+            }
         }
 
         $rows[] = $this->collectTotalRawData($rows, \count($row ?? []));
@@ -262,26 +279,5 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         }
 
         return $data;
-    }
-
-    private function transformChartData(): array
-    {
-        $datasets = [];
-        $labels = [];
-        foreach ($this->result as $record) {
-            if (! $record->entity) {
-                continue;
-            }
-
-            $labels[] = $record->entity->title_short;
-
-            foreach ($this->states as $case) {
-                $column = $case['key_alias'].'_count';
-                $count = $record->{$column};
-                $datasets[$case['key_alias']][] = $count;
-            }
-        }
-
-        return [$labels, $datasets];
     }
 }
