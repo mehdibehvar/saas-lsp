@@ -29,18 +29,22 @@ class WorkflowExportedTaskCriteria implements CriteriaInterface
 
     public function apply($model, RepositoryInterface $repository)
     {
-        $columns = array_diff($this->dto->column, ['state_name', 'entity_name']);
+        $columns = array_diff($this->dto->column, ['state_name', 'entity_name', 'owner_name']);
         $columns[] = 'id';
 
         $with = [];
         if (in_array('state_name', $this->dto->column)) {
-            $with[] = 'state';
+            $with[] = 'state:id,name_fa';
             $columns[] = 'state_id';
         }
         if (in_array('entity_name', $this->dto->column)) {
-            $with[] = 'entity';
+            $with[] = 'entity:id,title';
             $columns[] = 'entity_type';
             $columns[] = 'entity_id';
+        }
+        if (in_array('owner_name', $this->dto->column)) {
+            $with[] = 'owner:id,real_name,display_name';
+            $columns[] = 'owner_id';
         }
 
         $query = $model

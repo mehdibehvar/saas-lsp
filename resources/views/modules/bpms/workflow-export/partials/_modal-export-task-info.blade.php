@@ -45,8 +45,14 @@
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="column[]" value="email" exculde="true">
+                                    <input type="checkbox" checked name="column[]" value="email" exculde="true">
                                     ایمیل
+                                </label>
+                            </span>
+                            <span class="mx-2 pt-1">
+                                <label>
+                                    <input type="checkbox" checked name="column[]" value="owner_name" exculde="true">
+                                    مسئول تسک
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
@@ -57,19 +63,19 @@
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="column[]" value="state_name" exculde="true">
+                                    <input type="checkbox" checked name="column[]" value="state_name" exculde="true">
                                     نام مرحله
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="column[]" value="entity_name" exculde="true">
+                                    <input type="checkbox" checked name="column[]" value="entity_name" exculde="true">
                                     نام محصول
                                 </label>
                             </span>
                             <span class="mx-2 pt-1">
                                 <label>
-                                    <input type="checkbox" name="column[]" value="last_followup_date" exculde="true">
+                                    <input type="checkbox" checked name="column[]" value="last_followup_date" exculde="true">
                                     تاریخ آخرین پیگیری
                                 </label>
                             </span>
@@ -89,15 +95,11 @@
 
                 <div class="col-12">
                     <div class="input-group users">
-                        <label>کارشناس فروش</label>
-                        <select name="owners_id[]" id="users" data-placeholder="کارشناس فروش (می تواند چند کارشناس انتخاب شود)"
+                        <label>مسئول تسک</label>
+                        <select name="owners_id[]" id="users" data-placeholder="مسئول تسک (می تواند چند مسئول انتخاب شود)"
                                 class="select2-template" multiple
                                 data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
                         </select>
-{{--                        <select name="users_id[]" id="update-form-select2" multiple class="select2-standard"--}}
-{{--                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}"--}}
-{{--                                data-placeholder="کارشناس فروش (می تواند چند کارشناس انتخاب شود)">--}}
-{{--                        </select>--}}
                     </div>
                 </div>
 
