@@ -34,7 +34,6 @@ use Illuminate\Support\Collection;
 
 class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 {
-    private Collection $collection;
     private Collection $result;
 
     private array $states = [];
@@ -60,30 +59,26 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $this->states = $this->transformState($states);
 
         $this->result = $this->getTaskData($groupByColumn);
-
-        $this->collection = $this->convertToModel($this->result, [
-            'course' => 'entity.title_short',
-            ...Arr::pluck($this->states, 'key_alias', 'key_alias'),
-            'course_price' => 'entity.price',
-        ]);
     }
 
     public function chart(): Chart
     {
+        list($labels, $datasets) = $this->transformChartData();
+
         $chart = (new Chart())
-            ->setLabels($this->collection->pluck('course')->toArray())
+            ->setLabels($labels)
             ->isStacked();
 
-        foreach ($this->states as $state) {
-            $dataset = $this->collection->pluck($state['key_alias']);
-            if ($dataset->filter()->isEmpty()) {
+        foreach ($this->states as $case) {
+            $dataset = $datasets[$case['key_alias']] ?? [];
+            if (empty(array_filter($dataset, static fn ($item) => 0 !== $item))) {
                 continue;
             }
             $chart->setDataset(
-                $state['name'],
+                $case['name'],
                 'column',
-                $dataset->toArray(),
-                $state['color']
+                $dataset,
+                $case['color']
             );
         }
 
@@ -279,5 +274,26 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         }
 
         return $data;
+    }
+
+    private function transformChartData(): array
+    {
+        $datasets = [];
+        $labels = [];
+        foreach ($this->result as $record) {
+            if (! $record->entity) {
+                continue;
+            }
+
+            $labels[] = $record->entity->title_short;
+
+            foreach ($this->states as $case) {
+                $column = $case['key_alias'];
+                $count = $record->{$column};
+                $datasets[$case['key_alias']][] = $count;
+            }
+        }
+
+        return [$labels, $datasets];
     }
 }
