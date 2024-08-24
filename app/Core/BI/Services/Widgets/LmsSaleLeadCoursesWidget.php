@@ -29,6 +29,7 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\General\Utilities\PriceFormatter;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
@@ -174,15 +175,15 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         return $aggregate;
     }
 
-    private function getRateConvert(object $object, array $successAggregate, array $finalAggregate): float
+    private function getRateConvert(Model $model, array $successAggregate, array $finalAggregate): float
     {
         $success = 0;
         foreach ($successAggregate as $item) {
-            $success += $object->{$item};
+            $success += $model->{$item};
         }
         $final = 0;
         foreach ($finalAggregate as $item) {
-            $final += $object->{$item};
+            $final += $model->{$item};
         }
 
         return PercentageCalculation::part($success)->whole($final)->calculate(2);
@@ -215,16 +216,6 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
             $row[] = $record->entity->price;
             $row[] = $record->total;
             $rows[] = $row;
-        }
-
-        foreach ($rows as $index => $row) {
-            foreach ($row as $key => $value) {
-                $dataset = data_get($rows, "*.$key");
-                if (empty(array_filter($dataset))) {
-                    unset($head[$key]);
-                    unset($rows[$index][$key]);
-                }
-            }
         }
 
         $rows[] = $this->collectTotalRawData($rows, \count($row ?? []));
