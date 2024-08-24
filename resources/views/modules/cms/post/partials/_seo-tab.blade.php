@@ -102,18 +102,6 @@
     </div>
     <div class="card padding bg-secondary-3 mb-2">
         <div class="px-0">
-            <div class="input">
-                <label>تصویر شاخص (سایز استاندارد لطفا)</label>
-                <input type="text" name="seo[og][image]" class="ltr"
-                       value="{{ $transformer['seo']['og']['image'] ?? '' }}">
-                <a class="btn si-export-r" href="https://7learn.com/uploader/"
-                   target="_blank"></a>
-            </div>
-        </div>
-        <span class="t-subtitle align-items-start px-0">به صورت پیش فرض تصویر شاخص هر صفحه است اما شما امکان تغییر تصویر را دارید</span>
-    </div>
-    <div class="card padding bg-secondary-3 mb-2">
-        <div class="px-0">
             <div class="input-group max-w-fit">
                 <label>زبان محلی که برای آن محتوا نوشتید</label>
                 <select name="seo[og][locale]" id="">
