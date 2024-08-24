@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,19 +30,19 @@ class Chart extends BaseType
     {
         $this->options = [
             'chart' => [
-                'height'  => 380,
-                'width'   => '100%',
+                'height' => 380,
+                'width' => '100%',
                 'toolbar' => [
                     'show' => false,
                 ],
                 'stacked' => false,
-                'zoom'    => [
+                'zoom' => [
                     'enabled' => true,
                 ],
                 'fontFamily' => 'iransansx-fanum',
-                'foreColor'  => '#373d3f',
-                //                'locales' => ["fa_local"],
-                //                'defaultLocale' => 'fa',
+                'foreColor' => '#373d3f',
+                // 'locales' => ["fa_local"],
+                // 'defaultLocale' => 'fa',
             ],
 
             'plotOptions' => [
@@ -60,12 +60,12 @@ class Chart extends BaseType
             'labels' => [],
 
             'title' => [
-                'text'  => [],
+                'text' => [],
                 'align' => 'center',
             ],
 
             'subtitle' => [
-                'text'  => '',
+                'text' => '',
                 'align' => 'center',
             ],
 
@@ -89,50 +89,51 @@ class Chart extends BaseType
             ],
 
             'tooltip' => [
-                'show'   => true,
+                'show' => true,
                 'shared' => true,
             ],
 
             'markers' => [
                 'size' => 4,
                 //                'colors' => [],
-                'strokeColors'       => '#fff',
-                'strokeWidth'        => 2,
-                'strokeOpacity'      => 0.9,
-                'strokeDashArray'    => 0,
-                'fillOpacity'        => 1,
-                'shape'              => 'circle',
-                'radius'             => 3,
+                'strokeColors' => '#fff',
+                'strokeWidth' => 2,
+                'strokeOpacity' => 0.9,
+                'strokeDashArray' => 0,
+                'fillOpacity' => 1,
+                'shape' => 'circle',
+                'radius' => 3,
                 'showNullDataPoints' => true,
-                'hover'              => [
+                'hover' => [
                     'size' => 7,
                 ],
             ],
 
             'stroke' => [
-                'show'  => true,
+                'show' => true,
                 'curve' => 'smooth',
-                'width' => 4,
+                'width' => 3,
+                'colors' => ["#fff"]
             ],
 
             'legend' => [
-                'show'            => true,
-                'position'        => 'bottom',
+                'show' => true,
+                'position' => 'bottom',
                 'horizontalAlign' => 'center',
-                'fontSize'        => '14px',
-                'markers'         => [
-                    'width'       => 12,
-                    'height'      => 12,
+                'fontSize' => '14px',
+                'markers' => [
+                    'width' => 12,
+                    'height' => 12,
                     'strokeWidth' => 0,
                     'strokeColor' => '#fff',
-                    'fillColors'  => 'undefined',
-                    'radius'      => 12,
-                    'offsetX'     => 8,
-                    'offsetY'     => 0,
+                    'fillColors' => 'undefined',
+                    'radius' => 12,
+                    'offsetX' => 8,
+                    'offsetY' => 0,
                 ],
                 'itemMargin' => [
                     'horizontal' => 16,
-                    'vertical'   => 14,
+                    'vertical' => 14,
                 ],
                 'onItemClick' => [
                     'toggleDataSeries' => true,
@@ -199,7 +200,9 @@ class Chart extends BaseType
             return $this;
         }
 
-        $this->yaxis($name);
+        if (! $this->options['chart']['stacked'] ?? true) {
+            $this->yaxis($name);
+        }
         if ($color instanceof ColorEnum) {
             $color = $color->toVarName();
         }
@@ -269,9 +272,9 @@ class Chart extends BaseType
     public function yaxis(string $name): self
     {
         $this->yaxis[] = [
-            'show'       => false,
+            'show' => false,
             'seriesName' => $name,
-            'axisTicks'  => [
+            'axisTicks' => [
                 'show' => true,
             ],
         ];
@@ -305,7 +308,7 @@ class Chart extends BaseType
     {
         $this->setOption([
             'legend' => [
-                'show'     => true,
+                'show' => true,
                 'position' => $position,
             ],
         ]);

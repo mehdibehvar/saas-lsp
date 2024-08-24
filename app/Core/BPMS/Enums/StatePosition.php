@@ -63,6 +63,17 @@ enum StatePosition: string
     public function toPersian(): string
     {
         return match ($this) {
+            self::Start        => 'آغازین',
+            self::Middle       => 'میانی',
+            self::FinalSuccess => 'پایانی موفق',
+            self::FinalFailed  => 'پایانی ناموفق',
+            self::FinalClosed  => 'بسته شده',
+        };
+    }
+
+    public function toUserSidePersian(): string
+    {
+        return match ($this) {
             self::Start        => 'سرنخ',
             self::Middle       => 'در حال پیگیری',
             self::FinalSuccess => 'موفق',

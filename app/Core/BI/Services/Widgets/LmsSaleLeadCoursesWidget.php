@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -29,6 +29,7 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\General\Utilities\PriceFormatter;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
@@ -42,23 +43,23 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
     {
         return (new Structure($this))
             ->make('chart', 'chart', 'وضعیت لیدهای دوره‌ها')
-            ->make('table', 'table', 'نمایش جدولی')
-        ;
+            ->make('table', 'table', 'نمایش جدولی');
     }
 
     public function init(): void
     {
         $workflows = $this->getWorkflows();
         if ($workflows->count() > 1) {
-            $this->result = $this->getTaskData('current_state_position');
-            $states       = collect(StatePosition::cases());
+            $states = collect(StatePosition::cases());
+            $groupByColumn = 'current_state_position';
         } else {
-            $workflowId   = $workflows->first()->id;
-            $states       = $this->getWorkflowStates($workflowId);
-            $this->result = $this->getTaskData('state_id');
+            $workflowId = $workflows->first()->id;
+            $states = $this->getWorkflowStates($workflowId);
+            $groupByColumn = 'state_id';
         }
-
         $this->states = $this->transformState($states);
+
+        $this->result = $this->getTaskData($groupByColumn);
     }
 
     public function chart(): Chart
@@ -67,11 +68,10 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 
         $chart = (new Chart())
             ->setLabels($labels)
-            ->isStacked()
-        ;
+            ->isStacked();
 
         foreach ($this->states as $case) {
-            $dataset = $datasets[$case['key']] ?? [];
+            $dataset = $datasets[$case['key_alias']] ?? [];
             if (empty(array_filter($dataset, static fn ($item) => 0 !== $item))) {
                 continue;
             }
@@ -91,20 +91,19 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $head = ['دوره', ...Arr::pluck($this->states, 'name'), 'درصد تبدیل', 'جمع ردیف'];
 
         $rawData = $this->collectRawData();
-        $rows    = $this->transformTableData($rawData);
+        $rows = $this->transformTableData($rawData);
 
         return (new Table())
             ->setHead($head)
-            ->setBody($rows)
-        ;
+            ->setBody($rows);
     }
 
     public function getTaskData(string $groupBy): Collection
     {
         $with = 'state_id' === $groupBy ? ['entity:id,title,price', 'state:id,name_fa,position'] : ['entity:id,title,price'];
 
-        return Task::query()
-            ->selectRaw("COUNT(id) as count, entity_type, entity_id, {$groupBy} as aggregate")
+        $query = Task::query()
+            ->selectRaw("entity_id ,entity_type")
             ->with($with)
             ->whereHas(
                 'workflow',
@@ -113,11 +112,21 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
             )
             ->where('entity_type', 'lms_products')
             ->where('created_at', '>=', now()->subMonths(3))
-            ->groupBy('entity_id', 'aggregate')
-            ->having('count', '>', 10)
-            ->orderBy('count')
-            ->get()
-        ;
+            ->groupBy('entity_id')
+            ->having('total_count', '>', 10)
+            ->orderBy('entity_id');
+
+        $totalStatement = [];
+        foreach ($this->states as $state) {
+            $statement = "COUNT(CASE WHEN $groupBy = '{$state['key']}' THEN 1 END)";
+            $totalStatement[] = $statement;
+            $query->selectRaw("$statement as {$state['key_alias']}_count");
+        }
+
+        $totalStatement = implode(' + ', $totalStatement);
+        $query->selectRaw("$totalStatement as total_count");
+
+        return $query->get();
     }
 
     private function getWorkflows(): Collection
@@ -125,16 +134,14 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         return Workflow::query()
             ->select('id')
             ->where('type', WorkflowType::Sale)
-            ->get()
-        ;
+            ->get();
     }
 
     private function getWorkflowStates(int $workflowId): Collection
     {
         return WorkflowState::query()
             ->where('workflow_id', $workflowId)
-            ->get(['id', 'name_fa', 'payload'])
-        ;
+            ->get(['id', 'name_fa', 'payload', 'position']);
     }
 
     private function transformState(Collection $states): array
@@ -142,10 +149,11 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $data = [];
         foreach ($states as $state) {
             $data[] = [
-                'key'   => $state instanceof StatePosition ? $state->value : $state['id'],
-                'name'  => $state instanceof StatePosition ? $state->toPersian() : $state['name_fa'],
+                'key' => $state instanceof StatePosition ? $state->value : $state['id'],
+                'name' => $state instanceof StatePosition ? $state->toUserSidePersian() : $state['name_fa'],
                 'color' => $state instanceof StatePosition ? ColorEnum::convert($state->colorClass()) : $state['payload']['color'],
                 'state' => $state instanceof StatePosition ? $state : $state['position'],
+                'key_alias' => str($state instanceof StatePosition ? $state->value : $state['id'])->replace('-', '_')->value()
             ];
         }
 
@@ -157,17 +165,23 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $aggregate = [];
         foreach ($states as $state) {
             if (\in_array($state['state'], $statePositions, true)) {
-                $aggregate[] = $state['key'];
+                $aggregate[] = $state['key_alias'];
             }
         }
 
         return $aggregate;
     }
 
-    private function getRateConvert(Collection $collection, array $successAggregate, array $finalAggregate): float
+    private function getRateConvert(Model $model, array $successAggregate, array $finalAggregate): float
     {
-        $success = $collection->whereIn('aggregate', $successAggregate)->sum('count');
-        $final   = $collection->whereIn('aggregate', $finalAggregate)->sum('count');
+        $success = 0;
+        foreach ($successAggregate as $item) {
+            $success += $model->{$item.'_count'};
+        }
+        $final = 0;
+        foreach ($finalAggregate as $item) {
+            $final += $model->{$item.'_count'};
+        }
 
         return PercentageCalculation::part($success)->whole($final)->calculate(2);
     }
@@ -184,21 +198,20 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         ]);
 
         $rows = [];
-        foreach ($this->result->groupBy('entity_id') as $entityId => $data) {
-            $record = $this->result->where('entity_id', $entityId)->first();
-            if (!$record->entity) {
+        foreach ($this->result as $record) {
+            if (! $record->entity) {
                 continue;
             }
             $row = [];
 
             $row[] = $record->entity->title_short;
             foreach ($this->states as $case) {
-                $item  = $data->where('aggregate', $case['key'])->first();
-                $row[] = $item?->count ?? 0;
+                $column = $case['key_alias'].'_count';
+                $row[] = $record->{$column};
             }
-            $row[]  = $this->getRateConvert($data, $successAggregate, $finalAggregate);
-            $row[]  = $record->entity->price;
-            $row[]  = $data->sum('count');
+            $row[] = $this->getRateConvert($record, $successAggregate, $finalAggregate);
+            $row[] = $record->entity->price;
+            $row[] = $record->total_count;
             $rows[] = $row;
         }
 
@@ -230,16 +243,16 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         foreach ($data as $key => $datum) {
             foreach ($datum as $index => $item) {
                 if (6 === $index) {
-                    $data[$key][$index] = ($key + 1 === $rowCount) ? ('میانگین ' . $item . '%') : ($item . '%');
+                    $data[$key][$index] = ($key + 1 === $rowCount) ? ('میانگین '.$item.'%') : ($item.'%');
                 }
                 if (7 === $index) {
-                    $totalCount         = $datum[8];
-                    $data[$key][$index] = '(' . PriceFormatter::summary($totalCount * $item) . ') ' . $totalCount;
+                    $totalCount = $datum[8];
+                    $data[$key][$index] = '('.PriceFormatter::summary($totalCount * $item).') '.$totalCount;
                 }
                 if ($key + 1 === $rowCount) {
                     if ($index > 0 && $index <= \count($this->states)) {
-                        $totalPrice         = PriceFormatter::summary($item * $datum[8]);
-                        $data[$key][$index] = '(' . $totalPrice . ') ' . $item;
+                        $totalPrice = PriceFormatter::summary($item * $datum[8]);
+                        $data[$key][$index] = '('.$totalPrice.') '.$item;
                     }
                 }
                 if (8 === $index) {
@@ -254,18 +267,18 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
     private function transformChartData(): array
     {
         $datasets = [];
-        $labels   = [];
-        foreach ($this->result->groupBy('entity_id') as $entityId => $data) {
-            $record = $this->result->where('entity_id', $entityId)->first();
-            if (!$record->entity) {
+        $labels = [];
+        foreach ($this->result as $record) {
+            if (! $record->entity) {
                 continue;
             }
 
             $labels[] = $record->entity->title_short;
 
             foreach ($this->states as $case) {
-                $row                      = $data->where('aggregate', $case['key'])->first();
-                $datasets[$case['key']][] = $row?->count ?? 0;
+                $column = $case['key_alias'].'_count';
+                $count = $record->{$column};
+                $datasets[$case['key_alias']][] = $count;
             }
         }
 
