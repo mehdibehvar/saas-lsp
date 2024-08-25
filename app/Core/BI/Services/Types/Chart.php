@@ -113,7 +113,6 @@ class Chart extends BaseType
                 'show' => true,
                 'curve' => 'smooth',
                 'width' => 3,
-                'colors' => ["#fff"]
             ],
 
             'legend' => [
