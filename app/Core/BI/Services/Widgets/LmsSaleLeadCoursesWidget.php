@@ -98,6 +98,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $query = Task::query()
             ->selectRaw("entity_id ,entity_type")
             ->with($with)
+            ->hasMorph('entity', ['lms_products'])
             ->whereHas(
                 'workflow',
                 static fn ($query) => $query
