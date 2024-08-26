@@ -64,7 +64,7 @@ class LinkStatistics implements LinkStatisticsService
     private function getCampaignShortLinkOtherSourcesStatistics($shortLinksSources, $campaign): ShortLinkStatisticsDTO
     {
         $utmLogs = $campaign->utmLogs
-            ->whereNotIn('source', $shortLinksSources);
+            ->whereNotIn('source', $shortLinksSources->pluck('value')->toArray());
 
         return new ShortLinkStatisticsDTO(
             user: $utmLogs->where('entity_type', '=', (new User())->getTable())->count(),

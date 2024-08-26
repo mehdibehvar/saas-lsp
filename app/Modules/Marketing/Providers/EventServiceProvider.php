@@ -7,6 +7,7 @@ use App\Core\Comment\Events\CommentCreated;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
+use App\Modules\LMS\Product\Events\EnrolledProduct;
 use App\Modules\Marketing\Campaign\Events\CampaignUpdated;
 use App\Modules\Marketing\Campaign\Listeners\UpdateCampaignShortLinks;
 use App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs;
@@ -19,7 +20,8 @@ class EventServiceProvider extends BaseEventServiceProvider
     protected $listen = [
         CartCreated::class => [RegisterUtmLogs::class],
         PaymentPaid::class => [RegisterUtmLogs::class],
-        EnrolledLMSProduct::class => [RegisterUtmLogs::class],
+//        EnrolledLMSProduct::class => [RegisterUtmLogs::class],
+        EnrolledProduct::class => [RegisterUtmLogs::class],
         EnrolledHLMSCourse::class => [RegisterUtmLogs::class],
         CommentCreated::class => [RegisterUtmLogs::class],
         UserRegistered::class => [RegisterUtmLogs::class],
