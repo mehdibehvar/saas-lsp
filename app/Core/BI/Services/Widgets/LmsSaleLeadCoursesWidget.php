@@ -226,9 +226,9 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
                     $totalCount = 0;
                     foreach ($data as $row) {
                         $totalCount += $row->{$state['key']};
-                        $price += $row->entity->price;
+                        $price += ($row->entity->price * $row->{$state['key']});
                     }
-                    $price = PriceFormatter::summary($price * $totalCount);
+                    $price = PriceFormatter::summary($price);
 
                     return "($price) $totalCount";
                 }
