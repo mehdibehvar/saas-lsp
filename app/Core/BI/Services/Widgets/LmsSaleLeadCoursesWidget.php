@@ -70,7 +70,8 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
     {
         $chart = (new Chart())
             ->setLabels($this->table->getColumnData('title'))
-            ->isStacked();
+            ->isStacked()
+            ->rotateOn();
 
         foreach ($this->states as $state) {
             $chart->setDataset(
