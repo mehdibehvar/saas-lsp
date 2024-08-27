@@ -22,6 +22,7 @@ use App\Core\BI\Services\Enums\ColorEnum;
 use App\Core\BI\Services\Types\Chart;
 use App\Core\BI\Services\Types\Structure;
 use App\Core\BI\Services\Types\Table;
+use App\Core\BI\Utilities\DynamicTable;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
@@ -30,12 +31,11 @@ use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\General\Utilities\PercentageCalculation;
 use App\Core\General\Utilities\PriceFormatter;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 {
-    private Collection $result;
+    private DynamicTable $table;
 
     private array $states = [];
 
@@ -59,27 +59,25 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         }
         $this->states = $this->transformState($states);
 
-        $this->result = $this->getTaskData($groupByColumn);
+        $result = $this->getTaskData($groupByColumn);
+
+        $columns = $this->makeColumns();
+
+        $this->table = (new DynamicTable($columns, $result))->process();
     }
 
     public function chart(): Chart
     {
-        list($labels, $datasets) = $this->transformChartData();
-
         $chart = (new Chart())
-            ->setLabels($labels)
+            ->setLabels($this->table->getColumnData('title'))
             ->isStacked();
 
-        foreach ($this->states as $case) {
-            $dataset = $datasets[$case['key_alias']] ?? [];
-            if (empty(array_filter($dataset, static fn ($item) => 0 !== $item))) {
-                continue;
-            }
+        foreach ($this->states as $state) {
             $chart->setDataset(
-                $case['name'],
+                $state['name'],
                 'column',
-                $dataset,
-                $case['color']
+                $this->table->getColumnData($state['key']),
+                $state['color']
             );
         }
 
@@ -88,14 +86,9 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 
     public function table(): Table
     {
-        $head = ['دوره', ...Arr::pluck($this->states, 'name'), 'درصد تبدیل', 'جمع ردیف'];
-
-        $rawData = $this->collectRawData($head);
-        $rows = $this->transformTableData($rawData);
-
         return (new Table())
-            ->setHead($head)
-            ->setBody($rows);
+            ->setHead($this->table->getLabels())
+            ->setBody($this->table->addSumRow()->getBody());
     }
 
     public function getTaskData(string $groupBy): Collection
@@ -105,6 +98,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $query = Task::query()
             ->selectRaw("entity_id ,entity_type")
             ->with($with)
+            ->hasMorph('entity', ['lms_products'])
             ->whereHas(
                 'workflow',
                 static fn ($query) => $query
@@ -117,11 +111,11 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
 
         $totalStatement = [];
         foreach ($this->states as $state) {
-            $statement = "COUNT(CASE WHEN $groupBy = '{$state['key']}' THEN 1 END)";
+            $statement = "COUNT(CASE WHEN $groupBy = '{$state['case']}' THEN 1 END)";
             $totalStatement[] = $statement;
-            $query->selectRaw("$statement as {$state['key_alias']}");
+            $query->selectRaw("$statement as {$state['key']}");
             if ($state['order_by_success']) {
-                $query->orderByDesc($state['key_alias']);
+                $query->orderByDesc($state['key']);
             }
         }
 
@@ -151,11 +145,11 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $data = [];
         foreach ($states as $state) {
             $data[] = [
-                'key' => $state instanceof StatePosition ? $state->value : $state['id'],
+                'case' => $state instanceof StatePosition ? $state->value : $state['id'],
                 'name' => $state instanceof StatePosition ? $state->toUserSidePersian() : $state['name_fa'],
                 'color' => $state instanceof StatePosition ? ColorEnum::convert($state->colorClass()) : $state['payload']['color'],
                 'state' => $state instanceof StatePosition ? $state : $state['position'],
-                'key_alias' => str($state instanceof StatePosition ? $state->value : 'id_'.$state['id'])->replace('-', '_')->value(),
+                'key' => str($state instanceof StatePosition ? $state->value : 'id_'.$state['id'])->replace('-', '_')->value(),
                 'order_by_success' => $state instanceof StatePosition ? $state->isFinalSuccess() : $state['position']->isFinalSuccess(),
             ];
         }
@@ -168,7 +162,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         $aggregate = [];
         foreach ($states as $state) {
             if (\in_array($state['state'], $statePositions, true)) {
-                $aggregate[] = $state['key_alias'];
+                $aggregate[] = $state['key'];
             }
         }
 
@@ -189,7 +183,7 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
         return PercentageCalculation::part($success)->whole($final)->calculate(2);
     }
 
-    private function collectRawData(array &$head): array
+    public function makeColumns(): array
     {
         $finalAggregate = $this->getAggregateByStatePosition($this->states, [
             StatePosition::FinalClosed,
@@ -200,91 +194,92 @@ class LmsSaleLeadCoursesWidget extends BaseWidget implements WidgetTabable
             StatePosition::FinalSuccess,
         ]);
 
-        $rows = [];
-        foreach ($this->result as $record) {
-            if (! $record->entity) {
-                continue;
+        $columns[] = [
+            'key' => 'title',
+            'label' => 'دوره',
+            'shouldDisplay' => function ($row, $data) {
+                return true;
+            },
+            'format' => function ($row) {
+                return data_get($row, 'entity.title_short');
+            },
+            'calculateSum' => function ($data) {
+                return 'مجموع';
             }
-            $row = [];
-
-            $row[] = $record->entity->title_short;
-            foreach ($this->states as $case) {
-                $column = $case['key_alias'];
-                $row[] = $record->{$column};
-            }
-            $row[] = $this->getRateConvert($record, $successAggregate, $finalAggregate);
-            $row[] = $record->entity->price;
-            $row[] = $record->total;
-            $rows[] = $row;
-        }
-
-        $rows[] = $this->collectTotalRawData($rows, \count($row ?? []));
-
-        return $rows;
-    }
-
-    private function collectTotalRawData(array $rows, int $columnCount): array
-    {
-        $total = [];
-        for ($index = 0; $index < $columnCount; ++$index) {
-            $value = 'مجموع';
-            if (0 !== $index) {
-                $value = array_sum(data_get($rows, "*.{$index}"));
-            }
-            if (6 === $index) {
-                $value = PercentageCalculation::part($value / 100)->whole(\count($rows))->calculate(2);
-            }
-            $total[] = $value;
-        }
-
-        return $total;
-    }
-
-    private function transformTableData(array $data): array
-    {
-        $rowCount = \count($data);
-        foreach ($data as $key => $datum) {
-            foreach ($datum as $index => $item) {
-                if (6 === $index) {
-                    $data[$key][$index] = ($key + 1 === $rowCount) ? ('میانگین '.$item.'%') : ($item.'%');
-                }
-                if (7 === $index) {
-                    $totalCount = $datum[8];
-                    $data[$key][$index] = '('.PriceFormatter::summary($totalCount * $item).') '.$totalCount;
-                }
-                if ($key + 1 === $rowCount) {
-                    if ($index > 0 && $index <= \count($this->states)) {
-                        $totalPrice = PriceFormatter::summary($item * $datum[8]);
-                        $data[$key][$index] = '('.$totalPrice.') '.$item;
+        ];
+        foreach ($this->states as $state) {
+            $columns[] = [
+                'key' => $state['key'],
+                'label' => $state['name'],
+                'shouldDisplay' => function ($row, $data) use ($state) {
+                    $count = 0;
+                    foreach ($data as $item) {
+                        $count += $item[$state['key']];
                     }
+                    return $count > 0;
+                },
+                'format' => function ($row) use ($state) {
+                    return $row[$state['key']];
+                },
+                'calculateSum' => function ($data) use ($state) {
+                    $price = 0;
+                    $totalCount = 0;
+                    foreach ($data as $row) {
+                        $totalCount += $row->{$state['key']};
+                        $price += ($row->entity->price * $row->{$state['key']});
+                    }
+                    $price = PriceFormatter::summary($price);
+
+                    return "($price) $totalCount";
                 }
-                if (8 === $index) {
-                    unset($data[$key][$index]);
+            ];
+        }
+        $columns[] = [
+            'key' => 'conversion_percent',
+            'label' => 'درصد تبدیل',
+            'shouldDisplay' => function ($row, $data) {
+                return true;
+            },
+            'format' => function ($value) use ($successAggregate, $finalAggregate) {
+                $percent = $this->getRateConvert($value, $successAggregate, $finalAggregate);
+
+                return "$percent%";
+            },
+            'calculateSum' => function ($data) use ($successAggregate, $finalAggregate) {
+                $percent = 0;
+                foreach ($data as $item) {
+                    $percent += $this->getRateConvert($item, $successAggregate, $finalAggregate);
                 }
+
+                $percent = PercentageCalculation::part($percent / 100)->whole(count($data))->calculate(2);
+                return "میانگین $percent%";
             }
-        }
+        ];
+        $columns[] = [
+            'key' => 'total_row',
+            'label' => 'جمع ردیف',
+            'shouldDisplay' => function ($row, $data) {
+                return true;
+            },
+            'format' => function ($row) {
+                $totalCount = array_sum($row->only(data_get($this->states, '*.key')));
+                $price = PriceFormatter::summary($row->entity->price * $totalCount);
 
-        return $data;
-    }
+                return "($price) $totalCount";
+            },
+            'calculateSum' => function ($data) {
+                $price = 0;
+                $totalCount = 0;
+                $keys = data_get($this->states, '*.key');
+                foreach ($data as $row) {
+                    $totalCount += array_sum($row->only($keys));
+                    $price += $row->entity->price;
+                }
+                $price = PriceFormatter::summary($price * $totalCount);
 
-    private function transformChartData(): array
-    {
-        $datasets = [];
-        $labels = [];
-        foreach ($this->result as $record) {
-            if (! $record->entity) {
-                continue;
+                return "($price) $totalCount";
             }
-
-            $labels[] = $record->entity->title_short;
-
-            foreach ($this->states as $case) {
-                $column = $case['key_alias'];
-                $count = $record->{$column};
-                $datasets[$case['key_alias']][] = $count;
-            }
-        }
-
-        return [$labels, $datasets];
+        ];
+        return $columns;
     }
 }
