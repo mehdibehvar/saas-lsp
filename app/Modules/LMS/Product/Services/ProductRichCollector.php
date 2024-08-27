@@ -49,7 +49,6 @@ class ProductRichCollector extends RichCollector
                 'enrollments',
             ])
             ->with(['terms'])
-            ->onSale()
             ->dontList();
         $products = $apiDto->filterInstance($productsFilter);
 
