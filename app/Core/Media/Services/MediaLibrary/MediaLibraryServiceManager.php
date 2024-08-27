@@ -174,6 +174,9 @@ class MediaLibraryServiceManager implements MediaService
 
         foreach ($DTO->getAttachments()->toArray() as $attachment) {
 
+            if ($this->attachmentIsTransferred($realModel, $attachment)) {
+                continue;
+            }
             $this->startAcknowledgeAttachment($realModel, $attachment);
 
             DB::transaction(function () use ($DTO, $attachment, $realModel) {
@@ -654,6 +657,39 @@ class MediaLibraryServiceManager implements MediaService
             ])->update([
                 'transfer_status' => 'starting',
             ]);
+    }
+
+    //@TODO: Remove this method and usages after move media command is removed and unnecessary
+    private function attachmentIsTransferred($entity, array $attachment): bool
+    {
+        if (!isset($attachment['attachment_id']) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
+            $attachmentType = $this->getLMSProductAttachmentType($attachment['collection_name']);
+            return isset($entity->meta['media_id'][$attachmentType]);
+        }
+        $hasAttachment = HasAttachment::query()
+            ->where([
+                'entity_id' => $entity->id,
+                'attachment_id' => $attachment['attachment_id'],
+                'entity_type' => $entity->getMorphClass(),
+            ])
+            ->whereHas('media')
+            ->exists();
+
+        if ($hasAttachment) {
+            HasAttachment::query()
+                ->where([
+                    'entity_id' => $entity->id,
+                    'attachment_id' => $attachment['attachment_id'],
+                    'entity_type' => $entity->getMorphClass(),
+                ])
+                ->whereHas('media')
+                ->update([
+                    'transfer_status' => 'transferred',
+                    'transfer_error' => null,
+                ]);
+            return true;
+        }
+        return false;
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary

@@ -56,6 +56,7 @@ class MoveFileFromOldStorageJob implements ShouldQueue
         $mediaService = resolve(MediaService::class);
         $mediaService->storeMultipleFromUrl($this->storeMultipleMediaFromUrlDTO);
 
+        // We should get entity after storing media, Don't move this line before storing media
         $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
         $entity = EntitiesMap::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
         if (
@@ -72,6 +73,11 @@ class MoveFileFromOldStorageJob implements ShouldQueue
             return;
         }
 
+        $this->markAsTransferred($entity);
+    }
+
+    private function markAsTransferred($entity): void
+    {
         $entity->attachments()->update([
             'transfer_status' => 'transferred',
             'transfer_error' => null
