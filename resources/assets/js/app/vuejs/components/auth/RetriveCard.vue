@@ -34,10 +34,35 @@ const { authRequest } = useAuthManagment(props.clientUrl);
 const schema = createRetriveValidationSchema();
 
 function onInvalidSubmit({ values }) {
-  
+
     toast("لطفا فرم را بادقت پر کنید.", 'warning');
 }
+const handleKeyDown = (event) => {
+  if (event.key !== 'Backspace') return;
+  const isBackspace = event.key === 'Backspace';
+  const currentInput = event.target;
+  const currentIndex = [...currentInput.parentNode.children].indexOf(
+    currentInput,
+  );
 
+  if (isBackspace && currentIndex > 0) {
+    const previousInput = currentInput.parentNode.children[currentIndex - 1];
+
+    if (currentInput.value === '') {
+      previousInput.focus();
+      event.preventDefault();
+    } else {
+      otpCode.value =
+        otpCode.value.slice(0, currentIndex - 1) +
+        otpCode.value.slice(currentIndex);
+      currentInput.value = '';
+      previousInput.focus();
+      event.preventDefault();
+    }
+  } else if (isBackspace && currentIndex == 0) {
+    currentInput.value = '';
+  }
+};
 
 const handleSubmitForm = async (values) => {
     const data = { ...values, unique_key: uniqueKey }
@@ -64,9 +89,9 @@ watch(()=>resetOtpInputs.value,(prev)=>{
             <div class="fields-frame">
                 <div class="auth-inputs gap-3">
                     <small class="t-small mt-neg-12 fs-12">ابتدا کد فرستاده شده برای
-                        ( {{ uniqueKey }} ) را وارد کنید</small>
+                        {{ uniqueKey }}  را وارد کنید</small>
                     <div class="ltr">
-                        <InputOtp v-model="code"  :length="6" />
+                        <InputOtp v-model="code"  :length="6"  @keydown="handleKeyDown" integerOnly   inputmode="numeric"/>
                     </div>
                     <Field type="hidden" name="code" v-model="code" />
                     <ErrorMessage class="error-message" name="otp-code" />
