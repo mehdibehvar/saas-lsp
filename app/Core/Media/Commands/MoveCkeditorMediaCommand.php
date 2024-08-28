@@ -52,7 +52,7 @@ class MoveCkeditorMediaCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'media:move-ckeditor {--entityType=} {--column=}';
+    protected $signature = 'media:move-ckeditor {--entityType=} {--entityId=} {--column=} {--creatorColumn=}';
 
     /**
      * The console command description.
@@ -74,10 +74,12 @@ class MoveCkeditorMediaCommand extends Command
 
         if ($entityType) {
             $column = $this->option('column');
+            $entityId = $this->option('entityId');
+            $creatorColumn = $this->option('creatorColumn');
             $model = EntitiesMap::getNamespaceModel($entityType);
-            $records = $model::all();
+            $records = $entityId ? $model::where('id', $entityId)->get() : $model::all();
 
-            $this->addToJobsList($records, $column);
+            $this->addToJobsList($records, $column, $creatorColumn);
 
             $this->info('Finished.');
             return 1;
@@ -130,14 +132,17 @@ class MoveCkeditorMediaCommand extends Command
 
         $records->each(function ($record) use ($pattern, $column, $userColumn){
 
-            if ($record->attachments()->where('type', 'ckeditor')->exists()) return;
+            $ckeditorAttachments = $record->attachments()->where('type', 'ckeditor')->get();
+            if (!$ckeditorAttachments->isEmpty() && $ckeditorAttachments->every(fn($attachment) => $attachment->transfer_status === 'transferred')) {
+                return;
+            }
 
             preg_match_all($pattern, $record->{$column}, $matches);
             $links = $matches[0];
             if (empty($links)) return;
 
             // Some userId is 0 and we can't use ?? operation here
-            $userId = $userColumn && $record->{$userColumn} ? $record->{$userColumn} : null;
+            $userId = $userColumn && $record->{$userColumn} ? $record->{$userColumn} : 0;
             $attachments = collect($links)->map(function ($link) use ($record, $userColumn, $userId){
                 return new MoveAttachmentCommandDTO(
                     url: trim($link),

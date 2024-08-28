@@ -127,9 +127,25 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectContract
     {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
+        if ($this->attachmentIsTransferred($realModel, $DTO->getAttachmentId(), $DTO->getCollectionName())) {
+            $hasAttachment = HasAttachment::query()
+                ->where([
+                    'entity_id' => $realModel->id,
+                    'attachment_id' => $DTO->getAttachmentId(),
+                    'entity_type' => $realModel->getMorphClass(),
+                ])
+                ->whereHas('media')
+                ->first();
+
+            if ($hasAttachment?->media) {
+                return $this->show($hasAttachment->media->uuid);
+            }
+        }
+
+        $this->startAcknowledgeAttachment($realModel, $DTO->getAttachmentId(), $DTO->getCollectionName());
 //        $this->runValidations(MimeTypeManager::getMimeType($DTO->getFileUrl()), $DTO->getCollectionName());
-        $media = DB::transaction(function () use ($DTO) {
-            $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
+        $media = DB::transaction(function () use ($DTO, $realModel) {
 
             if ($DTO->getClearMedia()) {
                 $DTO->getCollectionName()
@@ -140,7 +156,7 @@ class MediaLibraryServiceManager implements MediaService
                 ));
             }
 
-            return $this->addFileToModelFromUrl($realModel, new AddFileToModelFromUrlDTO(
+            $media = $this->addFileToModelFromUrl($realModel, new AddFileToModelFromUrlDTO(
                 url: $DTO->getFileUrl(),
                 title: $DTO->getTitle(),
                 userId: $DTO->getUserId(),
@@ -149,6 +165,10 @@ class MediaLibraryServiceManager implements MediaService
                 streamId: $DTO->getStreamId(),
                 streamService: $DTO->getStreamService(),
             ));
+
+            $this->acknowledgeAttachment($realModel, $DTO->getAttachmentId(), $DTO->getCollectionName(), $media->id);
+
+            return $media;
         });
 
         return $this->show($media->uuid);
@@ -174,10 +194,10 @@ class MediaLibraryServiceManager implements MediaService
 
         foreach ($DTO->getAttachments()->toArray() as $attachment) {
 
-            if ($this->attachmentIsTransferred($realModel, $attachment)) {
+            if ($this->attachmentIsTransferred($realModel, $attachment['attachment_id'], $attachment['collection_name'])) {
                 continue;
             }
-            $this->startAcknowledgeAttachment($realModel, $attachment);
+            $this->startAcknowledgeAttachment($realModel, $attachment['attachment_id'], $attachment['collection_name']);
 
             DB::transaction(function () use ($DTO, $attachment, $realModel) {
 //              $this->runValidations(MimeTypeManager::getMimeType($attachment['url']), $attachment['collection_name']);
@@ -191,7 +211,7 @@ class MediaLibraryServiceManager implements MediaService
                     streamService: $attachment['stream_service'],
                 ));
 
-                $this->acknowledgeAttachment($realModel, $attachment, $media->id);
+                $this->acknowledgeAttachment($realModel, $attachment['attachment_id'], $attachment['collection_name'], $media->id);
             });
         }
 
@@ -614,10 +634,10 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
-    private function acknowledgeAttachment($entity, array $attachment, int $mediaId): void
+    private function acknowledgeAttachment($entity, int $attachmentId, string $collectionName, int $mediaId): void
     {
-        if (!isset($attachment['attachment_id']) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
-            $attachmentType = $this->getLMSProductAttachmentType($attachment['collection_name']);
+        if (!isset($attachmentId) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
+            $attachmentType = $this->getLMSProductAttachmentType($collectionName);
             if (!$attachmentType) {
                 return;
             }
@@ -629,7 +649,7 @@ class MediaLibraryServiceManager implements MediaService
         HasAttachment::query()
             ->where([
                 'entity_id' => $entity->id,
-                'attachment_id' => $attachment['attachment_id'],
+                'attachment_id' => $attachmentId,
                 'entity_type' => $entity->getMorphClass(),
             ])->update([
                 'media_id' => $mediaId,
@@ -637,10 +657,10 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
-    private function startAcknowledgeAttachment($entity, array $attachment): void
+    private function startAcknowledgeAttachment($entity, int $attachmentId, string $collectionName): void
     {
-        if (!isset($attachment['attachment_id']) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
-            $attachmentType = $this->getLMSProductAttachmentType($attachment['collection_name']);
+        if (!isset($attachmentId) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
+            $attachmentType = $this->getLMSProductAttachmentType($collectionName);
             if (!$attachmentType) {
                 return;
             }
@@ -652,7 +672,7 @@ class MediaLibraryServiceManager implements MediaService
         HasAttachment::query()
             ->where([
                 'entity_id' => $entity->id,
-                'attachment_id' => $attachment['attachment_id'],
+                'attachment_id' => $attachmentId,
                 'entity_type' => $entity->getMorphClass(),
             ])->update([
                 'transfer_status' => 'starting',
@@ -660,16 +680,16 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
-    private function attachmentIsTransferred($entity, array $attachment): bool
+    private function attachmentIsTransferred($entity, int $attachmentId, string $collectionName): bool
     {
-        if (!isset($attachment['attachment_id']) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
-            $attachmentType = $this->getLMSProductAttachmentType($attachment['collection_name']);
+        if (!isset($attachmentId) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
+            $attachmentType = $this->getLMSProductAttachmentType($collectionName);
             return isset($entity->meta['media_id'][$attachmentType]);
         }
         $hasAttachment = HasAttachment::query()
             ->where([
                 'entity_id' => $entity->id,
-                'attachment_id' => $attachment['attachment_id'],
+                'attachment_id' => $attachmentId,
                 'entity_type' => $entity->getMorphClass(),
             ])
             ->whereHas('media')
@@ -679,7 +699,7 @@ class MediaLibraryServiceManager implements MediaService
             HasAttachment::query()
                 ->where([
                     'entity_id' => $entity->id,
-                    'attachment_id' => $attachment['attachment_id'],
+                    'attachment_id' => $attachmentId,
                     'entity_type' => $entity->getMorphClass(),
                 ])
                 ->whereHas('media')

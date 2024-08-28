@@ -29,7 +29,8 @@ class StoreMediaFromUrlDTO
         private readonly string  $status = 'active',
         private readonly ?string $streamId = null,
         private readonly ?string $streamService = null,
-        private readonly bool    $clearMedia = true
+        private readonly bool    $clearMedia = true,
+        private readonly ?int    $attachmentId = null,
     ) {
     }
 
@@ -81,5 +82,10 @@ class StoreMediaFromUrlDTO
     public function getStreamService(): ?string
     {
         return $this->streamService;
+    }
+
+    public function getAttachmentId(): ?int
+    {
+        return $this->attachmentId;
     }
 }
