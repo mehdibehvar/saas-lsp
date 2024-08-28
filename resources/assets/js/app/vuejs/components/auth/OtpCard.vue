@@ -20,6 +20,7 @@ import { useAuthStore } from '../../stores/authStore';
 import { deleteTokenCookies } from '../../../utilities/logout';
 import { messages } from '../../../utilities/static-messages';
 import InputOtp from 'primevue/inputotp';
+import OtpFields from './common/otpFields.vue';
 const clientIframe = document.getElementById('client_iframe');
 const props = defineProps({
   prevCard: String,
@@ -29,7 +30,6 @@ const props = defineProps({
 const { expireAt, uniqueKey } = useAuthStore();
 const reSendTokenBtnRef = ref(null);
 const otpCode = ref('');
-const isMobileDevice = ref(false);
 const submitVerifFormBtn = ref(null);
 const emit = defineEmits(['goToCard']);
 const {
@@ -43,42 +43,11 @@ const {
 const goToCard = (cardName, uniqueKey, verifideField) => {
   emit('goToCard', { cardName, uniqueKey, verifideField });
 };
-// Detect if user is on a mobile device
-const checkDeviceType = () => {
-  isMobileDevice.value =
-    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent,
-    ) || window.innerWidth <= 768;
-};
-const handleSetOtp = (e) => {
+
+const handleSetOtp = (otp) => {
+  otpCode.value=otp;
   if (otpCode.value.length === 6) {
     handleSubmit();
-  }
-};
-const handleKeyDown = (event) => {
-  const isBackspace = event.key === 'Backspace';
-  const currentInput = event.target;
-  const currentIndex = [...currentInput.parentNode.children].indexOf(
-    currentInput,
-  );
-
-  if (isBackspace && currentIndex > 0) {
-    const previousInput = currentInput.parentNode.children[currentIndex - 1];
-
-    if (currentInput.value === '') {
-      previousInput.focus();
-
-      event.preventDefault();
-    } else {
-      otpCode.value =
-        otpCode.value.slice(0, currentIndex - 1) +
-        otpCode.value.slice(currentIndex);
-      currentInput.value = '';
-      previousInput.focus();
-      event.preventDefault();
-    }
-  } else if (isBackspace && currentIndex == 0) {
-    currentInput.value = '';
   }
 };
 
@@ -126,13 +95,10 @@ const handleSubmit = async () => {
 };
 
 onMounted(() => {
-  checkDeviceType();
   startCountDown();
-  window.addEventListener('resize', checkDeviceType);
 });
 onUnmounted(() => {
   clearOtpInterval();
-  window.removeEventListener('resize', checkDeviceType);
 });
 watch(
   () => resetOtpInputs.value,
@@ -157,17 +123,7 @@ watch(
         کد فرستاده شده برای <span class="user-login"> {{ uniqueKey }} </span> را
         وارد کنید
       </small>
-      <div class="ltr">
-        <InputOtp
-          v-if="isMobileDevice"
-          v-model="otpCode"
-          @change="handleSetOtp"
-          @keydown="handleKeyDown"
-          :length="6"
-          integerOnly
-        />
-        <InputOtp v-else v-model="otpCode" @change="handleSetOtp" :length="6" />
-      </div>
+      <OtpFields @setOtpCode="handleSetOtp"/>
       <button
         ref="submitVerifFormBtn"
         type="button"
