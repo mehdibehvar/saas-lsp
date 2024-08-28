@@ -61,38 +61,7 @@ class CkeditorMoveFileJob implements ShouldQueue
         $entity = EntitiesMap::getEntity($entityType, $entityId);
 
         $this->createAttachments($entity);
-//        $this->moveToMedia($entity);
-//        $this->updateAttachmentStatus($entity);
     }
-
-//    private function moveToMedia($entity): void
-//    {
-//        /** @var MediaService $mediaService */
-//        $mediaService = resolve(MediaService::class);
-//
-//        $this->storeMultipleMediaFromUrlDTO
-//            ->getAttachments()
-//            ->toCollection()
-//            ->each(function ($attachment) use ($entity, $mediaService) {
-//                $media = $mediaService->storeFromUrl(new StoreMediaFromUrlDTO(
-//                    entityId: $entity->id,
-//                    entityType: $entity->getMorphClass(),
-//                    fileUrl: $attachment->url,
-//                    title: $attachment->title,
-//                    userId: $attachment->user_id,
-//                    collectionName: $attachment->collection_name,
-//                    status: $attachment->status,
-//                    streamId: $attachment->stream_id,
-//                    streamService: $attachment->stream_service,
-//                    clearMedia: false
-//                ));
-//
-//                $entityColumn = $this->storeMultipleMediaFromUrlDTO->getColumn();
-//                $entity->update([
-//                    $this->storeMultipleMediaFromUrlDTO->getColumn() => Str::replace($attachment->url, $media->getUrl(), $entity->{$entityColumn})
-//                ]);
-//            });
-//    }
 
     private function createAttachments($entity): void
     {
@@ -113,18 +82,6 @@ class CkeditorMoveFileJob implements ShouldQueue
             $this->moveAttachmentToMedia($entity, $attachmentDTO);
             $order++;
         });
-//            $attachments->map(function ($attachment) use ($entity, $uploaderBaseUrl) {
-//                return [
-//                    'created_by' => $attachment->user_id,
-//                    'type' => $attachment->collection_name,
-//                    'url' => Str::replace($uploaderBaseUrl, '', $attachment->url),
-//                    'title' => $attachment->title,
-//                ];
-//            })->filter()->toArray() ?? [];
-//
-//        if ($attachments->isEmpty()) {
-//            $entity->attachments()->attach($attachments);
-//        }
     }
 
     private function moveAttachmentToMedia($entity, MoveAttachmentCommandDTO $attachmentDTO): void
