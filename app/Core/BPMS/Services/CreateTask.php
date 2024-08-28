@@ -61,14 +61,14 @@ class CreateTask
         );
         $task->save();
 
-        if (null === $taskData->entityType || null === $taskData->entityId) {
+        if (null === $taskData->sourceType || null === $taskData->sourceId) {
             return $task;
         }
 
         $sourceData = new SourceEntityDTO(
             taskId    : $task->id,
-            entityType: $taskData->entityType,
-            entityId  : $taskData->entityId
+            entityType: $taskData->sourceType,
+            entityId  : $taskData->sourceId
         );
         $this->sourceEntityRepo
             ->firstOrCreate($sourceData->toArray())
