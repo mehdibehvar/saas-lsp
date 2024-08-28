@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\Portfolio\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Entities\Attribute as AttributeEntity;
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -73,9 +75,9 @@ class Portfolio extends BaseModel implements HasCoreMedia
 
     public function attributes(): MorphToMany
     {
-        return $this->morphToMany(AttributeEntity::class, 'entity', 'core_entity_attribute_values')->withPivot([
-            'value_id',
-        ]);
+        return $this->morphToMany(Attribute::class, 'entity', 'core_entity_attribute_values')->withPivot([
+            'value_id', 'template',
+        ])->wherePivot('template', AttributeTemplate::Attribute->value);
     }
 
 }

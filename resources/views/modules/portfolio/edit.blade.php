@@ -2,7 +2,7 @@
 @section('title', 'ویرایش پروژه')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.brand.list') => 'پروژه ها', 'ویرایش پروژه'])
+        @slot('items', [safe_route('portfolio.list') => 'پروژه ها', 'ویرایش پروژه'])
     @endcomponent
 @endsection
 @section('content')
@@ -15,6 +15,7 @@
                 @method('PUT')
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="{{safe_route('portfolio.list')}}">
+                <input type="hidden" name="portfolio_id" value="{{$transformer['portfolio']->id}}">
                 <div class="col-12 col-xl-9">
                     <section class="parent min-h-fit">
                         <div class="header p-0 card-info responsive-md">
@@ -189,7 +190,7 @@
                                 درصد پیشرفت
                             </label>
                             <div class="d-flex w-full w-100">
-                                <input type="range" min="1" max="100" name="progress_percent"
+                                <input type="range" min="1" max="100" name="progress_percent" class="p-0"
                                        value="{{ $transformer['portfolio']->progress_percent }}"
                                        oninput="this.previousElementSibling.value = this.value">
                             </div>
@@ -206,7 +207,7 @@
 @endsection
 @section('footer')
     @include('Script::ckeditor')
-    @include('Script::date-picker')
     <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js')}}" type="module"></script>
     @include('Script::ziggy')
+    @include('Script::date-picker')
 @endsection

@@ -55,7 +55,7 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
             ],
             'attributes' => [
                 'all'                      => $this->getAttributes(),
-                'portfolio-attributes-ids' => $this->resource->attributes->pluck('id')->toArray(),
+                'portfolio-attributes-ids' => $this->resource->attributes()->withPivot('value_id')->get()->toArray(),
             ],
             'brands'   => $this->getBrands(),
             'statuses' => PortfolioStatus::cases(),
@@ -63,7 +63,7 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
         ];
     }
 
-    public function portfolio(): Portfolio
+    public function portfolio(): array|object
     {
         $portfolio = $this->resource;
 

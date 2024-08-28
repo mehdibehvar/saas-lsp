@@ -23,6 +23,7 @@ use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeEntity;
+use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
@@ -67,7 +68,8 @@ class PortfolioService
             tags: $this->request->get('tags'),
             thumbnail: $this->request->get('thumbnail'),
             video: $this->request->get('video'),
-            uniqueId: $this->request->get('unique_id'),
+            portfolioId: (int)$this->request->get('portfolio_id'),
+            uniqueId: $this->request->get('unique_id')
         );
     }
 
@@ -93,7 +95,7 @@ class PortfolioService
         );
 
         if ($this->portfolioServiceDTO->getAttributes()) {
-            $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
+            $this->syncAttributes($portfolio);
         }
 
         if ($this->portfolioServiceDTO->getUniqueId()) {
@@ -123,7 +125,7 @@ class PortfolioService
             $this->portfolioServiceDTO->getMainCategory()
         );
         if ($this->portfolioServiceDTO->getAttributes()) {
-            $portfolio->attributes()->sync($this->portfolioServiceDTO->getAttributes());
+            $this->syncAttributes($portfolio);
         }
 
         $data = $this->prepare($portfolio);
@@ -180,6 +182,20 @@ class PortfolioService
             ->setEntityId($portfolio->getKey());
 
         return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
+    }
+
+    private function syncAttributes(Portfolio $portfolio): void
+    {
+        $data = [];
+        foreach ($this->portfolioServiceDTO->getAttributes() as $key => $value) {
+            if (null !== $value) {
+                $data[$key] = [
+                    'value_id' => $value,
+                    'template' => AttributeTemplate::Attribute->value,
+                ];
+            }
+        }
+        $portfolio->attributes()->sync($data);
     }
 
 }

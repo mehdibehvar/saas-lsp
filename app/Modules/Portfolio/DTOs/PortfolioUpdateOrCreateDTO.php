@@ -74,7 +74,7 @@ class PortfolioUpdateOrCreateDTO implements Arrayable
 
     public function getTags(): ?array
     {
-        return $this->tags;
+        return $this->tags ?? [];
     }
 
     public function getAttributes(): array

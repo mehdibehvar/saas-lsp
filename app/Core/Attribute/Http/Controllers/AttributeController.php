@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -33,12 +33,12 @@ class AttributeController extends Controller
     {
         $attributes = (new AttributeFilter())
             ->search($request->get('s'))
-            ->byEntity($request->get('entity'), $request->get('entity_id'))
+            ->byEntity($request->get('entity'), (int)$request->get('entity_id'))
+            ->byCategoryId((int)$request->get('category_id'))
             ->byTemplate($request->get('template'))
             ->with($request->get('with', []))
             ->latest()
-            ->paginate()
-        ;
+            ->paginate();
 
         if ($request->ajax()) {
             return JsonResponse::success('', [
@@ -49,10 +49,9 @@ class AttributeController extends Controller
         $categories = Term::query()
             ->select(['id', 'name_fa', 'type'])
             ->where('type', TermType::Category->value)
-            ->where('module', $request->get('menu',TermModule::Shop->value))
+            ->where('module', $request->get('menu', TermModule::Shop->value))
             ->latest()
-            ->get()
-        ;
+            ->get();
 
         $transformer = new AttributeListResourceTransformer($request, $attributes);
         $transformer = $transformer->setCategories($categories)->transform();
