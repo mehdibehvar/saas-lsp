@@ -35,6 +35,7 @@ Route::prefix('lms/product')->name('api.lms.product.')->group(function () {
     Route::get('types', [ProductController::class, 'types'])->name('types');
     Route::get('', [ProductController::class, 'list']);
     Route::get('{id}', [ProductController::class, 'find'])->name('find');
+    Route::get('{id}/get', [ProductController::class, 'get'])->name('get');
 });
 
 Route::prefix('lms/product-item/{productItem:id}')->middleware('auth:sanctum')->name('api.lms.product-item.')->group(function () {

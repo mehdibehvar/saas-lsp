@@ -113,6 +113,17 @@ class ProductController extends Controller
         ]);
 
         $product = $this->productRichCollector->result('find');
+
+        return JsonResponse::success('', $product);
+    }
+
+    public function get(Request $request, $id)
+    {
+        $this->productRichCollector->find($request, [
+            'id' => $id,
+        ]);
+
+        $product = $this->productRichCollector->result('find');
         if (isset($product['custom_landing'])) {
             return (new ResponseBuilder($request))->clientRedirectTo($product['custom_landing'], Response::HTTP_MOVED_PERMANENTLY);
         }
