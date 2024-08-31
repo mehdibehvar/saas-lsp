@@ -102,7 +102,7 @@ class MenuService
                         'title'      => 'نوتیفیکیشن',
                         'icon'       => 'si-megaphone-r',
                         'url'        => safe_route('core.eventNotification.list'),
-                        'module'     => 'notification',
+                        'module'     => 'notify',
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
