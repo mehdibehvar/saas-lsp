@@ -19,16 +19,16 @@ const handleClick = () => {
 </script>
 
 <template>
-    <template v-if="notBtn">
-        <a class="btn" :class="className" @click="handleClick">
-            <i class="icon" :class="iconClass"></i>
-            {{ text }}
-        </a>
-    </template>
-    <template v-else>
-        <button :type="type" class="btn" :class="className" @click="handleClick">
-            <i class="icon" :class="iconClass"></i>
-            {{ text }}
-        </button>
-    </template>
+  <template v-if="notBtn">
+    <a class="btn" :class="className" @click="handleClick">
+      <i class="icon" :class="iconClass"></i>
+      {{ text }}
+    </a>
+  </template>
+  <template v-else>
+    <button :type="type" class="btn" :class="className" @click="handleClick">
+      <i class="icon" :class="iconClass"></i>
+      {{ text }}
+    </button>
+  </template>
 </template>

@@ -121,6 +121,13 @@
                                     value="{{ $value }}" {{ $isSelected ? 'selected' : '' }}>{{ $label }}</option>
                             @endforeach
                         </select>
+                    @elseif($setting->type->isColor())
+                        <div class="input-group ltr">
+                            <input type="{{ $setting->type }}" class="min-w-fit color" autocomplete="off"
+                                   style="max-width: 60px;height:46px" value="{{ $setting->value }}" >
+                            <input type="text" name="{{ $setting->key }}"
+                                   class="base-color" value="{{ $setting->value }}">
+                        </div>
                     @endif
                 </div>
             </div>

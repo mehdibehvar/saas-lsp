@@ -876,6 +876,22 @@ class MenuService
                     ],
                 ],
             ],
+            [
+                'title'     => 'اپلیکیشن',
+                'module'    => 'application',
+                'sub_menus' => [
+                    [
+                        'title'      => 'تنظیمات',
+                        'icon'       => 'si-gear-2-r',
+                        'url'        => safe_route('core.setting', [
+                            'module' => 'application',
+                            'menu'   => 'application',
+                        ]),
+                        'module'     => 'application',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                ],
+            ],
             auth()->user()->hasPosition('platform_owner') ? [
                 'title'     => 'پلتفرم',
                 'module'    => 'platform',

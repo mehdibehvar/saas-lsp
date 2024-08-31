@@ -98,19 +98,18 @@ $(function () {
       name = lastOption.find('input').attr('name'),
       id = getId(name);
 
-        ++id;
-        html.find("input[type=text]").attr(
-            "name",
-            "payload[options][" + id + "][text]"
-        );
-        html.find("input[type=hidden]").attr(
-            "name",
-            "payload[options][" + id + "][is_correct]"
-        );
-        html.find("input").val("");
-        html.find("label")
-            .html("گزینه " + (Number(id) + 1))
-            .trigger("change");
+    ++id;
+    html
+      .find('input[type=text]')
+      .attr('name', 'payload[options][' + id + '][text]');
+    html
+      .find('input[type=hidden]')
+      .attr('name', 'payload[options][' + id + '][is_correct]');
+    html.find('input').val('');
+    html
+      .find('label')
+      .html('گزینه ' + (Number(id) + 1))
+      .trigger('change');
 
     html.find('.si-check-r').removeClass('bg-success-10');
     lastOption.after(html);
@@ -139,22 +138,19 @@ $(function () {
       let currentName = $(option).find('input').attr('name'),
         currentId = getId(currentName);
 
-            if (currentId > id) {
-                --currentId;
-                $(option)
-                    .find("input[type=text]")
-                    .attr("name", "payload[options][" + currentId + "][text]");
-                $(option)
-                    .find("input[type=hidden]")
-                    .attr(
-                        "name",
-                        "payload[options][" + currentId + "][is_correct]"
-                    );
-                $(option)
-                    .find("label")
-                    .html("گزینه " + (Number(currentId) + 1));
-            }
-        });
+      if (currentId > id) {
+        --currentId;
+        $(option)
+          .find('input[type=text]')
+          .attr('name', 'payload[options][' + currentId + '][text]');
+        $(option)
+          .find('input[type=hidden]')
+          .attr('name', 'payload[options][' + currentId + '][is_correct]');
+        $(option)
+          .find('label')
+          .html('گزینه ' + (Number(currentId) + 1));
+      }
+    });
 
     $(this).parent().parent().remove();
   });

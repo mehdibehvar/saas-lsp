@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref , defineEmits} from 'vue';
+import { onMounted, onUnmounted, ref, defineEmits } from 'vue';
 import InputOtp from 'primevue/inputotp';
 const props = defineProps({
   fieldName: String,
@@ -8,7 +8,6 @@ const isMobileDevice = ref(false);
 const otpCode = ref('');
 const emit = defineEmits(['setOtpCode']);
 
-
 const checkDeviceType = () => {
   isMobileDevice.value =
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
@@ -16,7 +15,7 @@ const checkDeviceType = () => {
     ) || window.innerWidth <= 768;
 };
 const handleChangeOtp = (e) => {
-    emit('setOtpCode',otpCode.value );
+  emit('setOtpCode', otpCode.value);
 };
 const handleKeyDown = (event) => {
   const isBackspace = event.key === 'Backspace';

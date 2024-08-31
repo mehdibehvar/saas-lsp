@@ -2,7 +2,6 @@
 
 namespace App\Core\Platform\Enums;
 
-
 enum SettingType: string
 {
     case Number = 'number';
@@ -18,6 +17,7 @@ enum SettingType: string
     case File = 'file';
     case Enum = 'enum';
     case Entity = 'entity';
+    case Color = 'color';
 
     public function toPersian(): string
     {
@@ -35,6 +35,7 @@ enum SettingType: string
             self::File => 'فایل',
             self::Enum => 'اینام',
             self::Entity => 'موجودیت',
+            self::Color => 'رنگ',
         };
     }
 
@@ -103,6 +104,11 @@ enum SettingType: string
         return $this == self::Entity;
     }
 
+    public function isColor()
+    {
+        return $this == self::Color;
+    }
+
     public static function list(): array
     {
         $list = [];
@@ -113,4 +119,3 @@ enum SettingType: string
         return $list;
     }
 }
-

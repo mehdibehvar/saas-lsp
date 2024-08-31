@@ -44,7 +44,7 @@ const goToCard = (cardName, uniqueKey, verifideField) => {
 };
 
 const handleSetOtp = (otp) => {
-  otpCode.value=otp;
+  otpCode.value = otp;
   if (otpCode.value.length === 6) {
     handleSubmit();
   }
@@ -122,7 +122,7 @@ watch(
         کد فرستاده شده برای <span class="user-login"> {{ uniqueKey }} </span> را
         وارد کنید
       </small>
-      <OtpFields @setOtpCode="handleSetOtp"/>
+      <OtpFields @setOtpCode="handleSetOtp" />
       <button
         ref="submitVerifFormBtn"
         type="button"

@@ -30,7 +30,9 @@ return new class() extends Migration {
                 20,
                 static function ($workflows): void {
                     foreach ($workflows as $workflow) {
-                        $allowedInitiators = json_decode($workflow->allowed_initiators, true);
+                        $allowedInitiators = null !== $workflow->allowed_initiators
+                            ? json_decode($workflow->allowed_initiators, true)
+                            : [];
                         foreach ($allowedInitiators as $positionName) {
                             $positionId = DB::table('hr_positions')
                                 ->where('name_en', '=', $positionName)
