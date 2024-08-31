@@ -17,8 +17,8 @@ import dotenv from 'dotenv';
 import fs from 'fs';
 // مسیر فایل env لاراول را مشخص کنید
 const envPath = path.resolve(__dirname, './.env');
-// خواندن و پارس کردن فایل env
-const envConfig = dotenv.parse(fs.readFileSync(envPath));
+// Load environment variables from .env file and put them in proccess.env
+dotenv.config({ path: envPath });
 
 export default defineConfig({
     plugins: [

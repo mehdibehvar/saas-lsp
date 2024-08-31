@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { uploadApi } from "../../../utilities/apiPath";
 import { post } from "../../../utilities/httpClient/httpClient";
+import { messages } from "../../../utilities/static-messages";
 
 export const useOnboardingManagment = (apiKey) => {
     const uploadPercent = ref(0);
@@ -27,7 +28,7 @@ export const useOnboardingManagment = (apiKey) => {
                 toast("با موفقیت آپلود شد.");
             } else {
                 uploadPercent.value = 0;
-                toast(res.message.text,'danger');
+                toast(res.message.text?res.message.text:messages.SOMETHING_WENT_WRONG,'danger');
             }
         } catch (error) {
             uploadPercent.value = 0;

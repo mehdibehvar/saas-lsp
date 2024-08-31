@@ -11,6 +11,7 @@ import {
 import OnboardingForm from "./OnboardingForm.vue";
 import { useAuthStore } from "../../stores/authStore";
 import ErrorMsg from "./common/ErrorMsg.vue";
+import '@assets/css/panel-auth.scss';
 
 defineComponent({
     components: {
@@ -48,7 +49,7 @@ const getAuthSetting = async () => {
             isLoading.value = false;
         } else {
             isLoading.value = false;
-            showErrorMsg.value=true;
+            showErrorMsg.value = true;
         }
     } catch (error) {
         isLoading.value = false;
@@ -107,30 +108,3 @@ onBeforeMount(() => {
         </div>
     </div>
 </template>
-
-<style lang="scss">
-.on-boarding-page {
-    .auth-inputs {
-        display: flex;
-        flex-direction: column;
-        gap: 0 !important;
-
-        .error-message {
-            padding: 0;
-            color: var(--danger);
-            font-size: 14px;
-        }
-
-        @media (max-width:575.98px) {
-         .input{
-            label{
-                top: 8px;
-            }
-         }
-        }
-    }
- .vpd-day{
-     border: none!important;;
-     }
-}
-</style>

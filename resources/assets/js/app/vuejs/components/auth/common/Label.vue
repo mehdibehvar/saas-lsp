@@ -13,23 +13,10 @@ const props = defineProps({
 </script>
 
 <template>
-    <label class="card-label fs-14">
-        <button class="btn btn-circle"><i class="icon" :class="iconClass"></i></button>
+    <div class="card-label fs-14 d-flex align-items-center">
+        <i class="icon" :class="iconClass"></i>
         <span class="text">
             {{ text }}
         </span>
-    </label>
+    </div>
 </template>
-
-<style lang="scss">
-.card-label {
-    gap: 4px;
-    .btn{
-        background: var(--btn-bg-hover);
-        &-circle{
-            width: 32px;
-            height: 32px;
-        }
-    }
-}
-</style>
