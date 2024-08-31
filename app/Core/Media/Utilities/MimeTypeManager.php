@@ -74,12 +74,28 @@ class MimeTypeManager
         return collect(json_decode($mimeTypes));
     }
 
+    public static function getMediaCollectionFileSize(MediaCollectionEnum $collection): ?int
+    {
+        $fileSize = setting('media_collection_file_size_' . $collection->value);
+        return !is_null($fileSize) ? (int) $fileSize : null;
+    }
+
     public static function getAllMediaCollectionMimeTypes(): Collection
     {
         $collections = MediaCollectionEnum::getValues();
         return Cache::rememberForever('media_collection_mime_types', function () use ($collections) {
             return collect($collections)->mapWithKeys(function ($collection) {
                 return [$collection => self::getMediaCollectionMimeTypes(MediaCollectionEnum::from($collection))->toArray()];
+            });
+        });
+    }
+
+    public static function getAllMediaCollectionFileSizes(): Collection
+    {
+        $collections = MediaCollectionEnum::getValues();
+        return Cache::rememberForever('media_collection_file_sizes', function () use ($collections) {
+            return collect($collections)->mapWithKeys(function ($collection) {
+                return [$collection => self::getMediaCollectionFileSize(MediaCollectionEnum::from($collection))];
             });
         });
     }
