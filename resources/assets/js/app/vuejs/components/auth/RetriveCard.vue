@@ -8,7 +8,7 @@ import { useOtpManagment } from "./useOtpManagment.js";
 import { useAuthManagment } from "./useAuthManagment.js";
 import { useAuthStore } from "../../stores/authStore.js";
 import { authApi } from "../../../utilities/apiPath.js";
-import OtpFields from "./common/otpFields.vue";
+import OtpFields from "./common/OtpFields.vue";
 
 const props = defineProps({
     cardName: String,

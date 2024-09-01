@@ -19,8 +19,7 @@ import { useOtpManagment } from './useOtpManagment';
 import { useAuthStore } from '../../stores/authStore';
 import { deleteTokenCookies } from '../../../utilities/logout';
 import { messages } from '../../../utilities/static-messages';
-import InputOtp from 'primevue/inputotp';
-import OtpFields from './common/otpFields.vue';
+import OtpFields from './common/OtpFields.vue';
 const clientIframe = document.getElementById('client_iframe');
 const props = defineProps({
   prevCard: String,
