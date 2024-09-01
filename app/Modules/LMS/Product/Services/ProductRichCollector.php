@@ -14,7 +14,7 @@ use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\DTOs\DemoVideosDTO;
 use App\Modules\LMS\Product\DTOs\ProductParamDTO;
@@ -192,7 +192,7 @@ class ProductRichCollector extends RichCollector
             throw new InvalidArgumentException('Invalid product item id');
         }
         if ($enrollment === null) {
-            throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            throw EnrollmentException::userDoesNotHaveAccessToProduct();
         }
 
         $progressPercent = EnrollmentLog::query()

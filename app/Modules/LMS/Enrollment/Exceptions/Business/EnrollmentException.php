@@ -20,7 +20,7 @@ namespace App\Modules\LMS\Enrollment\Exceptions\Business;
 use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Utilities\Lang;
 
-class EnrollmentApplicationException extends BusinessException
+class EnrollmentException extends BusinessException
 {
     private const USER_DOES_NOT_HAVE_ACCESS_TO_PRODUCT = 'شما دسترسی به این محصول را ندارید';
 
