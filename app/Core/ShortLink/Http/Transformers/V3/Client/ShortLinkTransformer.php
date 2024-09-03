@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\ShortLink\Entities\ShortLink;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class ShortLinkTransformer extends BaseTransformer
 {

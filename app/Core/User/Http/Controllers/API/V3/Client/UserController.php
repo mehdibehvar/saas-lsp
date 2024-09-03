@@ -4,7 +4,7 @@ namespace App\Core\User\Http\Controllers\API\V3\Client;
 
 use App\Core\User\Http\Requests\V3\Client\UserStoreRequest;
 use App\Core\User\Http\Requests\V3\Client\UserUpdateRequest;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;

@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartItemTransformer;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
@@ -57,7 +57,7 @@ class CartTransformer extends BaseTransformer
     {
         $user = $cart->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCoupon(Cart $cart): Item

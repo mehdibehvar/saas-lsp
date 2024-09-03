@@ -7,7 +7,7 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class AccountingDocumentTransformer extends BaseTransformer
 {
@@ -77,7 +77,7 @@ class AccountingDocumentTransformer extends BaseTransformer
     {
         $user = $accountingDocument->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCreator(AccountingDocument $accountingDocument): Item

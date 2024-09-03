@@ -7,7 +7,7 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Survey\Entities\SurveyAnswersheet;
 use App\Modules\Survey\Http\Transformers\V3\Client\SurveyTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class SurveyAnswersheetTransformer extends BaseTransformer
 {
@@ -46,10 +46,11 @@ class SurveyAnswersheetTransformer extends BaseTransformer
 
         return $this->item($survey, new SurveyTransformer($this->request), 'survey');
     }
-    public function includeUser(SurveyAnswersheet $surveyAnswersheet): Item
+
+    public function includeUser(SurveyAnswersheet $surveyAnswersheet): Item
     {
         $user = $surveyAnswersheet->user;
-
+($user, new SafeUserTransformer(
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
 

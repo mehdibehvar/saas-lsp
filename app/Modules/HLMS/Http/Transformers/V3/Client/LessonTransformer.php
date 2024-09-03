@@ -8,7 +8,7 @@ use League\Fractal\Resource\Item;
 use App\Modules\HLMS\Entities\Lesson;
 use App\Modules\HLMS\Http\Transformers\V3\Client\ModuleTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\SectionTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\UserSectionTransformer;
 use App\Core\Bookmark\Http\Transformers\V3\Client\BookmarkTransformer;
 
@@ -64,25 +64,29 @@ class LessonTransformer extends BaseTransformer
 
         return $this->item($module, new ModuleTransformer($this->request), 'module');
     }
-    public function includeSections(Lesson $lesson): Collection
+
+    public function includeSections(Lesson $lesson): Collection
     {
         $sections = $lesson->sections;
 
         return $this->collection($sections, new SectionTransformer($this->request), 'sections');
     }
-    public function includeCreator(Lesson $lesson): Item
+
+    public function includeCreator(Lesson $lesson): Item
     {
         $creator = $lesson->creator;
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeLogs(Lesson $lesson): Collection
+
+    public function includeLogs(Lesson $lesson): Collection
     {
         $logs = $lesson->logs;
 
         return $this->collection($logs, new UserSectionTransformer($this->request), 'logs');
     }
-    public function includeBookmarks(Lesson $lesson): Collection
+
+    public function includeBookmarks(Lesson $lesson): Collection
     {
         $bookmarks = $lesson->bookmarks;
 

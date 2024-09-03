@@ -8,7 +8,7 @@ use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
 use App\Modules\Gamification\Unit\Http\Transformers\V3\Client\UnitTransformer;
 use App\Core\Platform\Event\Http\Transformers\V3\Client\EventTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class UserUnitTransformer extends BaseTransformer
 {
@@ -59,25 +59,29 @@ class UserUnitTransformer extends BaseTransformer
 
         return $this->item($unit, new UnitTransformer($this->request), 'unit');
     }
-    public function includeEvent(UserUnit $userUnit): Item
+
+    public function includeEvent(UserUnit $userUnit): Item
     {
         $event = $userUnit->event;
 
         return $this->item($event, new EventTransformer($this->request), 'event');
     }
-    public function includeActor(UserUnit $userUnit): Item
+
+    public function includeActor(UserUnit $userUnit): Item
     {
         $actor = $userUnit->actor;
 
         return $this->item($actor, new UserTransformer($this->request), 'actor');
     }
-    public function includeFrom(UserUnit $userUnit): Item
+
+    public function includeFrom(UserUnit $userUnit): Item
     {
         $from = $userUnit->from;
 
         return $this->item($from, new UserTransformer($this->request), 'from');
     }
-    public function includeTo(UserUnit $userUnit): Item
+
+    public function includeTo(UserUnit $userUnit): Item
     {
         $to = $userUnit->to;
 

@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Product\Entities\ProductOpus;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
@@ -57,6 +57,6 @@ class ProductOpusTransform extends BaseTransformer
     {
         $user = $productOpus->user;
 
-        return $this->item($user, new UserTransformer($this->request));
+        return $this->item($user, new SafeUserTransformer($this->request));
     }
 }

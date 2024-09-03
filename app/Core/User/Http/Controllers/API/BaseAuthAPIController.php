@@ -54,10 +54,12 @@ class BaseAuthAPIController extends BaseController
         $notifType = NotificationChannel::INAPP;
         $msg       = 'کد به اپلیکیشن ارسال شد.';
 
+        $mobile = StringUtility::transformMobile($request->get('unique_key'));
         if (is_valid_email($request->get('unique_key'))) {
             $notifType   = NotificationChannel::EMAIL;
             $msg         = 'کد یکبارمصرف به شماره ایمیل شما ارسال شد.';
-        } else if (is_valid_mobile($request->get('unique_key'))) {
+        } else if (is_valid_mobile($mobile)) {
+            $request->merge(['unique_key' => $mobile]);
             $notifType    = NotificationChannel::SMS;
             $msg          = 'کد یکبارمصرف به موبایل شما ارسال شد.';
         }
