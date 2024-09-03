@@ -43,7 +43,7 @@ class UserSettingTransformer extends BaseTransformer
     {
         $user = $userSetting->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
 }

@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Transformers\V3\Client;
 
 use App\Core\CustomStatus\Http\Transformers\V3\Client\CustomStatusTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
 use App\Modules\Shop\Entities\Order;

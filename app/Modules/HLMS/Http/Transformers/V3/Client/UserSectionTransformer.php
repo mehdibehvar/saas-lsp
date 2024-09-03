@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\HLMS\Entities\UserSection;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\CourseTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\LessonTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\ModuleTransformer;
@@ -52,33 +52,38 @@ class UserSectionTransformer extends BaseTransformer
     {
         $user = $userSection->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
-    public function includeCourse(UserSection $userSection): Item
+
+    public function includeCourse(UserSection $userSection): Item
     {
         $course = $userSection->course;
 
         return $this->item($course, new CourseTransformer($this->request), 'course');
     }
-    public function includeLesson(UserSection $userSection): Item
+
+    public function includeLesson(UserSection $userSection): Item
     {
         $lesson = $userSection->lesson;
 
         return $this->item($lesson, new LessonTransformer($this->request), 'lesson');
     }
-    public function includeModule(UserSection $userSection): Item
+
+    public function includeModule(UserSection $userSection): Item
     {
         $module = $userSection->module;
 
         return $this->item($module, new ModuleTransformer($this->request), 'module');
     }
-    public function includeSection(UserSection $userSection): Item
+
+    public function includeSection(UserSection $userSection): Item
     {
         $section = $userSection->section;
 
         return $this->item($section, new SectionTransformer($this->request), 'section');
     }
-    public function includeEnrollments(UserSection $userSection): Collection
+
+    public function includeEnrollments(UserSection $userSection): Collection
     {
         $enrollments = $userSection->enrollments;
 

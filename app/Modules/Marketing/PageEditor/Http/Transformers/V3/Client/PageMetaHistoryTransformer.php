@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\Marketing\PageEditor\Http\Transformers\V3\Client;
 
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\Marketing\PageEditor\Entities\PageMetaHistory;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;

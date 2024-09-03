@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowStateTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowVariableTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;

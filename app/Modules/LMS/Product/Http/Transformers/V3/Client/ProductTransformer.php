@@ -21,7 +21,7 @@ use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;

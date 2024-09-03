@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Authentication\Http\Transformers\V3\Client;
 
 use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 
@@ -43,6 +43,6 @@ class TemporaryCodeTransformer extends BaseTransformer
     {
         $user = $temporaryCode->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 }

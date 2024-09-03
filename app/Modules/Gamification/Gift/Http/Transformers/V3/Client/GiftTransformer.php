@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Gift\Entities\Gift;
 use App\Modules\Organization\Http\Transformers\V3\Client\OrganizationTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class GiftTransformer extends BaseTransformer
 {

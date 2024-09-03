@@ -4,7 +4,7 @@ namespace App\Core\Notify\Http\Controllers\API\V3\Client;
 
 use App\Core\Notify\Http\Requests\V3\Client\NotificationUserStoreRequest;
 use App\Core\Notify\Http\Requests\V3\Client\NotificationUserUpdateRequest;
-use App\Core\Notify\Http\Transformers\V3\Client\NotificationUserTransformer;
+use App\Core\Notify\Http\Transformers\V3\Client\NotificationSafeUserTransformer;
 use App\Core\Notify\Repositories\NotificationRecipientRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;

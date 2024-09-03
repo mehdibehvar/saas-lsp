@@ -5,7 +5,7 @@ namespace App\Core\Location\Http\Transformers\V3\Client;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 use App\Core\Location\Entities\Address;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class AddressTransformer extends BaseTransformer
 {
@@ -44,7 +44,7 @@ class AddressTransformer extends BaseTransformer
     {
         $user = $address->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCountry(Address $address): Item

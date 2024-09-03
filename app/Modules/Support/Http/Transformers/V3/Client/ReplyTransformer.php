@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Reply;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
@@ -54,13 +54,15 @@ class ReplyTransformer extends BaseTransformer
 
         return $this->item($replier, new UserTransformer($this->request), 'replier');
     }
-    public function includeTopic(Reply $reply): Item
+
+    public function includeTopic(Reply $reply): Item
     {
         $topic = $reply->topic;
 
         return $this->item($topic, new TopicTransformer($this->request), 'topic');
     }
-    public function includeAttachments(Reply $reply): Collection
+
+    public function includeAttachments(Reply $reply): Collection
     {
         $attachments = $reply->attachments;
 

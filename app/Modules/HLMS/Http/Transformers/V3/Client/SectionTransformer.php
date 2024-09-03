@@ -7,7 +7,7 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\HLMS\Http\Transformers\V3\Client\LessonTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\UserSectionTransformer;
 use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
@@ -61,25 +61,29 @@ class SectionTransformer extends BaseTransformer
 
         return $this->item($lesson, new LessonTransformer($this->request), 'lesson');
     }
-    public function includeCreator(Section $section): Item
+
+    public function includeCreator(Section $section): Item
     {
         $creator = $section->creator;
 
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
-    public function includeUserSections(Section $section): Collection
+
+    public function includeUserSections(Section $section): Collection
     {
         $userSections = $section->userSections;
 
         return $this->collection($userSections, new UserSectionTransformer($this->request), 'userSections');
     }
-    public function includeQuizzes(Section $section): Collection
+
+    public function includeQuizzes(Section $section): Collection
     {
         $quizzes = $section->quizzes;
 
         return $this->collection($quizzes, new QuizTransformer($this->request), 'quizzes');
     }
-    public function includeAttachments(Section $section): Collection
+
+    public function includeAttachments(Section $section): Collection
     {
         $attachments = $section->attachments;
 
