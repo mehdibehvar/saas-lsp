@@ -19,6 +19,8 @@ namespace App\Core\Notify\Providers;
 
 use App\Core\Notify\Services\Notification\Commands\NotificationScanner;
 use App\Core\Notify\Services\Notification\Commands\RetryFailedNotification;
+use App\Core\Notify\Services\SmsCode\Listeners\Handlers\SubmitUserResponseAfterReceivedSmsCode;
+use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\Notify\Strategies\Sms\KavenegarStrategy;
 use App\Core\Notify\Strategies\Sms\SmsIrStrategy;
 use App\Core\Notify\Strategies\Sms\SmsStrategy;
@@ -57,6 +59,7 @@ class NotifyServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Notify/OneTimeOperations'));
+        SmsCodeReceivedHandler::addHandler(SubmitUserResponseAfterReceivedSmsCode::class, 1);
     }
 
     /**

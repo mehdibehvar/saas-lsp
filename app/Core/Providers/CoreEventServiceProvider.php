@@ -51,62 +51,62 @@ use App\Providers\EventServiceProvider;
 class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        AnswerCorrected::class     => [
+        AnswerCorrected::class => [
             UpdateAnswersheet::class,
         ],
-        AnswerStored::class        => [
+        AnswerStored::class => [
             UpdateAnswersheet::class,
         ],
-        RateIsGiven::class         => [
+        RateIsGiven::class => [
             ApplyRateToEntityType::class,
         ],
-        PostCreated::class         => [
+        PostCreated::class => [
             CreateShortLink::class,
         ],
-        PostUpdated::class         => [
-            CreateShortLink::class,
-            UpdateShortLink::class,
-        ],
-        ProductCreated::class      => [
-            CreateShortLink::class
-        ],
-        ProductUpdated::class      => [
-            CreateShortLink::class,
-            UpdateShortLink::class
-        ],
-        CourseCreated::class       => [
-            CreateShortLink::class
-        ],
-        CourseUpdated::class       => [
+        PostUpdated::class => [
             CreateShortLink::class,
             UpdateShortLink::class,
         ],
-        HookCreated::class         => [
+        ProductCreated::class => [
+            CreateShortLink::class,
+        ],
+        ProductUpdated::class => [
+            CreateShortLink::class,
+            UpdateShortLink::class,
+        ],
+        CourseCreated::class => [
+            CreateShortLink::class,
+        ],
+        CourseUpdated::class => [
+            CreateShortLink::class,
+            UpdateShortLink::class,
+        ],
+        HookCreated::class => [
             CreateShortLink::class,
             CreateShortLinkForHookFile::class,
             CreateHookFileCache::class,
         ],
-        HookUpdated::class         => [
+        HookUpdated::class => [
             ForceUpdateShortLink::class,
             CreateShortLinkForHookFile::class,
             UpdateHookFileCache::class,
         ],
         HookDownloadCreated::class => [
-            SendDownloadHookFile::class
+            SendDownloadHookFile::class,
         ],
     ];
 
     protected $observers = [
-        User::class     => [
+        User::class => [
             UserObserver::class,
         ],
-        Answer::class   => [
+        Answer::class => [
             AnswerObserver::class,
         ],
         Question::class => [
             QuestionObserver::class,
         ],
-        Brand::class    => [
+        Brand::class => [
             BrandObserver::class,
         ],
     ];

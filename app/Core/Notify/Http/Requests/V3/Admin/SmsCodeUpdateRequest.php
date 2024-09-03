@@ -17,31 +17,41 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Requests\V3\Admin;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\Notify\Entities\SmsCodeConfig;
+use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Http\Requests\BaseRequest;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Validation\Rule;
 
 class SmsCodeUpdateRequest extends BaseRequest
 {
     public function rules()
     {
+        $lmsProductTable    = (new Product())->getTable();
+        $smsCodeConfigTable = (new SmsCodeConfig())->getTable();
+
         return [
             'code' => [
                 'required',
                 'numeric',
-                Rule::unique('notification_sms_codes', 'code')->ignore($this->id),
+                Rule::unique($smsCodeConfigTable, 'code')
+                    ->ignore($this->id),
             ],
-            'description' => 'nullable|string|max:200',
-            'entity_id'   => 'required|exists:lms_products,id',
-            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
-            'reply_text'  => 'required|string|max:300',
+            'target_event'      => 'required|string|in:' . implode(',', array_column(SmsCodeTargetEvent::cases(), 'value')),
+            'description'       => 'nullable|string|max:200',
+            'entity_id'         => "required|exists:{$lmsProductTable},id",
+            'entity_type'       => "nullable|string|in:{$lmsProductTable}",
+            'reply_text'        => 'required|string|max:300',
+            'user_registration' => 'nullable|in:on',
         ];
     }
 
     public function attributes()
     {
         return [
-            'entity_id' => 'محصول آموزشی',
+            'entity_id'    => 'محصول آموزشی',
+            'reply_text'   => 'متن پاسخ به کاربر',
+            'target_event' => 'اقدام',
         ];
     }
 }

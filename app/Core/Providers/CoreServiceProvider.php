@@ -30,6 +30,7 @@ use App\Core\Media\Providers\MediaServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
 use App\Core\Notify\Services\SmsCode\Commands\CheckSmsCodeCommand;
+use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -41,6 +42,9 @@ use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\SettingModules;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
+use App\Core\ShortLink\Console\UpdateShortLink;
+use App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
@@ -53,8 +57,6 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
-use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
-use App\Core\ShortLink\Console\UpdateShortLink;
 
 class CoreServiceProvider extends ServiceProvider
 {
@@ -122,6 +124,7 @@ class CoreServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
+        SmsCodeReceivedHandler::addHandler(RegisterUserAfterReceivedSmsCode::class, 0);
     }
 
     private function enforceMorphMap(): void

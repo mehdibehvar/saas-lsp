@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\View;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Core\Notify\Repositories\SmsCodeConfigRepository;
 use App\Core\Platform\Contracts\ModuleSettings;
 
@@ -46,10 +47,11 @@ class BPMSSettingModule implements ModuleSettings
             ->latest()
             ->get()
         ;
+        $targetEvents = SmsCodeTargetEvent::cases();
 
         return WebResponse::viewRender(
-            'modules.bpms.content-setting',
-            compact('smsCodes', 'module')
+            'modules.bpms.sms-code-setting._index',
+            compact('smsCodes', 'module', 'targetEvents')
         );
     }
 }

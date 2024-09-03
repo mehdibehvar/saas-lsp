@@ -24,8 +24,10 @@ use App\Core\BPMS\Commands\FetchTaskUserId;
 use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
 use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
 use App\Core\BPMS\Commands\WorkflowExportExcelDeleteCommand;
+use App\Core\BPMS\Listeners\CreateTaskAfterReceivedSmsCode;
 use App\Core\BPMS\View\BPMSSettingModule;
 use App\Core\BPMS\View\DistributionHours;
+use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\Platform\View\SettingModules;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
@@ -60,5 +62,6 @@ class BPMSServiceProvider extends ServiceProvider
         );
 
         SettingModules::addModule('bpms', BPMSSettingModule::class);
+        SmsCodeReceivedHandler::addHandler(CreateTaskAfterReceivedSmsCode::class, 2);
     }
 }

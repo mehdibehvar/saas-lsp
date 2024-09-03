@@ -1,10 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Providers;
 
+use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Modules\LMS\Console\ImportAPA;
 use App\Modules\LMS\Console\ImportAPAEnrollments;
 use App\Modules\LMS\Console\ImportAPAPhones;
+use App\Modules\LMS\Enrollment\Listeners\EnrollLmsProductAfterReceivedSmsCode;
 use App\Modules\LMS\Product\Commands\ProductItemSortCommand;
 use App\Modules\LMS\Product\Commands\ProductItemUpdateDurationCommand;
 use Illuminate\Support\ServiceProvider;
@@ -13,25 +30,23 @@ use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 class LMSServiceProvider extends ServiceProvider
 {
     /**
-     * @var string $moduleName
+     * @var string
      */
     protected $moduleName = 'LMS';
 
     /**
-     * @var string $moduleNameLower
+     * @var string
      */
     protected $moduleNameLower = 'lms';
 
     /**
      * Boot the application events.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         $this->registerTranslations();
         $this->registerConfig();
-//        $this->registerViews();
+        //        $this->registerViews();
         $this->loadMigrations();
 
         $this->commands([
@@ -43,57 +58,29 @@ class LMSServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Product/OneTimeOperations'));
+        SmsCodeReceivedHandler::addHandler(EnrollLmsProductAfterReceivedSmsCode::class, 3);
     }
 
     /**
      * Register the service provider.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         $this->app->register(RouteServiceProvider::class);
         $this->app->register(LMSEventsServiceProvider::class);
     }
 
     /**
-     * Register config.
-     *
-     * @return void
-     */
-    protected function registerConfig()
-    {
-        $configs = [
-            'product' => 'Product/Config/config.php',
-            'enrollment' => 'Enrollment/Config/config.php',
-            'faculty' => 'Faculty/Config/config.php',
-            'qc' => 'QC/Config/config.php',
-        ];
-
-        $this->publishes([
-            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
-        ], 'config');
-
-        foreach ($configs as $name => $path) {
-            $this->mergeConfigFrom(
-                module_path($this->moduleName, $path), $name
-            );
-        }
-    }
-
-    /**
      * Register themes.
-     *
-     * @return void
      */
-    public function registerViews()
+    public function registerViews(): void
     {
         $viewPath = resource_path('themes/modules/' . $this->moduleNameLower);
 
         $sourcePath = module_path($this->moduleName, 'Resources/themes');
 
         $this->publishes([
-            $sourcePath => $viewPath
+            $sourcePath => $viewPath,
         ], ['themes', $this->moduleNameLower . '-module-themes']);
 
         $this->loadViewsFrom(array_merge($this->getPublishableViewPaths(), [$sourcePath]), $this->moduleNameLower);
@@ -101,10 +88,8 @@ class LMSServiceProvider extends ServiceProvider
 
     /**
      * Register translations.
-     *
-     * @return void
      */
-    public function registerTranslations()
+    public function registerTranslations(): void
     {
         $langPath = resource_path('lang/modules/' . $this->moduleNameLower);
 
@@ -127,7 +112,31 @@ class LMSServiceProvider extends ServiceProvider
         return [];
     }
 
-    private function loadMigrations()
+    /**
+     * Register config.
+     */
+    protected function registerConfig(): void
+    {
+        $configs = [
+            'product'    => 'Product/Config/config.php',
+            'enrollment' => 'Enrollment/Config/config.php',
+            'faculty'    => 'Faculty/Config/config.php',
+            'qc'         => 'QC/Config/config.php',
+        ];
+
+        $this->publishes([
+            module_path($this->moduleName, 'Config/config.php') => config_path($this->moduleNameLower . '.php'),
+        ], 'config');
+
+        foreach ($configs as $name => $path) {
+            $this->mergeConfigFrom(
+                module_path($this->moduleName, $path),
+                $name
+            );
+        }
+    }
+
+    private function loadMigrations(): void
     {
         $migrations = [
             'Product/Database/Migrations',
@@ -141,7 +150,6 @@ class LMSServiceProvider extends ServiceProvider
         }
     }
 
-
     private function getPublishableViewPaths(): array
     {
         $paths = [];
@@ -150,6 +158,7 @@ class LMSServiceProvider extends ServiceProvider
                 $paths[] = $path . '/modules/' . $this->moduleNameLower;
             }
         }
+
         return $paths;
     }
 }
