@@ -64,14 +64,14 @@ class TaskTransformer extends BaseTransformer
     {
         $creator = $task->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeOwner(Task $task): Item
     {
         $owner = $task->owner;
 
-        return $this->item($owner, new UserTransformer($this->request), 'owner');
+        return $this->item($owner, new SafeUserTransformer($this->request), 'owner');
     }
 
     public function includeUser(Task $task): Item

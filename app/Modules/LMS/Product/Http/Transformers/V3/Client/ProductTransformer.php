@@ -185,21 +185,21 @@ class ProductTransformer extends BaseTransformer
     {
         $teacherFaculty = $product->teacherFaculty;
 
-        return $this->collection($teacherFaculty, new UserTransformer($this->request), 'teacherFaculty');
+        return $this->collection($teacherFaculty, new SafeUserTransformer($this->request), 'teacherFaculty');
     }
 
     public function includeMentorFaculty(Product $product): Collection
     {
         $mentorFaculty = $product->mentorFaculty;
 
-        return $this->collection($mentorFaculty, new UserTransformer($this->request), 'mentorFaculty');
+        return $this->collection($mentorFaculty, new SafeUserTransformer($this->request), 'mentorFaculty');
     }
 
     public function includeMainTeacherFaculty(Product $product): Item
     {
         $mainTeacherFaculty = $product->mainTeacherFaculty->first();
 
-        return $this->item($mainTeacherFaculty, new UserTransformer($this->request), 'mainTeacherFaculty');
+        return $this->item($mainTeacherFaculty, new SafeUserTransformer($this->request), 'mainTeacherFaculty');
     }
 
     public function includeProductGifts(Product $product): Collection

@@ -56,7 +56,7 @@ class GiftTransformer extends BaseTransformer
     {
         $creator = $gift->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
 }

@@ -71,21 +71,21 @@ class UserUnitTransformer extends BaseTransformer
     {
         $actor = $userUnit->actor;
 
-        return $this->item($actor, new UserTransformer($this->request), 'actor');
+        return $this->item($actor, new SafeUserTransformer($this->request), 'actor');
     }
 
     public function includeFrom(UserUnit $userUnit): Item
     {
         $from = $userUnit->from;
 
-        return $this->item($from, new UserTransformer($this->request), 'from');
+        return $this->item($from, new SafeUserTransformer($this->request), 'from');
     }
 
     public function includeTo(UserUnit $userUnit): Item
     {
         $to = $userUnit->to;
 
-        return $this->item($to, new UserTransformer($this->request), 'to');
+        return $this->item($to, new SafeUserTransformer($this->request), 'to');
     }
 
 }

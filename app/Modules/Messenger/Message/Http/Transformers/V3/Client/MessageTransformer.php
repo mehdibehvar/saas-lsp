@@ -90,7 +90,7 @@ class MessageTransformer extends BaseTransformer
     {
         $sender = $message->sender;
 
-        return $this->item($sender, new UserTransformer($this->request), 'sender');
+        return $this->item($sender, new SafeUserTransformer($this->request), 'sender');
     }
 
     public function includeConversation(Message $message): Item

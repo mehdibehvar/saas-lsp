@@ -84,7 +84,7 @@ class AccountingDocumentTransformer extends BaseTransformer
     {
         $creator = $accountingDocument->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeEntity(AccountingDocument $accountingDocument): Item

@@ -71,7 +71,7 @@ class ModuleTransformer extends BaseTransformer
     {
         $creator = $module->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeLogs(Module $module): Collection

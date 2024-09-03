@@ -50,7 +50,7 @@ class ReportTransformer extends BaseTransformer
     {
         $reportBy = $report->reportBy;
 
-        return $this->item($reportBy, new UserTransformer($this->request), 'reportBy');
+        return $this->item($reportBy, new SafeUserTransformer($this->request), 'reportBy');
     }
 
 }

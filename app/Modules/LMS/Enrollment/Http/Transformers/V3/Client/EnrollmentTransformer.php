@@ -116,14 +116,14 @@ class EnrollmentTransformer extends BaseTransformer
     {
         $creator = $enrollment->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeAffiliateAgent(Enrollment $enrollment): Item
     {
         $affiliateAgent = $enrollment->affiliateAgent;
 
-        return $this->item($affiliateAgent, new UserTransformer($this->request), 'affiliateAgent');
+        return $this->item($affiliateAgent, new SafeUserTransformer($this->request), 'affiliateAgent');
     }
 
     public function includeEnrollmentLogs(Enrollment $enrollment): Collection

@@ -54,7 +54,7 @@ class OrderTransformer extends BaseTransformer
 
     public function includeUser(Order $order): Item
     {
-        return $this->item($order->user, new UserTransformer($this->request));
+        return $this->item($order->user, new SafeUserTransformer($this->request));
     }
 
     public function includeStatus(Order $order): Item

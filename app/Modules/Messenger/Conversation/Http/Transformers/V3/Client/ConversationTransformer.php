@@ -44,21 +44,21 @@ class ConversationTransformer extends BaseTransformer
     {
         $users = $conversation->users;
 
-        return $this->collection($users, new UserTransformer($this->request), 'users');
+        return $this->collection($users, new SafeUserTransformer($this->request), 'users');
     }
 
     public function includeActiveUsers(Conversation $conversation): Collection
     {
         $activeUsers = $conversation->activeUsers;
 
-        return $this->collection($activeUsers, new UserTransformer($this->request), 'activeUsers');
+        return $this->collection($activeUsers, new SafeUserTransformer($this->request), 'activeUsers');
     }
 
     public function includeCreator(Conversation $conversation): Item
     {
         $creator = $conversation->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeMessages(Conversation $conversation): Collection

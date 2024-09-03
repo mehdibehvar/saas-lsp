@@ -52,9 +52,9 @@ class BankAccountTransformer extends BaseTransformer
 
     public function includeUser(BankAccount $bankAccount): Item
     {
-        $user = $bankAccou($user, new SafeUserTransformer(
+        $user = $bankAccount->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
 }

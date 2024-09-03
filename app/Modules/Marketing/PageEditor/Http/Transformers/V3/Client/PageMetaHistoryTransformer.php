@@ -43,6 +43,6 @@ class PageMetaHistoryTransformer extends BaseTransformer
     {
         $creator = $pageMetaHistory->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 }
