@@ -37,7 +37,7 @@
         @if(!is_null($task->description))
             <p class="paragraph">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
         @endif
-        <div class="d-flex align-items-center justify-content-end gap-2">
+        <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
                 <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
                 <i class="si-call-calling-r"></i>
@@ -45,12 +45,15 @@
                     <img src="{{ $task->current_success_probability->toImage() }}" alt="{{ $task->current_success_probability->toPersian() }}">
                 @endif
             </div>
-            <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
-                @if($task->priority->isEmergency())
-                    <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
-                @endif
-                {{ $task->priority->toPersian() }}
-            </small>
+                <div class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                    @if($task->priority->isEmergency())
+                        <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
+                    @endif
+                    {{ $task->priority->toPersian() }}
+                    @if($task->entity)
+                        <span class="pe-1">{{ summary_nice_price($task->entity->price) }}</span>
+                    @endif
+                </div>
         </div>
     </div>
     <small class="footer subtitle sm">
