@@ -1,22 +1,24 @@
 <template>
-  <apexchart :height="data.chart.height"
-             :options="data"
-             :series="data.series"
-             v-if="data.chart && data.chart.height"></apexchart>
+  <apexchart
+    :height="data.chart.height"
+    :options="data"
+    :series="data.series"
+    v-if="data.chart && data.chart.height"
+  ></apexchart>
 </template>
 
 <script>
-import VueApexCharts from "vue3-apexcharts";
+import VueApexCharts from 'vue3-apexcharts';
 
 export default {
   name: 'Chart',
   components: {
-    "apexchart": VueApexCharts
+    apexchart: VueApexCharts,
   },
   props: {
-    data: Object
+    data: Object,
   },
-}
+};
 </script>
 
 <style>
@@ -28,7 +30,8 @@ export default {
   direction: rtl !important;
 }
 
-.apexcharts-yaxis, .apexcharts-yaxis-texts-g {
+.apexcharts-yaxis,
+.apexcharts-yaxis-texts-g {
   direction: ltr !important;
 }
 
@@ -49,7 +52,8 @@ export default {
   margin-left: 10px !important;
 }
 
-.apexcharts-tooltip-series-group.apexcharts-active, .apexcharts-tooltip-series-group:last-child {
+.apexcharts-tooltip-series-group.apexcharts-active,
+.apexcharts-tooltip-series-group:last-child {
   padding-bottom: 0 !important;
 }
 </style>

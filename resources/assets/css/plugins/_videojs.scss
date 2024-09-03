@@ -1,21 +1,22 @@
 .video-js {
-    .vjs-big-play-button {
-        height: calc(var(--base-gutter) * 5) !important;
-        width: calc(var(--base-gutter) * 5) !important;
-        border-radius: 50% !important;
-        margin-top: calc(var(--base-gutter) * 2.5 * -1) !important;
-        margin-left: calc(var(--base-gutter) * 2.5 * -1) !important;
-    }
-    .vjs-big-play-button .vjs-icon-placeholder:before{
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: calc(var(--base-gutter) * 2.5);
-    }
-    .vjs-play-progress:before, .vjs-slider-horizontal .vjs-volume-level:before {
-        top: 0 !important;
-    }
-    .vjs-playback-rate .vjs-menu {
-        width: 6em;
-    }
+  .vjs-big-play-button {
+    height: calc(var(--base-gutter) * 5) !important;
+    width: calc(var(--base-gutter) * 5) !important;
+    border-radius: 50% !important;
+    margin-top: calc(var(--base-gutter) * 2.5 * -1) !important;
+    margin-left: calc(var(--base-gutter) * 2.5 * -1) !important;
+  }
+  .vjs-big-play-button .vjs-icon-placeholder:before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--base-gutter) * 2.5);
+  }
+  .vjs-play-progress:before,
+  .vjs-slider-horizontal .vjs-volume-level:before {
+    top: 0 !important;
+  }
+  .vjs-playback-rate .vjs-menu {
+    width: 6em;
+  }
 }

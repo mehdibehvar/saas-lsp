@@ -14,13 +14,13 @@ import ErrorMsg from "./common/ErrorMsg.vue";
 import '@assets/css/panel-auth.scss';
 
 defineComponent({
-    components: {
-        Loading,
-        OtpCard,
-    },
+  components: {
+    Loading,
+    OtpCard,
+  },
 });
 const props = defineProps({
-    apiKey: String,
+  apiKey: String,
 });
 const authStore = useAuthStore();
 
@@ -29,14 +29,14 @@ const isLoading = ref(false);
 const showErrorMsg = ref(false);
 const currentVerifideField = ref('');
 const authSetting = ref({
-    registrationFields: {},
-    OTP: {
-        enable: true,
-        codeLen: 6
-    }
+  registrationFields: {},
+  OTP: {
+    enable: true,
+    codeLen: 6,
+  },
 });
 const userInfo = ref(null);
-const currentCard = ref("onboarding_card");
+const currentCard = ref('onboarding_card');
 
 const getAuthSetting = async () => {
     try {
@@ -58,53 +58,64 @@ const getAuthSetting = async () => {
 };
 
 const setCurrentCard = (data) => {
-    currentCard.value = data.cardName;
-    console.log(data);
+  currentCard.value = data.cardName;
+  console.log(data);
 
-    if (data.verifideField) {
-        currentVerifideField.value = data.verifideField;
-    }
-    if (data.uniqueKey) {
-        authStore.setUniqueKey(data.uniqueKey);
-    }
-}
+  if (data.verifideField) {
+    currentVerifideField.value = data.verifideField;
+  }
+  if (data.uniqueKey) {
+    authStore.setUniqueKey(data.uniqueKey);
+  }
+};
 
 onBeforeMount(() => {
-    getAuthSetting();
-})
-
+  getAuthSetting();
+});
 </script>
 
 <template>
-    <div class="container on-boarding-page">
-        <div class="row justify-content-center">
-            <div class="col-xl-6 col-lg-7 col-md-9">
-                <div class="card">
-                    <div class="card-info flex-row justify-content-center">
-                        <a class="item right active">
-                            <div class="text d-flex">
-                                <span class="title">تکمیل اطلاعات</span>
-                            </div>
-                        </a>
-                    </div>
-                    <ErrorMsg v-if="showErrorMsg"></ErrorMsg>
+  <div class="container on-boarding-page">
+    <div class="row justify-content-center">
+      <div class="col-xl-6 col-lg-7 col-md-9">
+        <div class="card">
+          <div class="card-info flex-row justify-content-center">
+            <a class="item right active">
+              <div class="text d-flex">
+                <span class="title">تکمیل اطلاعات</span>
+              </div>
+            </a>
+          </div>
+          <ErrorMsg v-if="showErrorMsg"></ErrorMsg>
 
-                    <!-- /////onboarding card -->
-                    <div v-else class="content pt-0">
-                        <Loading v-model:active="isLoading" :can-cancel="false" :is-full-page="true"
-                            :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
-                        <div v-if="!isLoading">
-                            <OnboardingForm v-show="currentCard === 'onboarding_card'" :apiKey="apiKey"
-                                :userInfo="userInfo" @goToCard="setCurrentCard"
-                                :registrationFields="authSetting.registrationFields"
-                                :currentVerifideField="currentVerifideField" />
-                            <OtpCard prevCard="onboarding_card" v-if="currentCard === 'otpCard'"
-                                @goToCard="setCurrentCard">
-                            </OtpCard>
-                        </div>
-                    </div>
-                </div>
+          <!-- /////onboarding card -->
+          <div v-else class="content pt-0">
+            <Loading
+              v-model:active="isLoading"
+              :can-cancel="false"
+              :is-full-page="true"
+              :backgroundColor="'var(--primary)'"
+              :color="'var(--primary)'"
+            />
+            <div v-if="!isLoading">
+              <OnboardingForm
+                v-show="currentCard === 'onboarding_card'"
+                :apiKey="apiKey"
+                :userInfo="userInfo"
+                @goToCard="setCurrentCard"
+                :registrationFields="authSetting.registrationFields"
+                :currentVerifideField="currentVerifideField"
+              />
+              <OtpCard
+                prevCard="onboarding_card"
+                v-if="currentCard === 'otpCard'"
+                @goToCard="setCurrentCard"
+              >
+              </OtpCard>
             </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </template>

@@ -1,6 +1,5 @@
 .card {
   &-info {
-
     .item,
     .tab {
       padding: 14px;
@@ -31,9 +30,7 @@
 }
 
 .list-row {
-  >.content {
-
-
+  > .content {
     .title,
     .title.md {
       font-size: 15px;
@@ -72,7 +69,7 @@
     }
   }
 
-  &.type-text>.content .options {
+  &.type-text > .content .options {
     margin-top: 8px;
   }
 
@@ -100,5 +97,4 @@
       }
     }
   }
-
 }

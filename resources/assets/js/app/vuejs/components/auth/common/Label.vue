@@ -1,15 +1,11 @@
 <script setup>
-import { defineProps } from "vue";
-
+import { defineProps } from 'vue';
 
 const props = defineProps({
-    text: String,
-    className: String,
-    iconClass: String
+  text: String,
+  className: String,
+  iconClass: String,
 });
-
-
-
 </script>
 
 <template>

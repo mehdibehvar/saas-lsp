@@ -11,9 +11,9 @@ import { authApi } from "../../../utilities/apiPath.js";
 import OtpFields from "./common/OtpFields.vue";
 
 const props = defineProps({
-    cardName: String,
-    prevCard: String,
-    clientUrl: String,
+  cardName: String,
+  prevCard: String,
+  clientUrl: String,
 });
 const { uniqueKey } = useAuthStore();
 const reSendTokenBtnRef = ref(null);
@@ -21,11 +21,11 @@ const code = ref('');
 const submitBtnRef = ref(null);
 
 defineComponent({
-    components: {
-        Button,
-    },
+  components: {
+    Button,
+  },
 });
-const emit = defineEmits(["goToCard"]);
+const emit = defineEmits(['goToCard']);
 const goToCard = (cardName, uniqueKey) => {
     emit("goToCard", { cardName, uniqueKey });
 }

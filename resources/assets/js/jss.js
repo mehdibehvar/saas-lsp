@@ -1,10 +1,13 @@
-$ = window.jQuery || window.$
+$ = window.jQuery || window.$;
 
-import { toFaNumber as toFaNumberI, toEnNumber as toEnNumberI } from './app/number-formatters.js';
-import {Utils as UtilsI} from './app/utils.js';
+import {
+  toFaNumber as toFaNumberI,
+  toEnNumber as toEnNumberI,
+} from './app/number-formatters.js';
+import { Utils as UtilsI } from './app/utils.js';
 import { GalleryUtils } from './app/gallery-utils.js';
 import { addClass, removeClass, toggleClass } from './app/class-helpers.js';
-import { setQueryParam } from "./app/utilities/query-params";
+import { setQueryParam } from './app/utilities/query-params';
 import { startDisableTimer } from './app/utilities/btn-disable-timer.js';
 import { showModalWithIframe } from './app/utilities/show-modal-with-iframe.js';
 
@@ -79,5 +82,5 @@ window.Utils = UtilsI;
 window.GalleryUtils = GalleryUtils;
 window.toggleClass = toggleClass;
 window.setQueryParam = setQueryParam;
-window.startDisableTimer=startDisableTimer;
-window.showModalWithIframe=showModalWithIframe;
+window.startDisableTimer = startDisableTimer;
+window.showModalWithIframe = showModalWithIframe;

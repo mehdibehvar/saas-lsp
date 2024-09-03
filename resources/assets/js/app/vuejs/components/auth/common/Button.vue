@@ -1,21 +1,21 @@
 <script setup>
-import { defineProps, defineEmits } from "vue";
+import { defineProps, defineEmits } from 'vue';
 
 const props = defineProps({
-    text: String,
-    className: String,
-    iconClass: String,
-    notBtn: Boolean, // Ensure this is a Boolean type
-    type: {
-        type: String,
-        default: 'button'
-    }
+  text: String,
+  className: String,
+  iconClass: String,
+  notBtn: Boolean, // Ensure this is a Boolean type
+  type: {
+    type: String,
+    default: 'button',
+  },
 });
 
-const emit = defineEmits(["handleClick"]);
+const emit = defineEmits(['handleClick']);
 const handleClick = () => {
-    emit("handleClick");
-}
+  emit('handleClick');
+};
 </script>
 
 <template>

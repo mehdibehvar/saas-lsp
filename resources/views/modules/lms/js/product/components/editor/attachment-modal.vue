@@ -4,45 +4,40 @@ import LmsProductItemUploader from '../../../../../../components/vue/uploader/Lm
 
 const props = defineProps({
   field: Object,
-  uploadTypes:Object
+  uploadTypes: Object,
 });
 const emit = defineEmits(['update:show']);
 const fieldId = ref(props.field.id);
 
 const handleCloseModal = () => {
-emit('update:show', false);
+  emit('update:show', false);
 };
-
-
 </script>
 
-  <template>
-    <div class="modal lg stable show" id="attachment-modal">
-      <div class="card" id="item_attachments_frm">
-        <div class="header text-primary">
-          <i class="icon si-paperclip-r"></i>
-          <span class="truncate">
-            پیوست ها:
-            <span class="text-secondary">{{ props.field.title }}</span>
-          </span>
-          <i class="close icon si-cross-r" @click="handleCloseModal"></i>
-        </div>
-        <div>
-          <div class="row">
-            <LmsProductItemUploader
-              :uploadTypes="uploadTypes"
-              :field="props.field"
-              clearMedia="0"
-              :hasUploadBtn="true"
-              entityType="lms_product_items"
-              :entityId="fieldId.toString()"
-              :upload-stream="true"
-            />
-          </div>
+<template>
+  <div class="modal lg stable show" id="attachment-modal">
+    <div class="card" id="item_attachments_frm">
+      <div class="header text-primary">
+        <i class="icon si-paperclip-r"></i>
+        <span class="truncate">
+          پیوست ها:
+          <span class="text-secondary">{{ props.field.title }}</span>
+        </span>
+        <i class="close icon si-cross-r" @click="handleCloseModal"></i>
+      </div>
+      <div>
+        <div class="row">
+          <LmsProductItemUploader
+            :uploadTypes="uploadTypes"
+            :field="props.field"
+            clearMedia="0"
+            :hasUploadBtn="true"
+            entityType="lms_product_items"
+            :entityId="fieldId.toString()"
+            :upload-stream="true"
+          />
         </div>
       </div>
     </div>
-  </template>
-
-
-
+  </div>
+</template>

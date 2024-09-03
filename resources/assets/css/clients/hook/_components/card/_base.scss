@@ -1,76 +1,78 @@
-.#{$subClass}card,.#{$subClass}card-body{
-    display: -webkit-flex;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    &.#{$subClass}gap-md{
-        gap: 45px;
-    }
-    &.#{$subClass}gap-sm{
-        gap: 6px;
-    }
-    &.#{$subClass}inline{
-        border-radius: var(--#{$subClass}radius-sm);
-        --px: 24px;
-        --py: 24px;
-        flex-direction: row;
-        align-items: center;
-        gap: 34px;
-        overflow: hidden;
-    }
+.#{$subClass}card,
+.#{$subClass}card-body {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  &.#{$subClass}gap-md {
+    gap: 45px;
+  }
+  &.#{$subClass}gap-sm {
+    gap: 6px;
+  }
+  &.#{$subClass}inline {
+    border-radius: var(--#{$subClass}radius-sm);
+    --px: 24px;
+    --py: 24px;
+    flex-direction: row;
+    align-items: center;
+    gap: 34px;
+    overflow: hidden;
+  }
 }
-.#{$subClass}card{
-    background-color: white;
-    border-radius: var(--#{$subClass}radius-lg);
+.#{$subClass}card {
+  background-color: white;
+  border-radius: var(--#{$subClass}radius-lg);
+  --px: 60px;
+  --py: 60px;
+  padding: var(--py) var(--px);
+  position: relative;
+  @include shadow;
+  .magnet-bottom {
+    margin: calc((var(--py) * 0.5)) 0 calc((var(--py) + 40px) * -1);
+  }
+  &.position-relative {
+    position: relative;
+  }
+  &.#{$subClass}p-sm {
     --px: 60px;
     --py: 60px;
-    padding: var(--py) var(--px);
-    position: relative;
-    @include shadow;
-    .magnet-bottom{
-        margin: calc((var(--py) * .5)) 0 calc((var(--py) + 40px)  * -1)
+  }
+  &.#{$subClass}bordered {
+    border: solid 1px var(--secondary-5);
+  }
+  .#{$subClass}banner {
+    width: 100%;
+    border-radius: var(--#{$subClass}radius-md);
+    &.#{$subClass}sm {
+      width: 160px;
+      border-radius: var(--#{$subClass}radius-xs);
     }
-    &.position-relative{
-        position: relative;
+  }
+  &.#{$subClass}theme {
+    border: none;
+    &:before,
+    &:after {
+      position: absolute;
+      content: '';
+      z-index: 0;
+      background: var(--ls-client-hook--color-primary);
     }
-    &.#{$subClass}p-sm{
-        --px: 60px;
-        --py: 60px;
+    &:before {
+      inset: 0;
+      opacity: 0.1;
     }
-    &.#{$subClass}bordered{
-        border: solid 1px var(--secondary-5)
+    &:after {
+      opacity: 0.4;
+      height: 7px;
+      left: 0;
+      right: 0;
+      bottom: 0;
     }
-    .#{$subClass}banner{
-        width: 100%;
-        border-radius: var(--#{$subClass}radius-md);
-        &.#{$subClass}sm{
-            width: 160px;
-            border-radius: var(--#{$subClass}radius-xs);
-        }
+    > * {
+      position: relative;
+      z-index: 1;
     }
-    &.#{$subClass}theme{
-        border: none;
-        &:before, &:after{
-            position: absolute;
-            content: '';
-            z-index: 0;
-            background: var(--ls-client-hook--color-primary);
-        }
-        &:before{
-            inset: 0;
-            opacity: .1;
-        }
-        &:after{
-            opacity: .4;
-            height: 7px;
-            left: 0;
-            right: 0;
-            bottom: 0;
-        }
-        > * {
-            position: relative;
-            z-index: 1;
-        }
-    }
+  }
 }

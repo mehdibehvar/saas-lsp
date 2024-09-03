@@ -1,8 +1,9 @@
 //IranSans
 @font-face {
   font-family: 'ahang';
-  src: url('../font/ahang/ahang.woff') format('woff-variations'),
-  url('../font/ahang/ahang.woff') format('woff');
+  src:
+    url('../font/ahang/ahang.woff') format('woff-variations'),
+    url('../font/ahang/ahang.woff') format('woff');
   font-weight: 100 900;
   font-display: fallback;
 }

@@ -4,7 +4,6 @@ import { onMounted, ref } from 'vue';
 import { useAuthManagment } from '../useAuthManagment';
 import { useAuthStore } from '../../../stores/authStore';
 
-
 const props = defineProps({
     fieldName: String,
     type: String,
@@ -30,17 +29,18 @@ const props = defineProps({
 const { uniqueKey } = useAuthStore();
 const showPass = ref('si-eye-r');
 const fieldValInit = uniqueKey;
-const fieldVal = ref(fieldValInit)
+const fieldVal = ref(fieldValInit);
 const sendTokenBtnRef = ref(null);
 const inputRef = ref(null);
 const authField = ref(null);
 const handleShowPass = () => {
-    showPass.value = showPass.value === 'si-eye-r' ? 'si-eye-slash-r' : 'si-eye-r'
-}
-const emit = defineEmits(["goToRetrive"]);
+  showPass.value =
+    showPass.value === 'si-eye-r' ? 'si-eye-slash-r' : 'si-eye-r';
+};
+const emit = defineEmits(['goToRetrive']);
 const goToCard = (cardName, uniqueKey) => {
-    emit("goToRetrive", { cardName, uniqueKey });
-}
+  emit('goToRetrive', { cardName, uniqueKey });
+};
 const { sendToken } = useAuthManagment('', '', sendTokenBtnRef, goToCard);
 
 const handleGoToRetriveCard = () => {

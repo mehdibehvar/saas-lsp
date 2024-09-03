@@ -1,32 +1,41 @@
 <script setup>
-import { defineProps, ref, defineComponent, computed, onMounted, watch } from "vue";
+import {
+  defineProps,
+  ref,
+  defineComponent,
+  computed,
+  onMounted,
+  watch,
+} from 'vue';
 import { Form, Field, ErrorMessage } from 'vee-validate';
-import { authApi, publicApi } from "../../../utilities/apiPath.js";
-import { get, post, put } from "../../../utilities/httpClient/httpClient.js";
-import { endLoading, startLoading } from "../../../utilities/loading.js";
+import { authApi, publicApi } from '../../../utilities/apiPath.js';
+import { get, post, put } from '../../../utilities/httpClient/httpClient.js';
+import { endLoading, startLoading } from '../../../utilities/loading.js';
 import DatePicker from 'vue3-persian-datetime-picker';
-import { createFieldsValidationSchema } from "./createValidation.js";
-import AutoComplete from "primevue/autocomplete";
-import { useOnboardingManagment } from "./useOnboardingManagment.js";
-import { URLS } from "./useAuth.js";
-import InputGroup from "./common/InputGroup.vue";
+import { createFieldsValidationSchema } from './createValidation.js';
+import AutoComplete from 'primevue/autocomplete';
+import { useOnboardingManagment } from './useOnboardingManagment.js';
+import { URLS } from './useAuth.js';
+import InputGroup from './common/InputGroup.vue';
 
 defineComponent({
-    components: {
-        DatePicker, AutoComplete,InputGroup
-    }
+  components: {
+    DatePicker,
+    AutoComplete,
+    InputGroup,
+  },
 });
 const props = defineProps({
-    registrationFields: Object,
-    userInfo: Object,
-    apiKey: String,
-    currentVerifideField: String
+  registrationFields: Object,
+  userInfo: Object,
+  apiKey: String,
+  currentVerifideField: String,
 });
 
-const emit = defineEmits(["goToCard"]);
+const emit = defineEmits(['goToCard']);
 
 const goToCard = (cardName, uniqueKey) => {
-    emit("goToCard", { cardName, uniqueKey });
+  emit('goToCard', { cardName, uniqueKey });
 };
 const schema = createFieldsValidationSchema(props.registrationFields);
 const submitBtnRef = ref(null);
@@ -49,82 +58,84 @@ const shouldShowField = computed(() => field => !excludedFields.includes(field.n
 const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment(props.apiKey);
 
 const handleAvatarChange = async (event) => {
-    file.value = event.target.files[0];
-    if (file.value) {
-        await handleUploadFile(file.value, props.userInfo.id, 'users');
-        resetFileInput()
-    }
+  file.value = event.target.files[0];
+  if (file.value) {
+    await handleUploadFile(file.value, props.userInfo.id, 'users');
+    resetFileInput();
+  }
 };
 const resetFileInput = () => {
-    if (fileInput.value) {
-        fileInput.value.value = '';
-    }
+  if (fileInput.value) {
+    fileInput.value.value = '';
+  }
 };
 const handleSubmitForm = async (values, actions) => {
-    try {
-        startLoading(submitBtnRef.value);
-        const response = await put(authApi.ONBOARDING, values);
-        if (response.status) {
-            endLoading(submitBtnRef.value);
-            toast(response.message.text);
-            let redirectPath = response.result.redirect_path;
-            if (redirectPath == undefined) {
-                redirectPath = URLS.APP_URL;
-            }
-            window.location.href = `${redirectPath}`;
-        } else {
-            endLoading(submitBtnRef.value);
-            toast(response.message.text, "danger");
-            response.errors.forEach(error => {
-                actions.setFieldError(error.field, error.message)
-            });
-        }
-    } catch (error) {
-        console.log(error);
+  try {
+    startLoading(submitBtnRef.value);
+    const response = await put(authApi.ONBOARDING, values);
+    if (response.status) {
+      endLoading(submitBtnRef.value);
+      toast(response.message.text);
+      let redirectPath = response.result.redirect_path;
+      if (redirectPath == undefined) {
+        redirectPath = URLS.APP_URL;
+      }
+      window.location.href = `${redirectPath}`;
+    } else {
+      endLoading(submitBtnRef.value);
+      toast(response.message.text, 'danger');
+      response.errors.forEach((error) => {
+        actions.setFieldError(error.field, error.message);
+      });
     }
+  } catch (error) {
+    console.log(error);
+  }
 };
 const sendToken = async (uniqueKey) => {
-    const unique_key = uniqueKey;
-    try {
-        const response = await post(authApi.SENDTOKEN, { unique_key });
-        if (response.status) {
-            endLoading(confirmEmailBtn.value);
-            endLoading(confirmMobileBtn.value);
-            toast("کد ارسال شد");
-            goToCard('otpCard', unique_key);
-        } else {
-            endLoading(confirmEmailBtn.value);
-            endLoading(confirmMobileBtn.value);
-            toast(response.message.text, "danger");
-        }
-    } catch (error) {
-        console.log(error);
+  const unique_key = uniqueKey;
+  try {
+    const response = await post(authApi.SENDTOKEN, { unique_key });
+    if (response.status) {
+      endLoading(confirmEmailBtn.value);
+      endLoading(confirmMobileBtn.value);
+      toast('کد ارسال شد');
+      goToCard('otpCard', unique_key);
+    } else {
+      endLoading(confirmEmailBtn.value);
+      endLoading(confirmMobileBtn.value);
+      toast(response.message.text, 'danger');
     }
+  } catch (error) {
+    console.log(error);
+  }
 };
 const handleConfirmMobile = (e) => {
-    e.preventDefault();
-    startLoading(confirmMobileBtn.value);
-    sendToken(mobile.value);
+  e.preventDefault();
+  startLoading(confirmMobileBtn.value);
+  sendToken(mobile.value);
 };
 const handleConfirmEmail = (e) => {
-    e.preventDefault();
-    startLoading(confirmEmailBtn.value);
-    sendToken(email.value);
+  e.preventDefault();
+  startLoading(confirmEmailBtn.value);
+  sendToken(email.value);
 };
 const searchCities = async (event) => {
-    try {
-        const response = await get(publicApi.GETCITIES, { params: { s: event.query } });
-        if (response.success) {
-            citiesList.value = response.data.data.data;
-            cities.value = response.data.data.data.map(item => {
-                return item.value;
-            });
-        } else {
-            toast('خطا', 'danger');
-        }
-    } catch (error) {
-        console.error(error);
+  try {
+    const response = await get(publicApi.GETCITIES, {
+      params: { s: event.query },
+    });
+    if (response.success) {
+      citiesList.value = response.data.data.data;
+      cities.value = response.data.data.data.map((item) => {
+        return item.value;
+      });
+    } else {
+      toast('خطا', 'danger');
     }
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 onMounted(() => {
@@ -141,18 +152,21 @@ onMounted(() => {
     }
 });
 watch(selectedCity, (newCity) => {
-    if (newCity) {
-        const c = citiesList.value.find((c) => c.value == newCity);
-        cityCode.value = c ? c.key : undefined;
-    }
+  if (newCity) {
+    const c = citiesList.value.find((c) => c.value == newCity);
+    cityCode.value = c ? c.key : undefined;
+  }
 });
-watch(() => props.currentVerifideField, (newVal) => {
+watch(
+  () => props.currentVerifideField,
+  (newVal) => {
     if (newVal === email.value) {
-        isEmailVerified.value = true;
+      isEmailVerified.value = true;
     } else if (newVal === mobile.value) {
-        isMobileVerified.value = true;
+      isMobileVerified.value = true;
     }
-});
+  },
+);
 </script>
 
 <template>

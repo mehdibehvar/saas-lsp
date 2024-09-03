@@ -1,12 +1,13 @@
-.line-separator,.line-separator > * {
+.line-separator,
+.line-separator > * {
   position: relative;
-  &:before{
+  &:before {
     position: absolute;
     content: '';
     border-radius: 4px;
   }
 }
-.line-separator{
+.line-separator {
   display: -webkit-flex;
   display: flex;
   align-items: center;
@@ -17,31 +18,32 @@
   margin: calc(var(--base-gutter) * 4) 0 calc(var(--base-gutter) * 1.5);
   height: 51px;
   border-bottom: dashed 2px var(--line-separator-border);
-    color: var(--line-separator-color);
-  &.first{
+  color: var(--line-separator-color);
+  &.first {
     margin-top: calc(var(--base-gutter) * 1.5);
   }
-  &.empty{
+  &.empty {
     height: inherit;
     padding: 0;
   }
-  &.primary{
+  &.primary {
     border-bottom-color: var(--primary-30);
   }
-  &.secondary{
+  &.secondary {
     border-bottom-color: var(--secondary-30);
   }
-  &.mt-xl{
+  &.mt-xl {
     margin-top: calc(var(--base-gutter) * 8);
   }
-  &.mt-sm{
+  &.mt-sm {
     margin-top: calc(var(--base-gutter) * 2);
   }
-  &.transparent{
+  &.transparent {
     padding-bottom: 0;
   }
-  &.transparent, &.transparent > *{
-    &:before{
+  &.transparent,
+  &.transparent > * {
+    &:before {
       display: none;
     }
   }

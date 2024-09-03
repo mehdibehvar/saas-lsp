@@ -1,6 +1,9 @@
 <template>
   <div class="sticky-action position-relative mx-3 bottom-end" ref="filterBox">
-    <button class="action-btn btn-circle sm si-filter-2 shadow-none" @click="showFilterBox"></button>
+    <button
+      class="action-btn btn-circle sm si-filter-2 shadow-none"
+      @click="showFilterBox"
+    ></button>
     <div class="action-content card show">
       <div class="card-info">
         <div class="tab active">
@@ -11,16 +14,49 @@
         <form>
           <div class="d-flex flex-column gap-1">
             <div class="input-group sm">
-              <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                <input type="radio" name="period" value="day" v-model="period"> روزانه
+              <label
+                class="bg-transparent flex-grow-1 min-w-fit cursor-pointer"
+              >
+                <input
+                  type="radio"
+                  name="period"
+                  value="day"
+                  v-model="period"
+                />
+                روزانه
               </label>
-              <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-                <input type="radio" name="period" value="month" v-model="period"> ماهانه
+              <label
+                class="bg-transparent flex-grow-1 min-w-fit cursor-pointer"
+              >
+                <input
+                  type="radio"
+                  name="period"
+                  value="month"
+                  v-model="period"
+                />
+                ماهانه
               </label>
             </div>
-            <input  ref="startdatepicker" type="text" name="start_date" class="datepicker-vue sm ltr text-center" placeholder="تاریخ شروع">
-            <input ref="enddatepicker" type="text" name="end_date" class="datepicker-vue sm ltr text-center" placeholder="تاریخ پایان">
-            <button class="btn-primary sm w-100 mt-3" @click.stop.prevent="applyFilters">نمایش اطلاعات</button>
+            <input
+              ref="startdatepicker"
+              type="text"
+              name="start_date"
+              class="datepicker-vue sm ltr text-center"
+              placeholder="تاریخ شروع"
+            />
+            <input
+              ref="enddatepicker"
+              type="text"
+              name="end_date"
+              class="datepicker-vue sm ltr text-center"
+              placeholder="تاریخ پایان"
+            />
+            <button
+              class="btn-primary sm w-100 mt-3"
+              @click.stop.prevent="applyFilters"
+            >
+              نمایش اطلاعات
+            </button>
           </div>
         </form>
       </div>
@@ -36,29 +72,36 @@ export default {
   data() {
     return {
       period: 'day',
-    }
+    };
   },
   methods: {
     showFilterBox() {
-      this.$refs.filterBox.classList.toggle('show')
-        initDatepicker();
+      this.$refs.filterBox.classList.toggle('show');
+      initDatepicker();
     },
     applyFilters() {
-      let filters = {}
+      let filters = {};
 
       if (this.period) {
         Object.assign(filters, { period: this.period });
       }
       if (this.$refs.startdatepicker.attributes.hasOwnProperty('data-gdate')) {
-        Object.assign(filters, { start_date: this.$refs.startdatepicker.attributes.getNamedItem('data-gdate').value });
+        Object.assign(filters, {
+          start_date:
+            this.$refs.startdatepicker.attributes.getNamedItem('data-gdate')
+              .value,
+        });
       }
       if (this.$refs.enddatepicker.attributes.hasOwnProperty('data-gdate')) {
-        Object.assign(filters, { end_date: this.$refs.enddatepicker.attributes.getNamedItem('data-gdate').value });
+        Object.assign(filters, {
+          end_date:
+            this.$refs.enddatepicker.attributes.getNamedItem('data-gdate')
+              .value,
+        });
       }
 
-      this.$emit('filters', filters)
-    }
-  }
-}
+      this.$emit('filters', filters);
+    },
+  },
+};
 </script>
-

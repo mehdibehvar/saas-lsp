@@ -1,10 +1,10 @@
-.modal{
+.modal {
   --modal-padding: 12px;
   padding: 12px 0;
-  .close-btn-absolute{
+  .close-btn-absolute {
     width: 44px;
     height: 44px;
-    &:before{
+    &:before {
       font-size: 28px;
     }
   }

@@ -7,14 +7,12 @@
 
 <script>
 export default {
-  name: "ListTitleSubtitle",
+  name: 'ListTitleSubtitle',
   props: {
     item: Object,
-    length: Number
+    length: Number,
   },
-}
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -1,27 +1,27 @@
-.pagination{
+.pagination {
   width: 100%;
   display: -webkit-inline-flex;
   display: inline-flex;
   align-items: center;
   justify-content: end;
   gap: 4px;
-  > a{
+  > a {
     width: var(--pagination-item-size);
     background: var(--pagination-link-bg);
-    &:hover{
+    &:hover {
       background: var(--pagination-link-bg-hover);
-        color: var(--pagination-item-color-hover);
+      color: var(--pagination-item-color-hover);
     }
-    &:focus{
+    &:focus {
       background: var(--pagination-link-bg-focus);
-        color: var(--pagination-item-color-hover);
+      color: var(--pagination-item-color-hover);
     }
   }
-  > span{
+  > span {
     padding: 0 16px;
     padding-top: 3px !important;
   }
-  input{
+  input {
     width: var(--pagination-item-size) !important;
     font-size: 14px !important;
     line-height: 40px !important;

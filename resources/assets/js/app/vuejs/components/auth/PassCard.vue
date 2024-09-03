@@ -1,23 +1,23 @@
 <script setup>
-import { defineProps, defineEmits, ref, defineComponent, computed } from "vue";
+import { defineProps, defineEmits, ref, defineComponent, computed } from 'vue';
 import { Form } from 'vee-validate';
-import { createValidationSchema } from "./createValidation.js";
-import { useAuthManagment } from "./useAuthManagment.js";
-import Button from "./common/Button.vue";
-import Label from "./common/Label.vue";
-import InputGroup from "./common/InputGroup.vue";
-import { useAuthStore } from "../../stores/authStore.js";
+import { createValidationSchema } from './createValidation.js';
+import { useAuthManagment } from './useAuthManagment.js';
+import Button from './common/Button.vue';
+import Label from './common/Label.vue';
+import InputGroup from './common/InputGroup.vue';
+import { useAuthStore } from '../../stores/authStore.js';
 
 const props = defineProps({
-    authTitle: String,
-    priority1: Object,
-    clientUrl: String,
-    prevCard: String,
+  authTitle: String,
+  priority1: Object,
+  clientUrl: String,
+  prevCard: String,
 });
 defineComponent({
-    components: {
-        Button,
-    },
+  components: {
+    Button,
+  },
 });
 const sendTokenBtnRef = ref(null);
 const uniqueKeyErrorMsg = ref('');
@@ -49,7 +49,7 @@ const schema = createValidationSchema('password');
 const { handleSubmitWithPassword, sendToken } = useAuthManagment(props.clientUrl, submitBtnRef, sendTokenBtnRef, goToCard);
 
 function onInvalidSubmit() {
-    toast("لطفا فرم را بادقت پر کنید.", 'warning');
+  toast('لطفا فرم را بادقت پر کنید.', 'warning');
 }
 </script>
 

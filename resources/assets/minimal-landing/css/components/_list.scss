@@ -1,22 +1,23 @@
-.list{
-  > *{
+.list {
+  > * {
     position: relative;
-    &:before{
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--secondary-70);
-        flex-shrink: 0;
-        outline: solid 3px var(--secondary-20);
+    &:before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary-70);
+      flex-shrink: 0;
+      outline: solid 3px var(--secondary-20);
     }
   }
-  > *, .subtitle{
+  > *,
+  .subtitle {
     display: flex;
     align-items: center;
-    gap: calc(var(--base-gutter) * .65);
+    gap: calc(var(--base-gutter) * 0.65);
   }
-  .title{
+  .title {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -29,7 +30,7 @@
     color: var(--secondary-40);
     margin-right: auto;
     padding-right: var(--base-gutter);
-    i{
+    i {
       position: relative;
       top: -1px;
     }

@@ -31,16 +31,16 @@ ul[role='list'],
 ol[role='list'] {
   list-style: none;
 }
-ul{
+ul {
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-a{
+a {
   text-decoration: none;
   color: inherit;
-  &:hover{
+  &:hover {
     color: inherit;
   }
 }

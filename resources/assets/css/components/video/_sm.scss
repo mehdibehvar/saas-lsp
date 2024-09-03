@@ -1,7 +1,7 @@
 .video-screen {
-  .side-overlay{
+  .side-overlay {
     .simplebar-content {
-      gap: calc(var(--base-gutter)/2.5);
+      gap: calc(var(--base-gutter) / 2.5);
     }
     .side-title {
       font-size: 15px;
@@ -11,41 +11,41 @@
       font-size: 13px;
     }
     .video-list {
-      padding: 0 calc(var(--base-gutter) * .5) var(--base-gutter);
+      padding: 0 calc(var(--base-gutter) * 0.5) var(--base-gutter);
       .list-item {
         padding: 0 var(--base-gutter);
-        &:after{
+        &:after {
           display: none;
         }
       }
-      .icon{
+      .icon {
         width: 18px;
         height: 18px;
       }
-      .title{
+      .title {
         font-size: 13px;
       }
     }
-    .card-info{
-        padding: 0 var(--base-gutter) 0 0;
+    .card-info {
+      padding: 0 var(--base-gutter) 0 0;
       gap: calc(var(--base-gutter) / 4);
       position: sticky;
       right: 100%;
-        bottom: var(--base-gutter);
-        margin-left: var(--base-gutter);
+      bottom: var(--base-gutter);
+      margin-left: var(--base-gutter);
       border-radius: 7px;
       align-items: center;
       justify-content: center;
       width: fit-content;
-      .title{
+      .title {
         display: none;
       }
-      .subtitle{
+      .subtitle {
         font-size: 12px;
         line-height: 14px;
       }
-      .countdown-circle{
-        transform: scale(.65);
+      .countdown-circle {
+        transform: scale(0.65);
       }
     }
   }

@@ -1,15 +1,16 @@
-.section-cta,.section-cta * {
+.section-cta,
+.section-cta * {
   display: -webkit-inline-flex;
   display: inline-flex;
   gap: 8px;
 }
-.section-cta{
+.section-cta {
   flex-direction: column;
   gap: 40px;
-  .video{
+  .video {
     align-items: center;
     gap: var(--base-gutter);
-    .text{
+    .text {
       flex-direction: column;
       gap: 0;
       flex-wrap: wrap;
@@ -19,30 +20,30 @@
         display: block;
         width: 100%;
       }
-      .subtitle{
+      .subtitle {
         line-height: 25px;
       }
     }
-    &:hover{
-      .icon{
+    &:hover {
+      .icon {
         color: var(--primary);
       }
     }
   }
-  .footer{
+  .footer {
     justify-content: space-between;
     * {
       align-items: center;
     }
   }
-  .icon{
+  .icon {
     font-size: 24px;
     color: var(--secondary-30);
-    &.xl{
+    &.xl {
       font-size: 44px;
     }
   }
-  .separator{
+  .separator {
     width: 3px;
     height: 26px;
     border-radius: 2px;

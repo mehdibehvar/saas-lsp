@@ -8,28 +8,33 @@ import InputGroup from "./common/InputGroup.vue";
 import FormHeader from "./common/FormHeader.vue";
 
 const props = defineProps({
-    authTitle: String,
-    priority2: Object,
-    clientUrl: String,
+  authTitle: String,
+  priority2: Object,
+  clientUrl: String,
 });
 
 const sendTokenBtnRef = ref(null);
 const submitBtnRef = ref(null);
 
-const emit = defineEmits(["goToCard"]);
+const emit = defineEmits(['goToCard']);
 
 const schema = createValidationSchema(props.priority2);
 
 const goToCard = (cardName, uniqueKey) => {
-    emit("goToCard", { cardName, uniqueKey });
-}
+  emit('goToCard', { cardName, uniqueKey });
+};
 
-const { sendToken } = useAuthManagment(props.clientUrl, submitBtnRef, sendTokenBtnRef, goToCard);
-const handleGoToPassCard=(values)=>{
-    goToCard('pass_card',values.uniqueKey)
-}
+const { sendToken } = useAuthManagment(
+  props.clientUrl,
+  submitBtnRef,
+  sendTokenBtnRef,
+  goToCard,
+);
+const handleGoToPassCard = (values) => {
+  goToCard('pass_card', values.uniqueKey);
+};
 function onInvalidSubmit({ values, errors, results }) {
-    toast("لطفا فرم را بادقت پر کنید.",'warning');
+  toast('لطفا فرم را بادقت پر کنید.', 'warning');
 }
 </script>
 
@@ -68,4 +73,3 @@ function onInvalidSubmit({ values, errors, results }) {
         </div>
     </Form>
 </template>
-

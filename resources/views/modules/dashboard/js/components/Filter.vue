@@ -1,22 +1,34 @@
 <template>
-  <form method="get" class="row d-flex justify-content-between py-4 ">
+  <form method="get" class="row d-flex justify-content-between py-4">
     <template v-for="item in data">
-      <div class="col-lg-3 col-sm-2 col-4 d-md-flex filter-content" v-if="item.type === 'select'">
-        <select class="sm"
-                :name="item.name"
-                onchange="this.form.submit()">
+      <div
+        class="col-lg-3 col-sm-2 col-4 d-md-flex filter-content"
+        v-if="item.type === 'select'"
+      >
+        <select class="sm" :name="item.name" onchange="this.form.submit()">
           <option value="">{{ item.placeholder }}</option>
-          <option v-for="(value, key) in item.options" :value="key" :selected="key === getDefault(item.name)">{{
-              value
-            }}
+          <option
+            v-for="(value, key) in item.options"
+            :value="key"
+            :selected="key === getDefault(item.name)"
+          >
+            {{ value }}
           </option>
         </select>
       </div>
-      <div class="col-lg-4 col-3 search-box-parent sm" v-if="item.type === 'input'">
+      <div
+        class="col-lg-4 col-3 search-box-parent sm"
+        v-if="item.type === 'input'"
+      >
         <div class="input-group sm search-box start">
           <button class="close-btn btn sm si-cross-r"></button>
-          <input class="sm" type="text" :name="item.name" :placeholder="item.placeholder"
-                 :value="getDefault(item.name)">
+          <input
+            class="sm"
+            type="text"
+            :name="item.name"
+            :placeholder="item.placeholder"
+            :value="getDefault(item.name)"
+          />
           <button class="search-btn sm si-search-r"></button>
         </div>
       </div>
@@ -26,22 +38,20 @@
 
 <script>
 export default {
-  name: "Filter",
+  name: 'Filter',
   props: {
     data: Array,
   },
   methods: {
     getDefault(key) {
-      const searchParams = new URLSearchParams(window.location.search)
+      const searchParams = new URLSearchParams(window.location.search);
 
       if (searchParams.has(key)) {
-        return searchParams.get(key)
+        return searchParams.get(key);
       }
-    }
-  }
-}
+    },
+  },
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>
