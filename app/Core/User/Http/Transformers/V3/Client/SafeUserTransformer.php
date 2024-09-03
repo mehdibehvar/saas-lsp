@@ -2,23 +2,12 @@
 
 namespace App\Core\User\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
-use App\Core\Bank\Http\Transformers\V3\Client\BankAccountTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
-use App\Core\Location\Http\Transformers\V3\Client\AddressTransformer;
 use App\Core\User\Entities\User;
-use App\Modules\Calendar\Http\Transformers\V3\Client\OccasionTransformer;
 use App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer;
-use App\Modules\HR\Shared\Http\Transformers\V3\Client\EmployeeTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
-use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
-use App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer;
-use App\Modules\Messenger\Message\Http\Transformers\V3\Client\MessageTransformer;
-use App\Modules\Shop\Http\Transformers\V3\Client\OrderTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\ReplyTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DateTimeTransformer;
-use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
