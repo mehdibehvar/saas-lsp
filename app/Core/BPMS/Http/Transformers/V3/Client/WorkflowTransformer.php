@@ -66,14 +66,14 @@ class WorkflowTransformer extends BaseTransformer
     {
         $creator = $workflow->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeManager(Workflow $workflow): Item
     {
         $manager = $workflow->manager;
 
-        return $this->item($manager, new UserTransformer($this->request), 'manager');
+        return $this->item($manager, new SafeUserTransformer($this->request), 'manager');
     }
 
     public function includeStates(Workflow $workflow): Collection

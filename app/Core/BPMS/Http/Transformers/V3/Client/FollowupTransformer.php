@@ -42,14 +42,14 @@ class FollowupTransformer extends BaseTransformer
     {
         $creator = $followup->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeReferTo(Followup $followup): Item
     {
         $referTo = $followup->referTo;
 
-        return $this->item($referTo, new UserTransformer($this->request), 'referTo');
+        return $this->item($referTo, new SafeUserTransformer($this->request), 'referTo');
     }
 
     public function includeTask(Followup $followup): Item

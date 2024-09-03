@@ -53,7 +53,7 @@ class ThemeTransformer extends BaseTransformer
     {
         $creator = $theme->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
 }

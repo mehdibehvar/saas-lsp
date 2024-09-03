@@ -51,14 +51,14 @@ class PageMetaTransformer extends BaseTransformer
     {
         $creator = $pageMeta->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeUpdater(PageMeta $pageMeta): Item
     {
         $updater = $pageMeta->updater;
 
-        return $this->item($updater, new UserTransformer($this->request), 'updater');
+        return $this->item($updater, new SafeUserTransformer($this->request), 'updater');
     }
 
     public function includeAttachments(PageMeta $pageMeta): Collection

@@ -42,7 +42,7 @@ class AutoActionTransformer extends BaseTransformer
     {
         $creator = $autoAction->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeEntity(AutoAction $autoAction): Item

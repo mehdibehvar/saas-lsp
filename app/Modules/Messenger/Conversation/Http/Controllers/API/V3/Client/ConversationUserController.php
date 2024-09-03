@@ -4,7 +4,7 @@ namespace App\Modules\Messenger\Conversation\Http\Controllers\API\V3\Client;
 
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\Messenger\Conversation\Repositories\ConversationUserRepository;
-use App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationSafeUserTransformer;
+use App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationUserTransformer;
 use App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserStoreRequest;
 use App\Modules\Messenger\Conversation\Http\Requests\V3\Client\ConversationUserUpdateRequest;
 use Illuminate\Http\JsonResponse;

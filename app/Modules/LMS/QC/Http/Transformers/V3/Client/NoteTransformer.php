@@ -55,7 +55,7 @@ class NoteTransformer extends BaseTransformer
     {
         $owner = $note->owner;
 
-        return $this->item($owner, new UserTransformer($this->request), 'owner');
+        return $this->item($owner, new SafeUserTransformer($this->request), 'owner');
     }
 
     public function includeProduct(Note $note): Item

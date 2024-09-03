@@ -52,7 +52,7 @@ class ReplyTransformer extends BaseTransformer
     {
         $replier = $reply->replier;
 
-        return $this->item($replier, new UserTransformer($this->request), 'replier');
+        return $this->item($replier, new SafeUserTransformer($this->request), 'replier');
     }
 
     public function includeTopic(Reply $reply): Item

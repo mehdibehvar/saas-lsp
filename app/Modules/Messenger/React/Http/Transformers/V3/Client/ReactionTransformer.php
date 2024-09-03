@@ -50,7 +50,7 @@ class ReactionTransformer extends BaseTransformer
     {
         $reactBy = $reaction->reactBy;
 
-        return $this->item($reactBy, new UserTransformer($this->request), 'reactBy');
+        return $this->item($reactBy, new SafeUserTransformer($this->request), 'reactBy');
     }
 
 }

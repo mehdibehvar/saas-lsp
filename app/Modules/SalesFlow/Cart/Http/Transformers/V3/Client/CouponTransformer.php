@@ -65,7 +65,7 @@ class CouponTransformer extends BaseTransformer
     {
         $creator = $coupon->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeCarts(Coupon $coupon): Collection

@@ -62,7 +62,7 @@ class OrganizationTransformer extends BaseTransformer
     {
         $owner = $organization->owner;
 
-        return $this->item($owner, new UserTransformer($this->request), 'owner');
+        return $this->item($owner, new SafeUserTransformer($this->request), 'owner');
     }
 
     public function includeParent(Organization $organization): Item
@@ -83,7 +83,7 @@ class OrganizationTransformer extends BaseTransformer
     {
         $users = $organization->users;
 
-        return $this->collection($users, new UserTransformer($this->request), 'users');
+        return $this->collection($users, new SafeUserTransformer($this->request), 'users');
     }
 
     public function includeAttachments(Organization $organization): Collection

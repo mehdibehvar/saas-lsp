@@ -48,7 +48,7 @@ class AttachmentTransformer extends BaseTransformer
     {
         $creator = $attachment->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeEntities(Attachment $attachment): Collection

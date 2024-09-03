@@ -76,7 +76,7 @@ class LessonTransformer extends BaseTransformer
     {
         $creator = $lesson->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeLogs(Lesson $lesson): Collection

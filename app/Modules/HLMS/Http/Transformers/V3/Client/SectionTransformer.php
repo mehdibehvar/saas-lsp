@@ -66,7 +66,7 @@ class SectionTransformer extends BaseTransformer
     {
         $creator = $section->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeUserSections(Section $section): Collection

@@ -49,7 +49,7 @@ class OKBReplyTransformer extends BaseTransformer
     {
         $replier = $oKBReply->replier;
 
-        return $this->item($replier, new UserTransformer($this->request), 'replier');
+        return $this->item($replier, new SafeUserTransformer($this->request), 'replier');
     }
 
     public function includeTopic(OKBReply $oKBReply): Item
