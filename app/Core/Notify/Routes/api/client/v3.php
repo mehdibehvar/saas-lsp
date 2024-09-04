@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\Notify\Http\Controllers\API\V3\Client\LaravelNotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Client\NotificationController;
 use App\Core\Notify\Http\Controllers\API\V3\Client\NotificationMessageController;
 use App\Core\Notify\Http\Controllers\API\V3\Client\NotificationTemplateController;
@@ -22,11 +21,6 @@ Route::prefix('notification')->name('notification.')->group(function () {
     Route::get('/', [NotificationController::class, 'index'])->name('index');
     Route::get('/{id}', [NotificationController::class, 'show'])->name('show');
     Route::patch('/{id}', [NotificationController::class, 'signal'])->name('signal')->middleware('auth:api');
-});
-Route::prefix('laravel-notification')->name('laravel-notification.')->group(function () {
-    Route::get('/', [LaravelNotificationController::class, 'index'])->name('index');
-    Route::get('/{id}', [LaravelNotificationController::class, 'show'])->name('show');
-    Route::patch('/{id}', [LaravelNotificationController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 Route::prefix('notification-template')->name('notification-template.')->group(function () {
     Route::get('/', [NotificationTemplateController::class, 'index'])->name('index');
