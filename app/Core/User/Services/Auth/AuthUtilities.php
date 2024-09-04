@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth;
 
 use App\Core\Authentication\Enums\TemporaryCodeTypes;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthType;
 use Illuminate\Http\Request;
@@ -28,9 +29,11 @@ class AuthUtilities
 {
     public static function keyType(string $key): string
     {
+        $mobile = StringUtility::transformMobile($key);
+
         return is_valid_email($key) ? TemporaryCodeTypes::Email->value :
         (
-            is_valid_mobile($key) ? TemporaryCodeTypes::Mobile->value :
+            is_valid_mobile($mobile) ? TemporaryCodeTypes::Mobile->value :
             (is_valid_national_code($key) ? 'national_code' : 'username')
         );
     }
