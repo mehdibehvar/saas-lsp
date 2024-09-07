@@ -22,8 +22,9 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Enrollment\Validators\ImportEnrollmentsValidator;
 use App\Modules\LMS\Product\Entities\Product;
 use Carbon\Carbon;
@@ -197,7 +198,7 @@ class ImportEnrollmentService
             }
 
             $newEnrollments[] = $this->createEnrollment($enr);
-        } catch (EnrollmentApplicationException $e) {
+        } catch (EnrollmentException $e) {
             $errors[] = sprintf(
                 'کاربر %s پیش از این در دوره %s ثبت نام شده است.',
                 $enr['user']->real_name,
@@ -211,7 +212,7 @@ class ImportEnrollmentService
         return $user instanceof User;
     }
 
-    private function createEnrollment(array $enrollmentData)
+    private function createEnrollment(array $enrollmentData): Enrollment
     {
         return (new EnrollmentService($enrollmentData['entity'], $enrollmentData['user'], $enrollmentData['type']))
             ->setPayAmount((int) $enrollmentData['price'])

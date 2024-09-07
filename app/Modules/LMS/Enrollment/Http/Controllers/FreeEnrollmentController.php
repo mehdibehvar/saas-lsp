@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,7 +23,6 @@ use App\Core\User\Entities\User;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
 use App\Modules\LMS\Enrollment\Jobs\GiftEnrollmentJob;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Enrollment\Validators\EnrollFreelyValidator;
@@ -38,7 +37,8 @@ class FreeEnrollmentController extends Controller
 {
     public function __construct(
         private UserProductService $userProductService
-    ) {}
+    ) {
+    }
 
     public function enrollFreely(Request $request)
     {
@@ -48,15 +48,10 @@ class FreeEnrollmentController extends Controller
 
         $description       = 'ثبت نام توسط ' . Auth::user()->display_name . '<br>' . $validator->get('description');
         $enrollmentService = new EnrollmentService($validator->getEntity(), $user, $validator->enrollmentType);
-        $enrollmentService->setPayAmount((int) $validator->get('pay_amount', 0));
-        $enrollmentService->setDescription($description);
-        $enrollment = $enrollmentService->save();
-
-        event(new EnrollmentRegistered(
-            Enrollment::find($enrollment->id),
-            $user,
-            $request->ip()
-        ));
+        $enrollmentService->setPayAmount((int) $validator->get('pay_amount', 0))
+            ->setDescription($description)
+            ->save()
+        ;
 
         return JsonResponse::success('با موفقیت انجام شد');
     }
@@ -75,7 +70,13 @@ class FreeEnrollmentController extends Controller
 
         GiftEnrollmentJob::dispatch($sourceProduct, $targetProduct);
 
-        return JsonResponse::success(sprintf('در حال اهدا کردن محصول %s به %s دانشجو', $targetProduct->title, Lang::toPersian($studentsCountForGift)));
+        return JsonResponse::success(
+            sprintf(
+                'در حال اهدا کردن محصول %s به %s دانشجو',
+                $targetProduct->title,
+                Lang::toPersian($studentsCountForGift)
+            )
+        );
     }
 
     public function enrollChapterFreely($userId, $chapterIds)

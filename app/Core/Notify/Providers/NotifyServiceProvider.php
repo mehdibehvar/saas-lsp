@@ -64,6 +64,6 @@ class NotifyServiceProvider extends ServiceProvider
      */
     private function registerTranslations(): void
     {
-        $this->loadTranslationsFrom(core_path('Notification/Resources/lang'), 'Notification');
+        $this->loadTranslationsFrom(core_path('Notify/Resources/lang'), 'Notification');
     }
 }

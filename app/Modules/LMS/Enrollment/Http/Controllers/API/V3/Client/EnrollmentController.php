@@ -20,10 +20,8 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Client;
 use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Criterias\UserActiveEnrollmentCriteria;
-use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Enrollment\Http\Requests\V3\Client\EnrollmentAPSRequest;
 use App\Modules\LMS\Enrollment\Http\Requests\V3\Client\EnrollmentIndexRequest;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
@@ -32,7 +30,6 @@ use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController extends BaseClientAPIController
@@ -93,19 +90,22 @@ class EnrollmentController extends BaseClientAPIController
         }
 
         try {
-            $product = resolve(ProductRepository::class)->find($request->product_id);
-            $enrollmentService = new EnrollmentService($product, $user, EnrollmentType::Product);
-            $enrollmentService->setPayAmount(0);
-            $enrollmentService->setPayload('aps', true);
-            $enrollmentService->setDescription('ثبت نام aps');
-            $enrollment = $enrollmentService->save();
-
-            event(new EnrollmentRegistered(
-                Enrollment::find($enrollment->id),
+            $product = resolve(ProductRepository::class)
+                ->find($request->product_id)
+            ;
+            $enrollmentService = new EnrollmentService(
+                $product,
                 $user,
-                $request->ip()
-            ));
-        } catch (EnrollmentApplicationException $exception) {
+                EnrollmentType::Product
+            );
+            $enrollmentService
+                ->withoutDispatchedEvent()
+                ->setPayAmount(0)
+                ->setPayload('aps', true)
+                ->setDescription('ثبت نام aps')
+                ->save()
+            ;
+        } catch (EnrollmentException $exception) {
             return $this->response->success([
                 'message' => $exception->getMessage(),
                 'success' => false,
