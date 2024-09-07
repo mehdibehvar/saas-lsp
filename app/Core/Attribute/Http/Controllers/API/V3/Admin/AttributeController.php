@@ -82,7 +82,7 @@ class AttributeController extends BaseAdminAPIController
             return $this->response->unprocessableEntity($exception->getMessage());
         }
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success($this->transformer->transformOne($model)->toArray(),'اطلاعات با موفقیت ذخیره شد');
     }
 
     public function update(int $attributeId, AttributeUpdateRequest $request): JsonResponse
@@ -97,7 +97,7 @@ class AttributeController extends BaseAdminAPIController
             return $this->response->unprocessableEntity($exception->getMessage());
         }
 
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return $this->response->success($this->transformer->transformOne($model)->toArray(),'اطلاعات با موفقیت ذخیره شد');
     }
 
     public function delete(int $attributeId): JsonResponse

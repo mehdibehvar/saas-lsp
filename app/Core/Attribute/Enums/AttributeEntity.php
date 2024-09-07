@@ -34,7 +34,7 @@ enum AttributeEntity: string
             self::ShopProduct => 'محصول فروشگاهی',
             self::RsFile      => 'فایل املاک',
             self::CmsPost     => 'مقالات',
-            self::Portfolio   => 'پروژه ها',
+            self::Portfolio   => 'پورتفولیو',
         };
     }
 }
