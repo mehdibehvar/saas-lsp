@@ -18,7 +18,7 @@ class WorkflowScreenController
         LoadMoreTaskRequest $request,
         SearchService $searchService,
     ) {
-        $user    = Auth::user();
+        $user    = Auth::guard('sanctum')->user();
         $states  = $request->get('states');
         $isFinal = (bool) $request->get('is_final') ?? false;
         $params  = SearchParamMapper::requestMap($user, $request);
