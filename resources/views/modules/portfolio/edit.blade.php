@@ -92,15 +92,15 @@
                                 <div class="col-sm-12">
                                     @relativeInclude('partials._attribute',['selectedIds'=>$transformer['attributes']['portfolio-attributes-ids']])
                                 </div>
-                                <div class="col-sm-12">
-                                    <div>
-                                        <span class="title">گالری تصاویر</span>
-                                    </div>
-                                    <v-uploader :has-upload-btn="true" row-status-text="نمایش" clear-media="0"
-                                                :has-gallerylistrow="true"
-                                                entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
-                                                collection-name="media"
-                                                entity-id="{{ $transformer['portfolio']->id }}">
+                                <div class="col-12">
+                                    <v-uploader
+                                        user-interface="gallery"
+                                        :has-gallerylistrow="true"
+                                        :file-num="20"
+                                        collection-name="images"
+                                        uploader-text="آپلود تصویر/ویدیو جدید" clear-media="0"
+                                        entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
+                                        entity-id="{{ $transformer['portfolio']->id }}">
                                     </v-uploader>
                                 </div>
                             </div>
@@ -199,6 +199,7 @@
                 </div>
             </form>
         </section>
+        <v-confirmdialog></v-confirmdialog>
     </div>
 
 @endsection
