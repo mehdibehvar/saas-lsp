@@ -30,6 +30,7 @@ class SeparateItem
         public readonly string $title,
         public readonly Collection $tasks,
         public readonly int $totalCount,
+        public readonly float $totalProductPrice,
         public readonly string $route,
     ) {
     }

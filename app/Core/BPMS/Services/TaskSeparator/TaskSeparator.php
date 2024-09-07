@@ -134,11 +134,12 @@ class TaskSeparator
         ;
 
         $item = new SeparateItem(
-            uniqueKey : $this->mergedFinalStatesId($workflow),
-            title     : $this->mergedFinalStatesTitle($workflow),
-            tasks     : $tasks,
-            totalCount: $baseQuery->count(),
-            route     : $this->getRoute($workflow, $this->finalStatesId($workflow), true),
+            uniqueKey        : $this->mergedFinalStatesId($workflow),
+            title            : $this->mergedFinalStatesTitle($workflow),
+            tasks            : $tasks,
+            totalCount       : $baseQuery->count(),
+            totalProductPrice: $tasks->sum('entity.price'),
+            route            : $this->getRoute($workflow, $this->finalStatesId($workflow), true),
         );
         $item->isMerged = true;
         $item->isFinal  = true;
@@ -163,11 +164,12 @@ class TaskSeparator
         ;
 
         $item = new SeparateItem(
-            uniqueKey : (string) $state->id,
-            title     : $state->name_fa,
-            tasks     : $tasks,
-            totalCount: $baseQuery->count(),
-            route     : $this->getRoute($workflow, [$state->id], $state->position->isFinal()),
+            uniqueKey        : (string) $state->id,
+            title            : $state->name_fa,
+            tasks            : $tasks,
+            totalCount       : $baseQuery->count(),
+            totalProductPrice: $tasks->sum('entity.price'),
+            route            : $this->getRoute($workflow, [$state->id], $state->position->isFinal()),
         );
         $item->isFinal = $state->position->isFinal();
 
