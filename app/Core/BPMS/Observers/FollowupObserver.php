@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Observers;
 
 use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Events\FollowupCreated;
 
 class FollowupObserver
 {
@@ -20,5 +21,7 @@ class FollowupObserver
             $task->next_followup_date = $followup->next_followup_date;
         }
         $task->save();
+
+        event(new FollowupCreated($followup));
     }
 }

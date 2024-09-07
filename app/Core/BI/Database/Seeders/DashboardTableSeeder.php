@@ -34,6 +34,7 @@ class DashboardTableSeeder extends Seeder
         $this->teacherSaleDashboard();
         $this->mentorDashboard();
         $this->saleDashboard();
+        $this->crmMonitoringDashboard();
     }
 
     private function userDashboard(): void
@@ -145,5 +146,23 @@ class DashboardTableSeeder extends Seeder
             [],
             $widgets
         ));
+    }
+
+    private function crmMonitoringDashboard()
+    {
+        /** @var Dashboard $dashboard */
+        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'crm_monitoring'], [
+            'name_fa' => 'داشبورد مانیتورینگ CRM',
+            'name_en' => 'crm monitoring',
+            'order' => 1,
+            'is_active' => 1,
+            'allowed_roles' => ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
+            'allowed_users' => [],
+        ]);
+
+        $widgetFirstId = Widget::query()->where('slug', 'crm-timeline')->first('id')->id;
+        $dashboard->widgets()->sync([
+            $widgetFirstId => ['order' => 1],
+        ], false);
     }
 }

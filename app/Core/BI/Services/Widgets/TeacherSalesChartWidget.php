@@ -31,6 +31,7 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
             ->addButton(
                 route('dashboard.screen', ['dashboard' => 'teacher-sale']),
                 ColorEnum::Primary,
+                'href',
                 'جزئیات درآمد'
             );
     }

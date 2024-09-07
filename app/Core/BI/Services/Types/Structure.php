@@ -29,11 +29,11 @@ class Structure extends BaseType
         return $this;
     }
 
-    public function addButton(string $url, ColorEnum $color, string $title = null): self
+    public function addButton(string $url, ColorEnum $color, string $type = 'href', string $title = null): self
     {
         $color = $color->toCssName();
 
-        $this->extra['buttons'][] = compact('url', 'color', 'title');
+        $this->extra['buttons'][] = compact('url', 'type', 'color', 'title');
 
         return $this;
     }

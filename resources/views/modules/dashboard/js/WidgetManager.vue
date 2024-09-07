@@ -32,11 +32,13 @@
               }}</span>
             </div>
             <div v-for="button in result.buttons">
-              <a
-                :href="button.url"
-                :class="'btn-' + button.color"
-                class="sm px-4 mx-1 fa-number"
-              >
+              <a v-if="button.type === 'href'" :href="button.url" :class="'btn-'+button.color"
+                 class="sm px-4 mx-1 fa-number">
+                {{ button.title }}
+              </a>
+              <a v-else data-jsc="ajax-request" data-method="GET" :class="'btn-'+button.color"
+                 class="sm px-4 mx-1 fa-number"
+                 :data-ajax='`{"route": "`+button.url+`"}`'>
                 {{ button.title }}
               </a>
             </div>
@@ -62,16 +64,17 @@
 </template>
 
 <script>
-import Filter from './components/Filter.vue';
-import Text from './components/Text.vue';
-import Course from './components/Course.vue';
-import List from './components/List.vue';
-import Table from './components/Table.vue';
-import Chart from './components/Chart.vue';
-import Card from './components/Card.vue';
-import Banner from './components/Banner.vue';
-import FilterBox from './components/partials/FilterBox.vue';
-import Loading from 'vue-loading-overlay';
+import Filter from "./components/Filter.vue";
+import Text from "./components/Text.vue";
+import Course from "./components/Course.vue";
+import List from "./components/List.vue";
+import Table from "./components/Table.vue";
+import Chart from "./components/Chart.vue";
+import Card from "./components/Card.vue";
+import Banner from "./components/Banner.vue";
+import Timeline from "./components/Timeline.vue";
+import FilterBox from "./components/filters/FilterBox.vue";
+import Loading from "vue-loading-overlay";
 
 export default {
   name: 'WidgetManager',
@@ -84,6 +87,7 @@ export default {
     Table,
     Card,
     Banner,
+    Timeline,
     List,
     FilterBox,
   },
