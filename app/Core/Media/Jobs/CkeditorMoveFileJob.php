@@ -17,6 +17,8 @@ declare(strict_types=1);
 
 namespace App\Core\Media\Jobs;
 
+use App\Core\Attachment\Entities\HasAttachment;
+use App\Core\Media\DTOs\MoveAttachmentCommandDTO;
 use App\Core\Media\DTOs\StoreCkeditorMultipleMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
@@ -59,87 +61,127 @@ class CkeditorMoveFileJob implements ShouldQueue
         $entity = EntitiesMap::getEntity($entityType, $entityId);
 
         $this->createAttachments($entity);
-        $this->moveToMedia($entity);
-        $this->updateAttachmentStatus($entity);
-    }
-
-    private function moveToMedia($entity): void
-    {
-        /** @var MediaService $mediaService */
-        $mediaService = resolve(MediaService::class);
-
-        $this->storeMultipleMediaFromUrlDTO
-            ->getAttachments()
-            ->toCollection()
-            ->each(function ($attachment) use ($entity, $mediaService) {
-                $media = $mediaService->storeFromUrl(new StoreMediaFromUrlDTO(
-                    entityId: $entity->id,
-                    entityType: $entity->getMorphClass(),
-                    fileUrl: $attachment->url,
-                    title: $attachment->title,
-                    userId: $attachment->user_id,
-                    collectionName: $attachment->collection_name,
-                    status: $attachment->status,
-                    streamId: $attachment->stream_id,
-                    streamService: $attachment->stream_service,
-                    clearMedia: false
-                ));
-
-                $entityColumn = $this->storeMultipleMediaFromUrlDTO->getColumn();
-                $entity->update([
-                    $this->storeMultipleMediaFromUrlDTO->getColumn() => Str::replace($attachment->url, $media->getUrl(), $entity->{$entityColumn})
-                ]);
-            });
     }
 
     private function createAttachments($entity): void
     {
         $uploaderBaseUrl = config('filesystems.disks.uploader.url');
-        $attachments = $this->storeMultipleMediaFromUrlDTO->getAttachments()->toCollection();
-            $attachments->map(function ($attachment) use ($entity, $uploaderBaseUrl) {
-                return [
-                    'created_by' => $attachment->user_id,
-                    'type' => $attachment->collection_name,
-                    'url' => Str::replace($uploaderBaseUrl, '', $attachment->url),
-                    'title' => $attachment->title,
-                ];
-            })->filter()->toArray() ?? [];
+        $attachments = $this->storeMultipleMediaFromUrlDTO->getAttachments()->getMoveAttachmentCommandDTOs();
+        $order = 1;
+        $attachments->each(function (MoveAttachmentCommandDTO $attachmentDTO) use ($entity, $uploaderBaseUrl, &$order) {
+            $attachment = $entity->attachments()->firstOrCreate([
+                'created_by' => $attachmentDTO->getUserId(),
+                'type' => $attachmentDTO->getCollectionName(),
+                'url' => Str::replace($uploaderBaseUrl, '', $attachmentDTO->getUrl()),
+                'title' => $attachmentDTO->getTitle(),
+                'size' => 0,
+//                'order' => $order,
+            ]);
 
-        if ($attachments->isEmpty()) {
-            $entity->attachments()->attach($attachments);
-        }
+            $attachmentDTO->setAttachmentId($attachment->id);
+            $this->moveAttachmentToMedia($entity, $attachmentDTO);
+            $order++;
+        });
     }
 
-    private function updateAttachmentStatus($entity): void
+    private function moveAttachmentToMedia($entity, MoveAttachmentCommandDTO $attachmentDTO): void
     {
-        $entity->attachments()
-            ->where('type', 'ckeditor')
+        /** @var MediaService $mediaService */
+        $mediaService = resolve(MediaService::class);
+
+        $media = $mediaService->storeFromUrl(new StoreMediaFromUrlDTO(
+            entityId: $entity->id,
+            entityType: $entity->getMorphClass(),
+            fileUrl: $attachmentDTO->getUrl(),
+            title: $attachmentDTO->getTitle(),
+            userId: $attachmentDTO->getUserId(),
+            collectionName: $attachmentDTO->getCollectionName(),
+            status: $attachmentDTO->getStatus(),
+            streamId: $attachmentDTO->getStreamId(),
+            streamService: $attachmentDTO->getStreamService(),
+            clearMedia: false,
+            attachmentId: $attachmentDTO->getAttachmentId()
+        ));
+
+        $entityColumn = $this->storeMultipleMediaFromUrlDTO->getColumn();
+        $entity->update([
+            $this->storeMultipleMediaFromUrlDTO->getColumn() => Str::replace($attachmentDTO->getUrl(), $media->getUrl(), $entity->{$entityColumn})
+        ]);
+
+        $this->updateAttachmentStatus($entity, $attachmentDTO->getAttachmentId());
+    }
+
+    private function updateAttachmentStatus($entity, int $attachmentId): void
+    {
+        HasAttachment::query()
+            ->where([
+                'entity_id' => $entity->id,
+                'entity_type' => $entity->getMorphClass(),
+                'attachment_id' => $attachmentId,
+                'transfer_status' => 'starting'
+            ])
+            ->whereHas('attachment', function ($query) {
+                $query->where('type', 'ckeditor');
+            })
             ->update([
-                'transfer_status' => 'transferred'
+                'transfer_status' => 'transferred',
+                'transfer_error' => null
             ]);
     }
 
-    public function failed($exception = null)
+    public function failed($exception = null): void
     {
         logger()->channel('media')->error($exception);
-        $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
-        $entity = EntitiesMap::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
 
-        if (Schema::hasColumn($entityType, 'meta') && isset($entity->meta['transfer_status'])) {
-            $entityMeta = $entity->meta;
-            $entityMeta['transfer_status'] = 'failed';
-            $entity->update(['meta' => $entityMeta]);
-        }
+        HasAttachment::query()
+            ->where([
+                'entity_id' => $this->storeMultipleMediaFromUrlDTO->getEntityId(),
+                'entity_type' => $this->storeMultipleMediaFromUrlDTO->getEntityType(),
+                'transfer_status' => 'starting'
+            ])
+            ->whereHas('attachment', function ($query) {
+                $query->where('type', 'ckeditor');
+            })
+            ->update([
+                'transfer_status' => 'failed',
+                'transfer_error' => $exception->getMessage()
+            ]);
 
-        $entity->attachments()->update([
-            'transfer_status' => 'failed'
-        ]);
+        HasAttachment::query()
+            ->where([
+                'entity_id' => $this->storeMultipleMediaFromUrlDTO->getEntityId(),
+                'entity_type' => $this->storeMultipleMediaFromUrlDTO->getEntityType(),
+                'transfer_status' => 'starting'
+            ])
+            ->whereHas('attachment', function ($query) {
+                $query->where('type', 'ckeditor');
+            })
+            ->whereHas('media')
+            ->update([
+                'transfer_status' => 'transferred',
+                'transfer_error' => null
+            ]);
+
+        HasAttachment::query()
+            ->where([
+                'entity_id' => $this->storeMultipleMediaFromUrlDTO->getEntityId(),
+                'entity_type' => $this->storeMultipleMediaFromUrlDTO->getEntityType(),
+                'transfer_status' => 'starting'
+            ])
+            ->whereHas('attachment', function ($query) {
+                $query->where('type', 'ckeditor');
+            })
+            ->whereDoesntHave('media')
+            ->update([
+                'transfer_status' => 'failed'
+            ]);
     }
 
     public function tags(): array
     {
         return [
             'media-move',
+            'ckeditor',
             'entity-type:' . $this->storeMultipleMediaFromUrlDTO->getEntityType(),
             'entity-id:' . $this->storeMultipleMediaFromUrlDTO->getEntityId()
         ];

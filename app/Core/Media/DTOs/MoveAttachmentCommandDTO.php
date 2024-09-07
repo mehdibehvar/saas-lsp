@@ -29,7 +29,7 @@ class MoveAttachmentCommandDTO
         private readonly string  $status = 'active',
         private readonly ?string $streamId = null,
         private readonly ?string $streamService = null,
-        private readonly ?int    $attachmentId = null,
+        private ?int    $attachmentId = null,
     ) {
     }
 
@@ -71,6 +71,11 @@ class MoveAttachmentCommandDTO
     public function getAttachmentId(): ?int
     {
         return $this->attachmentId;
+    }
+
+    public function setAttachmentId(int $attachmentId): void
+    {
+        $this->attachmentId = $attachmentId;
     }
 
     public function toArray(): array

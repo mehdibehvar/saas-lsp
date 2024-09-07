@@ -25,6 +25,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('core_entity_has_attachment', function (Blueprint $table) {
+            $table->dropForeign(['media_id']);
             $table->dropColumn('media_id');
         });
     }

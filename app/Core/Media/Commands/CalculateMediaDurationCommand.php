@@ -75,7 +75,7 @@ class CalculateMediaDurationCommand extends Command
             ->get();
 
         $this->withProgressBar($media, function (MediaLibrary $mediaRecord) {
-            $metaData = MediaFile::getVideoOrAudioMetaDataFromUrlUsingFFPROBE($mediaRecord->full_path_url);
+            $metaData = MediaFile::getVideoMetaDataFromUrlUsingFFPROBE($mediaRecord->full_path_url);
             if ($metaData['duration'] === 0) {
                 $this->failedUrls[] = $mediaRecord->full_path_url;
             }
