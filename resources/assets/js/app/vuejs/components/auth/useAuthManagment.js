@@ -1,13 +1,13 @@
 // useAuth.js
-import { post, put } from "../../../utilities/httpClient/httpClient.js";
-import Cookies from "js-cookie";
-import { endLoading, startLoading } from "../../../utilities/loading.js";
-import { postData } from "../../../utilities/common.js";
-import { authApi } from "../../../utilities/apiPath.js";
-import { lspDomain, lspOrigin } from "./useAuth.js";
-import { useAuthStore } from "../../stores/authStore.js";
-import { deleteTokenCookies } from "../../../utilities/logout.js";
-import { messages } from "../../../utilities/static-messages.js";
+import { post, put } from '../../../utilities/httpClient/httpClient.js';
+import Cookies from 'js-cookie';
+import { endLoading, startLoading } from '../../../utilities/loading.js';
+import { postData } from '../../../utilities/common.js';
+import { authApi } from '../../../utilities/apiPath.js';
+import { lspDomain, lspOrigin } from './useAuth.js';
+import { useAuthStore } from '../../stores/authStore.js';
+import { deleteTokenCookies } from '../../../utilities/logout.js';
+import { messages } from '../../../utilities/static-messages.js';
 export const useAuthManagment = (
   clientUrl,
   submitBtnRef,
@@ -48,57 +48,62 @@ export const useAuthManagment = (
         Cookies.remove('currentCard');
         Cookies.remove('uniqueKey');
 
-                const redirectPath = response.result.redirect_path;
-                window.location.href = `${redirectPath}`;
-            } else {
-                endLoading(btnRef.value);
-                toast(response.message.text?response.message.text:messages.SOMETHING_WENT_WRONG, "danger");
-                response.errors?.forEach((error) => {
-                    actions.setFieldError(error.field, error.message);
-                });
-            }
-        } catch (error) {
-            console.error(error);
-            endLoading(btnRef.value);
+        const redirectPath = response.result.redirect_path;
+        window.location.href = `${redirectPath}`;
+      } else {
+        endLoading(btnRef.value);
+        toast(
+          response.message.text
+            ? response.message.text
+            : messages.SOMETHING_WENT_WRONG,
+          'danger',
+        );
+        response.errors?.forEach((error) => {
+          actions.setFieldError(error.field, error.message);
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      endLoading(btnRef.value);
+    }
+  };
+  const handleSubmitWithPassword = async (values, actions) => {
+    const data = {
+      password: values.password,
+      unique_key: values.uniqueKey,
+      auth_type: 'password',
+    };
+    authRequest('post', authApi.AUTH, data, submitBtnRef, actions);
+  };
+  const sendToken = async (values) => {
+    const unique_key = values.uniqueKey;
+    try {
+      startLoading(sendTokenBtnRef.value);
+      sendTokenBtnRef.value.$el?.classList.add('spinner-left');
+      const response = await post(authApi.SENDTOKEN, { unique_key });
+      if (response.status) {
+        endLoading(sendTokenBtnRef.value);
+        sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
+        toast(response.message.text);
+        if (values.retrivePass) {
+          goToCard('retrive_card', unique_key);
+        } else {
+          goToCard('otpCard', unique_key);
         }
-    };
-    const handleSubmitWithPassword = async (values, actions) => {
-        const data = {
-            password: values.password,
-            unique_key: values.uniqueKey,
-            auth_type: "password",
-        };
-        authRequest("post", authApi.AUTH, data, submitBtnRef, actions);
-    };
-    const sendToken = async (values) => {
-        const unique_key = values.uniqueKey;
-        try {
-            startLoading(sendTokenBtnRef.value);
-            sendTokenBtnRef.value.$el?.classList.add("spinner-left");
-            const response = await post(authApi.SENDTOKEN, { unique_key });
-            if (response.status) {
-                endLoading(sendTokenBtnRef.value);
-                sendTokenBtnRef.value.$el?.classList.remove("spinner-left");
-                toast(response.message.text);
-                if (values.retrivePass) {
-                    goToCard("retrive_card", unique_key);
-                } else {
-                    goToCard("otpCard", unique_key);
-                }
-            } else {
-                endLoading(sendTokenBtnRef.value);
-                sendTokenBtnRef.value.$el?.classList.remove("spinner-left");
-                toast(response.message.text, "danger");
-            }
-            return response;
-        } catch (error) {
-            console.log(error);
-        }
-    };
-    return {
-        handleSubmitWithPassword,
-        sendToken,
-        goToCard,
-        authRequest,
-    };
+      } else {
+        endLoading(sendTokenBtnRef.value);
+        sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
+        toast(response.message.text, 'danger');
+      }
+      return response;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  return {
+    handleSubmitWithPassword,
+    sendToken,
+    goToCard,
+    authRequest,
+  };
 };

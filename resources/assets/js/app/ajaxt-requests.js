@@ -17,7 +17,6 @@ $(function () {
   $(document).on('keyup', '[data-jsc=ajax-request-onkeyup]', function (e) {
     e.preventDefault();
 
-        Utils.handleAjaxRequest($(this));
-    });
-
+    Utils.handleAjaxRequest($(this));
+  });
 });

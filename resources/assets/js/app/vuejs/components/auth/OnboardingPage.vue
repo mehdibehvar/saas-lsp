@@ -1,16 +1,12 @@
 <script setup>
-import Loading from "vue-loading-overlay";
-import OtpCard from "./OtpCard.vue";
-import { defineComponent, ref, onBeforeMount } from "vue";
-import {
-    authApi,
-} from "../../../utilities/apiPath";
-import {
-    get,
-} from "../../../utilities/httpClient/httpClient";
-import OnboardingForm from "./OnboardingForm.vue";
-import { useAuthStore } from "../../stores/authStore";
-import ErrorMsg from "./common/ErrorMsg.vue";
+import Loading from 'vue-loading-overlay';
+import OtpCard from './OtpCard.vue';
+import { defineComponent, ref, onBeforeMount } from 'vue';
+import { authApi } from '../../../utilities/apiPath';
+import { get } from '../../../utilities/httpClient/httpClient';
+import OnboardingForm from './OnboardingForm.vue';
+import { useAuthStore } from '../../stores/authStore';
+import ErrorMsg from './common/ErrorMsg.vue';
 import '@assets/css/panel-auth.scss';
 
 defineComponent({
@@ -39,22 +35,22 @@ const userInfo = ref(null);
 const currentCard = ref('onboarding_card');
 
 const getAuthSetting = async () => {
-    try {
-        isLoading.value = true;
-        const response = await get(authApi.SETTING);
-        const userInfoRes = await get(authApi.PROFILE);
-        if (response.status && userInfoRes.status) {
-            authSetting.value = response.result;
-            userInfo.value = userInfoRes.result;
-            isLoading.value = false;
-        } else {
-            isLoading.value = false;
-            showErrorMsg.value = true;
-        }
-    } catch (error) {
-        isLoading.value = false;
-        console.log(error);
+  try {
+    isLoading.value = true;
+    const response = await get(authApi.SETTING);
+    const userInfoRes = await get(authApi.PROFILE);
+    if (response.status && userInfoRes.status) {
+      authSetting.value = response.result;
+      userInfo.value = userInfoRes.result;
+      isLoading.value = false;
+    } else {
+      isLoading.value = false;
+      showErrorMsg.value = true;
     }
+  } catch (error) {
+    isLoading.value = false;
+    console.log(error);
+  }
 };
 
 const setCurrentCard = (data) => {

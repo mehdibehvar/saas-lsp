@@ -1,91 +1,90 @@
 .section-auth {
-    background: white;
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    padding: 50px 0;
-    display: -webkit-flex;
-    display: flex;
-    align-items: center;
-    background: var(--auth-bg);
-    z-index: 1;
+  background: white;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 50px 0;
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+  background: var(--auth-bg);
+  z-index: 1;
+  --before-width: 60%;
+
+  &:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--before-width);
+    background: var(--auth-bg-over);
+    z-index: -1;
+    transition: all ease-in-out 0.15s;
+  }
+
+  &.bg-right {
     --before-width: 60%;
+  }
 
-    &:before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: var(--before-width);
-        background: var(--auth-bg-over);
-        z-index: -1;
-        transition: all ease-in-out .15s;
+  &.bg-left {
+    --before-width: 40%;
+  }
+
+  .card {
+    text-align: center;
+    padding: 0;
+
+    > .header {
+      background: transparent;
+      padding: 0;
+
+      .input-group > * {
+        width: 50%;
+        max-width: 50%;
+      }
     }
 
-    &.bg-right {
-        --before-width: 60%;
-    }
+    > .content {
+      padding: 50px;
 
-    &.bg-left {
-        --before-width: 40%;
-    }
+      .icon {
+        font-size: 60px;
+        margin-bottom: 8px;
+      }
 
-    .card {
-        text-align: center;
-        padding: 0;
+      .title {
+        font-size: 21px;
+        font-weight: 700;
+      }
 
-        >.header {
-            background: transparent;
-            padding: 0;
+      .subtitle {
+        margin: -4px 0 24px;
+        color: var(--secondary-70);
+      }
 
-            .input-group>* {
-                width: 50%;
-                max-width: 50%;
-            }
+      .inputs {
+        display: -webkit-flex;
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--base-gutter) * 0.75);
+
+        &.number {
+          .input {
+            width: 56px;
+          }
+
+          input {
+            text-align: center;
+            direction: ltr;
+            font-size: 28px !important;
+            font-weight: 600;
+            padding-top: 6px !important;
+            padding-left: 0;
+            padding-right: 0;
+          }
         }
-
-        >.content {
-            padding: 50px;
-
-            .icon {
-                font-size: 60px;
-                margin-bottom: 8px;
-            }
-
-            .title {
-                font-size: 21px;
-                font-weight: 700;
-            }
-
-            .subtitle {
-                margin: -4px 0 24px;
-                color: var(--secondary-70);
-            }
-
-            .inputs {
-                display: -webkit-flex;
-                display: flex;
-                justify-content: center;
-                gap: calc(var(--base-gutter) * .75);
-
-                &.number {
-                    .input {
-                        width: 56px;
-                    }
-
-                    input {
-                        text-align: center;
-                        direction: ltr;
-                        font-size: 28px !important;
-                        font-weight: 600;
-                        padding-top: 6px !important;
-                        padding-left: 0;
-                        padding-right: 0;
-                    }
-                }
-            }
-        }
+      }
     }
-
+  }
 }

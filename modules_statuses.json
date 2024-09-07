@@ -22,5 +22,6 @@
     "Messenger": true,
     "Calendar": true,
     "TaskManager": true,
-    "Portfolio": true
+    "Portfolio": true,
+    "Application": true
 }

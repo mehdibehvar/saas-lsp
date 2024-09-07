@@ -32,7 +32,8 @@ export const appJsInputs = [
     'resources/assets/js/pages/crm-tasks.js',
     'resources/assets/js/pages/crm-manual-task/main.js',
     'resources/assets/js/app/utilities/apiPath.js',
-    'resources/assets/js/app/utilities/update-live-form.js'
+    'resources/assets/js/app/utilities/update-live-form.js',
+    'resources/assets/js/pages/theme.js'
 ];
 export const pagesInputs = [
     'resources/assets/js/pages/accounting-script.js',
