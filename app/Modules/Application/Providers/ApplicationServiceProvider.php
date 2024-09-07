@@ -11,6 +11,7 @@ class ApplicationServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->loadMigrationsFrom(module_path('Application', 'Database/Migrations'));
+        OneTimeOperationManager::loadOperationsFrom(module_path('Application', 'OneTimeOperations'));
     }
 
     public function register()
