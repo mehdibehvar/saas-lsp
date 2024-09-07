@@ -13,6 +13,8 @@ import { uploadApi } from '@assets/js/app/utilities/apiPath';
 import DownloadBtn from './DownloadBtn.vue';
 import { messages } from '../../../../assets/js/app/utilities/static-messages';
 import UploadButton from './UploadButton.vue';
+import GalleryUploader from './GalleryUploader.vue';
+import ProgressBar from './ProgressBar.vue';
 defineComponent({
   componenets: {
     Loading,
@@ -20,6 +22,7 @@ defineComponent({
     DownloadBtn,
     UploadedFile,
     ListRow,
+    ProgressBar,
   },
 });
 const props = defineProps({
@@ -34,7 +37,11 @@ const props = defineProps({
   thumbClass: String,
   defaultTitle: String,
   hasPreview: false,
-  hasGallerylistrow: false,
+  userInterface: {
+    default: 'default',
+    String,
+  },
+  hasGallerylistrow: Boolean,
   uploaderText: String,
   rowStatusText: String,
   refreshAfterUpload: Boolean,
@@ -44,6 +51,7 @@ const props = defineProps({
   displayCheck: true,
   showDownloadBtn: false,
   maxFileSize: Number,
+  fileNum: Number,
 });
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -73,6 +81,7 @@ const {
   currentIdLoading,
   handleChangeMediaStatus,
   updateListTitle,
+  handleSetIsMain,
 } = useAttachmentManagement(
   props.entityType,
   props.entityId,
@@ -98,7 +107,6 @@ const handleFileChange = (event) => {
       props.maxFileSize &&
       selectedFile.size > props.maxFileSize * 1024 * 1024
     ) {
-      console.log(selectedFile.size);
       vtoast.error(`فایل باید حداکثر ${props.maxFileSize}MB باشد`);
       return;
     }
@@ -213,7 +221,7 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div class="upload-component">
+  <div v-if="userInterface == 'default'" class="upload-component">
     <!-- ///preview -->
     <div v-if="hasPreview" class="uploaded-file-frame">
       <Loading
@@ -275,19 +283,7 @@ onMounted(() => {
           type="file"
           class="d-none"
         />
-        <div v-if="uploadPercent > 0" class="upload-progress media">
-          <div id="progress_bar_percent" class="progress-percent">
-            % {{ uploadPercent }}
-          </div>
-          <div id="progress_bar" class="progress">
-            <div
-              class="progress-bar"
-              style="--bg: var(--primary)"
-              :style="{ width: uploadPercent + '%' }"
-              v-if="uploadPercent > 0"
-            ></div>
-          </div>
-        </div>
+        <ProgressBar :uploadPercent="uploadPercent"></ProgressBar>
       </div>
       <UploadButton
         :hasUploadBtn="hasUploadBtn"
@@ -326,19 +322,7 @@ onMounted(() => {
           type="file"
           class="d-none"
         />
-        <div v-if="uploadPercent > 0" class="upload-progress media">
-          <div id="progress_bar_percent" class="progress-percent">
-            % {{ uploadPercent }}
-          </div>
-          <div id="progress_bar" class="progress">
-            <div
-              class="progress-bar"
-              style="--bg: var(--primary)"
-              :style="{ width: uploadPercent + '%' }"
-              v-if="uploadPercent > 0"
-            ></div>
-          </div>
-        </div>
+        <ProgressBar :uploadPercent="uploadPercent"></ProgressBar>
       </div>
       <UploadButton
         :hasUploadBtn="hasUploadBtn"
@@ -367,13 +351,33 @@ onMounted(() => {
       :isLoading="isLoadingListRow"
       :attachments="attachments"
       :currentIdLoading="currentIdLoading"
-      :hasGallerylistrow
+      :userInterface
       :rowStatusText
       @deleteSingleAttachment="deleteSingleAttachment"
       @updateSingleAttachment="handleChangeMediaStatus"
       @updateListTitle="updateListTitle"
     />
   </div>
+  <GalleryUploader
+    v-if="userInterface === 'gallery'"
+    :fileNum
+    @handleFileChange="handleFileChange"
+    :uploadPercent="uploadPercent"
+    :fileChoosed="fileChoosed"
+    :validation="validation"
+    :uploaderText="uploaderText"
+    :entityId
+    :entityType
+    :uniqueId
+    :collectionName
+    :isLoading="isLoadingListRow"
+    :attachments="attachments"
+    :currentIdLoading="currentIdLoading"
+    :userInterface
+    @deleteSingleAttachment="deleteSingleAttachment"
+    @handleSetIsMain="handleSetIsMain"
+  >
+  </GalleryUploader>
 </template>
 
 <style scoped lang="scss">

@@ -206,6 +206,7 @@
     @include('Component::action-modal')
 @endsection
 @section('footer')
+    @include('Script::vue-template')
     @include('Script::ckeditor')
     <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js')}}" type="module"></script>
     @include('Script::ziggy')

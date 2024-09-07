@@ -18,7 +18,7 @@
                     </a>
                 </div>
             </div>
-            <div class="content mt-3">
+            <div class="content mt-3 mb-5">
                 @foreach($workflows as $workflow)
                     @relativeInclude('partials._workflow-item')
                 @endforeach
