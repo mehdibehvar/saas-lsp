@@ -362,12 +362,12 @@ class Chart extends BaseType
         return $this;
     }
 
-    public function rotateOn()
+    public function rotateOn(): self
     {
         $this->setOption([
             'xaxis' => [
                 'labels' => [
-                    'rotateAlways' => true
+                    'rotateAlways' => true,
                 ],
             ],
         ]);
