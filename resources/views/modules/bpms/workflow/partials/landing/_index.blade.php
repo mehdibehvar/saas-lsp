@@ -1,4 +1,7 @@
 <div class="tab-content {{ isset($tab) && $tab == 'landing' ? 'active' : '' }}">
+    @php
+      $unique_id = create_unique_id();
+    @endphp
     <div class="padding-x pt-0 pt-md-5">
         <div class="row justify-content-center">
             <div class="col-lg-8">
@@ -27,18 +30,25 @@
                         <div class="line-separator first empty"></div>
                     </div>
                     <div class="col-6">
-                        <label class="btn sm w-100 position-relative">
-                            <i class="si-image-download"></i>
-                            ویدیو معرفی
-                            <input type="file" name="file" id="banner_file" class="d-none">
-                        </label>
+                        <v-uploader
+                         :simple-uploader="true"
+                         :unique-id="'{{ $unique_id }}'"
+                         thumb-class="full-width"
+                         uploader-text="ویدیو معرفی"
+                         collection-name="video"
+                         >
+                       </v-uploader>
                     </div>
                     <div class="col-6">
-                        <label class="btn sm w-100 position-relative">
-                            <i class="si-image-download"></i>
-                            بنر لندینگ
-                            <input type="file" name="file" id="banner_file" class="d-none">
-                        </label>
+                        <v-uploader
+                         :simple-uploader="true"
+                         :unique-id="'{{ $unique_id }}'"
+                         thumb-class="full-width"
+                         uploader-text="بنر لندینگ"
+                         collection-name="banner"
+                         >
+                       </v-uploader>
+                       <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                     </div>
                     <div class="col-12">
                         <label class="mb-3 mt-4 fw-700"> توضیحات کوتاه </label>
