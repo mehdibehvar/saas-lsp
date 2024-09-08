@@ -17,10 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Criteria;
 
+use App\Modules\CMS\Enums\PostStatus;
+use App\Modules\CMS\Enums\PostType;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
-class TerminologyPostsByWordCriteria implements CriteriaInterface
+class TerminologyStartWithWordCriteria implements CriteriaInterface
 {
     public function __construct(
         private string $letter
@@ -37,6 +39,8 @@ class TerminologyPostsByWordCriteria implements CriteriaInterface
     public function apply($model, RepositoryInterface $repository)
     {
         return $model
+            ->where('type', '=', PostType::Terminology)
+            ->where('status', '=', PostStatus::Published)
             ->where('vocabulary_en', 'like', $this->letter . '%')
         ;
     }
