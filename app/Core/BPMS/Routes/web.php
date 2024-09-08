@@ -20,15 +20,17 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Http\Controllers\CallConflictController;
 use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\ManualDistributionController;
-use App\Core\BPMS\Http\Controllers\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
+use App\Core\BPMS\Http\Controllers\TaskImporterController;
 use App\Core\BPMS\Http\Controllers\TaskModalController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
+use App\Core\BPMS\Http\Controllers\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
@@ -99,7 +101,7 @@ Route::prefix('core/bpms/workflow')
             ->name('task.update')
         ;
 
-        Route::post('{workflow:id}/validate-call-conflict', [TaskController::class, 'validateCallConflict'])
+        Route::post('{workflow:id}/validate-call-conflict', [CallConflictController::class, 'validate'])
             ->can('create', Task::class)
             ->name('task.validate-call-conflict')
         ;
@@ -109,7 +111,7 @@ Route::prefix('core/bpms/workflow')
             ->name('task.delete')
         ;
 
-        Route::patch('{workflow:id}/insert/tasks', [TaskController::class, 'insert'])
+        Route::patch('{workflow:id}/import/tasks', [TaskImporterController::class, 'import'])
             ->can('canInsertTasks', 'workflow')
             ->name('insert.tasks')
         ;
@@ -252,27 +254,29 @@ Route::prefix('core/bpms/failure-reason/{workflow:id}')
     ->group(static function (): void {
         Route::post('add', [WorkflowFailureReasonController::class, 'createOrUpdate'])
             ->can('update', Workflow::class . ',workflow')
-            ->name('store');
+            ->name('store')
+        ;
 
         Route::post('{failureReason:id}/edit', [WorkflowFailureReasonController::class, 'createOrUpdate'])
             ->can('update', Workflow::class . ',workflow')
-            ->name('update');
+            ->name('update')
+        ;
 
         Route::post('{failureReason:id}/delete', [WorkflowFailureReasonController::class, 'delete'])
             ->can('update', Workflow::class . ',workflow')
-            ->name('delete');
-    });
+            ->name('delete')
+        ;
+    })
+;
 
 Route::prefix('core/bpms/workflow-export/')
     ->name('bpms.workflowExport.')
     ->group(static function (): void {
         Route::get('{workflow}', [WorkflowExportController::class, 'index'])
             ->can('workflowExport', Workflow::class . ',workflow')
-            ->name('index')
-        ;
+            ->name('index');
 
         Route::get('{workflowExport}/download', [WorkflowExportController::class, 'download'])
             ->can('download', WorkflowExport::class . ',workflowExport')
-            ->name('download')
-        ;
+            ->name('download');
     });

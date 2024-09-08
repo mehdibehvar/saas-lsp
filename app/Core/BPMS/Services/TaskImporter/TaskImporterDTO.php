@@ -17,71 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\TaskImporter;
 
+use App\Core\BPMS\Entities\Workflow;
+
 class TaskImporterDTO
 {
-    private array $availableOwnerIds;
-
-    private int $dispatcherDuration;
-
-    private ?string $entityType = null;
-
-    private ?int $entityId = null;
-
     public function __construct(
-        private readonly array $records
+        public readonly Workflow $workflow,
+        public readonly array $records,
+        public readonly array $availableOwnerIds,
+        public readonly int $dispatcherDuration,
+        public readonly string $entityType,
+        public readonly int $entityId,
     ) {
-    }
-
-    public function setAvailableOwnerIds(array $availableOwnerIds): self
-    {
-        $this->availableOwnerIds = $availableOwnerIds;
-
-        return $this;
-    }
-
-    public function setDispatcherDuration(int $dispatcherDuration): self
-    {
-        $this->dispatcherDuration = $dispatcherDuration;
-
-        return $this;
-    }
-
-    public function setEntityType(?string $entityType): self
-    {
-        $this->entityType = $entityType;
-
-        return $this;
-    }
-
-    public function setEntityId(?int $entityId): self
-    {
-        $this->entityId = $entityId;
-
-        return $this;
-    }
-
-    public function getRecords(): array
-    {
-        return $this->records;
-    }
-
-    public function getAvailableOwnerIds(): array
-    {
-        return $this->availableOwnerIds;
-    }
-
-    public function getDispatcherDuration(): int
-    {
-        return $this->dispatcherDuration;
-    }
-
-    public function getEntityType(): ?string
-    {
-        return $this->entityType;
-    }
-
-    public function getEntityId(): ?int
-    {
-        return $this->entityId;
     }
 }

@@ -30,7 +30,7 @@
             </select>
 
             <select data-placeholder="محصول مرتبط"
-                    name="product_id" class="select2-standard"
+                    name="related_product" class="select2-standard"
                     data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
             </select>
 

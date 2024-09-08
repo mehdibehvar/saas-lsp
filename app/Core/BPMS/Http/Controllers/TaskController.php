@@ -25,14 +25,10 @@ use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Http\Requests\CreateTaskRequest;
 use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
-use App\Core\BPMS\Http\Requests\ValidateCallConflictRequest;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
-use App\Core\BPMS\Services\TaskImporter\TaskImporter;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
 use App\Core\BPMS\Services\UpdateTask;
-use App\Core\BPMS\Validators\ImportBulkTasksValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
@@ -40,15 +36,9 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
 {
-    public function __construct(
-        private readonly TaskManager $taskManager
-    ) {
-    }
-
     public function updateTaskForm(Workflow $workflow, Request $request)
     {
         $currentUser  = Auth::user();
@@ -72,7 +62,7 @@ class TaskController
             ->pluck('name_en')
             ->toArray()
         ;
-        $allowedPositions  = Position::query()
+        $allowedPositions = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
             ->toArray()
@@ -182,41 +172,5 @@ class TaskController
         return JsonResponse::success(
             trans('bpms::success-messages.task_deleted')
         );
-    }
-
-    public function insert(Workflow $workflow, Request $request)
-    {
-        $validator = ImportBulkTasksValidator::validateOrFail($request->all());
-        $user      = Auth::user();
-        $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
-            ->getRows()
-            ->all()
-        ;
-
-        $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
-        $importerService = resolve(TaskImporter::class, [
-            'workflow'    => $workflow,
-            'importerDTO' => $taskImporterDto,
-            'currentUser' => $user,
-        ]);
-        $importerState = $importerService->handle();
-        $messages      = $this->taskManager->generateImportMessages($importerState);
-
-        return JsonResponse::success(implode('<br />', $messages));
-    }
-
-    public function validateCallConflict(
-        Workflow $workflow,
-        ValidateCallConflictRequest $request,
-        TaskAssignmentGuard $taskAssignmentGuard,
-    ) {
-        $taskData      = TaskMapper::requestMap($workflow, $request);
-        $guardResponse = $taskAssignmentGuard->validate($taskData);
-
-        if (!$guardResponse->isValid) {
-            return JsonResponse::unprocessableEntity($guardResponse->message);
-        }
-
-        return JsonResponse::success('');
     }
 }

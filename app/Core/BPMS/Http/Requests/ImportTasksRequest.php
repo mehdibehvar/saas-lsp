@@ -15,12 +15,11 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Validators;
+namespace App\Core\BPMS\Http\Requests;
 
-use App\Core\General\Contracts\EntityValidator;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Http\Requests\BaseRequest;
 
-class ImportBulkTasksValidator extends EntityValidator
+class ImportTasksRequest extends BaseRequest
 {
     public function rules(): array
     {
@@ -32,7 +31,7 @@ class ImportBulkTasksValidator extends EntityValidator
             'owners'              => 'required|array',
             'owners.*'            => 'numeric|exists:users,id',
             'dispatcher_duration' => 'required|integer',
-            'product_id'          => 'required',
+            'related_product'     => 'required|string',
             'verify'              => 'required|in:on',
         ];
     }
@@ -43,28 +42,7 @@ class ImportBulkTasksValidator extends EntityValidator
             'dispatcher_at'       => 'بازه زمانی توزیع',
             'owners'              => 'پیگیری کننده‌ها',
             'dispatcher_duration' => 'باره زمانی توزیع',
-            'product_id'          => 'محصول مرتبط',
+            'related_product'     => 'محصول مرتبط',
         ];
-    }
-
-    public function hasCustomError(): bool
-    {
-        if (!isset($this->requestData['product_id'])) {
-            return false;
-        }
-
-        list($entityType, $entityId) = explode(',', $this->requestData['product_id']);
-
-        $entity = EntitiesMap::getEntity($entityType, (int) $entityId);
-
-        if ($entityId && $entityType && !$entity) {
-            $this->setError('دوره انتخاب شده پیدا نشد');
-
-            return true;
-        }
-        $this->requestData['entity_type'] = $entityType;
-        $this->requestData['entity_id']   = $entityId;
-
-        return false;
     }
 }
