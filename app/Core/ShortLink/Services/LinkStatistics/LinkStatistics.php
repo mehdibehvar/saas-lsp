@@ -80,16 +80,32 @@ class LinkStatistics implements LinkStatisticsService
 
     private function getCampaignShortLinkOtherSourcesStatistics($shortLinksSources, $campaign): ShortLinkStatisticsDTO
     {
-        $utmLogs = $campaign->utmLogs
-            ->whereNotIn('source', $shortLinksSources->pluck('value')->toArray());
+        $utmLogs = $campaign->utmLogs()
+            ->whereNotIn('source', $shortLinksSources->pluck('value')->toArray())
+            ->selectRaw('
+                COUNT(CASE WHEN entity_type = ? THEN 1 END) as user_count,
+                COUNT(CASE WHEN entity_type = ? THEN 1 END) as sales_flow_carts_count,
+                COUNT(CASE WHEN entity_type = ? THEN 1 END) as lms_enrollments_count,
+                COUNT(CASE WHEN entity_type = ? THEN 1 END) as sales_flow_payments_count,
+                COUNT(CASE WHEN entity_type = ? THEN 1 END) as core_comments_count,
+                COUNT(CASE WHEN entity_type = ? THEN 1 END) as bpms_tasks_count
+            ', [
+                (new User())->getTable(),
+                (new Cart())->getTable(),
+                (new Enrollment())->getTable(),
+                (new Payment())->getTable(),
+                (new Comment())->getTable(),
+                (new Task())->getTable()
+            ])
+            ->first();
 
         return new ShortLinkStatisticsDTO(
-            user: $utmLogs->where('entity_type', '=', (new User())->getTable())->count(),
-            salesFlowCarts: $utmLogs->where('entity_type', '=', (new Cart())->getTable())->count(),
-            lmsEnrollments: $utmLogs->where('entity_type', '=', (new Enrollment())->getTable())->count(),
-            salesFlowPayments: $utmLogs->where('entity_type', '=', (new Payment())->getTable())->count(),
-            coreComments: $utmLogs->where('entity_type', '=', (new Comment())->getTable())->count(),
-            bpmsTasks: $utmLogs->where('entity_type', '=', (new Task())->getTable())->count(),
+            user: $utmLogs?->user_count ?? 0,
+            salesFlowCarts: $utmLogs?->sales_flow_carts_count ?? 0,
+            lmsEnrollments: $utmLogs?->lms_enrollments_count ?? 0,
+            salesFlowPayments: $utmLogs?->sales_flow_payments_count ?? 0,
+            coreComments: $utmLogs?->core_comments_count ?? 0,
+            bpmsTasks: $utmLogs?->bpms_tasks_count ?? 0
         );
     }
 
