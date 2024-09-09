@@ -65,63 +65,12 @@ export default function useGeneralUploader(
     }
   };
 
-  // const deleteItem = async (item) => {
-  //     try {
-  //         currentItemsId.value = [...currentItemsId.value, item.id];
-  //         const res = await del(uploadApi("core.media.api.admin.v3.media.delete", { uuid: item.id}));
-  //         if (res.status) {
-  //             const index = uploadedList.value.findIndex(
-  //                 (i) => i.id === item.id
-  //             );
-  //             if (index !== -1) {
-  //                 uploadedList.value.splice(index, 1);
-  //                 vtoast.success("آیتم حذف شد");
-  //             }
-  //             currentItemsId.value = [];
-  //         } else {
-  //             vtoast.error(res.message.text);
-  //             currentItemsId.value = [];
-  //         }
-  //     } catch (error) {
-  //         let message = error.message;
-  //         vtoast.error(message ? message : "خطایی رخ داده است");
-  //         currentItemsId.value = [];
-  //     }
-  // };
-
-  // const changeStatus = async (item) => {
-  //     try {
-  //         const newStatus = item.status === "active" ? "inactive" : "active";
-  //         currentItemsId.value = [...currentItemsId.value, item.id];
-  //         const res = await put(uploadApi("core.media.api.admin.v3.media.update", { uuid: item.id }), {
-  //             status: newStatus,
-  //         });
-  //         if (res.status) {
-  //             const index = uploadedList.value.findIndex(
-  //                 (i) => i.id === item.id
-  //             );
-  //             if (index !== -1) {
-  //                 uploadedList.value[index].status = newStatus;
-  //                 // emit("updateAttachments", uploadedList.value);
-  //                 vtoast.success("وضعیت آیتم تغییر کرد");
-  //             }
-  //             currentItemsId.value = [];
-  //         } else {
-  //             vtoast.error(res.message.text);
-  //         }
-  //     } catch (error) {
-  //         let message = error.message;
-  //         vtoast.error(message ? message : "خطایی رخ داده است");
-  //         currentItemsId.value = [];
-  //     }
-  // };
-
   const checkIsInCurrent = (id) => {
     return currentItemsId.value.includes(id) ? true : false;
   };
 
   const setValidation = (collectionName) => {
-    validation.value = uploaderConfig.value[collectionName];
+    validation.value = uploaderConfig.value.mime_types[collectionName];
   };
 
   const getUploaderConfig = async () => {
