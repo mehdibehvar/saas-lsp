@@ -86,7 +86,7 @@ export default {
 
       data.push(...items);
 
-      data.sort((a, b) => new Date(b[sortByKey]) - new Date(a[sortByKey]));
+      data.sort((a, b) => b[sortByKey] - a[sortByKey]);
 
       return data;
     }

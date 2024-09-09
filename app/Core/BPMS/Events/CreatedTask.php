@@ -12,7 +12,6 @@ class CreatedTask extends BaseBusinessEvent implements BroadcastEvent
 {
     public function __construct(public Task $task, public ?User $user = null)
     {
-        info('createdTask');
     }
 
     public static function toPersian(): string

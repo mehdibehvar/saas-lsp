@@ -17,15 +17,20 @@ class TaskTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $faker = fake('fa_IR');
+        $badges = [];
+        for ($i = 0; $i < rand(1, 3); $i++) {
+            $badges[] = $timeline->addBadge(FAKER('full_name'), [ColorEnum::Primary, ColorEnum::Success, ColorEnum::Danger][rand(0,2)]);
+        }
+
         $timeline->addItem(
             now(),
             'si-user',
-            $faker->sentence(5),
-            $faker->sentence(10),
+            FAKER('question'),
+            FAKER('article'),
             ColorEnum::Success,
-            $faker->name(),
+            FAKER('full_name'),
             Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png'),
+            ...$badges
         );
 
         event(new TimelineEvent($timeline));
@@ -53,7 +58,6 @@ class TaskTimelineGenerator
             $task?->owner?->avatar_url,
             $timeline->addBadge($position->toUserSidePersian(), ColorEnum::convert($position->colorClass())),
             $timeline->addBadge($state->toUserSidePersian(), ColorEnum::convert($state->colorClass())),
-
         );
 
         return $timeline;
