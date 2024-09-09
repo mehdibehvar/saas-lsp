@@ -2,7 +2,6 @@
       class="row" data-jsc="ajax-form" data-after-success="refresh"
       {{--data-after-success="closure" data-fn="reloadCurrentTask" data-tab="followups"--}}>
     @csrf
-    <input type="hidden" name="backurl" value="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
 
     @if(count($workflow->states) < 7)
         <div class="col-12">
