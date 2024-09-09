@@ -20,13 +20,11 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Http\Controllers\CallConflictController;
 use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
 use App\Core\BPMS\Http\Controllers\ManualDistributionController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
-use App\Core\BPMS\Http\Controllers\TaskImporterController;
 use App\Core\BPMS\Http\Controllers\TaskModalController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
@@ -101,19 +99,9 @@ Route::prefix('core/bpms/workflow')
             ->name('task.update')
         ;
 
-        Route::post('{workflow:id}/validate-call-conflict', [CallConflictController::class, 'validate'])
-            ->can('create', Task::class)
-            ->name('task.validate-call-conflict')
-        ;
-
         Route::delete('task/{task:id}/delete', [TaskController::class, 'delete'])
             ->can('delete', Task::class . ',task')
             ->name('task.delete')
-        ;
-
-        Route::patch('{workflow:id}/import/tasks', [TaskImporterController::class, 'import'])
-            ->can('canInsertTasks', 'workflow')
-            ->name('insert.tasks')
         ;
     })
 ;

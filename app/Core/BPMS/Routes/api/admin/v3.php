@@ -15,11 +15,12 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FailureReasonController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FollowupController;
-use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\TaskController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowController;
+use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowStateController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowVariableController;
 use Illuminate\Support\Facades\Route;
@@ -50,6 +51,11 @@ Route::prefix('workflow')->name('workflow.')->middleware('auth:api')->group(stat
     Route::post('/', [WorkflowController::class, 'store'])->name('store');
     Route::put('/{id}', [WorkflowController::class, 'update'])->name('update');
     Route::delete('/{id}', [WorkflowController::class, 'delete'])->name('delete');
+
+    Route::post('{workflow:id}/validate-call-conflict', [WorkflowController::class, 'checkCallConflict'])
+        ->can('create', Task::class)
+        ->name('task.validate-call-conflict')
+    ;
 });
 Route::prefix('task')->name('task.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [TaskController::class, 'index'])->name('index');
@@ -59,6 +65,11 @@ Route::prefix('task')->name('task.')->middleware('auth:api')->group(static funct
     Route::post('/', [TaskController::class, 'store'])->name('store');
     Route::put('/{id}', [TaskController::class, 'update'])->name('update');
     Route::delete('/{id}', [TaskController::class, 'delete'])->name('delete');
+
+    Route::patch('{workflow:id}/import/tasks', [TaskController::class, 'import'])
+        ->can('canImportTasks', 'workflow')
+        ->name('import')
+    ;
 });
 
 Route::prefix('workflow-variable')->name('workflow-variable.')->middleware('auth:api')->group(static function (): void {

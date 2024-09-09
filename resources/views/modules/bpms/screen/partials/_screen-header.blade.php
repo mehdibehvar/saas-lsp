@@ -147,7 +147,7 @@
                     </div>
                 @endif
 
-                @if($canInsertTasks)
+                @if($canImportTasks)
                     <button class="sm btn-white icon" data-tooltip="ایجاد تسک دسته‌جمعی از فایل اکسل"
                             data-jsc="modal#create-batch-task-excel">
                         <i class="si-import-r"></i>

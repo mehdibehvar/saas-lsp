@@ -22,7 +22,7 @@ use App\Core\BPMS\Services\TaskImporter\TaskImporterResponse;
 class TasksImported
 {
     public function __construct(
-        public readonly TaskImporterResponse $importerState
+        public readonly TaskImporterResponse $importerResponse,
     ) {
     }
 }

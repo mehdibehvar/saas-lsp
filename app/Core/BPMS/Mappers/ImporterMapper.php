@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Mappers;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
+use App\Core\General\Utilities\OrNull;
 use Illuminate\Http\Request;
 
 class ImporterMapper
@@ -28,13 +29,13 @@ class ImporterMapper
         Workflow $workflow,
         array $rows
     ): TaskImporterDTO {
-        list($entityType, $entityId) = explode(',', $request->get('related_entity'));
+        [$entityType, $entityId] = explode(',', $request->get('related_product'));
 
         return new TaskImporterDTO(
             workflow          : $workflow,
             records           : $rows,
             availableOwnerIds : $request->get('owners'),
-            dispatcherDuration: $request->get('dispatcher_duration'),
+            dispatcherDuration: OrNull::intOrNull($request->get('dispatcher_duration')),
             entityType        : $entityType,
             entityId          : (int) $entityId,
         );

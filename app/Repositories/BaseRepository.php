@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -49,7 +49,8 @@ abstract class BaseRepository extends BaseRepo
             ->allowedFilters([...$this->filters])
             ->allowedSorts($this->sorts)
             ->allowedFields($this->fields)
-            ->allowedIncludes($this->includes);
+            ->allowedIncludes($this->includes)
+        ;
     }
 
     public function queryWithAppliesAndWithoutFilters(): QueryBuilder
@@ -156,8 +157,8 @@ abstract class BaseRepository extends BaseRepo
 
         foreach ($relations as $relation) {
             if (str($relation)->contains('.')) {
-                $with = str($relation)->beforeLast('.')->value();
-                $withCount = str($relation)->afterLast('.')->value();
+                $with        = str($relation)->beforeLast('.')->value();
+                $withCount   = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
                     $with => static fn ($query) => $query->withCount($withCount),
                 ]);
@@ -211,6 +212,16 @@ abstract class BaseRepository extends BaseRepo
     public function detach($id, $relation, $ids = null): int
     {
         return $this->find($id)->{$relation}()->detach($ids);
+    }
+
+    public function find($id, $columns = ['*'])
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+        $model = $this->model->find($id, $columns);
+        $this->resetModel();
+
+        return $this->parserResult($model);
     }
 
     /**

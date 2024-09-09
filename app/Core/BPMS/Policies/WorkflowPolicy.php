@@ -27,7 +27,7 @@ class WorkflowPolicy extends Policy
 {
     protected string $module = 'bpms';
 
-    public function canInsertTasks(User $user, Workflow $workflow)
+    public function canImportTasks(User $user, Workflow $workflow)
     {
         return $user->id === $workflow->workflow_manager
             || \in_array($user->id, $workflow->authorizedImporters->pluck('id')->toArray(), true)

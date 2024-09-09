@@ -61,7 +61,7 @@ class WorkflowScreenResponse
                     'userHaveMinAccessSupervisor' => has_min_access(RoleLevel::Supervisor, 'bpms'),
                     'userCanDistributeTheTask'    => Gate::inspect('distributionTasks', [Workflow::class, $workflow])
                         ->allowed(),
-                    'canInsertTasks'              => Gate::inspect('canInsertTasks', [Workflow::class, $workflow])
+                    'canImportTasks'              => Gate::inspect('canImportTasks', [Workflow::class, $workflow])
                         ->allowed(),
                 ]
             )

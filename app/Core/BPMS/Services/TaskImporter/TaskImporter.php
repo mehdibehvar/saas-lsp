@@ -19,10 +19,11 @@ namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs;
-use App\Services\RecordNormalizer;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -37,6 +38,8 @@ class TaskImporter
         private readonly RecordNormalizer $recordNormalizer,
         private readonly TaskImporterResponse $response,
         private readonly TaskCreator $taskCreator,
+        private readonly UserRepository $userRepository,
+        private readonly TaskRepository $taskRepository,
     ) {
     }
 
@@ -57,7 +60,10 @@ class TaskImporter
             DB::beginTransaction();
 
             try {
-                $record = $this->recordNormalizer->normalize($record);
+                $record              = $this->recordNormalizer->normalize($record);
+                $record['user_id']   = $this->findUserId($record, 'mobile', 'email');
+                $record['owner_id']  = $this->findUserId($record, 'owner_mobile', 'owner_email');
+                $record['full_name'] = $this->findFullName($record);
                 RecordValidator::validate($this->importerDTO->workflow, $record, $key);
                 $this->taskCreator->create($this->importerDTO, $this->currentUser, $record);
             } catch (InvalidRecordException $exception) {
@@ -110,7 +116,7 @@ class TaskImporter
             $this->importerDTO->dispatcherDuration / \count($this->importerDTO->records)
         );
 
-        return $durationInSeconds * 60;
+        return (int) ($durationInSeconds * 60);
     }
 
     private function handleInvalidTask(int $key): void
@@ -134,5 +140,79 @@ class TaskImporter
         Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         $this->response->incrementFailedCount();
         $this->response->addFailedRecord($key);
+    }
+
+    private function findUserId(array $record, string $mobileKey, string $emailKey): ?int
+    {
+        if (!empty($record['user_id'])) {
+            return (int) $record['user_id'];
+        }
+
+        if (!empty($record['mobile'])) {
+            return (int) $this->userRepository
+                ->findByField('mobile', $record[$mobileKey])
+                ->first(['id'])
+                ?->id
+            ;
+        }
+
+        if (!empty($record['email'])) {
+            return (int) $this->userRepository
+                ->findByField('email', $record[$emailKey])
+                ->first(['id'])
+                ?->id
+            ;
+        }
+
+        return null;
+    }
+
+    private function findFullName(array $record): ?string
+    {
+        if (!empty($record['full_name'])) {
+            return $record['full_name'];
+        }
+
+        return $this->findFullNameByUserId($record)
+            ?? $this->findFullNameByMobile($record)
+            ?? $this->findFullNameByEmail($record);
+    }
+
+    private function findFullNameByUserId(array $record): ?string
+    {
+        if (empty($record['user_id'])) {
+            return null;
+        }
+
+        return $this->userRepository
+            ->find($record['user_id'])
+            ?->full_name
+        ;
+    }
+
+    private function findFullNameByMobile(array $record): ?string
+    {
+        if (empty($record['mobile'])) {
+            return null;
+        }
+
+        return $this->taskRepository
+            ->findByField('mobile', $record['mobile'])
+            ->first()
+            ?->full_name
+        ;
+    }
+
+    private function findFullNameByEmail(array $record): ?string
+    {
+        if (empty($record['email'])) {
+            return null;
+        }
+
+        return $this->taskRepository
+            ->findByField('email', $record['email'])
+            ->first()
+            ?->full_name
+        ;
     }
 }

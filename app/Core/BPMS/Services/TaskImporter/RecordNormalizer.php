@@ -15,10 +15,10 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Services;
+namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\General\Utilities\StringUtility;
-use App\Core\User\Entities\User;
+use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Support\Carbon;
 
 class RecordNormalizer
@@ -27,8 +27,9 @@ class RecordNormalizer
     {
         $record = $this->normalizeEmptyValues($record);
         $record = $this->normalizeNumerics($record);
-        $record = $this->normalizePayloads($record);
-        $record = $this->normalizeMobileAndEmail($record);
+        $record = $this->normalizePayload($record);
+        $record = $this->normalizeMobile($record, 'mobile');
+        $record = $this->normalizeMobile($record, 'owner_mobile');
 
         return $this->normalizeDates($record);
     }
@@ -55,63 +56,67 @@ class RecordNormalizer
         return $record;
     }
 
-    private function normalizePayloads(array $record): array
+    private function normalizePayload(array $record): array
     {
         if (isset($record['variable_values']) && \is_string($record['variable_values'])) {
-            $record['variable_values'] = json_decode($record['variable_values'], true);
+            $record['variable_values'] = $this->normalizeJson($record['variable_values']);
         }
 
         if (isset($record['payload']) && \is_string($record['payload'])) {
-            $record['payload'] = json_decode($record['payload'], true);
+            $record['payload'] = $this->normalizeJson($record['payload']);
         }
 
         return $record;
     }
 
-    private function normalizeMobileAndEmail(array $record): array
-    {
-        $this->normalizeMobile($record, 'mobile', 'user_id');
-        $this->normalizeMobile($record, 'owner_mobile', 'owner_id');
-        $this->normalizeEmail($record, 'email', 'user_id');
-        $this->normalizeEmail($record, 'owner_email', 'owner_id');
+    private function normalizeMobile(
+        array $record,
+        string $mobileKey,
+    ): array {
+        if (!empty($record[$mobileKey])) {
+            $record[$mobileKey] = StringUtility::transformMobile(
+                (string) $record[$mobileKey]
+            );
+        }
 
         return $record;
-    }
-
-    private function normalizeMobile(array &$record, string $mobileKey, string $userIdKey): void
-    {
-        if (isset($record[$mobileKey])) {
-            $record[$mobileKey] = StringUtility::transformMobile((string) $record[$mobileKey]);
-            if (empty($record[$userIdKey])) {
-                $record[$userIdKey] = User::query()
-                    ->where('mobile', $record[$mobileKey])
-                    ->first(['id'])
-                    ?->id
-                ;
-            }
-        }
-    }
-
-    private function normalizeEmail(array &$record, string $emailKey, string $userIdKey): void
-    {
-        if (isset($record[$emailKey]) && empty($record[$userIdKey])) {
-            $record[$userIdKey] = User::query()
-                ->where('email', $record[$emailKey])
-                ->first(['id'])
-                ?->id
-            ;
-        }
     }
 
     private function normalizeDates(array $record): array
     {
-        $dateFields = ['last_followup_date', 'next_followup_date', 'finalized_at', 'created_at', 'updated_at'];
+        $dateFields = [
+            'last_followup_date',
+            'next_followup_date',
+            'finalized_at',
+            'created_at',
+            'updated_at',
+        ];
+
         foreach ($dateFields as $field) {
-            if (isset($record[$field])) {
+            if (!isset($record[$field])) {
+                continue;
+            }
+
+            try {
                 $record[$field] = Carbon::parse($record[$field]);
+            } catch (InvalidFormatException $exception) {
+                $record[$field] = null;
             }
         }
 
         return $record;
+    }
+
+    private function normalizeJson(array|string $json): array|string
+    {
+        if (\is_array($json)) {
+            return $json;
+        }
+
+        try {
+            return json_decode($json, true);
+        } catch (\Throwable $exception) {
+            return $json;
+        }
     }
 }

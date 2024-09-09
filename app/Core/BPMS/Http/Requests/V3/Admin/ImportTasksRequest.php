@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Requests;
+namespace App\Core\BPMS\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 

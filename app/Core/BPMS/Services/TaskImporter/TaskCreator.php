@@ -17,11 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\TaskImporter;
 
+use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Utilities\TaskUtility;
+use App\Core\General\Utilities\OrNull;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use Illuminate\Contracts\Events\Dispatcher;
 
@@ -36,15 +41,20 @@ class TaskCreator
 
     public function create(
         TaskImporterDTO $importerDTO,
-        User $creator,
+        User $currentUser,
         array $record,
     ): void {
-        $taskData = $this->recordMapper->mapTaskData(
-            $importerDTO,
-            $record,
-            $creator
-        );
-        $task = $this->createTask->execute($taskData);
+        $taskData = $this->recordMapper
+            ->mapTaskData(
+                $importerDTO,
+                $record,
+            )
+        ;
+        $taskData->userId      = $this->findUser($record)?->id;
+        $taskData->creator     = $this->getCreator($record, $currentUser);
+        $taskData->priority    = $this->getPriority($record);
+        $taskData->description = $this->getDescription();
+        $task                  = $this->createTask->execute($taskData);
         $this->dispatcher->dispatch(
             new CreatedTask($task, $taskData->creator)
         );
@@ -60,10 +70,72 @@ class TaskCreator
 
     private function getFirstFollowupDescription(User $creator, Task $task): string
     {
-        return trans('bpms::import-tasks.first_followup_description', [
-            'creator' => $creator->full_name,
-            'date'    => nice_date(now()),
-            'owner'   => $task->owner?->full_name ?? 'نامشخص',
-        ]);
+        return trans(
+            'bpms::import-tasks.first_followup_description',
+            [
+                'creator' => $creator->full_name,
+                'date'    => nice_date(now()),
+                'owner'   => $task->owner?->full_name ?? 'نامشخص',
+            ]
+        );
+    }
+
+    private function getCreator(array $record, User $currentUser): User
+    {
+        if (empty($record['created_by'])) {
+            return $currentUser;
+        }
+
+        $creator = $this->userRepository
+            ->find($record['created_by'])
+        ;
+        if (null !== $creator) {
+            return $creator;
+        }
+
+        return $currentUser;
+    }
+
+    private function getPriority(array $record): TaskPriority
+    {
+        if (empty($record['priority'])) {
+            return TaskPriority::Medium;
+        }
+
+        try {
+            return TaskPriority::from($record['priority']);
+        } catch (\Throwable $exception) {
+            return TaskPriority::Medium;
+        }
+    }
+
+    private function findUser(array $record): ?User
+    {
+        return TaskUtility::findUser(
+            $record['mobile'],
+            $record['email'] ?? null,
+            OrNull::intOrNull($record['user_id'])
+        );
+    }
+
+    private function getDescription(TaskDTO $taskData, array $record): string
+    {
+        if (!empty($record['description'])) {
+            $taskData->description = $record['description'];
+
+            return '';
+        }
+        $relatedEntity = EntitiesMap::getEntity(
+            $taskData->entityType,
+            $taskData->entityId
+        );
+
+        return trans(
+            'bpms::import-tasks.default_description',
+            [
+                'product' => TaskUtility::getRelatedEntityTitle($relatedEntity),
+                'date'    => nice_date(now()),
+            ]
+        );
     }
 }
