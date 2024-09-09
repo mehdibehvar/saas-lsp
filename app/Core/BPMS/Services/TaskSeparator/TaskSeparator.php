@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,8 +22,10 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
+use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Query\JoinClause;
 
 class TaskSeparator
 {
@@ -126,6 +128,7 @@ class TaskSeparator
         Workflow $workflow
     ): void {
         $baseQuery = $this->buildBaseQuery($params, $workflow, $this->finalStatesId($workflow));
+        $totalProductPrice = $this->calculateTotalProductPrice(clone $baseQuery);
         $tasks     = $this->loadRelations($baseQuery)
             ->orderByDesc('priority')
             ->orderByDesc('last_followup_date')
@@ -138,7 +141,7 @@ class TaskSeparator
             title            : $this->mergedFinalStatesTitle($workflow),
             tasks            : $tasks,
             totalCount       : $baseQuery->count(),
-            totalProductPrice: $tasks->sum('entity.price'),
+            totalProductPrice: $totalProductPrice,
             route            : $this->getRoute($workflow, $this->finalStatesId($workflow), true),
         );
         $item->isMerged = true;
@@ -153,6 +156,7 @@ class TaskSeparator
         WorkflowState $state
     ): void {
         $baseQuery = $this->buildBaseQuery($params, $workflow, [$state->id]);
+        $totalProductPrice = $this->calculateTotalProductPrice(clone $baseQuery);
         $tasks     = $this->loadRelations($baseQuery)
             ->orderByDesc('priority')
             ->orderBy(
@@ -168,11 +172,29 @@ class TaskSeparator
             title            : $state->name_fa,
             tasks            : $tasks,
             totalCount       : $baseQuery->count(),
-            totalProductPrice: $tasks->sum('entity.price'),
+            totalProductPrice: $totalProductPrice,
             route            : $this->getRoute($workflow, [$state->id], $state->position->isFinal()),
         );
         $item->isFinal = $state->position->isFinal();
 
         $this->separatedTasks->push($item);
+    }
+
+    private function calculateTotalProductPrice(Builder $baseQuery): int
+    {
+        $lmsProductTable = (new Product())->getTable();
+        $taskTable = (new Task())->getTable();
+        $baseQuery
+            ->select(["{$lmsProductTable}.price as product_price"])
+            ->join($lmsProductTable, function (JoinClause $query) use ($taskTable, $lmsProductTable) {
+                $query->on("{$taskTable}.entity_id", '=', "{$lmsProductTable}.id")
+                    ->where("{$taskTable}.entity_type", '=', (new Product())->getMorphClass())
+                ;
+            })
+        ;
+
+        return array_sum(
+            $baseQuery->pluck('product_price')->toArray()
+        );
     }
 }
