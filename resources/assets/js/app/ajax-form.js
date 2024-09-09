@@ -1,6 +1,8 @@
 import { Utils } from './utils.js';
 import Attachment from './attachment.js';
 import { request } from './utilities/httpClient/httpClient.js';
+import { checkVThree } from './utils/consts.js';
+import { handleSubmitForm } from './vthree-ajax-form.js';
 
 class AjaxForm {
   constructor(form) {
@@ -144,8 +146,12 @@ $(function () {
       ) {
         $(form.data('target')).css('opacity', 0.4);
       }
-      let ajaxForm = new AjaxForm(form);
-      Utils.handleAjaxForm(ajaxForm);
+      if (checkVThree(form.attr('action'))) {
+        handleSubmitForm(form)
+      }else{
+        let ajaxForm = new AjaxForm(form);
+        Utils.handleAjaxForm(ajaxForm);
+      }
     },
   );
 
