@@ -49,6 +49,7 @@ export const pagesInputs = [
     'resources/assets/js/pages/bpms/bpms-form.js',
     'resources/assets/js/pages/cms/form-edit-post.js',
     'resources/assets/js/pages/portfolio-project-form.js',
+    'resources/assets/js/pages/campaign-list.js',
 ];
 
 export const chartsInputs = [
