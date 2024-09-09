@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\OKB\Entities\OKBTopic;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\SuperType\Http\Transformers\V3\Client\SuperTypeTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
@@ -33,7 +33,7 @@ class OKBTopicTransformer extends BaseTransformer
     {
         $creator = $oKBTopic->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeCustomType(OKBTopic $oKBTopic): Item

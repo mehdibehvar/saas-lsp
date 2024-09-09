@@ -18,12 +18,23 @@ declare(strict_types=1);
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\Enums\MediaTypeEnum;
+use Illuminate\Http\File;
 
 class MediaFile
 {
     public static function getMetaData($file): array
     {
+        if (is_string($file)) {
+            $file = new File($file);
+        }
+        $mimeType = mime_content_type($file->getRealPath());
         $fileData = self::getFileMetaDataByGetId3($file);
+        if (str_starts_with($mimeType, 'video') && $fileData['duration'] === 0) {
+            $fileData = self::getVideoMetaDataFromUrlUsingFFPROBE($file->getRealPath());
+        }
+        elseif (str_starts_with($mimeType, 'audio') && $fileData['duration'] === 0) {
+            $fileData = self::getAudioMetaDataFromUrlUsingFFPROBE($file->getRealPath());
+        }
 
         return [
             'width' => (int) $fileData['width'] ?? 0,
@@ -45,7 +56,10 @@ class MediaFile
             ];
         }
 
-        if (str_starts_with($fileData['mime_type'], 'video')) {
+        if (
+            str_starts_with($fileData['mime_type'], 'video')
+            && isset($fileData['video']['resolution_x'], $fileData['video']['resolution_y'], $fileData['playtime_seconds'])
+        ) {
             return [
                 'width' => $fileData['video']['resolution_x'],
                 'height' => $fileData['video']['resolution_y'],
@@ -53,7 +67,10 @@ class MediaFile
             ];
         }
 
-        if (str_starts_with($fileData['mime_type'], 'audio')) {
+        if (
+            str_starts_with($fileData['mime_type'], 'audio')
+            && isset($fileData['playtime_seconds'])
+        ) {
             return [
                 'width' => 0,
                 'height' => 0,
@@ -110,8 +127,20 @@ class MediaFile
             ];
         }
 
-        if (MediaTypeEnum::VIDEO === $mediaType || MediaTypeEnum::AUDIO === $mediaType) {
-            $videoOrAudioMetaData = self::getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl);
+        if (MediaTypeEnum::VIDEO === $mediaType) {
+            $videoOrAudioMetaData = self::getVideoMetaDataFromUrlUsingFFPROBE($fileUrl);
+            $width = $videoOrAudioMetaData['width'];
+            $height = $videoOrAudioMetaData['height'];
+            $duration = $videoOrAudioMetaData['duration'];
+            return [
+                'width' => $width,
+                'height' => $height,
+                'duration' => $duration,
+            ];
+        }
+
+        if (MediaTypeEnum::AUDIO === $mediaType) {
+            $videoOrAudioMetaData = self::getAudioMetaDataFromUrlUsingFFPROBE($fileUrl);
             $width = $videoOrAudioMetaData['width'];
             $height = $videoOrAudioMetaData['height'];
             $duration = $videoOrAudioMetaData['duration'];
@@ -147,27 +176,32 @@ class MediaFile
     }
 
     /**
-     * Get only video and audio file dimensions and duration from URL using FFMPEG.
+     * Get only video file dimensions and duration from URL or Path using FFPROBE.
      *
-     * @param string $fileUrl
+     * @param string $filePath
      */
-    public static function getVideoOrAudioMetaDataFromUrlUsingFFMPEG($fileUrl): array
+    public static function getVideoMetaDataFromUrlUsingFFPROBE(string $filePath): array
     {
-        $cmd = "ffmpeg -i {$fileUrl} 2>&1 | grep Duration";
-        exec($cmd, $output);
+        // to retry 3 times to skip network issues
+        for ($i = 0; $i <= 2 ; $i++ ) {
+            $cmd = "ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,duration -of json $filePath";
+            $output = shell_exec($cmd);
+            if (!$output) {
+                continue;
+            }
+            $metaData = json_decode($output, true);
+            if (!empty($metaData)) {
+                break;
+            }
+        }
 
         $width = $height = $duration = 0;
-        if (!empty($output)) {
-            $line = $output[0];
-            preg_match('/Duration: (.*?),/', $line, $matches);
-            preg_match('/(\d+)x(\d+)/', $line, $matches);
-            if (isset($matches[1])) {
-                $duration = $matches[1];
-            }
-            if (isset($matches[1], $matches[2])) {
-                $width = (int)$matches[1];
-                $height = (int)$matches[2];
-            }
+        if (!empty($metaData) && isset($metaData['streams'][0])) {
+            $videoInfo = $metaData['streams'][0];
+
+            $width = isset($videoInfo['width']) ? (float) $videoInfo['width'] : 0;
+            $height = isset($videoInfo['height']) ? (float) $videoInfo['height'] : 0;
+            $duration = isset($videoInfo['duration']) ? (float) $videoInfo['duration'] : 0;
         }
 
         return [
@@ -175,6 +209,43 @@ class MediaFile
             'height' => $height,
             'duration' => $duration,
         ];
+    }
+
+    /**
+     * Get only audio file duration from URL or Path using FFPROBE.
+     *
+     * @param string $filePath
+     */
+    public static function getAudioMetaDataFromUrlUsingFFPROBE(string $filePath): array
+    {
+        // to retry 3 times to skip network issues
+        for ($i = 0; $i <= 2 ; $i++ ) {
+            $cmd = "ffprobe -v quiet -show_entries format=duration -of json $filePath";
+            $output = shell_exec($cmd);
+            if (!$output) {
+                continue;
+            }
+            $metaData = json_decode($output, true);
+            if (!empty($metaData)) {
+                break;
+            }
+        }
+
+        $width = $height = $duration = 0;
+        if (!empty($metaData) && isset($metaData['format']['duration'])) {
+            $duration = (float) $metaData['format']['duration'];
+        }
+
+        return [
+            'width' => $width,
+            'height' => $height,
+            'duration' => $duration,
+        ];
+    }
+
+    public static function getMediaOriginalNameFromUrl(string $url): ?string
+    {
+        return pathinfo($url, PATHINFO_BASENAME);
     }
 
     private static function getImageSizeFromXML($file): array

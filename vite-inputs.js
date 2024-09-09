@@ -3,6 +3,7 @@ export const appCssInputs = [
     'resources/assets/css/app.scss',
     'resources/assets/css/client-common-components.scss',
     'resources/assets/css/custom/hlms/style.scss',
+    'resources/assets/css/panel-auth.scss',
 ];
 
 export const pluginsCssInputs = [
@@ -31,6 +32,8 @@ export const appJsInputs = [
     'resources/assets/js/pages/crm-tasks.js',
     'resources/assets/js/pages/crm-manual-task/main.js',
     'resources/assets/js/app/utilities/apiPath.js',
+    'resources/assets/js/app/utilities/update-live-form.js',
+    'resources/assets/js/pages/theme.js'
 ];
 export const pagesInputs = [
     'resources/assets/js/pages/accounting-script.js',
@@ -45,6 +48,7 @@ export const pagesInputs = [
     'resources/assets/js/pages/bpms/bpms-setting.js',
     'resources/assets/js/pages/bpms/bpms-form.js',
     'resources/assets/js/pages/cms/form-edit-post.js',
+    'resources/assets/js/pages/portfolio-project-form.js',
 ];
 
 export const chartsInputs = [
@@ -91,7 +95,6 @@ export const forClientsInputs = [
     'resources/assets/css/clients/hook/shortcode-native/style.scss',
     'resources/assets/js/plugins/ckeditor/ckeditor.css',
     'resources/assets/css/clients/mini-landing/style.scss',
-    'resources/assets/css/auth.scss',
     // Ckeditor - for clients (Temporary)
     'resources/assets/js/clients-pageEditor.js',
     'resources/assets/js/clients-base.js',

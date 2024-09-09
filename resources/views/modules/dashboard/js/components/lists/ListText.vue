@@ -6,14 +6,12 @@
 
 <script>
 export default {
-  name: "ListText",
+  name: 'ListText',
   props: {
     item: Object,
-    length: Number
+    length: Number,
   },
-}
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

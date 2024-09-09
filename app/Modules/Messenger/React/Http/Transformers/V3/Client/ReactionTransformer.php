@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Messenger\React\Entities\Reaction;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class ReactionTransformer extends BaseTransformer
 {
@@ -50,7 +50,7 @@ class ReactionTransformer extends BaseTransformer
     {
         $reactBy = $reaction->reactBy;
 
-        return $this->item($reactBy, new UserTransformer($this->request), 'reactBy');
+        return $this->item($reactBy, new SafeUserTransformer($this->request), 'reactBy');
     }
 
 }

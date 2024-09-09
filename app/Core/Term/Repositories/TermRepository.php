@@ -44,24 +44,25 @@ class TermRepository extends BaseRepository
     {
         $terms = [];
 
-        if ($mainCategory && ! in_array($mainCategory, $categories, true)) {
-            $categories[] = $mainCategory;
-        }
+        $categories[] = $mainCategory;
 
         foreach ($categories as $categoryId) {
             $terms[] = [
-                'term_id' => (int) $categoryId,
+                'term_id' => (int)$categoryId,
                 'term_type' => TermType::Category->value,
                 'is_main' => $mainCategory === $categoryId,
             ];
         }
 
-        foreach ($tags as $tagId) {
-            $terms[] = [
-                'term_id' => (int) $tagId,
-                'term_type' => TermType::Tag->value,
-            ];
+        if ($tags !== null) {
+            foreach ($tags as $tagId) {
+                $terms[] = [
+                    'term_id' => (int)$tagId,
+                    'term_type' => TermType::Tag->value,
+                ];
+            }
         }
+
 
         return $targetModel->terms()->sync($terms);
     }

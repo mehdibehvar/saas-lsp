@@ -21,7 +21,7 @@ use App\Core\User\Entities\User;
 use App\Modules\HLMS\Entities\Course as HLMSCourse;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
@@ -37,7 +37,7 @@ use App\Modules\Shop\Enums\OrderPaymentStatus;
 class EnrolledCartItemsAfterCartPaid
 {
     /**
-     * @throws EnrollmentApplicationException
+     * @throws EnrollmentException
      * @throws CartException
      */
     public function handle(CartPaid $event): void
@@ -67,7 +67,7 @@ class EnrolledCartItemsAfterCartPaid
     }
 
     /**
-     * @throws EnrollmentApplicationException
+     * @throws EnrollmentException
      */
     private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user, Payment $payment): void
     {
@@ -75,14 +75,15 @@ class EnrolledCartItemsAfterCartPaid
         $enroll = $enrollmentService
             ->setPayAmount($item->final_price)
             ->setCartId($item->cart_id)
-            ->save();
+            ->save()
+        ;
 
         event(new EnrolledLMSProduct($entity, $user));
         event(new EnrolledProduct($enroll, $user));
     }
 
     /**
-     * @throws EnrollmentApplicationException
+     * @throws EnrollmentException
      */
     private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user, Payment $payment): void
     {

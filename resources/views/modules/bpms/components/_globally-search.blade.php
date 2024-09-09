@@ -11,7 +11,7 @@
             <button class="si-search-r bg-primary-30" type="submit"></button>
         </div>
         <button class="sm icon square btn-light-primary si-cross-r bg-primary-30 b-0" type="button"
-                onclick="toggleClass(this, '.board-list.toggle', 'active')">
+                onclick="toggleClass(this, '.board-list.toggle', 'active');$('form input[name=s]').focus()">
         </button>
     </form>
 

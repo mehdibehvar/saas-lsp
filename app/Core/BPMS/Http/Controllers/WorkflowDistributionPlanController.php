@@ -18,16 +18,34 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Http\Requests\WorkflowRequest;
+use App\Core\BPMS\Http\Requests\WorkflowDistributionPlanRequest;
+use App\Core\BPMS\Services\WorkflowAssignment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 
 class WorkflowDistributionPlanController
 {
-    public function store(Workflow $workflow, WorkflowRequest $request)
-    {
-        $workflow->distribution_plan       = $request->get('distribution_plan');
-        $workflow->distribution_manager_id = $request->get('distribution_manager');
+    public function store(
+        Workflow $workflow,
+        WorkflowDistributionPlanRequest $request,
+        WorkflowAssignment $assignment,
+    ) {
+        $workflow->distribution_plan = $request->get('distribution_plan');
         $workflow->save();
+
+        $ownerCandidates = $request->get('owner_candidates');
+        if (!empty($ownerCandidates)) {
+            $assignment->assignOwnerCandidates($workflow, $ownerCandidates);
+        }
+
+        $distributionManagers = $request->get('distribution_managers');
+        if (!empty($distributionManagers)) {
+            $assignment->assignDistributionManagers($workflow, $distributionManagers);
+        }
+
+        $authorizedImporters = $request->get('authorized_importers');
+        if (!empty($authorizedImporters)) {
+            $assignment->assignAuthorizedImporters($workflow, $authorizedImporters);
+        }
 
         return JsonResponse::success('ذخیره شد.');
     }

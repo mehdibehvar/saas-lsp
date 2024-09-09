@@ -1,12 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Services\TaskImporter;
 
 class TaskImporterState
 {
     private int $storedTasksCount = 0;
-
-    private int $dispatchedTasksCount = 0;
 
     private int $duplicatedTasksCount = 0;
 
@@ -20,49 +33,39 @@ class TaskImporterState
 
     private array $failedTasksIds = [];
 
-    public function addDuplicatedTask(int $id)
+    public function addDuplicatedTask(int $id): void
     {
         $this->duplicatedTasksIds[] = $id;
     }
 
-    public function addFailedTask(int $id)
+    public function addFailedTask(int $id): void
     {
         $this->failedTasksIds[] = $id;
     }
 
-    public function addInvalidTask(int $id)
+    public function addInvalidTask(int $id): void
     {
         $this->invalidTasksIds[] = $id;
     }
 
-    public function incrementStoredTasksCount()
+    public function incrementStoredTasksCount(): void
     {
         ++$this->storedTasksCount;
     }
 
-    public function incrementDuplicatedTasksCount()
+    public function incrementDuplicatedTasksCount(): void
     {
         ++$this->duplicatedTasksCount;
     }
 
-    public function incrementInvalidTasksCount()
+    public function incrementInvalidTasksCount(): void
     {
         ++$this->invalidTasksCount;
     }
 
-    public function incrementFailedTasksCount()
+    public function incrementFailedTasksCount(): void
     {
         ++$this->failedTasksCount;
-    }
-
-    public function incrementDispatchedTasksCount()
-    {
-        ++$this->dispatchedTasksCount;
-    }
-
-    public function getDispatchedTasksCount(): int
-    {
-        return $this->dispatchedTasksCount;
     }
 
     public function getStoredTasksCount(): int
@@ -83,21 +86,6 @@ class TaskImporterState
     public function getFailedTasksCount(): int
     {
         return $this->failedTasksCount;
-    }
-
-    public function getDuplicatedTasksIds(): array
-    {
-        return $this->duplicatedTasksIds;
-    }
-
-    public function getInvalidTasksIds(): array
-    {
-        return $this->invalidTasksIds;
-    }
-
-    public function getFailedTasksIds(): array
-    {
-        return $this->failedTasksIds;
     }
 
     public function getImplodedDuplicatedTasksIds(): string

@@ -6,7 +6,7 @@ namespace App\Modules\LMS\Enrollment\Http\Controllers;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Enrollment\Services\ImportEnrollmentService;
 use App\Modules\LMS\Enrollment\Validators\ImportEnrollmentsValidator;
@@ -41,7 +41,7 @@ class EnrollmentDataExchangeController
                     ->setPaidAt($enr['paidAt'])
                     ->setCreatedBy($enr['createdBy'] ?? null)
                     ->save();
-            } catch (EnrollmentApplicationException $e) {
+            } catch (EnrollmentException $e) {
                 $errors[] = sprintf(
                     'کاربر %s پیش از این در دوره %s ثبت نام شده است.',
                     $enr['user']->real_name,

@@ -1,5 +1,5 @@
 <form class="content" method="post" data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ safe_route('core.quiz.update', $quiz->getKey()) }}">
+      action="{{ safe_route('core.quiz.update', $quiz->id) }}">
     @csrf
     <input type="hidden" name="backurl"
            value="{{ safe_route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
@@ -22,6 +22,9 @@
                             @endforeach
                         </select>
                     </div>
+                    @if(! $quiz->difficulty_level)
+                        <span class="text-danger">سختی آزمون را انتخاب کنید</span>
+                    @endif
                 </div>
 
                 <div class="col-xl-4 col-lg-6">
@@ -38,6 +41,9 @@
                         <input type="number" name="max_duration" min="0"
                                value="{{ isset($quiz->max_duration) ? ceil($quiz->max_duration / 60) : '' }}">
                     </div>
+                    @if(! $quiz->max_duration)
+                        <span class="text-danger">مدت زمان آزمون را وارد کنید</span>
+                    @endif
                 </div>
             </div>
         </div>

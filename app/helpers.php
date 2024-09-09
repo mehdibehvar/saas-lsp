@@ -792,4 +792,14 @@ if (! function_exists('slugify')) {
 
         return $options['lowercase'] ? mb_strtolower($str, 'UTF-8') : $str;
     }
+
+    function humanReadableFileSize(int $bytes, int $dec = 0): string
+    {
+        $size   = array('بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت');
+        $factor = floor((strlen((string) $bytes) - 1) / 3);
+        if ($factor == 0) $dec = 0;
+
+
+        return sprintf("%.{$dec}f %s", $bytes / (1024 ** $factor), $size[$factor]);
+    }
 }

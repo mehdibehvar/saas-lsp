@@ -1,0 +1,16 @@
+.timeline-flow {
+  &-parent {
+    .timeline-row {
+      &.lg-col {
+        flex-direction: column;
+        align-items: start;
+      }
+      &.lg-gap-sm {
+        gap: calc(var(--base-gutter) / 4);
+      }
+    }
+  }
+  &-row {
+    padding-right: 0;
+  }
+}

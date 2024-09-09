@@ -1,71 +1,78 @@
-.spinner, [class^="spinner-"], [class*=" spinner-"], .btn-submit:disabled, .btn-submit[disabled]{
-    --spinner-size: 24px;
-    --spinner-m-t: calc((var(--spinner-size) / 2) * -1);
-    --spinner-p: 48px;
-    --spinner-pos: 12px;
-    --spinner-border: 3px;
-    --spinner-color: white;
-    position: relative !important;
-    &:before {
-        content: '';
-        box-sizing: border-box;
-        position: absolute;
-        top: 50%;
-        margin-top: var(--spinner-m-t);
-        width: var(--spinner-size);
-        height: var(--spinner-size);
-        border-radius: 50%;
-        border: var(--spinner-border) solid transparent;
-        border-top-color: var(--spinner-color);
-        border-left-color: var(--spinner-color);
-        border-bottom-color: var(--spinner-color);
-        animation: spinner .45s linear infinite;
-    }
-    &.sm {
-        --spinner-size: 14px;
-        --spinner-border: 2px;
-        --spinner-p: 42px;
-        --spinner-pos: 14px;
-    }
-    &.lg {
-        --spinner-size: 54px;
-        --spinner-border: 4px;
-        --spinner-p: 104px;
-        --spinner-pos: 24px;
-    }
-    &.secondary{
-        --spinner-color: var(--secondary);
-    }
-    &.gray{
-        --spinner-color: var(--secondary-50);
-    }
-    &.success{
-        --spinner-color: var(--success);
-    }
-}
-.spinner{
+.spinner,
+[class^='spinner-'],
+[class*=' spinner-'],
+.btn-submit:disabled,
+.btn-submit[disabled] {
+  --spinner-size: 24px;
+  --spinner-m-t: calc((var(--spinner-size) / 2) * -1);
+  --spinner-p: 48px;
+  --spinner-pos: 12px;
+  --spinner-border: 3px;
+  --spinner-color: white;
+  position: relative !important;
+  &:before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    margin-top: var(--spinner-m-t);
     width: var(--spinner-size);
     height: var(--spinner-size);
+    border-radius: 50%;
+    border: var(--spinner-border) solid transparent;
+    border-top-color: var(--spinner-color);
+    border-left-color: var(--spinner-color);
+    border-bottom-color: var(--spinner-color);
+    animation: spinner 0.45s linear infinite;
+  }
+  &.sm {
+    --spinner-size: 14px;
+    --spinner-border: 2px;
+    --spinner-p: 42px;
+    --spinner-pos: 14px;
+  }
+  &.lg {
+    --spinner-size: 54px;
+    --spinner-border: 4px;
+    --spinner-p: 104px;
+    --spinner-pos: 24px;
+  }
+  &.secondary {
+    --spinner-color: var(--secondary);
+  }
+  &.gray {
+    --spinner-color: var(--secondary-50);
+  }
+  &.success {
+    --spinner-color: var(--success);
+  }
+}
+.spinner {
+  width: var(--spinner-size);
+  height: var(--spinner-size);
 }
 .spinner-right {
-    padding-right: var(--spinner-p) !important;
-    &:before {
-        right: var(--spinner-pos);
-    }
+  padding-right: var(--spinner-p) !important;
+  &:before {
+    right: var(--spinner-pos);
+  }
 }
-.spinner-left, .btn-submit:disabled, .btn-submit[disabled]{
-    padding-left: var(--spinner-p) !important;
-    &:before {
-        left: var(--spinner-pos);
-    }
+.spinner-left,
+.btn-submit:disabled,
+.btn-submit[disabled] {
+  padding-left: var(--spinner-p) !important;
+  &:before {
+    left: var(--spinner-pos);
+  }
 }
-.btn-submit:disabled, .btn-submit[disabled]{
-    i{
-        display: none;
-    }
+.btn-submit:disabled,
+.btn-submit[disabled] {
+  i {
+    display: none;
+  }
 }
 @keyframes spinner {
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }

@@ -173,122 +173,15 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/theme.js') }}"></script>
     <script type="module">
-        var r = document.querySelector(':root'),
-            rs = getComputedStyle(r);
-
-        var mix = function (color_1, color_2, weight) {
-            function d2h(d) {
-                return d.toString(16);
-            }  // convert a decimal value to hex
-            function h2d(h) {
-                return parseInt(h, 16);
-            } // convert a hex value to decimal
-
-            weight = (typeof (weight) !== 'undefined') ? weight : 50; // set the weight to 50%, if that argument is omitted
-
-            var color = "#";
-
-            for (var i = 0; i <= 5; i += 2) { // loop through each of the 3 hex pairs—red, green, and blue
-                var v1 = h2d(color_1.substr(i, 2)), // extract the current pairs
-                    v2 = h2d(color_2.substr(i, 2)),
-
-
-                    // combine the current pairs from each source color, according to the specified weight
-                    val = d2h(Math.floor(v2 + (v1 - v2) * (weight / 100.0)));
-
-                while (val.length < 2) {
-                    val = '0' + val;
-                } // prepend a '0' if val results in a single digit
-
-                color += val; // concatenate val to our new color string
-            }
-
-            return color; // PROFIT!
-        };
-
-        var setColor = function (name, color) {
-            let white = 'ffffff',
-                code = color.replace('#', '')
-
-            r.style.setProperty('--' + name, color);
-            r.style.setProperty('--' + name + '-90', mix(code, white, 90));
-            $('input[name=' + name + '_90]').val(mix(code, white, 90));
-            r.style.setProperty('--' + name + '-85', mix(code, white, 85));
-            $('input[name=' + name + '_85]').val(mix(code, white, 85));
-            r.style.setProperty('--' + name + '-70', mix(code, white, 70));
-            $('input[name=' + name + '_70]').val(mix(code, white, 70));
-            r.style.setProperty('--' + name + '-60', mix(code, white, 60));
-            $('input[name=' + name + '_60]').val(mix(code, white, 60));
-            r.style.setProperty('--' + name + '-50', mix(code, white, 50));
-            $('input[name=' + name + '_50]').val(mix(code, white, 50));
-            r.style.setProperty('--' + name + '-40', mix(code, white, 40));
-            $('input[name=' + name + '_40]').val(mix(code, white, 40));
-            r.style.setProperty('--' + name + '-30', mix(code, white, 30));
-            $('input[name=' + name + '_30]').val(mix(code, white, 30));
-            r.style.setProperty('--' + name + '-20', mix(code, white, 20));
-            $('input[name=' + name + '_20]').val(mix(code, white, 20));
-            r.style.setProperty('--' + name + '-15', mix(code, white, 15));
-            $('input[name=' + name + '_15]').val(mix(code, white, 15));
-            r.style.setProperty('--' + name + '-13', mix(code, white, 13));
-            $('input[name=' + name + '_13]').val(mix(code, white, 13));
-            r.style.setProperty('--' + name + '-10', mix(code, white, 10));
-            $('input[name=' + name + '_10]').val(mix(code, white, 10));
-            r.style.setProperty('--' + name + '-7', mix(code, white, 7));
-            $('input[name=' + name + '_7]').val(mix(code, white, 7));
-            r.style.setProperty('--' + name + '-5', mix(code, white, 5));
-            $('input[name=' + name + '_5]').val(mix(code, white, 5));
-            r.style.setProperty('--' + name + '-3', mix(code, white, 3));
-            $('input[name=' + name + '_3]').val(mix(code, white, 3));
-            r.style.setProperty('--' + name + '-2', mix(code, white, 2));
-            $('input[name=' + name + '_2]').val(mix(code, white, 2));
-            r.style.setProperty('--' + name + '-1', mix(code, white, 1));
-            $('input[name=' + name + '_1]').val(mix(code, white, 1));
-        };
-
-        $(document).on('change', 'input.color', function () {
-            let _this = $(this),
-                color = _this.val()
-            _this.parent().find('input[type=text]').val(color).trigger('change');
-        });
-
-        $(document).on('change', 'input.base-color', function () {
-            let _this = $(this),
-                color = $(this).val();
-
-            _this.parent().find('.min-w-fit').val(color);
-            setColor(_this.attr('name'), color);
-        });
-
-        $(document).on('change', 'select.option', function () {
-            let _this = $(this),
-                name = _this.attr('name'),
-                color = $(this).val();
-            name = name.replace(new RegExp("_", 'g'), '-')
-            if (color.includes('--')) {
-                color = 'var(' + color + ')';
-            }
-
-            _this.parent().find('label:last-child').css('background', color);
-            r.style.setProperty('--' + name, color);
-        });
-
-        $(document).on('keyup', 'input.option-text', function () {
-            let _this = $(this),
-                name = _this.attr('name'),
-                value = $(this).val();
-            name = name.replace(new RegExp("_", 'g'), '-')
-
-            r.style.setProperty('--' + name, value);
-        });
-
         @isset($theme)
         $(document).ready(function () {
-            setColor('primary', '{{ $theme->variables->primary }}');
-            setColor('secondary', '{{ $theme->variables->secondary }}');
-            setColor('success', '{{ $theme->variables->success }}');
-            setColor('warning', '{{ $theme->variables->warning }}');
-            setColor('danger', '{{ $theme->variables->danger }}');
+            window.setColor('primary', '{{ $theme->variables->primary }}');
+            window.setColor('secondary', '{{ $theme->variables->secondary }}');
+            window.setColor('success', '{{ $theme->variables->success }}');
+            window.setColor('warning', '{{ $theme->variables->warning }}');
+            window.setColor('danger', '{{ $theme->variables->danger }}');
         });
         @endisset
     </script>

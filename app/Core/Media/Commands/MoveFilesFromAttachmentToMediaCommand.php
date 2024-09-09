@@ -25,7 +25,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'media:move-files-from-attachment {--clearMedia=} {--entityType=}';
+    protected $signature = 'media:move-files-from-attachment {--entityType=} {--entityId=}';
 
     /**
      * The console command description.
@@ -43,24 +43,42 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     public function handle()
     {
         $this->info('Moving files from attachment to media table...');
-        $clearMedia = !($this->option('clearMedia') === 'false');
+//        $clearMedia = !($this->option('clearMedia') === 'false');
         $entityType = $this->option('entityType');
+        $entityId = $this->option('entityId');
+
+        HasAttachment::query()
+            ->whereDoesntHave('attachment')
+            ->orWhereDoesntHave('entity')
+            ->update([
+                'transfer_status' => 'deleted'
+            ]);
 
         $hasAttachments = HasAttachment::query()
             ->select('entity_type', 'entity_id')
-            ->whereNotIn('transfer_status', ['transferred', 'pending', 'skipped'])
-            ->orWhereNull('transfer_status')
+            ->whereDoesntHave('media')
+            ->whereHas('attachment')
+            ->where(function ($query) {
+                $query->whereNotIn('transfer_status', ['transferred', 'pending', 'skipped', 'deleted'])
+                    ->orWhereNull('transfer_status');
+            })
             ->when($entityType, function ($query, $entityType) {
                 return $query->where('entity_type', $entityType);
+            })
+            ->when($entityId, function ($query, $entityId) {
+                return $query->where('entity_id', $entityId);
             })
             ->groupBy('entity_type', 'entity_id')
             ->get();
 
         $this->counts = $hasAttachments->count();
 
-        $hasAttachments->each(function ($hasAttachment) use ($clearMedia, &$testArray) {
+        $hasAttachments->each(function ($hasAttachment) {
             $realModel = $this->getRealModel($hasAttachment->entity_type, $hasAttachment->entity_id);
-            $attachmentsArray = $realModel?->attachments?->map(function ($attachment) use ($hasAttachment) {
+            $attachmentsArray = $realModel?->attachments()
+                ->whereDoesntHave('media')
+                ->get()
+                ->map(function ($attachment) use ($hasAttachment) {
 //                $fileSize = $this->getFileSizeFromUrl($attachment->full_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
@@ -82,29 +100,38 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                     collectionName: $collectionName,
                     status: $status,
                     streamId: $attachment->stream_id,
-                    streamType: $attachment->stream_type
+                    streamService: $attachment->stream_service,
+                    attachmentId: $attachment->id
                 );
             })?->filter()->toArray() ?? [];
             if (!empty($attachmentsArray)) {
                 $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$attachmentsArray);
-                $this->moveFiles($realModel, $attachmentsData, $clearMedia, $hasAttachment);
+                $this->moveFiles($realModel, $attachmentsData, $hasAttachment);
             } else {
                 $this->info("Skipping $this->progress of $this->counts / entity_type: " . $hasAttachment->entity_type . " & entity_id: " . $hasAttachment->entity_id . " because of empty attachments.");
                 $this->progress++;
             }
         });
 
-        if ($entityType && $entityType !== 'lms_products'){
+        if ($entityType && $entityType !== 'lms_products') {
             $this->info('Finished.');
             return 1;
         }
-        $lmsProducts = Product::query()->whereNotNull('meta')->get();
+        $lmsProducts = Product::query()
+            ->whereNotNull('meta')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'lms_products' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })->get();
         $this->counts += $lmsProducts->count();
-        $lmsProducts->each(function ($lmsProduct) use ($clearMedia) {
+        $lmsProducts->each(function ($lmsProduct) {
             $attachments = [];
+            $lmsProductMeta = $lmsProduct->meta;
 
             // Catalogue
-            if (!empty($lmsProduct->catalogue_url)) {
+            if (!empty($lmsProduct->catalogue_url) && !isset($lmsProductMeta['media_id']['catalogue'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->catalogue_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
@@ -119,7 +146,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             }
 
             // Intro video
-            if (!empty($lmsProduct->intro_video)) {
+            if (!empty($lmsProduct->intro_video) && !isset($lmsProductMeta['media_id']['intro_video'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->intro_video);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
@@ -133,7 +160,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             }
 
             // Banner
-            if (!empty($lmsProduct->banner_url)) {
+            if (!empty($lmsProduct->banner_url) && !isset($lmsProductMeta['media_id']['banner'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->banner_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
@@ -147,7 +174,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             }
 
             // Icon single color
-            if (!empty($lmsProduct->icon_single_color)) {
+            if (!empty($lmsProduct->icon_single_color) && !isset($lmsProductMeta['media_id']['icon_single_color'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->icon_single_color);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
@@ -160,7 +187,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             }
 
             // Icon multi color
-            if (!empty($lmsProduct->icon_multi_color)) {
+            if (!empty($lmsProduct->icon_multi_color) && !isset($lmsProductMeta['media_id']['icon_multi_color'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->icon_multi_color);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
@@ -172,7 +199,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                 );
             }
             $attachmentsData = new MoveAttachmentCommandCollectionDTO(...array_filter($attachments));
-            $this->moveLMSProductFiles($lmsProduct, $attachmentsData, $clearMedia);
+            $this->moveLMSProductFiles($lmsProduct, $attachmentsData);
         });
 //        $galleryImages = GalleryImage::query()->whereNotNull('attachment_id')->get();
 //        $this->counts += $galleryImages->count();
@@ -184,8 +211,8 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //            );
 //        })->toArray());
 //
-//        $galleryImages->each(function ($galleryImage) use ($clearMedia, $attachmentsData) {
-//            $this->moveFiles($galleryImage->id, $galleryImage->getTable(), $attachmentsData, $clearMedia);
+//        $galleryImages->each(function ($galleryImage) use ($attachmentsData) {
+//            $this->moveFiles($galleryImage->id, $galleryImage->getTable(), $attachmentsData);
 //        });
 
         $this->info('Finished.');
@@ -196,17 +223,16 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         return EntitiesMap::getEntity($entityType, $entityId);
     }
 
-    private function moveFiles($entity, MoveAttachmentCommandCollectionDTO $attachments, $clearMedia, HasAttachment $attachment): void
+    private function moveFiles($entity, MoveAttachmentCommandCollectionDTO $attachments, HasAttachment $attachment): void
     {
         try {
             DB::beginTransaction();
-            if (!in_array($attachment->transfer_status, ['transferred', 'pending', 'skipped'], true)) {
+            if (!in_array($attachment->transfer_status, ['transferred', 'pending', 'skipped', 'deleted'], true)) {
                 MoveFileFromOldStorageJob::dispatch(
                     new StoreMultipleMediaFromUrlDTO(
                         entityId: $entity->id,
                         entityType: $entity->getMorphClass(),
-                        attachments: $attachments,
-                        clearMedia: $clearMedia
+                        attachments: $attachments
                     )
                 );
 
@@ -232,19 +258,19 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         $this->progress++;
     }
 
-    private function moveLMSProductFiles(Product $product, MoveAttachmentCommandCollectionDTO $attachments, $clearMedia): void
+    private function moveLMSProductFiles(Product $product, MoveAttachmentCommandCollectionDTO $attachments): void
     {
         $productMeta = $product->meta;
 
         try {
             DB::beginTransaction();
-            if (!isset($product->meta['transfer_status']) || !in_array($product->meta['transfer_status'], ['transferred', 'pending', 'skipped'], true)) {
+            if (!isset($product->meta['transfer_status']) || !in_array($product->meta['transfer_status'], ['transferred', 'pending', 'skipped', 'deleted'], true)) {
                 MoveFileFromOldStorageJob::dispatch(
                     new StoreMultipleMediaFromUrlDTO(
                         entityId: $product->id,
                         entityType: $product->getMorphClass(),
                         attachments: $attachments,
-                        clearMedia: $clearMedia
+                        updateEntityTable: true
                     )
                 );
                 $productMeta['transfer_status'] = 'pending';
@@ -322,14 +348,35 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         if ($hasAttachment->entity_type == 'lms_product_items' && $attachment && $attachment->type->value == 'voice') {
             return MediaCollectionEnum::AUDIO->value;
         }
+        if ($hasAttachment->entity_type == 'lms_products' && $attachment && $attachment->type->value == 'attachment') {
+            return MediaCollectionEnum::DOCUMENTS->value;
+        }
         return MediaCollectionEnum::DEFAULT->value;
     }
 
     private function getValidFullUrl(string $url): string
     {
-        if (is_valid_url($url)) {
-            return urlencode($url);
+        if (is_valid_url($url) || isset(parse_url($url)['scheme'])) {
+            $validUrl = $url;
+        } else {
+            $validUrl = rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/');
         }
-        return urlencode(rtrim(config('filesystems.disks.uploader.url'), '/') . '/' . ltrim($url, '/'));
+
+        // Some url in core_attachments database encoded more than 2 times, we need to get raw url and then encode it
+        while ($this->isUrlEncoded($validUrl)) {
+            $validUrl = urldecode($validUrl);
+        }
+        $urlEncoded = urlencode($validUrl);
+
+        return str_replace(['%3A', '%2F'], [':', '/'], $urlEncoded);
+    }
+
+    private function isUrlEncoded($string): bool
+    {
+        // Decode the string
+        $decoded = urldecode($string);
+
+        // Check if the string changes after decoding
+        return $string !== $decoded || rawurlencode($decoded) === $string;
     }
 }

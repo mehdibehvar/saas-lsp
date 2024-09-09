@@ -1,10 +1,17 @@
 <form
-    action="{{ isset($question) ? safe_route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) : safe_route('core.quiz.question.store', $quiz->id) }}"
+    action="{{ isset($question) ?
+        safe_route('core.quiz.question.update', ['question' => $question->id, 'quiz' => $quiz->id]) :
+        safe_route('core.quiz.question.store', $quiz->id) }}"
     method="post" class="{{ isset($isModal) ? 'card' : '' }}" enctype="multipart/form-data" data-jsc="ajax-form"
     data-after-success="refresh">
     @csrf
     <input type="hidden" name="backurl"
-        value="{{ safe_route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
+        value="{{ safe_route('core.quiz.manager', [
+            'entity_type' => $quiz->entity_type,
+            'entity_id' => $quiz->entity_id,
+            'type' => $quiz->type,
+            'is_wrapper' => $quiz->is_wrapper
+      ]) }}">
     <input type="hidden" name="type" value="{{ $type->value }}">
     @php($uniqueId = create_unique_id())
     <input type="hidden" name="unique_id" value="{{ $uniqueId }}">

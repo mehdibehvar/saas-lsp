@@ -70,7 +70,11 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => [
+        'web',
+        \App\Http\Middleware\Authenticate::class,
+        \App\Http\Middleware\SpatieAuthorize::class,
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -185,13 +189,13 @@ return [
             'queue' => ['default', 'move-media'],
             'balance' => 'auto',
             'autoScalingStrategy' => 'time',
-            'maxProcesses' => 1,
-            'maxTime' => 0,
-            'maxJobs' => 0,
-            'memory' => 128,
-            'tries' => 1,
-            'timeout' => 60,
-            'nice' => 0,
+            'maxProcesses' => env('HORIZON_SV1_MAX_PROCESSES', 1),
+            'maxTime' => env('HORIZON_SV1_MAX_TIME', 0),
+            'maxJobs' => env('HORIZON_SV1_MAX_JOBS', 0),
+            'memory' => env('HORIZON_SV1_MEMORY', 128),
+            'tries' => env('HORIZON_SV1_TRIES', 1),
+            'timeout' => env('HORIZON_SV1_TIMEOUT', 60),
+            'nice' => env('HORIZON_SV1_NICE', 0),
         ],
     ],
 

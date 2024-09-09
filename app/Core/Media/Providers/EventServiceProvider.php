@@ -19,6 +19,7 @@ namespace App\Core\Media\Providers;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Events\MediaUploadedEvent;
+use App\Core\Media\Listeners\DeleteTmpFileListener;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Listeners\ProductItemVideoUploadedListener;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -28,6 +29,7 @@ use App\Core\Media\Listeners\AssignMediaToModel;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\Support\Services\CreateTopic;
 use App\Modules\Support\Services\UpdateTopic;
+use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAdded;
 
 class EventServiceProvider extends ServiceProvider
 
@@ -36,6 +38,9 @@ class EventServiceProvider extends ServiceProvider
         EntityStored::class => [
             AssignMediaToModel::class,
         ],
+        MediaHasBeenAdded::class => [
+            DeleteTmpFileListener::class
+        ]
     ];
 
     public function boot(): void

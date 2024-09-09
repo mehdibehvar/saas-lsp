@@ -14,18 +14,7 @@ class CommentTransformer extends BaseTransformer
 		'user',
 	];
 
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'entity_id',
-		'entity_type',
-		'author_email',
-		'author_name',
-		'content',
-		'status',
-		'created_at',
-		'updated_at',
-	];*/
+    protected array $hiddenFieldsInTransformMany = [];
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [

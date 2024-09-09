@@ -45,6 +45,10 @@ class QuestionController
             'difficulty_level', 'do_shared', 'unique_id'
         ]);
 
+        if (isset($data['payload']['options'])){
+            $data['payload']['options'] = array_values(array_filter($data['payload']['options'], fn ($item) => $item['text']));
+        }
+
         $question->quiz_id = $quiz->id;
         $question->type = $data['type'];
         $question->question = $data['question'];

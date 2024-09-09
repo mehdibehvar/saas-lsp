@@ -71,6 +71,17 @@ enum StatePosition: string
         };
     }
 
+    public function toUserSidePersian(): string
+    {
+        return match ($this) {
+            self::Start        => 'سرنخ',
+            self::Middle       => 'در حال پیگیری',
+            self::FinalSuccess => 'موفق',
+            self::FinalFailed  => 'ناموفق',
+            self::FinalClosed  => 'بسته',
+        };
+    }
+
     public function colorClass(): string
     {
         return match ($this) {
@@ -78,7 +89,7 @@ enum StatePosition: string
             self::Middle       => 'primary',
             self::FinalSuccess => 'success',
             self::FinalFailed  => 'danger',
-            self::FinalClosed  => 'secondary-50',
+            self::FinalClosed  => 'secondary-60',
         };
     }
 

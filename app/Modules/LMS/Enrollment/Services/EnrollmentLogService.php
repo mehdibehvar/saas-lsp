@@ -8,7 +8,7 @@ use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\UserProductService;
@@ -26,7 +26,7 @@ class EnrollmentLogService
     {
         $enrollment = $this->getUserEnrollment($enrollmentLogDTO);
         if (!$enrollment) {
-            throw EnrollmentApplicationException::userDoesNotHaveAccessToProduct();
+            throw EnrollmentException::userDoesNotHaveAccessToProduct();
         }
 
         $log = match ($enrollmentLogDTO->getEnrollmentLogType()) {
@@ -72,7 +72,9 @@ class EnrollmentLogService
 
             if ($enrollmentLogChapter) {
                 $enrollmentLogChapter->update([
-                    'progress_percent' => PercentageCalculation::part($enrollmentLogCount)->whole($publishedProductItemIds->count())->calculate(),
+                    'progress_percent' => (int) PercentageCalculation::part($enrollmentLogCount)
+                    ->whole($publishedProductItemIds->count())
+                    ->calculate(),
                 ]);
             }
 
@@ -81,7 +83,9 @@ class EnrollmentLogService
                     'enrollment_id' => $enrollment->id,
                     'product_item_id' => $chapter->id,
                     'user_id' => $enrollment->user_id,
-                    'progress_percent' => PercentageCalculation::part($enrollmentLogCount)->whole($publishedProductItemIds->count())->calculate(),
+                    'progress_percent' => (int) PercentageCalculation::part($enrollmentLogCount)
+                        ->whole($publishedProductItemIds->count())
+                        ->calculate(),
                 ]);
             }
         }
@@ -191,7 +195,9 @@ class EnrollmentLogService
             ->whereNotNull('completed_at')
             ->count();
 
-        $progressPercent = PercentageCalculation::part($enrollmentLogCount)->whole($chapterPublishedItemIds->count())->calculate();
+        $progressPercent = (int) PercentageCalculation::part($enrollmentLogCount)
+            ->whole($chapterPublishedItemIds->count())
+            ->calculate();
         $enrollment->update(['progress_percent' => $progressPercent]);
     }
 

@@ -5,7 +5,7 @@
               @else
                   data-unique_id="{{ $uniqueId }}"
               @endisset
-             >{!! $question->question ?? '' !!}</textarea>
+             >{!! htmlentities($question->question ?? '', ENT_QUOTES, 'UTF-8') !!}</textarea>
 </div>
 <div class="col-lg-4">
     <div class="row">

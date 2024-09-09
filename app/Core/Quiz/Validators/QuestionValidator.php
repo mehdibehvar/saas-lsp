@@ -31,7 +31,7 @@ class QuestionValidator extends EntityValidator
         }
         if (QuestionType::tryFrom($this->get('type'))->isDescriptive()) {
             $array['payload.min_words'] = 'required|integer';
-            $array['payload.max_words'] = 'required|integer';
+//            $array['payload.max_words'] = 'required|integer';
         }
 
 

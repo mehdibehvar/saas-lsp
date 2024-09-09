@@ -77,7 +77,8 @@ class TaskModalController
         $userTasks = $this->taskRepository
             ->pushCriteria(new RelatedTaskCriteria($task->user_id, $task->mobile, $task->email))
             ->withCount(['followups'])
-            ->with(['user', 'owner', 'entity', 'state', 'workflow'])
+            ->with(['user', 'user.media', 'owner', 'owner.media', 'entity', 'state', 'workflow'])
+            ->has('workflow')
             ->whereNot('id', $task->id)
             ->orderBy('next_followup_date')
             ->orderBy('priority', 'desc')

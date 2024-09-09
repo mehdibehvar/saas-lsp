@@ -7,7 +7,7 @@ use App\Core\General\Contracts\Exceptions\TechnicalException;
 class QuizExceptions extends TechnicalException
 {
     private const QUESTION_NOT_FOUND = 'سوال مورد نظر پیدا نشد.';
-    private const INVALID_WORD_COUNT = 'استفاده از نعداد کلمات خارج از حد مجاز.';
+    private const INVALID_WORD_COUNT = 'استفاده از تعداد کلمات خارج از حد مجاز.';
     private const INVALID_REPOSITORY_HOST = 'سرویس دهنده غیر مجاز.';
     private const INVALID_FILE_DATA = 'اطلاعات فایل ارسال شده اشتباه است.';
     private const INVALID_FILE_SIZE = 'اندازه فایل ارسال شده اشتباه است.';

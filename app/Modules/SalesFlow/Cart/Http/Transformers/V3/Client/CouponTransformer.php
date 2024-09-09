@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class CouponTransformer extends BaseTransformer
@@ -65,7 +65,7 @@ class CouponTransformer extends BaseTransformer
     {
         $creator = $coupon->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeCarts(Coupon $coupon): Collection

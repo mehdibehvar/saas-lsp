@@ -8,7 +8,7 @@ use League\Fractal\Resource\Item;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\Bank\Http\Transformers\V3\Client\BankTransformer;
 use App\Core\Location\Http\Transformers\V3\Client\CountryTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class BankAccountTransformer extends BaseTransformer
 {
@@ -42,17 +42,19 @@ class BankAccountTransformer extends BaseTransformer
 
         return $this->item($bank, new BankTransformer($this->request), 'bank');
     }
-    public function includeCountry(BankAccount $bankAccount): Item
+
+    public function includeCountry(BankAccount $bankAccount): Item
     {
         $country = $bankAccount->country;
 
         return $this->item($country, new CountryTransformer($this->request), 'country');
     }
-    public function includeUser(BankAccount $bankAccount): Item
+
+    public function includeUser(BankAccount $bankAccount): Item
     {
         $user = $bankAccount->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
 }

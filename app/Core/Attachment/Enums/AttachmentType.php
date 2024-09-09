@@ -29,6 +29,8 @@ enum AttachmentType: string
     case VIDEO      = 'video';
     case GALLERY    = 'gallery';
 
+    case CKEDITOR    = 'ckeditor';
+
     public static function getTypeByName($name)
     {
         $name = strtoupper($name);
@@ -52,6 +54,7 @@ enum AttachmentType: string
             'Audio'      => self::AUDIO,
             'Video'      => self::VIDEO,
             'Gallery'    => self::GALLERY,
+            'Ckeditor'   => self::CKEDITOR,
         ];
     }
 
@@ -67,6 +70,7 @@ enum AttachmentType: string
             self::AUDIO->value      => 'audio',
             self::VIDEO->value      => 'video',
             self::GALLERY->value    => 'gallery',
+            self::CKEDITOR->value   => 'ckeditor',
         };
     }
 
@@ -81,6 +85,7 @@ enum AttachmentType: string
             'صوت'        => self::AUDIO,
             'ویدیو'      => self::VIDEO,
             'گالری'      => self::GALLERY,
+            'توضیحات'   => self::CKEDITOR,
         ];
     }
 

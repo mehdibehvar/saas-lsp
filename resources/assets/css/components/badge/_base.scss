@@ -1,7 +1,9 @@
-.badge, [class^="badge-"], [class*=" badge-"]{
-  &:not(.badge-message,.badge-info){
-    @include typography('fs','');
-    @include typography('lh','');
+.badge,
+[class^='badge-'],
+[class*=' badge-'] {
+  &:not(.badge-message, .badge-info) {
+    @include typography('fs', '');
+    @include typography('lh', '');
     font-weight: 500;
     padding: 5px 16px 3px 16px;
     border-radius: var(--input-radius);
@@ -14,50 +16,56 @@
     @supports (font-variation-settings: normal) {
       font-family: 'iransansxv', tahoma;
     }
-    &.sm{
-      @include typography('fs','12px');
-      @include typography('lh','12px');
-      @include typography('fw','');
+    &.sm {
+      @include typography('fs', '12px');
+      @include typography('lh', '12px');
+      @include typography('fw', '');
       padding: 6px 8px;
       gap: 4px 8px;
     }
-    &.xs{
-      @include typography('fs','10px');
-      @include typography('lh','10px');
-      @include typography('fw','');
+    &.xs {
+      @include typography('fs', '10px');
+      @include typography('lh', '10px');
+      @include typography('fw', '');
       padding: 4px 8px;
       gap: 4px;
     }
-      &.rounded{
-          border-radius: 50px !important;
-      }
+    &.rounded {
+      border-radius: 50px !important;
+    }
+
+    &.circle {
+      width: 21px;
+      height: 21px;
+      padding: 8px 4px 4px 4px;
+    }
   }
 }
-.badge{
-  &-info,&-info .text{
+.badge {
+  &-info,
+  &-info .text {
     display: -webkit-flex;
     display: flex;
   }
-  @at-root a#{&}{
-    opacity: .7;
+  @at-root a#{&} {
+    opacity: 0.7;
   }
-  @each $color-name , $code in $primary-colors {
-    &-#{$color-name}{
+  @each $color-name, $code in $primary-colors {
+    &-#{$color-name} {
       background: #{$code};
-      @if $color-name == 'warning'{
+      @if $color-name == 'warning' {
         color: var(--secondary) !important;
-      }
-      @else{
+      } @else {
         color: #fff !important;
       }
     }
-    &-#{$color-name}-light{
+    &-#{$color-name}-light {
       background: var(--#{$color-name}-7);
       color: var(--#{$color-name}) !important;
     }
   }
 }
-.badge-message{
+.badge-message {
   display: -webkit-inline-flex;
   display: inline-flex;
   justify-content: center;
@@ -70,12 +78,12 @@
   position: relative;
   font-size: 12px;
   line-height: 24px;
-    font-weight: 420;
+  font-weight: 420;
   color: white !important;
   min-width: 30px;
   text-align: center;
-  &:after{
-    content: "";
+  &:after {
+    content: '';
     width: 0;
     height: 0;
     border-top: 6px solid var(--bg);
@@ -84,13 +92,13 @@
     bottom: -4px;
     right: calc(50% - 6px);
   }
-  @at-root a#{&}{
-    &:hover{
+  @at-root a#{&} {
+    &:hover {
       --bg: var(--primary-dark);
     }
   }
-  &.after-none{
-    &:after{
+  &.after-none {
+    &:after {
       display: none;
     }
   }

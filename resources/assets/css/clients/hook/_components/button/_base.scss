@@ -1,53 +1,54 @@
-.#{$subClass}btn{
-    color: white;
-    border: 1px solid var(--primary);
-    background: var(--primary);
-    -moz-border-radius: var(--#{$subClass}radius-sm);
-    border-radius: var(--#{$subClass}radius-sm);
-    padding: var(--#{$subClass}input-padding);
-    width: fit-content;
-    max-width: 100%;
-    display: -webkit-inline-flex;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    vertical-align: middle;
-    cursor: pointer;
-    @include typography-text-bold;
-    @include truncate;
-    @include transition-fill;
-    &:hover {
-        color: var(--primary);
-        background: white;
-        border-color: var(--primary);
-        --spinner-color: var(--primary);
-    }
+.#{$subClass}btn {
+  color: white;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  -moz-border-radius: var(--#{$subClass}radius-sm);
+  border-radius: var(--#{$subClass}radius-sm);
+  padding: var(--#{$subClass}input-padding);
+  width: fit-content;
+  max-width: 100%;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  vertical-align: middle;
+  cursor: pointer;
+  @include typography-text-bold;
+  @include truncate;
+  @include transition-fill;
+  &:hover {
+    color: var(--primary);
+    background: white;
+    border-color: var(--primary);
+    --spinner-color: var(--primary);
+  }
 
-    &:focus, &:active, &.active {
-        color: var(--primary);
-        background: var(--primary-7);
-        border-color: var(--primary-60);
-        --spinner-color: var(--primary);
-    }
-    &:not(:hover, :focus, :active, .active){
-        svg{
-            filter: brightness(100);
-        }
-    }
+  &:focus,
+  &:active,
+  &.active {
+    color: var(--primary);
+    background: var(--primary-7);
+    border-color: var(--primary-60);
+    --spinner-color: var(--primary);
+  }
+  &:not(:hover, :focus, :active, .active) {
     svg {
-        width: 20px;
-        height: 20px;
-        @include transition-fill;
+      filter: brightness(100);
     }
-    &.#{$subClass}icon-lg{
-        svg {
-            width: 25px;
-            height: 25px;
-        }
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    @include transition-fill;
+  }
+  &.#{$subClass}icon-lg {
+    svg {
+      width: 25px;
+      height: 25px;
     }
-    &.xs{
-        border-radius: var(--#{$subClass}radius-xs);
- 
-    }
+  }
+  &.xs {
+    border-radius: var(--#{$subClass}radius-xs);
+  }
 }

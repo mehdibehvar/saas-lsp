@@ -87,3 +87,5 @@ Route::get('/lsp-public-routes', static function () {
 Route::get('/crm-manual-task-distribution', static function () {
     return view('_ui.crm-manual-task-distribution.index');
 });
+
+Route::view('/ui/monitoring', 'ui.monitoring.index')->name('ui.monitoring');

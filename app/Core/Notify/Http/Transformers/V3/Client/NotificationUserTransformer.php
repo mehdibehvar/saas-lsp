@@ -3,7 +3,7 @@
 namespace App\Core\Notify\Http\Transformers\V3\Client;
 
 use App\Core\Notify\Entities\NotificationRecipient;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 
@@ -52,7 +52,7 @@ class NotificationUserTransformer extends BaseTransformer
     {
         $user = $notificationUser->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
 }

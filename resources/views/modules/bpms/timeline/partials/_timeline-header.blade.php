@@ -25,7 +25,7 @@
         </div>
         <div class="me-auto">
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
-                    onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
+                    onclick="toggleClass(this, '.board-list.toggle', 'active');$('form input[name=s]').focus()"></button>
             <a class="btn-circle transparent si-grid-14-r me-auto" data-tooltip="نمایش ستونی"
                href="{{ safe_route('bpms.workflow.toScreen', ['type' => $type, 'mode' => 'columnar']) }}">
             </a>
@@ -34,7 +34,7 @@
     <div class="d-none d-md-flex w-100 align-items-center pe-2">
         <div>
             <button class="btn-circle transparent si-search-r" type="button" data-tooltip="جستجو در همه تسک ها"
-                    onclick="toggleClass(this, '.board-list.toggle', 'active')"></button>
+                    onclick="toggleClass(this, '.board-list.toggle', 'active');$('form input[name=s]').focus()"></button>
             <a class="btn-circle transparent si-grid-14-r me-auto" data-tooltip="نمایش ستونی"
                href="{{ safe_route('bpms.workflow.toScreen', ['type' => $type, 'mode' => 'columnar']) }}">
             </a>

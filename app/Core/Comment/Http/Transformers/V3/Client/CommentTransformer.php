@@ -12,4 +12,6 @@ class CommentTransformer extends BaseTransformer
         'deleted_at',
         'ip',
     ];
+
+    protected array $hiddenFieldsInTransformMany = [];
 }

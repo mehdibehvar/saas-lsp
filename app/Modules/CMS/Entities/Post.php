@@ -257,8 +257,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         return Attribute::make(
             get: function () {
                 $mediaThumbnail = $this->getFirstMediaUrl(
-                    MediaCollectionEnum::IMAGE->value,
-                    MediaConversionEnum::MEDIUM_THUMBNAIL->value
+                    MediaCollectionEnum::IMAGE->value
                 );
 
                 return $mediaThumbnail ?: $this->thumbnail;

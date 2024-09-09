@@ -3,7 +3,6 @@
 namespace App\Modules\LMS\Product\Database\Factories;
 
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductType;
@@ -18,7 +17,6 @@ class ProductItemFactory extends Factory
     {
         return [
             'product_id' => rand(0, Product::all()->count()),
-            'teacher_id' => rand(0, Faculty::all()->count()),
             'type' => $this->faker->randomElement(ProductType::cases())->value,
             'title' => $this->faker->title,
             'is_demo' => rand(0, 1),

@@ -102,7 +102,7 @@ class MenuService
                         'title'      => 'نوتیفیکیشن',
                         'icon'       => 'si-megaphone-r',
                         'url'        => safe_route('core.eventNotification.list'),
-                        'module'     => 'notification',
+                        'module'     => 'notify',
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
@@ -852,14 +852,42 @@ class MenuService
                 ],
             ],
             [
-                'title'     => 'پروژه‌ها',
+                'title'     => 'پرتفولیو',
                 'module'    => 'portfolio',
                 'sub_menus' => [
                     [
-                        'title'      => 'نمونه کارها',
+                        'title'      => 'پروژه ها',
                         'icon'       => 'si-devices-r',
                         'url'        => safe_route('portfolio.list'),
                         'module'     => 'portfolio',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title' => 'دسته‌بندی‌ها',
+                        'icon'  => 'si-elements-2-r',
+                        'url'   => safe_route('core.term.list', [
+                            'module' => 'portfolio',
+                            'type'   => 'category',
+                            'menu'   => 'portfolio',
+                            'et'     => 'portfolio_projects',
+                        ]),
+                        'module'     => 'term',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                ],
+            ],
+            [
+                'title'     => 'اپلیکیشن',
+                'module'    => 'application',
+                'sub_menus' => [
+                    [
+                        'title'      => 'تنظیمات',
+                        'icon'       => 'si-gear-2-r',
+                        'url'        => safe_route('core.setting', [
+                            'module' => 'application',
+                            'menu'   => 'application',
+                        ]),
+                        'module'     => 'application',
                         'min_access' => RoleLevel::Reader,
                     ],
                 ],

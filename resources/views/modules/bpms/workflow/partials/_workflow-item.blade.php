@@ -79,7 +79,10 @@
                 data-jsc="modal#action-modal"
                 data-modal='{"action":"{{ safe_route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->toPersian() }} انتخاب کنید؟","btn":"ذخیره"}'
             >
-            <a href="#" target="_blank"
+            <a href="{{ safe_route('bpms.workflowExport.index', $workflow->id) }}" data-tooltip="استخراج اکسل"
+               class="row-icon btn-circle sm si-file-download">
+            </a>
+            <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}" target="_blank"
                class="row-icon btn-circle sm si-chart-column"></a>
             <a href="{{ safe_route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
             <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"

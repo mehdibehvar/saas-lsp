@@ -15,16 +15,6 @@
                         </div>
                     </div>
                 @endif
-                @if(!$workflow->variables->isEmpty())
-                    @foreach($workflow->variables as $variable)
-                        <div class="col-xxl-3 col-xl-4 col-6">
-                            <div class="card gap-0 bg-secondary-3 px-3 pt-2 pb-1 h-100">
-                                <div class="header p-0 t-subtitle fw-400 lh-1-5">{{ $variable->name_fa }}</div>
-                                <span class="p-0">{{ $task->getVariableValue($variable) }}</span>
-                            </div>
-                        </div>
-                    @endforeach
-                @endif
                 <div class="col-xxl-3 col-xl-4 col-6">
                     <div class="card gap-0 bg-secondary-3 px-3 pt-2 pb-1 h-100">
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">شناسه</div>
@@ -44,14 +34,14 @@
                             <i class="si-copy-r"></i>
                             <span>{{ $task->mobile }}</span>
                         </span>
-                        </div>
-                        @if($task->email)
-                            <span class="flex-row p-0 align-items-center gap-2 cursor-pointer" data-jsc="copy"
-                                  data-value="{{ $task->email }}">
+                            @if($task->email)
+                                <span class="flex-row p-0 align-items-center gap-2 cursor-pointer" data-jsc="copy"
+                                      data-value="{{ $task->email }}">
                                 <i class="si-copy-r"></i>
                                 <span>{{ $task->email }}</span>
                             </span>
-                        @endif
+                            @endif
+                        </div>
                     </div>
                 @endif
                 <div class="col-xxl-3 col-xl-4 col-6">
@@ -120,9 +110,9 @@
                     <div class="col-xxl-3 col-xl-4 col-6">
                         <div class="card gap-0 bg-secondary-3 px-3 pt-2 pb-1 h-100">
                             <div class="header p-0 t-subtitle fw-400 lh-1-5">احتمال موفقیت</div>
-                            <div class="p-0 d-flex align-items-center gap-2">
-                            <span class="radio-image info"
-                                  style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></span>
+                            <div class="p-0 d-flex align-items-center gap-2 flex-row">
+                                <span class="radio-image info"
+                                      style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></span>
                                 <span>{{ $task->current_success_probability->toPersian() }}</span>
                             </div>
                         </div>
@@ -192,6 +182,17 @@
                         </div>
                     </div>
                 </div>
+
+                @if(!$workflow->variables->isEmpty())
+                    @foreach($workflow->variables as $variable)
+                        <div class="col-md-6 col-12">
+                            <div class="card gap-0 bg-secondary-3 px-3 pt-2 pb-1 h-100">
+                                <div class="header p-0 t-subtitle fw-400 lh-1-5">{{ $variable->name_fa }}</div>
+                                <span class="p-0">{{ $task->getVariableValue($variable) }}</span>
+                            </div>
+                        </div>
+                    @endforeach
+                @endif
             </div>
         </div>
 

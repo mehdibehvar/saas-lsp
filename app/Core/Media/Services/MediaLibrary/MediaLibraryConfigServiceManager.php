@@ -3,6 +3,7 @@
 namespace App\Core\Media\Services\MediaLibrary;
 
 use App\Core\Access\Entities\Permission;
+use App\Core\Media\DTOs\AllowedConfigsResponseDTO;
 use App\Core\Media\DTOs\GetAllowedConfigsDTO;
 use App\Core\Media\Services\Contracts\MediaConfigService;
 use App\Core\Media\Utilities\MimeTypeManager;
@@ -17,7 +18,7 @@ class MediaLibraryConfigServiceManager implements MediaConfigService
     {
     }
 
-    public function getAllowedConfigs(GetAllowedConfigsDTO $DTO): Collection
+    public function getAllowedConfigs(GetAllowedConfigsDTO $DTO): AllowedConfigsResponseDTO
     {
         $positionId = null;
         if ($DTO->getUserId()) {
@@ -26,11 +27,14 @@ class MediaLibraryConfigServiceManager implements MediaConfigService
         $positionAllowedMimeTypes = MimeTypeManager::getMediaPositionMimeTypes($positionId);
         $collectionAllowedMimeTypes = MimeTypeManager::getAllMediaCollectionMimeTypes();
         if ($positionAllowedMimeTypes->contains('*')) {
-            return $collectionAllowedMimeTypes;
+            $mimeTypes = $collectionAllowedMimeTypes;
+        } else {
+            $mimeTypes = $collectionAllowedMimeTypes->map(function($collectionAllowedMimeType) use ($positionAllowedMimeTypes){
+                return array_values(array_intersect($collectionAllowedMimeType, $positionAllowedMimeTypes->toArray()));
+            });
         }
 
-        return $collectionAllowedMimeTypes->map(function($collectionAllowedMimeType) use ($positionAllowedMimeTypes){
-            return array_values(array_intersect($collectionAllowedMimeType, $positionAllowedMimeTypes->toArray()));
-        });
+        $fileSizes = MimeTypeManager::getAllMediaCollectionFileSizes();
+        return new AllowedConfigsResponseDTO($mimeTypes, $fileSizes);
     }
 }

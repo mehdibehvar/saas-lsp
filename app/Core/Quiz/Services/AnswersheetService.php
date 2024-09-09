@@ -109,7 +109,7 @@ class AnswersheetService
             }
         }
 
-        $earnPercent = PercentageCalculation::part($sumEarnPoint)->whole($questions->sum('max_point'))->calculate();
+        $earnPercent = (int) PercentageCalculation::part($sumEarnPoint)->whole($questions->sum('max_point'))->calculate();
 
         if ($earnPercent >= $passingPercent) {
             return AnswersheetStatus::Passed;

@@ -1,12 +1,12 @@
-import axios from "axios";
-import Cookies from "js-cookie";
+import axios from 'axios';
+import Cookies from 'js-cookie';
 
 class requestHandler {
   constructor(baseURL) {
     this.instance = axios.create({
       baseURL,
       headers: {
-        "Content-Type": "application/json",
+        'Content-Type': 'application/json',
       },
     });
 
@@ -21,15 +21,16 @@ class requestHandler {
     this.instance.interceptors.response.use(
       (response) => response,
       async (error) => {
-        const expectedError = error.response && error.response.data.status == false;
+        const expectedError =
+          error.response && error.response.data.status == false;
         if (!expectedError) {
-          //  unexpected errors 
+          //  unexpected errors
           return Promise.reject(error);
         }
-    
+
         // expected errors
         return Promise.reject(error.response.data);
-      }
+      },
     );
   }
 
@@ -40,19 +41,19 @@ class requestHandler {
   post(url, data) {
     return this.instance.post(url, data);
   }
- async request(method,url,data){
-   try {
-    const response=await this.instance.request({
+  async request(method, url, data) {
+    try {
+      const response = await this.instance.request({
         method,
         url,
-        data
-    })
-    return response;
-   } catch (error) {
-    console.error('Request failed:', error);
-    throw error;
-   }
- }
+        data,
+      });
+      return response;
+    } catch (error) {
+      console.error('Request failed:', error);
+      throw error;
+    }
+  }
 }
 
 export default requestHandler;

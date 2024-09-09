@@ -5,7 +5,7 @@ namespace App\Modules\Marketing\UtmLog\Http\Transformers\V3\Client;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 use App\Modules\Marketing\UtmLog\Entities\UtmLog;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\Marketing\Campaign\Http\Transformers\V3\Client\CampaignTransformer;
 
 class UtmLogTransformer extends BaseTransformer
@@ -41,7 +41,7 @@ class UtmLogTransformer extends BaseTransformer
     {
         $user = $utmLog->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeEntity(UtmLog $utmLog): Item

@@ -4,7 +4,7 @@ namespace App\Modules\CMS\Http\Transformers\V3\Client;
 
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\CMS\Entities\Post;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
@@ -31,7 +31,7 @@ class PostTransformer extends BaseTransformer
     public function includeUser(Post $post): Item
     {
         $user = $post->user;
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCategories(Post $post): Collection

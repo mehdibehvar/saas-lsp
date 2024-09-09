@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,14 +22,19 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Http\Requests\CreateTaskRequest;
+use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
+use App\Core\BPMS\Http\Requests\ValidateCallConflictRequest;
+use App\Core\BPMS\Mappers\TaskMapper;
+use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Core\BPMS\Services\TaskManager\TaskManager;
-use App\Core\BPMS\Utilities\TaskUtility;
+use App\Core\BPMS\Services\UpdateTask;
 use App\Core\BPMS\Validators\ImportBulkTasksValidator;
-use App\Core\BPMS\Validators\TaskValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,12 +44,9 @@ use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController
 {
-    private const TASK_CREATED_SUCCESS_MESSAGE = 'تسک با موفقیت ذخیره شد.';
-    private const TASK_UPDATED_SUCCESS_MESSAGE = 'تسک با موفقیت بروزرسانی شد.';
-    private const TASK_DELETED_SUCCESS_MESSAGE = 'تسک با موفقیت حذف شد.';
-
-    public function __construct(private readonly TaskManager $taskManager)
-    {
+    public function __construct(
+        private readonly TaskManager $taskManager
+    ) {
     }
 
     public function updateTaskForm(Workflow $workflow, Request $request)
@@ -57,17 +59,24 @@ class TaskController
             compact('workflow', 'user', 'currentUser', 'taskPriority')
         );
 
-        return JsonResponse::success('', compact('html'));
+        return JsonResponse::success(
+            '',
+            compact('html')
+        );
     }
 
     public function getAvailableOwners(Workflow $workflow, Request $request)
     {
         $searchKey         = $request->get('s');
-        $allowedInitiators = $workflow->allowed_initiators;
+        $allowedInitiators = $workflow->allowedInitiators
+            ->pluck('name_en')
+            ->toArray()
+        ;
         $allowedPositions  = Position::query()
             ->whereIn('name_en', $allowedInitiators)
             ->pluck('id')
-            ->toArray();
+            ->toArray()
+        ;
 
         $data = User::query()
             ->whereHas('employee', static function (Builder $query) use ($allowedPositions): void {
@@ -76,67 +85,103 @@ class TaskController
                         foreach ($allowedPositions as $positionId) {
                             $query->orWhereJsonContains('other_positions', "{$positionId}");
                         }
-                    });
+                    })
+                ;
             })
             ->search($searchKey)
-            ->paginate($request->get('p', config('pagination.default_per_page')));
+            ->paginate($request->get('p', config('pagination.default_per_page')))
+        ;
 
         return JsonResponse::success('', compact('data'));
     }
 
-    public function create(Workflow $workflow, Task $task, Request $request)
-    {
-        $validator = TaskValidator::validateOrFail($request->all());
-
+    public function create(
+        Workflow $workflow,
+        CreateTaskRequest $request,
+        CreateTask $createTask,
+        TaskAssignmentGuard $taskAssignmentGuard
+    ) {
         /** @var User $currentUser */
         $currentUser = Auth::user();
-        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
-        $user   = TaskUtility::findUser(
-            $mobile,
-            $validator->get('email'),
-            $validator->get('user'),
+        $description = trans('bpms::followup-messages.created_task_manually', [
+            'date'    => nice_date(now()),
+            'creator' => $currentUser->full_name,
+        ]);
+        $taskData = TaskMapper::requestMap($workflow, $request, $description, $currentUser);
+
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+        if (!$guardResponse->isValid) {
+            return JsonResponse::unprocessableEntity($guardResponse->message);
+        }
+
+        try {
+            $task = $createTask->execute($taskData);
+        } catch (DuplicateTaskException $exception) {
+            $duplicatedTask = $exception->duplicatedTask;
+            $htmlMessage    = WebResponse::viewRender(
+                'modules.bpms.components._task-error-message',
+                compact('duplicatedTask')
+            );
+
+            return JsonResponse::unprocessableEntity($htmlMessage);
+        }
+
+        $followupDescription = html_anti_xss($request->get('description', ''));
+        event(new ManuallyCreatedTask($task, $currentUser, $followupDescription));
+
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_stored')
         );
-
-        $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
-        $task = $this->taskManager->prepare($workflow, $taskData, $task);
-        $task->save();
-        event(new ManuallyCreatedTask(
-            $task,
-            $currentUser,
-            html_anti_xss($validator->get('description', ''))
-        ));
-
-        return JsonResponse::success(self::TASK_CREATED_SUCCESS_MESSAGE);
     }
 
-    public function update(Workflow $workflow, Task $task, Request $request)
-    {
+    public function update(
+        Workflow $workflow,
+        Task $task,
+        UpdateTaskRequest $request,
+        UpdateTask $updateTask,
+        TaskAssignmentGuard $taskAssignmentGuard
+    ) {
         $beforeUpdate = clone $task;
-        $validator    = TaskValidator::validateOrFail($request->all());
         $currentUser  = Auth::user();
-
-        $mobile = StringUtility::transformMobile((string) $validator->get('mobile'));
-        $user   = TaskUtility::findUser(
-            $mobile,
-            $validator->get('email'),
-            $validator->get('user'),
+        $taskData     = TaskMapper::requestMap(
+            workflow: $workflow,
+            request: $request,
+            description: $request->get('description', $task->description),
+            creator: $currentUser
         );
-
-        $taskData = $this->taskManager->buildTaskDTO($validator, $user, $currentUser);
-        $taskData->description = $task->description;
         $taskData->payload = $task->payload;
-        $task = $this->taskManager->prepare($workflow, $taskData, $task);
-        $task->save();
+
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+        if (!$guardResponse->isValid) {
+            return JsonResponse::unprocessableEntity($guardResponse->message);
+        }
+
+        try {
+            $task = $updateTask->execute($task, $taskData);
+        } catch (DuplicateTaskException $exception) {
+            $duplicatedTask = $exception->duplicatedTask;
+            $htmlMessage    = WebResponse::viewRender(
+                'modules.bpms.components._task-error-message',
+                compact('duplicatedTask')
+            );
+
+            return JsonResponse::unprocessableEntity($htmlMessage);
+        }
+
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));
 
-        return JsonResponse::success(self::TASK_UPDATED_SUCCESS_MESSAGE);
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_stored')
+        );
     }
 
     public function delete(Task $task)
     {
         $task->delete();
 
-        return JsonResponse::success(self::TASK_DELETED_SUCCESS_MESSAGE);
+        return JsonResponse::success(
+            trans('bpms::success-messages.task_deleted')
+        );
     }
 
     public function insert(Workflow $workflow, Request $request)
@@ -145,17 +190,33 @@ class TaskController
         $user      = Auth::user();
         $rows      = SimpleExcelReader::create($validator->get('excel')->getRealPath(), 'xlsx')
             ->getRows()
-            ->all();
+            ->all()
+        ;
 
         $taskImporterDto = $this->taskManager->buildTaskImporterDTO($validator, $rows);
-        $importerService   = resolve(TaskImporter::class, [
-            'workflow' => $workflow,
+        $importerService = resolve(TaskImporter::class, [
+            'workflow'    => $workflow,
             'importerDTO' => $taskImporterDto,
             'currentUser' => $user,
         ]);
-        $importerState   = $importerService->handle();
-        $messages        = $this->taskManager->generateImportMessages($importerState);
+        $importerState = $importerService->handle();
+        $messages      = $this->taskManager->generateImportMessages($importerState);
 
         return JsonResponse::success(implode('<br />', $messages));
+    }
+
+    public function validateCallConflict(
+        Workflow $workflow,
+        ValidateCallConflictRequest $request,
+        TaskAssignmentGuard $taskAssignmentGuard,
+    ) {
+        $taskData      = TaskMapper::requestMap($workflow, $request);
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+
+        if (!$guardResponse->isValid) {
+            return JsonResponse::unprocessableEntity($guardResponse->message);
+        }
+
+        return JsonResponse::success('');
     }
 }

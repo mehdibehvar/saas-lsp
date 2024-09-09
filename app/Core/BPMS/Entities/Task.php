@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\DTOs\DateRange;
-use App\Core\BPMS\DTOs\FollowupDTO;
 use App\Core\BPMS\Entities\Casts\TaskPayload;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Enums\StatePosition;
@@ -42,36 +41,39 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int                  $id
- * @property int                  $created_by
- * @property int                  $owner_id
- * @property int                  $workflow_id
- * @property int                  $state_id
- * @property int                  $user_id
- * @property int                  $failure_reason_id
- * @property string               $mobile
- * @property string               $email
- * @property string               $full_name
- * @property string               $entity_type
- * @property int                  $entity_id
- * @property StatePosition        $current_state_position
- * @property TaskPriority         $priority
- * @property SuccessProbability   $current_success_probability
- * @property bool                 $under_review
- * @property array                $variable_values
- * @property TaskPayloadObject    $payload
- * @property int                  $payment_id
- * @property int                  $income
- * @property int                  $seconds_to_done
- * @property int                  $followup_count
- * @property Carbon               $paid_at
- * @property Carbon               $last_followup_date
- * @property Carbon               $next_followup_date
- * @property Carbon               $must_done_at
- * @property Carbon               $finalized_at
- * @property Carbon               $created_at
- * @property Carbon               $updated_at
- * @property Carbon               $deleted_at
+ * @property int                $id
+ * @property int                $created_by
+ * @property int                $owner_id
+ * @property int                $workflow_id
+ * @property int                $state_id
+ * @property int                $user_id
+ * @property int                $failure_reason_id
+ * @property int                $source_id
+ * @property string             $mobile
+ * @property string             $email
+ * @property string             $full_name
+ * @property string             $entity_type
+ * @property int                $entity_id
+ * @property StatePosition      $current_state_position
+ * @property TaskPriority       $priority
+ * @property SuccessProbability $current_success_probability
+ * @property bool               $under_review
+ * @property array              $variable_values
+ * @property TaskPayloadObject  $payload
+ * @property int                $payment_id
+ * @property int                $income
+ * @property int                $seconds_to_done
+ * @property int                $followup_count
+ * @property Carbon             $paid_at
+ * @property Carbon             $last_followup_date
+ * @property Carbon             $next_followup_date
+ * @property Carbon             $must_done_at
+ * @property Carbon             $finalized_at
+ * @property Carbon             $created_at
+ * @property Carbon             $updated_at
+ * @property Carbon             $deleted_at
+ *
+ * Relations
  * @property ?User                $owner
  * @property ?User                $creator
  * @property ?User                $user
@@ -81,6 +83,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property ?FailureReason       $failureReason
  * @property ?Payment             $payment
  * @property Collection<Followup> $followups
+ * @property ?Source              $source
+ * @property Collection<SourceEntity> $sourceEntities
  *
  * Accessor
  * @property string $username
@@ -121,29 +125,6 @@ class Task extends BaseModel
         'must_done_at',
         'finalized_at',
     ];
-
-    public function prepareFollowup(FollowupDTO $followupData): Followup
-    {
-        $followup                      = new Followup();
-        $followup->created_by          = $followupData->creatorId;
-        $followup->task_id             = $this->id;
-        $followup->current_state_id    = $this->state_id;
-        $followup->next_state_id       = $followupData->stateId ?? $this->state_id;
-        $followup->refer_to_id         = $followupData->referToId;
-        $followup->type                = $followupData->type;
-        $followup->next_followup_date  = $followupData->nextFollowupDate;
-        $followup->success_probability = $followupData->successProbability;
-        $followup->result              = $followupData->result;
-        $followup->channel             = $followupData->channel;
-        $followup->payload             = $followupData->payload;
-
-        return $followup;
-    }
-
-    public function isDelayed(): bool
-    {
-        return $this->next_followup_date && $this->next_followup_date < now();
-    }
 
     public function getVariableValue(WorkflowVariable $variable): string
     {
@@ -206,6 +187,16 @@ class Task extends BaseModel
     public function payment(): BelongsTo
     {
         return $this->belongsTo(Payment::class, 'payment_id');
+    }
+
+    public function source(): BelongsTo
+    {
+        return $this->belongsTo(Source::class, 'source_id');
+    }
+
+    public function sourceEntities(): HasMany
+    {
+        return $this->hasMany(SourceEntity::class, 'task_id');
     }
 
     public function scopeOnDateRange(Builder $query, DateRange $dateRange): Builder
@@ -286,11 +277,23 @@ class Task extends BaseModel
     {
         return new Attribute(
             get: function () {
-                if (null === $this->entity) {
+                $entity = $this->entity;
+                if (null === $entity) {
                     return 'نامشخص';
                 }
 
-                return $this->entity->title ?? ($this->entity->name_fa ?? ($this->entity->title_fa ?? 'نامشخص'));
+                return $entity->title_short ?? ($entity->title ?? (
+                    $entity->name_fa ?? ($entity->title_fa ?? 'نامشخص')
+                ));
+            },
+        );
+    }
+
+    protected function isDelayed(): Attribute
+    {
+        return new Attribute(
+            get: function () {
+                return $this->next_followup_date && $this->next_followup_date < now();
             },
         );
     }

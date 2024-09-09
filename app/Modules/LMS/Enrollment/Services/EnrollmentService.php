@@ -23,7 +23,7 @@ use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
+use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -41,17 +41,21 @@ class EnrollmentService
     private ?int $cartId = null;
 
     private ?string $description = null;
-    
+
     private array $payload = [];
 
     private ?int $createdBy = null;
+
+    private bool $isGift = false;
+
+    private bool $withoutDispatchedEvent = false;
 
     private BrandRepository $brandRepository;
 
     public function __construct(
         private HlmsCourse|Product|ProductItem $entity,
-        private User $user,
-        private EnrollmentType $enrollmentType,
+        private User                           $user,
+        private EnrollmentType                 $enrollmentType,
     ) {
         $this->brandRepository = resolve(BrandRepository::class);
     }
@@ -67,6 +71,7 @@ class EnrollmentService
             $this->enrollGiftsOfEntity($enrolled);
 
             DB::commit();
+
             return $enrolled;
         } catch (\Exception $exception) {
             DB::rollBack();
@@ -75,118 +80,47 @@ class EnrollmentService
         }
     }
 
-    public function setPayAmount(int $payAmount): self
-    {
-        if ($payAmount < 0) {
-            throw EnrollmentApplicationException::payAmountCanNotBeUnderZero();
-        }
-
-        $this->payAmount = $payAmount;
-
-        return $this;
-    }
-
-    public function getPayAmount(): int
-    {
-        return $this->payAmount;
-    }
-
-    public function setForceFree(bool $forceFree): self
-    {
-        $this->forceFree = $forceFree;
-
-        return $this;
-    }
-
-    public function getForceFree(): bool
-    {
-        return $this->forceFree;
-    }
-
-    public function setPaidAt(Carbon $paidAt): self
-    {
-        $this->paidAt = $paidAt;
-
-        return $this;
-    }
-
-    public function getPaidAt(): ?Carbon
-    {
-        return $this->paidAt;
-    }
-
-    public function setCartId(int $cartId): self
-    {
-        if ($cartId <= 0) {
-            throw EnrollmentApplicationException::invalidCartId();
-        }
-
-        $this->cartId = $cartId;
-
-        return $this;
-    }
-
-    public function getCartId(): ?int
-    {
-        return $this->cartId;
-    }
-
-    public function setDescription(string $description): self
-    {
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setPayload(string $key, mixed $value): self
-    {
-        $this->payload[$key] = $value;
-
-        return $this;
-    }
-
-    public function getCreatedBy(): ?int
-    {
-        return $this->createdBy;
-    }
-
-    public function setCreatedBy(?int $createdBy): self
-    {
-        $this->createdBy = $createdBy;
-
-        return $this;
-    }
-
+    /**
+     * @throws EnrollmentException
+     */
     private function enroll(array $data): Enrollment
     {
         if (Enrollment::haveAlreadyEnrolled($data['entity'], $this->user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
+            throw EnrollmentException::alreadyEnrolled();
         }
 
         if (! ($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
-            throw EnrollmentApplicationException::payAmountCanNotBeMoreThanProduct($this->payAmount, $this->entity->price);
+            throw EnrollmentException::payAmountCanNotBeMoreThanProduct(
+                $this->payAmount,
+                $this->entity->price
+            );
         }
 
-        $enrollment = Enrollment::query()->create($data);
+        $enrollment = Enrollment::query()
+            ->create($data)
+        ;
 
-        event(new EnrollmentRegistered(
-            $enrollment,
-            $this->user,
-            request()->ip()
-        ));
+        if (!$this->withoutDispatchedEvent) {
+            event(
+                new EnrollmentRegistered(
+                    $enrollment,
+                    $this->user,
+                    request()->ip(),
+                    $this->isGift,
+                )
+            );
+        }
 
         return $enrollment;
     }
 
-    private function enrollGiftsOfEntity(Enrollment $mainEnrollment): bool
+    /**
+     * @throws EnrollmentException
+     */
+    private function enrollGiftsOfEntity(Enrollment $mainEnrollment): void
     {
         if (empty($this->entity->gift_products)) {
-            return false;
+            return;
         }
 
         $giftProductIds = $this->entity->gift_products['products'] ?? [];
@@ -196,25 +130,15 @@ class EnrollmentService
             ->get();
 
         foreach ($giftNotEnrolled as $gitProduct) {
-            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $gitProduct, EnrollmentType::Product);
-            $this->enroll($data);
+            $data = $this->prepareDataForGiftEnrollment(
+                $mainEnrollment,
+                $gitProduct,
+                EnrollmentType::Product
+            );
+            $this
+                ->setGift()
+                ->enroll($data);
         }
-
-//        $productItems = $this->entity->gift_products['product_items'] ?? [];
-//        $notEnrolledChapters = array_unique(Enrollment::query()
-//            ->where('user_id', $this->user->id)
-//            ->where('entity_type', 'lms_product_items')
-//            ->whereIn('entity_id', $productItems)
-//            ->pluck('id')
-//            ->toArray() + $productItems);
-
-//        foreach ($notEnrolledChapters as $itemId) {
-//            $productItem = ProductItem::find($itemId);
-//            $data = $this->prepareDataForGiftEnrollment($mainEnrollment, $productItem, EnrollmentType::Chapter);
-//            $this->enroll($data);
-//        }
-
-        return true;
     }
 
     private function prepareDataForEnrollment(): array
@@ -223,7 +147,7 @@ class EnrollmentService
             'type' => $this->enrollmentType,
             'pay_amount' => $this->getPayAmount(),
             'user_id' => $this->user->id,
-            'brand_id'=> $this->getDefaultBrandId(),
+            'brand_id' => $this->getDefaultBrandId(),
             'created_by' => $this->getCreatedBy(),
             'entity_type' => $this->entity->getMorphClass(),
             'entity_id' => $this->entity->id,
@@ -235,14 +159,14 @@ class EnrollmentService
             'support_expiration_date' => Carbon::now()->addYear(),
             'created_at' => $this->getPaidAt() ?? Carbon::now(),
             'entity' => $this->entity,
-            'payload' => $this->getPayload()
+            'payload' => $this->getPayload(),
         ];
     }
 
     private function prepareDataForGiftEnrollment(
-        Enrollment $sourceEnrollment,
+        Enrollment                     $sourceEnrollment,
         HlmsCourse|Product|ProductItem $entity,
-        EnrollmentType $enrollmentType
+        EnrollmentType                 $enrollmentType
     ): array {
         $data = $this->prepareDataForEnrollment();
         $data['entity'] = $entity;
@@ -258,8 +182,108 @@ class EnrollmentService
         return $data;
     }
 
+    public function withoutDispatchedEvent(): self
+    {
+        $this->withoutDispatchedEvent = true;
 
-    private function getDefaultBrandId():?int
+        return $this;
+    }
+
+    public function setPayAmount(int $payAmount): self
+    {
+        if ($payAmount < 0) {
+            throw EnrollmentException::payAmountCanNotBeUnderZero();
+        }
+
+        $this->payAmount = $payAmount;
+
+        return $this;
+    }
+
+    public function setForceFree(bool $forceFree): self
+    {
+        $this->forceFree = $forceFree;
+
+        return $this;
+    }
+
+    public function setPaidAt(Carbon $paidAt): self
+    {
+        $this->paidAt = $paidAt;
+
+        return $this;
+    }
+
+    public function setCartId(int $cartId): self
+    {
+        if ($cartId <= 0) {
+            throw EnrollmentException::invalidCartId();
+        }
+
+        $this->cartId = $cartId;
+
+        return $this;
+    }
+
+    public function setDescription(string $description): self
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function setPayload(string $key, mixed $value): self
+    {
+        $this->payload[$key] = $value;
+
+        return $this;
+    }
+
+    public function setCreatedBy(?int $createdBy): self
+    {
+        $this->createdBy = $createdBy;
+
+        return $this;
+    }
+
+    public function setGift(): self
+    {
+        $this->isGift = true;
+
+        return $this;
+    }
+
+    public function getPayAmount(): int
+    {
+        return $this->payAmount;
+    }
+
+    public function getForceFree(): bool
+    {
+        return $this->forceFree;
+    }
+
+    public function getPaidAt(): ?Carbon
+    {
+        return $this->paidAt;
+    }
+
+    public function getCartId(): ?int
+    {
+        return $this->cartId;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function getCreatedBy(): ?int
+    {
+        return $this->createdBy;
+    }
+
+    private function getDefaultBrandId(): ?int
     {
         return $this->brandRepository->where('is_main', true)->first()?->id;
     }

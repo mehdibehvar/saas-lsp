@@ -13,12 +13,12 @@
 
                 <div class="col-lg-6 col-12">
                     <div class="input-group">
-                        <label>اولویت اول الگوریتم توزیع</label>
-                        <select name="distribution_plan[algorithm_1]" class="distribution-plan-algorithm-1">
+                        <label>الگوریتم انتخاب دریافت کننده تسک</label>
+                        <select name="distribution_plan[owner_selector]" class="distribution-plan-algorithm-1">
                             <option value="">غیرفعال</option>
-                            @foreach($dispatchers as $dispatcher)
-                                <option {{ $dispatcher->isSelectedFor('algorithm_1', $distributionPlan) ? 'selected' : '' }}
-                                    value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @foreach($ownerSelectors as $selector)
+                                <option {{ $selector->isSelectedFor($distributionPlan) ? 'selected' : '' }}
+                                        value="{{ $selector->value }}">{{ $selector->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -26,12 +26,12 @@
 
                 <div class="col-12 col-md-6">
                     <div class="input-group">
-                        <label>اولویت دوم الگوریتم توزیع</label>
-                        <select name="distribution_plan[algorithm_2]" class="distribution-plan-algorithm-2">
+                        <label>الگوریتم انتخاب زمان توزیع</label>
+                        <select name="distribution_plan[datetime_selector]" class="distribution-plan-algorithm-2">
                             <option value="">غیرفعال</option>
-                            @foreach($dispatchers as $dispatcher)
-                                <option {{ $dispatcher->isSelectedFor('algorithm_2', $distributionPlan) ? 'selected' : '' }}
-                                        value="{{ $dispatcher->value }}">{{ $dispatcher->toPersian() }}</option>
+                            @foreach($datetimeSelectors as $selector)
+                                <option {{ $selector->isSelectedFor($distributionPlan) ? 'selected' : '' }}
+                                        value="{{ $selector->value }}">{{ $selector->toPersian() }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -40,11 +40,11 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>تسک‌های ورودی بین چه کسانی توزیع شوند ؟</label>
-                        <select id="owner_candidates" name="distribution_plan[owner_candidates][]"
+                        <select id="owner_candidates" name="owner_candidates[]"
                                 multiple class="select2-standard"
                                 data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
-                            @foreach($workflow->getDistributionPlanOwnerCandidates() as $employee)
-                                <option selected value="{{ $employee->user_id }}">{{ $employee->full_name }}</option>
+                            @foreach($workflow->ownerCandidates as $user)
+                                <option selected value="{{ $user->id }}">{{ $user->full_name }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -52,20 +52,24 @@
                 <div class="col-12">
                     <div class="input-group">
                         <label>چه کسانی امکان ایمپورت از اکسل را دارند ؟</label>
-                        <select id="authorized_importers" name="distribution_plan[authorized_importers][]"
+                        <select id="authorized_importers" name="authorized_importers[]"
                                 multiple class="select2-standard"
                                 data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
+                            @foreach($workflow->authorizedImporters as $importer)
+                                <option selected value="{{ $importer->id }}">{{ $importer->full_name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
-                <div class="col-12 col-md-6 d-none">
+                <div class="col-12 d-none">
                     <div class="input-group">
-                        <label>مسئول توزیع</label>
-                        <select id="distribution_manager" name="distribution_manager" data-template="users" class="select2-template"
+                        <label>مسئولان توزیع</label>
+                        <select id="distribution_manager" name="distribution_managers[]" multiple
+                                data-template="users" class="select2-template"
                                 data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
-                            @if(isset($workflow) && $workflow->distribution_manager)
-                                <option value="{{ $workflow->distribution_manager_id }}">{{ $workflow->distribution_manager->full_name }}</option>
-                            @endif
+                            @foreach($workflow->distributionManagers as $manager)
+                                <option value="{{ $manager->id }}" selected>{{ $manager->full_name }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
@@ -79,7 +83,7 @@
                     </div>
                 </div>
 
-                <div class="col-12">
+                <div class="col-12 col-md-6">
                     <div class="input-group">
                         <label>مقدار تاخیر در توزیع تسک</label>
                         @php($propagationDelay = $distributionPlan['propagation_delay'] ?? 0)
@@ -92,42 +96,16 @@
                     </div>
                 </div>
 
-                <div class="col-12 mt-4">
-                    <h4 class="mb-3">ساعات توزیع</h4>
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="row text-secondary-70">
-                                <div class="col-lg-2"></div>
-                                <div class="col-lg-2">روز</div>
-                                <div class="col-lg-2">ساعت شروع</div>
-                                <div class="col-lg-2"></div>
-                                <div class="col-lg-2">ساعت پایان</div>
-                                <div class="col-lg-2"></div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            @foreach(['saturday' => 'شنبه', 'sunday' => 'یکشنبه', 'monday' => 'دوشنبه', 'tuesday' => 'سه شنبه', 'wednesday' => 'چهارشنبه', 'thursday' => 'پنج شنبه', 'friday' => 'جمعه'] as $name => $fa)
-                                <div class="row align-items-center mb-3">
-                                    <div class="col-lg-2"></div>
-                                    <div class="col-lg-2">
-                                        <input type="checkbox" name="distribution_plan[hours][{{ $name }}][status]"
-                                               id="{{ $name }}" value="1" {{ isset($distributionPlan['hours'][$name]['status']) && $distributionPlan['hours'][$name]['status'] == 1 ? 'checked' : '' }}>
-                                        <label for="{{ $name }}">{{ $fa }}</label>
-                                    </div>
-                                    <div class="col-lg-2">
-                                        <input type="number" name="distribution_plan[hours][{{ $name }}][start]"
-                                               value="{{ $distributionPlan['hours'][$name]['start'] ?? '' }}">
-                                    </div>
-                                    <div class="col-lg-2 text-center">...</div>
-                                    <div class="col-lg-2">
-                                        <input type="number" name="distribution_plan[hours][{{ $name }}][end]"
-                                               value="{{ $distributionPlan['hours'][$name]['end'] ?? '' }}">
-                                    </div>
-                                    <div class="col-lg-2"></div>
-                                </div>
-                            @endforeach
-                        </div>
+                <div class="col-12 col-md-6">
+                    <div class="input-group">
+                        <label>حداکثر تعداد تسک‌های یک نیرو در ساعت</label>
+                        <input type="number" id="max_hourly_task" name="distribution_plan[max_hourly_task]"
+                               value="{{ $distributionPlan['max_hourly_task'] ?? 0 }}"/>
                     </div>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <x-distribution-hours :distributionPlan="$distributionPlan"/>
                 </div>
 
                 <div class="col-12 mb-5 d-flex">

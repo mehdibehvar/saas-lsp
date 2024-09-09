@@ -7,7 +7,7 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\HLMS\Http\Transformers\V3\Client\ModuleTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\HLMS\Http\Transformers\V3\Client\UserSectionTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 
@@ -62,19 +62,22 @@ class CourseTransformer extends BaseTransformer
 
         return $this->collection($modules, new ModuleTransformer($this->request), 'modules');
     }
-    public function includeCreator(Course $course): Item
+
+    public function includeCreator(Course $course): Item
     {
         $creator = $course->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
-    public function includeLogs(Course $course): Collection
+
+    public function includeLogs(Course $course): Collection
     {
         $logs = $course->logs;
 
         return $this->collection($logs, new UserSectionTransformer($this->request), 'logs');
     }
-    public function includeEnrollments(Course $course): Collection
+
+    public function includeEnrollments(Course $course): Collection
     {
         $enrollments = $course->enrollments;
 

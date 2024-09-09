@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,22 +18,23 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\CreatedTask;
-use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
-use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\TaskManager\TaskManager;
+use App\Core\BPMS\Events\TasksImported;
+use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\StoreSource;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\BPMS\Validators\ImportTaskValidator;
+use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Models\Contracts\BaseModelContract;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -46,6 +47,9 @@ class TaskImporter
         private readonly TaskImporterDTO $importerDTO,
         private readonly User $currentUser,
         private readonly Carbon $carbon,
+        private readonly CreateTask $createTask,
+        private readonly Dispatcher $dispatcher,
+        private readonly StoreSource $storeSource
     ) {
     }
 
@@ -78,44 +82,13 @@ class TaskImporter
                 $record          = $this->normalizeRecord($record);
                 $recordValidator = ImportTaskValidator::fromRequest($record);
                 if ($this->isInvalidTask($recordValidator, $record)) {
-                    DB::rollBack();
-                    Log::error(
-                        "رکورد شماره {$i} حاوی اطلاعات نادرست می باشد.",
-                        [
-                            'your_information' => $record,
-                            'errors'           => $recordValidator->errors(),
-                        ]
-                    );
-                    $importerState->incrementInvalidTasksCount();
-                    $importerState->addInvalidTask($i);
+                    $this->handleInvalidTask($i, $record, $recordValidator, $importerState);
 
                     continue;
                 }
                 $taskData = $this->getTaskData($record, $creator);
-                $duplicatedTask = $this->findDuplicated($taskData);
-                if (null !== $duplicatedTask && $this->workflow->prevent_duplicates) {
-                    DB::rollBack();
-                    Log::error(
-                        "رکورد شماره {$i} تکراری می باشد.",
-                        $record
-                    );
-                    $importerState->incrementDuplicatedTasksCount();
-                    $importerState->addDuplicatedTask($i);
-                    event(
-                        new DuplicateTaskRequested(
-                            $duplicatedTask,
-                            $taskData,
-                            trans('bpms::import-tasks.duplicated_task')
-                        )
-                    );
+                $task     = $this->createTask->execute($taskData);
 
-                    continue;
-                }
-
-                $task = resolve(TaskManager::class)
-                    ->prepare($this->workflow, $taskData)
-                ;
-                $task->save();
                 event(new CreatedTask($task, $creator));
                 event(new ManuallyCreatedTask(
                     $task,
@@ -123,10 +96,17 @@ class TaskImporter
                     $this->getFirstFollowupDescription($creator, $task),
                     FollowupType::Dispatch,
                 ));
-            } catch (\Exception|\TypeError $e) {
+            } catch (DuplicateTaskException $exception) {
+                $importerState->incrementDuplicatedTasksCount();
+                $importerState->addDuplicatedTask($i);
+                // Commit transaction for register followup duplicated request.
+                DB::commit();
+
+                continue;
+            } catch (\Exception|\TypeError $exception) {
                 $now->subMinutes($duration * 60);
                 DB::rollBack();
-                Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+                Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
                 $importerState->incrementFailedTasksCount();
                 $importerState->addFailedTask($i);
 
@@ -134,41 +114,53 @@ class TaskImporter
             }
             DB::commit();
             $importerState->incrementStoredTasksCount();
-            $importerState->incrementDispatchedTasksCount();
         }
+
+        $this->dispatcher->dispatch(
+            new TasksImported($importerState)
+        );
 
         return $importerState;
     }
 
     private function getTaskData($record, $creator): TaskDTO
     {
-        $taskData                            = new TaskDTO($record['full_name'], $record['mobile']);
-        $taskData->creatorId                 = $creator->getKey();
-        $taskData->owner                     = $record['owner_id']                    ?? null;
-        $taskData->stateId                   = $record['state_id']                    ?? null;
-        $taskData->userId                    = $record['user_id']                     ?? null;
-        $taskData->failureReasonId           = $record['failure_reason_id']           ?? null;
-        $taskData->email                     = $record['email']                       ?? null;
-        $taskData->entityType                = $this->importerDTO->getEntityType()    ?? ($record['entity_type'] ?? null);
-        $taskData->entityId                  = $this->importerDTO->getEntityId()      ?? ($record['entity_id'] ?? null);
-        $taskData->description               = $record['description']                 ?? $this->getDefaultDescription();
-        $taskData->priority = $record['priority'] !== null ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
-        $taskData->variableValues            = $record['variable_values']             ?? null;
-        $payloadData = new TaskPayloadObject(
-            $record['payload']['source'] ?? 'ثبت دستی',
-            $record['payload']['timeToCall'] ?? null
+        $user = TaskUtility::findUser(
+            $record['mobile'],
+            $record['email'] ?? null,
+            OrNull::intOrNull($record['user_id'])
         );
-        $taskData->payload = $payloadData->setOtherData($record['payload'] ?? []);
-        $taskData->paymentId                 = $record['cart_id']                     ?? null;
-        $taskData->paidAt                    = $record['paid_at']                     ?? null;
-        $taskData->income                    = $record['income']                      ?? null;
-        $taskData->secondsToDone             = $record['seconds_to_done']             ?? null;
+        $taskData = new TaskDTO(
+            workflow: $this->workflow,
+            fullName: $record['full_name'],
+            mobile: $record['mobile']
+        );
+        $taskData->creator         = $creator;
+        $taskData->ownerId         = $record['owner_id'] ?? null;
+        $taskData->stateId         = $record['state_id'] ?? null;
+        $taskData->userId          = $user?->id;
+        $taskData->failureReasonId = $record['failure_reason_id']   ?? null;
+        $taskData->email           = $record['email']                         ?? null;
+        $taskData->entityType      = $this->importerDTO->getEntityType() ?? ($record['entity_type'] ?? null);
+        $taskData->entityId        = $this->importerDTO->getEntityId()     ?? ($record['entity_id'] ?? null);
+        $taskData->description     = $record['description']             ?? $this->getDefaultDescription();
+        $taskData->priority        = null !== $record['priority'] ? TaskPriority::from($record['priority']) : TaskPriority::Medium;
+        $taskData->variableValues  = $record['variable_values'] ?? null;
+        $taskData->sourceTitle     = 'ورودی اکسل';
+        $taskData->payload
+            ->setTimeToCall($record['payload']['timeToCall'] ?? null)
+            ->setOtherData($record['payload'] ?? [])
+        ;
+        $taskData->paymentId                 = $record['cart_id']                                     ?? null;
+        $taskData->paidAt                    = $record['paid_at']                                        ?? null;
+        $taskData->income                    = $record['income']                                         ?? null;
+        $taskData->secondsToDone             = $record['seconds_to_done']                         ?? null;
         $taskData->currentSuccessProbability = $record['current_success_probability'] ?? null;
-        $taskData->lastFollowupDate          = $record['last_followup_date']          ?? null;
-        $taskData->nextFollowupDate          = $record['next_followup_date']          ?? null;
-        $taskData->finalizedAt               = $record['finalized_at']                ?? null;
-        $taskData->createdAt                 = $record['created_at']                  ?? null;
-        $taskData->updatedAt                 = $record['updated_at']                  ?? null;
+        $taskData->lastFollowupDate          = $record['last_followup_date']                   ?? null;
+        $taskData->nextFollowupDate          = $record['next_followup_date']                   ?? null;
+        $taskData->finalizedAt               = $record['finalized_at']                              ?? null;
+        $taskData->createdAt                 = $record['created_at']                                  ?? null;
+        $taskData->updatedAt                 = $record['updated_at']                                  ?? null;
 
         return $taskData;
     }
@@ -263,17 +255,11 @@ class TaskImporter
         return $this->currentUser;
     }
 
-    private function findDuplicated(TaskDTO $taskData): ?Task
-    {
-        return resolve(TaskRepository::class)
-            ->isThereATask($this->workflow, $taskData);
-    }
-
     private function getDefaultDescription(): string
     {
         return trans('bpms::import-tasks.default_description', [
             'product' => TaskUtility::getRelatedEntityTitle($this->getRelatedEntity()),
-            'date' => nice_date($this->carbon->now()),
+            'date'    => nice_date($this->carbon->now()),
         ]);
     }
 
@@ -281,13 +267,33 @@ class TaskImporter
     {
         return trans('bpms::import-tasks.first_followup_description', [
             'creator' => $creator->full_name,
-            'date' => nice_date($this->carbon->now()),
-            'owner' => $task->owner?->full_name ?? 'نامشخص'
+            'date'    => nice_date($this->carbon->now()),
+            'owner'   => $task->owner?->full_name ?? 'نامشخص',
         ]);
     }
 
     private function getRelatedEntity(): ?BaseModelContract
     {
         return EntitiesMap::getEntity($this->importerDTO->getEntityType(), $this->importerDTO->getEntityId());
+    }
+
+    private function handleInvalidTask(
+        int|string $i,
+        array $record,
+        ImportTaskValidator $recordValidator,
+        TaskImporterState $importerState
+    ): void {
+        DB::rollBack();
+        Log::error(
+            trans('bpms::error-messages.invalid_record_excel', [
+                'number' => $i,
+            ]),
+            [
+                'your_information' => $record,
+                'errors'           => $recordValidator->errors(),
+            ]
+        );
+        $importerState->incrementInvalidTasksCount();
+        $importerState->addInvalidTask($i);
     }
 }

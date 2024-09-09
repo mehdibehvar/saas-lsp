@@ -39,10 +39,6 @@
         <i class="si-book-open-r"></i>
         <span class="title">تسک های باز</span>
     </li>
-    <li class="item {{ isset($currentTab) && $currentTab == 'refer' ? 'active' : '' }}">
-        <i class="si-arrow-swap-r"></i>
-        <span class="title">ارجاع به همکار</span>
-    </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'enrollments' ? 'active' : '' }}">
         <i class="si-credit-card-r"></i>
         <span class="title">خریدها و اقدامات کاربر</span>

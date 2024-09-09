@@ -18,11 +18,13 @@ use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Enums\ProductType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Http\Filters\ProductsFilter;
 use App\Modules\LMS\Product\Http\Resources\AddAndEditProductFormResourceTransformer;
 use App\Modules\LMS\Product\Jobs\ImportProductItem;
 use App\Modules\LMS\Product\Jobs\ProductToStreamJob;
+use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductQuickPayService;
 use App\Modules\LMS\Product\Services\ProductSearchService;
 use App\Modules\LMS\Product\Services\ProductStatService;
@@ -36,13 +38,22 @@ use App\Modules\Support\Entities\Community;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    public function __construct(private ProductRepository $productRepository)
+    {
+    }
+
     public function list(Request $request)
     {
+        if (!$request->filled('type')){
+            return redirect()->route('lms.product.list',['type'=> ProductType::Offline->value]);
+        }
+
         $productsFilter = new ProductsFilter();
         $products = $productsFilter
             ->withCount([
@@ -68,6 +79,14 @@ class ProductController extends Controller
             ->orderByDesc('created_at')
             ->paginate($request->query->get('page_size') ?? 100);
 
+        $productTypeCounts = $this->productRepository
+            ->select('type', DB::raw('count(*) as count'))
+            ->groupBy('type')
+            ->pluck('count', 'type')
+            ->toArray();
+
+        $menus = ProductType::listMenuHeader($productTypeCounts);
+
         foreach ($products as $product) {
             $product->main_teacher = $product->mainTeacherFaculty->first();
         }
@@ -78,7 +97,7 @@ class ProductController extends Controller
             ]);
         }
 
-        return WebResponse::view('modules.lms.product.list', compact('products'));
+        return WebResponse::view('modules.lms.product.list', compact('products', 'menus'));
     }
 
     public function search(Request $request)

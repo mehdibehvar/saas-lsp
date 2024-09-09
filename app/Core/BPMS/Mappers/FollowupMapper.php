@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\BPMS\Mappers;
+
+use App\Core\BPMS\DTOs\FollowupDTO;
+use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Enums\FollowupChannel;
+use App\Core\BPMS\Enums\FollowupType;
+use App\Core\BPMS\Enums\SuccessProbability;
+use App\Core\General\Utilities\OrNull;
+use App\Core\User\Entities\User;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class FollowupMapper
+{
+    public static function entityMap(Followup $followup, FollowupDTO $followupData): Followup
+    {
+        $followup->created_by          = $followupData->creatorId;
+        $followup->task_id             = $followupData->task->id;
+        $followup->current_state_id    = $followupData->task->state_id;
+        $followup->next_state_id       = $followupData->stateId ?? $followupData->task->state_id;
+        $followup->refer_to_id         = $followupData->referToId;
+        $followup->type                = $followupData->type;
+        $followup->next_followup_date  = $followupData->nextFollowupDate;
+        $followup->success_probability = $followupData->successProbability;
+        $followup->result              = $followupData->result;
+        $followup->channel             = $followupData->channel;
+        $followup->payload             = $followupData->payload;
+
+        return $followup;
+    }
+
+    public static function requestMap(
+        Request $request,
+        Task $task,
+        User $creator,
+        FollowupType $type = FollowupType::Followup
+    ): FollowupDTO {
+        $referId                          = (int) $request->get('refer_to_id');
+        $followupData                     = new FollowupDTO($task, $type);
+        $followupData->creatorId          = $creator->id;
+        $followupData->stateId            = OrNull::intOrNull($request->get('state'));
+        $followupData->referToId          = $task->owner_id !== $referId ? $referId : null;
+        $followupData->result             = $request->get('result');
+        $channel                          = $request->get('channel');
+        $followupData->channel            = null !== $channel ? FollowupChannel::from($channel) : null;
+        $followupData->successProbability = SuccessProbability::from(
+            OrNull::intOrNull($request->get('success_probability'))
+        );
+        $nextFollowupDate               = $request->get('next_followup_date');
+        $followupData->nextFollowupDate = null !== $nextFollowupDate ? Carbon::parse($nextFollowupDate) : null;
+
+        return $followupData;
+    }
+}

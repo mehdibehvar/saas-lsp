@@ -2,14 +2,16 @@
 
 namespace App\Modules\Marketing\Providers;
 
-use Illuminate\Support\Facades\Route;
 use App\Providers\RouteServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 class RouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'Campaign' => ['v3'],
+        'PromotionPosition' => ['v3'],
+        'Campaign'          => ['v3'],
+        'Banner'            => ['v3'],
     ];
 
     public function boot()
@@ -32,9 +34,11 @@ class RouteServiceProvider extends ServiceProvider
             'Seo/Routes/web.php',
             'Campaign/Routes/web.php',
         ];
-        foreach ($routes as $route)
+        foreach ($routes as $route) {
             Route::middleware('web')
                 ->group(module_path('Marketing', $route));
+        }
+
     }
 
     protected function mapApiRoutes()

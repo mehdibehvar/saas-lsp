@@ -35,3 +35,6 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
+@push('scripts')
+@include('Script::date-picker')
+@endpush

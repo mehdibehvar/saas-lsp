@@ -8,20 +8,36 @@
 @section('content')
     <div class="dash-content">
         <section>
-            <div class="header row">
-                @include('Component::search-box', ['parent_class' => 'col-xl-3 col-lg-3 col-sm-1 col-2 text-start','input_class' => ''])
-
-                <div class="col-10 d-flex d-sm-none">
-                    <button class="btn-circle sm si-filter-2 filter-btn"></button>
+            <div class="header p-0 card-info sticky-header d-flex justify-content-between" style="overflow:unset;">
+                <div class="d-flex">
+                    @foreach($menus as $menu)
+                        <a href="{{ safe_route('lms.product.list',['type'=> $menu['value']]) }}"
+                           class="item {{(int)request('type') === $menu['value'] ? 'active':''}}">
+                            <div class="d-flex gap-2">
+                                <span class="title">{{$menu['name']}}</span>
+                                <div class="xs badge-primary bg-primary-30 rounded me-2"
+                                     style="width: 24px;height:24px">{{($menu['count']) }}
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
-                <div class="col-xl-2 col-lg-3 col-sm-4 col-5 me-auto d-none d-sm-inline filter-content">
-                    <a href="{{ safe_route('lms.product.add') }}" class="btn-success sm w-100 float-start">
-                        <i class="si-plus-r icon"></i>
-                        افزودن <span class="d-none d-sm-inline-flex">محصول</span>
-                    </a>
-                </div>
-                <div class="col-xl-2 col-lg-3 col-sm-4 col-7 d-none d-sm-inline filter-content">
-                    <select class="select2 sm"></select>
+                <div class="d-flex gap-3 mx-4 align-items-center">
+                    @include('Component::search-box', ['parent_class' => 'text-start','input_class' => ''])
+                    <div class="dropdown left rtl">
+                        <button class="btn btn-success sm m-1">
+                            افزودن
+                            <i class="si-arrow-bottom-r"></i>
+                        </button>
+                        <div class="menu md p-2 gap-2">
+                            @foreach(\App\Modules\LMS\Product\Enums\ProductType::cases() as $case)
+                                <a href="{{ safe_route('lms.product.add',['type'=>$case->value]) }}"
+                                   class="btn sm justify-content-between">
+                                    {{ $case->toPersian() }}
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="content padding-x">

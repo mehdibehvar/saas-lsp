@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Topic;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class TopicTransformer extends BaseTransformer
@@ -77,7 +77,7 @@ class TopicTransformer extends BaseTransformer
     {
         $creator = $topic->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeCommunity(Topic $topic): Item
@@ -98,14 +98,14 @@ class TopicTransformer extends BaseTransformer
     {
         $lastReplier = $topic->lastReplier;
 
-        return $this->item($lastReplier, new UserTransformer($this->request), 'lastReplier');
+        return $this->item($lastReplier, new SafeUserTransformer($this->request), 'lastReplier');
     }
 
     public function includeResolver(Topic $topic): Item
     {
         $resolver = $topic->resolver;
 
-        return $this->item($resolver, new UserTransformer($this->request), 'resolver');
+        return $this->item($resolver, new SafeUserTransformer($this->request), 'resolver');
     }
 
     public function includeAttachments(Topic $topic): Collection

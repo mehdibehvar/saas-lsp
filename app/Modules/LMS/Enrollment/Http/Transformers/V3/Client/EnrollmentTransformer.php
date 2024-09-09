@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Http\Transformers\V3\Client;
 
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductTransformer;
@@ -109,21 +109,21 @@ class EnrollmentTransformer extends BaseTransformer
     {
         $user = $enrollment->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCreator(Enrollment $enrollment): Item
     {
         $creator = $enrollment->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeAffiliateAgent(Enrollment $enrollment): Item
     {
         $affiliateAgent = $enrollment->affiliateAgent;
 
-        return $this->item($affiliateAgent, new UserTransformer($this->request), 'affiliateAgent');
+        return $this->item($affiliateAgent, new SafeUserTransformer($this->request), 'affiliateAgent');
     }
 
     public function includeEnrollmentLogs(Enrollment $enrollment): Collection

@@ -1,14 +1,19 @@
 <script setup>
 const props = defineProps({
-    uploadedFile: Object,
-})
-
+  uploadedFile: Object,
+});
 </script>
 <template>
-    <div class="col-12 mt-3">
-        <a v-if="uploadedFile"  class="btn-success w-100 sm" target="_blank"
-            :href="uploadedFile.url">دانلود</a>
-        <button v-else type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
-        </button>
-    </div>
+  <div class="col-12 mt-3">
+    <a
+      v-if="uploadedFile"
+      class="btn-success w-100 sm"
+      target="_blank"
+      :href="uploadedFile.url"
+      >دانلود</a
+    >
+    <button v-else type="button" class="btn btn-secondary w-100 sm" disabled>
+      دانلود
+    </button>
+  </div>
 </template>

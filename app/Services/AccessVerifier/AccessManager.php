@@ -68,7 +68,7 @@ class AccessManager
         return $verifier->verify($request);
     }
 
-    private function isRequestFromApi(string $routePrefix): bool
+    private function isRequestFromApi(?string $routePrefix): bool
     {
         return $routePrefix && str_contains($routePrefix, 'api');
     }

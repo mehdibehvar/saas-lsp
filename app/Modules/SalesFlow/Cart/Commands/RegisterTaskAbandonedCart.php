@@ -18,12 +18,13 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Cart\Commands;
 
 use App\Core\BPMS\DTOs\TaskDTO;
-use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
+use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
@@ -63,6 +64,7 @@ class RegisterTaskAbandonedCart extends Command
         private readonly TaskRepository $taskRepo,
         private readonly Dispatcher $dispatcher,
         private readonly CreateTask $createTask,
+        private readonly TaskDispatcher $taskDispatcher,
     ) {
         parent::__construct();
         $this->progressBar = new ProgressBar(new ConsoleOutput());
@@ -156,11 +158,13 @@ class RegisterTaskAbandonedCart extends Command
             ->where(
                 'created_at',
                 '>=',
-                Carbon::now()->addHours(-1 * ($from + $for)))
+                Carbon::now()->addHours(-1 * ($from + $for))
+            )
             ->where(
                 'created_at',
                 '<=',
-                Carbon::now()->addHours(-1 * $from))
+                Carbon::now()->addHours(-1 * $from)
+            )
         ;
     }
 
@@ -200,29 +204,41 @@ class RegisterTaskAbandonedCart extends Command
             return false;
         }
 
-        $taskData = $this->getTaskData($cart, $mostExpensiveProduct);
+        $taskData = $this->getTaskData($workflow, $cart, $mostExpensiveProduct);
 
         try {
-            $this->createTask->execute($workflow, $taskData);
+            $task = $this->createTask->execute($taskData);
         } catch (\RuntimeException $exception) {
             return false;
+        }
+
+        try {
+            $this->taskDispatcher->dispatch($task);
+        } catch (DispatchException $exception) {
+            $this->warn($exception->getMessage());
         }
 
         return true;
     }
 
-    private function getTaskData(Cart $cart, BaseModelContract $targetModel): TaskDTO
-    {
-        $taskData                 = new TaskDTO($cart->user->full_name, $cart->user->mobile);
-        $taskData->email          = $cart->user->email;
-        $taskData->userId         = $cart->user->id;
-        $taskData->entityType     = $targetModel->getMorphClass();
-        $taskData->entityId       = $targetModel->getKey();
-        $taskData->description    = $this->generateTaskDescription($cart);
-        $taskData->variableValues = [
-            'source' => 'cart',
-        ];
-        $taskData->payload = new TaskPayloadObject("cart:{$cart->id}");
+    private function getTaskData(
+        Workflow $workflow,
+        Cart $cart,
+        BaseModelContract $targetModel
+    ): TaskDTO {
+        $taskData = new TaskDTO(
+            workflow: $workflow,
+            fullName: $cart->user->full_name,
+            mobile: $cart->user->mobile,
+        );
+        $taskData->email       = $cart->user->email;
+        $taskData->userId      = $cart->user->id;
+        $taskData->entityType  = $targetModel->getMorphClass();
+        $taskData->entityId    = $targetModel->getKey();
+        $taskData->description = $this->generateTaskDescription($cart);
+        $taskData->sourceTitle = 'سبد رها شده';
+        $taskData->sourceType  = $cart->getMorphClass();
+        $taskData->sourceId    = $cart->id;
 
         return $taskData;
     }

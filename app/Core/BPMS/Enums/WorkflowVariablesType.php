@@ -26,15 +26,15 @@ enum WorkflowVariablesType: string
         return match ($this) {
             self::String => 'متن کوتاه',
             self::Textarea => 'متن بلند',
-            self::Select => 'سلکت باکس',
+            self::Select => 'چند گزینه‌ای',
             self::Integer => 'عدد',
             self::Float => 'عدد اعشاری',
-            self::Boolean => 'بولین',
+            self::Boolean => 'سوییچ/تاگل',
             self::Datetime => 'تاریخ',
             self::File => 'فایل',
             self::Email => 'ایمیل',
             self::Mobile => 'موبایل',
-            self::Url => 'Url',
+            self::Url => 'آدرس اینترنتی',
         };
     }
 

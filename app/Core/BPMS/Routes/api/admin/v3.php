@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FailureReasonController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FollowupController;
+use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\TaskController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowStateController;
@@ -77,4 +78,9 @@ Route::prefix('workflow-state')->name('workflow-state.')->middleware('auth:api')
     Route::post('/', [WorkflowStateController::class, 'store'])->name('store');
     Route::put('/{id}', [WorkflowStateController::class, 'update'])->name('update');
     Route::delete('/{id}', [WorkflowStateController::class, 'delete'])->name('delete');
+});
+Route::prefix('workflow-export')->name('workflow-export.')->middleware('auth:api')->group(static function (): void {
+    Route::post('/count', [WorkflowExportController::class, 'count'])->name('count');
+    Route::post('/store', [WorkflowExportController::class, 'store'])->name('store');
+    Route::post('/download', [WorkflowExportController::class, 'download'])->name('download');
 });

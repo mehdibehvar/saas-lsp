@@ -1,14 +1,15 @@
-.#{$subClass}card,.#{$subClass}card-body{
-    gap: 12px;
-    &.#{$subClass}gap-md{
-        gap: 24px;
-    }
+.#{$subClass}card,
+.#{$subClass}card-body {
+  gap: 12px;
+  &.#{$subClass}gap-md {
+    gap: 24px;
+  }
 }
-.#{$subClass}card{
-    --px: 30px;
-    --py: 30px;
+.#{$subClass}card {
+  --px: 30px;
+  --py: 30px;
 }
-.#{$subClass}card.#{$subClass}p-sm{
-    --px: 20px;
-    --py: 20px;
+.#{$subClass}card.#{$subClass}p-sm {
+  --px: 20px;
+  --py: 20px;
 }

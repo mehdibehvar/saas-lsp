@@ -10,15 +10,17 @@ use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
+use Illuminate\Contracts\Events\Dispatcher;
 
-class CancelPayment
+class CancelPayment extends BaseSnapAction
 {
     private const SNAPPAY_NOT_RESPOND = 'در حال حاضر درگاه اسنپ پی پاسخگو نمی باشد.';
 
     protected object $client;
 
-    public function __construct()
-    {
+    public function __construct(
+        private readonly Dispatcher $dispatcher,
+    ) {
         $this->client = new Client();
     }
 
@@ -28,28 +30,24 @@ class CancelPayment
      */
     public function sendRequest(Payment $payment): array
     {
+        $gateway = $this->resolveSnapPay($payment->gateway);
         $paymentToken = $payment->transaction_id;
-        $settings = config('payment.drivers.snappay');
-        $settings = array_merge($settings, $payment->gateway->auth_info->toArray());
-        $gateway = resolve(SnapPay::class, ['settings' => $settings]);
-        $headers = [
-            'Authorization' => "Bearer {$gateway->getBearerToken()}",
-            'Content-Type' => 'application/json',
-        ];
         $body = compact('paymentToken');
         $request = new Request(
             'POST',
             config('payment.drivers.snappay.cancelUrl'),
-            $headers,
+            $this->getHeaders($gateway),
             json_encode($body)
         );
         $response = $this->client->sendAsync($request)->wait();
         $response = json_decode($response->getBody()->getContents(), true);
-        event(new GatewayResponseReceived(
-            $payment,
-            $response,
-            'Payment Canceled at: '.Carbon::now()->format('Y-m-d H:i:s')
-        ));
+        $this->dispatcher->dispatch(
+            new GatewayResponseReceived(
+                payment: $payment,
+                response: $response,
+                description: 'Payment Canceled at: '.Carbon::now()->format('Y-m-d H:i:s')
+            )
+        );
 
         if (!isset($response['successful']) || !$response['successful'] || !isset($response['response']['transactionId'])) {
             throw SnapPayException::failedResponse(

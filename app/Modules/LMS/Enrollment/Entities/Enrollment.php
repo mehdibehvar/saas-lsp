@@ -24,8 +24,6 @@ use App\Models\BaseModel;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
 use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
-use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentApplicationException;
-use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -36,6 +34,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -70,6 +69,7 @@ use Illuminate\Support\Carbon;
 class Enrollment extends BaseModel
 {
     use HasFactory;
+    use SoftDeletes;
 
     /**
      * In month.
@@ -98,28 +98,9 @@ class Enrollment extends BaseModel
         'type'      => EnrollmentType::class,
     ];
 
-    public static function gift(Product $product, User $user, self $giftedBy): self
-    {
-        if (self::haveAlreadyEnrolled($product, $user)) {
-            throw EnrollmentApplicationException::alreadyEnrolled();
-        }
-
-        $enrollment             = new self();
-        $enrollment->type       = EnrollmentType::Product;
-        $enrollment->pay_amount = 0;
-        $enrollment->user()->associate($user);
-        $enrollment->entity_type = 'lms_products';
-        $enrollment->entity_id   = $product->id;
-        $enrollment->payload     = [
-            'gift_because_of' => $giftedBy->id,
-            'gift_source'     => $product->getMorphClass(),
-        ];
-        $enrollment->access_percent          = 100;
-        $enrollment->hash                    = EnrollmentHashGenerator::generate();
-        $enrollment->support_expiration_date = Carbon::now()->addYear();
-
-        return $enrollment;
-    }
+    protected $hidden = [
+        'unique_user_id_entity_type_entity_id_md5'
+    ];
 
     public static function haveAlreadyEnrolled(HlmsCourse|Product|ProductItem $entity, User $user): bool
     {

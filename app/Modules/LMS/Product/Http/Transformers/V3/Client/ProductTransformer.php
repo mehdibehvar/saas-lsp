@@ -21,7 +21,7 @@ use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductMetaTransformer;
@@ -40,6 +40,9 @@ class ProductTransformer extends BaseTransformer
     protected array $availableIncludes = [
         'publishedItems',
         'terms',
+        'tags',
+        'categories',
+        'category',
         'items',
         'chapters',
         'enrollments',
@@ -85,6 +88,27 @@ class ProductTransformer extends BaseTransformer
         $terms = $product->terms;
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
+    }
+
+    public function includeTags(Product $product): Collection
+    {
+        $tags = $product->getRelation('tags');
+
+        return $this->collection($tags, new TermTransformer($this->request), 'tags');
+    }
+
+    public function includeCategories(Product $product): Collection
+    {
+        $categories = $product->categories;
+
+        return $this->collection($categories, new TermTransformer($this->request), 'categories');
+    }
+
+    public function includeCategory(Product $product): Item
+    {
+        $category = $product->category;
+
+        return $this->item($category, new TermTransformer($this->request), 'category');
     }
 
     public function includeItems(Product $product): Collection
@@ -161,21 +185,21 @@ class ProductTransformer extends BaseTransformer
     {
         $teacherFaculty = $product->teacherFaculty;
 
-        return $this->collection($teacherFaculty, new UserTransformer($this->request), 'teacherFaculty');
+        return $this->collection($teacherFaculty, new SafeUserTransformer($this->request), 'teacherFaculty');
     }
 
     public function includeMentorFaculty(Product $product): Collection
     {
         $mentorFaculty = $product->mentorFaculty;
 
-        return $this->collection($mentorFaculty, new UserTransformer($this->request), 'mentorFaculty');
+        return $this->collection($mentorFaculty, new SafeUserTransformer($this->request), 'mentorFaculty');
     }
 
     public function includeMainTeacherFaculty(Product $product): Item
     {
         $mainTeacherFaculty = $product->mainTeacherFaculty->first();
 
-        return $this->item($mainTeacherFaculty, new UserTransformer($this->request), 'mainTeacherFaculty');
+        return $this->item($mainTeacherFaculty, new SafeUserTransformer($this->request), 'mainTeacherFaculty');
     }
 
     public function includeProductGifts(Product $product): Collection

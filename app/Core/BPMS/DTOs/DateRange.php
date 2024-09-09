@@ -26,7 +26,7 @@ class DateRange implements Arrayable
 
     public function __construct(
         public Carbon $start,
-        public Carbon $end
+        public Carbon $end,
     ) {
     }
 
@@ -62,5 +62,10 @@ class DateRange implements Arrayable
         list($start, $end) = explode(self::DATE_SEPARATOR, $dateRange);
 
         return self::custom($start, $end);
+    }
+
+    public static function today(): self
+    {
+        return new self(Carbon::now()->startOfDay(), Carbon::now()->endOfDay());
     }
 }

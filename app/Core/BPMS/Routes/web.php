@@ -18,9 +18,12 @@ declare(strict_types = 1);
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
+use App\Core\BPMS\Http\Controllers\ManualDistributionController;
+use App\Core\BPMS\Http\Controllers\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
 use App\Core\BPMS\Http\Controllers\TaskModalController;
@@ -60,12 +63,12 @@ Route::prefix('core/bpms/workflow')
             ->name('timeline')
         ;
 
-        Route::get('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistributionScreen'])
+        Route::get('{workflow}/manual-distribution', [ManualDistributionController::class, 'manualDistributionScreen'])
             ->can('distributionTasks', Workflow::class . ',workflow')
             ->name('manualDistributionScreen')
         ;
 
-        Route::post('{workflow}/manual-distribution', [WorkflowScreenController::class, 'manualDistribution'])
+        Route::post('{workflow}/manual-distribution', [ManualDistributionController::class, 'manualDistribution'])
             ->can('distributionTasks', Workflow::class . ',workflow')
             ->name('manualDistribution')
         ;
@@ -96,6 +99,11 @@ Route::prefix('core/bpms/workflow')
             ->name('task.update')
         ;
 
+        Route::post('{workflow:id}/validate-call-conflict', [TaskController::class, 'validateCallConflict'])
+            ->can('create', Task::class)
+            ->name('task.validate-call-conflict')
+        ;
+
         Route::delete('task/{task:id}/delete', [TaskController::class, 'delete'])
             ->can('delete', Task::class . ',task')
             ->name('task.delete')
@@ -112,14 +120,9 @@ Route::prefix('core/bpms/workflow')
 Route::prefix('core/bpms/workflow/{task:id}/followup')
     ->name('bpms.workflow.followup.')
     ->group(static function (): void {
-        Route::post('add', [FollowupController::class, 'store'])
+        Route::post('add', [FollowupController::class, 'create'])
             ->can('create', Followup::class)
             ->name('store')
-        ;
-
-        Route::post('refer', [FollowupController::class, 'refer'])
-            ->can('create', Followup::class)
-            ->name('refer')
         ;
 
         Route::post('coupon', [FollowupController::class, 'coupon'])
@@ -200,12 +203,12 @@ Route::prefix('core/bpms/variable/{workflow:id}')
 Route::prefix('core/bpms/state/{workflow:id}')
     ->name('bpms.state.')
     ->group(static function (): void {
-        Route::post('add', [WorkflowStateController::class, 'createOrUpdate'])
+        Route::post('add', [WorkflowStateController::class, 'create'])
             ->can('update', Workflow::class . ',workflow')
             ->name('store')
         ;
 
-        Route::post('{state:id}/edit', [WorkflowStateController::class, 'createOrUpdate'])
+        Route::post('{state:id}/edit', [WorkflowStateController::class, 'update'])
             ->can('update', Workflow::class . ',workflow')
             ->name('update')
         ;
@@ -258,4 +261,18 @@ Route::prefix('core/bpms/failure-reason/{workflow:id}')
         Route::post('{failureReason:id}/delete', [WorkflowFailureReasonController::class, 'delete'])
             ->can('update', Workflow::class . ',workflow')
             ->name('delete');
+    });
+
+Route::prefix('core/bpms/workflow-export/')
+    ->name('bpms.workflowExport.')
+    ->group(static function (): void {
+        Route::get('{workflow}', [WorkflowExportController::class, 'index'])
+            ->can('workflowExport', Workflow::class . ',workflow')
+            ->name('index')
+        ;
+
+        Route::get('{workflowExport}/download', [WorkflowExportController::class, 'download'])
+            ->can('download', WorkflowExport::class . ',workflowExport')
+            ->name('download')
+        ;
     });

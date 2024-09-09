@@ -18,13 +18,15 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\DTOs;
 
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 
 class TaskDTO implements Arrayable
 {
-    public ?int $creatorId = null;
+    public ?User $creator = null;
 
     public ?string $email = null;
 
@@ -38,7 +40,7 @@ class TaskDTO implements Arrayable
 
     public ?int $stateId = null;
 
-    public ?int $owner = null;
+    public ?int $ownerId = null;
 
     public ?Carbon $nextFollowupDate = null;
 
@@ -64,15 +66,22 @@ class TaskDTO implements Arrayable
 
     public ?int $finalizedAt = null;
 
+    public ?string $sourceTitle = null;
+
+    public ?string $sourceType = null;
+
+    public ?int $sourceId = null;
+
     public ?Carbon $updatedAt = null;
 
     public ?Carbon $createdAt = null;
 
     public function __construct(
+        public readonly Workflow $workflow,
         public readonly string $fullName,
-        public readonly string $mobile
+        public readonly string $mobile,
     ) {
-        $this->payload = new TaskPayloadObject('ثبت دستی');
+        $this->payload = new TaskPayloadObject();
     }
 
     public function toArray()

@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\AutoAction\Entities\AutoAction;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\Platform\Event\Http\Transformers\V3\Client\EventTransformer;
 
 class AutoActionTransformer extends BaseTransformer
@@ -42,7 +42,7 @@ class AutoActionTransformer extends BaseTransformer
     {
         $creator = $autoAction->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeEntity(AutoAction $autoAction): Item

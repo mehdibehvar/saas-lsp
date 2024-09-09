@@ -5,7 +5,7 @@ namespace App\Core\BPMS\Http\Transformers\V3\Client;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Followup;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class FollowupTransformer extends BaseTransformer
 {
@@ -42,14 +42,14 @@ class FollowupTransformer extends BaseTransformer
     {
         $creator = $followup->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeReferTo(Followup $followup): Item
     {
         $referTo = $followup->referTo;
 
-        return $this->item($referTo, new UserTransformer($this->request), 'referTo');
+        return $this->item($referTo, new SafeUserTransformer($this->request), 'referTo');
     }
 
     public function includeTask(Followup $followup): Item

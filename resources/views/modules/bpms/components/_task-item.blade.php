@@ -1,6 +1,11 @@
-<div class="board-list-card task-item h-100 {{ $task->isDelayed() && !$task->state->position->isFinal() ? 'delayed' : '' }} {{ $task->state->position->getUIClass() }}"
-     data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal" data-target="#task-details"
-     data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
+<div
+    class="board-list-card task-item h-100
+    {{ $task->is_delayed && !$task->state->position->isFinal() ? ' delayed ' : '' }}
+    {{ $task->state->position->getUIClass() }}
+    {{ $task->state->position->isFinal() ? ' collapsed' : '' }}"
+    data-jsc="ajax-request" data-after-success="closure" data-fn="afterLoadTaskModal"
+    data-target="#task-details" data-before-send="taskModalLoading"
+    data-ajax='{"route": "{{ safe_route('bpms.workflow.followup.modal', ['task' => $task->id]) }}"}'>
     <div class="header">
         <div class="avatar-info lg">
             <img class="avatar"
@@ -32,28 +37,39 @@
         @if(!is_null($task->description))
             <p class="paragraph">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
         @endif
-        <div class="d-flex align-items-center justify-content-end gap-2">
+        <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
                 <span class="pe-1 text-secondary-70">{{ to_persian($task->followups_count) }}</span>
                 <i class="si-call-calling-r"></i>
+                @if(null !== $task->current_success_probability)
+                    <img src="{{ $task->current_success_probability->toImage() }}" alt="{{ $task->current_success_probability->toPersian() }}">
+                @endif
             </div>
-            <small class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
-                {{ $task->priority->toPersian() }}
-            </small>
+                <div class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                    @if($task->priority->isEmergency())
+                        <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
+                    @endif
+                    {{ $task->priority->toPersian() }}
+                    @if($task->entity)
+                        <span class="pe-1">{{ summary_nice_price($task->entity->price) }}</span>
+                    @endif
+                </div>
         </div>
     </div>
     <small class="footer subtitle sm">
         @if($task->owner)
             <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
             <span>{{ $task->owner->display_name }}</span>
+        @else
+            <span>بدون پیگیری کننده</span>
         @endif
         <div class="subtitle sm me-auto">
-            @if($task->current_state_position->isFinal())
+            @if($task->state->position->isFinal())
                 <span data-tooltip="{{ $task->last_followup_date ? nice_remaining_time($task->last_followup_date) : '' }}">
                     {{ $task->last_followup_date ? nice_date($task->last_followup_date, '%d %B Y H:i') : '' }}
                 </span>
             @else
-                <span class="{{ $task->isDelayed() ? 'text-danger' : '' }}"
+                <span class="{{ $task->is_delayed ? 'text-danger' : '' }}"
                       data-tooltip="{{ $task->next_followup_date ? nice_date($task->next_followup_date, '%d %B Y H:i') : '' }}">
                     {{ $task->next_followup_date ? nice_remaining_time($task->next_followup_date) : '' }}
                 </span>

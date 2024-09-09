@@ -17,19 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Providers;
 
-use App\Core\BPMS\Entities\Followup;
-use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Events\DuplicateTaskRequested;
-use App\Core\BPMS\Events\ManuallyCreatedTask;
-use App\Core\BPMS\Events\TaskUpdated;
-use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
-use App\Core\BPMS\Listeners\RegisterFollowupDuplicatedRequest;
-use App\Core\BPMS\Listeners\RegisterFollowupOfManualCreatedTask;
-use App\Core\BPMS\Listeners\RegisterTaskPaymentInfo;
-use App\Core\BPMS\Listeners\UpdateStateTaskDuplicateRequest;
-use App\Core\BPMS\Listeners\UpdateNextFollowupDateAfterDuplicatedRequest;
-use App\Core\BPMS\Observers\FollowupObserver;
-use App\Core\BPMS\Observers\TaskObserver;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
@@ -59,42 +46,68 @@ use App\Modules\HLMS\Events\CourseCreated;
 use App\Modules\HLMS\Events\CourseUpdated;
 use App\Modules\LMS\Product\Events\ProductCreated;
 use App\Modules\LMS\Product\Events\ProductUpdated;
-use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
-use App\Modules\Support\Events\TopicCreated;
 use App\Providers\EventServiceProvider;
 
 class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        AnswerCorrected::class     => [UpdateAnswersheet::class],
-        AnswerStored::class        => [UpdateAnswersheet::class],
-        RateIsGiven::class         => [ApplyRateToEntityType::class],
-        TaskUpdated::class         => [RegisterChangesTaskFollowup::class],
-        PostCreated::class         => [CreateShortLink::class],
-        PostUpdated::class         => [CreateShortLink::class, UpdateShortLink::class],
-        ProductCreated::class      => [CreateShortLink::class],
-        ProductUpdated::class      => [CreateShortLink::class, UpdateShortLink::class],
-        CourseCreated::class       => [CreateShortLink::class],
-        CourseUpdated::class       => [CreateShortLink::class, UpdateShortLink::class],
-        TopicCreated::class        => [CreateShortLink::class],
-        SalesFlowCompleted::class  => [RegisterTaskPaymentInfo::class],
-        HookCreated::class         => [CreateShortLink::class, CreateShortLinkForHookFile::class, CreateHookFileCache::class],
-        HookUpdated::class         => [ForceUpdateShortLink::class, CreateShortLinkForHookFile::class, UpdateHookFileCache::class],
-        HookDownloadCreated::class => [SendDownloadHookFile::class],
-        DuplicateTaskRequested::class => [
-            RegisterFollowupDuplicatedRequest::class,
-            UpdateStateTaskDuplicateRequest::class,
-            UpdateNextFollowupDateAfterDuplicatedRequest::class
+        AnswerCorrected::class     => [
+            UpdateAnswersheet::class,
         ],
-        ManuallyCreatedTask::class => [RegisterFollowupOfManualCreatedTask::class],
+        AnswerStored::class        => [
+            UpdateAnswersheet::class,
+        ],
+        RateIsGiven::class         => [
+            ApplyRateToEntityType::class,
+        ],
+        PostCreated::class         => [
+            CreateShortLink::class,
+        ],
+        PostUpdated::class         => [
+            CreateShortLink::class,
+            UpdateShortLink::class,
+        ],
+        ProductCreated::class      => [
+            CreateShortLink::class
+        ],
+        ProductUpdated::class      => [
+            CreateShortLink::class,
+            UpdateShortLink::class
+        ],
+        CourseCreated::class       => [
+            CreateShortLink::class
+        ],
+        CourseUpdated::class       => [
+            CreateShortLink::class,
+            UpdateShortLink::class,
+        ],
+        HookCreated::class         => [
+            CreateShortLink::class,
+            CreateShortLinkForHookFile::class,
+            CreateHookFileCache::class,
+        ],
+        HookUpdated::class         => [
+            ForceUpdateShortLink::class,
+            CreateShortLinkForHookFile::class,
+            UpdateHookFileCache::class,
+        ],
+        HookDownloadCreated::class => [
+            SendDownloadHookFile::class
+        ],
     ];
 
     protected $observers = [
-        User::class     => [UserObserver::class],
-        Answer::class   => [AnswerObserver::class],
-        Question::class => [QuestionObserver::class],
-        Followup::class => [FollowupObserver::class],
-        Task::class     => [TaskObserver::class],
-        Brand::class    => [BrandObserver::class],
+        User::class     => [
+            UserObserver::class,
+        ],
+        Answer::class   => [
+            AnswerObserver::class,
+        ],
+        Question::class => [
+            QuestionObserver::class,
+        ],
+        Brand::class    => [
+            BrandObserver::class,
+        ],
     ];
 }

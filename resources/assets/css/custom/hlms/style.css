@@ -14,7 +14,8 @@
   line-height: 35px;
   cursor: pointer;
 }
-.classic-tabs > *:hover, .classic-tabs > *.active {
+.classic-tabs > *:hover,
+.classic-tabs > *.active {
   color: var(--secondary);
   border-bottom-color: var(--primary);
 }
@@ -45,7 +46,8 @@
   font-weight: 700;
   line-height: 40px;
 }
-.classic-card > .header.with-padding, .classic-card > .content {
+.classic-card > .header.with-padding,
+.classic-card > .content {
   padding: var(--base-gutter) calc(var(--base-gutter) * 1.5);
 }
 
@@ -73,13 +75,15 @@
 .classic-accordions .classic-accordion > .header:hover {
   background: var(--secondary-3);
 }
-.classic-accordions .classic-accordion > .header, .classic-accordions .classic-accordion > .content {
+.classic-accordions .classic-accordion > .header,
+.classic-accordions .classic-accordion > .content {
   padding: calc(var(--base-gutter) * 0.75) calc(var(--base-gutter) * 1.5);
 }
 .classic-accordions .classic-accordion > .content {
   padding-top: var(--base-gutter);
 }
-.classic-accordions .classic-accordion:first-child, .classic-accordions .classic-accordion:first-child > .header {
+.classic-accordions .classic-accordion:first-child,
+.classic-accordions .classic-accordion:first-child > .header {
   border-radius: var(--base-radius) var(--base-radius) 0 0;
 }
 .classic-accordions .classic-accordion:last-child {
@@ -160,7 +164,8 @@
 .classic-table tbody tr:first-of-type {
   border-top: none;
 }
-.classic-table tbody tr > :nth-child(odd), .classic-table tbody tr tr:hover > :nth-child(odd) {
+.classic-table tbody tr > :nth-child(odd),
+.classic-table tbody tr tr:hover > :nth-child(odd) {
   background: var(--secondary-5);
 }
 .classic-table tbody tr:hover > :nth-child(even) {
@@ -240,7 +245,8 @@
   flex-direction: column;
   background: white;
 }
-.classic-accordions-horizontal .tab-content > .header, .classic-accordions-horizontal .tab-content > .content {
+.classic-accordions-horizontal .tab-content > .header,
+.classic-accordions-horizontal .tab-content > .content {
   padding: calc(var(--base-gutter) * 0.75) calc(var(--base-gutter) * 1.5);
 }
 .classic-accordions-horizontal .tab-content > .header {
@@ -254,7 +260,8 @@
   font-weight: 700;
   line-height: 24px;
 }
-.classic-accordions-horizontal .tab-content > .header .btn, .classic-accordions-horizontal .tab-content > .header button {
+.classic-accordions-horizontal .tab-content > .header .btn,
+.classic-accordions-horizontal .tab-content > .header button {
   --btn-border: var(--secondary-60);
   --btn-border-hover: var(--secondary-60);
   --btn-border-focus: var(--secondary-60);

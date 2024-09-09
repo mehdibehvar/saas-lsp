@@ -24,69 +24,75 @@ use Utilities\DirectoriesHelper;
 
 class ClassComplexityChecker extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
     protected $signature = 'code:class-complexity-checker';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
     protected $description = 'Check complexity and LOC of classes';
 
-    /**
-     * Create a new command instance.
-     */
     public function __construct()
     {
         parent::__construct();
     }
 
     /**
-     * Execute the console command.
-     *
-     * @return mixed
+     * @throws \Exception
      */
-    public function handle(
-        DirectoriesHelper $directoriesHelper
-    ) {
+    public function handle(DirectoriesHelper $directoriesHelper)
+    {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', '0');
 
         $allDirs = $directoriesHelper->getAllSubDirectoriesWihtPHP(base_path('app/'), '/');
-        $linter = 'vendor/bin/phploc %s | grep \'  Average Complexity per Class                   \'';
-        $this->info('run formatter: ' . $linter);
-        $command = base_path($linter);
+        $commandTemplate = 'vendor/bin/phploc %s | grep \'  Average Complexity per Class                   \'';
+
+        $this->info('Running formatter with template: ' . $commandTemplate);
 
         foreach ($allDirs as $dir) {
-            if (strpos('Docs', $dir) !== false) {
+            if ($this->shouldSkipDirectory($dir)) {
                 continue;
             }
-            $this->info(' ------ >>> run on: ' . $dir);
 
-            foreach (glob($dir . '*.php') as $class) {
-                $formatterCommand = [sprintf($command, $class)];
+            $this->info('------ >>> Running on: ' . $dir);
 
-                $process = new Process($formatterCommand);
-                $process->run();
-
-                if (! $process->isSuccessful()) {
-                    throw new ProcessFailedException($process);
-                }
-
-                $result = (float) explode('Average Complexity per Class', trim($process->getOutput()))[1];
-                if ($result > 12) {
-                    $this->error($class . ' has extra complexity (more than 12): ' . $result);
-
-                    throw new \Exception('you need refactor some code');
-                }
+            foreach ($this->getPhpFilesInDirectory($dir) as $class) {
+                $this->checkClassComplexity($class, $commandTemplate);
             }
         }
 
         $this->info('Done');
+    }
+
+    private function shouldSkipDirectory(string $dir): bool
+    {
+        return str_contains($dir, 'Docs');
+    }
+
+    private function getPhpFilesInDirectory(string $dir): array
+    {
+        return glob($dir . '*.php');
+    }
+
+    /**
+     * @throws \Exception
+     */
+    private function checkClassComplexity(string $class, string $commandTemplate): void
+    {
+        $command = [sprintf(base_path($commandTemplate), $class)];
+        $process = new Process($command);
+        $process->run();
+
+        if (! $process->isSuccessful()) {
+            throw new ProcessFailedException($process);
+        }
+
+        $result = $this->extractComplexityFromOutput($process->getOutput());
+
+        if ($result > 12) {
+            $this->error($class . ' has excessive complexity (more than 12): ' . $result);
+            throw new \Exception('Refactor required due to high complexity.');
+        }
+    }
+
+    private function extractComplexityFromOutput(string $output): float
+    {
+        return (float) explode('Average Complexity per Class', trim($output))[1];
     }
 }

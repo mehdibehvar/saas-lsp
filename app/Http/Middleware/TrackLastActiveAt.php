@@ -18,7 +18,7 @@ class TrackLastActiveAt
      */
     public function handle(Request $request, Closure $next)
     {
-        $user = Auth::guard('sanctum')->user();
+        $user = Auth::user();
         if (!$user) {
             return $next($request);
         }

@@ -24,7 +24,7 @@ enum AttributeType: string
         return match ($this) {
             self::Text => 'متن',
             self::TextArea => 'متن طولانی',
-            self::Select => 'سلکت باکس',
+            self::Select => 'چند گزینه‌ای',
             self::Checkbox => 'چک باکس',
             self::Switch => 'سوییچ',
             self::Number => 'عدد',

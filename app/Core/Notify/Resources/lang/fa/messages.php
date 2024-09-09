@@ -19,4 +19,5 @@ return [
     'error' => [
         'can_not_remove_success_notification' => 'امکان حذف نوتیفیکیشن به علت وجود پیام ارسال شده نمی باشد.',
     ],
+    'sms_message_for_register_enrollment' => "ثبت نام شما در دوره :product انجام شد \n ممنون از همراهی شما \n :domain",
 ];

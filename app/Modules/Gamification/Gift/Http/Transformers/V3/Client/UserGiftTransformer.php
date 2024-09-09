@@ -5,7 +5,7 @@ namespace App\Modules\Gamification\Gift\Http\Transformers\V3\Client;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Gift\Entities\UserGift;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class UserGiftTransformer extends BaseTransformer
 {
@@ -54,7 +54,7 @@ class UserGiftTransformer extends BaseTransformer
     {
         $user = $userGift->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
 }

@@ -35,8 +35,7 @@ class PortfolioStoreRequest extends BaseRequest
             'progress_percent' => 'required|numeric|min:0|max:100',
             'brand_id'         => 'required|numeric|exists:core_brands,id',
             'main_category'    => 'required|numeric',
-            'categories'       => 'required|array',
-            'tags'             => 'required|array',
+            'tags'             => 'nullable|array',
             'attributes'       => 'nullable|array',
             'unique_id'        => 'string|size:32'
         ];

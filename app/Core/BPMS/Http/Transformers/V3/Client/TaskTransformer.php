@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Task;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
 
@@ -64,21 +64,21 @@ class TaskTransformer extends BaseTransformer
     {
         $creator = $task->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeOwner(Task $task): Item
     {
         $owner = $task->owner;
 
-        return $this->item($owner, new UserTransformer($this->request), 'owner');
+        return $this->item($owner, new SafeUserTransformer($this->request), 'owner');
     }
 
     public function includeUser(Task $task): Item
     {
         $user = $task->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeWorkflow(Task $task): Item

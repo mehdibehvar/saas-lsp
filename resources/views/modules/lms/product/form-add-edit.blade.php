@@ -18,7 +18,7 @@
                 </div>
             </div>
             <form class="content padding ajax-form" method="post" action="{{ safe_route('api.lms.product.save') }}"
-                data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
+                  data-jsc="ajax-form" data-after-success="refresh" enctype="multipart/form-data">
                 @csrf
                 <input type="hidden" name="api_key"
                        value="<?= generateStorageJWTToken(\Illuminate\Support\Facades\Auth::user()->id) ?>">
@@ -31,17 +31,30 @@
                     <div class="col-lg-10 padding-y">
                         <div class="row flex-column">
                             <div class="row">
+                                <div class="col-xl-12">
+                                    <div class="input-group">
+                                        <label>نوع محصول</label>
+                                        <select name="type" id="">
+                                            <option value="">انتخاب کنید ...</option>
+                                            @foreach ($productTransformer['productTypes'] as $key => $type)
+                                                <option value="{{ $key }}"
+                                                        {{ ($key == $productTransformer['product']['type']?->value || $key == request('type')) ? 'selected' : '' }}>
+                                                    {{ $type }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="col-xl-6">
                                     <div class="input">
                                         <input type="text" name="title"
-                                            value="{{ $productTransformer['product']['title'] }}">
+                                               value="{{ $productTransformer['product']['title'] }}">
                                         <label>عنوان محصول</label>
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <div class="input ltr">
                                         <input type="text" name="slug"
-                                            value="{{ $productTransformer['product']['slug'] }}">
+                                               value="{{ $productTransformer['product']['slug'] }}">
                                         <label>slug</label>
                                     </div>
                                 </div>
@@ -59,7 +72,7 @@
                                             <option></option>
                                             @foreach ($productTransformer['categories'] as $category)
                                                 <option value="{{ $category->id }}"
-                                                    @if (in_array($category->id, $productTransformer['productCategories'])) selected="selected" @endif>
+                                                        @if (in_array($category->id, $productTransformer['productCategories'])) selected="selected" @endif>
                                                     {{ $category->name_fa }}</option>
                                             @endforeach
                                         </select>
@@ -71,7 +84,7 @@
                                         <select class="select2" name="tags[]" multiple="multiple">
                                             @foreach ($productTransformer['tags'] as $tag)
                                                 <option value="{{ $tag->id }}"
-                                                    @if (in_array($tag->id, $productTransformer['productTags'])) selected="selected" @endif>
+                                                        @if (in_array($tag->id, $productTransformer['productTags'])) selected="selected" @endif>
                                                     {{ $tag->name_fa }}</option>
                                             @endforeach
                                         </select>
@@ -98,7 +111,7 @@
                                                 <option value="">انتخاب کنید ...</option>
                                                 @foreach ($productTransformer['communities'] as $community)
                                                     <option value="{{ $community->id }}"
-                                                        {{ $community->id == $productTransformer['product']['community_id'] ? 'selected' : '' }}>
+                                                            {{ $community->id == $productTransformer['product']['community_id'] ? 'selected' : '' }}>
                                                         {{ $community->name_fa . " ($community->name_en)" }}</option>
                                                 @endforeach
                                             </select>
@@ -128,38 +141,21 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach ($productTransformer['ageRange'] as $key => $type)
                                                 <option value="{{ $key }}"
-                                                    {{ $key == $productTransformer['product']['age_range'] ? 'selected' : '' }}>
+                                                        {{ $key == $productTransformer['product']['age_range'] ? 'selected' : '' }}>
                                                     {{ $type }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
-
-                                @if (!empty($productTransformer['productSuperTypeSetting']->toArray()))
-                                    <div class="col-xl-6">
-                                        <div class="input-group">
-                                            <label>سوپر تایپ محصولات آموزشی </label>
-                                            <select name="supertype" id="">
-                                                <option value="">هیچکدام</option>
-                                                @foreach ($productTransformer['productSuperTypeSetting'] as $superType)
-                                                    <option value="{{ $superType->id }}"
-                                                        {{ $superType->id == $productTransformer['product']['supertype'] ? 'selected' : '' }}>
-                                                        {{ $superType->name_fa }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                    </div>
-                                @endif
-
                                 @if (!empty($productTransformer['personas']->toArray()))
                                     <div class="col-xl-6">
                                         <div class="input-group">
                                             <label>پرسونا</label>
                                             <select name="persona_ids[]" id="persona_ids" class="select2"
-                                                multiple="multiple">
+                                                    multiple="multiple">
                                                 @foreach ($productTransformer['personas'] as $persona)
                                                     <option value="{{ $persona->id }}"
-                                                        {{ in_array($persona->id, $productTransformer['product']['persona_ids']) ? 'selected' : '' }}>
+                                                            {{ in_array($persona->id, $productTransformer['product']['persona_ids']) ? 'selected' : '' }}>
                                                         {{ $persona->name }}</option>
                                                 @endforeach
                                             </select>
@@ -174,21 +170,8 @@
                                             <option value="">انتخاب کنید ...</option>
                                             @foreach ($productTransformer['supportType'] as $key => $value)
                                                 <option value="{{ $key }}"
-                                                    {{ $key == $productTransformer['product']['support_type'] || $key == 'no-support' ? 'selected' : '' }}>
+                                                        {{ $key == $productTransformer['product']['support_type'] || $key == 'no-support' ? 'selected' : '' }}>
                                                     {{ $value }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="col-xl-6">
-                                    <div class="input-group">
-                                        <label>نوع محصول</label>
-                                        <select name="type" id="">
-                                            <option value="">انتخاب کنید ...</option>
-                                            @foreach ($productTransformer['productTypes'] as $key => $type)
-                                                <option value="{{ $key }}"
-                                                    {{ $key == $productTransformer['product']['type']?->value ? 'selected' : '' }}>
-                                                    {{ $type }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -199,7 +182,7 @@
                                         <select name="free_access[]" class="select2" multiple="multiple">
                                             @foreach ($productTransformer['careerPositions'] as $position)
                                                 <option value="{{ $position->name_en }}"
-                                                    {{ in_array($position?->name_en, $productTransformer['product']['free_access']) ? 'selected' : '' }}>
+                                                        {{ in_array($position?->name_en, $productTransformer['product']['free_access']) ? 'selected' : '' }}>
                                                     {{ $position->name_fa }}</option>
                                             @endforeach
                                         </select>
@@ -207,12 +190,21 @@
                                 </div>
 
                                 @if ($productTransformer['streaming_config']['product']['new'])
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s', \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => ''])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s',
+                                    \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))),
+                                    'icon' => ''])
                                 @endif
                                 @if ($productTransformer['streaming_config']['product']['exists'])
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (فولدر: %s)', $productTransformer['product']['stream_service'] ? \App\Modules\LMS\Product\Enums\ProductStreamService::from($productTransformer['product']['stream_service'])->toPersian() : '', $productTransformer['product']['stream_id']), 'icon' => 'si-checkbox-circle-r'])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (فولدر:
+                                    %s)', $productTransformer['product']['stream_service'] ?
+                                    \App\Modules\LMS\Product\Enums\ProductStreamService::from($productTransformer['product']['stream_service'])->toPersian()
+                                    : '', $productTransformer['product']['stream_id']), 'icon' =>
+                                    'si-checkbox-circle-r'])
                                 @elseif($productTransformer['streaming_config']['stream_id'])
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (بدون فولدر آیدی)', \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => 'si-alert-triangle'])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (بدون
+                                    فولدر آیدی)',
+                                    \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))),
+                                    'icon' => 'si-alert-triangle'])
                                     <p class="alert bg-danger"><i class="icon si-alert-triangle"></i>
                                         {{ sprintf(
                                             "فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا
@@ -221,7 +213,10 @@
                                         ) }}
                                     </p>
                                 @elseif($productTransformer['streaming_config']['stream_service']['null'])
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (بدون فولدر آیدی)', \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))), 'icon' => 'si-alert-triangle'])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (بدون
+                                    فولدر آیدی)',
+                                    \App\Modules\LMS\Product\Enums\ProductStreamService::nameToPersian(config('services.video_streaming.provider'))),
+                                    'icon' => 'si-alert-triangle'])
                                     <p class="alert bg-danger"><i class="icon si-alert-triangle"></i>
                                         {{ sprintf(
                                             "فولدر دوره در %s ایجاد نشده است. برای ایجاد آن لطفا
@@ -230,7 +225,10 @@
                                         ) }}
                                     </p>
                                 @elseif($productTransformer['streaming_config']['stream_service']['false_use_streaming'])
-                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (فولدر: %s)', \App\Modules\LMS\Product\Enums\ProductStreamService::from($productTransformer['product']['stream_service'])->toPersian(), $productTransformer['product']['stream_id']), 'icon' => 'si-checkbox-circle-r'])
+                                    @relativeInclude('partials._stream-service', ['title' => sprintf('سرویس %s (فولدر:
+                                    %s)',
+                                    \App\Modules\LMS\Product\Enums\ProductStreamService::from($productTransformer['product']['stream_service'])->toPersian(),
+                                    $productTransformer['product']['stream_id']), 'icon' => 'si-checkbox-circle-r'])
                                 @endif
 
 
@@ -241,8 +239,8 @@
                                 <div class="col-xl-12">
                                     <label>
                                         <input class="switch" type="checkbox" name="required_adviser"
-                                            {{ ($productTransformer['product']['required_adviser']== 1 ||
-                                                is_null($productTransformer['product']['required_adviser'])) ? 'checked' : '' }}>
+                                                {{ ($productTransformer['product']['required_adviser']== 1 ||
+                                                    is_null($productTransformer['product']['required_adviser'])) ? 'checked' : '' }}>
                                         نیازمند مشاوره
                                     </label>
                                 </div>
@@ -250,7 +248,7 @@
                                 <div class="col-xl-4">
                                     <label>
                                         <input class="switch" type="checkbox" name="required_interview"
-                                            {{ $productTransformer['product']['required_interview'] == 1 ? 'checked' : '' }}>
+                                                {{ $productTransformer['product']['required_interview'] == 1 ? 'checked' : '' }}>
                                         نیازمند مصاحبه ورودی
                                     </label>
                                 </div>
@@ -276,7 +274,7 @@
                                     <div class="input-group">
                                         <label>تاریخ شروع</label>
                                         <input type="text" name="starts_at" class="datepicker ltr" autocomplete="off"
-                                            value="{{ $productTransformer['product']['starts_at_in_format'] }}">
+                                               value="{{ $productTransformer['product']['starts_at_in_format'] }}">
 
                                     </div>
                                 </div>
@@ -284,7 +282,8 @@
                                     <div class="input-group">
                                         <label class="d-inline">تعداد روز فروش فعال قبل از برگزاری</label>
                                         <input class="text-center" type="number" min="1" name="sale_days"
-                                            value="{{ $productTransformer['product']['sale_days'] }}" autocomplete="off">
+                                               value="{{ $productTransformer['product']['sale_days'] }}"
+                                               autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="col-lg-6">
@@ -293,7 +292,7 @@
                                         <select id="cycle_days" name="cycle_days">
                                             @foreach ($productTransformer['productCycleDays'] as $key => $name)
                                                 <option value="{{ $key }}"
-                                                    {{ $key == $productTransformer['product']['cycle_days'] ? 'selected' : '' }}>
+                                                        {{ $key == $productTransformer['product']['cycle_days'] ? 'selected' : '' }}>
                                                     {{ $name }}</option>
                                             @endforeach
                                         </select>
@@ -307,7 +306,7 @@
                                             <option>انتخاب کنید</option>
                                             @foreach ($productTransformer['estimatedTime'] as $key => $value)
                                                 <option value="{{ $key }}"
-                                                    {{ $productTransformer['product']['estimated_time'] == $key ? 'selected' : '' }}>
+                                                        {{ $productTransformer['product']['estimated_time'] == $key ? 'selected' : '' }}>
                                                     {{ $value }}</option>
                                             @endforeach
                                         </select>
@@ -356,8 +355,8 @@
                                 <div class="input-group">
                                     <label class="min-w-fit">قیمت به تومان</label>
                                     <input class="ltr" type="number" name="price" id="price"
-                                        placeholder="مثلا: 2500000" autocomplete="off"
-                                        value="{{ $productTransformer['product']['price'] }}">
+                                           placeholder="مثلا: 2500000" autocomplete="off"
+                                           value="{{ $productTransformer['product']['price'] }}">
                                 </div>
                             </div>
                         </div>
@@ -374,7 +373,7 @@
                                     <select name="status" id="">
                                         @foreach ($productTransformer['productStatuses'] as $key => $value)
                                             <option value="{{ $key }}"
-                                                {{ $key == $productTransformer['product']['status']?->value ? 'selected' : '' }}>
+                                                    {{ $key == $productTransformer['product']['status']?->value ? 'selected' : '' }}>
                                                 {{ $value }}</option>
                                         @endforeach
                                     </select>
@@ -383,7 +382,7 @@
                             <div class="col-xl-4 col-sm-6">
                                 <label>
                                     <input class="switch" type="checkbox" name="is_on_sale" id="is_on_sale"
-                                        {{ $productTransformer['product']['is_on_sale'] == 1 ? 'checked' : '' }}>
+                                            {{ $productTransformer['product']['is_on_sale'] == 1 ? 'checked' : '' }}>
                                     فعال بودن وضعیت فروش
                                 </label>
                             </div>

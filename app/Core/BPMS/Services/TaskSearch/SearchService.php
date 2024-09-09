@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Services\TaskSearch;
 
 use App\Core\Access\Enums\RoleLevel;
@@ -7,47 +22,95 @@ use Illuminate\Database\Eloquent\Builder;
 
 class SearchService
 {
-    public function __construct(private readonly SearchFactory $factory)
-    {
+    public function __construct(
+        private readonly SearchFactory $factory
+    ) {
     }
 
     public function execute(Builder $query, CRMSearchParams $params): Builder
     {
         if ($params->hasBeenSearched()) {
-            return $this->factory->createHandler(HandlerMap::Search)
-                ->query($query, $params->searchKey());
+            return $this->handleSearch($query, $params);
         }
 
+        $query = $this->handleDateRange($params, $query);
+        $query = $this->handleAccessLevel($params, $query);
+        $query = $this->handleRelatedEntity($params, $query);
+        $query = $this->handleTaskType($params, $query);
+        $query = $this->handleFailureReason($params, $query);
+
+        return $this->handleOwner($params, $query);
+    }
+
+    private function handleSearch(Builder $query, CRMSearchParams $params): Builder
+    {
+        return $this->factory->createHandler(HandlerMap::Search)
+            ->query($query, $params->searchKey)
+        ;
+    }
+
+    private function handleDateRange(CRMSearchParams $params, Builder $query): Builder
+    {
         if ($params->existsDataRange()) {
-            $type = $params->isDelayed() ? HandlerMap::OnDateRangeForDelayed : HandlerMap::OnDateRange;
-            $query = $this->factory->createHandler($type)
-                ->query($query, $params->dateRange());
+            $query = $this->factory->createHandler(HandlerMap::OnDateRange)
+                ->query($query, $params->dateRange())
+            ;
         }
 
-        if (!$params->showAny() || !has_min_access(RoleLevel::Supervisor, 'bpms')) {
+        return $query;
+    }
+
+    private function handleAccessLevel(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (!$params->showAny || !has_min_access(RoleLevel::Supervisor, 'bpms')) {
             $query = $this->factory->createHandler(HandlerMap::OnlyCurrentOwnerTasks)
-                ->query($query, $params->currentUser());
+                ->query($query, $params->currentUser)
+            ;
         }
 
+        return $query;
+    }
+
+    private function handleRelatedEntity(CRMSearchParams $params, Builder $query): Builder
+    {
         $relatedEntity = $params->relatedEntity();
-        if (!is_null($relatedEntity)) {
+        if (null !== $relatedEntity) {
             $query = $this->factory->createHandler(HandlerMap::OnlyRelatedEntityTasks)
-                ->query($query, $relatedEntity);
+                ->query($query, $relatedEntity)
+            ;
         }
 
-        if (!is_null($params->type())) {
+        return $query;
+    }
+
+    private function handleTaskType(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null !== $params->type) {
             $query = $this->factory->createHandler(HandlerMap::OnlyWorkflowTypeTasks)
-                ->query($query, $params->currentUser());
+                ->query($query, $params->currentUser)
+            ;
         }
 
-        if (!is_null($params->failureReason())) {
+        return $query;
+    }
+
+    private function handleFailureReason(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null !== $params->failureReason) {
             $query = $this->factory->createHandler(HandlerMap::OnlyFailureReasonTasks)
-                ->query($query, $params->failureReason());
+                ->query($query, $params->failureReason)
+            ;
         }
 
-        if (!is_null($params->owner()) && $params->showAny() && has_min_access(RoleLevel::Supervisor, 'bpms')) {
+        return $query;
+    }
+
+    private function handleOwner(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null !== $params->owner && $params->showAny && has_min_access(RoleLevel::Supervisor, 'bpms')) {
             $query = $this->factory->createHandler(HandlerMap::Owner)
-                ->query($query, $params->owner());
+                ->query($query, $params->owner)
+            ;
         }
 
         return $query;

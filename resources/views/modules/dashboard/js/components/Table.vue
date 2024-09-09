@@ -2,31 +2,50 @@
   <div class="table-responsive pb-3">
     <table class="text-center hover-focus header-sm">
       <thead>
-      <tr>
-        <th v-for="(th, index) in data.head" :key="index" :class="{'text-end': index === 0}">
-          {{ th }}
-        </th>
-      </tr>
+        <tr>
+          <th
+            v-for="(th, index) in data.head"
+            :key="index"
+            :class="{ 'text-end': index === 0 }"
+          >
+            {{ th }}
+          </th>
+        </tr>
       </thead>
       <tbody>
-      <tr v-for="tr in data.body">
-        <td v-for="(td, index) in tr" :key="index">
-          <template v-if="td instanceof Object">
-            <span v-if="td.type === 'tooltip'" :data-tooltip="td.tooltip">{{ td.text }}</span>
-            <span v-if="td.type === 'ajax'" @click="loadModal(td.url)" class="cursor-pointer">
-              <i v-if="td.icon" :class="td.icon" class="icon"></i>
-              <span v-if="td.text">{{ td.text }}</span>
+        <tr v-for="tr in data.body">
+          <td v-for="(td, index) in tr" :key="index">
+            <template v-if="td instanceof Object">
+              <span v-if="td.type === 'tooltip'" :data-tooltip="td.tooltip">{{
+                td.text
+              }}</span>
+              <span
+                v-if="td.type === 'ajax'"
+                @click="loadModal(td.url)"
+                class="cursor-pointer"
+              >
+                <i v-if="td.icon" :class="td.icon" class="icon"></i>
+                <span v-if="td.text">{{ td.text }}</span>
+              </span>
+              <a
+                v-if="td.type === 'redirect'"
+                :href="td.url"
+                target="_blank"
+                class="btn-light-primary sm"
+              >
+                <i v-if="td.icon" :class="td.icon"></i>
+                <span v-if="td.text">{{ td.text }}</span>
+              </a>
+            </template>
+            <span
+              class="fa-number d-block"
+              :class="{ 'text-end': index === 0 }"
+              v-else
+            >
+              {{ td }}
             </span>
-            <a v-if="td.type === 'redirect'" :href="td.url" target="_blank" class="btn-light-primary sm">
-              <i v-if="td.icon" :class="td.icon"></i>
-              <span v-if="td.text">{{ td.text }}</span>
-            </a>
-          </template>
-          <span class="fa-number d-block" :class="{'text-end': index === 0}" v-else>
-            {{ td }}
-          </span>
-        </td>
-      </tr>
+          </td>
+        </tr>
       </tbody>
     </table>
   </div>
@@ -35,36 +54,36 @@
 </template>
 
 <script>
-import Modal from "./Modal.vue";
+import Modal from './Modal.vue';
 
 export default {
   name: 'Table',
   components: {
-    Modal
+    Modal,
   },
   emits: ['update-data'],
   props: {
     data: Object,
-    index: Number
+    index: Number,
   },
   data: function () {
     return {
       modalData: [],
-      showModal: false
-    }
+      showModal: false,
+    };
   },
   mounted() {
     $('.fa-number').each(function (index, elm) {
-      $(elm).text(toFaNumber($(elm).text()))
+      $(elm).text(toFaNumber($(elm).text()));
     });
   },
   methods: {
     async loadModal(url) {
-      this.modalData = await this.getData(url)
-      this.toggleModal(true)
+      this.modalData = await this.getData(url);
+      this.toggleModal(true);
     },
     async getData(url) {
-      const response = await axios.get(url)
+      const response = await axios.get(url);
       if (response.status === 200) {
         return response.data.data.data;
       }
@@ -72,10 +91,8 @@ export default {
     toggleModal(show) {
       this.showModal = show;
     },
-  }
-}
+  },
+};
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

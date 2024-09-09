@@ -5,7 +5,11 @@
 
 @section('breadcrumb')
     @component('Component::breadcrumbs', ['withoutDashboard' => true])
-        @slot('items', [route('dashboard') => 'داشبورد', 'توزیع دستی تسک'])
+        @slot('items', [
+            route('dashboard') => 'داشبورد',
+             route('bpms.workflow.screen', $workflow->id) => $workflow->name_fa,
+             'توزیع دستی تسک'
+        ])
     @endcomponent
 @endsection
 
@@ -29,7 +33,7 @@
                         <table class="striped primary header-sm" id="task-table">
                             @relativeInclude('partials.table-header')
                             <tbody>
-                            @foreach($tasksWaitingForDistribution as $task)
+                            @foreach($tWaitingForDispatch as $task)
                                 @relativeInclude('partials.row-item')
                             @endforeach
                             </tbody>

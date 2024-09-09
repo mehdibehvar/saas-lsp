@@ -30,6 +30,8 @@
         </div>
     @endisset
 </div>
-<div class="col-12">
-    @include('Component::in-play-display-form')
-</div>
+@if($media)
+    <div class="col-12">
+        @include('Component::in-play-display-form', ['media' => $media, 'question' => $question])
+    </div>
+@endif

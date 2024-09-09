@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowStateTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowVariableTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
@@ -66,14 +66,14 @@ class WorkflowTransformer extends BaseTransformer
     {
         $creator = $workflow->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeManager(Workflow $workflow): Item
     {
         $manager = $workflow->manager;
 
-        return $this->item($manager, new UserTransformer($this->request), 'manager');
+        return $this->item($manager, new SafeUserTransformer($this->request), 'manager');
     }
 
     public function includeStates(Workflow $workflow): Collection

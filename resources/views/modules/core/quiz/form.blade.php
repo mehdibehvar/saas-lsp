@@ -15,20 +15,20 @@
                 <div class="item active">
                     <i class="icon si-chart-bar"></i>
                     <div class="text">
-                        <span class="title">مدیریت سوالات >{{ $title }}</span>
+                        <span class="title">مدیریت سوالات >{{ $page_title }}</span>
                     </div>
                 </div>
 
                 <div class="d-inline-flex mx-3">
-                    <div class="title">{{ $questions->count() }} سوال <span
-                                class="text-secondary-50">(مجموع نمرات {{ $questions->sum('max_point') }})</span>
+                    <div class="title">{{ $questions_count }} سوال <span
+                                class="text-secondary-50">(مجموع نمرات {{ $questions_sum_max_point }})</span>
                     </div>
                     <div class="mx-3">
                         <div class="me-auto ltr me-md-0 dropdown btn-outline-secondary sm" data-jsc="dropdown">
                             <span>افزودن سوال</span>
                             <i class="si-comment-2-question-r"></i>
                             <div class="menu rtl">
-                                @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
+                                @foreach($question_type_items as $type)
                                     <a href="#" data-jsc="modal#{{ $type->value }}">{{ $type->toPersian() }}</a>
                                 @endforeach
                             </div>
@@ -55,7 +55,7 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @foreach(\App\Core\Quiz\Enums\QuestionType::items($quiz->type) as $type)
+    @foreach($question_type_items as $type)
         <div class="modal stable lg" id="{{ $type->value }}">
             @relativeInclude('question.partials._question-form', ['question' => null, 'type' => $type, 'isModal' => true])
         </div>

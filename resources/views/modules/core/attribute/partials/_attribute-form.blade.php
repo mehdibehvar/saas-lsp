@@ -94,7 +94,6 @@
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_filterable"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_filterable" {{ isset($attribute) && $attribute->is_filterable ? 'checked' : '' }}>
@@ -106,7 +105,6 @@
     @else
         <div class="col-lg-4 col-12">
             <label>
-                <input type="hidden" name="is_effective_at_price"/>
                 <input class="switch" type="checkbox"
                        value="1"
                        name="is_effective_at_price" {{ isset($attribute) && $attribute->is_effective_in_price ? 'checked' : '' }}>
@@ -116,7 +114,6 @@
     @endif
     <div class="col-lg-4 col-12">
         <label>
-            <input type="hidden" name="is_important"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_important" {{ isset($attribute) && $attribute->is_important ? 'checked' : '' }}>
@@ -125,7 +122,6 @@
     </div>
     <div class="col-lg-4  col-12">
         <label>
-            <input type="hidden" name="is_active"/>
             <input class="switch" type="checkbox"
                    value="1"
                    name="is_active" {{ isset($attribute) && $attribute->is_active ? 'checked' : '' }}>

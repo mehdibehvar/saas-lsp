@@ -20,12 +20,7 @@ namespace App\Core\Providers;
 use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
-use App\Core\BPMS\Commands\AbandonedTasksDispatcher;
-use App\Core\BPMS\Commands\BacklogTasksDispatcher;
-use App\Core\BPMS\Commands\FetchTaskUserId;
-use App\Core\BPMS\Commands\RegisterTaskPaymentInfoCommand;
-use App\Core\BPMS\Commands\FixCallConflictTasksCommand;
-use App\Core\BPMS\View\BPMSSettingModule;
+use App\Core\BPMS\Providers\BPMSServiceProvider;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
@@ -34,7 +29,7 @@ use App\Core\Language\Providers\LanguageServiceProvider;
 use App\Core\Media\Providers\MediaServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
-use App\Core\Notify\Services\Notification\Commands\SmsCode\CheckSmsCodeNotification;
+use App\Core\Notify\Services\SmsCode\Commands\CheckSmsCodeCommand;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -58,6 +53,8 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
+use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
+use App\Core\ShortLink\Console\UpdateShortLink;
 
 class CoreServiceProvider extends ServiceProvider
 {
@@ -75,6 +72,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(AutoActionPoliciesServiceProvider::class);
         $this->app->register(BIServiceProvider::class);
         $this->app->register(LanguageServiceProvider::class);
+        $this->app->register(BPMSServiceProvider::class);
         $this->app->register(ShortLinkServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
@@ -108,15 +106,12 @@ class CoreServiceProvider extends ServiceProvider
             FetchEvents::class,
             FetchEntitiesMap::class,
             UpdateEntityTypeColumns::class,
-            RegisterTaskPaymentInfoCommand::class,
-            AbandonedTasksDispatcher::class,
-            BacklogTasksDispatcher::class,
-            FetchTaskUserId::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
-            CheckSmsCodeNotification::class,
+            UpdateShortLink::class,
+            UpdateHookDownloadFileShortLink::class,
+            CheckSmsCodeCommand::class,
             ClientCacheCleanerCommand::class,
-            FixCallConflictTasksCommand::class,
         ]);
         Blade::components([
             'current-theme'              => CurrentTheme::class,
@@ -127,8 +122,6 @@ class CoreServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
-
-        SettingModules::addModule('bpms', BPMSSettingModule::class);
     }
 
     private function enforceMorphMap(): void
@@ -144,7 +137,7 @@ class CoreServiceProvider extends ServiceProvider
             'superType'  => 'SuperType/Config/super_type.php',
             'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'workflow'   => 'BPMS/Config/workflow.php',
+            'shortLink'  => 'ShortLink/Config/shortLink.php',
             'streaming'  => 'General/Services/VideoStream/Config/streaming.php',
         ];
         foreach ($configs as $name => $path) {
@@ -179,7 +172,6 @@ class CoreServiceProvider extends ServiceProvider
             'GalleryImage/Database/Migrations',
             'Bookmark/Database/Migrations',
             'RelatedEntity/Database/Migrations',
-            'BPMS/Database/Migrations',
             'AutoAction/Database/Migrations',
             'CustomStatus/Database/Migrations',
             'Brand/Database/Migrations',
@@ -204,7 +196,6 @@ class CoreServiceProvider extends ServiceProvider
     {
         $translations = [
             'location' => 'Location/Resources/lang/',
-            'bpms'     => 'BPMS/Resources/lang/',
             'user'     => 'User/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {

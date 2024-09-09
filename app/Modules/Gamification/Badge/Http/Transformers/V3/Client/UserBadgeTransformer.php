@@ -2,12 +2,12 @@
 
 namespace App\Modules\Gamification\Badge\Http\Transformers\V3\Client;
 
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Badge\Entities\UserBadge;
 use App\Modules\Gamification\Badge\Http\Transformers\V3\Client\BadgeTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 
 class UserBadgeTransformer extends BaseTransformer
 {
@@ -40,11 +40,12 @@ class UserBadgeTransformer extends BaseTransformer
 
         return $this->item($badge, new BadgeTransformer($this->request), 'badge');
     }
-    public function includeUser(UserBadge $userBadge): Item
+
+    public function includeUser(UserBadge $userBadge): Item
     {
         $user = $userBadge->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
 }

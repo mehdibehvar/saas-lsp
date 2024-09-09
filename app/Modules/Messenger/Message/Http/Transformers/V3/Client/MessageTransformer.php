@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Messenger\Message\Entities\Message;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer;
 
 class MessageTransformer extends BaseTransformer
@@ -90,7 +90,7 @@ class MessageTransformer extends BaseTransformer
     {
         $sender = $message->sender;
 
-        return $this->item($sender, new UserTransformer($this->request), 'sender');
+        return $this->item($sender, new SafeUserTransformer($this->request), 'sender');
     }
 
     public function includeConversation(Message $message): Item

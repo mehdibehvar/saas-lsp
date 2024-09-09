@@ -17,9 +17,6 @@
                         <input type="checkbox" class="switch show-all-task">
                         نمایش همه
                     </label>
-                    <button class="btn-primary sm"
-                            onclick="toggleClass(this, '.user-file-form', 'd-none')">ثبت پیگیری
-                    </button>
                 </div>
             </div>
         </div>

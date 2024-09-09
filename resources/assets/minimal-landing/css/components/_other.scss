@@ -1,49 +1,50 @@
-.info{
+.info {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--base-gutter)*2);
-  margin: 0 var(--base-gutter) calc(var(--base-gutter)*2);
-  > *, .text {
+  gap: calc(var(--base-gutter) * 2);
+  margin: 0 var(--base-gutter) calc(var(--base-gutter) * 2);
+  > *,
+  .text {
     display: flex;
     flex-direction: column;
   }
   > * {
     align-items: center;
     justify-content: center;
-    .title{
+    .title {
       font-size: 18px;
       line-height: var(--input-line-height-sm);
       font-weight: var(--input-font-weight);
-      &.sm{
-        font-size: var(--input-font-size)
+      &.sm {
+        font-size: var(--input-font-size);
       }
     }
-    .subtitle{
+    .subtitle {
       font-size: var(--input-font-size-sm);
       line-height: var(--input-line-height-sm);
       font-weight: 300;
       color: var(--secondary-40);
     }
   }
-  .full{
+  .full {
     gap: var(--base-gutter);
     flex-direction: row;
   }
 }
-.gifts{
+.gifts {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: calc(var(--base-gutter) * 3) calc(var(--base-gutter) * 1.6);
-  padding: calc(var(--base-gutter)*2) var(--base-gutter) var(--base-gutter);
+  padding: calc(var(--base-gutter) * 2) var(--base-gutter) var(--base-gutter);
   > * {
-    width: calc(50% - (var(--base-gutter) * .8));
+    width: calc(50% - (var(--base-gutter) * 0.8));
     cursor: pointer;
-    transition: all ease-in-out .15s;
+    transition: all ease-in-out 0.15s;
     display: flex;
     flex-direction: column;
-    .gift{
+    .gift {
       display: flex;
       justify-content: center;
       width: 104%;
@@ -53,10 +54,10 @@
       margin-top: -5px;
       margin-right: -3px;
       position: absolute;
-      transition: all ease-in-out .15s;
+      transition: all ease-in-out 0.15s;
       transform-origin: left top;
-      &:before{
-        background-image: url("../img/gift-head.svg");
+      &:before {
+        background-image: url('../img/gift-head.svg');
         position: absolute;
         content: '';
         width: 50px;
@@ -65,16 +66,16 @@
         background-size: 100%;
       }
     }
-    &:before{
+    &:before {
       position: absolute;
-      content: "";
+      content: '';
       width: 80%;
       height: 200px;
       background: white;
       right: 10%;
       top: 0;
-      transition: all ease-in-out .15s;
-      transition-delay: .15s;
+      transition: all ease-in-out 0.15s;
+      transition-delay: 0.15s;
       z-index: -1;
       opacity: 0.2;
     }

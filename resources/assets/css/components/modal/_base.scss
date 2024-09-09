@@ -1,4 +1,4 @@
-.modal{
+.modal {
   position: fixed;
   top: 0;
   left: 0;
@@ -12,37 +12,37 @@
   justify-content: center;
   -webkit-align-items: center;
   align-items: center;
-  background: rgba(0,0,0,.85);
+  background: rgba(0, 0, 0, 0.85);
   padding: 32px 0;
-  > *{
+  > * {
     width: 800px;
     max-width: 90%;
     overflow-x: hidden;
     overflow-y: auto;
     max-height: 100%;
   }
-  &.show{
+  &.show {
     display: -webkit-flex;
     display: flex;
   }
-  &.sm > *{
+  &.sm > * {
     width: 500px;
     max-width: 90%;
   }
-  &.lg > *{
+  &.lg > * {
     width: 1200px;
     max-width: 90%;
   }
-  &.xl > *{
+  &.xl > * {
     width: 1500px;
     max-width: 90%;
   }
-  &.full{
-      align-items: start;
-      padding: calc(var(--base-gutter) * 2) 0;
-      > *{
-          width: calc(100% - (var(--base-gutter) * 4));
-          max-width: calc(100% - (var(--base-gutter) * 4));
-      }
+  &.full {
+    align-items: start;
+    padding: calc(var(--base-gutter) * 2) 0;
+    > * {
+      width: calc(100% - (var(--base-gutter) * 4));
+      max-width: calc(100% - (var(--base-gutter) * 4));
+    }
   }
 }

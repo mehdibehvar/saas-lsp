@@ -33,6 +33,6 @@ class MediaLibraryMetaDataValueObject extends AbstractMediaMetaDataValueObject
 
     public function getDuration(): int|float
     {
-        return $this->metaData['duration'] ?? 0;
+        return (int) $this->metaData['duration'] ?? 0;
     }
 }

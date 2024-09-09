@@ -12,13 +12,17 @@ class ProductSearchResource extends JsonResource
 {
     public function toArray($request)
     {
+        $meta = $this->resource->meta;
+
+        unset($meta['media_id']);
+
         return [
             'slug' => $this->resource->slug,
             'title' => $this->resource->title,
             'price' => $this->resource->price,
             'total_duration' => $this->resource->total_attachments_durations,
             // json column TODO: cast to array
-            'meta' => $this->resource->meta,
+            'meta' => $meta,
             // with count relation
             'items_count' => $this->resource->published_items_count_without_chapters_and_headings,
             'main_teacher' => $this->resource->mainTeacherFaculty->first(),

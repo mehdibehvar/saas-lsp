@@ -6,7 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Accounting\Entities\AccountingAccount;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class AccountingAccountTransformer extends BaseTransformer
 {
@@ -47,7 +47,7 @@ class AccountingAccountTransformer extends BaseTransformer
     {
         $creator = $accountingAccount->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeParent(AccountingAccount $accountingAccount): Item

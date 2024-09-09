@@ -1,12 +1,12 @@
 <script setup>
-import thumbPdfUrl from '@assets/img/thumbnail-file.png'
-import thumbnailUrl from '@assets/img/thumbnail.png'
-import padcastImg from '@assets/img/media-sample/media1.png'
+import thumbPdfUrl from '@assets/img/thumbnail-file.png';
+import thumbnailUrl from '@assets/img/thumbnail.png';
+import padcastImg from '@assets/img/media-sample/media1.png';
 import { computed } from 'vue';
 
 const props = defineProps({
   attachment: Object,
-  className: String
+  className: String,
 });
 
 const mimeType = computed(() => props.attachment?.mime_type || '');
@@ -21,21 +21,45 @@ const checkMimeType = computed(() => {
   } else if (mimeType.value.startsWith('application/')) {
     return 'doc';
   } else {
-    return 'none'
+    return 'none';
   }
 });
-
 </script>
 
 <template>
-  <video v-if="checkMimeType === 'video'" controls class="video-thumbnail" :class="className" :src="attachment.url"></video>
-  <a v-if="checkMimeType === 'doc'" :href="attachment.url"  data-tooltip="دانلود فایل">
+  <video
+    v-if="checkMimeType === 'video'"
+    controls
+    class="video-thumbnail"
+    :class="className"
+    :src="attachment.url"
+  ></video>
+  <a
+    v-if="checkMimeType === 'doc'"
+    :href="attachment.url"
+    data-tooltip="دانلود فایل"
+  >
     <img :src="thumbPdfUrl" :alt="attachment.title" :class="className" />
   </a>
-  <a v-if="checkMimeType === 'img'" :href="attachment.url?attachment.url:thumbnailUrl" data-tooltip="دانلود فایل">
-    <img  class="lg" :class="className" :src="attachment.url?attachment.url:thumbnailUrl" :alt="attachment.title" />
+  <a
+    v-if="checkMimeType === 'img'"
+    :href="attachment.url ? attachment.url : thumbnailUrl"
+    data-tooltip="دانلود فایل"
+  >
+    <img
+      class="lg"
+      :class="className"
+      :src="attachment.url ? attachment.url : thumbnailUrl"
+      :alt="attachment.title"
+    />
   </a>
-  <img v-if="checkMimeType === 'audio'" class="lg" :class="className" :src="padcastImg" :alt="attachment.title" />
+  <img
+    v-if="checkMimeType === 'audio'"
+    class="lg"
+    :class="className"
+    :src="padcastImg"
+    :alt="attachment.title"
+  />
 </template>
 
 <style scoped lang="scss">
@@ -74,8 +98,8 @@ const checkMimeType = computed(() => {
       height: auto;
       border-radius: 5px 5px 0 0;
     }
-    .video-thumbnail{
-      max-width: none!important;;
+    .video-thumbnail {
+      max-width: none !important;
       width: 100%;
     }
   }

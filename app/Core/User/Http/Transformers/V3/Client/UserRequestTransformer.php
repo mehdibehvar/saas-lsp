@@ -41,14 +41,14 @@ class UserRequestTransformer extends BaseTransformer
     {
         $user = $userRequest->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeResponder(UserRequest $userRequest): Item
     {
         $responder = $userRequest->responder;
 
-        return $this->item($responder, new UserTransformer($this->request), 'responder');
+        return $this->item($responder, new SafeUserTransformer($this->request), 'responder');
     }
 
 }

@@ -10,6 +10,7 @@ enum TermModule: string
     case OKBTopic = 'OKBTopic';
     case Support = 'support';
     case General = 'general';
+    case Portfolio = 'portfolio';
 
     public function toPersian(): string
     {
@@ -20,6 +21,7 @@ enum TermModule: string
             TermModule::OKBTopic => 'پایگاه دانش سازمان',
             TermModule::Support => 'پشتیبانی',
             TermModule::General => 'عمومی',
+            TermModule::Portfolio => 'پرتفولیو',
         };
     }
 

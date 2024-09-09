@@ -45,9 +45,9 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
         return $this->getMedia()->stream_id;
     }
 
-    public function getStreamType(): ?string
+    public function getStreamService(): ?string
     {
-        return $this->getMedia()->stream_Type;
+        return $this->getMedia()->stream_service;
     }
 
     public function getKeyName(): ?string
@@ -92,7 +92,17 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
         return $this->getMedia()->mime_type;
     }
 
+    public function getExtension(): string
+    {
+        return $this->getMedia()->extension;
+    }
+
     public function getSize(): int|string
+    {
+        return $this->getMedia()->size;
+    }
+
+    public function getHumanReadableSize(): string
     {
         return $this->getMedia()->humanReadableSize;
     }

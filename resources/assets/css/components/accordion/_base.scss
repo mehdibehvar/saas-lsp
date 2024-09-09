@@ -1,27 +1,29 @@
-.accordions{
+.accordions {
   flex-direction: column;
   align-items: start;
-  &.text-sm{
+  &.text-sm {
     .accordion .label .text {
       font-weight: 600;
       font-size: 15px;
     }
   }
-    &.hoverable-accordions{
-        .accordion > * {
-            &:hover{
-                background: var(--primary-3);
-            }
-        }
+  &.hoverable-accordions {
+    .accordion > * {
+      &:hover {
+        background: var(--primary-3);
+      }
     }
+  }
 }
-.accordion{
+.accordion {
   display: -webkit-flex;
   display: flex;
   flex-direction: column;
   justify-content: start;
   width: 100%;
-  transition: width .15s cubic-bezier(0.4,0,0.2,1),height .15s cubic-bezier(0.4,0,0.2,1);
+  transition:
+    width 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   > * {
     height: 40px;
     display: -webkit-flex;
@@ -33,20 +35,21 @@
     border-radius: 20px;
     white-space: nowrap;
     font-size: 16px;
-    .icon{
+    .icon {
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
     }
-    .text{
+    .text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-        transition: opacity .15s cubic-bezier(0.4,0,0.2,1), width .15s cubic-bezier(0.4,0,0.2,1);
-
+      transition:
+        opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .badge{
+    .badge {
       margin-right: auto;
       font-size: 13px;
       padding: 3px 8px 0 8px;
@@ -59,72 +62,75 @@
       align-items: center;
       justify-content: center;
     }
-    &:not(.label){
+    &:not(.label) {
       height: 0;
       overflow: hidden;
       opacity: 0;
-      transition: height .15s cubic-bezier(0.4,0,0.2,1), opacity .15s cubic-bezier(0.4,0,0.2,1);
-      &:hover{
+      transition:
+        height 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      &:hover {
         background: white;
-        .icon{
+        .icon {
           color: var(--primary);
         }
       }
-      &.active{
+      &.active {
         background: var(--primary-15);
-        .icon{
+        .icon {
           color: var(--primary);
         }
-        .text{
+        .text {
           font-weight: 600;
         }
       }
     }
   }
-  .label{
+  .label {
     padding: 0 20px 0 8px;
     cursor: pointer;
     color: var(--secondary-50);
     font-weight: 600;
     font-size: 17px;
-      .icon{
-          color: var(--secondary-50);
-      }
+    .icon {
+      color: var(--secondary-50);
+    }
   }
   &.active .label {
     color: var(--secondary);
-    .icon{
+    .icon {
       color: var(--primary-70);
     }
   }
-  &.expanded .label,.label:hover{
+  &.expanded .label,
+  .label:hover {
     color: var(--secondary);
-      .icon{
-          color: var(--primary-70);
-      }
+    .icon {
+      color: var(--primary-70);
+    }
   }
-  &.expanded{
+  &.expanded {
     > * {
-      &:not(.label){
+      &:not(.label) {
         opacity: 1;
         height: 40px;
       }
-      &:last-child{
+      &:last-child {
         margin-bottom: 24px;
       }
-        &.custom-info{
-            flex-wrap: wrap;
-            height: inherit !important;
-            padding: 16px 0;
-            .info {
-                width: 100%;
-                display: -webkit-flex;
-                display: flex;
-                i{
-                    font-size: 16px;
-                }
-            }
+      &.custom-info {
+        flex-wrap: wrap;
+        height: inherit !important;
+        padding: 16px 0;
+        .info {
+          width: 100%;
+          display: -webkit-flex;
+          display: flex;
+          i {
+            font-size: 16px;
+          }
         }
+      }
     }
   }
 }

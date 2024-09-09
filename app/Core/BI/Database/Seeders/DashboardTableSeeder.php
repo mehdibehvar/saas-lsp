@@ -22,6 +22,7 @@ class DashboardTableSeeder extends Seeder
         $this->teacherDashboard();
         $this->teacherSaleDashboard();
         $this->mentorDashboard();
+        $this->saleDashboard();
     }
 
     private function userDashboard()
@@ -135,6 +136,27 @@ class DashboardTableSeeder extends Seeder
             $widgetFirstId => ['order' => 1],
             $widgetSecondId => ['order' => 2],
             $widgetThirdId => ['order' => 3],
+        ], false);
+    }
+
+    private function saleDashboard()
+    {
+        Dashboard::query()->where('slug', 'sale')->update(['slug' => 'lms_sale']);
+        /** @var Dashboard $dashboard */
+        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'lms_sale'], [
+            'name_fa' => 'داشبورد فروش آموزش',
+            'name_en' => 'lms sale dashboard',
+            'order' => 1,
+            'is_active' => 1,
+            'allowed_roles' => ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
+            'allowed_users' => [],
+        ]);
+
+        $widgetFirstId = Widget::query()->where('slug', 'lms-sale-lead-boxes')->first('id')->id;
+        $widgetSecondId = Widget::query()->where('slug', 'lms-sale-lead-courses')->first('id')->id;
+        $dashboard->widgets()->sync([
+            $widgetFirstId => ['order' => 1],
+            $widgetSecondId => ['order' => 2],
         ], false);
     }
 }

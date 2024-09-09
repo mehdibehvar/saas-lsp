@@ -122,7 +122,7 @@ class DocumentRegistrarForLmsEnroll
 
     private function getVat(): float
     {
-        return (int) setting('value_added_tax_percentage', 9) / 100;
+        return (int) setting('tax_percentage', 9) / 100;
     }
 
     private function getAmountVat(float $amount, float $vat): float

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,22 +34,17 @@ use App\Core\Notify\Traits\Notifiable;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Core\User\Entities\Casts\UserAnswers;
-use App\Core\User\Services\UserSlugService;
 use App\Models\Contracts\BaseModelContract;
 use App\Models\Traits\CustomRelations;
 use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Jobs\UpdateUserPostComments;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
-use App\Modules\HR\Shared\Services\EmployeeService;
-use App\Modules\LMS\Assessment\Entities\Certification\Assessment;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
-use App\Modules\LMS\Faculty\Entities\Faculty;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\QC\Entities\Note;
 use App\Modules\Messenger\Conversation\Entities\Conversation;
@@ -74,7 +69,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
@@ -124,42 +118,24 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property string                   $aff_id
  * @property Collection|Enrollment[]  $enrollments
  * @property Collection|UserSetting[] $userSettings
- * @property Collection|Cart[] $cards
+ * @property Cart[]|Collection        $cards
  */
 class User extends Authenticatable implements BaseModelContract, ReactsInterface, MessengerReportsInterface, HasCoreMedia
 {
+    use CustomRelations;
     use HasApiTokens;
     use HasAttachment;
     use HasCart;
     use HasFactory;
     use HasHlmsCourse;
     use HasTask;
+    use InteractsWithCoreMedia;
     use MessengerReports;
     use Notifiable;
     use Reacts;
     use SoftDeletes;
-    use InteractsWithCoreMedia;
-    use CustomRelations;
 
     public const SYSTEM_ID = 7;
-
-    protected $guarded = [];
-
-    protected $primaryKey = 'id';
-
-    protected $hidden = ['password'];
-
-    protected $dates = [
-        'user_registered'
-    ];
-
-    protected $casts = [
-        'user_answer'    => UserAnswers::class,
-        'permissions'    => 'array',
-        'last_active_at' => 'datetime',
-        'created_at'     => 'datetime',
-        'meta'           => 'array',
-    ];
 
     public array $protectedFields = [
         'email',
@@ -175,6 +151,24 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         'remember_token',
     ];
 
+    protected $guarded = [];
+
+    protected $primaryKey = 'id';
+
+    protected $hidden = ['password'];
+
+    protected $dates = [
+        'user_registered',
+    ];
+
+    protected $casts = [
+        'user_answer'    => UserAnswers::class,
+        'permissions'    => 'array',
+        'last_active_at' => 'datetime',
+        'created_at'     => 'datetime',
+        'meta'           => 'array',
+    ];
+
     protected $appends = [
         'full_name',
         'mobile_verified',
@@ -185,12 +179,12 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     {
         $createdUser = self::query()
             ->create([
-                'mobile'        => $data['mobile']        ?? null,
-                'email'         => $data['email']         ?? null,
+                'mobile'        => $data['mobile']               ?? null,
+                'email'         => $data['email']                 ?? null,
                 'national_code' => $data['national_code'] ?? null,
-                'username'      => $data['username']      ?? null,
-                'display_name'  => $data['name']          ?? ($data['display_name'] ?? $data['real_name'] ?? null),
-                'real_name'     => $data['real_name']     ?? ($data['name'] ?? $data['display_name'] ?? null),
+                'username'      => $data['username']           ?? null,
+                'display_name'  => $data['name']           ?? ($data['display_name'] ?? $data['real_name'] ?? null),
+                'real_name'     => $data['real_name']         ?? ($data['name'] ?? $data['display_name'] ?? null),
                 'password'      => isset($data['password']) ? Hash::make($data['password']) : null,
                 'created_at'    => now(),
                 'updated_at'    => now(),
@@ -273,11 +267,11 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         ;
     }
 
-    public static function generateCodeWithId(int|null $id)
+    public static function generateCodeWithId(?int $id)
     {
-        if(is_null($id)) {
-            $lastID      = DB::select("SHOW TABLE STATUS LIKE 'users'");
-            $id = $lastID[0]->Auto_increment;
+        if (null === $id) {
+            $lastID = DB::select("SHOW TABLE STATUS LIKE 'users'");
+            $id     = $lastID[0]->Auto_increment;
         }
 
         return strtolower(Str::random(4)) . $id . strtolower(Str::random(6));
@@ -326,7 +320,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         ]);
     }
 
-    public function hasPosition(array | string $positionName): bool
+    public function hasPosition(array|string $positionName): bool
     {
         if (\is_array($positionName)) {
             $positionIds = Position::query()->whereIn('name_en', $positionName)->pluck('id')->toArray();
@@ -375,18 +369,13 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         ;
     }
 
-    /*Relations*/
+    // Relations
     public function productFaculty(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'lms_product_faculty', 'user_id', 'product_id')
             ->withPivot(['type', 'level', 'is_main', 'share'])
-            ->withTimestamps();
-    }
-
-    //TODO remove this relation after run migration
-    public function faculty(): HasOne
-    {
-        return $this->hasOne(Faculty::class, 'user_id');
+            ->withTimestamps()
+        ;
     }
 
     public function employee(): HasOne
@@ -403,6 +392,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     {
         return $this->hasMany(Cart::class, 'user_id', 'id');
     }
+
     public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class, 'user_id', 'id');
@@ -495,30 +485,6 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     {
         $this->email = $email;
         $this->save();
-    }
-
-    /**
-     * Get the user's first name.
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute
-     */
-    protected function mobileVerified(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->meta['mobile_verified'] ?? false,
-        );
-    }
-
-    /**
-     * Get the user's first name.
-     *
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute
-     */
-    protected function emailVerified(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->meta['email_verified'] ?? false,
-        );
     }
 
     public function hasRole(array|string $role, $operator = 'or'): bool
@@ -652,6 +618,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         if ($mediaAvatar) {
             return $mediaAvatar;
         }
+
         return str_replace('s=80', 's=580', $this->getAvatarUrlAttribute());
     }
 
@@ -709,19 +676,13 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         return 0;
     }
 
-    public function getFirstNameAttribute(): string
+    public function firstName(): Attribute
     {
-        return firstname($this->display_name);
-    }
-
-    public function getLastNameAttribute(): string
-    {
-        return lastname($this->display_name);
-    }
-
-    public function getAffIdAttribute(): string
-    {
-        return get_user_meta($this->getKey(), 'aff_id', true);
+        return Attribute::make(
+            get: function () {
+                return strtok($this->full_name, ' ');
+            }
+        );
     }
 
     public function getRolesAttribute(): array
@@ -806,6 +767,26 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     public function replies(): HasMany
     {
         return $this->hasMany(Reply::class, 'replier_id');
+    }
+
+    /**
+     * Get the user's first name.
+     */
+    protected function mobileVerified(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->meta['mobile_verified'] ?? false,
+        );
+    }
+
+    /**
+     * Get the user's first name.
+     */
+    protected function emailVerified(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->meta['email_verified'] ?? false,
+        );
     }
 
     protected static function newFactory()
