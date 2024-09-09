@@ -154,9 +154,11 @@ class DashboardTableSeeder extends Seeder
 
         $widgetFirstId = Widget::query()->where('slug', 'lms-sale-lead-boxes')->first('id')->id;
         $widgetSecondId = Widget::query()->where('slug', 'lms-sale-lead-courses')->first('id')->id;
+        $widgetThirdId = Widget::query()->where('slug', 'lms-sale-team-stats')->first('id')->id;
         $dashboard->widgets()->sync([
             $widgetFirstId => ['order' => 1],
             $widgetSecondId => ['order' => 2],
+            $widgetThirdId => ['order' => 3],
         ], false);
     }
 }

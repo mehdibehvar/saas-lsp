@@ -239,7 +239,15 @@ class WidgetTableSeeder extends Seeder
         ]);
 
         Widget::query()->updateOrCreate(['slug' => 'lms-sale-lead-courses'], [
-            'title' => 'باکس‌های لیدهای دوره‌ها',
+            'title' => 'لیدهای دوره‌ها',
+            'required_modules' => ['bpms'],
+            'order' => 11,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
+        ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'lms-sale-team-stats'], [
+            'title' => 'ارزیابی تیم فروش اموزش',
             'required_modules' => ['bpms'],
             'order' => 11,
             'is_active' => 0,
