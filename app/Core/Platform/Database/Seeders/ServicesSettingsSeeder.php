@@ -24,7 +24,8 @@ class ServicesSettingsSeeder extends Seeder
         $this->seedVideoStreaming();
         $this->seedClientKeys();
         $this->seedGoogleRecaptcha();
-        $this->seedCollectionMediaSettings();
+        $this->seedCollectionMediaMimeTypeSettings();
+        $this->seedCollectionMediaFileSizeSettings();
         $this->seedPositionMediaSettings();
     }
 
@@ -330,7 +331,7 @@ class ServicesSettingsSeeder extends Seeder
         ]);
     }
 
-    public function seedCollectionMediaSettings(): void
+    public function seedCollectionMediaMimeTypeSettings(): void
     {
         Cache::forget('media.collection.mime_types');
 
@@ -686,6 +687,71 @@ class ServicesSettingsSeeder extends Seeder
             'type' => SettingType::Json,
             'title' => 'نوع فایل های مجاز برای ckeditor',
             'value' => json_encode(array_merge($imageMimeTypes, $videoMimeTypes, $audioMimeTypes)),
+        ]);
+    }
+
+    public function seedCollectionMediaFileSizeSettings(): void
+    {
+        Cache::forget('media.collection.file_size');
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_file_size_' . MediaCollectionEnum::IMAGE->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Number,
+            'title' => 'بیشترین حد مجاز سایز برای آپلود عکس اصلی',
+            'value' => 1 * 1000 * 1024, // Byte
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_file_size_' . MediaCollectionEnum::ICON->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Number,
+            'title' => 'بیشترین حد مجاز سایز برای آپلود آیکون',
+            'value' => 1 * 1000 * 1024, // Byte
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_file_size_' . MediaCollectionEnum::ICON_MULTIPLE_COLOR->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Number,
+            'title' => 'بیشترین حد مجاز سایز برای آپلود آیکون چند رنگ',
+            'value' => 1 * 1000 * 1024, // Byte
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_file_size_' . MediaCollectionEnum::AVATAR->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Number,
+            'title' => 'بیشترین حد مجاز سایز برای آپلود آواتار',
+            'value' => 1 * 1000 * 1024, // Byte
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_file_size_' . MediaCollectionEnum::BANNER->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Number,
+            'title' => 'بیشترین حد مجاز سایز برای آپلود بنر',
+            'value' => 1 * 1000 * 1024, // Byte
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_file_size_' . MediaCollectionEnum::LOGO->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Number,
+            'title' => 'بیشترین حد مجاز سایز برای آپلود لوگو',
+            'value' => 1 * 1000 * 1024, // Byte
         ]);
     }
 

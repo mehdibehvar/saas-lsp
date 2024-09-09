@@ -17,10 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Services\Contracts;
 
+use App\Core\Media\DTOs\AllowedConfigsResponseDTO;
 use App\Core\Media\DTOs\GetAllowedConfigsDTO;
-use Illuminate\Support\Collection;
 
 interface MediaConfigService
 {
-    public function getAllowedConfigs(GetAllowedConfigsDTO $DTO): Collection;
+    public function getAllowedConfigs(GetAllowedConfigsDTO $DTO): AllowedConfigsResponseDTO;
 }

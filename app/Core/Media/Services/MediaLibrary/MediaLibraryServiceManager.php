@@ -79,7 +79,7 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function store(StoreMediaDTO $DTO): MediaValueObjectContract
     {
-        $this->runValidations($DTO->getFile()->getMimeType(), $DTO->getCollectionName());
+        $this->runValidations($DTO->getFile(), $DTO->getFile()->getMimeType(), $DTO->getCollectionName());
         $media = DB::transaction(function () use ($DTO) {
             $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
 
@@ -232,7 +232,7 @@ class MediaLibraryServiceManager implements MediaService
     {
         $media = DB::transaction(function () use ($DTO) {
 
-            $this->runValidations($DTO->getFile()->getMimeType(), $DTO->getCollectionName());
+            $this->runValidations($DTO->getFile(), $DTO->getFile()->getMimeType(), $DTO->getCollectionName());
             $fileModel = $this->firstOrCreateFileModel($DTO->getUniqueId());
 
             return $this->addFileToModel(new AddFileToModelDTO(
@@ -270,7 +270,7 @@ class MediaLibraryServiceManager implements MediaService
             }
 
             foreach ($DTO->getFiles()->toArray() as $file) {
-                $this->runValidations($file->getMimeType(), $DTO->getCollectionName());
+                $this->runValidations($file, $file->getMimeType(), $DTO->getCollectionName());
                 $this->addFileToModel(new AddFileToModelDTO(
                     file: $file->getFile(),
                     entity: $fileModel,
@@ -549,11 +549,12 @@ class MediaLibraryServiceManager implements MediaService
     /**
      * @throws ValidationException
      */
-    private function runValidations(string $mimeType, ?string $collectionName, bool $checkAccess = true): void
+    private function runValidations($file, string $mimeType, ?string $collectionName, bool $checkAccess = true): void
     {
         if ($collectionName && $checkAccess) {
             $this->validateCollectionName($collectionName);
             $this->validateCollectionMimeType($mimeType, $collectionName);
+            $this->validateCollectionFileSize($file, $collectionName);
         }
         if ($checkAccess) {
             $this->validatePositionMimeType($mimeType);
@@ -584,6 +585,20 @@ class MediaLibraryServiceManager implements MediaService
         if (!empty($allowedMimeTypes) && !\in_array($mimeType, $allowedMimeTypes, true)) {
             throw ValidationException::withMessages([
                 'file' => 'شما مجاز به آپلود فایل با این فرمت نمی باشید.',
+            ]);
+        }
+    }
+
+    /**
+     * @throws ValidationException
+     */
+    private function validateCollectionFileSize($file, string $collectionName): void
+    {
+        $allowedFileSize = MimeTypeManager::getMediaCollectionFileSize(MediaCollectionEnum::from($collectionName));
+        if (!is_null($allowedFileSize) && $file->getSize() > $allowedFileSize) {
+            $humanReadableFileSize = humanReadableFileSize($allowedFileSize);
+            throw ValidationException::withMessages([
+                'file' => sprintf('حجم فایل بیشتر از حد مجاز (%s) است.', $humanReadableFileSize),
             ]);
         }
     }
