@@ -26,27 +26,15 @@
                     @if (isset($workflow))
                         <div class="col-6">
                             <v-uploader :simple-uploader="true" thumb-class="full-width" uploader-text="ویدیو معرفی"
-                                collection-name="video" entity-type="bpms_workflows"
+                                collection-name="video" entity-type="{{ $workflow->getMorphClass()}}"
                                 entity-id="{{ $workflow->id }}">
                             </v-uploader>
                         </div>
                         <div class="col-6">
                             <v-uploader :simple-uploader="true" thumb-class="full-width" uploader-text="بنر لندینگ"
-                                collection-name="banner" entity-type="bpms_workflows"
+                                collection-name="banner" entity-type="{{ $workflow->getMorphClass()}}"
                                 entity-id="{{ $workflow->id }}">
                             </v-uploader>
-                        </div>
-                    @else
-                        <div class="col-6">
-                            <v-uploader :simple-uploader="true" :unique-id="'{{ $unique_id }}'"
-                                thumb-class="full-width" uploader-text="ویدیو معرفی" collection-name="video">
-                            </v-uploader>
-                        </div>
-                        <div class="col-6">
-                            <v-uploader :simple-uploader="true" :unique-id="'{{ $unique_id }}'"
-                                thumb-class="full-width" uploader-text="بنر لندینگ" collection-name="banner">
-                            </v-uploader>
-                            <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                         </div>
                     @endif
                     <div class="col-12">
