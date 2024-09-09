@@ -17,7 +17,7 @@ class GamificationEventServiceProvider extends EventServiceProvider
         $events = $this->removeEvent(Event::getAllBusinessEvents(), UnitAssignedToTheUser::class);
         if (is_array($events) && !empty($events)) {
             foreach ($events as $event) {
-                $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
+//                $listen[$event] = [UnitAssignment::class, GiftAssignment::class];
             }
         }
 

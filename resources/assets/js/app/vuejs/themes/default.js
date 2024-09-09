@@ -72,6 +72,9 @@ const app = createApp({
     'v-onboarding-page': defineAsyncComponent(
       () => import('../components/auth/OnboardingPage.vue'),
     ),
+      'v-loading': defineAsyncComponent(
+          () => import('@/Loading.vue')
+      ),
   },
 });
 

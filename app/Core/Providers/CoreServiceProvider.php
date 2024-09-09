@@ -41,8 +41,7 @@ use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\SettingModules;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
-use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
-use App\Core\ShortLink\Console\UpdateShortLink;
+use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\CMS\Services\HookFileHashMakerService;
@@ -54,6 +53,8 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
+use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
+use App\Core\ShortLink\Console\UpdateShortLink;
 
 class CoreServiceProvider extends ServiceProvider
 {
@@ -72,6 +73,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(BIServiceProvider::class);
         $this->app->register(LanguageServiceProvider::class);
         $this->app->register(BPMSServiceProvider::class);
+        $this->app->register(ShortLinkServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
@@ -153,7 +155,6 @@ class CoreServiceProvider extends ServiceProvider
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
             'Persona/Database/Migrations',
-            'ShortLink/Database/Migrations',
             'Term/Database/Migrations',
             'User/Database/Migrations',
             'WpImporter/Database/Migrations',

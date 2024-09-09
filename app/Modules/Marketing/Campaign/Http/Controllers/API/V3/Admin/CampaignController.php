@@ -2,6 +2,7 @@
 
 namespace App\Modules\Marketing\Campaign\Http\Controllers\API\V3\Admin;
 
+use App\Core\ShortLink\Http\Transformers\V3\Admin\ShortLinkTransformer;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\Marketing\Campaign\Repositories\CampaignRepository;
 use App\Modules\Marketing\Campaign\Http\Transformers\V3\Admin\CampaignTransformer;
@@ -11,9 +12,14 @@ use Illuminate\Http\JsonResponse;
 
 class CampaignController extends BaseAdminAPIController
 {
-    public function __construct()
+    public function __construct(
+        protected readonly ShortLinkTransformer $shortLinkTransformer
+    )
     {
-        parent::__construct(resolve(CampaignRepository::class), resolve(CampaignTransformer::class));
+        parent::__construct(
+            resolve(CampaignRepository::class),
+            resolve(CampaignTransformer::class)
+        );
     }
 
     /* // in base controller we have index method
@@ -62,6 +68,13 @@ class CampaignController extends BaseAdminAPIController
         $this->repository->delete($id);
 
         return $this->response->success();
+    }
+
+    public function shortLinks(int $campaignId): JsonResponse
+    {
+        $shortLinks = $this->repository->getShortLinks($campaignId);
+
+        return $this->response->success($this->shortLinkTransformer->transformMany($shortLinks)->toArray());
     }
 
     /* // in base controller we have signal method

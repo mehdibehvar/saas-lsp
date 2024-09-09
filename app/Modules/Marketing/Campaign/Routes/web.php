@@ -16,7 +16,7 @@ Route::prefix('marketing/campaign')
             ->can('create', Campaign::class)
             ->name('add');
 
-        Route::post('add', [CampaignController::class, 'createOrUpdate'])
+        Route::post('add', [CampaignController::class, 'create'])
             ->can('create', Campaign::class)
             ->name('store');
 
@@ -24,7 +24,7 @@ Route::prefix('marketing/campaign')
             ->can('update', 'campaign')
             ->name('edit');
 
-        Route::put('{campaign}/edit', [CampaignController::class, 'createOrUpdate'])
+        Route::put('{campaign}/edit', [CampaignController::class, 'update'])
             ->can('update', 'campaign')
             ->name('update');
 

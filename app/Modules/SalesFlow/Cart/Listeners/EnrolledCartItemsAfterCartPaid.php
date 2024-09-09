@@ -25,6 +25,7 @@ use App\Modules\LMS\Enrollment\Exceptions\Business\EnrollmentException;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
 use App\Modules\LMS\Product\Entities\Product as LMSProduct;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
+use App\Modules\LMS\Product\Events\EnrolledProduct;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -71,13 +72,14 @@ class EnrolledCartItemsAfterCartPaid
     private function handleLMSProduct(CartItem $item, LMSProduct $entity, User $user, Payment $payment): void
     {
         $enrollmentService = new EnrollmentService($entity, $user, EnrollmentType::Product);
-        $enrollmentService
+        $enroll = $enrollmentService
             ->setPayAmount($item->final_price)
             ->setCartId($item->cart_id)
             ->save()
         ;
 
         event(new EnrolledLMSProduct($entity, $user));
+        event(new EnrolledProduct($enroll, $user));
     }
 
     /**
@@ -86,12 +88,13 @@ class EnrolledCartItemsAfterCartPaid
     private function handleHLMSCourse(CartItem $item, HLMSCourse $entity, User $user, Payment $payment): void
     {
         $enrollmentService = new EnrollmentService($entity, $user, EnrollmentType::HlmsCourse);
-        $enrollmentService
+        $enroll = $enrollmentService
             ->setPayAmount($item->final_price)
             ->setCartId($item->cart_id)
             ->save();
 
         event(new EnrolledHLMSCourse($entity, $user));
+        event(new EnrolledProduct($enroll, $user));
     }
 
     private function handleShopProduct(CartItem $item, ShopProduct $entity, User $user, Payment $payment): void
