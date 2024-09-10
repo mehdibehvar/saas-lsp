@@ -94,7 +94,7 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function where(string $column,mixed $operator, mixed $value = null): self
+    public function where(string $column, mixed $operator, mixed $value = null): self
     {
         $this->pushCriteria(resolve(WhereCriteria::class, compact('column', 'operator', 'value')));
 
@@ -159,7 +159,7 @@ abstract class BaseRepository extends BaseRepo
                 $with = str($relation)->beforeLast('.')->value();
                 $withCount = str($relation)->afterLast('.')->value();
                 $this->model = $this->model->withNotOverwritten([
-                    $with => static fn($query) => $query->withCount($withCount),
+                    $with => static fn ($query) => $query->withCount($withCount),
                 ]);
             } else {
                 $this->model = $this->model->withCount($relation);
@@ -203,14 +203,24 @@ abstract class BaseRepository extends BaseRepo
         return $this->parserResult($results);
     }
 
+    public function attach($id, $relation, array $attributes = []): void
+    {
+        $this->find($id)->{$relation}()->attach($attributes);
+    }
+
+    public function detach($id, $relation, $ids = null): int
+    {
+        return $this->find($id)->{$relation}()->detach($ids);
+    }
+
     /**
-     * Apply criteria in current Query
+     * Apply criteria in current Query.
      *
      * @return $this
      */
-    protected function applyCriteria(): BaseRepository|static
+    protected function applyCriteria(): self|static
     {
-        if ($this->skipCriteria === true) {
+        if (true === $this->skipCriteria) {
             return $this;
         }
 
@@ -219,15 +229,15 @@ abstract class BaseRepository extends BaseRepo
         if ($criteria) {
             foreach ($criteria as $c) {
                 if ($c instanceof CriteriaInterface) {
-                    $reflection = new \ReflectionClass($c);
-                    $constructor = $reflection->getConstructor();
+                    $reflection        = new \ReflectionClass($c);
+                    $constructor       = $reflection->getConstructor();
                     $constructorParams = $constructor ? $constructor->getParameters() : [];
 
                     foreach ($constructorParams as $param) {
-                        $paramName = $param->getName();
+                        $paramName          = $param->getName();
                         $reflectionProperty = $reflection->getProperty($paramName);
-                        $paramValue = $reflectionProperty->getValue($c);
-                        $sanitizedParams = html_anti_xss_recursive($paramValue,$this->whiteListOperators);
+                        $paramValue         = $reflectionProperty->getValue($c);
+                        $sanitizedParams    = html_anti_xss_recursive($paramValue, $this->whiteListOperators);
                         $reflectionProperty->setValue($c, $sanitizedParams);
                     }
 
@@ -242,23 +252,22 @@ abstract class BaseRepository extends BaseRepo
     }
 
     /**
-     * Sanitize query to prevent XSS attacks
+     * Sanitize query to prevent XSS attacks.
      *
-     * @param Builder|Model|DBALQueryBuilder $query
-     * @return Builder|Model|DBALQueryBuilder
+     * @param Builder|DBALQueryBuilder|Model $query
      */
-    protected function sanitizeQuery($query): Builder|Model|DBALQueryBuilder
+    protected function sanitizeQuery($query): Builder|DBALQueryBuilder|Model
     {
         if ($query instanceof Model) {
             foreach ($query->getAttributes() as $key => $value) {
-                if (is_string($value)) {
-                    $query->$key = html_anti_xss($value,$this->whiteListOperators);
+                if (\is_string($value)) {
+                    $query->{$key} = html_anti_xss($value, $this->whiteListOperators);
                 }
             }
         } elseif ($query instanceof DBALQueryBuilder) {
             foreach ($query->getBindings() as $key => $value) {
-                if (is_string($value)) {
-                    $query->setBinding($key, html_anti_xss($value,$this->whiteListOperators));
+                if (\is_string($value)) {
+                    $query->setBinding($key, html_anti_xss($value, $this->whiteListOperators));
                 }
             }
         } elseif ($query instanceof Builder) {
@@ -266,14 +275,14 @@ abstract class BaseRepository extends BaseRepo
 
             $mustReplace = false;
             foreach ($columns as $key => $column) {
-                $secCol = html_anti_xss($column,$this->whiteListOperators);
+                $secCol        = html_anti_xss($column, $this->whiteListOperators);
                 $columns[$key] = $secCol;
-                if($secCol !== $column) {
+                if ($secCol !== $column) {
                     $mustReplace = true;
                 }
             }
 
-            if($mustReplace) {
+            if ($mustReplace) {
                 $query->select($columns);
             }
         }

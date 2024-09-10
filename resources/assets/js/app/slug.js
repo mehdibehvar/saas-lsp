@@ -1,5 +1,4 @@
 export const slugNormalizer = function (slug) {
-  console.log(slug);
   return slug
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
