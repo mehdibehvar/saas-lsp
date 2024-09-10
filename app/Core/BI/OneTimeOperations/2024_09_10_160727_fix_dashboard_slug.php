@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -16,9 +16,11 @@ declare(strict_types = 1);
  */
 
 use App\Core\BI\Entities\Dashboard;
+use App\Core\BI\Services\DashboardService;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperation;
 
-return new class() extends OneTimeOperation {
+return new class() extends OneTimeOperation
+{
     /**
      * Determine if the operation is being processed asyncronously.
      */
@@ -41,9 +43,16 @@ return new class() extends OneTimeOperation {
     {
         Dashboard::query()->chunkById(100, static function ($dashboards): void {
             foreach ($dashboards as $dashboard) {
-                $dashboard->update([
-                    'slug' => str($dashboard->slug)->slug()->value(),
-                ]);
+                try {
+                    $dashboard->update([
+                        'slug' => str($dashboard->slug)->slug()->value(),
+                    ]);
+                } catch (Illuminate\Database\QueryException $e) {
+                    $errorCode = $e->errorInfo[1];
+                    if ($errorCode == 1062) {
+                        resolve(DashboardService::class)->delete($dashboard->id);
+                    }
+                }
             }
         });
     }
