@@ -17,15 +17,15 @@ declare(strict_types = 1);
 
 namespace App\Core\BI\Http\Controllers;
 
+use App\Core\BI\DTOs\DashboardDTO;
 use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Http\Filters\DashboardFilter;
+use App\Core\BI\Services\DashboardService;
 use App\Core\BI\Validators\DashboardValidator;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class DashboardManagerController
 {
@@ -74,30 +74,23 @@ class DashboardManagerController
             'is_active', 'allowed_roles', 'allowed_users',
         ]);
 
-        $dashboard->slug          = $data['slug'];
-        $dashboard->name_en       = $data['name_en'];
-        $dashboard->name_fa       = $data['name_fa'];
-        $dashboard->order         = $data['order'];
-        $dashboard->is_active     = isset($data['is_active']);
-        $dashboard->allowed_roles = $data['allowed_roles'] ?? [];
-        $dashboard->allowed_users = $data['allowed_users'] ?? [];
-        $dashboard->save();
-
-        $dashboard->widgets()->sync($data['widgets']);
+        resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
+            $data['slug'],
+            $data['name_en'],
+            $data['name_fa'],
+            (int) $data['order'],
+            isset($data['is_active']),
+            $data['allowed_roles'] ?? [],
+            $data['allowed_users'] ?? [],
+            $data['widgets']
+        ));
 
         return JsonResponse::success('داشبورد با موفقیت ذخیره شد.');
     }
 
     public function delete(Dashboard $dashboard)
     {
-        try {
-            $dashboard->widgets()->detach();
-            $dashboard->delete();
-        } catch (QueryException $e) {
-            Log::error($e->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15));
-
-            return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
-        }
+        resolve(DashboardService::class)->delete($dashboard->id);
 
         return JsonResponse::success('داشبورد با موفقیت حذف شد.');
     }
