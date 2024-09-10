@@ -68,7 +68,7 @@ const {
   attachment.value.collectionName,
 );
 const { getUploaderConfig, validation, setValidation } =
-  useGeneralUploader('video');
+  useGeneralUploader();
 const UPLOAD_ERROR_MESSAGE = 'خطایی رخ داده است';
 const FILE_SELECTION_ERROR_MESSAGE = 'فایل را انتخاب کنید.';
 const UPLOAD_SUCCESS_MESSAGE = 'آپلود شد';
@@ -166,8 +166,8 @@ const changeAttachmentType = (type) => {
   setValidation(attachment.value.collectionName);
 };
 
-onMounted(() => {
-  getUploaderConfig();
+onMounted(async() => {
+  await getUploaderConfig();
   fetchAttachmentsList();
   changeAttachmentType('main_video');
 });
