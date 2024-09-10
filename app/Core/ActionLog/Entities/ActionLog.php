@@ -43,7 +43,7 @@ class ActionLog extends BaseModel
         $log->entity()->associate($model);
         $log->action = $action;
         $log->value = $value;
-        $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getInfo());
+        $log->info = array_merge(['ip' => request()->ip()], ParseUserAgent::getInfo(request()));
 
         return $log;
     }

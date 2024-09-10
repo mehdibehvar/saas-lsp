@@ -6,6 +6,7 @@ use App\Core\User\Http\Controllers\API\V3\Client\UserController;
 use App\Core\User\Http\Controllers\API\V3\Client\UserRequestController;
 use App\Core\User\Http\Controllers\API\V3\Client\UserSettingController;
 use Illuminate\Session\Middleware\StartSession;
+use App\Core\User\Http\Controllers\API\V3\Client\UserLastActivityLogController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')->name('user.')
@@ -49,7 +50,7 @@ Route::prefix('auth')
         Route::post('/auth', [AuthController::class, 'auth'])->name('auth');
 
         Route::put('/reset-password', [AuthController::class, 'resetPassword'])->name('resetPassword');
-        
+
         Route::middleware(['auth:sanctum'])->group(function () {
             Route::put('/change-password', [AuthController::class, 'changePassword'])->name('changePassword');
             Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -59,3 +60,10 @@ Route::prefix('auth')
 
         Route::post('/check-exists',  [AuthController::class, 'checkExists'])->name('checkExists');
     });
+
+Route::prefix('user-last-activity-log')
+    ->name('user-last-activity-log.')
+    ->middleware('auth:api')
+    ->group(function () {
+        Route::post('/', [UserLastActivityLogController::class, 'store'])->name('store');
+});

@@ -261,5 +261,13 @@ class WidgetTableSeeder extends Seeder
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'app-install-boxes'], [
+            'title' => 'آمار نصب اپلیکیشن',
+            'required_modules' => [],
+            'order' => 11,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
+        ]);
     }
 }
