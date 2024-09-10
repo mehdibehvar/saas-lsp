@@ -50,7 +50,7 @@ class DashboardService
         }
 
         if (!empty($widgets)) {
-            $this->repository->syncWithoutDetaching($dashboard->id, 'widgets', $widgets);
+            $this->repository->sync($dashboard->id, 'widgets', $widgets);
         }
 
         return $dashboard;
