@@ -92,7 +92,7 @@
                                         user-interface="gallery"
                                         :has-gallerylistrow="true"
                                         :file-num="20"
-                                        collection-name="images"
+                                        collection-name="gallery"
                                         uploader-text="آپلود تصویر/ویدیو جدید" clear-media="0">
                                     </v-uploader>
                                 </div>
