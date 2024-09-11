@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\Http\Controllers\ServicesSettingController;
 use App\Core\Platform\Http\Controllers\ThemeController;
@@ -8,10 +9,13 @@ use App\Core\Platform\Http\Controllers\PlatformController;
 use App\Core\Platform\Http\Controllers\MonitoringController;
 use App\Core\Platform\Http\Controllers\SettingController;
 
-Route::middleware('is.god')->get('core/setting/{module}', [SettingController::class, 'list'])
-    ->name('core.setting');
+Route::get('core/setting/{module}', [SettingController::class, 'list'])
+    ->can('viewAny', Platform::class)
+    ->name('core.setting')
+;
 
-Route::middleware('is.god')->prefix('platform/setting')
+Route::middleware('is.god')
+    ->prefix('platform/setting')
     ->name('platform.setting.')
     ->group(function () {
         Route::get('manage', [SettingController::class, 'management'])
@@ -31,7 +35,8 @@ Route::middleware('is.god')->prefix('platform/setting')
             ->name('flush');
     });
 
-Route::middleware('is.god')->prefix('platform/theme')
+Route::middleware('is.god')
+    ->prefix('platform/theme')
     ->name('platform.theme.')
     ->group(function () {
         Route::get('list', [ThemeController::class, 'list'])
@@ -65,7 +70,8 @@ Route::middleware('is.god')->prefix('platform/theme')
             ->name('delete');
     });
 
-Route::middleware('is.god')->prefix('platform/module')
+Route::middleware('is.god')
+    ->prefix('platform/module')
     ->name('platform.module.')
     ->group(function () {
 
@@ -81,9 +87,13 @@ Route::middleware('is.god')->prefix('platform/module')
             ->name('delete');
     });
 
-Route::middleware('is.god')->prefix('platform/monitoring')->name('platform.monitoring.')->group(function () {
-    Route::get('manage', [MonitoringController::class, 'management'])->name('management');
-});
+Route::middleware('is.god')
+    ->prefix('platform/monitoring')
+    ->name('platform.monitoring.')
+    ->group(function () {
+        Route::get('manage', [MonitoringController::class, 'management'])->name('management');
+    });
 
-Route::middleware('is.god')->get('platform/services/setting', [ServicesSettingController::class, 'list'])
+Route::middleware('is.god')
+    ->get('platform/services/setting', [ServicesSettingController::class, 'list'])
     ->name('platform.services.setting');
