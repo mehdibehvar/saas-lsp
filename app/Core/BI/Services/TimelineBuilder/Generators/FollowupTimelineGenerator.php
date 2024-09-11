@@ -17,15 +17,6 @@ class FollowupTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $badges = [];
-        if ($position = $followup->currentState->position) {
-            $badges[] = $timeline->addBadge($position->toUserSidePersian(), ColorEnum::convert($position->colorClass()));
-
-        }
-        if ($successProbability = $followup->success_probability) {
-            $badges[] = $timeline->addBadge($successProbability->toPersian(), ColorEnum::convert($successProbability->toClass()));
-        }
-
         $timeline->addItem(
             $followup->created_at,
             $followup->type->toClass(),
@@ -34,7 +25,6 @@ class FollowupTimelineGenerator
             ColorEnum::Primary,
             $followup?->creator?->full_name,
             $followup?->creator?->avatar_url,
-            ...$badges
         );
 
         return $timeline;

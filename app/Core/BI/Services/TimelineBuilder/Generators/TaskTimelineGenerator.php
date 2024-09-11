@@ -17,11 +17,6 @@ class TaskTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $badges = [];
-        for ($i = 0; $i < rand(1, 3); $i++) {
-            $badges[] = $timeline->addBadge(FAKER('full_name'), [ColorEnum::Primary, ColorEnum::Success, ColorEnum::Danger][rand(0,2)]);
-        }
-
         $timeline->addItem(
             now(),
             'si-user',
@@ -30,7 +25,6 @@ class TaskTimelineGenerator
             ColorEnum::Success,
             FAKER('full_name'),
             Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png'),
-            ...$badges
         );
 
         event(new TimelineEvent($timeline));
@@ -44,9 +38,6 @@ class TaskTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $position = $task->state->position;
-        $state = $task->current_state_position;
-
         $userFullName = $task?->user?->full_name ?? $task->full_name;
         $timeline->addItem(
             $task->created_at,
@@ -56,8 +47,6 @@ class TaskTimelineGenerator
             ColorEnum::Success,
             $task?->owner?->full_name,
             $task?->owner?->avatar_url,
-            $timeline->addBadge($position->toUserSidePersian(), ColorEnum::convert($position->colorClass())),
-            $timeline->addBadge($state->toUserSidePersian(), ColorEnum::convert($state->colorClass())),
         );
 
         return $timeline;
@@ -71,9 +60,6 @@ class TaskTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $position = $task->state->position;
-        $state = $task->current_state_position;
-
         $userFullName = $task?->user?->full_name ?? $task->full_name;
         $timeline->addItem(
             $task->created_at,
@@ -83,8 +69,6 @@ class TaskTimelineGenerator
             ColorEnum::Success,
             $task?->owner?->full_name,
             $task?->owner?->avatar_url,
-            $timeline->addBadge($position->toUserSidePersian(), ColorEnum::convert($position->colorClass())),
-            $timeline->addBadge($state->toUserSidePersian(), ColorEnum::convert($state->colorClass())),
         );
 
         return $timeline;

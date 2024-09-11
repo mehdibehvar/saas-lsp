@@ -34,6 +34,10 @@ export default {
       let date = moment.unix(this.date);
 
       if (moment().diff(date, 'days') < 2) {
+        if (moment().diff(date, 'seconds') < 60) {
+          this.formattedDate = 'الان'
+          return
+        }
         this.formattedDate = date.fromNow();
       } else {
         this.formattedDate = date.format('jD jMMMM');

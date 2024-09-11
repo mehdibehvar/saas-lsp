@@ -2,7 +2,7 @@
   <div id="timelines" class="padding-x">
     <div class="timeline-flow-parent" v-for="(option, index) in options">
       <div class="timeline-flow-heading">
-        <span class="subtitle">{{ moment(option.key, 'YYYYMMDD').format('LL') }}</span>
+        <span class="subtitle">{{ formatedDate(option.key) }}</span>
       </div>
 
       <div v-for="item in option.items" :class="['timeline-flow-row', item.class]"
@@ -78,7 +78,6 @@ export default {
     echo.leaveChannel('test');
   },
   methods: {
-    moment,
     sortData(data, items, sortByKey) {
       if (data === undefined) {
         return
@@ -89,6 +88,19 @@ export default {
       data.sort((a, b) => b[sortByKey] - a[sortByKey]);
 
       return data;
+    },
+    formatedDate(date) {
+      date = moment(date, 'YYYYMMDD')
+
+      let formatedDate = date.format('LL')
+
+      if (moment().diff(date, 'days') === 0) {
+        return 'امروز '+formatedDate
+      }
+      if (moment().diff(date, 'days') === 1) {
+        return 'دیروز '+formatedDate
+      }
+      return formatedDate
     }
   }
 }

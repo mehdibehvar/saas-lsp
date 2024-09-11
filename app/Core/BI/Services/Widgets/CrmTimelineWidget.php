@@ -43,7 +43,7 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
         $timeline->setChannelName(self::ChannelName);
         $timeline->setEventName(self::EventName);
 
-        $date = now()->subDays(2);
+        $date = now()->subDay()->startOfDay();
 
         $timeline = $this->getTask($date, $timeline);
         $timeline = $this->getFollowup($date, $timeline);
@@ -54,9 +54,9 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
     private function getTask(Carbon $date, Timeline $timeline): Timeline
     {
         $tasks = Task::query()
-            ->where('created_at', '>=', $date)
+            ->where('created_at', '>', $date)
             ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
-            ->with('entity', 'user', 'owner', 'state', 'workflow')
+            ->with('entity', 'user', 'owner', 'workflow')
             ->get();
 
         foreach ($tasks as $task) {
@@ -69,9 +69,9 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
     private function getFollowup(Carbon $date, Timeline $timeline): Timeline
     {
         $followups = Followup::query()
-            ->where('created_at', '>=', $date)
+            ->where('created_at', '>', $date)
             ->whereHas('task.workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
-            ->with('creator', 'currentState', 'task.workflow')
+            ->with('creator', 'task.workflow')
             ->get();
 
         foreach ($followups as $followup) {

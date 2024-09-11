@@ -67,6 +67,9 @@ class Timeline extends BaseType
         $this->options['event_name'] = $this->eventName;
 
         foreach ($this->items as $key => $items) {
+            usort($items, function ($a, $b) {
+                return $b['date'] - $a['date'];
+            });
             $this->options['data'][] = compact('key', 'items');
         }
         return parent::getOptions();
