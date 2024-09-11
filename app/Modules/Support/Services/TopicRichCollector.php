@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Services;
 
 use App\Core\General\Contracts\Exceptions\ValidateException;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Exceptions\LSPInvalidData;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
@@ -63,6 +64,12 @@ class TopicRichCollector extends RichCollector
             ->cloneQuery()
             ->find($data['id']);
 
+        foreach ($validator->get('with') as $withItem) {
+            if (in_array($withItem, ['resolver', 'lastReplier', 'creator'])) {
+                $topic->{$withItem}->avatar = transform_image($topic->{$withItem}, MediaCollectionEnum::AVATAR);
+            }
+        }
+
         if (!$topic) {
             throw new LSPInvalidData('تاپیک پیدا نشد');
         }
@@ -112,9 +119,13 @@ class TopicRichCollector extends RichCollector
             $participants[] = $topic->creator_id;
         }
 
-        $participants = User::findMany($participants)->toArray();
+        $participants = User::findMany($participants);
 
-        $this->data['participants'] = $participants;
+        $participants->each(function ($participant) {
+            $participant->avatar = transform_image($participant, MediaCollectionEnum::AVATAR);
+        });
+
+        $this->data['participants'] = $participants->toArray();
     }
 
     private function findTopic($data)

@@ -5,6 +5,7 @@ namespace App\Modules\Support\Services;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\Utilities\OrNull;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\Support\DTOs\CommunityBestTopicsDto;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
@@ -176,16 +177,28 @@ class CommunityRichCollector extends RichCollector
     public function randomUsers(Request $request): void
     {
         $this->data['random_users'] = Reply::query()
-            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
-            ->join('users', 'users.id', '=', 'support_replies.replier_id')
-            ->selectRaw('users.real_name, users.display_name, users.avatar_url, users.slug')
-            ->whereNotNull('support_topics.community_id')
-            ->whereNotNull('users.avatar_url')
+            ->select(['replier_id'])
+//            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
+//            ->join('users', 'users.id', '=', 'support_replies.replier_id')
+//            ->selectRaw('users.real_name, users.display_name, users.slug')
+//            ->whereNotNull('support_topics.community_id')
+            ->whereHas('topic.community')
+            ->whereHas('replier.media', function ($query) {
+                    $query->where('collection_name', MediaCollectionEnum::AVATAR);
+            })
+//            ->whereNotNull('users.avatar_url')
             ->inRandomOrder()
             ->take($request->get('users_count', config('support.default_community_users_count')))
-            ->groupBy('users.id')
+            ->groupBy('replier_id')
             ->get()
-            ->toArray();
+            ->map(function ($reply) {
+                return [
+                    'real_name' => $reply->replier->real_name,
+                    'display_name' => $reply->replier->display_name,
+                    'slug' => $reply->replier->slug,
+                    'avatar' => transform_image($reply->replier, MediaCollectionEnum::AVATAR),
+                ];
+            });
     }
 
     public function participantsCount(Request $request)

@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Modules\Support\Database\Factories\CommunityFactory;
@@ -44,6 +45,8 @@ class Community extends BaseModel implements HasCoreMedia
 
     protected $casts = ['is_active' => 'boolean'];
 
+    protected $appends = ['icon'];
+
     protected static function newFactory()
     {
         return CommunityFactory::new();
@@ -79,6 +82,10 @@ class Community extends BaseModel implements HasCoreMedia
             ->withCount('topics');
     }
 
+    public function getIconAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::ICON);
+    }
 //    public function getModuleName(): string
 //    {
 //        return 'support';

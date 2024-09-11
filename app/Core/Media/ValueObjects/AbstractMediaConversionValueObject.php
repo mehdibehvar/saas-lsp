@@ -47,7 +47,7 @@ abstract class AbstractMediaConversionValueObject implements MediaConversionValu
     public function toArray(): array
     {
         return [
-            'full_url' => $this->getUrl(),
+            'url' => $this->getUrl(),
             'width'    => $this->getWidth(),
             'height'   => $this->getHeight(),
         ];

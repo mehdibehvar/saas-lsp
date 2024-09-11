@@ -30,6 +30,7 @@ class HookTransformer extends BaseTransformer
 {
     protected array $defaultIncludes = [
         'attachments',
+        'media',
     ];
 
     protected array $availableIncludes = [

@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Resources\API\V1;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Term\Http\Resources\API\V1\TermResource;
 use App\Modules\CMS\Entities\Post;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -16,7 +17,8 @@ class PostSearchResource extends JsonResource
         return [
             'title' => $this->resource->title,
             'slug' => $this->resource->slug,
-            'thumbnail' => $this->resource->main_thumbnail,
+//            'thumbnail' => $this->resource->main_thumbnail,
+            'thumbnail' => transform_image($this->resource, MediaCollectionEnum::IMAGE),
             'published_at' => $this->resource->published_at,
             // from meta
             'views' => $this->resource->views,

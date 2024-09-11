@@ -4,6 +4,7 @@ namespace App\Modules\LMS\QC\Http\Controllers\API\V1;
 
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\DTOs\ReviewDTO;
@@ -116,22 +117,25 @@ class ReviewController extends Controller
         $apiDTO = APIDTO::fromRequest($request);
 
         $reviewFilter = new ReviewFilter();
-        $review = $reviewFilter
+        $reviews = $reviewFilter
             ->with($apiDTO->getWith())
             ->orderByDesc('created_at')
             ->cloneQuery();
 
         if ($type === ReviewType::ItemReview->value) {
-            $review = $review->where('entity_type', ReviewType::ItemReview->getMorphClass())
+            $reviews = $reviews->where('entity_type', ReviewType::ItemReview->getMorphClass())
                 ->where('entity_id', $id)
                 ->get();
         } else {
-            $review = $review->where('entity_type', ReviewType::ProductReview->getMorphClass())
+            $reviews = $reviews->where('entity_type', ReviewType::ProductReview->getMorphClass())
                 ->whereHas('entity', fn ($query) => $query->where('product_id', $id))
                 ->get();
         }
+        $reviews->each(function ($review) {
+            $review->user->avatar = transform_image($review->user, MediaCollectionEnum::AVATAR);
+        });
 
-        return JsonResponse::success('', $review->toArray());
+        return JsonResponse::success('', $reviews->toArray());
     }
 
     public function stats(Request $request, $id)

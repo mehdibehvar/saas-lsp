@@ -53,7 +53,7 @@ class MediaTransformer extends BaseTransformer
         if (!in_array($data['collection_name'], MediaCollectionEnum::getStreamableCollections()))
         {
             unset($data['stream_id']);
-            unset($data['stream_type']);
+            unset($data['stream_service']);
         }
 
         return $data;

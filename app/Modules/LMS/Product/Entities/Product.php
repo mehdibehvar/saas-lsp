@@ -168,6 +168,10 @@ class Product extends BaseModel implements HasCoreMedia
     protected $appends = [
         'attachment_duration_sum',
         'banner_url',
+        'icon_single_color',
+        'icon_multi_color',
+        'banner',
+        'catalogue',
     ];
 
     protected $fillable = [
@@ -467,15 +471,15 @@ class Product extends BaseModel implements HasCoreMedia
         $this->meta                = $meta;
     }
 
-    public function getIconSingleColorAttribute(): string
-    {
-        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($icon) {
-            return $icon;
-        }
-
-        return $this->meta['icon_single_color'] ?? '';
-    }
+//    public function getIconSingleColorAttribute(): string
+//    {
+//        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+//        if ($icon) {
+//            return $icon;
+//        }
+//
+//        return $this->meta['icon_single_color'] ?? '';
+//    }
 
     public function setIconMultiColorAttribute($value): void
     {
@@ -484,16 +488,16 @@ class Product extends BaseModel implements HasCoreMedia
         $this->meta               = $meta;
     }
 
-    public function getIconMultiColorAttribute(): string
-    {
-        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($icon) {
-            return $icon;
-        }
-
-        return $this->meta['icon_multi_color'] ?? '';
-    }
-
+//    public function getIconMultiColorAttribute(): string
+//    {
+//        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
+//        if ($icon) {
+//            return $icon;
+//        }
+//
+//        return $this->meta['icon_multi_color'] ?? '';
+//    }
+//
     public function getSubscribersCountAttribute(): int
     {
         return 0;
@@ -746,6 +750,26 @@ class Product extends BaseModel implements HasCoreMedia
     public function category(): BelongsTo
     {
         return $this->belongsTo(Term::class);
+    }
+
+    public function getIconSingleColorAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::ICON);
+    }
+
+    public function getIconMultiColorAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR);
+    }
+
+    public function getBannerAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::BANNER);
+    }
+
+    public function getCatalogueAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::DOCUMENT);
     }
 
     public function getModuleName(): string

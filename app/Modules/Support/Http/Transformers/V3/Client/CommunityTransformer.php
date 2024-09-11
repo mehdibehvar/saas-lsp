@@ -2,6 +2,7 @@
 
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\ImageTransformer;
@@ -21,7 +22,11 @@ class CommunityTransformer extends BaseTransformer
 	];
 
     protected array $fieldsTransformer = [
-        'icon_image' => ImageTransformer::class
+        'icon_image' => ImageTransformer::class,
+    ];
+
+    protected array $additionalFields = [
+        'icon',
     ];
 
     public function includeTopics(Community $community): Collection
@@ -59,4 +64,14 @@ class CommunityTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
+    public function addIcon(Community $community): array|Collection
+    {
+        $image = $community->getFirstMedia(MediaCollectionEnum::ICON->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(\App\Core\Media\Http\Transformers\V3\Client\ImageTransformer::class);
+        return $imageTransformer->transform($image);
+    }
 }

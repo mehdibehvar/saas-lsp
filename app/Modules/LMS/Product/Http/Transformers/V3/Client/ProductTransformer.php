@@ -19,6 +19,9 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Http\Transformers\V3\Admin\VideoTransformer;
+use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
@@ -69,6 +72,11 @@ class ProductTransformer extends BaseTransformer
         'landing_logo',
         'meta',
         'final_price',
+        'intro_video',
+        'banner',
+        'icon_multi_color',
+        'icon_single_color',
+        'catalogue'
     ];
 
     protected array $fieldsTransformer = [
@@ -237,5 +245,60 @@ class ProductTransformer extends BaseTransformer
         );
 
         return (new PriceTransformer($this->request))->transform($finalPrice);
+    }
+
+    public function addIntroVideo(Product $product): array|Collection
+    {
+        $introVideo = $product->getFirstMedia(MediaCollectionEnum::VIDEO->value);
+        if (!$introVideo) {
+            return [];
+        }
+
+        $videoTransformer = resolve(VideoTransformer::class);
+        return $videoTransformer->transform($introVideo);
+    }
+
+    public function addBanner(Product $product): array|Collection
+    {
+        $image = $product->getFirstMedia(MediaCollectionEnum::BANNER->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(ImageTransformer::class);
+        return $imageTransformer->transform($image);
+    }
+
+    public function addCatalogue(Product $product): array|Collection
+    {
+        $image = $product->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(MediaTransformer::class);
+        return $imageTransformer->transform($image);
+    }
+
+    public function addIconMultiColor(Product $product): array|Collection
+    {
+        $image = $product->getFirstMedia(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(ImageTransformer::class);
+        return $imageTransformer->transform($image);
+    }
+
+    public function addIconSingleColor(Product $product): array|Collection
+    {
+        $image = $product->getFirstMedia(MediaCollectionEnum::ICON->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(ImageTransformer::class);
+        return $imageTransformer->transform($image);
     }
 }

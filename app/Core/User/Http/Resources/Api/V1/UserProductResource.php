@@ -2,6 +2,8 @@
 
 namespace App\Core\User\Http\Resources\Api\V1;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -44,8 +46,8 @@ class UserProductResource extends JsonResource
             'sale_days' => $this->sale_days,
             'cycle_days' => $this->cycle_days,
             'color' => $this->color,
-            'icon_single_color' => $this->icon_single_color,
-            'icon_multi_color' => $this->icon_multi_color,
+            'icon_single_color' => transform_image($this->resource, MediaCollectionEnum::ICON),
+            'icon_multi_color' => transform_image($this->resource, MediaCollectionEnum::ICON_MULTIPLE_COLOR),
             'creator_id' => $this->creator_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

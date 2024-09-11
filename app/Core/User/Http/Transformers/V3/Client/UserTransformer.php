@@ -6,6 +6,8 @@ use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Bank\Http\Transformers\V3\Client\BankAccountTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
 use App\Core\Location\Http\Transformers\V3\Client\AddressTransformer;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\User\Entities\User;
 use League\Fractal\Resource\Item;
@@ -28,6 +30,7 @@ class UserTransformer extends BaseTransformer
 {
     protected array $additionalFields = [
         'full_name',
+        'avatar',
     ];
 
     protected array $blackListFields = [
@@ -232,5 +235,16 @@ class UserTransformer extends BaseTransformer
     public function addFullName(User $user): ?string
     {
         return $user->full_name;
+    }
+
+    public function addAvatar(User $user): array|Collection
+    {
+        $image = $user->getFirstMedia(MediaCollectionEnum::AVATAR->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(ImageTransformer::class);
+        return $imageTransformer->transform($image);
     }
 }

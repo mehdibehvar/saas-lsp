@@ -2,12 +2,12 @@
 
 namespace App\Core\User\Http\Resources;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\User\Entities\Resume;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class FacultyMemberResourceCollection extends JsonResource
 {
@@ -20,10 +20,11 @@ class FacultyMemberResourceCollection extends JsonResource
     {
         return [
             'user' => [
-                'avatar_url' => [
-                    'small' => $this->avatar_url,
-                    'large' => str_replace('s=80', 's=200', $this->avatar_url),
-                ],
+//                'avatar_url' => [
+//                    'small' => $this->avatar_url,
+//                    'large' => str_replace('s=80', 's=200', $this->avatar_url),
+//                ],
+                'avatar' => transform_image($this->resource, MediaCollectionEnum::AVATAR),
                 'slug' => $this->slug,
             ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,
@@ -66,7 +67,7 @@ class FacultyMemberResourceCollection extends JsonResource
                 count($flattenDemoVideos)
             )
         );
-        
+
         $randomVideos = collect($flattenDemoVideos)->random($randomCount);
         return ProductItemResourceCollection::collection($randomVideos)->toArray($request);
     }
@@ -75,7 +76,8 @@ class FacultyMemberResourceCollection extends JsonResource
     {
         return $products->pluck('community')->unique('id')->filter(function ($community) {
             if ($community != null) {
-                $community->icon_image = Storage::url($community->icon_image);
+//                $community->icon_image = Storage::url($community->icon_image);
+                $community->icon = transform_image($this->resource, MediaCollectionEnum::ICON);
                 return $community;
             }
         })->toArray();

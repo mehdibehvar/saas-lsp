@@ -2,6 +2,7 @@
 
 namespace App\Core\Comment\Http\Resources;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\User\Utilities\AvatarUtility;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -22,7 +23,8 @@ class CommentResource extends JsonResource
                 'show' => true,
                 'value' => $this->meta['rate'] ?? null,
             ],
-            'avatar_url' => $this->userAvatarUrl(),
+//            'avatar_url' => $this->userAvatarUrl(),
+            'avatar' => $this->user ? transform_image($this->user, MediaCollectionEnum::AVATAR) : [],
             'from_support' => $this->fromSupport(),
             'children' => CommentResource::collection($this->children),
             'created_at_in_persian' => $this->createdAtInPersian,

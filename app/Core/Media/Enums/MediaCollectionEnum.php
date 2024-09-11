@@ -58,8 +58,8 @@ enum MediaCollectionEnum: string
     public static function getStreamableCollections(): array
     {
         return [
-            self::VIDEO,
-            self::VIDEOS
+            self::VIDEO->value,
+            self::VIDEOS->value
         ];
     }
 }

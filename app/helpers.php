@@ -27,6 +27,7 @@ use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
+use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
 use App\Core\User\Utilities\UserPosition;
@@ -692,5 +693,47 @@ if (!function_exists('create_unique_id')) {
     function create_unique_id(): string
     {
         return Str::random(32);
+    }
+}
+
+if (! function_exists('transform_image')) {
+    function transform_image($entity, \App\Core\Media\Enums\MediaCollectionEnum $collection): array
+    {
+        $image = $entity->getFirstMedia($collection->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(ImageTransformer::class);
+        return $imageTransformer->transform($image);
+
+    }
+}
+
+if (! function_exists('transform_media')) {
+    function transform_media($entity, \App\Core\Media\Enums\MediaCollectionEnum $collection): array
+    {
+        $media = $entity->getFirstMedia($collection->value);
+        if (!$media) {
+            return [];
+        }
+
+        $mediaTransformer = resolve(\App\Core\Media\Http\Transformers\V3\Client\MediaTransformer::class);
+        return $mediaTransformer->transform($media);
+
+    }
+}
+
+if (! function_exists('transform_video')) {
+    function transform_video($entity, \App\Core\Media\Enums\MediaCollectionEnum $collection): array
+    {
+        $video = $entity->getFirstMedia($collection->value);
+        if (!$video) {
+            return [];
+        }
+
+        $videoTransformer = resolve(\App\Core\Media\Http\Transformers\V3\Client\VideoTransformer::class);
+        return $videoTransformer->transform($video);
+
     }
 }
