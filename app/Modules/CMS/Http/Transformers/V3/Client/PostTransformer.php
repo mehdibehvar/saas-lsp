@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Transformers\V3\Client;
 
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
@@ -25,7 +40,13 @@ class PostTransformer extends BaseTransformer
         'user',
         'main_category',
         'categories',
-        'tags'
+        'tags',
+    ];
+
+    protected array $hiddenFieldsInTransformMany = [
+        'description',
+        'body',
+        'article',
     ];
 
     public function includeUser(Post $post): Item
@@ -44,7 +65,8 @@ class PostTransformer extends BaseTransformer
     public function includeMainCategory(Post $post)
     {
         $category = $post->mainCategory()->first();
-        return is_null($category)
+
+        return null === $category
             ? $this->null() :
             $this->item($category, new TermTransformer($this->request), 'mainCategory');
     }
@@ -59,12 +81,14 @@ class PostTransformer extends BaseTransformer
     public function includeComments(Post $post): Collection
     {
         $comments = $post->comments;
+
         return $this->collection($comments, new CommentTransformer($this->request), 'comments');
     }
 
     public function includeApprovedComments(Post $post): Collection
     {
         $comments = $post->approvedComments;
+
         return $this->collection($comments, new CommentTransformer($this->request), 'approvedComments');
     }
 

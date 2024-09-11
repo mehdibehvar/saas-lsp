@@ -35,3 +35,8 @@ Route::prefix('hook')->name('hook.')->group(static function (): void {
 Route::prefix('hook-download')->name('hook-download.')->group(static function (): void {
     Route::post('/{id}', [HookDownloadController::class, 'store'])->name('store');
 });
+
+Route::prefix('terminology')->name('terminology.')->group(static function (): void {
+    Route::get('/', [PostController::class, 'terminologyIndex'])->name('index');
+    Route::get('/count', [PostController::class, 'terminologyPostsCount'])->name('count');
+});
