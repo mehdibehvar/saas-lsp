@@ -18,6 +18,7 @@ export default function useGeneralUploader(
   const currentItemsId = ref([]);
   const vtoast = useToast();
   const params = ref({});
+  const fileSizes = ref({});
   const isImage = (file) => {
     return file.type.startsWith('image');
   };
@@ -80,6 +81,7 @@ export default function useGeneralUploader(
       );
       if (response.status) {
         uploaderConfig.value = response.result;
+        fileSizes.value = uploaderConfig.value.file_sizes;
         if (collectionName) {
           setValidation(collectionName);
         }
@@ -91,17 +93,26 @@ export default function useGeneralUploader(
       console.log(error);
     }
   };
-
+  const checkFileSize = (maxFileSize,fileSize) => {
+    if (maxFileSize && fileSize > maxFileSize) {
+      vtoast.error(`فایل باید حداکثر ${maxFileSize}MB باشد`);
+      return false;
+    } else {
+      return true;
+    }
+  };
   return {
     currentItemsId,
     previewUrl,
     uploadedFile,
     validation,
     preViewLoading,
+    fileSizes,
     checkIsInCurrent,
     setPreviewUrl,
     getUploaderConfig,
     setValidation,
     fetchUploadedFile,
+    checkFileSize,
   };
 }

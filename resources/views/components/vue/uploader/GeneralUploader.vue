@@ -49,7 +49,6 @@ const props = defineProps({
   hasUploadBtn: false,
   displayCheck: true,
   showDownloadBtn: false,
-  maxFileSize: Number,
 });
 const fileNum=import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -61,6 +60,7 @@ const fileChoosed = ref(false);
 const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
+const maxFileSize=ref(null);
 const emit = defineEmits(['updateAttachments']);
 const {
   uploadedFile,
@@ -69,7 +69,9 @@ const {
   previewUrl,
   getUploaderConfig,
   validation,
+  fileSizes,
   setPreviewUrl,
+  checkFileSize
 } = useGeneralUploader(props.entityType, props.entityId, props.collectionName);
 const {
   attachments,
@@ -100,15 +102,9 @@ const handleDrop = (newFile) => {
 };
 const handleFileChange = (event) => {
   const selectedFile = event.target.files[0];
-  if (selectedFile) {
-    // Check if file size exceeds the limit
-    if (
-      props.maxFileSize &&
-      selectedFile.size > props.maxFileSize * 1024 * 1024
-    ) {
-      vtoast.error(`فایل باید حداکثر ${props.maxFileSize}MB باشد`);
-      return;
-    }
+  const fileSize=selectedFile.size/(1024000);
+  maxFileSize.value=fileSizes.value[props.collectionName]/(1024000);
+  if (selectedFile && checkFileSize(maxFileSize.value,fileSize)) {
     setFile(selectedFile);
     if (!props.hasUploadBtn) {
       handleUploadFile();

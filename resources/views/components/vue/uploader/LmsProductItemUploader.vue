@@ -54,6 +54,7 @@ const attachment = ref({
   type: 'main_video',
   collectionName: '',
 });
+const maxFileSize=ref(null);
 const {
   attachments,
   fetchAttachmentsList,
@@ -65,7 +66,7 @@ const {
   props.entityId,
   attachment.value.collectionName,
 );
-const { getUploaderConfig, validation, setValidation } =
+const { getUploaderConfig, validation, setValidation,fileSizes,checkFileSize } =
   useGeneralUploader();
 const UPLOAD_ERROR_MESSAGE = 'خطایی رخ داده است';
 const FILE_SELECTION_ERROR_MESSAGE = 'فایل را انتخاب کنید.';
@@ -77,9 +78,14 @@ const setFile = (newFile) => {
 };
 
 const handleFileChange = (event) => {
-  setFile(event.target.files[0]);
-  if (!props.hasUploadBtn) {
-    handleUploadFile();
+  const selectedFile = event.target.files[0];
+  const fileSize=selectedFile.size/(1024000);
+  maxFileSize.value=fileSizes.value[attachment.value.collectionName]/(1024000);
+  if (selectedFile && checkFileSize(maxFileSize.value,fileSize)) {
+    setFile(selectedFile);
+    if (!props.hasUploadBtn) {
+      handleUploadFile();
+    }
   }
 };
 const handleChooseFile = (e) => {
