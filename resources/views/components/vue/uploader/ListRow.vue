@@ -1,19 +1,20 @@
 <script setup>
 import { defineComponent, onMounted, ref, watch } from 'vue';
-import Loading from 'vue-loading-overlay';
 import AttachmentListThumb from './AttachmentListThumb.vue';
 import DynamicDialog from 'primevue/dynamicdialog';
 import ChangeTitleModal from './ChangeTitleModal.vue';
-import useAttachmentManagement from './useAttachmentManagement';
+import VLoading from '../common/VLoading.vue';
 
 defineComponent({
   componenets: {
-    Loading,
     DynamicDialog,
   },
 });
 const props = defineProps({
-  attachments: Array,
+  attachments: {
+    type: Array,
+    default:[],
+  },
   userInterface: String,
   isLoading: Boolean,
   rowStatusText: String,
@@ -75,14 +76,8 @@ watch(props.attachments, (newValue, oldValue) => {
 </script>
 <template>
   <div>
-    <Loading
+    <VLoading
       v-if="isLoading"
-      :active="true"
-      :can-cancel="false"
-      class="d-flex justify-content-center p-2"
-      :is-full-page="false"
-      :backgroundColor="'var(--primary-50)'"
-      :color="'#1a77f3'"
     />
     <template v-else>
       <div v-if="userInterface === 'default'" class="mt-4 overflow-x-scroll">
@@ -105,15 +100,9 @@ watch(props.attachments, (newValue, oldValue) => {
               v-if="currentIdLoading.includes(item.id)"
               class="thumb-loading"
             >
-              <Loading
-                :active="true"
+              <VLoading
                 :width="40"
                 :height="40"
-                :can-cancel="false"
-                class="d-flex justify-content-center p-2"
-                :is-full-page="false"
-                :backgroundColor="'var(--primary-50)'"
-                :color="'#1a77f3'"
               />
             </div>
             <template v-else>
@@ -170,15 +159,9 @@ watch(props.attachments, (newValue, oldValue) => {
                 v-if="currentIdLoading.includes(item.id)"
                 class="thumb-loading"
               >
-                <Loading
-                  :active="true"
+                <VLoading
                   :width="40"
                   :height="40"
-                  :can-cancel="false"
-                  class="d-flex justify-content-center p-2"
-                  :is-full-page="false"
-                  :backgroundColor="'var(--primary-50)'"
-                  :color="'#1a77f3'"
                 />
               </div>
               <template v-else>

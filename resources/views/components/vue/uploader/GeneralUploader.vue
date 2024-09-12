@@ -2,7 +2,6 @@
 import { defineComponent, onMounted, ref } from 'vue';
 import thumbnailUrl from '@assets/img/thumbnail.png';
 import { useToast } from 'vue-toastification';
-import Loading from 'vue-loading-overlay';
 import useAttachmentManagement from './useAttachmentManagement';
 import useGeneralUploader from './useGeneralUploader';
 import ListRow from './ListRow.vue';
@@ -15,9 +14,9 @@ import { messages } from '../../../../assets/js/app/utilities/static-messages';
 import UploadButton from './UploadButton.vue';
 import GalleryUploader from './GalleryUploader.vue';
 import ProgressBar from './ProgressBar.vue';
+import VLoading from '../common/VLoading.vue';
 defineComponent({
   componenets: {
-    Loading,
     UploadButton,
     DownloadBtn,
     UploadedFile,
@@ -224,14 +223,8 @@ onMounted(() => {
   <div v-if="userInterface == 'default'" class="upload-component">
     <!-- ///preview -->
     <div v-if="hasPreview" class="uploaded-file-frame">
-      <Loading
+      <VLoading
         v-if="preViewLoading && !showSkeleton"
-        :active="true"
-        :can-cancel="false"
-        class="d-flex justify-content-center p-2"
-        :is-full-page="false"
-        :backgroundColor="'var(--primary-50)'"
-        :color="'#1a77f3'"
       />
       <UploadedFile
         v-else
