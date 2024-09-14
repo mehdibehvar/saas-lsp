@@ -2,6 +2,7 @@
 
 namespace App\Modules\OKB\Http\Transformers\V3\Client;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
@@ -23,6 +24,10 @@ class OKBTopicTransformer extends BaseTransformer
 	];
 
     protected array $hiddenFieldsInTransformMany = [];
+
+    protected array $additionalFields = [
+        'voice',
+    ];
 
     public function includeReplies(OKBTopic $oKBTopic): Collection
     {
@@ -66,4 +71,14 @@ class OKBTopicTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
+    public function addVoice(OKBTopic $oKBTopic): array|Collection
+    {
+        $voice = $oKBTopic->getFirstMedia(MediaCollectionEnum::AUDIO->value);
+        if (!$voice) {
+            return [];
+        }
+
+        $mediaTransformer = resolve(MediaTransformer::class);
+        return $mediaTransformer->transform($voice);
+    }
 }

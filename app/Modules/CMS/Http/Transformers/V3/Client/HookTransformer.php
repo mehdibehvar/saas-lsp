@@ -18,11 +18,12 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Http\Transformers\V3\Client;
 
 use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
-use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
@@ -48,7 +49,8 @@ class HookTransformer extends BaseTransformer
     protected array $blackListFields = [];
 
     protected array $additionalFields = [
-        'hook_logo'
+        'hook_logo',
+        'banner'
     ];
 
     public function includeTerms(Hook $hook): Collection
@@ -72,9 +74,15 @@ class HookTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
-    public function includeBanner(Hook $hook): Item
+    public function addBanner(Hook $hook): array|Collection
     {
-        return $this->item($hook->banner_url, new ImageTransformer($this->request), 'banner');
+        $image = $hook->getFirstMedia(MediaCollectionEnum::BANNER->value);
+        if (!$image) {
+            return [];
+        }
+
+        $imageTransformer = resolve(ImageTransformer::class);
+        return $imageTransformer->transform($image);
     }
 
     public function addHookLogo(): ?string
