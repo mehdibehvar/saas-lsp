@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -60,9 +60,16 @@ class SmsCodeReceivedHandler implements ShouldQueue
             return;
         }
 
-        foreach (self::$handlers as $handlerClass) {
+        foreach (self::$handlers as $key => $handlerClass) {
             if (!is_subclass_of($handlerClass, SmsCodeHandler::class)) {
                 continue;
+            }
+
+            /**
+             * after register user @see \App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode
+             */
+            if (1 === $key && null === $sender) {
+                $sender = $this->findUserSender($receivedSms);
             }
 
             /** @var SmsCodeHandler $handler */
