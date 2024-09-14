@@ -23,9 +23,9 @@ use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
 use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\Platform\Event\Entities\Event;
 use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
-use Illuminate\Foundation\Support\Providers\EventServiceProvider;
+use Illuminate\Foundation\Support\Providers\EventServiceProvider as BaseEventServiceProvider;
 
-class NotifyEventServiceProvider extends EventServiceProvider
+class EventServiceProvider extends BaseEventServiceProvider
 {
     protected $listen = [
         NewSmsCodeReceived::class => [

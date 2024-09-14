@@ -1,4 +1,4 @@
-<form action="{{safe_route('core.notify.api.admin.v3.sms-code.store')}}"
+<form action="{{ safe_route('core.notify.api.admin.v3.sms-code.store') }}"
       data-jsc="ajax-form" method="post"
       data-after-success="refresh">
     @csrf
@@ -7,7 +7,6 @@
     <h3 class="title">تعریف کد جدید</h3>
     <div class="input-group mt-2">
         <input type="number" required name="code" placeholder="کد">
-        <input type="text" name="description" placeholder="توضیحات">
         <select name="target_event" data-placeholder="اقدام" class="select2 mx-2">
             <option value="">نامشخص</option>
             @foreach($targetEvents as $event)
@@ -18,21 +17,19 @@
         <select name="entity_id" data-placeholder="انتخاب محصول" class="select2-standard mx-2"
                 data-ajax-url="{{ safe_route('lms.product.getForSelect') }}">
         </select>
+        <label>
+            <input class="switch" type="checkbox" name="user_registration">
+            <span>ایجاد حساب برای کاربر</span>
+        </label>
     </div>
     <div class="col-12 mt-3">
         <div class="input textarea">
-            <textarea name="reply_text" required rows="2">{{setting('default_reply_sms_code_text')}}</textarea>
+            <textarea name="reply_text" required rows="2">{{ setting('default_reply_sms_code_text') }}</textarea>
             <label>متن پاسخ به کاربر ، پس از ارسال کد تعریف شده</label>
         </div>
     </div>
-    <div class="col-12 mt-3">
-        <label>
-            <input class="switch" type="checkbox" name="user_registration">
-            <span>ثبت نام کاربر در صورت عدم عضویت</span>
-        </label>
-    </div>
     <div class="col-12">
-        <p class="fw-700 mb-2 mt-4">شماره های فعال ما برای ارسال کد {{config('services.sms.sender')}} می باشند</p>
+        <p class="mb-2 mt-4">خط خدماتی فعال ما: <span class="fw-700">{{ config('services.sms.sender') }}</span></p>
     </div>
     <div class="col-12">
         <p class="fw-500 mb-2 mt-4">شما می توانید از متغیرهای زیر در محتوای پیامک استفاده

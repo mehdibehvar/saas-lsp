@@ -33,7 +33,8 @@ class NotifyServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->register(NotifyEventServiceProvider::class);
+        $this->app->register(EventServiceProvider::class);
+        $this->app->register(PolicyServiceProvider::class);
         $this->app->bind(SmsStrategy::class, static function () {
             $provider = config('services.sms.provider');
 

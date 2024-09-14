@@ -31,7 +31,11 @@ class SmsCodeStoreRequest extends BaseRequest
 
         return [
             'code'              => "required|numeric|unique:{$smsCodeConfigTable}",
-            'target_event'      => 'required|string|in:' . implode(',', array_column(SmsCodeTargetEvent::cases(), 'value')),
+            'target_event'      => [
+                'required',
+                'string',
+                'in:' . implode(',', array_column(SmsCodeTargetEvent::cases(), 'value')),
+            ],
             'description'       => 'nullable|string|max:200',
             'entity_id'         => "required|exists:{$lmsProductTable},id",
             'entity_type'       => "nullable|string|in:{$lmsProductTable}",

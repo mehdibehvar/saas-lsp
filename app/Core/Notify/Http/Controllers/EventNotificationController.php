@@ -51,7 +51,7 @@ class EventNotificationController extends Controller
         $eventNotifications = EventNotificationTransformer::collection($request, $eventNotifications);
 
         return WebResponse::view(
-            'modules.core.notification.list',
+            'modules.core.notify.event-notification.list',
             compact('eventNotifications')
         );
     }
@@ -61,7 +61,7 @@ class EventNotificationController extends Controller
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
 
         return WebResponse::view(
-            'modules.core.notification.form',
+            'modules.core.notify.event-notification.form',
             compact('events')
         );
     }
@@ -86,7 +86,7 @@ class EventNotificationController extends Controller
         ;
 
         return WebResponse::view(
-            'modules.core.notification.form',
+            'modules.core.notify.event-notification.form',
             compact(
                 'events',
                 'eventNotification',
@@ -158,7 +158,7 @@ class EventNotificationController extends Controller
         $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
         $columns            = $event->payload['columns'] ?? [];
         $html               = WebResponse::viewRender(
-            'modules.core.notification.partials._notification-form',
+            'modules.core.notify.event-notification.partials._notification-form',
             compact(
                 'event',
                 'events',
