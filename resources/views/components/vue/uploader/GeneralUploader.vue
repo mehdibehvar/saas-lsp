@@ -50,8 +50,8 @@ const props = defineProps({
   displayCheck: true,
   showDownloadBtn: false,
   maxFileSize: Number,
-  fileNum: Number,
 });
+const fileNum=import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
 const uploadUrl = ref('');
 const file = ref(null);
