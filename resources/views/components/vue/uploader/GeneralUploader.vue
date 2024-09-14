@@ -193,6 +193,8 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       vtoast.error(
         res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
       );
+      file.value =null;
+      fileInput.value.value = ''
       fileChoosed.value = false;
     }
   } catch (error) {
