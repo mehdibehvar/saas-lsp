@@ -3,7 +3,7 @@
 @section('header')@endsection
 @section('body-class', 'page-survey')
 @section('content')
-    <div>
+    <div id="app">
         <v-survey-form :survey-slug='@json($survey->slug)'
             :survey-item-type='@json($surveyItemType)'></v-survey-form>
     </div>

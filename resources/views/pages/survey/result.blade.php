@@ -3,7 +3,7 @@
 @section('header')@endsection
 @section('body-class', 'page-survey')
 @section('content')
-    <div>
+    <div id="app">
         <v-survey-result :survey-slug='@json($slug)'></v-survey-result>
     </div>
 @endsection

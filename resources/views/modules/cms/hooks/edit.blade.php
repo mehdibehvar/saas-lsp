@@ -40,9 +40,6 @@
                                 <input type="text" name="title_fa" value="{{ $transformer['hook']->title_fa }}"
                                     placeholder="عنوان فارسی را بنویسید...">
                             </div>
-                            <input type="text" name="from_date" value=""
-                            class="datepicker w-100 w-md-50 sm ltr text-center"
-                            placeholder="از تاریخ">
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
