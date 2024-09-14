@@ -441,7 +441,6 @@
 @endsection
 
 @section('footer')
-    @include('Script::vue-uploader')
     @include('Script::ckeditor')
     <script type="module">
         $(function() {

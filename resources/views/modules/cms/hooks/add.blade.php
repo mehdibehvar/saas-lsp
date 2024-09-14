@@ -6,15 +6,14 @@
     @endcomponent
 @endsection
 @section('content')
-@php($uniqueId = create_unique_id())
+    @php($uniqueId = create_unique_id())
     <form class="ajax-form dash-content p-0" data-jsc="ajax-form" method="post" action="{{ safe_route('cms.hook.create') }}"
         data-after-success="refresh">
         @csrf
-        <input type="hidden" name="unique_id" value="{{  $uniqueId }}">
+        <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
         <input type="hidden" name="backurl" value="">
-        <div  class="dash-content p-stable flex-column flex-xl-row"
-            style="margin-bottom: calc(var(--gutter) * 15)">
-            <section class="parent min-h-fit" >
+        <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
+            <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
                     <div class="item active">
                         <i class="icon si-anchor"></i>
@@ -53,17 +52,18 @@
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
                             <label class="d-flex text-secondary-60 mb-4 ckeditor-term-count-label-text">
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title" data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
+                                <span class="title"
+                                    data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات
+                                    در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
                             </label>
-                            <textarea class="text-editor" name="short_description"
-                                      data-unique_id="{{ $uniqueId }}"
-                                      data-class="ckeditor-term-count" data-label=".ckeditor-term-count-label-text" data-term-max="200"
-                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
+                            <textarea class="text-editor" name="short_description" data-unique_id="{{ $uniqueId }}"
+                                data-class="ckeditor-term-count" data-label=".ckeditor-term-count-label-text" data-term-max="200"
+                                placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
                             <textarea class="editor" name="description" data-unique_id="{{ $uniqueId }}"
-                                      placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
+                                placeholder="توضیحات قلاب را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         </div>
 
                         <div class="col-12">
@@ -100,7 +100,7 @@
                     </div>
                 </div>
             </section>
-            <section id="app" class="parent radius sm min-h-fit full--xl">
+            <section class="parent radius sm min-h-fit full--xl">
                 <section class="simple ps-2 py-2 gap-4">
                     <label class="title flex-shrink-0">
                         وضعیت
@@ -120,13 +120,8 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <v-uploader
-                                :simple-uploader="true"
-                                :has-preview="true"
-                                clear-media="0"
-                                unique-id="{{ $uniqueId }}"
-                                thumb-class="full-width"
-                                collection-name="attachment">
+                                <v-uploader :simple-uploader="true" :has-preview="true" clear-media="0"
+                                    unique-id="{{ $uniqueId }}" thumb-class="full-width" collection-name="attachment">
                                 </v-uploader>
                             </div>
                         </div>
@@ -139,16 +134,10 @@
                             onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
-                        <div class="row" >
+                        <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <v-uploader
-                                  :simple-uploader="true"
-                                   thumb-class="full-width"
-                                  clear-media="0"
-                                  collection-name="banner"
-                                  :has-preview="true"
-                                  :unique-id="'{{ $uniqueId }}'"
-                               >
+                                <v-uploader :simple-uploader="true" thumb-class="full-width" clear-media="0"
+                                    collection-name="banner" :has-preview="true" :unique-id="'{{ $uniqueId }}'">
                                 </v-uploader>
                             </div>
                         </div>

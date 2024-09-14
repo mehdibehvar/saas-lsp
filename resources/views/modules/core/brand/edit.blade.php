@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <form id="add_feature"  class="ajax-form dash-content p-0" method="PUT"
+    <form id="add_feature" class="ajax-form dash-content p-0" method="PUT"
         action="{{ safe_route('core.brand.api.admin.v3.brand.update', $brand->id) }}" data-after-success="refresh">
         @csrf
         @method('PUT')
@@ -79,9 +79,8 @@
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
-                            <textarea class="editor" name="description"
-                                      data-et="{{ $brand->getMorphClass() }}" data-ei="{{ $brand->id }}"
-                                      placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
+                            <textarea class="editor" name="description" data-et="{{ $brand->getMorphClass() }}" data-ei="{{ $brand->id }}"
+                                placeholder="توضیحات برند را وارد کنید">{{ old('description', $brand->description) ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <div class="text">
@@ -119,10 +118,10 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <div id="app">
-                                    <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width" :has-preview="true"
-                                        clear-media="1" entity-type="{{ $brand->getMorphClass() }}" collection-name="logo"
-                                        entity-id="{{ $brand->id }}">
+                                <div>
+                                    <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width"
+                                        :has-preview="true" clear-media="1" entity-type="{{ $brand->getMorphClass() }}"
+                                        collection-name="logo" entity-id="{{ $brand->id }}">
                                     </v-uploader>
                                 </div>
 
@@ -159,7 +158,6 @@
     </form>
 @endsection
 @section('footer')
-    @include('Script::vue-template')
     @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

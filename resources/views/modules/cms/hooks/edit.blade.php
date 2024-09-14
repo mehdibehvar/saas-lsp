@@ -11,8 +11,7 @@
         @csrf
         <input type="hidden" name="backurl" value="">
         <input type="hidden" name="id" value="{{ $transformer['hook']->id }}">
-        <div id="app" class="dash-content p-stable flex-column flex-xl-row"
-            style="margin-bottom: calc(var(--gutter) * 15)">
+        <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
                     <div class="item active">
@@ -41,6 +40,9 @@
                                 <input type="text" name="title_fa" value="{{ $transformer['hook']->title_fa }}"
                                     placeholder="عنوان فارسی را بنویسید...">
                             </div>
+                            <input type="text" name="from_date" value=""
+                            class="datepicker w-100 w-md-50 sm ltr text-center"
+                            placeholder="از تاریخ">
                         </div>
                         <div class="col-12">
                             <div class="input-group ltr">
@@ -60,20 +62,20 @@
                             <label class="my-3 fw-700"> توضیحات کوتاه </label>
                             <label class="d-flex text-secondary-60 mb-4 ckeditor-term-count-label-text">
                                 <i class="icon si-alert-circle-r"></i>
-                                <span class="title" data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
+                                <span class="title"
+                                    data-stable-text="این توضیحات در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود">این توضیحات
+                                    در شورتکد مربوط به قلاب‌ها نمایش داده می‌شود (۲۰۰ کاراکتر)</span>
                             </label>
-                            <textarea class="text-editor" name="short_description"
-                                      data-et="{{ $transformer['hook']->getMorphClass() }}" data-ei="{{ $transformer['hook']->id }}"
-                                      data-class="ckeditor-term-count" data-label=".ckeditor-term-count-label-text" data-term-max="200"
-                                      placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
+                            <textarea class="text-editor" name="short_description" data-et="{{ $transformer['hook']->getMorphClass() }}"
+                                data-ei="{{ $transformer['hook']->id }}" data-class="ckeditor-term-count"
+                                data-label=".ckeditor-term-count-label-text" data-term-max="200" placeholder="توضیحات کوتاه قلاب را وارد کنید">{{ $transformer['hook']->short_description }}</textarea>
                         </div>
 
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات قلاب </label>
                             <textarea class="editor" name="description" data-ei="{{ $transformer['hook']->id }}"
-                                      data-et="{{ $transformer['hook']->getMorphClass() }}"
-                                      data-et="{{ $transformer['hook']->getMorphClass() }}" data-ei="{{ $transformer['hook']->id }}"
-                                      placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
+                                data-et="{{ $transformer['hook']->getMorphClass() }}" data-et="{{ $transformer['hook']->getMorphClass() }}"
+                                data-ei="{{ $transformer['hook']->id }}" placeholder="توضیحات قلاب را وارد کنید">{{ $transformer['hook']->description }}</textarea>
                         </div>
                         <div class="col-12">
                             <div class="input-group">
@@ -139,12 +141,8 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <v-uploader
-                                    :simple-uploader="true"
-                                    :show-download-btn="true"
-                                    collection-name="attachment"
-                                    :has-preview="true"
-                                    thumb-class="full-width"
+                                <v-uploader :simple-uploader="true" :show-download-btn="true" collection-name="attachment"
+                                    :has-preview="true" thumb-class="full-width"
                                     entity-type="{{ $transformer['hook']->getMorphClass() }}"
                                     entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
@@ -166,16 +164,10 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <v-uploader
-                                 :simple-uploader="true"
-                                 :show-download-btn="true"
-                                 thumb-class="full-width"
-                                 :has-preview="true"
-                                 :has-preview="true"
-                                 collection-name="banner"
-                                 clear-media="0"
-                                 entity-type="{{ $transformer['hook']->getMorphClass() }}"
-                                 entity-id="{{ $transformer['hook']->id }}">
+                                <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width"
+                                    :has-preview="true" :has-preview="true" collection-name="banner" clear-media="0"
+                                    entity-type="{{ $transformer['hook']->getMorphClass() }}"
+                                    entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
                         </div>
@@ -246,7 +238,6 @@
     </form>
 @endsection
 @section('footer')
-    @include('Script::vue-template')
     @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

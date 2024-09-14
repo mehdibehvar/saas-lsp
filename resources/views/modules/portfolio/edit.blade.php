@@ -6,16 +6,16 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section class="parent">
             <form class="ajax-form row" data-jsc="ajax-form" method="post"
-                  action="{{ safe_route('portfolio.api.admin.v3.portfolio.update', $transformer['portfolio']->id) }}"
-                  data-after-success="refresh">
+                action="{{ safe_route('portfolio.api.admin.v3.portfolio.update', $transformer['portfolio']->id) }}"
+                data-after-success="refresh">
                 @csrf
                 @method('PUT')
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                <input type="hidden" name="backurl" value="{{safe_route('portfolio.list')}}">
-                <input type="hidden" name="portfolio_id" value="{{$transformer['portfolio']->id}}">
+                <input type="hidden" name="backurl" value="{{ safe_route('portfolio.list') }}">
+                <input type="hidden" name="portfolio_id" value="{{ $transformer['portfolio']->id }}">
                 <div class="col-12 col-xl-9">
                     <section class="parent min-h-fit">
                         <div class="header p-0 card-info responsive-md">
@@ -38,7 +38,7 @@
                                     <div class="input-group">
                                         <label>نام</label>
                                         <input type="text" name="name" placeholder="نام پروژه را بنویسید ..."
-                                               value="{{ $transformer['portfolio']->name }}">
+                                            value="{{ $transformer['portfolio']->name }}">
                                     </div>
                                 </div>
 
@@ -46,8 +46,8 @@
                                     <div class="input-group">
                                         <label>لینک</label>
                                         <input type="text" name="url" class="ltr"
-                                               placeholder="لینک پروژه را وارد نمایید ..."
-                                               value="{{ $transformer['portfolio']->url }}">
+                                            placeholder="لینک پروژه را وارد نمایید ..."
+                                            value="{{ $transformer['portfolio']->url }}">
                                     </div>
                                 </div>
 
@@ -55,7 +55,7 @@
                                     <div class="input-group">
                                         <label>تاریخ شروع</label>
                                         <input type="text" name="start_date" class="datepicker ltr" autocomplete="off"
-                                               value="{{ $transformer['portfolio']->start_date }}">
+                                            value="{{ $transformer['portfolio']->start_date }}">
                                     </div>
                                 </div>
 
@@ -63,16 +63,14 @@
                                     <div class="input-group">
                                         <label>تاریخ پایان</label>
                                         <input type="text" name="end_date" class="datepicker ltr" autocomplete="off"
-                                               value="{{ $transformer['portfolio']->end_date }}">
+                                            value="{{ $transformer['portfolio']->end_date }}">
                                     </div>
                                 </div>
 
                                 <div class="col-12">
                                     <label class="my-3 fw-700"> توضیحات پروژه </label>
-                                    <textarea class="editor" name="description"
-                                              data-et="{{ $transformer['portfolio']->getMorphClass() }}"
-                                              data-ei="{{ $transformer['portfolio']->id }}"
-                                              placeholder="توضیحات برند را وارد کنید">{!! $transformer['portfolio']->description !!}</textarea>
+                                    <textarea class="editor" name="description" data-et="{{ $transformer['portfolio']->getMorphClass() }}"
+                                        data-ei="{{ $transformer['portfolio']->id }}" placeholder="توضیحات برند را وارد کنید">{!! $transformer['portfolio']->description !!}</textarea>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="input-group">
@@ -87,10 +85,10 @@
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    @relativeInclude('partials._category',['category'=>$transformer['category']])
+                                    @relativeInclude('partials._category', ['category' => $transformer['category']])
                                 </div>
                                 <div class="col-sm-12">
-                                    @relativeInclude('partials._attribute',['selectedIds'=>$transformer['attributes']['portfolio-attributes-ids']])
+                                    @relativeInclude('partials._attribute', ['selectedIds' => $transformer['attributes']['portfolio-attributes-ids']])
                                 </div>
                                 <div class="col-12">
                                     <v-uploader
@@ -138,21 +136,15 @@
                             <div class="header">
                                 <span class="title">عکس اصلی</span>
                                 <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                                      onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                                    onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                             </div>
                             <div class="content collapse-content padding-x padding-bottom">
                                 <div class="row">
                                     <div class="col-12">
-                                        <v-uploader
-                                            :simple-uploader="true"
-                                            :show-download-btn="true"
-                                            :has-preview="true"
-                                            thumb-class="full-width"
-                                            collection-name="image"
-                                            clear-media="0"
+                                        <v-uploader :simple-uploader="true" :show-download-btn="true" :has-preview="true"
+                                            thumb-class="full-width" collection-name="image" clear-media="0"
                                             entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
-                                            entity-id="{{$transformer['portfolio']->id}}"
-                                        >
+                                            entity-id="{{ $transformer['portfolio']->id }}">
                                         </v-uploader>
                                     </div>
                                 </div>
@@ -163,20 +155,15 @@
                             <div class="header">
                                 <span class="title">ویدیوی اصلی</span>
                                 <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                                      onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                                    onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                             </div>
                             <div class="content collapse-content padding-x padding-bottom">
                                 <div class="row">
                                     <div class="col-12">
-                                        <v-uploader
-                                            :simple-uploader="true"
-                                            :show-download-btn="true"
-                                            :has-preview="true"
+                                        <v-uploader :simple-uploader="true" :show-download-btn="true" :has-preview="true"
                                             entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
-                                            entity-id="{{$transformer['portfolio']->id}}"
-                                            thumb-class="full-width"
-                                            clear-media="0"
-                                            collection-name="video">
+                                            entity-id="{{ $transformer['portfolio']->id }}" thumb-class="full-width"
+                                            clear-media="0" collection-name="video">
                                             >
                                         </v-uploader>
                                     </div>
@@ -189,9 +176,9 @@
                                 درصد پیشرفت
                             </label>
                             <div class="d-flex w-full w-100">
-                                <input type="range" min="1" max="100" name="progress_percent" class="p-0"
-                                       value="{{ $transformer['portfolio']->progress_percent }}"
-                                       oninput="this.previousElementSibling.value = this.value">
+                                <input type="range" min="1" max="100" name="progress_percent"
+                                    class="p-0" value="{{ $transformer['portfolio']->progress_percent }}"
+                                    oninput="this.previousElementSibling.value = this.value">
                             </div>
                         </section>
                     </section>
@@ -206,9 +193,8 @@
     @include('Component::action-modal')
 @endsection
 @section('footer')
-    @include('Script::vue-template')
+   @include('Script::date-picker')
     @include('Script::ckeditor')
-    <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js')}}" type="module"></script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js') }}" type="module"></script>
     @include('Script::ziggy')
-    @include('Script::date-picker')
 @endsection

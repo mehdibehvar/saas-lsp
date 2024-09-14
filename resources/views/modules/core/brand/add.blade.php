@@ -2,15 +2,15 @@
 @section('title', 'افزودن برند')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.brand.list')=>'برند ها','افزودن برند'])
+        @slot('items', [route('core.brand.list') => 'برند ها', 'افزودن برند'])
     @endcomponent
 @endsection
 @section('content')
-@php($uniqueId = create_unique_id())
+    @php($uniqueId = create_unique_id())
     <form id="add_feature" class="dash-content p-0" method="POST"
-          action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
+        action="{{ safe_route('core.brand.api.admin.v3.brand.store') }}" data-after-success="refresh">
         @csrf
-        <input type="hidden" name="unique_id" value="{{  $uniqueId }}">
+        <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
         <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
             <section class="parent min-h-fit">
                 <div class="header p-0 card-info responsive-md">
@@ -33,7 +33,7 @@
                             <div class="input-group">
                                 <label>عنوان فارسی</label>
                                 <input class="ordinary" type="text" name="name_fa"
-                                       placeholder="عنوان فارسی را بنویسید...">
+                                    placeholder="عنوان فارسی را بنویسید...">
                             </div>
                         </div>
                         <div class="col-12">
@@ -54,7 +54,7 @@
                                 <select name="parent_id" id="parent" class="select2 ordinary">
                                     <option value="" selected="selected">بدون والد
                                     </option>
-                                    @foreach($brands as $parentTerm)
+                                    @foreach ($brands as $parentTerm)
                                         <option value="{{ $parentTerm->id }}">{{ $parentTerm->name_fa }}</option>
                                     @endforeach
                                 </select>
@@ -64,14 +64,14 @@
                             <div class="input-group">
                                 <label for="cities">شهر</label>
                                 <select name="city_id" id="city" class="select2-standard"
-                                        data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
+                                    data-ajax_url="{{ safe_route('core.location.city.getForSelect') }}">
                                 </select>
                             </div>
                         </div>
                         <div class="col-12">
                             <label class="my-3 fw-700"> توضیحات برند </label>
                             <textarea class="editor" name="description" data-unique_id="{{ $uniqueId }}"
-                                      placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
+                                placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                         </div>
                         <div class="col-12">
                             <div class="text">
@@ -101,20 +101,14 @@
                     <div class="header">
                         <span class="title">لوگوی برند</span>
                         <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                            onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                     </div>
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-xxl-12 col-sm-4">
-                                <div id="app">
-                                    <v-uploader
-                                    :simple-uploader="true"
-                                    :has-preview="true"
-                                    :has-drop-zone="false"
-                                    :unique-id="'{{ $uniqueId }}'"
-                                     thumb-class="full-width"
-                                    collection-name="logo"
-                                    >
+                                <div>
+                                    <v-uploader :simple-uploader="true" :has-preview="true" :has-drop-zone="false"
+                                        :unique-id="'{{ $uniqueId }}'" thumb-class="full-width" collection-name="logo">
                                     </v-uploader>
                                 </div>
 
@@ -128,7 +122,7 @@
                         <div class="header">
                             <span class="title">ناظران برند</span>
                             <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                                  onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                                onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                         </div>
                         @relativeInclude('partials._brand-supervisor')
                     </section>
@@ -154,7 +148,6 @@
     </form>
 @endsection
 @section('footer')
-    @include('Script::vue-template')
     @include('Script::ckeditor')
     @include('Script::date-picker')
 @endsection

@@ -104,12 +104,9 @@
                             <div class="col-12">
                                 <textarea name="description" rows="3" placeholder="توضیحات">{!! $organization->description ?? '' !!}</textarea>
                             </div>
-                            <div class="col-lg-2 col-md-4 col-6" id="app">
-                                <v-uploader
-                                 :simple-uploader="true"
-                                 :has-drop-zone="false"
-                                  unique-id="{{ $unique_id }}"
-                                  uploader-text="لوگو">
+                            <div class="col-lg-2 col-md-4 col-6">
+                                <v-uploader :simple-uploader="true" :has-drop-zone="false" unique-id="{{ $unique_id }}"
+                                    uploader-text="لوگو">
                                 </v-uploader>
                                 <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                             </div>

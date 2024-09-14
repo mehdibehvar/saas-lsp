@@ -2,22 +2,21 @@
 @section('title', 'افزودن پروژه')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [safe_route('portfolio.list')=>'پروژه ها','افزودن پروژه'])
+        @slot('items', [safe_route('portfolio.list') => 'پروژه ها', 'افزودن پروژه'])
     @endcomponent
 @endsection
 @section('content')
     @php
         $unique_id = create_unique_id();
     @endphp
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section class="parent">
             <form class="ajax-form row" data-jsc="ajax-form" method="post"
-                  action="{{ safe_route('portfolio.api.admin.v3.portfolio.store') }}" data-after-success="refresh">
+                action="{{ safe_route('portfolio.api.admin.v3.portfolio.store') }}" data-after-success="refresh">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-                <input type="hidden" name="backurl" value="{{safe_route('portfolio.list')}}">
-                <div class="dash-content p-stable flex-column flex-xl-row"
-                     style="margin-bottom: calc(var(--gutter) * 15)">
+                <input type="hidden" name="backurl" value="{{ safe_route('portfolio.list') }}">
+                <div class="dash-content p-stable flex-column flex-xl-row" style="margin-bottom: calc(var(--gutter) * 15)">
                     <section class="parent min-h-fit">
                         <div class="header p-0 card-info responsive-md">
                             <div class="item active">
@@ -45,7 +44,7 @@
                                     <div class="input-group">
                                         <label>لینک</label>
                                         <input type="text" class="ltr" name="url"
-                                               placeholder="لینک پروژه را وارد نمایید ...">
+                                            placeholder="لینک پروژه را وارد نمایید ...">
                                     </div>
                                 </div>
 
@@ -53,7 +52,7 @@
                                     <div class="input-group">
                                         <label>تاریخ شروع</label>
                                         <input type="text" name="start_date" class="datepicker  datepicker-start ltr"
-                                               autocomplete="off">
+                                            autocomplete="off">
                                     </div>
                                 </div>
 
@@ -61,27 +60,26 @@
                                     <div class="input-group">
                                         <label>تاریخ پایان</label>
                                         <input type="text" name="end_date" class="datepicker  datepicker-end ltr"
-                                               autocomplete="off">
+                                            autocomplete="off">
                                     </div>
                                 </div>
 
                                 <div class="col-12">
                                     <label class="my-3 fw-700"> توضیحات پروژه </label>
-                                    <textarea class="editor" name="description"
-                                              placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
+                                    <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="input-group">
                                         <label>برچسب ها</label>
                                         <select name="tags[]" class="select2" multiple>
-                                            @foreach($transformer['tags']['all'] as $tag)
+                                            @foreach ($transformer['tags']['all'] as $tag)
                                                 <option value="{{ $tag->id }}">{{ $tag->name_fa }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    @relativeInclude('partials._category',['category'=>$transformer['category']])
+                                    @relativeInclude('partials._category', ['category' => $transformer['category']])
                                 </div>
                                 <div class="col-sm-12">
                                     @relativeInclude('partials._attribute')
@@ -106,7 +104,7 @@
                                 وضعیت
                             </label>
                             <select class="sm" name="status">
-                                @foreach($transformer['statuses'] as $status)
+                                @foreach ($transformer['statuses'] as $status)
                                     <option value="{{ $status->value }}">{{ $status->toPersian() }}</option>
                                 @endforeach
                             </select>
@@ -117,7 +115,7 @@
                                 برند
                             </label>
                             <select class="sm select2" name="brand_id">
-                                @foreach($transformer['brands'] as $brand)
+                                @foreach ($transformer['brands'] as $brand)
                                     <option value="{{ $brand->id }}">{{ $brand->name_fa }}</option>
                                 @endforeach
                             </select>
@@ -126,21 +124,17 @@
                             <div class="header">
                                 <span class="title">عکس اصلی</span>
                                 <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                                      onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                                    onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                             </div>
                             <div class="content collapse-content padding-x padding-bottom">
                                 <div class="row">
                                     <div class="col-12">
-                                        <v-uploader
-                                            :simple-uploader="true"
-                                            :has-preview="true"
-                                            unique-id="{{  $unique_id }}"
-                                            thumb-class="full-width"
-                                            uploader-text="عکس اصلی پروژه"
-                                            collection-name="image">
+                                        <v-uploader :simple-uploader="true" :has-preview="true"
+                                            unique-id="{{ $unique_id }}" thumb-class="full-width"
+                                            uploader-text="عکس اصلی پروژه" collection-name="image">
                                             >
                                         </v-uploader>
-                                        <input type="hidden" name="unique_id" value="{{  $unique_id }}">
+                                        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                                     </div>
                                 </div>
                             </div>
@@ -149,18 +143,14 @@
                             <div class="header">
                                 <span class="title">ویدیوی اصلی</span>
                                 <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
-                                      onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
+                                    onclick="toggleClass(this, 'closest.collapse', 'collapsed')"></span>
                             </div>
                             <div class="content collapse-content padding-x padding-bottom">
                                 <div class="row">
                                     <div class="col-12">
-                                        <v-uploader
-                                            :simple-uploader="true"
-                                            :has-preview="true"
-                                            unique-id="{{  $unique_id }}"
-                                            thumb-class="full-width"
-                                            uploader-text="ویدیوی اصلی پروژه"
-                                            collection-name="video">
+                                        <v-uploader :simple-uploader="true" :has-preview="true"
+                                            unique-id="{{ $unique_id }}" thumb-class="full-width"
+                                            uploader-text="ویدیوی اصلی پروژه" collection-name="video">
                                             >
                                         </v-uploader>
                                     </div>
@@ -172,8 +162,9 @@
                                 درصد پیشرفت
                             </label>
                             <div class="d-flex w-full w-100">
-                                <input type="range" min="1" max="100" name="progress_percent" value="0" class="p-0"
-                                       oninput="this.previousElementSibling.value = this.value">
+                                <input type="range" min="1" max="100" name="progress_percent"
+                                    value="0" class="p-0"
+                                    oninput="this.previousElementSibling.value = this.value">
                             </div>
                         </section>
 
@@ -189,5 +180,5 @@
     @include('Script::date-picker')
     @include('Script::ckeditor')
     @include('Script::ziggy')
-    <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js')}}" type="module"></script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js') }}" type="module"></script>
 @endsection

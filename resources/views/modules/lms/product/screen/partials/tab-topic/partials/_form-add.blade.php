@@ -1,8 +1,7 @@
-<form class="col-12 my-4 d-none form-question" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ safe_route('support.topic.store') }}">
+<form class="col-12 my-4 d-none form-question" enctype="multipart/form-data" method="post" data-after-success="refresh"
+    data-jsc="ajax-form" action="{{ safe_route('support.topic.store') }}">
     @csrf
-    
+
     @php
         $unique_id = create_unique_id();
     @endphp
@@ -19,9 +18,8 @@
             </div>
         </div>
         <div class="col-12">
-            <textarea class="mini-editor" name="content"
-                      data-et="{{ $startItemTransformer['item']->getMorphClass() }}"
-                      data-ei="{{ $startItemTransformer['item']->id }}"></textarea>
+            <textarea class="mini-editor" name="content" data-et="{{ $startItemTransformer['item']->getMorphClass() }}"
+                data-ei="{{ $startItemTransformer['item']->id }}"></textarea>
         </div>
         <div class="col-12 mb-1 mb-sm-3">
             <label>
@@ -29,12 +27,9 @@
                 ناشناس
             </label>
         </div>
-        <div class="col-sm-6 d-flex align-items-center mb-3 mb-sm-0" id="app">
-            <v-uploader :simple-uploader="true"
-            unique-id="{{ $unique_id }}"
-            collection-name="support"
-            :max-file-size="2"
-            uploader-text="آپلود فایل">
+        <div class="col-sm-6 d-flex align-items-center mb-3 mb-sm-0">
+            <v-uploader :simple-uploader="true" unique-id="{{ $unique_id }}" collection-name="support"
+                :max-file-size="2" uploader-text="آپلود فایل">
             </v-uploader>
             <input type="hidden" name="unique_id" value="{{ $unique_id }}">
             <label class="t-subtitle me-3">حداکثر ۲ مگابایت</label>

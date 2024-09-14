@@ -43,24 +43,15 @@ $unique_id = create_unique_id();
                                 </div>
                             </div>
                             <div class="col-lg-4 col-12">
-                                <div id="app">
-                                    @if(isset($persona))
-                                        <v-uploader
-                                            :simple-uploader="true"
-                                            :has-drop-zone="false"
-                                            uploader-text="آپلود تصویر"
-                                            entity-type="{{ $persona->getMorphClass() }}"
-                                            entity-id="{{ $persona->id }}"
-                                            collection-name="image"
-                                        >
+                                <div>
+                                    @if (isset($persona))
+                                        <v-uploader :simple-uploader="true" :has-drop-zone="false"
+                                            uploader-text="آپلود تصویر" entity-type="{{ $persona->getMorphClass() }}"
+                                            entity-id="{{ $persona->id }}" collection-name="image">
                                         </v-uploader>
                                     @else
-                                        <v-uploader
-                                            :simple-uploader="true"
-                                            uploader-text="آپلود تصویر"
-                                            unique-id="{{ $unique_id }}"
-                                            collection-name="image"
-                                        >
+                                        <v-uploader :simple-uploader="true" uploader-text="آپلود تصویر"
+                                            unique-id="{{ $unique_id }}" collection-name="image">
                                         </v-uploader>
                                         <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                                     @endif

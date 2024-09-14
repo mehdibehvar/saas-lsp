@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="{{ Vite::asset('resources/assets/css/custom/hlms/style.scss') }}">
 @endsection
 @section('content')
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section class="parent">
 
             @include('modules.dashboard.components.selector')
@@ -51,6 +51,5 @@
     </div>
 
     @include('Script::swiper')
-    @include('Script::vue-template')
     @include('Script::date-picker')
 @endsection

@@ -72,30 +72,24 @@
                         <input type="text" name="payload[title]" value="{{ $unit->payload['title'] ?? '' }}">
                     </div>
                 </div>
-                <div class="col-lg-6 col-12" id="app">
-{{--                    <label class="btn w-100 full position-relative" for="icon_url">--}}
-{{--                        @if (isset($unit) && $unit->icon_url)--}}
-{{--                            <img src="{{ $unit->icon_url }}" alt="{{ $unit->name_fa }}">--}}
-{{--                            <span>تصویر ایکون</span>--}}
-{{--                        @else--}}
-{{--                            <i class="si-paperclip-r"></i>--}}
-{{--                            <span>تصویر ایکون</span>--}}
-{{--                        @endif--}}
+                <div class="col-lg-6 col-12">
+                    {{--                    <label class="btn w-100 full position-relative" for="icon_url"> --}}
+                    {{--                        @if (isset($unit) && $unit->icon_url) --}}
+                    {{--                            <img src="{{ $unit->icon_url }}" alt="{{ $unit->name_fa }}"> --}}
+                    {{--                            <span>تصویر ایکون</span> --}}
+                    {{--                        @else --}}
+                    {{--                            <i class="si-paperclip-r"></i> --}}
+                    {{--                            <span>تصویر ایکون</span> --}}
+                    {{--                        @endif --}}
 
-{{--                    </label>--}}
-                    @if(isset($unit))
-                        <v-uploader
-                            :simple-uploader="true"
-                            entity-id="{{ $unit->id }}"
-                            entity-type="{{ $unit->getMorphClass() }}"
-                            uploader-text="تصویر ایکون"
+                    {{--                    </label> --}}
+                    @if (isset($unit))
+                        <v-uploader :simple-uploader="true" entity-id="{{ $unit->id }}"
+                            entity-type="{{ $unit->getMorphClass() }}" uploader-text="تصویر ایکون"
                             collection-name="logo">
                         </v-uploader>
                     @else
-                        <v-uploader
-                            :simple-uploader="true"
-                            unique-id="{{ $unique_id }}"
-                            uploader-text="تصویر ایکون"
+                        <v-uploader :simple-uploader="true" unique-id="{{ $unique_id }}" uploader-text="تصویر ایکون"
                             collection-name="logo">
                         </v-uploader>
                         <input type="hidden" name="unique_id" value="{{ $unique_id }}">
@@ -104,8 +98,7 @@
 
                 <div class="col-12">
                     <label for="description">توضیحات</label>
-                    <textarea name="payload[description]" id="description"
-                              rows="2">{{ $unit->payload['description'] ?? '' }}</textarea>
+                    <textarea name="payload[description]" id="description" rows="2">{{ $unit->payload['description'] ?? '' }}</textarea>
                 </div>
                 <div class="col-sm-8 col-12">
                     <label>
