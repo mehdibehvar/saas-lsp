@@ -50,7 +50,7 @@
                         <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
                     @endif
                     {{ $task->priority->toPersian() }}
-                    @if($task->entity)
+                    @if($task->entity && $task->entity->price)
                         <span class="pe-1">{{ summary_nice_price($task->entity->price) }}</span>
                     @endif
                 </div>

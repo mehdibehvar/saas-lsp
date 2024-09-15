@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Http\Requests\V3\Admin;
 
 use App\Core\Notify\Entities\SmsCodeConfig;
+use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Http\Requests\BaseRequest;
 use App\Modules\LMS\Product\Entities\Product;
 
@@ -29,18 +30,26 @@ class SmsCodeStoreRequest extends BaseRequest
         $smsCodeConfigTable = (new SmsCodeConfig())->getTable();
 
         return [
-            'code'        => "required|numeric|unique:{$smsCodeConfigTable}",
-            'description' => 'nullable|string|max:200',
-            'entity_id'   => "required|exists:{$lmsProductTable},id",
-            'entity_type' => "nullable|string|in:{$lmsProductTable}",
-            'reply_text'  => 'required|string|max:300',
+            'code'              => "required|numeric|unique:{$smsCodeConfigTable}",
+            'target_event'      => [
+                'required',
+                'string',
+                'in:' . implode(',', array_column(SmsCodeTargetEvent::cases(), 'value')),
+            ],
+            'description'       => 'nullable|string|max:200',
+            'entity_id'         => "required|exists:{$lmsProductTable},id",
+            'entity_type'       => "nullable|string|in:{$lmsProductTable}",
+            'reply_text'        => 'required|string|max:300',
+            'user_registration' => 'nullable|in:on',
         ];
     }
 
     public function attributes()
     {
         return [
-            'entity_id' => 'محصول آموزشی',
+            'entity_id'    => 'محصول آموزشی',
+            'reply_text'   => 'متن پاسخ به کاربر',
+            'target_event' => 'اقدام',
         ];
     }
 }

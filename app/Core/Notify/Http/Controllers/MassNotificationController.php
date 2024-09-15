@@ -58,7 +58,7 @@ class MassNotificationController extends Controller
         $notificationVariables = NotificationVariables::getAll();
 
         return WebResponse::view(
-            'modules.core.mass-notification.form',
+            'modules.core.notify.mass-notification.form',
             compact('massNotifications', 'currentUser', 'notificationVariables')
         );
     }
@@ -72,7 +72,7 @@ class MassNotificationController extends Controller
         $rejectFor = MassJsonTransformer::make($request, (object)$massNotification->reject_for);
         $notification = $massNotification->notification;
         $html = WebResponse::viewRender(
-            'modules.core.mass-notification.partials.section-form',
+            'modules.core.notify.mass-notification.partials.section-form',
             compact(
                 'notificationContent',
                 'massNotification',

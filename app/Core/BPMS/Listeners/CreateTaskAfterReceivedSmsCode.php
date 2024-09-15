@@ -30,55 +30,31 @@ use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Entities\SmsCodeConfig;
 use App\Core\Notify\Enums\SmsCodeTargetEvent;
-use App\Core\Notify\Repositories\ReceivedSmsRepository;
-use App\Core\Notify\Repositories\SmsCodeConfigRepository;
+use App\Core\Notify\Services\SmsCode\Contracts\SmsCodeHandler;
 use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
 use App\Core\User\Entities\User;
-use App\Core\User\Repositories\UserRepository;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 
-class GenerateSmsCodeTask implements ShouldQueue
+class CreateTaskAfterReceivedSmsCode implements SmsCodeHandler
 {
     public function __construct(
-        private readonly SmsCodeConfigRepository $smsCodeRepository,
-        private readonly ReceivedSmsRepository $receivedSmsRepo,
-        private readonly UserRepository $userRepository,
         private readonly WorkflowRepository $workflowRepository,
-        private readonly CreateTask $createTask,
-        private readonly TaskDispatcher $taskDispatcher,
+        private readonly CreateTask         $createTask,
+        private readonly TaskDispatcher     $taskDispatcher,
+        private readonly NewSmsCodeReceived $event,
     ) {
     }
 
-    public function handle(NewSmsCodeReceived $event): void
-    {
-        /** @var SmsCodeConfig $smsCodeConfig */
-        $smsCodeConfig = $this->smsCodeRepository
-            ->newQuery()
-            ->find($event->smsCodeConfigId)
-        ;
-
-        /** @var ReceivedSms $receivedSms */
-        $receivedSms = $this->receivedSmsRepo
-            ->newQuery()
-            ->find($event->receivedSmsId)
-        ;
-        if (null === $smsCodeConfig || null === $receivedSms) {
-            Log::error('Sms code config or received sms not found! in GenerateSmsCodeTask');
-
+    public function handle(
+        SmsCodeConfig $smsCodeConfig,
+        ReceivedSms   $receivedSms,
+        ?User         $sender,
+    ): void {
+        if (! $this->isNeeded($smsCodeConfig)) {
             return;
         }
 
-        if (SmsCodeTargetEvent::CreateTask !== $smsCodeConfig->target_event) {
-            return;
-        }
-
-        /** @var User $user */
-        $user = $this->userRepository
-            ->newQuery()
-            ->findByMobile($receivedSms->sender)
-        ;
-        $taskData = $this->getTaskData($user, $receivedSms, $smsCodeConfig);
+        $taskData = $this->getTaskData($sender, $receivedSms, $smsCodeConfig);
 
         try {
             $task = $this->createTask->execute($taskData);
@@ -96,8 +72,7 @@ class GenerateSmsCodeTask implements ShouldQueue
         $workflow = $this->workflowRepository
             ->newQuery()
             ->where('type', WorkflowType::Sale)
-            ->first()
-        ;
+            ->first();
 
         if (null === $workflow) {
             throw WorkflowException::notFound();
@@ -107,8 +82,8 @@ class GenerateSmsCodeTask implements ShouldQueue
     }
 
     public function getTaskData(
-        ?User $user,
-        ReceivedSms $receivedSms,
+        ?User         $user,
+        ReceivedSms   $receivedSms,
         SmsCodeConfig $smsCodeConfig
     ): TaskDTO {
         $taskData = new TaskDTO(
@@ -129,5 +104,10 @@ class GenerateSmsCodeTask implements ShouldQueue
         $taskData->sourceId = $smsCodeConfig->id;
 
         return $taskData;
+    }
+
+    private function isNeeded(SmsCodeConfig $smsCodeConfig): bool
+    {
+        return SmsCodeTargetEvent::CreateTask === $smsCodeConfig->target_event;
     }
 }

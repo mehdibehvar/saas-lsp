@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,7 +25,6 @@ use App\Core\BPMS\Repositories\WorkflowExportRepository;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -34,8 +33,7 @@ class WorkflowExportController
     public function __construct(
         private WorkflowExportRepository $workflowExportRepository,
         private WorkflowExportLogRepository $workflowExportLogRepository
-    )
-    {
+    ) {
     }
 
     public function index(Workflow $workflow, Request $request)
@@ -44,15 +42,16 @@ class WorkflowExportController
             ->with(['user'])
             ->where('workflow_id', $workflow->id)
             ->orderBy('id', 'desc')
-            ->paginate();
+            ->paginate()
+        ;
 
         $workflowExports = WorkflowExportTransformer::collection($request, $workflowExports);
-        $states = $workflow->states->sortBy('order');
+        $states          = $workflow->states->sortBy('order');
 
         return WebResponse::view('modules.bpms.workflow-export.index', [
-            'workflow' => $workflow,
-            'states' => $states,
-            'workflowExports' => $workflowExports
+            'workflow'        => $workflow,
+            'states'          => $states,
+            'workflowExports' => $workflowExports,
         ]);
     }
 
@@ -63,8 +62,8 @@ class WorkflowExportController
             return JsonResponse::forbidden('زمان دانلود فایل به اتمام رسیده است.');
         }
         $this->workflowExportLogRepository->create([
-            'user_id' => Auth::id(),
-            'workflow_export_id' => $workflowExport->id
+            'user_id'            => Auth::id(),
+            'workflow_export_id' => $workflowExport->id,
         ]);
 
         return WebResponse::download(Storage::disk('public')->path($workflowExport->filePath));

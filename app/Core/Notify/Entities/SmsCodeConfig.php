@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,31 +22,36 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Traits\HasSource;
 use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Models\BaseModel;
+use App\Models\Contracts\BaseModelContract;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int $id
+ * @property int    $id
  * @property string $code
  * @property string $entity_type
- * @property int $entity_id
- * @property SmsCodeTargetEvent $target_event
+ * @property int    $entity_id
  * @property string $description
  * @property string $reply_text
- * @property int $received_count
+ * @property int    $received_count
+ *
+ * Casts
+ * @property SmsCodeTargetEvent $target_event
+ * @property bool               $user_registration
  *
  * Dates
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
- * @property \Carbon\Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon $deleted_at
  *
  * Relations
- * @property \App\Models\Contracts\BaseModelContract $entity
+ * @property BaseModelContract                                     $entity
  * @property \Illuminate\Database\Eloquent\Collection<ReceivedSms> $receivedMessages
  * @property \Illuminate\Database\Eloquent\Collection<ReceivedSms> $smsCodes
- * @property \Illuminate\Database\Eloquent\Collection<Task> $tasks
+ * @property \Illuminate\Database\Eloquent\Collection<Task>        $tasks
  */
 class SmsCodeConfig extends BaseModel
 {
@@ -58,7 +63,8 @@ class SmsCodeConfig extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'target_event' => SmsCodeTargetEvent::class,
+        'target_event'      => SmsCodeTargetEvent::class,
+        'user_registration' => 'boolean',
     ];
 
     public function tasks(): MorphToMany

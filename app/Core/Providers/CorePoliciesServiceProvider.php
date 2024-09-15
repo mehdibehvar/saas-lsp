@@ -21,8 +21,6 @@ use App\Core\Announcement\Entities\Announcement;
 use App\Core\Announcement\Policies\AnnouncementPolicy;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Policies\AttachmentPolicy;
-use App\Core\Media\Entities\Contracts\MediaEntityContract;
-use App\Core\Media\Policies\MediaPolicy;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
@@ -31,11 +29,9 @@ use App\Core\BPMS\Policies\FollowupPolicy;
 use App\Core\BPMS\Policies\StatePolicy;
 use App\Core\BPMS\Policies\TaskPolicy;
 use App\Core\BPMS\Policies\WorkflowPolicy;
+use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\Media;
-use App\Core\Notify\Entities\MassNotification;
-use App\Core\Notify\Entities\EventNotification;
-use App\Core\Notify\Policies\MassNotificationPolicy;
-use App\Core\Notify\Policies\EventNotificationPolicy;
+use App\Core\Media\Policies\MediaPolicy;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Policies\PersonaPolicy;
 use App\Core\Platform\Entities\Theme;
@@ -65,8 +61,6 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Persona::class => PersonaPolicy::class,
         Attachment::class => AttachmentPolicy::class,
         Event::class => EventPolicy::class,
-        EventNotification::class => EventNotificationPolicy::class,
-        MassNotification::class => MassNotificationPolicy::class,
         Announcement::class => AnnouncementPolicy::class,
         Theme::class => ThemePolicy::class,
         Quiz::class => QuizPolicy::class,

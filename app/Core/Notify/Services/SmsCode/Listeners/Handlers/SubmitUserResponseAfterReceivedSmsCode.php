@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\Notify\Services\SmsCode\Listeners;
+namespace App\Core\Notify\Services\SmsCode\Listeners\Handlers;
 
 use App\Core\General\Utilities\TextVariableInjector;
 use App\Core\Notify\DTOs\NotificationContent;
@@ -24,58 +24,34 @@ use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Entities\SmsCodeConfig;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Repositories\ReceivedSmsRepository;
-use App\Core\Notify\Repositories\SmsCodeConfigRepository;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
+use App\Core\Notify\Services\SmsCode\Contracts\SmsCodeHandler;
 use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
 use App\Core\User\Entities\User;
-use App\Core\User\Repositories\UserRepository;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Support\Facades\Log;
 
-class SubmitUserResponse implements ShouldQueue
+class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
 {
     public function __construct(
-        private readonly SmsCodeConfigRepository $smsCodeRepository,
         private readonly ReceivedSmsRepository $receivedSmsRepo,
-        private readonly UserRepository $userRepository,
+        private readonly NewSmsCodeReceived    $event,
     ) {
     }
 
-    public function handle(NewSmsCodeReceived $event): void
-    {
-        if ($event->withoutUserResponse) {
+    public function handle(
+        SmsCodeConfig $smsCodeConfig,
+        ReceivedSms   $receivedSms,
+        ?User         $sender,
+    ): void {
+        if ($this->event->withoutUserResponse) {
             return;
         }
-
-        /** @var SmsCodeConfig $smsCodeConfig */
-        $smsCodeConfig = $this->smsCodeRepository
-            ->newQuery()
-            ->find($event->smsCodeConfigId)
-        ;
-
-        /** @var ReceivedSms $receivedSms */
-        $receivedSms = $this->receivedSmsRepo
-            ->newQuery()
-            ->find($event->receivedSmsId)
-        ;
-        if (null === $smsCodeConfig || null === $receivedSms) {
-            Log::error('Sms code config or received sms not found! in SubmitUserResponse');
-
-            return;
-        }
-
-        /** @var User $user */
-        $user = $this->userRepository
-            ->newQuery()
-            ->findByMobile($receivedSms->sender)
-        ;
 
         if ($this->receivedSmsRepo->isReceivedSmsDuplicated($receivedSms)) {
             $this->send(
                 $receivedSms->sender,
                 'Duplicate SMS Code',
                 setting('duplicate_reply_sms_code_text'),
-                $user
+                $sender
             );
 
             return;
@@ -85,7 +61,7 @@ class SubmitUserResponse implements ShouldQueue
             $receivedSms->sender,
             'Check Sms Code Reply',
             $smsCodeConfig->reply_text,
-            $user
+            $sender
         );
     }
 
@@ -93,7 +69,7 @@ class SubmitUserResponse implements ShouldQueue
         string $mobile,
         string $title,
         string $text,
-        ?User $user
+        ?User  $user
     ): void {
         $inputs = [
             NotificationChannel::SMS->value => $mobile,
@@ -103,16 +79,15 @@ class SubmitUserResponse implements ShouldQueue
         ];
         $text = TextVariableInjector::inject(
             variables: $variables,
-            model: $user,
-            text: $text
+            model    : $user,
+            text     : $text
         );
 
         $channels = [
             NotificationChannel::SMS->value,
         ];
         $content = (new NotificationContent($channels, $title))
-            ->setSmsContent($text)
-        ;
+            ->setSmsContent($text);
         $notifyData = (new NotificationRecipientDto($content, $inputs));
         AnonymousNotification::send($notifyData);
     }

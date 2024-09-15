@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Entities\MassNotification;
+use App\Core\Notify\Entities\SmsCodeConfig;
 use App\Core\Notify\Http\Controllers\EventNotificationController;
 use App\Core\Notify\Http\Controllers\MassNotificationController;
+use App\Core\Notify\Http\Controllers\SmsCodeController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('core/event-notifications')
@@ -92,3 +94,8 @@ Route::prefix('core/mass-notifications')
             ->name('getForSelect')
         ;
     });
+
+Route::get('core/marketing/sms-codes', [SmsCodeController::class, 'screen'])
+    ->can('screen', SmsCodeConfig::class)
+    ->name('core.notify.sms-code-config')
+;

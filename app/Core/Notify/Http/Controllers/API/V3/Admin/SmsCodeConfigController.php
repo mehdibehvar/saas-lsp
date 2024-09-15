@@ -33,7 +33,14 @@ class SmsCodeConfigController extends BaseAdminAPIController
 
     public function store(SmsCodeStoreRequest $request): JsonResponse
     {
-        $model = $this->repository->create($request->validated());
+        $model = $this->repository->create(
+            array_merge(
+                $request->validated(),
+                [
+                    'user_registration' => (bool) $request->get('user_registration'),
+                ]
+            )
+        );
 
         return $this->response->setMessage('اطلاعات با موفقیت ذخیره شد')
             ->success($this->transformer->transformOne($model)->toArray())
@@ -42,7 +49,15 @@ class SmsCodeConfigController extends BaseAdminAPIController
 
     public function update(int $id, SmsCodeUpdateRequest $request): JsonResponse
     {
-        $model = $this->repository->update($request->validated(), $id);
+        $model = $this->repository->update(
+            array_merge(
+                $request->validated(),
+                [
+                    'user_registration' => (bool) $request->get('user_registration'),
+                ]
+            ),
+            $id
+        );
 
         return $this->response->setMessage('اطلاعات با موفقیت ذخیره شد')
             ->success($this->transformer->transformOne($model)->toArray())

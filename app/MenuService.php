@@ -473,13 +473,9 @@ class MenuService
                     [
                         'title' => 'کدهای پیامکی',
                         'icon'  => 'si-email-r',
-                        'url'   => safe_route('core.setting', [
-                            'module' => 'bpms',
-                            'menu'   => 'bpms',
-                            'tab'    => 'sms-code',
-                        ]),
+                        'url'   => safe_route('core.notify.sms-code-config'),
                         'module'     => 'bpms',
-                        'min_access' => RoleLevel::Supervisor,
+                        'min_access' => RoleLevel::Author,
                     ],
                     [
                         'title' => 'تنظیمات',
