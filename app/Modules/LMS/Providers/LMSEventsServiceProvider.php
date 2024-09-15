@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Providers;
 
+use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
 use App\Core\Quiz\Events\AnswersheetUpdated;
 use App\Modules\LMS\Enrollment\Listeners\EnrollmentLogComplete;
 use App\Modules\LMS\Enrollment\Listeners\HandleCartAfterEnrollmentRegistration;
