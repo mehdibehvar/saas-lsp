@@ -5,10 +5,8 @@ import {
   ref,
   defineProps,
   defineEmits,
-  onBeforeMount,
 } from 'vue';
 import { useToast } from 'vue-toastification';
-import Loading from 'vue-loading-overlay';
 import useAttachmentManagement from './useAttachmentManagement';
 import FooterInfo from './FooterInfo.vue';
 import { post } from '@assets/js/app/utilities/httpClient/httpClient';
@@ -17,10 +15,10 @@ import { uploadApi } from '@assets/js/app/utilities/apiPath';
 import useGeneralUploader from './useGeneralUploader';
 import UploadButton from './UploadButton.vue';
 import { messages } from '@assets/js/app/utilities/static-messages';
+import VLoading from '../common/VLoading.vue';
 
 defineComponent({
   components: {
-    Loading,
     FooterInfo,
   },
 });
@@ -232,14 +230,8 @@ onMounted(async() => {
       />
     </div>
   </div>
-  <Loading
+  <VLoading
     v-if="isLoading"
-    :active="true"
-    :can-cancel="false"
-    class="d-flex justify-content-center p-2"
-    :is-full-page="false"
-    :backgroundColor="'var(--primary-50)'"
-    :color="'#1a77f3'"
   />
   <FooterInfo
     @deleteSingleAttachment="deleteSingleAttachment"

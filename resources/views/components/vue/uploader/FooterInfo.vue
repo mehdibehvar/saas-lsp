@@ -1,14 +1,8 @@
 <script setup>
-import { computed, defineComponent, ref } from 'vue';
-import Loading from 'vue-loading-overlay';
 import { types } from '../static-data/data';
 import { secondsToTimeFormat } from '@assets/js/app/utilities/common';
+import VLoading from '../common/VLoading.vue';
 
-defineComponent({
-  componenets: {
-    Loading,
-  },
-});
 const props = defineProps({
   attachments: Array,
   currentIdLoading: Array,
@@ -28,9 +22,7 @@ const getIconClass = (attachment) => {
   }
   return 'si-paperclip-2-r';
 };
-// const currentAttachments = computed(() => {
-//     return props.attachments.filter(attach => attach.collection_name === props.collectionName);
-// });
+
 </script>
 <template>
   <div class="footer flex-column align-items-start px-0 pt-2 pt-sm-4">
@@ -41,14 +33,8 @@ const getIconClass = (attachment) => {
           <tr class="text-secondary-70">
             <td class="d-flex justify-content-between align-items-center">
               <div class="d-flex align-items-center">
-                <Loading
+                <VLoading
                   v-if="currentIdLoading.includes(attach.id)"
-                  :active="true"
-                  :can-cancel="false"
-                  class="d-flex justify-content-center p-2"
-                  :is-full-page="false"
-                  :backgroundColor="'var(--primary-50)'"
-                  :color="'#1a77f3'"
                 />
 
                 <i class="icon" :class="getIconClass(attach)"></i>

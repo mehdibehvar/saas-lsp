@@ -16,6 +16,7 @@ export default function useAttachmentManagement(
   const vtoast = useToast();
   const confirm = useConfirm();
   const currentIdLoading = ref([]);
+
   const fetchAttachmentsList = async () => {
     try {
       isLoading.value = true;
@@ -145,7 +146,34 @@ export default function useAttachmentManagement(
       console.log(error);
     }
   };
-
+  const handleSetIsMain = async (attachment) => {
+    const data = {
+      key_name: 'is_main',
+    };
+    const mediaId = attachment.id;
+    try {
+      currentIdLoading.value = [...currentIdLoading.value, mediaId];
+      const response = await put(
+        uploadApi('core.media.api.admin.v3.media.update', {
+          uuid: mediaId,
+        }),
+        data,
+      );
+      if (response.status) {
+        currentIdLoading.value = currentIdLoading.value.filter(function (item) {
+          return item !== mediaId;
+        });
+        vtoast.success('به عنوان تصویر شاخص تعیین شد');
+      } else {
+        vtoast.error(response.message.text);
+        currentIdLoading.value = currentIdLoading.value.filter(function (item) {
+          return item !== mediaId;
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return {
     attachments,
     isLoadingListRow,
@@ -156,5 +184,6 @@ export default function useAttachmentManagement(
     updateSingleAttachment,
     handleChangeMediaStatus,
     updateListTitle,
+    handleSetIsMain,
   };
 }

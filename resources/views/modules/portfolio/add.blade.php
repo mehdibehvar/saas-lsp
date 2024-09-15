@@ -86,15 +86,13 @@
                                 <div class="col-sm-12">
                                     @relativeInclude('partials._attribute')
                                 </div>
-                                <div class="col-sm-12">
-                                    <div>
-                                        <span class="title">گالری تصاویر</span>
-                                    </div>
-                                    <v-uploader :has-upload-btn="true" row-status-text="نمایش" clear-media="0"
-                                                :has-gallerylistrow="true"
-                                                unique-id="{{  $unique_id }}"
-                                                collection-name="media"
-                                    >
+                                <div class="col-12 mb-3">
+                                    <v-uploader
+                                        unique-id="{{  $unique_id }}"
+                                        user-interface="gallery"
+                                        :has-gallerylistrow="true"
+                                        collection-name="gallery"
+                                        uploader-text="آپلود تصویر/ویدیو جدید" clear-media="0">
                                     </v-uploader>
                                 </div>
                             </div>
@@ -183,9 +181,11 @@
                 </div>
             </form>
         </section>
+        <v-confirmdialog></v-confirmdialog>
     </div>
 @endsection
 @section('footer')
+    @include('Script::vue-template')
     @include('Script::date-picker')
     @include('Script::ckeditor')
     @include('Script::ziggy')
