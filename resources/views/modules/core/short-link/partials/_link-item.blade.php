@@ -8,7 +8,7 @@
                             <i class="si-copy-r ms-auto cursor-pointer fs-18" data-tooltip="کپی لینک کوتاه"
                                data-jsc="copy" data-value="{{ $shortLink->short_url }}"></i>
                            <span> {{ getUrlWithoutProtocol($shortLink->short_url) }}</span>
-                          <span class="subtitle ps-1">(تایتل لینک شورتنر)</span>
+                            <span class="subtitle ps-1">{{ $shortLink->title ? "({$shortLink->title})" : '' }}</span>
                         </div>
                         <div class="subtitle fs-12">
                             <i class="si-copy-r ms-auto cursor-pointer fs-15" data-tooltip="کپی لینک"
