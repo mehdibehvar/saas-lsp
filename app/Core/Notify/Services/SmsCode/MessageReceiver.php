@@ -17,12 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\SmsCode;
 
-use App\Core\Notify\Strategies\Sms\SmsContext;
+use App\Core\Notify\Services\SmsServiceProvider\SmsServiceProvider;
 
 class MessageReceiver
 {
     public function __construct(
-        private readonly SmsContext $smsContext,
+        private readonly SmsServiceProvider $smsContext,
     ) {
     }
 

@@ -17,8 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Services\SmsCode\Commands;
 
-use App\Core\General\Utilities\StringUtility;
-use App\Core\Notify\Services\SmsCode\DTO\ReceivedSmsDTO;
 use App\Core\Notify\Services\SmsCode\MessageReceiver;
 use App\Core\Notify\Services\SmsCode\ReceivedMessageHandler;
 use Illuminate\Console\Command;
@@ -33,7 +31,7 @@ class CheckSmsCodeCommand extends Command
     protected $description = 'Check received sms code to create crm tasks';
 
     public function __construct(
-        private readonly MessageReceiver        $messageReceiver,
+        private readonly MessageReceiver $messageReceiver,
         private readonly ReceivedMessageHandler $messageHandler,
     ) {
         parent::__construct();
@@ -59,13 +57,7 @@ class CheckSmsCodeCommand extends Command
 
         $progressBar = $this->startProgressBar(\count($messages));
 
-        foreach ($messages as $messageData) {
-            if (!$this->isValidMessageData($messageData)) {
-                $progressBar->advance();
-
-                continue;
-            }
-            $message = $this->getReceivedSmsDTO($messageData);
+        foreach ($messages as $message) {
             $this->messageHandler->handle($message);
             $progressBar->advance();
         }
@@ -80,22 +72,5 @@ class CheckSmsCodeCommand extends Command
     private function startProgressBar(int $itemCount): ProgressBar
     {
         return $this->output->createProgressBar($itemCount);
-    }
-
-    private function getReceivedSmsDTO(array $messageData): ReceivedSmsDTO
-    {
-        return new ReceivedSmsDTO(
-            $messageData['message'],
-            StringUtility::transformMobile($messageData['sender']),
-            $messageData['date'],
-            $messageData['receptor'] ?? null,
-        );
-    }
-
-    private function isValidMessageData(array $messageData): bool
-    {
-        return !empty($messageData['message'])
-            && !empty($messageData['sender'])
-            && !empty($messageData['date']);
     }
 }

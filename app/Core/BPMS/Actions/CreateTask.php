@@ -26,6 +26,7 @@ use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Models\BaseModel;
+use Illuminate\Support\Facades\Log;
 
 class CreateTask implements Action
 {
@@ -63,6 +64,7 @@ class CreateTask implements Action
             $task->refresh();
             event(new CreatedTask($task, $actor));
         } catch (\RuntimeException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
         }
     }
 }
