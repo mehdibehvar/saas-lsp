@@ -41,7 +41,7 @@ class SmsCodeUpdateRequest extends BaseRequest
             'description'       => 'nullable|string|max:200',
             'entity_id'         => "required|exists:{$lmsProductTable},id",
             'entity_type'       => "nullable|string|in:{$lmsProductTable}",
-            'reply_text'        => 'required|string|max:300',
+            'reply_text'        => 'required|string|min:10|max:603',
             'user_registration' => 'nullable|in:on',
         ];
     }
