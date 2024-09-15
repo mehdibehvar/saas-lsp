@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Core\BI\Services\Widgets;
+
+use App\Core\BI\Services\Contracts\WidgetTabable;
+use App\Core\BI\Services\Enums\ColorEnum;
+use App\Core\BI\Services\TimelineBuilder\Generators\FollowupTimelineGenerator;
+use App\Core\BI\Services\TimelineBuilder\Generators\TaskTimelineGenerator;
+use App\Core\BI\Services\Types\Ajax;
+use App\Core\BI\Services\Types\Structure;
+use App\Core\BI\Services\Types\Timeline;
+use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Enums\WorkflowType;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\App;
+
+class CrmTimelineWidget extends BaseWidget implements WidgetTabable
+{
+    const ChannelName = 'sale-crm-channel';
+    const EventName = 'sale-crm-event';
+
+    public function structure(): Structure
+    {
+        $actionTest = route('dashboard.widget', [
+            'dashboard' => $this->dashboard,
+            'widget' => $this->widget,
+            'method' => 'actionTest',
+        ]);
+        $structure = (new Structure($this))
+            ->make('timeline', 'timeline', $this->widget->title);
+
+        if (! App::environment('production')) {
+            $structure->addButton($actionTest, ColorEnum::Success, 'ajax', 'ارسال ایونت تست');
+        }
+
+        return $structure;
+    }
+
+    public function timeline(): Timeline
+    {
+        $timeline = (new Timeline());
+        $timeline->setChannelName(self::ChannelName);
+        $timeline->setEventName(self::EventName);
+
+        $date = now()->subDay()->startOfDay();
+
+        $timeline = $this->getTask($date, $timeline);
+        $timeline = $this->getFollowup($date, $timeline);
+
+        return $timeline;
+    }
+
+    private function getTask(Carbon $date, Timeline $timeline): Timeline
+    {
+        $tasks = Task::query()
+            ->where('created_at', '>', $date)
+            ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
+            ->with('entity', 'user', 'owner', 'workflow')
+            ->get();
+
+        foreach ($tasks as $task) {
+            $timeline = TaskTimelineGenerator::create($timeline, $task);
+        }
+
+        return $timeline;
+    }
+
+    private function getFollowup(Carbon $date, Timeline $timeline): Timeline
+    {
+        $followups = Followup::query()
+            ->where('created_at', '>', $date)
+            ->whereHas('task.workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
+            ->with('creator', 'task.workflow')
+            ->get();
+
+        foreach ($followups as $followup) {
+            $timeline = FollowupTimelineGenerator::create($timeline, $followup);
+        }
+
+        return $timeline;
+    }
+
+    public function actionTest(): Ajax
+    {
+        TaskTimelineGenerator::sample();
+
+        return new Ajax();
+    }
+}

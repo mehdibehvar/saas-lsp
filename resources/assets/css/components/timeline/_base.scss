@@ -100,7 +100,7 @@
     padding-top: calc(var(--base-gutter) / 2);
     padding-bottom: calc(var(--base-gutter) / 2);
     border-radius: calc(var(--base-gutter) / 2);
-    z-index: 1000;
+    z-index: 10;
     position: relative;
   }
   &-row {

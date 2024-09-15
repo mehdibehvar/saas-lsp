@@ -15,11 +15,17 @@ class BIRouteServiceProvider extends ServiceProvider
     public function map()
     {
         $this->mapWebRoutes();
+        $this->mapChannelRoutes();
     }
 
     protected function mapWebRoutes()
     {
         Route::middleware('web')
             ->group(core_path('BI/Routes/web.php'));
+    }
+
+    protected function mapChannelRoutes()
+    {
+        require core_path('BI/Routes/channels.php');
     }
 }

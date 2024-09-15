@@ -37,5 +37,6 @@ class BIServiceProvider extends ServiceProvider
     {
         $this->app->register(BIRouteServiceProvider::class);
         $this->app->register(BIPoliciesServiceProvider::class);
+        $this->app->register(BIEventServiceProvider::class);
     }
 }

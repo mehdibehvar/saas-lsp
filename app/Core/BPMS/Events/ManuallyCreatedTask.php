@@ -5,9 +5,11 @@ namespace App\Core\BPMS\Events;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Contracts\Events\BroadcastEvent;
+use App\Core\General\Enums\EventType;
 use App\Core\User\Entities\User;
 
-class ManuallyCreatedTask extends BaseBusinessEvent
+class ManuallyCreatedTask extends BaseBusinessEvent implements BroadcastEvent
 {
     public function __construct(
         public Task $task,
@@ -25,5 +27,17 @@ class ManuallyCreatedTask extends BaseBusinessEvent
     public static function entityVarName(): string
     {
         return 'task';
+    }
+
+    public function eventType(): EventType
+    {
+        return EventType::CREATE;
+    }
+
+    public function broadcastData(): array
+    {
+        return [
+            'task' => $this->task
+        ];
     }
 }

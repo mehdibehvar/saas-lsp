@@ -253,5 +253,13 @@ class WidgetTableSeeder extends Seeder
             'is_active' => 0,
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
         ]);
+
+        Widget::query()->updateOrCreate(['slug' => 'crm-timeline'], [
+            'title' => 'مانیتورینگ فروش CRM',
+            'required_modules' => ['bpms'],
+            'order' => 11,
+            'is_active' => 0,
+            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/hlms-stats.webp')],
+        ]);
     }
 }
