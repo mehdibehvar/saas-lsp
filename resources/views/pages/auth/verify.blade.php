@@ -26,10 +26,10 @@
                                 @if(in_array('email', $verificationFields))
                                     @relativeInclude('partials._verify-email')
                                 @endif
-                        
+
                             </div>
                             <div class="footer d-flex justify-content-end">
-                                    <button id="logout_btn" class="btn-outline-danger "><i class="icon si-sign-out text-danger fs-20"></i><span>خروج از سایت</span></button>
+                                    <button  class="logout_btn btn-outline-danger "><i class="icon si-sign-out text-danger fs-20"></i><span>خروج از سایت</span></button>
                             </div>
                         </div>
 
