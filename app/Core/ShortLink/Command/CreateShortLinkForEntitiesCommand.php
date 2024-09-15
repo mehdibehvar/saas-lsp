@@ -1,14 +1,16 @@
 <?php
 
-namespace App\Core\ShortLink\Jobs;
+namespace App\Core\ShortLink\Command;
 
 use App\Core\ShortLink\Services\LinkShortener\LinkShortener;
-use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 
-class CreateShortLinkForEntities
+class CreateShortLinkForEntitiesCommand extends Command
 {
-    use Dispatchable;
+    protected $signature = 'shortlink:create-for-entities';
+
+    protected $description = 'Create shortlink for entities';
 
     protected array $map = [
         CreateShortLinkForHlmsCourses::class,

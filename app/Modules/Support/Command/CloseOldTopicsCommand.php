@@ -1,18 +1,20 @@
 <?php
 
-namespace App\Modules\Support\Listeners;
+namespace App\Modules\Support\Command;
 
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Support\Carbon;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
 use App\Modules\Support\Enums\TopicStatus;
+use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 
-class CloseOldTopics
+class CloseOldTopicsCommand extends Command
 {
-    use Dispatchable;
+    protected $signature = 'support:close-old-topic';
 
-    const DAYS_TO_CHECK = 5;
+    protected $description = 'close old topic';
+
+    public const DAYS_TO_CHECK = 5;
 
     public static function handle(): void
     {
@@ -20,7 +22,8 @@ class CloseOldTopics
             ->where('subject', TopicSection::TICKETING)
             ->where('status', TopicStatus::OTHERS_REPLIED)
             ->where('last_replied_at', '<', Carbon::now()->subDays(self::DAYS_TO_CHECK)->toDateTimeString())
-            ->get();
+            ->get()
+        ;
 
         if ($topics->isEmpty()) {
             return;
