@@ -303,8 +303,17 @@ class MediaLibraryServiceManager implements MediaService
 
         if ($fileModel) {
             $fileModel->media->each(static function ($media) use ($realModel, $DTO): void {
-                // Notice: Don't rename 'default', it's used in the media library package
-                $media->move($realModel, $DTO->getCollectionName() ?? $media->collection_name);
+                $newMedia = $media->move($realModel, $DTO->getCollectionName() ?? $media->collection_name);
+                $newMedia->update([
+                    'title' => $media->title,
+                    'status' => $media->status,
+                    'key_name' => $media->key_name,
+                    'path' => $media->path,
+                    'user_id' => $media->user_id,
+                    'original_name' => $media->original_name,
+                    'stream_service' => $media->stream_service,
+                    'stream_id' => $media->stream_id,
+                ]);
             });
         }
 
