@@ -93,13 +93,12 @@ export default function useGeneralUploader(
       console.log(error);
     }
   };
-  const checkFileSize = (maxFileSize,fileSize) => {
+  const checkFileSize = (maxFileSize, fileSize) => {
     if (maxFileSize && fileSize > maxFileSize) {
       vtoast.error(`فایل باید حداکثر ${maxFileSize}MB باشد`);
       return false;
-    } else {
-      return true;
     }
+    return true;
   };
   return {
     currentItemsId,

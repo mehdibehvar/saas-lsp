@@ -1,6 +1,6 @@
 <script setup>
 const props=defineProps({
-    fileNum:Number,
+    fileNum:String,
 })
 </script>
 <template>
@@ -17,7 +17,7 @@ const props=defineProps({
     line-height: 35px;
 }
 .subtitle{
-    
+
 }
 }
 </style>

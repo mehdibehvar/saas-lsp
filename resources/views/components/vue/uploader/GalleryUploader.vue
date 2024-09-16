@@ -32,7 +32,7 @@ const props = defineProps({
   fileChoosed: Boolean,
   validation: Array,
   uploadPercent: Number,
-  fileNum: Number,
+  fileNum: String,
 });
 
 const fileInput = ref(null);

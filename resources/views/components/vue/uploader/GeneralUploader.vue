@@ -50,7 +50,7 @@ const props = defineProps({
   displayCheck: true,
   showDownloadBtn: false,
 });
-const fileNum=import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
+const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
 const uploadUrl = ref('');
 const file = ref(null);
@@ -60,8 +60,7 @@ const fileChoosed = ref(false);
 const isDisplayed = ref(true);
 const fileInput = ref(null);
 const uploadPercent = ref(0);
-const maxFileSize=ref(null);
-const emit = defineEmits(['updateAttachments']);
+const maxFileSize = ref(null);
 const {
   uploadedFile,
   fetchUploadedFile,
@@ -71,7 +70,7 @@ const {
   validation,
   fileSizes,
   setPreviewUrl,
-  checkFileSize
+  checkFileSize,
 } = useGeneralUploader(props.entityType, props.entityId, props.collectionName);
 const {
   attachments,
@@ -102,26 +101,25 @@ const handleDrop = (newFile) => {
 };
 const handleFileChange = (event) => {
   const selectedFile = event.target.files[0];
-  const fileSize=selectedFile.size/(1024000);
-  maxFileSize.value=fileSizes.value[props.collectionName]/(1024000);
-  if (selectedFile && checkFileSize(maxFileSize.value,fileSize)) {
+  const fileSize = selectedFile.size / 1024000;
+  maxFileSize.value = fileSizes.value[props.collectionName] / 1024000;
+  if (selectedFile && checkFileSize(maxFileSize.value, fileSize)) {
     setFile(selectedFile);
     if (!props.hasUploadBtn) {
       handleUploadFile();
     }
   }
 };
-const handleChooseFile = (e) => {
+const handleChooseFile = () => {
   if (!title.value && !props.simpleUploader) {
     vtoast.warning(messages.FILL_TITLE_FIRST);
     return;
-  } else {
-    fileInput.value.click();
   }
+  fileInput.value.click();
 };
 const onUploadProgress = (progressEvent) => {
   const { loaded, total } = progressEvent;
-  let percent = Math.floor((loaded * 100) / total);
+  const percent = Math.floor((loaded * 100) / total);
   if (percent <= 100) {
     uploadPercent.value = percent;
   }
@@ -132,9 +130,8 @@ const handleUpdateAttachmentsList = async (response) => {
   vtoast.success('آپلود شد');
   attachments.value = [...attachments.value, response];
   uploadedFile.value = response;
-  // emit("updateAttachments", uploadedFile.value);
 };
-const handleUploadFile = async (e) => {
+const handleUploadFile = async () => {
   if (file.value === null) {
     vtoast.error(messages.CHOOSE_FILE);
     return;
@@ -157,12 +154,12 @@ const handleUploadFile = async (e) => {
     showSkeleton.value = false;
     uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value);
     return;
-  } else {
-    uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store', {
-      entityType: props.entityType,
-      entityId: props.entityId,
-    });
   }
+  uploadUrl.value = uploadApi('core.media.api.admin.v3.media.store', {
+    entityType: props.entityType,
+    entityId: props.entityId,
+  });
+
   formData.append('clear_media', props.clearMedia ? props.clearMedia : '1');
   uploadMedia(props.refreshAfterUpload, formData, uploadUrl.value);
 };
@@ -193,8 +190,8 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       vtoast.error(
         res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
       );
-      file.value =null;
-      fileInput.value.value = ''
+      file.value = null;
+      fileInput.value.value = '';
       fileChoosed.value = false;
     }
   } catch (error) {
@@ -221,9 +218,7 @@ onMounted(() => {
   <div v-if="userInterface == 'default'" class="upload-component">
     <!-- ///preview -->
     <div v-if="hasPreview" class="uploaded-file-frame">
-      <VLoading
-        v-if="preViewLoading && !showSkeleton"
-      />
+      <VLoading v-if="preViewLoading && !showSkeleton" />
       <UploadedFile
         v-else
         :uploadedFile="uploadedFile"
