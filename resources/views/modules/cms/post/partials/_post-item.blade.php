@@ -6,6 +6,7 @@
                class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>
             <div class="options ha-show">
                 <a href="#" data-jsc="footer.edit-post">ویرایش سریع</a>
+                <a href="#" data-jsc="footer.upload-thumbnail">آپلود تامبنیل</a>
                 @if(request()->get('status') == 'trash')
                     <a class="text-danger hoverable" data-jsc="ajax-request"
                        data-method="DELETE"
@@ -107,6 +108,22 @@
                         <i class="si-diskette d-none d-sm-inline-flex"></i>
                         بروزرسانی
                     </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="footer upload-thumbnail">
+        <div class="card-inline row justify-content-between align-items-start">
+            <form class="row" action="{{ safe_route('cms.post.partial.update', $post->id) }}" method="post"
+                  data-jsc="ajax-form"
+                  data-after-success="refresh">
+                @csrf
+                @method('PUT')
+                <input type="hidden" name="id" value="{{ $post->id }}">
+                <div class="col-xxl-4 col-lg-4 col-md-4">
+                    <v-uploader :simple-uploader="true" entity-type="cms_posts" entity-id="{{ $post->id }}"
+                                uploader-text="آپلود تصویر شاخص" thumb-class="full-width" collection-name="image" clear-media="0">
+                    </v-uploader>
                 </div>
             </form>
         </div>

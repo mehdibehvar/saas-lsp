@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content">
+    <div class="dash-content" id="app">
         <section>
             <div class="header p-0 card-info sticky-header">
                 <a href="{{ safe_route('cms.post.list') }}" class="item
@@ -59,6 +59,11 @@
                                @endif" href="{{ request()->fullUrlWithQuery(['status' => 'verified']) }}">
                                 تایید شده
                                 <span>({{ $postsCount['verified'] ?? '۰' }})</span>
+                            </a>
+                            <a class="fa-number @if(request()->get('status') == 'verified-without-thumbnail') current
+                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'verified-without-thumbnail']) }}">
+                                 تایید شده بدون تامبنیل
+                                <span>({{ $postsCount['withoutThumbnail'] ?? '۰' }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'published') current
                                @endif" href="{{ request()->fullUrlWithQuery(['status' => 'published']) }}">
@@ -139,5 +144,6 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
+    @include('Script::vue-template')
     <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
 @endsection

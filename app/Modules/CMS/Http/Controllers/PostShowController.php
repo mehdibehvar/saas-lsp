@@ -52,7 +52,14 @@ class PostShowController
             ->latest()
             ->paginate()
         ;
-
+        $allPosts = Post::all();
+        $verifiedWithoutThumbnail = $allPosts->filter(function($model){
+            return $model->mainThumbnail == null;
+        });
+        $WithoutThumbnailCount = $verifiedWithoutThumbnail->count();
+        if ($request->filled('status') && $request->get('status') == 'verified-without-thumbnail'){
+            $posts = $verifiedWithoutThumbnail;
+        }
         $postsCount = Post::query()->groupBy('status')->select('status', DB::raw('count(*) as total'));
         empty($request->get('type')) || null === PostType::tryFrom($request->get('type'))
             ? $postsCount->where('type', '!=', PostType::Page->value)
@@ -81,6 +88,7 @@ class PostShowController
         $postsCount    = $postsCount->pluck('total', 'status');
         $postStatuses  = PostStatus::cases();
         $authors       = User::findByPosition(config('allowed_position_ids.authors'));
+        $postsCount->put('withoutThumbnail', $WithoutThumbnailCount);
 
         $categories = Term::query()
             ->select(['id', 'name_fa', 'parent_id'])
