@@ -100,6 +100,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     protected $appends = [
         'is_published',
+        'main_video'
     ];
 
     protected $guarded = [];
@@ -108,6 +109,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     {
         return self::with([
             'attachments',
+            'media',
             'topics' => static function ($query): void {
                 $query->orderBy('opened_at', 'desc');
             },
@@ -117,7 +119,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     // Functions
     public function hasMainVideo(): bool
     {
-        return null !== $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
+        return !empty($this->main_video);
     }
 
     public function attachmentPayload(): array
@@ -133,11 +135,6 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function typePayload(): string
     {
         return strtolower($this->payload['type'] ?? '');
-    }
-
-    public function mainVideo()
-    {
-        return $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
     }
 
     public function next(): ?self
@@ -246,7 +243,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function togglePublish(): void
     {
-        if (!$this->isPublished() && empty($this->mainVideo()) && ProductItemType::Video === $this->type) {
+        if (!$this->isPublished() && empty($this->main_video) && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
@@ -286,7 +283,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function scheduleFor(string $date): void
     {
-        if (ProductItemType::Video === $this->type && empty($this->mainVideo())) {
+        if ($this->type == ProductItemType::Video && empty($this->main_video)) {
             throw ProductItemApplicationException::itemDoesNotHaveVideo();
         }
         $scheduleDate = Carbon::parse($date);
@@ -543,6 +540,11 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->whereNotNull('published_at')
             ->orderBy('order')
         ;
+    }
+
+    public function getMainVideoAttribute(): array
+    {
+        return transform_video($this, MediaCollectionEnum::VIDEO);
     }
 
     public function getModuleName(): string

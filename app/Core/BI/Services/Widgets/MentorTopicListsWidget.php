@@ -39,7 +39,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
                 ->where('status', TopicStatus::OPENED)
                 ->orWhere('status', TopicStatus::OWNER_REPLIED)
             )
-            ->with('community:id,name_fa', 'creator:id,real_name,display_name,avatar_url,email')
+            ->with('community:id,name_fa', 'creator:id,real_name,display_name,email')
             ->orderByRaw('IFNULL(last_replied_at, created_at) DESC')
             ->simplePaginate(10);
 
@@ -49,7 +49,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
             $communityName = $topic->community?->name_fa;
             $createdAt = nice_date($topic->created_at);
             $list->makeRow(
-                $list->makeImageColumn($topic->creator->avatar_url, $topic->creator->full_name),
+                $list->makeImageColumn($topic->creator->avatar_image_url, $topic->creator->full_name),
                 $list->makeTitleSubtitleColumn($topic->title, $communityName.' , '.$createdAt),
                 $list->makeButtonColumn($topic->status->toPersian(), $topic->status->toIcon(), $topic->status->color(), route('support.topic.screen', $topic->id)),
                 $list->makeScoreColumn(5),
@@ -69,7 +69,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
     {
         $topics = Topic::query()
             ->where('status', TopicStatus::OTHERS_REPLIED)
-            ->with('community:id,name_fa', 'creator:id,real_name,display_name,avatar_url,email')
+            ->with('community:id,name_fa', 'creator:id,real_name,display_name,email')
             ->orderByDesc('last_replied_at')
             ->simplePaginate(10);
 
@@ -79,7 +79,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
             $communityName = $topic->community?->name_fa;
             $createdAt = nice_date($topic->created_at);
             $list->makeRow(
-                $list->makeImageColumn($topic->creator->avatar_url, $topic->creator->full_name),
+                $list->makeImageColumn($topic->creator->avatar_image_url, $topic->creator->full_name),
                 $list->makeTitleSubtitleColumn($topic->title, $communityName.' , '.$createdAt),
                 $list->makeButtonColumn($topic->status->toPersian(), $topic->status->toIcon(), $topic->status->color(), route('support.topic.screen', $topic->id)),
                 $list->makeScoreColumn(5),
@@ -99,7 +99,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
     {
         $topics = Topic::query()
             ->whereIn('status', [TopicStatus::CLOSED, TopicStatus::RESOLVED])
-            ->with('community:id,name_fa', 'creator:id,real_name,display_name,avatar_url,email')
+            ->with('community:id,name_fa', 'creator:id,real_name,display_name,email')
             ->orderByRaw('IFNULL(closed_at, resolved_at) DESC')
             ->simplePaginate(10);
 
@@ -109,7 +109,7 @@ class MentorTopicListsWidget extends BaseWidget implements WidgetTabable
             $communityName = $topic->community?->name_fa;
             $createdAt = nice_date($topic->created_at);
             $list->makeRow(
-                $list->makeImageColumn($topic->creator->avatar_url, $topic->creator->full_name),
+                $list->makeImageColumn($topic->creator->avatar_image_url, $topic->creator->full_name),
                 $list->makeTitleSubtitleColumn($topic->title, $communityName.' , '.$createdAt),
                 $list->makeButtonColumn($topic->status->toPersian(), $topic->status->toIcon(), $topic->status->color(), route('support.topic.screen', $topic->id)),
                 $list->makeScoreColumn(5),

@@ -104,8 +104,8 @@ class ProductsDataMigrator extends Command
             'max_discount_percent' => $product->max_discount_percent,
             'status' => $this->convertWordpressProductStatus($product->status),
             'meta' => json_encode([
-                'banner_url' => $product->banner_url,
-                'catalogue_url' => $product->catalogue_url
+                'banner_url' => isset($product->meta['banner_url']) ? $product->meta['banner_url']['url'] : null,
+                'catalogue_url' => isset($product->meta['catalogue_url']) ? $product->meta['catalogue_url']['url'] : null,
             ]),
             'is_on_sale' => $product->is_on_sale,
             'interviewer_ids' => $product->interviewer_ids,

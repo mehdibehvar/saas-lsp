@@ -19,6 +19,7 @@ namespace App\Modules\OKB\Entities;
 
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\SuperType\Entities\SuperType;
@@ -74,6 +75,10 @@ class OKBTopic extends BaseModel implements HasCoreMedia
         'meta'      => 'array',
     ];
 
+    protected $appends = [
+        'attachment',
+    ];
+
     public static function newFactory()
     {
         return OKBTopicFactory::new();
@@ -124,6 +129,11 @@ class OKBTopic extends BaseModel implements HasCoreMedia
                 return $this->replies->count();
             },
         );
+    }
+
+    protected function getAttachmentAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::SUPPORT);
     }
 
     protected function entityTitle(): Attribute

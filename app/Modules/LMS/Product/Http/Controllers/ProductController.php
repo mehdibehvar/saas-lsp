@@ -250,50 +250,11 @@ class ProductController extends Controller
         return JsonResponse::success('آپلود شد');
     }
 
-    public function uploadIntroVideo(Request $request, Product $product)
-    {
-        $bannerValidator = UploadIntroVideoValidator::validateOrFail($request->all());
-        try {
-
-            if ($request->has('file')) {
-                $banner = json_decode($bannerValidator->get('file'), true);
-                $attachmentBanner = Attachment::createOrUpdate($banner, $bannerValidator->get('title'));
-                $bannerFullUrl = Storage::url($attachmentBanner->url);
-
-                $product->intro_video = ['url' => $bannerFullUrl, 'title' => $bannerValidator->get('title')];
-                $product->save();
-            }
-
-        } catch (Exception $exception) {
-            return JsonResponse::unprocessableEntity($exception->getMessage());
-        }
-
-        return JsonResponse::success('آپلود شد');
-    }
-
     public function setColor(Request $request, Product $product)
     {
         $setColorValidator = SetColorValidator::validateOrFail($request->all());
 
         try {
-//            if ($request->has('icon_single_color')) {
-//                $iconSingleColor = json_decode($setColorValidator->get('icon_single_color'), true);
-//                $attachmentIconSingleColor = Attachment::createOrUpdate($iconSingleColor);
-//                $iconSingleColorFullUrl = Storage::url($attachmentIconSingleColor->url);
-//
-//                $product->icon_single_color = $iconSingleColorFullUrl;
-//                $product->save();
-//            }
-//
-//            if ($request->has('icon_multi_color')) {
-//                $iconMultiColor = json_decode($setColorValidator->get('icon_multi_color'), true);
-//                $attachmentIconMultiColor = Attachment::createOrUpdate($iconMultiColor);
-//                $iconMultiColorFullUrl = Storage::url($attachmentIconMultiColor->url);
-//
-//                $product->icon_multi_color = $iconMultiColorFullUrl;
-//                $product->save();
-//            }
-
             if ($request->has('color')) {
                 $product->color = $setColorValidator->get('color');
                 $product->save();
@@ -354,10 +315,6 @@ class ProductController extends Controller
 
         $seo['title'] = $request->get('seo_title');
         $seo['description'] = $request->get('seo_description');
-        if(empty($meta['intro_video']) && !empty($meta['demo_video_urls'])){
-            $meta['intro_video']['url'] = $meta['demo_video_urls'][0];
-            $meta['intro_video']['title'] = sprintf("معرفی %s", $product->title);
-        }
 
         $product->meta = $meta;
         $product->seo = $seo;

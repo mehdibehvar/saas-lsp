@@ -108,6 +108,10 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'persona_ids'  => 'array',
     ];
 
+    protected $appends = [
+        'main_thumbnail',
+    ];
+
     public function getModuleName(): string
     {
         return 'cms';
@@ -256,11 +260,13 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return Attribute::make(
             get: function () {
-                $mediaThumbnail = $this->getFirstMediaUrl(
-                    MediaCollectionEnum::IMAGE->value
-                );
+                return transform_image($this, MediaCollectionEnum::IMAGE);
+//                $mediaThumbnail = $this->getFirstMediaUrl(
+//                    MediaCollectionEnum::IMAGE->value
+//                );
+//
+//                return $mediaThumbnail ?: $this->thumbnail;
 
-                return $mediaThumbnail ?: $this->thumbnail;
             }
         );
     }

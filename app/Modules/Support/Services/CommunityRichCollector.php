@@ -135,8 +135,8 @@ class CommunityRichCollector extends RichCollector
             ->join('users', 'users.id', '=', 'support_replies.replier_id')
             ->where('support_topics.community_id', '=', $community->id)
             ->where('support_replies.is_verified', '=', 1)
-            ->selectRaw('support_replies.replier_id as user_id, support_replies.is_verified, support_replies.likes, users.avatar_url, users.real_name, users.display_name, count(support_replies.replier_id) as support_replier_count')
-            ->groupBy('support_replies.replier_id', 'support_replies.is_verified', 'support_replies.likes', 'users.avatar_url', 'users.real_name', 'users.display_name')
+            ->selectRaw('support_replies.replier_id as user_id, support_replies.is_verified, support_replies.likes,  users.real_name, users.display_name, count(support_replies.replier_id) as support_replier_count')
+            ->groupBy('support_replies.replier_id', 'support_replies.is_verified', 'support_replies.likes',  'users.real_name', 'users.display_name')
             ->orderByDesc('support_replier_count')
             ->take(5)
             ->get();

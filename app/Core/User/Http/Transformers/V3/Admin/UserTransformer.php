@@ -2,7 +2,9 @@
 
 namespace App\Core\User\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -27,6 +29,10 @@ use App\Transformers\PriceTransformer;
 
 class UserTransformer extends BaseTransformer
 {
+    protected array $additionalFields = [
+        'avatar_image_url',
+    ];
+
     protected array $availableIncludes = [
 		'employee',
 		'products',
@@ -232,6 +238,12 @@ class UserTransformer extends BaseTransformer
         $tasks = $user->tasks;
 
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
+    }
+
+
+    public function addAvatarImageUrl(User $user): string
+    {
+        return $user->avatar_image_url;
     }
 
 }

@@ -13,7 +13,7 @@
 
                     <div class="col-xl-6">
                         <div class="input">
-                            <input type="text" name="title" value="{{ $course->payload['intro_video_title'] ?? '' }}">
+                            <input type="text" name="title" value="{{ get_media_title($course->intro_video) }}">
                             <label>عنوان</label>
                         </div>
                     </div>
@@ -29,14 +29,14 @@
                         <button type="submit" class="btn-primary px-5 w-100 sm">آپلود ویدیو معرفی</button>
                     </div>
 
-                    @if(isset($course->payload['intro_video']) && $course->payload['intro_video'])
+                    @if(get_media_url($course->intro_video) !== '')
                         <div class="col-md-1">
                             <a class="btn-success w-100 sm" target="_blank"
-                               href="{{ $course->payload['intro_video'] }}">دانلود</a>
+                               href="{{ get_media_url($course->intro_video) }}">دانلود</a>
                         </div>
                         <div>
                             <video controls class="img-fluid" width="100%" height="100%"
-                                   src="{{ $course->payload['intro_video'] }}" type="video/mp4"></video>
+                                   src="{{ get_media_url($course->intro_video) }}" type="video/mp4"></video>
                         </div>
                     @else
                         <div class="col-md-1">

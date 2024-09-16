@@ -68,11 +68,6 @@ class PresentTopicController
 
         $userCanEditTopics = has_min_access(RoleLevel::Editor, 'support', $user);
 
-        $topic->attachment_url = $topic->getFirstMediaUrl(MediaCollectionEnum::SUPPORT->value);
-        $topic->replies->map(static function ($reply): void {
-            $reply->attachment_url = $reply->getFirstMediaUrl(MediaCollectionEnum::SUPPORT->value);
-        });
-
         if (!$userCanEditTopics) {
             return WebResponse::view(
                 'modules.support.topic.screen',

@@ -108,7 +108,7 @@ class ProductsResource extends JsonResource
             'main_teacher'            => null !== $this->main_teacher ? (new UserResourceCollection($this->main_teacher)) : [],
             'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
             'campaign_data' => $campaignData,
-            'banner_url' => $this->banner_url,
+//            'banner_url' => $this->banner_url,
             'custom_landing' => $this->custom_landing,
             'intro_video' => transform_video($this->resource, MediaCollectionEnum::VIDEO),
             'banner' => transform_image($this->resource,MediaCollectionEnum::BANNER),

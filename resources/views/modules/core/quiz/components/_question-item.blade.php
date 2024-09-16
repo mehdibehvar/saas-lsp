@@ -5,9 +5,12 @@
         @endisset
         <div class="d-inline-flex flex-wrap">
             {!! $question->question !!}
-            @if($question->hasAttachment())
+{{--            @if($question->hasAttachment())--}}
+            @if(!empty(get_media_url($question->document)))
                 <span class="me-2">
-                            (<a href="{{ storage_url($question->attachments->first()->url) }}" download="download"
+{{--                            (<a href="{{ storage_url($question->attachments->first()->url) }}" download="download"--}}
+{{--                                class="text-primary fs-14">دانلود فایل ضمیمه</a>)--}}
+                            (<a href="{{ get_media_url($question->document) }}" download="download"
                                 class="text-primary fs-14">دانلود فایل ضمیمه</a>)
                         </span>
             @endif

@@ -4,6 +4,7 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
@@ -56,6 +57,10 @@ class Question extends BaseModel implements HasCoreMedia
         'payload' => 'array',
         'is_survey' => 'boolean',
         'do_shared' => 'boolean',
+    ];
+
+    protected $appends = [
+        'document'
     ];
 
     protected static function newFactory()
@@ -206,5 +211,10 @@ class Question extends BaseModel implements HasCoreMedia
         return Attribute::make(
             get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
+    }
+
+    public function getDocumentAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::DOCUMENT);
     }
 }

@@ -49,7 +49,7 @@
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">کاربر مربوطه</div>
                         <div class="flex-row p-0 align-items-center">
                             <img class="avatar" data-tooltip="{{ $task->username }}"
-                                 src="{{ $task->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
+                                 src="{{ $task->user?->avatar_image_url }}">
                             <span>{{ $task->username }}</span>
                         </div>
                     </div>
@@ -60,7 +60,7 @@
 
                         <div class="flex-row p-0 align-items-center">
                             <img class="avatar" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
-                                 src="{{ $task->owner?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
+                                 src="{{ $task->owner?->avatar_image_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
                             <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>
                         </div>
                     </div>
@@ -72,11 +72,11 @@
                         <div class="flex-row p-0 align-items-center">
                             @if(!is_null($task->creator))
                                 <img class="avatar" data-tooltip="{{ $task->creator->display_name }}"
-                                     src="{{ $task->creator->avatar_url }}">
+                                     src="{{ $task->creator->avatar_image_url }}">
                                 <span>{{ $task->creator->display_name }}</span>
                             @else
                                 <img class="avatar" data-tooltip="{{ config('user.system_name') }}"
-                                     src="{{ Vite::asset(config('workflow.default_avatar_url')) }}">
+                                     src="{{ get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::WORKFLOW_AVATARWORKFLOW_CREATOR_AVATAR) }}">
                                 {{ config('user.system_name') }}
                             @endif
                         </div>

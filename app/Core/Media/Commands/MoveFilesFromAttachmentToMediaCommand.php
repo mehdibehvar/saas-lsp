@@ -131,69 +131,69 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             $lmsProductMeta = $lmsProduct->meta;
 
             // Catalogue
-            if (!empty($lmsProduct->catalogue_url) && !isset($lmsProductMeta['media_id']['catalogue'])) {
+            if (isset($lmsProduct->meta['catalogue_url']) && !empty($lmsProduct->meta['catalogue_url']) && !isset($lmsProductMeta['media_id']['catalogue'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->catalogue_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
 
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $this->getValidFullUrl($lmsProduct->catalogue_url),
-                    title: $lmsProduct->catalogue_url_title,
+                    url: $this->getValidFullUrl($lmsProduct->meta['catalogue_url']['url']),
+                    title: $lmsProduct->meta['catalogue_url']['title'] ?? '',
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::DOCUMENT->value
                 );
             }
 
             // Intro video
-            if (!empty($lmsProduct->intro_video) && !isset($lmsProductMeta['media_id']['intro_video'])) {
+            if (isset($lmsProduct->meta['intro_video']) && !empty($lmsProduct->meta['intro_video']) && !isset($lmsProductMeta['media_id']['intro_video'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->intro_video);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $this->getValidFullUrl($lmsProduct->intro_video),
-                    title: $lmsProduct->intro_video_title,
+                    url: $this->getValidFullUrl($lmsProduct->meta['intro_video']['url']),
+                    title: $lmsProduct->meta['intro_video']['title'] ?? '',
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::VIDEO->value
                 );
             }
 
             // Banner
-            if (!empty($lmsProduct->banner_url) && !isset($lmsProductMeta['media_id']['banner'])) {
+            if (isset($lmsProduct->meta['banner_url']) && !empty($lmsProduct->meta['banner_url']) && !isset($lmsProductMeta['media_id']['banner'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->banner_url);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $this->getValidFullUrl($lmsProduct->banner_url),
-                    title: $lmsProduct->banner_url_title,
+                    url: $this->getValidFullUrl($lmsProduct->meta['banner_url']['url']),
+                    title: $lmsProduct->meta['banner_url']['title'] ?? '',
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::BANNER->value
                 );
             }
 
             // Icon single color
-            if (!empty($lmsProduct->icon_single_color) && !isset($lmsProductMeta['media_id']['icon_single_color'])) {
+            if (isset($lmsProduct->meta['icon_single_color']) && !isset($lmsProductMeta['media_id']['icon_single_color'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->icon_single_color);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $this->getValidFullUrl($lmsProduct->icon_single_color),
+                    url: $this->getValidFullUrl($lmsProduct->meta['icon_single_color']),
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::ICON->value
                 );
             }
 
             // Icon multi color
-            if (!empty($lmsProduct->icon_multi_color) && !isset($lmsProductMeta['media_id']['icon_multi_color'])) {
+            if (isset($lmsProduct->meta['icon_multi_color']) && !isset($lmsProductMeta['media_id']['icon_multi_color'])) {
 //                $fileSize = $this->getFileSizeFromUrl($lmsProduct->icon_multi_color);
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
                 $attachments[] = new MoveAttachmentCommandDTO(
-                    url: $this->getValidFullUrl($lmsProduct->icon_multi_color),
+                    url: $this->getValidFullUrl($lmsProduct->meta['icon_multi_color']),
                     userId: $lmsProduct->creator_id,
                     collectionName: MediaCollectionEnum::ICON_MULTIPLE_COLOR->value
                 );

@@ -1,4 +1,4 @@
-<img class="avatar lg" src="{{ $user?->avatar_url  }}"
+<img class="avatar lg" src="{{ $user?->avatar_image_url  }}"
      data-tooltip=" آیدی کاربر: {{ $user?->id }}">
 <div class="list-col md">
                 <span class="title">{{ $user?->real_name ?? $user?->display_ame }}

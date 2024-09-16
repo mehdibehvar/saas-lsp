@@ -66,12 +66,6 @@ class CommunityTransformer extends BaseTransformer
 
     public function addIcon(Community $community): array|Collection
     {
-        $image = $community->getFirstMedia(MediaCollectionEnum::ICON->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(\App\Core\Media\Http\Transformers\V3\Client\ImageTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_image($community, MediaCollectionEnum::ICON);
     }
 }

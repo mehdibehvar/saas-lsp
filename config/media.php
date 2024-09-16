@@ -54,5 +54,20 @@ return [
         'svg' => [
             'enable' => env('MEDIA_CLEANER_SVG_ENABLE', true),
         ],
-    ]
+    ],
+
+    'default_replacements' => [
+        'avatar' => env('MEDIA_DEFAULT_REPLACEMENT_AVATAR', 'resources/assets/img/gravatar.jpeg'),
+        'workflow_avatar' => env('MEDIA_DEFAULT_REPLACEMENT_WORKFLOW_AVATAR', 'resources/assets/img/7l-robot-light.png'),
+        'logo' => env('MEDIA_DEFAULT_REPLACEMENT_LOGO', 'images/default-logo.png'),
+        'cover' => env('MEDIA_DEFAULT_REPLACEMENT_COVER', 'images/default-cover.png'),
+        'default' => env('MEDIA_DEFAULT_REPLACEMENT_DEFAULT', 'images/default.png'),
+        'icon_single_color' => env('MEDIA_DEFAULT_REPLACEMENT_ICON_SINGLE_COLOR', 'images/default-icon-single-color.png'),
+        'icon_multiple_color' => env('MEDIA_DEFAULT_REPLACEMENT_ICON_MULTIPLE_COLOR', 'resources/assets/img/product-icon.svg'),
+        'community_icon' => env('MEDIA_DEFAULT_REPLACEMENT_COMMUNITY_ICON', 'images/default-community-icon.png'),
+        'course_banner' => env('MEDIA_DEFAULT_REPLACEMENT_COURSE_BANNER', 'images/default-course-banner.png'),
+        'banner' => env('MEDIA_DEFAULT_REPLACEMENT_BANNER', 'resources/assets/img/thumbnail.png'),
+        'gallery' => env('MEDIA_DEFAULT_REPLACEMENT_GALLERY', 'images/default-gallery.png'),
+        'attachment' => env('MEDIA_DEFAULT_REPLACEMENT_ATTACHMENT', 'images/default-attachment.png'),
+    ],
 ];

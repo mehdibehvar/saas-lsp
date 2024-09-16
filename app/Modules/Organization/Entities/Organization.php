@@ -2,6 +2,9 @@
 
 namespace App\Modules\Organization\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
@@ -41,9 +44,9 @@ use App\Modules\Organization\Database\Factories\OrganizationFactory;
  * @property-read  MorphTo $users
  * @property-read  HasMany $resources
  */
-class Organization extends BaseModel
+class Organization extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, SoftDeletes;
+    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia;
 
     protected $table = 'org_organizations';
 
@@ -53,6 +56,10 @@ class Organization extends BaseModel
         'supervisors_id' => 'array',
         'size' => OrganizationSize::class,
         'type' => OrganizationType::class,
+    ];
+
+    protected $appends = [
+        'logo'
     ];
 
     protected static function newFactory()
@@ -78,5 +85,10 @@ class Organization extends BaseModel
     public function users(): MorphToMany
     {
         return $this->morphedByMany(User::class, 'entity', 'org_organization_resources');
+    }
+
+    public function getLogoAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::LOGO);
     }
 }

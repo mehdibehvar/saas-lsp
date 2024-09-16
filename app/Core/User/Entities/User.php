@@ -28,6 +28,7 @@ use App\Core\Location\Entities\Address;
 use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Enums\MediaDefaultReplacementEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Notify\Traits\Notifiable;
@@ -580,13 +581,6 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         return $this;
     }
 
-    public function addProfileImage(Attachment $attachment): self
-    {
-        $this->attributes['avatar_url'] = Storage::url($attachment->url);
-
-        return $this;
-    }
-
     // Accessors
     public function getPositionAttribute()
     {
@@ -614,16 +608,6 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         }
 
         return ($hasAvatar) ? $this->attributes['avatar_url'] : Gravatar::get($this->attributes['email']);
-    }
-
-    public function getAvatarLgUrlAttribute()
-    {
-        $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::AVATAR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($mediaAvatar) {
-            return $mediaAvatar;
-        }
-
-        return str_replace('s=80', 's=580', $this->getAvatarUrlAttribute());
     }
 
     public function setOtpAttribute(int $otp): void
@@ -791,6 +775,16 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         return Attribute::make(
             get: fn ($value) => $this->meta['email_verified'] ?? false,
         );
+    }
+
+    protected function getAvatarImageAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::AVATAR);
+    }
+
+    protected function getAvatarImageUrlAttribute(): string
+    {
+        return get_media_url($this->avatar_image, get_default_media(MediaDefaultReplacementEnum::AVATAR));
     }
 
     protected static function newFactory()

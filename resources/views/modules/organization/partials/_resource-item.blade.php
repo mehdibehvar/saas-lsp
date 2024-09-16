@@ -2,7 +2,7 @@
     <div class="content">
         <div class="scrollable">
             @if($resource->entity instanceof \App\Core\User\Entities\User)
-                <img class="avatar lg" src="{{ $resource->entity->avatar_url }}"
+                <img class="avatar lg" src="{{ $resource->entity->avatar_image_url }}"
                      alt="{{ $resource->entity->real_name }}">
                 <div class="list-col full">
                     <small class="subtitle">{{ $resource->entity->display_name }}</small>

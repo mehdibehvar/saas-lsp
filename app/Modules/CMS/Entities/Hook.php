@@ -57,6 +57,10 @@ class Hook extends BaseModel implements HasCoreMedia
         'views'  => 'int',
     ];
 
+    protected $appends = [
+        'banner',
+        'file'
+    ];
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
@@ -64,21 +68,12 @@ class Hook extends BaseModel implements HasCoreMedia
 
     public function getBannerDownloadLinkAttribute(): string
     {
-        return Storage::url($this->attributes['banner']);
-    }
-
-    public function getBannerAttribute(): string
-    {
-        $mediaBanner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value);
-        if ($mediaBanner){
-            return $mediaBanner;
-        }
-        return Storage::url($this->attributes['banner']);
+        return get_media_url($this->banner);
     }
 
     public function getFileDownloadLinkAttribute(): string
     {
-        return Storage::url($this->attributes['file']);
+        return get_media_url($this->file);
     }
 
     public function getFileDownloadCountAttribute(): int
@@ -160,6 +155,16 @@ class Hook extends BaseModel implements HasCoreMedia
                 ;
             })
         ;
+    }
+
+    protected function getFileAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::ATTACHMENT);
+    }
+
+    protected function getBannerAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::BANNER);
     }
 
     protected static function newFactory()

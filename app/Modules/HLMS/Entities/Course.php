@@ -18,6 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\HLMS\Entities;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
@@ -54,11 +57,12 @@ use Illuminate\Support\Facades\Vite;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Course extends BaseModel
+class Course extends BaseModel implements HasCoreMedia
 {
     use HasEnrollment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'hlms_courses';
 
@@ -70,6 +74,13 @@ class Course extends BaseModel
         'teachers'      => 'array',
         'payload'       => 'array',
         'status'        => CourseStatus::class,
+    ];
+
+    protected $appends = [
+        'icon_single_color',
+        'icon_multi_color',
+        'banner',
+        'catalogue'
     ];
 
     public static function getForSelect(?string $searchKey = null)
@@ -97,11 +108,6 @@ class Course extends BaseModel
             'modules.hlms.course.partials._course-content',
             compact('course', 'currentModuleId', 'currentLessonId', 'currentSectionId')
         );
-    }
-
-    public function getIconAttribute()
-    {
-        return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/hlms/default-icon.svg');
     }
 
     public function getTotalSectionsCount()
@@ -254,6 +260,26 @@ class Course extends BaseModel
                 ;
             })
         ;
+    }
+
+    public function getIconSingleColorAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::ICON);
+    }
+
+    public function getIconMultiColorAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR);
+    }
+
+    public function getBannerAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::BANNER);
+    }
+
+    public function getCatalogueAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::DOCUMENT);
     }
 
     protected static function newFactory()

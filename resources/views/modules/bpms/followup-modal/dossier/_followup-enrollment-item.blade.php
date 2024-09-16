@@ -4,14 +4,14 @@
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
                 <img class="avatar ms-2" data-tooltip="{{ $enrollment->user->display_name }}"
-                     src="{{ $enrollment->user->avatar_url }}">
+                     src="{{ $enrollment->user->avatar_image_url }}">
             </div>
             <div class="list-col">
                 <span class="title">اقدامات کاربر</span>
                 <small style="white-space: nowrap;overflow: hidden;"
                        class="subtitle">{{ $enrollment->entity->title ?? $enrollment->entity->name_fa }}</small>
             </div>
-            <img src="{{ $enrollment->entity->icon }}" class="separator">
+            <img src="{{ get_media_url($enrollment->entity->icon_single_color) }}" class="separator">
             <div class="list-col lg">
                 <p class="subtitle fa-number">
                     در {{ nice_date($enrollment->created_at) }} با

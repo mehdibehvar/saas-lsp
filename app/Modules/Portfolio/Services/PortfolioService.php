@@ -129,11 +129,6 @@ class PortfolioService
         }
 
         $data = $this->prepare($portfolio);
-        $thumbnail = $this->saveThumbnail($portfolio);
-        $mainVideo = $this->saveMainVideo($portfolio);
-
-        $data['thumbnail_uri'] = $thumbnail?->url ?? $portfolio->thumbnail_uri;
-        $data['video_uri'] = $mainVideo?->url ?? $portfolio->video_uri;
 
         return $this->portfolioRepository->update($data, $portfolio->id);
     }

@@ -82,8 +82,6 @@ use Illuminate\Support\Facades\Vite;
  * @property int max_discount_percent
  * @property ProductStatus status
  * @property int demo_items
- * @property string banner_url
- * @property string catalogue_url
  * @property bool is_on_sale
  * @property bool dont_list
  * @property array interviewer_ids
@@ -167,11 +165,11 @@ class Product extends BaseModel implements HasCoreMedia
 
     protected $appends = [
         'attachment_duration_sum',
-        'banner_url',
         'icon_single_color',
         'icon_multi_color',
         'banner',
         'catalogue',
+        'intro_video',
     ];
 
     protected $fillable = [
@@ -180,7 +178,7 @@ class Product extends BaseModel implements HasCoreMedia
         'sale_starts_at', 'access_type', 'category_id', 'pre_reqs', 'cycle_days',
         'tags', 'gift_products', 'estimated_time', 'meta',
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
-        'banner_url', 'catalogue_url', 'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
+        'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
     ];
@@ -361,87 +359,6 @@ class Product extends BaseModel implements HasCoreMedia
         return User::whereIn('id', $this->interviewer_ids ?? [])->get();
     }
 
-    public function setBannerUrlAttribute($value): void
-    {
-        $meta               = $this->meta;
-        $meta['banner_url'] = $value;
-        $this->meta         = $meta;
-    }
-
-    public function getBannerUrlAttribute(): string
-    {
-        $banner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value);
-        if ($banner) {
-            return $banner;
-        }
-
-        return $this->meta['banner_url']['url'] ?? '';
-    }
-
-    public function getBannerUrlTitleAttribute(): string
-    {
-        $banner = $this->getFirstMedia(MediaCollectionEnum::BANNER->value);
-        if ($banner) {
-            return $banner['title'] ?? '';
-        }
-
-        return $this->meta['banner_url']['title'] ?? '';
-    }
-
-    public function setCatalogueUrlAttribute($value): void
-    {
-        $meta                  = $this->meta;
-        $meta['catalogue_url'] = $value;
-        $this->meta            = $meta;
-    }
-
-    public function getCatalogueUrlAttribute(): string
-    {
-        $catalogue = $this->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
-        if ($catalogue) {
-            return $catalogue;
-        }
-
-        return $this->meta['catalogue_url']['url'] ?? '';
-    }
-
-    public function getCatalogueUrlTitleAttribute(): string
-    {
-        $catalogue = $this->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
-        if ($catalogue) {
-            return $catalogue['title'] ?? '';
-        }
-
-        return $this->meta['catalogue_url']['title'] ?? '';
-    }
-
-    public function setIntroVideoAttribute($value): void
-    {
-        $meta                = $this->meta;
-        $meta['intro_video'] = $value;
-        $this->meta          = $meta;
-    }
-
-    public function getIntroVideoAttribute(): string
-    {
-        $video = $this->getFirstMediaUrl(MediaCollectionEnum::VIDEO->value);
-        if ($video) {
-            return $video;
-        }
-
-        return $this->meta['intro_video']['url'] ?? '';
-    }
-
-    public function getIntroVideoTitleAttribute(): string
-    {
-        $video = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-        if ($video) {
-            return $video['title'] ?? '';
-        }
-
-        return $this->meta['intro_video']['title'] ?? '';
-    }
-
     public function setColorAttribute($value): void
     {
         $meta          = $this->meta;
@@ -454,50 +371,6 @@ class Product extends BaseModel implements HasCoreMedia
         return $this->meta['color'] ?? '';
     }
 
-    public function getIconAttribute()
-    {
-        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        if ($icon) {
-            return $icon;
-        }
-
-        return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/lms/default-icon.svg');
-    }
-
-    public function setIconSingleColorAttribute($value): void
-    {
-        $meta                      = $this->meta;
-        $meta['icon_single_color'] = $value;
-        $this->meta                = $meta;
-    }
-
-//    public function getIconSingleColorAttribute(): string
-//    {
-//        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-//        if ($icon) {
-//            return $icon;
-//        }
-//
-//        return $this->meta['icon_single_color'] ?? '';
-//    }
-
-    public function setIconMultiColorAttribute($value): void
-    {
-        $meta                     = $this->meta;
-        $meta['icon_multi_color'] = $value;
-        $this->meta               = $meta;
-    }
-
-//    public function getIconMultiColorAttribute(): string
-//    {
-//        $icon = $this->getFirstMediaUrl(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-//        if ($icon) {
-//            return $icon;
-//        }
-//
-//        return $this->meta['icon_multi_color'] ?? '';
-//    }
-//
     public function getSubscribersCountAttribute(): int
     {
         return 0;
@@ -770,6 +643,11 @@ class Product extends BaseModel implements HasCoreMedia
     public function getCatalogueAttribute(): array
     {
         return transform_media($this, MediaCollectionEnum::DOCUMENT);
+    }
+
+    public function getIntroVideoAttribute(): array
+    {
+        return transform_video($this, MediaCollectionEnum::VIDEO);
     }
 
     public function getModuleName(): string

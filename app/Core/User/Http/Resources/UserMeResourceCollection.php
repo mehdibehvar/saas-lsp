@@ -34,7 +34,6 @@ class UserMeResourceCollection extends JsonResource
             'birth_date' => $this->birth_date,
             'city' => $this->city,
             'activation_key' => $this->activation_key,
-            'avatar_url' => $this->avatar_url,
             'avatar' => transform_image($this->resource, MediaCollectionEnum::AVATAR),
             'meta' => $this->meta,
             'payment_count' => $this->payment_count,

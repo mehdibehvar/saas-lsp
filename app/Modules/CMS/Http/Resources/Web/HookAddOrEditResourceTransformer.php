@@ -38,7 +38,8 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
     {
         return [
             'hook'                => $this->hook(),
-            'attachments'         => $this->attachments(),
+//            'attachments'         => $this->attachments(),
+            'media'               => $this->media(),
             'personas'            => $this->personas,
             'categories'          => $this->categories,
             'tags'                => $this->tags,
@@ -89,14 +90,11 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
         $hook                = $this->resource;
         $hook->term_ids      = $hook->terms->pluck('id')->all();
         $hook->landing_url   = UrlParser::parse($hook, setting('hook_url_variabled'));
-        $hook->file = $hook->getFirstMediaUrl(MediaCollectionEnum::ATTACHMENT->value);
-        $hook->banner = $hook->getFirstMediaUrl(MediaCollectionEnum::BANNER->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
-
 
         return $hook;
     }
 
-    private function attachments(): array
+    private function media(): array
     {
         if (!$this->resource->id) {
             return [];
@@ -106,8 +104,10 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
         $hook = $this->resource;
 
         return [
-            'file'   => $hook->attachments()->whereJsonContains('payload->type', 'file')->first(),
-            'banner' => $hook->attachments()->whereJsonContains('payload->type', 'banner')->first(),
+            'file' => transform_media($hook, MediaCollectionEnum::ATTACHMENT),
+            'banner' => transform_image($hook, MediaCollectionEnum::BANNER)
+//            'file'   => $hook->attachments()->whereJsonContains('payload->type', 'file')->first(),
+//            'banner' => $hook->attachments()->whereJsonContains('payload->type', 'banner')->first(),
         ];
     }
 }

@@ -48,7 +48,7 @@ class QuizManagerTransformer extends BaseResourceTransformer
     {
         $media = null;
         if ($this->entity) {
-            $media = $this->entity->getFirstMedia(MediaCollectionEnum::VIDEO->value);
+            $media = transform_video($this->entity, MediaCollectionEnum::VIDEO);
         }
 
         return $media;

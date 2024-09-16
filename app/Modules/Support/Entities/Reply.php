@@ -3,6 +3,7 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use Illuminate\Support\Carbon;
@@ -48,6 +49,10 @@ class Reply extends BaseModel implements HasCoreMedia
 
     protected $casts = [
         'likes_log' => LikesLogCast::class,
+    ];
+
+    protected $appends = [
+        'attachment'
     ];
 
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
@@ -142,6 +147,10 @@ class Reply extends BaseModel implements HasCoreMedia
         return true;
     }
 
+    protected function getAttachmentAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::SUPPORT);
+    }
 
     protected function content(): Attribute
     {

@@ -239,12 +239,6 @@ class UserTransformer extends BaseTransformer
 
     public function addAvatar(User $user): array|Collection
     {
-        $image = $user->getFirstMedia(MediaCollectionEnum::AVATAR->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(ImageTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_image($user, MediaCollectionEnum::AVATAR);
     }
 }

@@ -22,6 +22,7 @@ use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Entities\Attribute as AttributeEntity;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Brand\Entities\Brand;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Term\Entities\HasTerm;
@@ -68,6 +69,11 @@ class Portfolio extends BaseModel implements HasCoreMedia
         'progress_percent' => 'int',
     ];
 
+    protected $appends = [
+        'thumbnail',
+        'video',
+    ];
+
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
@@ -80,4 +86,13 @@ class Portfolio extends BaseModel implements HasCoreMedia
         ])->wherePivot('template', AttributeTemplate::Attribute->value);
     }
 
+    public function getThumbnailAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::IMAGE);
+    }
+
+    public function getVideoAttribute(): array
+    {
+        return transform_video($this, MediaCollectionEnum::VIDEO);
+    }
 }

@@ -298,7 +298,7 @@
                     </div>
                 </section>
             </form>
-            <section class="collapse @if (!is_null($transformer['post']->thumbnail)) collapsed @endif">
+            <section class="collapse @if (!empty($transformer['post']->main_thumbnail)) collapsed @endif">
                 <div class="header">
                     <span class="title">تصویر شاخص</span>
                     <span class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"

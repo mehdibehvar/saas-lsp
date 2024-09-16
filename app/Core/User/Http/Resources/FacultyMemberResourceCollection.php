@@ -74,12 +74,6 @@ class FacultyMemberResourceCollection extends JsonResource
 
     private function getCommunities($products)
     {
-        return $products->pluck('community')->unique('id')->filter(function ($community) {
-            if ($community != null) {
-//                $community->icon_image = Storage::url($community->icon_image);
-                $community->icon = transform_image($this->resource, MediaCollectionEnum::ICON);
-                return $community;
-            }
-        })->toArray();
+        return $products->pluck('community')->unique('id')->filter()->toArray();
     }
 }

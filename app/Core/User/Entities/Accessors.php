@@ -55,14 +55,6 @@ class Accessors
             return site_url("cv/{$this->user_login}");
     }
 
-    public function getAvatarAttribute()
-    {
-        $custom_avatar = $this->get_meta('u_avatar');
-        if (Validation::is_valid_url($custom_avatar))
-            return $custom_avatar;
-        return get_avatar_url($this->user_email);
-    }
-
     public function getOTPAttribute()
     {
         return $this->user->meta['otp'] ?? null;

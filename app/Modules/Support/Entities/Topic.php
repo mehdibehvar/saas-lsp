@@ -23,6 +23,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -104,6 +105,10 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
 
     protected $dates = [
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
+    ];
+
+    protected $appends = [
+        'attachment',
     ];
 
     // Attributes
@@ -245,6 +250,11 @@ class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
         return Attribute::make(
             get: fn(string $value) => html_anti_xss($value),
         );
+    }
+
+    protected function getAttachmentAttribute(): array
+    {
+        return transform_media($this, MediaCollectionEnum::SUPPORT);
     }
 
     protected static function newFactory()

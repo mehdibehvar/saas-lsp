@@ -73,12 +73,6 @@ class OKBTopicTransformer extends BaseTransformer
 
     public function addVoice(OKBTopic $oKBTopic): array|Collection
     {
-        $voice = $oKBTopic->getFirstMedia(MediaCollectionEnum::AUDIO->value);
-        if (!$voice) {
-            return [];
-        }
-
-        $mediaTransformer = resolve(MediaTransformer::class);
-        return $mediaTransformer->transform($voice);
+        return transform_media($oKBTopic, MediaCollectionEnum::AUDIO);
     }
 }

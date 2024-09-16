@@ -76,13 +76,7 @@ class HookTransformer extends BaseTransformer
 
     public function addBanner(Hook $hook): array|Collection
     {
-        $image = $hook->getFirstMedia(MediaCollectionEnum::BANNER->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(ImageTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_image($hook, MediaCollectionEnum::BANNER);
     }
 
     public function addHookLogo(): ?string

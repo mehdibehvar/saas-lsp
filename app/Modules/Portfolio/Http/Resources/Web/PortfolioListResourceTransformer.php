@@ -56,7 +56,7 @@ class PortfolioListResourceTransformer extends BaseResourceTransformer
             $portfolio->end_date_fa         = to_persian(verta($portfolio->end_date)->format('%d %B Y'));
 
 
-            $portfolio->thumbnail_uri = $portfolio->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
+            $portfolio->thumbnail_uri = get_media_url($portfolio->thumbnail);
         }
 
         return $this->resource;

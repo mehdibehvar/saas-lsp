@@ -45,16 +45,6 @@ class CommunityController
             ->orderByDesc('created_at')
             ->get();
 
-        $communities->map(static function ($community) {
-            $community->icon_image = $community
-                ->getFirstMediaUrl(
-                    MediaCollectionEnum::IMAGES->value,
-                    MediaConversionEnum::SMALL_THUMBNAIL->value
-                );
-
-            return $community;
-        });
-
         return WebResponse::view(
             'modules.support.community.list',
             compact('communities', 'selectCommunities')

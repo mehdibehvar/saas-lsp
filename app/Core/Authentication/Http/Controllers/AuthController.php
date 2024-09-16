@@ -29,7 +29,6 @@ use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\General\Utilities\URLTools;
-use App\Core\User\Services\Avatar\Avatar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -67,7 +66,7 @@ class AuthController
         return JsonResponse::success('');
     }
 
-    public function login(Request $request, Avatar $avatar)
+    public function login(Request $request)
     {
         if (!is_null($request->get('input'))) {
             $request['input'] = number_to_en(trim($request->get('input')));
@@ -89,7 +88,7 @@ class AuthController
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
-        $avatar->setAfterResponse($response->user());
+//        $avatar->setAfterResponse($response->user());
 
         return JsonResponse::success(
             'با موفقیت وارد شدید.',
@@ -100,7 +99,7 @@ class AuthController
         );
     }
 
-    public function register(Request $request, Avatar $avatar)
+    public function register(Request $request)
     {
         // If this condition isn't checked, in case the mobile value is null, it will be changed to an empty string value.
         if (!is_null($request->get('input'))) {
@@ -120,7 +119,7 @@ class AuthController
         } catch (AuthExceptions $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
-        $avatar->setAfterResponse($response->user());
+//        $avatar->setAfterResponse($response->user());
         if ($request->has('from_hook')) {
             $response->user()->update([
                 'meta' => [

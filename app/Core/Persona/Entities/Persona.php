@@ -64,12 +64,8 @@ class Persona extends BaseModel implements HasCoreMedia
     protected function storageImage(): Attribute
     {
         return Attribute::make(
-            get: function (): string {
-                $mediaAvatar = $this->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-                if ($mediaAvatar) {
-                    return $mediaAvatar;
-                }
-                return Storage::url($this->image ?? '');
+            get: function (): array {
+                return transform_image($this, MediaCollectionEnum::IMAGE);
             },
         );
     }

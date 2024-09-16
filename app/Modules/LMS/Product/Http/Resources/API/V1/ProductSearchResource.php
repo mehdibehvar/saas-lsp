@@ -29,7 +29,7 @@ class ProductSearchResource extends JsonResource
             'icon_multi_color' => $this->resource->icon_multi_color,
             'banner' => $this->resource->banner,
             'catalogue' => $this->resource->catalogue,
-            'intro_video' => $this->transformIntroVideo(),
+            'intro_video' => $this->resource->intro_video,
             // with count relation
             'items_count' => $this->resource->published_items_count_without_chapters_and_headings,
             'main_teacher' => $this->resource->mainTeacherFaculty->first(),
@@ -41,16 +41,5 @@ class ProductSearchResource extends JsonResource
         return [
             'success' => true
         ];
-    }
-
-    private function transformIntroVideo(): array
-    {
-        $introVideo = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-        if (!$introVideo) {
-            return [];
-        }
-
-        $videoTransformer = resolve(VideoTransformer::class);
-        return $videoTransformer->transform($introVideo);
     }
 }

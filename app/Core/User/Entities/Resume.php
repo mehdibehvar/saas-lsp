@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Enums\ResumeLevel;
@@ -85,6 +86,11 @@ class Resume extends BaseModel implements HasCoreMedia
         'portfolio'      => 'array',
         'contact_info'   => 'array',
         'social_info'    => 'array',
+    ];
+
+    protected $appends = [
+        'avatar',
+        'banner',
     ];
 
     public static function findByUserId(int $id): ?self
@@ -212,5 +218,15 @@ class Resume extends BaseModel implements HasCoreMedia
                 return $this->social_info['website'] ?? null;
             }
         );
+    }
+
+    public function getAvatarAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::AVATAR);
+    }
+
+    public function getBannerAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::BANNER);
     }
 }

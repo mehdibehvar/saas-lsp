@@ -18,9 +18,10 @@
                 <div class="vote-box d-inline-flex align-items-center">
                     @include('Component::like', ['entity' => $topic, 'route' => safe_route('support.topic.like', $topic->id)])
                 </div>
-                @if($mediaUrl = $topic->getFirstMediaUrl(\App\Core\Media\Enums\MediaCollectionEnum::SUPPORT->value))
+{{--                @if($mediaUrl = $topic->getFirstMediaUrl(\App\Core\Media\Enums\MediaCollectionEnum::SUPPORT->value))--}}
+                @if(get_media_url($topic->attachment) !== '')
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
-                       href="{{ $mediaUrl }}">
+                       href="{{ get_media_url($topic->attachment) }}">
                         <i class="si-paperclip-r"></i>
                         <span>دانلود پیوست</span>
                     </a>
@@ -29,7 +30,7 @@
             <div class="col-lg-4 col-5 me-auto">
                 <div class="badge-info">
                     <div class="avatar">
-                        <img class="avatar" src="{{ $topic->creator->avatar_url }}">
+                        <img class="avatar" src="{{ $topic->creator->avatar_image_url }}">
                         <i class="si-quotes bg-danger"></i>
                     </div>
                     <div class="text">

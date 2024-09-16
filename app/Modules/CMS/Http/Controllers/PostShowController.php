@@ -138,7 +138,7 @@ class PostShowController
 
     public function edit(Request $request, Post $post)
     {
-        $post->load('terms');
+        $post->load('terms', 'media');
 
         $categories = Term::query()
             ->select(['id', 'name_fa', 'type', 'parent_id'])
@@ -157,23 +157,11 @@ class PostShowController
         ;
 
         $podcastVideos = $post
-            ->attachments()
-            ->whereIn('type', [
-                AttachmentType::VIDEO,
-                AttachmentType::AUDIO,
-            ])
-            ->latest()
-            ->get()
+            ->media->where('collection_name', MediaCollectionEnum::MEDIA->value)
         ;
 
         $galleries = $post
-            ->attachments()
-            ->whereIn('type', [
-                AttachmentType::ATTACHMENT,
-                AttachmentType::IMAGE,
-            ])
-            ->latest()
-            ->get()
+            ->media->where('collection_name', MediaCollectionEnum::GALLERY->value)
         ;
 
         $personas = Persona::query()
@@ -213,6 +201,7 @@ class PostShowController
         ;
 
         $transformer = $transformer->transform();
+//        dd($transformer);
 
         return WebResponse::view('modules.cms.post.form-edit', compact('transformer'));
     }

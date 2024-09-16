@@ -50,6 +50,10 @@ class HookTransformer extends BaseTransformer
         'banner',
     ];
 
+    protected array $additionalFields = [
+        'banner'
+    ];
+
     public function includeTerms(Hook $hook): Collection
     {
         $terms = $hook->terms;
@@ -71,10 +75,8 @@ class HookTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
-    public function includeBanner(Hook $hook): Item
+    public function addBanner(Hook $hook): array
     {
-        $image = $hook->getFirstMedia(MediaCollectionEnum::BANNER->value);
-
-        return $this->item($image, new ImageTransformer($this->request), 'banner');
+        return transform_image($hook, MediaCollectionEnum::BANNER);
     }
 }

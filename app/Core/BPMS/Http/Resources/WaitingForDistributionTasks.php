@@ -37,7 +37,7 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
             'id'               => $this->resource->id,
             'username'         => $this->resource->username,
             'mobile'           => $this->resource->mobile,
-            'user_avatar'      => $this->resource?->user?->avatar_url ?? $defaultAvatar,
+            'user_avatar'      => $this->resource?->user?->avatar_image_url,
             'entity_title'     => $this->resource->entity_title,
             'entity_thumbnail' => $this->getEntityThumbnail(),
             'entity_price'     => $this->resource->entity_price ?? '-',
@@ -52,8 +52,9 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
         }
 
         $thumbnail = match ($this->resource->entity_type) {
-            (new Product())->getMorphClass()     => $this->resource->icon_multi_color,
+            (new Product())->getMorphClass()     => get_media_url($this->resource->icon_multi_color),
             (new ShopProduct())->getMorphClass() => $this->resource?->main_image?->attachment?->full_url,
+//            (new Product())->getMorphClass()     => $this->resource->icon_multi_color,
             (new Course())->getMorphClass()      => null,
         };
 

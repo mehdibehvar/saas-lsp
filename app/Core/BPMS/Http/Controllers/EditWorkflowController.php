@@ -66,10 +66,6 @@ class EditWorkflowController
             ])
             ->pluck('name_fa', 'id')->toArray()
         ;
-        $workflow->banner = $workflow->getFirstMediaUrl(
-            MediaCollectionEnum::BANNER->value,
-            MediaConversionEnum::MEDIUM_THUMBNAIL->value
-        );
 
         return WebResponse::view(
             'modules.bpms.workflow.form',

@@ -80,10 +80,6 @@ class OKBTopicController
         $user = Auth::user();
         $topic->load(['replies', 'replies.media', 'entity', 'replies.replier', 'media']);
         $topic->increaseViewsCountByOne();
-        $topic->document = $topic->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
-        $topic->replies->map(static function (OKBReply $reply): void {
-            $reply->document = $reply->getFirstMediaUrl(MediaCollectionEnum::DOCUMENT->value);
-        });
 
         $userCanEditTopics = has_min_access(RoleLevel::Editor, 'okb', $user);
         $relatedTopics     = [];

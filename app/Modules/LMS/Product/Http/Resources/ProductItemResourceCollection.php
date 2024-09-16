@@ -58,30 +58,9 @@ class ProductItemResourceCollection extends JsonResource
         ];
     }
 
-//    private function getMainVideo(): array
-//    {
-//        $mainVideo = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-//        if (!$mainVideo) {
-//            return [];
-//        }
-//
-//        return [
-//            'title'     => $mainVideo->title,
-//            'full_url'  => $mainVideo->getFullUrl(),
-//            'stream_id' => $mainVideo->stream_id,
-//            'duration'  => isset($mainVideo->meta['duration']) ? $mainVideo->meta['duration'] : 0,
-//        ];
-//    }
-
     private function transformMainVideo(): array
     {
-        $mainVideo = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-        if (!$mainVideo) {
-            return [];
-        }
-
-        $videoTransformer = resolve(VideoTransformer::class);
-        return $videoTransformer->transform($mainVideo);
+        return transform_video($this->resource, MediaCollectionEnum::VIDEO);
     }
 
     private function transformOtherAttachments(string ...$type): array

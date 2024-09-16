@@ -59,7 +59,7 @@ templates['users'] = {
       results: data.map((item) => {
         return {
           id: item.id,
-          avatarUrl: item.avatar_url,
+          avatarUrl: item.avatar_image_url,
           displayName: item.display_name,
           mobile: item.mobile,
           email: item.email,

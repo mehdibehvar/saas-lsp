@@ -249,56 +249,26 @@ class ProductTransformer extends BaseTransformer
 
     public function addIntroVideo(Product $product): array|Collection
     {
-        $introVideo = $product->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-        if (!$introVideo) {
-            return [];
-        }
-
-        $videoTransformer = resolve(VideoTransformer::class);
-        return $videoTransformer->transform($introVideo);
+        return transform_video($product, MediaCollectionEnum::VIDEO);
     }
 
     public function addBanner(Product $product): array|Collection
     {
-        $image = $product->getFirstMedia(MediaCollectionEnum::BANNER->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(ImageTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_image($product, MediaCollectionEnum::BANNER);
     }
 
     public function addCatalogue(Product $product): array|Collection
     {
-        $image = $product->getFirstMedia(MediaCollectionEnum::DOCUMENT->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(MediaTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_media($product, MediaCollectionEnum::DOCUMENT);
     }
 
     public function addIconMultiColor(Product $product): array|Collection
     {
-        $image = $product->getFirstMedia(MediaCollectionEnum::ICON_MULTIPLE_COLOR->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(ImageTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_image($product, MediaCollectionEnum::ICON_MULTIPLE_COLOR);
     }
 
     public function addIconSingleColor(Product $product): array|Collection
     {
-        $image = $product->getFirstMedia(MediaCollectionEnum::ICON->value);
-        if (!$image) {
-            return [];
-        }
-
-        $imageTransformer = resolve(ImageTransformer::class);
-        return $imageTransformer->transform($image);
+        return transform_image($product, MediaCollectionEnum::ICON);
     }
 }

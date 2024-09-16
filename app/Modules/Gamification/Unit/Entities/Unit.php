@@ -2,6 +2,7 @@
 
 namespace App\Modules\Gamification\Unit\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
@@ -50,6 +51,8 @@ class Unit extends BaseModel implements HasCoreMedia
         'convert_conditions' => 'array',
         'payload' => 'array',
     ];
+
+    protected $appends = ['icon'];
 
     protected static function newFactory()
     {
@@ -112,6 +115,11 @@ class Unit extends BaseModel implements HasCoreMedia
     public function totalUsedUnits()
     {
         return $this->userUnits()->sum('count');
+    }
+
+    public function getIconAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::LOGO);
     }
 
     public function getModuleName(): string

@@ -21,7 +21,7 @@
                             <div class="col-6 col-lg-3 col-sm-4">
                                 <div class="card-checked px-3">
                                     <p class="text">
-                                        <img src="{{ $unit['icon_url'] }}" alt="{{ $unit['name_fa'] }}">
+                                        <img src="{{ get_media_url($unit['icon']) }}" alt="{{ $unit['name_fa'] }}">
                                         <span class="me-2">{{ $unit['name_fa'] }}</span>
                                     </p>
                                     <input class="hide valid_units"
@@ -38,7 +38,7 @@
                     <div class="input-group">
                         <label>در دسترس چه کاربرانی باشد؟</label>
                         <select name="assignment_conditions[positions][]"
-                          multiple 
+                          multiple
                            class="select2-standard"
                           data-ajax-url="{{ safe_route('hr.position.getForSelect') }}">
                             @isset($badge)

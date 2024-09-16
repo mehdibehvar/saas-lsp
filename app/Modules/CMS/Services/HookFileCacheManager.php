@@ -79,18 +79,16 @@ class HookFileCacheManager
 
     public function fullPath(): string
     {
-        $fileMedia = $this->hook->getFirstMedia(MediaCollectionEnum::ATTACHMENT->value);
-        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, $fileMedia->file_name);
+        $fileMedia = $this->hook->file;
+        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, $fileMedia['file_name']);
     }
 
     private function createCacheDownloadFile(): bool
     {
         $this->makeCacheDirectory();
-//        $hookFileUrl = storage_url($this->hook->file);
-        $hookFileUrl = $this->hook->getFirstMediaUrl(MediaCollectionEnum::ATTACHMENT->value);
         $guzzleClient = new Client();
 
-        $response = $guzzleClient->get($hookFileUrl, [
+        $response = $guzzleClient->get(get_media_url($this->hook->file), [
             'sink' => $this->fullPath(),
         ]);
 

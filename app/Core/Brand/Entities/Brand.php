@@ -19,6 +19,7 @@ namespace App\Core\Brand\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Location\Entities\City;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
@@ -53,6 +54,9 @@ class Brand extends BaseModel implements HasCoreMedia
 
     protected $guarded = [];
 
+    protected $appends = [
+        'logo',
+    ];
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id', 'id');
@@ -71,5 +75,10 @@ class Brand extends BaseModel implements HasCoreMedia
     public function supervisors(): HasMany
     {
         return $this->hasMany(BrandSupervisor::class);
+    }
+
+    public function getLogoAttribute(): array
+    {
+        return transform_image($this, MediaCollectionEnum::LOGO);
     }
 }
