@@ -36,6 +36,15 @@ class PostController extends BaseClientAPIController
         parent::__construct(resolve(PostRepository::class), resolve(PostTransformer::class));
     }
 
+    public function index(Request $request): JsonResponse
+    {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
+        $collection = $this->repository->paginate($request->get('per_page'));
+
+        return $this->response->success($this->transformer->transformMany($collection));
+    }
+
     public function signal(BaseModel|int $model, BaseSignalRequest $request): JsonResponse
     {
         $model = $this->repository->find($model);
