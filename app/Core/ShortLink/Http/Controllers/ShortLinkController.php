@@ -39,13 +39,12 @@ class ShortLinkController
 {
     public function list(Request $request, LinkShortenerManager $manager)
     {
-        $pageSize   = $request->get('p', config('pagination.default_per_page'));
+        $pageSize = $request->get('p', config('pagination.default_per_page'));
         $shortLinks = (new ShortLinkFilter())
             ->search($request->get('s'))
             ->orderByDesc('created_at')
             ->filterTab()
-            ->paginate($pageSize)
-        ;
+            ->paginate($pageSize);
 
         $defaultDomain = DomainUtility::getDefault();
 
@@ -65,17 +64,20 @@ class ShortLinkController
 
     public function createOrUpdate(
         ShortLinkRequest $request,
-        ShortLink $shortLink,
-        LinkShortener $shortener,
-    ) {
-        $user      = Auth::user();
+        ShortLink        $shortLink,
+        LinkShortener    $shortener,
+    )
+    {
+        $user = Auth::user();
+        $validatedData = $request->validated();
 
-        $linkData      = new LinkData($request->get('url'));
-        $linkData->slug = $request->get('slug');
+        $linkData = new LinkData($validatedData['url']);
+        $linkData->slug = $validatedData['slug'];
         $linkData->creatorId = $user->id;
-        $linkData->source = ShortLinkSource::find($request->get('source'));
-        $linkData->domainId = (int) $request->get('domain_id');
-        $linkData->budget = OrNull::intOrNull($request->get('budget'));
+        $linkData->source = ShortLinkSource::find($validatedData['source']);
+        $linkData->domainId = (int)$validatedData['domain_id'];
+        $linkData->budget = OrNull::intOrNull($validatedData['budget']);
+        $linkData->title = $validatedData['title'];
 
         try {
             if ($shortLink->exists) {
@@ -103,7 +105,7 @@ class ShortLinkController
 
     public function getDomainsForSelect(Request $request, LinkShortenerManager $manager)
     {
-        $page      = $request->get('page', 1);
+        $page = $request->get('page', 1);
         $searchKey = $request->get('s', '');
 
         try {

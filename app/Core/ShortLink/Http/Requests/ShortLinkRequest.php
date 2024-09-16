@@ -29,6 +29,7 @@ class ShortLinkRequest extends BaseRequest
             ],
             'domain_id' => 'required|numeric',
             'title' => 'nullable|string|max:150',
+            'budget' => 'nullable|integer',
         ];
     }
 
