@@ -56,7 +56,7 @@
                 <input type="text" name="budget" placeholder="     بودجه به تومان" value="{{ $shortLink->budget ?? '' }}">
             </div>
             <div class="col-8">
-                <input type="text" class="rtl" name="title" placeholder="این لینک برای چی ساخته شده؟" value="">
+                <input type="text" class="rtl" name="title" placeholder="این لینک برای چی ساخته شده؟" value="{{ $shortLink->title ?? '' }}">
             </div>
             <div class="col-sm-2">
                 <button type="submit" class="btn btn-primary w-100">{{ $btnName }}</button>
