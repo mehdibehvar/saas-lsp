@@ -552,7 +552,7 @@ class ProductController extends Controller
 
         $types = Product::query()
             ->select('type', \DB::raw('COUNT(*) as count'))
-            ->where('is_on_sale', 1)
+            ->where('dont_list', false)
             ->groupBy('type')
             ->get()
             ->pluck('type')
