@@ -42,7 +42,7 @@ class RegisterUtmLogs
         }
         $actor = BusinessEventUtil::getActor($event);
         $entity = BusinessEventUtil::getEntity($event);
-        $userAgentInfo = ParseUserAgent::getInfo(request()->header('user-agent'));
+        $userAgentInfo = ParseUserAgent::getInfo(request());
         $utmData = (new UtmLogData($entity, $utm['campaign']))
             ->setUserId($actor?->id)
             ->setSource($utm['source'] ?? null)

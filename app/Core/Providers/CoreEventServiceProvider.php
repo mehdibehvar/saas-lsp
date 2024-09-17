@@ -32,6 +32,8 @@ use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Core\ShortLink\Listeners\ForceUpdateShortLink;
 use App\Core\ShortLink\Listeners\UpdateShortLink;
 use App\Core\User\Entities\User;
+use App\Core\User\Entities\UserLastActivityLog;
+use App\Core\User\Observers\UserLastActivityLogObserver;
 use App\Core\User\Observers\UserObserver;
 use App\Modules\CMS\Events\HookDownloads\HookDownloadCreated;
 use App\Modules\CMS\Events\Hooks\HookCreated;
@@ -100,7 +102,10 @@ class CoreEventServiceProvider extends EventServiceProvider
         User::class => [
             UserObserver::class,
         ],
-        Answer::class => [
+        UserLastActivityLog::class => [
+            UserLastActivityLogObserver::class,
+        ],
+        Answer::class   => [
             AnswerObserver::class,
         ],
         Question::class => [

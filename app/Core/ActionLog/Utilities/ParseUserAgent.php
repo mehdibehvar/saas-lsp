@@ -2,19 +2,24 @@
 
 namespace App\Core\ActionLog\Utilities;
 
+use App\Modules\SalesFlow\Utilities\RequestUserAgent;
+use Illuminate\Http\Request;
 use WhichBrowser\Parser as UserAgent;
 
 class ParseUserAgent
 {
-    // [ArrayShape(['device' => "null|string", 'os' => "null|string", 'browser' => "null|string"])]
-    public static function getInfo(string $userAgent = null): array
+    // [ArrayShape(['device' => "null|string", 'device_type' => "string", 'os' => "null|string", 'browser' => "null|string", 'raw' => "null|string"])]
+    public static function getInfo(Request $request): array
     {
-        $userAgent = new UserAgent($userAgent ?? getallheaders());
+        $userAgent   = $request->userAgent();
+        $parsedAgent = new UserAgent($userAgent ?? getallheaders());
 
         return [
-            'device' => $userAgent->device->type ?? null,
-            'os' => $userAgent->os->name ?? null,
-            'browser' => $userAgent->browser->name ?? null,
+            'device'      => $parsedAgent->device->toArray(),
+            'device_type' => RequestUserAgent::isMobile() ? 'mobile' : 'web',
+            'os'          => $parsedAgent->os->name ?? null,
+            'browser'     => $parsedAgent->browser->name ?? null,
+            'raw'         => $userAgent,
         ];
     }
 }

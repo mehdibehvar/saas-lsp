@@ -107,7 +107,10 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property Carbon       $last_payment_at
  * @property Carbon       $last_enrollment_at
  * @property Carbon       $last_login_at
- * @property Carbon       $created_at_fa
+ * @property Carbon       $last_active_at
+ * @property string       $app_last_device
+ * @property Carbon       $app_last_use_date
+ * @property Carbon       $app_install_date
  * @property Carbon       $created_at
  * @property Carbon       $updated_at
  *
@@ -162,11 +165,12 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     ];
 
     protected $casts = [
-        'user_answer'    => UserAnswers::class,
-        'permissions'    => 'array',
-        'last_active_at' => 'datetime',
-        'created_at'     => 'datetime',
-        'meta'           => 'array',
+        'user_answer'       => UserAnswers::class,
+        'permissions'       => 'array',
+        'last_active_at'    => 'datetime',
+        'created_at'        => 'datetime',
+        'meta'              => 'array',
+        'app_last_device'   => 'array',
     ];
 
     protected $appends = [

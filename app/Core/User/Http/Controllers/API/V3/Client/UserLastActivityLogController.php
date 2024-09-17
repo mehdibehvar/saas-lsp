@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Core\User\Http\Controllers\API\V3\Client;
+
+use App\Core\ActionLog\Utilities\ParseUserAgent;
+use App\Http\Controllers\BaseClientAPIController;
+use App\Core\User\Repositories\UserLastActivityLogRepository;
+use App\Core\User\Http\Transformers\V3\Client\UserLastActivityLogTransformer;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class UserLastActivityLogController extends BaseClientAPIController
+{
+    public function __construct(UserLastActivityLogRepository $repository, UserLastActivityLogTransformer $transformer)
+    {
+        parent::__construct($repository, $transformer);
+    }
+
+    public function store(Request $request): JsonResponse
+    {
+        $model = $this->repository->createIfNotExist([
+            'user_id' => $request->user()->id,
+            'token_id' => $request->user()->currentAccessToken()->id,
+            'ip' => $request->ip(),
+            'app_version' => $request->headers->get('LSPAPP_VERSION') ?? $request->headers->get('LSPAPP_SDK_VERSION'),
+        ], [
+            'user_agent' => ParseUserAgent::getInfo($request),
+        ]);
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+}
