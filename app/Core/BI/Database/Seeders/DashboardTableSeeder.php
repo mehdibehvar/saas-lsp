@@ -61,6 +61,7 @@ class DashboardTableSeeder extends Seeder
         $widgets[] = Widget::query()->where('slug', 'sales-boxes')->first('id')->id;
         $widgets[] = Widget::query()->where('slug', 'sales-chart')->first('id')->id;
         $widgets[] = Widget::query()->where('slug', 'course-sales-chart')->first('id')->id;
+        $widgets[] = Widget::query()->where('slug', 'app-install-boxes')->first('id')->id;
 
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
             'management',
