@@ -1,11 +1,5 @@
 <script setup>
-import {
-  defineComponent,
-  onMounted,
-  ref,
-  defineProps,
-  defineEmits,
-} from 'vue';
+import { defineComponent, onMounted, ref, defineProps, defineEmits } from 'vue';
 import { useToast } from 'vue-toastification';
 import useAttachmentManagement from './useAttachmentManagement';
 import FooterInfo from './FooterInfo.vue';
@@ -41,8 +35,6 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['updateAttachments']);
-
 const fileChoosed = ref(false);
 const vtoast = useToast();
 const uploadUrl = ref('');
@@ -54,6 +46,7 @@ const attachment = ref({
   type: 'main_video',
   collectionName: '',
 });
+const maxFileSize = ref(null);
 const {
   attachments,
   fetchAttachmentsList,
@@ -65,8 +58,13 @@ const {
   props.entityId,
   attachment.value.collectionName,
 );
-const { getUploaderConfig, validation, setValidation } =
-  useGeneralUploader();
+const {
+  getUploaderConfig,
+  validation,
+  setValidation,
+  fileSizes,
+  checkFileSize,
+} = useGeneralUploader();
 const UPLOAD_ERROR_MESSAGE = 'خطایی رخ داده است';
 const FILE_SELECTION_ERROR_MESSAGE = 'فایل را انتخاب کنید.';
 const UPLOAD_SUCCESS_MESSAGE = 'آپلود شد';
@@ -77,28 +75,33 @@ const setFile = (newFile) => {
 };
 
 const handleFileChange = (event) => {
-  setFile(event.target.files[0]);
-  if (!props.hasUploadBtn) {
-    handleUploadFile();
+  const selectedFile = event.target.files[0];
+  const fileSize = selectedFile.size / 1024000;
+  maxFileSize.value =
+    fileSizes.value[attachment.value.collectionName] / 1024000;
+  if (selectedFile && checkFileSize(maxFileSize.value, fileSize)) {
+    setFile(selectedFile);
+    if (!props.hasUploadBtn) {
+      handleUploadFile();
+    }
   }
 };
-const handleChooseFile = (e) => {
+const handleChooseFile = () => {
   if (!attachment.value.title) {
     vtoast.warning(messages.FILL_TITLE_FIRST);
     return;
-  } else {
-    fileInput.value.click();
   }
+  fileInput.value.click();
 };
 const onUploadProgress = (progressEvent) => {
   const { loaded, total } = progressEvent;
-  let percent = Math.floor((loaded * 100) / total);
+  const percent = Math.floor((loaded * 100) / total);
   if (percent <= 100) {
     uploadPercent.value = percent;
   }
 };
 
-const handleUpdateAttachmentsList = async (attachList) => {
+const handleUpdateAttachmentsList = async () => {
   uploadPercent.value = 0;
   vtoast.success(UPLOAD_SUCCESS_MESSAGE);
   fetchAttachmentsList();
@@ -164,7 +167,7 @@ const changeAttachmentType = (type) => {
   setValidation(attachment.value.collectionName);
 };
 
-onMounted(async() => {
+onMounted(async () => {
   await getUploaderConfig();
   fetchAttachmentsList();
   changeAttachmentType('main_video');
@@ -230,9 +233,7 @@ onMounted(async() => {
       />
     </div>
   </div>
-  <VLoading
-    v-if="isLoading"
-  />
+  <VLoading v-if="isLoading" />
   <FooterInfo
     @deleteSingleAttachment="deleteSingleAttachment"
     :currentIdLoading="currentIdLoading"

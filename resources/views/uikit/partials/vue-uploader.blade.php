@@ -25,9 +25,9 @@
                 <details>
                     <summary>View Code</summary>
                     <pre>
-                        &lt;v-uploader 
+                        &lt;v-uploader
                             :simple-uploader="true"
-                            :has-drop-zone="false" 
+                            :has-drop-zone="false"
                             entity-type="cms_hooks"
                             entity-id="13"
                             uploader-text="آپلود لوگو"
@@ -46,7 +46,7 @@
                         @php
                             $unique_id = create_unique_id();
                         @endphp
-                        <v-uploader :simple-uploader="true" :max-file-size="2" unique-id="{{ $unique_id }}" collection-name="support"
+                        <v-uploader :simple-uploader="true"  unique-id="{{ $unique_id }}" collection-name="support"
                             uploader-text="آپلود فایل">
                         </v-uploader>
                         <input type="hidden" name="unique_id" value="{{ $unique_id }}">
@@ -56,9 +56,9 @@
                 <details class="mt-2">
                     <summary>View Code</summary>
                     <pre>
-                        &lt;v-uploader 
+                        &lt;v-uploader
                             :simple-uploader="true"
-                            :has-drop-zone="false" 
+                            :has-drop-zone="false"
                             entity-type="cms_hooks"
                             entity-id="13"
                             uploader-text="آپلود لوگو"
