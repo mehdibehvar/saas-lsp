@@ -12,8 +12,11 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    protected $moduleNamespace = 'App\Modules\AI\Http\Controllers';
+    protected string $moduleNamespace = 'App\Modules\AI\Http\Controllers';
 
+    protected array $mapRoutesModule = [
+        'AI' => ['v3'],
+    ];
     /**
      * Called before routes are registered.
      *
