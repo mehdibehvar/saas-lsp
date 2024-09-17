@@ -19,6 +19,7 @@ namespace App\Modules\CMS\Http\Controllers;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
@@ -52,14 +53,18 @@ class PostShowController
             ->latest()
             ->paginate()
         ;
-        $allPosts = Post::all();
-        $verifiedWithoutThumbnail = $allPosts->filter(function($model){
-            return $model->mainThumbnail == null;
-        });
-        $WithoutThumbnailCount = $verifiedWithoutThumbnail->count();
-        if ($request->filled('status') && $request->get('status') == 'verified-without-thumbnail'){
+        $verifiedWithoutThumbnail = Post::query()
+            ->where('status', '=', PostStatus::Verified)
+            ->whereDoesntHave('media', static function ($query): void {
+                $query->where('collection_name', MediaCollectionEnum::IMAGE->value);
+            })->paginate()
+        ;
+        $WithoutThumbnailCount = $verifiedWithoutThumbnail->total();
+
+        if ($request->filled('status') && 'verified-without-thumbnail' === $request->get('status')) {
             $posts = $verifiedWithoutThumbnail;
         }
+
         $postsCount = Post::query()->groupBy('status')->select('status', DB::raw('count(*) as total'));
         empty($request->get('type')) || null === PostType::tryFrom($request->get('type'))
             ? $postsCount->where('type', '!=', PostType::Page->value)
@@ -191,7 +196,7 @@ class PostShowController
         ;
 
         $postCategories = $post->categories()->count();
-        $postTagsCount = $post->tags()->count();
+        $postTagsCount  = $post->tags()->count();
 
         $transformer = new CMSListResourceTransformer($request, $post);
         $transformer->setCategories($categories)
