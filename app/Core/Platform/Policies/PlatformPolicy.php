@@ -11,7 +11,7 @@ class PlatformPolicy extends Policy
 {
     protected string $module = 'platform';
 
-    public function viewAny(User $user): AccessResponse
+    public function moduleSettings(User $user): AccessResponse
     {
         $currentModule = request('module');
 

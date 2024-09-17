@@ -9,9 +9,14 @@ use App\Core\Platform\Http\Controllers\PlatformController;
 use App\Core\Platform\Http\Controllers\MonitoringController;
 use App\Core\Platform\Http\Controllers\SettingController;
 
-Route::get('core/setting/{module}', [SettingController::class, 'list'])
-    ->can('viewAny', Platform::class)
+Route::get('core/setting/{module}', [SettingController::class, 'moduleSettings'])
+    ->can('moduleSettings', Platform::class)
     ->name('core.setting')
+;
+
+Route::post('core/setting/{module}', [SettingController::class, 'storeModuleSettings'])
+    ->can('moduleSettings', Platform::class)
+    ->name('core.setting.storeModuleSettings')
 ;
 
 Route::middleware('is.god')
@@ -23,8 +28,6 @@ Route::middleware('is.god')
 
         Route::post('store', [SettingController::class, 'store'])
             ->name('store');
-        Route::post('update', [SettingController::class, 'update'])
-            ->name('update');
 
         Route::post('export', [SettingController::class, 'export'])
             ->name('export');

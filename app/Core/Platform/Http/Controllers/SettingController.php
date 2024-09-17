@@ -34,10 +34,11 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
-    public function list(Request $request, $module)
+    public function moduleSettings(Request $request, string $module)
     {
         $settings = Setting::query()
-            ->where('module', $module)->get()
+            ->where('module', $module)
+            ->get()
         ;
         $settings = $settings->groupBy('sub_module');
         $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
@@ -48,41 +49,7 @@ class SettingController extends Controller
         );
     }
 
-    public function management()
-    {
-        $modules      = Platform::all();
-        $settings     = json_encode(Setting::all());
-        $settingTypes = SettingType::cases();
-
-        return WebResponse::view('modules.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
-    }
-
-    public function store(Request $request)
-    {
-        CreateSettingValidator::validateOrFail($request->all());
-
-        $options = null;
-        if (\in_array($request->get('type'), ['radio', 'select', 'checkbox'], true) && !empty($request->get('options'))) {
-            $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
-            foreach ($optionsKeyValues as $optionsKeyValue) {
-                $option              = explode(':', $optionsKeyValue);
-                $options[$option[0]] = $option[1];
-            }
-        }
-
-        $data            = $request->all();
-        $data['options'] = json_encode($options);
-        $data['key']     = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
-        Setting::query()->create($data);
-
-        return JsonResponse::json('تنظیمات با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('core.setting', [
-                'module' => $request->get('module'),
-            ]),
-        ]);
-    }
-
-    public function update(Request $request, DotEnvEditor $dotEnv)
+    public function storeModuleSettings(Request $request, string $module, DotEnvEditor $dotEnv)
     {
         $module = $request->get('module');
         $params = Setting::query()
@@ -130,6 +97,40 @@ class SettingController extends Controller
         }
 
         return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
+    }
+
+    public function management()
+    {
+        $modules      = Platform::all();
+        $settings     = json_encode(Setting::all());
+        $settingTypes = SettingType::cases();
+
+        return WebResponse::view('modules.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
+    }
+
+    public function store(Request $request)
+    {
+        CreateSettingValidator::validateOrFail($request->all());
+
+        $options = null;
+        if (\in_array($request->get('type'), ['radio', 'select', 'checkbox'], true) && !empty($request->get('options'))) {
+            $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
+            foreach ($optionsKeyValues as $optionsKeyValue) {
+                $option              = explode(':', $optionsKeyValue);
+                $options[$option[0]] = $option[1];
+            }
+        }
+
+        $data            = $request->all();
+        $data['options'] = json_encode($options);
+        $data['key']     = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
+        Setting::query()->create($data);
+
+        return JsonResponse::json('تنظیمات با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
+            'backUrl' => route('core.setting', [
+                'module' => $request->get('module'),
+            ]),
+        ]);
     }
 
     public function export(Request $request)
