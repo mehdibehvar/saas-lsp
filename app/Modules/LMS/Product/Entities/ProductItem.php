@@ -1,29 +1,47 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Core\Attachment\Enums\AttachmentType;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Utilities\Lang;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Models\BaseModel;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
-use App\Modules\LMS\QC\Entities\Review;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Support\Carbon;
-use App\Core\General\Utilities\Lang;
-use App\Modules\LMS\QC\Entities\Note;
-use App\Modules\Support\Entities\Topic;
-use App\Models\BaseModel;
-use App\Core\Attachment\Enums\AttachmentType;
-use App\Core\Attachment\Traits\HasAttachment;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modules\LMS\Product\Enums\ProductItemType;
-use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
+use App\Modules\LMS\QC\Entities\Note;
+use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\Support\Entities\Topic;
+use App\Traits\CacheableModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -48,46 +66,68 @@ use Illuminate\Support\Facades\Auth;
  */
 class ProductItem extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia;
+    use CacheableModel;
+    use HasAttachment;
+    use HasFactory;
+    use InteractsWithCoreMedia;
+    use SoftDeletes;
+
+    public const UPDATED_AT = null;
 
     public $table = 'lms_product_items';
 
-    const UPDATED_AT = null;
+    public static array $cacheKey = [
+        'question_count' => [
+            'relatedEntity' => Question::class,
+            'cast'          => 'int',
+        ],
+        'quiz_duration' => [
+            'relatedEntity' => Quiz::class,
+            'cast'          => 'int',
+        ],
+        'duration' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'float',
+        ],
+    ];
 
     protected $dates = ['published_at', 'scheduled_for'];
-    protected $casts = [
-        'type' => ProductItemType::class,
-        'payload' => 'array'
-    ];
-    protected $appends = [
-        'is_published'
-    ];
-    protected $guarded = [];
 
-    protected static function newFactory(): ProductItemFactory
-    {
-        return ProductItemFactory::new();
-    }
+    protected $casts = [
+        'type'    => ProductItemType::class,
+        'payload' => 'array',
+    ];
+
+    protected $appends = [
+        'is_published',
+    ];
+
+    protected $guarded = [];
 
     public static function findWithAllData(int $item_id)
     {
         return self::with([
             'attachments',
-            'topics' => function ($query) {
+            'topics' => static function ($query): void {
                 $query->orderBy('opened_at', 'desc');
-            }
+            },
         ])->find($item_id);
     }
 
-    /*Functions*/
+    // Functions
     public function hasMainVideo(): bool
     {
-        return !is_null($this->getFirstMedia(MediaCollectionEnum::VIDEO->value));
+        return null !== $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
     }
 
     public function attachmentPayload(): array
     {
-        return ['item_id' => $this->getKey(), 'item_type' => $this->type->value, 'item_title' => $this->title, 'product_id' => $this->product_id];
+        return [
+            'item_id'    => $this->getKey(),
+            'item_type'  => $this->type->value,
+            'item_title' => $this->title,
+            'product_id' => $this->product_id,
+        ];
     }
 
     public function typePayload(): string
@@ -102,11 +142,11 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function next(): ?self
     {
-        $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
+        $ignoreTypes = (ProductItemType::Chapter !== $this->type) ?
             [ProductItemType::Chapter, ProductItemType::Heading] :
             [ProductItemType::Heading];
 
-        if ($this->type == ProductItemType::Chapter) {
+        if (ProductItemType::Chapter === $this->type) {
             return self::query()
                 ->where('product_id', $this->product_id)
                 ->whereNotIn('type', $ignoreTypes)
@@ -114,7 +154,8 @@ class ProductItem extends BaseModel implements HasCoreMedia
                 ->whereNotNull('published_at')
                 ->where('order', '>', $this->order)
                 ->orderBy('order')
-                ->first();
+                ->first()
+            ;
         }
 
         return self::query()
@@ -123,16 +164,17 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->whereNotNull('published_at')
             ->where('order', '>', $this->order)
             ->orderBy('order')
-            ->first();
+            ->first()
+        ;
     }
 
     public function prev()
     {
-        $ignoreTypes = ($this->type != ProductItemType::Chapter) ?
+        $ignoreTypes = (ProductItemType::Chapter !== $this->type) ?
             [ProductItemType::Chapter, ProductItemType::Heading] :
             [ProductItemType::Heading];
 
-        if ($this->type == ProductItemType::Chapter) {
+        if (ProductItemType::Chapter === $this->type) {
             return self::query()
                 ->where('product_id', $this->product_id)
                 ->whereNotIn('type', $ignoreTypes)
@@ -140,7 +182,8 @@ class ProductItem extends BaseModel implements HasCoreMedia
                 ->whereNotNull('published_at')
                 ->where('order', '<', $this->order)
                 ->orderByDesc('order')
-                ->first();
+                ->first()
+            ;
         }
 
         return self::query()
@@ -149,18 +192,20 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->whereNotNull('published_at')
             ->where('order', '<', $this->order)
             ->orderByDesc('order')
-            ->first();
+            ->first()
+        ;
     }
 
     public function firstItemOfChapter(): ?self
     {
-        if ($this->type != ProductItemType::Chapter) {
+        if (ProductItemType::Chapter !== $this->type) {
             return self::query()
                 ->where('product_id', $this->product_id)
                 ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
                 ->orderBy('order')
                 ->whereNotNull('published_at')
-                ->first();
+                ->first()
+            ;
         }
 
         $firstItemOfChapter = self::query()
@@ -168,7 +213,8 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->where('parent_id', $this->id)
             ->orderBy('order')
             ->whereNotNull('published_at')
-            ->first();
+            ->first()
+        ;
 
         if (null !== $firstItemOfChapter) {
             return $firstItemOfChapter;
@@ -179,7 +225,8 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderBy('order')
             ->whereNotNull('published_at')
-            ->first();
+            ->first()
+        ;
     }
 
     public function noneVideoAttachments()
@@ -199,35 +246,39 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function togglePublish(): void
     {
-        if (!$this->isPublished() && empty($this->mainVideo()) && $this->type == ProductItemType::Video) {
+        if (!$this->isPublished() && empty($this->mainVideo()) && ProductItemType::Video === $this->type) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
-        if (!$this->isPublished() && $this->type == ProductItemType::Chapter && $this->publishedChildren()->count() <= 0) {
+        if (!$this->isPublished() && ProductItemType::Chapter === $this->type && $this->publishedChildren()->count() <= 0) {
             throw ProductItemApplicationException::canNotPublishChapterWithNoPublishedItems();
         }
 
-        if (
-            !$this->isPublished() &&
-            ($this->type === ProductItemType::Quiz || $this->type === ProductItemType::Kata) &&
-            ! Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
+        if (!$this->isPublished()
+            && (ProductItemType::Quiz === $this->type || ProductItemType::Kata === $this->type)
+            && !Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
         ) {
             throw ProductItemApplicationException::canNotPublishQuizWithNoQuestion();
         }
 
         if ($this->isPublished() && $this->parent && $this->parent->publishedChildren()->whereNot('id', $this->id)->count() <= 0) {
-            $this->parent->update(['published_at' => null]);
+            $this->parent->update([
+                'published_at' => null,
+            ]);
         }
 
         if (!$this->isPublished()) {
             $this->published_at = Carbon::now();
             $this->save();
+
             return;
         }
 
         $this->published_at = null;
-        if ($this->type == ProductItemType::Chapter) {
-            $this->items()->update(['published_at' => null]);
+        if (ProductItemType::Chapter === $this->type) {
+            $this->items()->update([
+                'published_at' => null,
+            ]);
         }
 
         $this->save();
@@ -235,11 +286,11 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function scheduleFor(string $date): void
     {
-        if ($this->type == ProductItemType::Video && empty($this->mainVideo())) {
+        if (ProductItemType::Video === $this->type && empty($this->mainVideo())) {
             throw ProductItemApplicationException::itemDoesNotHaveVideo();
         }
         $scheduleDate = Carbon::parse($date);
-        $now = Carbon::now();
+        $now          = Carbon::now();
         if ($scheduleDate->lte($now)) {
             throw new \RuntimeException('تاریخ انتشار برای آینده نمی تواند از تاریخ گذشته یا امروز باشد');
         }
@@ -249,21 +300,21 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function isChapter()
     {
-        return $this->type == ProductItemType::Chapter;
+        return ProductItemType::Chapter === $this->type;
     }
 
     public function isHeading()
     {
-        return $this->type == ProductItemType::Heading;
+        return ProductItemType::Heading === $this->type;
     }
 
-    public function remove()
+    public function remove(): void
     {
         $this->items()->delete();
         $this->delete();
     }
 
-    public function setGiftsAttribute($value)
+    public function setGiftsAttribute($value): void
     {
         $giftsAsArray = $this->payload ?? [];
         foreach ($value as $newGift => $newGiftId) {
@@ -278,6 +329,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         if (!$this->published_at) {
             return 'نامشخص';
         }
+
         return Lang::toPersian($this->published_at, '%d %B %Y');
     }
 
@@ -286,22 +338,23 @@ class ProductItem extends BaseModel implements HasCoreMedia
         if (!$this->scheduled_for) {
             return 'نامشخص';
         }
+
         return Lang::toPersian($this->scheduled_for, '%d %B %Y');
     }
 
     public function isPublished(): bool
     {
-        return !is_null($this->published_at);
+        return null !== $this->published_at;
     }
 
     public function isScheduled(): bool
     {
-        return !is_null($this->scheduled_for);
+        return null !== $this->scheduled_for;
     }
 
     public function userCompletedChapterItems(int $enrollmentId): int
     {
-        if ($this->type != ProductItemType::Chapter) {
+        if (ProductItemType::Chapter !== $this->type) {
             return 0;
         }
 
@@ -313,17 +366,18 @@ class ProductItem extends BaseModel implements HasCoreMedia
                     '=',
                     'lms_enrollment_logs.product_item_id'
                 )
-                ->where('lms_product_items.parent_id', $this->id)
-                ->whereNotNull('lms_product_items.published_at')
+                    ->where('lms_product_items.parent_id', $this->id)
+                    ->whereNotNull('lms_product_items.published_at')
             )
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('completed_at')
-            ->count();
+            ->count()
+        ;
     }
 
     public function userChapterProgressPercent(int $enrollmentId): int
     {
-        if ($this->type != ProductItemType::Chapter) {
+        if (ProductItemType::Chapter !== $this->type) {
             return 0;
         }
 
@@ -332,21 +386,22 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->where('product_item_id', $this->id)
             ->where('user_id', Auth::id())
             ->first()
-            ?->progress_percent ?? 0;
+            ?->progress_percent ?? 0
+        ;
     }
 
-    /* Accessors */
+    // Accessors
     public function getUriAttribute(): string
     {
-        if ($this->type == ProductItemType::Quiz) {
+        if (ProductItemType::Quiz === $this->type) {
             return "/app/quiz/{$this->id}/welcome";
         }
 
-        if ($this->type == ProductItemType::Kata) {
+        if (ProductItemType::Kata === $this->type) {
             return "/app/kata/{$this->id}/welcome";
         }
 
-        return "/app/product/{$this->product->slug}/item/$this->id";
+        return "/app/product/{$this->product->slug}/item/{$this->id}";
     }
 
     public function getUrlAttribute()
@@ -356,26 +411,26 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function getShortUrlAttribute(): string
     {
-        return site_url("i/$this->id");
+        return site_url("i/{$this->id}");
     }
 
     public function getIsPublishedAttribute()
     {
-        return !is_null($this->published_at);
+        return null !== $this->published_at;
     }
 
     public function getTypeInPersianAttribute(): string
     {
         return match ($this) {
             ProductItemType::Chapter => 'فصل',
-            ProductItemType::Video => 'ویدیو',
+            ProductItemType::Video   => 'ویدیو',
             ProductItemType::Podcast => 'فایل صوتی',
-            ProductItemType::Text => 'متن',
-            ProductItemType::Quiz => 'آزمون',
+            ProductItemType::Text    => 'متن',
+            ProductItemType::Quiz    => 'آزمون',
             ProductItemType::Webinar => 'وبینار',
-            ProductItemType::Kata => 'تمرین',
+            ProductItemType::Kata    => 'تمرین',
             ProductItemType::Heading => 'سرتیتر',
-            default => 'آیتم',
+            default                  => 'آیتم',
         };
     }
 
@@ -393,10 +448,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
             return 0;
         }
 
-        return (int)($payload['attachment_duration_sum'] ?? 0);
+        return (int) ($payload['attachment_duration_sum'] ?? 0);
     }
 
-    /* Relations */
+    // Relations
     public function scopePublished($query)
     {
         return $query->whereNotNull('published_at');
@@ -410,14 +465,16 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function scopeCertification($query)
     {
         return $query->where('type', ProductItemType::Assessment)
-            ->orWhere('type', ProductItemType::Contest);
+            ->orWhere('type', ProductItemType::Contest)
+        ;
     }
 
     public function scopePublishedItems($query, int $productId)
     {
         return $query->where('product_id', $productId)
-            ->whereNotIn('type', [ProductItemType::Chapter,ProductItemType::Heading])
-            ->whereNotNull('published_at');
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->whereNotNull('published_at')
+        ;
     }
 
     public function product(): BelongsTo
@@ -442,25 +499,27 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function items(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id');
+        return $this->hasMany(self::class, 'parent_id');
     }
 
     public function publishedItems(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id')
+        return $this->hasMany(self::class, 'parent_id')
             ->whereNotNull('published_at')
-            ->orderBy('order');
+            ->orderBy('order')
+        ;
     }
 
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(ProductItem::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     public function log(): HasOne
     {
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
-            ->where('user_id', Auth::id());
+            ->where('user_id', Auth::id())
+        ;
     }
 
     public function enrollmentLog(): HasOne
@@ -470,23 +529,29 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function rootItem(): BelongsTo
     {
-        return $this->belongsTo(ProductItem::class, 'root_item');
+        return $this->belongsTo(self::class, 'root_item');
     }
 
     public function children(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id', 'id');
+        return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
     public function publishedChildren(): HasMany
     {
-        return $this->hasMany(ProductItem::class, 'parent_id', 'id')
+        return $this->hasMany(self::class, 'parent_id', 'id')
             ->whereNotNull('published_at')
-            ->orderBy('order');
+            ->orderBy('order')
+        ;
     }
 
     public function getModuleName(): string
     {
         return 'product';
+    }
+
+    protected static function newFactory(): ProductItemFactory
+    {
+        return ProductItemFactory::new();
     }
 }

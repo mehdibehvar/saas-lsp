@@ -30,6 +30,7 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\UtmLog\Entities\UtmLog;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Traits\CacheableModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -68,6 +69,7 @@ use Illuminate\Support\Carbon;
  */
 class Enrollment extends BaseModel
 {
+    use CacheableModel;
     use HasFactory;
     use SoftDeletes;
 
@@ -77,6 +79,17 @@ class Enrollment extends BaseModel
     private const GIFT_SUBSCRIPTION_PERIOD = 1;
 
     public $table = 'lms_enrollments';
+
+    public static array $cacheKey = [
+        'last_seen_item' => [
+            'relatedEntity' => EnrollmentLog::class,
+            'cast'          => 'object',
+        ],
+        'last_completed_item' => [
+            'relatedEntity' => EnrollmentLog::class,
+            'cast'          => 'object',
+        ],
+    ];
 
     protected $guarded = ['id'];
 
@@ -99,7 +112,7 @@ class Enrollment extends BaseModel
     ];
 
     protected $hidden = [
-        'unique_user_id_entity_type_entity_id_md5'
+        'unique_user_id_entity_type_entity_id_md5',
     ];
 
     public static function haveAlreadyEnrolled(HlmsCourse|Product|ProductItem $entity, User $user): bool
@@ -109,7 +122,8 @@ class Enrollment extends BaseModel
             ->where('user_id', $user->getKey())
             ->where('entity_id', $entity->getKey())
             ->where('entity_type', $entity->getMorphClass())
-            ->exists();
+            ->exists()
+        ;
     }
 
     public static function exists(int $userId, int $entityId, $entityType = 'lms_products'): bool

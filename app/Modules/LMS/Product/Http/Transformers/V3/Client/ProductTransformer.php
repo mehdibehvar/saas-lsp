@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -56,12 +56,12 @@ class ProductTransformer extends BaseTransformer
         'mentorFaculty',
         'mainTeacherFaculty',
         'productGifts',
-        'media'
+        'media',
     ];
 
     protected array $defaultWithCounts = [
         'publishedItemsExceptChapterAndHeading',
-        'media'
+        'media',
     ];
 
     protected array $additionalFields = [
@@ -73,7 +73,7 @@ class ProductTransformer extends BaseTransformer
 
     protected array $fieldsTransformer = [
         'attachment_duration_sum' => DurationTransformer::class,
-        'primaryCampaign' => CampaignTransformer::class,
+        'primaryCampaign'         => CampaignTransformer::class,
     ];
 
     public function includePublishedItems(Product $product): Collection
