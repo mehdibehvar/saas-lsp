@@ -42,8 +42,6 @@ use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\SettingModules;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
-use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
-use App\Core\ShortLink\Console\UpdateShortLink;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode;
 use App\Core\User\Services\UserRichCollector;
@@ -110,8 +108,6 @@ class CoreServiceProvider extends ServiceProvider
             UpdateEntityTypeColumns::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
-            UpdateShortLink::class,
-            UpdateHookDownloadFileShortLink::class,
             CheckSmsCodeCommand::class,
             ClientCacheCleanerCommand::class,
         ]);
@@ -140,7 +136,6 @@ class CoreServiceProvider extends ServiceProvider
             'superType'  => 'SuperType/Config/super_type.php',
             'platform'   => 'Platform/Config/config.php',
             'autoAction' => 'AutoAction/Config/autoAction.php',
-            'shortLink'  => 'ShortLink/Config/shortLink.php',
             'streaming'  => 'General/Services/VideoStream/Config/streaming.php',
         ];
         foreach ($configs as $name => $path) {
