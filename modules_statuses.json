@@ -23,5 +23,6 @@
     "Calendar": true,
     "TaskManager": true,
     "Portfolio": true,
-    "Application": true
+    "Application": true,
+    "AI": true
 }
