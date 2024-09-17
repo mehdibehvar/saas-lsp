@@ -204,7 +204,7 @@ const handlePreViewLoading = (status) => {
 onMounted(() => {
   getUploaderConfig();
   if (!props.uniqueId) {
-    if (props.hasPreview) {
+    if (props.hasPreview || props.showDownloadBtn) {
       fetchUploadedFile();
     } else if (props.hasGallerylistrow) {
       fetchAttachmentsList();
