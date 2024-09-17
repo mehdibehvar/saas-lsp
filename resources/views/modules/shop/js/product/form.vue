@@ -489,18 +489,18 @@ const updateShortDescription = (newDescription) => {
                   <label class="my-2 fw-700">گالری</label>
                   <Uploader
                       v-if="actionForm === 'create'"
-                      :has-upload-btn="true"
-                      row-status-text="نمایش"
+                      user-interface="gallery"
                       clear-media="0"
+                      uploader-text="آپلود تصویر/ویدیو جدید"
                       :has-gallerylistrow="true"
                       collection-name="images"
                       :unique-id="uniqueId"
                   />
                   <Uploader
                       v-if="actionForm !== 'create'"
-                      :has-upload-btn="true"
-                      row-status-text="نمایش"
+                      user-interface="gallery"
                       clear-media="0"
+                      uploader-text="آپلود تصویر/ویدیو جدید"
                       :has-gallerylistrow="true"
                       :entity-type="entityType"
                       collection-name="images"
