@@ -6,7 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
                 <div class="tab item active">
@@ -61,49 +61,49 @@
             <div class="content padding tab-content active">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $smsSettings
+                    'settings' => $smsSettings,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $mailSettings
+                    'settings' => $mailSettings,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $notificationSettings
+                    'settings' => $notificationSettings,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $googleRecaptchaV3Setting
+                    'settings' => $googleRecaptchaV3Setting,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $videoStreamingSettings
+                    'settings' => $videoStreamingSettings,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $linkShortenerSettings
+                    'settings' => $linkShortenerSettings,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $sentrySettings
+                    'settings' => $sentrySettings,
                 ])
             </div>
             <div class="content padding tab-content">
                 @include('components._settings-render', [
                     'module' => $module,
-                    'settings' => $clientSettings
+                    'settings' => $clientSettings,
                 ])
             </div>
         </section>
@@ -113,4 +113,3 @@
 @section('footer')
     @include('Script::date-picker')
 @endsection
-

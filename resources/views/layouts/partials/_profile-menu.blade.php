@@ -58,7 +58,7 @@
                 </button>
             </form>
         @endif
-            <button id="logout_btn" class="btn d-flex justify-content-start text-danger">
+            <button  class="logout_btn btn d-flex justify-content-start text-danger">
                 <i class="icon si-sign-out text-danger"></i>
                 خروج از سایت
             </button>

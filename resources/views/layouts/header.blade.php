@@ -8,7 +8,7 @@
     <meta name="description" content="{{ setting('site_description') }}">
     @vite(['resources/assets/css/app.scss',
     'resources/assets/js/jquery.js',
-    'resources/assets/js/app.js'])
+    'resources/assets/js/app.js','resources/assets/js/app/vuejs/themes/default.js'])
     <link rel="dns-prefetch" id="storage_url" href="{{ base_storage_url() }}" />
     <link rel="preconnect" href="{{ base_storage_url() }}" />
     <meta name="_token" content="{{ csrf_token() }}" />

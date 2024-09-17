@@ -6,11 +6,14 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content" id="app">
+    <div class="dash-content">
         <v-loading></v-loading>
         <section>
             <div class="header row d-flex">
-                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2','input_class' => 'start'])
+                @include('Component::search-box', [
+                    'parent_class' => 'col-lg-3 col-sm-1 col-2',
+                    'input_class' => 'start',
+                ])
                 <div class="col-lg-9 col-sm-11 col-10 d-flex">
                     <div class="me-auto">
                         <a href="{{ safe_route('marketing.campaign.add') }}" class="btn-success sm px-5">
@@ -23,7 +26,7 @@
             <div class="content mt-3">
                 <div class="row mx-0">
                     <div class="col overflow-x-scroll px-0">
-                        @foreach($campaigns as $campaign)
+                        @foreach ($campaigns as $campaign)
                             @relativeInclude('partials._campaign-item')
                         @endforeach
                     </div>
@@ -40,10 +43,9 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @include('Script::vue-template')
 @endsection
 
 
 @section('footer')
-    <script src="{{ Vite::asset('resources/assets/js/pages/campaign-list.js')}}" type="module"></script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/campaign-list.js') }}" type="module"></script>
 @endsection

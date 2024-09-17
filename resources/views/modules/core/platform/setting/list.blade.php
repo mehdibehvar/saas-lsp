@@ -2,19 +2,24 @@
 @section('title', 'تنظیمات ماژول ' . $modules[$module] ?? '')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', ['تنظیمات '.($modules[$module] ?? '')])
+        @slot('items', ['تنظیمات ' . ($modules[$module] ?? '')])
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content p-stable" id="app">
+    <div class="dash-content p-stable">
         <section data-jsc="tabs">
             <div class="header p-0 card-info sticky-header">
-                @relativeInclude('partials._setting-tab', ['isActive' => !request()->filled('tab'), 'title' => 'تنظیمات
-                ماژول ' . ($modules[$module] ?? '')])
+                @relativeInclude('partials._setting-tab', [
+                    'isActive' => !request()->filled('tab'),
+                    'title' =>
+                        'تنظیمات
+                                                ماژول ' .
+                        ($modules[$module] ?? ''),
+                ])
                 <x-setting-modules :module="$module" type="tab"></x-setting-modules>
             </div>
-            <div class="tab-content padding {{!request()->filled('tab') || request('tab') =='general'?'active':''}}">
-                @if(!$settings->isEmpty())
+            <div class="tab-content padding {{ !request()->filled('tab') || request('tab') == 'general' ? 'active' : '' }}">
+                @if (!$settings->isEmpty())
                     @relativeInclude('partials._setting-form')
                 @else
                     <p class="alert bg-warning sm">در حال حاضر برای ماژول {{ $modules[$module] ?? '' }} تنظیماتی وجود
@@ -27,11 +32,10 @@
 @endsection
 
 @section('footer')
-    @include('Script::vue-template')
     @include('Script::date-picker')
     <script type="module">
-        $(document).ready(function () {
-            $('textarea.pretty-json').each(function (index, element) {
+        $(document).ready(function() {
+            $('textarea.pretty-json').each(function(index, element) {
                 let ugly = element.value,
                     obj = JSON.parse(ugly),
                     pretty = JSON.stringify(obj, undefined, 4);
@@ -40,4 +44,3 @@
         })
     </script>
 @endsection
-

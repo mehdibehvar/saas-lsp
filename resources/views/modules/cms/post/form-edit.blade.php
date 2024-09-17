@@ -328,7 +328,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::vue-uploader')
     @include('Script::date-picker')
     @include('Script::ckeditor')
     <script type="module" src="{{ Vite::asset('resources/assets/js/pages/cms/form-edit-post.js') }}"></script>

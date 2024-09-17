@@ -66,15 +66,12 @@
                                 </div>
                             </div>
                             <div class="col-12">
-                                <textarea class="mini-editor" name="content" rows="3"
-                                          data-unique_id="{{ $uniqueId }}" placeholder="متن تاپیک"></textarea>
+                                <textarea class="mini-editor" name="content" rows="3" data-unique_id="{{ $uniqueId }}"
+                                    placeholder="متن تاپیک"></textarea>
                             </div>
-                            <div class=" col-md-4 col-4" id="app">
-                                <v-uploader
-                                    :simple-uploader="true"
-                                    unique-id="{{ $uniqueId }}"
-                                    collection-name="support"
-                                    uploader-text="پیوست">
+                            <div class=" col-md-4 col-4">
+                                <v-uploader :simple-uploader="true" unique-id="{{ $uniqueId }}"
+                                    collection-name="support" uploader-text="پیوست">
                                 </v-uploader>
                             </div>
                             <div class="col-4 col-4 me-auto d-flex">

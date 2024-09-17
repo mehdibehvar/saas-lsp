@@ -17,12 +17,11 @@
 </head>
 
 <body class="bg-transparent">
-    <div id="app">
+    <div>
         <v-lottory>
 
         </v-lottory>
     </div>
-    @include('Script::vue-template')
 </body>
 
 </html>

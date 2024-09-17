@@ -8,7 +8,7 @@
                     </div>
                 </div>
             </div>
-            <div id="app">
+            <div>
                 {{-- <v-tab-content gallery-entity-id="1531" gallery-entity-type="cms_posts" content-entity-id="1"
                     content-entity-type="lms_products" disable-tabs="[1]">
                 </v-tab-content> --}}

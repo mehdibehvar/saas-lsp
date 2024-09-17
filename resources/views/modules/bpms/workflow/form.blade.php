@@ -7,7 +7,7 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content" id="app">
+    <div class="dash-content">
         <section data-jsc="tabs">
             @php($tab = request('tab'))
             @relativeInclude('partials._workflow-header')
@@ -26,8 +26,7 @@
     @include('Component::action-modal')
 @endsection
 @push('scripts')
-    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-form.js')}}" type="module"></script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/bpms/bpms-form.js') }}" type="module"></script>
 @endpush
 @section('footer')
-@include('Script::vue-template')
 @endsection

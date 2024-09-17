@@ -40,15 +40,12 @@
     <div class="col-12">
         <textarea name="icon_code" rows="3" placeholder="کد آیکون">{!! $community->icon_code ?? '' !!}</textarea>
     </div>
-    <div id="app" class="col-12">
-        @if($community)
-        <v-uploader
-            :simple-uploader="true"
-            uploader-text="تصویر آیکون"
-            entity-type="{{ $community->getMorphClass() }}"
-            collection-name="icon"
-            :entity-id="{{ $community->id}}">
-        </v-uploader>
+    <div class="col-12">
+        @if ($community)
+            <v-uploader :simple-uploader="true" uploader-text="تصویر آیکون"
+                entity-type="{{ $community->getMorphClass() }}" collection-name="icon"
+                :entity-id="{{ $community->id }}">
+            </v-uploader>
         @endif
 
     </div>

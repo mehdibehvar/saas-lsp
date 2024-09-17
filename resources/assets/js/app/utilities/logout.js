@@ -1,21 +1,5 @@
 import { get } from './httpClient/httpClient';
 import { authApi } from './apiPath';
-const logoutBtn = $('#logout_btn');
-logoutBtn.on('click', async function () {
-  try {
-    const response = await get(authApi.LOGOUT);
-    if (response.status) {
-      deleteTokenCookies();
-      window.location.href = '/login';
-    } else if (response.response.status === 403) {
-      deleteTokenCookies();
-    } else {
-      toast('خطایی رخ داده', 'danger');
-    }
-  } catch (error) {
-    console.log(error);
-  }
-});
 export function deleteTokenCookies() {
   // Get all cookies
   var cookies = document.cookie.split(';');
@@ -45,3 +29,22 @@ export function deleteTokenCookies() {
     }
   }
 }
+
+$(function () {
+    const logoutBtn = $('.logout_btn');
+    logoutBtn.on('click', async function () {
+        try {
+          const response = await get(authApi.LOGOUT);
+          if (response.status) {
+            deleteTokenCookies();
+            window.location.href = '/login';
+          } else if (response.response.status === 403) {
+            deleteTokenCookies();
+          } else {
+            toast('خطایی رخ داده', 'danger');
+          }
+        } catch (error) {
+          console.log(error);
+        }
+      });
+})

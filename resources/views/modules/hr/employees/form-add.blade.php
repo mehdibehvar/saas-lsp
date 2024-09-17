@@ -103,23 +103,17 @@
                                     <textarea type="text" name="address" rows="1">{{ $employee['address'] }}</textarea>
                                 </div>
                             </div>
-                            <div class="col-12" id="app">
+                            <div class="col-12">
                                 @if (request()->is('*/edit'))
-                                    <v-uploader
-                                        :simple-uploader="true"
+                                    <v-uploader :simple-uploader="true"
                                         entity-type="{{ $employee['user']->getMorphClass() }}"
-                                        entity-id="{{  $employee['user']->id}}"
-                                        collection-name="avatar"
+                                        entity-id="{{ $employee['user']->id }}" collection-name="avatar"
                                         uploader-text="تصویر پرسنلی">
                                     </v-uploader>
                                 @else
-                                    <v-uploader
-                                        :simple-uploader="true"
-                                        :has-drop-zone="false"
-                                        unique-id="{{ $unique_id }}"
-                                        uploader-text="تصویر پرسنلی"
-                                        collection-name="avatar"
-                                    >
+                                    <v-uploader :simple-uploader="true" :has-drop-zone="false"
+                                        unique-id="{{ $unique_id }}" uploader-text="تصویر پرسنلی"
+                                        collection-name="avatar">
                                     </v-uploader>
                                     <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                                 @endif

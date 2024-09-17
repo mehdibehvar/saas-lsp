@@ -2,21 +2,18 @@
 @section('title', 'ویرایش محصول')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('shop.product.list')=>'محصولات','ویرایش محصول'])
+        @slot('items', [route('shop.product.list') => 'محصولات', 'ویرایش محصول'])
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content" id="app">
-        <v-shop-product-form action-form="update"
-                             :product-id='@json($product->id)'
-                             :statuses='@json($statuses)'
-        ></v-shop-product-form>
+    <div class="dash-content">
+        <v-shop-product-form action-form="update" :product-id='@json($product->id)'
+            :statuses='@json($statuses)'></v-shop-product-form>
     </div>
 @endsection
 @section('footer')
-    @include("Component::global-variables")
+    @include('Component::global-variables')
     @include('Script::init-ckeditor')
     @include('Script::date-picker')
-    {{-- @include("Script::vue-template") --}}
-    @include("Script::ziggy")
+    @include('Script::ziggy')
 @endsection

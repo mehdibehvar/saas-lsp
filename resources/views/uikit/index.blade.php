@@ -1,7 +1,7 @@
 @extends('layouts.base')
 @section('title', 'JS Kit')
 @section('content')
-    <div id="app" class="dash-content p-stable">
+    <div class="dash-content p-stable">
         <div class="container">
             <section class="parent">
                 @relativeInclude('partials.vue-uploader')
@@ -31,5 +31,4 @@
 
 @section('footer')
     @include('Script::uikit-just-validate')
-    @include("Script::vue-template")
 @endsection
