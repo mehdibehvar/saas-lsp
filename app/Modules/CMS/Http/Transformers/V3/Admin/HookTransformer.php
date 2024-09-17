@@ -17,22 +17,15 @@ declare(strict_types=1);
 
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
-use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 
 class HookTransformer extends BaseTransformer
 {
-//    protected array $defaultIncludes = [
-//        'attachments',
-//    ];
-
     protected array $availableIncludes = [
         'terms',
         'categories',
@@ -59,13 +52,6 @@ class HookTransformer extends BaseTransformer
         $terms = $hook->terms;
 
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
-    }
-
-    public function includeAttachments(Hook $hook): Collection
-    {
-        $attachments = $hook->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Hook $hook): Collection

@@ -8,7 +8,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Topic;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class TopicTransformer extends BaseTransformer
 {
@@ -19,7 +18,6 @@ class TopicTransformer extends BaseTransformer
 		'entity',
 		'lastReplier',
 		'resolver',
-		'attachments',
         'media'
 	];
 
@@ -108,13 +106,6 @@ class TopicTransformer extends BaseTransformer
         $resolver = $topic->resolver;
 
         return $this->item($resolver, new SafeUserTransformer($this->request), 'resolver');
-    }
-
-    public function includeAttachments(Topic $topic): Collection
-    {
-        $attachments = $topic->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Topic $topic): Collection

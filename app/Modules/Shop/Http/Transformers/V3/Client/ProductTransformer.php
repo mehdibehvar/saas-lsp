@@ -19,6 +19,8 @@ namespace App\Modules\Shop\Http\Transformers\V3\Client;
 
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\GalleryImage\Http\Transformers\V3\Client\GalleryImageTransformer;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Http\Transformers\V3\Admin\ImageTransformer;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\Organization\Http\Transformers\V3\Client\BrandTransformer;
@@ -40,9 +42,8 @@ class ProductTransformer extends BaseTransformer
         'category',
         'brand',
         'attributes',
-        'other_images',
-        'variants',
-        'media'
+        'gallery_images',
+        'variants'
     ];
 
     public function includeCategory(Product $product): Item
@@ -72,17 +73,10 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($tags, new VariantTransformer($this->request));
     }
 
-    public function includeOtherImages(Product $product): Collection
+    public function includeGalleryImages(Product $product): Collection
     {
-        $tags = $product->otherImages;
+        $galleryImages = $product->media->where('collection_name', MediaCollectionEnum::IMAGES);
 
-        return $this->collection($tags, new GalleryImageTransformer($this->request));
-    }
-
-    public function includeMedia(Product $product): Collection
-    {
-        $media = $product->media;
-
-        return $this->collection($media, new MediaTransformer($this->request));
+        return $this->collection($galleryImages, new ImageTransformer($this->request));
     }
 }

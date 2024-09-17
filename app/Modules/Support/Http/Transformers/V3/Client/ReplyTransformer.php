@@ -8,15 +8,12 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class ReplyTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'replier',
 		'topic',
-		'attachments',
         'media'
 	];
 
@@ -62,13 +59,6 @@ class ReplyTransformer extends BaseTransformer
         $topic = $reply->topic;
 
         return $this->item($topic, new TopicTransformer($this->request), 'topic');
-    }
-
-    public function includeAttachments(Reply $reply): Collection
-    {
-        $attachments = $reply->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Reply $reply): Collection

@@ -7,7 +7,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\HasAttachmentTransformer;
 
 class AttachmentTransformer extends BaseTransformer
 {

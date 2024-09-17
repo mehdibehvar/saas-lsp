@@ -69,5 +69,6 @@ return [
         'banner' => env('MEDIA_DEFAULT_REPLACEMENT_BANNER', 'resources/assets/img/thumbnail.png'),
         'gallery' => env('MEDIA_DEFAULT_REPLACEMENT_GALLERY', 'images/default-gallery.png'),
         'attachment' => env('MEDIA_DEFAULT_REPLACEMENT_ATTACHMENT', 'images/default-attachment.png'),
+        'shop_product_image' => env('MEDIA_DEFAULT_REPLACEMENT_SHOP_PRODUCT_IMAGE', 'resources/assets/img/thumbnail.png'),
     ],
 ];

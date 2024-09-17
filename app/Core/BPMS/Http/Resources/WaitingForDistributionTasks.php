@@ -53,7 +53,7 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
 
         $thumbnail = match ($this->resource->entity_type) {
             (new Product())->getMorphClass()     => get_media_url($this->resource->icon_multi_color),
-            (new ShopProduct())->getMorphClass() => $this->resource?->main_image?->attachment?->full_url,
+            (new ShopProduct())->getMorphClass() => get_media_url($this->resource?->main_image),
 //            (new Product())->getMorphClass()     => $this->resource->icon_multi_color,
             (new Course())->getMorphClass()      => null,
         };

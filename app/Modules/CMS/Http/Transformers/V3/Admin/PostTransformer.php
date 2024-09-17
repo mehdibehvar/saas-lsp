@@ -10,7 +10,6 @@ use App\Modules\CMS\Entities\Post;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class PostTransformer extends BaseTransformer
 {
@@ -23,7 +22,6 @@ class PostTransformer extends BaseTransformer
 		'comments',
 		'approvedComments',
 		'user',
-		'attachments',
         'media',
 		'reactions',
 	];
@@ -121,13 +119,6 @@ class PostTransformer extends BaseTransformer
         $user = $post->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
-    }
-
-    public function includeAttachments(Post $post): Collection
-    {
-        $attachments = $post->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Post $post): Collection

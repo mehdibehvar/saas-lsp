@@ -10,7 +10,6 @@ use League\Fractal\Resource\Item;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\SuperType\Http\Transformers\V3\Client\SuperTypeTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class OKBTopicTransformer extends BaseTransformer
 {
@@ -19,7 +18,6 @@ class OKBTopicTransformer extends BaseTransformer
 		'creator',
 		'customType',
 		'entity',
-		'attachments',
         'media'
 	];
 
@@ -55,13 +53,6 @@ class OKBTopicTransformer extends BaseTransformer
         $entity = $oKBTopic->entity;
 
         return $this->item($entity, new OKBTopicTransformer($this->request), 'entity');
-    }
-
-    public function includeAttachments(OKBTopic $oKBTopic): Collection
-    {
-        $attachments = $oKBTopic->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(OKBTopic $oKBTopic): Collection

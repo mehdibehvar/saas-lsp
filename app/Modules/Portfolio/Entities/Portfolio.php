@@ -19,7 +19,6 @@ namespace App\Modules\Portfolio\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Attribute\Entities\Attribute;
-use App\Core\Attribute\Entities\Attribute as AttributeEntity;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Media\Enums\MediaCollectionEnum;

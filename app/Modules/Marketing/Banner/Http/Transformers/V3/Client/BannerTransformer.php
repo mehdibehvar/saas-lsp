@@ -6,12 +6,10 @@ use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use App\Modules\Marketing\Banner\Entities\Banner;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class BannerTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'attachments',
         'media'
 	];
 
@@ -56,13 +54,6 @@ class BannerTransformer extends BaseTransformer
 		'starts_at',
 		'ends_at',
 	];*/
-
-    public function includeAttachments(Banner $banner): Collection
-    {
-        $attachments = $banner->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
-    }
 
     public function includeMedia(Banner $banner): Collection
     {

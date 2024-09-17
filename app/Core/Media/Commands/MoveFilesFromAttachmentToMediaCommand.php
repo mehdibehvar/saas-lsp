@@ -83,27 +83,27 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
-                if ($hasAttachment->entity_type == 'cms_posts' && $attachment->type->value == 'attachment') {
-                    HasAttachment::query()->where('attachment_id', $attachment->id)->update([
-                        'transfer_status' => 'skipped'
-                    ]);
-                    return null;
-                }
+                    if ($hasAttachment->entity_type == 'cms_posts' && $attachment->type->value == 'attachment') {
+                        HasAttachment::query()->where('attachment_id', $attachment->id)->update([
+                            'transfer_status' => 'skipped'
+                        ]);
+                        return null;
+                    }
 
-                $collectionName = $this->getAttachmentCollectionName($hasAttachment, $attachment);
+                    $collectionName = $this->getAttachmentCollectionName($hasAttachment, $attachment);
 
-                $status = isset($attachment->payload['status']) && $attachment->payload['status'] == false ? MediaStatusEnum::INACTIVE->value : MediaStatusEnum::ACTIVE->value;
-                return new MoveAttachmentCommandDTO(
-                    url: $this->getValidFullUrl($attachment->url),
-                    title: $attachment->title,
-                    userId: $attachment->created_by,
-                    collectionName: $collectionName,
-                    status: $status,
-                    streamId: $attachment->stream_id,
-                    streamService: $attachment->stream_service,
-                    attachmentId: $attachment->id
-                );
-            })?->filter()->toArray() ?? [];
+                    $status = isset($attachment->payload['status']) && $attachment->payload['status'] == false ? MediaStatusEnum::INACTIVE->value : MediaStatusEnum::ACTIVE->value;
+                    return new MoveAttachmentCommandDTO(
+                        url: $this->getValidFullUrl($attachment->url),
+                        title: $attachment->title,
+                        userId: $attachment->created_by,
+                        collectionName: $collectionName,
+                        status: $status,
+                        streamId: $attachment->stream_id,
+                        streamService: $attachment->stream_service,
+                        attachmentId: $attachment->id
+                    );
+                })?->filter()->toArray() ?? [];
             if (!empty($attachmentsArray)) {
                 $attachmentsData = new MoveAttachmentCommandCollectionDTO(...$attachmentsArray);
                 $this->moveFiles($realModel, $attachmentsData, $hasAttachment);

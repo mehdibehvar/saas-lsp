@@ -11,7 +11,6 @@ use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\CommunityTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class ProductTransformer extends BaseTransformer
 {
@@ -23,7 +22,6 @@ class ProductTransformer extends BaseTransformer
 		'comments',
 		'publishedDemoItems',
 		'community',
-		'attachments',
         'media'
 	];
 
@@ -140,13 +138,6 @@ class ProductTransformer extends BaseTransformer
         $community = $product->community;
 
         return $this->item($community, new CommunityTransformer($this->request), 'community');
-    }
-
-    public function includeAttachments(Product $product): Collection
-    {
-        $attachments = $product->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Product $product): Collection

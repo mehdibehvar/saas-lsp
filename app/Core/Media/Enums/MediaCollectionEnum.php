@@ -21,6 +21,8 @@ enum MediaCollectionEnum: string
 {
     case IMAGES              = 'images';
     case IMAGE               = 'image';
+    case DESKTOP_IMAGE       = 'desktop_image';
+    case MOBILE_IMAGE        = 'mobile_image';
     case LOGO                = 'logo';
     case BANNER              = 'banner';
     case AVATAR              = 'avatar';

@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\Portfolio\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
 use App\Core\Brand\Http\Transformers\V3\Client\BrandTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
@@ -34,7 +33,6 @@ class PortfolioTransformer extends BaseTransformer
         'tags',
         'mainCategory',
         'attributes',
-        'attachments',
         'media'
     ];
 
@@ -77,13 +75,6 @@ class PortfolioTransformer extends BaseTransformer
         $attributes = $portfolio->attributes;
 
         return $this->collection($attributes, new AttributeTransformer($this->request), 'attributes');
-    }
-
-    public function includeAttachments(Portfolio $portfolio): Collection
-    {
-        $attachments = $portfolio->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Portfolio $portfolio): Collection

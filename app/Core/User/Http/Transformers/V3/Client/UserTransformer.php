@@ -2,12 +2,10 @@
 
 namespace App\Core\User\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Bank\Http\Transformers\V3\Client\BankAccountTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
 use App\Core\Location\Http\Transformers\V3\Client\AddressTransformer;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\User\Entities\User;
 use League\Fractal\Resource\Item;
@@ -68,7 +66,6 @@ class UserTransformer extends BaseTransformer
         'conversations',
         'messages',
         'replies',
-        'attachments',
         'media',
         'tasksToFollow',
         'tasks',
@@ -202,13 +199,6 @@ class UserTransformer extends BaseTransformer
         $replies = $user->replies;
 
         return $this->collection($replies, new ReplyTransformer($this->request), 'replies');
-    }
-
-    public function includeAttachments(User $user): Collection
-    {
-        $attachments = $user->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(User $user): Collection

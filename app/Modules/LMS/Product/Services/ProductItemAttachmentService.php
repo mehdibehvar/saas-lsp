@@ -27,7 +27,6 @@ use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\Response;
 
 class ProductItemAttachmentService
 {

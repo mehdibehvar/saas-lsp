@@ -17,11 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Jobs;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\LMS\Product\Entities\ProductItem;
-use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

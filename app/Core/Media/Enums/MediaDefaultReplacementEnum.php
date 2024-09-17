@@ -20,6 +20,7 @@ namespace App\Core\Media\Enums;
 enum MediaDefaultReplacementEnum: string
 {
     case IMAGE = 'image';
+    case SHOP_PRODUCT_IMAGE = 'shop_product_image';
     case VIDEO = 'video';
     case ICON = 'icon';
     case COMMUNITY_ICON = 'community_icon';

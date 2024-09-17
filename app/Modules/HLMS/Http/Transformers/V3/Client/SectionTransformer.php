@@ -7,11 +7,8 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Http\Transformers\V3\Client\LessonTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\HLMS\Http\Transformers\V3\Client\UserSectionTransformer;
 use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class SectionTransformer extends BaseTransformer
 {
@@ -20,7 +17,6 @@ class SectionTransformer extends BaseTransformer
 		'creator',
 		'userSections',
 		'quizzes',
-		'attachments',
         'media'
 	];
 
@@ -83,13 +79,6 @@ class SectionTransformer extends BaseTransformer
         $quizzes = $section->quizzes;
 
         return $this->collection($quizzes, new QuizTransformer($this->request), 'quizzes');
-    }
-
-    public function includeAttachments(Section $section): Collection
-    {
-        $attachments = $section->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Section $section): Collection

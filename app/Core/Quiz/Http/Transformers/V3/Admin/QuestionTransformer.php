@@ -7,16 +7,12 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Question;
-use App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\AnswerTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class QuestionTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'quiz',
 		'answers',
-		'attachments',
         'media'
 	];
 
@@ -59,13 +55,6 @@ class QuestionTransformer extends BaseTransformer
         $answers = $question->answers;
 
         return $this->collection($answers, new AnswerTransformer($this->request), 'answers');
-    }
-
-    public function includeAttachments(Question $question): Collection
-    {
-        $attachments = $question->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Question $question): Collection

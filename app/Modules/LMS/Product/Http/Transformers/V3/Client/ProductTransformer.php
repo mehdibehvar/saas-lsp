@@ -17,11 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Http\Transformers\V3\Admin\VideoTransformer;
-use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
@@ -53,7 +50,6 @@ class ProductTransformer extends BaseTransformer
         'publishedDemoItems',
         'publishedEvents',
         'community',
-        'attachments',
         'primaryCoupon',
         'teacherFaculty',
         'mentorFaculty',
@@ -166,13 +162,6 @@ class ProductTransformer extends BaseTransformer
         $community = $product->community;
 
         return $this->item($community, new CommunityTransformer($this->request), 'community');
-    }
-
-    public function includeAttachments(Product $product): Collection
-    {
-        $attachments = $product->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Product $product): Collection

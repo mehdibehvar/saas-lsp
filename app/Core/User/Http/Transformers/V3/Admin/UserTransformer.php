@@ -2,9 +2,7 @@
 
 namespace App\Core\User\Http\Transformers\V3\Admin;
 
-use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
-use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -21,7 +19,6 @@ use App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTr
 use App\Modules\Messenger\Message\Http\Transformers\V3\Admin\MessageTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\ReplyTransformer;
 use App\Core\Notify\Http\Transformers\V3\Admin\LaravelNotificationTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
 use App\Modules\LMS\Faculty\Http\Transformers\V3\Admin\ProductFacultyTransformer;
 use App\Transformers\DateTimeTransformer;
@@ -49,7 +46,6 @@ class UserTransformer extends BaseTransformer
 		'userSettings',
 		'replies',
 		'notifications',
-		'attachments',
         'media',
 		'tasksToFollow',
 		'tasks',
@@ -210,13 +206,6 @@ class UserTransformer extends BaseTransformer
         $notifications = $user->notifications;
 
         return $this->collection($notifications, new LaravelNotificationTransformer($this->request), 'notifications');
-    }
-
-    public function includeAttachments(User $user): Collection
-    {
-        $attachments = $user->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(User $user): Collection

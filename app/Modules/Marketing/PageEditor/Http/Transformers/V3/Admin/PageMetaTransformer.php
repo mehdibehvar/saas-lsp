@@ -8,14 +8,12 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class PageMetaTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'creator',
 		'updater',
-		'attachments',
         'media'
 	];
 
@@ -61,13 +59,6 @@ class PageMetaTransformer extends BaseTransformer
         $updater = $pageMeta->updater;
 
         return $this->item($updater, new UserTransformer($this->request), 'updater');
-    }
-
-    public function includeAttachments(PageMeta $pageMeta): Collection
-    {
-        $attachments = $pageMeta->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(PageMeta $pageMeta): Collection

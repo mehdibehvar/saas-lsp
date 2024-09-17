@@ -17,9 +17,7 @@ declare (strict_types = 1);
 
 namespace App\Modules\Support\Entities;
 
-use App\Core\Attachment\Contracts\HasAttachment as HasAttachmentContract;
 use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
@@ -84,9 +82,8 @@ use Illuminate\Support\Carbon;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Topic extends BaseModel implements HasAttachmentContract,HasCoreMedia
+class Topic extends BaseModel implements HasCoreMedia
 {
-    use HasAttachment;
     use HasFactory;
     use SoftDeletes;
     use InteractsWithCoreMedia;

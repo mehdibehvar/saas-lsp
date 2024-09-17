@@ -11,7 +11,6 @@ use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentLogTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class ProductItemTransformer extends BaseTransformer
 {
@@ -28,7 +27,6 @@ class ProductItemTransformer extends BaseTransformer
 		'rootItem',
 		'children',
 		'publishedChildren',
-		'attachments',
         'media'
 	];
 
@@ -150,13 +148,6 @@ class ProductItemTransformer extends BaseTransformer
         $publishedChildren = $productItem->publishedChildren;
 
         return $this->collection($publishedChildren, new ProductItemTransformer($this->request), 'publishedChildren');
-    }
-
-    public function includeAttachments(ProductItem $productItem): Collection
-    {
-        $attachments = $productItem->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(ProductItem $productItem): Collection

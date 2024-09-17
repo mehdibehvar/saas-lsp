@@ -8,15 +8,12 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\OKB\Http\Transformers\V3\Client\OKBTopicTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class OKBReplyTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'replier',
 		'topic',
-		'attachments',
         'media'
 	];
 
@@ -59,13 +56,6 @@ class OKBReplyTransformer extends BaseTransformer
         $topic = $oKBReply->topic;
 
         return $this->item($topic, new OKBTopicTransformer($this->request), 'topic');
-    }
-
-    public function includeAttachments(OKBReply $oKBReply): Collection
-    {
-        $attachments = $oKBReply->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(OKBReply $oKBReply): Collection

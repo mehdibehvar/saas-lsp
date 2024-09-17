@@ -2,12 +2,12 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class CouponTransformer extends BaseTransformer
 {
@@ -16,7 +16,7 @@ class CouponTransformer extends BaseTransformer
 		'carts',
 		'items',
 		'ownerEntity',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -89,11 +89,10 @@ class CouponTransformer extends BaseTransformer
         return $this->item($ownerEntity, new CouponTransformer($this->request), 'ownerEntity');
     }
 
-    public function includeAttachments(Coupon $coupon): Collection
+    public function includeMedia(Coupon $coupon): Collection
     {
-        $attachments = $coupon->attachments;
+        $media = $coupon->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
-
 }

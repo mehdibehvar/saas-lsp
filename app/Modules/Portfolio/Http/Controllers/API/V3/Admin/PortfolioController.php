@@ -17,34 +17,22 @@ declare(strict_types=1);
 
 namespace App\Modules\Portfolio\Http\Controllers\API\V3\Admin;
 
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
-use App\Core\Attachment\Repositories\AttachmentRepository;
-use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\General\Contracts\Exceptions\BusinessException;
-use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Term\Repositories\TermRepository;
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\Portfolio\DTOs\PortfolioGalleryDTO;
-use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
-use App\Modules\Portfolio\Enums\PortfolioStatus;
-use App\Modules\Portfolio\Http\Requests\V3\Admin\PortfolioGalleryStoreRequest;
 use App\Modules\Portfolio\Http\Requests\V3\Admin\PortfolioStoreRequest;
 use App\Modules\Portfolio\Http\Requests\V3\Admin\PortfolioUpdateRequest;
 use App\Modules\Portfolio\Http\Transformers\V3\Admin\PortfolioTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
-use App\Modules\Portfolio\Services\PortfolioGalleryService;
 use App\Modules\Portfolio\Services\PortfolioService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Auth;
 
 class PortfolioController extends BaseAdminAPIController
 {
     public function __construct(
         private readonly PortfolioRepository   $portfolioRepository,
         private readonly PortfolioTransformer  $portfolioTransformer,
-        private readonly TermRepository        $termRepository,
-        private readonly AttachmentRepository  $attachmentRepository,
-        private readonly AttachmentTransformer $attachmentTransformer,
+        private readonly TermRepository        $termRepository
     )
     {
         parent::__construct($this->portfolioRepository, $this->portfolioTransformer);
@@ -58,8 +46,7 @@ class PortfolioController extends BaseAdminAPIController
             $portfolioService = new PortfolioService(
                 $request,
                 $this->portfolioRepository,
-                $this->termRepository,
-                $this->attachmentRepository,
+                $this->termRepository
             );
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
@@ -76,8 +63,7 @@ class PortfolioController extends BaseAdminAPIController
             $portfolioService = new PortfolioService(
                 $request,
                 $this->portfolioRepository,
-                $this->termRepository,
-                $this->attachmentRepository,
+                $this->termRepository
             );
             $model = $portfolioService->save();
         } catch (BusinessException $businessException) {
@@ -85,31 +71,6 @@ class PortfolioController extends BaseAdminAPIController
         }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray(), 'تغییرات ذخیره شد');
-    }
-
-    public function gallery(int $portfolioId, PortfolioGalleryStoreRequest $request): JsonResponse
-    {
-        $portfolioGalleryServiceDTO = new PortfolioGalleryDTO(
-            portfolioId: $portfolioId,
-            galleryFile: $request->get('gallery_file'),
-            galleryFileTitle: $request->get('gallery_file_title'),
-            galleryFileDisplay: 'true' === $request->get('gallery_file_display'),
-        );
-
-        try {
-            $portfolioService = new PortfolioGalleryService(
-                $portfolioGalleryServiceDTO,
-                $this->portfolioRepository,
-                $this->attachmentRepository,
-            );
-            $portfolioService->saveGallery();
-        } catch (BusinessException $businessException) {
-            return $this->response->unprocessableEntity($businessException->getMessage());
-        }
-
-        $galleries = $portfolioService->gallery();
-
-        return $this->response->success($this->attachmentTransformer->transformMany($galleries)->toArray(), 'اضافه شد');
     }
 
     public function delete(int $portfolioId): JsonResponse

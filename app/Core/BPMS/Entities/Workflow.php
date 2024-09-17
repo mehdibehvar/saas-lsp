@@ -70,7 +70,6 @@ use Illuminate\Support\Carbon;
 class Workflow extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
-    use HasAttachment;
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;

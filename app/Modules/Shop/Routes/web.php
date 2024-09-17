@@ -33,6 +33,5 @@ Route::prefix('shop/product')->as('shop.product.')->group(static function (): vo
     Route::post('save', [ProductController::class, 'save'])->name('save');
     Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
     Route::post('{product}/delete', [ProductController::class, 'delete'])->name('delete');
-    Route::post('images', [ProductController::class, 'images'])->name('images');
     Route::get('get-for-select', [ProductController::class, 'getForSelect'])->name('getForSelect');
 });

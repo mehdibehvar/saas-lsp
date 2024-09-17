@@ -8,11 +8,6 @@ use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowStateTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowVariableTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\FailureReasonTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class WorkflowTransformer extends BaseTransformer
 {
@@ -24,7 +19,6 @@ class WorkflowTransformer extends BaseTransformer
 		'primaryVariable',
 		'tasks',
 		'failureReasons',
-		'attachments',
         'media'
 	];
 
@@ -111,13 +105,6 @@ class WorkflowTransformer extends BaseTransformer
         $failureReasons = $workflow->failureReasons;
 
         return $this->collection($failureReasons, new FailureReasonTransformer($this->request), 'failureReasons');
-    }
-
-    public function includeAttachments(Workflow $workflow): Collection
-    {
-        $attachments = $workflow->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedias(Workflow $workflow): Collection

@@ -7,7 +7,6 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Community;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class CommunityTransformer extends BaseTransformer
 {
@@ -15,7 +14,6 @@ class CommunityTransformer extends BaseTransformer
 		'topics',
 		'parent',
 		'children',
-		'attachments',
         'media'
 	];
 
@@ -65,13 +63,6 @@ class CommunityTransformer extends BaseTransformer
         $children = $community->children;
 
         return $this->collection($children, new CommunityTransformer($this->request), 'children');
-    }
-
-    public function includeAttachments(Community $community): Collection
-    {
-        $attachments = $community->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
     }
 
     public function includeMedia(Community $community): Collection

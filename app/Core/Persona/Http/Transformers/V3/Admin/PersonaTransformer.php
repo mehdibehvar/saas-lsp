@@ -5,14 +5,11 @@ namespace App\Core\Persona\Http\Transformers\V3\Admin;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\Persona\Entities\Persona;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class PersonaTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'attachments',
         'media'
 	];
 
@@ -39,13 +36,6 @@ class PersonaTransformer extends BaseTransformer
 		'description',
 		'is_active',
 	];*/
-
-    public function includeAttachments(Persona $persona): Collection
-    {
-        $attachments = $persona->attachments;
-
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
-    }
 
     public function includeMedia(Persona $persona): Collection
     {

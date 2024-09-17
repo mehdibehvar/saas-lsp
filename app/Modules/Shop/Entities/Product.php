@@ -19,7 +19,7 @@ namespace App\Modules\Shop\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
-use App\Core\GalleryImage\Entities\GalleryImage;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Term\Entities\Term;
@@ -54,24 +54,9 @@ class Product extends BaseModel implements HasCoreMedia
         return $query->where('status', ProductStatus::OnSale->value);
     }
 
-    public function getMainImageAttribute()
+    public function getMainImageAttribute(): array
     {
-        return $this->images()->where('is_main', true)->first();
-    }
-
-    public function galleryImages()
-    {
-        return $this->morphMany(GalleryImage::class, 'entity');
-    }
-
-    public function images()
-    {
-        return $this->morphMany(GalleryImage::class, 'entity');
-    }
-
-    public function otherImages()
-    {
-        return $this->images()->where('is_main', false);
+        return transform_image($this, MediaCollectionEnum::IMAGE);
     }
 
     public function category()

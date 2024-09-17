@@ -61,6 +61,14 @@ trait InteractsWithCoreMedia
             ->singleFile();
 
         $this
+            ->addMediaCollection(MediaCollectionEnum::DESKTOP_IMAGE->value)
+            ->singleFile();
+
+        $this
+            ->addMediaCollection(MediaCollectionEnum::MOBILE_IMAGE->value)
+            ->singleFile();
+
+        $this
             ->addMediaCollection(MediaCollectionEnum::DOCUMENT->value)
             ->singleFile();
 
