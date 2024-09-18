@@ -21,6 +21,7 @@ use App\Core\Notify\Entities\SmsCodeConfig;
 use App\Core\Notify\Enums\SmsCodeTargetEvent;
 use App\Http\Requests\BaseRequest;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Validation\Rule;
 
 class SmsCodeStoreRequest extends BaseRequest
 {
@@ -30,8 +31,12 @@ class SmsCodeStoreRequest extends BaseRequest
         $smsCodeConfigTable = (new SmsCodeConfig())->getTable();
 
         return [
-            'code'              => "required|numeric|unique:{$smsCodeConfigTable}",
-            'target_event'      => [
+            'code' => [
+                'required',
+                'numeric',
+                Rule::unique($smsCodeConfigTable, 'code')->whereNull('deleted_at'),
+            ],
+            'target_event' => [
                 'required',
                 'string',
                 'in:' . implode(',', array_column(SmsCodeTargetEvent::cases(), 'value')),
