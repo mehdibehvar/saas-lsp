@@ -28,7 +28,7 @@
 
     <div class="col-12">
         <div class="row">
-            <div class="col-3">
+            <div class="col-sm-4">
                 <div class="input-group">
                     @if($shortLink)
                         <select name="domain_id"
@@ -44,18 +44,21 @@
                                 @endif
                         </select>
                     @endif
-                    <input type="text" placeholder="a7kh" style="max-width: 100px"
+                    <input type="text" placeholder="a7kh" style="max-width: 150px"
                            name="slug" value="{{ $shortLink->slug ?? '' }}">
                 </div>
             </div>
-            <div class="col-6">
+            <div class="col-sm-8">
                 <input type="text" name="url" placeholder="{{ client_url('your/long/url/here') }}"
                        value="{{ $shortLink->url ?? '' }}">
             </div>
-            <div class="col-2">
-                <input type="text" name="budget" placeholder="بودجه(تومان)" value="{{ $shortLink->budget ?? '' }}">
+            <div class="col-4 col-sm-2">
+                <input type="text" name="budget" placeholder="     بودجه به تومان" value="{{ $shortLink->budget ?? '' }}">
             </div>
-            <div class="col-1">
+            <div class="col-8">
+                <input type="text" class="rtl" name="title" placeholder="این لینک برای چی ساخته شده؟" value="{{ $shortLink->title ?? '' }}">
+            </div>
+            <div class="col-sm-2">
                 <button type="submit" class="btn btn-primary w-100">{{ $btnName }}</button>
             </div>
         </div>

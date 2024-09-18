@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $short_url
  * @property int $domain_id
  * @property string $entity_type
+ * @property string $title
  * @property int $entity_id
  * @property int $created_by
  * @property ShortLinkSource $source

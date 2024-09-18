@@ -135,7 +135,7 @@ class LinkShortener
         $shortLink->url = $responseData['url'];
         $shortLink->short_url = $responseData['short_url'];
         $shortLink->domain_id = $responseData['domain'];
-
+        $shortLink->title = $linkData->title;
         return $shortLink;
     }
 

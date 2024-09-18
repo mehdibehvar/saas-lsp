@@ -27,7 +27,9 @@ class ShortLinkRequest extends BaseRequest
                             ->where('domain_id', $this->get('domain'));
                     })
             ],
-            'domain_id' => 'required|numeric'
+            'domain_id' => 'required|numeric',
+            'title' => 'nullable|string|max:150',
+            'budget' => 'nullable|integer',
         ];
     }
 

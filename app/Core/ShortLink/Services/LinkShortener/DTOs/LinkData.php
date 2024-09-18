@@ -15,6 +15,7 @@ class LinkData implements Arrayable
     public ?int $creatorId = null;
     public bool $withUtmCampaign = true;
     public ?int $budget = null;
+    public ?string $title = null;
 
     public function __construct(public string $url)
     {
