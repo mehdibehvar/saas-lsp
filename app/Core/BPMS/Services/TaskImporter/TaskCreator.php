@@ -53,7 +53,7 @@ class TaskCreator
         $taskData->userId      = $this->findUser($record)?->id;
         $taskData->creator     = $this->getCreator($record, $currentUser);
         $taskData->priority    = $this->getPriority($record);
-        $taskData->description = $this->getDescription();
+        $taskData->description = $this->getDescription($taskData, $record);
         $task                  = $this->createTask->execute($taskData);
         $this->dispatcher->dispatch(
             new CreatedTask($task, $taskData->creator)

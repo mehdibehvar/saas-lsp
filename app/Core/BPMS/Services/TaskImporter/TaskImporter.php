@@ -144,22 +144,22 @@ class TaskImporter
 
     private function findUserId(array $record, string $mobileKey, string $emailKey): ?int
     {
-        if (!empty($record['user_id'])) {
+        if (! empty($record['user_id'])) {
             return (int) $record['user_id'];
         }
 
-        if (!empty($record['mobile'])) {
-            return (int) $this->userRepository
+        if (!empty($record[$mobileKey])) {
+            return $this->userRepository
                 ->findByField('mobile', $record[$mobileKey])
-                ->first(['id'])
+                ->first()
                 ?->id
             ;
         }
 
-        if (!empty($record['email'])) {
-            return (int) $this->userRepository
+        if (!empty($record[$emailKey])) {
+            return $this->userRepository
                 ->findByField('email', $record[$emailKey])
-                ->first(['id'])
+                ->first()
                 ?->id
             ;
         }
