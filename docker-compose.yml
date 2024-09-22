@@ -145,6 +145,18 @@ services:
         networks:
             - app_network
 
+#    rabbitmq:
+#        image: rabbitmq:3-management
+#        container_name: rabbitmq
+#        ports:
+#            - "5672:5672"
+#            - "15672:15672" # Port for RabbitMQ management UI
+#        networks:
+#            - app-network
+#        environment:
+#            RABBITMQ_DEFAULT_USER: guest
+#            RABBITMQ_DEFAULT_PASS: guest
+
 networks:
     app_network:
         driver: bridge
