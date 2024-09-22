@@ -228,8 +228,8 @@ class RegisterTaskAbandonedCart extends Command
     ): TaskDTO {
         $taskData = new TaskDTO(
             workflow: $workflow,
-            fullName: $cart->user->full_name,
             mobile: $cart->user->mobile,
+            fullName: $cart->user->full_name,
         );
         $taskData->email       = $cart->user->email;
         $taskData->userId      = $cart->user->id;

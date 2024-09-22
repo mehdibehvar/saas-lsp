@@ -88,8 +88,8 @@ class CreateTaskAfterReceivedSmsCode implements SmsCodeHandler
     ): TaskDTO {
         $taskData = new TaskDTO(
             workflow: $this->getSaleWorkflow(),
+            mobile  : $receivedSms->sender,
             fullName: $user?->full_name ?? '',
-            mobile  : $receivedSms->sender
         );
         $taskData->userId = $user?->id;
         $taskData->email = $user?->email;

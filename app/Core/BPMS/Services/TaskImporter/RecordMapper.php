@@ -33,8 +33,8 @@ class RecordMapper
     ): TaskDTO {
         $taskData = new TaskDTO(
             workflow: $importerDTO->workflow,
-            fullName: $record['full_name'],
             mobile: $record['mobile'],
+            fullName: $record['full_name'] ?? null,
         );
         $this->setFromRecord($taskData, $record);
         $taskData->sourceTitle = 'ورودی اکسل';
