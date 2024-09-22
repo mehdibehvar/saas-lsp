@@ -27,7 +27,6 @@ class AIServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Database/Migrations'));
         $this->registerConfig();
-        OneTimeOperationManager::loadOperationsFrom(module_path('AI', 'OneTimeOperations'));
     }
 
     protected function registerConfig(): void
