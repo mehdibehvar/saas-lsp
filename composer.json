@@ -63,6 +63,7 @@
         "tightenco/ziggy": "^2.2",
         "timokoerber/laravel-one-time-operations": "dev-main",
         "tousanco/laravel-zaya": "^1.1",
+        "vladimir-yuldashev/laravel-queue-rabbitmq": "13.*",
         "wapmorgan/php-code-fixer": "^2.0",
         "whichbrowser/parser": "^2.1"
     },
