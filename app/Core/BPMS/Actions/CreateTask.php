@@ -47,8 +47,8 @@ class CreateTask implements Action
         }
         $taskData = new TaskDTO(
             workflow: $actionEntity->workflow,
+            mobile    : $actor->mobile,
             fullName  : $actor->display_name,
-            mobile    : $actor->mobile
         );
         $taskData->stateId     = $actionEntity->id;
         $taskData->entityType  = $eventEntity?->getMorphClass();

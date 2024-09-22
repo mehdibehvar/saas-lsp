@@ -51,8 +51,8 @@ class TaskMapper
 
         $taskData = new TaskDTO(
             workflow: $workflow,
-            fullName: $request->get('full_name'),
             mobile: $mobile,
+            fullName: $request->get('full_name'),
         );
         $taskData->creator          = $creator;
         $taskData->email            = $request->get('email');

@@ -74,16 +74,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Carbon             $deleted_at
  *
  * Relations
- * @property ?User                $owner
- * @property ?User                $creator
- * @property ?User                $user
- * @property Workflow             $workflow
- * @property ?WorkflowState       $state
- * @property ?BaseModel           $entity
- * @property ?FailureReason       $failureReason
- * @property ?Payment             $payment
- * @property Collection<Followup> $followups
- * @property ?Source              $source
+ * @property ?User                    $owner
+ * @property ?User                    $creator
+ * @property ?User                    $user
+ * @property Workflow                 $workflow
+ * @property ?WorkflowState           $state
+ * @property ?BaseModel               $entity
+ * @property ?FailureReason           $failureReason
+ * @property ?Payment                 $payment
+ * @property Collection<Followup>     $followups
+ * @property ?Source                  $source
  * @property Collection<SourceEntity> $sourceEntities
  *
  * Accessor
@@ -262,7 +262,7 @@ class Task extends BaseModel
     protected function username(): Attribute
     {
         return Attribute::make(
-            get: fn (): string => $this->full_name ?? ($this->user?->full_name ?? ''),
+            get: fn (): string => $this->full_name ?? ($this->user?->full_name ?? 'کاربر'),
         );
     }
 

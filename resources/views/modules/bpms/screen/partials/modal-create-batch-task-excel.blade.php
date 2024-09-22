@@ -1,8 +1,8 @@
 <div class="modal sm" id="create-batch-task-excel">
     @php
-    $unique_id = create_unique_id();
-@endphp
-    <form action="{{ safe_route('bpms.workflow.insert.tasks', $workflow->id) }}"
+        $unique_id = create_unique_id();
+    @endphp
+    <form action="{{ safe_route('core.bpms.api.admin.v3.task.import', $workflow->id) }}"
           method="post" class="card" data-jsc="ajax-form" enctype="multipart/form-data"
           data-after-failed="taskAfterFailedAction"
           data-without-toast="true">
@@ -30,7 +30,7 @@
             </select>
 
             <select data-placeholder="محصول مرتبط"
-                    name="product_id" class="select2-standard"
+                    name="related_product" class="select2-standard"
                     data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
             </select>
 

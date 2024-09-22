@@ -5,7 +5,7 @@
     @csrf
     @if($workflow->fix_call_conflict)
         <input type="hidden" name="validate_call_conflict_route"
-               value="{{ safe_route('bpms.workflow.task.validate-call-conflict', $workflow->id) }}">
+               value="{{ safe_route('core.bpms.api.admin.v3.workflow.task.validate-call-conflict', $workflow->id) }}">
     @endif
     @if(!isset($taskInfo))
         <input type="hidden" name="source" value="ثبت دستی">
@@ -20,9 +20,9 @@
                     data-after-success="closure" data-fn="afterSelectedUser" data-target=".task-form-wrapper"
                     data-ajax_request='{"route":"{{ safe_route('bpms.workflow.task.updateForm', $workflow->id) }}"}'>
                 @if(isset($task) && $task->user)
-                    <option value="{{ $taskInfo->user_id }}">{{ $task->user->display_name }}</option>
+                    <option value="{{ $task->user_id }}">{{ $task->user->full_name }}</option>
                 @elseif(isset($user) && $user->id)
-                    <option value="{{ $user->id }}">{{ $user->display_name }}</option>
+                    <option value="{{ $user->id }}">{{ $user->full_name }}</option>
                 @endif
             </select>
         </div>
@@ -30,7 +30,11 @@
     <div class="col-xxl-4 col-md-6">
         <div class="input-group">
             <label>نام</label>
-            <input type="text" name="full_name" value="{{ $user->display_name ?? ($taskInfo->username ?? '') }}">
+            @isset($task)
+                <input type="text" name="full_name" value="{{ $task->full_name ?? '' }}">
+            @else
+                <input type="text" name="full_name" value="{{ $user->full_name ?? '' }}">
+            @endif
         </div>
     </div>
     <div class="col-xxl-4 col-md-6">

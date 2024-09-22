@@ -2,17 +2,25 @@
 
 namespace App\Core\BPMS\Http\Controllers\API\V3\Admin;
 
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Requests\V3\Admin\TaskStoreRequest;
 use App\Core\BPMS\Http\Requests\V3\Admin\TaskUpdateRequest;
 use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
+use App\Core\BPMS\Mappers\ImporterMapper;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\TaskImporter\TaskImporter;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Spatie\SimpleExcel\SimpleExcelReader;
 
 class TaskController extends BaseAdminAPIController
 {
-    public function __construct(TaskRepository $repository, TaskTransformer $transformer)
-    {
+    public function __construct(
+        TaskRepository $repository,
+        TaskTransformer $transformer
+    ) {
         parent::__construct($repository, $transformer);
     }
 
@@ -72,4 +80,27 @@ class TaskController extends BaseAdminAPIController
        // $response = parent::signal($id, $type);
     }
     */
+
+    public function import(Workflow $workflow, Request $request): JsonResponse
+    {
+        $user = Auth::guard('sanctum')->user();
+        $rows = SimpleExcelReader::create($request->file('excel')->getRealPath(), 'xlsx')
+            ->getRows()
+            ->all()
+        ;
+
+        $taskImporterDto = ImporterMapper::requestMap($request, $workflow, $rows);
+
+        /** @var TaskImporter $taskImporter */
+        $taskImporter = resolve(TaskImporter::class, [
+            'importerDTO' => $taskImporterDto,
+            'currentUser' => $user,
+        ]);
+        $importerResponse = $taskImporter->handle();
+
+        return $this->response->success(
+            [],
+            implode('<br />', $importerResponse->getMessages())
+        );
+    }
 }

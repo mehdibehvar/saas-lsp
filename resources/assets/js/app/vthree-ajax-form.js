@@ -30,7 +30,14 @@ export const handleSubmitForm = async (form) => {
 
   try {
     submitBtn.addClass('spinner-left');
-    const response = await request(method, url, payload, {});
+      let headers = {};
+      if (
+          form.attr('enctype') === 'multipart/form-data' &&
+          form.find('input[type="file"][upload="false"]').length > 0
+      ) {
+          headers = { 'Content-Type': 'multipart/form-data' };
+      }
+    const response = await request(method, url, payload, {headers: headers});
 
     if (response.status === 200) {
       handleAfterSuccess(response.data, afterSuccessAction);

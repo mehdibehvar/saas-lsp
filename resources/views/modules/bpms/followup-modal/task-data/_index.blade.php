@@ -48,9 +48,9 @@
                     <div class="card gap-0 bg-secondary-3 px-3 pt-2 pb-1 h-100">
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">کاربر مربوطه</div>
                         <div class="flex-row p-0 align-items-center">
-                            <img class="avatar" data-tooltip="{{ $task->full_name ?? $task->user->display_name }}"
+                            <img class="avatar" data-tooltip="{{ $task->username }}"
                                  src="{{ $task->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
-                            <span>{{ $task->full_name ?? $task->user->display_name }}</span>
+                            <span>{{ $task->username }}</span>
                         </div>
                     </div>
                 </div>

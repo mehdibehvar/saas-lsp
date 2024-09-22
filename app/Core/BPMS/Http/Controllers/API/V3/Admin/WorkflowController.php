@@ -19,8 +19,11 @@ namespace App\Core\BPMS\Http\Controllers\API\V3\Admin;
 
 use App\Core\BPMS\Http\Requests\V3\Admin\WorkflowStoreRequest;
 use App\Core\BPMS\Http\Requests\V3\Admin\WorkflowUpdateRequest;
+use App\Core\BPMS\Http\Requests\ValidateCallConflictRequest;
 use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowTransformer;
+use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\WorkflowRepository;
+use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
 
@@ -28,7 +31,10 @@ class WorkflowController extends BaseAdminAPIController
 {
     public function __construct()
     {
-        parent::__construct(resolve(WorkflowRepository::class), resolve(WorkflowTransformer::class));
+        parent::__construct(
+            resolve(WorkflowRepository::class),
+            resolve(WorkflowTransformer::class)
+        );
     }
 
     /* // in base controller we have index method
@@ -87,4 +93,20 @@ class WorkflowController extends BaseAdminAPIController
        // $response = parent::signal($id, $type);
     }
     */
+
+    public function checkCallConflict(
+        int $workflowId,
+        ValidateCallConflictRequest $request,
+        TaskAssignmentGuard $taskAssignmentGuard,
+    ): JsonResponse {
+        $workflow = $this->repository->find($workflowId);
+        $taskData      = TaskMapper::requestMap($workflow, $request);
+        $guardResponse = $taskAssignmentGuard->validate($taskData);
+
+        if (!$guardResponse->isValid) {
+            return $this->response->unprocessableEntity($guardResponse->message);
+        }
+
+        return $this->response->success();
+    }
 }
