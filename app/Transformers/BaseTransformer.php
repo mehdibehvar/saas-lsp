@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,9 +17,16 @@ declare (strict_types = 1);
 
 namespace App\Transformers;
 
+<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
+=======
+use App\Core\Attachment\Entities\Attachment;
+use Carbon\Carbon;
+use Illuminate\Contracts\Pagination\Paginator;
+use Illuminate\Database\Eloquent\Model;
+>>>>>>> f5601129d (some change to get data from enrollment)
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;
@@ -123,12 +130,12 @@ class BaseTransformer extends TransformerAbstract
      *
      * @return array
      */
-    public function transform($model): null | array | Collection
+    public function transform($model): null|array|Collection
     {
         $data = $model;
         if ($model instanceof Model) {
             // single model without relations
-            $data = $model->attributesToArray();
+            $data = array_merge($model->attributesToArray(), $model->relationsToArray());
             $data = $this->ignoreBlackList($data);
 
             foreach ($data as $name => $value) {
@@ -193,7 +200,7 @@ class BaseTransformer extends TransformerAbstract
         return $this->defaultWithCounts;
     }
 
-    public function pushKeyValue(string $key, mixed $value, self $transformer = null): self
+    public function pushKeyValue(string $key, mixed $value, ?self $transformer = null): self
     {
         if (($value instanceof Model || $value instanceof \Illuminate\Database\Eloquent\Collection) && !$transformer) {
             throw new \Exception('transformer must passed.');

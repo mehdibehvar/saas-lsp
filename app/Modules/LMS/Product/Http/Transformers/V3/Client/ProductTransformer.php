@@ -40,13 +40,14 @@ use League\Fractal\Resource\Item;
 class ProductTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
+        'items',
+        'chapters',
         'publishedItems',
+        'publishedChapters',
         'terms',
         'tags',
         'categories',
         'category',
-        'items',
-        'chapters',
         'enrollments',
         'comments',
         'publishedDemoItems',
@@ -58,6 +59,7 @@ class ProductTransformer extends BaseTransformer
         'mainTeacherFaculty',
         'productGifts',
         'media',
+        'log',
     ];
 
     protected array $defaultWithCounts = [
@@ -74,13 +76,35 @@ class ProductTransformer extends BaseTransformer
         'banner',
         'icon_multi_color',
         'icon_single_color',
-        'catalogue'
+        'catalogue',
+        'title_short',
     ];
 
     protected array $fieldsTransformer = [
         'attachment_duration_sum' => DurationTransformer::class,
         'primaryCampaign'         => CampaignTransformer::class,
     ];
+
+    public function includeChapters(Product $product): Collection
+    {
+        $chapters = $product->chapters;
+
+        return $this->collection($chapters, new ProductItemTransformer($this->request), 'chapters');
+    }
+
+    public function includePublishedChapters(Product $product): Collection
+    {
+        $publishedChapters = $product->publishedChapters;
+
+        return $this->collection($publishedChapters, new ProductItemTransformer($this->request), 'publishedChapters');
+    }
+
+    public function includeItems(Product $product): Collection
+    {
+        $items = $product->items;
+
+        return $this->collection($items, new ProductItemTransformer($this->request), 'items');
+    }
 
     public function includePublishedItems(Product $product): Collection
     {
@@ -115,20 +139,6 @@ class ProductTransformer extends BaseTransformer
         $category = $product->category;
 
         return $this->item($category, new TermTransformer($this->request), 'category');
-    }
-
-    public function includeItems(Product $product): Collection
-    {
-        $items = $product->items;
-
-        return $this->collection($items, new ProductItemTransformer($this->request), 'items');
-    }
-
-    public function includeChapters(Product $product): Collection
-    {
-        $chapters = $product->chapters;
-
-        return $this->collection($chapters, new ProductItemTransformer($this->request), 'chapters');
     }
 
     public function includeEnrollments(Product $product): Collection
@@ -208,6 +218,13 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($gifts, new $this($this->request), 'productGifts');
     }
 
+    public function includeLog(Product $product): Item
+    {
+        $currentUserEnrollment = $product->log;
+
+        return $this->item($currentUserEnrollment, new EnrollmentTransformer($this->request), 'log');
+    }
+
     public function addLandingLogo(Product $product): ?string
     {
         return setting('logo_url');
@@ -261,5 +278,10 @@ class ProductTransformer extends BaseTransformer
     public function addIconSingleColor(Product $product): array|Collection
     {
         return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
+    }
+
+    public function addTitleShort($model): string
+    {
+        return $model->title_short;
     }
 }

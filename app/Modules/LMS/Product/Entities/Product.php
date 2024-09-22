@@ -538,20 +538,22 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function items(): HasMany
     {
-        return $this->hasMany(ProductItem::class);
+        return $this->hasMany(ProductItem::class)->orderBy('order');
     }
 
     public function chapters(): HasMany
     {
-        return $this->items()
-            ->where('type', '=', ProductItemType::Chapter)
-            ->orderBy('order')
-        ;
+        return $this->items()->where('type', '=', ProductItemType::Chapter);
     }
 
     public function publishedItems(): HasMany
     {
         return $this->items()->whereNotNull('published_at');
+    }
+
+    public function publishedChapters(): HasMany
+    {
+        return $this->chapters()->whereNotNull('published_at');
     }
 
     public function publishedItemsExceptChapterAndHeading(): HasMany
