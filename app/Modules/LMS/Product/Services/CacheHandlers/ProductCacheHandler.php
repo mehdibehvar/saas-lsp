@@ -20,6 +20,7 @@ namespace App\Modules\LMS\Product\Services\CacheHandlers;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Quiz\Entities\Question;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
@@ -37,71 +38,63 @@ class ProductCacheHandler
         };
     }
 
-    public function chapterCount(ProductItem $productItem, string $eventName): int
+    public function chapterCount(int $productId, string $eventName): int
     {
         return ProductItem::query()
-            ->where('product_id', $productItem->product_id)
+            ->where('product_id', $productId)
             ->where('type', ProductItemType::Chapter)
             ->whereNotNull('published_at')
             ->count()
         ;
     }
 
-    public function itemCount(ProductItem $productItem, string $eventName): int
+    public function itemCount(int $productId, string $eventName): int
     {
         return ProductItem::query()
-            ->where('product_id', $productItem->product_id)
+            ->where('product_id', $productId)
             ->whereIn('type', [ProductItemType::Video, ProductItemType::Quiz, ProductItemType::Kata])
             ->whereNotNull('published_at')
             ->count()
         ;
     }
 
-    public function quizCount(ProductItem $productItem, string $eventName): int
+    public function quizCount(int $productId, string $eventName): int
     {
         return ProductItem::query()
-            ->where('product_id', $productItem->product_id)
+            ->where('product_id', $productId)
             ->where('type', ProductItemType::Quiz)
             ->whereNotNull('published_at')
             ->count()
         ;
     }
 
-    public function practiceCount(ProductItem $productItem, string $eventName): int
+    public function practiceCount(int $productId, string $eventName): int
     {
         return ProductItem::query()
-            ->where('product_id', $productItem->product_id)
+            ->where('product_id', $productId)
             ->where('type', ProductItemType::Kata)
             ->whereNotNull('published_at')
             ->count()
         ;
     }
 
-    public function questionCount(Question $question, string $eventName): int
-    {
-        return Question::query()
-            ->where('quiz_id', $question->quiz_id)
-            ->count()
-        ;
-    }
-
-    public function studentCount(Enrollment $enrollment, string $eventName): int
+    public function studentCount(int $productId, string $eventName): int
     {
         return Enrollment::query()
-            ->where('entity_type', $enrollment->entity_type)
-            ->where('entity_id', $enrollment->entity_id)
+            ->where('entity_type', (new Product())->getMorphClass())
+            ->where('entity_id', $productId)
             ->whereNotNull('refunded_at')
             ->count()
         ;
     }
 
-    public function duration(MediaLibrary $mediaLibrary, string $eventName): float
+    public function duration(int $productId, string $eventName): float
     {
         return MediaLibrary::query()
             ->whereHasMorph(
                 'model',
                 ['lms_product_items'],
-                static fn ($query) => $query->where('product_id', $mediaLibrary->model->product_id)
+                static fn ($query) => $query->where('product_id', $productId)
             )
             ->sum('custom_properties->duration');
     }

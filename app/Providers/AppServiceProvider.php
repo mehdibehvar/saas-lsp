@@ -19,8 +19,8 @@ namespace App\Providers;
 
 use App\Core\General\Utilities\DBUtilities;
 use App\Core\Switcher\Services\Switcher;
-use App\Services\CollectCacheModel;
-use App\Services\ListenEloquentEvent;
+use App\Services\Cache\CollectCacheModel;
+use App\Services\Cache\EloquentEventCacheManager;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -141,8 +141,10 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        $collectCacheModel = $this->collectCacheModel();
-        $this->listenEloquentEvent($collectCacheModel);
+        $this->app->singleton(CollectCacheModel::class, function ($app) {
+            return CollectCacheModel::getInstance();
+        });
+        $this->listenEloquentEvent();
     }
 
     private function loadCurrentUserVariableInViews(): void
@@ -164,15 +166,13 @@ class AppServiceProvider extends ServiceProvider
         Switcher::databases()->applyActiveDatabase();
     }
 
-    private function collectCacheModel(): CollectCacheModel
+    private function listenEloquentEvent(): void
     {
-        return CollectCacheModel::getInstance();
-    }
-
-    private function listenEloquentEvent(CollectCacheModel $collectCacheModel): void
-    {
-        Event::listen(['eloquent.created: *', 'eloquent.updated: *', 'eloquent.deleted: *'], static function ($eventName, array $data) use ($collectCacheModel): void {
-            (new ListenEloquentEvent($collectCacheModel))->handle($eventName, $data[0]);
-        });
+        Event::listen(
+            ['eloquent.created: *', 'eloquent.updated: *', 'eloquent.deleted: *'],
+            static function ($eventName, array $data): void {
+                resolve(EloquentEventCacheManager::class)->handle($eventName, $data[0]);
+            }
+        );
     }
 }

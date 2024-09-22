@@ -30,8 +30,18 @@ class EnrollmentCacheHandler
         };
     }
 
-    public function lastSeenItem(EnrollmentLog $enrollmentLog, string $eventName): array
+    public function lastSeenItem(int $enrollmentId, string $eventName): array
     {
+        $enrollmentLog = EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->whereNotNull('last_visited_at')
+            ->orderByDesc('last_visited_at')
+            ->first()
+        ;
+
+        if (!$enrollmentLog) {
+            return [];
+        }
         $productItem = $enrollmentLog->productItem;
 
         return [
@@ -42,11 +52,19 @@ class EnrollmentCacheHandler
         ];
     }
 
-    public function lastCompletedItem(EnrollmentLog $enrollmentLog, string $eventName): array
+    public function lastCompletedItem(int $enrollmentId, string $eventName): array
     {
-        if (!$enrollmentLog->completed_at) {
+        $enrollmentLog = EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->whereNotNull('completed_at')
+            ->orderByDesc('completed_at')
+            ->first()
+        ;
+
+        if (!$enrollmentLog) {
             return [];
         }
+
         $productItem = $enrollmentLog->productItem;
 
         return [

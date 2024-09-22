@@ -26,7 +26,6 @@ use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Entities\Persona;
-use App\Core\Quiz\Entities\Question;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
@@ -136,10 +135,6 @@ class Product extends BaseModel implements HasCoreMedia
         ],
         'practice_count' => [
             'relatedEntity' => ProductItem::class,
-            'cast'          => 'int',
-        ],
-        'question_count' => [
-            'relatedEntity' => Question::class,
             'cast'          => 'int',
         ],
         'student_count' => [

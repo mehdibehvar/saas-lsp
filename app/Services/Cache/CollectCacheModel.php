@@ -15,9 +15,10 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Services;
+namespace App\Services\Cache;
 
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use Illuminate\Support\Facades\Cache;
 
 class CollectCacheModel
 {
@@ -27,7 +28,7 @@ class CollectCacheModel
 
     private static ?self $instance = null;
 
-    public function __construct()
+    private function __construct()
     {
         $this->handle();
     }
@@ -61,21 +62,39 @@ class CollectCacheModel
 
     private function handle(): void
     {
+
+        if (Cache::has('eventCacheKeyMap') && Cache::has('eventMap')) {
+            $this->eventCacheKeyMap = Cache::get('eventCacheKeyMap');
+            $this->eventMap = Cache::get('eventMap');
+
+            return;
+        }
+
         $entities = EntitiesMap::getMap();
 
+        $eventCacheKeyMap = [];
+        $eventMap = [];
         foreach ($entities as $entity) {
             if (property_exists($entity, 'cacheKey') && \is_array($entity::$cacheKey)) {
-                $this->eventCacheKeyMap[$entity] = $entity::$cacheKey;
+                $eventCacheKeyMap[$entity] = $entity::$cacheKey;
                 foreach ($entity::$cacheKey as $cacheKey) {
                     if (!isset($cacheKey['relatedEntity'])) {
                         throw new \Exception('doesnt set related model in cacheKey.');
                     }
 
-                    if (!\in_array($entity, $this->eventMap[$cacheKey['relatedEntity']] ?? [], true)) {
-                        $this->eventMap[$cacheKey['relatedEntity']][] = $entity;
+                    if (!\in_array($entity, $eventMap[$cacheKey['relatedEntity']] ?? [], true)) {
+                        $eventMap[$cacheKey['relatedEntity']][] = $entity;
                     }
                 }
             }
         }
+        Cache::remember('eventCacheKeyMap', now()->addHour(), function () use ($eventCacheKeyMap) {
+            $this->eventCacheKeyMap = $eventCacheKeyMap;
+            return $eventCacheKeyMap;
+        });
+        Cache::remember('eventMap', now()->addHour(), function () use ($eventMap) {
+            $this->eventMap = $eventMap;
+            return $eventMap;
+        });
     }
 }

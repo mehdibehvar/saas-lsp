@@ -20,6 +20,7 @@ namespace App\Modules\LMS\Product\Services\CacheHandlers;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Illuminate\Database\Eloquent\Model;
 
 class ProductItemCacheHandler
@@ -34,24 +35,34 @@ class ProductItemCacheHandler
         };
     }
 
-    public function questionCount(Question $question, string $eventName): int
+    public function questionCount(int $productItemId, string $eventName): int
     {
         return Question::query()
-            ->where('quiz_id', $question->quiz_id)
+            ->whereHas(
+                'quiz',
+                static fn ($query) => $query
+                    ->where('entity_type', (new ProductItem())->getMorphClass())
+                    ->where('entity_id', $productItemId)
+            )
             ->count()
         ;
     }
 
-    public function quizDuration(Quiz $quiz, string $eventName): int
+    public function quizDuration(int $productItemId, string $eventName): int
     {
+        $quiz = Quiz::query()
+            ->where('entity_type', (new ProductItem())->getMorphClass())
+            ->where('entity_id', $productItemId)
+            ->first();
+
         return $quiz->max_duration ?? 0;
     }
 
-    public function duration(MediaLibrary $mediaLibrary, string $eventName): float
+    public function duration(int $productItemId, string $eventName): float
     {
         return MediaLibrary::query()
-            ->where('model_type', $mediaLibrary->model_type)
-            ->where('model_id', $mediaLibrary->model_id)
+            ->where('model_type', (new ProductItem())->getMorphClass())
+            ->where('model_id', $productItemId)
             ->sum('custom_properties->duration')
         ;
     }

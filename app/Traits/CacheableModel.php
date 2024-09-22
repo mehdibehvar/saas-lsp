@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Traits;
 
+use App\Jobs\HandleModelCacheKeyJob;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -24,35 +25,33 @@ trait CacheableModel
 {
     public string $cacheFieldName = 'cache';
 
+    public function __call($name, $arguments)
+    {
+        if (preg_match('/^(set|get)(.+)Attribute$/', $name, $matches)) {
+            $key = str($matches[2])->snake()->value();
+            if (\in_array($key, array_keys($this::$cacheKey), true)) {
+                return $this->{$this->cacheFieldName}[$key] ?? null;
+            }
+        }
+
+        return parent::__call($name, $arguments);
+    }
+
     public function initializeCacheableModel(): void
     {
         $this->mergeFillable([$this->cacheFieldName]);
+        $this->makeHidden($this->cacheFieldName);
         $this->mergeCasts([
             $this->cacheFieldName => 'array',
         ]);
+        $this->append(array_keys($this::$cacheKey));
     }
 
     public static function bootCacheableModel(): void
     {
-        static::saving(static function (Model $model): void {
-            $model->validateCacheField();
-        });
-
-        static::addGlobalScope('noCacheQuery', function (Builder $builder): void {
-            $builder->macro('where', function ($builder, $column, $operator = null, $value = null, $boolean = 'and') {
-                if ('cache' === $column) {
-                    throw new \InvalidArgumentException("Querying on `{$this->cacheFieldName}` field is not allowed.");
-                }
-
-                return $builder->where($column, $operator, $value, $boolean);
-            });
-        });
-    }
-
-    public function setCacheAttribute($value): void
-    {
-        $this->validateCacheData($value);
-        $this->attributes['cache'] = json_encode($value);
+        self::savingObserver();
+        self::retrievedObserver();
+        self::defineScope();
     }
 
     protected function validateCacheField(): void
@@ -62,38 +61,87 @@ trait CacheableModel
         }
     }
 
-    protected function validateCacheData(array &$data): void
+    protected function validateCacheData(array $data): void
     {
-        // TODO if delete any key this section throw exception
         foreach ($data as $key => $val) {
-            if (!isset(self::$cacheKey[$key])) {
-                throw new \InvalidArgumentException("Invalid key in cache: {$key}");
-            }
-
-            $expectedType = self::$cacheKey[$key]['cast'];
-            $validators   = [
-                'int'     => 'is_int',
-                'integer' => 'is_int',
-                'bool'    => 'is_bool',
-                'boolean' => 'is_bool',
-                'float'   => 'is_float',
-                'double'  => 'is_float',
-                'string'  => 'is_string',
-                'array'   => 'is_array',
-                'object'  => 'is_object',
-                'null'    => 'is_null',
-            ];
-            if (isset($validators[$expectedType])) {
-                $validatorFunction = $validators[$expectedType];
-
-                if (!$validatorFunction($val)) {
-                    $actualType = \gettype($val);
-
-                    throw new \InvalidArgumentException("Invalid type for key {$key}. Expected {$expectedType}. Actual is {$actualType}");
-                }
-            } else {
-                throw new \InvalidArgumentException("Invalid expected type {$expectedType} for key {$key}.");
-            }
+            $this->validateCacheKey($key);
+            $this->validateCacheValue($key, $val);
         }
+    }
+
+    private function validateCacheKey(string $key): void
+    {
+        if (!isset(self::$cacheKey[$key])) {
+            throw new \InvalidArgumentException("Invalid key in cache: {$key}");
+        }
+    }
+
+    private function validateCacheValue(string $key, $val): void
+    {
+        $expectedType      = self::$cacheKey[$key]['cast'];
+        $validatorFunction = $this->getValidatorFunction($expectedType);
+
+        if (!$validatorFunction($val)) {
+            $actualType = \gettype($val);
+
+            throw new \InvalidArgumentException("Invalid type for key {$key}. Expected {$expectedType}. Actual is {$actualType}");
+        }
+    }
+
+    private function getValidatorFunction(string $expectedType): callable
+    {
+        $validators = [
+            'int'     => 'is_int',
+            'integer' => 'is_int',
+            'bool'    => 'is_bool',
+            'boolean' => 'is_bool',
+            'float'   => 'is_float',
+            'double'  => 'is_float',
+            'string'  => 'is_string',
+            'array'   => 'is_array',
+            'object'  => 'is_array',
+            'null'    => 'is_null',
+        ];
+
+        if (!isset($validators[$expectedType])) {
+            throw new \InvalidArgumentException("Invalid expected type {$expectedType}.");
+        }
+
+        return $validators[$expectedType];
+    }
+
+    public static function savingObserver(): void
+    {
+        static::saving(static function (Model $model): void {
+            $model->validateCacheField();
+            if ($model->isDirty($model->cacheFieldName)) {
+                $value = $model->{$model->cacheFieldName};
+                $model->validateCacheData($value);
+            }
+        });
+    }
+
+    public static function retrievedObserver(): void
+    {
+        static::retrieved(static function (Model $model): void {
+            $model->validateCacheField();
+            $cache = $model->{$model->cacheFieldName} ?? [];
+            if (\count(array_diff(array_keys($model::$cacheKey), array_keys($cache))) > 0) {
+                HandleModelCacheKeyJob::dispatch($model);
+            }
+        });
+    }
+
+    public static function defineScope(): void
+    {
+        static::addGlobalScope('noCacheQuery', function (Builder $builder): void {
+            $builder->macro('where', function ($builder, $column, $operator = null, $value = null, $boolean = 'and') {
+                if ('cache' === $column) {
+                    throw new \InvalidArgumentException("Querying on `{$this->cacheFieldName}` field is not allowed.");
+                }
+
+                return $builder->where($column, $operator, $value, $boolean);
+            });
+        });
     }
 }
