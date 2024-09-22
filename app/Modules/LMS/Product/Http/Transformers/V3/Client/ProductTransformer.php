@@ -276,4 +276,9 @@ class ProductTransformer extends BaseTransformer
     {
         return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
+
+    public function addTitleShort($model): string
+    {
+        return $model->title_short;
+    }
 }
