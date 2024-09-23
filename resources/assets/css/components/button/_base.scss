@@ -312,3 +312,9 @@ button,
   align-items: center;
   border-radius: var(--btn-rounded-radius);
 }
+.vpd-actions{
+    button{
+        border: none!important;
+        color: var(--primary)!important;
+    }
+}

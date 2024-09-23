@@ -426,8 +426,7 @@
                                     entity-id="{{ $product->id }}"
                                     entity-type="{{ $product->getMorphClass() }}"
                                     :show-downLoad-btn="true"
-                                    collection="document"
-                                    clear-media="0"
+                                    collection-name="document"
                                     thumb-class="full-width"
                                 ></v-uploader>
                             </div>
