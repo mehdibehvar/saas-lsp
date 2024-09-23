@@ -32,8 +32,8 @@ class LongTextTransformer extends BaseTransformer
 
         preg_match_all("/\n|<\\/br>/u", $model, $matches);
         $lineCount = \count($matches[0]) + 1;
-
-        $toc = TOC::getIndexes(do_shortcode($model));
+        $toc = new TOC();
+        $toc = $toc->generate(do_shortcode($model));
 
         return [
             'short'      => $short,

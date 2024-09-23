@@ -51,7 +51,7 @@ class PostResource extends JsonResource
                 'attachments'   => $this->postAttachments,
                 'related_posts' => $this->related_posts,
                 'thumbnail'     => $this->main_thumbnail,
-                'toc_menus'     => TOC::getIndexes(do_shortcode($this->content))
+                'toc_menus'     => (new TOC())->generate(do_shortcode($this->content)),
             ]
         );
     }
