@@ -124,7 +124,6 @@ trait CacheableModel
     public static function retrievedObserver(): void
     {
         static::retrieved(static function (Model $model): void {
-            $model->validateCacheField();
             $cache = $model->{$model->cacheFieldName} ?? [];
             if (\count(array_diff(array_keys($model::$cacheKey), array_keys($cache))) > 0) {
                 HandleModelCacheKeyJob::dispatch($model);
