@@ -1,0 +1,1 @@
+{"name":"AI","alias":"ai","description":"","keywords":[],"priority":0,"providers":["App\\Modules\\AI\\Providers\\AIServiceProvider"],"files":[],"type":"module","slug":"ai","name_en":"AI","name_fa":"","namespace":"App\\Modules\\AI","icon_class":"","route_name":"","is_active":1}

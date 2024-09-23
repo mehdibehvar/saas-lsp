@@ -737,6 +737,47 @@ class MenuService
                 ],
             ],
             [
+              'title' => 'هوش مصنوعی',
+              'module' => 'bpms',
+              'sub_menus' => [
+                  [
+                      'title' => 'چت',
+                      'icon'  => 'si-comments-2-r',
+                      'url'   => '#',
+                      'module'     => 'gift',
+                      'min_access' => RoleLevel::Reader,
+                  ],
+                  [
+                      'title' => 'تولید محتوا',
+                      'icon'  => 'si-file-text-r',
+                      'url'   => '#',
+                      'module'     => 'gift',
+                      'min_access' => RoleLevel::Reader,
+                  ],
+                  [
+                      'title' => 'تصویر سازی',
+                      'icon'  => 'si-box-r',
+                      'url'   => '#',
+                      'module'     => 'gift',
+                      'min_access' => RoleLevel::Reader,
+                  ],
+                  [
+                      'title' => 'صوت به متن',
+                      'icon'  => 'si-mic-r',
+                      'url'   => '#',
+                      'module'     => 'gift',
+                      'min_access' => RoleLevel::Reader,
+                  ],
+                  [
+                      'title' => 'تنظیمات',
+                      'icon'  => 'si-gear-2-r',
+                      'url'   => '#',
+                      'module'     => 'gift',
+                      'min_access' => RoleLevel::Reader,
+                  ],
+              ],
+            ],
+            [
                 'title'     => 'گیمیفیکیشن',
                 'module'    => 'gamification',
                 'sub_menus' => [

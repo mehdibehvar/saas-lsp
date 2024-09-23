@@ -715,7 +715,7 @@ class PositionSeeder extends Seeder
             'id' => 4,
         ], [
             'name_en'   => 'content_writer',
-            'name_fa'   => 'نویسنده مقالات',
+            'name_fa'   => 'نویسنده  مقالات',
             'is_hiring' => 0,
             'hidden'    => false,
             'meta'      => '{"min_salary": 1000000, "max_salary": 90000000}',
