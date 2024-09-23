@@ -15,7 +15,7 @@ class PlatformPolicy extends Policy
     {
         $currentModule = request('module');
 
-        if ('platform' === $currentModule) {
+        if (in_array($currentModule, ['platform', 'platform.services'])) {
             return $user->hasPosition('platform_owner')
                 ? AccessResponse::allow() : AccessResponse::deny(self::forbiddenMessage);
         }
