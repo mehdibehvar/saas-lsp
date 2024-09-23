@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Console;
 
 use App\Core\Comment\Commands\UpdateCommentsStarts;
-use App\Core\ShortLink\Jobs\CreateShortLinkForEntities;
 use App\Modules\CMS\Console\CreateHookCacheFile;
 use App\Modules\HR\Shared\Console\UpdateEmployeesPermissions;
 use App\Modules\LMS\Enrollment\Commands\ChaptersProgressCommand;
@@ -42,8 +41,7 @@ use App\Modules\Migration\DataMigrator\UserDataMigrator;
 use App\Modules\Migration\DataMigrator\UserItemsDataMigrator;
 use App\Modules\Migration\DataMigrator\UserRequestDataMigrator;
 use App\Modules\MigrationShahreBabak\DataMigrator\PostsDataMigrator as ShahreBabakPostDataMigrator;
-use App\Modules\Support\Console\SetCommunityIdForTopicsCommand;
-use App\Modules\Support\Listeners\CloseOldTopics;
+use App\Services\SafeExecution\SafeExecutionService;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use Illuminate\Support\Facades\Artisan;
@@ -74,7 +72,6 @@ class Kernel extends ConsoleKernel
         UpdateEmployeesPermissions::class,
         UpdateCommentsStarts::class,
         MigrateChapterEnrollmentsToEnrollmentsTable::class,
-        SetCommunityIdForTopicsCommand::class,
         CreateHookCacheFile::class,
     ];
 
@@ -85,107 +82,30 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('telescope:prune --hours=' . config('telescope.prune_time'))->daily();
 
-        $schedule
-            ->call(static fn () => CreateShortLinkForEntities::dispatch())
-            ->everyTwoMinutes()
-            ->name('create-short-link-for-entities')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => CloseOldTopics::dispatch())
-            ->daily()
-            ->name('CloseOldTopics')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('task:register-payment-info'))
-            ->daily()
-            ->name('RegisterTaskPaymentInfo')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('task:dispatch-abandoned'))
-            ->daily()
-            ->name('AbandonedTasksDispatcher')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('task:dispatch-backlogs'))
-            ->daily()
-            ->name('BacklogTasksDispatcher')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('task:fetch-user-id'))
-            ->daily()
-            ->name('FetchTaskUserId')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('payment:register-document'))
-            ->daily()
-            ->name('RegisterDocumentForPayments')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('topics:set-community'))
-            ->days(2)
-            ->name('set community id for topics')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('notification:scan'))
-            ->everyMinute()
-            ->name('Scan notifications')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('notification:retry-failed'))
-            ->hourly()
-            ->name('Retry failed notifications')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('job-position:fetch'))
-            ->daily()
-            ->at('06:00')
-            ->name('Job position fetch')
-            ->withoutOverlapping()
-        ;
-
+        $safeExecutionService = resolve(SafeExecutionService::class);
         if ((bool) setting('is_enabled_check_sms_code_command')) {
-            $schedule->call(static fn () => Artisan::call('notification:check-sms-code'))
+            $schedule->call(function () use ($safeExecutionService) {
+                $safeExecutionService->execute('notification-check-sms-code', function () {
+                    Artisan::call('notification:check-sms-code');
+                });
+            })
                 ->cron('*/' . (int) setting('time_check_for_new_sms_code') . ' * * * *')
                 ->name('Notification check sms code')
                 ->withoutOverlapping()
             ;
         }
 
-        $schedule->call(static fn () => Artisan::call('task:fix-call-conflict'))
-            ->everyTenMinutes()
-            ->name("Synchronizing the owners of a user's tasks")
-            ->withoutOverlapping()
-        ;
-
         if ((bool) setting('is_enabled_check_snappay_payments')) {
-            $schedule->call(static fn () => Artisan::call('payment:check-snap-payments'))
+            $schedule->call(function () use ($safeExecutionService) {
+                $safeExecutionService->execute('payment-check-snap-payments', function () {
+                    Artisan::call('payment:check-snap-payments');
+                });
+            })
                 ->cron('*/' . (int) setting('time_check_for_snappay_payments') . ' * * * *')
                 ->name('Checked SnapPay payments')
                 ->withoutOverlapping()
             ;
         }
-
-        $schedule->call(static fn () => Artisan::call('task:delayed-monitoring'))
-            ->everyThirtyMinutes()
-            ->name('Monitoring delayed task')
-            ->withoutOverlapping()
-        ;
-
-        $schedule->call(static fn () => Artisan::call('workflow:excel_delete'))
-            ->everyTwoHours()
-            ->name('remove excel exported workflow task')
-            ->withoutOverlapping()
-        ;
     }
 
     /**

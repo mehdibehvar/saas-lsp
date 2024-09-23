@@ -623,3 +623,20 @@ php artisan code:run-all
 ```
 php artisan code:run-all path YOUR_DIR_OR_FILE_PATH
 ```
+## Cron job commands
+```
+task:register-payment-info → daily
+task:dispatch-abandoned → daily
+task:dispatch-backlogs → daily
+task:fetch-user-id → daily
+payment:register-document → daily
+topics:set-community → every 2 daily
+notification:scan → everyMinute
+notification:retry-failed → hourly
+job-position:fetch → daily at 06:00
+task:fix-call-conflict → everyTenMinutes
+task:delayed-monitoring → everyThirtyMinutes
+workflow:excel_delete → everyTwoHours
+shortlink:create-for-entities → everyTwoMinutes
+support:close-old-topic → daily
+```

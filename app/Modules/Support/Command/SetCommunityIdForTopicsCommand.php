@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Support\Console;
+namespace App\Modules\Support\Command;
 
 use App\Modules\Support\Entities\Topic;
 use Illuminate\Console\Command;
@@ -46,7 +46,7 @@ class SetCommunityIdForTopicsCommand extends Command
             ->where('support_topics.entity_type', 'lms_product_items')
             ->whereNull('support_topics.community_id')
             ->whereNotNull('lms_products.community_id')
-            ->chunk(100, function ($topics) use ($progressBar){
+            ->chunk(100, function ($topics) use ($progressBar) {
                 foreach ($topics as $topic) {
                     Topic::query()->where('id', $topic->support_topics_id)->update([
                         'community_id' => $topic->community_id,
@@ -54,6 +54,7 @@ class SetCommunityIdForTopicsCommand extends Command
 
                     $progressBar->advance();
                 }
-            });
+            })
+        ;
     }
 }

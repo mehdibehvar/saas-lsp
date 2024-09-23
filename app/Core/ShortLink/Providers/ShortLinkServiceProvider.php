@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\ShortLink\Providers;
 
-use App\Core\ShortLink\Console\UpdateHookDownloadFileShortLink;
-use App\Core\ShortLink\Console\UpdateShortLink;
+use App\Core\ShortLink\Command\UpdateHookDownloadFileShortLink;
+use App\Core\ShortLink\Command\UpdateShortLink;
 use App\Core\ShortLink\Services\LinkStatistics\Contract\LinkStatisticsService;
 use App\Core\ShortLink\Services\LinkStatistics\LinkStatistics;
 use Illuminate\Support\ServiceProvider;
