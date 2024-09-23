@@ -41,7 +41,7 @@ class CacheUpdater
             $cacheKeys = array_keys($model::$cacheKey);
             $filedName = $model->cacheFieldName;
 
-            $value = $this->sanitizeData($cacheKeys, $model->{$filedName}, $values);
+            $value = $this->sanitizeData($cacheKeys, $model->{$filedName} ?? [], $values);
 
             $model->update([
                 $filedName => $value,
@@ -49,7 +49,7 @@ class CacheUpdater
         }
     }
 
-    private function sanitizeData(array $cacheKeys, $defaultValue, $value): array
+    private function sanitizeData(array $cacheKeys, array $defaultValue, array $value): array
     {
         $value = array_merge($defaultValue, $value);
 

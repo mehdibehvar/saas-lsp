@@ -17,4 +17,9 @@ class BaseModel extends Model implements BaseModelContract
     {
         return Relation::getMorphedModel($model);
     }
+
+    protected function asJson($value)
+    {
+        return json_encode($value, JSON_PRESERVE_ZERO_FRACTION|JSON_UNESCAPED_UNICODE);
+    }
 }
