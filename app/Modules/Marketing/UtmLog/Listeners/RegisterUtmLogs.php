@@ -48,7 +48,7 @@ class RegisterUtmLogs
             ->setSource($utm['source'] ?? null)
             ->setMedium($utm['medium'] ?? null)
             // TODO: More detailed information about the device is needed.
-            ->setDevice($userAgentInfo['device'])
+            ->setDevice($userAgentInfo['device']['type'] ?? 'unknown')
             ->setUserAgentInfo($userAgentInfo)
             ->setIp(request()->ip());
 
