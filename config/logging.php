@@ -122,6 +122,12 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/media.log'),
         ],
+
+        'sentry_and_default' => [
+            'driver' => 'custom',
+            'via' => App\Logging\SentryAndDefaultHandler::class,
+            'level' => env('LOG_LEVEL', 'debug'),
+        ],
     ],
 
 ];
