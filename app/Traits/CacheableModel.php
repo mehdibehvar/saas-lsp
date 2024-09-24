@@ -125,7 +125,7 @@ trait CacheableModel
     {
         static::retrieved(static function (Model $model): void {
             $cache = $model->{$model->cacheFieldName} ?? [];
-            if (\count(array_diff(array_keys($model::$cacheKey), array_keys($cache))) > 0) {
+            if ($model->id && \count(array_diff(array_keys($model::$cacheKey), array_keys($cache))) > 0) {
                 HandleModelCacheKeyJob::dispatch($model);
             }
         });

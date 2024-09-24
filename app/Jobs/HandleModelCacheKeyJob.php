@@ -23,34 +23,39 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
 
 class HandleModelCacheKeyJob implements ShouldQueue
 {
     use Dispatchable;
     use InteractsWithQueue;
     use Queueable;
-    use SerializesModels;
+
+    private string $modelNamespace;
+    private int $modelId;
+    private array $cache;
 
     public function __construct(
-        private Model $model
+        Model $model
     ) {
+        $this->modelNamespace = get_class($model);
+        $this->modelId = $model->id;
+        $this->cache = $model->cache ?? [];
         $this->onQueue('cache');
     }
 
     public function handle(): void
     {
-        $cache    = $this->model->{$this->model->cacheFieldName} ?? [];
-        $cacheKey = $this->model::$cacheKey;
-        foreach (array_diff(array_keys($cacheKey), array_keys($cache)) as $key) {
-            $cast        = $cacheKey[$key]['cast'];
-            $cache[$key] = CacheHandlerBuilder::makeHandler(\get_class($this->model), $key)
-                ->call($this->model->id, '')
+        $cache    = $this->cache ?? [];
+        $cacheKey = $this->modelNamespace::$cacheKey;
+        foreach ($cacheKey as $key => $item) {
+            $cast        = $item['cast'];
+            $cache[$key] = CacheHandlerBuilder::makeHandler($this->modelNamespace, $key)
+                ->call($this->modelId, '')
                 ->cast($cast)
                 ->getValue()
             ;
         }
 
-        $this->model->update(compact('cache'));
+        $this->modelNamespace::query()->where('id', $this->modelId)->update(compact('cache'));
     }
 }
