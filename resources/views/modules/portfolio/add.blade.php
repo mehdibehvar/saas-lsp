@@ -176,7 +176,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::vue-template')
     @include('Script::date-picker')
     @include('Script::ckeditor')
     @include('Script::ziggy')
