@@ -153,14 +153,15 @@
   font-weight: bold;
   font-size: 24px;
   line-height: 24px;
-  background: transparent;
+  background: transparent!important;
   outline: none;
-  border: none;
-  padding: 0;
-  padding-left: 10px;
+  border: none!important;
+  padding-right: 5px;
+  padding-left: 5px;
   cursor: pointer;
   transition: 0.3s ease;
   align-items: center;
+  justify-content: center;
   color: #fff;
   opacity: 0.3;
   transition:
@@ -170,14 +171,15 @@
 .Vue-Toastification__close-button:hover,
 .Vue-Toastification__close-button:focus {
   opacity: 1;
+  background:transparent!important;
 }
 .Vue-Toastification__toast:not(:hover)
   .Vue-Toastification__close-button.show-on-hover {
   opacity: 0;
 }
 .Vue-Toastification__toast--rtl .Vue-Toastification__close-button {
-  padding-left: unset;
-  padding-right: 10px;
+  padding-left: 5px;
+  padding-right: 5px;
 }
 @keyframes scale-x-frames {
   0% {
