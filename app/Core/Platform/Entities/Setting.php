@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Cache;
  * @property string $description
  * @property object $payload
  * @property array $options
- * @property array $meta
+ * @property array $tag
  * @property boolean $hidden
  *
  * @property Carbon $created_at
@@ -38,10 +38,11 @@ class Setting extends BaseModel implements HasCoreMedia
     protected $guarded = [];
 
     protected $casts = [
-        'type' => SettingType::class,
+        'type'    => SettingType::class,
         'payload' => 'object',
         'options' => 'array',
-        'hidden' => 'boolean',
+        'tab'     => 'array',
+        'hidden'  => 'boolean',
     ];
 
     public static function allCached()
