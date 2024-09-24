@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Services\Cache;
 
 use Illuminate\Database\Eloquent\Model;
@@ -7,15 +22,17 @@ use Illuminate\Database\Eloquent\Model;
 class CacheHandlerBuilder
 {
     private static $handler;
+
     private static $method;
+
     private mixed $value;
 
     public static function makeHandler(string $relatedEntity, string $cacheKeyName): self
     {
         $handlerName = str($relatedEntity)
             ->afterLast('Entities\\')
-            ->value();
-
+            ->value()
+        ;
 
         self::$handler = resolve(
             str($relatedEntity)
@@ -26,7 +43,8 @@ class CacheHandlerBuilder
 
         self::$method = str($cacheKeyName)
             ->camel()
-            ->value();
+            ->value()
+        ;
 
         return new self();
     }
@@ -45,7 +63,7 @@ class CacheHandlerBuilder
         return $this;
     }
 
-    public function getRelationId(Model $model): int
+    public function getRelationId(Model $model): ?int
     {
         return self::$handler->relationId($model);
     }

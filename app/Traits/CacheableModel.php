@@ -54,6 +54,43 @@ trait CacheableModel
         self::defineScope();
     }
 
+    public static function savingObserver(): void
+    {
+        static::saving(static function (Model $model): void {
+            $model->validateCacheField();
+            if ($model->isDirty($model->cacheFieldName)) {
+                $value = $model->{$model->cacheFieldName};
+                $model->validateCacheData($value);
+            }
+        });
+    }
+
+    public static function retrievedObserver(): void
+    {
+        static::retrieved(static function (Model $model): void {
+            if (!\array_key_exists($model->cacheFieldName, $model->toArray()) || !$model->id) {
+                return;
+            }
+            $cache = $model->{$model->cacheFieldName} ?? [];
+            if (array_diff_key($model::$cacheKey, $cache) || array_diff_key($cache, $model::$cacheKey)) {
+                HandleModelCacheKeyJob::dispatch($model);
+            }
+        });
+    }
+
+    public static function defineScope(): void
+    {
+        static::addGlobalScope('noCacheQuery', function (Builder $builder): void {
+            $builder->macro('where', function ($builder, $column, $operator = null, $value = null, $boolean = 'and') {
+                if ('cache' === $column) {
+                    throw new \InvalidArgumentException("Querying on `{$this->cacheFieldName}` field is not allowed.");
+                }
+
+                return $builder->where($column, $operator, $value, $boolean);
+            });
+        });
+    }
+
     protected function validateCacheField(): void
     {
         if (!\array_key_exists($this->cacheFieldName, $this->getAttributes())) {
@@ -108,39 +145,5 @@ trait CacheableModel
         }
 
         return $validators[$expectedType];
-    }
-
-    public static function savingObserver(): void
-    {
-        static::saving(static function (Model $model): void {
-            $model->validateCacheField();
-            if ($model->isDirty($model->cacheFieldName)) {
-                $value = $model->{$model->cacheFieldName};
-                $model->validateCacheData($value);
-            }
-        });
-    }
-
-    public static function retrievedObserver(): void
-    {
-        static::retrieved(static function (Model $model): void {
-            $cache = $model->{$model->cacheFieldName} ?? [];
-            if ($model->id && \count(array_diff(array_keys($model::$cacheKey), array_keys($cache))) > 0) {
-                HandleModelCacheKeyJob::dispatch($model);
-            }
-        });
-    }
-
-    public static function defineScope(): void
-    {
-        static::addGlobalScope('noCacheQuery', function (Builder $builder): void {
-            $builder->macro('where', function ($builder, $column, $operator = null, $value = null, $boolean = 'and') {
-                if ('cache' === $column) {
-                    throw new \InvalidArgumentException("Querying on `{$this->cacheFieldName}` field is not allowed.");
-                }
-
-                return $builder->where($column, $operator, $value, $boolean);
-            });
-        });
     }
 }
