@@ -117,7 +117,7 @@ class MassNotificationController extends Controller
             ->setTiming($timing);
 
         try {
-            (new MassNotificationService($massNotificationData, $content))
+            $massNotification = (new MassNotificationService($massNotificationData, $content))
                 ->handle($massNotification, empty($validator->get('with_duplicate_users')));
         } catch (MassException $e) {
             return JsonResponse::unprocessableEntity(
@@ -126,6 +126,7 @@ class MassNotificationController extends Controller
             );
         }
 
+        // Use unique id in ckeditor for media files
         if ($validator->get('unique_id')) {
             $mediaService = resolve(MediaService::class);
             $mediaService->assignToModel(
