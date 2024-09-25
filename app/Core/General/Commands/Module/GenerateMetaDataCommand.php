@@ -21,7 +21,7 @@ class GenerateMetaDataCommand extends Command
         'Processors', 'Services', 'ThemeHelpers', 'Transformers', 'Validators', 'Policies',
         'Migration', 'DataMigrator', 'ExecutionOrder.php', 'General', 'View', 'MigrationShahreBabak',
         'DTOs', 'Commands', 'OneTimeOperations', 'Repositories', 'Criteria', 'Excel', 'Utility', 'Observers',
-        'Mappers'
+        'Mappers', 'Logging',
     ];
 
     protected const CORE = 'core';
