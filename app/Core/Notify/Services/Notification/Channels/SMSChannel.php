@@ -25,20 +25,20 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\Notify\Services\Notification\Contracts\Channels\NotificationChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\Channels\SMSChannelInterface;
 use App\Core\Notify\Services\Notification\Contracts\SMSTemplateInterface;
-use App\Core\Notify\Strategies\Sms\SmsContext;
+use App\Core\Notify\Services\SmsServiceProvider\SmsServiceProvider;
 
 class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 {
-    private SmsContext $smsContext;
+    private SmsServiceProvider $smsContext;
 
     public function __construct()
     {
-        $this->smsContext = resolve(SmsContext::class);
+        $this->smsContext = resolve(SmsServiceProvider::class);
     }
 
     public function send(
-        NotificationRecipientDto|NotificationRecipient $notification,
-        BaseNotificationTemplate                       $template
+        NotificationRecipient|NotificationRecipientDto $notification,
+        BaseNotificationTemplate $template
     ): bool {
         $template->setRecipientData($notification->getAllRecipientData());
 
@@ -46,8 +46,8 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
     }
 
     public function sendSMS(
-        NotificationRecipientDto|NotificationRecipient $notification,
-        SMSTemplateInterface                           $template
+        NotificationRecipient|NotificationRecipientDto $notification,
+        SMSTemplateInterface $template
     ): bool {
         $mobile = $this->getMobile($notification);
         if (!CustomValidator::isMobileValid($mobile)) {
@@ -76,9 +76,10 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
 
     private function sendForOnlineTemplate(string $mobile, string $identifier, array $vars): bool
     {
-        $vars   = array_values($vars);
-        $tokens = [];
-        for ($i = 0; $i <= 4; ++$i) {
+        $vars               = array_values($vars);
+        $tokens             = [];
+        $limitVariableCount = config('services.sms.variable_number_limit.maximum');
+        for ($i = 0; $i <= ($limitVariableCount - 1); ++$i) {
             $tokens[$i] = null;
 
             if (isset($vars[$i])) {
@@ -86,7 +87,7 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
             }
         }
 
-        $this->smsContext->verify($mobile, $tokens);
+        $this->smsContext->verify($mobile, $tokens, $identifier);
 
         return true;
     }
@@ -101,12 +102,12 @@ class SMSChannel implements NotificationChannelInterface, SMSChannelInterface
     }
 
     private function getMobile(
-        NotificationRecipientDto|NotificationRecipient $notification
+        NotificationRecipient|NotificationRecipientDto $notification
     ): string {
         if ($notification instanceof NotificationRecipientDto) {
             return $notification->getMobile();
         }
 
-        return $notification->mobile !== null ? $notification->mobile : ($notification->user->mobile ?? '');
+        return null !== $notification->mobile ? $notification->mobile : ($notification->user->mobile ?? '');
     }
 }

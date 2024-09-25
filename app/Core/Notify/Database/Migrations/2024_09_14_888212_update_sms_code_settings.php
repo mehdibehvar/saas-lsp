@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,11 +15,10 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Platform\Enums\SettingType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class () extends Migration {
+return new class extends Migration {
     public function up(): void
     {
         DB::table('core_settings')
@@ -33,8 +32,8 @@ return new class () extends Migration {
                 ]
             )
             ->update([
-                         'module' => 'marketing',
-                     ])
+                'module' => 'marketing',
+            ])
         ;
     }
 
@@ -51,8 +50,8 @@ return new class () extends Migration {
                 ]
             )
             ->update([
-                         'module' => 'bpms',
-                     ])
+                'module' => 'bpms',
+            ])
         ;
     }
 };

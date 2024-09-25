@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,8 +20,8 @@ namespace App\Core\Notify\Services\SmsCode;
 use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Repositories\ReceivedSmsRepository;
 use App\Core\Notify\Repositories\SmsCodeConfigRepository;
-use App\Core\Notify\Services\SmsCode\DTO\ReceivedSmsDTO;
 use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
+use App\Core\Notify\Services\SmsServiceProvider\DTOs\ReceivedSmsDTO;
 use Illuminate\Contracts\Events\Dispatcher;
 
 class ReceivedMessageHandler
@@ -30,8 +30,8 @@ class ReceivedMessageHandler
 
     public function __construct(
         private readonly SmsCodeConfigRepository $smsCodeRepository,
-        private readonly ReceivedSmsRepository   $receivedSmsRepo,
-        private readonly Dispatcher              $dispatcher,
+        private readonly ReceivedSmsRepository $receivedSmsRepo,
+        private readonly Dispatcher $dispatcher,
     ) {
     }
 
@@ -53,7 +53,7 @@ class ReceivedMessageHandler
             ->firstOrCreate(
                 array_merge(
                     [
-                        'code_id' => $config?->id,
+                        'code_id'  => $config?->id,
                         'provider' => config('services.sms.provider'),
                     ],
                     $messageData->toArray()
@@ -63,7 +63,7 @@ class ReceivedMessageHandler
 
         // if config is null, it means that the received message is not valid.
         // if received code not was recently created, it means that this message has already been saved
-        if (null === $config || ! $receivedCode->wasRecentlyCreated) {
+        if (null === $config || !$receivedCode->wasRecentlyCreated) {
             return;
         }
 
