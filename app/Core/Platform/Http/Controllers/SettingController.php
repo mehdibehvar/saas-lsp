@@ -24,24 +24,42 @@ use App\Core\General\Utilities\DotEnvEditor;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use App\Core\Platform\Transformers\SettingTransformer;
 use App\Core\Platform\Validators\CreateSettingValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
+
+    public $settingTransformer;
+
+    public function __construct(
+        SettingTransformer $settingTransformer
+    )
+    {
+        $this->settingTransformer = $settingTransformer;
+    }
+
     public function moduleSettings(Request $request, string $module)
     {
         $settings = Setting::query()
             ->where('module', $module)
             ->get()
         ;
-        $settings = $settings->groupBy('sub_module');
-        $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
+
+        $transformedSettings = [];
+        foreach ($settings as $setting) {
+            $transformedSettings[] = $this->settingTransformer->transform($setting);
+            Log::info(json_encode($this->settingTransformer->transform($setting)));
+        }
+        $settings = collect($transformedSettings)->groupBy('sub_module');        $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
+
 
         return WebResponse::view(
             'modules.core.platform.setting.list',

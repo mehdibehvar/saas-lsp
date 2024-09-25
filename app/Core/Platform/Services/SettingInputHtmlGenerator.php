@@ -3,12 +3,13 @@
 namespace App\Core\Platform\Services;
 
 use App\Core\Platform\Entities\Setting;
+use Illuminate\Support\Facades\Log;
 
 class SettingInputHtmlGenerator
 {
     public function generate(Setting $setting)
     {
-        $method = 'generate' . ucfirst($setting->type) . 'Html';
+        $method = 'generate' . ucfirst($setting->type->value) . 'Html';
         return method_exists($this, $method) ? $this->$method($setting) : '';
     }
     private function generateTextHtml(Setting $setting): string
@@ -29,6 +30,19 @@ class SettingInputHtmlGenerator
         return "<input type='text' name='{$setting->key}' value='{$setting->value}'
                    class='datepicker ltr pdp-el'>";
     }
+    private function generateCheckboxHtml(Setting $setting): string
+    {
+        $html = '';
+        $multiple = $setting->payload->is_multiple ?? false;
+        foreach ($setting->options as $key => $value) {
+            $isChecked = $this->isOptionSelected($setting, $key, $multiple);
+            $isLtr = $setting->payload->is_ltr ?? false;
+            $html .= "<label class='ms-3 " . ($isLtr ? 'ltr' : 'rtl') . "'>";
+            $html .= "<input type='checkbox' name='{$setting->key}[]' value='{$key}' {$isChecked}> {$value}";
+            $html .= "</label>";
+        }
+        return $html;
+    }
 
     private function generateTextareaHtml(Setting $setting): string
     {
@@ -41,17 +55,22 @@ class SettingInputHtmlGenerator
     private function generateSelectHtml(Setting $setting): string
     {
         $multiple = $setting->payload->is_multiple ?? false;
-        $class = 'select2 ' . ($setting->payload->is_ltr ? 'ltr' : '');
+        $isLtr = $setting->payload->is_ltr ?? false;
+        $class = 'select2 ' . ($isLtr ? 'ltr' : 'rtl');
+
         $html = "<select name='{$setting->key}" . ($multiple ? '[]' : '') . "' class='{$class}' " .
             ($multiple ? 'multiple' : '') . ">";
-        $html .= "<option disabled>کنید انتخاب ...>/option>";
+        $html .= "<option disabled>انتخاب کنید ...</option>";
+
         foreach ($setting->options as $key => $value) {
             $selected = $this->isOptionSelected($setting, $key, $multiple);
             $html .= "<option value='{$key}' {$selected}>{$value}</option>";
         }
+
         $html .= "</select>";
         return $html;
     }
+
 
     private function generateRadioHtml(Setting $setting): string
     {
@@ -127,30 +146,40 @@ text-secondary-70'>{$setting->value}</a>";
 
     private function generateInputHtml(Setting $setting, $type): string
     {
+        $isLtr = $setting->payload->is_ltr ?? false;
         return "<input type='{$type}' name='{$setting->key}' value='{$setting->value}' class='" .
-            ($setting->payload->is_ltr ? 'ltr' : '') . "'>";
+            ($isLtr ? 'ltr' : 'rtl') . "'>";
     }
+
     private function generateTextareaLikeHtml(Setting $setting, $extraClass): string
     {
-        $class = $extraClass . ($setting->payload->is_ltr ? ' ltr' : '');
+        $isLtr = $setting->payload->is_ltr ?? false;
+        $class = $extraClass . ($isLtr ? ' ltr' : ' rtl');
+
         return "<textarea name='{$setting->key}' class='{$class}'>{$setting->value}</textarea>";
     }
+
     private function generateRadioCheckboxHtml(Setting $setting, $type): string
     {
         $html = '';
+        $isLtr = $setting->payload->is_ltr ?? false; // بررسی جهت متن
         foreach ($setting->options as $key => $value) {
             $checked = $this->isOptionSelected($setting, $key, $type === 'checkbox');
-            $html .= "<label class='ms-3 " . ($setting->payload->is_ltr ? 'ltr' : '') . "'>";
+            // کلاس بر اساس جهت متن
+            $html .= "<label class='ms-3 " . ($isLtr ? 'ltr' : 'rtl') . "'>";
             $html .= "<input type='{$type}' name='{$setting->key}" . ($type === 'checkbox' ? '[]' : '') .
                 "' value='{$key}' {$checked}> {$value}";
             $html .= "</label>";
         }
         return $html;
     }
+
     private function isOptionSelected(Setting $setting, $optionValue, $isMultiple): string
     {
+        $valueArray = $setting->value ? json_decode($setting->value, true) : [];
+
         if ($isMultiple && $setting->value) {
-            return in_array($optionValue, json_decode($setting->value, true)) ? 'selected' : '';
+            return in_array($optionValue, $valueArray) ? 'selected' : '';
         }
         return $optionValue == $setting->value ? 'selected' : '';
     }
