@@ -19,12 +19,13 @@ namespace App\Jobs;
 
 use App\Services\Cache\CacheHandlerBuilder;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 
-class HandleModelCacheKeyJob implements ShouldQueue
+class HandleModelCacheKeyJob implements ShouldQueue, ShouldBeUnique
 {
     use Dispatchable;
     use InteractsWithQueue;
@@ -57,5 +58,10 @@ class HandleModelCacheKeyJob implements ShouldQueue
         }
 
         $this->modelNamespace::query()->where('id', $this->modelId)->update(compact('cache'));
+    }
+
+    public function uniqueId()
+    {
+        return $this->modelNamespace.'-'.$this->modelId;
     }
 }

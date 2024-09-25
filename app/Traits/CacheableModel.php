@@ -39,7 +39,6 @@ trait CacheableModel
 
     public function initializeCacheableModel(): void
     {
-        $this->mergeFillable([$this->cacheFieldName]);
         $this->makeHidden($this->cacheFieldName);
         $this->mergeCasts([
             $this->cacheFieldName => 'array',
@@ -57,7 +56,6 @@ trait CacheableModel
     public static function savingObserver(): void
     {
         static::saving(static function (Model $model): void {
-            $model->validateCacheField();
             if ($model->isDirty($model->cacheFieldName)) {
                 $value = $model->{$model->cacheFieldName};
                 $model->validateCacheData($value);
