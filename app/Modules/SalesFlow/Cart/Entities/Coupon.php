@@ -19,6 +19,8 @@ namespace App\Modules\SalesFlow\Cart\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\PercentageCalculation;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\LMS\Product\Entities\Product;
@@ -62,11 +64,12 @@ use Illuminate\Support\Str;
  * @property HasMany              $carts
  * @property HasMany              $items
  */
-class Coupon extends BaseModel
+class Coupon extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'salesflow_coupons';
 
