@@ -50,22 +50,37 @@ class SettingController extends Controller
     {
         $settings = Setting::query()
             ->where('module', $module)
-            ->get()
-        ;
+            ->get();
 
         $transformedSettings = [];
-        foreach ($settings as $setting) {
-            $transformedSettings[] = $this->settingTransformer->transform($setting);
-            Log::info(json_encode($this->settingTransformer->transform($setting)));
-        }
-        $settings = collect($transformedSettings)->groupBy('sub_module');        $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
+        $tabs = [];
 
+        foreach ($settings as $setting) {
+            $transformed = $this->settingTransformer->transform($setting);
+
+            $tabData = $setting->tab;
+            if (!empty($tabData) && isset($tabData['slug'])) {
+                $slug = $tabData['slug'];
+                $transformedSettings[$slug][] = $transformed;
+
+                $tabs[$slug] = [
+                    'slug' => $slug,
+                    'title' => $tabData['title'],
+                    'icon' => $tabData['icon'] ?? 'si-gear-2',
+                    'isActive' => $request->query('tab') === $slug,
+                ];
+            }
+        }
+
+        $modules = Platform::query()->pluck('name_fa', 'slug')->toArray();
 
         return WebResponse::view(
             'modules.core.platform.setting.list',
-            compact('settings', 'modules', 'module')
+            compact('transformedSettings', 'modules', 'module', 'tabs')
         );
     }
+
+
 
     public function storeModuleSettings(Request $request, string $module, DotEnvEditor $dotEnv)
     {

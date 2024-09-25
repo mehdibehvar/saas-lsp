@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Cache;
  * @property array $options
  * @property array $tag
  * @property boolean $hidden
+ * @property array $tab
  *
  * @property Carbon $created_at
  * @property Carbon $deleted_at
