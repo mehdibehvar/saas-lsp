@@ -46,7 +46,14 @@ class GenerateByImagickValidator implements GenerateByImagickValidatorService
     private function regenerateImage($file): void
     {
         $image = new \Imagick($file->getRealPath());
-        $image->writeImage($file->getRealPath());
+
+        if ($file->getMimeType() === 'image/gif') {
+            $image = $image->coalesceImages();
+            $image->writeImages($file->getRealPath(), true);
+        } else {
+            $image->writeImage($file->getRealPath());
+        }
+
         $image->destroy();
     }
 }

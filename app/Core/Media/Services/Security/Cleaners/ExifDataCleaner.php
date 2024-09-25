@@ -57,7 +57,13 @@ class ExifDataCleaner implements ExifDataCleanerService
             $img->profileImage('icc', $profiles['icc']);
         }
 
-        $img->writeImage($filePath);
+        if ($file->getMimeType() === 'image/gif') {
+            $img = $img->coalesceImages();
+            $img->writeImages($file->getRealPath(), true);
+        } else {
+            $img->writeImage($file->getRealPath());
+        }
+
         $img->destroy();
     }
 }
