@@ -25,7 +25,7 @@ class SmsIrDataNormalizer implements SmsDataNormalizer
     /**
      * @return array<ReceivedSmsDTO>
      */
-    public function normalize(mixed $data, int $count): array
+    public function normalize(mixed $data): array
     {
         if (empty($data)) {
             return [];

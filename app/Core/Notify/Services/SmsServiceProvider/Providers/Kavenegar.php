@@ -63,7 +63,6 @@ class Kavenegar implements SmsProvider
     {
         return $this->smsDataNormalizer->normalize(
             $this->api->getLatestUnseenReceived($count),
-            $count
         );
     }
 
@@ -74,7 +73,6 @@ class Kavenegar implements SmsProvider
     {
         return $this->smsDataNormalizer->normalize(
             $this->api->getLatestReceived($count),
-            $count
         );
     }
 }

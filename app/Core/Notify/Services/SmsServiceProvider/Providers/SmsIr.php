@@ -72,7 +72,7 @@ class SmsIr implements SmsProvider
     public function latestReceived(int $count): array
     {
         return $this->smsDataNormalizer->normalize(
-            $this->api->getLatestReceived($count)
+            $this->api->getLatestReceived($count),
         );
     }
 }

@@ -19,5 +19,5 @@ namespace App\Core\Notify\Services\SmsServiceProvider\Contracts;
 
 interface SmsDataNormalizer
 {
-    public function normalize(mixed $data, int $count): array;
+    public function normalize(mixed $data): array;
 }
