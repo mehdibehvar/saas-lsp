@@ -17,6 +17,8 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Notify\Database\factories\NotificationFactory;
 use App\Core\Notify\Enums\TimingType;
 use App\Core\User\Entities\User;
@@ -46,10 +48,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property Notification $notification
  * @property User $creator
  */
-class MassNotification extends BaseModel
+class MassNotification extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     protected $table = 'notify_mass_notifications';
 
