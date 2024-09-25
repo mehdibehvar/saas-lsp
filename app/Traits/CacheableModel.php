@@ -68,7 +68,7 @@ trait CacheableModel
     public static function retrievedObserver(): void
     {
         static::retrieved(static function (Model $model): void {
-            if (!\array_key_exists($model->cacheFieldName, $model->toArray()) || !$model->id) {
+            if (!\array_key_exists($model->cacheFieldName, $model->getAttributes()) || !$model->id) {
                 return;
             }
             $cache = $model->{$model->cacheFieldName} ?? [];
