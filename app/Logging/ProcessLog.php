@@ -26,9 +26,7 @@ class ProcessLog implements ShouldQueue
     {
         $logger = new Logger('sentry_and_default');
         $sentryHandler = new SentryHandler(Facade::setSpan(null));
-        $defaultHandler = new StreamHandler(storage_path('logs/laravel.log'), Logger::DEBUG);
         $logger->pushHandler($sentryHandler);
-        $logger->pushHandler($defaultHandler);
 
         $logger->log(
             $this->logData['level'],
