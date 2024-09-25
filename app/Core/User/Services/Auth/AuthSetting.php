@@ -33,19 +33,16 @@ class AuthSetting
 
     private function __construct(
         private OTPSetting $otpSetting,
-        private PasswordSetting $passwordSetting,
+        private readonly PasswordSetting $passwordSetting,
         private FieldsConfig $fieldsConfig
     ) {
-        $this->otpSetting   = $otpSetting;
-        $this->fieldsConfig = $fieldsConfig;
-
         $loginFields    = $this->userLoginFields();
         $this->settings = new AuthSettingDTO(
             $loginFields,
             $this->registrationFields(),
             $this->verificationFields(),
             $this->authTitle($loginFields),
-            $this->otpSetting->getOtpSettings($loginFields),
+            $this->otpSetting->getOtpSettings(),
             $this->setExpiration()
         );
     }
@@ -55,13 +52,14 @@ class AuthSetting
         ?PasswordSetting $passwordSetting = null,
         ?FieldsConfig $fieldsConfig = null
     ): self {
-        if (null === self::$instance) {
-            $otpSetting      = null      === $otpSetting ? app(OTPSetting::class) : $otpSetting;
-            $passwordSetting = null === $passwordSetting ? app(PasswordSetting::class) : $passwordSetting;
-            $fieldsConfig    = null    === $fieldsConfig ? app(FieldsConfig::class) : $fieldsConfig;
-
-            self::$instance = new self($otpSetting, $passwordSetting, $fieldsConfig);
+        if (null !== self::$instance) {
+            return self::$instance;
         }
+
+        $otpSetting      = null      === $otpSetting ? app(OTPSetting::class) : $otpSetting;
+        $passwordSetting = null === $passwordSetting ? app(PasswordSetting::class) : $passwordSetting;
+        $fieldsConfig    = null    === $fieldsConfig ? app(FieldsConfig::class) : $fieldsConfig;
+        self::$instance  = new self($otpSetting, $passwordSetting, $fieldsConfig);
 
         return self::$instance;
     }

@@ -29,26 +29,31 @@ class AuthUtilities
 {
     public static function keyType(string $key): string
     {
-        $mobile = StringUtility::transformMobile($key);
-
-        return is_valid_email($key) ? TemporaryCodeTypes::Email->value :
-        (
-            is_valid_mobile($mobile) ? TemporaryCodeTypes::Mobile->value :
-            (is_valid_national_code($key) ? 'national_code' : 'username')
-        );
-    }
-
-    public static function authTypeFromRequest(Request $request): ?AuthType
-    {
-        if ($request->filled('auth_type')) {
-            return match ($request->get('auth_type')) {
-                AuthType::OTP->value      => AuthType::OTP,
-                AuthType::Password->value => AuthType::Password,
-                default                   => throw new AuthException('Invalid auth type: ' . $request->get('auth_type'))
-            };
+        if (is_valid_email($key)) {
+            return TemporaryCodeTypes::Email->value;
         }
 
-        return null;
+        if (is_valid_mobile(StringUtility::transformMobile($key))) {
+            return TemporaryCodeTypes::Mobile->value;
+        }
+
+        return is_valid_national_code($key) ? 'national_code' : 'username';
+    }
+
+    /**
+     * @throws AuthException
+     */
+    public static function authTypeFromRequest(?string $authType): ?AuthType
+    {
+        if (null === $authType) {
+            return null;
+        }
+
+        return match ($authType) {
+            AuthType::OTP->value      => AuthType::OTP,
+            AuthType::Password->value => AuthType::Password,
+            default                   => throw new AuthException("Invalid auth type: {$authType}")
+        };
     }
 
     public static function authWithCookie(Request $request): void
@@ -57,14 +62,15 @@ class AuthUtilities
             return;
         }
 
-        $token = PersonalAccessToken::findToken($request->cookie('token'));
-        if (null === $token) {
+        $token = PersonalAccessToken::findToken(
+            $request->cookie('token')
+        );
+
+        $user = $token?->tokenable;
+        if (null === $user) {
             return;
         }
 
-        $user = $token->tokenable;
-        if ($user) {
-            Auth::login($user);
-        }
+        Auth::login($user);
     }
 }

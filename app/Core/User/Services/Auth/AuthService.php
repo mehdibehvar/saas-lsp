@@ -31,26 +31,19 @@ class AuthService implements AuthHandlerInterface
 {
     private AuthHandlerInterface $provider;
 
+    private NotificationChannel $notificationChannel;
+
+    /**
+     * @throws AuthException
+     */
     public function __construct(
         private string $uniqueKey,
         private ?AuthType $type = null
     ) {
-        $uniqueKey = number_to_en(trim($uniqueKey));
-        $mobile    = StringUtility::transformMobile($uniqueKey);
-        if (is_valid_mobile($mobile)) {
-            $uniqueKey = $mobile;
-        }
-
-        if (null === $this->type) {
-            $this->type = self::typeFromKey($uniqueKey);
-        }
-
-        $this->provider = match ($this->type) {
-            AuthType::OTP      => new OTP($uniqueKey),
-            AuthType::Password => new Password($uniqueKey),
-            // AuthType::Social => new Social(),
-            default => throw new AuthException('Invalid auth type!')
-        };
+        $this->normalizeUniqueKey();
+        $this->setType();
+        $this->setProvider();
+        $this->setNotificationChannel();
     }
 
     public static function typeFromKey(string $key): AuthType
@@ -90,13 +83,66 @@ class AuthService implements AuthHandlerInterface
         return $this->provider->changePassword($user, $pass, $newPass);
     }
 
-    public function resetPassword(User $user, string $code, string $pass, string $repeatePass): Authed
+    public function resetPassword(User $user, string $code, string $pass, string $repeatPassword): Authed
     {
-        return $this->provider->resetPassword($user, $code, $pass, $repeatePass);
+        return $this->provider->resetPassword($user, $code, $pass, $repeatPassword);
     }
 
-    public function sendCode(NotificationChannel $notifType, ?User $user = null)
+    public function sendCode(?User $user = null): void
     {
-        return $this->provider->sendCode($notifType, $user);
+        $this->provider->sendCode($user);
+    }
+
+    public function getNotificationChannel(): NotificationChannel
+    {
+        return $this->notificationChannel;
+    }
+
+    /**
+     * @throws AuthException
+     */
+    private function setProvider(): void
+    {
+        $this->provider = match ($this->type) {
+            AuthType::OTP      => new OTP($this->uniqueKey),
+            AuthType::Password => new Password($this->uniqueKey),
+            // AuthType::Social => new Social(),
+            default => throw new AuthException('Invalid auth type!'),
+        };
+    }
+
+    private function setNotificationChannel(): void
+    {
+        if (is_valid_mobile($this->uniqueKey)) {
+            $this->notificationChannel = NotificationChannel::SMS;
+
+            return;
+        }
+
+        if (is_valid_email($this->uniqueKey)) {
+            $this->notificationChannel = NotificationChannel::EMAIL;
+
+            return;
+        }
+
+        $this->notificationChannel = NotificationChannel::INAPP;
+    }
+
+    private function normalizeUniqueKey(): void
+    {
+        $this->uniqueKey = number_to_en(trim($this->uniqueKey));
+        $mobile          = StringUtility::transformMobile($this->uniqueKey);
+        if (is_valid_mobile($mobile)) {
+            $this->uniqueKey = $mobile;
+        }
+    }
+
+    private function setType(): void
+    {
+        if (null !== $this->type) {
+            return;
+        }
+
+        $this->type = self::typeFromKey($this->uniqueKey);
     }
 }

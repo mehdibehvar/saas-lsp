@@ -27,8 +27,6 @@ use Illuminate\Support\Facades\Hash;
 
 class Password extends AuthProviderAbstract implements AuthHandlerInterface
 {
-    public const WRONG_PASS = 'رمز عبوری که وارد کردید اشتباه است. اگر رمز عبور خود را فراموش کردید از گزینه فراموشی رمز عبور استفاده کنید.';
-
     public function auth(string $pass): Authed
     {
         $resp = new Authed();
@@ -47,7 +45,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
 
         if (!$newUser && !Hash::check($pass, $user->password)) {
             $resp->success = false;
-            $resp->message = self::WRONG_PASS;
+            $resp->message = trans('user::error-messages.wrong_password');
 
             return $resp;
         }
@@ -73,7 +71,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
 
         if (!Hash::check($pass, $user->password)) {
             $resp->success = false;
-            $resp->message = self::WRONG_PASS;
+            $resp->message = trans('user::error-messages.wrong_password');
 
             return $resp;
         }
@@ -99,7 +97,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
         $resp->message = self::WELLCOME_MSG;
 
         event(new UserRegistered($newUser));
-        $this->assignPositionPermisions($newUser);
+        $this->assignPositionPermissions($newUser);
 
         return $resp;
     }

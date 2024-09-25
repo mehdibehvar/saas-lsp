@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Contracts;
 
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\Types\Authed;
 
@@ -35,5 +34,5 @@ interface AuthHandlerInterface
 
     public function resetPassword(User $user, string $code, string $pass, string $repeatPass): Authed;
 
-    public function sendCode(NotificationChannel $notifType, ?User $user = null);
+    public function sendCode(?User $user = null): void;
 }

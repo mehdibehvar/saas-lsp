@@ -21,10 +21,10 @@ use App\Core\Authentication\Entities\TemporaryCode;
 use App\Core\Authentication\Utilities\OTPSender;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\Auth\AuthService;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Types\Authed;
 use App\Core\User\Services\Auth\Types\AuthToken;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
@@ -135,9 +135,9 @@ abstract class AuthProviderAbstract
         return $resp;
     }
 
-    public function sendCode(NotificationChannel $notifType, ?User $user = null): void
+    public function sendCode(?User $user = null): void
     {
-        $code = $this->generateOTP($notifType, $user);
+        $code = $this->generateOTP(AuthService::getNotificationChannel($this->uniqueKey), $user);
         OTPSender::send($code, $this->uniqueKey);
     }
 
@@ -190,28 +190,35 @@ abstract class AuthProviderAbstract
         setcookie($cookieVarName, $sessionID, time() + $sessionExpiration, $cookiePath, $cookieDomain);
     }
 
-    protected function generateOTP(NotificationChannel $notifType, ?User $user = null): TemporaryCode
+    protected function generateOTP(NotificationChannel $channel, ?User $user = null): TemporaryCode
     {
-        $type = match ($notifType) {
+        $type = match ($channel) {
             NotificationChannel::EMAIL => 'email',
             NotificationChannel::SMS   => 'mobile',
-            default                    => (is_valid_national_code($this->uniqueKey) ? 'national_code' : 'username')
+            default                    => (
+                is_valid_national_code($this->uniqueKey) ? 'national_code' : 'username'
+            )
         };
 
         $codeLen = setting('_env_sms_verification_code_length', 6);
         $code    = '';
         for ($i = 0; $i < $codeLen; ++$i) {
-            $code .= (string) random_int(0, 9);
+            $code .= random_int(0, 9);
         }
 
-        return TemporaryCode::query()->updateOrCreate([
-            'type'    => $type,
-            'value'   => $this->uniqueKey,
-            'user_id' => $user->id ?? null,
-        ], [
-            'code'       => $code,
-            'expires_at' => now()->addMinutes(2),
-        ]);
+        return TemporaryCode::query()
+            ->updateOrCreate(
+                [
+                    'type'    => $type,
+                    'value'   => $this->uniqueKey,
+                    'user_id' => $user->id ?? null,
+                ],
+                [
+                    'code'       => $code,
+                    'expires_at' => now()->addMinutes(2),
+                ]
+            )
+        ;
     }
 
     protected function checkOTPCode(string $pass): bool
@@ -239,8 +246,8 @@ abstract class AuthProviderAbstract
         return $user;
     }
 
-    // TODO: refactor after ReDevelop! postion and permission system
-    protected function assignPositionPermisions(User $user): self
+    // TODO: refactor after ReDevelop! position and permission system
+    protected function assignPositionPermissions(User $user): self
     {
         // TODO: this module must not lock to Employee! AND HR
         $defaultPosition = Position::query()

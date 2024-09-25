@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Core\User\Http\Controllers\API\V3\Client\AuthController;
 use App\Core\User\Http\Controllers\API\V3\Client\ResumeController;
 use App\Core\User\Http\Controllers\API\V3\Client\UserController;
@@ -11,9 +26,10 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')->name('user.')
     ->middleware('auth:sanctum')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('/', [UserController::class, 'profile'])->name('profile');
-    });
+    })
+;
 
 Route::prefix('user-setting')->name('user-setting.')->group(function () {
     Route::get('/', [UserSettingController::class, 'index'])->name('index');
@@ -36,7 +52,7 @@ Route::prefix('auth')
         StartSession::class,
     ])
     ->name('v3.auth.')
-    ->group(function () {
+    ->group(static function (): void {
         Route::get('/setting', [AuthController::class, 'authSetting'])->name('setting-get');
 
         Route::post('/send-token', [AuthController::class, 'sendToken'])->name('send-token');
@@ -58,12 +74,12 @@ Route::prefix('auth')
             Route::put('/onboarding', [AuthController::class, 'onboarding'])->name('onboarding');
         });
 
-        Route::post('/check-exists',  [AuthController::class, 'checkExists'])->name('checkExists');
+        Route::post('/check-exists', [AuthController::class, 'checkExists'])->name('checkExists');
     });
 
 Route::prefix('user-last-activity-log')
     ->name('user-last-activity-log.')
     ->middleware('auth:api')
-    ->group(function () {
+    ->group(static function (): void {
         Route::post('/', [UserLastActivityLogController::class, 'store'])->name('store');
-});
+    });

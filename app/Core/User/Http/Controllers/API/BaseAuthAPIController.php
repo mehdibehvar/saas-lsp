@@ -1,18 +1,31 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Http\Controllers\API;
 
-use App\Core\General\Utilities\StringUtility;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Criteria\UserUniqueAuthKey;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Transformers\V3\Client\AuthTransformer;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
 use App\Core\User\Repositories\UserRepository;
 use App\Core\User\Services\Auth\AuthService;
 use App\Core\User\Services\Auth\AuthSetting;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Contracts\AuthConfig;
+use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthType;
 use App\Core\User\Services\Auth\Validators\ChangePasswordRequest;
 use App\Core\User\Services\Auth\Validators\CodeRequest;
@@ -20,24 +33,21 @@ use App\Core\User\Services\Auth\Validators\LoginRequest;
 use App\Core\User\Services\Auth\Validators\OnboardingRequest;
 use App\Core\User\Services\Auth\Validators\RegisterRequest;
 use App\Core\User\Services\Auth\Validators\ResetPasswordRequest;
+use App\Core\User\Services\Onboarding\OnboardingService;
 use App\Http\Controllers\BaseController;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
-use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Entities\Position;
-use App\Modules\HR\Shared\Enums\EmployeeContractType;
-use App\Modules\HR\Shared\Enums\EmployeeStatus;
-use App\Modules\HR\Shared\Services\EmployeeService;
 use ElfSundae\Laravel\Hashid\Facades\Hashid;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+use Prettus\Repository\Exceptions\RepositoryException;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class BaseAuthAPIController extends BaseController
 {
-    public function __construct()
-    {
-        parent::__construct(resolve(UserRepository::class), resolve(AuthTransformer::class));
+    public function __construct(
+        UserRepository $userRepository,
+        AuthTransformer $authTransformer,
+    ) {
+        parent::__construct($userRepository, $authTransformer);
     }
 
     public function authSetting()
@@ -47,50 +57,42 @@ class BaseAuthAPIController extends BaseController
         return $this->response->success($setting->settings);
     }
 
+    /**
+     * @throws AuthException
+     * @throws RepositoryException
+     */
     public function sendToken(CodeRequest $request)
     {
-        $this->repository->pushCriteria(resolve(UserUniqueAuthKey::class, ['uniqueKey' => $request->get('unique_key')]));
-
-        $notifType = NotificationChannel::INAPP;
-        $msg       = 'کد به اپلیکیشن ارسال شد.';
-
-        $mobile = StringUtility::transformMobile($request->get('unique_key'));
-        if (is_valid_email($request->get('unique_key'))) {
-            $notifType   = NotificationChannel::EMAIL;
-            $msg         = 'کد یکبارمصرف به شماره ایمیل شما ارسال شد.';
-        } else if (is_valid_mobile($mobile)) {
-            $request->merge(['unique_key' => $mobile]);
-            $notifType    = NotificationChannel::SMS;
-            $msg          = 'کد یکبارمصرف به موبایل شما ارسال شد.';
-        }
-
-        $authService = new AuthService(
-            $request->get('unique_key')
+        $uniqueKey = $request->get('unique_key');
+        $this->repository->pushCriteria(
+            new UserUniqueAuthKey($uniqueKey)
         );
-
-        $notif = $authService->sendCode($notifType, Auth::user() ?? null);
+        $authService = new AuthService($uniqueKey);
+        $channel     = $authService->getNotificationChannel();
+        $authService->sendCode(Auth::user());
 
         return $this->response->success(
             [
-                'send'       => $notifType->value,
-                //TODO: after refactor OTPSender should remove uniquid
-                'track_code' => Hashid::driver('hashids')->encode($notif->id ?? uniqid()),
+                'send' => $channel->value,
+                // TODO: after refactor OTPSender should remove uniquid
+                'track_code' => Hashid::driver('hashids')->encode(uniqid()),
             ],
-            $msg
+            trans("user::success-messages.channel_messages.{$channel->value}")
         );
     }
 
     /**
-     * login or register user
-     *
-     * @param Request $request
-     *
+     * @throws AuthException
      */
     public function auth(LoginRequest $request)
     {
-        $type        = AuthUtilities::authTypeFromRequest($request);
-        $authService = new AuthService($request->get('unique_key'), $type);
-
+        $type = AuthUtilities::authTypeFromRequest(
+            $request->get('auth_type')
+        );
+        $authService = new AuthService(
+            $request->get('unique_key'),
+            $type
+        );
         $authed = $authService->auth(
             $request->get('password')
         );
@@ -107,11 +109,18 @@ class BaseAuthAPIController extends BaseController
         );
     }
 
+    /**
+     * @throws AuthException
+     */
     public function login(LoginRequest $request)
     {
-        $type        = AuthUtilities::authTypeFromRequest($request);
-        $authService = new AuthService($request->get('unique_key'), $type);
-
+        $type = AuthUtilities::authTypeFromRequest(
+            $request->get('auth_type')
+        );
+        $authService = new AuthService(
+            $request->get('unique_key'),
+            $type
+        );
         $authed = $authService->login(
             $request->get('password')
         );
@@ -130,22 +139,40 @@ class BaseAuthAPIController extends BaseController
 
     public function logout(Request $request)
     {
-        $authService = new AuthService('', AuthType::OTP); // type is not important!
-        $result      = $authService->logout($request->get('authorization'));
+        $authService = new AuthService(
+            '',
+            AuthType::OTP
+        ); // type is not important!
+        $result = $authService->logout(
+            $request->get('authorization')
+        );
 
         if ($result) {
-            return $this->response->success([], 'خدانگهدارتان');
+            return $this->response->success(
+                [],
+                'خدانگهدارتان'
+            );
         }
 
-        return $this->response->failed('کاربری برای خروج وجود ندارد!', Response::HTTP_NOT_MODIFIED);
+        return $this->response->failed(
+            'کاربری برای خروج وجود ندارد!',
+            SymfonyResponse::HTTP_NOT_MODIFIED
+        );
     }
 
+    /**
+     * @throws AuthException
+     */
     public function register(RegisterRequest $request)
     {
-        $type        = AuthUtilities::authTypeFromRequest($request);
-        $authService = new AuthService($request->get('unique_key'), $type);
-
-        $user   = User::new ($request->all());
+        $type = AuthUtilities::authTypeFromRequest(
+            $request->get('auth_type')
+        );
+        $authService = new AuthService(
+            $request->get('unique_key'),
+            $type
+        );
+        $user   = User::new($request->all());
         $authed = $authService->register(
             $user,
             $request->get('password')
@@ -163,9 +190,15 @@ class BaseAuthAPIController extends BaseController
         );
     }
 
+    /**
+     * @throws AuthException
+     */
     public function changePassword(ChangePasswordRequest $request)
     {
-        $authService = new AuthService($request->get('unique_key'), AuthType::OTP);
+        $authService = new AuthService(
+            $request->get('unique_key'),
+            AuthType::OTP
+        );
 
         $authed = $authService->changePassword(
             Auth::guard(AuthConfig::$authGuard)->user(),
@@ -185,17 +218,26 @@ class BaseAuthAPIController extends BaseController
         );
     }
 
+    /**
+     * @throws AuthException
+     * @throws RepositoryException
+     */
     public function resetPassword(ResetPasswordRequest $request)
     {
-        $authService = new AuthService($request->get('unique_key'), AuthType::OTP);
+        $authService = new AuthService(
+            $request->get('unique_key'),
+            AuthType::OTP
+        );
 
-        $this->repository->pushCriteria(resolve(UserUniqueAuthKey::class, ['uniqueKey' => $request->get('unique_key')]));
+        $this->repository->pushCriteria(
+            new UserUniqueAuthKey($request->get('unique_key'))
+        );
 
         $authed = $authService->resetPassword(
-            $this->repository->first(),
-            number_to_en($request->get('code')),
-            $request->get('password'),
-            $request->get('repeat_password'),
+            user: $this->repository->first(),
+            code: number_to_en($request->get('code')),
+            pass: $request->get('password'),
+            repeatPassword: $request->get('repeat_password'),
         );
 
         if (!$authed->success) {
@@ -212,58 +254,20 @@ class BaseAuthAPIController extends BaseController
 
     public function onboarding(OnboardingRequest $request)
     {
-        $user   = Auth::user();
-        $authSetting = (AuthSetting::getInstance())->settings;
+        $result = resolve(OnboardingService::class)
+            ->handleOnboarding($request, Auth::guard('sanctum')->user())
+        ;
 
-        $needEnConversion = [
-            'national_code',
-            'birth_date'
-        ];
-        foreach ($authSetting->registrationFields as $field) {
-            $name = $field->name;
-
-            $data = $request->get($name) ?? $user->$name;
-            if($name == 'password' && null !== $data) {
-                $user->password = Hash::make($data);
-            }
-            else if($name == 'mobile' && null !== $data) {
-                $user->mobile = StringUtility::transformMobile($data);
-            } else {
-                $user->$name = (in_array($name, $needEnConversion) && null !== $data ? number_to_en($data) : $data);
-            }
-        }
-
-        $user->save();
-
-        if(!$user->employee()->exists()) {
-            //TODO: this module must not lock to Employee! AND HR
-            $defaultPosition = Position::query()
-                ->where('name_en', 'user') //TODO: hardcode position name!
-                ->first()
-            ;
-            if (! $defaultPosition) {
-                return $this->response->failed('پوزیشن پیش فرض وجود ندارد', Response::HTTP_NOT_FOUND);
-            }
-
-            Employee::query()
-                ->firstOrCreate(
-                    ['user_id' => $user->id],
-                    [
-                        'full_name'     => $user->real_name ?? $user->display_name ?? 'نامشخص',
-                        'user_id'       => $user->id,
-                        'salary'        => 0,
-                        'contract_type' => EmployeeContractType::FullTime->value,
-                        'status'        => EmployeeStatus::Hired->value,
-                        'position_id'   => $defaultPosition->id,
-                    ]
-                );
-
-            (new EmployeeService($user))->assignPermissions($defaultPosition->id);
+        if (!$result->success) {
+            return $this->response->failed(
+                $result->message,
+                $result->status
+            );
         }
 
         return $this->response->success(
-            (new UserTransformer($request))->transformOne($user)->toArray(),
-            'اطلاعات شما با موفقیت ثبت شد.'
+            $result->data,
+            $result->message
         );
     }
 
@@ -272,11 +276,15 @@ class BaseAuthAPIController extends BaseController
         $key = $request->get('unique_key');
         $key = strip_tags(html_anti_xss(trim($key)));
 
-        $this->repository->pushCriteria(new UserUniqueAuthKey($key));
-        $exists = $this->repository->first() !== null;
+        $this->repository->pushCriteria(
+            new UserUniqueAuthKey($key)
+        );
+        $exists = null !== $this->repository->first();
 
         return $this->response->success(
-            $this->transformer->transformOne(['exists' => $exists])->toArray()
+            $this->transformer
+                ->transformOne(compact('exists'))
+                ->toArray()
         );
     }
 }
