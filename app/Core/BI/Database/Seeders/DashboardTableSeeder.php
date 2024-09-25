@@ -149,21 +149,25 @@ class DashboardTableSeeder extends Seeder
         ));
     }
 
-    private function crmMonitoringDashboard()
+    private function crmMonitoringDashboard(): void
     {
-        /** @var Dashboard $dashboard */
-        $dashboard = Dashboard::query()->updateOrCreate(['slug' => 'crm_monitoring'], [
-            'name_fa' => 'داشبورد مانیتورینگ CRM',
-            'name_en' => 'crm monitoring',
-            'order' => 1,
-            'is_active' => 1,
-            'allowed_roles' => ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
-            'allowed_users' => [],
-        ]);
+        // TODO remove this section
+        $dashboard = \App\Core\BI\Entities\Dashboard::query()->where('slug', 'crm_monitoring')->first();
+        if($dashboard) {
+            $dashboard->widgets()->detach();
+            $dashboard->delete();
+        }
+        $widgets[] = Widget::query()->where('slug', 'crm-timeline')->first('id')->id;
 
-        $widgetFirstId = Widget::query()->where('slug', 'crm-timeline')->first('id')->id;
-        $dashboard->widgets()->sync([
-            $widgetFirstId => ['order' => 1],
-        ], false);
+        resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
+            'crm-monitoring',
+            'crm monitoring',
+            'داشبورد مانیتورینگ CRM',
+            1,
+            true,
+            ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
+            [],
+            $widgets
+        ));
     }
 }
