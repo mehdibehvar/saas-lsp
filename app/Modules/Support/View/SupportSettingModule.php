@@ -20,7 +20,7 @@ class SupportSettingModule implements ModuleSettings
         $supportNotificationsOptions = json_decode(setting('support_notifications', "[]"), true);
 
         return WebResponse::viewRender(
-            'modules.support.content-setting',
+            'modules.support.content_settings',
             compact('supportNotificationsOptions', 'module')
         );
     }

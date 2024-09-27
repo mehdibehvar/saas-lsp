@@ -31,14 +31,6 @@ class SettingModules extends Component
     ) {
     }
 
-    public static function addModule(string $name, string $class): void
-    {
-        if (!is_subclass_of($class, ModuleSettings::class)) {
-            throw new \InvalidArgumentException("{$class} param is invalid!");
-        }
-
-        self::$moduleSettings[$name] = $class;
-    }
 
     public function render()
     {
@@ -46,9 +38,7 @@ class SettingModules extends Component
             return '';
         }
         $moduleSetting = resolve(self::$moduleSettings[$this->module]);
-        if (!$moduleSetting instanceof ModuleSettings) {
-            return '';
-        }
+
 
         if ('tab' === $this->type) {
             return WebResponse::viewRender(

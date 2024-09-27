@@ -6,6 +6,7 @@ use App\Core\Platform\Services\SettingInputHtmlGenerator;
 use App\Core\Platform\Services\SettingViewResolver;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class SettingTransformer extends BaseTransformer
 {
@@ -30,7 +31,7 @@ class SettingTransformer extends BaseTransformer
 
     protected function addView($setting): ?string
     {
-        return $this->viewResolver->resolve($setting);
+        return $this->viewResolver->build($setting);
     }
 
 }

@@ -28,7 +28,6 @@ use App\Core\Platform\Repositories\PlatformRepository;
 use App\Core\Platform\Repositories\SettingRepository;
 use App\Core\Platform\Transformers\SettingTransformer;
 use App\Core\Platform\Validators\CreateSettingValidator;
-use AWS\CRT\Log;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\App;
@@ -41,7 +40,7 @@ class SettingController extends Controller
 
     public SettingTransformer $settingTransformer;
     public PlatformRepository $platformRepository;
-    public $settingRepository;
+    public SettingRepository $settingRepository;
 
     public function __construct(
         SettingTransformer $settingTransformer,

@@ -2,6 +2,7 @@
 
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use Illuminate\Support\Facades\DB;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperation;
 
 return new class extends OneTimeOperation {
@@ -13,14 +14,15 @@ return new class extends OneTimeOperation {
 
     public function process(): void
     {
-        Setting::query()
-            ->firstOrCreate(
-                ['key' => 'support_notifications'],
-                [
-                    'module' => 'support',
-                    'type' => SettingType::Json,
-                    'hidden' => true,
-                ]
-            );
+        DB::table('settings')->updateOrInsert(
+            ['key' => 'support_notifications'],
+            [
+                'module' => 'support',
+                'type' => SettingType::Json,
+                'hidden' => true,
+                'tab' => json_encode(['title' => 'تنظیمات اطلاع رسانی','slug' => 'notification_setting'])
+            ]
+        );
+
     }
 };

@@ -19,12 +19,16 @@
             </div>
 
             @foreach($transformedSettings as $tab => $tabSettings)
-                <div class="tab-content {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}" id="{{ $tab }}">
-                    @if(isset($tabSettings['view']))
-                        @include($tabSettings['view'], ['settings' => $tabSettings['settings']])
-                    @else
-                        @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
-                    @endif
+                <div class="tab-content {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}"
+                     id="{{ $tab }}">
+                    @foreach($tabSettings['settings'] as $setting)
+                        @if(isset($setting['view']) && $setting['view'])
+                            @include($setting['view'], ['settings' => $setting['input'] ,'module' =>$module])
+                        @else
+                            @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
+                        @endif
+                    @endforeach
+
                 </div>
             @endforeach
         </section>
@@ -34,8 +38,8 @@
 @section('footer')
     @include('Script::date-picker')
     <script type="module">
-        $(document).ready(function() {
-            $('textarea.pretty-json').each(function(index, element) {
+        $(document).ready(function () {
+            $('textarea.pretty-json').each(function (index, element) {
                 let ugly = element.value,
                     obj = JSON.parse(ugly),
                     pretty = JSON.stringify(obj, undefined, 4);
