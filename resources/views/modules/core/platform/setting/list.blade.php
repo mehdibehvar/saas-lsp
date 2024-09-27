@@ -1,10 +1,12 @@
 @extends('layouts.base')
+
 @section('title', 'تنظیمات ماژول ' . $modules[$module] ?? '')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', ['تنظیمات ' . ($modules[$module] ?? '')])
     @endcomponent
 @endsection
+
 @section('content')
     <div class="dash-content p-stable">
         <section data-jsc="tabs">
@@ -16,15 +18,15 @@
                 <x-setting-modules :module="$module" type="tab"></x-setting-modules>
             </div>
 
-            <div class="tab-content padding {{ !request()->filled('tab') ? '' : 'active' }}">
-                @if (!empty($transformedSettings[request('tab')]))
-                    @relativeInclude('partials._setting-form')
-                @else
-                    <p class="alert bg-warning sm active">در حال حاضر برای ماژول {{ $modules[$module] ?? '' }} تنظیماتی وجود ندارد.</p>
-                @endif
-
-            </div>
-            <x-setting-modules :module="$module" type="content"></x-setting-modules>
+            @foreach($transformedSettings as $tab => $tabSettings)
+                <div class="tab-content {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}" id="{{ $tab }}">
+                    @if(isset($tabSettings['view']))
+                        @include($tabSettings['view'], ['settings' => $tabSettings['settings']])
+                    @else
+                        @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
+                    @endif
+                </div>
+            @endforeach
         </section>
     </div>
 @endsection

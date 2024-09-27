@@ -24,66 +24,95 @@ use App\Core\General\Utilities\DotEnvEditor;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use App\Core\Platform\Repositories\PlatformRepository;
+use App\Core\Platform\Repositories\SettingRepository;
 use App\Core\Platform\Transformers\SettingTransformer;
 use App\Core\Platform\Validators\CreateSettingValidator;
+use AWS\CRT\Log;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
 
-    public $settingTransformer;
+    public SettingTransformer $settingTransformer;
+    public PlatformRepository $platformRepository;
+    public $settingRepository;
 
     public function __construct(
-        SettingTransformer $settingTransformer
+        SettingTransformer $settingTransformer,
+        PlatformRepository $platformRepository,
+        SettingRepository $settingRepository,
     )
     {
         $this->settingTransformer = $settingTransformer;
+        $this->platformRepository = $platformRepository;
+        $this->settingRepository = $settingRepository;
     }
 
     public function moduleSettings(Request $request, string $module)
     {
-        $settings = Setting::query()
-            ->where('module', $module)
-            ->get();
+        $settings = $this->settingRepository->where('module',$module)->get();
+        $modules = $this->platformRepository->pluck('name_fa', 'slug')->toArray();
 
-        $transformedSettings = [];
-        $tabs = [];
-
-        foreach ($settings as $setting) {
-            $transformed = $this->settingTransformer->transform($setting);
-
-            $tabData = $setting->tab;
-            if (!empty($tabData) && isset($tabData['slug'])) {
-                $slug = $tabData['slug'];
-                $transformedSettings[$slug][] = $transformed;
-
-                $tabs[$slug] = [
-                    'slug' => $slug,
-                    'title' => $tabData['title'],
-                    'icon' => $tabData['icon'] ?? 'si-gear-2',
-                    'isActive' => $request->query('tab') === $slug,
-                ];
-            }
-        }
-
-        $modules = Platform::query()->pluck('name_fa', 'slug')->toArray();
+        $transformedSettings = $this->transformSettings($settings);
+        $tabs = $this->generateTabs($request, $settings, $module, $modules);
 
         return WebResponse::view(
             'modules.core.platform.setting.list',
             compact('transformedSettings', 'modules', 'module', 'tabs')
         );
     }
+    private function transformSettings($settings)
+    {
+        $transformedSettings = [
+            'default' => ['settings' => []]
+        ];
 
+        foreach ($settings as $setting) {
+            $tabSlug = $setting->tab['slug'] ?? 'default';
+            $transformedSettings[$tabSlug]['settings'][] = $this->settingTransformer->transform($setting);
 
+            if (isset($setting->tab['view'])) {
+                $transformedSettings[$tabSlug]['view'] = $setting->tab['view'];
+            }
+        }
 
+        return $transformedSettings;
+    }
+    private function generateTabs(Request $request, $settings, string $module, array $modules)
+    {
+        $tabs = [
+            'default' => [
+                'slug' => 'default',
+                'title' => 'تنظیمات ماژول' . ' ' . $modules[$module],
+                'icon' => 'si-gear-2',
+                'isActive' => $request->query('tab', 'default') === 'default',
+            ]
+        ];
+
+        foreach ($settings as $setting) {
+            $tabSlug = $setting->tab['slug'] ?? 'default';
+
+            if (!isset($tabs[$tabSlug]) && $tabSlug !== 'default') {
+                $tabs[$tabSlug] = [
+                    'slug' => $tabSlug,
+                    'title' => $setting->tab['title'] ?? 'تنظیمات دیگر',
+                    'icon' => $setting->tab['icon'] ?? 'si-gear-2',
+                    'isActive' => $request->query('tab', 'default') === $tabSlug,
+                ];
+            }
+        }
+
+        return $tabs;
+    }
     public function storeModuleSettings(Request $request, string $module, DotEnvEditor $dotEnv)
     {
+        \Illuminate\Support\Facades\Log::info(json_encode($request->all()));
         $module = $request->get('module');
         $params = Setting::query()
             ->select(['id', 'key', 'type'])
