@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -52,7 +52,7 @@ class TaskImporter
 
         foreach ($this->importerDTO->records as $key => $record) {
             $key                          = (int) $key;
-            $record                       = $this->setOwner($record, $countOfOwners, $key);
+            $record                       = $this->setOwnerId($record, $countOfOwners, $key);
             $record['last_followup_date'] = $now->toDateTimeString();
             $record['next_followup_date'] = $now->toDateTimeString();
             $now->addMinutes($durationInMinute);
@@ -61,8 +61,7 @@ class TaskImporter
 
             try {
                 $record              = $this->recordNormalizer->normalize($record);
-                $record['user_id']   = $this->findUserId($record, 'mobile', 'email');
-                $record['owner_id']  = $this->findUserId($record, 'owner_mobile', 'owner_email');
+                $record['user_id']   = $this->findUserId($record);
                 $record['full_name'] = $this->findFullName($record);
                 RecordValidator::validate($this->importerDTO->workflow, $record, $key);
                 $this->taskCreator->create($this->importerDTO, $this->currentUser, $record);
@@ -92,7 +91,7 @@ class TaskImporter
         return $this->response;
     }
 
-    private function setOwner(array $record, int $countOfOwners, int $key): array
+    private function setOwnerId(array $record, int $countOfOwners, int $key): array
     {
         $indexOfOwner       = $key % $countOfOwners;
         $record['owner_id'] = $this->importerDTO->availableOwnerIds[$indexOfOwner];
@@ -142,23 +141,23 @@ class TaskImporter
         $this->response->addFailedRecord($key);
     }
 
-    private function findUserId(array $record, string $mobileKey, string $emailKey): ?int
+    private function findUserId(array $record): ?int
     {
         if (! empty($record['user_id'])) {
             return (int) $record['user_id'];
         }
 
-        if (!empty($record[$mobileKey])) {
+        if (!empty($record['mobile'])) {
             return $this->userRepository
-                ->findByField('mobile', $record[$mobileKey])
+                ->findByField('mobile', $record['mobile'])
                 ->first()
                 ?->id
             ;
         }
 
-        if (!empty($record[$emailKey])) {
+        if (!empty($record['email'])) {
             return $this->userRepository
-                ->findByField('email', $record[$emailKey])
+                ->findByField('email', $record['email'])
                 ->first()
                 ?->id
             ;
