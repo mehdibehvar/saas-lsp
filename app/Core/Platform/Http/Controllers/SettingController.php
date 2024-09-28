@@ -32,6 +32,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -74,13 +75,9 @@ class SettingController extends Controller
 
         foreach ($settings as $setting) {
             $tabSlug = $setting->tab['slug'] ?? 'default';
-            $transformedSettings[$tabSlug]['settings'][] = $this->settingTransformer->transform($setting);
-
-            if (isset($setting->tab['view'])) {
-                $transformedSettings[$tabSlug]['view'] = $setting->tab['view'];
-            }
+            $transformed = $this->settingTransformer->transform($setting);
+            $transformedSettings[$tabSlug]['settings'][] = $transformed;
         }
-
         return $transformedSettings;
     }
     private function generateTabs(Request $request, $settings, string $module, array $modules)

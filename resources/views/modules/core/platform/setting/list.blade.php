@@ -23,7 +23,10 @@
                     @if(collect($tabSettings['settings'])->contains(function($setting) { return isset($setting['view']); }))
                         @foreach($tabSettings['settings'] as $setting)
                             @if(isset($setting['view']) && $setting['view'])
-                                @include($setting['view'], ['settings' => $setting['input'], 'module' => $module])
+                                @include($setting['view'], [
+                                       'settings' => is_string($setting['value']) && is_array(json_decode($setting['value'], true)) ? json_decode($setting['value'], true) : $setting['value'],
+                                       'module' => $module
+                                   ])
                             @endif
                         @endforeach
                     @elseif(!empty($tabSettings['settings']))
