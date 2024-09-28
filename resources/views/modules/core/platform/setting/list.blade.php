@@ -19,18 +19,20 @@
             </div>
 
             @foreach($transformedSettings as $tab => $tabSettings)
-                <div class="tab-content {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}"
-                     id="{{ $tab }}">
-                    @foreach($tabSettings['settings'] as $setting)
-                        @if(isset($setting['view']) && $setting['view'])
-                            @include($setting['view'], ['settings' => $setting['input'] ,'module' =>$module])
-                        @else
-                            @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
-                        @endif
-                    @endforeach
-
+                <div class="tab-content {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}" id="{{ $tab }}">
+                    @if(collect($tabSettings['settings'])->contains(function($setting) { return isset($setting['view']); }))
+                        @foreach($tabSettings['settings'] as $setting)
+                            @if(isset($setting['view']) && $setting['view'])
+                                @include($setting['view'], ['settings' => $setting['input'], 'module' => $module])
+                            @endif
+                        @endforeach
+                    @else
+                        @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
+                    @endif
                 </div>
             @endforeach
+
+
         </section>
     </div>
 @endsection

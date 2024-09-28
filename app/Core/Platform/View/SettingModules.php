@@ -17,38 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\View;
 
-use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Platform\Contracts\ModuleSettings;
 use Illuminate\View\Component;
 
 class SettingModules extends Component
 {
-    private static array $moduleSettings = [];
-
-    public function __construct(
-        public string $type,
-        public string $module
-    ) {
-    }
-
-
     public function render()
     {
-        if (!isset(self::$moduleSettings[$this->module])) {
-            return '';
-        }
-        $moduleSetting = resolve(self::$moduleSettings[$this->module]);
 
-
-        if ('tab' === $this->type) {
-            return WebResponse::viewRender(
-                'modules.core.platform.setting.partials._setting-tab',
-                [
-                    'tabs' => $moduleSetting->tabs(),
-                ]
-            );
-        }
-
-        return $moduleSetting->content();
     }
 }

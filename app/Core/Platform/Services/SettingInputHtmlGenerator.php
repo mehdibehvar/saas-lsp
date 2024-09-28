@@ -48,15 +48,10 @@ class SettingInputHtmlGenerator
     {
         return $this->generateTextareaLikeHtml($setting, '');
     }
-    private function generateJsonHtml(Setting $setting): array
+    private function generateJsonHtml(Setting $setting): string
     {
-        // بررسی می‌کنیم که آیا value به درستی یک JSON است
-        $value = $setting['value'];
-
-        // دیکد کردن JSON به آرایه
-        return json_decode($value, true);
+        return $this->generateTextareaLikeHtml($setting, '');
     }
-
     private function generateSelectHtml(Setting $setting): string
     {
         $multiple = $setting->payload->is_multiple ?? false;
