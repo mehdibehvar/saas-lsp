@@ -21,20 +21,20 @@
             <label class="btn theme w-100 position-relative" style="--theme: #1d6f42">
                 <i class="si-folder-upload"></i>
                 انتخاب فایل اکسل
-                <input type="file" name="excel" class="d-none" upload="false">
+                <input type="file" name="excel" class="d-none" upload="false" required="required">
             </label>
 
-            <select multiple data-placeholder="لیدها بین چه کسانی تقسیم شود؟"
+            <select multiple data-placeholder="لیدها بین چه کسانی تقسیم شود؟" required="required"
                     name="owners[]" class="select2-standard" data-class="" data-dropdown-class="b-0"
                     data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
             </select>
 
-            <select data-placeholder="محصول مرتبط"
+            <select data-placeholder="محصول مرتبط" required="required"
                     name="related_product" class="select2-standard"
                     data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
             </select>
 
-            <select name="dispatcher_duration" class="select2"
+            <select name="dispatcher_duration" class="select2" required="required"
                     data-placeholder="بازه زمانی توزیع"
                     data-minimum-results-for-search="Infinity">
                 <option value="">بازه زمانی توزیع</option>

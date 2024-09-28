@@ -38,6 +38,5 @@ class TaskObserver
     {
         $task->coupons()->delete();
         $task->followups()->delete();
-        $task->source()->delete();
     }
 }
