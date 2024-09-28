@@ -82,10 +82,11 @@ class MostIdleTimeFinder
         if ($startRange->isToday() && $startRange < now()->addHours($this->dateRangeSelector->propagationDelay())) {
             $startRange = now()->addHours($this->dateRangeSelector->propagationDelay());
         }
-        while ($startRange->addMinute() <= $endRange) {
+
+        do {
             $hours[] = $startRange->format('H');
             $startRange->addHour();
-        }
+        } while ($startRange->addMinute() <= $endRange);
 
         return array_map('intval', $hours);
     }
