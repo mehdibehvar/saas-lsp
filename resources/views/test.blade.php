@@ -18,7 +18,6 @@
     <div id="app">
 
     </div>
-    @include('Script::vue-template')
 </body>
 
 </html>
