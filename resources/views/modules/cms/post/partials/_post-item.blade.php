@@ -35,12 +35,14 @@
             <span class="subtitle">{{ $post->postStatusInPersian }}</span>
         </div>
         <div class="list-col xs align-items-center">
-            @if($post->totalComments != '۰')
-                <a href="{{ safe_route('core.comment.list', ['et' => 'cms_posts', 'ei' => $post->id]) }}"
-                   class="badge-message" target="_blank">{{ $post->totalComments }}</a>
-            @else
-                -
-            @endif
+            <span class="subtitle">
+                <i class="icon sm si-comment-text-r fs-20" data-tooltip="تعداد کامنت"></i>
+                {{ $post->totalComments }}
+            </span>
+            <span class="subtitle">
+                <i class="icon sm si-eye-r fs-20" data-tooltip="تعداد بازدید"></i>
+                {{ $post->views }}
+            </span>
         </div>
         <div class="list-col xs ms-0 align-items-end">
             <div class="row-icon btn-circle sm dropdown left ha-show" title="سئو">
@@ -122,7 +124,8 @@
                 <input type="hidden" name="id" value="{{ $post->id }}">
                 <div class="col-xxl-4 col-lg-4 col-md-4">
                     <v-uploader :simple-uploader="true" entity-type="cms_posts" entity-id="{{ $post->id }}"
-                                uploader-text="آپلود تصویر شاخص" thumb-class="full-width" collection-name="image" clear-media="0">
+                                uploader-text="آپلود تصویر شاخص" thumb-class="full-width" collection-name="image"
+                                clear-media="0">
                     </v-uploader>
                 </div>
             </form>

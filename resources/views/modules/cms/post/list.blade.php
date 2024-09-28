@@ -118,7 +118,7 @@
                                     <span class="title">وضعیت</span>
                                 </div>
                                 <div class="list-col xs align-items-center">
-                                    <span class="title">نظرات</span>
+                                    <span class="title">آمار</span>
                                 </div>
                                 <div class="list-col xs align-items-end ps-2 ms-0">
                                     <span class="title">سئو</span>
