@@ -8,11 +8,11 @@
         <div class="row mb-4 align-items-center">
             <div class="col-sm-4">
                 <label class="fs-17 fw-700 d-block">{{ $setting['title'] }}</label>
-{{--                @if($setting['description'])--}}
-{{--                    <div class="{{ strlen($setting['description']) == strlen(utf8_decode($setting['description'])) ? 'ltr' : '' }}">--}}
-{{--                        <p class="fs-14 text-secondary-85">{!! $setting['description'] !!}</p>--}}
-{{--                    </div>--}}
-{{--                @endif--}}
+                @if($setting['description'])
+                    <div class="{{ strlen($setting['description']) == strlen(utf8_decode($setting['description'])) ? 'ltr' : '' }}">
+                        <p class="fs-14 text-secondary-85">{!! $setting['description'] !!}</p>
+                    </div>
+                @endif
             </div>
             <div class="col-sm-8">
                 {!! $setting['input'] !!}

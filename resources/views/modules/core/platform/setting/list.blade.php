@@ -26,8 +26,10 @@
                                 @include($setting['view'], ['settings' => $setting['input'], 'module' => $module])
                             @endif
                         @endforeach
-                    @else
+                    @elseif(!empty($tabSettings['settings']))
                         @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
+                    @else
+                        <p class="alert bg-warning sm">در حال حاضر برای ماژول {{ $modules[$module] ?? '' }} تنظیماتی وجود ندارد.</p>
                     @endif
                 </div>
             @endforeach

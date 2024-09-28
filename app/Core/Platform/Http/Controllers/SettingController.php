@@ -111,7 +111,6 @@ class SettingController extends Controller
     }
     public function storeModuleSettings(Request $request, string $module, DotEnvEditor $dotEnv)
     {
-        \Illuminate\Support\Facades\Log::info(json_encode($request->all()));
         $module = $request->get('module');
         $params = Setting::query()
             ->select(['id', 'key', 'type'])
