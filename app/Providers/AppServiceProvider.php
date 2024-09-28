@@ -19,14 +19,15 @@ namespace App\Providers;
 
 use App\Core\General\Utilities\DBUtilities;
 use App\Core\Switcher\Services\Switcher;
-use App\Helpers\DBStatus;
+use App\Services\Cache\CollectCacheModel;
+use App\Services\Cache\EloquentEventCacheManager;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Nwidart\Modules\Contracts\ActivatorInterface;
@@ -67,7 +68,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if(!DBUtilities::isPlatformLoaded()) {
+        if (!DBUtilities::isPlatformLoaded()) {
             return;
         }
 
@@ -81,7 +82,7 @@ class AppServiceProvider extends ServiceProvider
         // ######################################################################
         // WARNING: never put static here! macro can not access static function
         // ######################################################################
-        Vite::macro('image', function (string $asset) {
+        Vite::macro('image', static function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {
@@ -98,7 +99,7 @@ class AppServiceProvider extends ServiceProvider
             DB::listen(static function ($query): void {
                 Log::info('DB QUERY: ' . $query->sql, [
                     'bindings' => $query->bindings,
-                    'time' => $query->time,
+                    'time'     => $query->time,
                 ]);
             });
         }
@@ -139,6 +140,11 @@ class AppServiceProvider extends ServiceProvider
                 return $this->setEagerLoads(array_merge($eagerLoads, $prepareEagerLoads));
             }
         );
+
+        $this->app->singleton(CollectCacheModel::class, function ($app) {
+            return CollectCacheModel::getInstance();
+        });
+        $this->listenEloquentEvent();
     }
 
     private function loadCurrentUserVariableInViews(): void
@@ -158,5 +164,15 @@ class AppServiceProvider extends ServiceProvider
     private function switchToActiveDatabase(): void
     {
         Switcher::databases()->applyActiveDatabase();
+    }
+
+    private function listenEloquentEvent(): void
+    {
+        Event::listen(
+            ['eloquent.created: *', 'eloquent.updated: *', 'eloquent.deleted: *'],
+            static function ($eventName, array $data): void {
+                resolve(EloquentEventCacheManager::class)->handle($eventName, $data[0]);
+            }
+        );
     }
 }

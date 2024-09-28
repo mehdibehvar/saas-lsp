@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Services\Cache;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
+
+class CacheValueUpdater
+{
+    public function update(string $entityNamespace, string $cacheKeyName, array $cacheKeyItem, string $eventName, Model $model, array &$updatedModels): void
+    {
+        try {
+            $handler         = CacheHandlerBuilder::makeHandler($entityNamespace, $cacheKeyName);
+            $relatedEntityId = $handler->getRelationId($model);
+            if (!$relatedEntityId) {
+                return;
+            }
+            $value                                                                 = $handler->call($relatedEntityId, $eventName)->cast($cacheKeyItem['cast'])->getValue();
+            $updatedModels["{$entityNamespace},{$relatedEntityId}"][$cacheKeyName] = $value;
+        } catch (\Exception $e) {
+            Log::warning("Failed to update cache value for {$entityNamespace}:{$cacheKeyName}. Error: " . $e->getMessage());
+        }
+    }
+}

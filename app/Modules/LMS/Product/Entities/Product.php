@@ -20,6 +20,7 @@ namespace App\Modules\LMS\Product\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
@@ -41,6 +42,7 @@ use App\Modules\LMS\Product\Exceptions\Business\ProductApplicationException;
 use App\Modules\LMS\Product\Services\UserProductService;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\Support\Entities\Community;
+use App\Traits\CacheableModel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -107,15 +109,43 @@ use Illuminate\Support\Facades\Vite;
  */
 class Product extends BaseModel implements HasCoreMedia
 {
+    use CacheableModel;
     use HasAttachment;
     use HasFactory;
+    use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use HasTerm;
 
     public $table = 'lms_products';
 
     public $perPage = 100;
+
+    public static array $cacheKey = [
+        'chapter_count' => [
+            'relatedEntity' => ProductItem::class,
+            'cast'          => 'int',
+        ],
+        'item_count' => [
+            'relatedEntity' => ProductItem::class,
+            'cast'          => 'int',
+        ],
+        'quiz_count' => [
+            'relatedEntity' => ProductItem::class,
+            'cast'          => 'int',
+        ],
+        'practice_count' => [
+            'relatedEntity' => ProductItem::class,
+            'cast'          => 'int',
+        ],
+        'student_count' => [
+            'relatedEntity' => Enrollment::class,
+            'cast'          => 'int',
+        ],
+        'duration' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'float',
+        ],
+    ];
 
     protected $casts = [
         'pre_reqs'         => 'array',
@@ -135,8 +165,6 @@ class Product extends BaseModel implements HasCoreMedia
 
     protected $dates = ['starts_at', 'sale_starts_at'];
 
-    protected $guarded = [];
-
     protected $appends = [
         'attachment_duration_sum',
         'banner_url',
@@ -150,7 +178,7 @@ class Product extends BaseModel implements HasCoreMedia
         'price', 'max_discount_percent', 'status', 'demo_items', 'persona_ids', 'sale_days',
         'banner_url', 'catalogue_url', 'is_on_sale', 'dont_list', 'interviewer_ids', 'use_streaming',
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
-        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing'
+        'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
     ];
 
     public static function getOnSaleProducts($type = 'all'): Collection

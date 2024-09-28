@@ -20,7 +20,6 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-
 Route::view('ckeditor', 'ckeditor');
 // Route::view('lottory/start', 'lottory');
 Route::view('uikit', 'uikit.index');
