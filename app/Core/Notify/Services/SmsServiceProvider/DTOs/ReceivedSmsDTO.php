@@ -2,6 +2,7 @@
 
 namespace App\Core\Notify\Services\SmsServiceProvider\DTOs;
 
+use App\Core\General\Utilities\StringUtility;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Carbon;
 
@@ -15,6 +16,7 @@ class ReceivedSmsDTO implements Arrayable
         public string $receptor,
         float|string $date,
     ) {
+        $this->sender = StringUtility::transformMobile($this->sender);
         $this->receivedAt = Carbon::createFromTimestamp($date);
     }
 

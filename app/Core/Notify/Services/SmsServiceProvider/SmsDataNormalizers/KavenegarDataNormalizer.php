@@ -31,7 +31,7 @@ class KavenegarDataNormalizer implements SmsDataNormalizer
             return [];
         }
 
-        $newData = array_map(
+        return array_map(
             callback: static function ($item) {
                 return new ReceivedSmsDTO(
                     $item->message           ?? '',
@@ -42,7 +42,5 @@ class KavenegarDataNormalizer implements SmsDataNormalizer
             },
             array   : $data
         );
-
-        return \array_slice($newData, 0, $count);
     }
 }

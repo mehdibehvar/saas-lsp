@@ -62,21 +62,25 @@ class KavenegarApi implements SmsApiInterface
 
     public function getLatestUnseenReceived(int $count): array
     {
-        return $this->api
+        $data = $this->api
             ->Receive(
                 linenumber: $this->senderNumber,
                 isread: 0
             ) ?? []
         ;
+
+        return \array_slice($data, 0, $count);
     }
 
     public function getLatestReceived(int $count): array
     {
-        return $this->api
+        $data = $this->api
             ->Receive(
                 linenumber: $this->senderNumber,
                 isread: 1
             ) ?? []
         ;
+
+        return \array_slice($data, 0, $count);
     }
 }
