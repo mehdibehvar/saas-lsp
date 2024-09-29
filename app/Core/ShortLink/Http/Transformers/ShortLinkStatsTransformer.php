@@ -8,13 +8,19 @@ class ShortLinkStatsTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
-        $clicksChart          = [];
-        $clicksChart['count'] = count($this->resource->data['clicks']);
-        foreach (array_reverse($this->resource->data['clicks']) as $stat) {
-            $clicksChart['series'][]     = $stat['count'];
-            $clicksChart['categories'][] = verta($stat['value'])->format('%d %B');
-        }
+        $clicks = collect($this->resource->data['clicks'])
+        ->sortBy('value')
+        ->map(function ($stat) {
+            return [
+                'count'     => $stat['count'],
+                'formatted' => verta($stat['value'])->format('%d %B'),
+            ];
+        });
 
-        return $clicksChart;
+        return [
+            'count'      => $clicks->count(),
+            'series'     => $clicks->pluck('count')->toArray(),
+            'categories' => $clicks->pluck('formatted')->toArray(),
+        ];
     }
 }

@@ -74,6 +74,22 @@ class LinkShortenerManager
     /**
      * @throws ShortenerExceptions
      */
+    public function getLinkDetails(int $providerId, ?int $timeout = null): array
+    {
+        $response = $this->shortener->details($providerId, $timeout);
+
+        if (200 !== $response['status']) {
+            throw ShortenerExceptions::customErrorMessage(
+                $this->getErrorMessage($response)
+            );
+        }
+
+        return $response['data'] ?? [];
+    }
+
+    /**
+     * @throws ShortenerExceptions
+     */
     public function update(int $linkId, LinkData $linkData): array
     {
         $response = $this->shortener->update($linkId, $linkData);
