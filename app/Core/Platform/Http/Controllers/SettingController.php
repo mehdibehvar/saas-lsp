@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -90,11 +90,8 @@ class SettingController extends Controller
         }
         $dotEnv->write($envSettings);
         Setting::forgetCache();
-        Artisan::call('config:clear');
-        // TODO: Currently, it is not possible to cache because of the presence of wrong values in the config files
-        if (App::isProduction()) {
-            // Artisan::call('config:cache');
-        }
+        Artisan::call('cache:clear');
+        Artisan::call('config:cache');
 
         return JsonResponse::json('تنظیمات با موفقیت بروزرسانی شد!', Response::HTTP_ACCEPTED);
     }
