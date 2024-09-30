@@ -41,7 +41,7 @@ class ProductTransformer extends BaseTransformer
     protected array $defaultIncludes = [
         'category',
         'brand',
-        'gallery_images',
+        'media',
         'variants',
         'attributes',
         'additives',
@@ -82,7 +82,7 @@ class ProductTransformer extends BaseTransformer
         return $this->collection($tags, new VariantTransformer($this->request));
     }
 
-    public function includeGalleryImages(Product $product): Collection
+    public function includeMedia(Product $product): Collection
     {
         $galleryImages = $product->media->where('collection_name', MediaCollectionEnum::IMAGES);
 

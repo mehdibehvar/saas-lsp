@@ -20,7 +20,7 @@ class MediaParser
         }
 
         if (in_array($media['collection_name'], MediaCollectionEnum::getImageConversionableCollections())) {
-            return $media[$conversion->value]['url'] ?? $media['url'];
+            return $media[$DTO->getConversion()->value]['url'] ?? $media['url'];
         }
 
         return $media['url'];
