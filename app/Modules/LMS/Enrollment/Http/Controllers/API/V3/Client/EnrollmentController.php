@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Enrollment\Http\Controllers\API\V3\Client;
 
 use App\Core\User\Repositories\UserRepository;
+use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Criterias\UserActiveEnrollmentCriteria;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
@@ -26,7 +27,10 @@ use App\Modules\LMS\Enrollment\Http\Requests\V3\Client\EnrollmentAPSRequest;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
+use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
+use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -49,11 +53,24 @@ class EnrollmentController extends BaseClientAPIController
 
     public function show(int $id, Request $request): JsonResponse
     {
-        $this->repository->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-            'userId' => Auth::id(),
-        ]));
+        $this->repository
+            ->pushCriteria(new RequestCriteria($this->transformer, $request))
+            ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
+                'userId' => Auth::id(),
+            ]));
 
-        return parent::show($id, $request);
+        $model = $this->repository->findOrFail($id);
+
+        $productItemTransformer = new ProductItemTransformer($request);
+        $productItemLockService = new ProductItemLockService($model);
+        $productItemTransformer->productItemLockService = $productItemLockService;
+
+        $productItemNavigationService = new ProductItemNavigationService($productItemLockService);
+        $resume = $productItemNavigationService->resumeCourse($model, Auth::user());
+
+        $this->transformer->pushKeyValue('resume_item', $resume, $productItemTransformer);
+
+        return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 
     public function aps(EnrollmentAPSRequest $request): JsonResponse

@@ -34,7 +34,7 @@ class BaseAPIController extends BaseController
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
 
-        $model = $this->repository->find($itemId);
+        $model = $this->repository->findOrFail($itemId);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

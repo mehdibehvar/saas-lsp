@@ -228,4 +228,23 @@ class ProductItemNavigationService
 
         return $item;
     }
+
+    public function next(ProductItem $item, ?User $user = null): ?ProductItem
+    {
+        if ($item->type === ProductItemType::Chapter) {
+            $chapter = $this->nextChapter($item, $user);
+            return $chapter ? $this->nextCourseOfChapter($chapter, $item->order, $user) : null;
+        }
+
+        return $this->nextCourse($item, $user);
+    }
+
+    public function prev(ProductItem $item, ?User $user = null): ?ProductItem
+    {
+        if ($item->type === ProductItemType::Chapter) {
+            $chapter = $this->prevChapter($item, $user);
+            return $chapter ? $this->prevCourseOfChapter($chapter, $item->order, $user) : null;        }
+
+        return $this->prevCourse($item, $user);
+    }
 }

@@ -41,10 +41,6 @@ class EnrollmentTransformer extends BaseTransformer
         'completedEnrollmentLogs',
     ];
 
-    protected array $defaultIncludes = [
-        'entity',
-    ];
-
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformMany = [
     'id',

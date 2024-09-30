@@ -52,19 +52,27 @@ class ProductItemController extends BaseClientAPIController
             ->where('entity_type', (new Product())->getMorphClass())
             ->first();
 
-        if ($enrollment) {
-            $this->transformer->productItemLockService = new ProductItemLockService($enrollment);
+        if (! $enrollment) {
+            return $this->response->forbidden();
         }
+        $this->transformer->enrollment = $enrollment;
 
-        $this->repository->where('product_id', $request->product_id)
+        $this->transformer->productItemLockService = new ProductItemLockService($enrollment);
+
+        $this->repository
+            ->pushCriteria(new RequestCriteria($this->transformer, $request))
+            ->where('product_id', $request->product_id)
             ->whereNot('published_at', null);
 
-        return parent::index($request);
+        $collection = $this->repository->paginate($request->get('per_page'));
+
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
     }
 
     public function show(int $id, Request $request): JsonResponse
     {
-        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request))
+        $this->repository
+            ->pushCriteria(new RequestCriteria($this->transformer, $request))
             ->pushCriteria(resolve(WithReviewsCountSeparateCriteria::class));
 
         $model = $this->repository->find($id);
@@ -75,19 +83,21 @@ class ProductItemController extends BaseClientAPIController
             ->where('entity_type', (new Product())->getMorphClass())
             ->first();
 
-        $productItemLockService = null;
-        if ($enrollment) {
-            $productItemLockService = new ProductItemLockService($enrollment);
-            $this->transformer->productItemLockService = $productItemLockService;
+        if (! $enrollment) {
+            return $this->response->forbidden('شما به این قسمت دسترسی ندارید');
         }
+        $this->transformer->enrollment = $enrollment;
+
+        $productItemLockService = new ProductItemLockService($enrollment);
+        $this->transformer->productItemLockService = $productItemLockService;
 
         $productItemNavigationService = new ProductItemNavigationService($productItemLockService);
 
-        $nextItem = $productItemNavigationService->nextCourse($model);
-        $prevItem = $productItemNavigationService->prevCourse($model);
+        $next = $productItemNavigationService->next($model);
+        $prev = $productItemNavigationService->prev($model);
 
-        $this->transformer->pushKeyValue('next_item', $nextItem, $this->transformer);
-        $this->transformer->pushKeyValue('prev_item', $prevItem, $this->transformer);
+        $this->transformer->pushKeyValue('next_item', $next, $this->transformer);
+        $this->transformer->pushKeyValue('prev_item', $prev, $this->transformer);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
