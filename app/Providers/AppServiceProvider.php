@@ -82,7 +82,7 @@ class AppServiceProvider extends ServiceProvider
         // ######################################################################
         // WARNING: never put static here! macro can not access static function
         // ######################################################################
-        Vite::macro('image', static function (string $asset) {
+        Vite::macro('image', function (string $asset) {
             // Get the full path of the image file
             $imagePath = base_path("resources/assets/img/{$asset}");
             if (file_exists($imagePath)) {
@@ -141,7 +141,7 @@ class AppServiceProvider extends ServiceProvider
             }
         );
 
-        $this->app->singleton(CollectCacheModel::class, function ($app) {
+        $this->app->singleton(CollectCacheModel::class, static function ($app) {
             return CollectCacheModel::getInstance();
         });
         $this->listenEloquentEvent();
