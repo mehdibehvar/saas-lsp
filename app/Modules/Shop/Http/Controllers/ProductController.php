@@ -49,7 +49,7 @@ class ProductController extends Controller
             ->byCategory($request)
             ->byHasInventory($request)
             ->whereNotIn('id', $request->get('nti'))
-            ->with(['category', 'variants', 'images.attachment'])
+            ->with(['category', 'variants', 'media'])
             ->withCount('cartItemsPaid')
             ->latest()
             ->paginate();

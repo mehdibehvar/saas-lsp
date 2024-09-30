@@ -108,10 +108,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         'persona_ids'  => 'array',
     ];
 
-    protected $appends = [
-        'main_thumbnail',
-    ];
-
     public function getModuleName(): string
     {
         return 'cms';

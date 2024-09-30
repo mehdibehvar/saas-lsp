@@ -699,7 +699,7 @@ if (!function_exists('create_unique_id')) {
 if (! function_exists('transform_image')) {
     function transform_image($entity, \App\Core\Media\Enums\MediaCollectionEnum $collection): array
     {
-        $image = $entity->getFirstMedia($collection->value);
+        $image = $entity->media->firstWhere('collection_name', $collection->value);
         if (!$image) {
             return [];
         }
@@ -713,7 +713,7 @@ if (! function_exists('transform_image')) {
 if (! function_exists('transform_media')) {
     function transform_media($entity, \App\Core\Media\Enums\MediaCollectionEnum $collection): array
     {
-        $media = $entity->getFirstMedia($collection->value);
+        $media = $entity->media->firstWhere('collection_name', $collection->value);
         if (!$media) {
             return [];
         }
@@ -727,7 +727,7 @@ if (! function_exists('transform_media')) {
 if (! function_exists('transform_video')) {
     function transform_video($entity, \App\Core\Media\Enums\MediaCollectionEnum $collection): array
     {
-        $video = $entity->getFirstMedia($collection->value);
+        $video = $entity->media->firstWhere('collection_name', $collection->value);
         if (!$video) {
             return [];
         }
