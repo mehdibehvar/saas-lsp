@@ -71,7 +71,7 @@ class RegisterTaskPaymentInfoCommand extends Command
                         continue;
                     }
                     $event = new SalesFlowCompleted($cart, $cart->user);
-                    (new RegisterTaskPaymentInfo())->handle($event);
+                    resolve(RegisterTaskPaymentInfo::class)->handle($event);
 
                     $this->progressBar->advance();
                 }
