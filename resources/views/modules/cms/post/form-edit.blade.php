@@ -208,7 +208,7 @@
                         <div class="row bg-primary-3 mx-0 p-2 {{$transformer['post']->type->value == \App\Modules\CMS\Enums\PostType::Terminology->value?'d-block':'d-none'}}"
                              id="terminology_options">
                             <div class="col-12 mb-2">
-                                <input type="text" class="form-control" placeholder="English term"
+                                <input type="text" class="form-control ltr" placeholder="English term"
                                        name="vocabulary_en" value="{{ $transformer['post']->vocabulary_en }}">
                             </div>
                             <div class="col-12">
