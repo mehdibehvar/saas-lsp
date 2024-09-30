@@ -42,4 +42,16 @@ return [
             ],
         ],
     ],
+
+    'cleaners' => [
+        'random-pixel' => [
+            'enable' => env('MEDIA_CLEANER_RANDOM_PIXEL_ENABLE', true),
+        ],
+        'exif-data' => [
+            'enable' => env('MEDIA_CLEANER_EXIF_DATA_ENABLE', true),
+        ],
+        'svg' => [
+            'enable' => env('MEDIA_CLEANER_SVG_ENABLE', true),
+        ],
+    ]
 ];

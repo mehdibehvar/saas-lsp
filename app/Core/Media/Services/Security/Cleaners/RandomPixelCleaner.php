@@ -41,6 +41,7 @@ class RandomPixelCleaner implements RandomPixelCleanerService
      */
     public function handle(FileSecurityDTO $fileSecurityDTO): void
     {
+        dd('test');
         if (MediaTypeEnum::IMAGE === MimeTypeManager::getMediaType($fileSecurityDTO->getFile())) {
             $mimeType = $fileSecurityDTO->getFile()->getMimeType();
             match(true) {

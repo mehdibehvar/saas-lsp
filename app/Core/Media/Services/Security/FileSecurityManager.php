@@ -55,10 +55,16 @@ class FileSecurityManager implements FileSecurityManagerContract
             ->nullByteInFileName()
         ;
 
-        $this->cleaner()
-            ->clearExifData()
-            ->clearSVG()
-            ->randomPixel()
-        ;
+        $cleaners = [
+            'random-pixel' => 'randomPixel',
+            'exif-data' => 'clearExifData',
+            'svg' => 'clearSVG',
+        ];
+
+        foreach ($cleaners as $configKey => $method) {
+            if (config("media.cleaners.$configKey.enable")) {
+                $this->cleaner()->$method();
+            }
+        }
     }
 }
