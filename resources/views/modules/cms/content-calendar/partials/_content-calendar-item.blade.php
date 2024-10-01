@@ -10,7 +10,7 @@
             <div class="list-col flex-grow-1 full">
                 <span class="title">
                     مقاله:
-                    <a href="#" class="text-primary-dark">{{ $post->title }}</a>
+                    <a href="{{ safe_route('cms.post.edit', $post->id) }}" class="text-primary-dark">{{ $post->title }}</a>
                 </span>
                 <small class="subtitle">
                     <img class="avatar sm" src="{{ $post?->user?->avatar_image_url }}"
@@ -18,24 +18,22 @@
                     {{ $post->user->display_name }}
                 </small>
             </div>
-            <div class="separator si-folder-r"></div>
+            <div class="separator si-note-text-r"></div>
             <div class="list-col lg">
                 <span class="title">دسته:
                     <a href="#" class="text-primary-dark">{{ $post->mainCategory->name_fa ?? '-' }}</a>
                 </span>
                 <small class="subtitle">
-                    {{ $post->postContentWordCount }} کلمه نوشته‌شده
+                     کلمه نوشته‌شده: {{ $post->wordCount }}
                 </small>
             </div>
         </div>
         <span class="row-icon btn-circle sm si-info"
               data-jsc="footer.edit-post"></span>
-        <a target="_blank" href="{{ safe_route('cms.post.edit', $post->id) }}"
-           class="row-icon btn-circle sm si-edit-3"></a>
     </div>
     <div class="footer edit-post">
         <div class="card-inline row justify-content-between align-items-start">
-            <form class="row" action="{{ safe_route('cms.post.partial.update', $post->id) }}" method="post"
+            <form class="row" action="{{ safe_route('cms.post.partial.update', $post->id) }}" method="put"
                   data-jsc="ajax-form"
                   data-after-success="refresh">
                 @csrf
@@ -56,7 +54,7 @@
 
                 <div class="col-xxl-2 col-lg-2 col-md-6 mt-2 mt-2">
                     <button class="btn-primary sm me-auto">
-                        <i class="si-diskette d-none d-sm-inline-flex"></i>
+                        <i class="si-edit d-none d-sm-inline-flex"></i>
                         بروزرسانی
                     </button>
                 </div>

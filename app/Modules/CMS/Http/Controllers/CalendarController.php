@@ -27,7 +27,7 @@ class CalendarController
     public function contentCalendar(Request $request)
     {
         $posts = (new PostFilter())
-            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'deadline', 'content'])
+            ->select(['id', 'title', 'content', 'slug', 'type', 'author_id', 'status', 'deadline', 'content'])
             ->search($request->get('s'))
             ->byMultipleStatus([
                 PostStatus::Draft->value,
@@ -37,13 +37,23 @@ class CalendarController
             ->between('deadline', $request->get('start'), $request->get('end'))
             ->with([
                 'terms:id,name_fa',
-                'user:id,display_name,email',
-                'user'
+                'user:id,display_name,email,avatar_url',
+                'user',
             ])
             ->orderByDesc('deadline')
             ->latest()
             ->paginate()
         ;
+
+        foreach ($posts as $post) {
+            if (!empty($post->content)) {
+                $text = preg_replace('/[^\p{L}\p{N}\s]/u', '', $post->content);
+                $words = preg_split('/\s+/', $text);
+                $post->wordCount = count($words);
+            } else {
+                $post->wordCount = 0;
+            }
+        }
 
         return WebResponse::view('modules.cms.content-calendar.list', compact('posts'));
     }
