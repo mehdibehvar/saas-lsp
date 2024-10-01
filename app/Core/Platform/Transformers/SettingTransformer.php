@@ -1,27 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\Platform\Transformers;
 
 use App\Core\Platform\Services\SettingInputHtmlGenerator;
-use App\Core\Platform\Services\SettingViewResolver;
+use App\Core\Platform\Services\SettingViewFinder;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 class SettingTransformer extends BaseTransformer
 {
-    protected array $additionalFields = ['input','view'];
+    protected array $additionalFields = ['input', 'view'];
+
     private SettingInputHtmlGenerator $inputHtmlGenerator;
-    private SettingViewResolver $viewResolver;
+
+    private SettingViewFinder $viewFinder;
+
     public function __construct(
         SettingInputHtmlGenerator $inputHtmlGenerator,
-        SettingViewResolver $viewResolver,
-        Request $request
-    )
-    {
+        SettingViewFinder         $viewFinder,
+        Request                   $request
+    ) {
         parent::__construct($request);
         $this->inputHtmlGenerator = $inputHtmlGenerator;
-        $this->viewResolver = $viewResolver;
+        $this->viewFinder = $viewFinder;
     }
 
     protected function addInput($setting)
@@ -31,7 +34,6 @@ class SettingTransformer extends BaseTransformer
 
     protected function addView($setting): ?string
     {
-        return $this->viewResolver->build($setting);
+        return $this->viewFinder->findViewPath($setting);
     }
-
 }

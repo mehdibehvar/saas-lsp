@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\Platform\Entities;
 
 use App\Core\Media\Services\Contracts\HasCoreMedia;
@@ -22,9 +24,8 @@ use Illuminate\Support\Facades\Cache;
  * @property object $payload
  * @property array $options
  * @property array $tag
- * @property boolean $hidden
+ * @property bool $hidden
  * @property array $tab
- *
  * @property Carbon $created_at
  * @property Carbon $deleted_at
  */
@@ -39,23 +40,23 @@ class Setting extends BaseModel implements HasCoreMedia
     protected $guarded = [];
 
     protected $casts = [
-        'type'    => SettingType::class,
+        'type' => SettingType::class,
         'payload' => 'object',
         'options' => 'array',
-        'tab'     => 'array',
-        'hidden'  => 'boolean',
+        'tab' => 'array',
+        'hidden' => 'boolean',
     ];
 
     public static function allCached()
     {
-        return Cache::remember('settings.all:' . App::getLocale(), 60 * 60 * 24 * 7, function () {
+        return Cache::remember('settings.all:'.App::getLocale(), 60 * 60 * 24 * 7, function () {
             return self::query()->pluck('value', 'key');
         });
     }
 
     public static function forgetCache()
     {
-        Cache::forget('settings.all:' . App::getLocale());
+        Cache::forget('settings.all:'.App::getLocale());
     }
 
     public static function setMany($settings)
@@ -67,11 +68,15 @@ class Setting extends BaseModel implements HasCoreMedia
 
     public static function set($key, $value)
     {
-        static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
+        static::query()->updateOrCreate([
+            'key' => $key,
+        ], [
+            'value' => $value,
+        ]);
     }
-//
-//    public function getModuleName(): string
-//    {
-//        return 'platform';
-//    }
+    //
+    //    public function getModuleName(): string
+    //    {
+    //        return 'platform';
+    //    }
 }

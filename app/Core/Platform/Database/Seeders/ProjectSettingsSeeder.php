@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Core\Platform\Database\Seeders;
 
 use App\Core\Platform\Entities\Setting;
@@ -12,312 +14,336 @@ use Illuminate\Support\Facades\Vite;
 
 class ProjectSettingsSeeder extends Seeder
 {
+   private const MODULE = 'platform';
+    private const DEFAULT_VISIBILITY = 1;
+    private const DEFAULT_TAB = [
+        'title' => 'تنظیمات سایت',
+        'slug' => 'settings',
+    ];
     public function run(): void
     {
-        Cache::forget('settings.all:' . App::getLocale());
+        Cache::forget('settings.all:'.App::getLocale());
         $settings = [
             [
                 'key' => 'business_type',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Select,
                 'title' => 'نوع وبسایت',
-                'options' => ['educational' => 'آموزشی', 'store' => 'فروشگاهی', 'consulting' => 'مشاوره', 'real estate' => 'املاک'],
-                'value' => 'educational',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'options' => [
+                    'educational' => 'آموزشی',
+                    'store' => 'فروشگاهی',
+                    'consulting' => 'مشاوره',
+                    'real estate' => 'املاک',
+                ],
+                'value' => 'educational'
             ],
             [
                 'key' => 'site_title',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'عنوان وبسایت',
-                'value' => 'یادگیری قدم به قدم برنامه نویسی با سون لرن',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'value' => 'یادگیری قدم به قدم برنامه نویسی با سون لرن'
             ],
             [
                 'key' => 'brand_name_fa',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'نام برند (فارسی)',
-                'value' => 'سون لرن',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'value' => 'سون لرن'
             ],
             [
                 'key' => 'brand_name_en',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'نام برند (انگلیسی)',
-                'payload' => ['is_ltr' => 1],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
                 'value' => '7learn',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
             ],
             [
                 'key' => 'panel_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'آدرس Panel',
-                'payload' => ['is_ltr' => 1],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
                 'value' => config('app.url'),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
             ],
             [
                 'key' => 'client_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'آدرس Client',
-                'payload' => ['is_ltr' => 1],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
                 'value' => '',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
             ],
             [
                 'key' => '_env_uploader_base_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'آدرس آپلودر',
-                'payload' => ['is_ltr' => 1],
-                'value' => config('filesystems.disks.uploader.base_url'),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
+                'value' => config('filesystems.disks.uploader.base_url')
             ],
             [
                 'key' => '_env_statics_base_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'آدرس فایل های استاتیک شامل تصاویر و ...',
-                'payload' => ['is_ltr' => 1],
-                'value' => config('filesystems.disks.uploader.url'),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
+                'value' => config('filesystems.disks.uploader.url')
             ],
             [
                 'key' => 'default_image_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::File,
                 'title' => 'آدرس تصویر پیشفرض',
-                'payload' => ['icon' => 'si-image'],
+                'payload' => [
+                    'icon' => 'si-image',
+                ],
                 'value' => Vite::asset('resources/assets/img/thumbnail.png'),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
             ],
             [
                 'key' => 'site_description',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::TextArea,
                 'title' => 'توضیحات وبسایت (سئو)',
-                'value' => 'سون لرن مرجع تخصصی آموزش برنامه نویسی و طراحی وب از جمله پایتون، PHP ،HTML و CSS ، جاوا اسکریپت، Ajax و وردپرس و محلی برای پاسخگویی سوالات شماست.',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'value' => 'سون لرن مرجع تخصصی آموزش برنامه نویسی و طراحی وب از جمله پایتون، PHP ،HTML و CSS ، جاوا اسکریپت، Ajax و وردپرس و محلی برای پاسخگویی سوالات شماست.'
             ],
             [
                 'key' => 'logo_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::File,
                 'title' => 'لوگو کامل وبسایت',
-                'payload' => ['icon' => 'si-image'],
-                'value' => Vite::asset('resources/assets/img/logo.svg'),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'payload' => [
+                    'icon' => 'si-image',
+                ],
+                'value' => Vite::asset('resources/assets/img/logo.svg')
             ],
             [
                 'key' => 'logo_icon_url',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::File,
                 'title' => 'نماد برند (بدون لوگوتایپ)',
-                'value' => Vite::asset('resources/assets/img/logo-icon.svg'),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'value' => Vite::asset('resources/assets/img/logo-icon.svg')
             ],
             [
                 'key' => 'favicon_urls',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Json,
                 'title' => 'آدرس favicon های وبسایت',
-                'payload' => ['is_ltr' => 1],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
                 'description' => 'Sample: [{"rel": "icon", "href":"https://site.com/icon-60*60.png", "sizes": "60*60"},{"rel": "icon", "href":"https://site.com/icon-72*72.png", "sizes": "72*72"}]',
                 'value' => json_encode([
-                    ['rel' => 'icon', 'sizes' => '60*60', 'href' => Vite::asset('resources/assets/img/logo-icon.svg')],
+                    [
+                        'rel' => 'icon',
+                        'sizes' => '60*60',
+                        'href' => Vite::asset('resources/assets/img/logo-icon.svg'),
+                    ],
                 ]),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
             ],
             [
                 'key' => '_env_locale',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Select,
                 'title' => 'زبان',
-                'options' => ['fa' => 'فارسی', 'en' => 'انگلیسی', 'ar' => 'عربی'],
+                'options' => [
+                    'fa' => 'فارسی',
+                    'en' => 'انگلیسی',
+                    'ar' => 'عربی',
+                ],
                 'value' => 'fa',
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
             ],
             [
                 'key' => 'social_links',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Json,
                 'title' => 'آدرس شبکه های اجتماعی',
-                'payload' => ['is_ltr' => 1],
+                'payload' => [
+                    'is_ltr' => 1,
+                ],
                 'description' => 'Sample: {"telegram": "https://telegram.com/your-account-id", "facebook":"https://facebook.com/your-slug"}',
-                'value' => json_encode(['instagram' => 'https://www.instagram.com/7learn', 'telegram' => 'https://t.me/web7Learn']),
-                'tab' => ['title' => 'تنظیمات سایت', 'slug' => 'settings'],
+                'value' => json_encode([
+                    'instagram' => 'https://www.instagram.com/7learn',
+                    'telegram' => 'https://t.me/web7Learn',
+                ]),
             ],
             [
                 'key' => 'default_position',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Entity,
                 'title' => 'نقش کاربری پیشفرض',
-                'payload' => ['entity' => Position::class, 'method' => 'getForSelect'],
-                'value' => "user",
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'payload' => [
+                    'entity' => Position::class,
+                    'method' => 'getForSelect',
+                ],
+                'value' => 'user',
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'username_label',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Text,
                 'title' => 'لیبل نام کاربری',
-                'value' => "نام کاربری",
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'value' => 'نام کاربری',
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'password_difficulty',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Select,
                 'title' => 'سختی رمز عبور',
                 'options' => [
                     '^.{6,}' => 'حداقل ۶ حرف',
                     '^.{8,}' => 'حداقل ۸ حرف',
                     '^(?=.*[a-z|A-Z])(?=.*[0-9]).{8,}' => 'حداقل ۸ حرف حاوی حروف و اعداد',
-                    '^(?=.*[a-z|A-Z])(?=.*[0-9])(?=.*[\W]).{8,}' => 'حداقل ۸ حرف حاوی حروف، اعداد و کاراکترهای خاص'
+                    '^(?=.*[a-z|A-Z])(?=.*[0-9])(?=.*[\W]).{8,}' => 'حداقل ۸ حرف حاوی حروف، اعداد و کاراکترهای خاص',
                 ],
                 'value' => '^.{8,}',
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'user_login_fields',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::CheckBox,
                 'title' => 'فیلدهایی که کاربر می تواند با آن لاگین کند',
                 'options' => config('platform.available_user_login_fields'),
-                'payload' => ['is_multiple' => 1],
+                'payload' => [
+                    'is_multiple' => 1,
+                ],
                 'value' => json_encode(config('platform.default_user_login_fields')),
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'registration_fields',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::CheckBox,
                 'title' => 'فیلد های فرم ثبت نام کاربر',
                 'options' => config('platform.available_registration_fields'),
-                'payload' => ['is_multiple' => 1],
+                'payload' => [
+                    'is_multiple' => 1,
+                ],
                 'value' => json_encode(config('platform.default_registration_fields')),
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'required_registration_fields',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::CheckBox,
                 'title' => 'فیلد های اجباری فرم ثبت نام کاربر',
                 'options' => config('platform.available_registration_fields'),
-                'payload' => ['is_multiple' => 1],
+                'payload' => [
+                    'is_multiple' => 1,
+                ],
                 'value' => json_encode(config('platform.default_required_registration_fields')),
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'verification_fields',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::CheckBox,
                 'title' => 'فیلد های نیازمند اعتبار سنجی',
                 'options' => config('platform.available_verification_fields'),
-                'payload' => ['is_multiple' => 1],
+                'payload' => [
+                    'is_multiple' => 1,
+                ],
                 'value' => json_encode(config('platform.default_verification_fields')),
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'user_have_access_to_panel',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::CheckBox,
                 'title' => 'فیلد های نیازمند اعتبار سنجی',
                 'options' => config('platform.available_verification_fields'),
-                'payload' => ['is_multiple' => 1],
+                'payload' => [
+                    'is_multiple' => 1,
+                ],
                 'value' => json_encode(config('platform.default_verification_fields')),
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'can_user_logged_in_with_password',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::Radio,
                 'title' => 'امکان ورود با رمز عبور',
-                'options' => ['0' => 'خیر', '1' => 'بله'],
-                'value' => "1",
-                'tab' => ['title' => 'تنظیمات احراز هویت', 'slug' => 'authenticate'],
+                'options' => [
+                    '0' => 'خیر',
+                    '1' => 'بله',
+                ],
+                'value' => '1',
+                'tab' => [
+                    'title' => 'تنظیمات احراز هویت',
+                    'slug' => 'authenticate',
+                ],
             ],
             [
                 'key' => 'top_of_head_script',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::TextArea,
                 'title' => 'اسکریپت بالای تگ head',
                 'value' => '',
-                'tab' => ['title' => 'اسکریپت‌ها', 'slug' => 'scripts'],
+                'tab' => [
+                    'title' => 'اسکریپت‌ها',
+                    'slug' => 'scripts',
+                ],
             ],
             [
                 'key' => 'bottom_of_head_script',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::TextArea,
                 'title' => 'اسکریپت پایین تگ head',
                 'value' => '',
-                'tab' => ['title' => 'اسکریپت‌ها', 'slug' => 'scripts'],
+                'tab' => [
+                    'title' => 'اسکریپت‌ها',
+                    'slug' => 'scripts',
+                ],
             ],
             [
                 'key' => 'top_of_body_script',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::TextArea,
                 'title' => 'اسکریپت بالا تگ body',
                 'value' => '',
-                'tab' => ['title' => 'اسکریپت‌ها', 'slug' => 'scripts'],
+                'tab' => [
+                    'title' => 'اسکریپت‌ها',
+                    'slug' => 'scripts',
+                ],
             ],
             [
                 'key' => 'bottom_of_body_script',
-                'module' => 'platform',
-                'hidden' => 1,
                 'type' => SettingType::TextArea,
                 'title' => 'اسکریپت پایین تگ body',
                 'value' => '',
-                'tab' => ['title' => 'اسکریپت‌ها', 'slug' => 'scripts'],
+                'tab' => [
+                    'title' => 'اسکریپت‌ها',
+                    'slug' => 'scripts',
+                ],
             ],
         ];
 
         foreach ($settings as $setting) {
             Setting::query()->updateOrCreate(
-                ['key' => $setting['key']],
                 [
-                    'module' => $setting['module'],
-                    'hidden' => $setting['hidden'],
+                    'key' => $setting['key'],
+                ],
+                [
+                    'module' => self::MODULE,
+                    'hidden' => $setting['hidden'] ?? self::DEFAULT_VISIBILITY,
                     'type' => $setting['type'],
                     'title' => $setting['title'],
                     'options' => $setting['options'] ?? null,
                     'value' => $setting['value'],
-                    'tab' => $setting['tab']
+                    'tab' => $setting['tab'] ?? self::DEFAULT_TAB,
                 ]
             );
         }
-
     }
 }
-
