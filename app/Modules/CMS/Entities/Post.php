@@ -26,8 +26,10 @@ use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -256,7 +258,7 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
     {
         return Attribute::make(
             get: function () {
-                return transform_image($this, MediaCollectionEnum::IMAGE);
+                return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
 //                $mediaThumbnail = $this->getFirstMediaUrl(
 //                    MediaCollectionEnum::IMAGE->value
 //                );

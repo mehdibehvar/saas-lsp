@@ -19,7 +19,6 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3;
 
 use App\Transformers\BaseTransformer;
 use App\Transformers\DurationTransformer;
-use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
 
 class ProductMetaTransformer extends BaseTransformer

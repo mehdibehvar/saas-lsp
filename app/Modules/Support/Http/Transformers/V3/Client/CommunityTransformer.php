@@ -3,9 +3,10 @@
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Transformers\BaseTransformer;
-use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Community;
@@ -18,10 +19,6 @@ class CommunityTransformer extends BaseTransformer
 		'children',
         'media'
 	];
-
-    protected array $fieldsTransformer = [
-        'icon_image' => ImageTransformer::class,
-    ];
 
     protected array $additionalFields = [
         'icon',
@@ -57,6 +54,6 @@ class CommunityTransformer extends BaseTransformer
 
     public function addIcon(Community $community): array|Collection
     {
-        return transform_image($community, MediaCollectionEnum::ICON);
+        return MediaTransformUtility::handle($community, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
 }

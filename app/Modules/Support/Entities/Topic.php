@@ -24,7 +24,9 @@ use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\Support\Database\Factories\TopicFactory;
@@ -87,6 +89,7 @@ class Topic extends BaseModel implements HasCoreMedia
     use HasFactory;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     protected $table = 'support_topics';
 
@@ -104,9 +107,12 @@ class Topic extends BaseModel implements HasCoreMedia
         'closed_at', 'resolved_at', 'first_replied_at', 'last_replied_at',
     ];
 
-    protected $appends = [
-        'attachment',
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'attachment',
+        ];
+    }
 
     // Attributes
     public function getUriAttribute()
@@ -251,7 +257,7 @@ class Topic extends BaseModel implements HasCoreMedia
 
     protected function getAttachmentAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::SUPPORT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::SUPPORT);
     }
 
     protected static function newFactory()

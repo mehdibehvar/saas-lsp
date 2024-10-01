@@ -20,8 +20,11 @@ namespace App\Modules\CMS\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Entities\Persona;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
@@ -46,6 +49,7 @@ class Hook extends BaseModel implements HasCoreMedia
     use HasTerm;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     protected $guarded = [];
 
@@ -57,10 +61,14 @@ class Hook extends BaseModel implements HasCoreMedia
         'views'  => 'int',
     ];
 
-    protected $appends = [
-        'banner',
-        'file'
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'banner',
+            'file',
+        ];
+    }
+
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
@@ -159,12 +167,12 @@ class Hook extends BaseModel implements HasCoreMedia
 
     protected function getFileAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::ATTACHMENT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ATTACHMENT);
     }
 
     protected function getBannerAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     protected static function newFactory()

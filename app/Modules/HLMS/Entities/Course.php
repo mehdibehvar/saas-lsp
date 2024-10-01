@@ -19,8 +19,11 @@ namespace App\Modules\HLMS\Entities;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
@@ -63,6 +66,7 @@ class Course extends BaseModel implements HasCoreMedia
     use HasFactory;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     protected $table = 'hlms_courses';
 
@@ -76,12 +80,15 @@ class Course extends BaseModel implements HasCoreMedia
         'status'        => CourseStatus::class,
     ];
 
-    protected $appends = [
-        'icon_single_color',
-        'icon_multi_color',
-        'banner',
-        'catalogue'
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'icon_single_color',
+            'icon_multi_color',
+            'banner',
+            'catalogue'
+        ];
+    }
 
     public static function getForSelect(?string $searchKey = null)
     {
@@ -264,22 +271,22 @@ class Course extends BaseModel implements HasCoreMedia
 
     public function getIconSingleColorAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::ICON);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getIconMultiColorAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getBannerAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getCatalogueAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::DOCUMENT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 
     protected static function newFactory()

@@ -3,8 +3,11 @@
 namespace App\Modules\Organization\Entities;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
@@ -46,7 +49,7 @@ use App\Modules\Organization\Database\Factories\OrganizationFactory;
  */
 class Organization extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia;
+    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia, HasMediaDecorator;
 
     protected $table = 'org_organizations';
 
@@ -58,9 +61,12 @@ class Organization extends BaseModel implements HasCoreMedia
         'type' => OrganizationType::class,
     ];
 
-    protected $appends = [
-        'logo'
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'logo'
+        ];
+    }
 
     protected static function newFactory()
     {
@@ -89,6 +95,6 @@ class Organization extends BaseModel implements HasCoreMedia
 
     public function getLogoAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::LOGO);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::LOGO, MediaTransformTypeEnum::IMAGE);
     }
 }

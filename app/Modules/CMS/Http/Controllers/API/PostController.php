@@ -6,6 +6,8 @@ use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
@@ -77,7 +79,7 @@ class PostController extends Controller
             ?->related_entities_objects['post'];
 
         $post->related_posts->each(function ($post) {
-             $post->thumbnail = transform_image($post, MediaCollectionEnum::IMAGE);
+             $post->thumbnail = MediaTransformUtility::handle($post, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
              $post->mainCategory = $post->mainCategory;
         });
 

@@ -3,6 +3,8 @@
 namespace App\Core\User\Http\Resources;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\Resume;
 use App\Modules\LMS\Product\Http\Resources\ProductItemResourceCollection;
 use App\Modules\LMS\Product\Http\Resources\ProductsWithDemoItemResourceCollection;
@@ -24,7 +26,7 @@ class FacultyMemberResourceCollection extends JsonResource
 //                    'small' => $this->avatar_url,
 //                    'large' => str_replace('s=80', 's=200', $this->avatar_url),
 //                ],
-                'avatar' => transform_image($this->resource, MediaCollectionEnum::AVATAR),
+                'avatar' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
                 'slug' => $this->slug,
             ],
             'resume' => $this->resume ? (new UserResumeCollection($this->resume)) : null,

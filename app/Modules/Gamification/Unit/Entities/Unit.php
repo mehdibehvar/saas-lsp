@@ -3,8 +3,11 @@
 namespace App\Modules\Gamification\Unit\Entities;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Database\Factories\UnitFactory;
 use App\Modules\Gamification\Unit\Enums\UnitType;
@@ -36,7 +39,7 @@ use Illuminate\Support\Carbon;
  */
 class Unit extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, InteractsWithCoreMedia;
+    use HasFactory, HasAttachment, InteractsWithCoreMedia, HasMediaDecorator;
 
     protected $table = 'gamification_units';
 
@@ -52,7 +55,10 @@ class Unit extends BaseModel implements HasCoreMedia
         'payload' => 'array',
     ];
 
-    protected $appends = ['icon'];
+    public function getAppendMedia(): array
+    {
+        return ['icon'];
+    }
 
     protected static function newFactory()
     {
@@ -119,7 +125,7 @@ class Unit extends BaseModel implements HasCoreMedia
 
     public function getIconAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::LOGO);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::LOGO, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getModuleName(): string

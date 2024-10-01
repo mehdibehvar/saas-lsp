@@ -20,8 +20,11 @@ namespace App\Modules\Shop\Entities;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\Term;
 use App\Models\BaseModel;
 use App\Modules\Organization\Entities\Organization;
@@ -36,7 +39,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Product extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes, InteractsWithCoreMedia;
+    use SoftDeletes, InteractsWithCoreMedia, HasMediaDecorator;
 
     protected $table = 'shop_products';
 
@@ -44,10 +47,12 @@ class Product extends BaseModel implements HasCoreMedia
 
     protected $perPage = 20;
 
-
-    protected $appends = [
-        'main_image',
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'main_image',
+        ];
+    }
 
     public function scopeOnSale($query)
     {
@@ -56,7 +61,7 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function getMainImageAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::IMAGE);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 
     public function category()

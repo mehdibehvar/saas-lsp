@@ -22,8 +22,11 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Models\BaseModel;
@@ -71,6 +74,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasMediaDecorator;
 
     public const UPDATED_AT = null;
 
@@ -99,9 +103,15 @@ class ProductItem extends BaseModel implements HasCoreMedia
     ];
 
     protected $appends = [
-        'is_published',
-        'main_video'
+        'is_published'
     ];
+
+    public function getAppendMedia(): array
+    {
+        return [
+            'main_video',
+        ];
+    }
 
     protected $guarded = [];
 
@@ -544,7 +554,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function getMainVideoAttribute(): array
     {
-        return transform_video($this, MediaCollectionEnum::VIDEO);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 
     public function getModuleName(): string

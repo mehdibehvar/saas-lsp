@@ -18,10 +18,8 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Transformers\V3\Client;
 
 use App\Core\Attribute\Http\Transformers\V3\Client\AttributeTransformer;
-use App\Core\GalleryImage\Http\Transformers\V3\Client\GalleryImageTransformer;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Admin\ImageTransformer;
-use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\Organization\Http\Transformers\V3\Client\BrandTransformer;
 use App\Modules\Shop\Entities\Product;

@@ -21,7 +21,9 @@ use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
@@ -64,6 +66,7 @@ class OKBTopic extends BaseModel implements HasCoreMedia
     use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasMediaDecorator;
 
     protected $table = 'okb_topics';
 
@@ -75,9 +78,12 @@ class OKBTopic extends BaseModel implements HasCoreMedia
         'meta'      => 'array',
     ];
 
-    protected $appends = [
-        'attachment',
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'attachment',
+        ];
+    }
 
     public static function newFactory()
     {
@@ -133,7 +139,7 @@ class OKBTopic extends BaseModel implements HasCoreMedia
 
     protected function getAttachmentAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::SUPPORT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::SUPPORT);
     }
 
     protected function entityTitle(): Attribute

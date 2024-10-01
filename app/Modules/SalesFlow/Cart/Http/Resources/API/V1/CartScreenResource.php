@@ -4,7 +4,9 @@ namespace App\Modules\SalesFlow\Cart\Http\Resources\API\V1;
 
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource;
@@ -74,8 +76,8 @@ class CartScreenResource extends JsonResource
                 'price' => $item->entity->price,
                 'meta' => $item->entity->meta,
                 'items_count' => $item->entity->items_count,
-                'icon_single_color' => transform_image($item->entity, MediaCollectionEnum::ICON),
-                'icon_multi_color' => transform_image($item->entity, MediaCollectionEnum::ICON_MULTIPLE_COLOR),
+                'icon_single_color' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
+                'icon_multi_color' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE),
             ],
             'shop_products' => [
                 'id' => $item->entity->id,

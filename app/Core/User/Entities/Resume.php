@@ -18,8 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\User\Entities;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Enums\ResumeLevel;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
@@ -57,6 +60,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Resume extends BaseModel implements HasCoreMedia
 {
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     public $table = 'user_resumes';
 
@@ -88,10 +92,13 @@ class Resume extends BaseModel implements HasCoreMedia
         'social_info'    => 'array',
     ];
 
-    protected $appends = [
-        'avatar',
-        'banner',
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'avatar',
+            'banner',
+        ];
+    }
 
     public static function findByUserId(int $id): ?self
     {
@@ -222,11 +229,11 @@ class Resume extends BaseModel implements HasCoreMedia
 
     public function getAvatarAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::AVATAR);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getBannerAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 }

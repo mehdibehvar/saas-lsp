@@ -3,7 +3,8 @@
 namespace App\Core\User\Http\Resources;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserBaseResourceCollection extends JsonResource
@@ -18,7 +19,7 @@ class UserBaseResourceCollection extends JsonResource
         $user = $this->resource->toArray();
 
         $user['full_name'] = $this->full_name;
-        $user['avatar'] = transform_image($this->resource, MediaCollectionEnum::AVATAR);
+        $user['avatar'] = MediaTransformUtility::handle($this->resource, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
 
         return $user;
     }

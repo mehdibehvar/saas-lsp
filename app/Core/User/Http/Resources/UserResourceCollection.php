@@ -3,6 +3,8 @@
 namespace App\Core\User\Http\Resources;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Http\Resources\EmployeeResourceCollection;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -39,7 +41,7 @@ class UserResourceCollection extends JsonResource
             'activation_key' => $this->resource->activation_key,
 //            'avatar_url' => $this->resource->avatar_url,
 //            'avatar_lg_url' => $this->resource->avatar_lg_url,
-            'avatar' => transform_image($this->resource, MediaCollectionEnum::AVATAR),
+            'avatar' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
             'meta' => $this->resource->meta,
             'payment_count' => $this->resource->payment_count,
             'payment_sum' => $this->resource->payment_sum,

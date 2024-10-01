@@ -4,6 +4,7 @@ namespace App\Modules\OKB\Http\Transformers\V3\Admin;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -98,6 +99,6 @@ class OKBTopicTransformer extends BaseTransformer
 
     public function addVoice(OKBTopic $oKBTopic): array|Collection
     {
-        return transform_media($oKBTopic, MediaCollectionEnum::AUDIO);
+        return MediaTransformUtility::handle($oKBTopic, MediaCollectionEnum::AUDIO);
     }
 }

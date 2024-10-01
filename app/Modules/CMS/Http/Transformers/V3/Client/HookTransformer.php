@@ -18,7 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Http\Transformers\V3\Client;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
@@ -65,7 +67,7 @@ class HookTransformer extends BaseTransformer
 
     public function addBanner(Hook $hook): array|Collection
     {
-        return transform_image($hook, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($hook, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     public function addHookLogo(): ?string

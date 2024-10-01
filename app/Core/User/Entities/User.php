@@ -29,8 +29,10 @@ use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Enums\MediaDefaultReplacementEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Notify\Traits\Notifiable;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
@@ -779,7 +781,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     protected function getAvatarImageAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::AVATAR);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
     }
 
     protected function getAvatarImageUrlAttribute(): string

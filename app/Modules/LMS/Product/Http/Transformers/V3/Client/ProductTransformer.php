@@ -19,7 +19,9 @@ namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
@@ -238,26 +240,26 @@ class ProductTransformer extends BaseTransformer
 
     public function addIntroVideo(Product $product): array|Collection
     {
-        return transform_video($product, MediaCollectionEnum::VIDEO);
+        return MediaTransformUtility::handle($product, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 
     public function addBanner(Product $product): array|Collection
     {
-        return transform_image($product, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($product, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     public function addCatalogue(Product $product): array|Collection
     {
-        return transform_media($product, MediaCollectionEnum::DOCUMENT);
+        return MediaTransformUtility::handle($product, MediaCollectionEnum::DOCUMENT);
     }
 
     public function addIconMultiColor(Product $product): array|Collection
     {
-        return transform_image($product, MediaCollectionEnum::ICON_MULTIPLE_COLOR);
+        return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE);
     }
 
     public function addIconSingleColor(Product $product): array|Collection
     {
-        return transform_image($product, MediaCollectionEnum::ICON);
+        return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
 }

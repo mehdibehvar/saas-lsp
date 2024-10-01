@@ -20,6 +20,8 @@ namespace App\Modules\CMS\Http\Resources\Web;
 use App\Core\General\Utilities\UrlParser;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookDownloadType;
@@ -104,8 +106,8 @@ class HookAddOrEditResourceTransformer extends BaseResourceTransformer
         $hook = $this->resource;
 
         return [
-            'file' => transform_media($hook, MediaCollectionEnum::ATTACHMENT),
-            'banner' => transform_image($hook, MediaCollectionEnum::BANNER)
+            'file' => MediaTransformUtility::handle($hook, MediaCollectionEnum::ATTACHMENT),
+            'banner' => MediaTransformUtility::handle($hook, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE)
 //            'file'   => $hook->attachments()->whereJsonContains('payload->type', 'file')->first(),
 //            'banner' => $hook->attachments()->whereJsonContains('payload->type', 'banner')->first(),
         ];

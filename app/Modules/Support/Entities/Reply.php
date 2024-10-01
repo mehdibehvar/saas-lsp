@@ -5,7 +5,9 @@ namespace App\Modules\Support\Entities;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Support\Carbon;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
@@ -39,7 +41,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
  */
 class Reply extends BaseModel implements HasCoreMedia
 {
-    use HasAttachment, HasFactory, InteractsWithCoreMedia;
+    use HasAttachment, HasFactory, InteractsWithCoreMedia, HasMediaDecorator;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -51,9 +53,12 @@ class Reply extends BaseModel implements HasCoreMedia
         'likes_log' => LikesLogCast::class,
     ];
 
-    protected $appends = [
-        'attachment'
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'attachment'
+        ];
+    }
 
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
     {
@@ -149,7 +154,7 @@ class Reply extends BaseModel implements HasCoreMedia
 
     protected function getAttachmentAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::SUPPORT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::SUPPORT);
     }
 
     protected function content(): Attribute

@@ -5,6 +5,8 @@ namespace App\Modules\LMS\QC\Http\Controllers\API\V1;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\QC\DTOs\ReviewDTO;
@@ -132,7 +134,7 @@ class ReviewController extends Controller
                 ->get();
         }
         $reviews->each(function ($review) {
-            $review->user->avatar = transform_image($review->user, MediaCollectionEnum::AVATAR);
+            $review->user->avatar = MediaTransformUtility::handle($review->user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
         });
 
         return JsonResponse::success('', $reviews->toArray());

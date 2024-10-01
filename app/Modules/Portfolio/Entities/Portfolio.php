@@ -22,8 +22,11 @@ use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
@@ -56,6 +59,7 @@ class Portfolio extends BaseModel implements HasCoreMedia
     use HasTerm;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     public $table = 'portfolio_projects';
 
@@ -68,10 +72,13 @@ class Portfolio extends BaseModel implements HasCoreMedia
         'progress_percent' => 'int',
     ];
 
-    protected $appends = [
-        'thumbnail',
-        'video',
-    ];
+    public function getAppendMedia(): array
+    {
+        return [
+            'thumbnail',
+            'video',
+        ];
+    }
 
     public function brand(): BelongsTo
     {
@@ -87,11 +94,11 @@ class Portfolio extends BaseModel implements HasCoreMedia
 
     public function getThumbnailAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::IMAGE);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getVideoAttribute(): array
     {
-        return transform_video($this, MediaCollectionEnum::VIDEO);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 }

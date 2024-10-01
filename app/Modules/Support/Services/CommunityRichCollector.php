@@ -6,6 +6,8 @@ use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\Utilities\OrNull;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\Support\DTOs\CommunityBestTopicsDto;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
@@ -196,7 +198,7 @@ class CommunityRichCollector extends RichCollector
                     'real_name' => $reply->replier->real_name,
                     'display_name' => $reply->replier->display_name,
                     'slug' => $reply->replier->slug,
-                    'avatar' => transform_image($reply->replier, MediaCollectionEnum::AVATAR),
+                    'avatar' => MediaTransformUtility::handle($reply->replier, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
                 ];
             });
     }

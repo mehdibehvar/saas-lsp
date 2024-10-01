@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\Shop\Http\Transformers\V3\Admin;
 
 use App\Core\Attribute\Http\Transformers\V3\Admin\AttributeTransformer;
-use App\Core\GalleryImage\Http\Transformers\V3\Admin\GalleryImageTransformer;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Http\Transformers\V3\Admin\ImageTransformer;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;

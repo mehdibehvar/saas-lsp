@@ -4,6 +4,8 @@ namespace App\Modules\OKB\Http\Controllers;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaDefaultReplacementEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
@@ -178,7 +180,7 @@ class OKBReportController
                 'real_name' => $user['real_name'],
                 'display_name' => $user['display_name'],
                 'email' => $user['email'],
-                'avatar_image_url' => get_media_url(transform_image($user, MediaCollectionEnum::AVATAR), get_default_media(MediaDefaultReplacementEnum::AVATAR)),
+                'avatar_image_url' => get_media_url(MediaTransformUtility::handle($user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE), get_default_media(MediaDefaultReplacementEnum::AVATAR)),
                 'topics' => $topics->where('creator_id', '=', $user['id']),
             ]);
         }

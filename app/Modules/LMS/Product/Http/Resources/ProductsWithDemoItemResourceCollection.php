@@ -3,9 +3,8 @@
 namespace App\Modules\LMS\Product\Http\Resources;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Http\Transformers\V3\Admin\VideoTransformer;
-use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
-use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProductsWithDemoItemResourceCollection extends JsonResource
@@ -56,16 +55,16 @@ class ProductsWithDemoItemResourceCollection extends JsonResource
             'category' => $this?->category,
             'terms' => $this->terms,
             'color' => $this->color ,
-            'icon_multi_color'        => transform_image($this->resource, MediaCollectionEnum::ICON_MULTIPLE_COLOR),
-            'icon_single_color'       => transform_image($this->resource, MediaCollectionEnum::ICON),
+            'icon_multi_color'        => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE),
+            'icon_single_color'       => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
 //            'icon_multi_color'        => $this->icon_multi_color,
 //            'icon_single_color'       => $this->icon_single_color,
             'published_demo_items' => ProductItemResourceCollection::collection($this->publishedDemoItems),
             'community' => $product['community'] ?? null,
 //            'banner_url' => $this->banner_url,
-            'intro_video' => transform_video($this->resource, MediaCollectionEnum::VIDEO),
-            'banner' => transform_image($this->resource, MediaCollectionEnum::BANNER),
-            'catalogue' => transform_media($this->resource, MediaCollectionEnum::DOCUMENT),
+            'intro_video' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO),
+            'banner' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE),
+            'catalogue' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::DOCUMENT),
         ];
     }
 }

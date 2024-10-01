@@ -22,8 +22,11 @@ use App\Core\BPMS\Database\Factories\WorkflowFactory;
 use App\Core\BPMS\Enums\AssignmentType;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Position;
@@ -73,6 +76,7 @@ class Workflow extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasMediaDecorator;
 
     protected $table = 'bpms_workflows';
 
@@ -87,9 +91,10 @@ class Workflow extends BaseModel implements HasCoreMedia
         'fix_call_conflict'          => 'boolean',
     ];
 
-    protected $appends = [
-        'banner'
-    ];
+    public function getAppendMedia(): array
+    {
+        return ['banner'];
+    }
 
     public function variablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
     {
@@ -239,6 +244,6 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     public function getBannerAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 }

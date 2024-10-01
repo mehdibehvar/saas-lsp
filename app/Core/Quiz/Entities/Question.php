@@ -6,7 +6,9 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
@@ -46,6 +48,7 @@ class Question extends BaseModel implements HasCoreMedia
     use SoftDeletes;
     use HasAttachment;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     protected $table = 'quiz_questions';
 
@@ -59,9 +62,10 @@ class Question extends BaseModel implements HasCoreMedia
         'do_shared' => 'boolean',
     ];
 
-    protected $appends = [
-        'document'
-    ];
+    public function getAppendMedia(): array
+    {
+        return ['document'];
+    }
 
     protected static function newFactory()
     {
@@ -215,6 +219,6 @@ class Question extends BaseModel implements HasCoreMedia
 
     public function getDocumentAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::DOCUMENT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 }

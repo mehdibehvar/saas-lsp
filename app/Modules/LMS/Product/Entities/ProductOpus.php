@@ -22,6 +22,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\LMS\Product\Enums\ProductOpus as ProductOpusEnum;
@@ -49,12 +50,12 @@ class ProductOpus extends BaseModel implements HasCoreMedia
 
     public function getMediaFileAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::ATTACHMENT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ATTACHMENT);
     }
 
     public function getSourceFileAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::DOCUMENT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 
     public function user(): BelongsTo

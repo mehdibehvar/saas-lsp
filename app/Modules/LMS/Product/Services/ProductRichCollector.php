@@ -11,6 +11,8 @@ use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Exceptions\LSPInvalidData;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -300,7 +302,7 @@ class ProductRichCollector extends RichCollector
         foreach ($otherTeacher as $index => $item) {
             $others[$index]['type'] = $item->pivot->type === FacultyType::Teacher->value ? 'teacher' : 'mentor';
             $others[$index]['user'] = $item->toArray();
-            $others[$index]['user']['avatar'] = transform_image($item, MediaCollectionEnum::AVATAR);
+            $others[$index]['user']['avatar'] = MediaTransformUtility::handle($item, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
         }
 
         $this->data['faculty'] = [

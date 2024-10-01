@@ -20,8 +20,11 @@ namespace App\Core\Persona\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Database\Factories\PersonaFactory;
 use App\Core\Persona\Entities\Casts\PersonaAnswers;
 use App\Models\BaseModel;
@@ -42,14 +45,16 @@ class Persona extends BaseModel implements HasCoreMedia
     use HasAttachment;
     use HasFactory;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     protected $table = 'core_personas';
 
     protected $guarded = ['id'];
 
-    protected $appends = [
-        'storage_image',
-    ];
+    public function getAppendMedia(): array
+    {
+        return ['storage_image'];
+    }
 
     protected $casts = [
         'is_active'       => 'boolean',
@@ -65,7 +70,7 @@ class Persona extends BaseModel implements HasCoreMedia
     {
         return Attribute::make(
             get: function (): array {
-                return transform_image($this, MediaCollectionEnum::IMAGE);
+                return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
             },
         );
     }

@@ -20,8 +20,11 @@ namespace App\Core\Brand\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -49,14 +52,17 @@ class Brand extends BaseModel implements HasCoreMedia
     use HasFactory;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use HasMediaDecorator;
 
     protected $table = 'core_brands';
 
     protected $guarded = [];
 
-    protected $appends = [
-        'logo',
-    ];
+    public function getAppendMedia(): array
+    {
+        return ['logo'];
+    }
+
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id', 'id');
@@ -79,6 +85,6 @@ class Brand extends BaseModel implements HasCoreMedia
 
     public function getLogoAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::LOGO);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::LOGO, MediaTransformTypeEnum::IMAGE);
     }
 }

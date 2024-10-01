@@ -23,8 +23,11 @@ use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\Term\Entities\Term;
@@ -113,6 +116,7 @@ class Product extends BaseModel implements HasCoreMedia
     use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasMediaDecorator;
 
     public $table = 'lms_products';
 
@@ -165,11 +169,6 @@ class Product extends BaseModel implements HasCoreMedia
 
     protected $appends = [
         'attachment_duration_sum',
-        'icon_single_color',
-        'icon_multi_color',
-        'banner',
-        'catalogue',
-        'intro_video',
     ];
 
     protected $fillable = [
@@ -182,6 +181,17 @@ class Product extends BaseModel implements HasCoreMedia
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
     ];
+
+    public function getAppendMedia(): array
+    {
+        return [
+            'icon_single_color',
+            'icon_multi_color',
+            'banner',
+            'catalogue',
+            'intro_video',
+        ];
+    }
 
     public static function getOnSaleProducts($type = 'all'): Collection
     {
@@ -627,27 +637,27 @@ class Product extends BaseModel implements HasCoreMedia
 
     public function getIconSingleColorAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::ICON);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getIconMultiColorAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getBannerAttribute(): array
     {
-        return transform_image($this, MediaCollectionEnum::BANNER);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     public function getCatalogueAttribute(): array
     {
-        return transform_media($this, MediaCollectionEnum::DOCUMENT);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 
     public function getIntroVideoAttribute(): array
     {
-        return transform_video($this, MediaCollectionEnum::VIDEO);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 
     public function getModuleName(): string

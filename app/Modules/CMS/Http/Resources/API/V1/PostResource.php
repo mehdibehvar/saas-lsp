@@ -3,6 +3,8 @@
 namespace App\Modules\CMS\Http\Resources\API\V1;
 
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Utilities\TOC;
 use Illuminate\Http\Request;
@@ -37,7 +39,7 @@ class PostResource extends JsonResource
                 'related_posts' => $this->related_posts,
                 'toc_menus'     => (new TOC())->generate(do_shortcode($this->content)),
 //                'thumbnail' => $this->main_thumbnail
-                'thumbnail' => transform_image($this->resource, MediaCollectionEnum::IMAGE),
+                'thumbnail' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE),
             ]
         );
     }
@@ -45,7 +47,7 @@ class PostResource extends JsonResource
     private function author(): User
     {
 //        $this->user->avatar_url = AvatarUtility::user($this->user);
-        $this->user->avatar = transform_image($this->user, MediaCollectionEnum::AVATAR);
+        $this->user->avatar = MediaTransformUtility::handle($this->user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
 
         return $this->user;
     }
