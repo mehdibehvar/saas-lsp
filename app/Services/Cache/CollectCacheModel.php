@@ -70,10 +70,8 @@ class CollectCacheModel
             $this->buildAndCacheEventMaps();
         } catch (\InvalidArgumentException $e) {
             Log::error('Invalid argument during event maps initialization: ' . $e->getMessage(), ['exception' => $e]);
-            throw $e;
         } catch (\Exception $e) {
             Log::error('Failed to initialize event maps: ' . $e->getMessage(), ['exception' => $e]);
-            throw new \RuntimeException('Error initializing event maps. Please try again later.', 0, $e);
         }
     }
 

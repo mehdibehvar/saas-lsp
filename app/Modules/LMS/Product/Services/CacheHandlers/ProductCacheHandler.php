@@ -30,10 +30,10 @@ class ProductCacheHandler
     public function relationId(Model $relatedModel): ?int
     {
         return match (\get_class($relatedModel)) {
-            Enrollment::class   => $relatedModel->entity_id,
-            ProductItem::class  => $relatedModel->product_id,
-            Question::class     => $relatedModel->quiz->entity->product_id,
-            MediaLibrary::class => $relatedModel->model->product_id,
+            Enrollment::class   => (int)$relatedModel->entity_id,
+            ProductItem::class  => (int)$relatedModel->product_id,
+            Question::class     => (int)$relatedModel->quiz->entity->product_id,
+            MediaLibrary::class => (int)$relatedModel->model->product_id,
             default             => null
         };
     }
