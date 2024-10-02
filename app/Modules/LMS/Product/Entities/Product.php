@@ -439,11 +439,6 @@ class Product extends BaseModel implements HasCoreMedia
         return strtolower(str_replace('-', ' ', $this->slug));
     }
 
-    public function getTitleShortAttribute(): string
-    {
-        return trim(strtok($this->title, '('));
-    }
-
     public function getIsProtectedAttribute(): bool
     {
         return !empty($this->attributes['product_spot_id']);

@@ -77,7 +77,6 @@ class ProductTransformer extends BaseTransformer
         'icon_multi_color',
         'icon_single_color',
         'catalogue',
-        'title_short',
     ];
 
     protected array $fieldsTransformer = [
@@ -281,10 +280,5 @@ class ProductTransformer extends BaseTransformer
     public function addIconSingleColor(Product $product): array|Collection
     {
         return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
-    }
-
-    public function addTitleShort($model): string
-    {
-        return $model->title_short;
     }
 }
