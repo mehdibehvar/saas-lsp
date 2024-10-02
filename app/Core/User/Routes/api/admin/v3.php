@@ -1,12 +1,27 @@
 <?php
 
-use App\Core\User\Http\Controllers\API\V3\Admin\UserController;
-use App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController;
-use App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController;
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 use App\Core\User\Http\Controllers\API\V3\Admin\ResumeController;
+use App\Core\User\Http\Controllers\API\V3\Admin\UserController;
+use App\Core\User\Http\Controllers\API\V3\Admin\UserRequestController;
+use App\Core\User\Http\Controllers\API\V3\Admin\UserSettingController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('user')->name('user.')->middleware('auth:api')->group(function () {
+Route::prefix('user')->name('user.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [UserController::class, 'index'])->name('index');
     Route::get('/{id}', [UserController::class, 'show'])->name('show');
     Route::get('/key-val-list/{filed}', [UserController::class, 'keyValList'])->name('keyValList');
@@ -15,7 +30,7 @@ Route::prefix('user')->name('user.')->middleware('auth:api')->group(function () 
     Route::put('/{id}', [UserController::class, 'update'])->name('update');
     Route::delete('/{id}', [UserController::class, 'delete'])->name('delete');
 });
-Route::prefix('user-setting')->name('user-setting.')->middleware('auth:api')->group(function () {
+Route::prefix('user-setting')->name('user-setting.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [UserSettingController::class, 'index'])->name('index');
     Route::get('/{id}', [UserSettingController::class, 'show'])->name('show');
     Route::get('/key-val-list/{filed}', [UserSettingController::class, 'keyValList'])->name('keyValList');
@@ -24,7 +39,7 @@ Route::prefix('user-setting')->name('user-setting.')->middleware('auth:api')->gr
     Route::put('/{id}', [UserSettingController::class, 'update'])->name('update');
     Route::delete('/{id}', [UserSettingController::class, 'delete'])->name('delete');
 });
-Route::prefix('user-request')->name('user-request.')->middleware('auth:api')->group(function () {
+Route::prefix('user-request')->name('user-request.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [UserRequestController::class, 'index'])->name('index');
     Route::get('/{id}', [UserRequestController::class, 'show'])->name('show');
     Route::get('/key-val-list/{filed}', [UserRequestController::class, 'keyValList'])->name('keyValList');
@@ -33,7 +48,7 @@ Route::prefix('user-request')->name('user-request.')->middleware('auth:api')->gr
     Route::put('/{id}', [UserRequestController::class, 'update'])->name('update');
     Route::delete('/{id}', [UserRequestController::class, 'delete'])->name('delete');
 });
-Route::prefix('resume')->name('resume.')->middleware('auth:api')->group(function () {
+Route::prefix('resume')->name('resume.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [ResumeController::class, 'index'])->name('index');
     Route::get('/{id}', [ResumeController::class, 'show'])->name('show');
     Route::get('/key-val-list/{filed}', [ResumeController::class, 'keyValList'])->name('keyValList');

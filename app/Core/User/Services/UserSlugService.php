@@ -1,34 +1,54 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Services;
 
-use Illuminate\Support\Str;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Str;
 
 class UserSlugService
 {
     private int $defaultRandomNumberFrom = 100;
+
     private int $defaultRandomNumberTo = 1000;
 
     public function make(User $user): string
     {
         if (!empty(trim($user->email))) {
             $slug = $this->extractFromEmail($user->email);
+
             return $this->ensureSlugIsUnique($slug);
         }
 
         if (!empty(trim($user->display_name))) {
             $slug = $this->extractFromName($user->display_name);
+
             return $this->ensureSlugIsUnique($slug);
         }
 
         if (!empty(trim($user->real_name))) {
             $slug = $this->extractFromName($user->real_name);
+
             return $this->ensureSlugIsUnique($slug);
         }
 
         $slug = $this->makeRandomSlug($user);
+
         return $this->ensureSlugIsUnique($slug);
     }
 
@@ -37,13 +57,15 @@ class UserSlugService
         do {
             $isSlugUnique = User::query()
                 ->where('slug', $slug)
-                ->exists();
+                ->exists()
+            ;
 
             if ($isSlugUnique) {
-                $slug = sprintf("%s%s", $slug, $this->generateRandomNumber());
+                $slug         = \sprintf('%s%s', $slug, $this->generateRandomNumber());
                 $isSlugUnique = User::query()
                     ->where('slug', $slug)
-                    ->exists();
+                    ->exists()
+                ;
             }
         } while ($isSlugUnique);
 
@@ -63,16 +85,16 @@ class UserSlugService
 
     private function extractFromName(string $name): string
     {
-        return sprintf("%s%s", preg_replace('/\s+/', '', Str::slug($name, '-')), $this->generateRandomNumber());
+        return \sprintf('%s%s', preg_replace('/\s+/', '', Str::slug($name, '-')), $this->generateRandomNumber());
     }
 
     private function makeRandomSlug(User $user): string
     {
-        return sprintf("%s%s%s", strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
+        return \sprintf('%s%s%s', strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
     }
 
     private function generateRandomNumber(): int
     {
-        return rand($this->defaultRandomNumberFrom, $this->defaultRandomNumberTo);
+        return random_int($this->defaultRandomNumberFrom, $this->defaultRandomNumberTo);
     }
 }

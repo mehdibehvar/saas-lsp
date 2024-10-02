@@ -17,17 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Http\Controllers\API\V1;
 
-use App\Core\Authentication\AuthService\Exceptions\AuthExceptions;
-use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Authentication\Utilities\OTPSender;
-use App\Core\Authentication\Utilities\Verification;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\OTPService\Exceptions\OTPException;
+use App\Core\User\Services\OTPService\OTPService;
+use App\Core\User\Utilities\Verification;
 use App\Core\User\Validators\API\UpdateMobileNumberValidator;
 use App\Core\User\Validators\API\UpdateUserValidator;
 use App\Core\User\Validators\API\VerifyCodeForUpdatingMobileNumberValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class UserActionController
 {
@@ -50,47 +50,47 @@ class UserActionController
         return JsonResponse::success('اطلاعات کابر بروزرسانی شد');
     }
 
-//    public function uploadResumeBanner(Request $request)
-//    {
-//        $validator = UploadResumeValidator::validateOrFail($request->all());
-//        $user      = UserService::user();
-//
-//        $attachment = null;
-//        if ($validator->get('attachment_id')) {
-//            $attachment = Attachment::query()->find($validator->get('attachment_id'));
-//        }
-//
-//        $fileData   = json_decode($validator->get('file'), true);
-//        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
-//
-//        if (!$validator->get('attachment_id')) {
-//            $user->attachments()->save($attachment);
-//        }
-//        $user->addResumeBanner($attachment)->save();
-//
-//        return JsonResponse::success('ذخیره شد');
-//    }
+    //    public function uploadResumeBanner(Request $request)
+    //    {
+    //        $validator = UploadResumeValidator::validateOrFail($request->all());
+    //        $user      = UserService::user();
+    //
+    //        $attachment = null;
+    //        if ($validator->get('attachment_id')) {
+    //            $attachment = Attachment::query()->find($validator->get('attachment_id'));
+    //        }
+    //
+    //        $fileData   = json_decode($validator->get('file'), true);
+    //        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
+    //
+    //        if (!$validator->get('attachment_id')) {
+    //            $user->attachments()->save($attachment);
+    //        }
+    //        $user->addResumeBanner($attachment)->save();
+    //
+    //        return JsonResponse::success('ذخیره شد');
+    //    }
 
-//    public function uploadProfileImage(Request $request)
-//    {
-//        $validator = UploadProfileImageValidator::validateOrFail($request->all());
-//        $user      = UserService::user();
-//
-//        $attachment = null;
-//        if ($validator->get('attachment_id')) {
-//            $attachment = Attachment::query()->find($validator->get('attachment_id'));
-//        }
-//
-//        $fileData   = json_decode($validator->get('file'), true);
-//        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
-//
-//        if (!$validator->get('attachment_id')) {
-//            $user->attachments()->save($attachment);
-//        }
-//        $user->addProfileImage($attachment)->save();
-//
-//        return JsonResponse::success('ذخیره شد');
-//    }
+    //    public function uploadProfileImage(Request $request)
+    //    {
+    //        $validator = UploadProfileImageValidator::validateOrFail($request->all());
+    //        $user      = UserService::user();
+    //
+    //        $attachment = null;
+    //        if ($validator->get('attachment_id')) {
+    //            $attachment = Attachment::query()->find($validator->get('attachment_id'));
+    //        }
+    //
+    //        $fileData   = json_decode($validator->get('file'), true);
+    //        $attachment = Attachment::createOrUpdate($fileData, $validator->get('title'), $attachment);
+    //
+    //        if (!$validator->get('attachment_id')) {
+    //            $user->attachments()->save($attachment);
+    //        }
+    //        $user->addProfileImage($attachment)->save();
+    //
+    //        return JsonResponse::success('ذخیره شد');
+    //    }
 
     public function sendOtpForMobileNumber(Request $request)
     {
@@ -100,16 +100,22 @@ class UserActionController
                 'mobile' => str_replace('+98', '0', $request->get('mobile')),
             ]);
         }
-        $validator = UpdateMobileNumberValidator::validateOrFail($request->all());
-        $input     = $validator->get('input');
-        if (TemporaryCode::existsValidCode($input)) {
+        $validator  = UpdateMobileNumberValidator::validateOrFail($request->all());
+        $input      = $validator->get('input');
+        $otpService = resolve(OTPService::class);
+        if ($otpService->exists($input)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
-        $otp    = TemporaryCode::new($input, Auth::id());
-        $isSent = OTPSender::send($otp, $input, $request->get('app_signature'));
+        try {
+            $otpService->send(
+                $input,
+                Auth::user(),
+                $request->get('app_signature')
+            );
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
 
-        if (false === $isSent) {
             return JsonResponse::error('مشکلی رخ داده است لطفا مجددا تلاش کنید.');
         }
 
@@ -125,12 +131,14 @@ class UserActionController
         $data = $validator->only(['input', 'otp']);
 
         try {
-            TemporaryCode::verify($data);
+            resolve(OTPService::class)
+                ->validateOrFail($data['input'], $data['otp'])
+            ;
             Verification::verifyUserInput($user, $data['input']);
             $user->update([
                 'mobile' => $data['input'],
             ]);
-        } catch (AuthExceptions $e) {
+        } catch (OTPException $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         }
 

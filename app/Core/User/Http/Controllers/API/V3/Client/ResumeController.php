@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Http\Controllers\API\V3\Client;
 
-use App\Http\Controllers\BaseClientAPIController;
-use App\Core\User\Repositories\ResumeRepository;
+use App\Core\User\Http\Requests\API\V3\Client\ResumeStoreRequest;
+use App\Core\User\Http\Requests\API\V3\Client\ResumeUpdateRequest;
 use App\Core\User\Http\Transformers\V3\Client\ResumeTransformer;
-use App\Core\User\Http\Requests\V3\Client\ResumeStoreRequest;
-use App\Core\User\Http\Requests\V3\Client\ResumeUpdateRequest;
+use App\Core\User\Repositories\ResumeRepository;
+use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
 
 class ResumeController extends BaseClientAPIController

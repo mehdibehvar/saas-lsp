@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Http\Controllers\API;
 
+use App\Core\General\Utilities\OrNull;
 use App\Core\User\Criteria\UserUniqueAuthKey;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Transformers\V3\Client\AuthTransformer;
@@ -34,6 +35,7 @@ use App\Core\User\Services\Auth\Validators\OnboardingRequest;
 use App\Core\User\Services\Auth\Validators\RegisterRequest;
 use App\Core\User\Services\Auth\Validators\ResetPasswordRequest;
 use App\Core\User\Services\Onboarding\OnboardingService;
+use App\Core\User\Services\OTPService\OTPService;
 use App\Http\Controllers\BaseController;
 use ElfSundae\Laravel\Hashid\Facades\Hashid;
 use Illuminate\Http\Request;
@@ -68,8 +70,10 @@ class BaseAuthAPIController extends BaseController
             new UserUniqueAuthKey($uniqueKey)
         );
         $authService = new AuthService($uniqueKey);
-        $channel     = $authService->getNotificationChannel();
         $authService->sendCode(Auth::user());
+        $channel = resolve(OTPService::class)
+            ->channelFromInput($uniqueKey)
+        ;
 
         return $this->response->success(
             [
@@ -86,26 +90,25 @@ class BaseAuthAPIController extends BaseController
      */
     public function auth(LoginRequest $request)
     {
-        $type = AuthUtilities::authTypeFromRequest(
-            $request->get('auth_type')
-        );
         $authService = new AuthService(
             $request->get('unique_key'),
-            $type
+            AuthUtilities::authTypeFromRequest(
+                $request->get('auth_type')
+            )
         );
-        $authed = $authService->auth(
-            $request->get('password')
+        $authResponse = $authService->auth(
+            (string) $request->get('password')
         );
 
-        if (!$authed->success) {
+        if (!$authResponse->success) {
             return $this->response->unprocessableEntity(
-                $authed->message
+                $authResponse->message
             );
         }
 
         return $this->response->success(
-            $this->transformer->transformOne($authed)->toArray(),
-            $authed->message
+            $this->transformer->transformOne($authResponse)->toArray(),
+            $authResponse->message
         );
     }
 
@@ -114,26 +117,25 @@ class BaseAuthAPIController extends BaseController
      */
     public function login(LoginRequest $request)
     {
-        $type = AuthUtilities::authTypeFromRequest(
-            $request->get('auth_type')
-        );
         $authService = new AuthService(
             $request->get('unique_key'),
-            $type
+            AuthUtilities::authTypeFromRequest(
+                $request->get('auth_type')
+            )
         );
-        $authed = $authService->login(
-            $request->get('password')
+        $authResponse = $authService->login(
+            (string) $request->get('password')
         );
 
-        if (!$authed->success) {
+        if (!$authResponse->success) {
             return $this->response->unprocessableEntity(
-                $authed->message
+                $authResponse->message
             );
         }
 
         return $this->response->success(
-            $this->transformer->transformOne($authed)->toArray(),
-            $authed->message
+            $this->transformer->transformOne($authResponse)->toArray(),
+            $authResponse->message
         );
     }
 
@@ -144,19 +146,19 @@ class BaseAuthAPIController extends BaseController
             AuthType::OTP
         ); // type is not important!
         $result = $authService->logout(
-            $request->get('authorization')
+            OrNull::stringOrNull($request->get('authorization'))
         );
 
-        if ($result) {
-            return $this->response->success(
-                [],
-                'خدانگهدارتان'
+        if (!$result) {
+            return $this->response->failed(
+                trans('user::error-messages.logout_failed'),
+                SymfonyResponse::HTTP_NOT_MODIFIED
             );
         }
 
-        return $this->response->failed(
-            'کاربری برای خروج وجود ندارد!',
-            SymfonyResponse::HTTP_NOT_MODIFIED
+        return $this->response->success(
+            [],
+            trans('user::success-messages.logout')
         );
     }
 
@@ -165,28 +167,22 @@ class BaseAuthAPIController extends BaseController
      */
     public function register(RegisterRequest $request)
     {
-        $type = AuthUtilities::authTypeFromRequest(
-            $request->get('auth_type')
-        );
         $authService = new AuthService(
-            $request->get('unique_key'),
-            $type
+            AuthUtilities::uniqueKeyFromRequest($request),
         );
-        $user   = User::new($request->all());
-        $authed = $authService->register(
-            $user,
-            $request->get('password')
+        $authResponse = $authService->register(
+            User::new($request->validated()),
         );
 
-        if (!$authed->success) {
+        if (!$authResponse->success) {
             return $this->response->unprocessableEntity(
-                $authed->message
+                $authResponse->message
             );
         }
 
         return $this->response->success(
-            $this->transformer->transformOne($authed)->toArray(),
-            $authed->message
+            $this->transformer->transformOne($authResponse)->toArray(),
+            $authResponse->message
         );
     }
 
@@ -197,13 +193,15 @@ class BaseAuthAPIController extends BaseController
     {
         $authService = new AuthService(
             $request->get('unique_key'),
-            AuthType::OTP
+            AuthUtilities::authTypeFromRequest(
+                $request->get('auth_type')
+            )
         );
 
         $authed = $authService->changePassword(
             Auth::guard(AuthConfig::$authGuard)->user(),
-            $request->get('password'),
-            $request->get('new_password'),
+            (string) $request->get('password'),
+            (string) $request->get('new_password'),
         );
 
         if (!$authed->success) {
@@ -226,7 +224,6 @@ class BaseAuthAPIController extends BaseController
     {
         $authService = new AuthService(
             $request->get('unique_key'),
-            AuthType::OTP
         );
 
         $this->repository->pushCriteria(
@@ -234,10 +231,10 @@ class BaseAuthAPIController extends BaseController
         );
 
         $authed = $authService->resetPassword(
-            user: $this->repository->first(),
-            code: number_to_en($request->get('code')),
-            pass: $request->get('password'),
-            repeatPassword: $request->get('repeat_password'),
+            user          : $this->repository->first(),
+            code          : number_to_en($request->get('code')),
+            pass          : (string) $request->get('password'),
+            repeatPassword: (string) $request->get('repeat_password'),
         );
 
         if (!$authed->success) {

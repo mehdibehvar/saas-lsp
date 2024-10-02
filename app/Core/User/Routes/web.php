@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -16,6 +16,10 @@ declare(strict_types=1);
  */
 
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Controllers\Authentication\AuthController;
+use App\Core\User\Http\Controllers\Authentication\PasswordResetController;
+use App\Core\User\Http\Controllers\Authentication\UserInformationController;
+use App\Core\User\Http\Controllers\Authentication\VerificationController;
 use App\Core\User\Http\Controllers\ResumeController;
 use App\Core\User\Http\Controllers\UserAddressController;
 use App\Core\User\Http\Controllers\UserController;
@@ -29,57 +33,152 @@ Route::prefix('me')->name('me.')->group(static function (): void {
 Route::prefix('core/user')->name('core.user.')->group(static function (): void {
     Route::get('list', [UserController::class, 'list'])
         ->can('viewAny', User::class)
-        ->name('list');
+        ->name('list')
+    ;
 
     Route::get('get-for-select', [UserController::class, 'getForSelect'])
         ->can('getForSelect', User::class)
-        ->name('getForSelect');
+        ->name('getForSelect')
+    ;
 
     Route::post('create', [UserController::class, 'create'])
         ->can('create', User::class)
-        ->name('create');
+        ->name('create')
+    ;
 
     Route::get('login-as={user:id}', [UserController::class, 'loginAsAnotherUser'])
         ->middleware('login-as.is-not.platform-owner')
-        ->name('login-as');
+        ->name('login-as')
+    ;
 
     Route::get('login-as-yourself', [UserController::class, 'loginAsYourself'])
-        ->name('login-as-yourself');
+        ->name('login-as-yourself')
+    ;
 
     Route::get('import', [UserController::class, 'importFrom'])
-        ->name('import');
+        ->name('import')
+    ;
 
     Route::post('import', [UserController::class, 'import']);
 
     Route::put('update-password', [UserUpdateController::class, 'updatePassword'])
-        ->name('update-password');
+        ->name('update-password')
+    ;
 
     Route::put('update-info', [UserUpdateController::class, 'updateInfo'])
-        ->name('update-info');
+        ->name('update-info')
+    ;
 
     Route::put('update-mobile', [UserUpdateController::class, 'updateMobile'])
-        ->name('update-mobile');
+        ->name('update-mobile')
+    ;
 
     Route::put('update-mobile-directly', [UserUpdateController::class, 'updateMobileDirectly'])
-        ->name('update-mobile-directly');
+        ->name('update-mobile-directly')
+    ;
 
     Route::put('update-password-directly', [UserUpdateController::class, 'updatePasswordDirectly'])
-        ->name('update-password-directly');
+        ->name('update-password-directly')
+    ;
 
     Route::put('update-email-directly', [UserUpdateController::class, 'updateEmailDirectly'])
-        ->name('update-email-directly');
+        ->name('update-email-directly')
+    ;
 
     Route::put('update-name-directly', [UserUpdateController::class, 'updateNameDirectly'])
-        ->name('update-name-directly');
+        ->name('update-name-directly')
+    ;
 
     Route::put('update-verification-info', [UserUpdateController::class, 'updateVerificationInfo'])
-        ->name('update-verification-info');
+        ->name('update-verification-info')
+    ;
 
     Route::put('update-address', [UserAddressController::class, 'update'])
-        ->name('update-address');
+        ->name('update-address')
+    ;
 });
 
 Route::prefix('core/user/resume')->name('core.user.resume.')->group(static function (): void {
     Route::get('{user:id}', [ResumeController::class, 'form'])->name('form');
     Route::post('{user:id}', [ResumeController::class, 'save'])->name('save');
+});
+
+// From Authentication routes
+Route::name('auth.')->group(static function (): void {
+    Route::get('login', [AuthController::class, 'screen'])
+        ->name('login.form')
+        ->middleware('guest')
+    ;
+
+    Route::post('pre/login', [AuthController::class, 'preLogin'])
+        ->name('pre.login')
+        ->middleware('guest')
+    ;
+
+    Route::post('login', [AuthController::class, 'login'])
+        ->name('login')
+        ->middleware('guest')
+    ;
+
+    Route::post('register', [AuthController::class, 'register'])
+        ->name('register')
+        ->middleware('guest')
+    ;
+
+    Route::post('login-or-register', [AuthController::class, 'loginOrRegister'])
+        ->name('loginOrRegister')
+        ->middleware('guest')
+    ;
+
+    Route::get('logout', [AuthController::class, 'logout'])
+        ->name('logout')
+    ;
+});
+
+Route::name('verification.')->group(static function (): void {
+    Route::post('send/verification-code', [VerificationController::class, 'send'])
+        ->name('send.code')
+    ;
+
+    Route::get('verification-fields/verify', [VerificationController::class, 'form'])
+        ->name('fields.form')
+        ->middleware('auth')
+    ;
+
+    Route::post('verification-fields/verify', [VerificationController::class, 'verify'])
+        ->name('fields.verify')
+        ->middleware('auth')
+    ;
+});
+
+Route::name('auth.')->group(static function (): void {
+    Route::get('reset-password', [PasswordResetController::class, 'requestForm'])
+        ->name('reset-password.request')
+        ->middleware('guest')
+    ;
+
+    Route::post('reset-password/verify', [PasswordResetController::class, 'verifyRequest'])
+        ->name('reset-password.verify')
+        ->middleware('guest')
+    ;
+
+    Route::get('reset-password/form', [PasswordResetController::class, 'resetForm'])
+        ->name('reset-password.form')
+        ->middleware('auth')
+    ;
+
+    Route::post('reset-password', [PasswordResetController::class, 'reset'])
+        ->name('reset-password')
+        ->middleware('auth')
+    ;
+});
+
+Route::name('auth.')->group(static function (): void {
+    Route::post('mobile/update', [UserInformationController::class, 'mobileUpdate'])
+        ->name('mobile.update')
+        ->middleware('auth');
+
+    Route::post('email/update', [UserInformationController::class, 'emailUpdate'])
+        ->name('email.update')
+        ->middleware('auth');
 });

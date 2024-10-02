@@ -1,8 +1,23 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Http\Middleware;
 
-use App\Core\Authentication\Http\Controllers\AuthController;
+use App\Core\User\Http\Controllers\Authentication\AuthController;
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
@@ -13,7 +28,8 @@ class Authenticate extends Middleware
      * Get the path the user should be redirected to when they are not authenticated.
      *
      * @param Request $request
-     * @return string|null
+     *
+     * @return null|string
      */
     protected function redirectTo($request)
     {
@@ -22,7 +38,7 @@ class Authenticate extends Middleware
         if ($routePrefix && str_contains($routePrefix, 'api')) {
             abort(response()->json([
                 'message' => 'You are not logged in.',
-                'status' => 403,
+                'status'  => 403,
             ], 403));
         }
 

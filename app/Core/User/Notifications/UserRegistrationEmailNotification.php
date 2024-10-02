@@ -1,11 +1,26 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
 
 class UserRegistrationEmailNotification extends Notification implements ShouldQueue
 {
@@ -15,8 +30,6 @@ class UserRegistrationEmailNotification extends Notification implements ShouldQu
 
     /**
      * Create a new notification instance.
-     *
-     * @return void
      */
     public function __construct(?array $data)
     {
@@ -27,6 +40,7 @@ class UserRegistrationEmailNotification extends Notification implements ShouldQu
      * Get the notification's delivery channels.
      *
      * @param mixed $notifiable
+     *
      * @return array
      */
     public function via($notifiable)
@@ -38,20 +52,23 @@ class UserRegistrationEmailNotification extends Notification implements ShouldQu
      * Get the mail representation of the notification.
      *
      * @param mixed $notifiable
-     * @return \Illuminate\Notifications\Messages\MailMessage
+     *
+     * @return MailMessage
      */
     public function toMail($notifiable)
     {
-        return (new MailMessage)
+        return (new MailMessage())
             ->line('The introduction to the notification.')
             ->action('Notification Action', 'https://laravel.com')
-            ->line('Thank you for using our application!');
+            ->line('Thank you for using our application!')
+        ;
     }
 
     /**
      * Get the array representation of the notification.
      *
      * @param mixed $notifiable
+     *
      * @return array
      */
     public function toArray($notifiable)

@@ -19,6 +19,7 @@ namespace App\Core\User\Services\Onboarding;
 
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Core\User\Services\Auth\AuthSetting;
 use App\Core\User\Services\Auth\Types\AuthSettingDTO;
 use App\Modules\HR\Shared\Entities\Employee;

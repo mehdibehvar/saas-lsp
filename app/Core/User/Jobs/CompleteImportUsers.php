@@ -1,10 +1,24 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Jobs;
 
 use App\Core\User\Entities\User;
 use App\Core\User\Events\UserRegistered;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Services\EmployeeService;
@@ -14,17 +28,21 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Request;
 
 class CompleteImportUsers implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable;
+    use InteractsWithQueue;
+    use Queueable;
+    use SerializesModels;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(private readonly array $user, private readonly Position $userPosition)
-    {
+    public function __construct(
+        private readonly array $user,
+        private readonly Position $userPosition
+    ) {
     }
 
     /**
@@ -33,8 +51,8 @@ class CompleteImportUsers implements ShouldQueue
     public function handle(): void
     {
         if (!$this->isUserExist($this->user)) {
-            $user = User::query()->firstOrCreate($this->user);
-            $user->code = $user->generateCode();
+            $user           = User::query()->firstOrCreate($this->user);
+            $user->code     = $user->generateCode();
             $user->password = empty($user->national_code) ? null : Hash::make($user->national_code);
             $user->save();
 
@@ -44,15 +62,15 @@ class CompleteImportUsers implements ShouldQueue
         }
     }
 
-    private function addPositionToUser(User $user, string $positionId)
+    private function addPositionToUser(User $user, string $positionId): void
     {
         Employee::create([
-            'user_id' => $user->id,
-            'full_name' => $user->real_name,
-            'salary' => 0,
+            'user_id'       => $user->id,
+            'full_name'     => $user->real_name,
+            'salary'        => 0,
             'contract_type' => 'full_time',
-            'status' => 'hired',
-            'position_id' => $positionId
+            'status'        => 'hired',
+            'position_id'   => $positionId,
         ]);
 
         (new EmployeeService($user))->assignPermissions($positionId);
@@ -62,11 +80,19 @@ class CompleteImportUsers implements ShouldQueue
     {
         $query = User::query();
 
-        if (!empty($userData['mobile'])) $query->orWhere('mobile', $userData['mobile']);
-        if (!empty($userData['email'])) $query->orWhere('email', $userData['email']);
-        if (!empty($userData['username'])) $query->orWhere('username', $userData['username']);
-        if (!empty($userData['national_code'])) $query->orWhere('national_code', $userData['national_code']);
+        if (!empty($userData['mobile'])) {
+            $query->orWhere('mobile', $userData['mobile']);
+        }
+        if (!empty($userData['email'])) {
+            $query->orWhere('email', $userData['email']);
+        }
+        if (!empty($userData['username'])) {
+            $query->orWhere('username', $userData['username']);
+        }
+        if (!empty($userData['national_code'])) {
+            $query->orWhere('national_code', $userData['national_code']);
+        }
 
-        return !is_null($query->first());
+        return null !== $query->first();
     }
 }

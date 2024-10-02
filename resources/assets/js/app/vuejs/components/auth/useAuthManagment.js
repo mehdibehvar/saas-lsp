@@ -7,8 +7,8 @@ import { authApi } from '../../../utilities/apiPath.js';
 import { lspDomain, lspOrigin, showIframe } from './useAuth.js';
 import { useAuthStore } from '../../stores/authStore.js';
 import { deleteTokenCookies } from '../../../utilities/logout.js';
-import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
-import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
+import fingerprintUtility from "../../../utilities/fingerprint.js";
+import { messages } from '../../../utilities/static-messages.js';
 export const useAuthManagment = (
   clientUrl,
   submitBtnRef,
@@ -39,14 +39,14 @@ export const useAuthManagment = (
 
         endLoading(btnRef.value);
         if (showIframe) {
-          postData(
-            clientIframe,
-            { token: auth.token, origin: lspOrigin },
-            clientUrl,
-          );
-        }
+            postData(
+                clientIframe,
+                { token: auth.token, origin: lspOrigin },
+                clientUrl,
+              );
+          };
 
-        toastSuccessMessage(response);
+        toast(response.message.text);
         Cookies.remove('currentCard');
         Cookies.remove('uniqueKey');
 
@@ -54,7 +54,12 @@ export const useAuthManagment = (
         window.location.href = `${redirectPath}`;
       } else {
         endLoading(btnRef.value);
-        toastErrorMessages(response);
+        toast(
+          response.message.text
+            ? response.message.text
+            : messages.SOMETHING_WENT_WRONG,
+          'danger',
+        );
         response.errors?.forEach((error) => {
           actions.setFieldError(error.field, error.message);
         });
@@ -64,11 +69,14 @@ export const useAuthManagment = (
       endLoading(btnRef.value);
     }
   };
-  const handleSubmitWithPassword = async (values, actions) => {
+  const handleSubmitWithData = async (values, actions) => {
+    let fingerprint = await fingerprintUtility.getFingerprint();
+
     const data = {
       password: values.password,
       unique_key: values.uniqueKey,
       auth_type: 'password',
+      fingerprint: fingerprint,
     };
     authRequest('post', authApi.AUTH, data, submitBtnRef, actions);
   };
@@ -81,7 +89,7 @@ export const useAuthManagment = (
       if (response.status) {
         endLoading(sendTokenBtnRef.value);
         sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
-        toastSuccessMessage(response);
+        toast(response.message.text);
         if (values.retrivePass) {
           goToCard('retrive_card', unique_key);
         } else {
@@ -90,7 +98,7 @@ export const useAuthManagment = (
       } else {
         endLoading(sendTokenBtnRef.value);
         sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
-        toastErrorMessages(response);
+        toast(response.message.text, 'danger');
       }
       return response;
     } catch (error) {
@@ -98,7 +106,7 @@ export const useAuthManagment = (
     }
   };
   return {
-    handleSubmitWithPassword,
+    handleSubmitWithData: handleSubmitWithData,
     sendToken,
     goToCard,
     authRequest,

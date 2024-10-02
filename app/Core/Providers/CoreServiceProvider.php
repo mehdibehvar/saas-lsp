@@ -30,7 +30,6 @@ use App\Core\Media\Providers\MediaServiceProvider;
 use App\Core\Notify\Channels\KavenegarChannel;
 use App\Core\Notify\Providers\NotifyServiceProvider;
 use App\Core\Notify\Services\SmsCode\Commands\CheckSmsCodeCommand;
-use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
 use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
@@ -42,7 +41,7 @@ use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\View\UserParticipateQuizForm;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
-use App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode;
+use App\Core\User\Providers\UserServiceProvider;
 use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\CMS\Services\HookFileHashMakerService;
@@ -63,8 +62,9 @@ class CoreServiceProvider extends ServiceProvider
         $this->registerChannels();
 
         $this->app->register(CoreRouteServiceProvider::class);
-        $this->app->register(MediaServiceProvider::class);
         $this->app->register(CorePoliciesServiceProvider::class);
+        $this->app->register(UserServiceProvider::class);
+        $this->app->register(MediaServiceProvider::class);
         $this->app->register(NotifyServiceProvider::class);
         $this->app->register(CoreEventServiceProvider::class);
         $this->app->register(AutoActionEventServiceProvider::class);
@@ -119,7 +119,6 @@ class CoreServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
-        SmsCodeReceivedHandler::addHandler(RegisterUserAfterReceivedSmsCode::class, 0);
     }
 
     private function enforceMorphMap(): void
@@ -130,7 +129,6 @@ class CoreServiceProvider extends ServiceProvider
     private function registerConfigs(): void
     {
         $configs = [
-            'user'       => 'User/Config/user.php',
             'attachment' => 'Attachment/Config/attachment.php',
             'superType'  => 'SuperType/Config/super_type.php',
             'platform'   => 'Platform/Config/config.php',
@@ -148,12 +146,10 @@ class CoreServiceProvider extends ServiceProvider
             'Access/Database/Migrations',
             'ActionLog/Database/Migrations',
             'Attachment/Database/Migrations',
-            'Authentication/Database/Migrations',
             'Comment/Database/Migrations',
             'SuperType/Database/Migrations',
             'Persona/Database/Migrations',
             'Term/Database/Migrations',
-            'User/Database/Migrations',
             'WpImporter/Database/Migrations',
             'Platform/Database/Migrations',
             'Platform/Event/Database/Migrations',
@@ -193,7 +189,6 @@ class CoreServiceProvider extends ServiceProvider
     {
         $translations = [
             'location' => 'Location/Resources/lang/',
-            'user'     => 'User/Resources/lang/',
         ];
         foreach ($translations as $name => $path) {
             $this->loadTranslationsFrom(core_path($path), $name);

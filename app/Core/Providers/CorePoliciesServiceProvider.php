@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,7 +30,6 @@ use App\Core\BPMS\Policies\StatePolicy;
 use App\Core\BPMS\Policies\TaskPolicy;
 use App\Core\BPMS\Policies\WorkflowPolicy;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
-use App\Core\Media\Entities\Media;
 use App\Core\Media\Policies\MediaPolicy;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Persona\Policies\PersonaPolicy;
@@ -50,29 +49,26 @@ use App\Core\Quiz\Policies\QuestionPolicy;
 use App\Core\Quiz\Policies\QuizPolicy;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Policies\ShortLinkPolicy;
-use App\Core\User\Entities\User;
-use App\Core\User\Policies\UserPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
 
 class CorePoliciesServiceProvider extends AuthServiceProvider
 {
     protected $policies = [
-        User::class => UserPolicy::class,
-        Persona::class => PersonaPolicy::class,
-        Attachment::class => AttachmentPolicy::class,
-        Event::class => EventPolicy::class,
-        Announcement::class => AnnouncementPolicy::class,
-        Theme::class => ThemePolicy::class,
-        Quiz::class => QuizPolicy::class,
-        Question::class => QuestionPolicy::class,
-        Answer::class => AnswerPolicy::class,
-        Icon::class => IconPolicy::class,
-        QuickbarLink::class => QuickbarLinkPolicy::class,
-        Workflow::class => WorkflowPolicy::class,
-        Task::class => TaskPolicy::class,
-        Followup::class => FollowupPolicy::class,
-        WorkflowState::class => StatePolicy::class,
-        ShortLink::class => ShortLinkPolicy::class,
+        Persona::class             => PersonaPolicy::class,
+        Attachment::class          => AttachmentPolicy::class,
+        Event::class               => EventPolicy::class,
+        Announcement::class        => AnnouncementPolicy::class,
+        Theme::class               => ThemePolicy::class,
+        Quiz::class                => QuizPolicy::class,
+        Question::class            => QuestionPolicy::class,
+        Answer::class              => AnswerPolicy::class,
+        Icon::class                => IconPolicy::class,
+        QuickbarLink::class        => QuickbarLinkPolicy::class,
+        Workflow::class            => WorkflowPolicy::class,
+        Task::class                => TaskPolicy::class,
+        Followup::class            => FollowupPolicy::class,
+        WorkflowState::class       => StatePolicy::class,
+        ShortLink::class           => ShortLinkPolicy::class,
         MediaEntityContract::class => MediaPolicy::class,
     ];
 

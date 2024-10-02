@@ -28,7 +28,7 @@ interface AuthHandlerInterface
 
     public function logout(?string $token = null): bool;
 
-    public function register(User $newUser, string $pass): Authed;
+    public function register(User $newUser): Authed;
 
     public function changePassword(User $user, string $pass, string $newPass): Authed;
 

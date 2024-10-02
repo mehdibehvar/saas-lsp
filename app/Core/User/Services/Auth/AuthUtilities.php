@@ -17,12 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth;
 
-use App\Core\Authentication\Enums\TemporaryCodeTypes;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthUtilities
@@ -30,11 +30,11 @@ class AuthUtilities
     public static function keyType(string $key): string
     {
         if (is_valid_email($key)) {
-            return TemporaryCodeTypes::Email->value;
+            return 'email';
         }
 
         if (is_valid_mobile(StringUtility::transformMobile($key))) {
-            return TemporaryCodeTypes::Mobile->value;
+            return 'mobile';
         }
 
         return is_valid_national_code($key) ? 'national_code' : 'username';
@@ -72,5 +72,38 @@ class AuthUtilities
         }
 
         Auth::login($user);
+    }
+
+    public static function uniqueKeyFromRequest(Request $request): string
+    {
+        $fields = ['unique_key', 'mobile', 'email', 'national_code', 'username'];
+        foreach ($fields as $field) {
+            $uniqueKey = $request->get($field);
+            if (!empty($uniqueKey)) {
+                return $uniqueKey;
+            }
+        }
+
+        throw new \InvalidArgumentException(
+            trans('user::error-messages.invalid_registration_data')
+        );
+    }
+
+    public static function getBearerToken(?Request $request = null): ?string
+    {
+        $request ??= request();
+        if (self::hasWebRoute()) {
+            return $request->cookie('token');
+        }
+
+        return $request->bearerToken();
+    }
+
+    public static function hasWebRoute(): bool
+    {
+        $middlewares        = ['web', 'telescope'];
+        $currentMiddlewares = Route::current()->gatherMiddleware();
+
+        return !empty(array_intersect($middlewares, $currentMiddlewares));
     }
 }

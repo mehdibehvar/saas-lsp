@@ -18,10 +18,8 @@ import Button from './common/Button.vue';
 import { useOtpManagment } from './useOtpManagment';
 import { useAuthStore } from '../../stores/authStore';
 import { deleteTokenCookies } from '../../../utilities/logout';
-import { messages } from '../../../utilities/static-messages';
 import OtpFields from './common/OtpFields.vue';
-import { toastSuccessMessage } from '../../../utilities/v3-successHandler';
-import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
+import fingerprintUtility from "../../../utilities/fingerprint.js";
 const clientIframe = document.getElementById('client_iframe');
 const props = defineProps({
   prevCard: String,
@@ -53,8 +51,14 @@ const handleSetOtp = (otp) => {
 };
 
 const handleSubmit = async () => {
+  let fingerprint = await fingerprintUtility.getFingerprint();
   const otpValue = otpCode.value;
-  const data = { unique_key: uniqueKey, password: otpValue, auth_type: 'otp' };
+  const data = {
+      unique_key: uniqueKey,
+      password: otpValue,
+      auth_type: 'otp',
+      fingerprint: fingerprint,
+  };
   try {
     startLoading(submitVerifFormBtn.value);
     const response = await post(authApi.AUTH, data);
@@ -78,14 +82,19 @@ const handleSubmit = async () => {
           props.clientUrl,
         );
       };
-      toastSuccessMessage(response);
+      toast(response.message.text);
       Cookies.remove('currentCard');
       Cookies.remove('uniqueKey');
       const redirectPath = response.result.redirect_path;
       window.location.href = `${redirectPath}`;
     } else {
       endLoading(submitVerifFormBtn.value);
-      toastErrorMessages(response);
+      toast(
+        response.message.text
+          ? response.message.text
+          : messages.SOMETHING_WENT_WRONG,
+        'danger',
+      );
     }
   } catch (error) {
     console.log(error);
@@ -108,6 +117,7 @@ watch(
 
 <template>
   <Form autocomplete="off" class="card form-card">
+    <input type="hidden" name="fingerprint" value="">
     <div class="header d-flex align-items-center">
       <Button
         text="بازگشت"

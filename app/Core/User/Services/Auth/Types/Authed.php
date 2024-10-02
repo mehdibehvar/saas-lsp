@@ -23,11 +23,13 @@ class Authed
 {
     public ?User $user = null;
 
-    public ?AuthToken $token;
+    public ?AuthToken $token = null;
 
     public bool $success = false;
 
     public string $message = '';
+
+    public bool $isRegistered = false;
 
     public string $redirectPath = '/';
 }

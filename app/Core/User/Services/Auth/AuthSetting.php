@@ -21,6 +21,7 @@ use App\Core\User\Services\Auth\Types\AuthField;
 use App\Core\User\Services\Auth\Types\AuthFieldCollection;
 use App\Core\User\Services\Auth\Types\AuthPriorityCollection;
 use App\Core\User\Services\Auth\Types\AuthSettingDTO;
+use App\Core\User\Services\OTPService\OTPSetting;
 use Carbon\Carbon;
 
 class AuthSetting

@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\User\Services;
 
@@ -8,13 +21,15 @@ use App\Core\General\Utilities\StringUtility;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use App\Core\User\Notifications\UserRegistrationSMSNotification;
 use App\Core\User\Validators\CreateUserValidator;
 
 class UserService
 {
-    public function __construct(private MediaService $mediaService)
-    {
+    public function __construct(
+        private MediaService $mediaService
+    ) {
     }
 
     public function validateCreateRequest(array $requestData): array
@@ -30,7 +45,7 @@ class UserService
                 'real_name', 'mobile', 'email',
                 'position_id', 'other_positions',
             ]),
-            'password' => $validator->get('password', User::generateRandomPassword()),
+            'password'  => $validator->get('password', User::generateRandomPassword()),
             'validator' => $validator,
         ];
     }
@@ -45,6 +60,7 @@ class UserService
             $user->verifyEmail();
         }
         $user->save();
+        event(new UserRegistered($user));
 
         return $user;
     }

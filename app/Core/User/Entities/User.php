@@ -37,11 +37,11 @@ use App\Core\Notify\Traits\Notifiable;
 use App\Core\User\Database\Factories\UserFactory;
 use App\Core\User\Entities\Casts\PersonaMatch;
 use App\Core\User\Entities\Casts\UserAnswers;
+use App\Core\User\Traits\HasApiTokens;
 use App\Models\Contracts\BaseModelContract;
 use App\Models\Traits\CustomRelations;
 use App\Modules\Calendar\Entities\Occasion;
 use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Jobs\UpdateUserPostComments;
 use App\Modules\HLMS\Traits\HasHlmsCourse;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -75,7 +75,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
-use Laravel\Sanctum\HasApiTokens;
 use Qirolab\Laravel\Reactions\Contracts\ReactsInterface;
 use Qirolab\Laravel\Reactions\Traits\Reacts;
 
@@ -168,12 +167,12 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     ];
 
     protected $casts = [
-        'user_answer'       => UserAnswers::class,
-        'permissions'       => 'array',
-        'last_active_at'    => 'datetime',
-        'created_at'        => 'datetime',
-        'meta'              => 'array',
-        'app_last_device'   => 'array',
+        'user_answer'     => UserAnswers::class,
+        'permissions'     => 'array',
+        'last_active_at'  => 'datetime',
+        'created_at'      => 'datetime',
+        'meta'            => 'array',
+        'app_last_device' => 'array',
     ];
 
     protected $appends = [
@@ -184,23 +183,18 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     public static function new(array $data): self
     {
-        $createdUser = self::query()
-            ->create([
-                'mobile'        => $data['mobile']               ?? null,
-                'email'         => $data['email']                 ?? null,
-                'national_code' => $data['national_code'] ?? null,
-                'username'      => $data['username']           ?? null,
-                'display_name'  => $data['name']           ?? ($data['display_name'] ?? $data['real_name'] ?? null),
-                'real_name'     => $data['real_name']         ?? ($data['name'] ?? $data['display_name'] ?? null),
-                'password'      => isset($data['password']) ? Hash::make($data['password']) : null,
-                'created_at'    => now(),
-                'updated_at'    => now(),
-            ])
-        ;
+        $user                = new self();
+        $user->mobile        = $data['mobile']               ?? null;
+        $user->email         = $data['email']                 ?? null;
+        $user->national_code = $data['national_code'] ?? null;
+        $user->username      = $data['username']           ?? null;
+        $user->display_name  = $data['name']           ?? ($data['display_name'] ?? $data['real_name'] ?? null);
+        $user->real_name     = $data['real_name']         ?? ($data['name'] ?? $data['display_name'] ?? null);
+        $user->password      = isset($data['password']) ? Hash::make($data['password']) : null;
+        $user->created_at    = now();
+        $user->updated_at    = now();
 
-        UpdateUserPostComments::dispatch($createdUser);
-
-        return $createdUser;
+        return $user;
     }
 
     public static function findByEmail(string $email): ?self
@@ -316,15 +310,20 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
             ->where('name_en', '=', $defaultPosition)
             ->first()
         ;
-        Employee::query()->updateOrCreate([
-            'user_id' => $this->id,
-        ], [
-            'full_name'     => $this->real_name ?? 'نامشخص',
-            'salary'        => 1000000,
-            'contract_type' => EmployeeContractType::FullTime->value,
-            'status'        => EmployeeStatus::Hired->value,
-            'position_id'   => $position->id,
-        ]);
+        Employee::query()
+            ->updateOrCreate(
+                [
+                    'user_id' => $this->id,
+                ],
+                [
+                    'full_name'     => $this->real_name ?? 'نامشخص',
+                    'salary'        => 1000000,
+                    'contract_type' => EmployeeContractType::FullTime->value,
+                    'status'        => EmployeeStatus::Hired->value,
+                    'position_id'   => $position->id,
+                ]
+            )
+        ;
     }
 
     public function hasPosition(array|string $positionName): bool
@@ -793,9 +792,4 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     {
         return UserFactory::new();
     }
-
-    //    public function getModuleName(): string
-    //    {
-    //        return 'user';
-    //    }
 }
