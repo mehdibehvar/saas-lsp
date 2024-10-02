@@ -68,6 +68,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->loadMacro();
+
         if (!DBUtilities::isPlatformLoaded()) {
             return;
         }
@@ -108,39 +110,6 @@ class AppServiceProvider extends ServiceProvider
         $trans->addResource('array', require base_path('resources/lang/fa/carbon.php'), 'fa');
         $trans->setLocale('fa');
 
-        // issue: https://github.com/laravel/framework/pull/39210
-        // solution: https://github.com/Sy-Dante/laravel-eloquent-with-not-overwritten
-        Builder::macro(
-            'withNotOverwritten',
-            function ($relations, $callback = null) {
-                // @var Builder $this
-                if ($callback instanceof \Closure) {
-                    $prepareEagerLoads = $this->parseWithRelations(
-                        [
-                            $relations => $callback,
-                        ]
-                    );
-                } else {
-                    $prepareEagerLoads = $this->parseWithRelations(
-                        \is_string($relations) ? \func_get_args() : $relations
-                    );
-                }
-
-                $eagerLoads = $this->getEagerLoads();
-
-                // Not Overwritten eagerLoad
-                foreach ($prepareEagerLoads as $name => $constraints) {
-                    // Already exists relationships?
-                    if (isset($eagerLoads[$name])) {
-                        // Ignore
-                        unset($prepareEagerLoads[$name]);
-                    }
-                }
-
-                return $this->setEagerLoads(array_merge($eagerLoads, $prepareEagerLoads));
-            }
-        );
-
         $this->app->singleton(CollectCacheModel::class, static function ($app) {
             return CollectCacheModel::getInstance();
         });
@@ -172,6 +141,42 @@ class AppServiceProvider extends ServiceProvider
             ['eloquent.created: *', 'eloquent.updated: *', 'eloquent.deleted: *'],
             static function ($eventName, array $data): void {
                 resolve(EloquentEventCacheManager::class)->handle($eventName, $data[0]);
+            }
+        );
+    }
+
+    public function loadMacro(): void
+    {
+        // issue: https://github.com/laravel/framework/pull/39210
+        // solution: https://github.com/Sy-Dante/laravel-eloquent-with-not-overwritten
+        Builder::macro(
+            'withNotOverwritten',
+            function ($relations, $callback = null) {
+                // @var Builder $this
+                if ($callback instanceof \Closure) {
+                    $prepareEagerLoads = $this->parseWithRelations(
+                        [
+                            $relations => $callback,
+                        ]
+                    );
+                } else {
+                    $prepareEagerLoads = $this->parseWithRelations(
+                        \is_string($relations) ? \func_get_args() : $relations
+                    );
+                }
+
+                $eagerLoads = $this->getEagerLoads();
+
+                // Not Overwritten eagerLoad
+                foreach ($prepareEagerLoads as $name => $constraints) {
+                    // Already exists relationships?
+                    if (isset($eagerLoads[$name])) {
+                        // Ignore
+                        unset($prepareEagerLoads[$name]);
+                    }
+                }
+
+                return $this->setEagerLoads(array_merge($eagerLoads, $prepareEagerLoads));
             }
         );
     }
