@@ -26,8 +26,8 @@ use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
 use App\Core\Platform\Repositories\PlatformRepository;
 use App\Core\Platform\Repositories\SettingRepository;
+use App\Core\Platform\Services\TabService;
 use App\Core\Platform\Transformers\SettingTransformer;
-use App\Core\Platform\Utilities\TabBuilder;
 use App\Core\Platform\Validators\CreateSettingValidator;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -42,18 +42,18 @@ class SettingController extends Controller
     public PlatformRepository $platformRepository;
     public SettingRepository $settingRepository;
     public SettingTransformer $settingTransformer;
-    public TabBuilder $tabBuilder;
+    public TabService $tabService;
 
     public function __construct(
         PlatformRepository $platformRepository,
-        SettingRepository $settingRepository,
+        SettingRepository  $settingRepository,
         SettingTransformer $settingTransformer,
-        TabBuilder $tabBuilder,
+        TabService         $tabService,
     ) {
         $this->platformRepository = $platformRepository;
         $this->settingRepository = $settingRepository;
         $this->settingTransformer = $settingTransformer;
-        $this->tabBuilder = $tabBuilder;
+        $this->tabService = $tabService;
     }
 
     public function moduleSettings(string $module): View
@@ -61,30 +61,24 @@ class SettingController extends Controller
         $settings = $this->settingRepository
             ->where('module', $module)
             ->get();
-
         $modules = $this->platformRepository
             ->pluck('name_fa', 'slug')
             ->toArray();
 
-        $transformedSettings = $settings->groupBy(
-            fn($setting) => $setting->tab['slug'] ?? 'default'
-        )->map(
-            fn($group) => [
-                'settings' => $group->map(
-                    fn($setting) => $this->settingTransformer->transform($setting)
-                )->toArray()
-            ]
-        )->toArray();
-
-        $tabs = $this->tabBuilder
+        $tabs = $this->tabService
             ->buildTabs($settings, $module, $modules);
+
+        $transformedSettings = collect($tabs)->mapWithKeys(function ($tab) use ($settings) {
+            $tabSettings = $settings->where('tab.slug', $tab['slug'])
+                ->map(fn($setting) => $this->settingTransformer->transform($setting))->toArray();
+            return [$tab['slug'] => ['settings' => $tabSettings]];
+        })->toArray();
 
         return WebResponse::view(
             'modules.core.platform.setting.list',
             compact('transformedSettings', 'modules', 'module', 'tabs')
         );
     }
-
 
     public function storeModuleSettings(Request $request, string $module, DotEnvEditor $dotEnv)
     {

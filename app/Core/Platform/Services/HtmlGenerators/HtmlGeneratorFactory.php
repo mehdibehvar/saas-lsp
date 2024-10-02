@@ -6,6 +6,7 @@ use App\Core\Platform\Enums\SettingType;
 use App\Core\Platform\Services\HtmlGenerators\Fields\BooleanHtmlGenerator;
 use App\Core\Platform\Services\HtmlGenerators\Fields\CheckboxHtmlGenerator;
 use App\Core\Platform\Services\HtmlGenerators\Fields\ColorHtmlGenerator;
+use App\Core\Platform\Services\HtmlGenerators\Fields\FileEntityHtmlGenerator;
 use App\Core\Platform\Services\HtmlGenerators\Fields\FileHtmlGenerator;
 use App\Core\Platform\Services\HtmlGenerators\Fields\InputHtmlGenerator;
 use App\Core\Platform\Services\HtmlGenerators\Fields\RadioHtmlGenerator;
@@ -31,6 +32,8 @@ class HtmlGeneratorFactory
             SettingType::Radio => new RadioHtmlGenerator(),
 
             SettingType::File => new FileHtmlGenerator(),
+
+            SettingType::Entity => new FileEntityHtmlGenerator(),
 
             SettingType::Color => new ColorHtmlGenerator(),
 

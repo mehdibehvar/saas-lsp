@@ -17,11 +17,10 @@
                 ])
                 <x-setting-modules :module="$module" type="tab"></x-setting-modules>
             </div>
-
             @foreach($transformedSettings as $tab => $tabSettings)
-                <div class="tab-content padding {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}" id="{{ $tab }}">
+                <div class="tab-content padding {{ $tabs[$tab]['isActive'] ? 'active' : '' }}" id="{{ $tab }}">
                     @if(collect($tabSettings['settings'])->contains(function($setting) { return isset($setting['view']); }))
-                        @foreach($tabSettings['settings'] as $setting)
+                    @foreach($tabSettings['settings'] as $setting)
                             @if(isset($setting['view']) && $setting['view'])
                                 @include($setting['view'], [
                                        'settings' => is_string($setting['value']) && is_array(json_decode($setting['value'], true)) ? json_decode($setting['value'], true) : $setting['value'],
@@ -36,21 +35,11 @@
                     @endif
                 </div>
             @endforeach
-
-
         </section>
     </div>
 @endsection
 
 @section('footer')
     @include('Script::date-picker')
-    <script type="module">
-        $(document).ready(function () {
-            $('textarea.pretty-json').each(function (index, element) {
-                let ugly = element.value,
-                    obj = JSON.parse(ugly);
-                element.value = JSON.stringify(obj, undefined, 4);
-            })
-        })
-    </script>
+    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/pretty-json.js') }}"></script>
 @endsection

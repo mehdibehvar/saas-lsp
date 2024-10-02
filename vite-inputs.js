@@ -50,6 +50,8 @@ export const pagesInputs = [
     'resources/assets/js/pages/cms/form-edit-post.js',
     'resources/assets/js/pages/portfolio-project-form.js',
     'resources/assets/js/pages/campaign-list.js',
+    'resources/assets/js/pages/tabs-handler.js',
+    'resources/assets/js/pages/pretty-json.js',
 ];
 
 export const chartsInputs = [

@@ -3,9 +3,8 @@
     @csrf
     <input type="hidden" name="module" value="{{ $module }}">
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
-
     @foreach($tabSettings['settings'] as $setting)
-        <div class="row mb-4 align-items-center">
+        <div class="row mb-4 align-items-center ">
             <div class="col-sm-4">
                 <label class="fs-17 fw-700 d-block">{{ $setting['title'] }}</label>
                 @if(!empty($setting['description']) && isset($setting['description']->full))

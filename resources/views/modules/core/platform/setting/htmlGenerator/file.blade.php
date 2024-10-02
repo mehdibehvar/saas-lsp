@@ -1,6 +1,5 @@
-<v-uploader :simple-uploader="true" :has-preview="true" entity-type="{{ $setting->getMorphClass() }}"
-            entity-id="{{ $setting->id }}" thumb-class="full-width" uploader-text="{{ $setting->title }}"
-            key-name="{{ $name }}">
+<v-uploader :simple-uploader="true" :has-preview="true" entity-type="{{ $entityType }}"
+            entity-id="{{ $entityId }}" thumb-class="full-width" uploader-text="{{ $name }}">
 </v-uploader>
 
 @if($fileUrl)

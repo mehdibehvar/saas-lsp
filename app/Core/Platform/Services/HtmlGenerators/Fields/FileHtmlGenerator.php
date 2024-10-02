@@ -11,6 +11,8 @@ class FileHtmlGenerator extends BaseHtmlGenerator
     {
         $variables = $this->extractCommonVariables($setting);
         $variables['fileUrl'] = $setting->value;
+        $variables['entityType'] = $setting->getMorphClass();
+        $variables['entityId'] = $setting->id;
 
         return $this->renderView('modules.core.platform.setting.htmlGenerator.file', $variables);
     }
