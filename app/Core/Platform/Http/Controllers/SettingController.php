@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -40,38 +40,50 @@ use Symfony\Component\HttpFoundation\Response;
 class SettingController extends Controller
 {
     public PlatformRepository $platformRepository;
+
     public SettingRepository $settingRepository;
+
     public SettingTransformer $settingTransformer;
+
     public TabService $tabService;
 
     public function __construct(
         PlatformRepository $platformRepository,
-        SettingRepository  $settingRepository,
+        SettingRepository $settingRepository,
         SettingTransformer $settingTransformer,
-        TabService         $tabService,
+        TabService $tabService,
     ) {
         $this->platformRepository = $platformRepository;
-        $this->settingRepository = $settingRepository;
+        $this->settingRepository  = $settingRepository;
         $this->settingTransformer = $settingTransformer;
-        $this->tabService = $tabService;
+        $this->tabService         = $tabService;
     }
 
     public function moduleSettings(string $module): View
     {
         $settings = $this->settingRepository
             ->where('module', $module)
-            ->get();
+            ->get()
+        ;
         $modules = $this->platformRepository
             ->pluck('name_fa', 'slug')
-            ->toArray();
+            ->toArray()
+        ;
 
         $tabs = $this->tabService
-            ->buildTabs($settings, $module, $modules);
+            ->buildTabs($settings, $module, $modules)
+        ;
 
         $transformedSettings = collect($tabs)->mapWithKeys(function ($tab) use ($settings) {
             $tabSettings = $settings->where('tab.slug', $tab['slug'])
-                ->map(fn($setting) => $this->settingTransformer->transform($setting))->toArray();
-            return [$tab['slug'] => ['settings' => $tabSettings]];
+                ->map(fn ($setting) => $this->settingTransformer->transform($setting))->toArray()
+            ;
+
+            return [
+                $tab['slug'] => [
+                    'settings' => $tabSettings,
+                ],
+            ];
         })->toArray();
 
         return WebResponse::view(
@@ -86,17 +98,18 @@ class SettingController extends Controller
         $params = Setting::query()
             ->select(['id', 'key', 'type'])
             ->where('module', '=', $module)
-            ->get();
+            ->get()
+        ;
 
         $envSettings = [];
         foreach ($params->pluck('key')->toArray() as $key) {
-            if (! $request->has($key)) {
+            if (!$request->has($key)) {
                 continue;
             }
             $value = $request->get($key);
             if (str_contains($key, '_env_')) {
                 $data = json_decode($value);
-                if (\is_object($data) && json_last_error() === JSON_ERROR_NONE) {
+                if (\is_object($data) && JSON_ERROR_NONE === json_last_error()) {
                     foreach ($data as $jsonKey => $jsonValue) {
                         $envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
                     }
@@ -106,11 +119,11 @@ class SettingController extends Controller
             }
             $param = $params->where('key', '=', $key)->first();
             if ($param->type->isFile()) {
-                $file = Attachment::createOrUpdate(json_decode($value, true), $key);
+                $file  = Attachment::createOrUpdate(json_decode($value, true), $key);
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
             if ($param->type->isJson()) {
-                if (is_string($value)) {
+                if (\is_string($value)) {
                     $value = json_decode($value);
                 }
                 $value = json_encode($value, JSON_UNESCAPED_UNICODE);
@@ -130,8 +143,8 @@ class SettingController extends Controller
 
     public function management()
     {
-        $modules = Platform::all();
-        $settings = json_encode(Setting::all());
+        $modules      = Platform::all();
+        $settings     = json_encode(Setting::all());
         $settingTypes = SettingType::cases();
 
         return WebResponse::view('modules.core.platform.setting.manage', compact('modules', 'settings', 'settingTypes'));
@@ -142,17 +155,17 @@ class SettingController extends Controller
         CreateSettingValidator::validateOrFail($request->all());
 
         $options = null;
-        if (\in_array($request->get('type'), ['radio', 'select', 'checkbox'], true) && ! empty($request->get('options'))) {
+        if (\in_array($request->get('type'), ['radio', 'select', 'checkbox'], true) && !empty($request->get('options'))) {
             $optionsKeyValues = explode(PHP_EOL, $request->get('options'));
             foreach ($optionsKeyValues as $optionsKeyValue) {
-                $option = explode(':', $optionsKeyValue);
+                $option              = explode(':', $optionsKeyValue);
                 $options[$option[0]] = $option[1];
             }
         }
 
-        $data = $request->all();
+        $data            = $request->all();
         $data['options'] = json_encode($options);
-        $data['key'] = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
+        $data['key']     = "{$data['module']}_{$data['sub_module']}_{$data['key']}";
         Setting::query()->create($data);
 
         return JsonResponse::json('تنظیمات با موفقیت ابجاد شد!', Response::HTTP_ACCEPTED, [
@@ -166,17 +179,18 @@ class SettingController extends Controller
     {
         $exportData = Setting::whereIn('module', $request->only('modules')['modules'])
             ->orWhereIn('sub_module', $request->only('modules')['modules'])
-            ->get();
+            ->get()
+        ;
         $exportData = json_encode($exportData->toArray());
 
         $headers = [
             'Content-Description' => 'Export Setting',
-            'Content-Type' => 'application/json',
+            'Content-Type'        => 'application/json',
         ];
 
         return response()->streamDownload(static function () use ($exportData): void {
             echo $exportData;
-        }, date('Y-m-d_h:i:s').'_settings-export.json', $headers);
+        }, date('Y-m-d_h:i:s') . '_settings-export.json', $headers);
     }
 
     public function import(Request $request)
@@ -186,11 +200,11 @@ class SettingController extends Controller
             $oldSetting = Setting::query()->where('key', $setting['key'])->first();
             unset($setting['id'], $setting['created_at'], $setting['updated_at']);
 
-            if ($request->get('update') === 'true' && $oldSetting !== null) {
+            if ('true' === $request->get('update') && null !== $oldSetting) {
                 Setting::query()->where('id', $oldSetting->id)->update($setting);
             }
 
-            if ($oldSetting === null && \in_array($request->get('update'), ['false', 'true'], true)) {
+            if (null === $oldSetting && \in_array($request->get('update'), ['false', 'true'], true)) {
                 Setting::query()->create($setting);
             }
         }
@@ -203,7 +217,8 @@ class SettingController extends Controller
         Setting::query()
             ->whereIn('module', $request->get('modules'))
             ->orWhereIn('sub_module', $request->get('modules'))
-            ->get();
+            ->get()
+        ;
 
         return JsonResponse::json('تنظیمات انتخابی پاک شد!', Response::HTTP_ACCEPTED);
     }

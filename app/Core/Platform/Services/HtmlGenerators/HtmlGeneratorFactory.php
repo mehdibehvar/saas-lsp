@@ -1,6 +1,22 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Platform\Services\HtmlGenerators;
+
 use App\Core\Platform\Contracts\HtmlGenerator;
 use App\Core\Platform\Enums\SettingType;
 use App\Core\Platform\Services\HtmlGenerators\Fields\BooleanHtmlGenerator;
@@ -15,6 +31,9 @@ use App\Core\Platform\Services\HtmlGenerators\Fields\TextareaHtmlGenerator;
 
 class HtmlGeneratorFactory
 {
+    /**
+     * @throws \Exception
+     */
     public function create(SettingType $type): HtmlGenerator
     {
         return match ($type) {
