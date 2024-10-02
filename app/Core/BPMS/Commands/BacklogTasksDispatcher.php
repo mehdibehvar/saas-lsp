@@ -49,6 +49,7 @@ class BacklogTasksDispatcher extends Command
         $this->info('Starting ...');
 
         $baseQuery = Task::query()
+            ->has('workflow')
             ->whereHas('state', static function (Builder $query): void {
                 $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
             })
