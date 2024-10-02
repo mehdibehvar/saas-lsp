@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Core\Platform\Transformers;
 
-use App\Core\Platform\Services\SettingInputHtmlGenerator;
+use App\Core\Platform\Services\HtmlGenerators\SettingInputHtmlGenerator;
 use App\Core\Platform\Services\SettingViewFinder;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;

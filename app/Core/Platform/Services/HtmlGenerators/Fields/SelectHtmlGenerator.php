@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Core\Platform\Services\HtmlGenerators;
+namespace App\Core\Platform\Services\HtmlGenerators\Fields;
 
-use App\Core\Platform\Contracts\HtmlGenerator;
 use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\Services\HtmlGenerators\BaseHtmlGenerator;
 
-class SelectHtmlGenerator implements HtmlGenerator
+class SelectHtmlGenerator extends BaseHtmlGenerator
 {
     public function generate(Setting $setting): string
     {
@@ -24,16 +24,5 @@ class SelectHtmlGenerator implements HtmlGenerator
         $html .= '</select>';
 
         return $html;
-    }
-
-    private function isOptionSelected(Setting $setting, string $optionValue, bool $isMultiple): string
-    {
-        $valueArray = $setting->value ? json_decode($setting->value, true) : [];
-
-        if ($isMultiple && $setting->value) {
-            return in_array($optionValue, $valueArray, true) ? 'selected' : '';
-        }
-
-        return $optionValue === $setting->value ? 'selected' : '';
     }
 }

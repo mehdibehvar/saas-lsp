@@ -19,7 +19,7 @@
             </div>
 
             @foreach($transformedSettings as $tab => $tabSettings)
-                <div class="tab-content {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}" id="{{ $tab }}">
+                <div class="tab-content padding {{ request()->query('tab', 'default') == $tab ? 'active' : '' }}" id="{{ $tab }}">
                     @if(collect($tabSettings['settings'])->contains(function($setting) { return isset($setting['view']); }))
                         @foreach($tabSettings['settings'] as $setting)
                             @if(isset($setting['view']) && $setting['view'])
@@ -48,9 +48,8 @@
         $(document).ready(function () {
             $('textarea.pretty-json').each(function (index, element) {
                 let ugly = element.value,
-                    obj = JSON.parse(ugly),
-                    pretty = JSON.stringify(obj, undefined, 4);
-                element.value = pretty;
+                    obj = JSON.parse(ugly);
+                element.value = JSON.stringify(obj, undefined, 4);
             })
         })
     </script>

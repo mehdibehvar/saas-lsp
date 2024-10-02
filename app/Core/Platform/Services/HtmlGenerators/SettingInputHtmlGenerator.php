@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Core\Platform\Services;
+namespace App\Core\Platform\Services\HtmlGenerators;
 
 use App\Core\Platform\Entities\Setting;
-use App\Core\Platform\Services\HtmlGenerators\HtmlGeneratorFactory;
 
 class SettingInputHtmlGenerator
 {

@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Core\Platform\Services\HtmlGenerators;
+namespace App\Core\Platform\Services\HtmlGenerators\Fields;
 
-use App\Core\Platform\Contracts\HtmlGenerator;
 use App\Core\Platform\Entities\Setting;
+use App\Core\Platform\Services\HtmlGenerators\BaseHtmlGenerator;
 
-class RadioHtmlGenerator implements HtmlGenerator
+class RadioHtmlGenerator extends BaseHtmlGenerator
 {
     public function generate(Setting $setting): string
     {
@@ -20,10 +20,5 @@ class RadioHtmlGenerator implements HtmlGenerator
         }
 
         return $html;
-    }
-
-    private function isOptionSelected(Setting $setting, string $optionValue): string
-    {
-        return $optionValue === $setting->value ? 'selected' : '';
     }
 }
