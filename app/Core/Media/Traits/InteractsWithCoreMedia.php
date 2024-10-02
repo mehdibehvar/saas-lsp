@@ -22,6 +22,7 @@ use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Security\FileSecurity;
 use App\Core\Media\Utilities\MediaFile;
+use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -118,6 +119,7 @@ trait InteractsWithCoreMedia
     public function addMedia($file): FileAdder
     {
         if ($file instanceof UploadedFile) {
+            $tmpFileTimer = MediaTimeLogger::init()->start('tmp-file');
             $this->mediaTmpFile = $file;
             // move file from /tmp to tmp driver
             Storage::disk('tmp')->putFileAs('', $file, $file->getClientOriginalName());
@@ -135,9 +137,13 @@ trait InteractsWithCoreMedia
 
             // Remove tmp file after validation
             Storage::disk('tmp')->delete($file->getClientOriginalName());
+            $tmpFileTimer->finish();
         }
 
-        return $this->addMediaLibrary($file);
+        $saveAndUploadToStorageTimer = MediaTimeLogger::init()->start('save-and-upload-to-storage');
+        $media = $this->addMediaLibrary($file);
+        $saveAndUploadToStorageTimer->finish();
+        return $media;
     }
 
 

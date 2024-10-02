@@ -22,6 +22,7 @@ use App\Core\Media\Enums\AMWScannerFlagEnum;
 use App\Core\Media\Services\Contracts\Security\FileSecurityCleanerServiceContract;
 use App\Core\Media\Services\Contracts\Security\FileSecurityManagerContract;
 use App\Core\Media\Services\Contracts\Security\FileSecurityValidatorServiceContract;
+use App\Core\Media\Utilities\MediaTimeLogger;
 
 class FileSecurityManager implements FileSecurityManagerContract
 {
@@ -42,6 +43,7 @@ class FileSecurityManager implements FileSecurityManagerContract
 
     public function runDefault(): void
     {
+        $validatorTimer = MediaTimeLogger::init()->start('FileSecurityManager::validator');
         $this->validator()
             ->isUploadedFile()
             ->amwScanner([
@@ -55,6 +57,9 @@ class FileSecurityManager implements FileSecurityManagerContract
             ->nullByteInFileName()
         ;
 
+        $validatorTimer->finish();
+
+        $cleanerTimer = MediaTimeLogger::init()->start('FileSecurityManager::cleaner');
         $cleaners = [
             'random-pixel' => 'randomPixel',
             'exif-data' => 'clearExifData',
@@ -66,5 +71,7 @@ class FileSecurityManager implements FileSecurityManagerContract
                 $this->cleaner()->$method();
             }
         }
+
+        $cleanerTimer->finish();
     }
 }

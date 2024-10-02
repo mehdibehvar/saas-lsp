@@ -21,6 +21,7 @@ use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -68,6 +69,7 @@ class UploadToStreamServiceJob implements ShouldQueue
      */
     public function handle(): void
     {
+        $uploadTimer = MediaTimeLogger::init()->start('upload-to-stream');
         if ($this->entity instanceof ProductItem) {
             $product = $this->entity->product;
             $response = $this->videoStream->createVideo($product->stream_id, $this->media->title, $this->media->full_path_url);
@@ -79,6 +81,7 @@ class UploadToStreamServiceJob implements ShouldQueue
             $media->stream_service = $product->stream_service;
             $media->save();
         }
+        $uploadTimer->finish();
     }
 
     private function initVideoStream(): ?VideoStream
