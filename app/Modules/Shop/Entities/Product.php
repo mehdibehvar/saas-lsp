@@ -22,11 +22,11 @@ use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\Term;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -39,7 +39,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Product extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes, InteractsWithCoreMedia, HasMediaDecorator;
+    use SoftDeletes, InteractsWithCoreMedia, AppendsAttributesToArray;
 
     protected $table = 'shop_products';
 
@@ -47,7 +47,7 @@ class Product extends BaseModel implements HasCoreMedia
 
     protected $perPage = 20;
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'main_image',

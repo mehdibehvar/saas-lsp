@@ -21,11 +21,11 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
@@ -38,7 +38,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Vite;
 
 /**
  * @property int                      $id
@@ -66,7 +65,7 @@ class Course extends BaseModel implements HasCoreMedia
     use HasFactory;
     use SoftDeletes;
     use InteractsWithCoreMedia;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     protected $table = 'hlms_courses';
 
@@ -80,7 +79,7 @@ class Course extends BaseModel implements HasCoreMedia
         'status'        => CourseStatus::class,
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'icon_single_color',

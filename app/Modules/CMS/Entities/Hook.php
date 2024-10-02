@@ -22,13 +22,13 @@ use App\Core\General\Utilities\DatesInFa;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Entities\Persona;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\CMS\Database\factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Builder;
@@ -36,7 +36,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
@@ -49,7 +48,7 @@ class Hook extends BaseModel implements HasCoreMedia
     use HasTerm;
     use SoftDeletes;
     use InteractsWithCoreMedia;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     protected $guarded = [];
 
@@ -61,7 +60,7 @@ class Hook extends BaseModel implements HasCoreMedia
         'views'  => 'int',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'banner',

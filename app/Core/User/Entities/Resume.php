@@ -20,13 +20,13 @@ namespace App\Core\User\Entities;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Enums\ResumeLevel;
 use App\Core\User\Enums\ResumeStatus;
 use App\Core\User\Enums\ResumeType;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -60,7 +60,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Resume extends BaseModel implements HasCoreMedia
 {
     use InteractsWithCoreMedia;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     public $table = 'user_resumes';
 
@@ -92,7 +92,7 @@ class Resume extends BaseModel implements HasCoreMedia
         'social_info'    => 'array',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'avatar',

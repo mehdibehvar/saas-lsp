@@ -24,12 +24,12 @@ use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -74,7 +74,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     public const UPDATED_AT = null;
 
@@ -106,7 +106,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         'is_published'
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'main_video',

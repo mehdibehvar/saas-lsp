@@ -2,19 +2,19 @@
 
 namespace App\Modules\Gamification\Unit\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
+use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Gamification\Unit\Database\Factories\UnitFactory;
 use App\Modules\Gamification\Unit\Enums\UnitType;
-use App\Core\Attachment\Traits\HasAttachment;
 use App\Modules\Gamification\Unit\Enums\UserUnitType;
 use App\Modules\HR\Shared\Entities\Position;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
@@ -39,7 +39,7 @@ use Illuminate\Support\Carbon;
  */
 class Unit extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, InteractsWithCoreMedia, HasMediaDecorator;
+    use HasFactory, HasAttachment, InteractsWithCoreMedia, AppendsAttributesToArray;
 
     protected $table = 'gamification_units';
 
@@ -55,7 +55,7 @@ class Unit extends BaseModel implements HasCoreMedia
         'payload' => 'array',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return ['icon'];
     }

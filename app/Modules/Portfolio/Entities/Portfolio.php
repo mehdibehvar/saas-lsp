@@ -24,11 +24,11 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -59,7 +59,7 @@ class Portfolio extends BaseModel implements HasCoreMedia
     use HasTerm;
     use SoftDeletes;
     use InteractsWithCoreMedia;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     public $table = 'portfolio_projects';
 
@@ -72,7 +72,7 @@ class Portfolio extends BaseModel implements HasCoreMedia
         'progress_percent' => 'int',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'thumbnail',

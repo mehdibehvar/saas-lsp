@@ -19,18 +19,16 @@ namespace App\Core\Persona\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Database\Factories\PersonaFactory;
 use App\Core\Persona\Entities\Casts\PersonaAnswers;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * @property string $name
@@ -45,13 +43,13 @@ class Persona extends BaseModel implements HasCoreMedia
     use HasAttachment;
     use HasFactory;
     use InteractsWithCoreMedia;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     protected $table = 'core_personas';
 
     protected $guarded = ['id'];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return ['storage_image'];
     }

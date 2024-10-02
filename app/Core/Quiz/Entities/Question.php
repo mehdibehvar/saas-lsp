@@ -6,16 +6,16 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
+use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -48,7 +48,7 @@ class Question extends BaseModel implements HasCoreMedia
     use SoftDeletes;
     use HasAttachment;
     use InteractsWithCoreMedia;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     protected $table = 'quiz_questions';
 
@@ -62,7 +62,7 @@ class Question extends BaseModel implements HasCoreMedia
         'do_shared' => 'boolean',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return ['document'];
     }

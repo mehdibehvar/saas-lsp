@@ -22,10 +22,8 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Entities\Persona;
@@ -34,6 +32,7 @@ use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
@@ -61,7 +60,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Vite;
 
 /**
  * @property int id
@@ -116,7 +114,7 @@ class Product extends BaseModel implements HasCoreMedia
     use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     public $table = 'lms_products';
 
@@ -182,7 +180,7 @@ class Product extends BaseModel implements HasCoreMedia
         'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'icon_single_color',

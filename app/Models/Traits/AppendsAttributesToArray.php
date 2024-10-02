@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Core\Media\Traits;
+namespace App\Models\Traits;
 
-trait HasMediaDecorator
+trait AppendsAttributesToArray
 {
     public function toArray(): array
     {
         $array = parent::toArray();
 
-        foreach ($this->getAppendMedia() as $appendKey) {
+        foreach ($this->getAppendToArray() as $appendKey) {
             $array[$appendKey] = $this->$appendKey;
         }
 
         return $array;
     }
 
-    abstract public function getAppendMedia(): array;
+    abstract public function getAppendToArray(): array;
 }

@@ -21,13 +21,13 @@ use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
-use App\Core\Media\Traits\HasMediaDecorator;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\OKB\Database\factories\OKBTopicFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -66,7 +66,7 @@ class OKBTopic extends BaseModel implements HasCoreMedia
     use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use HasMediaDecorator;
+    use AppendsAttributesToArray;
 
     protected $table = 'okb_topics';
 
@@ -78,7 +78,7 @@ class OKBTopic extends BaseModel implements HasCoreMedia
         'meta'      => 'array',
     ];
 
-    public function getAppendMedia(): array
+    public function getAppendToArray(): array
     {
         return [
             'attachment',
