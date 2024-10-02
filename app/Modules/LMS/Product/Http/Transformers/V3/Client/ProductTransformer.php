@@ -230,8 +230,11 @@ class ProductTransformer extends BaseTransformer
         return setting('logo_url');
     }
 
-    public function addTotalGiftsPrice(Product $product): array|Collection
+    public function addTotalGiftsPrice(Product $product): ?array
     {
+        if (! $product->relationLoaded('productGifts')) {
+            return null;
+        }
         return (new PriceTransformer($this->request))->transform($product->productGifts->sum('price'));
     }
 
