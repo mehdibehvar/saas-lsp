@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers;
 
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Persona\Entities\Persona;
@@ -40,7 +39,7 @@ class PostShowController
     public function list(Request $request)
     {
         $posts = (new PostFilter())
-            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at'])
+            ->select(['id', 'title', 'slug', 'type', 'author_id', 'status', 'seo', 'created_at', 'meta'])
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
             ->byType($request->get('type'))
@@ -209,7 +208,7 @@ class PostShowController
         ;
 
         $transformer = $transformer->transform();
-//        dd($transformer);
+        //        dd($transformer);
 
         return WebResponse::view('modules.cms.post.form-edit', compact('transformer'));
     }
