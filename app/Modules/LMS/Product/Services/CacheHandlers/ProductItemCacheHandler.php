@@ -27,10 +27,10 @@ class ProductItemCacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {
-        return match (\get_class($relatedModel)) {
-            Quiz::class         => $relatedModel->entity_id,
-            Question::class     => $relatedModel->quiz->entity_id,
-            MediaLibrary::class => $relatedModel->model_id,
+        return (int)match (\get_class($relatedModel)) {
+            Quiz::class         => (int)$relatedModel->entity_id,
+            Question::class     => (int)$relatedModel->quiz->entity_id,
+            MediaLibrary::class => (int)$relatedModel->model_id,
             default             => null
         };
     }
