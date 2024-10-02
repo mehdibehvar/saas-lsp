@@ -29,15 +29,5 @@ abstract class BaseHtmlGenerator implements HtmlGenerator
     {
         return WebResponse::viewRender($view, $variables);
     }
-    protected function isOptionSelected(Setting $setting, string $optionValue, bool $isMultiple = false): string
-    {
-        $valueArray = $setting->value ? json_decode($setting->value, true) : [];
-
-        if ($isMultiple && $setting->value) {
-            return in_array($optionValue, $valueArray, true) ? 'selected' : '';
-        }
-
-        return $optionValue === $setting->value ? 'selected' : '';
-    }
     abstract public function generate(Setting $setting): string;
 }

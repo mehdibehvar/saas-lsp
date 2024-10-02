@@ -9,20 +9,9 @@ class SelectHtmlGenerator extends BaseHtmlGenerator
 {
     public function generate(Setting $setting): string
     {
-        $multiple = $setting->payload->is_multiple ?? false;
-        $isLtr = $setting->payload->is_ltr ?? false;
-        $class = 'select2 '.($isLtr ? 'ltr' : 'rtl');
+        $variables = $this->extractCommonVariables($setting);
+        $variables['options'] = $setting->options;
 
-        $html = "<select name='{$setting->key}".($multiple ? '[]' : '')."' class='{$class}' ".($multiple ? 'multiple' : '').'>';
-        $html .= '<option disabled>انتخاب کنید ...</option>';
-
-        foreach ($setting->options as $key => $value) {
-            $selected = $this->isOptionSelected($setting, $key, $multiple);
-            $html .= "<option value='{$key}' {$selected}>{$value}</option>";
-        }
-
-        $html .= '</select>';
-
-        return $html;
+        return $this->renderView('modules.core.platform.setting.htmlGenerator.radio', $variables);
     }
 }
