@@ -18,7 +18,6 @@ declare(strict_types=1);
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\Enums\MediaTypeEnum;
-use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
 use Illuminate\Http\File;
 
 class MediaFile

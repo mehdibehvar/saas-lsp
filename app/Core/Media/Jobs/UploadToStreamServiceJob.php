@@ -19,7 +19,7 @@ namespace App\Core\Media\Jobs;
 
 use App\Core\General\Services\VideoStream\VideoStream;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
-use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
+use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Models\Contracts\BaseModelContract;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
@@ -63,8 +63,7 @@ class UploadToStreamServiceJob implements ShouldQueue
      */
     public function handle(): void
     {
-        /** @var MediaTimeLoggerService $uploadTimer */
-        $uploadTimer = resolve(MediaTimeLoggerService::class);
+        $uploadTimer = MediaTimeLogger::getInstance($this->entity);
         $uploadTimer->start('upload-to-stream');
         if ($this->entity instanceof ProductItem) {
             $product = $this->entity->product;

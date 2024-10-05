@@ -21,7 +21,6 @@ use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Services\Security\FileSecurity;
-use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
 use App\Core\Media\Utilities\MediaFile;
 use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
@@ -142,9 +141,7 @@ trait InteractsWithCoreMedia
             $mediaTimeLogger->finish('tmp-file');
         }
 
-        $mediaTimeLogger->start('save-and-upload-to-storage');
         $media = $this->addMediaLibrary($file);
-        $mediaTimeLogger->finish('save-and-upload-to-storage');
         return $media;
     }
 

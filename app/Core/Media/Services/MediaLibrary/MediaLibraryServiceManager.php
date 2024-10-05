@@ -69,7 +69,6 @@ class MediaLibraryServiceManager implements MediaService
     )
     {
         $this->setMediaConfig();
-        $this->mediaTimeLoggerService = MediaTimeLogger::getInstance();
     }
 
     /**
@@ -80,12 +79,13 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function store(StoreMediaDTO $DTO): MediaValueObjectContract
     {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+        $this->mediaTimeLoggerService = MediaTimeLogger::getInstance($realModel);
         $this->mediaTimeLoggerService->start('store_process');
         $this->runValidations($DTO->getFile(), $DTO->getFile()->getMimeType(), $DTO->getCollectionName());
-        $media = DB::transaction(function () use ($DTO) {
+        $media = DB::transaction(function () use ($DTO, $realModel) {
             $this->mediaTimeLoggerService->addLog('MimeType', $DTO->getFile()->getMimeType());
             $this->mediaTimeLoggerService->addLog('Size', byte_to_readable($DTO->getFile()->getSize()));
-            $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
 
             if ($DTO->getClearMedia()) {
                 $this->mediaTimeLoggerService->start('clear_collection_media');
@@ -463,11 +463,17 @@ class MediaLibraryServiceManager implements MediaService
                 $collectionName = $DTO->getCollectionName();
             }
 
-            $this->mediaTimeLoggerService->start('add_media');
-            $media = $DTO->getEntity()?->addMedia($DTO->getFile())
-                ->withCustomProperties($metaData)
-                ->toMediaCollection($collectionName);
-            $this->mediaTimeLoggerService->finish('add_media');
+            $this->mediaTimeLoggerService->start('create-file-addr-object');
+            $media = $DTO->getEntity()?->addMedia($DTO->getFile());
+            $this->mediaTimeLoggerService->finish('create-file-addr-object');
+            $this->mediaTimeLoggerService->start('add-custom-properties-to-object');
+            $media = $media->withCustomProperties($metaData);
+            $this->mediaTimeLoggerService->finish('add-custom-properties-to-object');
+            $this->mediaTimeLoggerService->start('save-and-upload-to-disk');
+            $media = $media->toMediaCollection($collectionName);
+            $this->mediaTimeLoggerService->finish('save-and-upload-to-disk');
+//                ->withCustomProperties($metaData)
+//                ->toMediaCollection($collectionName);
 
             $this->mediaTimeLoggerService->start('update_media_other_columns');
             $this->cacheToRemove($media, $DTO->getFile());

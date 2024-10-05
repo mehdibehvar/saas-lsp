@@ -59,8 +59,6 @@ use App\Core\Media\Services\Security\Validators\GenerateByImagickValidator;
 use App\Core\Media\Services\Security\Validators\GetImageSizeValidator;
 use App\Core\Media\Services\Security\Validators\IsUploadedFileValidator;
 use App\Core\Media\Services\Security\Validators\NullByteInFileNameValidator;
-use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
-use App\Core\Media\Utilities\MediaTimeLogger;
 use Illuminate\Support\ServiceProvider;
 use TimoKoerber\LaravelOneTimeOperations\OneTimeOperationManager;
 
@@ -86,9 +84,6 @@ class MediaServiceProvider extends ServiceProvider
     {
         $this->app->register(RouteServiceProvider::class);
         $this->app->register(EventServiceProvider::class);
-        $this->app->singleton(MediaTimeLogger::class, function () {
-            return MediaTimeLogger::getInstance();
-        });
 
         // Media
         $this->app->bind(MediaRepository::class, MediaLibraryRepository::class);

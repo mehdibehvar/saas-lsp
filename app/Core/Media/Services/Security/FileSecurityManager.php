@@ -22,7 +22,6 @@ use App\Core\Media\Enums\AMWScannerFlagEnum;
 use App\Core\Media\Services\Contracts\Security\FileSecurityCleanerServiceContract;
 use App\Core\Media\Services\Contracts\Security\FileSecurityManagerContract;
 use App\Core\Media\Services\Contracts\Security\FileSecurityValidatorServiceContract;
-use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
 use App\Core\Media\Utilities\MediaTimeLogger;
 
 class FileSecurityManager implements FileSecurityManagerContract

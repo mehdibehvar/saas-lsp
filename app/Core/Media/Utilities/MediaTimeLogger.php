@@ -2,6 +2,7 @@
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
+use App\Models\Contracts\BaseModelContract;
 use Illuminate\Support\Facades\Log;
 
 class MediaTimeLogger implements MediaTimeLoggerService
@@ -12,10 +13,13 @@ class MediaTimeLogger implements MediaTimeLoggerService
 
     private static ?self $instance = null;
 
-    public static function getInstance(): self
+    private static ?BaseModelContract $entity = null;
+
+    public static function getInstance(?BaseModelContract $entity = null): self
     {
         if (self::$instance === null) {
             self::$instance = new self();
+            self::$entity = $entity;
             register_shutdown_function([self::$instance, 'log']);
         }
 
@@ -53,6 +57,9 @@ class MediaTimeLogger implements MediaTimeLoggerService
     public function log(): void
     {
         $logMessages = [];
+        if (empty(self::$timers) && empty(self::$logs)) {
+            return;
+        }
 
         foreach (self::$timers as $processName => $timer) {
             if ($timer['duration'] !== null) {
@@ -67,11 +74,13 @@ class MediaTimeLogger implements MediaTimeLoggerService
             $logMessages[] = "'{$key}': {$message}";
         }
 
+        $logKey = self::$entity ? self::$entity->getMorphClass() . "-" . self::$entity->id : 'MediaTimeLogger';
         if (config('media.time_logger_enable')) {
-            Log::debug("Media logs: " , $logMessages);
+            Log::debug($logKey . ": " , $logMessages);
         }
 
         self::$timers = [];
+        self::$logs = [];
     }
 
     public function __destruct()
