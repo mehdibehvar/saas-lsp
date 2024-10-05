@@ -10,7 +10,8 @@
             <div class="list-col flex-grow-1 full">
                 <span class="title">
                     مقاله:
-                    <a href="{{ safe_route('cms.post.edit', $post->id) }}" class="text-primary-dark">{{ $post->title }}</a>
+                    <a href="{{ safe_route('cms.post.edit', $post->id) }}"
+                       class="text-primary-dark">{{ $post->title }}</a>
                 </span>
                 <small class="subtitle">
                     <img class="avatar sm" src="{{ $post?->user?->avatar_image_url }}"
@@ -24,7 +25,7 @@
                     <a href="#" class="text-primary-dark">{{ $post->mainCategory->name_fa ?? '-' }}</a>
                 </span>
                 <small class="subtitle">
-                     کلمه نوشته‌شده: {{ $post->wordCount }}
+                    کلمه نوشته‌شده: {{ $post->content['words'] ?? 0 }}
                 </small>
             </div>
         </div>

@@ -20,6 +20,7 @@ namespace App\Modules\CMS\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Http\Filters\PostFilter;
+use App\Transformers\LongTextTransformer;
 use Illuminate\Http\Request;
 
 class CalendarController
@@ -47,11 +48,7 @@ class CalendarController
 
         foreach ($posts as $post) {
             if (!empty($post->content)) {
-                $text = preg_replace('/[^\p{L}\p{N}\s]/u', '', $post->content);
-                $words = preg_split('/\s+/', $text);
-                $post->wordCount = count($words);
-            } else {
-                $post->wordCount = 0;
+                $post->content = (new LongTextTransformer($request))->transform($post->content);
             }
         }
 
