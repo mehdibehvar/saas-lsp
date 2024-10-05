@@ -19,11 +19,11 @@
             </div>
             @foreach($transformedSettings as $tab => $tabSettings)
                 <div class="tab-content padding {{ $tabs[$tab]['isActive'] ? 'active' : '' }}" id="{{ $tab }}">
-                    @if(collect($tabSettings['settings'])->contains(function($setting) { return isset($setting['view']); }))
+                    @if($tabSettings['hasView'])
                     @foreach($tabSettings['settings'] as $setting)
                             @if(isset($setting['view']) && $setting['view'])
                                 @include($setting['view'], [
-                                       'settings' => is_string($setting['value']) && is_array(json_decode($setting['value'], true)) ? json_decode($setting['value'], true) : $setting['value'],
+                                       'settings' => $setting['value'],
                                        'module' => $module
                                    ])
                             @endif

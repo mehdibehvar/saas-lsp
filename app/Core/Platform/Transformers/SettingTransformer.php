@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Transformers;
 
+use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Services\HtmlGenerators\SettingInputHtmlGenerator;
 use App\Core\Platform\Services\SettingViewFinder;
 use App\Transformers\BaseTransformer;
@@ -40,12 +41,59 @@ class SettingTransformer extends BaseTransformer
         $this->viewFinder         = $viewFinder;
     }
 
-    protected function addInput($setting)
+    public function transform($model, array $tabs = []): array
+    {
+        return collect($tabs)->mapWithKeys(function ($tab) use ($model) {
+            $tabSlug = $tab['slug'] ?? 'default';
+
+            $tabSettings = $model->filter(static fn ($setting) => ($setting->tab['slug'] ?? 'default') === $tabSlug);
+
+            $transformed = $tabSettings->map(fn ($setting) => $this->transformSetting($setting))->toArray();
+
+            $hasView = collect($transformed)->contains(static fn ($setting) => $setting['hasView']);
+
+            return [
+                $tabSlug => [
+                    'settings' => $transformed,
+                    'hasView'  => $hasView,
+                ],
+            ];
+        })->toArray();
+    }
+
+    protected function transformSetting(Setting $setting): array
+    {
+        $transformed = collect(parent::transform($setting))
+            ->tap(static function (&$transformedSetting): void {
+                $transformedSetting['hasView'] = !empty($transformedSetting['view']);
+            })
+        ;
+
+        if ($transformed['hasView']) {
+            $transformed->put('value', $this->parseValue($setting['value']));
+        }
+
+        return $transformed->toArray();
+    }
+
+    protected function parseValue(mixed $value): mixed
+    {
+        $decoded = json_decode($value, true);
+
+        return \is_string($value) && \is_array($decoded) ? $decoded : $value;
+    }
+
+    /**
+     * @param mixed $setting
+     *
+     * @throws \Exception
+     */
+    protected function addInput(Setting $setting)
     {
         return $this->inputHtmlGenerator->generate($setting);
     }
 
-    protected function addView($setting): ?string
+    protected function addView(Setting $setting): ?string
     {
         return $this->viewFinder->findViewPath($setting);
     }

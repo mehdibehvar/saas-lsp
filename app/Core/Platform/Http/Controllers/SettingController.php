@@ -74,17 +74,7 @@ class SettingController extends Controller
             ->buildTabs($settings, $module, $modules)
         ;
 
-        $transformedSettings = collect($tabs)->mapWithKeys(function ($tab) use ($settings) {
-            $tabSettings = $settings->where('tab.slug', $tab['slug'])
-                ->map(fn ($setting) => $this->settingTransformer->transform($setting))->toArray()
-            ;
-
-            return [
-                $tab['slug'] => [
-                    'settings' => $tabSettings,
-                ],
-            ];
-        })->toArray();
+        $transformedSettings = $this->settingTransformer->transform($settings, $tabs);
 
         return WebResponse::view(
             'modules.core.platform.setting.list',
