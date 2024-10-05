@@ -15,7 +15,7 @@
                     'isActive' => !request()->filled('tab'),
                     'tabs' => $tabs,
                 ])
-                <x-setting-modules :module="$module" type="tab"></x-setting-modules>
+{{--                <x-setting-modules :module="$module" type="tab"></x-setting-modules>--}}
             </div>
             @foreach($transformedSettings as $tab => $tabSettings)
                 <div class="tab-content padding {{ $tabs[$tab]['isActive'] ? 'active' : '' }}" id="{{ $tab }}">
