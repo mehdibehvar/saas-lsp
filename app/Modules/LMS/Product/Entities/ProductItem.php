@@ -93,6 +93,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'float',
         ],
+        'item_count' => [
+            'relatedEntity' => ProductItem::class,
+            'cast'          => 'int',
+        ],
     ];
 
     protected $dates = ['published_at', 'scheduled_for'];

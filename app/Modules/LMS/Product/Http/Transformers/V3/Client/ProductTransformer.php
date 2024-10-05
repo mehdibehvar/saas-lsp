@@ -62,11 +62,6 @@ class ProductTransformer extends BaseTransformer
         'log',
     ];
 
-    protected array $defaultWithCounts = [
-        'publishedItemsExceptChapterAndHeading',
-        'media',
-    ];
-
     protected array $additionalFields = [
         'total_gifts_price',
         'landing_logo',

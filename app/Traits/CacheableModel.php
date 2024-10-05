@@ -29,7 +29,7 @@ trait CacheableModel
     {
         if (preg_match('/^(set|get)(.+)Attribute$/', $name, $matches)) {
             $key = str($matches[2])->snake()->value();
-            if (\in_array($key, array_keys($this::$cacheKey), true)) {
+            if (\in_array($key, array_keys($this::$cacheKey))) {
                 return $this->{$this->cacheFieldName}[$key] ?? null;
             }
         }
@@ -37,13 +37,25 @@ trait CacheableModel
         return parent::__call($name, $arguments);
     }
 
+    public function __get($key)
+    {
+        if (\in_array($key, array_keys($this::$cacheKey))) {
+            return $this->{$this->cacheFieldName}[$key] ?? null;
+        }
+
+        return parent::__get($key);
+    }
+
     public function initializeCacheableModel(): void
     {
+        $this->append(array_keys($this::$cacheKey));
+        if (!empty($this->fillable)) {
+            $this->mergeFillable([$this->cacheFieldName]);
+        }
         $this->makeHidden($this->cacheFieldName);
         $this->mergeCasts([
             $this->cacheFieldName => 'array',
         ]);
-        $this->append(array_keys($this::$cacheKey));
     }
 
     public static function bootCacheableModel(): void

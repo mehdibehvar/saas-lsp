@@ -53,7 +53,7 @@ class CollectCacheModel
 
     public function getCacheKey(string $modelNamespace): array
     {
-        if (\array_key_exists($modelNamespace, $this->eventCacheKeyMap)) {
+        if (\property_exists($modelNamespace, 'cacheKey')) {
             return $modelNamespace::$cacheKey;
         }
 

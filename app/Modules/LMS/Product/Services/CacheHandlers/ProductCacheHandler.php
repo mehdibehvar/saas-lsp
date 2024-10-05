@@ -83,9 +83,21 @@ class ProductCacheHandler
         return Enrollment::query()
             ->where('entity_type', (new Product())->getMorphClass())
             ->where('entity_id', $productId)
-            ->whereNotNull('refunded_at')
+            ->whereNull('refunded_at')
             ->count()
         ;
+    }
+
+    public function questionCount(int $productItemId, string $eventName): int
+    {
+        return Question::query()
+            ->whereHas(
+                'quiz',
+                static fn ($query) => $query
+                    ->where('entity_type', (new ProductItem())->getMorphClass())
+                    ->where('entity_id', $productItemId)
+            )
+            ->count();
     }
 
     public function duration(int $productId, string $eventName): float

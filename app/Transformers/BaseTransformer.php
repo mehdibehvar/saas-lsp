@@ -17,16 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Transformers;
 
-<<<<<<< HEAD
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
-=======
-use App\Core\Attachment\Entities\Attachment;
-use Carbon\Carbon;
-use Illuminate\Contracts\Pagination\Paginator;
-use Illuminate\Database\Eloquent\Model;
->>>>>>> f5601129d (some change to get data from enrollment)
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;

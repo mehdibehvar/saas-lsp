@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,17 +21,19 @@ use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
 
 class ProductItemCacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {
-        return (int)match (\get_class($relatedModel)) {
-            Quiz::class         => (int)$relatedModel->entity_id,
-            Question::class     => (int)$relatedModel->quiz->entity_id,
-            MediaLibrary::class => (int)$relatedModel->model_id,
-            default             => null
+        return (int) match (\get_class($relatedModel)) {
+            Quiz::class => (int) $relatedModel->entity_id,
+            Question::class => (int) $relatedModel->quiz->entity_id,
+            MediaLibrary::class => (int) $relatedModel->model_id,
+            ProductItem::class => (int) $relatedModel->parent_id,
+            default => null
         };
     }
 
@@ -44,8 +46,7 @@ class ProductItemCacheHandler
                     ->where('entity_type', (new ProductItem())->getMorphClass())
                     ->where('entity_id', $productItemId)
             )
-            ->count()
-        ;
+            ->count();
     }
 
     public function quizDuration(int $productItemId, string $eventName): int
@@ -60,10 +61,28 @@ class ProductItemCacheHandler
 
     public function duration(int $productItemId, string $eventName): float
     {
-        return MediaLibrary::query()
-            ->where('model_type', (new ProductItem())->getMorphClass())
-            ->where('model_id', $productItemId)
-            ->sum('custom_properties->duration')
-        ;
+        $productItem = ProductItem::withoutEvents(fn () => ProductItem::query()->find($productItemId));
+        $query = MediaLibrary::query();
+        if ($productItem->type === ProductItemType::Chapter) {
+            $query->whereHasMorph(
+                'model',
+                ['lms_product_items'],
+                static fn ($query) => $query->where('parent_id', $productItemId)
+            );
+        } else {
+            $query->where('model_type', (new ProductItem())->getMorphClass())
+                ->where('model_id', $productItemId);
+        }
+
+        return $query->sum('custom_properties->duration');
+    }
+
+    public function itemCount(int $productItemId, string $eventName): int
+    {
+        return ProductItem::query()
+            ->where('parent_id', $productItemId)
+            ->whereIn('type', [ProductItemType::Video, ProductItemType::Quiz, ProductItemType::Kata])
+            ->whereNotNull('published_at')
+            ->count();
     }
 }

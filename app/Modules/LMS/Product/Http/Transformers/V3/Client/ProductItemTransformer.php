@@ -157,7 +157,7 @@ class ProductItemTransformer extends BaseTransformer
 
     public function addVideosDuration($model): array|Collection
     {
-        return (new DurationTransformer($this->request))->transform($model->attachment_duration_sum);
+        return (new DurationTransformer($this->request))->transform($model->duration);
     }
 
     public function addVideosFeedbacksEmojis($model): array
