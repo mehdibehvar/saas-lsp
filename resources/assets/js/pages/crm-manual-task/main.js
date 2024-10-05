@@ -1,5 +1,19 @@
 import { initTable } from './modules/table.js';
 
+function updateTaskIds(_this) {
+    let tasksInput = $('input[type=hidden][name=task_ids]'),
+        inputs = _this.closest('#task-table').find('input[name=tasks]:visible');
+
+    if (_this.prop('checked')) {
+        let values = $.map(inputs, function (elm) {
+            return elm.value;
+        });
+        tasksInput.val(values.join(','));
+    } else {
+        tasksInput.val('');
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTable();
 
@@ -23,17 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   $(document).on('change', '#select-all-tr-checkbox', function () {
-    let _this = $(this),
-      tasksInput = $('input[type=hidden][name=task_ids]'),
-      inputs = _this.closest('#task-table').find('input[name=tasks]');
-
-    if (_this.prop('checked')) {
-      let values = $.map(inputs, function (elm) {
-        return elm.value;
-      });
-      tasksInput.val(values.join(','));
-    } else {
-      tasksInput.val('');
-    }
+      updateTaskIds($(this));
   });
+
+  $(document).on('keyup', '#tr-search-input', function () {
+      updateTaskIds($('#task-table tr:first-of-type input[name=tasks]'));
+  })
 });
