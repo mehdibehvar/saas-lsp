@@ -1,36 +1,81 @@
 <?php
-
 namespace App\Core\Media\Utilities;
 
-use App\Core\Media\Enums\MediaDefaultReplacementEnum;
-use Illuminate\Support\Facades\Config;
+use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Vite;
 
-class MediaTimeLogger
+class MediaTimeLogger implements MediaTimeLoggerService
 {
     private static array $timers = [];
-    private string $processName;
-    private float $startTime;
 
-    public static function init(): self
+    private static array $logs = [];
+
+    private static ?self $instance = null;
+
+    public static function getInstance(): self
     {
-        return new self();
+        if (self::$instance === null) {
+            self::$instance = new self();
+            register_shutdown_function([self::$instance, 'log']);
+        }
+
+        return self::$instance;
     }
 
+    // Start a timer for a specific process
     public function start(string $processName): self
     {
-        $this->processName = $processName;
-        $this->startTime = microtime(true);
-        self::$timers[$processName] = $this;
+        if (!isset(self::$timers[$processName])) {
+            self::$timers[$processName] = [
+                'start_time' => microtime(true),
+                'duration' => null,
+            ];
+        }
+
         return $this;
     }
 
-    public function finish(): void
+    public function finish(string $processName): void
     {
-        $endTime = microtime(true);
-        $duration = $endTime - $this->startTime;
-        Log::debug("Process '{$this->processName}' took {$duration} seconds.");
-        unset(self::$timers[$this->processName]);
+        if (isset(self::$timers[$processName]) && self::$timers[$processName]['duration'] === null) {
+            $endTime = microtime(true);
+            $startTime = self::$timers[$processName]['start_time'];
+            $duration = $endTime - $startTime;
+            self::$timers[$processName]['duration'] = $duration;
+        }
+    }
+
+    public function addLog(string $key, string $message): void
+    {
+        self::$logs[$key] = $message;
+    }
+
+    public function log(): void
+    {
+        $logMessages = [];
+
+        foreach (self::$timers as $processName => $timer) {
+            if ($timer['duration'] !== null) {
+                $logMessages[] = "Process '{$processName}' finished and took {$timer['duration']} seconds.";
+            } else {
+                $elapsed = microtime(true) - $timer['start_time'];
+                $logMessages[] = "Process '{$processName}' is still running and has taken {$elapsed} seconds so far.";
+            }
+        }
+
+        foreach (self::$logs as $key => $message) {
+            $logMessages[] = "'{$key}': {$message}";
+        }
+
+        if (config('media.time_logger_enable')) {
+            Log::debug("Media logs: " , $logMessages);
+        }
+
+        self::$timers = [];
+    }
+
+    public function __destruct()
+    {
+        $this->log();
     }
 }

@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\Enums\MediaTypeEnum;
+use App\Core\Media\Utilities\Contracts\MediaTimeLoggerService;
 use Illuminate\Http\File;
 
 class MediaFile
@@ -28,7 +29,8 @@ class MediaFile
             $file = new File($file);
         }
         $mimeType = mime_content_type($file->getRealPath());
-        $metaDataLogger = MediaTimeLogger::init()->start('MediaFile::getVideoMetaDataFromUrlUsingFFPROBE');
+        $mediaTimeLogger = MediaTimeLogger::getInstance();
+        $mediaTimeLogger->start('MediaFile::getVideoMetaDataFromUrlUsingFFPROBE');
         $fileData = self::getFileMetaDataByGetId3($file);
         if (str_starts_with($mimeType, 'video') && $fileData['duration'] === 0) {
             $fileData = self::getVideoMetaDataFromUrlUsingFFPROBE($file->getRealPath());
@@ -36,7 +38,7 @@ class MediaFile
         elseif (str_starts_with($mimeType, 'audio') && $fileData['duration'] === 0) {
             $fileData = self::getAudioMetaDataFromUrlUsingFFPROBE($file->getRealPath());
         }
-        $metaDataLogger->finish();
+        $mediaTimeLogger->finish('MediaFile::getVideoMetaDataFromUrlUsingFFPROBE');
 
         return [
             'width' => (int) $fileData['width'] ?? 0,
