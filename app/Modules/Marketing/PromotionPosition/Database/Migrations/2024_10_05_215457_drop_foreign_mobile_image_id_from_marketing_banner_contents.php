@@ -26,7 +26,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('marketing_banner_contents', function (Blueprint $table) {
-            $table->foreign('mobile_image_id')->references('id')->on('your_foreign_table_name')->onDelete('set null');
+            $table->foreign('mobile_image_id')->references('id')->on('core_attachments')->onDelete('set null');
         });
     }
 };
