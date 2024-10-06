@@ -17,22 +17,19 @@ declare(strict_types = 1);
 
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Media\DTOs\AssignMediaToModelDTO;
-use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
 use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
-use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerContentValidator;
+use App\Modules\Marketing\PromotionPosition\Services\BannerContentService;
 use Illuminate\Http\Request;
 
 class BannerContentController
 {
-    public function __construct(
-        private readonly MediaService $mediaService,
-    )
+    protected BannerContentService $bannerContentService;
+    public function __construct(BannerContentService $bannerContentService)
     {
+        $this->bannerContentService = $bannerContentService;
     }
 
     public function list(PromotionPosition $promotionPosition, Request $request)
@@ -60,25 +57,12 @@ class BannerContentController
 
     public function save(Request $request)
     {
-        $storeBannerContentValidator = CreateOrUpdateBannerContentValidator::validateOrFail($request->all());
-        $uniqueId =$storeBannerContentValidator->get('unique_id');
-        $data = $storeBannerContentValidator->validated();
-        unset($data['unique_id']);
-        if ($request->filled('banner_content_id')) {
-            $bannerContent = BannerContent::find($request->get('banner_content_id'));
-            $bannerContent->update($data);
-        } else {
-            $bannerContent = BannerContent::create($data);
-            if ($uniqueId) {
-                $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                    uniqueId: $uniqueId,
-                    entityId: $bannerContent->getKey(),
-                    entityType: $bannerContent->getMorphClass(),
-                ));
-            }
+        try {
+            $this->bannerContentService->handleSave($request);
+            return JsonResponse::success('بنر با موفقیت ذخیره شد.');
+        } catch (\Exception $e) {
+            return JsonResponse::error($e->getMessage());
         }
-
-        return JsonResponse::success('بنر با موفقیت ذخیره شد.');
     }
 
     public function delete(PromotionPosition $promotionPosition, BannerContent $bannerContent)
