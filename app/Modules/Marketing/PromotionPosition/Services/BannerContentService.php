@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Marketing\PromotionPosition\Services;
 
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
@@ -7,7 +22,6 @@ use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
 use App\Modules\Marketing\PromotionPosition\Repositories\BannerContentRepository;
 use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerContentValidator;
-use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -16,20 +30,20 @@ use Prettus\Validator\Exceptions\ValidatorException;
 class BannerContentService
 {
     protected MediaService $mediaService;
-    protected BannerContentRepository $bannerContentRepository;
+
+    protected BannerContentRepository $repository;
 
     public function __construct(
         MediaService $mediaService,
-        BannerContentRepository $bannerContentRepository
-    )
-    {
+        BannerContentRepository $repository
+    ) {
         $this->mediaService = $mediaService;
-        $this->bannerContentRepository = $bannerContentRepository;
+        $this->repository   = $repository;
     }
 
     /**
      * @throws ValidatorException
-     * @throws Exception
+     * @throws \Exception
      */
     public function handleSave(Request $request): BannerContent
     {
@@ -43,16 +57,17 @@ class BannerContentService
     protected function prepareData(Request $request): array
     {
         $validatedData = CreateOrUpdateBannerContentValidator::validateOrFail($request->all());
+
         return Arr::except($validatedData->validated(), ['unique_id']);
     }
 
     /**
      * @throws ValidatorException
-     * @throws Exception
+     * @throws \Exception
      */
     protected function createBannerContent(array $data, ?string $uniqueId): BannerContent
     {
-        $bannerContent = $this->bannerContentRepository->create($data);
+        $bannerContent = $this->repository->create($data);
 
         if ($uniqueId) {
             $this->assignMediaToBanner($uniqueId, $bannerContent);
@@ -62,22 +77,22 @@ class BannerContentService
     }
 
     /**
-     * @throws Exception
+     * @throws \Exception
      */
     protected function updateBannerContent(int $bannerContentId, array $data): BannerContent
     {
         try {
-            $bannerContent = $this->bannerContentRepository->findOrFail($bannerContentId);
+            $bannerContent = $this->repository->findOrFail($bannerContentId);
             $bannerContent->update($data);
         } catch (ModelNotFoundException $e) {
-            throw new Exception('Banner content not found.');
+            throw new \Exception('Banner content not found.');
         }
 
         return $bannerContent;
     }
 
     /**
-     * @throws Exception
+     * @throws \Exception
      */
     protected function assignMediaToBanner(string $uniqueId, BannerContent $bannerContent): void
     {

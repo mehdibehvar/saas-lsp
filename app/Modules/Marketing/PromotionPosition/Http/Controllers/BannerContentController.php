@@ -27,6 +27,7 @@ use Illuminate\Http\Request;
 class BannerContentController
 {
     protected BannerContentService $bannerContentService;
+
     public function __construct(BannerContentService $bannerContentService)
     {
         $this->bannerContentService = $bannerContentService;
@@ -59,6 +60,7 @@ class BannerContentController
     {
         try {
             $this->bannerContentService->handleSave($request);
+
             return JsonResponse::success('بنر با موفقیت ذخیره شد.');
         } catch (\Exception $e) {
             return JsonResponse::error($e->getMessage());
