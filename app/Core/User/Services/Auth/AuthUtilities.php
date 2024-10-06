@@ -18,12 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth;
 
 use App\Core\General\Utilities\StringUtility;
+use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthUtilities
 {

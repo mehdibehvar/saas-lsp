@@ -19,10 +19,20 @@ namespace App\Core\User\Services;
 
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\Auth\AuthUtilities;
+use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 
 class AccessTokenService
 {
+    public function __construct(
+        private readonly Request $request
+    ) {
+    }
+
     public function isLoginLimitExceeded(
         User $user,
         int $loginLimitationCount,
@@ -54,11 +64,21 @@ class AccessTokenService
 
     public function logout(User $user): bool
     {
-        return $user->currentAccessToken()
-            ->update([
-                'logout_at' => now(),
-            ])
-        ;
+        $accessToken = $user->currentAccessToken();
+        if ($accessToken instanceof PersonalAccessToken && null === $accessToken->logout_at) {
+            $accessToken->update(
+                [
+                    'logout_at' => now(),
+                ]
+            );
+        }
+
+        if (AuthUtilities::hasWebRoute() && $this->request->session()) {
+            Cookie::forget('token');
+            $this->request->session()->invalidate();
+        }
+
+        return !Auth::guard(AuthConfig::$authGuard)->check();
     }
 
     public function withAccessToken(User $user, string $token): static

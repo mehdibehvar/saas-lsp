@@ -29,19 +29,19 @@ class UserSlugService
 
     public function make(User $user): string
     {
-        if (!empty(trim($user->email))) {
+        if (!empty($user->email) && !empty(trim($user->email))) {
             $slug = $this->extractFromEmail($user->email);
 
             return $this->ensureSlugIsUnique($slug);
         }
 
-        if (!empty(trim($user->display_name))) {
+        if (!empty($user->display_name) && !empty(trim($user->display_name))) {
             $slug = $this->extractFromName($user->display_name);
 
             return $this->ensureSlugIsUnique($slug);
         }
 
-        if (!empty(trim($user->real_name))) {
+        if (!empty($user->real_name) && !empty(trim($user->real_name))) {
             $slug = $this->extractFromName($user->real_name);
 
             return $this->ensureSlugIsUnique($slug);

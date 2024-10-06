@@ -44,4 +44,30 @@ class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken
     protected $guarded = ['id'];
 
     protected $fillable = [];
+
+    public static function findToken($token)
+    {
+        if (null === $token) {
+            return null;
+        }
+
+        if (!str_contains($token, '|')) {
+            return static::query()
+                ->where('token', hash('sha256', $token))
+                ->whereNull('logout_at')
+                ->first()
+            ;
+        }
+
+        list($tokenId, $token) = explode('|', $token, 2);
+
+        $instance = static::query()
+            ->where('id', '=', $tokenId)
+            ->whereNull('logout_at')
+            ->first()
+        ;
+        if ($instance) {
+            return hash_equals($instance->token, hash('sha256', $token)) ? $instance : null;
+        }
+    }
 }

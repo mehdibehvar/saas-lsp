@@ -39,7 +39,7 @@ class UserLastActivityLogController extends BaseClientAPIController
             'ip'          => $request->ip(),
             'app_version' => $request->headers->get('LSPAPP_VERSION') ?? $request->headers->get('LSPAPP_SDK_VERSION'),
         ], [
-            'user_agent' => ParseUserAgent::getInfo($request),
+            'user_agent' => ParseUserAgent::fromRequest($request),
         ]);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());

@@ -15,6 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController;
 use App\Core\User\Http\Controllers\API\V3\Client\AuthController;
 use App\Core\User\Http\Controllers\API\V3\Client\ResumeController;
 use App\Core\User\Http\Controllers\API\V3\Client\UserController;
@@ -83,4 +84,12 @@ Route::prefix('user-last-activity-log')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::post('/', [UserLastActivityLogController::class, 'store'])->name('store');
+    })
+;
+
+Route::prefix('access-token')
+    ->name('access-token.')
+    ->middleware('auth:api')
+    ->group(static function (): void {
+        Route::post('logout', [AccessTokenController::class, 'logout'])->name('logout');
     });

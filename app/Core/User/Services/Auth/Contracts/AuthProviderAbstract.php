@@ -79,14 +79,9 @@ abstract class AuthProviderAbstract
         }
 
         // logout current access token
-        $this->accessToken->logout(
+        return $this->accessToken->logout(
             $this->author->user()
         );
-        if (AuthUtilities::hasWebRoute() && $this->request->session()) {
-            $this->request->session()->invalidate();
-        }
-
-        return true;
     }
 
     public function resetPassword(

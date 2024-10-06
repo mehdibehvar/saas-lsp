@@ -42,7 +42,7 @@
                 <div class="text">
                     <span class="title">لاگین های فعال</span>
                 </div>
-                <span class="xs badge-primary bg-primary-30 rounded circle">3</span>
+                <span class="xs badge-primary bg-primary-30 rounded circle">{{ $user->tokens->count() }}</span>
             </div>
 {{--            <div class="tab item">
                 <i class="d-none d-sm-block icon si-chart-bar-r"></i>

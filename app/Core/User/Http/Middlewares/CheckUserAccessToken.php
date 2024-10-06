@@ -19,6 +19,7 @@ namespace App\Core\User\Http\Middlewares;
 
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\AccessTokenService;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use Illuminate\Http\JsonResponse;
@@ -28,6 +29,11 @@ use Illuminate\Support\Facades\Auth;
 
 class CheckUserAccessToken
 {
+    public function __construct(
+        private readonly AccessTokenService $accessTokenService
+    ) {
+    }
+
     public function handle(Request $request, \Closure $next)
     {
         $user = $this->getAuthenticatedUser();
@@ -43,7 +49,9 @@ class CheckUserAccessToken
             return $next($request);
         }
 
-        return $this->sessionExpiredResponse($request);
+        $this->accessTokenService->logout($user);
+
+        return $this->sessionExpiredResponse();
     }
 
     private function accessTokenIsValid(?PersonalAccessToken $accessToken, User $user): bool
@@ -63,12 +71,8 @@ class CheckUserAccessToken
         return $this->isAccessTokenBelongsToUser($accessToken, $user);
     }
 
-    private function sessionExpiredResponse(Request $request): JsonResponse|RedirectResponse
+    private function sessionExpiredResponse(): JsonResponse|RedirectResponse
     {
-        if (AuthUtilities::hasWebRoute() && $request->session()) {
-            $request->session()->invalidate();
-        }
-
         if (AuthUtilities::hasWebRoute()) {
             return redirect()->route('auth.login.form');
         }

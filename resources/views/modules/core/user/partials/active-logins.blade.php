@@ -1,94 +1,38 @@
 <div class="content">
-    <div class="list-row">
-        <div class="content">
-            <div class="scrollable">
-                <img src="{{ Vite::image('icons/platforms/windows.svg')}}" alt="windows"  class="avatar lg border-radius-0" >
-                <div class="list-col md">
-                    <span class="title">
-                        windows
-                    </span>
-                    <small class="subtitle">214.32.9.44</small>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="title text-success">فعال</span>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="subtitle fw-600">تاریخ ایجاد: <small>24 تیر 1403</small> </span>
-                    <span class="subtitle fw-600">آخرین فعالیت: <small>26 تیر 1403</small></span>
-                </div>
-            </div>
-            <i class=" row-icon btn-circle sm si-sign-out" data-tooltip="خروج"></i>
-        </div>
-    </div>
-    <div class="list-row">
-        <div class="content">
-            <div class="scrollable">
-                <img src="{{ Vite::image('icons/platforms/android.svg')}}" alt="windows"  class="avatar lg border-radius-0" >
-                <div class="list-col md">
-                    <span class="title">
-                        android
-                    </span>
-                    <small class="subtitle">214.32.9.44</small>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="title text-warning">منقضی شده</span>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="subtitle fw-600">تاریخ ایجاد: <small>24 تیر 1403</small> </span>
-                    <span class="subtitle fw-600">آخرین فعالیت: <small>26 تیر 1403</small></span>
+    @if($user->allTokens->count() > 0)
+        @foreach($user->transformedTokens() as $token)
+            <div class="list-row">
+                <div class="content">
+                    <div class="scrollable">
+                        <img src="{{ $token->thumbnail }}" alt="windows" class="avatar lg border-radius-0">
+                        <div class="list-col md">
+                    <span class="title">{{ $token->os }}</span>
+                            <small class="subtitle">{{ $token->ip }}</small>
+                        </div>
+                        <div class="separator"></div>
+                        <div class="list-col">
+                            @if($token->is_active)
+                                <span class="title text-success">فعال</span>
+                            @else
+                                <span class="title text-warning">منقضی شده</span>
+                            @endif
+                        </div>
+                        <div class="separator"></div>
+                        <div class="list-col">
+                            <span class="subtitle fw-600">تاریخ ایجاد: <small>{{ nice_date($token->created_at) }}</small> </span>
+                            <span class="subtitle fw-600">آخرین فعالیت: <small>{{ nice_date($token->last_used_at) }}</small></span>
+                        </div>
+                    </div>
+                    @if($token->is_active)
+                        <a href="#" data-jsc="ajax-request" data-after-success="refresh" data-confirm="1"
+                           data-ajax='{"route":"{{ safe_route('access-token.logout') }}","token":"{{ $token->token }}"}'>
+                            <i class=" row-icon btn-circle sm si-sign-out" data-tooltip="خروج"></i>
+                        </a>
+                    @endif
                 </div>
             </div>
-            <i class="logout-device row-icon btn-circle sm si-sign-out" data-tooltip="خروج"></i>
-        </div>
-    </div>
-    <div class="list-row">
-        <div class="content">
-            <div class="scrollable">
-                <img src="{{ Vite::image('icons/platforms/apple.svg')}}" alt="windows"  class="avatar lg border-radius-0" >
-                <div class="list-col md">
-                    <span class="title">
-                        apple
-                    </span>
-                    <small class="subtitle">214.32.9.44</small>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="title text-warning">منقضی شده</span>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="subtitle fw-600">تاریخ ایجاد: <small>24 تیر 1403</small> </span>
-                    <span class="subtitle fw-600">آخرین فعالیت: <small>26 تیر 1403</small></span>
-                </div>
-            </div>
-            <i class="logout-device row-icon btn-circle sm si-sign-out" data-tooltip="خروج"></i>
-        </div>
-    </div>
-    <div class="list-row">
-        <div class="content">
-            <div class="scrollable">
-                <img src="{{ Vite::image('icons/platforms/linux.svg')}}" alt="windows"  class="avatar lg border-radius-0" >
-                <div class="list-col md">
-                    <span class="title">
-                        linux
-                    </span>
-                    <small class="subtitle">214.32.9.44</small>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="title text-warning">منقضی شده</span>
-                </div>
-                <div class="separator"></div>
-                <div class="list-col">
-                    <span class="subtitle fw-600">تاریخ ایجاد: <small>24 تیر 1403</small> </span>
-                    <span class="subtitle fw-600">آخرین فعالیت: <small>26 تیر 1403</small></span>
-                </div>
-            </div>
-            <i class="logout-device row-icon btn-circle sm si-sign-out" data-tooltip="خروج"></i>
-        </div>
-    </div>
+        @endforeach
+    @else
+        <div class="alert-warning">این کاربر هیچ توکن فعالی ندارد.</div>
+    @endif
 </div>

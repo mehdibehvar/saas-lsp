@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Traits;
 
+use App\Core\User\Http\Transformers\AccessTokenTransformer;
+use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Laravel\Sanctum\NewAccessToken;
 
@@ -31,6 +33,11 @@ trait HasApiTokens
         return $this->allTokens()
             ->whereNull('logout_at')
         ;
+    }
+
+    public function transformedTokens(): \ArrayAccess|Paginator
+    {
+        return AccessTokenTransformer::collection(request(), $this->allTokens);
     }
 
     public function createToken(
