@@ -316,7 +316,7 @@ class MediaLibraryServiceManager implements MediaService
                     'title' => $media->title,
                     'status' => $media->status,
                     'key_name' => $media->key_name,
-                    'path' => $media->path,
+                    'path' => $newMedia->getPath(),
                     'user_id' => $media->user_id,
                     'original_name' => $media->original_name,
                     'stream_service' => $media->stream_service,
