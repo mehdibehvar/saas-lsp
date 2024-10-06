@@ -331,6 +331,13 @@ class Product extends BaseModel implements HasCoreMedia
         );
     }
 
+    public function titleShort(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->title ? trim(strtok($this->title, '(')) : $this->title,
+        );
+    }
+
     public function getPersonasDetailAttribute(): array
     {
         $personaIds = $this->persona_ids ?? [];
