@@ -75,7 +75,7 @@ class ProductItemController extends BaseClientAPIController
             ->pushCriteria(new RequestCriteria($this->transformer, $request))
             ->pushCriteria(resolve(WithReviewsCountSeparateCriteria::class));
 
-        $model = $this->repository->find($id);
+        $model = $this->repository->findOrFail($id);
 
         $enrollment = $this->enrollmentRepository
             ->where('user_id', Auth::id())
