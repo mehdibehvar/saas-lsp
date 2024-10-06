@@ -14,10 +14,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('marketing_banner_contents', function (Blueprint $table) {
-            $table->foreign('image_id')
-                ->references('id')
-                ->on('core_attachments')
-                ->cascadeOnDelete();
+            $table->dropColumn(['desktop_image_id','desktop_image_url']);
         });
     }
 
@@ -26,10 +23,11 @@ return new class extends Migration
      *
      * @return void
      */
-    public function down(): void
+    public function down()
     {
         Schema::table('marketing_banner_contents', function (Blueprint $table) {
-            $table->dropForeign(['image_id']);
+            $table->unsignedBigInteger('desktop_image_id')->nullable()->after('mobile_image_url');
+            $table->string('desktop_image_url', 1024)->nullable();
         });
     }
 };
