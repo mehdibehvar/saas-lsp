@@ -99,9 +99,10 @@ $unique_id = create_unique_id();
     @endif
     <div class="col-12 col-sm-12 me-auto d-flex align-items-center justify-content-around">
         <label>
-            <input type="hidden" name="is_active" value="0" />
-            <input class="switch" type="checkbox" value="1" name="is_active"
-                {{ isset($bannerContent) && $bannerContent->is_active ? 'checked' : '' }}>
+            <input type="hidden" name="is_active" value="0"/>
+            <input class="switch" type="checkbox"
+                   value="1"
+                   name="is_active" {{ isset($bannerContent) && $bannerContent->is_active ? 'checked' : '' }}>
             فعال
         </label>
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره
@@ -109,6 +110,3 @@ $unique_id = create_unique_id();
         </button>
     </div>
 </form>
-@section('footer')
-    @include('Script::vue-uploader')
-@endsection
