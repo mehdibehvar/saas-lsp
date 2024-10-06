@@ -32,12 +32,14 @@ return new class extends Migration {
                     'hidden'  => 1,
                     'type'    => SettingType::Select->value,
                     'title'   => 'سرویس دهنده پیامک',
-                    'options' => [
-                        'kavenegar' => 'کاوه نگار',
-                        'sms.ir'    => 'sms.ir',
-                        'mediana'   => 'مدیانا',
-                        'fake_sms'  => 'تست',
-                    ],
+                    'options' => json_encode(
+                        [
+                            'kavenegar' => 'کاوه نگار',
+                            'sms.ir'    => 'sms.ir',
+                            'mediana'   => 'مدیانا',
+                            'fake_sms'  => 'تست',
+                        ]
+                    ),
                     'value' => 'kavenegar',
                 ]
             )
