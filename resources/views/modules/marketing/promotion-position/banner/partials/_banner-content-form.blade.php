@@ -1,58 +1,47 @@
-@if(isset($bannerContent) && $promotionPosition->is_image_type)
+@if (isset($bannerContent) && $promotionPosition->is_image_type)
     <div class="d-flex align-items-center justify-content-center gap-4 my-4">
         <div>
-            <img src="{{Storage::url($bannerContent->desktop_image_url)}}" style="max-height:150px">
-        </div>
-        <div>
-            <img src="{{Storage::url($bannerContent->mobile_image_url)}}" style="max-height:150px">
+            <img src="{{ get_media_url($bannerContent->image) }}" style="max-height:150px">
         </div>
     </div>
 @endif
-<form class="content row" enctype="multipart/form-data" method="post"
-      data-after-success="refresh" data-jsc="ajax-form"
-      action="{{safe_route('marketing.promotion-position.banner.save',$promotionPosition->id)}}">
+<?php
+$unique_id = create_unique_id();
+?>
+<form class="content row" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+    action="{{ safe_route('marketing.promotion-position.banner.save', $promotionPosition->id) }}">
     @csrf
     <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
     <input type="hidden" name="backurl"
-           value="{{ safe_route('marketing.promotion-position.banner.list',$promotionPosition->id) }}">
-    <input type="hidden" name="promotion_position_id" value="{{$promotionPosition->id}}">
+        value="{{ safe_route('marketing.promotion-position.banner.list', $promotionPosition->id) }}">
+    <input type="hidden" name="promotion_position_id" value="{{ $promotionPosition->id }}">
+    <input type="hidden" name="unique_id" value="{{ $unique_id}}">
 
     @isset($bannerContent)
-        <input type="hidden" name="banner_content_id" value="{{$bannerContent->id}}">
+        <input type="hidden" name="banner_content_id" value="{{ $bannerContent->id }}">
     @endisset
-    @if($promotionPosition->is_image_type)
-        <div class="col-lg-6 col-12">
-            <div class="input-group">
-                <label
-                    style="min-width: auto">{!! isset($bannerContent->desktop_image_url) ? '<img style="height:60%" src="'.Storage::url($bannerContent->desktop_image_url).'" alt="'.$bannerContent->desktop_image_url.'" />' : 'تصویر دسکتاپ' !!}</label>
-                <label class="btn primary full position-relative">
-                    آپلود<span
-                        class="d-none d-sm-inline-flex">تصویر دسکتاپ</span>
-                    <input type="file" name="desktop_image"  class="file-image d-none">
-                </label>
-            </div>
-        </div>
-        <div class="col-lg-6 col-12">
-            <div class="input-group">
-                <label
-                    style="min-width: auto">{!! isset($bannerContent->mobile_image_url) ? '<img style="height:60%" src="'.Storage::url($bannerContent->mobile_image_url).'" alt="'.$bannerContent->mobile_image_url.'" />' : 'تصویر موبایل' !!}</label>
-                <label class="btn primary full position-relative">
-                    آپلود<span
-                        class="d-none d-sm-inline-flex">تصویر موبایل</span>
-                    <input type="file" name="mobile_image" class="file-image d-none">
-                </label>
-            </div>
+    @if ($promotionPosition->is_image_type)
+        <div class="col-lg-3 col-12">
+            @if(!isset($bannerContent))
+                <v-uploader :simple-uploader="true" uploader-text="بنر تصویری" uploader-class="mt-auto h-md" clear-media="0" collection-name="image"
+                            unique-id="{{ $unique_id }}">
+                </v-uploader>
+            @else
+                <v-uploader :simple-uploader="true" uploader-text="بنر تصویری" uploader-class="mt-auto h-md" clear-media="0" collection-name="image"
+                            entity-id="{{ $bannerContent->id }}"  entity-type="{{$bannerContent->getMorphClass()}}">
+                </v-uploader>
+            @endif
         </div>
     @endif
-    <div class="col-lg-12 col-12">
+    <div class="col-lg-9 col-12">
         <div class="input-group">
-            <label>لینک</label>
             <input type="text" class="ltr" name="link" value="{{ $bannerContent->link ?? '' }}">
+            <label class="ltr">Link:</label>
         </div>
     </div>
     <div class="col-lg-6 col-12">
         <div class="input-group">
-            <label>عنوان</label>
+            <label>عنوان اسلاید</label>
             <input type="text" name="title" value="{{ $bannerContent->title ?? '' }}">
         </div>
     </div>
@@ -65,7 +54,8 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label>تاریخ شروع نمایش</label>
-            <input type="text" class="datepicker ltr" name="starts_at" value="{{ $bannerContent->starts_at ?? '' }}">
+            <input type="text" class="datepicker ltr" name="starts_at"
+                value="{{ $bannerContent->starts_at ?? '' }}">
         </div>
     </div>
     <div class="col-lg-6 col-12">
@@ -84,17 +74,17 @@
         <div class="input-group">
             <label>زمان نمایش شمارنده اتمام (به ساعت) </label>
             <input type="number" name="display_time_counter_hours"
-                   value="{{ $bannerContent->display_time_counter_hours ?? '0' }}">
+                value="{{ $bannerContent->display_time_counter_hours ?? '0' }}">
         </div>
     </div>
-    @if($promotionPosition->is_html_type)
+    @if ($promotionPosition->is_html_type)
         <div class="col-lg-4 col-12">
             <div class="input-group">
                 <label for="parent">پترن پس زمینه</label>
                 <select name="container" class="select2">
-                    @for($i = 1;$i<=20;$i++)
-                        <option
-                            value="{{ $i }}" {{ $promotionPosition?->bg_pattern == $i ? 'selected' : '' }}>
+                    @for ($i = 1; $i <= 20; $i++)
+                        <option value="{{ $i }}"
+                            {{ $promotionPosition?->bg_pattern == $i ? 'selected' : '' }}>
                             پترن {{ $i }}</option>
                     @endfor
                 </select>
@@ -109,10 +99,9 @@
     @endif
     <div class="col-12 col-sm-12 me-auto d-flex align-items-center justify-content-around">
         <label>
-            <input type="hidden" name="is_active" value="0"/>
-            <input class="switch" type="checkbox"
-                   value="1"
-                   name="is_active" {{ isset($bannerContent) && $bannerContent->is_active ? 'checked' : '' }}>
+            <input type="hidden" name="is_active" value="0" />
+            <input class="switch" type="checkbox" value="1" name="is_active"
+                {{ isset($bannerContent) && $bannerContent->is_active ? 'checked' : '' }}>
             فعال
         </label>
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره
@@ -121,5 +110,5 @@
     </div>
 </form>
 @section('footer')
-    @include('Script::date-picker')
+    @include('Script::vue-uploader')
 @endsection

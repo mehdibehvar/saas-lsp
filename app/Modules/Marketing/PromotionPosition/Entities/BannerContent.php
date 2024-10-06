@@ -6,14 +6,16 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class BannerContent extends BaseModel
+class BannerContent extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment,InteractsWithCoreMedia;
 
     protected $table = 'marketing_banner_contents';
 
@@ -54,14 +56,13 @@ class BannerContent extends BaseModel
     {
         return $this->belongsTo(PromotionPosition::class, 'promotion_position_id');
     }
-
-    public function getDesktopImageAttribute(): array
+    public function getImageAttribute(): array
     {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::DESKTOP_IMAGE, MediaTransformTypeEnum::IMAGE);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 
-    public function getMobileImageAttribute(): array
+    public function getModuleName(): string
     {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::MOBILE_IMAGE, MediaTransformTypeEnum::IMAGE);
+        return 'marketing';
     }
 }

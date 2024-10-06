@@ -10,8 +10,6 @@ class CreateOrUpdateBannerContentValidator extends EntityValidator
     {
         return [
             'promotion_position_id' => 'required|exists:marketing_promotion_positions,id',
-            'desktop_image_url' => 'nullable|url',
-            'mobile_image_url' => 'nullable|url',
             'link' => 'nullable|url',
             'title' => 'nullable|string',
             'subtitle' => 'nullable|string',
@@ -22,6 +20,7 @@ class CreateOrUpdateBannerContentValidator extends EntityValidator
             'display_time_counter_hours' => 'nullable|integer',
             'sort_order' => 'required|integer',
             'is_active' => 'required|boolean',
+            'unique_id' => 'string|size:32'
         ];
     }
 }

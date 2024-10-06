@@ -2,15 +2,15 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Modules\Marketing\PromotionPosition\Enums\PromotionPositionBannerType;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
 class PromotionPosition extends BaseModel
 {
-    use HasFactory;
 
     protected $table = 'marketing_promotion_positions';
 
@@ -21,14 +21,13 @@ class PromotionPosition extends BaseModel
         return $this->hasMany(BannerContent::class);
     }
 
-    public function getIsImageTypeAttribute()
+    public function getIsImageTypeAttribute(): bool
     {
         return $this->attributes['banner_type'] == PromotionPositionBannerType::Image->value;
     }
 
-    public function getIsHtmlTypeAttribute()
+    public function getIsHtmlTypeAttribute(): bool
     {
         return $this->attributes['banner_type'] == PromotionPositionBannerType::Html->value;
     }
-
 }
