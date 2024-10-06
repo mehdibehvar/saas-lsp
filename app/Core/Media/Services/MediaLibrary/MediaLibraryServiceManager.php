@@ -43,13 +43,13 @@ use App\Core\Media\Jobs\UploadToStreamServiceJob;
 use App\Core\Media\Repositories\FileModelRepository;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Utilities\MediaFile;
+use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Media\Utilities\MimeTypeManager;
 use App\Core\Media\ValueObjects\Contracts\MediaCollectionValueObjectContract;
 use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
@@ -59,10 +59,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
-use Symfony\Component\HttpFoundation\Response;
 
 class MediaLibraryServiceManager implements MediaService
 {
+    private MediaTimeLogger $mediaTimeLoggerService;
     public function __construct(
         private readonly FileModelRepository $fileModelRepository,
         private readonly UserRepository      $userRepository
@@ -79,19 +79,26 @@ class MediaLibraryServiceManager implements MediaService
      */
     public function store(StoreMediaDTO $DTO): MediaValueObjectContract
     {
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+        $this->mediaTimeLoggerService = MediaTimeLogger::getInstance($realModel);
+        $this->mediaTimeLoggerService->start('store_process');
         $this->runValidations($DTO->getFile(), $DTO->getFile()->getMimeType(), $DTO->getCollectionName());
-        $media = DB::transaction(function () use ($DTO) {
-            $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+        $media = DB::transaction(function () use ($DTO, $realModel) {
+            $this->mediaTimeLoggerService->addLog('MimeType', $DTO->getFile()->getMimeType());
+            $this->mediaTimeLoggerService->addLog('Size', byte_to_readable($DTO->getFile()->getSize()));
 
             if ($DTO->getClearMedia()) {
+                $this->mediaTimeLoggerService->start('clear_collection_media');
                 $DTO->getCollectionName()
                     ? $realModel->clearMediaCollection($DTO->getCollectionName())
                     : $this->clearAll(new ClearAllMediaDTO(
                     entityType: $DTO->getEntityType(),
                     entityId: $DTO->getEntityId()
                 ));
+                $this->mediaTimeLoggerService->finish('clear_collection_media');
             }
 
+            $this->mediaTimeLoggerService->start('add_file_to_model');
             $media = $this->addFileToModel(new AddFileToModelDTO(
                 file: $DTO->getFile(),
                 entity: $realModel,
@@ -100,6 +107,7 @@ class MediaLibraryServiceManager implements MediaService
                 collectionName: $DTO->getCollectionName(),
                 status: $DTO->getStatus()
             ));
+            $this->mediaTimeLoggerService->finish('add_file_to_model');
 
             if (
                 $DTO->getUploadStream()
@@ -112,13 +120,13 @@ class MediaLibraryServiceManager implements MediaService
 
             return $media;
         });
+        $this->mediaTimeLoggerService->finish('store_process');
 
-        return $this->show($media->uuid);
-//        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
-//            entityType: $DTO->getEntityType(),
-//            entityId: $DTO->getEntityId(),
-//            collectionName: $DTO->getCollectionName()
-//        ));
+        $this->mediaTimeLoggerService->start('show_media');
+        $mediaRecord = $this->show($media->uuid);
+        $this->mediaTimeLoggerService->finish('show_media');
+        $this->mediaTimeLoggerService->log();
+        return $mediaRecord;
     }
 
     /**
@@ -455,10 +463,19 @@ class MediaLibraryServiceManager implements MediaService
                 $collectionName = $DTO->getCollectionName();
             }
 
-            $media = $DTO->getEntity()?->addMedia($DTO->getFile())
-                ->withCustomProperties($metaData)
-                ->toMediaCollection($collectionName);
+            $this->mediaTimeLoggerService->start('create-file-addr-object');
+            $media = $DTO->getEntity()?->addMedia($DTO->getFile());
+            $this->mediaTimeLoggerService->finish('create-file-addr-object');
+            $this->mediaTimeLoggerService->start('add-custom-properties-to-object');
+            $media = $media->withCustomProperties($metaData);
+            $this->mediaTimeLoggerService->finish('add-custom-properties-to-object');
+            $this->mediaTimeLoggerService->start('save-and-upload-to-disk');
+            $media = $media->toMediaCollection($collectionName);
+            $this->mediaTimeLoggerService->finish('save-and-upload-to-disk');
+//                ->withCustomProperties($metaData)
+//                ->toMediaCollection($collectionName);
 
+            $this->mediaTimeLoggerService->start('update_media_other_columns');
             $this->cacheToRemove($media, $DTO->getFile());
 
             $media->update([
@@ -469,6 +486,7 @@ class MediaLibraryServiceManager implements MediaService
                 'path' => $media->getPath(),
                 'user_id' => Auth::id(),
             ]);
+            $this->mediaTimeLoggerService->finish('update_media_other_columns');
 
             return $media;
         }

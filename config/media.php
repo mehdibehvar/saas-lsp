@@ -5,6 +5,7 @@ return [
 
     'memory_limit' => env('MEDIA_MEMORY_LIMIT', '512M'),
     'max_execution_time' => env('MEDIA_MAX_EXECUTION_TIME', '600'),
+    'time_logger_enable' => env('MEDIA_TIME_LOGGER_ENABLE', false),
 
     'mime_types' => [
         'documents' => [

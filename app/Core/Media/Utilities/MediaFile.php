@@ -28,6 +28,8 @@ class MediaFile
             $file = new File($file);
         }
         $mimeType = mime_content_type($file->getRealPath());
+        $mediaTimeLogger = MediaTimeLogger::getInstance();
+        $mediaTimeLogger->start('MediaFile::getVideoMetaDataFromUrlUsingFFPROBE');
         $fileData = self::getFileMetaDataByGetId3($file);
         if (str_starts_with($mimeType, 'video') && $fileData['duration'] === 0) {
             $fileData = self::getVideoMetaDataFromUrlUsingFFPROBE($file->getRealPath());
@@ -35,6 +37,7 @@ class MediaFile
         elseif (str_starts_with($mimeType, 'audio') && $fileData['duration'] === 0) {
             $fileData = self::getAudioMetaDataFromUrlUsingFFPROBE($file->getRealPath());
         }
+        $mediaTimeLogger->finish('MediaFile::getVideoMetaDataFromUrlUsingFFPROBE');
 
         return [
             'width' => (int) $fileData['width'] ?? 0,
