@@ -4,7 +4,7 @@
             <div class="content px-0">
                 <i class="separator si-send-2-r"></i>
                 <div class="list-col">
-                    <span class="title lg fa-number">{{ $stats['total'] }} کلیک</span>
+                    <span class="title lg fa-number">{{ $linkDetails['clicks'] }} کلیک</span>
                 </div>
                 <div class="list-col flex-grow-1 align-items-start ltr">
                     <span class="subtitle">

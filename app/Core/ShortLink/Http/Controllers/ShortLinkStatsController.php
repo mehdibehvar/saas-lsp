@@ -15,22 +15,26 @@ class ShortLinkStatsController
     {
     }
 
+    /**
+     * @throws ShortenerExceptions
+     */
     public function stats(ShortLink $shortLink)
-    {
-        try {
-            $stats = $this->shortenerService->getStatistics(
-                $shortLink->provider_id,
-                new StatisticsParams(now()->subDays(30), now())
+        {
+            try {
+                $stats = $this->shortenerService->getStatistics(
+                    $shortLink->provider_id,
+                    new StatisticsParams(now()->subDays(90), now())
+                );
+            } catch (ShortenerExceptions $e) {
+                abort(Response::HTTP_FORBIDDEN, $e->getMessage());
+            }
+
+            $clicksChart = (resolve(ShortLinkStatsTransformer::class,['resource' => $stats]))->transform();
+            $linkDetails = $this->shortenerService->getLinkDetails($shortLink->provider_id);
+
+            return view(
+                'modules.core.short-link.stats',
+                compact('shortLink', 'stats', 'clicksChart','linkDetails')
             );
-        } catch (ShortenerExceptions $e) {
-            abort(Response::HTTP_FORBIDDEN, $e->getMessage());
         }
-
-        $clicksChart = (resolve(ShortLinkStatsTransformer::class,['resource' => $stats]))->transform();
-
-        return view(
-            'modules.core.short-link.stats',
-            compact('shortLink', 'stats', 'clicksChart')
-        );
-    }
 }
