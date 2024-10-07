@@ -250,9 +250,11 @@ class MenuService
                 'module'    => 'lms',
                 'sub_menus' => [
                     [
-                        'icon'       => 'si-video-queue-r',
-                        'title'      => 'محصولات',
-                        'url'        => safe_route('lms.product.list'),
+                        'icon'  => 'si-video-queue-r',
+                        'title' => 'محصولات',
+                        'url'   => safe_route('lms.product.list', [
+                            'type' => '2',
+                        ]),
                         'module'     => 'product',
                         'min_access' => RoleLevel::Supervisor,
                     ],
@@ -473,7 +475,9 @@ class MenuService
                     [
                         'title' => 'کدهای پیامکی',
                         'icon'  => 'si-email-r',
-                        'url'   => safe_route('core.notify.sms-code-config'),
+                        'url'   => safe_route('core.notify.sms-code-config', [
+                            'menu' => 'marketing',
+                        ]),
                         'module'     => 'bpms',
                         'min_access' => RoleLevel::Author,
                     ],
@@ -538,16 +542,20 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
-                        'title'      => 'پرداخت‌ها',
-                        'icon'       => 'si-cash-r',
-                        'url'        => safe_route('salesflow.payment.list'),
+                        'title' => 'پرداخت‌ها',
+                        'icon'  => 'si-cash-r',
+                        'url'   => safe_route('salesflow.payment.list', [
+                            'menu' => 'accounting',
+                        ]),
                         'module'     => 'payment',
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
-                        'title'      => 'درگاه‌ها',
-                        'icon'       => 'si-arrow-swap-r',
-                        'url'        => safe_route('salesflow.gateway.list'),
+                        'title' => 'درگاه‌ها',
+                        'icon'  => 'si-arrow-swap-r',
+                        'url'   => safe_route('salesflow.gateway.list', [
+                            'menu' => 'accounting',
+                        ]),
                         'module'     => 'payment',
                         'min_access' => RoleLevel::Reader,
                     ],
@@ -702,6 +710,7 @@ class MenuService
                         'icon'  => 'si-phone-r',
                         'url'   => safe_route('bpms.workflow.toScreen', [
                             'type' => 'sale',
+                            'menu' => 'crm',
                         ]),
                         'module'     => 'bpms',
                         'min_access' => RoleLevel::Reader,
@@ -737,45 +746,45 @@ class MenuService
                 ],
             ],
             [
-              'title' => 'هوش مصنوعی',
-              'module' => 'bpms',
-              'sub_menus' => [
-                  [
-                      'title' => 'چت',
-                      'icon'  => 'si-comments-2-r',
-                      'url'   => '#',
-                      'module'     => 'gift',
-                      'min_access' => RoleLevel::Reader,
-                  ],
-                  [
-                      'title' => 'تولید محتوا',
-                      'icon'  => 'si-file-text-r',
-                      'url'   => '#',
-                      'module'     => 'gift',
-                      'min_access' => RoleLevel::Reader,
-                  ],
-                  [
-                      'title' => 'تصویر سازی',
-                      'icon'  => 'si-box-r',
-                      'url'   => '#',
-                      'module'     => 'gift',
-                      'min_access' => RoleLevel::Reader,
-                  ],
-                  [
-                      'title' => 'صوت به متن',
-                      'icon'  => 'si-mic-r',
-                      'url'   => '#',
-                      'module'     => 'gift',
-                      'min_access' => RoleLevel::Reader,
-                  ],
-                  [
-                      'title' => 'تنظیمات',
-                      'icon'  => 'si-gear-2-r',
-                      'url'   => '#',
-                      'module'     => 'gift',
-                      'min_access' => RoleLevel::Reader,
-                  ],
-              ],
+                'title'     => 'هوش مصنوعی',
+                'module'    => 'bpms',
+                'sub_menus' => [
+                    [
+                        'title'      => 'چت',
+                        'icon'       => 'si-comments-2-r',
+                        'url'        => '#',
+                        'module'     => 'gift',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title'      => 'تولید محتوا',
+                        'icon'       => 'si-file-text-r',
+                        'url'        => '#',
+                        'module'     => 'gift',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title'      => 'تصویر سازی',
+                        'icon'       => 'si-box-r',
+                        'url'        => '#',
+                        'module'     => 'gift',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title'      => 'صوت به متن',
+                        'icon'       => 'si-mic-r',
+                        'url'        => '#',
+                        'module'     => 'gift',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
+                        'title'      => 'تنظیمات',
+                        'icon'       => 'si-gear-2-r',
+                        'url'        => '#',
+                        'module'     => 'gift',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                ],
             ],
             [
                 'title'     => 'گیمیفیکیشن',
@@ -918,9 +927,9 @@ class MenuService
                 'module'    => 'application',
                 'sub_menus' => [
                     [
-                        'title'      => 'تنظیمات',
-                        'icon'       => 'si-gear-2-r',
-                        'url'        => safe_route('core.setting', [
+                        'title' => 'تنظیمات',
+                        'icon'  => 'si-gear-2-r',
+                        'url'   => safe_route('core.setting', [
                             'module' => 'application',
                             'menu'   => 'application',
                         ]),
@@ -995,9 +1004,11 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     modules('switcher') ? [
-                        'title'      => 'سوییچر',
-                        'icon'       => 'si-server-r',
-                        'url'        => safe_route('core.switcher.index'),
+                        'title' => 'سوییچر',
+                        'icon'  => 'si-server-r',
+                        'url'   => safe_route('core.switcher.index', [
+                            'menu' => 'platform',
+                        ]),
                         'module'     => 'switcher',
                         'min_access' => RoleLevel::Supervisor,
                     ] : [],
@@ -1051,6 +1062,18 @@ class MenuService
 
             return $menu;
         });
+    }
+
+    public function isMenuActive(string $module): bool
+    {
+        if (request()->filled('menu')) {
+            return request()->menu === $module ?? false;
+        }
+        if (request()->filled('module')) {
+            return request()->module === $module ?? false;
+        }
+
+        return request()->segment(1) === $module;
     }
 
     private function isSubMenuActive(string $url): bool
