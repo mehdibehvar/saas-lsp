@@ -54,24 +54,24 @@ class MenuProcessor
     private function processMenus(): void
     {
         $filteredMenus = [];
-        $isExpand      = false;
-
+        $isMenuExpand  = false;
         foreach ($this->menus as $menu) {
             if (!isset($this->activeModules[$menu['module']])) {
                 continue;
             }
-            list($filteredSubMenus, $isMenuExpand) = $this->menuService->processSubMenus($menu['sub_menus'], $this->activeModules);
-            $isExpand                              = $isExpand || $isMenuExpand;
+            list($filteredSubMenus, $isSubMenuActive) = $this->menuService->processSubMenus($menu['sub_menus'], $this->activeModules);
+            $isMenuActive                             = $this->menuService->isMenuActive($menu['module']);
+            $isMenuExpand                             = $isMenuExpand || ($isMenuActive || $isSubMenuActive);
 
             if (!empty($filteredSubMenus)) {
                 $filteredMenus[] = array_merge($menu, [
                     'sub_menus'        => $filteredSubMenus,
-                    'is_menu_expanded' => $isMenuExpand,
+                    'is_menu_expanded' => $isMenuActive || $isSubMenuActive,
                 ]);
             }
         }
 
-        if (!$isExpand) {
+        if (!$isMenuExpand) {
             $filteredMenus = $this->menuService->expandDefaultMenu($filteredMenus, $this->activeModules);
         }
 
