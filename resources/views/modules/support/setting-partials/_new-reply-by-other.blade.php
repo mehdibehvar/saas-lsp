@@ -6,43 +6,43 @@
             <div class="content mt-auto">
                 <label>
                     <input type="checkbox" name="support_notifications[other_reply][send_to_owner]"
-                        {{ !empty($supportNotificationsOptions['other_reply']['send_to_owner']) ? 'checked' : '' }}>
+                        {{ !empty($settings['other_reply']['send_to_owner']) ? 'checked' : '' }}>
                     ارسال به صاحب تاپیک
                 </label>
             </div>
         </div>
         <div class="scroll">
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($supportNotificationsOptions['other_reply']['sms']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($settings['other_reply']['sms']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
                         <input type="checkbox" name="support_notifications[other_reply][sms]" class="switch"
-                            {{ !empty($supportNotificationsOptions['other_reply']['sms']) ? 'checked' : '' }}>
+                            {{ !empty($settings['other_reply']['sms']) ? 'checked' : '' }}>
                         پیامک
                     </label>
-                    @if(empty($supportNotificationsOptions['other_reply']['sms']))
+                    @if(empty($settings['other_reply']['sms']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <textarea name="support_notifications[other_reply][sms_content]" rows="3"
-                          placeholder="متن پیامک">{{ $supportNotificationsOptions['other_reply']['sms_content'] ?? '' }}</textarea>
+                          placeholder="متن پیامک">{{ $settings['other_reply']['sms_content'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($supportNotificationsOptions['other_reply']['email']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($settings['other_reply']['email']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
                         <input type="checkbox" class="switch" name="support_notifications[other_reply][email]"
-                            {{ !empty($supportNotificationsOptions['other_reply']['email']) ? 'checked' : '' }}>
+                            {{ !empty($settings['other_reply']['email']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
-                    @if(empty($supportNotificationsOptions['other_reply']['email']))
+                    @if(empty($settings['other_reply']['email']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <input type="text" name="support_notifications[other_reply][email_title]"
-                       placeholder="عنوان ایمیل" value="{{ $supportNotificationsOptions['other_reply']['email_title'] ?? '' }}">
+                       placeholder="عنوان ایمیل" value="{{ $settings['other_reply']['email_title'] ?? '' }}">
                 <textarea name="support_notifications[other_reply][email_content]" placeholder="متن ایمیل"
-                          rows="3">{{ $supportNotificationsOptions['other_reply']['email_content'] ?? '' }}</textarea>
+                          rows="3">{{ $settings['other_reply']['email_content'] ?? '' }}</textarea>
             </div>
         </div>
         <div class="footer">

@@ -1,4 +1,4 @@
-<div class="tab-content padding">
+<div class="tab-content padding active">
     <form class="ajax-form" method="post" action="{{ safe_route('core.setting.storeModuleSettings', $module) }}"
           data-jsc="ajax-form" data-after-success="refresh">
         @csrf

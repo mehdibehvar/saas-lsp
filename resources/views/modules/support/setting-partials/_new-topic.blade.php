@@ -6,15 +6,15 @@
             <div class="content mt-auto">
                 <label>
                     <input type="checkbox" name="support_notifications[topics][send_to_teachers]"
-                        {{ !empty($supportNotificationsOptions['topics']['send_to_teachers']) ? 'checked' : '' }}>
+                        {{ !empty($settings['topics']['send_to_teachers']) ? 'checked' : '' }}>
                     ارسال به مدرس اصلی
                 </label>
                 <span class="t-label">
                     <input type="checkbox" name="support_notifications[topics][send_to_mentors]"
-                        {{ !empty($supportNotificationsOptions['topics']['send_to_mentors']) ? 'checked' : '' }}>
+                        {{ !empty($settings['topics']['send_to_mentors']) ? 'checked' : '' }}>
                     <span>ارسال به</span>
                     <input class="sm" type="number" name="support_notifications[topics][mentor_count]"
-                           value="{{ $supportNotificationsOptions['topics']['mentor_count'] ?? '' }}"
+                           value="{{ $settings['topics']['mentor_count'] ?? '' }}"
                            style="width: 70px">
                     <span>منتور فعال</span>
                 </span>
@@ -22,36 +22,36 @@
         </div>
         <div class="scroll">
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($supportNotificationsOptions['topics']['sms']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($settings['topics']['sms']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
                         <input type="checkbox" name="support_notifications[topics][sms]" class="switch"
-                            {{ !empty($supportNotificationsOptions['topics']['sms']) ? 'checked' : '' }}>
+                            {{ !empty($settings['topics']['sms']) ? 'checked' : '' }}>
                         پیامک
                     </label>
-                    @if(empty($supportNotificationsOptions['topics']['sms']))
+                    @if(empty($settings['topics']['sms']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <textarea name="support_notifications[topics][sms_content]" rows="3"
-                          placeholder="متن پیامک">{{ $supportNotificationsOptions['topics']['sms_content'] ?? '' }}</textarea>
+                          placeholder="متن پیامک">{{ $settings['topics']['sms_content'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($supportNotificationsOptions['topics']['email']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($settings['topics']['email']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
                         <input type="checkbox" class="switch" name="support_notifications[topics][email]"
-                            {{ !empty($supportNotificationsOptions['topics']['email']) ? 'checked' : '' }}>
+                            {{ !empty($settings['topics']['email']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
-                    @if(empty($supportNotificationsOptions['topics']['email']))
+                    @if(empty($settings['topics']['email']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <input type="text" name="support_notifications[topics][email_title]"
-                       placeholder="عنوان ایمیل" value="{{ $supportNotificationsOptions['topics']['email_title'] ?? '' }}">
+                       placeholder="عنوان ایمیل" value="{{ $settings['topics']['email_title'] ?? '' }}">
                 <textarea name="support_notifications[topics][email_content]" placeholder="متن ایمیل"
-                          rows="3">{{ $supportNotificationsOptions['topics']['email_content'] ?? '' }}</textarea>
+                          rows="3">{{ $settings['topics']['email_content'] ?? '' }}</textarea>
             </div>
         </div>
         <div class="footer">
