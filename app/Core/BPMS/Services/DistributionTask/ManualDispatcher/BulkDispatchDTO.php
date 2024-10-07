@@ -27,6 +27,7 @@ class BulkDispatchDTO
         public array     $taskIds,
         public array     $owners,
         public DateRange $dateRange,
+        public bool $pinned = false,
     ) {
     }
 }

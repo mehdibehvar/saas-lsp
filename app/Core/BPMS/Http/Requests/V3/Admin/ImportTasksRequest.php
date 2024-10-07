@@ -33,6 +33,7 @@ class ImportTasksRequest extends BaseRequest
             'dispatcher_duration' => 'required|integer',
             'related_product'     => 'required|string',
             'verify'              => 'required|in:on',
+            'pinned'              => 'nullable|in:on',
         ];
     }
 

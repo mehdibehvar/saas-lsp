@@ -59,6 +59,10 @@
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">پیگیری کننده</div>
 
                         <div class="flex-row p-0 align-items-center">
+                            @if($task->pinned)
+                                <img src="{{ Vite::image('icons/pin.svg') }}" alt="Pinned" class="position-relative"
+                                     style="width: 12px;margin-bottom: -8px;margin-left: -15px;z-index: 999;">
+                            @endif
                             <img class="avatar" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
                                  src="{{ $task->owner?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}">
                             <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>

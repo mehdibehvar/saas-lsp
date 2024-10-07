@@ -49,6 +49,13 @@
                 <option value="720">توزیع در ۳۰ روز</option>
             </select>
 
+            <label>
+                <input type="checkbox" name="pinned">
+                <span>پین شدن تسک‌</span>
+                <i data-tooltip="در صورتی که تسک پین شود الگوریتم های توزیع و تداخل پیگیری، تسک را نمی توانند از فرد بگیرد"
+                   class="si-info text-secondary-70"></i>
+            </label>
+
         </div>
 
         <div class="footer justify-content-between">

@@ -14,7 +14,7 @@ $(function () {
     startLoading(targetParent, 'spinner-right');
     updateTarget.hide();
     const response = await request(method, url, json);
-    if (response.status) {
+    if (response.status === true || response.success || response.status === 200) {
       endLoading(targetParent, 'spinner-right');
       updateTarget.show();
       $('.tasks-number').text(response.data.result.count);

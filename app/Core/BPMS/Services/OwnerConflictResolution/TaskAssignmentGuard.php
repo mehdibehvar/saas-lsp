@@ -150,7 +150,7 @@ class TaskAssignmentGuard
 
     private function shouldAllowAssignment(TaskDTO $taskData): bool
     {
-        return null === $taskData->ownerId || !$this->activeFixCallConflict($taskData);
+        return null === $taskData->ownerId || !$this->activeFixCallConflict($taskData) || $this->isPinned($taskData);
     }
 
     private function getOwnerFinderResponse(TaskDTO $taskData): ?OwnerFinderResponse
@@ -158,5 +158,10 @@ class TaskAssignmentGuard
         return $this->ownerFinder->find(
             UserIdentifier::fromTaskData($taskData)
         );
+    }
+
+    private function isPinned(TaskDTO $taskData): bool
+    {
+        return $taskData->pinned;
     }
 }

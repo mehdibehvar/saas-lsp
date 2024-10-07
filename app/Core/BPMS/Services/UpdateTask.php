@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,6 +21,7 @@ use App\Core\BPMS\DTOs\TaskDTO;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Exceptions\InvalidOwnerException;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\TaskRepository;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -35,6 +36,7 @@ class UpdateTask
 
     /**
      * @throws \RuntimeException
+     * @throws InvalidOwnerException
      */
     public function execute(Task $task, TaskDTO $taskData): Task
     {
@@ -47,6 +49,11 @@ class UpdateTask
             event(new DuplicateTaskRequested($duplicatedTask, $taskData, $description));
 
             throw DuplicateTaskException::duplicated($duplicatedTask);
+        }
+
+        // Prevent the change of the owner
+        if ($taskData->ownerId !== $task->owner_id) {
+            throw InvalidOwnerException::cannotChangeOwner();
         }
 
         $task = TaskMapper::entityMap($task, $taskData);
