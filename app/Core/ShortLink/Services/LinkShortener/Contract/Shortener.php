@@ -17,6 +17,8 @@ interface Shortener
 
     public function delete(int $linkId, ?int $timeout = null): array;
 
+    public function details(int $linkId, ?int $timeout = null): array;
+
     public function getDomains(DomainParams $domainParams, ?int $timeout = null): array;
 
     public function getStatistics(int $linkId, StatisticsParams $statisticsParams, ?int $timeout = null): array;

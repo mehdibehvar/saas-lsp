@@ -44,7 +44,7 @@ class PostShowController
             ->search($request->get('s'))
             ->byStatus($request->get('status'))
             ->byType($request->get('type'))
-            ->byCategory($request->get('category'))
+            ->byCategory((int) $request->get('category'))
             ->with([
                 'comments:id,entity_id,entity_type',
                 'terms:id,name_fa',
@@ -53,13 +53,21 @@ class PostShowController
             ->latest()
             ->paginate()
         ;
-        $verifiedWithoutThumbnail = Post::query()
+
+        $WithoutThumbnailQuery = Post::query()
             ->where('status', '=', PostStatus::Verified)
             ->whereDoesntHave('media', static function ($query): void {
                 $query->where('collection_name', MediaCollectionEnum::IMAGE->value);
-            })->paginate()
+            })
         ;
-        $WithoutThumbnailCount = $verifiedWithoutThumbnail->total();
+        if ($request->filled('category')) {
+            $category = (int) $request->get('category');
+            $WithoutThumbnailQuery->whereHas('terms', static function ($query) use ($category): void {
+                $query->where('term_id', $category);
+            });
+        }
+        $verifiedWithoutThumbnail = $WithoutThumbnailQuery->paginate();
+        $WithoutThumbnailCount    = $verifiedWithoutThumbnail->total();
 
         if ($request->filled('status') && 'verified-without-thumbnail' === $request->get('status')) {
             $posts = $verifiedWithoutThumbnail;

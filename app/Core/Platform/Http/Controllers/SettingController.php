@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,12 @@ use App\Core\General\Utilities\DotEnvEditor;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
+use App\Core\Platform\Repositories\PlatformRepository;
+use App\Core\Platform\Repositories\SettingRepository;
+use App\Core\Platform\Services\TabService;
+use App\Core\Platform\Transformers\SettingTransformer;
 use App\Core\Platform\Validators\CreateSettingValidator;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\App;
@@ -34,18 +39,46 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SettingController extends Controller
 {
-    public function moduleSettings(Request $request, string $module)
+    public PlatformRepository $platformRepository;
+
+    public SettingRepository $settingRepository;
+
+    public SettingTransformer $settingTransformer;
+
+    public TabService $tabService;
+
+    public function __construct(
+        PlatformRepository $platformRepository,
+        SettingRepository $settingRepository,
+        SettingTransformer $settingTransformer,
+        TabService $tabService,
+    ) {
+        $this->platformRepository = $platformRepository;
+        $this->settingRepository  = $settingRepository;
+        $this->settingTransformer = $settingTransformer;
+        $this->tabService         = $tabService;
+    }
+
+    public function moduleSettings(string $module): View
     {
-        $settings = Setting::query()
+        $settings = $this->settingRepository
             ->where('module', $module)
             ->get()
         ;
-        $settings = $settings->groupBy('sub_module');
-        $modules  = Platform::query()->pluck('name_fa', 'slug')->toArray();
+        $modules = $this->platformRepository
+            ->pluck('name_fa', 'slug')
+            ->toArray()
+        ;
+
+        $tabs = $this->tabService
+            ->buildTabs($settings, $module, $modules)
+        ;
+
+        $transformedSettings = $this->settingTransformer->transform($settings, $tabs);
 
         return WebResponse::view(
             'modules.core.platform.setting.list',
-            compact('settings', 'modules', 'module')
+            compact('transformedSettings', 'modules', 'module', 'tabs')
         );
     }
 
@@ -80,13 +113,15 @@ class SettingController extends Controller
                 $value = $file?->url ? Storage::url($file->url) : null;
             }
             if ($param->type->isJson()) {
-                if (is_string($value)) {
+                if (\is_string($value)) {
                     $value = json_decode($value);
                 }
                 $value = json_encode($value, JSON_UNESCAPED_UNICODE);
             }
 
-            Setting::query()->where('key', $key)->update(['value' => $value]);
+            Setting::query()->where('key', $key)->update([
+                'value' => $value,
+            ]);
         }
         $dotEnv->write($envSettings);
         Setting::forgetCache();

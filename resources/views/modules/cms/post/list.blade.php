@@ -61,8 +61,9 @@
                                 <span>({{ $postsCount['verified'] ?? '۰' }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'verified-without-thumbnail') current
-                               @endif" href="{{ request()->fullUrlWithQuery(['status' => 'verified-without-thumbnail']) }}">
-                                 تایید شده بدون تامبنیل
+                               @endif"
+                               href="{{ request()->fullUrlWithQuery(['status' => 'verified-without-thumbnail']) }}">
+                                تایید شده بدون تامبنیل
                                 <span>({{ $postsCount['withoutThumbnail'] ?? '۰' }})</span>
                             </a>
                             <a class="fa-number @if(request()->get('status') == 'published') current
@@ -82,12 +83,12 @@
                             </a>
                         </div>
                     </div>
-                    <form action="{{ request()->fullUrl() }}" method="get"
+                    <form id="category-filter" action="{{ request()->fullUrl() }}" method="get"
                           class="col-4 d-flex flex-row me-auto justify-content-end">
                         <input type="hidden" name="status" value="{{ request()->get('status') }}">
                         <input type="hidden" name="s" value="{{ request()->get('s') }}">
                         <input type="hidden" name="type" value="{{ request()->get('type') }}">
-                        <div class="col-8">
+                        <div class="col-8" style="width:240px">
                             <select name="category" class="sm select2">
                                 <option value="">همه دسته‌ها</option>
                                 @relativeInclude('partials._categories-filter', [
@@ -95,9 +96,6 @@
                                 'allCategories' => $categories
                                 ])
                             </select>
-                        </div>
-                        <div class="col-2">
-                            <button class="w-100 btn-outline-danger me-2">صافی</button>
                         </div>
                     </form>
                 </div>
@@ -146,4 +144,15 @@
     @include('Script::date-picker')
     @include('Script::vue-template')
     <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
+    <script>
+        // submit category filter form on change
+        document.addEventListener('DOMContentLoaded', function () {
+            const categorySelect = document.querySelector('select[name="category"]');
+            if (categorySelect) {
+                $(categorySelect).on('change.select2', function () {
+                    document.getElementById('category-filter').submit();
+                });
+            }
+        });
+    </script>
 @endsection
