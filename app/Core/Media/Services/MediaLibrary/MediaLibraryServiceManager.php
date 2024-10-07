@@ -242,6 +242,10 @@ class MediaLibraryServiceManager implements MediaService
 
             $this->runValidations($DTO->getFile(), $DTO->getFile()->getMimeType(), $DTO->getCollectionName());
             $fileModel = $this->firstOrCreateFileModel($DTO->getUniqueId());
+            $this->mediaTimeLoggerService = MediaTimeLogger::getInstance($fileModel);
+            $this->mediaTimeLoggerService->start('store_process');
+            $this->mediaTimeLoggerService->addLog('MimeType', $DTO->getFile()->getMimeType());
+            $this->mediaTimeLoggerService->addLog('Size', byte_to_readable($DTO->getFile()->getSize()));
 
             return $this->addFileToModel(new AddFileToModelDTO(
                 file: $DTO->getFile(),
@@ -252,8 +256,14 @@ class MediaLibraryServiceManager implements MediaService
                 status: $DTO->getStatus()
             ));
         });
+        $this->mediaTimeLoggerService->finish('store_process');
 
-        return $this->show($media->uuid);
+        $this->mediaTimeLoggerService->start('show_media');
+
+        $mediaRecord = $this->show($media->uuid);
+        $this->mediaTimeLoggerService->finish('show_media');
+        $this->mediaTimeLoggerService->log();
+        return $mediaRecord;
 
 //        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
 //            entityType: $fileModel->getTable(),
