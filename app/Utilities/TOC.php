@@ -1,100 +1,182 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Utilities;
 
-use DOMDocument;
-use DOMElement;
-use DOMNodeList;
-use DOMXPath;
-
 /**
- * Table of Contents utility class.
+ * Generates a table of contents from HTML content.
  */
 class TOC
 {
-    private DOMDocument $dom;
-    private DOMXPath $xpath;
+    /**
+     * @var array stores the extracted headings from the HTML
+     */
+    private array $headings = [];
 
-    public function generate(string $text): array
+    /**
+     * @var array the final table of contents structure
+     */
+    private array $toc = [];
+
+    /**
+     * @var array stack to manage the current position in the TOC structure
+     */
+    private array $stack = [];
+
+    /**
+     * @var int the level of the previous heading processed
+     */
+    private int $prevLevel = 0;
+
+    /**
+     * Generates the table of contents from the provided HTML string.
+     *
+     * @param string $html the HTML content to parse
+     *
+     * @return array the generated table of contents
+     */
+    public function generate(string $html): array
     {
-        if (empty($text)) {
-            return [];
-        }
-        $this->initializeDom($text);
-        $headings = $this->getHeadings();
-        return $this->buildTableOfContents($headings);
+        $this->extractHeadings($html);
+        $this->buildTOCStructure();
+
+        return $this->toc;
     }
 
-    private function initializeDom(string $text): void
+    /**
+     * Extracts headings from the HTML content.
+     *
+     * @param string $html the HTML content to parse
+     */
+    private function extractHeadings(string $html): void
     {
-        $this->dom = new DOMDocument();
-        libxml_use_internal_errors(true);
-        $this->dom->loadHTML(mb_convert_encoding($text, 'HTML-ENTITIES', 'UTF-8'));
-        libxml_clear_errors();
-        $this->xpath = new DOMXPath($this->dom);
+        preg_match_all('/<h([1-6])[^>]*>(.*?)<\/h[1-6]>/i', $html, $matches, PREG_SET_ORDER);
+        $this->headings = $matches;
     }
 
-    private function getHeadings(): DOMNodeList
+    /**
+     * Builds the table of contents structure from the extracted headings.
+     */
+    private function buildTOCStructure(): void
     {
-        return $this->xpath->query('//h1|//h2|//h3|//h4|//h5|//h6');
-    }
-
-    private function buildTableOfContents(DOMNodeList $headings): array
-    {
-        $toc = [];
-        $stack = [&$toc];
-        $previousLevel = 0;
-
-        foreach ($headings as $heading) {
+        $this->initializeStack();
+        foreach ($this->headings as $heading) {
             $level = $this->getHeadingLevel($heading);
-            $content = $this->getHeadingContent($heading);
-            $item = $this->createTocItem($content, $heading->nodeName);
-
-            $this->addItemToToc($item, $level, $stack, $previousLevel);
-            $previousLevel = $level;
-        }
-
-        return $toc;
-    }
-
-    private function getHeadingLevel(DOMElement $heading): int
-    {
-        return (int) substr($heading->nodeName, 1);
-    }
-
-    private function getHeadingContent(DOMElement $heading): string
-    {
-        return trim($heading->textContent);
-    }
-
-    private function createTocItem(string $content, string $tagName): array
-    {
-        return ['title' => $content, $tagName => []];
-    }
-
-    private function addItemToToc(array $item, int $level, array &$stack, int &$previousLevel): void
-    {
-        if ($level > $previousLevel) {
-            $this->addChildItem($item, $stack);
-        } else {
-            $this->addSiblingItem($item, $level, $stack, $previousLevel);
+            $item  = $this->createTOCItem($heading, $level);
+            $this->addItemToStructure($item, $level);
         }
     }
 
-    private function addChildItem(array $item, array &$stack): void
+    /**
+     * Initializes the stack and previous level for TOC building.
+     */
+    private function initializeStack(): void
     {
-        $parent = &$stack[count($stack) - 1];
-        $parent[array_key_first($item)][] = $item;
-        $stack[] = &$parent[array_key_first($item)][count($parent[array_key_first($item)]) - 1];
+        $this->stack     = [&$this->toc];
+        $this->prevLevel = 0;
     }
 
-    private function addSiblingItem(array $item, int $level, array &$stack, int &$previousLevel): void
+    /**
+     * Gets the level of the heading.
+     *
+     * @param array $heading the heading match from regex
+     *
+     * @return int the level of the heading
+     */
+    private function getHeadingLevel(array $heading): int
     {
-        while ($level <= $previousLevel) {
-            array_pop($stack);
-            $previousLevel--;
+        return (int) $heading[1];
+    }
+
+    /**
+     * Creates a TOC item from the heading.
+     *
+     * @param array $heading the heading match from regex
+     * @param int   $level   the level of the heading
+     *
+     * @return array the TOC item
+     */
+    private function createTOCItem(array $heading, int $level): array
+    {
+        return [
+            'head'     => 'h' . $level,
+            'title'    => $this->cleanTitle($heading[2]),
+            'children' => [],
+        ];
+    }
+
+    /**
+     * Cleans the title by stripping HTML tags.
+     *
+     * @param string $title the title to clean
+     *
+     * @return string the cleaned title
+     */
+    private function cleanTitle(string $title): string
+    {
+        return strip_tags($title);
+    }
+
+    /**
+     * Adds an item to the TOC structure.
+     *
+     * @param array $item  the TOC item to add
+     * @param int   $level the level of the heading
+     */
+    private function addItemToStructure(array $item, int $level): void
+    {
+        $this->adjustStackForNewLevel($level);
+        $this->appendItemToCurrentLevel($item);
+        $this->updateStackAndPrevLevel($item, $level);
+    }
+
+    /**
+     * Adjusts the stack for the new heading level.
+     *
+     * @param int $level the level of the heading
+     */
+    private function adjustStackForNewLevel(int $level): void
+    {
+        while ($level <= $this->prevLevel && \count($this->stack) > 1) {
+            array_pop($this->stack);
+            --$this->prevLevel;
         }
-        $this->addChildItem($item, $stack);
     }
 
+    /**
+     * Appends the item to the current level in the TOC structure.
+     *
+     * @param array $item the TOC item to append
+     */
+    private function appendItemToCurrentLevel(array $item): void
+    {
+        $currentLevel   = &$this->stack[\count($this->stack) - 1];
+        $currentLevel[] = $item;
+    }
+
+    /**
+     * Updates the stack and previous level after adding an item.
+     *
+     * @param array $item  the TOC item added
+     * @param int   $level the level of the heading
+     */
+    private function updateStackAndPrevLevel(array $item, int $level): void
+    {
+        $this->stack[]   = &$this->stack[\count($this->stack) - 1][\count($this->stack[\count($this->stack) - 1]) - 1]['children'];
+        $this->prevLevel = $level;
+    }
 }
