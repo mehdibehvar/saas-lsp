@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Brand\Services;
 
-use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Brand\DTOs\BrandUpdateOrCreateDTO;
 use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Exceptions\Business\BrandApplicationException;
@@ -33,8 +32,7 @@ class BrandService
     public function __construct(
         private BrandUpdateOrCreateDTO $brandServiceDTO,
         private BrandRepository $brandRepository,
-        private BrandContactInfoRepository $contactInfoRepo,
-        private AttachmentRepository $attachmentRepository
+        private BrandContactInfoRepository $contactInfoRepo
     ) {
     }
 

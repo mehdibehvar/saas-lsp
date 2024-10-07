@@ -19,13 +19,16 @@ namespace App\Modules\Portfolio\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Attribute\Entities\Attribute;
-use App\Core\Attribute\Entities\Attribute as AttributeEntity;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Brand\Entities\Brand;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -56,6 +59,7 @@ class Portfolio extends BaseModel implements HasCoreMedia
     use HasTerm;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use AppendsAttributesToArray;
 
     public $table = 'portfolio_projects';
 
@@ -67,6 +71,14 @@ class Portfolio extends BaseModel implements HasCoreMedia
         'status'           => PortfolioStatus::class,
         'progress_percent' => 'int',
     ];
+
+    public function getAppendToArray(): array
+    {
+        return [
+            'thumbnail',
+            'video',
+        ];
+    }
 
     public function brand(): BelongsTo
     {
@@ -80,4 +92,13 @@ class Portfolio extends BaseModel implements HasCoreMedia
         ])->wherePivot('template', AttributeTemplate::Attribute->value);
     }
 
+    public function getThumbnailAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
+    }
+
+    public function getVideoAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
+    }
 }

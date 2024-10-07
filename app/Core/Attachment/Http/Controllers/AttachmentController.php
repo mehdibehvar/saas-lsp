@@ -26,23 +26,6 @@ use Illuminate\Http\Request;
 
 class AttachmentController
 {
-    public function list(Request $request)
-    {
-        $attachments = (new AttachmentFilter())
-            ->search($request->get('s'))
-            ->type($request->get('type'))
-            ->latest()
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
-
-        return WebResponse::view('modules.core.file-manager.list', compact('attachments'));
-    }
-
-    public function edit(Attachment $attachment)
-    {
-        return WebResponse::view('modules.core.file-manager.edit', compact('attachment'));
-    }
-
     public function createOrUpdate(Request $request, Attachment $attachment)
     {
         $attachmentValidator = AttachmentValidator::validateOrFail($request->all());

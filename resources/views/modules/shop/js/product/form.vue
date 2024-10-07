@@ -10,6 +10,7 @@ import SuggestedProducts from './components/SuggestedProducts.vue';
 import ConfirmDialog from 'primevue/confirmdialog';
 import { useConfirm } from 'primevue/useconfirm';
 import ImageGallery from './components/ImageGallery.vue';
+import Uploader from '@/components/vue/uploader/GeneralUploader.vue';
 import Cookies from 'js-cookie';
 import { ref, onMounted, defineComponent } from 'vue';
 import axios from 'axios';
@@ -34,6 +35,8 @@ const props = defineProps({
   statuses: Array,
   productId: Number,
   uniqueId: String,
+    entityType: String,
+    entityId: Number,
 });
 const confirm = useConfirm();
 const authToken = ref('');
@@ -62,11 +65,13 @@ const fields = ref({
   recommended_products: [],
   variants: [],
   additives: [],
+    unique_id: '',
 });
 
 const variantModalRef = ref(null);
 
 onMounted(async () => {
+    fields.value.unique_id = props.uniqueId;
   authToken.value = Cookies.get('token');
   if (props.actionForm === 'update') {
     isLoading.value = true;
@@ -467,19 +472,40 @@ const updateShortDescription = (newDescription) => {
                   @editVariant="handleEditVariant"
                   @createVariant="handleCreateVariant"
                 />
-                <ImageGallery
-                  :galleryImage="fields.gallery_images"
-                  :uploadPercent="uploadPercent"
-                  @selectPrimaryImage="handleSelectPrimaryImage"
-                  @deleteImage="handleDeleteImage"
-                  @uploadImage="handleUploadImage"
-                />
+<!--                <ImageGallery-->
+<!--                  :galleryImage="fields.gallery_images"-->
+<!--                  :uploadPercent="uploadPercent"-->
+<!--                  @selectPrimaryImage="handleSelectPrimaryImage"-->
+<!--                  @deleteImage="handleDeleteImage"-->
+<!--                  @uploadImage="handleUploadImage"-->
+<!--                />-->
                 <SuggestedProducts
                   @addRecommendProduct="handleAddRecProduct"
                   @deleteRecommendProduct="handleDeleteRecommendProduct"
                   :categoryId="fields.category.id"
                   :recProducts="fields.recommended_products"
                 />
+                  <hr class="seperator">
+                  <label class="my-2 fw-700">گالری</label>
+                  <Uploader
+                      v-if="actionForm === 'create'"
+                      user-interface="gallery"
+                      clear-media="0"
+                      uploader-text="آپلود تصویر/ویدیو جدید"
+                      :has-gallerylistrow="true"
+                      collection-name="images"
+                      :unique-id="uniqueId"
+                  />
+                  <Uploader
+                      v-if="actionForm !== 'create'"
+                      user-interface="gallery"
+                      clear-media="0"
+                      uploader-text="آپلود تصویر/ویدیو جدید"
+                      :has-gallerylistrow="true"
+                      :entity-type="entityType"
+                      collection-name="images"
+                      :entity-id="entityId"
+                  />
               </div>
             </div>
           </div>
@@ -501,6 +527,42 @@ const updateShortDescription = (newDescription) => {
           <label class="title flex-shrink-0" v-else>
             دسته بندی : {{ fields.category.name_fa }}</label
           >
+        </section>
+        <section class="collapse">
+          <div class="header">
+            <span class="title">تصویر اصلی:</span>
+            <span
+              class="btn-circle sm si-chevron-up-r me-auto collapse-btn transparent"
+              onclick="toggleClass(this, 'closest.collapse', 'collapsed')"
+            ></span>
+          </div>
+          <div class="content collapse-content padding-x padding-bottom">
+            <div class="row">
+              <div class="col-12">
+                  <Uploader
+                      v-if="actionForm === 'create'"
+                      uploader-text="تصویر شاخص"
+                      :simple-uploader="true"
+                      :has-preview="true"
+                      clear-media="0"
+                      collection-name="image"
+                      :show-downLoad-btn="true"
+                      :unique-id="uniqueId"
+                  />
+                  <Uploader
+                      v-if="actionForm !== 'create'"
+                      uploader-text="تصویر شاخص"
+                      :simple-uploader="true"
+                      :has-preview="true"
+                      clear-media="0"
+                      :entity-type="entityType"
+                      collection-name="image"
+                      :show-downLoad-btn="true"
+                      :entity-id="entityId"
+                  />
+              </div>
+            </div>
+          </div>
         </section>
         <section class="collapse">
           <div class="header">

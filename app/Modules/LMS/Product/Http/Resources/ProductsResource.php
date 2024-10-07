@@ -17,6 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Http\Resources\UserResourceCollection;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Marketing\Campaign\Services\CampaignService;
@@ -46,12 +49,6 @@ class ProductsResource extends JsonResource
         }
 
         $meta = $this->meta;
-        $meta['banner_url']['url'] = $this->banner_url;
-        $meta['banner_url']['title'] = $this->banner_url_title;
-        $meta['intro_video']['url'] = $this->intro_video;
-        $meta['intro_video']['title'] = $this->intro_video_title;
-        $meta['icon_multi_color'] = $this->icon_multi_color;
-        $meta['icon_single_color'] = $this->icon_single_color;
 
         unset($meta['media_id']);
 
@@ -103,14 +100,18 @@ class ProductsResource extends JsonResource
             'category'                => $this->category,
             'terms'                   => $this->terms,
             'color'                   => $this->color,
-            'icon_multi_color'        => $this->icon_multi_color,
-            'icon_single_color'       => $this->icon_single_color,
+            'icon_multi_color'        => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE),
+            'icon_single_color'       => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
+//            'icon_multi_color'        => $this->icon_multi_color,
+//            'icon_single_color'       => $this->icon_single_color,
             'main_teacher'            => null !== $this->main_teacher ? (new UserResourceCollection($this->main_teacher)) : [],
             'videos_feedbacks_emojis' => config('product.videos_feedbacks_emojis'),
             'campaign_data' => $campaignData,
-            'banner_url' => $this->banner_url,
+//            'banner_url' => $this->banner_url,
             'custom_landing' => $this->custom_landing,
+            'intro_video' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO),
+            'banner' => MediaTransformUtility::handle($this->resource,MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE),
+            'catalogue' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::DOCUMENT),
         ];
     }
-
 }

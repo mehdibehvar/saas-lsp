@@ -694,3 +694,34 @@ if (!function_exists('create_unique_id')) {
         return Str::random(32);
     }
 }
+
+if (! function_exists('get_media_url')) {
+    function get_media_url(
+        array $media,
+        string $defaultMedia = '',
+        \App\Core\Media\Enums\MediaConversionEnum $conversion = \App\Core\Media\Enums\MediaConversionEnum::ORIGINAL
+    ): string
+    {
+        return \App\Core\Media\Utilities\MediaParser::getMediaUrl(new \App\Core\Media\DTOs\MediaParserUrlDTO(
+            media: $media,
+            defaultMedia: $defaultMedia,
+            conversion: $conversion
+        ));
+    }
+}
+
+if (! function_exists('get_media_title')) {
+    function get_media_title(
+        array $media
+    ): string
+    {
+        return \App\Core\Media\Utilities\MediaParser::getMediaTitle($media);
+    }
+}
+
+if (! function_exists('get_default_media')) {
+    function get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum $mediaCollection): string
+    {
+        return \App\Core\Media\Utilities\MediaDefaultReplacement::getDefaultMedia($mediaCollection);
+    }
+}

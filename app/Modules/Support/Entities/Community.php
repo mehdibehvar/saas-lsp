@@ -3,15 +3,19 @@
 namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
+use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Support\Database\Factories\CommunityFactory;
 use Illuminate\Database\Eloquent\Builder;
-use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -36,13 +40,18 @@ use Illuminate\Support\Carbon;
  */
 class Community extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes, HasFactory, HasAttachment, InteractsWithCoreMedia;
+    use SoftDeletes, HasFactory, HasAttachment, InteractsWithCoreMedia, AppendsAttributesToArray;
 
     protected $table = 'support_communities';
 
     protected $guarded = ['id'];
 
     protected $casts = ['is_active' => 'boolean'];
+
+    public function getAppendToArray(): array
+    {
+        return ['icon'];
+    }
 
     protected static function newFactory()
     {
@@ -79,6 +88,10 @@ class Community extends BaseModel implements HasCoreMedia
             ->withCount('topics');
     }
 
+    public function getIconAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
+    }
 //    public function getModuleName(): string
 //    {
 //        return 'support';

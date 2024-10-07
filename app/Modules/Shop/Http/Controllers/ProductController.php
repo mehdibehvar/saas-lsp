@@ -49,7 +49,7 @@ class ProductController extends Controller
             ->byCategory($request)
             ->byHasInventory($request)
             ->whereNotIn('id', $request->get('nti'))
-            ->with(['category', 'variants', 'images.attachment'])
+            ->with(['category', 'variants', 'media'])
             ->withCount('cartItemsPaid')
             ->latest()
             ->paginate();
@@ -89,7 +89,7 @@ class ProductController extends Controller
             $product->update($productDTO->getUpdateData());
         }
         ProductUtility::syncAttributes($product, $request);
-        ProductUtility::syncImages($product, $request);
+//        ProductUtility::syncImages($product, $request);
         ProductUtility::syncVariants($product, $request);
         ProductUtility::syncAdditives($product, $request);
         ProductUtility::syncRecommendedProducts($product, $request);
@@ -108,16 +108,6 @@ class ProductController extends Controller
         $product->delete();
 
         return JsonResponse::success('محصول با موفقیت حذف شد.');
-    }
-
-    public function images(Request $request)
-    {
-        $attachment = Attachment::createOrUpdate($request->get('file'));
-
-        return JsonResponse::success('تصویر با موفقیت ذخیره شد.', [
-            'attachment' => $attachment,
-            'is_main' => false,
-        ]);
     }
 
     public function getForSelect(Request $request)

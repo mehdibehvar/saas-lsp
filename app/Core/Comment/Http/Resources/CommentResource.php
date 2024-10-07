@@ -2,10 +2,11 @@
 
 namespace App\Core\Comment\Http\Resources;
 
-use App\Core\User\Utilities\AvatarUtility;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Vite;
 
 class CommentResource extends JsonResource
 {
@@ -22,7 +23,8 @@ class CommentResource extends JsonResource
                 'show' => true,
                 'value' => $this->meta['rate'] ?? null,
             ],
-            'avatar_url' => $this->userAvatarUrl(),
+//            'avatar_url' => $this->userAvatarUrl(),
+            'avatar' => $this->user ? MediaTransformUtility::handle($this->user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE) : [],
             'from_support' => $this->fromSupport(),
             'children' => CommentResource::collection($this->children),
             'created_at_in_persian' => $this->createdAtInPersian,
@@ -32,10 +34,5 @@ class CommentResource extends JsonResource
     private function fromSupport(): bool
     {
         return !is_null($this?->user?->employee);
-    }
-
-    private function userAvatarUrl(): string
-    {
-        return !is_null($this->user) ? AvatarUtility::user($this->user) : Vite::asset('resources/assets/img/gravatar.jpeg');
     }
 }

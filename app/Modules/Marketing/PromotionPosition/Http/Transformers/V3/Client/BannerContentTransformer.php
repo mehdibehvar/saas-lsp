@@ -2,20 +2,23 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class BannerContentTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'position',
-		'desktopImage',
-		'mobileImage',
-		'attachments',
+        'media'
 	];
+
+    protected array $additionalFields = [
+        'desktop_image',
+        'mobile_image',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
@@ -45,25 +48,21 @@ class BannerContentTransformer extends BaseTransformer
         return $this->item($position, new PromotionPositionTransformer($this->request), 'position');
     }
 
-    public function includeDesktopImage(BannerContent $bannerContent): Item
+    public function addDesktopImage(BannerContent $bannerContent): array
     {
-        $desktopImage = $bannerContent->desktopImage;
-
-        return $this->item($desktopImage, new AttachmentTransformer($this->request), 'desktopImage');
+        return $bannerContent->desktop_image;
     }
 
-    public function includeMobileImage(BannerContent $bannerContent): Item
+    public function addMobileImage(BannerContent $bannerContent): array
     {
-        $mobileImage = $bannerContent->mobileImage;
-
-        return $this->item($mobileImage, new AttachmentTransformer($this->request), 'mobileImage');
+        return $bannerContent->mobile_image;
     }
 
-    public function includeAttachments(BannerContent $bannerContent): Collection
+    public function includeMedia(BannerContent $bannerContent): Collection
     {
-        $attachments = $bannerContent->attachments;
+        $media = $bannerContent->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

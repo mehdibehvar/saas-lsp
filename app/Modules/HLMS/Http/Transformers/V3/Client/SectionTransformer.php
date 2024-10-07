@@ -2,15 +2,13 @@
 
 namespace App\Modules\HLMS\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\HLMS\Entities\Section;
-use App\Modules\HLMS\Http\Transformers\V3\Client\LessonTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\HLMS\Http\Transformers\V3\Client\UserSectionTransformer;
 use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class SectionTransformer extends BaseTransformer
 {
@@ -19,7 +17,7 @@ class SectionTransformer extends BaseTransformer
 		'creator',
 		'userSections',
 		'quizzes',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -83,11 +81,11 @@ class SectionTransformer extends BaseTransformer
         return $this->collection($quizzes, new QuizTransformer($this->request), 'quizzes');
     }
 
-    public function includeAttachments(Section $section): Collection
+    public function includeMedia(Section $section): Collection
     {
-        $attachments = $section->attachments;
+        $medias = $section->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($medias, new MediaTransformer($this->request), 'medias');
     }
 
 }

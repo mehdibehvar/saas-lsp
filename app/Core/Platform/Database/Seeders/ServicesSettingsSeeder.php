@@ -510,6 +510,26 @@ class ServicesSettingsSeeder extends Seeder
         ]);
 
         Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::DESKTOP_IMAGE->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود عکس دسکتاپ',
+            'value' => json_encode($imageMimeTypes),
+        ]);
+
+        Setting::query()->firstOrCreate([
+            'key' => 'media_collection_mime_types_' . MediaCollectionEnum::MOBILE_IMAGE->value,
+            'module' => 'media',
+            'hidden' => 1,
+        ], [
+            'type' => SettingType::Json,
+            'title' => 'نوع فایل های مجاز برای آپلود عکس موبایل',
+            'value' => json_encode($imageMimeTypes),
+        ]);
+
+        Setting::query()->firstOrCreate([
             'key' => 'media_collection_mime_types_' . MediaCollectionEnum::ICON->value,
             'module' => 'media',
             'hidden' => 1,

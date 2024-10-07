@@ -2,23 +2,26 @@
 
 namespace App\Modules\Support\Entities;
 
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use Illuminate\Support\Carbon;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Builder;
-use App\Core\Attachment\Entities\Attachment;
-use App\Modules\Support\Events\ReplyCreated;
-use App\Core\Attachment\Traits\HasAttachment;
-use App\Modules\Support\Events\TopicVerified;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Core\General\Services\Like\Casts\LikesLogCast;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Support\Database\Factories\ReplyFactory;
+use App\Modules\Support\Events\ReplyCreated;
+use App\Modules\Support\Events\TopicVerified;
 use App\Modules\Support\Exceptions\ReplyVerificationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -38,7 +41,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
  */
 class Reply extends BaseModel implements HasCoreMedia
 {
-    use HasAttachment, HasFactory, InteractsWithCoreMedia;
+    use HasAttachment, HasFactory, InteractsWithCoreMedia, AppendsAttributesToArray;
 
     public const MAX_HOURS_TO_EDIT = 24;
 
@@ -49,6 +52,13 @@ class Reply extends BaseModel implements HasCoreMedia
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];
+
+    public function getAppendToArray(): array
+    {
+        return [
+            'attachment'
+        ];
+    }
 
     public static function new(Topic $topic, User $replier, string $content, ?Attachment $attachment = null): Reply
     {
@@ -142,6 +152,10 @@ class Reply extends BaseModel implements HasCoreMedia
         return true;
     }
 
+    protected function getAttachmentAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::SUPPORT);
+    }
 
     protected function content(): Attribute
     {

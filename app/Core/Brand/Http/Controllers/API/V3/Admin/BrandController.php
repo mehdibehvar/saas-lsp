@@ -17,7 +17,6 @@ declare(strict_types=1);
 
 namespace App\Core\Brand\Http\Controllers\API\V3\Admin;
 
-use App\Core\Attachment\Repositories\AttachmentRepository;
 use App\Core\Brand\DTOs\BrandUpdateOrCreateDTO;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandStoreRequest;
 use App\Core\Brand\Http\Requests\V3\Admin\BrandUpdateRequest;
@@ -37,8 +36,7 @@ class BrandController extends BaseAdminAPIController
     public function __construct(
         private BrandRepository            $brandRepository,
         private BrandTransformer           $brandTransformer,
-        private BrandContactInfoRepository $contactInfoRepo,
-        private AttachmentRepository       $attachmentRepository,
+        private BrandContactInfoRepository $contactInfoRepo
     ) {
         parent::__construct($this->brandRepository, $this->brandTransformer);
     }
@@ -77,7 +75,7 @@ class BrandController extends BaseAdminAPIController
         try {
             DB::beginTransaction();
 
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
             $brandService->setUserId(Auth::id());
             $model = $brandService->save();
 
@@ -101,7 +99,7 @@ class BrandController extends BaseAdminAPIController
         try {
             DB::beginTransaction();
 
-            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo, $this->attachmentRepository);
+            $brandService = new BrandService($brandServiceDto, $this->brandRepository, $this->contactInfoRepo);
             $brandService->setUserId(Auth::id());
             $model = $brandService->save();
 

@@ -37,7 +37,7 @@ class CalendarController
             ->between('deadline', $request->get('start'), $request->get('end'))
             ->with([
                 'terms:id,name_fa',
-                'user:id,display_name,email,avatar_url',
+                'user:id,display_name,email',
                 'user'
             ])
             ->orderByDesc('deadline')

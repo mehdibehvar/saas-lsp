@@ -11,7 +11,7 @@
                 <span class="title md">{{ $topic->title }}</span>
                 <small class="subtitle">
                     <img class="avatar sm d-none d-sm-inline" title="{{ $topic['creator']['full_name'] }}"
-                         src="{{ $topic['creator']['avatar_url'] }}">
+                         src="{{ $topic['creator']['avatar_image_url'] }}">
                     {{ $topic['creator']['full_name'] }}
                 </small>
 
@@ -21,12 +21,12 @@
         @if($topic['resolved_by'] != null)
             <span class="subtitle d-none d-lg-flex" title="حل شده توسط {{ $topic['resolver']['full_name'] }}">
             حل شده توسط {{ $topic['resolver']['full_name'] }}<img class="avatar sm left"
-                                    src="{{ $topic['resolver']['avatar_url'] }}" title="{{ $topic['resolver']['full_name'] }}">
+                                    src="{{ $topic['resolver']['avatar_image_url'] }}" title="{{ $topic['resolver']['full_name'] }}">
         </span>
         @elseif($topic['lastReplier'] != null)
             <span class="subtitle d-none d-lg-flex" title="آخرین پاسخ توسط {{ $topic['lastReplier']?->full_name }}">
             آخرین پاسخ توسط {{ $topic['lastReplier']?->full_name }}
-                <img class="avatar sm left" src="{{ $topic['lastReplier']->avatar_url }}" title="{{ $topic['lastReplier']?->full_name }}">
+                <img class="avatar sm left" src="{{ $topic['lastReplier']->avatar_image_url }}" title="{{ $topic['lastReplier']?->full_name }}">
         </span>
 
 

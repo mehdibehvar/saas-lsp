@@ -2,11 +2,11 @@
 
 namespace App\Modules\Support\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Community;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class CommunityTransformer extends BaseTransformer
 {
@@ -14,7 +14,7 @@ class CommunityTransformer extends BaseTransformer
 		'topics',
 		'parent',
 		'children',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -65,11 +65,11 @@ class CommunityTransformer extends BaseTransformer
         return $this->collection($children, new CommunityTransformer($this->request), 'children');
     }
 
-    public function includeAttachments(Community $community): Collection
+    public function includeMedia(Community $community): Collection
     {
-        $attachments = $community->attachments;
+        $media = $community->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

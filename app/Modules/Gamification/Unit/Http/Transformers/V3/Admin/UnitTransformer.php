@@ -2,18 +2,16 @@
 
 namespace App\Modules\Gamification\Unit\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Unit\Entities\Unit;
-use App\Modules\Gamification\Unit\Http\Transformers\V3\Admin\UserUnitTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class UnitTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'userUnits',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -58,11 +56,11 @@ class UnitTransformer extends BaseTransformer
 
         return $this->collection($userUnits, new UserUnitTransformer($this->request), 'userUnits');
     }
-    public function includeAttachments(Unit $unit): Collection
+
+    public function includeMedia(Unit $unit): Collection
     {
-        $attachments = $unit->attachments;
+        $media = $unit->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
-
 }

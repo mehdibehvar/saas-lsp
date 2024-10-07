@@ -17,8 +17,10 @@ declare(strict_types=1);
 
 namespace App\Modules\CMS\Http\Resources\API\V1;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
-use App\Core\User\Utilities\AvatarUtility;
 use App\Utilities\TOC;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -50,15 +52,17 @@ class PostResource extends JsonResource
                 'rates'         => $this->rates,
                 'attachments'   => $this->postAttachments,
                 'related_posts' => $this->related_posts,
-                'thumbnail'     => $this->main_thumbnail,
                 'toc_menus'     => (new TOC())->generate(do_shortcode($this->content)),
+//                'thumbnail' => $this->main_thumbnail
+                'thumbnail' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE),
             ]
         );
     }
 
     private function author(): User
     {
-        $this->user->avatar_url = AvatarUtility::user($this->user);
+//        $this->user->avatar_url = AvatarUtility::user($this->user);
+        $this->user->avatar = MediaTransformUtility::handle($this->user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
 
         return $this->user;
     }

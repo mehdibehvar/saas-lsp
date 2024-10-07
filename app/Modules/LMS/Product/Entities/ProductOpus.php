@@ -19,6 +19,10 @@ namespace App\Modules\LMS\Product\Entities;
 
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\LMS\Product\Enums\ProductOpus as ProductOpusEnum;
@@ -26,11 +30,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ProductOpus extends BaseModel
+class ProductOpus extends BaseModel implements HasCoreMedia
 {
     use HasAttachment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
 
     public $table      = 'lms_product_opuses';
     protected $guarded = ['id'];
@@ -43,14 +48,14 @@ class ProductOpus extends BaseModel
         return $this->belongsTo(Product::class, 'lms_product_id', 'id');
     }
 
-    public function mediaFile(): BelongsTo
+    public function getMediaFileAttribute(): array
     {
-        return $this->belongsTo(Attachment::class, 'media_file_id', 'id');
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ATTACHMENT);
     }
 
-    public function sourceFile(): BelongsTo
+    public function getSourceFileAttribute(): array
     {
-        return $this->belongsTo(Attachment::class, 'source_file_id', 'id');
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 
     public function user(): BelongsTo

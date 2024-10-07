@@ -36,7 +36,7 @@
                                href="{{ $course->payload['calendar_url'] }}">دانلود</a>
                         </div>
 
-                        <div id="benner-container">
+                        <div id="banner-container">
                             <img class="mt-3 radius-3" height="100"
                                  src="{{ $course->payload['calendar_url'] }}" alt="">
                         </div>

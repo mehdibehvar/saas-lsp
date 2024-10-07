@@ -19,11 +19,14 @@ namespace App\Modules\Shop\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
-use App\Core\GalleryImage\Entities\GalleryImage;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\Term;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
@@ -36,7 +39,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Product extends BaseModel implements HasCoreMedia
 {
-    use SoftDeletes, InteractsWithCoreMedia;
+    use SoftDeletes, InteractsWithCoreMedia, AppendsAttributesToArray;
 
     protected $table = 'shop_products';
 
@@ -44,34 +47,21 @@ class Product extends BaseModel implements HasCoreMedia
 
     protected $perPage = 20;
 
-
-    protected $appends = [
-        'main_image',
-    ];
+    public function getAppendToArray(): array
+    {
+        return [
+            'main_image',
+        ];
+    }
 
     public function scopeOnSale($query)
     {
         return $query->where('status', ProductStatus::OnSale->value);
     }
 
-    public function getMainImageAttribute()
+    public function getMainImageAttribute(): array
     {
-        return $this->images()->where('is_main', true)->first();
-    }
-
-    public function galleryImages()
-    {
-        return $this->morphMany(GalleryImage::class, 'entity');
-    }
-
-    public function images()
-    {
-        return $this->morphMany(GalleryImage::class, 'entity');
-    }
-
-    public function otherImages()
-    {
-        return $this->images()->where('is_main', false);
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 
     public function category()

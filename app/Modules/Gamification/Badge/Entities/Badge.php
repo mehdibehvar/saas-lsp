@@ -2,6 +2,8 @@
 
 namespace App\Modules\Gamification\Badge\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
@@ -25,9 +27,9 @@ use Illuminate\Support\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class Badge extends BaseModel
+class Badge extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment, InteractsWithCoreMedia;
 
     protected $table = 'gamification_badges';
 

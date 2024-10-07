@@ -2,20 +2,19 @@
 
 namespace App\Modules\OKB\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Modules\OKB\Http\Transformers\V3\Admin\OKBTopicTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class OKBReplyTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'replier',
 		'topic',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -51,17 +50,19 @@ class OKBReplyTransformer extends BaseTransformer
 
         return $this->item($replier, new UserTransformer($this->request), 'replier');
     }
-    public function includeTopic(OKBReply $oKBReply): Item
+
+    public function includeTopic(OKBReply $oKBReply): Item
     {
         $topic = $oKBReply->topic;
 
         return $this->item($topic, new OKBTopicTransformer($this->request), 'topic');
     }
-    public function includeAttachments(OKBReply $oKBReply): Collection
-    {
-        $attachments = $oKBReply->attachments;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+    public function includeMedia(OKBReply $oKBReply): Collection
+    {
+        $media = $oKBReply->media;
+
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

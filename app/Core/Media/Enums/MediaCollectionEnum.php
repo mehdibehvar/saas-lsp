@@ -21,6 +21,8 @@ enum MediaCollectionEnum: string
 {
     case IMAGES              = 'images';
     case IMAGE               = 'image';
+    case DESKTOP_IMAGE       = 'desktop_image';
+    case MOBILE_IMAGE        = 'mobile_image';
     case LOGO                = 'logo';
     case BANNER              = 'banner';
     case AVATAR              = 'avatar';
@@ -52,6 +54,14 @@ enum MediaCollectionEnum: string
             self::IMAGE->value,
             self::LOGO->value,
             self::BANNER->value,
+        ];
+    }
+
+    public static function getStreamableCollections(): array
+    {
+        return [
+            self::VIDEO->value,
+            self::VIDEOS->value
         ];
     }
 }

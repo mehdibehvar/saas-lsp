@@ -2,19 +2,25 @@
 
 namespace App\Modules\Organization\Entities;
 
-use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use Illuminate\Support\Carbon;
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Core\Attachment\Traits\HasAttachment;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
+use App\Models\Traits\AppendsAttributesToArray;
+use App\Modules\Organization\Database\Factories\OrganizationFactory;
 use App\Modules\Organization\Enums\OrganizationSize;
 use App\Modules\Organization\Enums\OrganizationType;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Modules\Organization\Database\Factories\OrganizationFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * @property-read int $id
@@ -41,9 +47,9 @@ use App\Modules\Organization\Database\Factories\OrganizationFactory;
  * @property-read  MorphTo $users
  * @property-read  HasMany $resources
  */
-class Organization extends BaseModel
+class Organization extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment, SoftDeletes;
+    use HasFactory, HasAttachment, SoftDeletes, InteractsWithCoreMedia, AppendsAttributesToArray;
 
     protected $table = 'org_organizations';
 
@@ -54,6 +60,13 @@ class Organization extends BaseModel
         'size' => OrganizationSize::class,
         'type' => OrganizationType::class,
     ];
+
+    public function getAppendToArray(): array
+    {
+        return [
+            'logo'
+        ];
+    }
 
     protected static function newFactory()
     {
@@ -78,5 +91,10 @@ class Organization extends BaseModel
     public function users(): MorphToMany
     {
         return $this->morphedByMany(User::class, 'entity', 'org_organization_resources');
+    }
+
+    public function getLogoAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::LOGO, MediaTransformTypeEnum::IMAGE);
     }
 }

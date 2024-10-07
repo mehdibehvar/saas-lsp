@@ -57,7 +57,7 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
 
     public function getUser(): array
     {
-        if (!$this->getMedia()->user) {
+        if (!$this->getMedia()->relationLoaded('user')) {
             return [];
         }
 

@@ -65,7 +65,7 @@ const searchRecommendProduct = (event) => {
         <div>
           <img
             width="50"
-            :src="product.main_image?.attachment?.full_url"
+            :src="product.main_image?.url"
             alt=""
           />
         </div>

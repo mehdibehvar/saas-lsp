@@ -30,10 +30,8 @@ Route::prefix('cms/post')->name('cms.post.')->group(static function (): void {
     Route::delete('{post}/delete', [PostController::class, 'delete'])->name('delete');
     Route::put('{post}/update', [PostUpdateController::class, 'update'])->name('update');
     Route::put('{post}/featured', [PostUpdateController::class, 'featuredPost'])->name('featured');
-    Route::put('{post}/upload-media', [PostUpdateController::class, 'uploadMedia'])->name('upload.media');
     Route::put('{post}/partial-update', [PostUpdateController::class, 'partialUpdate'])->name('partial.update');
     Route::put('{post}/move-to-trash', [PostUpdateController::class, 'moveToTrash'])->name('move-to-trash');
-    Route::put('{attachment}/update-media-status', [PostUpdateController::class, 'updateMediaStatus'])->name('update.media.status');
 });
 
 Route::prefix('cms/hook')->name('cms.hook.')->group(static function (): void {

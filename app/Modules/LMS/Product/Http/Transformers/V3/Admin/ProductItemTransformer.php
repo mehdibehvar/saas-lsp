@@ -2,6 +2,7 @@
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -10,7 +11,6 @@ use App\Modules\LMS\QC\Http\Transformers\V3\Admin\NoteTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\TopicTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Admin\ReviewTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Admin\EnrollmentLogTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class ProductItemTransformer extends BaseTransformer
 {
@@ -27,7 +27,7 @@ class ProductItemTransformer extends BaseTransformer
 		'rootItem',
 		'children',
 		'publishedChildren',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -150,11 +150,11 @@ class ProductItemTransformer extends BaseTransformer
         return $this->collection($publishedChildren, new ProductItemTransformer($this->request), 'publishedChildren');
     }
 
-    public function includeAttachments(ProductItem $productItem): Collection
+    public function includeMedia(ProductItem $productItem): Collection
     {
-        $attachments = $productItem->attachments;
+        $media = $productItem->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

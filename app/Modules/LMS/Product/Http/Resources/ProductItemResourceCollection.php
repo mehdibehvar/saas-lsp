@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,6 +19,10 @@ namespace App\Modules\LMS\Product\Http\Resources;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Http\Transformers\V3\Client\VideoTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
@@ -27,58 +31,50 @@ class ProductItemResourceCollection extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'                      => $this->id,
-            'root_item'               => $this->root_item,
-            'parent_id'               => $this->parent_id,
-            'product_id'              => $this->product_id,
-            'type'                    => $this->type,
-            'type_en'                 => strtolower($this->type->name),
-            'type_fa'                 => $this->type->toPersian(),
-            'title'                   => $this->title,
-            'description'             => $this->description,
-            'is_demo'                 => $this->is_demo,
-            'is_wrapper'              => $this->is_wrapper,
-            'payload'                 => $this->payload,
-            'order'                   => $this->order,
-            'creator_id'              => $this->creator_id,
-            'published_at'            => $this->published_at,
-            'scheduled_for'           => $this->scheduled_for,
-            'deleted_at'              => $this->deleted_at,
-            'created_at'              => $this->created_at,
-            'updated_at'              => $this->updated_at,
-            'is_published'            => $this->is_published,
-            'items_count'             => $this->published_children_count,
+            'id' => $this->id,
+            'root_item' => $this->root_item,
+            'parent_id' => $this->parent_id,
+            'product_id' => $this->product_id,
+            'type' => $this->type,
+            'type_en' => strtolower($this->type->name),
+            'type_fa' => $this->type->toPersian(),
+            'title' => $this->title,
+            'description' => $this->description,
+            'is_demo' => $this->is_demo,
+            'is_wrapper' => $this->is_wrapper,
+            'payload' => $this->payload,
+            'order' => $this->order,
+            'creator_id' => $this->creator_id,
+            'published_at' => $this->published_at,
+            'scheduled_for' => $this->scheduled_for,
+            'deleted_at' => $this->deleted_at,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'is_published' => $this->is_published,
+            'items_count' => $this->published_children_count,
             'attachment_duration_sum' => $this->attachment_duration_sum,
-            'main_video'              => $this->getMainVideo(),
-            'other_attachments'       => $this->getAttachmentsWithout(MediaCollectionEnum::VIDEO->value, MediaCollectionEnum::IMAGE->value),
-            'watch_item_link'         => route('course.item', [$this->product->slug, $this->parent_id, $this->id]),
-            'locked'                  => $this->locked,
+            'main_video' => $this->transformMainVideo(),
+            'other_attachments' => $this->transformOtherAttachments(MediaCollectionEnum::VIDEO->value, MediaCollectionEnum::IMAGE->value),
+            'watch_item_link' => route('course.item', [$this->product->slug, $this->parent_id, $this->id]),
+            'locked' => $this->locked,
         ];
     }
 
-    private function getMainVideo(): array
+    private function transformMainVideo(): array
     {
-        $mainVideo = $this->getFirstMedia(MediaCollectionEnum::VIDEO->value);
-        if (!$mainVideo) {
-            return [];
-        }
-
-        return [
-            'title'     => $mainVideo->title,
-            'full_url'  => $mainVideo->getFullUrl(),
-            'stream_id' => $mainVideo->stream_id,
-            'duration'  => isset($mainVideo->meta['duration']) ? $mainVideo->meta['duration'] : 0,
-        ];
+        return MediaTransformUtility::handle($this->resource, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 
-    private function getAttachmentsWithout(string ...$type): array
+    private function transformOtherAttachments(string ...$type): array
     {
         $otherMedia = $this->media->whereNotIn('collection_name', $type);
 
-        $otherMedia->map(function ($media) {
-            $media->full_url = $media->getFullUrl();
+        $mediaTransformer = resolve(MediaTransformer::class);
+
+        $transformedMedia = $otherMedia->map(function ($media) use ($mediaTransformer) {
+            return $mediaTransformer->transform($media);
         });
 
-        return $otherMedia->toArray();
+        return $transformedMedia->toArray();
     }
 }

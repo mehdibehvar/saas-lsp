@@ -18,9 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\Media\ValueObjects;
 
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\ValueObjects\Contracts\MediaConversionValueObjectContract;
 use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
+use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryConversionValueObject;
 use Illuminate\Support\Collection;
 
 abstract class AbstractMediaValueObject implements MediaValueObjectContract
@@ -39,7 +41,6 @@ abstract class AbstractMediaValueObject implements MediaValueObjectContract
     {
         $array = [
             'id' => $this->getId(),
-            //            'filename' => $this->getFilename(),
             'collection_name' => $this->getCollectionName(),
             'url'             => $this->getUrl(),
             'mime_type'       => $this->getMimeType(),
@@ -54,13 +55,17 @@ abstract class AbstractMediaValueObject implements MediaValueObjectContract
             'meta_data'       => $this->getMetaData()->toArray(),
         ];
 
-        if ($this->getMedia()->hasGeneratedConversion(MediaConversionEnum::MEDIUM_THUMBNAIL->value)) {
-            $array['medium_thumbnail'] = $this->getMediumThumbnail()->toArray();
+        if (!in_array($this->getCollectionName(), MediaCollectionEnum::getImageConversionableCollections())) {
+            return $array;
         }
 
-        if ($this->getMedia()->hasGeneratedConversion(MediaConversionEnum::SMALL_THUMBNAIL->value)) {
-            $array['small_thumbnail'] = $this->getSmallThumbnail()->toArray();
-        }
+        $array['medium_thumbnail'] = $this->getMedia()->hasGeneratedConversion(MediaConversionEnum::MEDIUM_THUMBNAIL->value)
+            ? $this->getMediumThumbnail()->toArray()
+            : $this->getDefaultConversionThumbnail()->toArray();
+
+        $array['small_thumbnail'] = $this->getMedia()->hasGeneratedConversion(MediaConversionEnum::SMALL_THUMBNAIL->value)
+            ? $this->getSmallThumbnail()->toArray()
+            : $this->getDefaultConversionThumbnail()->toArray();
 
         return $array;
     }
@@ -84,5 +89,14 @@ abstract class AbstractMediaValueObject implements MediaValueObjectContract
         }
 
         return $collection;
+    }
+
+    private function getDefaultConversionThumbnail(): MediaConversionValueObjectContract
+    {
+        return new MediaLibraryConversionValueObject(
+            url: $this->getUrl(),
+            width: $this->getMetaData()->getOriginalWidth(),
+            height: $this->getMetaData()->getOriginalHeight()
+        );
     }
 }

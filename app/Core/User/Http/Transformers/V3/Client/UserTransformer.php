@@ -2,10 +2,13 @@
 
 namespace App\Core\User\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\Bank\Http\Transformers\V3\Client\BankAccountTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
 use App\Core\Location\Http\Transformers\V3\Client\AddressTransformer;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use League\Fractal\Resource\Item;
 use App\Modules\Calendar\Http\Transformers\V3\Client\OccasionTransformer;
@@ -27,6 +30,7 @@ class UserTransformer extends BaseTransformer
 {
     protected array $additionalFields = [
         'full_name',
+        'avatar',
     ];
 
     protected array $blackListFields = [
@@ -64,7 +68,7 @@ class UserTransformer extends BaseTransformer
         'conversations',
         'messages',
         'replies',
-        'attachments',
+        'media',
         'tasksToFollow',
         'tasks',
     ];
@@ -199,11 +203,11 @@ class UserTransformer extends BaseTransformer
         return $this->collection($replies, new ReplyTransformer($this->request), 'replies');
     }
 
-    public function includeAttachments(User $user): Collection
+    public function includeMedia(User $user): Collection
     {
-        $attachments = $user->attachments;
+        $media = $user->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function includeTasksToFollow(User $user): Collection
@@ -223,5 +227,10 @@ class UserTransformer extends BaseTransformer
     public function addFullName(User $user): ?string
     {
         return $user->full_name;
+    }
+
+    public function addAvatar(User $user): array|Collection
+    {
+        return MediaTransformUtility::handle($user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
     }
 }

@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Product\Entities\ProductOpus;
 use App\Transformers\BaseTransformer;
@@ -28,8 +27,11 @@ class ProductOpusTransform extends BaseTransformer
     protected array $defaultIncludes = [
         'product',
         'user',
-        'mediaFile',
-        'sourceFile',
+    ];
+
+    protected array $additionalFields = [
+        'media_file',
+        'source_file',
     ];
 
     public function includeProduct(ProductOpus $productOpus): Item
@@ -39,18 +41,14 @@ class ProductOpusTransform extends BaseTransformer
         return $this->item($product, new ProductTransformer($this->request), 'product');
     }
 
-    public function includeMediaFile(ProductOpus $productOpus): Item
+    public function addMediaFile(ProductOpus $productOpus): array
     {
-        $mediaFile = $productOpus->mediaFile;
-
-        return $this->item($mediaFile, new AttachmentTransformer($this->request));
+        return $productOpus->media_file;
     }
 
-    public function includeSourceFile(ProductOpus $productOpus): Item
+    public function addSourceFile(ProductOpus $productOpus): array
     {
-        $sourceFile = $productOpus->sourceFile;
-
-        return $this->item($sourceFile, new AttachmentTransformer($this->request));
+        return $productOpus->source_file;
     }
 
     public function includeUser(ProductOpus $productOpus): Item

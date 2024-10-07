@@ -2,12 +2,12 @@
 
 namespace App\Modules\Organization\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Organization\Entities\Organization;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class OrganizationTransformer extends BaseTransformer
 {
@@ -16,7 +16,7 @@ class OrganizationTransformer extends BaseTransformer
 		'parent',
 		'resources',
 		'users',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -86,11 +86,10 @@ class OrganizationTransformer extends BaseTransformer
         return $this->collection($users, new SafeUserTransformer($this->request), 'users');
     }
 
-    public function includeAttachments(Organization $organization): Collection
+    public function includeMedia(Organization $organization): Collection
     {
-        $attachments = $organization->attachments;
+        $media = $organization->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
-
 }

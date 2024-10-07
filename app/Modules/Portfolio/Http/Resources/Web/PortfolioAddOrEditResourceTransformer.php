@@ -70,9 +70,6 @@ class PortfolioAddOrEditResourceTransformer extends BaseResourceTransformer
         $portfolio->start_date = Carbon::parse($portfolio->start_date)->format('Y-m-d');
         $portfolio->end_date   = Carbon::parse($portfolio->end_date)->format('Y-m-d');
 
-        $portfolio->thumbnail_uri = $portfolio->getFirstMediaUrl(MediaCollectionEnum::IMAGE->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
-        $portfolio->video_uri     = $portfolio->getFirstMediaUrl(MediaCollectionEnum::VIDEO->value);
-
         return $portfolio;
     }
 

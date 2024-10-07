@@ -45,10 +45,6 @@ class BrandController extends Controller
             ->latest()
             ->paginate();
 
-        $brands->map(function ($brand) {
-            $brand->logo = $brand->getFirstMediaUrl(MediaCollectionEnum::LOGO->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
-        });
-
         return WebResponse::view(
             'modules.core.brand.list',
             compact('brands'),
@@ -60,25 +56,18 @@ class BrandController extends Controller
         $contactTypes          = ContactInfoType::cases();
         $brandSupervisorsTypes = BrandSupervisorType::casesWithName();
 
-        $brand->logo = $brand->getFirstMediaUrl(MediaCollectionEnum::LOGO->value);
         $brands = (new BrandFilter())
             ->with(['contactInfos', 'city', 'media'])
             ->latest();
         if ($request->is('*/edit')) {
             $contactInfos = $this->contactInfoRepo->where('brand_id', $brand->id)->get();
             $brands = $brands->where('id', '!=', $brand->id)->get();
-            $brands->map(function ($brand) {
-                $brand->logo = $brand->getFirstMediaUrl(MediaCollectionEnum::LOGO->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-            });
             return WebResponse::view(
                 'modules.core.brand.edit',
                 compact('brand', 'contactTypes', 'contactInfos', 'brands', 'brandSupervisorsTypes')
             );
         }
         $brands = $brands->get();
-        $brands->map(function ($brand) {
-            $brand->logo = $brand->getFirstMediaUrl(MediaCollectionEnum::LOGO->value, MediaConversionEnum::MEDIUM_THUMBNAIL->value);
-        });
         return WebResponse::view('modules.core.brand.add', compact('contactTypes', 'brands', 'brandSupervisorsTypes'));
     }
 }

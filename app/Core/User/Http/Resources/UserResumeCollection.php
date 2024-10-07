@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Resources;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /** @property \App\Core\User\Entities\Resume $resource */
@@ -16,8 +17,10 @@ class UserResumeCollection extends JsonResource
             'level' => $this->resource->level,
             'target' => $this->resource->target,
             'status' => $this->resource->status,
-            'avatar_url' => $this->resource->avatar_url,
-            'banner_url' => $this->resource->banner_url,
+//            'avatar_url' => $this->resource->avatar_url,
+            'avatar' => $this->resource->avatar,
+//            'banner_url' => $this->resource->banner_url,
+            'banner' => $this->resource->banner,
             'full_name' => $this->resource->full_name,
             'position' => $this->resource->position,
             'description' => $this->resource->description,

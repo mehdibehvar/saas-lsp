@@ -6,9 +6,13 @@
     @endcomponent
 @endsection
 @section('content')
-    <div class="dash-content">
-        <v-shop-product-form action-form="update" :product-id='@json($product->id)'
-            :statuses='@json($statuses)'></v-shop-product-form>
+    <div class="dash-content" id="app">
+        <v-shop-product-form action-form="update"
+                             :product-id='@json($product->id)'
+                             :statuses='@json($statuses)'
+                             entity-type="{{ $product->getMorphClass() }}"
+                             entity-id="{{ $product->id }}"
+        ></v-shop-product-form>
     </div>
 @endsection
 @section('footer')

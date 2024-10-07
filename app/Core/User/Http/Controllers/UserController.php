@@ -6,12 +6,10 @@ namespace App\Core\User\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\User\Entities\User;
 use App\Core\User\Events\UserRegistered;
 use App\Core\User\Http\Filters\UsersFilter;
 use App\Core\User\Jobs\CompleteImportUsers;
-use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\ImportUserService;
 use App\Core\User\Services\UserService;
 use App\Core\User\Validators\ImportCsvValidator;
@@ -68,13 +66,16 @@ class UserController extends Controller
         $data = User::query()
             ->with('media')
             ->search($searchKey)
-            ->select(['id', 'avatar_url', 'display_name', 'mobile', 'email'])
-            ->paginate((int) $request->get('p', config('pagination.default_per_page')));
+            ->select(['id', 'display_name', 'mobile', 'email'])
+            ->paginate((int) $request->get('p', config('pagination.default_per_page')))
+            ->each(function (User $user) {
+                $user->avatar_image_url = $user->avatar_image_url;
+            });
 
         return JsonResponse::success('', compact('data'));
     }
 
-    public function create(Request $request, Employee $employee, Avatar $avatar)
+    public function create(Request $request, Employee $employee)
     {
         ['data' => $data, 'password' => $password, 'validator' => $validator] = $this->userService->validateCreateRequest($request->all());
 
@@ -85,8 +86,6 @@ class UserController extends Controller
         (new EmployeeService($createdUser))->save(EmployeeDTO::fromRequest($request));
 
         $this->userService->notifyUser($validator, $createdUser, $password);
-
-        // $avatar->setAfterResponse($createdUser);
 
         return JsonResponse::success('کاربر ایجاد شد');
     }

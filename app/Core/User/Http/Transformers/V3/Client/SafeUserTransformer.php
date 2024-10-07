@@ -15,6 +15,7 @@ class SafeUserTransformer extends BaseTransformer
 {
     protected array $additionalFields = [
         'full_name',
+        'avatar'
     ];
 
     protected array $blackListFields = [
@@ -124,5 +125,10 @@ class SafeUserTransformer extends BaseTransformer
     public function addFullName(User $user): ?string
     {
         return $user->full_name;
+    }
+
+    public function addAvatar(User $user): array
+    {
+        return $user->avatar_image;
     }
 }

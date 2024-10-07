@@ -14,17 +14,18 @@
                 <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
                 <div class="px-0">
                     <div class="row">
-                        @if(isset($course->payload['icon_single_color']) && $course->payload['icon_single_color'])
+{{--                        @if(isset($course->payload['icon_single_color']) && $course->payload['icon_single_color'])--}}
+                        @if(get_media_url($course->icon_single_color) !== '')
                             <div class="col-12 padding-bottom">
                                 <div class="row justify-content-center">
                                     <div class="col-lg-6">
-                                        <img class="w-100" src="{{ $course->payload['icon_single_color'] }}" alt="">
+                                        <img class="w-100" src="{{ get_media_url($course->icon_single_color) }}" alt="">
                                     </div>
                                 </div>
                             </div>
                             <div class="col">
                                 <a class="btn sm w-100" target="_blank"
-                                   href="{{ $course->payload['icon_single_color'] }}">دانلود</a>
+                                   href="{{ get_media_url($course->icon_single_color) }}">دانلود</a>
                             </div>
                         @else
                             <div class="col-12 text-center">
@@ -48,17 +49,18 @@
                 <div class="header justify-content-center mb-auto">آیکون چند‌‌رنگ</div>
                 <div class="px-0">
                     <div class="row">
-                        @if(isset($course->payload['icon_multi_color']) && $course->payload['icon_multi_color'])
+{{--                        @if(isset($course->payload['icon_multi_color']) && $course->payload['icon_multi_color'])--}}
+                        @if(get_media_url($course->icon_multi_color) !== '')
                             <div class="col-12 padding-bottom">
                                 <div class="row justify-content-center">
                                     <div class="col-lg-6">
-                                        <img class="w-100" src="{{ $course->payload['icon_multi_color'] }}" alt="">
+                                        <img class="w-100" src="{{ get_media_url($course->icon_multi_color) }}" alt="">
                                     </div>
                                 </div>
                             </div>
                             <div class="col">
                                 <a class="btn sm w-100" target="_blank"
-                                   href="{{ $course->payload['icon_multi_color'] }}">دانلود</a>
+                                   href="{{ get_media_url($course->icon_multi_color) }}">دانلود</a>
                             </div>
                         @else
                             <div class="col-12 text-center">

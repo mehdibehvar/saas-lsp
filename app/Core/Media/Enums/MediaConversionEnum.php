@@ -23,6 +23,7 @@ enum MediaConversionEnum: string
     case SMALL_THUMBNAIL  = 'small_thumbnail';
     case MEDIUM_THUMBNAIL = 'medium_thumbnail';
     case LARGE_THUMBNAIL  = 'large_thumbnail';
+    case ORIGINAL  = 'original';
 
     public static function getValues(): array
     {

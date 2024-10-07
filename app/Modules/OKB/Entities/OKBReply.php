@@ -19,10 +19,13 @@ namespace App\Modules\OKB\Entities;
 
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
+use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\OKB\Database\factories\OKBReplyFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,6 +50,7 @@ class OKBReply extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
     use InteractsWithCoreMedia;
+    use AppendsAttributesToArray;
 
     protected $table = 'okb_replies';
 
@@ -55,6 +59,13 @@ class OKBReply extends BaseModel implements HasCoreMedia
     protected $casts = [
         'likes_log' => LikesLogCast::class,
     ];
+
+    public function getAppendToArray(): array
+    {
+        return [
+            'attachment'
+        ];
+    }
 
     public static function newFactory()
     {
@@ -85,6 +96,11 @@ class OKBReply extends BaseModel implements HasCoreMedia
     public function isCreatedBy(User $user): bool
     {
         return $user->id === $this->replier_id;
+    }
+
+    protected function getAttachmentAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::SUPPORT);
     }
 
     //    public function getModuleName(): string

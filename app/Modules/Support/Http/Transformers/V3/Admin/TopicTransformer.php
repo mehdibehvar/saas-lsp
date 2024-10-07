@@ -2,12 +2,12 @@
 
 namespace App\Modules\Support\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Topic;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class TopicTransformer extends BaseTransformer
 {
@@ -18,7 +18,7 @@ class TopicTransformer extends BaseTransformer
 		'entity',
 		'lastReplier',
 		'resolver',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -108,11 +108,11 @@ class TopicTransformer extends BaseTransformer
         return $this->item($resolver, new UserTransformer($this->request), 'resolver');
     }
 
-    public function includeAttachments(Topic $topic): Collection
+    public function includeMedia(Topic $topic): Collection
     {
-        $attachments = $topic->attachments;
+        $media = $topic->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

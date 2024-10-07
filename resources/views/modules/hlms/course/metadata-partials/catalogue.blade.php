@@ -31,10 +31,10 @@
                         <button type="submit" class="btn-primary px-5 w-100 sm">آپلود کاتالوگ</button>
                     </div>
 
-                    @if(isset($course->payload['catalogue_url']) && $course->payload['catalogue_url'])
+                    @if(get_media_url($course->catalogue) !== '')
                         <div class="col-md-1">
                             <a class="btn-success w-100 sm" target="_blank"
-                               href="{{ $course->payload['catalogue_url'] }}">دانلود</a>
+                               href="{{ get_media_url($course->catalogue) }}">دانلود</a>
                         </div>
                     @else
                         <div class="col-md-1">

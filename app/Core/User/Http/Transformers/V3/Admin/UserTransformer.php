@@ -2,6 +2,7 @@
 
 namespace App\Core\User\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -18,7 +19,6 @@ use App\Modules\Messenger\Conversation\Http\Transformers\V3\Admin\ConversationTr
 use App\Modules\Messenger\Message\Http\Transformers\V3\Admin\MessageTransformer;
 use App\Modules\Support\Http\Transformers\V3\Admin\ReplyTransformer;
 use App\Core\Notify\Http\Transformers\V3\Admin\LaravelNotificationTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
 use App\Modules\LMS\Faculty\Http\Transformers\V3\Admin\ProductFacultyTransformer;
 use App\Transformers\DateTimeTransformer;
@@ -26,6 +26,10 @@ use App\Transformers\PriceTransformer;
 
 class UserTransformer extends BaseTransformer
 {
+    protected array $additionalFields = [
+        'avatar_image_url',
+    ];
+
     protected array $availableIncludes = [
 		'employee',
 		'products',
@@ -42,7 +46,7 @@ class UserTransformer extends BaseTransformer
 		'userSettings',
 		'replies',
 		'notifications',
-		'attachments',
+        'media',
 		'tasksToFollow',
 		'tasks',
 	];
@@ -204,11 +208,11 @@ class UserTransformer extends BaseTransformer
         return $this->collection($notifications, new LaravelNotificationTransformer($this->request), 'notifications');
     }
 
-    public function includeAttachments(User $user): Collection
+    public function includeMedia(User $user): Collection
     {
-        $attachments = $user->attachments;
+        $media = $user->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
     public function includeTasksToFollow(User $user): Collection
@@ -223,6 +227,12 @@ class UserTransformer extends BaseTransformer
         $tasks = $user->tasks;
 
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
+    }
+
+
+    public function addAvatarImageUrl(User $user): string
+    {
+        return $user->avatar_image_url;
     }
 
 }

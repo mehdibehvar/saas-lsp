@@ -20,12 +20,15 @@ namespace App\Modules\CMS\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DatesInFa;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Entities\Persona;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\CMS\Database\factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Builder;
@@ -33,7 +36,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * @method static Builder search(?string $searchKey, bool $inClient = false)
@@ -46,6 +48,7 @@ class Hook extends BaseModel implements HasCoreMedia
     use HasTerm;
     use SoftDeletes;
     use InteractsWithCoreMedia;
+    use AppendsAttributesToArray;
 
     protected $guarded = [];
 
@@ -57,6 +60,14 @@ class Hook extends BaseModel implements HasCoreMedia
         'views'  => 'int',
     ];
 
+    public function getAppendToArray(): array
+    {
+        return [
+            'banner',
+            'file',
+        ];
+    }
+
     public function getMainCategoryAttribute()
     {
         return $this->terms->where('pivot.is_main', true)->first() ?? null;
@@ -64,21 +75,12 @@ class Hook extends BaseModel implements HasCoreMedia
 
     public function getBannerDownloadLinkAttribute(): string
     {
-        return Storage::url($this->attributes['banner']);
-    }
-
-    public function getBannerAttribute(): string
-    {
-        $mediaBanner = $this->getFirstMediaUrl(MediaCollectionEnum::BANNER->value);
-        if ($mediaBanner){
-            return $mediaBanner;
-        }
-        return Storage::url($this->attributes['banner']);
+        return get_media_url($this->banner);
     }
 
     public function getFileDownloadLinkAttribute(): string
     {
-        return Storage::url($this->attributes['file']);
+        return get_media_url($this->file);
     }
 
     public function getFileDownloadCountAttribute(): int
@@ -160,6 +162,16 @@ class Hook extends BaseModel implements HasCoreMedia
                 ;
             })
         ;
+    }
+
+    protected function getFileAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ATTACHMENT);
+    }
+
+    protected function getBannerAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     protected static function newFactory()

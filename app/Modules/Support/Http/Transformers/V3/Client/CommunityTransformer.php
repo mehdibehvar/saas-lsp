@@ -2,12 +2,14 @@
 
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Transformers\BaseTransformer;
-use App\Transformers\ImageTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Community;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class CommunityTransformer extends BaseTransformer
 {
@@ -15,11 +17,11 @@ class CommunityTransformer extends BaseTransformer
 		'topics',
 		'parent',
 		'children',
-		'attachments',
+        'media'
 	];
 
-    protected array $fieldsTransformer = [
-        'icon_image' => ImageTransformer::class
+    protected array $additionalFields = [
+        'icon',
     ];
 
     public function includeTopics(Community $community): Collection
@@ -43,11 +45,15 @@ class CommunityTransformer extends BaseTransformer
         return $this->collection($children, new CommunityTransformer($this->request), 'children');
     }
 
-    public function includeAttachments(Community $community): Collection
+    public function includeMedia(Community $community): Collection
     {
-        $attachments = $community->attachments;
+        $media = $community->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
+    public function addIcon(Community $community): array|Collection
+    {
+        return MediaTransformUtility::handle($community, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
+    }
 }

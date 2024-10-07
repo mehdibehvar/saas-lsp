@@ -5,6 +5,9 @@ namespace App\Modules\CMS\Http\Controllers\API;
 use App\Core\Comment\Enums\CommentStatus;
 use App\Core\General\DTOs\APIDTO;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\RelatedEntity\Entities\RelatedEntity;
 use App\Core\RelatedEntity\Services\RelatedEntitiesService;
 use App\Http\Controllers\Controller;
@@ -70,10 +73,15 @@ class PostController extends Controller
         $post->comments = $postCommentService->comments();
         $post->mainCategory = $post->mainCategory;
         $post->related_posts = RelatedEntity::query()
-            ->where('entity_type', 'cms_posts')
+            ->where('entity_type', Post::class)
             ->where('entity_id', $post->id)
             ->first()
             ?->related_entities_objects['post'];
+
+        $post->related_posts->each(function ($post) {
+             $post->thumbnail = MediaTransformUtility::handle($post, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
+             $post->mainCategory = $post->mainCategory;
+        });
 
         RelatedEntitiesService::update($post);
 

@@ -18,35 +18,12 @@ declare(strict_types=1);
 namespace App\Modules\Shop\Utility;
 
 use App\Core\Attribute\Enums\AttributeTemplate;
-use App\Core\GalleryImage\Entities\GalleryImage;
 use App\Modules\Shop\Entities\Product;
 use App\Modules\Shop\Entities\Variant;
 use Illuminate\Http\Request;
 
 class ProductUtility
 {
-    public static function syncImages(Product $product, Request $request): void
-    {
-        $images = $request->get('gallery_images') ?? [];
-        $currentIds = $product->galleryImages()->get()->pluck('id')->toArray();
-        $newIds = collect($images)->pluck('id')->toArray();
-        $diffIds = array_diff($currentIds, $newIds);
-        GalleryImage::destroy($diffIds);
-        foreach ($images as $image) {
-            if (!isset($image['id'])) {
-                $product->galleryImages()->create([
-                    'attachment_id' => $image['attachment']['id'],
-                    'is_main' => $image['is_main'],
-                ]);
-
-                continue;
-            }
-            $galleryImage = GalleryImage::find($image['id']);
-            $galleryImage->is_main = (bool)$image['is_main'];
-            $galleryImage->save();
-        }
-    }
-
     public static function syncVariants(Product $product, Request $request): void
     {
         $variants = $request->get('variants') ?? [];

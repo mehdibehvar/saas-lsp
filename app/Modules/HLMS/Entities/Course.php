@@ -18,8 +18,14 @@ declare(strict_types = 1);
 namespace App\Modules\HLMS\Entities;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\HLMS\Database\Factories\CourseFactory;
 use App\Modules\HLMS\Enums\CourseStatus;
 use App\Modules\LMS\Enrollment\Traits\HasEnrollment;
@@ -32,7 +38,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Vite;
 
 /**
  * @property int                      $id
@@ -54,11 +59,13 @@ use Illuminate\Support\Facades\Vite;
  *
  * @method static Builder search(?string $searchKey, bool $inClient = false)
  */
-class Course extends BaseModel
+class Course extends BaseModel implements HasCoreMedia
 {
     use HasEnrollment;
     use HasFactory;
     use SoftDeletes;
+    use InteractsWithCoreMedia;
+    use AppendsAttributesToArray;
 
     protected $table = 'hlms_courses';
 
@@ -71,6 +78,16 @@ class Course extends BaseModel
         'payload'       => 'array',
         'status'        => CourseStatus::class,
     ];
+
+    public function getAppendToArray(): array
+    {
+        return [
+            'icon_single_color',
+            'icon_multi_color',
+            'banner',
+            'catalogue'
+        ];
+    }
 
     public static function getForSelect(?string $searchKey = null)
     {
@@ -97,11 +114,6 @@ class Course extends BaseModel
             'modules.hlms.course.partials._course-content',
             compact('course', 'currentModuleId', 'currentLessonId', 'currentSectionId')
         );
-    }
-
-    public function getIconAttribute()
-    {
-        return $this->payload['icon_single_color'] ?? Vite::asset('resources/assets/img/hlms/default-icon.svg');
     }
 
     public function getTotalSectionsCount()
@@ -254,6 +266,26 @@ class Course extends BaseModel
                 ;
             })
         ;
+    }
+
+    public function getIconSingleColorAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
+    }
+
+    public function getIconMultiColorAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE);
+    }
+
+    public function getBannerAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
+    }
+
+    public function getCatalogueAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 
     protected static function newFactory()

@@ -2,16 +2,12 @@
 
 namespace App\Core\BPMS\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowStateTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowVariableTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\FailureReasonTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class WorkflowTransformer extends BaseTransformer
 {
@@ -23,7 +19,7 @@ class WorkflowTransformer extends BaseTransformer
 		'primaryVariable',
 		'tasks',
 		'failureReasons',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -111,11 +107,11 @@ class WorkflowTransformer extends BaseTransformer
         return $this->collection($failureReasons, new FailureReasonTransformer($this->request), 'failureReasons');
     }
 
-    public function includeAttachments(Workflow $workflow): Collection
+    public function includeMedia(Workflow $workflow): Collection
     {
-        $attachments = $workflow->attachments;
+        $media = $workflow->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

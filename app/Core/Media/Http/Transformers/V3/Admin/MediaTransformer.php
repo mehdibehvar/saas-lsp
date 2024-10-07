@@ -18,39 +18,44 @@ declare(strict_types = 1);
 namespace App\Core\Media\Http\Transformers\V3\Admin;
 
 use App\Core\ActionLog\Entities\ActionLog;
+use App\Core\Media\Entities\Contracts\MediaEntityContract;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 
 class MediaTransformer extends BaseTransformer
 {
-    protected array $availableIncludes = [
+    protected $data = [];
+
+    protected array $valueObjectExcludes = [
         'user',
-        'entity',
+        'key_name'
     ];
 
-    /** You can un-comment fields that want never present:
-     * 'action',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'action',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'action',
-     * ];*/
-    public function includeUser(ActionLog $actionLog): Item
+    public function transform($model): array|Collection|null
     {
-        $user = $actionLog->user;
+        $data = (new MediaLibraryValueObject($model))->toArray();
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        $this->data = $this->unsetExcludes($data);
+
+        return $this->data;
     }
 
-    public function includeEntity(ActionLog $actionLog): Item
+    public function unsetExcludes(array $data): array
     {
-        $entity = $actionLog->entity;
+        foreach ($this->valueObjectExcludes as $valueObjectExclude) {
+            unset($data[$valueObjectExclude]);
+        }
 
-        return $this->item($entity, new self($this->request), 'entity');
+        if (!in_array($data['collection_name'], MediaCollectionEnum::getStreamableCollections()))
+        {
+            unset($data['stream_id']);
+            unset($data['stream_service']);
+        }
+
+        return $data;
     }
 }

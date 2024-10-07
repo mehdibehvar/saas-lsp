@@ -17,7 +17,10 @@ declare(strict_types=1);
 
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Modules\CMS\Entities\Hook;
 use App\Transformers\BaseTransformer;
@@ -25,10 +28,6 @@ use League\Fractal\Resource\Collection;
 
 class HookTransformer extends BaseTransformer
 {
-//    protected array $defaultIncludes = [
-//        'attachments',
-//    ];
-
     protected array $availableIncludes = [
         'terms',
         'categories',
@@ -46,6 +45,10 @@ class HookTransformer extends BaseTransformer
         'banner',
     ];
 
+    protected array $additionalFields = [
+        'banner'
+    ];
+
     public function includeTerms(Hook $hook): Collection
     {
         $terms = $hook->terms;
@@ -53,10 +56,15 @@ class HookTransformer extends BaseTransformer
         return $this->collection($terms, new TermTransformer($this->request), 'terms');
     }
 
-    public function includeAttachments(Hook $hook): Collection
+    public function includeMedia(Hook $hook): Collection
     {
-        $attachments = $hook->attachments;
+        $media = $hook->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
+
+    public function addBanner(Hook $hook): array
+    {
+        return MediaTransformUtility::handle($hook, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 }

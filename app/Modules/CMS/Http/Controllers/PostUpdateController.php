@@ -94,59 +94,6 @@ class PostUpdateController
         return JsonResponse::json('پست با موفقیت  بروز شد!', Response::HTTP_ACCEPTED);
     }
 
-    public function uploadMedia(Request $request, Post $post)
-    {
-        $media          = json_decode($request->get('media'), true);
-        $mediaExtension = $media['extension'];
-        $types          = [AttachmentType::ATTACHMENT, AttachmentType::IMAGE];
-        $infoTitle      = 'نمایش در گالری';
-
-        switch ($mediaExtension) {
-            case in_array($mediaExtension, config('cms.cms-audio-allowed-extensions'), true):
-                $media['type'] = 'audio';
-                break;
-            case in_array($mediaExtension, config('cms.cms-video-allowed-extensions'), true):
-                $media['type'] = 'video';
-                break;
-            case in_array($mediaExtension, config('cms.cms-image-allowed-extensions'), true):
-                $media['type'] = 'image';
-                break;
-        }
-
-        if (\in_array($media['type'], ['video', 'audio'], true)) {
-            $types     = [AttachmentType::VIDEO, AttachmentType::AUDIO];
-            $infoTitle = 'نمایش در مقاله';
-        }
-
-        $media['payload'] = [
-            'is_displayed'    => filter_var($request->get('is_displayed') ?? false, FILTER_VALIDATE_BOOLEAN),
-            'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? false, FILTER_VALIDATE_BOOLEAN),
-        ];
-
-        $attachmentMedia = Attachment::createOrUpdate($media, $request->get('title'));
-        $post->attachments()->attach($attachmentMedia);
-        $attachments = $post->attachments()->whereIn('type', $types)->latest()->get();
-        $html        = WebResponse::view('modules.cms.post.upload-media', compact('attachments', 'post', 'infoTitle'))->render();
-
-        return JsonResponse::json('مدیا با موفقیت آپلود شد!', Response::HTTP_ACCEPTED, [
-            'html' => $html ?? '',
-        ]);
-    }
-
-    public function updateMediaStatus(Request $request, Attachment $attachment)
-    {
-        $payload     = json_decode($attachment->payload, true);
-        $mediaStatus = [
-            'is_displayed'    => filter_var($request->get('is_displayed') ?? $payload['is_displayed'], FILTER_VALIDATE_BOOLEAN),
-            'is_gallery_item' => filter_var($request->get('is_gallery_item') ?? $payload['is_gallery_item'], FILTER_VALIDATE_BOOLEAN),
-        ];
-        $attachment->update([
-            'payload' => json_encode(array_merge($payload, $mediaStatus)),
-        ]);
-
-        return JsonResponse::json('با موفقیت بروز شد', Response::HTTP_ACCEPTED);
-    }
-
     public function moveToTrash(Request $request, Post $post)
     {
         if (PostStatus::Trash === $post->status) {

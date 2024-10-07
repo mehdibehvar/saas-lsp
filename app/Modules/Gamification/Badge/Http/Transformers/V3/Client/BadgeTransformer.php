@@ -2,16 +2,15 @@
 
 namespace App\Modules\Gamification\Badge\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Modules\Gamification\Badge\Entities\Badge;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class BadgeTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -47,11 +46,10 @@ class BadgeTransformer extends BaseTransformer
 		'order_in_group',
 	];*/
 
-    public function includeAttachments(Badge $badge): Collection
+    public function includeMedia(Badge $badge): Collection
     {
-        $attachments = $badge->attachments;
+        $media = $badge->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
-
 }

@@ -21,7 +21,6 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Resources\UserMeResourceCollection;
-use App\Core\User\Services\Avatar\Avatar;
 use App\Core\User\Services\UserRichCollector;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -48,8 +47,6 @@ class UserInformationController extends Controller
         $user = Auth::user();
         $user->load(['employee.position']);
 
-        $avatar                 = resolve(Avatar::class);
-        $user->avatar_url       = $avatar->getOrSetAfterResponse($user);
         $user->cart_items_count = CartItem::query()
             ->whereHas('cart', static function (Builder $query) use ($user): void {
                 $query

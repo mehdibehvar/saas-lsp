@@ -11,8 +11,8 @@ class FreeProductForEmployeeResourceTransformer extends BaseResourceTransformer
         $product = $this->resource->toArray();
 
         $product['color'] = $this->resource->color != "" ? $this->resource->color : config('product.default_product_color');
-        $product['banner_url_class'] = empty($this->resource->banner_url) ? config('product.default_product_banner_url_class') : '';
-        $product['banner_url'] = !empty($this->resource->banner_url) ? $this->resource->banner_url : config('product.default_product_banner_url');
+        $product['banner_class'] = empty($this->resource->banner) ? config('product.default_product_banner_url_class') : '';
+        $product['banner'] = !empty($this->resource->banner) ? $this->resource->banner : config('product.default_product_banner_url');
 
         return $product;
     }

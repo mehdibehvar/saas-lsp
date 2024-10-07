@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Jobs;
 
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Bus\Queueable;

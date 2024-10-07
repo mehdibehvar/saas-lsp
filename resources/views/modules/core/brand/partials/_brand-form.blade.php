@@ -28,7 +28,7 @@
     <div class="col-lg-6 col-12">
         <div class="input-group">
             <label
-                style="min-width: auto">{!! isset($brand->logo) ? '<img style="height:60%" src="'.Storage::url($brand->logo).'" alt="'.$brand->name.'" />' : 'تصویر' !!}</label>
+                style="min-width: auto">{!! get_media_url($brand->logo) !== '' ? '<img style="height:60%" src="'.get_media_url($brand->logo).'" alt="'.$brand->name.'" />' : 'تصویر' !!}</label>
             <label class="btn primary full position-relative" for="file-image">
                 آپلود<span
                     class="d-none d-sm-inline-flex">لوگو</span>

@@ -2,6 +2,8 @@
 
 namespace App\Core\Platform\Quickbar\Entities;
 
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Platform\Icon\Entities\Icon;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
@@ -26,8 +28,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property User $user
  * @property Icon $icon
  */
-class QuickbarLink extends BaseModel
+class QuickbarLink extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
+
     protected $table = 'platform_quickbar_links';
 
     protected $guarded = ['id'];

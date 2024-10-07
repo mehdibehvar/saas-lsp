@@ -2,6 +2,11 @@
 
 namespace App\Modules\SalesFlow\Cart\Http\Resources\API\V1;
 
+use App\Core\Media\DTOs\LoadMediaCollectionDTO;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Services\Contracts\MediaService;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeResource;
 use App\Core\Attribute\Http\Resources\Api\V1\AttributeValueResource;
@@ -58,6 +63,8 @@ class CartScreenResource extends JsonResource
 
     private function getEntityData(BaseModel $item): ?array
     {
+        /** @var MediaService $mediaService */
+        $mediaService = resolve(MediaService::class);
         if (! $item->relationLoaded('entity') || empty($item->entity)) {
             return null;
         }
@@ -69,6 +76,8 @@ class CartScreenResource extends JsonResource
                 'price' => $item->entity->price,
                 'meta' => $item->entity->meta,
                 'items_count' => $item->entity->items_count,
+                'icon_single_color' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
+                'icon_multi_color' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE),
             ],
             'shop_products' => [
                 'id' => $item->entity->id,
@@ -79,8 +88,15 @@ class CartScreenResource extends JsonResource
                 'status' => $item->entity->status,
                 'short_description' => $item->entity->short_description,
                 'long_description' => $item->entity->long_description,
-                'images' => $item->entity->relationLoaded('images') && ! empty($item->entity->images) ?
-                    GalleryImageResource::collection($item->entity->images) : []
+                'main_image' => $item->entity?->main_image ?? [],
+                'images' => $item->entity->relationLoaded('media') && ! empty($item->entity->media) ?
+                    $mediaService->loadMediaCollection(new LoadMediaCollectionDTO(
+                        entityType: $item->entity->getMorphClass(),
+                        entityId: $item->entity->id,
+                        collectionName: MediaCollectionEnum::IMAGES->value
+                    ))->toArray() : []
+//                'images' => $item->entity->relationLoaded('images') && ! empty($item->entity->images) ?
+//                    GalleryImageResource::collection($item->entity->images) : []
             ],
             //TODO refactor this section and pass custom data.
             'hlms_courses' => $item->toArray()

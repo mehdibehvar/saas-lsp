@@ -67,7 +67,7 @@ class QuizController
         $questions = (new QuestionFilter())
             ->where('quiz_id', '=', $quiz->id)
             ->accessMine(Auth::user())
-            ->with('attachments')
+            ->with('media')
             ->latest()
             ->get();
 

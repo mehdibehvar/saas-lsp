@@ -2,20 +2,19 @@
 
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\Support\Entities\Reply;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
-use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class ReplyTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'replier',
 		'topic',
-		'attachments',
+        'media'
 	];
 
     /** You can un-comment fields that want never present:
@@ -62,11 +61,11 @@ class ReplyTransformer extends BaseTransformer
         return $this->item($topic, new TopicTransformer($this->request), 'topic');
     }
 
-    public function includeAttachments(Reply $reply): Collection
+    public function includeMedia(Reply $reply): Collection
     {
-        $attachments = $reply->attachments;
+        $media = $reply->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 }

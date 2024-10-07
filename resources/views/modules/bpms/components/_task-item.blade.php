@@ -9,7 +9,7 @@
     <div class="header">
         <div class="avatar-info lg">
             <img class="avatar"
-                 src="{{ $task?->user?->avatar_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}"
+                 src="{{ $task?->user?->avatar_image_url }}"
                  alt="{{ $task->username }}">
             @if($task->user_id)
                 <img src="{{ Vite::asset('resources/assets/img/icons/verify.svg') }}" class="info bg-transparent">
@@ -58,7 +58,7 @@
     </div>
     <small class="footer subtitle sm">
         @if($task->owner)
-            <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+            <img class="avatar xs" src="{{ $task->owner->avatar_image_url }}" alt="{{ $task->owner->display_name }}">
             <span>{{ $task->owner->display_name }}</span>
         @else
             <span>بدون پیگیری کننده</span>

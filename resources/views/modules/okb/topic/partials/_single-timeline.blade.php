@@ -14,9 +14,9 @@
         @endif
         <div class="content">
             {!! $reply->content !!}
-            @if ($reply->document)
+            @if (get_media_url($reply->document) !== '')
                 <div class="mt-3">
-                    <a class="btn btn-outline-primary fs-14" target="_blank" href="{{ $reply->document }}">
+                    <a class="btn btn-outline-primary fs-14" target="_blank" href="{{ get_media_url($reply->document) }}">
                         <i class="si-paperclip-r"></i>
                         <span>دانلود پیوست</span>
                     </a>
@@ -33,7 +33,7 @@
             <div class="col-xl-4 col-6 me-auto">
                 <div class="badge-info">
                     <div class="avatar">
-                        <img class="avatar" src="{{ $reply->replier->avatar_url }}">
+                        <img class="avatar" src="{{ $reply->replier->avatar_image_url }}">
                         <i class="si-user bg-secondary-70" title="مدرس دوره"></i>
                     </div>
                     <div class="text">

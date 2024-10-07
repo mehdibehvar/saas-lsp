@@ -2,6 +2,7 @@
 
 namespace App\Modules\CMS\Http\Transformers\V3\Admin;
 
+use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
@@ -9,7 +10,6 @@ use App\Modules\CMS\Entities\Post;
 use App\Core\Term\Http\Transformers\V3\Admin\TermTransformer;
 use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Admin\AttachmentTransformer;
 
 class PostTransformer extends BaseTransformer
 {
@@ -22,7 +22,7 @@ class PostTransformer extends BaseTransformer
 		'comments',
 		'approvedComments',
 		'user',
-		'attachments',
+        'media',
 		'reactions',
 	];
 
@@ -121,11 +121,11 @@ class PostTransformer extends BaseTransformer
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
 
-    public function includeAttachments(Post $post): Collection
+    public function includeMedia(Post $post): Collection
     {
-        $attachments = $post->attachments;
+        $media = $post->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
 //    public function includeReactions(Post $post): Collection

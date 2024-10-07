@@ -123,11 +123,11 @@
                         @endforeach
                     </select>
                 </section>
-                <section class="collapse {{ !empty($transformer['attachments']['file']) ? 'collapsed' : '' }}">
+                <section class="collapse {{ !empty($transformer['media']['file']) ? 'collapsed' : '' }}">
                     <div class="header flex-wrap">
                         <span class="title flex-grow-1">
                             فایل قلاب
-                            @if (!empty($transformer['attachments']['file']))
+                            @if (!empty($transformer['media']['file']))
                                 <small class="subtitle me-1 text-secondary-40">(آپلود شده)</small>
                                 <i class="si-check-circle-r text-success icon me-auto"></i>
                             @endif
@@ -147,10 +147,10 @@
                         </div>
                     </div>
                 </section>
-                <section class="collapse {{ !empty($transformer['attachments']['banner']) ? 'collapsed' : '' }}">
+                <section class="collapse {{ !empty($transformer['media']['banner']) ? 'collapsed' : '' }}">
                     <div class="header">
                         <span class="title flex-grow-1">بنر قلاب
-                            @if (!empty($transformer['attachments']['banner']))
+                            @if (!empty($transformer['media']['banner']))
                                 <small class="subtitle me-1 text-secondary-40">(آپلود شده)</small>
                                 <i class="si-check-circle-r text-success icon me-auto"></i>
                             @endif
@@ -161,10 +161,15 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width"
-                                    :has-preview="true" :has-preview="true" collection-name="banner" clear-media="0"
-                                    entity-type="{{ $transformer['hook']->getMorphClass() }}"
-                                    entity-id="{{ $transformer['hook']->id }}">
+                                <v-uploader
+                                 :simple-uploader="true"
+                                 :show-download-btn="true"
+                                 thumb-class="full-width"
+                                 :has-preview="true"
+                                 collection-name="banner"
+                                 clear-media="0"
+                                 entity-type="{{ $transformer['hook']->getMorphClass() }}"
+                                 entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
                         </div>

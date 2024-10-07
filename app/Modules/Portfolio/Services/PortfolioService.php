@@ -17,30 +17,16 @@ declare(strict_types=1);
 
 namespace App\Modules\Portfolio\Services;
 
-use App\Core\Attachment\DTOs\UploadedFileDTO;
-use App\Core\Attachment\Entities\Attachment;
-use App\Core\Attachment\Enums\AttachmentType;
-use App\Core\Attachment\Repositories\AttachmentRepository;
-use App\Core\Attribute\Entities\Attribute;
-use App\Core\Attribute\Enums\AttributeEntity;
 use App\Core\Attribute\Enums\AttributeTemplate;
-use App\Core\Brand\Repositories\BrandRepository;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Term\Enums\TermModule;
-use App\Core\Term\Enums\TermType;
 use App\Core\Term\Repositories\TermRepository;
 use App\Modules\Portfolio\DTOs\PortfolioUpdateOrCreateDTO;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Portfolio\Enums\PortfolioStatus;
 use App\Modules\Portfolio\Exceptions\Business\PortfolioApplicationException;
-use App\Modules\Portfolio\Http\Resources\Web\PortfolioAddOrEditResourceTransformer;
 use App\Modules\Portfolio\Repositories\PortfolioRepository;
-use App\Modules\Portfolio\Utility\PortfolioUtility;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Prettus\Validator\Exceptions\ValidatorException;
 
 class PortfolioService
 {
@@ -50,7 +36,6 @@ class PortfolioService
         private readonly Request              $request,
         private readonly PortfolioRepository  $portfolioRepository,
         private readonly TermRepository       $termRepository,
-        private readonly AttachmentRepository $attachmentRepository,
     )
     {
 
@@ -129,11 +114,6 @@ class PortfolioService
         }
 
         $data = $this->prepare($portfolio);
-        $thumbnail = $this->saveThumbnail($portfolio);
-        $mainVideo = $this->saveMainVideo($portfolio);
-
-        $data['thumbnail_uri'] = $thumbnail?->url ?? $portfolio->thumbnail_uri;
-        $data['video_uri'] = $mainVideo?->url ?? $portfolio->video_uri;
 
         return $this->portfolioRepository->update($data, $portfolio->id);
     }
@@ -150,38 +130,6 @@ class PortfolioService
             'progress_percent' => $this->portfolioServiceDTO->getProgressPercent() ?? $portfolio?->progress_percent,
             'brand_id' => $this->portfolioServiceDTO->getBrandId() ?? $portfolio?->brand_id,
         ];
-    }
-
-    private function saveThumbnail(Portfolio $portfolio): ?Attachment
-    {
-        if (!$this->portfolioServiceDTO->getThumbnail()) {
-            return null;
-        }
-
-        $fileData = json_decode($this->portfolioServiceDTO->getThumbnail(), true);
-        PortfolioUtility::validateFile($fileData);
-        $uploadedFile = new UploadedFileDTO($fileData, Auth::id());
-        $uploadedFile
-            ->setEntityType($portfolio->getMorphClass())
-            ->setEntityId($portfolio->getKey());
-
-        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
-    }
-
-    private function saveMainVideo(Portfolio $portfolio): ?Attachment
-    {
-        if (!$this->portfolioServiceDTO->getVideo()) {
-            return null;
-        }
-
-        $fileData = json_decode($this->portfolioServiceDTO->getVideo(), true);
-        PortfolioUtility::validateFile($fileData);
-        $uploadedFile = new UploadedFileDTO($fileData, Auth::id());
-        $uploadedFile
-            ->setEntityType($portfolio->getMorphClass())
-            ->setEntityId($portfolio->getKey());
-
-        return $this->attachmentRepository->updateOrCreateAttachment($portfolio, $uploadedFile->toArray());
     }
 
     private function syncAttributes(Portfolio $portfolio): void

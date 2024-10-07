@@ -48,10 +48,6 @@ class UnitController extends Controller
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
 
-        $unites->map(function ($unit) {
-            $unit->icon_url = $unit->getFirstMediaUrl(MediaCollectionEnum::LOGO->value, MediaConversionEnum::SMALL_THUMBNAIL->value);
-        });
-
         return WebResponse::view('modules.gamification.unit.list', compact('unites'));
     }
 
@@ -71,7 +67,7 @@ class UnitController extends Controller
         $data      = $validator->only([
             'name_en', 'name_fa', 'type',
             'is_cashable', 'is_active', 'is_buyable',
-            'price', 'icon_url',
+            'price',
             'convert_conditions', 'transfer_conditions', 'payload', 'unique_id'
         ]);
 
@@ -83,13 +79,6 @@ class UnitController extends Controller
         $unit->is_cashable = $data['is_cashable'] ?? null;
         $unit->is_active   = isset($data['is_active']);
         $unit->payload     = $data['payload'] ?? null;
-
-//        if (isset($data['icon_url'])) {
-//            $fileData       = json_decode($data['icon_url'], true);
-//            $attachment     = Attachment::createOrUpdate($fileData, $data['name_en']);
-//            $unit->icon_url = storage_url($attachment->url);
-//        }
-
 
         $unit->convert_conditions  = $data['convert_conditions']   ?? null;
         $unit->transfer_conditions = $data['transfer_conditions'] ?? null;

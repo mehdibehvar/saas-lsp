@@ -5,6 +5,9 @@ namespace App\Modules\Support\Services;
 use App\Core\General\Contracts\RichCollector;
 use App\Core\General\Contracts\RichCollectorDTOs;
 use App\Core\General\Utilities\OrNull;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\Support\DTOs\CommunityBestTopicsDto;
 use App\Modules\Support\Entities\Community;
 use App\Modules\Support\Entities\Reply;
@@ -134,8 +137,8 @@ class CommunityRichCollector extends RichCollector
             ->join('users', 'users.id', '=', 'support_replies.replier_id')
             ->where('support_topics.community_id', '=', $community->id)
             ->where('support_replies.is_verified', '=', 1)
-            ->selectRaw('support_replies.replier_id as user_id, support_replies.is_verified, support_replies.likes, users.avatar_url, users.real_name, users.display_name, count(support_replies.replier_id) as support_replier_count')
-            ->groupBy('support_replies.replier_id', 'support_replies.is_verified', 'support_replies.likes', 'users.avatar_url', 'users.real_name', 'users.display_name')
+            ->selectRaw('support_replies.replier_id as user_id, support_replies.is_verified, support_replies.likes,  users.real_name, users.display_name, count(support_replies.replier_id) as support_replier_count')
+            ->groupBy('support_replies.replier_id', 'support_replies.is_verified', 'support_replies.likes',  'users.real_name', 'users.display_name')
             ->orderByDesc('support_replier_count')
             ->take(5)
             ->get();
@@ -176,16 +179,28 @@ class CommunityRichCollector extends RichCollector
     public function randomUsers(Request $request): void
     {
         $this->data['random_users'] = Reply::query()
-            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
-            ->join('users', 'users.id', '=', 'support_replies.replier_id')
-            ->selectRaw('users.real_name, users.display_name, users.avatar_url, users.slug')
-            ->whereNotNull('support_topics.community_id')
-            ->whereNotNull('users.avatar_url')
+            ->select(['replier_id'])
+//            ->join('support_topics', 'support_topics.id', '=', 'support_replies.topic_id')
+//            ->join('users', 'users.id', '=', 'support_replies.replier_id')
+//            ->selectRaw('users.real_name, users.display_name, users.slug')
+//            ->whereNotNull('support_topics.community_id')
+            ->whereHas('topic.community')
+            ->whereHas('replier.media', function ($query) {
+                    $query->where('collection_name', MediaCollectionEnum::AVATAR);
+            })
+//            ->whereNotNull('users.avatar_url')
             ->inRandomOrder()
             ->take($request->get('users_count', config('support.default_community_users_count')))
-            ->groupBy('users.id')
+            ->groupBy('replier_id')
             ->get()
-            ->toArray();
+            ->map(function ($reply) {
+                return [
+                    'real_name' => $reply->replier->real_name,
+                    'display_name' => $reply->replier->display_name,
+                    'slug' => $reply->replier->slug,
+                    'avatar' => MediaTransformUtility::handle($reply->replier, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
+                ];
+            });
     }
 
     public function participantsCount(Request $request)

@@ -53,7 +53,7 @@ class QuestionTransformer extends BaseTransformer
 
     public function includeMedia(Question $question): Collection
     {
-        $media = $question->relationLoaded('media') ? $question->getRelation('media') : [];
+        $media = $question->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }

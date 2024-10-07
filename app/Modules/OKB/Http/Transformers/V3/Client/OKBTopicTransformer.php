@@ -2,13 +2,15 @@
 
 namespace App\Modules\OKB\Http\Transformers\V3\Client;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\OKB\Entities\OKBTopic;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Core\SuperType\Http\Transformers\V3\Client\SuperTypeTransformer;
-use App\Core\Attachment\Http\Transformers\V3\Client\AttachmentTransformer;
 
 class OKBTopicTransformer extends BaseTransformer
 {
@@ -17,10 +19,14 @@ class OKBTopicTransformer extends BaseTransformer
 		'creator',
 		'customType',
 		'entity',
-		'attachments',
+        'media'
 	];
 
     protected array $hiddenFieldsInTransformMany = [];
+
+    protected array $additionalFields = [
+        'voice',
+    ];
 
     public function includeReplies(OKBTopic $oKBTopic): Collection
     {
@@ -50,11 +56,15 @@ class OKBTopicTransformer extends BaseTransformer
         return $this->item($entity, new OKBTopicTransformer($this->request), 'entity');
     }
 
-    public function includeAttachments(OKBTopic $oKBTopic): Collection
+    public function includeMedia(OKBTopic $oKBTopic): Collection
     {
-        $attachments = $oKBTopic->attachments;
+        $media = $oKBTopic->media;
 
-        return $this->collection($attachments, new AttachmentTransformer($this->request), 'attachments');
+        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
+    public function addVoice(OKBTopic $oKBTopic): array|Collection
+    {
+        return MediaTransformUtility::handle($oKBTopic, MediaCollectionEnum::AUDIO);
+    }
 }

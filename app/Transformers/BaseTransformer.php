@@ -18,10 +18,8 @@ declare (strict_types = 1);
 namespace App\Transformers;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Core\Attachment\Entities\Attachment;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
-use App\Models\BaseModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;
@@ -77,18 +75,6 @@ class BaseTransformer extends TransformerAbstract
         'completed_at'     => DateTimeTransformer::class,
         'visited_at'       => DateTimeTransformer::class,
         'expires_at'       => DateTimeTransformer::class,
-        'thumbnail'        => ImageTransformer::class,
-        'thumbnail_url'    => ImageTransformer::class,
-        'profile'          => ImageTransformer::class,
-        'profile_url'      => ImageTransformer::class,
-        'avatar'           => ImageTransformer::class,
-        'avatar_url'       => ImageTransformer::class,
-        'img'              => ImageTransformer::class,
-        'img_url'          => ImageTransformer::class,
-        'image'            => ImageTransformer::class,
-        'image_url'        => ImageTransformer::class,
-        'banner'           => ImageTransformer::class,
-        'banner_url'       => ImageTransformer::class,
         'description'      => LongTextTransformer::class,
         'text'             => LongTextTransformer::class,
         'caption'          => LongTextTransformer::class,
@@ -109,8 +95,6 @@ class BaseTransformer extends TransformerAbstract
         Carbon::class                     => DateTimeTransformer::class,
         'carbon'                          => DateTimeTransformer::class,
         \Illuminate\Support\Carbon::class => DateTimeTransformer::class,
-        Attachment::class                 => ImageTransformer::class,
-        'core_attachments'                => ImageTransformer::class,
     ];
 
     public function __construct(

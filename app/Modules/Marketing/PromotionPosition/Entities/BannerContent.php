@@ -2,9 +2,11 @@
 
 namespace App\Modules\Marketing\PromotionPosition\Entities;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -53,13 +55,13 @@ class BannerContent extends BaseModel
         return $this->belongsTo(PromotionPosition::class, 'promotion_position_id');
     }
 
-    public function desktopImage(): BelongsTo
+    public function getDesktopImageAttribute(): array
     {
-        return $this->belongsTo(Attachment::class, 'desktop_image_id');
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::DESKTOP_IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 
-    public function mobileImage(): BelongsTo
+    public function getMobileImageAttribute(): array
     {
-        return $this->belongsTo(Attachment::class, 'mobile_image_id');
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::MOBILE_IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 }
