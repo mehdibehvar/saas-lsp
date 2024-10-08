@@ -64,6 +64,7 @@ const {
   setValidation,
   fileSizes,
   checkFileSize,
+  toastResponseMsg,
 } = useGeneralUploader();
 const UPLOAD_ERROR_MESSAGE = 'خطایی رخ داده است';
 const FILE_SELECTION_ERROR_MESSAGE = 'فایل را انتخاب کنید.';
@@ -149,21 +150,10 @@ const uploadMedia = async (formData, uploadUrl) => {
       isLoading.value = false;
       fileChoosed.value = false;
       uploadPercent.value = 0;
-
-      res.errors &&
-        res.errors.map((error) => {
-          vtoast.error(error.message);
-        });
-
-      vtoast.error(
-        res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
-      );
+      toastResponseMsg(res);
     }
   } catch (error) {
-    isLoading.value = false;
-    fileChoosed.value = false;
-    uploadPercent.value = 0;
-    vtoast.error(error.message ? error.message : UPLOAD_ERROR_MESSAGE);
+    throw new Error(error);
   }
 };
 

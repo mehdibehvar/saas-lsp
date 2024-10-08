@@ -71,6 +71,7 @@ const {
   fileSizes,
   setPreviewUrl,
   checkFileSize,
+  toastResponseMsg,
 } = useGeneralUploader(props.entityType, props.entityId, props.collectionName);
 const {
   attachments,
@@ -187,23 +188,13 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       isLoading.value = false;
       preViewLoading.value = false;
       uploadPercent.value = 0;
-      console.log(res.errors.message);
-
-      res.errors &&
-        res.errors.map((error) => {
-          vtoast.error(error.message);
-        });
-
-      vtoast.error(
-        res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
-      );
-
+      toastResponseMsg(res);
       file.value = null;
       fileInput.value.value = '';
       fileChoosed.value = false;
     }
   } catch (error) {
-    console.log(error);
+    throw new Error(error);
   }
 };
 const handlePreViewLoading = (status) => {

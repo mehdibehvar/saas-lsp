@@ -100,6 +100,16 @@ export default function useGeneralUploader(
     }
     return true;
   };
+  const toastResponseMsg = (res) => {
+    res.errors &&
+      res.errors.map((error) => {
+        vtoast.error(error.message);
+      });
+
+    vtoast.error(
+      res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
+    );
+  };
   return {
     currentItemsId,
     previewUrl,
@@ -113,5 +123,6 @@ export default function useGeneralUploader(
     setValidation,
     fetchUploadedFile,
     checkFileSize,
+    toastResponseMsg
   };
 }
