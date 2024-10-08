@@ -710,7 +710,7 @@ class MenuService
                         'icon'  => 'si-phone-r',
                         'url'   => safe_route('bpms.workflow.toScreen', [
                             'type' => 'sale',
-                            'menu' => 'crm',
+                            'menu' => 'bpms',
                         ]),
                         'module'     => 'bpms',
                         'min_access' => RoleLevel::Reader,
@@ -720,6 +720,7 @@ class MenuService
                         'icon'  => 'si-heart-r',
                         'url'   => safe_route('bpms.workflow.toScreen', [
                             'type' => 'bpms',
+                            'menu' => 'bpms',
                         ]),
                         'module'     => 'bpms',
                         'min_access' => RoleLevel::Reader,
@@ -729,6 +730,7 @@ class MenuService
                         'icon'  => 'si-receipt-r',
                         'url'   => safe_route('bpms.workflow.toScreen', [
                             'type' => 'request',
+                            'menu' => 'bpms',
                         ]),
                         'module'     => 'bpms',
                         'min_access' => RoleLevel::Reader,
