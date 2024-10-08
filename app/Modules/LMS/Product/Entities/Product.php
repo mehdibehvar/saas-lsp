@@ -21,18 +21,14 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\Term\Entities\Term;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
-use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
 use App\Modules\LMS\Product\Database\Factories\ProductFactory;
@@ -114,7 +110,6 @@ class Product extends BaseModel implements HasCoreMedia
     use HasTerm;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use AppendsAttributesToArray;
 
     public $table = 'lms_products';
 
@@ -145,6 +140,26 @@ class Product extends BaseModel implements HasCoreMedia
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'float',
         ],
+        'icon_single_color' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+        'icon_multi_color' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+        'banner' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+        'catalogue' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+        'intro_video' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
     ];
 
     protected $casts = [
@@ -166,6 +181,7 @@ class Product extends BaseModel implements HasCoreMedia
     protected $dates = ['starts_at', 'sale_starts_at'];
 
     protected $appends = [
+        'title_short',
         'attachment_duration_sum',
     ];
 
@@ -179,17 +195,6 @@ class Product extends BaseModel implements HasCoreMedia
         'requires_crm', 'created_at', 'updated_at', 'free_access', 'required_interview',
         'required_adviser', 'seo', 'community_id', 'creator_id', 'custom_landing',
     ];
-
-    public function getAppendToArray(): array
-    {
-        return [
-            'icon_single_color',
-            'icon_multi_color',
-            'banner',
-            'catalogue',
-            'intro_video',
-        ];
-    }
 
     public static function getOnSaleProducts($type = 'all'): Collection
     {
@@ -635,31 +640,6 @@ class Product extends BaseModel implements HasCoreMedia
     public function category(): BelongsTo
     {
         return $this->belongsTo(Term::class);
-    }
-
-    public function getIconSingleColorAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
-    }
-
-    public function getIconMultiColorAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE);
-    }
-
-    public function getBannerAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
-    }
-
-    public function getCatalogueAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
-    }
-
-    public function getIntroVideoAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 
     public function getModuleName(): string

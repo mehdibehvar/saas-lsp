@@ -18,6 +18,9 @@ declare(strict_types=1);
 namespace App\Modules\LMS\Product\Services\CacheHandlers;
 
 use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -84,5 +87,15 @@ class ProductItemCacheHandler
             ->whereIn('type', [ProductItemType::Video, ProductItemType::Quiz, ProductItemType::Kata])
             ->whereNotNull('published_at')
             ->count();
+    }
+
+    public function mainVideo(int $productItemId, string $eventName): array
+    {
+        $productItem = ProductItem::withoutEvents(fn () => ProductItem::query()->find($productItemId));
+        return MediaTransformUtility::handle(
+            $productItem,
+            MediaCollectionEnum::ICON_MULTIPLE_COLOR,
+            MediaTransformTypeEnum::IMAGE
+        );
     }
 }

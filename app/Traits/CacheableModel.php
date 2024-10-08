@@ -30,7 +30,9 @@ trait CacheableModel
         if (preg_match('/^(set|get)(.+)Attribute$/', $name, $matches)) {
             $key = str($matches[2])->snake()->value();
             if (\in_array($key, array_keys($this::$cacheKey))) {
-                return $this->{$this->cacheFieldName}[$key] ?? null;
+                $null = null;
+                settype($null, $this::$cacheKey[$key]['cast']);
+                return $this->{$this->cacheFieldName}[$key] ?? $null;
             }
         }
 
@@ -40,7 +42,9 @@ trait CacheableModel
     public function __get($key)
     {
         if (\in_array($key, array_keys($this::$cacheKey))) {
-            return $this->{$this->cacheFieldName}[$key] ?? null;
+            $null = null;
+            settype($null, $this::$cacheKey[$key]['cast']);
+            return $this->{$this->cacheFieldName}[$key] ?? $null;
         }
 
         return parent::__get($key);

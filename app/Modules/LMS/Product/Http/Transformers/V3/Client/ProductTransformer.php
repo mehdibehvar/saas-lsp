@@ -18,10 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Comment\Http\Transformers\V3\Client\CommentTransformer;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
-use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Http\Transformers\V3\Client\TermTransformer;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
@@ -67,11 +64,6 @@ class ProductTransformer extends BaseTransformer
         'landing_logo',
         'meta',
         'final_price',
-        'intro_video',
-        'banner',
-        'icon_multi_color',
-        'icon_single_color',
-        'catalogue',
     ];
 
     protected array $fieldsTransformer = [
@@ -250,30 +242,5 @@ class ProductTransformer extends BaseTransformer
         );
 
         return (new PriceTransformer($this->request))->transform($finalPrice);
-    }
-
-    public function addIntroVideo(Product $product): array|Collection
-    {
-        return MediaTransformUtility::handle($product, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
-    }
-
-    public function addBanner(Product $product): array|Collection
-    {
-        return MediaTransformUtility::handle($product, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
-    }
-
-    public function addCatalogue(Product $product): array|Collection
-    {
-        return MediaTransformUtility::handle($product, MediaCollectionEnum::DOCUMENT);
-    }
-
-    public function addIconMultiColor(Product $product): array|Collection
-    {
-        return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE);
-    }
-
-    public function addIconSingleColor(Product $product): array|Collection
-    {
-        return MediaTransformUtility::handle($product, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
 }

@@ -18,6 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Services\CacheHandlers;
 
 use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Entities\Question;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
@@ -109,5 +112,54 @@ class ProductCacheHandler
                 static fn ($query) => $query->where('product_id', $productId)
             )
             ->sum('custom_properties->duration');
+    }
+
+    public function iconSingleColor(int $productId, string $eventName): array
+    {
+        $product = Product::withoutEvents(fn () => Product::query()->find($productId));
+        return MediaTransformUtility::handle(
+            $product,
+            MediaCollectionEnum::ICON,
+            MediaTransformTypeEnum::IMAGE
+        );
+    }
+
+    public function iconMultiColor(int $productId, string $eventName): array
+    {
+        $product = Product::withoutEvents(fn () => Product::query()->find($productId));
+        return MediaTransformUtility::handle(
+            $product,
+            MediaCollectionEnum::ICON_MULTIPLE_COLOR,
+            MediaTransformTypeEnum::IMAGE
+        );
+    }
+
+    public function banner(int $productId, string $eventName): array
+    {
+        $product = Product::withoutEvents(fn () => Product::query()->find($productId));
+        return MediaTransformUtility::handle(
+            $product,
+            MediaCollectionEnum::BANNER,
+            MediaTransformTypeEnum::IMAGE
+        );
+    }
+
+    public function catalogue(int $productId, string $eventName): array
+    {
+        $product = Product::withoutEvents(fn () => Product::query()->find($productId));
+        return MediaTransformUtility::handle(
+            $product,
+            MediaCollectionEnum::DOCUMENT
+        );
+    }
+
+    public function introVideo(int $productId, string $eventName): array
+    {
+        $product = Product::withoutEvents(fn () => Product::query()->find($productId));
+        return MediaTransformUtility::handle(
+            $product,
+            MediaCollectionEnum::VIDEO,
+            MediaTransformTypeEnum::VIDEO
+        );
     }
 }
