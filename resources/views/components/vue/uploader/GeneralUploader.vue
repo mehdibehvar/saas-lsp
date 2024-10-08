@@ -187,9 +187,17 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       isLoading.value = false;
       preViewLoading.value = false;
       uploadPercent.value = 0;
+      console.log(res.errors.message);
+
+      res.errors &&
+        res.errors.map((error) => {
+          vtoast.error(error.message);
+        });
+
       vtoast.error(
         res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
       );
+
       file.value = null;
       fileInput.value.value = '';
       fileChoosed.value = false;
