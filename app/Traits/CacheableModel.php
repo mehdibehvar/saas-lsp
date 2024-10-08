@@ -31,7 +31,7 @@ trait CacheableModel
             $key = str($matches[2])->snake()->value();
             if (\in_array($key, array_keys($this::$cacheKey))) {
                 $null = null;
-                settype($null, $this::$cacheKey[$key]['cast']);
+                settype($null, self::$cacheKey[$key]['cast']);
                 return $this->{$this->cacheFieldName}[$key] ?? $null;
             }
         }
@@ -43,7 +43,7 @@ trait CacheableModel
     {
         if (\in_array($key, array_keys($this::$cacheKey))) {
             $null = null;
-            settype($null, $this::$cacheKey[$key]['cast']);
+            settype($null, self::$cacheKey[$key]['cast']);
             return $this->{$this->cacheFieldName}[$key] ?? $null;
         }
 
@@ -159,5 +159,10 @@ trait CacheableModel
         }
 
         return $validators[$expectedType];
+    }
+
+    public function clearCache(): void
+    {
+        self::query()->update([$this->cacheFieldName => null]);
     }
 }

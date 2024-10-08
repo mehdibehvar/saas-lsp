@@ -23,6 +23,7 @@ use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransfor
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductItemPayloadTransformer;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
@@ -162,6 +163,16 @@ class ProductItemTransformer extends BaseTransformer
 
     public function addVideosFeedbacksEmojis($model): array
     {
-        return config('product.videos_feedbacks_emojis');
+        $feedbacks = [];
+        foreach (ReviewRate::cases() as $case) {
+            $feedbacks[] = [
+                'key' => $case->value,
+                'name' => $case->name,
+                'title' => $case->toPersian(),
+                'emoji_url' => $case->toEmoji(),
+                'icon' => $case->toIcon(),
+            ];
+        }
+        return $feedbacks;
     }
 }

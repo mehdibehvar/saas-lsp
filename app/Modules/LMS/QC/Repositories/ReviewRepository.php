@@ -11,8 +11,8 @@ class ReviewRepository extends BaseRepository
     protected $fieldSearchable = [
 		'id' => '=',
 		'user_id' => '=',
-		'product_id' => '=',
-		'item_id' => '=',
+		'entity_id' => '=',
+		'entity_type' => '=',
 		'status' => 'in',
 		'type' => 'in',
 	];

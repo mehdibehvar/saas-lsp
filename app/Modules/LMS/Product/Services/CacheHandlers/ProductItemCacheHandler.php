@@ -25,6 +25,9 @@ use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\QC\Entities\Review;
+use App\Modules\LMS\QC\Enums\ReviewRate;
+use App\Modules\LMS\QC\Enums\ReviewStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class ProductItemCacheHandler
@@ -36,6 +39,7 @@ class ProductItemCacheHandler
             Question::class => (int) $relatedModel->quiz->entity_id,
             MediaLibrary::class => (int) $relatedModel->model_id,
             ProductItem::class => (int) $relatedModel->parent_id,
+            Review::class => (int) $relatedModel->entity_id,
             default => null
         };
     }
@@ -97,5 +101,34 @@ class ProductItemCacheHandler
             MediaCollectionEnum::ICON_MULTIPLE_COLOR,
             MediaTransformTypeEnum::IMAGE
         );
+    }
+
+    public function reviews(int $productItemId, string $eventName): array
+    {
+        $eager = ['reviews' => fn ($query) => $query->where('status', ReviewStatus::PublicReview)];
+        foreach (ReviewRate::cases() as $case) {
+            $name = 'reviews as reviews_'.str($case->name)->snake()->value().'_count';
+            $eager[$name] = fn ($query) => $query->where('status', ReviewStatus::PublicReview)->where('rate', $case);
+        }
+
+        $productItem = ProductItem::withoutEvents(
+            fn () => ProductItem::query()
+                ->where('id', $productItemId)
+                ->where('type', ProductItemType::Video)
+                ->withCount($eager)
+                ->first()
+        );
+
+        if (! $productItem) {
+            return [];
+        }
+
+        $reviews['total_count'] = $productItem->reviews_count;
+        foreach (ReviewRate::cases() as $case) {
+            $key = str($case->name)->snake()->value();
+            $reviews[$case->name] = $productItem->{"reviews_{$key}_count"};
+        }
+
+        return $reviews;
     }
 }
