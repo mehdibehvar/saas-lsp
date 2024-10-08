@@ -52,7 +52,6 @@ return new class extends Migration
                     "باتشکر از خرید شما دوره #cource.title# برای شما فعال شد.\n" .
                     "برای نحوه مشاهده دوره روی لینک زیر بزنید.\n" .
                     "#cource.url#",
-                'email' => 'on',
                 'email_title' => 'دوره #cource.title# برای شما فعال شد',
                 'email_content' => "#user.display.name# عزیز\n" .
                     "باتشکر از خرید شما دوره #cource.title# برای شما فعال شد.\n" .

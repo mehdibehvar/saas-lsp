@@ -9,7 +9,7 @@
                  class="item activable {{ empty($settings['users']['sms']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" name="support_notifications[users][sms]" class="switch"
+                        <input type="checkbox" name="lms_notifications[users][sms]" class="switch"
                             {{ !empty($settings['users']['sms']) ? 'checked' : '' }}>
                         پیامک
                     </label>
@@ -17,14 +17,14 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <textarea name="support_notifications[users][sms_content]" rows="3"
+                <textarea name="lms_notifications[users][sms_content]" rows="3"
                           placeholder="متن پیامک">{{ $settings['users']['sms_content'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
                  class="item activable {{ empty($settings['users']['email']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" class="switch" name="support_notifications[users][email]"
+                        <input type="checkbox" class="switch" name="lms_notifications[users][email]"
                             {{ !empty($settings['users']['email']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
@@ -32,9 +32,9 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <input type="text" name="support_notifications[users][email_title]"
+                <input type="text" name="lms_notifications[users][email_title]"
                        placeholder="عنوان ایمیل" value="{{ $settings['users']['email_title'] ?? '' }}">
-                <textarea name="support_notifications[users][email_content]" placeholder="متن ایمیل"
+                <textarea name="lms_notifications[users][email_content]" placeholder="متن ایمیل"
                           rows="3">{{ $settings['users']['email_content'] ?? '' }}</textarea>
             </div>
         </div>
