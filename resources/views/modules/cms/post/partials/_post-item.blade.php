@@ -1,6 +1,11 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
-        <i class="icon sm {{ $post->type->icon() }} fs-20" data-tooltip="{{ $post->type->toPersian() }}"></i>
+        <div class='bg-cover-45'
+             style="background: url('{{ get_media_url($post->thumbnail, get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::POST_THUMBNAIL)) }}');"
+             data-tooltip="{{ $post->type->toPersian() }}"
+        >
+        </div>
+{{--        <i class="icon sm {{ $post->type->icon() }} fs-20" data-tooltip="{{ $post->type->toPersian() }}"></i>--}}
         <div class="list-col flex-grow-1">
             <a href="{{ safe_route('cms.post.edit', $post->id) }}"
                class="title sm fw-600 text-primary-dark">{{ $post->title }}</a>

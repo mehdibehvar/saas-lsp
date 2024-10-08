@@ -19,21 +19,22 @@ namespace App\Core\Media\Enums;
 
 enum MediaDefaultReplacementEnum: string
 {
-    case IMAGE = 'image';
-    case SHOP_PRODUCT_IMAGE = 'shop_product_image';
-    case VIDEO = 'video';
-    case ICON = 'icon';
-    case COMMUNITY_ICON = 'community_icon';
-    case ICON_SINGLE_COLOR = 'icon_single_color';
-    case ICON_MULTIPLE_COLOR = 'icon_multiple_color';
-    case COURSE_BANNER = 'course_banner';
-    case BANNER = 'banner';
-    case LOGO = 'logo';
-    case AVATAR = 'avatar';
-    case TEACHER_AVATAR = 'teacher_avatar';
+    case IMAGE                   = 'image';
+    case SHOP_PRODUCT_IMAGE      = 'shop_product_image';
+    case VIDEO                   = 'video';
+    case ICON                    = 'icon';
+    case COMMUNITY_ICON          = 'community_icon';
+    case ICON_SINGLE_COLOR       = 'icon_single_color';
+    case ICON_MULTIPLE_COLOR     = 'icon_multiple_color';
+    case COURSE_BANNER           = 'course_banner';
+    case BANNER                  = 'banner';
+    case LOGO                    = 'logo';
+    case AVATAR                  = 'avatar';
+    case TEACHER_AVATAR          = 'teacher_avatar';
     case WORKFLOW_CREATOR_AVATAR = 'workflow_avatar';
-    case GALLERY = 'gallery';
-    case ATTACHMENT = 'attachment';
+    case GALLERY                 = 'gallery';
+    case ATTACHMENT              = 'attachment';
+    case POST_THUMBNAIL          = 'post_thumbnail';
 
     public static function getValues(): array
     {
