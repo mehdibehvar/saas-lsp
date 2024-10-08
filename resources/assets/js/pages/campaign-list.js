@@ -54,6 +54,7 @@ function appendShortLinks(row, shortLinks) {
             shortLinkElement.find('.shortlink-short-url-label').css('display', 'none');
         }
         shortLinkElement.find('.shortlink-clicks').text(shortLink['statistics']['clicks'] ?? '-');
+        shortLinkElement.find('.shortlink-short-url-label').attr('onclick', 'navigator.clipboard.writeText("' + shortLink["short_url"] + '")');
         shortLinkElement.find('.shortlink-short-url').text(shortLink['short_url']);
         shortLinkElement.find('.shortlink-user').text(shortLink['statistics']['user']);
         shortLinkElement.find('.shortlink-sales-flow-carts').text(shortLink['statistics']['sales_flow_carts']);
@@ -78,4 +79,13 @@ function appendShortLinks(row, shortLinks) {
 
         shortLinksContainer.append(shortLinkElement);
     }
+}
+
+function copyLinkToClipboard(element) {
+    let shortLink = $(element).closest('.shortlink-item').find('.shortlink-short-url').text();
+    navigator.clipboard.writeText(shortLink).then(function() {
+        toast('لینک کوتاه کپی شد', 'success');
+    }, function() {
+        toast('خطایی رخ داده است', 'danger');
+    });
 }
