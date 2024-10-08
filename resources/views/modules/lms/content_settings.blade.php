@@ -4,10 +4,9 @@
         @csrf
         <input type="hidden" name="module" value="{{ $module }}">
 
-        @relativeInclude('setting-partials._new-topic')
-        @relativeInclude('setting-partials._new-reply-by-owner')
-        @relativeInclude('setting-partials._new-reply-by-other')
-        @relativeInclude('setting-partials._reminder')
+        @relativeInclude('setting-partials._new-user')
+        @relativeInclude('setting-partials._result-exam')
+
 
         <div class="col-12">
             <button type="submit" class="btn-primary px-5">ذخیره</button>
