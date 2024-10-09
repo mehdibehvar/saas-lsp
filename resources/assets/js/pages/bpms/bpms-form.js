@@ -1,3 +1,5 @@
+import { select2Standard } from '../../configs/select2-config';
+
 function updateDistributionPlanForm(selectedAlgorithm) {
   if (selectedAlgorithm === 'manual') {
     $('#owner_candidates')
@@ -48,5 +50,31 @@ $(function () {
 
   $(document).on('change', '.distribution-plan-algorithm-1', function () {
     updateDistributionPlanForm($(this).val());
+  });
+
+  $(document).on('click', '#add-item', function () {
+    let wrapper = $('#dedicated-follower-items'),
+      content = $(this)
+        .parent()
+        .find('.dedicated-follower-item:first-of-type')
+        .clone(),
+    counter = wrapper.find('.dedicated-follower-item').length,
+    selects = content.find('select');
+    selects.val('');
+    selects.find('option').remove();
+    content.find('.select2-container').remove();
+    wrapper.data('counter', counter);
+
+    selects.each(function (index, elm) {
+        let _elm = $(elm);
+        if (_elm.attr('name').indexOf('entity') != -1) {
+            _elm.attr('name', 'dedicated_owner_candidates[' + counter + '][entity]')
+        } else {
+            _elm.attr('name', 'dedicated_owner_candidates[' + counter + '][owners][]')
+        }
+    });
+
+    $('#dedicated-follower-items').append(content);
+    select2Standard();
   });
 });

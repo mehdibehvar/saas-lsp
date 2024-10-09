@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace BPM\Database\Migrations;
 
-use App\Core\BPMS\Enums\AssignmentType;
+use App\Core\BPMS\Enums\StateOrdinationType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class() extends Migration {
+return new class extends Migration {
     public function up(): void
     {
         DB::table('bpms_workflow_states')
@@ -49,7 +49,7 @@ return new class() extends Migration {
                                     [
                                         'state_id'    => $state->id,
                                         'position_id' => $positionId,
-                                        'type'        => AssignmentType::StateAllowedOwners->value,
+                                        'type'        => StateOrdinationType::AllowedOwners->value,
                                     ]
                                 )
                             ;
@@ -69,7 +69,7 @@ return new class() extends Migration {
                 static function ($states): void {
                     foreach ($states as $state) {
                         $positionIds = DB::table('bpms_workflow_state_assignments')
-                            ->where('type', '=', AssignmentType::StateAllowedOwners->value)
+                            ->where('type', '=', StateOrdinationType::AllowedOwners->value)
                             ->where('state_id', '=', $state->id)
                             ->whereNotNull('position_id')
                             ->get(['position_id'])
@@ -96,7 +96,7 @@ return new class() extends Migration {
             )
         ;
         DB::table('bpms_workflow_state_assignments')
-            ->where('type', '=', AssignmentType::StateAllowedOwners->value)
+            ->where('type', '=', StateOrdinationType::AllowedOwners->value)
             ->delete();
     }
 };

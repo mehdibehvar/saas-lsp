@@ -17,12 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services;
 
-use App\Core\BPMS\Entities\Assignment;
+use App\Core\BPMS\Entities\StateOrdination;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Enums\AssignmentType;
-use Illuminate\Support\Facades\DB;
+use App\Core\BPMS\Enums\StateOrdinationType;
 
-class StateAssignment
+class StateOrdinationService
 {
     public function assignAllowedOwners(
         WorkflowState $state,
@@ -30,11 +29,11 @@ class StateAssignment
     ): void {
         $this->cleanAssignments(
             $state,
-            AssignmentType::StateAllowedOwners,
+            StateOrdinationType::AllowedOwners,
         );
         $syncData = $this->getSyncData(
             $state,
-            AssignmentType::StateAllowedOwners,
+            StateOrdinationType::AllowedOwners,
             $allowedOwners,
             'position_id',
         );
@@ -44,10 +43,10 @@ class StateAssignment
 
     public function cleanAssignments(
         WorkflowState $state,
-        AssignmentType $type
+        StateOrdinationType $type
     ): void {
-        DB::table(Assignment::TABLE)
-            ->where('type', '=', $type->value)
+        StateOrdination::query()
+            ->where('ordination_type', '=', $type->value)
             ->where('state_id', '=', $state->id)
             ->delete()
         ;
@@ -55,14 +54,14 @@ class StateAssignment
 
     private function getSyncData(
         WorkflowState $state,
-        AssignmentType $type,
+        StateOrdinationType $type,
         array $foreignIds,
         string $foreignKey = 'user_id',
     ): array {
         $syncData = [];
         foreach ($foreignIds as $foreignId) {
             $syncData[] = [
-                'type'      => $type->value,
+                'ordination_type' => $type->value,
                 'state_id'  => $state->id,
                 $foreignKey => $foreignId,
             ];
@@ -73,7 +72,7 @@ class StateAssignment
 
     private function attach(array $syncData): void
     {
-        DB::table(Assignment::TABLE)
+        StateOrdination::query()
             ->insert($syncData)
         ;
     }

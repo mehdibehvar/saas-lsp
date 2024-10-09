@@ -19,8 +19,8 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\AutoAction\Traits\HasAutoAction;
 use App\Core\BPMS\Database\Factories\WorkflowStateFactory;
-use App\Core\BPMS\Enums\AssignmentType;
 use App\Core\BPMS\Enums\DelayedActionType;
+use App\Core\BPMS\Enums\StateOrdinationType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\Notify\Traits\HasEventNotification;
 use App\Models\BaseModel;
@@ -84,13 +84,10 @@ class WorkflowState extends BaseModel
 
     public function allowedOwners(): BelongsToMany
     {
-        return $this->belongsToMany(
-            Position::class,
-            Assignment::TABLE,
-            'state_id',
-            'position_id',
-        )
-            ->where('type', '=', AssignmentType::StateAllowedOwners)
+        $table = (new StateOrdination())->getTable();
+
+        return $this->belongsToMany(Position::class, $table, 'state_id', 'position_id')
+            ->where('ordination_type', '=', StateOrdinationType::AllowedOwners)
         ;
     }
 

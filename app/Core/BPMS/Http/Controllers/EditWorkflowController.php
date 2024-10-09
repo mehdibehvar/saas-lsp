@@ -21,22 +21,23 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\DelayedActionType;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
+use App\Core\BPMS\Http\Transformers\DedicatedOwnerTransformer;
+use App\Core\BPMS\Repositories\DedicatedOwnerRespository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\Comment\Events\CommentCreated;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Events\UserRegistered;
 use App\Modules\HLMS\Events\EnrolledHLMSCourse;
 use App\Modules\LMS\Product\Events\EnrolledLMSProduct;
 use App\Modules\Support\Events\TopicCreated;
+use Illuminate\Http\Request;
 
 class EditWorkflowController
 {
-    public function edit(Workflow $workflow)
+    public function edit(Workflow $workflow, Request $request)
     {
         $workflow->load([
             'states' => static function ($query): void {
@@ -66,6 +67,11 @@ class EditWorkflowController
             ])
             ->pluck('name_fa', 'id')->toArray()
         ;
+        $dedicatedOwners = resolve(DedicatedOwnerRespository::class)
+            ->getDedicatedOwnersWithOrdinations($workflow)
+            ->groupBy(['entity_type', 'entity_id'])
+        ;
+        $dedicatedOwners = DedicatedOwnerTransformer::collection($request, $dedicatedOwners);
 
         return WebResponse::view(
             'modules.bpms.workflow.form',
@@ -80,6 +86,7 @@ class EditWorkflowController
                 'datetimeSelectors',
                 'variableTypes',
                 'delayedActionTypes',
+                'dedicatedOwners',
             )
         );
     }
