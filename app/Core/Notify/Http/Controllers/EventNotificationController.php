@@ -29,6 +29,7 @@ use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Filters\EventNotificationFilter;
 use App\Core\Notify\Http\Transformers\EventNotificationTransformer;
 use App\Core\Notify\Services\Notification\NotificationCreator;
+use App\Core\Notify\Utilities\EventDataUtility;
 use App\Core\Notify\Validators\NotificationMessageValidator;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
@@ -148,26 +149,17 @@ class EventNotificationController extends Controller
 
     public function updateForm(Request $request)
     {
-        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
-        $event  = Event::query()->find($request->get('event'));
-        if (!BusinessEventUtil::eventIsValid($event)) {
-            return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
+        try {
+            $eventData = EventDataUtility::getEventData((int) $request->get('event'));
+
+            $html = WebResponse::viewRender(
+                'modules.core.notify.event-notification.partials._notification-form',
+                $eventData
+            );
+
+            return JsonResponse::success('', compact('html'));
+        } catch (\InvalidArgumentException $e) {
+            return JsonResponse::forbidden($e->getMessage());
         }
-
-        $conditions         = BusinessEventUtil::getConditions($event);
-        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
-        $columns            = $event->payload['columns'] ?? [];
-        $html               = WebResponse::viewRender(
-            'modules.core.notify.event-notification.partials._notification-form',
-            compact(
-                'event',
-                'events',
-                'columns',
-                'conditions',
-                'customVariableKeys',
-            )
-        );
-
-        return JsonResponse::success('', compact('html'));
     }
 }
