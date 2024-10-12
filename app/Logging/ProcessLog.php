@@ -27,6 +27,7 @@ class ProcessLog implements ShouldQueue
         $logger = new Logger('sentry_and_default');
         $sentryHandler = new SentryHandler(Facade::setSpan(null));
         $logger->pushHandler($sentryHandler);
+        logger()->channel('daily')->error($this->logData);
 
         $logger->log(
             $this->logData['level'],
