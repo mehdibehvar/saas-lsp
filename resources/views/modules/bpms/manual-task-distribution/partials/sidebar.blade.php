@@ -18,7 +18,8 @@
             <table id="tasks-by-period-result" class="striped primary header-sm mt-neg-20 d-none"></table>
 
             <form action="{{ safe_route('bpms.workflow.manualDistribution', $workflow->id) }}"
-                  data-after-success="refresh" data-jsc="ajax-form" method="post"
+                  data-after-success="refresh" data-before-send="beforeDispatch"
+                  data-jsc="ajax-form" method="post" data-after-failed="afterFailedDispatch"
                   class="d-flex align-items-stretch flex-column gap-3 w-100 padding-x mt-2 mt-sm-0">
                 @csrf
                 <input type="hidden" name="task_ids" value="">

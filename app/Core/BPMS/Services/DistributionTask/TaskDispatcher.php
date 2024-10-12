@@ -50,7 +50,10 @@ class TaskDispatcher
             return;
         }
 
-        $owner            = $this->findOwner($task);
+        $owner = $this->findOwner($task);
+        if (null === $owner) {
+            return;
+        }
         $nextFollowupDate = $this->followupDateSelector->select($task, $owner);
 
         $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
@@ -61,7 +64,7 @@ class TaskDispatcher
         return OwnerSelectorMap::Manual->value === $task->workflow->distribution_plan['owner_selector'];
     }
 
-    private function findOwner(Task $task): User
+    private function findOwner(Task $task): ?User
     {
         if (!$task->workflow->fix_call_conflict) {
             return $this->ownerSelector->select($task);

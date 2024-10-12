@@ -18,10 +18,10 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector;
 
 use App\Core\BPMS\DTOs\DateRange;
-use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDelayedTaskCount;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDoingTaskCount;
+use App\Core\User\Entities\User;
 
 class MostIdleOwnerFinder
 {
@@ -30,9 +30,10 @@ class MostIdleOwnerFinder
     ) {
     }
 
-    public function find(DateRange $dateRange, array $availableOwnerIds)
+    public function find(DateRange $dateRange, array $availableOwnerIds): ?User
     {
         $owners = $this->ownerRepository
+            ->newQuery()
             ->pushCriteria(resolve(JustOwnerCandidates::class, [
                 'ownerCandidates' => $availableOwnerIds,
             ]))
@@ -42,7 +43,7 @@ class MostIdleOwnerFinder
         ;
 
         if ($owners->isEmpty()) {
-            throw DispatchException::ownerNotFound();
+            return null;
         }
 
         $owners->each(static function ($owner): void {

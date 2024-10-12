@@ -30,7 +30,7 @@ class MostIdle implements OwnerSelectorStrategy
     ) {
     }
 
-    public function select(Task $task): User
+    public function select(Task $task): ?User
     {
         $ownerCandidates = $task->workflow
             ->ownerCandidates

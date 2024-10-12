@@ -17,11 +17,13 @@
     <div class="dash-content p-stable">
         <section class="parent flex-row">
             <section>
+                @relativeInclude('partials.messages')
                 <div class="header p-0 card-info sticky-header">
                     <span class="item active">
                         <span class="title fw-700">
                             <span class="d-flex gap-1">توزیع <span class="d-none d-sm-flex">دستی تسک</span></span>
-                            <span class="xs badge-primary bg-primary-50 rounded me-2" id="tr-count">22</span>
+                            <span class="xs badge-primary bg-primary-50 rounded me-2"
+                                  style="color: var(--primary) !important;" id="tr-count">22</span>
                         </span>
                     </span>
                     <div class="item py-0 me-auto">

@@ -17,34 +17,61 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 
+use App\Core\BPMS\Criteria\WaitingForDistribution;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DateRangeFinder;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\MostIdleTimeFinder;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\MostIdleOwnerFinder;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Random;
 use App\Core\BPMS\Services\DistributionTask\UpdateTaskOwner;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Facades\Log;
 
 class ManualDispatcher
 {
     public function __construct(
-        private readonly UpdateTaskOwner     $updateTaskOwner,
-        private readonly MostIdleOwnerFinder $mostIdleOwnerFinder,
-        private readonly MainOwnerFinder     $mainOwnerFinder,
-        private readonly TaskRepository      $taskRepository,
+        private readonly UpdateTaskOwner        $updateTaskOwner,
+        private readonly Random                 $randomFinder,
+        private readonly MainOwnerFinder        $mainOwnerFinder,
+        private readonly TaskRepository         $taskRepository,
+        private readonly ManualDispatchResponse $response,
     ) {
     }
 
-    public function dispatch(
+    public function bulkDispatch(BulkDispatchDTO $bulkDispatchData): ManualDispatchResponse
+    {
+        $this->taskRepository
+            ->whereIn('id', $bulkDispatchData->taskIds)
+            ->pushCriteria(new WaitingForDistribution($bulkDispatchData->workflow->id))
+            ->chunk(
+                25,
+                function ($tasks) use ($bulkDispatchData) {
+                    foreach ($tasks as $task) {
+                        $this->dispatch(
+                            $task,
+                            $bulkDispatchData->dateRange,
+                            $bulkDispatchData->owners
+                        );
+                    }
+                }
+            );
+
+        return $this->response;
+    }
+
+    private function dispatch(
         Task      $task,
         DateRange $dateRange,
         array     $availableOwnerIds
     ): void {
-        $owner      = $this->findOwner($task, $dateRange, $availableOwnerIds);
-        $plan       = $task->workflow->distribution_plan;
+        [$owner, $isMainOwner] = $this->findOwner($task, $availableOwnerIds);
+        if (null === $owner) {
+            return;
+        }
+        $plan = $task->workflow->distribution_plan;
         $timeFinder = resolve(MostIdleTimeFinder::class, [
             'dateRangeSelector' => resolve(DateRangeFinder::class, [
                 'distributionPlan' => $plan,
@@ -54,50 +81,50 @@ class ManualDispatcher
         $nextFollowupDate = $timeFinder->find($owner, $dateRange);
 
         $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
-    }
-
-    public function bulkDispatch(BulkDispatchDTO $bulkDispatchData): BulkDispatchResponse
-    {
-        $distributedTC = 0;
-        $chosenOwners  = [];
-
-        $this->taskRepository
-            ->whereIn('id', $bulkDispatchData->taskIds)
-            ->chunk(
-                25,
-                function ($tasks) use (&$distributedTC, &$chosenOwners, $bulkDispatchData) {
-                    foreach ($tasks as $task) {
-                        $this->dispatch(
-                            $task,
-                            $bulkDispatchData->dateRange,
-                            $bulkDispatchData->owners
-                        );
-                        if (null === $task->owner_id) {
-                            continue;
-                        }
-                        ++$distributedTC;
-                        if (!\in_array($task->owner_id, $chosenOwners, true)) {
-                            $chosenOwners[] = $task->owner_id;
-                        }
-                    }
-                }
-            )
-        ;
-
-        return new BulkDispatchResponse($distributedTC, $chosenOwners);
+        if ($isMainOwner) {
+            $this->updateCallConflictState($owner);
+            return;
+        }
+        $this->updateAlgorithmState($owner);
     }
 
     private function findOwner(
         Task      $task,
-        DateRange $dateRange,
         array     $availableOwnerIds
-    ): User {
-        if (! $task->workflow->fix_call_conflict) {
-            return $this->mostIdleOwnerFinder->find($dateRange, $availableOwnerIds);
+    ): array {
+        $owner = $this->findMainOwner($task);
+        if (null !== $owner) {
+            return [$owner, true];
         }
-        $userIdentifiers = UserIdentifier::fromTask($task);
-        $owner = $this->mainOwnerFinder->findOwner($userIdentifiers);
 
-        return $owner ?? $this->mostIdleOwnerFinder->find($dateRange, $availableOwnerIds);
+        return [
+            $this->randomFinder->select($task, $availableOwnerIds),
+            false,
+        ];
+    }
+
+    private function findMainOwner(Task $task): ?User
+    {
+        if (! $task->workflow->fix_call_conflict) {
+            return null;
+        }
+
+        return $this->mainOwnerFinder->findOwner(
+            UserIdentifier::fromTask($task)
+        );
+    }
+
+    private function updateAlgorithmState(User $owner): void
+    {
+        $this->response->algorithmOwners[] = $owner->id;
+        $this->response->algorithmOwners = array_unique($this->response->algorithmOwners);
+        ++$this->response->algorithmDistributedCount;
+    }
+
+    private function updateCallConflictState(User $owner): void
+    {
+        $this->response->callConflictOwners[] = $owner->id;
+        $this->response->callConflictOwners = array_unique($this->response->callConflictOwners);
+        ++$this->response->callConflictDistributedCount;
     }
 }
