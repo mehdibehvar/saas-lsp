@@ -42,7 +42,7 @@ class UserUpdateController extends Controller
 
         try {
             $currentUser           = Auth::user();
-            $currentUser->password = Hash::make($validator->get('password'));
+            $currentUser->password = $validator->get('password');
             $currentUser->save();
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
@@ -122,7 +122,7 @@ class UserUpdateController extends Controller
             return JsonResponse::badRequest('امکان تغییر رمز عبور این کاربر وجود ندارد');
         }
 
-        $user->password = Hash::make($validator->get('password'));
+        $user->password = $validator->get('password');
         $user->save();
 
         return JsonResponse::success('بروزرسانی شد');

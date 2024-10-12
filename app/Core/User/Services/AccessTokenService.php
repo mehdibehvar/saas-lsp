@@ -47,6 +47,16 @@ class AccessTokenService
             ->whereNull('logout_at')
             ->where('tokenable_type', '=', $user->getMorphClass())
             ->where('tokenable_id', '=', $user->id)
+            ->whereHas('tokenable', function (Builder $query) {
+                $query->where(function (Builder $query) {
+                    $query->doesntHave('employee')
+                        ->orWhereHas('employee', function (Builder $query) {
+                            $query->whereHas('position', function (Builder $query) {
+                                $query->whereIn('name_en', ['user', 'employee']);
+                            });
+                        });
+                });
+            })
             ->when(null !== $fingerprint, static function (Builder $query) use ($fingerprint): void {
                 $query->where('fingerprint', '!=', $fingerprint);
             })
@@ -86,5 +96,30 @@ class AccessTokenService
         $user->withAccessToken($token);
 
         return $this;
+    }
+
+    public function isValid(?PersonalAccessToken $accessToken, User $user): bool
+    {
+        if (null === $accessToken || null !== $accessToken->logout_at) {
+            return false;
+        }
+
+        if ($this->isExpired($accessToken)) {
+            return false;
+        }
+
+        return $this->belongsToUser($accessToken, $user);
+    }
+
+    private function isExpired(PersonalAccessToken $accessToken): bool
+    {
+        return null !== $accessToken->expires_at && $accessToken->expires_at->isPast();
+    }
+
+    private function belongsToUser(PersonalAccessToken $accessToken, User $user): bool
+    {
+        return $accessToken->tokenable_type === $user->getMorphClass()
+            && $accessToken->tokenable_id   === $user->id
+            && $accessToken->name           === config('sanctum.token_name');
     }
 }

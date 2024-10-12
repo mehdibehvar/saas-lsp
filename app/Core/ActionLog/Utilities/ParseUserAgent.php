@@ -31,7 +31,7 @@ class ParseUserAgent
         return self::getInfo($userAgent ?? getallheaders());
     }
 
-    public static function getInfo(string $userAgent): array
+    public static function getInfo(?string $userAgent): array
     {
         $parsedAgent = new UserAgent($userAgent);
 

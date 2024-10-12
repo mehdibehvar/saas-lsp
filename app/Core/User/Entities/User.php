@@ -190,7 +190,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         $user->username      = $data['username']           ?? null;
         $user->display_name  = $data['name']           ?? ($data['display_name'] ?? $data['real_name'] ?? null);
         $user->real_name     = $data['real_name']         ?? ($data['name'] ?? $data['display_name'] ?? null);
-        $user->password      = isset($data['password']) ? Hash::make($data['password']) : null;
+        $user->password      = $data['password'] ?? null;
         $user->created_at    = now();
         $user->updated_at    = now();
 
@@ -483,7 +483,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     public function updatePassword(string $newPassword): void
     {
-        $this->password = Hash::make($newPassword);
+        $this->password = $newPassword;
         $this->save();
     }
 

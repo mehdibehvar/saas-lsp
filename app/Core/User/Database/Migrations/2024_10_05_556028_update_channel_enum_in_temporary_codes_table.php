@@ -30,7 +30,7 @@ return new class extends Migration {
     {
         DB::statement("
             ALTER TABLE temporary_codes CHANGE COLUMN channel
-                channel ENUM('mobile', 'email') NOT NULL
+                channel VARCHAR(255) NOT NULL
         ");
     }
 };

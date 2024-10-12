@@ -89,7 +89,7 @@ class PasswordResetController
         }
 
         try {
-            $user->password = Hash::make($validator->get('password'));
+            $user->password = $validator->get('password');
             $user->disallowToPasswordReset()->save();
         } catch (\Exception $exception) {
             return JsonResponse::unprocessableEntity($exception->getMessage());

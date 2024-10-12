@@ -27,7 +27,7 @@ return new class extends Migration {
                 ->after('abilities')
                 ->nullable()
             ;
-            $table->string('fingerprint', 40)
+            $table->char('fingerprint', 40)
                 ->after('abilities')
                 ->nullable()
             ;

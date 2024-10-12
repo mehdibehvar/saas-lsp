@@ -73,7 +73,7 @@ class OnboardingService
             $data      = $request->get($fieldName) ?? $user->{$fieldName};
 
             if ($this->userFieldIsPassword($fieldName, $data)) {
-                $user->password = Hash::make($data);
+                $user->password = $data;
 
                 continue;
             }

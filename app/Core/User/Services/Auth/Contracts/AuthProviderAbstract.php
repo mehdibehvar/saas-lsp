@@ -104,6 +104,7 @@ abstract class AuthProviderAbstract
 
         $this->changeUserPassword($user, $pass);
         $this->userVerifications($user);
+        $user->save();
 
         return $this->successResponse(
             $user,
@@ -135,8 +136,7 @@ abstract class AuthProviderAbstract
 
     protected function changeUserPassword(User $user, string $newPass): void
     {
-        $user->password = Hash::make($newPass);
-        $user->save();
+        $user->password = $newPass;
     }
 
     protected function loginUser(User $user): AuthToken
@@ -164,6 +164,7 @@ abstract class AuthProviderAbstract
 
         Auth::login($user);
         $this->updateLastLoginUser($user);
+        $user->save();
 
         return new AuthToken(
             token: $token->plainTextToken,
@@ -171,13 +172,12 @@ abstract class AuthProviderAbstract
         );
     }
 
-    protected function userVerifications(User &$user): User
+    protected function userVerifications(User $user): User
     {
         switch (AuthUtilities::keyType($this->uniqueKey)) {
             case 'mobile':
                 if (!$user->mobile_verified) {
                     $user = $user->verifyMobile();
-                    $user->save();
                 }
 
                 break;
@@ -185,7 +185,6 @@ abstract class AuthProviderAbstract
             case 'email':
                 if (!$user->email_verified) {
                     $user = $user->verifyEmail();
-                    $user->save();
                 }
 
                 break;
@@ -233,7 +232,7 @@ abstract class AuthProviderAbstract
         $user->{$keyType} = $this->uniqueKey;
 
         if (null !== $password) {
-            $user->password = Hash::make($password);
+            $user->password = $password;
         }
 
         $user->save();
@@ -290,6 +289,5 @@ abstract class AuthProviderAbstract
     private function updateLastLoginUser(User $user): void
     {
         $user->last_login_at = now();
-        $user->save();
     }
 }

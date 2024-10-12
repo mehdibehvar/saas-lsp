@@ -98,7 +98,7 @@ class UsersSeeder extends Seeder
                 ->first();
 
             if (null === $user) {
-                $userInfo['password'] = Hash::make($userInfo['password']);
+                $userInfo['password'] = $userInfo['password'];
 
                 $user = User::query()
                     ->create($userInfo)

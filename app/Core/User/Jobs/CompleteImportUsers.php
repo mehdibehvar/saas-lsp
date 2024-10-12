@@ -53,7 +53,7 @@ class CompleteImportUsers implements ShouldQueue
         if (!$this->isUserExist($this->user)) {
             $user           = User::query()->firstOrCreate($this->user);
             $user->code     = $user->generateCode();
-            $user->password = empty($user->national_code) ? null : Hash::make($user->national_code);
+            $user->password = empty($user->national_code) ? null : $user->national_code;
             $user->save();
 
             event(new UserRegistered($user));

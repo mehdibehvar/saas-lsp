@@ -75,6 +75,7 @@ class Password extends AuthProviderAbstract implements AuthHandlerInterface
 
         $this->changeUserPassword($user, $newPass);
         $this->userVerifications($user);
+        $user->save();
 
         return $this->changePasswordResponse($user);
     }

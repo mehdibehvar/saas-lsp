@@ -31,7 +31,7 @@ class AccessTokenTransformer extends BaseResourceTransformer
     public function transform(): array
     {
         $agentInfo = ParseUserAgent::getInfo($this->resource->user_agent);
-        $osName    = strtolower($agentInfo['os']);
+        $osName    = strtolower($agentInfo['os'] ?? '');
 
         try {
             $thumbnail = Vite::image("icons/platforms/{$osName}.svg");

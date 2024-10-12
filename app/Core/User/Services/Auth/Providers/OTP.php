@@ -40,6 +40,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
         }
 
         $this->userVerifications($user);
+        $user->save();
 
         return $this->successResponse($user, null, $isRegistered);
     }
@@ -60,6 +61,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
         }
 
         $this->userVerifications($user);
+        $user->save();
 
         return $this->successResponse($user);
     }
@@ -77,6 +79,7 @@ class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 
         $this->changeUserPassword($user, $newPass);
         $this->userVerifications($user);
+        $user->save();
 
         return $this->changePasswordResponse($user);
     }

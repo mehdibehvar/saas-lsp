@@ -146,7 +146,7 @@ class ImportAPAPhones extends Command
                                     'source' => 'apa',
                                 ]),
                                 'meta'     => $phones,
-                                'password' => Hash::make($nationalCode),
+                                'password' => $nationalCode,
                             ])->save();
                             event(new UserRegistered($user));
                         }
