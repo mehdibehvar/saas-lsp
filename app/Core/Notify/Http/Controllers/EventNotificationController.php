@@ -158,7 +158,7 @@ class EventNotificationController extends Controller
         try {
             $event = Event::query()->find((int) $request->get('event'));
             $eventData = $this->eventTransformer->transform($event);
-
+            $eventData['events'] = BusinessEventUtil::getEvents(BusinessEvent::class);
             $html = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',
                 $eventData

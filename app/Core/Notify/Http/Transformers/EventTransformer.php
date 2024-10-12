@@ -18,7 +18,6 @@ class EventTransformer extends BaseTransformer
     {
         return [
             'event' => $event,
-            'events' => BusinessEventUtil::getEvents(BusinessEvent::class),
             'columns' => $event->payload['columns'] ?? [],
             'conditions' => BusinessEventUtil::getConditions($event),
             'customVariableKeys' =>  BusinessEventUtil::getCustomVariableKeys($event),
