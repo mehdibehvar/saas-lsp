@@ -19,7 +19,7 @@
                     @endif
                 </div>
                 <textarea name="lms_notifications[result_exam][sms_content]" rows="3"
-                          placeholder="متن پیامک">{{ $settings['result_exam']['sms_content'] ?? '' }}</textarea>
+                          placeholder="متن پیامک">{{  $viewData['notification_7']['notification']['content_sms'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
                  class="item activable {{ empty($settings['result_exam']['email']) ? 'disable' : '' }}">
@@ -36,31 +36,17 @@
                 <input type="text" name="lms_notifications[result_exam][email_title]"
                        placeholder="عنوان ایمیل" value="{{ $settings['result_exam']['email_title'] ?? '' }}">
                 <textarea name="lms_notifications[result_exam][email_content]" placeholder="متن ایمیل"
-                          rows="3">{{ $settings['result_exam']['email_content'] ?? '' }}</textarea>
+                          rows="3">{{  $viewData['notification_7']['notification']['content_email'] ?? '' }}</textarea>
             </div>
         </div>
         <div class="footer">
             <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
-            <div data-jsc="copy" data-value="#user.display_name#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #user.display_name#
-            </div>
-            <div data-jsc="copy" data-value="#answersheet.score#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #answersheet.score#
-            </div>
-            <div data-jsc="copy" data-value="#answersheet.status#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #answersheet.status#
-            </div>
-            <div data-jsc="copy" data-value="#answersheet.url#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #answersheet.url#
-            </div>
-            <div data-jsc="copy" data-value="#exam.title#" data-tooltip="برای کپی کلیک کنید"
-                 class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
-                #exam.title#
-            </div>
+            @foreach($viewData['notification_6']['customVariableKeys'] as $key)
+                <div data-jsc="copy" data-value="#{{$key}}#" data-tooltip="برای کپی کلیک کنید"
+                     class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
+                    #{{$key}}#
+                </div>
+            @endforeach
         </div>
     </div>
 </div>

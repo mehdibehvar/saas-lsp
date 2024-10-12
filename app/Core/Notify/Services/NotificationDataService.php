@@ -32,7 +32,7 @@ class NotificationDataService
             $eventData = (new EventTransformer($request))->transform($event);
             $notificationData = self::transformNotification($eventNotification->notification, $request);
 
-            $key = $event['name_en'] ?? "notification_{$notificationId}";
+            $key = "notification_{$notificationId}";
             $result[$key] = array_merge($eventData, $notificationData);
         }
 

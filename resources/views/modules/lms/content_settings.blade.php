@@ -1,3 +1,8 @@
+@php
+    $notificationBuilder = app(\App\Core\Notify\Services\NotificationDataService::class)->collectEventNotification([6,7]);
+    $viewData = $notificationBuilder;
+@endphp
+
 <div class="tab-content padding active">
     <form class="ajax-form" method="post" action="{{ safe_route('core.setting.storeModuleSettings', $module) }}"
           data-jsc="ajax-form" data-after-success="refresh">
