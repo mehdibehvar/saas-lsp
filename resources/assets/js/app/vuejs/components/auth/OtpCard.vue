@@ -19,6 +19,8 @@ import { useOtpManagment } from './useOtpManagment';
 import { useAuthStore } from '../../stores/authStore';
 import { deleteTokenCookies } from '../../../utilities/logout';
 import OtpFields from './common/OtpFields.vue';
+import { toastSuccessMessage } from '../../../utilities/v3-successHandler';
+import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 import fingerprintUtility from "../../../utilities/fingerprint.js";
 const clientIframe = document.getElementById('client_iframe');
 const props = defineProps({
@@ -82,19 +84,14 @@ const handleSubmit = async () => {
           props.clientUrl,
         );
       };
-      toast(response.message.text);
+      toastSuccessMessage(response);
       Cookies.remove('currentCard');
       Cookies.remove('uniqueKey');
       const redirectPath = response.result.redirect_path;
       window.location.href = `${redirectPath}`;
     } else {
       endLoading(submitVerifFormBtn.value);
-      toast(
-        response.message.text
-          ? response.message.text
-          : messages.SOMETHING_WENT_WRONG,
-        'danger',
-      );
+      toastErrorMessages(response);
     }
   } catch (error) {
     console.log(error);
