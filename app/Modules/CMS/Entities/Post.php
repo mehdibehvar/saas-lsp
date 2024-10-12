@@ -254,17 +254,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
-    protected function mainThumbnail(): Attribute
+    protected function thumbnail(): Attribute
     {
         return Attribute::make(
             get: function () {
                 return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
-//                $mediaThumbnail = $this->getFirstMediaUrl(
-//                    MediaCollectionEnum::IMAGE->value
-//                );
-//
-//                return $mediaThumbnail ?: $this->thumbnail;
-
             }
         );
     }
