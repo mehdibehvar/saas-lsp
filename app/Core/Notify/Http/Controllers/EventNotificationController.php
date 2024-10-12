@@ -28,8 +28,8 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Filters\EventNotificationFilter;
 use App\Core\Notify\Http\Transformers\EventNotificationTransformer;
+use App\Core\Notify\Http\Transformers\EventTransformer;
 use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Utilities\EventDataUtility;
 use App\Core\Notify\Validators\NotificationMessageValidator;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
@@ -40,6 +40,12 @@ use Illuminate\Support\Facades\Auth;
 
 class EventNotificationController extends Controller
 {
+    private EventTransformer $eventTransformer;
+
+    public function __construct(EventTransformer $eventTransformer)
+    {
+        $this->eventTransformer = $eventTransformer;
+    }
     public function list(Request $request)
     {
         $eventNotifications = (new EventNotificationFilter())
@@ -150,7 +156,8 @@ class EventNotificationController extends Controller
     public function updateForm(Request $request)
     {
         try {
-            $eventData = EventDataUtility::getEventData((int) $request->get('event'));
+            $event = Event::query()->find((int) $request->get('event'));
+            $eventData = $this->eventTransformer->transform($event);
 
             $html = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',
