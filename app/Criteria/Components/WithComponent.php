@@ -33,13 +33,12 @@ class WithComponent implements CriteriaComponentInterface
 
     public function execute(Builder|Model $model, RepositoryInterface $repository): Builder|Model
     {
-        $withs      = $this->withs();
-        $withCounts = $this->withCounts();
+        $model = $this->withCounts($model);
 
-        return $model->with($withs)->withCount($withCounts);
+        return $this->withs($model);
     }
 
-    private function withs(): array
+    private function withs($model)
     {
         $defaultIncludes = $this->transformer->getDefaultIncludes();
         $withs           = $this->request->get(config('repository.criteria.params.with', 'with'), '');
@@ -49,16 +48,39 @@ class WithComponent implements CriteriaComponentInterface
 
         $includes = array_filter(array_unique(array_merge($defaultIncludes, $includes, $withs)));
 
-        return collect(array_diff($includes, $excludes))->map(static function ($i) {
+        $withs = collect(array_diff($includes, $excludes))->map(static function ($i) {
             return str($i)->camel()->value();
         })->filter()->values()->toArray();
+
+        return $model->withNotOverwritten($withs);
     }
 
-    private function withCounts(): array
+    private function withCounts($model)
     {
         $defaultWithsCount = $this->transformer->getDefaultWithCounts();
         $withsCount        = $this->request->get(config('repository.criteria.params.withCount', 'withCount'), '');
 
-        return array_filter(array_unique(array_merge($defaultWithsCount, explode(',', $withsCount))));
+        $withsCount = array_filter(array_unique(array_merge($defaultWithsCount, explode(',', $withsCount))));
+        foreach ($withsCount as $item) {
+            $model = $this->applyWithCount($model, $item);
+        }
+
+        return $model;
+    }
+
+    private function applyWithCount($model, $item)
+    {
+        if (str($item)->contains('.')) {
+            $relationWith      = str($item)->beforeLast('.')->value();
+            $relationWithCount = str($item)->after('.')->value();
+
+            $model = $model->withNotOverwritten([
+                $relationWith => static fn ($query) => $query->withCount("{$relationWithCount}"),
+            ]);
+        } else {
+            $model = $model->withCount($item);
+        }
+
+        return $model;
     }
 }

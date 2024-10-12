@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Enrollment\Services\CacheHandlers;
 
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
 
 class EnrollmentCacheHandler
@@ -73,5 +74,15 @@ class EnrollmentCacheHandler
             'title'     => $productItem->title,
             'date'      => $enrollmentLog->completed_at,
         ];
+    }
+
+    public function completedItemCount(int $enrollmentId, string $eventName): int
+    {
+        return EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->whereNotNull('completed_at')
+            ->whereHas('productItem', fn ($query) => $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]))
+            ->count()
+        ;
     }
 }

@@ -89,6 +89,10 @@ class Enrollment extends BaseModel
             'relatedEntity' => EnrollmentLog::class,
             'cast'          => 'object',
         ],
+        'completed_item_count' => [
+            'relatedEntity' => EnrollmentLog::class,
+            'cast'          => 'int',
+        ],
     ];
 
     protected $guarded = ['id'];

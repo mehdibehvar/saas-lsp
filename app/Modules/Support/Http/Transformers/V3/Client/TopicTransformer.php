@@ -1,70 +1,41 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Support\Http\Transformers\V3\Client;
 
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
+use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
+use App\Modules\Support\Entities\Topic;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Modules\Support\Entities\Topic;
-use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class TopicTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'replies',
-		'creator',
-		'community',
-		'entity',
-		'lastReplier',
-		'resolver',
-        'media'
-	];
-
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'creator_id',
-		'section',
-		'hide_in_community',
-		'title',
-		'content',
-		'status',
-		'views',
-		'likes',
-		'reply_count',
-		'is_anonymous',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'creator_id',
-		'section',
-		'hide_in_community',
-		'title',
-		'content',
-		'status',
-		'views',
-		'likes',
-		'reply_count',
-		'is_anonymous',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'creator_id',
-		'section',
-		'hide_in_community',
-		'title',
-		'content',
-		'status',
-		'views',
-		'likes',
-		'reply_count',
-		'is_anonymous',
-	];*/
+        'replies',
+        'creator',
+        'community',
+        'entity',
+        'lastReplier',
+        'resolver',
+        'media',
+    ];
 
     public function includeReplies(Topic $topic): Collection
     {
@@ -91,7 +62,7 @@ class TopicTransformer extends BaseTransformer
     {
         $entity = $topic->entity;
 
-        return $this->item($entity, new TopicTransformer($this->request), 'entity');
+        return $this->item($entity, new ProductItemTransformer($this->request), 'entity');
     }
 
     public function includeLastReplier(Topic $topic): Item
@@ -114,5 +85,4 @@ class TopicTransformer extends BaseTransformer
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
-
 }

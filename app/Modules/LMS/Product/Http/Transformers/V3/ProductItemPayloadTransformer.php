@@ -27,6 +27,8 @@ class ProductItemPayloadTransformer extends BaseTransformer
     {
         return [
             'event_at' => isset($meta['event_at']) ? (new DateTimeTransformer($this->request))->transform($meta['event_at']) : null,
+            'quiz_duration' => $meta['quiz_duration'] ?? 0,
+            'question_count' => $meta['question_count'] ?? 0,
         ];
     }
 }

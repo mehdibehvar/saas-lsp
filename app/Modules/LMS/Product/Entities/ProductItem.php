@@ -21,15 +21,11 @@ use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Models\BaseModel;
-use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -74,7 +70,6 @@ class ProductItem extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use AppendsAttributesToArray;
 
     public const UPDATED_AT = null;
 
@@ -93,6 +88,18 @@ class ProductItem extends BaseModel implements HasCoreMedia
             'relatedEntity' => MediaLibrary::class,
             'cast'          => 'float',
         ],
+        'item_count' => [
+            'relatedEntity' => ProductItem::class,
+            'cast'          => 'int',
+        ],
+        'main_video' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+        'reviews' => [
+            'relatedEntity' => Review::class,
+            'cast'          => 'array',
+        ],
     ];
 
     protected $dates = ['published_at', 'scheduled_for'];
@@ -106,25 +113,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
         'is_published'
     ];
 
-    public function getAppendToArray(): array
-    {
-        return [
-            'main_video',
-        ];
-    }
-
     protected $guarded = [];
-
-    public static function findWithAllData(int $item_id)
-    {
-        return self::with([
-            'attachments',
-            'media',
-            'topics' => static function ($query): void {
-                $query->orderBy('opened_at', 'desc');
-            },
-        ])->find($item_id);
-    }
 
     // Functions
     public function hasMainVideo(): bool
@@ -550,11 +539,6 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->whereNotNull('published_at')
             ->orderBy('order')
         ;
-    }
-
-    public function getMainVideoAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::VIDEO, MediaTransformTypeEnum::VIDEO);
     }
 
     public function getModuleName(): string
