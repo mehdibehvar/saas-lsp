@@ -1,14 +1,27 @@
-import { messages } from "./static-messages";
+import { messages } from './static-messages';
 
-export const toastErrorMessages=(response)=>{
-    if (response.errors) {
-      response.errors.forEach((err, index) => {
-        toast(err.message, 'danger', 1500, 'top-left', index * 70 + 40);
-      });
-    } else {
-      toast(response.message?response.message:messages.SOMETHING_WENT_WRONG,'danger');
-    }
-  };
-export const v3handleError = (response) => {
+export const toastErrorMessages = (response) => {
+  if (response.errors) {
+    response.errors.forEach((err, index) => {
+      toast(err.message, 'danger', 1500, 'top-left', index * 70 + 40);
+    });
+  } else {
+    toast(
+      response.message ? response.message : messages.SOMETHING_WENT_WRONG,
+      'danger',
+    );
+  }
+};
+export const v3handleError = (form,response) => {
+  if (response.errors) {
+    response.errors.forEach((err, index) => {
+     const fieldError=form.find(`[name="${err.field}"]`);
+     const errorMessageElement=`<span class="error-field text-danger-85">${err.message}</span>`;
+     $(errorMessageElement).insertAfter($(fieldError).parent());
+    });
+
+  } else {
     toastErrorMessages(response);
-  };
+  }
+
+};

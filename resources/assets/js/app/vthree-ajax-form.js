@@ -2,7 +2,6 @@ import { request } from './utilities/httpClient/httpClient';
 import { v3handleError } from './utilities/v3-errorHandler';
 import { handleAfterSuccess } from './utilities/v3-successHandler';
 
-
 export const handleSubmitForm = async (form) => {
   const submitBtn = form.find('button:not([type=button]),[type=submit]');
   const url = form.attr('action');
@@ -10,6 +9,10 @@ export const handleSubmitForm = async (form) => {
   const method = form.attr('method');
   const payload = new FormData(form[0]);
 
+  form.find('.error-field').each(function () {
+    const file = $(this);
+    file.remove();
+  });
   try {
     submitBtn.addClass('spinner-left');
     let headers = {};
@@ -25,7 +28,7 @@ export const handleSubmitForm = async (form) => {
       handleAfterSuccess(response.data, afterSuccessAction);
       submitBtn.removeClass('spinner-left');
     } else {
-      v3handleError(response);
+      v3handleError(form, response);
       submitBtn.removeClass('spinner-left');
     }
   } catch (error) {
