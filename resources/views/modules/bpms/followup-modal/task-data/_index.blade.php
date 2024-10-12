@@ -76,7 +76,7 @@
                                 <span>{{ $task->creator->display_name }}</span>
                             @else
                                 <img class="avatar" data-tooltip="{{ config('user.system_name') }}"
-                                     src="{{ get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::WORKFLOW_AVATARWORKFLOW_CREATOR_AVATAR) }}">
+                                     src="{{ get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::WORKFLOW_CREATOR_AVATAR) }}">
                                 {{ config('user.system_name') }}
                             @endif
                         </div>
