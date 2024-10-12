@@ -8,7 +8,6 @@ import { lspDomain, lspOrigin, showIframe } from './useAuth.js';
 import { useAuthStore } from '../../stores/authStore.js';
 import { deleteTokenCookies } from '../../../utilities/logout.js';
 import fingerprintUtility from "../../../utilities/fingerprint.js";
-import { messages } from '../../../utilities/static-messages.js';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
 import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
 export const useAuthManagment = (
