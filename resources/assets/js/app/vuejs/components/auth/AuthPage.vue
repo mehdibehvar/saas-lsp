@@ -13,6 +13,7 @@ import { useAuthStore } from '../../stores/authStore';
 import Cookies from 'js-cookie';
 import ErrorMsg from './common/ErrorMsg.vue';
 import '@assets/css/panel-auth.scss';
+import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
 defineComponent({
   components: {
@@ -90,14 +91,12 @@ const getAuthSetting = async () => {
         otpHelp = authSetting.value.loginFields.priority2.help;
       }
     } else {
-      const err = response.message.text ? response.message.text : defaultError;
-      toast(err, 'danger');
+      toastErrorMessages(response);
       isLoading.value = false;
       showErrorMsg.value = true;
     }
   } catch (error) {
     isLoading.value = false;
-    toast(defaultError);
     console.log(error);
   }
 };

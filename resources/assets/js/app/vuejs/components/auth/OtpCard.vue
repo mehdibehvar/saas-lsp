@@ -20,6 +20,8 @@ import { useAuthStore } from '../../stores/authStore';
 import { deleteTokenCookies } from '../../../utilities/logout';
 import { messages } from '../../../utilities/static-messages';
 import OtpFields from './common/OtpFields.vue';
+import { toastSuccessMessage } from '../../../utilities/v3-successHandler';
+import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 const clientIframe = document.getElementById('client_iframe');
 const props = defineProps({
   prevCard: String,
@@ -69,24 +71,21 @@ const handleSubmit = async () => {
         domain: lspDomain,
       });
       endLoading(submitVerifFormBtn.value);
-      postData(
-        clientIframe,
-        { token: response.result.auth.token, origin: lspOrigin },
-        props.clientUrl,
-      );
-      toast(response.message.text);
+      if (showIframe) {
+        postData(
+          clientIframe,
+          { token: response.result.auth.token, origin: lspOrigin },
+          props.clientUrl,
+        );
+      };
+      toastSuccessMessage(response);
       Cookies.remove('currentCard');
       Cookies.remove('uniqueKey');
       const redirectPath = response.result.redirect_path;
       window.location.href = `${redirectPath}`;
     } else {
       endLoading(submitVerifFormBtn.value);
-      toast(
-        response.message.text
-          ? response.message.text
-          : messages.SOMETHING_WENT_WRONG,
-        'danger',
-      );
+      toastErrorMessages(response);
     }
   } catch (error) {
     console.log(error);

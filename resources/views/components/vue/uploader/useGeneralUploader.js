@@ -107,7 +107,7 @@ export default function useGeneralUploader(
       });
 
     vtoast.error(
-      res.message.text ? res.message.text : messages.SOMETHING_WENT_WRONG,
+      res.message? res.message : messages.SOMETHING_WENT_WRONG,
     );
   };
   return {
