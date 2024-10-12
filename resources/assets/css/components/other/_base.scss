@@ -550,3 +550,10 @@ tool-tip {
     bottom: 0;
   }
 }
+.bg-cover-45 {
+    width: 45px;
+    height: 45px;
+    background-size: cover !important;
+    background-position: center !important;
+    margin-left: 10px;
+}
