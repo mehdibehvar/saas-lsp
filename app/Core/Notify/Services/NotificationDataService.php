@@ -30,6 +30,7 @@ class NotificationDataService
             $event = $eventNotification->event;
 
             $eventData = (new EventTransformer($request))->transform($event);
+            $eventData['condition_data'] = $eventNotification->condition;
             $notificationData = self::transformNotification($eventNotification->notification, $request);
 
             $key = "notification_{$notificationId}";

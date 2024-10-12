@@ -34,7 +34,7 @@
                     @endif
                 </div>
                 <input type="text" name="lms_notifications[result_exam][email_title]"
-                       placeholder="عنوان ایمیل" value="{{ $settings['result_exam']['email_title'] ?? '' }}">
+                       placeholder="عنوان ایمیل" value="{{ $viewData['notification_7']['notification']['mail_title']  ?? '' }}">
                 <textarea name="lms_notifications[result_exam][email_content]" placeholder="متن ایمیل"
                           rows="3">{{  $viewData['notification_7']['notification']['content_email'] ?? '' }}</textarea>
             </div>

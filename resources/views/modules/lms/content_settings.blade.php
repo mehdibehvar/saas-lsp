@@ -1,6 +1,5 @@
 @php
-    $notificationBuilder = app(\App\Core\Notify\Services\NotificationDataService::class)->collectEventNotification([6,7]);
-    $viewData = $notificationBuilder;
+    $viewData = app(\App\Core\Notify\Services\NotificationDataService::class)->collectEventNotification([6,7]);
 @endphp
 
 <div class="tab-content padding active">

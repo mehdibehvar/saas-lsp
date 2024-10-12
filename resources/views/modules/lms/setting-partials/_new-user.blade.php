@@ -10,10 +10,10 @@
                 <div class="header">
                     <label>
                         <input type="checkbox" name="lms_notifications[users][sms]" class="switch"
-                            {{ !empty($viewData['users']['sms']) ? 'checked' : '' }}>
+                            {{ !empty($viewData['notification_6']['condition_data']['is_sms_send']) ? 'checked' : '' }}>
                         پیامک
                     </label>
-                    @if(empty($viewData['users']['sms']))
+                    @if(empty($viewData['notification_6']['condition_data']['is_sms_send']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
@@ -25,15 +25,15 @@
                 <div class="header">
                     <label>
                         <input type="checkbox" class="switch" name="lms_notifications[users][email]"
-                            {{ !empty($viewData['users']['email']) ? 'checked' : '' }}>
+                            {{ !empty($viewData['notification_6']['condition_data']['is_email_send']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
-                    @if(empty($viewData['users']['email']))
+                    @if(empty($viewData['notification_6']['condition_data']['is_email_send']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <input type="text" name="lms_notifications[users][email_title]"
-                       placeholder="عنوان ایمیل" value="{{ $viewData['users']['email_title'] ?? '' }}">
+                       placeholder="عنوان ایمیل" value="{{ $viewData['notification_6']['notification']['mail_title'] ?? '' }}">
                 <textarea name="lms_notifications[users][email_content]" placeholder="متن ایمیل"
                           rows="3">{{ $viewData['notification_6']['notification']['content_mail'] ?? '' }}</textarea>
             </div>

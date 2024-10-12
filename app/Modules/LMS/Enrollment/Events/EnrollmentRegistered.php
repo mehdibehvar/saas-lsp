@@ -27,6 +27,34 @@ class EnrollmentRegistered extends BaseBusinessEvent
         return 'enrollment';
     }
 
+    public static function conditions(): array
+    {
+        return [
+             "is_send_email" => [
+                 'label' => 'پس از ثبت نام یک کاربر ایمیل ارسال شود؟',
+                 'input_type' => 'select',
+                 'choices' => [
+                     'false' => 'خیر',
+                     'true' => 'بله',
+                 ],
+                 'callback' => static function (self $event, array $conditions) {
+                     return $conditions['is_email_send'] == true ;
+                 }
+             ],
+            "is_send_sms" => [
+                'label' => 'پس از ثبت نام یک کاربر پیامک ارسال شود؟',
+                'input_type' => 'select',
+                'choices' => [
+                    'false' => 'خیر',
+                    'true' => 'بله',
+                ],
+                'callback' => static function (self $event, array $conditions) {
+                    return $conditions['is_send_sms'] == true ;
+                }
+            ],
+        ];
+    }
+
     public static function customVariables(): array
     {
         return [
