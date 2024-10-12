@@ -10,7 +10,7 @@ use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Http\Filters\AnswersheetFilter;
 use App\Core\Quiz\Http\Transformers\AnswersheetListTransformer;
 use App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer;
-use App\Core\Quiz\Services\AnswersheetService;
+use App\Core\Quiz\Services\NewAnswersheetService;
 use App\Core\Quiz\Validators\AnswersheetValidator;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
@@ -101,7 +101,7 @@ class AnswersheetController
         $data = $validator->only(['note']);
         $answersheet = Answersheet::query()->findOrFail($id);
 
-        resolve(AnswersheetService::class)->update($answersheet, Auth::user(), note: $data['note']);
+        resolve(NewAnswersheetService::class)->correction($answersheet, Auth::user(), $data['note']);
 
         return JsonResponse::success('پاسخ نامه مورد نظر بروزرسانی شد.', ['backUrl' => route('core.quiz.answersheet.next', $answersheet->quiz_id)]);
     }

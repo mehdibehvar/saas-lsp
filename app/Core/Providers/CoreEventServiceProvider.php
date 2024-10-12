@@ -21,13 +21,6 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Brand\Observers\BrandObserver;
 use App\Core\Comment\Events\RateIsGiven;
 use App\Core\Comment\Listeners\ApplyRateToEntityType;
-use App\Core\Quiz\Entities\Answer;
-use App\Core\Quiz\Entities\Question;
-use App\Core\Quiz\Events\AnswerCorrected;
-use App\Core\Quiz\Events\AnswerStored;
-use App\Core\Quiz\Listeners\UpdateAnswersheet;
-use App\Core\Quiz\Observers\AnswerObserver;
-use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Core\ShortLink\Listeners\ForceUpdateShortLink;
 use App\Core\ShortLink\Listeners\UpdateShortLink;
@@ -49,12 +42,6 @@ use App\Providers\EventServiceProvider;
 class CoreEventServiceProvider extends EventServiceProvider
 {
     protected $listen = [
-        AnswerCorrected::class => [
-            UpdateAnswersheet::class,
-        ],
-        AnswerStored::class => [
-            UpdateAnswersheet::class,
-        ],
         RateIsGiven::class => [
             ApplyRateToEntityType::class,
         ],
@@ -95,12 +82,6 @@ class CoreEventServiceProvider extends EventServiceProvider
     ];
 
     protected $observers = [
-        Answer::class => [
-            AnswerObserver::class,
-        ],
-        Question::class => [
-            QuestionObserver::class,
-        ],
         Brand::class => [
             BrandObserver::class,
         ],
