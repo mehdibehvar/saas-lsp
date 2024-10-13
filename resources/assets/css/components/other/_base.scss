@@ -47,7 +47,7 @@ $pink: #f65c8a;
 .avatar {
   width: var(--size);
   height: var(--size);
-  font-size: var(--size);
+  font-size:calc(var(--size)*0.25);
   display: inline-flex;
   align-items: center;
   justify-content: center;
