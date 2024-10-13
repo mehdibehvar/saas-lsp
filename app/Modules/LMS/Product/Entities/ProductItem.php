@@ -242,7 +242,8 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function togglePublish(): void
     {
-        if (!$this->isPublished() && empty($this->main_video) && $this->type == ProductItemType::Video) {
+        $mainVideo = $this->main_video;
+        if (!$this->isPublished() && empty($mainVideo) && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
