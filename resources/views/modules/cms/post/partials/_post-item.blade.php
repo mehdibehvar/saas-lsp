@@ -1,7 +1,7 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
         <div class='bg-cover-45'
-             style="background: url('{{ get_media_url($post->main_thumbnail, get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::POST_THUMBNAIL)) }}');"
+             style="background: url('{{ get_media_url($post->thumbnail, get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::POST_THUMBNAIL)) }}');"
              data-tooltip="{{ $post->type->toPersian() }}"
         >
         </div>

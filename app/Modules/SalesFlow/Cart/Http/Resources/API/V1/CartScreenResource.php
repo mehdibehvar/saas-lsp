@@ -76,6 +76,7 @@ class CartScreenResource extends JsonResource
                 'price' => $item->entity->price,
                 'meta' => $item->entity->meta,
                 'items_count' => $item->entity->items_count,
+                'banner' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE),
                 'icon_single_color' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE),
                 'icon_multi_color' => MediaTransformUtility::handle($item->entity, MediaCollectionEnum::ICON_MULTIPLE_COLOR, MediaTransformTypeEnum::IMAGE),
             ],
