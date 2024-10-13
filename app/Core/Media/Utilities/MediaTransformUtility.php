@@ -22,15 +22,11 @@ class MediaTransformUtility
             return [];
         }
 
-        $transformer = match($transformType) {
-            MediaTransformTypeEnum::IMAGE => resolve(ImageTransformer::class),
-            MediaTransformTypeEnum::VIDEO => resolve(VideoTransformer::class),
-            default => resolve(MediaTransformer::class),
-        };
+        $transformer = self::getTransformer($transformType);
         return $transformer->transform($media);
     }
 
-    public static function handleMultiple(
+    public static function handleMany(
         $entity,
         MediaCollectionEnum $collection,
         MediaTransformTypeEnum $transformType = MediaTransformTypeEnum::DEFAULT
@@ -42,11 +38,16 @@ class MediaTransformUtility
             return [];
         }
 
-        $transformer = match($transformType) {
+        $transformer = self::getTransformer($transformType);
+        return $transformer->transformMany($media);
+    }
+
+    private static function getTransformer(MediaTransformTypeEnum $transformType)
+    {
+        return match($transformType) {
             MediaTransformTypeEnum::IMAGE => resolve(ImageTransformer::class),
             MediaTransformTypeEnum::VIDEO => resolve(VideoTransformer::class),
             default => resolve(MediaTransformer::class),
         };
-        return $transformer->transformMany($media);
     }
 }
