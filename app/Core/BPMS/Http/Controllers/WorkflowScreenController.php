@@ -42,6 +42,7 @@ class WorkflowScreenController
     {
         $type       = $request->get('type');
         $workflowId = $request->get('workflow_id');
+        $menu       = $request->get('menu');
 
         /** @var null|Workflow $workflow */
         $workflow = Workflow::query()
@@ -62,7 +63,7 @@ class WorkflowScreenController
         if (!$workflow) {
             return WebResponse::redirectFailed(
                 'bpms.workflow.list',
-                sprintf('فرایندی از نوع %s یافت نشد!', $type)
+                \sprintf('فرایندی از نوع %s یافت نشد!', $type)
             );
         }
 
@@ -70,7 +71,7 @@ class WorkflowScreenController
             'bpms.workflow.screen',
             [
                 'workflow' => $workflow->id,
-                'menu'     => 'crm',
+                'menu'     => $menu ?? '',
             ]
         );
     }
@@ -115,16 +116,16 @@ class WorkflowScreenController
         ;
 
         return WorkflowScreenResponse::screen(
-            workflow            : $workflow,
-            params              : $params,
-            relatedWorkflows    : $relatedWorkflows,
-            allDateRanges       : $allDateRanges,
-            separatedTasks      : $separatedTasks,
-            taskPriority        : $taskPriority,
-            owner               : $owner,
+            workflow: $workflow,
+            params: $params,
+            relatedWorkflows: $relatedWorkflows,
+            allDateRanges: $allDateRanges,
+            separatedTasks: $separatedTasks,
+            taskPriority: $taskPriority,
+            owner: $owner,
             tCWaitingForDispatch: $tCWaitingForDispatch,
-            delayedTasksCount   : $delayedTasksCount,
-            emergencyTasksCount : $emergencyTasksCount
+            delayedTasksCount: $delayedTasksCount,
+            emergencyTasksCount: $emergencyTasksCount
         );
     }
 }
