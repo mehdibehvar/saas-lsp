@@ -16,6 +16,10 @@ class MediaTransformUtility
         MediaTransformTypeEnum $transformType = MediaTransformTypeEnum::DEFAULT
     )
     {
+        if (!$entity?->media) {
+            return [];
+        }
+
         $mediaCollection = is_array($entity->media) ? collect($entity->media) : $entity->media;
         $media = $mediaCollection->firstWhere('collection_name', $collection->value);
         if (!$media) {
@@ -32,8 +36,13 @@ class MediaTransformUtility
         MediaTransformTypeEnum $transformType = MediaTransformTypeEnum::DEFAULT
     )
     {
+        if (!$entity?->media) {
+            return [];
+        }
+
         $mediaCollection = is_array($entity->media) ? collect($entity->media) : $entity->media;
         $media = $mediaCollection->where('collection_name', $collection->value);
+
         if (!$media) {
             return [];
         }

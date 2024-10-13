@@ -35,7 +35,7 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
             'id'               => $this->resource->id,
             'username'         => $this->resource->username,
             'mobile'           => $this->resource->mobile,
-            'user_avatar'      => $this->resource?->user?->avatar_image_url,
+            'user_avatar'      => $this->resource?->user?->avatar_image_url ?? get_default_media(MediaDefaultReplacementEnum::AVATAR),
             'entity_title'     => $this->resource->entity_title,
             'entity_thumbnail' => $this->getEntityThumbnail(),
             'entity_price'     => $this->resource->entity_price ?? '-',

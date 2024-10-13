@@ -49,7 +49,7 @@
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">کاربر مربوطه</div>
                         <div class="flex-row p-0 align-items-center">
                             <img class="avatar" data-tooltip="{{ $task->username }}"
-                                 src="{{ $task->user?->avatar_image_url }}">
+                                 src="{{ $task->user?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}">
                             <span>{{ $task->username }}</span>
                         </div>
                     </div>
@@ -60,7 +60,7 @@
 
                         <div class="flex-row p-0 align-items-center">
                             <img class="avatar" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
-                                 src="{{ $task->owner?->avatar_image_url ?? Vite::asset('resources/assets/img/gravatar.jpeg') }}">
+                                 src="{{ $task->owner?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}">
                             <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>
                         </div>
                     </div>
