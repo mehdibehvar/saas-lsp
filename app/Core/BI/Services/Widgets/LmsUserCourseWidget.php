@@ -25,7 +25,7 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
             ->where('type', '=', EnrollmentType::Product->value)
             ->where('user_id', '=', $this->user->id)
             ->where('is_active', '=', true)
-            ->with(['entity:id,slug,title,meta'])
+            ->with(['entity:id,slug,title,meta,cache'])
             ->orderByDesc('last_log_date')
             ->limit(2)
             ->get();
