@@ -1,6 +1,7 @@
 import { publicApi } from './apiPath.js';
 import { request } from './httpClient/httpClient';
 import { endLoading, startLoading } from './loading.js';
+import { toastErrorMessages } from './v3-errorHandler.js';
 
 $(function () {
   const updateTarget = $('.update-target');
@@ -20,12 +21,7 @@ $(function () {
     } else {
       endLoading(targetParent, 'spinner-right');
       updateTarget.show();
-      toast(
-        response.message.text +
-          '<br>' +
-          response.errors.map((obj) => obj.message).join('<br>'),
-        'danger',
-      );
+      toastErrorMessages(response);
     }
   };
   const triggerUpdate = () => {

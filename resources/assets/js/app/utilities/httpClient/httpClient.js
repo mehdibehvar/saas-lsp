@@ -27,7 +27,6 @@ export const put = async (url, data, configs) => {
     const result = response.data;
     return result;
   } catch (error) {
-    console.log(error);
     return error;
   }
 };
@@ -38,7 +37,6 @@ export const del = async (url, data, configs) => {
     const result = response.data;
     return result;
   } catch (error) {
-    console.log(error);
     return error;
   }
 };

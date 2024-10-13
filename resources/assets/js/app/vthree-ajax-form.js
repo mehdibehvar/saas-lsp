@@ -1,26 +1,7 @@
 import { request } from './utilities/httpClient/httpClient';
-import { messages } from './utilities/static-messages';
-const handleAfterSuccess = (response, afterSuccessAction) => {
-  if (response.message?.text) {
-    toast(response.message.text);
-  }
-  switch (afterSuccessAction) {
-    case 'refresh': {
-      location.reload();
-    }
-    default:
-      break;
-  }
-};
-const handleError = (response) => {
-  if (response.errors) {
-    response.errors.forEach((err, index) => {
-      toast(err.message, 'danger', 1500, 'top-left', index * 70 + 40);
-    });
-  } else {
-    toast(response.message.text?response.message.text:messages.SOMETHING_WENT_WRONG,'danger');
-  }
-};
+import { v3handleError } from './utilities/v3-errorHandler';
+import { handleAfterSuccess } from './utilities/v3-successHandler';
+
 export const handleSubmitForm = async (form) => {
   const submitBtn = form.find('button:not([type=button]),[type=submit]');
   const url = form.attr('action');
@@ -28,22 +9,26 @@ export const handleSubmitForm = async (form) => {
   const method = form.attr('method');
   const payload = new FormData(form[0]);
 
+  form.find('.error-field').each(function () {
+    const file = $(this);
+    file.remove();
+  });
   try {
     submitBtn.addClass('spinner-left');
-      let headers = {};
-      if (
-          form.attr('enctype') === 'multipart/form-data' &&
-          form.find('input[type="file"][upload="false"]').length > 0
-      ) {
-          headers = { 'Content-Type': 'multipart/form-data' };
-      }
-    const response = await request(method, url, payload, {headers: headers});
+    let headers = {};
+    if (
+      form.attr('enctype') === 'multipart/form-data' &&
+      form.find('input[type="file"][upload="false"]').length > 0
+    ) {
+      headers = { 'Content-Type': 'multipart/form-data' };
+    }
+    const response = await request(method, url, payload, { headers: headers });
 
     if (response.status === 200) {
       handleAfterSuccess(response.data, afterSuccessAction);
       submitBtn.removeClass('spinner-left');
     } else {
-      handleError(response);
+      v3handleError(form, response);
       submitBtn.removeClass('spinner-left');
     }
   } catch (error) {

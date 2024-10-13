@@ -17,6 +17,8 @@ import AutoComplete from 'primevue/autocomplete';
 import { useOnboardingManagment } from './useOnboardingManagment.js';
 import { URLS } from './useAuth.js';
 import InputGroup from './common/InputGroup.vue';
+import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
+import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
 
 defineComponent({
   components: {
@@ -54,7 +56,7 @@ const cityCode = ref(0);
 const cities = ref([]);
 const citiesList = ref([]);
 const excludedFields = [
-  'avatar_url',
+  'avatar',
   'birth_date',
   'gender',
   'mobile',
@@ -88,7 +90,7 @@ const handleSubmitForm = async (values, actions) => {
     const response = await put(authApi.ONBOARDING, values);
     if (response.status) {
       endLoading(submitBtnRef.value);
-      toast(response.message.text);
+      toastSuccessMessage(response);
       let redirectPath = response.result.redirect_path;
       if (redirectPath == undefined) {
         redirectPath = URLS.APP_URL;
@@ -96,10 +98,13 @@ const handleSubmitForm = async (values, actions) => {
       window.location.href = `${redirectPath}`;
     } else {
       endLoading(submitBtnRef.value);
-      toast(response.message.text, 'danger');
-      response.errors.forEach((error) => {
-        actions.setFieldError(error.field, error.message);
-      });
+      if (response.errors) {
+        response.errors.forEach((error) => {
+          actions.setFieldError(error.field, error.message);
+        });
+      } else {
+        toastErrorMessages(response);
+      }
     }
   } catch (error) {
     console.log(error);
@@ -117,7 +122,7 @@ const sendToken = async (uniqueKey) => {
     } else {
       endLoading(confirmEmailBtn.value);
       endLoading(confirmMobileBtn.value);
-      toast(response.message.text, 'danger');
+      toastErrorMessages(response);
     }
   } catch (error) {
     console.log(error);
@@ -162,6 +167,7 @@ onMounted(() => {
     mobile_verified,
     avatar_url,
   } = props.userInfo;
+
   if (props.userInfo) {
     date.value = birth_date?.main;
     email.value = userEmail ? userEmail : '';
@@ -170,8 +176,9 @@ onMounted(() => {
     cityCode.value = city ? city : '';
     isEmailVerified.value = email_verified;
     isMobileVerified.value = mobile_verified;
-    avatarUrl.value = avatar_url?.main.url;
+    avatarUrl.value = avatar_url ? avatar_url : '';
   }
+
 });
 watch(selectedCity, (newCity) => {
   if (newCity) {
@@ -252,7 +259,7 @@ watch(
           </AutoComplete>
           <field name="city" type="hidden" v-model="cityCode" />
         </div>
-        <div class="need-confirm-container" v-if="field.name === 'avatar_url'">
+        <div class="need-confirm-container" v-if="field.name === 'avatar'">
           <div class="input-group avatar-input">
             <label class="btn position-relative justify-content-start">
               <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
