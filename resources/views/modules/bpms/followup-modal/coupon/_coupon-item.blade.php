@@ -1,8 +1,8 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ $coupon->creator->avatar_image_url }}"
-                 alt="{{ $coupon->creator->display_name }}">
+            <img class="avatar lg" src="{{ $coupon->creator ? $coupon->creator->avatar_image_url : get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::WORKFLOW_CREATOR_AVATAR) }}"
+                 alt="{{ $coupon->creator ? $coupon->creator->display_name : config('user.system_name') }}">
             <div class="list-col">
                 <span class="title">{{ $coupon->label }}</span>
                 <small class="subtitle fs-13">

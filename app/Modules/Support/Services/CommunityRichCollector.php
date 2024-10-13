@@ -92,7 +92,16 @@ class CommunityRichCollector extends RichCollector
             $communitiesId = array_merge($communityChildren, [$community->id]);
         }
 
-        $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
+        $topics = Topic::with([
+            'creator',
+            'community',
+            'lastReplier',
+            'resolver',
+            'creator.media',
+            'community.media',
+            'lastReplier.media',
+            'resolver.media',
+        ])
             ->whereIn('community_id', $communitiesId);
 
         $topics = match (($data['filter_by'] ?? null)) {
