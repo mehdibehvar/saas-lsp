@@ -8,7 +8,7 @@
     <div class="header {{ $isMinimal ? 'ps-2' : 'padding-s' }}">
         <div class="avatar-info xl">
             <img class="avatar"
-                 src="{{ $task?->user?->avatar_image_url }}"
+                 src="{{ $task->user?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}"
                  alt="{{ $task->username }}">
             @if($task->user_id)
                 <img src="{{ Vite::asset('resources/assets/img/icons/verify.svg') }}" class="info bg-transparent">
