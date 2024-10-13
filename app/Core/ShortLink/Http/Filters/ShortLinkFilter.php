@@ -18,12 +18,13 @@ class ShortLinkFilter extends EntityFilter
         if (!$searchKey) {
             return $this;
         }
-
+        $searchKey = html_anti_xss($searchKey);
         $this->query->where(function (Builder $query) use ($searchKey) {
-            $query->where('id', '=', $searchKey)
-                ->orWhere('slug', 'LIKE', "%$searchKey%")
-                ->orWhere('url', 'LIKE', "%$searchKey%")
-                ->orWhere('short_url', 'LIKE', "%$searchKey%");
+            $query->where('id', '=', $searchKey);
+
+            foreach (['slug', 'url', 'title', 'budget', 'short_url'] as $field) {
+                $query->orWhere($field, 'LIKE', "%$searchKey%");
+            }
         });
 
         return $this;
