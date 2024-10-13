@@ -85,6 +85,13 @@ class PostController extends Controller
 
         RelatedEntitiesService::update($post);
 
+        $postGalleries = MediaTransformUtility::handleMultiple($post, MediaCollectionEnum::GALLERY);
+        $postMedia = MediaTransformUtility::handleMultiple($post, MediaCollectionEnum::MEDIA);
+        $post->media_transformed = array_merge(
+            !is_array($postGalleries) ? $postGalleries->toArray() : $postGalleries,
+            !is_array($postMedia) ? $postMedia->toArray() : $postMedia
+        );
+
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => '']);
     }

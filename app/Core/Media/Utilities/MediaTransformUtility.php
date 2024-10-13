@@ -16,7 +16,8 @@ class MediaTransformUtility
         MediaTransformTypeEnum $transformType = MediaTransformTypeEnum::DEFAULT
     )
     {
-        $media = $entity->media->firstWhere('collection_name', $collection->value);
+        $mediaCollection = is_array($entity->media) ? collect($entity->media) : $entity->media;
+        $media = $mediaCollection->firstWhere('collection_name', $collection->value);
         if (!$media) {
             return [];
         }
@@ -27,5 +28,25 @@ class MediaTransformUtility
             default => resolve(MediaTransformer::class),
         };
         return $transformer->transform($media);
+    }
+
+    public static function handleMultiple(
+        $entity,
+        MediaCollectionEnum $collection,
+        MediaTransformTypeEnum $transformType = MediaTransformTypeEnum::DEFAULT
+    )
+    {
+        $mediaCollection = is_array($entity->media) ? collect($entity->media) : $entity->media;
+        $media = $mediaCollection->where('collection_name', $collection->value);
+        if (!$media) {
+            return [];
+        }
+
+        $transformer = match($transformType) {
+            MediaTransformTypeEnum::IMAGE => resolve(ImageTransformer::class),
+            MediaTransformTypeEnum::VIDEO => resolve(VideoTransformer::class),
+            default => resolve(MediaTransformer::class),
+        };
+        return $transformer->transformMany($media);
     }
 }
