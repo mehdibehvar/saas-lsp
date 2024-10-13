@@ -98,8 +98,8 @@ class ProductItemCacheHandler
         $productItem = ProductItem::withoutEvents(fn () => ProductItem::query()->find($productItemId));
         return MediaTransformUtility::handle(
             $productItem,
-            MediaCollectionEnum::ICON_MULTIPLE_COLOR,
-            MediaTransformTypeEnum::IMAGE
+            MediaCollectionEnum::VIDEO,
+            MediaTransformTypeEnum::VIDEO
         );
     }
 
