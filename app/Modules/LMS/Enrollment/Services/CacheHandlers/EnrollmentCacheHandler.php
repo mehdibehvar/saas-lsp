@@ -36,14 +36,16 @@ class EnrollmentCacheHandler
         $enrollmentLog = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('last_visited_at')
+            ->whereHas('productItem', fn ($query) => $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]))
             ->orderByDesc('last_visited_at')
             ->first()
         ;
 
-        if (!$enrollmentLog) {
+        $productItem = $enrollmentLog?->productItem;
+
+        if (!$enrollmentLog || !$productItem) {
             return [];
         }
-        $productItem = $enrollmentLog->productItem;
 
         return [
             'item_id'   => $productItem->id,
@@ -58,15 +60,16 @@ class EnrollmentCacheHandler
         $enrollmentLog = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('completed_at')
+            ->whereHas('productItem', fn ($query) => $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]))
             ->orderByDesc('completed_at')
             ->first()
         ;
 
-        if (!$enrollmentLog) {
+        $productItem = $enrollmentLog?->productItem;
+
+        if (!$enrollmentLog || !$productItem) {
             return [];
         }
-
-        $productItem = $enrollmentLog->productItem;
 
         return [
             'item_id'   => $productItem->id,
