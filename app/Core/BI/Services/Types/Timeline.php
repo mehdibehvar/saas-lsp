@@ -15,8 +15,8 @@ class Timeline extends BaseType
         Carbon $dateTime,
         string $icon,
         string $title,
-        string $description,
         ColorEnum $color,
+        ?string $description = null,
         ?string $badgeName = null,
         ?string $badgeImage = null,
         ...$badges

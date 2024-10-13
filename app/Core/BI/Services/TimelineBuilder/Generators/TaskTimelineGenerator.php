@@ -18,13 +18,13 @@ class TaskTimelineGenerator
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
         $timeline->addItem(
-            now(),
-            'si-user',
-            FAKER('question'),
-            FAKER('article'),
-            ColorEnum::Success,
-            FAKER('full_name'),
-            Vite::asset('resources/assets/img/demo/avatar/'.rand(1,22).'.png'),
+            dateTime: now(),
+            icon: 'si-user',
+            title: FAKER('question'),
+            color: ColorEnum::Success,
+            description: FAKER('article'),
+            badgeName: FAKER('full_name'),
+            badgeImage: Vite::asset('resources/assets/img/demo/avatar/' . rand(1, 22) . '.png'),
         );
 
         event(new TimelineEvent($timeline));
@@ -40,13 +40,13 @@ class TaskTimelineGenerator
 
         $userFullName = $task?->user?->full_name ?? $task->full_name;
         $timeline->addItem(
-            $task->created_at,
-            'si-note',
-            'ایجاد تسک',
-            "یک تسک جدید برای پیگیری دوره {$task->entity->title} برای کاربر {$userFullName} ایجاد کرد",
-            ColorEnum::Success,
-            $task?->owner?->full_name,
-            $task?->owner?->avatar_url,
+            dateTime: $task->created_at,
+            icon: 'si-note',
+            title: 'ایجاد تسک',
+            color: ColorEnum::Success,
+            description: "یک تسک جدید برای پیگیری دوره {$task->entity->title} برای کاربر {$userFullName} ایجاد کرد",
+            badgeName: $task?->owner?->full_name,
+            badgeImage: $task?->owner?->avatar_url,
         );
 
         return $timeline;
@@ -62,13 +62,13 @@ class TaskTimelineGenerator
 
         $userFullName = $task?->user?->full_name ?? $task->full_name;
         $timeline->addItem(
-            $task->created_at,
-            'si-note',
-            'ایجاد تسک',
-            "یک تسک جدید برای پیگیری دوره {$task->entity->title} برای کاربر {$userFullName} ایجاد کرد",
-            ColorEnum::Success,
-            $task?->owner?->full_name,
-            $task?->owner?->avatar_url,
+            dateTime: $task->created_at,
+            icon: 'si-note',
+            title: 'ایجاد تسک',
+            color: ColorEnum::Success,
+            description: "یک تسک جدید برای پیگیری دوره {$task->entity->title} برای کاربر {$userFullName} ایجاد کرد",
+            badgeName: $task?->owner?->full_name,
+            badgeImage: $task?->owner?->avatar_url,
         );
 
         return $timeline;

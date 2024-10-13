@@ -18,13 +18,13 @@ class FollowupTimelineGenerator
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
         $timeline->addItem(
-            $followup->created_at,
-            $followup->type->toClass(),
-            $followup->type->toPersian(),
-            $followup->result,
-            ColorEnum::Primary,
-            $followup?->creator?->full_name,
-            $followup?->creator?->avatar_url,
+            dateTime: $followup->created_at,
+            icon: $followup->type->toClass(),
+            title: $followup->type->toPersian(),
+            color: ColorEnum::Primary,
+            description: $followup->result,
+            badgeName: $followup?->creator?->full_name,
+            badgeImage: $followup?->creator?->avatar_url,
         );
 
         return $timeline;
