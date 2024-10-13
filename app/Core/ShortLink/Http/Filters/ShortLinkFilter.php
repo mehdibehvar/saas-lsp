@@ -23,6 +23,8 @@ class ShortLinkFilter extends EntityFilter
             $query->where('id', '=', $searchKey)
                 ->orWhere('slug', 'LIKE', "%$searchKey%")
                 ->orWhere('url', 'LIKE', "%$searchKey%")
+                ->orWhere('title', 'LIKE', "%$searchKey%")
+                ->orWhere('budget', 'LIKE', "%$searchKey%")
                 ->orWhere('short_url', 'LIKE', "%$searchKey%");
         });
 
