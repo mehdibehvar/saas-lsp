@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 import { endLoading, startLoading } from '../../../utilities/loading.js';
 import { postData } from '../../../utilities/common.js';
 import { authApi } from '../../../utilities/apiPath.js';
-import { lspDomain, lspOrigin } from './useAuth.js';
+import { lspDomain, lspOrigin, showIframe } from './useAuth.js';
 import { useAuthStore } from '../../stores/authStore.js';
 import { deleteTokenCookies } from '../../../utilities/logout.js';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';

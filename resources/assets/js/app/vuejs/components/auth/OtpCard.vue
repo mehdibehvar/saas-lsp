@@ -13,7 +13,7 @@ import Cookies from 'js-cookie';
 import { Form } from 'vee-validate';
 import { authApi } from '../../../utilities/apiPath';
 import { postData } from '../../../utilities/common';
-import { lspDomain, lspOrigin } from './useAuth';
+import { lspDomain, lspOrigin, showIframe } from './useAuth';
 import Button from './common/Button.vue';
 import { useOtpManagment } from './useOtpManagment';
 import { useAuthStore } from '../../stores/authStore';
