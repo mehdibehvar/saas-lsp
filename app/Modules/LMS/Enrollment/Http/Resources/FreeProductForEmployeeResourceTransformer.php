@@ -12,7 +12,7 @@ class FreeProductForEmployeeResourceTransformer extends BaseResourceTransformer
 
         $product['color'] = $this->resource->color != "" ? $this->resource->color : config('product.default_product_color');
         $product['banner_class'] = empty($this->resource->banner) ? config('product.default_product_banner_url_class') : '';
-        $product['banner'] = !empty($this->resource->banner) ? $this->resource->banner : config('product.default_product_banner_url');
+        $product['banner'] = !empty($this->resource->banner) ? $this->resource->banner : [];
 
         return $product;
     }
