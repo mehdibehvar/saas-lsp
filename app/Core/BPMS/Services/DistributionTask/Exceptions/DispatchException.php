@@ -17,11 +17,4 @@ class DispatchException extends \RuntimeException
             'Available date range not found!'
         );
     }
-
-    public static function ownerNotFound(): self
-    {
-        return new self(
-
-        );
-    }
 }

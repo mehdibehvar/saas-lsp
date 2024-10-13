@@ -24,7 +24,7 @@ use App\Core\User\Entities\User;
 
 class OwnerSelector
 {
-    public function select(Task $task): User
+    public function select(Task $task): ?User
     {
         try {
             return $this->getSelector($task)

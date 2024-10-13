@@ -19,7 +19,6 @@ namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
-use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
@@ -32,14 +31,16 @@ class Random implements OwnerSelectorStrategy
     ) {
     }
 
-    public function select(Task $task): User
+    public function select(Task $task, array $ownerCandidates = []): ?User
     {
-        $ownerCandidates = $task->workflow
+        $ownerCandidates = ! empty($ownerCandidates) ? $ownerCandidates : $task->workflow
             ->ownerCandidates
             ->pluck('id')
             ->toArray()
         ;
-        $owner = $this->ownerRepository
+
+        return $this->ownerRepository
+            ->newQuery()
             ->pushCriteria(
                 resolve(JustOwnerCandidates::class, compact('ownerCandidates'))
             )
@@ -48,11 +49,5 @@ class Random implements OwnerSelectorStrategy
             )
             ->first(['id', 'display_name'])
         ;
-
-        if (null === $owner) {
-            throw DispatchException::ownerNotFound();
-        }
-
-        return $owner;
     }
 }
