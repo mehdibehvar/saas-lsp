@@ -68,7 +68,9 @@ class TopicRichCollector extends RichCollector
 
         foreach ($validator->get('with') as $withItem) {
             if (in_array($withItem, ['resolver', 'lastReplier', 'creator'])) {
-                $topic->{$withItem}->avatar = MediaTransformUtility::handle($topic->{$withItem}, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
+                $topic->{$withItem}->avatar = $topic->{$withItem}
+                    ? MediaTransformUtility::handle($topic->{$withItem}, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE)
+                    : [];
             }
         }
 
