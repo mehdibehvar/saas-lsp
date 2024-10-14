@@ -25,8 +25,9 @@ class EnrollmentCacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {
-        return match (\get_class($relatedModel)) {
-            EnrollmentLog::class => (int)$relatedModel->enrollment_id,
+        $class = \get_class($relatedModel);
+        return match (true) {
+            $class === EnrollmentLog::class => (int)$relatedModel->enrollment_id,
             default              => null
         };
     }

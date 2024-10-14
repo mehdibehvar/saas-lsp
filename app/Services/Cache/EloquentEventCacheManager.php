@@ -37,7 +37,9 @@ class EloquentEventCacheManager
 
         try {
             $updatedModels = $this->relatedEntitiesProcessor->process($modelClass, $eventName, $model);
-            $this->cacheUpdater->updateCaches($updatedModels);
+            if (!empty($updatedModels)) {
+                $this->cacheUpdater->updateCaches($updatedModels);
+            }
         } catch (\Exception $e) {
             Log::error("Error updating cache for event {$eventName} on model {$modelClass}: ".$e->getMessage());
         }
