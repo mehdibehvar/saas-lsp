@@ -291,13 +291,10 @@ class ProjectSettingsSeeder extends Seeder
             ],
             [
                 'key'     => 'user_have_access_to_panel',
-                'type'    => SettingType::CheckBox,
-                'title'   => 'فیلد های نیازمند اعتبار سنجی',
-                'options' => config('platform.available_verification_fields'),
-                'payload' => [
-                    'is_multiple' => 1,
-                ],
-                'value' => json_encode(config('platform.default_verification_fields')),
+                'type'    => SettingType::Radio,
+                'title'   => 'آیا کاربر عادی به پنل دسترسی داشته باشد؟',
+                'options' => ['0' => 'خیر', '1' => 'بله'],
+                'value' => "0",
                 'tab'   => [
                     'title' => 'تنظیمات احراز هویت',
                     'slug'  => 'authenticate',
