@@ -30,8 +30,8 @@ abstract class AuthProvider
             UserService::loginUsingId($user->id, true);
             $this->store->store($token);
             event(new UserRegistered($user));
-        } catch (Exception $e) {
-            Log::error($e->getMessage());
+        } catch (Exception $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
             throw AuthExceptions::registeredFailed();
         }
 

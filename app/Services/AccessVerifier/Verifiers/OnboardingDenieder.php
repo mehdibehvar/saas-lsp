@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare (strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,8 +18,11 @@ declare (strict_types = 1);
 namespace App\Services\AccessVerifier\Verifiers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
+use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\AuthSetting;
+use App\Core\User\Services\Auth\Types\AuthSettingDTO;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -32,7 +35,7 @@ class OnboardingDenieder extends BaseVerifier
 
     public function verify(Request $request): AccessResponse
     {
-        if(
+        if (
             $request->route()->getName() == 'me.profile' ||
             $request->route()->getName() == 'onboarding'
         ) {
@@ -40,7 +43,7 @@ class OnboardingDenieder extends BaseVerifier
         }
 
         $user    = Auth::user();
-        $setting = (AuthSetting::getInstance())->settings;
+        $setting = AuthSetting::getInstance()->settings;
         foreach ($setting->registrationFields as $field) {
             $name = $field->name;
             if ($field->configs->require && is_null($user->$name)) {
@@ -51,6 +54,32 @@ class OnboardingDenieder extends BaseVerifier
             }
         }
 
+        if ($this->needsMobileVerification($setting->verificationFields, $user)) {
+            return AccessResponse::deny(
+                'موبایل خود را تایید کنید.',
+                'verification.fields.form'
+            );
+        }
+
+        if ($this->needsEmailVerification($setting->verificationFields, $user)) {
+            return AccessResponse::deny(
+                'موبایل خود را تایید کنید.',
+                'verification.fields.form'
+            );
+        }
+
         return $this->next($request);
+    }
+
+    public function needsMobileVerification(array $verificationFields, User $user): bool
+    {
+        return \in_array('mobile', $verificationFields, true)
+            && ! $user->mobile_verified;
+    }
+
+    public function needsEmailVerification(array $verificationFields, User $user): bool
+    {
+        return \in_array('email', $verificationFields, true)
+            && ! $user->email_verified;
     }
 }

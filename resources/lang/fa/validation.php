@@ -242,6 +242,7 @@ return [
 
     'attributes' => [
         'name'                  => 'نام',
+        'display_name'          => 'نام و نام خانوادگی',
         'username'              => 'نام کاربری',
         'email'                 => 'ایمیل',
         'first_name'            => 'نام',
