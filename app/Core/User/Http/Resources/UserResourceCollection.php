@@ -39,8 +39,6 @@ class UserResourceCollection extends JsonResource
             'city' => $this->resource->city,
             'permissions' => $this->resource->permissions,
             'activation_key' => $this->resource->activation_key,
-//            'avatar_url' => $this->resource->avatar_url,
-//            'avatar_lg_url' => $this->resource->avatar_lg_url,
             'avatar' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
             'meta' => $this->resource->meta,
             'payment_count' => $this->resource->payment_count,

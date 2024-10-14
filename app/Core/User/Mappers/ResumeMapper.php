@@ -33,7 +33,6 @@ class ResumeMapper
 
         $data                   = new ResumeDTO($user, self::getUserResumeType($user));
         $data->status           = null !== $status ? ResumeStatus::from($status) : null;
-//        $data->bannerUrl        = $request->get('banner_url')        ?? null;
         $data->fullName         = $request->get('full_name')         ?? null;
         $data->position         = $request->get('position')          ?? null;
         $data->description      = $request->get('description')       ?? null;
@@ -51,7 +50,6 @@ class ResumeMapper
         $data->landlineNumber   = $request->get('landline_number')   ?? null;
         $data->email            = $request->get('email')             ?? null;
         $data->address          = $request->get('address')           ?? null;
-//        $data->avatarUrl        = $request->get('avatar_url')        ?? null;
         $data->uniqueId         = $request->get('unique_id')         ?? null;
 
         return $data;
@@ -62,7 +60,6 @@ class ResumeMapper
         $resume->user_id           = $data->user->id;
         $resume->type              = $data->type;
         $resume->status            = $data->status;
-//        $resume->banner_url        = $data->bannerUrl;
         $resume->full_name         = $data->fullName;
         $resume->position          = $data->position;
         $resume->description       = $data->description;

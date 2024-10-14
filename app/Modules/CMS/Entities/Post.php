@@ -324,4 +324,9 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
             ])->toBase()->get()->groupBy('type')
         );
     }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
+    }
 }

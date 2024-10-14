@@ -196,4 +196,9 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
             },
         );
     }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->user_id;
+    }
 }

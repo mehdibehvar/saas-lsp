@@ -21,7 +21,6 @@ class BestUsersResource extends JsonResource
             'user_id' => $this->user_id,
             'is_verified' => $this->is_verified,
             'likes' => $this->likes,
-//            'avatar_url' => User::find($this->user_id)->avatar_url,
             'avatar' => MediaTransformUtility::handle(User::find($this->user_id), MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
             'real_name' => $this->real_name,
             'display_name' => $this->display_name,

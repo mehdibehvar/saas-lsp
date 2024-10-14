@@ -22,10 +22,6 @@ class FacultyMemberResourceCollection extends JsonResource
     {
         return [
             'user' => [
-//                'avatar_url' => [
-//                    'small' => $this->avatar_url,
-//                    'large' => str_replace('s=80', 's=200', $this->avatar_url),
-//                ],
                 'avatar' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
                 'slug' => $this->slug,
             ],

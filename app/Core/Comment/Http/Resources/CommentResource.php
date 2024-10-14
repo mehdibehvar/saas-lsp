@@ -23,7 +23,6 @@ class CommentResource extends JsonResource
                 'show' => true,
                 'value' => $this->meta['rate'] ?? null,
             ],
-//            'avatar_url' => $this->userAvatarUrl(),
             'avatar' => $this->user ? MediaTransformUtility::handle($this->user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE) : [],
             'from_support' => $this->fromSupport(),
             'children' => CommentResource::collection($this->children),

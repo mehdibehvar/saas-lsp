@@ -16,7 +16,6 @@ class MinimumUserResource extends JsonResource
     public function toArray($request)
     {
         return [
-//            'avatar_url' => $this->resource->avatar_url,
             'avatar' => MediaTransformUtility::handle($this->resource, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE),
             'display_name' => $this->resource->display_name,
             'real_name' => $this->resource->real_name,

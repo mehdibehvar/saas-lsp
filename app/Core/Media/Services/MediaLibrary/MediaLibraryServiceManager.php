@@ -51,6 +51,7 @@ use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Repositories\UserRepository;
+use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
@@ -63,6 +64,7 @@ use Illuminate\Validation\ValidationException;
 class MediaLibraryServiceManager implements MediaService
 {
     private MediaTimeLogger $mediaTimeLoggerService;
+
     public function __construct(
         private readonly FileModelRepository $fileModelRepository,
         private readonly UserRepository      $userRepository
@@ -268,12 +270,6 @@ class MediaLibraryServiceManager implements MediaService
         $this->mediaTimeLoggerService->addLog('Media id', $media->id);
         $this->mediaTimeLoggerService->log();
         return $mediaRecord;
-
-//        return $this->loadMediaCollection(new LoadMediaCollectionDTO(
-//            entityType: $fileModel->getTable(),
-//            entityId: $fileModel->id,
-//            collectionName: $DTO->getCollectionName()
-//        ));
     }
 
     /**
@@ -325,16 +321,9 @@ class MediaLibraryServiceManager implements MediaService
 
         if ($fileModel) {
             $fileModel->media->each(static function ($media) use ($realModel, $DTO): void {
-                $newMedia = $media->move($realModel, $DTO->getCollectionName() ?? $media->collection_name);
-                $newMedia->update([
-                    'title' => $media->title,
-                    'status' => $media->status,
-                    'key_name' => $media->key_name,
-                    'path' => $newMedia->getPath(),
-                    'user_id' => $media->user_id,
-                    'original_name' => $media->original_name,
-                    'stream_service' => $media->stream_service,
-                    'stream_id' => $media->stream_id,
+                $media->update([
+                    'model_type' => $realModel->getMorphClass(),
+                    'model_id' => $realModel->id,
                 ]);
             });
         }
@@ -578,7 +567,12 @@ class MediaLibraryServiceManager implements MediaService
             throw MediaExceptions::entityNotFound();
         }
 
-        if ($checkAccess && $entity->getModuleName() != (new File())->getModuleName() && !has_min_access($roleLevel, $entity->getModuleName(), Auth::user())) {
+        if (
+            $checkAccess
+            && $entity->getModuleName() != (new File())->getModuleName()
+            && !has_min_access($roleLevel, $entity->getModuleName(), Auth::user())
+            && !$this->isOwnerEntity($entity)
+        ) {
             throw MediaExceptions::moduleAccessDenied();
         }
 
@@ -672,6 +666,14 @@ class MediaLibraryServiceManager implements MediaService
         return MediaLibrary::query()
             ->where('uuid', $uuid)
             ->firstOrFail();
+    }
+
+    private function isOwnerEntity(Model $entity): bool
+    {
+        if (EmployeePositionUtility::isUserAnSimpleUser(Auth::user())) {
+            return $entity->getOwnerId() === Auth::id();
+        }
+        return true;
     }
 
     private function setMediaConfig(): void

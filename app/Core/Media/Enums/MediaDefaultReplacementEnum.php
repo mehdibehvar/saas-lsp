@@ -35,6 +35,7 @@ enum MediaDefaultReplacementEnum: string
     case GALLERY                 = 'gallery';
     case ATTACHMENT              = 'attachment';
     case POST_THUMBNAIL          = 'post_thumbnail';
+    case DEFAULT                 = 'default';
 
     public static function getValues(): array
     {
