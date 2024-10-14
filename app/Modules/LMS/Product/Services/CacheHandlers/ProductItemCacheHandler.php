@@ -34,12 +34,14 @@ class ProductItemCacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {
-        return (int) match (\get_class($relatedModel)) {
-            Quiz::class => (int) $relatedModel->entity_id,
-            Question::class => (int) $relatedModel->quiz->entity_id,
-            MediaLibrary::class => (int) $relatedModel->model_id,
-            ProductItem::class => (int) $relatedModel->parent_id,
-            Review::class => (int) $relatedModel->entity_id,
+        $class = \get_class($relatedModel);
+        $morphClass = (new ProductItem())->getMorphClass();
+        return match (true) {
+            $class === Quiz::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,
+            $class === Question::class && $relatedModel->quiz->entity_type === $morphClass => (int) $relatedModel->quiz->entity_id,
+            $class === MediaLibrary::class && $relatedModel->model_type === $morphClass => (int) $relatedModel->model_id,
+            $class === ProductItem::class => (int) $relatedModel->parent_id,
+            $class === Review::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,
             default => null
         };
     }

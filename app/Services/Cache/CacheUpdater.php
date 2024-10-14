@@ -35,7 +35,7 @@ class CacheUpdater
 
     private function update(string $entityNamespace, int $entityId, mixed $values): void
     {
-        $model = (new $entityNamespace)->find($entityId);
+        $model = $entityNamespace::withoutEvents(fn () => (new $entityNamespace)->find($entityId));
 
         if ($model) {
             $cacheKeys = array_keys($model::$cacheKey);

@@ -21,7 +21,6 @@ use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Utilities\MediaTransformUtility;
-use App\Core\Quiz\Entities\Question;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -32,11 +31,12 @@ class ProductCacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {
-        return match (\get_class($relatedModel)) {
-            Enrollment::class   => (int)$relatedModel->entity_id,
-            ProductItem::class  => (int)$relatedModel->product_id,
-            Question::class     => (int)$relatedModel->quiz->entity->product_id,
-            MediaLibrary::class => (int)$relatedModel->model->product_id,
+        $class = \get_class($relatedModel);
+        $morphClass = (new Product())->getMorphClass();
+        return match (true) {
+            $class === Enrollment::class && $relatedModel->entity_type === $morphClass  => (int)$relatedModel->entity_id,
+            $class === ProductItem::class  => (int)$relatedModel->product_id,
+            $class === MediaLibrary::class && $relatedModel->model_type === $morphClass  => (int)$relatedModel->model_id,
             default             => null
         };
     }
@@ -89,18 +89,6 @@ class ProductCacheHandler
             ->whereNull('refunded_at')
             ->count()
         ;
-    }
-
-    public function questionCount(int $productItemId, string $eventName): int
-    {
-        return Question::query()
-            ->whereHas(
-                'quiz',
-                static fn ($query) => $query
-                    ->where('entity_type', (new ProductItem())->getMorphClass())
-                    ->where('entity_id', $productItemId)
-            )
-            ->count();
     }
 
     public function duration(int $productId, string $eventName): float
