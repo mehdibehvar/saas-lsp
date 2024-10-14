@@ -82,7 +82,7 @@ return [
     ],
 
     'sms' => [
-        'provider'                   => env('SMS_PROVIDER', 'kavenegar'),
+        'provider'                   => "fake_sms",
         'api_key'                    => env('SMS_API_KEY'),
         'sender'                     => env('SMS_SENDER'),
         'pattern'                    => env('SMS_VERIFICATION_CODE_PATTERN_KEY', 'verification-code'),

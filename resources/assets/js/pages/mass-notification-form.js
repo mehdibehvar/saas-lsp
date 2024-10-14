@@ -57,7 +57,7 @@ $(function () {
       .attr('data-after-success', 'closure')
       .attr('data-fn', 'updateToPrimaryMode')
       .find('button[type=submit]')
-      .trigger('click');
+      .submit();
   });
 });
 
