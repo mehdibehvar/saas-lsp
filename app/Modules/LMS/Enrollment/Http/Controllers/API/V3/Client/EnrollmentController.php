@@ -44,9 +44,11 @@ class EnrollmentController extends BaseClientAPIController
 
     public function index(Request $request): JsonResponse
     {
-        $this->repository->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
-            'userId' => Auth::id(),
-        ]));
+        $this->repository
+            ->has('entity')
+            ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
+                'userId' => Auth::id(),
+            ]));
 
         return parent::index($request);
     }
@@ -54,6 +56,7 @@ class EnrollmentController extends BaseClientAPIController
     public function show(int $id, Request $request): JsonResponse
     {
         $this->repository
+            ->has('entity')
             ->pushCriteria(new RequestCriteria($this->transformer, $request))
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
                 'userId' => Auth::id(),

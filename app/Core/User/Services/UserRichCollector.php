@@ -19,6 +19,7 @@ class UserRichCollector extends RichCollector
     public function courses(Request $request, array $data): void
     {
         $enrollments = Enrollment::query()
+            ->has('entity')
             ->where('user_id', Auth::id())
             ->whereNull('refunded_at')
             ->paginate($data['per_page'] ?? config('pagination.default_per_page'));
