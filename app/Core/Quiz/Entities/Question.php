@@ -4,15 +4,12 @@ namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\DateTime;
-use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Models\BaseModel;
-use App\Models\Traits\AppendsAttributesToArray;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -48,7 +45,6 @@ class Question extends BaseModel implements HasCoreMedia
     use SoftDeletes;
     use HasAttachment;
     use InteractsWithCoreMedia;
-    use AppendsAttributesToArray;
 
     protected $table = 'quiz_questions';
 
@@ -61,11 +57,6 @@ class Question extends BaseModel implements HasCoreMedia
         'is_survey' => 'boolean',
         'do_shared' => 'boolean',
     ];
-
-    public function getAppendToArray(): array
-    {
-        return ['document'];
-    }
 
     protected static function newFactory()
     {
@@ -215,10 +206,5 @@ class Question extends BaseModel implements HasCoreMedia
         return Attribute::make(
             get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
         );
-    }
-
-    public function getDocumentAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::DOCUMENT);
     }
 }
