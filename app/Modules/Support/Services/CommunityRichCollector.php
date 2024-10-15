@@ -93,6 +93,7 @@ class CommunityRichCollector extends RichCollector
         }
 
         $topics = Topic::with([
+            'media',
             'creator',
             'community',
             'lastReplier',
@@ -171,7 +172,11 @@ class CommunityRichCollector extends RichCollector
             return;
         }
 
-        $topics = Topic::with(['replies'])
+        $topics = Topic::with([
+            'media',
+            'replies',
+            'replies.media'
+        ])
             ->withCount(['replies'])
             ->where('community_id', $community->id)
             ->orderByDesc('replies_count')
@@ -197,7 +202,6 @@ class CommunityRichCollector extends RichCollector
             ->whereHas('replier.media', function ($query) {
                     $query->where('collection_name', MediaCollectionEnum::AVATAR);
             })
-//            ->whereNotNull('users.avatar_url')
             ->inRandomOrder()
             ->take($request->get('users_count', config('support.default_community_users_count')))
             ->groupBy('replier_id')

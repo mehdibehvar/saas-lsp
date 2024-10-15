@@ -2,7 +2,7 @@
     <div class="list-row  sm grid">
         <div class="content">
             <div class="scrollable">
-                <img src="{{ get_media_url($brand->logo) }}" alt="{{ get_media_url($brand->logo) }}"
+                <img src="{{ get_media_url($brand->logo, get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::LOGO)) }}" alt="{{ get_media_url($brand->logo, get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::LOGO)) }}"
                      data-tooltip="آیدی: {{ to_persian($brand->id) }}" class="avatar lg border-radius-0">
                 <div class="list-col lg">
                     <div class="d-flex">

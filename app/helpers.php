@@ -697,7 +697,7 @@ if (!function_exists('create_unique_id')) {
 
 if (! function_exists('get_media_url')) {
     function get_media_url(
-        array $media,
+        ?array $media,
         string $defaultMedia = '',
         \App\Core\Media\Enums\MediaConversionEnum $conversion = \App\Core\Media\Enums\MediaConversionEnum::ORIGINAL
     ): string

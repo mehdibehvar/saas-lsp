@@ -22,13 +22,13 @@ use App\Core\Media\Enums\MediaConversionEnum;
 class MediaParserUrlDTO
 {
     public function __construct(
-        private readonly array $media,
+        private readonly ?array $media,
         private readonly string $defaultMedia,
         private readonly MediaConversionEnum $conversion
     ) {
     }
 
-    public function getMedia(): array
+    public function getMedia(): ?array
     {
         return $this->media;
     }
