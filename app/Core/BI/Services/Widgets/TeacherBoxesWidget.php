@@ -119,6 +119,7 @@ class TeacherBoxesWidget extends BaseWidget
     private function getStudentCount(array $productIds): int
     {
         return Enrollment::query()
+            ->has('entity')
             ->where('entity_type', 'lms_products')
             ->whereIn('entity_id', $productIds)
             ->count()

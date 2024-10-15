@@ -133,6 +133,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
         ;
 
         $allStudents = Enrollment::query()
+            ->has('entity')
             ->where('entity_id', $courseId)
             ->count()
         ;
@@ -190,6 +191,7 @@ class CourseSalesChartWidget extends BaseWidget implements WidgetTabable, Widget
     {
         return Enrollment::query()
             ->selectRaw('id, entity_type, entity_id, COUNT(entity_id) as value')
+            ->has('entity')
             ->where('created_at', '>=', $this->startDate)
             ->where('created_at', '<', $this->endDate)
             ->whereIn('entity_type', ['lms_products', 'hlms_courses'])

@@ -84,6 +84,7 @@ class ProductCacheHandler
     public function studentCount(int $productId, string $eventName): int
     {
         return Enrollment::query()
+            ->has('entity')
             ->where('entity_type', (new Product())->getMorphClass())
             ->where('entity_id', $productId)
             ->whereNull('refunded_at')

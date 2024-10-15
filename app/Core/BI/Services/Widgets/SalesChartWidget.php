@@ -56,7 +56,7 @@ class SalesChartWidget extends BaseWidget implements WidgetTabable, WidgetFilter
             $this->getGroupedData(User::query())
         );
         $this->students = $periodicWidgetMaker->makeData(
-            $this->getGroupedData(Enrollment::query())
+            $this->getGroupedData(Enrollment::query()->has('entity'))
         );
         $this->sales = $periodicWidgetMaker->makeData(
             $this->getGroupedData(AccountingDocument::query(), 'SUM(sum_amount)')
