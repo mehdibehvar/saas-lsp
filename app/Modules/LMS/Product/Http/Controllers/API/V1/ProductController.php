@@ -30,6 +30,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Sentry\Laravel\Integration;
 
 class ProductController extends Controller
@@ -240,6 +241,7 @@ class ProductController extends Controller
                 'chapter_id' => $productItemId,
             ]);
         } catch (\Exception $exception) {
+            Log::error($exception);
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
