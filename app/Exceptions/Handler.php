@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare (strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -25,6 +25,7 @@ use App\Helpers\ResponseBuilder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse as HttpJsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -54,6 +55,7 @@ class Handler extends ExceptionHandler
         ValidateException::class,
         HttpResponseException::class,
         LSPInvalidData::class,
+        ThrottleRequestsException::class,
     ];
 
     /**
@@ -85,11 +87,6 @@ class Handler extends ExceptionHandler
 
     /**
      * Render an exception into an HTTP response.
-     *
-     * @param Request $request
-     * @param Throwable $e
-     * @return HttpJsonResponse|ResponseAlias
-     * @throws Throwable
      */
     public function render($request, Throwable $e): ResponseAlias | HttpJsonResponse | AnonymousResourceCollection | RedirectResponse | Response
     {
@@ -99,6 +96,7 @@ class Handler extends ExceptionHandler
             $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
             $e instanceof ValidateException => $this->handleValidateException($request, $e),
             $e instanceof ValidationException => $this->handleValidationException($request, $e),
+            $e instanceof ThrottleRequestsException => $this->handleThrottleException($request, $e),
             $e instanceof MediaExceptions
             || $e instanceof MediaSecurityExceptions => $this->handleMediaException($request, $e),
             $e instanceof NotFoundHttpException
@@ -111,15 +109,10 @@ class Handler extends ExceptionHandler
         };
     }
 
-    /**
-     * Handle LSPInvalidData exceptions.
-     *
-     * @param Request $request
-     * @param LSPInvalidData $exception
-     * @return HttpJsonResponse|AnonymousResourceCollection|RedirectResponse
-     */
-    protected function handleLSPInvalidDataException(Request $request, LSPInvalidData $exception):
-    HttpJsonResponse | AnonymousResourceCollection | RedirectResponse {
+    protected function handleLSPInvalidDataException(
+        Request $request,
+        LSPInvalidData $exception
+    ): HttpJsonResponse | AnonymousResourceCollection | RedirectResponse {
         if ($request->ajax() || $request->is('api/*')) {
             return JsonResponse::unprocessableEntity($exception->getMessage());
         }
@@ -127,17 +120,12 @@ class Handler extends ExceptionHandler
         return back()->withErrors($exception->getMessage());
     }
 
-    /**
-     * Handle Validate exceptions.
-     *
-     * @param Request $request
-     * @param ValidateException $exception
-     * @return HttpJsonResponse|RedirectResponse
-     */
-    protected function handleValidateException(Request $request, ValidateException $exception):
-    HttpJsonResponse | RedirectResponse {
+    protected function handleValidateException(
+        Request $request,
+        ValidateException $exception
+    ): HttpJsonResponse | RedirectResponse {
         if ($request->ajax() || $request->is('api/*')) {
-            $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
+            $response = $this->isApiV3($request) ? resolve(ResponseBuilder::class) : new JsonResponse();
             $response->setStatus($exception->getStatusCode());
 
             return $response->setError($exception->firstError());
@@ -146,17 +134,12 @@ class Handler extends ExceptionHandler
         return back()->withErrors($exception->getErrors());
     }
 
-    /**
-     * Handle Validation exceptions.
-     *
-     * @param Request $request
-     * @param ValidationException $exception
-     * @return HttpJsonResponse|RedirectResponse
-     */
-    protected function handleValidationException(Request $request, ValidationException $exception):
-    HttpJsonResponse | RedirectResponse {
+    protected function handleValidationException(
+        Request $request,
+        ValidationException $exception
+    ): HttpJsonResponse | RedirectResponse {
         if ($request->ajax() || $request->is('api/*')) {
-            $response = $request->is('api/*/v3/*') ? resolve(ResponseBuilder::class) : new JsonResponse();
+            $response = $this->isApiV3($request) ? resolve(ResponseBuilder::class) : new JsonResponse();
 
             return $response->unprocessableEntity($exception->getMessage());
         }
@@ -164,15 +147,10 @@ class Handler extends ExceptionHandler
         return back()->withErrors($exception->getMessage());
     }
 
-    /**
-     * Handle Media exceptions.
-     *
-     * @param Request $request
-     * @param MediaExceptions $exception
-     * @return HttpJsonResponse|RedirectResponse
-     */
-    protected function handleMediaException(Request $request, MediaExceptions | MediaSecurityExceptions $exception):
-    HttpJsonResponse | RedirectResponse {
+    protected function handleMediaException(
+        Request $request,
+        MediaExceptions | MediaSecurityExceptions $exception
+    ): HttpJsonResponse | RedirectResponse {
 
         if ($request->ajax() || $request->is('api/*')) {
             $response = resolve(ResponseBuilder::class);
@@ -182,62 +160,40 @@ class Handler extends ExceptionHandler
         return back()->withErrors($exception->getMessage());
     }
 
-    /**
-     * Handle ModelNotFound exceptions.
-     *
-     * @param Request $request
-     * @return HttpJsonResponse
-     */
     protected function handleModelNotFoundException(Request $request): HttpJsonResponse
     {
         $message = 'آیتم مورد نظر یافت نشد!';
-        if ($request->is('api/*/v3/*')) {
+        if ($this->isApiV3($request)) {
             return resolve(ResponseBuilder::class)->notFound($message);
         }
 
         return JsonResponse::notFound($message);
     }
 
-    /**
-     * Handle NotFoundHttp exceptions.
-     *
-     * @return HttpJsonResponse|AnonymousResourceCollection
-     */
     protected function handleHttpNotFoundException(): HttpJsonResponse | AnonymousResourceCollection
     {
         return JsonResponse::notFound('Route not found');
     }
 
-    /**
-     * Handle HttpResponse exceptions.
-     *
-     * @param Request $request
-     * @param HttpResponseException $exception
-     * @return HttpJsonResponse
-     */
-    protected function handleHttpResponseException(Request $request, HttpResponseException $exception): HttpJsonResponse
-    {
+    protected function handleHttpResponseException(
+        Request $request,
+        HttpResponseException $exception
+    ): HttpJsonResponse {
         $message    = $exception->getResponse()->getData()->message;
         $statusCode = $exception->getResponse()->getStatusCode();
 
-        if ($request->is('api/*/v3/*')) {
+        if ($this->isApiV3($request)) {
             return resolve(ResponseBuilder::class)->failed($message, $statusCode);
         }
 
         return JsonResponse::json($message, $statusCode);
     }
 
-    /**
-     * Handle generic exceptions.
-     *
-     * @param Request $request
-     * @param Throwable $exception
-     * @param array $debugInfo
-     * @return HttpJsonResponse|AnonymousResourceCollection|ResponseAlias|Response
-     * @throws Throwable
-     */
-    protected function handleGenericException(Request $request, Throwable $exception, array $debugInfo)
-    {
+    protected function handleGenericException(
+        Request $request,
+        Throwable $exception,
+        array $debugInfo
+    ) {
         if ($request->ajax() || $request->is('api/*')) {
             if (app()->runningInConsole()) {
                 Integration::captureUnhandledException($exception);
@@ -252,11 +208,40 @@ class Handler extends ExceptionHandler
                 Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
             );
 
-            if ($request->is('api/*/v3/*')) {
+            if ($this->isApiV3($request)) {
                 return resolve(ResponseBuilder::class)->failed($defaultMessage);
             }
             return JsonResponse::error($defaultMessage, $debugInfo);
         }
         return parent::render($request, $exception);
+    }
+
+    private function handleThrottleException(
+        Request $request,
+        ThrottleRequestsException $exception
+    ): HttpJsonResponse | RedirectResponse {
+        if ($this->isApiV3($request)) {
+            return resolve(ResponseBuilder::class)->failed(
+                trans('errors.too_many_attempts'),
+                $exception->getStatusCode()
+            );
+        }
+
+
+        if ($request->ajax() || $request->is('api/*')) {
+            return JsonResponse::json(
+                trans('errors.too_many_attempts'),
+                $exception->getStatusCode()
+            );
+        }
+
+        return back()->withErrors(
+            trans('errors.too_many_attempts')
+        );
+    }
+
+    private function isApiV3(Request $request): bool
+    {
+        return $request->is('api/*/v3/*') || $request->is('api/v3/*');
     }
 }
