@@ -19,9 +19,10 @@ namespace App\Core\User\Services\Auth\Types;
 
 class AuthToken
 {
-    public string $token;
-
-    public string $type;
-
-    public ?string $refreshToken = null;
+    public function __construct(
+        public string $token,
+        public string $type,
+        public ?string $refreshToken = null,
+    ) {
+    }
 }

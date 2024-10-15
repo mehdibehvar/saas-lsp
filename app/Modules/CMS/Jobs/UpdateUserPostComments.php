@@ -1,9 +1,23 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Jobs;
 
 use App\Core\Comment\Entities\Comment;
-use App\Core\User\Entities\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,27 +27,28 @@ use Illuminate\Queue\SerializesModels;
 
 class UpdateUserPostComments implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable;
+    use InteractsWithQueue;
+    use Queueable;
+    use SerializesModels;
 
-    public function __construct(private User $user)
+    public function handle($event): void
     {
-    }
-
-    public function handle()
-    {
-        if (!$this->user->email) {
+        if (null === $event->user->email) {
             return;
         }
 
         Comment::query()
-            ->where('author_email', $this->user->email)
-            ->where(function (Builder $query){
+            ->where('author_email', '=', $event->user->email)
+            ->where(static function (Builder $query): void {
                 $query
                     ->where('author_id', 0)
-                    ->orWhereNull('author_id');
+                    ->orWhereNull('author_id')
+                ;
             })
             ->update([
-                'author_id' => $this->user->id,
-            ]);
+                'author_id' => $event->user->id,
+            ])
+        ;
     }
 }

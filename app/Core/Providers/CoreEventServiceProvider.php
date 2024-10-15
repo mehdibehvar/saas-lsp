@@ -31,10 +31,6 @@ use App\Core\Quiz\Observers\QuestionObserver;
 use App\Core\ShortLink\Listeners\CreateShortLink;
 use App\Core\ShortLink\Listeners\ForceUpdateShortLink;
 use App\Core\ShortLink\Listeners\UpdateShortLink;
-use App\Core\User\Entities\User;
-use App\Core\User\Entities\UserLastActivityLog;
-use App\Core\User\Observers\UserLastActivityLogObserver;
-use App\Core\User\Observers\UserObserver;
 use App\Modules\CMS\Events\HookDownloads\HookDownloadCreated;
 use App\Modules\CMS\Events\Hooks\HookCreated;
 use App\Modules\CMS\Events\Hooks\HookUpdated;
@@ -99,13 +95,7 @@ class CoreEventServiceProvider extends EventServiceProvider
     ];
 
     protected $observers = [
-        User::class => [
-            UserObserver::class,
-        ],
-        UserLastActivityLog::class => [
-            UserLastActivityLogObserver::class,
-        ],
-        Answer::class   => [
+        Answer::class => [
             AnswerObserver::class,
         ],
         Question::class => [

@@ -1,35 +1,50 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Entities;
 
-use Product;
-use Illuminate\Support\Carbon;
 use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
+use Product;
 
 /**
- * @property-read  int id
- * @property-read  UserRequestType type
- * @property-read  int user_id
- * @property-read  int|null product_id
- * @property-read  string|null title
- * @property-read  string|null description
- * @property-read  int|null payment_plan_id
- * @property-read  UserRequestStatus status
- * @property-read  int|null rate
- * @property-read  string|null response
- * @property-read  int responded_by
- * @property-read  Carbon responded_at
- * @property-read  Carbon expires_at
- * @property-read  Carbon updated_at
- * @property-read  Carbon created_at
+ * @property  int id
+ * @property  UserRequestType type
+ * @property  int user_id
+ * @property  null|int product_id
+ * @property  null|string title
+ * @property  null|string description
+ * @property  null|int payment_plan_id
+ * @property  UserRequestStatus status
+ * @property  null|int rate
+ * @property  null|string response
+ * @property  int responded_by
+ * @property  Carbon responded_at
+ * @property  Carbon expires_at
+ * @property  Carbon updated_at
+ * @property  Carbon created_at
  *
  * relations
- * @property-read  User user
- * @property-read  User|null responder
- * @property-read  Product|null product
- * @property-read  PaymentPlan|null paymentPlan
+ * @property  User user
+ * @property  null|User responder
+ * @property  null|\Product product
+ * @property  null|PaymentPlan paymentPlan
  */
 class UserRequest extends BaseModel
 {
@@ -38,22 +53,18 @@ class UserRequest extends BaseModel
     protected $dates = ['expired_at', 'responded_at'];
 
     protected $casts = [
-        'type' => UserRequestType::class,
+        'type'   => UserRequestType::class,
         'status' => UserRequestStatus::class,
     ];
 
-    protected static function newFactory()
-    {
-    }
-
     public static function getPendingRequests()
     {
-        return UserRequest::where('status', UserRequestStatus::PENDING)->latest('created_at')->get();
+        return self::where('status', UserRequestStatus::PENDING)->latest('created_at')->get();
     }
 
     public static function getNotPendingRequests()
     {
-        return UserRequest::where('status', '!=', UserRequestStatus::PENDING)->latest('created_at')->get();
+        return self::where('status', '!=', UserRequestStatus::PENDING)->latest('created_at')->get();
     }
 
     public function user(): BelongsTo
@@ -68,7 +79,7 @@ class UserRequest extends BaseModel
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class, 'product_id', 'ID');
+        return $this->belongsTo(\Product::class, 'product_id', 'ID');
     }
 
     public function paymentPlan(): BelongsTo
@@ -76,19 +87,19 @@ class UserRequest extends BaseModel
         return $this->belongsTo(PaymentPlan::class, 'payment_plan_id', 'ID');
     }
 
-    public static function new(UserRequestType $type, User $user, string $title = null, string $description = null): UserRequest
+    public static function new(UserRequestType $type, User $user, ?string $title = null, ?string $description = null): self
     {
-        $userRequest = new self;
+        $userRequest       = new self();
         $userRequest->type = $type;
         $userRequest->user()->associate($user);
-        $userRequest->title = $title;
+        $userRequest->title       = $title;
         $userRequest->description = $description;
-        $userRequest->status = UserRequestStatus::PENDING;
+        $userRequest->status      = UserRequestStatus::PENDING;
 
         return $userRequest;
     }
 
-    public function setProduct(Product $product): self
+    public function setProduct(\Product $product): self
     {
         $this->product_id = $product->id ?? null;
 
@@ -98,15 +109,15 @@ class UserRequest extends BaseModel
     public function setPaymentPlan(int $plan_id, Carbon $expire_date): self
     {
         $this->payment_plan_id = $plan_id;
-        $this->expires_at = $expire_date;
+        $this->expires_at      = $expire_date;
 
         return $this;
     }
 
-    public function markAsAccepted(User $responder, string $response = null): self
+    public function markAsAccepted(User $responder, ?string $response = null): self
     {
-        $this->status = UserRequestStatus::ACCEPTED;
-        $this->response = $response;
+        $this->status       = UserRequestStatus::ACCEPTED;
+        $this->response     = $response;
         $this->responded_at = Carbon::now();
         $this->responder()->associate($responder);
         $this->causes('user_request.accepted', $this);
@@ -114,11 +125,11 @@ class UserRequest extends BaseModel
         return $this;
     }
 
-    public function markAsRejected(User $responder, string $response = null): self
+    public function markAsRejected(User $responder, ?string $response = null): self
     {
         if ($this->status->is(UserRequestStatus::PENDING)) {
-            $this->response = $response;
-            $this->status = UserRequestStatus::REJECTED;
+            $this->response     = $response;
+            $this->status       = UserRequestStatus::REJECTED;
             $this->responded_at = Carbon::now();
             $this->responder()->associate($responder);
             $this->causes('user_request.rejected', $this);
@@ -140,5 +151,9 @@ class UserRequest extends BaseModel
     public function isAccepted(): bool
     {
         return $this->status->is(UserRequestStatus::ACCEPTED);
+    }
+
+    protected static function newFactory(): void
+    {
     }
 }

@@ -45,7 +45,7 @@ const otpBtnCard = computed(() => {
   return props.priority1.authType === 'otp' ? 'priority_one_card' : 'otpCard';
 });
 const schema = createValidationSchema('password');
-const { handleSubmitWithPassword, sendToken } = useAuthManagment(
+const { handleSubmitWithData, sendToken } = useAuthManagment(
   props.clientUrl,
   submitBtnRef,
   sendTokenBtnRef,
@@ -61,7 +61,7 @@ function onInvalidSubmit() {
   <Form
     @submit="
       (values, actions) =>
-        handleSubmitWithPassword({ ...values, uniqueKey: uniqueKey }, actions)
+        handleSubmitWithData({ ...values, uniqueKey: uniqueKey }, actions)
     "
     :validation-schema="schema"
     @invalid-submit="onInvalidSubmit"

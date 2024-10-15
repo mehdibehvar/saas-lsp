@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,14 +17,10 @@ declare(strict_types=1);
 
 namespace App\Core\User\Http\Requests\Web;
 
-use App\Core\User\Services\Auth\AuthSetting;
 use App\Core\User\Services\Auth\Validators\OnboardingRequest;
-use App\Core\User\Services\Auth\Validators\UniqueKeyUniqueRule;
-use App\Http\Requests\BaseRequest;
 
 class UpdateUserInfoRequest extends OnboardingRequest
 {
-
     public function rules(): array
     {
         return $this->getOtherRules();

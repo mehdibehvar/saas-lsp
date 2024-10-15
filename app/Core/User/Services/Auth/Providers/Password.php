@@ -18,8 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth\Providers;
 
 use App\Core\User\Entities\User;
-use App\Core\User\Events\UserRegistered;
-use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Contracts\AuthHandlerInterface;
 use App\Core\User\Services\Auth\Contracts\AuthProviderAbstract;
 use App\Core\User\Services\Auth\Types\Authed;
@@ -27,80 +25,58 @@ use Illuminate\Support\Facades\Hash;
 
 class Password extends AuthProviderAbstract implements AuthHandlerInterface
 {
-    public const WRONG_PASS = 'رمز عبوری که وارد کردید اشتباه است. اگر رمز عبور خود را فراموش کردید از گزینه فراموشی رمز عبور استفاده کنید.';
-
     public function auth(string $pass): Authed
     {
-        $resp = new Authed();
+        $user = $this->findUser($this->uniqueKey);
 
-        $user    = $this->findUser($this->uniqueKey);
-        $newUser = false;
+        $isRegistered = false;
         if (null === $user) {
-            $keyType          = AuthUtilities::keyType($this->uniqueKey);
-            $user             = new User();
-            $user->{$keyType} = $this->uniqueKey;
-            $user->password   = Hash::make($pass);
-            $user->save();
-            $newUser = true;
-            event(new UserRegistered($user));
+            $user         = $this->registerUser($pass);
+            $isRegistered = true;
         }
 
-        if (!$newUser && !Hash::check($pass, $user->password)) {
-            $resp->success = false;
-            $resp->message = self::WRONG_PASS;
-
-            return $resp;
+        if (!$isRegistered && !Hash::check($pass, $user->password)) {
+            return $this->failedResponse(
+                trans('user::error-messages.wrong_password')
+            );
         }
 
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = self::WELLCOME_MSG;
-
-        return $resp;
+        return $this->successResponse($user, null, $isRegistered);
     }
 
     public function login(string $pass): Authed
     {
-        $resp = new Authed();
-
         $user = $this->findUser($this->uniqueKey);
-        if (!$user) {
-            $resp->message = 'کاربری با این مشخصات وجود ندارد. لطفا ابتدا عضو سایت شوید.';
-
-            return $resp;
+        if (null === $user) {
+            return $this->failedResponse(
+                trans('user::error-messages.user_not_found')
+            );
         }
 
         if (!Hash::check($pass, $user->password)) {
-            $resp->success = false;
-            $resp->message = self::WRONG_PASS;
-
-            return $resp;
+            return $this->failedResponse(
+                trans('user::error-messages.wrong_password')
+            );
         }
 
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = self::WELLCOME_MSG;
-
-        return $resp;
+        return $this->successResponse($user);
     }
 
-    public function register(User $newUser, string $pass): Authed
-    {
-        $resp = new Authed();
+    public function changePassword(
+        User $user,
+        string $pass,
+        string $newPass
+    ): Authed {
+        if (!Hash::check($pass, $user->password)) {
+            return $this->failedResponse(
+                trans('user::error-messages.wrong_password')
+            );
+        }
 
-        $newUser->password = Hash::make($pass);
-        $newUser->save();
+        $this->changeUserPassword($user, $newPass);
+        $this->userVerifications($user);
+        $user->save();
 
-        $resp->user    = $newUser;
-        $resp->token   = $this->loginUser($newUser);
-        $resp->success = true;
-        $resp->message = self::WELLCOME_MSG;
-
-        event(new UserRegistered($newUser));
-        $this->assignPositionPermisions($newUser);
-
-        return $resp;
+        return $this->changePasswordResponse($user);
     }
 }

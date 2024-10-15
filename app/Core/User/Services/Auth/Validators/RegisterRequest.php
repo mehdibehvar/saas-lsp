@@ -18,24 +18,67 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth\Validators;
 
 use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Validators\Authentication\HasPasswordDifficulty;
 use App\Http\Requests\BaseRequest;
+use Illuminate\Validation\Rule;
 
 class RegisterRequest extends BaseRequest
 {
+    use HasPasswordDifficulty;
+
     public function rules(): array
     {
+        $passwordRegex   = $this->getRegex();
+        $requiredFields  = get_required_registration_fields();
+        $recaptchaStatus = setting('google_recaptcha_v3_status');
+
         return [
-            'unique_key' => [
-                'required',
+            'auth_type'    => 'nullable|in:' . implode(',', array_column(AuthType::cases(), 'value')),
+            'name'         => ['nullable', 'string', 'min:3'],
+            'display_name' => [
+                Rule::requiredIf(static fn () => \in_array('display_name', $requiredFields, true)),
+                'nullable',
                 'string',
-                new UniqueKeyRule(),
-                new UniqueKeyUniqueRule(),
+                'min:3',
+            ],
+            'national_code' => [
+                Rule::requiredIf(static fn () => \in_array('national_code', $requiredFields, true)),
+                'nullable',
+                'string',
+                'min:3',
+                'unique:users,national_code',
+            ],
+            'username' => [
+                Rule::requiredIf(static fn () => \in_array('username', $requiredFields, true)),
+                'nullable', 'string', 'min:3', 'unique:users,username',
+            ],
+            'email' => [
+                Rule::requiredIf(static fn () => \in_array('email', $requiredFields, true)),
+                'nullable', 'email', 'unique:users,email',
+            ],
+            'mobile' => [
+                Rule::requiredIf(static fn () => \in_array('mobile', $requiredFields, true)),
+                'nullable', 'numeric', 'mobile', 'unique:users,mobile',
             ],
             'password' => [
-                'required',
-                new PasswordDifficultyRule(),
+                Rule::requiredIf(static fn () => \in_array('password', $requiredFields, true)),
+                'nullable', "regex:/{$passwordRegex}/", 'confirmed',
             ],
-            'auth_type' => 'nullable|in:' . implode(',', array_column(AuthType::cases(), 'value')),
+            'gender' => [
+                Rule::requiredIf(static fn () => \in_array('gender', $requiredFields, true)),
+                'nullable', 'in:male,female',
+            ],
+            'g-recaptcha-response' => [
+                $recaptchaStatus ? 'required' : 'sometimes',
+                $recaptchaStatus ? 'captcha' : null,
+            ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'password.regex' => $this->passwordFailMessage(),
         ];
     }
 }

@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\Authentication\Enums\AuthProviders;
+use App\Core\User\Enums\AuthProviders;
 
 return [
     'system_name'           => env('USER_SYSTEM_NAME', 'سیستم'),

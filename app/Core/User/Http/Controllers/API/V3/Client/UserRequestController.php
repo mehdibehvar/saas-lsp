@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Http\Controllers\API\V3\Client;
 
-use App\Http\Controllers\BaseClientAPIController;
-use App\Core\User\Repositories\UserRequestRepository;
+use App\Core\User\Http\Requests\API\V3\Client\UserRequestStoreRequest;
+use App\Core\User\Http\Requests\API\V3\Client\UserRequestUpdateRequest;
 use App\Core\User\Http\Transformers\V3\Client\UserRequestTransformer;
-use App\Core\User\Http\Requests\V3\Client\UserRequestStoreRequest;
-use App\Core\User\Http\Requests\V3\Client\UserRequestUpdateRequest;
+use App\Core\User\Repositories\UserRequestRepository;
+use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
 
 class UserRequestController extends BaseClientAPIController

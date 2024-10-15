@@ -93,5 +93,5 @@ Route::prefix('workflow-state')->name('workflow-state.')->middleware('auth:api')
 Route::prefix('workflow-export')->name('workflow-export.')->middleware('auth:api')->group(static function (): void {
     Route::post('/count', [WorkflowExportController::class, 'count'])->name('count');
     Route::post('/store', [WorkflowExportController::class, 'store'])->name('store');
-    Route::post('/download', [WorkflowExportController::class, 'download'])->name('download');
+    // Route::post('/download', [WorkflowExportController::class, 'download'])->name('download');
 });

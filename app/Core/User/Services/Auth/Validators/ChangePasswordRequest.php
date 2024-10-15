@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Validators;
 
-use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use App\Core\User\Services\Auth\Types\AuthType;
 use App\Http\Requests\BaseRequest;
 
@@ -28,10 +27,6 @@ class ChangePasswordRequest extends BaseRequest
         return [
             'password' => [
                 'required',
-                // The field under validation must match the authenticated user's password.
-                // You may specify an authentication guard using the rule's first parameter
-                'current_password:' . AuthConfig::$authGuard,
-                new PasswordDifficultyRule(),
             ],
             'new_password' => [
                 'required',
@@ -42,6 +37,13 @@ class ChangePasswordRequest extends BaseRequest
                 'confirmed',
             ],
             'auth_type' => 'nullable|in:' . implode(',', array_column(AuthType::cases(), 'value')),
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'new_password' => 'پسورد جدید',
         ];
     }
 }

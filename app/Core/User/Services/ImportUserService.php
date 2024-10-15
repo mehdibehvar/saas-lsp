@@ -1,9 +1,23 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\User\Services;
 
+use App\Core\General\Contracts\Exceptions\ValidateException;
 use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\StringUtility;
@@ -11,7 +25,6 @@ use App\Core\Location\Entities\City;
 use App\Core\User\Validators\ImportUsersValidator;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
-use InvalidArgumentException;
 use League\Csv\Exception;
 use League\Csv\Reader;
 use League\Csv\UnavailableStream;
@@ -30,19 +43,21 @@ class ImportUserService
      */
     public static function make(array $data): self
     {
-        if (! isset($data['file']) || ! $data['file']->isValid()) {
-            throw new InvalidArgumentException('Invalid file upload.');
+        if (!isset($data['file']) || !$data['file']->isValid()) {
+            throw new \InvalidArgumentException('Invalid file upload.');
         }
 
-        $importUserService = new self();
-        $importUserService->cities = City::all();
+        $importUserService          = new self();
+        $importUserService->cities  = City::all();
         $importUserService->records = $importUserService->getFileRecords($data['file']);
-        $importUserService->users = $importUserService->createUserStructure($importUserService->records);
+        $importUserService->users   = $importUserService->createUserStructure($importUserService->records);
 
         return $importUserService;
     }
 
     /**
+     * @param mixed $file
+     *
      * @throws UnavailableStream
      * @throws Exception
      */
@@ -60,8 +75,7 @@ class ImportUserService
     }
 
     /**
-     * @throws ContainerExceptionInterface
-     * @throws NotFoundExceptionInterface
+     * @throws ValidateException
      */
     private function createUserStructure(\Iterator $records): array
     {
@@ -69,7 +83,7 @@ class ImportUserService
         ImportUsersValidator::validateOrFail(collect($records)->toArray());
 
         foreach ($records as $index => $record) {
-            $newUser = $this->createNewUser($record);
+            $newUser         = $this->createNewUser($record);
             $newUser['meta'] = $this->getMeta();
 
             $users[] = $newUser;
@@ -80,21 +94,21 @@ class ImportUserService
 
     private function createNewUser(array $record): array
     {
-        $mobile = $this->getMobile($record);
+        $mobile    = $this->getMobile($record);
         $birthDate = $this->getBirthDate($record);
 
         return [
-            'real_name' => $record['name'] ?? null,
-            'display_name' => $record['name'] ?? null,
-            'mobile' => $mobile,
-            'email' => empty($record['email']) ? null : $record['email'],
-            'username' => $record['username'] ?? ($mobile ?? null),
-            'national_code' => empty($record['national_code']) ? null: $this->getNationalCode($record['national_code']),
-            'gender' => $this->getGender($record),
-            'birth_date' => $birthDate,
-            'created_at' => now(),
-            'updated_at' => now(),
-            'city' => $this->getCityId($record),
+            'real_name'     => $record['name'] ?? null,
+            'display_name'  => $record['name'] ?? null,
+            'mobile'        => $mobile,
+            'email'         => empty($record['email']) ? null : $record['email'],
+            'username'      => $record['username'] ?? ($mobile ?? null),
+            'national_code' => empty($record['national_code']) ? null : $this->getNationalCode($record['national_code']),
+            'gender'        => $this->getGender($record),
+            'birth_date'    => $birthDate,
+            'created_at'    => now(),
+            'updated_at'    => now(),
+            'city'          => $this->getCityId($record),
         ];
     }
 
@@ -105,7 +119,7 @@ class ImportUserService
 
     private function getBirthDate(array $record): ?Carbon
     {
-        if (empty($record['birth_date']) || ! CustomValidator::isJalaliDateValid($record['birth_date'])) {
+        if (empty($record['birth_date']) || !CustomValidator::isJalaliDateValid($record['birth_date'])) {
             return null;
         }
 
@@ -134,17 +148,17 @@ class ImportUserService
             $meta['mobile_verified'] = true;
         }
 
-        return ! empty($meta) ? $meta : null;
+        return !empty($meta) ? $meta : null;
     }
 
     private function isEmailVerified(): bool
     {
-        return request()->has('email_status') && request()->get('email_status') === 'verified';
+        return request()->has('email_status') && 'verified' === request()->get('email_status');
     }
 
     private function isMobileVerified(): bool
     {
-        return request()->has('mobile_status') && request()->get('mobile_status') === 'verified';
+        return request()->has('mobile_status') && 'verified' === request()->get('mobile_status');
     }
 
     private function getCity(string $param): ?City
@@ -161,12 +175,12 @@ class ImportUserService
 
     private function validateNationalCode(string $nationalCode): ?string
     {
-        return ! is_valid_national_code($nationalCode) ? null : $nationalCode;
+        return !is_valid_national_code($nationalCode) ? null : $nationalCode;
     }
 
     private function padNationalCode(?string $nationalCode): ?string
     {
-        if ($nationalCode === null || strlen($nationalCode) >= 10) {
+        if (null === $nationalCode || \strlen($nationalCode) >= 10) {
             return $nationalCode;
         }
 

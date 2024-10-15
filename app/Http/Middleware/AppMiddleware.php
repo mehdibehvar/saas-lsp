@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,40 +19,40 @@ namespace App\Http\Middleware;
 
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use App\Core\User\Repositories\UserLastActivityLogRepository;
-use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
+use Symfony\Component\HttpFoundation\Response;
 
 class AppMiddleware
 {
-    public function __construct(private UserLastActivityLogRepository $repository)
-    {
+    public function __construct(
+        private UserLastActivityLogRepository $repository
+    ) {
     }
 
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, \Closure $next)
     {
         return $next($request);
     }
 
-    public function terminate(Request $request, Response $response)
+    public function terminate(Request $request, Response $response): void
     {
         if ($request->user()) {
-            $userId = $request->user()->id;
-            $tokenId = $request->user()->currentAccessToken()->id;
-            $ip = $request->ip();
+            $userId     = $request->user()->id;
+            $tokenId    = $request->user()->currentAccessToken()->id;
+            $ip         = $request->ip();
             $appVersion = $request->header('LSPAPP_VERSION') ?? $request->header('LSPAPP_SDK_VERSION');
 
             Cache::remember(
                 $this->getKey($userId, $tokenId, $ip, $appVersion),
                 now()->addDay(),
                 fn () => $this->repository->createIfNotExist([
-                    'user_id' => $request->user()->id,
-                    'token_id' => $request->user()->currentAccessToken()->id,
-                    'ip' => $request->ip(),
+                    'user_id'     => $request->user()->id,
+                    'token_id'    => $request->user()->currentAccessToken()->id,
+                    'ip'          => $request->ip(),
                     'app_version' => $request->headers->get('LSPAPP_VERSION') ?? $request->headers->get('LSPAPP_SDK_VERSION'),
                 ], [
-                    'user_agent' => ParseUserAgent::getInfo($request),
+                    'user_agent' => ParseUserAgent::fromRequest($request),
                 ])
             );
         }

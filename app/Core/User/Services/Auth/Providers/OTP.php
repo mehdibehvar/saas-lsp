@@ -18,98 +18,69 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth\Providers;
 
 use App\Core\User\Entities\User;
-use App\Core\User\Events\UserRegistered;
-use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Contracts\AuthHandlerInterface;
 use App\Core\User\Services\Auth\Contracts\AuthProviderAbstract;
 use App\Core\User\Services\Auth\Types\Authed;
 
 class OTP extends AuthProviderAbstract implements AuthHandlerInterface
 {
-    public function auth(string $pass): Authed
+    public function auth(string $password): Authed
     {
-        $resp = new Authed();
-
-        $otpCheck = $this->checkOTPCode($pass);
-        if (!$otpCheck) {
-            $resp->message = self::INVALID_OTP_MSG;
-
-            return $resp;
+        if (false === $this->otpService->check($this->uniqueKey, $password)) {
+            return $this->failedResponse(
+                trans('user::error-messages.invalid_otp_message')
+            );
         }
 
-        $user = $this->findUser($this->uniqueKey);
+        $user         = $this->findUser($this->uniqueKey);
+        $isRegistered = false;
         if (null === $user) {
-            $user = new User();
-
-            $keyType          = AuthUtilities::keyType($this->uniqueKey);
-            $user->{$keyType} = $this->uniqueKey;
-            $this->userVerifications($user);
-
-            event(new UserRegistered($user));
+            $user         = $this->registerUser();
+            $isRegistered = true;
         }
+
         $this->userVerifications($user);
+        $user->save();
 
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = self::WELLCOME_MSG;
-
-        return $resp;
+        return $this->successResponse($user, null, $isRegistered);
     }
 
-    public function login(string $pass): Authed
+    public function login(string $password): Authed
     {
-        $resp = new Authed();
-
         $user = $this->findUser($this->uniqueKey);
-        if (!$user) {
-            $resp->message = 'user not found!';
-
-            return $resp;
+        if (null === $user) {
+            return $this->failedResponse(
+                trans('user::error-messages.user_not_found')
+            );
         }
 
-        $otpCheck = $this->checkOTPCode($pass);
-        if (!$otpCheck) {
-            $resp->message = self::INVALID_OTP_MSG;
-
-            return $resp;
+        if (false === $this->otpService->check($this->uniqueKey, $password)) {
+            return $this->failedResponse(
+                trans('user::error-messages.invalid_otp_message')
+            );
         }
+
         $this->userVerifications($user);
+        $user->save();
 
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = self::WELLCOME_MSG;
-
-        return $resp;
+        return $this->successResponse($user);
     }
 
-    public function register(User $newUser, string $pass): Authed
-    {
-        $resp = new Authed();
-
-        $otpCheck = $this->checkOTPCode($pass);
-        if (!$otpCheck) {
-            $resp->message = self::INVALID_OTP_MSG;
-
-            return $resp;
+    public function changePassword(
+        User $user,
+        string $pass,
+        string $newPass
+    ): Authed {
+        if (false === $this->otpService->check($this->uniqueKey, $pass)) {
+            return $this->failedResponse(
+                trans('user::error-messages.invalid_otp_message')
+            );
         }
 
-        $user          = $this->findUser($this->uniqueKey);
-        $resp->message = self::WELLCOME_MSG . ' شما قبلا عضو بودید. ';
-
-        if (null === $user) {
-            $user = $newUser;
-            event(new UserRegistered($user));
-            $this->assignPositionPermisions($user);
-            $resp->message = self::WELLCOME_MSG;
-        }
+        $this->changeUserPassword($user, $newPass);
         $this->userVerifications($user);
+        $user->save();
 
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-
-        return $resp;
+        return $this->changePasswordResponse($user);
     }
 }

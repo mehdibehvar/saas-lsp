@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\Marketing\UtmLog\Listeners;
 
 use App\Core\ActionLog\Utilities\ParseUserAgent;
@@ -40,17 +55,18 @@ class RegisterUtmLogs
         if (empty($utm) || !isset($utm['campaign'])) {
             return;
         }
-        $actor = BusinessEventUtil::getActor($event);
-        $entity = BusinessEventUtil::getEntity($event);
-        $userAgentInfo = ParseUserAgent::getInfo(request());
-        $utmData = (new UtmLogData($entity, $utm['campaign']))
+        $actor         = BusinessEventUtil::getActor($event);
+        $entity        = BusinessEventUtil::getEntity($event);
+        $userAgentInfo = ParseUserAgent::fromRequest(request());
+        $utmData       = (new UtmLogData($entity, $utm['campaign']))
             ->setUserId($actor?->id)
             ->setSource($utm['source'] ?? null)
             ->setMedium($utm['medium'] ?? null)
             // TODO: More detailed information about the device is needed.
             ->setDevice($userAgentInfo['device']['type'] ?? 'unknown')
             ->setUserAgentInfo($userAgentInfo)
-            ->setIp(request()->ip());
+            ->setIp(request()->ip())
+        ;
 
         $utmLog = new UtmLog();
         $utmLog->prepareUtmLog($utmData);

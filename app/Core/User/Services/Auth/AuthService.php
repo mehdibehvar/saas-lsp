@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\User\Services\Auth;
 
 use App\Core\General\Utilities\StringUtility;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\Contracts\AuthHandlerInterface;
 use App\Core\User\Services\Auth\Providers\OTP;
@@ -31,26 +30,16 @@ class AuthService implements AuthHandlerInterface
 {
     private AuthHandlerInterface $provider;
 
+    /**
+     * @throws AuthException
+     */
     public function __construct(
         private string $uniqueKey,
         private ?AuthType $type = null
     ) {
-        $uniqueKey = number_to_en(trim($uniqueKey));
-        $mobile    = StringUtility::transformMobile($uniqueKey);
-        if (is_valid_mobile($mobile)) {
-            $uniqueKey = $mobile;
-        }
-
-        if (null === $this->type) {
-            $this->type = self::typeFromKey($uniqueKey);
-        }
-
-        $this->provider = match ($this->type) {
-            AuthType::OTP      => new OTP($uniqueKey),
-            AuthType::Password => new Password($uniqueKey),
-            // AuthType::Social => new Social(),
-            default => throw new AuthException('Invalid auth type!')
-        };
+        $this->normalizeUniqueKey();
+        $this->setType();
+        $this->setProvider();
     }
 
     public static function typeFromKey(string $key): AuthType
@@ -80,23 +69,71 @@ class AuthService implements AuthHandlerInterface
         return $this->provider->logout($token);
     }
 
-    public function register(User $newUser, string $pass): Authed
+    public function register(User $newUser): Authed
     {
-        return $this->provider->register($newUser, $pass);
+        return $this->provider->register($newUser);
     }
 
-    public function changePassword(User $user, string $pass, string $newPass): Authed
-    {
+    public function changePassword(
+        User $user,
+        string $pass,
+        string $newPass
+    ): Authed {
         return $this->provider->changePassword($user, $pass, $newPass);
     }
 
-    public function resetPassword(User $user, string $code, string $pass, string $repeatePass): Authed
-    {
-        return $this->provider->resetPassword($user, $code, $pass, $repeatePass);
+    public function resetPassword(
+        User $user,
+        string $code,
+        string $pass,
+        string $repeatPassword
+    ): Authed {
+        return $this->provider->resetPassword(
+            $user,
+            $code,
+            $pass,
+            $repeatPassword
+        );
     }
 
-    public function sendCode(NotificationChannel $notifType, ?User $user = null)
+    public function sendCode(
+        ?User $user = null
+    ): void {
+        $this->provider->sendCode($user);
+    }
+
+    /**
+     * @throws AuthException
+     */
+    private function setProvider(): void
     {
-        return $this->provider->sendCode($notifType, $user);
+        $this->provider = match ($this->type) {
+            AuthType::OTP => resolve(OTP::class, [
+                'uniqueKey' => $this->uniqueKey,
+            ]),
+            AuthType::Password => resolve(Password::class, [
+                'uniqueKey' => $this->uniqueKey,
+            ]),
+            // AuthType::Social => new Social(),
+            default => throw new AuthException('Invalid auth type!'),
+        };
+    }
+
+    private function normalizeUniqueKey(): void
+    {
+        $this->uniqueKey = number_to_en(trim($this->uniqueKey));
+        $mobile          = StringUtility::transformMobile($this->uniqueKey);
+        if (is_valid_mobile($mobile)) {
+            $this->uniqueKey = $mobile;
+        }
+    }
+
+    private function setType(): void
+    {
+        if (null !== $this->type) {
+            return;
+        }
+
+        $this->type = self::typeFromKey($this->uniqueKey);
     }
 }

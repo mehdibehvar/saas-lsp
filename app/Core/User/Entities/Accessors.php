@@ -32,10 +32,10 @@ class Accessors
     {
         $roles = $this->roles;
         foreach ($newRoles as $role) {
-            if (!Role::query()->where('name', $role)->first()) {
+            if (! Role::query()->where('name', $role)->first()) {
                 throw RoleApplicationException::roleDoesNotExist();
             }
-            if (!in_array($role, $roles)) {
+            if (! in_array($role, $roles)) {
                 $roles[] = $role;
             }
         }
@@ -47,12 +47,14 @@ class Accessors
 
     public function getResumeUrlAttribute()
     {
-        if ($this->hasRole('teacher'))
+        if ($this->hasRole('teacher')) {
             return site_url("teacher/{$this->user_login}");
-        elseif ($this->hasRole('mentor'))
+        }
+        if ($this->hasRole('mentor')) {
             return site_url("mentor/{$this->user_login}");
-        else
-            return site_url("cv/{$this->user_login}");
+        }
+
+        return site_url("cv/{$this->user_login}");
     }
 
     public function getOTPAttribute()
@@ -62,7 +64,9 @@ class Accessors
 
     public function getOTPExpiresAtAttribute(): Carbon
     {
-        return isset($this->user->meta['otp_expires_at']) ? Carbon::parse($this->user->meta['otp_expires_at']) : now()->subSecond();
+        return isset($this->user->meta['otp_expires_at'])
+            ? Carbon::parse($this->user->meta['otp_expires_at'])
+            : now()->subSecond();
     }
 
     public function getTotalSpentAttribute(): int
@@ -89,6 +93,7 @@ class Accessors
     {
         global $wp_roles;
         $user_meta = get_userdata($this->getKey());
+
         return array_map(function ($role) use ($wp_roles) {
             return $wp_roles->role_names[$role];
         }, $user_meta->roles);
@@ -112,6 +117,7 @@ class Accessors
         foreach ($roles as $role) {
             $permissions += Role::where('name', $role)->first()->permissions;
         }
+
         return $permissions;
     }
 

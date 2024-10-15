@@ -40,9 +40,9 @@ class ProjectSettingsSeeder extends Seeder
     {
         Cache::forget('settings.all:' . App::getLocale());
 
-        $this->updateOrCreateSettings($this->getGeneralSettings());
-        $this->updateOrCreateSettings($this->getAuthSettings());
-        $this->updateOrCreateSettings($this->getScriptSettings());
+        $this->firstOrCreateSettings($this->getGeneralSettings());
+        $this->firstOrCreateSettings($this->getAuthSettings());
+        $this->firstOrCreateSettings($this->getScriptSettings());
     }
 
     protected function getGeneralSettings(): array
@@ -363,10 +363,10 @@ class ProjectSettingsSeeder extends Seeder
         ];
     }
 
-    private function updateOrCreateSettings(array $settings): void
+    private function firstOrCreateSettings(array $settings): void
     {
         foreach ($settings as $setting) {
-            Setting::query()->updateOrCreate(
+            Setting::query()->firstOrCreate(
                 [
                     'key' => $setting['key'],
                 ],

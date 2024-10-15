@@ -1,9 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Console;
 
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
@@ -27,8 +43,6 @@ class ImportAPAPhones extends Command
 
     /**
      * Create a new command instance.
-     *
-     * @return void
      */
     public function __construct()
     {
@@ -53,7 +67,7 @@ class ImportAPAPhones extends Command
             $keyByNames = array_flip($keys);
             unset($sheetData[0]);
 
-            $this->info(count($sheetData));
+            $this->info(\count($sheetData));
             $uniqueData = [];
             foreach ($sheetData as $i => $data) {
                 if (empty(array_filter($data))) {
@@ -61,18 +75,18 @@ class ImportAPAPhones extends Command
                 }
 
                 $nationalCode = Lang::toEnglish(trim($data[$keyByNames['کد ملی دانش آموز']]));
-                $nationalCode = str_pad($nationalCode, 10, "0", STR_PAD_LEFT);
+                $nationalCode = str_pad($nationalCode, 10, '0', STR_PAD_LEFT);
 
-                if (count(array_filter($data)) >= count($keyByNames)) {
+                if (\count(array_filter($data)) >= \count($keyByNames)) {
                     $uniqueData[$nationalCode] = array_filter($data);
                 }
             }
 
-            $bar = $this->output->createProgressBar(count($uniqueData));
+            $bar = $this->output->createProgressBar(\count($uniqueData));
             $bar->start();
             foreach ($uniqueData as $nationalCode => $info) {
                 $tmp = Lang::toEnglish(trim($info[$keyByNames['تلفن دانش آموز']]));
-                if (strlen($tmp) == 0) {
+                if ('' === $tmp) {
                     continue;
                 }
 
@@ -80,7 +94,7 @@ class ImportAPAPhones extends Command
 
                 $phones = explode($extra[0] ?? ' ', $tmp);
                 foreach ($phones as $key => $value) {
-                    if (strlen($value) == 10) {
+                    if (10 === \strlen($value)) {
                         $phones[$key] = '0' . $value;
                     }
 
@@ -90,24 +104,26 @@ class ImportAPAPhones extends Command
                 }
                 $phones = array_values($phones);
 
-                if (count($phones) > 0) {
+                if (\count($phones) > 0) {
                     $userByPhone = User::query()
                         ->whereIn('mobile', $phones)
                         ->withTrashed()
-                        ->first();
+                        ->first()
+                    ;
 
                     $userByCode = User::query()
                         ->where('national_code', $nationalCode)
                         ->withTrashed()
-                        ->first();
+                        ->first()
+                    ;
 
                     $user = null;
-                    if (!is_null($userByPhone)) {
+                    if (null !== $userByPhone) {
                         $user                = $userByPhone;
                         $user->national_code = $userByCode->national_code ?? $user->national_code;
                         $user->meta          = array_merge($user->meta ?? [], $userByCode->meta ?? []);
 
-                        if (!is_null($userByCode)) {
+                        if (null !== $userByCode) {
                             $userByCode->delete();
                         }
                     } else {
@@ -115,29 +131,32 @@ class ImportAPAPhones extends Command
                     }
 
                     try {
-                        if (!is_null($user)) {
+                        if (null !== $user) {
                             $user->mobile = $phones[0];
-                            if (count($phones) > 1) {
-                                $user->meta = array_merge($user->meta, ['phones' => $phones]);
+                            if (\count($phones) > 1) {
+                                $user->meta = array_merge($user->meta, [
+                                    'phones' => $phones,
+                                ]);
                             }
                         } else {
-                            $user = User::new ([
+                            $user = User::new([
                                 'national_code' => $nationalCode,
                                 'mobile'        => $phones[0],
-                                'funnel_meta'   => json_encode(['source' => 'apa']),
-                                'meta'          => $phones,
-                                'password'      => Hash::make($nationalCode),
-                            ]);
+                                'funnel_meta'   => json_encode([
+                                    'source' => 'apa',
+                                ]),
+                                'meta'     => $phones,
+                                'password' => $nationalCode,
+                            ])->save();
+                            event(new UserRegistered($user));
                         }
 
                         $user->verifyMobile();
                         $user->save();
                         $bar->advance();
-
                     } catch (\Exception $e) {
                         $this->error($e->getMessage());
                     }
-
                 }
             }
 
@@ -147,7 +166,6 @@ class ImportAPAPhones extends Command
         $this->newLine();
 
         return Command::SUCCESS;
-
     }
 
     /**
