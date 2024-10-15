@@ -3,6 +3,7 @@
 namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Core\BPMS\Enums\WorkflowVariablesType;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rule;
@@ -16,7 +17,13 @@ class CreateWorkflowVariableRequest extends BaseRequest
 
         return [
             'name_fa' => 'required|string|max:512',
-            'name_en' => 'required|string|max:256',
+            'name_en' => [
+                'required',
+                'string',
+                'max:256',
+                Rule::unique((new WorkflowVariable())->getTable(), 'name_en')
+                    ->where('workflow_id', $workflow->id)
+            ],
             'type' => 'required|in:' . implode(',', array_column(WorkflowVariablesType::cases(), 'value')),
             'state_id' => 'nullable|in:' . implode(',', $workflow->states->pluck('id')->toArray()),
             'description' => 'nullable|string',

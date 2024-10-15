@@ -242,6 +242,8 @@ return [
 
     'attributes' => [
         'name'                  => 'نام',
+        'name_en'               => 'عنوان انگلیسی',
+        'name_fa'               => 'عنوان انگلیسی',
         'display_name'          => 'نام و نام خانوادگی',
         'username'              => 'نام کاربری',
         'email'                 => 'ایمیل',
