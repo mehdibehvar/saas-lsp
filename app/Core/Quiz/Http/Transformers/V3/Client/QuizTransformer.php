@@ -9,7 +9,7 @@ use App\Transformers\DurationTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Quiz;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use League\Fractal\Resource\NullResource;
 
 class QuizTransformer extends BaseTransformer
@@ -30,7 +30,7 @@ class QuizTransformer extends BaseTransformer
     {
         $creator = $quiz->creator;
 
-        return $this->item($creator, new UserTransformer($this->request), 'creator');
+        return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
     public function includeEntity(Quiz $quiz): Item
