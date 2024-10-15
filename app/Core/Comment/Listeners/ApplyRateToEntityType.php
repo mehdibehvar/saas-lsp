@@ -1,7 +1,21 @@
 <?php
 
-namespace App\Core\Comment\Listeners;
+declare(strict_types = 1);
 
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\Comment\Listeners;
 
 use App\Core\Comment\Entities\Comment;
 use App\Modules\CMS\Entities\Post;
@@ -11,15 +25,12 @@ class ApplyRateToEntityType
 {
     /**
      * Create the event listener.
-     *
-     * @return void
      */
     public function __construct()
     {
-        //
     }
 
-    public function handle($event)
+    public function handle($event): void
     {
         $comment = $event->comment;
 
@@ -28,7 +39,7 @@ class ApplyRateToEntityType
 
     private function handleByEntityType(Comment $comment): void
     {
-        $methodName = sprintf("addRateTo%s", ucfirst(Str::camel($comment->entity_type)));
+        $methodName = \sprintf('addRateTo%s', ucfirst(Str::camel($comment->entity_type)));
         if (method_exists($this, $methodName)) {
             $this->{$methodName}($comment);
         }
@@ -38,19 +49,19 @@ class ApplyRateToEntityType
     {
         $post = Post::find($comment->entity_id);
 
-        $rate = 0;
+        $rate         = 0;
         $commentCount = 0;
         Comment::query()
             ->where('entity_id', $post->id)
-            ->where('entity_type', 'cms_posts')->each(function ($comment) use (&$rate, &$commentCount) {
+            ->where('entity_type', 'cms_posts')->each(static function ($comment) use (&$rate, &$commentCount): void {
                 $commentRate = $comment->rate;
-                if (!is_null($commentRate)) {
+                if (null !== $commentRate) {
                     $rate += $comment->rate;
-                    $commentCount++;
+                    ++$commentCount;
                 }
-            });
-
-        if ($rate == 0 and $commentCount == 0) {
+            })
+        ;
+        if (0 === $rate && 0 === $commentCount) {
             $post->rates = 0;
         } else {
             $rateAverage = $rate / $commentCount;
