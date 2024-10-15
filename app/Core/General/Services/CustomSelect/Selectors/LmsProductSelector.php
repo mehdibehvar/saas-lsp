@@ -64,6 +64,7 @@ class LmsProductSelector extends BaseSelector
 
         return Enrollment::query()
             ->select(['user_id'])
+            ->has('entity')
             ->where('entity_type', '=', $lmsProductTable)
             ->whereIn('entity_id', $ids)
             ->distinct()

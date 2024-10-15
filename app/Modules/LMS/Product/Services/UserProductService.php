@@ -14,6 +14,7 @@ class UserProductService
     public function getEnrollment(Product|ProductItem $entity, User $user): ?Enrollment
     {
         return Enrollment::query()
+            ->has('entity')
             ->whereNull('refunded_at')
             ->where('is_active', true)
             ->where('user_id', $user->id)
@@ -39,6 +40,7 @@ class UserProductService
     public function userCourses(User $user): ?Collection
     {
         return Enrollment::query()
+            ->has('entity')
             ->where('user_id', $user->id)
             ->where('entity_type', (new Product())->getMorphClass())
             ->whereNull('refunded_at')
@@ -49,6 +51,7 @@ class UserProductService
     public function userChapters(User $user): ?Collection
     {
         return Enrollment::query()
+            ->has('entity')
             ->where('type', EnrollmentType::Chapter)
             ->where('user_id', $user->id)
             ->where('entity_type', (new ProductItem())->getMorphClass())
@@ -60,6 +63,7 @@ class UserProductService
     public function userLastSeen(User $user): ?Enrollment
     {
         return Enrollment::query()
+            ->has('entity')
             ->where('user_id', $user->id)
             ->whereNull('refunded_at')
             ->where('is_active', true)

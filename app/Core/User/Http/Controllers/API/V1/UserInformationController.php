@@ -68,7 +68,7 @@ class UserInformationController extends Controller
     public function getStats(Request $request)
     {
         $stats = [
-            'courses_count'    => Enrollment::query()->where('user_id', $request->user()->id)->count(),
+            'courses_count'    => Enrollment::query()->has('entity')->where('user_id', $request->user()->id)->count(),
             'questions_count'  => Topic::query()->where('creator_id', $request->user()->id)->count(),
             'comments_count'   => Comment::query()->where('author_id', $request->user()->id)->count(),
             'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),

@@ -22,6 +22,7 @@ class LmsUserCourseWidget extends BaseWidget implements WidgetTabable
     {
         $enrollments = Enrollment::query()
             ->select(['id', 'entity_type', 'entity_id', 'progress_percent'])
+            ->has('entity')
             ->where('type', '=', EnrollmentType::Product->value)
             ->where('user_id', '=', $this->user->id)
             ->where('is_active', '=', true)

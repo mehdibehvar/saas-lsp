@@ -81,6 +81,7 @@ class TeacherSalesChartWidget extends BaseWidget implements WidgetTabable
     {
         return Enrollment::query()
             ->selectRaw("COUNT(id) as value, {$this->getPeriodDateFormat()} as date")
+            ->has('entity')
             ->where('created_at', '>=', $this->startDate)
             ->where('created_at', '<', $this->endDate)
             ->where('entity_type', 'lms_products')
