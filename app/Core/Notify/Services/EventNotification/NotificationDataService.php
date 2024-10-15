@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Core\Notify\Services;
+namespace App\Core\Notify\Services\EventNotification;
+use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Http\Transformers\EventTransformer;
 use App\Core\Notify\Http\Transformers\NotificationContentTransformer;
 use App\Core\Notify\Repositories\EventNotificationRepository;
 use App\Transformers\EnumTransformer;
-use App\Core\Notify\Entities\Notification;
 
 class NotificationDataService
 {

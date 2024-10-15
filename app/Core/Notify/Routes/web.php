@@ -60,6 +60,8 @@ Route::prefix('core/event-notifications')
             ->can('delete', 'eventNotification')
             ->name('delete')
         ;
+        Route::post('update',[EventNotificationController::class,'updatev2'])
+            ->name('updatev2');
     })
 ;
 

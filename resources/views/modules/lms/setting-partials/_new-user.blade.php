@@ -4,12 +4,19 @@
             <div class="header lg"><i class="si-megaphone-r"></i>اطلاع رسانی</div>
             <div class="t-subtitle mt-neg-10">پس از ثبت نام کاربر</div>
         </div>
+        <input type="hidden" name="notifications[6][event]" value="{{$viewData['notification_6']['event']['id']}}">
+        <input type="hidden" name="notifications[6][id]" value="{{$viewData['notification_6']['event']['id']}}">
+        <input type="hidden" name="notifications[6][user_id_column]" value="cms_posts.author_id">
+        <input type="hidden" name="notifications[6][title]" value="ارسال پس از ثبت نام کاربر">
+        <input type="hidden" name="notifications[6][payload][mail_theme]" value="default">
+        <input type="hidden" name="notifications[6][is_send_sms]" value="{{$viewData['notification_6']['condition_data']['is_sms_send'] ?? false}}">
+        <input type="hidden" name="notifications[6][is_send_email]" value="{{$viewData['notification_6']['condition_data']['is_email_send'] ?? false}}">
         <div class="scroll">
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($viewData['users']['sms']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_sms_send']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" name="lms_notifications[users][sms]" class="switch"
+                        <input type="checkbox" name="notifications[6][channels][]" class="switch" value="sms"
                             {{ !empty($viewData['notification_6']['condition_data']['is_sms_send']) ? 'checked' : '' }}>
                         پیامک
                     </label>
@@ -17,14 +24,14 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <textarea name="lms_notifications[users][sms_content]" rows="3"
+                <textarea name="notifications[6][content_sms]" rows="3"
                           placeholder="متن پیامک">{{ $viewData['notification_6']['notification']['content_sms'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($viewData['users']['email']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_email_send']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" class="switch" name="lms_notifications[users][email]"
+                        <input type="checkbox" class="switch" name="notifications[6][channels][]" value="email"
                             {{ !empty($viewData['notification_6']['condition_data']['is_email_send']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
@@ -32,15 +39,15 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <input type="text" name="lms_notifications[users][email_title]"
-                       placeholder="عنوان ایمیل" value="{{ $viewData['notification_6']['notification']['mail_title'] ?? '' }}">
-                <textarea name="lms_notifications[users][email_content]" placeholder="متن ایمیل"
+                <input type="text" name="notifications[6][payload][mail_title]" placeholder="عنوان ایمیل"
+                       value="{{ $viewData['notification_6']['notification']['mail_title'] ?? '' }}">
+                <textarea name="notifications[6][content_mail]" placeholder="متن ایمیل"
                           rows="3">{{ $viewData['notification_6']['notification']['content_mail'] ?? '' }}</textarea>
             </div>
         </div>
         <div class="footer">
             <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
-        @foreach($viewData['notification_6']['customVariableKeys'] as $key)
+            @foreach($viewData['notification_6']['customVariableKeys'] as $key)
                 <div data-jsc="copy" data-value="#{{$key}}#" data-tooltip="برای کپی کلیک کنید"
                      class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
                     #{{$key}}#
