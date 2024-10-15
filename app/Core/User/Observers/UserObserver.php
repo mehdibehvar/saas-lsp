@@ -21,7 +21,7 @@ class UserObserver
 
     public function saving(User $user): void
     {
-        if (! HashUtilities::isBcryptHash($user->password)) {
+        if ($user->password && ! HashUtilities::isBcryptHash($user->password)) {
             $user->password = Hash::make($user->password);
         }
     }
