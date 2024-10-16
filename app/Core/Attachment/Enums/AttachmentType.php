@@ -30,6 +30,8 @@ enum AttachmentType: string
     case GALLERY    = 'gallery';
 
     case CKEDITOR    = 'ckeditor';
+    case BANNER      = 'banner';
+    case ICON        = 'icon';
 
     public static function getTypeByName($name)
     {

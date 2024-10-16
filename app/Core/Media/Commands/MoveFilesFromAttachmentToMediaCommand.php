@@ -3,6 +3,7 @@
 namespace App\Core\Media\Commands;
 
 use App\Core\Attachment\Entities\HasAttachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Media\DTOs\MoveAttachmentCommandCollectionDTO;
 use App\Core\Media\DTOs\MoveAttachmentCommandDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
@@ -10,9 +11,13 @@ use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Support\Entities\Community;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class MoveFilesFromAttachmentToMediaCommand extends Command
@@ -46,6 +51,8 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //        $clearMedia = !($this->option('clearMedia') === 'false');
         $entityType = $this->option('entityType');
         $entityId = $this->option('entityId');
+
+        $this->handleEntitiesWithoutAttachment($entityType, $entityId);
 
         HasAttachment::query()
             ->whereDoesntHave('attachment')
@@ -124,7 +131,8 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                     return $query->where('id', $entityId);
                 }
                 return $query;
-            })->get();
+            })
+            ->get();
         $this->counts += $lmsProducts->count();
         $lmsProducts->each(function ($lmsProduct) {
             $attachments = [];
@@ -378,5 +386,94 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
         // Check if the string changes after decoding
         return $string !== $decoded || rawurlencode($decoded) === $string;
+    }
+
+    private function handleEntitiesWithoutAttachment($entityType, $entityId)
+    {
+        $uploaderBaseUrl = config('filesystems.disks.uploader.url');
+
+        $cmsPosts = Post::query()
+            ->whereNotNull('thumbnail')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'cms_posts' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })
+            ->whereDoesntHave('media', function ($query) {
+                $query->where('collection_name', MediaCollectionEnum::IMAGE->value);
+            })
+            ->get();
+        $cmsPosts->each(function ($cmsPost) use ($uploaderBaseUrl) {
+            if ($cmsPost->attachments()->where('type', AttachmentType::THUMBNAIL->value)->exists()) {
+                return;
+            }
+            $cmsPost->attachments()->create([
+                'type' => AttachmentType::THUMBNAIL->value,
+                'title' => 'thumbnail',
+                'url' => Str::replace($uploaderBaseUrl, '', $cmsPost->getRawOriginal('thumbnail')),
+                'created_by' => $cmsPost->creator_id ?? 0,
+                'size' => 0,
+                'payload' => json_encode([
+                    'is_gallery_item' => false
+                ])
+            ]);
+        });
+
+        $hooks = Hook::query()
+            ->whereNotNull('banner')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'cms_hooks' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })
+            ->whereDoesntHave('media', function ($query) {
+                $query->where('collection_name', MediaCollectionEnum::BANNER->value);
+            })
+            ->get();
+        $hooks->each(function ($hook) use ($uploaderBaseUrl) {
+            if ($hook->attachments()->where('type', AttachmentType::BANNER->value)->exists()) {
+                return;
+            }
+            $hook->attachments()->create([
+                'type' => AttachmentType::BANNER->value,
+                'title' => 'banner',
+                'url' => Str::replace($uploaderBaseUrl, '', $hook->getRawOriginal('banner')),
+                'created_by' => 0,
+                'size' => 0,
+                'payload' => json_encode([
+                    'is_gallery_item' => false
+                ])
+            ]);
+        });
+
+        $communities = Community::query()
+            ->whereNotNull('icon_image')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'support_communities' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })
+            ->whereDoesntHave('media', function ($query) {
+                $query->where('collection_name', MediaCollectionEnum::ICON->value);
+            })
+            ->get();
+        $communities->each(function ($hook) use ($uploaderBaseUrl) {
+            if ($hook->attachments()->where('type', AttachmentType::ICON->value)->exists()) {
+                return;
+            }
+            $hook->attachments()->create([
+                'type' => AttachmentType::ICON->value,
+                'title' => 'icon',
+                'url' => Str::replace($uploaderBaseUrl, '', $hook->getRawOriginal('icon_image')),
+                'created_by' => 0,
+                'size' => 0,
+                'payload' => json_encode([
+                    'is_gallery_item' => false
+                ])
+            ]);
+        });
     }
 }
