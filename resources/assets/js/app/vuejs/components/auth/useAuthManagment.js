@@ -8,7 +8,8 @@ import { lspDomain, lspOrigin, showIframe } from './useAuth.js';
 import { useAuthStore } from '../../stores/authStore.js';
 import { deleteTokenCookies } from '../../../utilities/logout.js';
 import fingerprintUtility from "../../../utilities/fingerprint.js";
-import { messages } from '../../../utilities/static-messages.js';
+import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
+import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
 export const useAuthManagment = (
   clientUrl,
   submitBtnRef,
@@ -39,14 +40,14 @@ export const useAuthManagment = (
 
         endLoading(btnRef.value);
         if (showIframe) {
-            postData(
-                clientIframe,
-                { token: auth.token, origin: lspOrigin },
-                clientUrl,
-              );
-          };
+          postData(
+            clientIframe,
+            { token: auth.token, origin: lspOrigin },
+            clientUrl,
+          );
+        }
 
-        toast(response.message.text);
+        toastSuccessMessage(response);
         Cookies.remove('currentCard');
         Cookies.remove('uniqueKey');
 
@@ -54,12 +55,7 @@ export const useAuthManagment = (
         window.location.href = `${redirectPath}`;
       } else {
         endLoading(btnRef.value);
-        toast(
-          response.message.text
-            ? response.message.text
-            : messages.SOMETHING_WENT_WRONG,
-          'danger',
-        );
+        toastErrorMessages(response);
         response.errors?.forEach((error) => {
           actions.setFieldError(error.field, error.message);
         });
@@ -89,7 +85,7 @@ export const useAuthManagment = (
       if (response.status) {
         endLoading(sendTokenBtnRef.value);
         sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
-        toast(response.message.text);
+        toastSuccessMessage(response);
         if (values.retrivePass) {
           goToCard('retrive_card', unique_key);
         } else {
@@ -98,7 +94,7 @@ export const useAuthManagment = (
       } else {
         endLoading(sendTokenBtnRef.value);
         sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
-        toast(response.message.text, 'danger');
+        toastErrorMessages(response);
       }
       return response;
     } catch (error) {
