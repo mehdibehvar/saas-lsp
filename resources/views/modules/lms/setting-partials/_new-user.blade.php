@@ -5,22 +5,20 @@
             <div class="t-subtitle mt-neg-10">پس از ثبت نام کاربر</div>
         </div>
         <input type="hidden" name="notifications[6][event]" value="{{$viewData['notification_6']['event']['id']}}">
-        <input type="hidden" name="notifications[6][id]" value="{{$viewData['notification_6']['event']['id']}}">
+        <input type="hidden" name="notifications[6][id]" value="1">
         <input type="hidden" name="notifications[6][user_id_column]" value="cms_posts.author_id">
         <input type="hidden" name="notifications[6][title]" value="ارسال پس از ثبت نام کاربر">
-        <input type="hidden" name="notifications[6][payload][mail_theme]" value="default">
-        <input type="hidden" name="notifications[6][is_send_sms]" value="{{$viewData['notification_6']['condition_data']['is_sms_send'] ?? false}}">
-        <input type="hidden" name="notifications[6][is_send_email]" value="{{$viewData['notification_6']['condition_data']['is_email_send'] ?? false}}">
+
         <div class="scroll">
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_sms_send']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_send_sms']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" name="notifications[6][channels][]" class="switch" value="sms"
-                            {{ !empty($viewData['notification_6']['condition_data']['is_sms_send']) ? 'checked' : '' }}>
+                        <input type="checkbox" name="notifications[6][is_send_sms]" class="switch" value="1"
+                            {{ !empty($viewData['notification_6']['condition_data']['is_send_sms']) ? 'checked' : '' }}>
                         پیامک
                     </label>
-                    @if(empty($viewData['notification_6']['condition_data']['is_sms_send']))
+                    @if(empty($viewData['notification_6']['condition_data']['is_send_sms']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
@@ -28,14 +26,14 @@
                           placeholder="متن پیامک">{{ $viewData['notification_6']['notification']['content_sms'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_email_send']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_send_email']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" class="switch" name="notifications[6][channels][]" value="email"
-                            {{ !empty($viewData['notification_6']['condition_data']['is_email_send']) ? 'checked' : '' }}>
+                        <input type="checkbox" class="switch" name="notifications[6][is_send_email]" value="1"
+                            {{ !empty($viewData['notification_6']['condition_data']['is_send_email']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
-                    @if(empty($viewData['notification_6']['condition_data']['is_email_send']))
+                    @if(empty($viewData['notification_6']['condition_data']['is_send_email']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>

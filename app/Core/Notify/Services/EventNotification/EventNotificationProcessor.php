@@ -8,7 +8,6 @@ use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Validators\NotificationMessageValidator;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Database\Eloquent\Model;
@@ -23,9 +22,13 @@ class EventNotificationProcessor
             }
         }
     }
+
+    /**
+     * @throws \Exception
+     */
     private function processNotification(int $id, array $notificationData)
     {
-        $validatedData = $this->validateNotificationData($notificationData);
+        $validatedData = $this->validateNotificationData($notificationData,$id);
         $eventNotification = $this->getEventNotification($id);
         $coreEvent = $this->getCoreEvent($validatedData->get('id'));
 
@@ -35,10 +38,30 @@ class EventNotificationProcessor
 
     }
 
-    private function validateNotificationData(array $notificationData): NotificationMessageValidator
+    /**
+     * @throws \Exception
+     */
+    private function validateNotificationData(array $notificationData, $id): \Illuminate\Support\Collection
     {
-        return NotificationMessageValidator::validateOrFail($notificationData);
+        $existingData = $this->getExistingNotificationData($id);
+
+        $validator = new DynamicFieldValidator($notificationData, $existingData);
+        $validator->validate();
+
+
+        return $validator->getValidatedData();
     }
+
+    private function getExistingNotificationData(?int $id): array
+    {
+        if ($id) {
+            $eventNotification = EventNotification::find($id);
+            return $eventNotification ? $eventNotification->toArray() : [];
+        }
+
+        return [];
+    }
+
 
     private function getEventNotification(int $id): EventNotification
     {
@@ -88,7 +111,7 @@ class EventNotificationProcessor
         $eventNotification->entity_id = $validatedData->get('entity_id');
         $eventNotification->user_id_column = $validatedData->get('user_id_column');
         $eventNotification->is_active = !empty($validatedData->get('is_active'));
-        $eventNotification->condition = BusinessEventUtil::getConditionProperties($coreEvent, $notificationData);
+        $eventNotification->condition = BusinessEventUtil::getConditionProperties($coreEvent, $validatedData->all());
         $eventNotification->payload = $validatedData->get('payload');
         $eventNotification->save();
     }
