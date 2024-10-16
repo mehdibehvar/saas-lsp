@@ -11,6 +11,7 @@ use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
@@ -391,6 +392,9 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
     private function handleEntitiesWithoutAttachment($entityType, $entityId)
     {
         $uploaderBaseUrl = config('filesystems.disks.uploader.url');
+        $defaultUser = User::query()->whereHas('employee.position', function ($query) {
+            $query->where('name_en', 'platform_owner');
+        })->first();
 
         $cmsPosts = Post::query()
             ->whereNotNull('thumbnail')
@@ -403,16 +407,18 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             ->whereDoesntHave('media', function ($query) {
                 $query->where('collection_name', MediaCollectionEnum::IMAGE->value);
             })
+            ->with('creator')
             ->get();
-        $cmsPosts->each(function ($cmsPost) use ($uploaderBaseUrl) {
+        $cmsPosts->each(function ($cmsPost) use ($uploaderBaseUrl, $defaultUser) {
             if ($cmsPost->attachments()->where('type', AttachmentType::THUMBNAIL->value)->exists()) {
                 return;
             }
+            $userId = $cmsPost->creator?->id ?? $defaultUser->id;
             $cmsPost->attachments()->create([
                 'type' => AttachmentType::THUMBNAIL->value,
                 'title' => 'thumbnail',
                 'url' => Str::replace($uploaderBaseUrl, '', $cmsPost->getRawOriginal('thumbnail')),
-                'created_by' => $cmsPost->creator_id ?? 0,
+                'created_by' => $userId,
                 'size' => 0,
                 'payload' => json_encode([
                     'is_gallery_item' => false
@@ -432,7 +438,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                 $query->where('collection_name', MediaCollectionEnum::BANNER->value);
             })
             ->get();
-        $hooks->each(function ($hook) use ($uploaderBaseUrl) {
+        $hooks->each(function ($hook) use ($uploaderBaseUrl, $defaultUser) {
             if ($hook->attachments()->where('type', AttachmentType::BANNER->value)->exists()) {
                 return;
             }
@@ -440,7 +446,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                 'type' => AttachmentType::BANNER->value,
                 'title' => 'banner',
                 'url' => Str::replace($uploaderBaseUrl, '', $hook->getRawOriginal('banner')),
-                'created_by' => 0,
+                'created_by' => $defaultUser->id,
                 'size' => 0,
                 'payload' => json_encode([
                     'is_gallery_item' => false
@@ -460,7 +466,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                 $query->where('collection_name', MediaCollectionEnum::ICON->value);
             })
             ->get();
-        $communities->each(function ($hook) use ($uploaderBaseUrl) {
+        $communities->each(function ($hook) use ($uploaderBaseUrl, $defaultUser) {
             if ($hook->attachments()->where('type', AttachmentType::ICON->value)->exists()) {
                 return;
             }
@@ -468,7 +474,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                 'type' => AttachmentType::ICON->value,
                 'title' => 'icon',
                 'url' => Str::replace($uploaderBaseUrl, '', $hook->getRawOriginal('icon_image')),
-                'created_by' => 0,
+                'created_by' => $defaultUser->id,
                 'size' => 0,
                 'payload' => json_encode([
                     'is_gallery_item' => false

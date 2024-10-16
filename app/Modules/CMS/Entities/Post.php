@@ -324,6 +324,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id', 'id');
+    }
+
     public function getOwnerId(): ?int
     {
         return $this->creator_id;
