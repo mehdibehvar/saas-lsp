@@ -12,14 +12,9 @@ class ClearModelCacheCommand extends Command
 
     protected $description = 'clear cache filed in model';
 
-    public function __construct(private CollectCacheModel $collectCacheModel)
-    {
-        parent::__construct();
-    }
-
     public function handle()
     {
-       $models = $this->collectCacheModel->getAllModelListen();
+       $models = resolve(CollectCacheModel::class)->getAllModelListen();
        $models = array_unique(Arr::flatten($models));
 
        $argument = $this->argument('model');
