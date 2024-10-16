@@ -28,8 +28,7 @@ use App\Modules\LMS\Enrollment\Http\Controllers\API\EnrollmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('user')
-    ->middleware('auth:sanctum')
-    ->middleware('throttle:20')
+    ->middleware(['auth:sanctum', 'throttle:20'])
     ->group(static function (): void {
         Route::get('rich', [UserInformationController::class, 'rich']);
         Route::get('me', [UserInformationController::class, 'getCurrentUserData'])
@@ -64,7 +63,7 @@ Route::prefix('auth')
 
         Route::post('login', [AuthController::class, 'login'])
             ->name('login')
-            ->middleware('guest', 'throttle:10,1');
+            ->middleware(['guest', 'throttle:10,1']);
 
         Route::post('register', [AuthController::class, 'register'])
             ->name('register')

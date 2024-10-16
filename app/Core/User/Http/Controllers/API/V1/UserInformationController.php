@@ -21,6 +21,7 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Resources\UserMeResourceCollection;
+use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use App\Core\User\Services\UserRichCollector;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -44,7 +45,7 @@ class UserInformationController extends Controller
     public function getCurrentUserData()
     {
         /** @var User $user */
-        $user = Auth::user();
+        $user = Auth::guard(AuthConfig::$authGuard)->user();
         $user->load(['employee.position']);
 
         $user->cart_items_count = CartItem::query()

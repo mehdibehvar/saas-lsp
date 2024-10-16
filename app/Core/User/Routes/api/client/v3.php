@@ -85,8 +85,7 @@ Route::prefix('auth')
 
         Route::put('/reset-password', [AuthController::class, 'resetPassword'])->name('resetPassword');
 
-        Route::middleware(['auth:sanctum'])
-            ->middleware('throttle:20')
+        Route::middleware(['auth:sanctum', 'throttle:20'])
             ->group(static function (): void {
                 Route::put('/change-password', [AuthController::class, 'changePassword'])->name('changePassword');
                 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
