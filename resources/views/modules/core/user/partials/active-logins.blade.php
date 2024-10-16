@@ -18,9 +18,9 @@
                             @endif
                         </div>
                         <div class="separator"></div>
-                        <div class="list-col">
-                            <span class="subtitle fw-600">تاریخ ایجاد: <small>{{ nice_date($token->created_at) }}</small> </span>
-                            <span class="subtitle fw-600">آخرین فعالیت: <small>{{ nice_date($token->last_used_at) }}</small></span>
+                        <div class="list-col lg">
+                            <span class="subtitle fw-600">تاریخ ایجاد: <small>{{ nice_date($token->created_at, 'H:m - %d %B Y') }}</small> </span>
+                            <span class="subtitle fw-600">آخرین فعالیت: <small>{{ nice_date($token->last_used_at, 'H:m - %d %B Y') }}</small></span>
                         </div>
                     </div>
                     @if($token->is_active)

@@ -38,6 +38,12 @@ return new class extends Migration {
                     ),
                     'title' => 'حداکثر لاگین همزمان کاربر',
                     'value' => 0,
+                    'tab'   => json_encode(
+                        [
+                            'title' => 'تنظیمات احراز هویت',
+                            'slug'  => 'authenticate',
+                        ]
+                    ),
                 ]
             )
         ;
