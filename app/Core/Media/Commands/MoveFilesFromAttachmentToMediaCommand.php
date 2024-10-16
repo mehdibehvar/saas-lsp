@@ -407,13 +407,13 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
             ->whereDoesntHave('media', function ($query) {
                 $query->where('collection_name', MediaCollectionEnum::IMAGE->value);
             })
-            ->with('creator')
+            ->with('author')
             ->get();
         $cmsPosts->each(function ($cmsPost) use ($uploaderBaseUrl, $defaultUser) {
             if ($cmsPost->attachments()->where('type', AttachmentType::THUMBNAIL->value)->exists()) {
                 return;
             }
-            $userId = $cmsPost->creator?->id ?? $defaultUser->id;
+            $userId = $cmsPost->author?->id ?? $defaultUser->id;
             $cmsPost->attachments()->create([
                 'type' => AttachmentType::THUMBNAIL->value,
                 'title' => 'thumbnail',
