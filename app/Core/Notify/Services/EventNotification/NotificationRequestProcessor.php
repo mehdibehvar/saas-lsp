@@ -2,13 +2,14 @@
 
 namespace App\Core\Notify\Services\EventNotification;
 
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Validators\NotificationMessageValidator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\MessageBag;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 
-class DynamicFieldValidator
+class NotificationRequestProcessor
 {
     private array $data;
     private array $existingData;
@@ -21,7 +22,7 @@ class DynamicFieldValidator
         $this->existingData = $existingData;
         $this->validator = resolve(NotificationMessageValidator::class);
         $this->errors = new MessageBag();
-        $this->initializeChannel();
+        $this->configureNotificationChannels();
     }
 
     public function validate()
@@ -57,20 +58,20 @@ class DynamicFieldValidator
     {
         return collect($this->data);
     }
-    private function initializeChannel(): void
+    private function configureNotificationChannels(): void
     {
-        $channel = [];
-        $this->data['is_send_sms'] = $this->data['is_send_sms'] ?? 0;
-        $this->data['is_send_email'] = $this->data['is_send_email'] ?? 0;
+        $channels = [];
 
-        if (!empty($this->data['is_send_sms']) && $this->data['is_send_sms'] == 1) {
-            $channel[] = 'sms';
+        foreach (NotificationChannel::cases() as $channel) {
+            $fieldKey = 'is_send_' . $channel->value;
+            $this->data[$fieldKey] = $this->data[$fieldKey] ?? 0;
+
+            if (!empty($this->data[$fieldKey]) && $this->data[$fieldKey] == 1) {
+                $channels[] = $channel->value;
+            }
         }
 
-        if (!empty($this->data['is_send_email']) && $this->data['is_send_email'] == 1) {
-            $channel[] = 'email';
-        }
-        $this->data['channels'] = $channel;
+        $this->data['channels'] = $channels;
     }
 
 }

@@ -2,18 +2,26 @@
 
 namespace App\Core\Notify\Services\EventNotification;
 
+use App\Core\Notify\DTOs\EventNotificationDto;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Notify\Enums\NotificationType;
+use App\Core\Notify\Repositories\EventNotificationRepository;
 use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Database\Eloquent\Model;
+use Prettus\Validator\Exceptions\ValidatorException;
 
 class EventNotificationProcessor
 {
+    private EventNotificationRepository $eventNotificationRepository;
+    public function __construct(EventNotificationRepository $eventNotificationRepository)
+    {
+        $this->eventNotificationRepository = $eventNotificationRepository;
+    }
     public function processNotifications(array $notifications): void
     {
         foreach ($notifications as $id => $notificationData) {
@@ -30,11 +38,11 @@ class EventNotificationProcessor
     {
         $validatedData = $this->validateNotificationData($notificationData,$id);
         $eventNotification = $this->getEventNotification($id);
-        $coreEvent = $this->getCoreEvent($validatedData->get('id'));
+        $coreEvent = $this->getCoreEvent($eventNotification->event_id);
 
         $notification = $this->prepareNotification($validatedData, $eventNotification);
 
-        $this->updateEventNotification($eventNotification, $coreEvent, $notification, $validatedData, $notificationData);
+        $this->updateEventNotification( $coreEvent, $notification, $validatedData, $notificationData);
 
     }
 
@@ -45,7 +53,7 @@ class EventNotificationProcessor
     {
         $existingData = $this->getExistingNotificationData($id);
 
-        $validator = new DynamicFieldValidator($notificationData, $existingData);
+        $validator = new NotificationRequestProcessor($notificationData, $existingData);
         $validator->validate();
 
 
@@ -97,22 +105,29 @@ class EventNotificationProcessor
             ->setTelegramContent($validatedData->get('content_telegram'));
     }
 
+    /**
+     * @throws ValidatorException
+     */
     private function updateEventNotification(
-        EventNotification $eventNotification,
         Event $coreEvent,
         Notification $notification,
         $validatedData,
         array $notificationData
     ) {
-        $eventNotification->creator_id = auth()->user()->id;
-        $eventNotification->event_id = $coreEvent->id;
-        $eventNotification->notification_id = $notification->id;
-        $eventNotification->entity_type = $validatedData->get('entity_type');
-        $eventNotification->entity_id = $validatedData->get('entity_id');
-        $eventNotification->user_id_column = $validatedData->get('user_id_column');
-        $eventNotification->is_active = !empty($validatedData->get('is_active'));
-        $eventNotification->condition = BusinessEventUtil::getConditionProperties($coreEvent, $validatedData->all());
-        $eventNotification->payload = $validatedData->get('payload');
-        $eventNotification->save();
+        $eventNotificationData = (new EventNotificationDto())
+            ->setCreatorId(auth()->user()->id)
+            ->setEventId($coreEvent->id)
+            ->setNotificationId($notification->id)
+//            ->setEntityType($validatedData->get('entity_type'))
+//            ->setEntityId($validatedData->get('entity_id'))
+            ->setUserIdColumn($validatedData->get('user_id_column'))
+            ->setIsActive(!empty($validatedData->get('is_active')))
+            ->setCondition(BusinessEventUtil::getConditionProperties($coreEvent, $validatedData->all()))
+            ->setPayload($validatedData->get('payload'));
+
+        $this->eventNotificationRepository->updateOrCreate(
+            ['id' => $notificationData['id'] ?? null],
+            $eventNotificationData->toArray()
+        );
     }
 }

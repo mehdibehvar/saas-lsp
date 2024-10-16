@@ -4,8 +4,6 @@
             <div class="header lg"><i class="si-megaphone-r"></i>اطلاع رسانی</div>
             <div class="t-subtitle mt-neg-10">پس از ثبت نام کاربر</div>
         </div>
-        <input type="hidden" name="notifications[6][event]" value="{{$viewData['notification_6']['event']['id']}}">
-        <input type="hidden" name="notifications[6][id]" value="1">
         <input type="hidden" name="notifications[6][user_id_column]" value="cms_posts.author_id">
         <input type="hidden" name="notifications[6][title]" value="ارسال پس از ثبت نام کاربر">
 

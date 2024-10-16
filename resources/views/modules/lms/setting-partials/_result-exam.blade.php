@@ -2,12 +2,10 @@
     <div class="card-table">
         <div class="item fix" onclick="event.stopPropagation()">
             <div class="header lg"><i class="si-megaphone-r"></i>اطلاع رسانی</div>
-            <div class="t-subtitle mt-neg-10">پس از نتیجه آزمون</div>
+            <div class="t-subtitle mt-neg-10">{{$viewData['notification_7']['notification']['title']}}</div>
         </div>
-        <input type="hidden" name="notifications[7][event]" value="{{$viewData['notification_7']['event']['id']}}">
-        <input type="hidden" name="notifications[7][id]" value="1">
         <input type="hidden" name="notifications[7][user_id_column]" value="cms_posts.author_id">
-        <input type="hidden" name="notifications[7][title]" value="ارسال پس از ثبت نام کاربر">
+        <input type="hidden" name="notifications[7][title]" value="{{$viewData['notification_7']['notification']['title']}}">
         <div class="scroll">
             <div onclick="event.stopPropagation()"
                  class="item activable {{ empty($viewData['notification_7']['condition_data']['is_send_sms']) ? 'disable' : '' }}">
