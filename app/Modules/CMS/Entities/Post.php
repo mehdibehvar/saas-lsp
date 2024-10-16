@@ -201,11 +201,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         return $this->belongsTo(User::class, 'author_id', 'id');
     }
 
-    public function author(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'author_id', 'id');
-    }
-
     // Accessor
     public function personaIds(): Attribute
     {
@@ -327,11 +322,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::ATTACHMENT,
             ])->toBase()->get()->groupBy('type')
         );
-    }
-
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'creator_id', 'id');
     }
 
     public function getOwnerId(): ?int
