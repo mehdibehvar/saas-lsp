@@ -17,15 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\General\Utilities\DotEnvEditor;
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Enums\SettingType;
 use App\Core\Platform\Repositories\PlatformRepository;
 use App\Core\Platform\Repositories\SettingRepository;
+use App\Core\Platform\Services\StoreSettingService;
 use App\Core\Platform\Services\TabService;
 use App\Core\Platform\Transformers\SettingTransformer;
 use App\Core\Platform\Validators\CreateSettingValidator;
@@ -46,17 +45,20 @@ class SettingController extends Controller
     public SettingTransformer $settingTransformer;
 
     public TabService $tabService;
+    protected StoreSettingService $storeSettingService;
 
     public function __construct(
         PlatformRepository $platformRepository,
         SettingRepository $settingRepository,
         SettingTransformer $settingTransformer,
         TabService $tabService,
+        StoreSettingService $storeSettingService
     ) {
         $this->platformRepository = $platformRepository;
         $this->settingRepository  = $settingRepository;
         $this->settingTransformer = $settingTransformer;
         $this->tabService         = $tabService;
+        $this->storeSettingService = $storeSettingService;
     }
 
     public function moduleSettings(string $module): View
@@ -82,48 +84,10 @@ class SettingController extends Controller
         );
     }
 
-    public function storeModuleSettings(Request $request, string $module, DotEnvEditor $dotEnv)
+    public function storeModuleSettings(Request $request, string $module)
     {
-        $module = $request->get('module');
-        $params = Setting::query()
-            ->select(['id', 'key', 'type'])
-            ->where('module', '=', $module)
-            ->get()
-        ;
+        $this->storeSettingService->storeSettings($request, $module);
 
-        $envSettings = [];
-        foreach ($params->pluck('key')->toArray() as $key) {
-            if (!$request->has($key)) {
-                continue;
-            }
-            $value = $request->get($key);
-            if (str_contains($key, '_env_')) {
-                $data = json_decode($value);
-                if (\is_object($data) && JSON_ERROR_NONE === json_last_error()) {
-                    foreach ($data as $jsonKey => $jsonValue) {
-                        $envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
-                    }
-                } else {
-                    $envSettings[str_replace('_env_', '', $key)] = $value;
-                }
-            }
-            $param = $params->where('key', '=', $key)->first();
-            if ($param->type->isFile()) {
-                $file  = Attachment::createOrUpdate(json_decode($value, true), $key);
-                $value = $file?->url ? Storage::url($file->url) : null;
-            }
-            if ($param->type->isJson()) {
-                if (\is_string($value)) {
-                    $value = json_decode($value);
-                }
-                $value = json_encode($value, JSON_UNESCAPED_UNICODE);
-            }
-
-            Setting::query()->where('key', $key)->update([
-                'value' => $value,
-            ]);
-        }
-        $dotEnv->write($envSettings);
         Setting::forgetCache();
         Artisan::call('cache:clear');
         Artisan::call('config:cache');
