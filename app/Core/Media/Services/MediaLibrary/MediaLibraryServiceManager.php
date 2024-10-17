@@ -690,7 +690,7 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
-    private function acknowledgeAttachment($entity, int $attachmentId, string $collectionName, int $mediaId): void
+    private function acknowledgeAttachment($entity, ?int $attachmentId, string $collectionName, int $mediaId): void
     {
         if (!isset($attachmentId) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
             $attachmentType = $this->getLMSProductAttachmentType($collectionName);
@@ -713,7 +713,7 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
-    private function startAcknowledgeAttachment($entity, int $attachmentId, string $collectionName): void
+    private function startAcknowledgeAttachment($entity, ?int $attachmentId, string $collectionName): void
     {
         if (!isset($attachmentId) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
             $attachmentType = $this->getLMSProductAttachmentType($collectionName);
@@ -736,7 +736,7 @@ class MediaLibraryServiceManager implements MediaService
     }
 
     //@TODO: Remove this method and usages after move media command is removed and unnecessary
-    private function attachmentIsTransferred($entity, int $attachmentId, string $collectionName): bool
+    private function attachmentIsTransferred($entity, ?int $attachmentId, string $collectionName): bool
     {
         if (!isset($attachmentId) && $entity->getMorphClass() === (new Product())->getMorphClass()) {
             $attachmentType = $this->getLMSProductAttachmentType($collectionName);
