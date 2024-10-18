@@ -31,6 +31,7 @@ class NotificationRecipientDto
     public function __construct(
         private readonly NotificationContent $content,
         private readonly array               $inputs,
+        private readonly int $delay = 0
     ) {
     }
 
@@ -79,6 +80,11 @@ class NotificationRecipientDto
     public function getAllRecipientData()
     {
         return $this->getInputs();
+    }
+
+    public function getDelay(): int
+    {
+        return $this->delay;
     }
 
     public function getRecipientData(): array

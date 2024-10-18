@@ -27,7 +27,9 @@ class AnonymousNotification
 {
     public static function send(NotificationRecipientDto $recipientNotificationDto): void
     {
-        SendAnonymousNotificationJob::dispatch($recipientNotificationDto);
+        Log::info((string)$recipientNotificationDto->getDelay());
+        SendAnonymousNotificationJob::dispatch($recipientNotificationDto)
+            ->delay(now()->addMinutes($recipientNotificationDto->getDelay()));
     }
 
     public static function sendNow(NotificationRecipientDto $data): bool
