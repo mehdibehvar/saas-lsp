@@ -127,7 +127,7 @@ const handleAjaxRequest = async (tag) => {
   try {
     const method = tag.data('method') ?? 'post';
     const response = await request(method, route, data, {});
-    if (response.status) {
+    if (response.status && response.status === 200) {
       handleSuccessAjaxRequest(tag, response, isVThree);
     } else {
       handleErrorAjaxRequest(tag, response);

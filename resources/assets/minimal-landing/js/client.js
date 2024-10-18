@@ -4,7 +4,6 @@ import '../../js/app/ajax-form.js';
 
 import '../../js/app/ajaxt-requests.js';
 
-import '../../js/app/attachment.js';
 
 import '../../js/app/uploader.js';
 
