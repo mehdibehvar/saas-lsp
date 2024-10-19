@@ -35,7 +35,7 @@ class NotificationDataService
 
             $result[$notificationKey] = array_merge($eventData, $notificationData);
         }
-//        dd($result);
+
         return $result;
     }
 

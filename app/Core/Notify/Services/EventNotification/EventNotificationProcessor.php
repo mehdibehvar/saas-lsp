@@ -115,6 +115,7 @@ class EventNotificationProcessor
         $eventNotificationData = (new EventNotificationDto())
             ->setCreatorId(auth()->user()->id)
             ->setEventId($coreEvent->id)
+
             ->setNotificationId($notification->id)
             ->setUserIdColumn($validatedData->get('user_id_column'))
             ->setIsActive(!empty($validatedData->get('is_active')))
