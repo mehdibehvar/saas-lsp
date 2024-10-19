@@ -30,7 +30,6 @@ class PersonaQuizSeeder extends Seeder
                 'max_point' => 0,
                 'is_survey' => 1,
                 'difficulty_level' => null,
-                'media' => null,
                 'group' => null,
                 'type' => QuestionType::MultiChoice->value,
             ]);
