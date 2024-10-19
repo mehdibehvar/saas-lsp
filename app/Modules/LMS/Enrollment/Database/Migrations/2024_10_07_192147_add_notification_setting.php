@@ -50,7 +50,7 @@ return new class extends Migration
             'setting' => [
                 'customService' => [
                     'className' => EventNotificationViewManager::class,
-                    'params' => ["after_test_result","after_user_registered"],
+                    'params' => ["after_test_result","after_user_registered","course_complete_notification"],
                 ],
             ],
         ];

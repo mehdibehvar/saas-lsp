@@ -12,9 +12,9 @@ return new class extends Migration {
             $dataSets = $this->getEventConfigData();
 
             foreach ($dataSets as $entry) {
-                    $notificationId = $this->createNotification($entry['notify_notifications']);
-                    $this->createEventNotification($notificationId, $entry['event_notification_configs']);
-                    $this->createNotificationItems($notificationId, $entry['notify_notification_items']);
+                $notificationId = $this->createNotification($entry['notify_notifications']);
+                $this->createEventNotification($notificationId, $entry['event_notification_configs']);
+                $this->createNotificationItems($notificationId, $entry['notify_notification_items']);
             }
         });
     }
@@ -78,48 +78,48 @@ return new class extends Migration {
 
         return [
             [
-                    "notify_notifications" => [
-                        "title" => "اطلاع رسانی ثبت نام",
-                        "visibility" => 1,
+                "notify_notifications" => [
+                    "title" => "اطلاع رسانی ثبت نام",
+                    "visibility" => 1,
+                    "status" => NotificationStatus::INIT->value,
+                    "max_try_count" => 3,
+                    "last_try_time" => now(),
+                ],
+                "event_notification_configs" => [
+                    "key" => "after_user_registered",
+                    "creator_id" => 145564,
+                    "event_id" => $eventId,
+                    "payload" => json_encode([
+                        "mail_theme" => "default",
+                        "mail_title" => "تشکر کرد"
+                    ]),
+                    "condition" => json_encode([
+                        "is_send_sms"  => 1,
+                        "is_send_email"  => 1,
+                    ]),
+                    "user_id_column" => json_encode([]),
+                    "is_active" => 1,
+                ],
+                "notify_notification_items" => [
+                    [
+                        "notification_template_id" => 1,
+                        "channel" => NotificationChannel::SMS->value,
+                        "message" => "ثبت نام شما با موفقیت انجام شد",
                         "status" => NotificationStatus::INIT->value,
-                        "max_try_count" => 3,
-                        "last_try_time" => now(),
+                        "success_count" => 0,
+                        "failed_count" => 0,
+                        "payload" => json_encode([]),
                     ],
-                    "event_notification_configs" => [
-                        "key" => "after_user_registered",
-                        "creator_id" => 145564,
-                        "event_id" => $eventId,
-                        "payload" => json_encode([
-                            "mail_theme" => "default",
-                            "mail_title" => "تشکر کرد"
-                        ]),
-                        "condition" => json_encode([
-                            "is_send_sms"  => 1,
-                            "is_send_email"  => 1,
-                        ]),
-                        "user_id_column" => json_encode([]),
-                        "is_active" => 1,
-                    ],
-                    "notify_notification_items" => [
-                        [
-                            "notification_template_id" => 1,
-                            "channel" => NotificationChannel::SMS->value,
-                            "message" => "ثبت نام شما با موفقیت انجام شد",
-                            "status" => NotificationStatus::INIT->value,
-                            "success_count" => 0,
-                            "failed_count" => 0,
-                            "payload" => json_encode([]),
-                        ],
-                        [
-                            "notification_template_id" => 1,
-                            "channel" => NotificationChannel::EMAIL->value,
-                            "message" => "ثبت نام شما با موفقیت انجام شد",
-                            "status" => NotificationStatus::INIT->value,
-                            "success_count" => 0,
-                            "failed_count" => 0,
-                            "payload" => json_encode([]),
-                        ]
+                    [
+                        "notification_template_id" => 1,
+                        "channel" => NotificationChannel::EMAIL->value,
+                        "message" => "ثبت نام شما با موفقیت انجام شد",
+                        "status" => NotificationStatus::INIT->value,
+                        "success_count" => 0,
+                        "failed_count" => 0,
+                        "payload" => json_encode([]),
                     ]
+                ]
 
             ],
             [
@@ -132,6 +132,50 @@ return new class extends Migration {
                 ],
                 "event_notification_configs" => [
                     "key" => "after_test_result",
+                    "creator_id" => 145564,
+                    "event_id" => $eventId,
+                    "condition" => json_encode([
+                        "is_send_sms"  => 1,
+                        "is_send_email"  => 1,
+                    ]),
+                    "payload" => json_encode([
+                        "mail_theme" => "default",
+                        "mail_title" => "تشکر کرد"
+                    ]),
+                    "user_id_column" => json_encode([]),
+                    "is_active" => 1,
+                ],
+                "notify_notification_items" => [
+                    [
+                        "notification_template_id" => 1,
+                        "channel" => NotificationChannel::SMS->value,
+                        "message" => "ثبت نام شما با موفقیت انجام شد",
+                        "status" => NotificationStatus::INIT->value,
+                        "success_count" => 0,
+                        "failed_count" => 0,
+                        "payload" => json_encode([]),
+                    ],
+                    [
+                        "notification_template_id" => 1,
+                        "channel" => NotificationChannel::EMAIL->value,
+                        "message" => "ثبت نام شما با موفقیت انجام شد",
+                        "status" => NotificationStatus::INIT->value,
+                        "success_count" => 0,
+                        "failed_count" => 0,
+                        "payload" => json_encode([]),
+                    ]
+                ]
+            ],
+            [
+                "notify_notifications" => [
+                    "title" => "پس از تکمیل دوره",
+                    "visibility" => 1,
+                    "status" => NotificationStatus::INIT->value,
+                    "max_try_count" => 3,
+                    "last_try_time" => now(),
+                ],
+                "event_notification_configs" => [
+                    "key" => "course_complete_notification",
                     "creator_id" => 145564,
                     "event_id" => $eventId,
                     "condition" => json_encode([

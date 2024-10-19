@@ -6,6 +6,7 @@
 
         @relativeInclude('setting-partials._new-user')
         @relativeInclude('setting-partials._result-exam')
+        @relativeInclude('setting-partials._cource-complete')
 
 
         <div class="col-12">
