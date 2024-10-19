@@ -14,6 +14,7 @@ use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Database\Eloquent\Model;
 use Prettus\Validator\Exceptions\ValidatorException;
+use Symfony\Component\HttpFoundation\Response;
 
 class EventNotificationProcessor
 {
@@ -24,9 +25,9 @@ class EventNotificationProcessor
     }
     public function processNotifications(array $notifications): void
     {
-        foreach ($notifications as $id => $notificationData) {
+        foreach ($notifications as $key => $notificationData) {
             if (!is_null($notificationData)) {
-                $this->processNotification($id, $notificationData);
+                $this->processNotification($key, $notificationData);
             }
         }
     }
@@ -34,24 +35,24 @@ class EventNotificationProcessor
     /**
      * @throws \Exception
      */
-    private function processNotification(int $id, array $notificationData)
+    private function processNotification(string $key, array $notificationData): void
     {
-        $validatedData = $this->validateNotificationData($notificationData,$id);
-        $eventNotification = $this->getEventNotification($id);
+        $validatedData = $this->validateNotificationData($notificationData,$key);
+        $eventNotification = $this->getEventNotification($key);
         $coreEvent = $this->getCoreEvent($eventNotification->event_id);
 
         $notification = $this->prepareNotification($validatedData, $eventNotification);
-
-        $this->updateEventNotification( $coreEvent, $notification, $validatedData, $notificationData);
+        $validatedData['key'] = $key;
+        $this->updateEventNotification($coreEvent,$notification,$validatedData,$notificationData);
 
     }
 
     /**
      * @throws \Exception
      */
-    private function validateNotificationData(array $notificationData, $id): \Illuminate\Support\Collection
+    private function validateNotificationData(array $notificationData, $key): \Illuminate\Support\Collection
     {
-        $existingData = $this->getExistingNotificationData($id);
+        $existingData = $this->getExistingNotificationData($key);
 
         $validator = new NotificationRequestProcessor($notificationData, $existingData);
         $validator->validate();
@@ -60,20 +61,18 @@ class EventNotificationProcessor
         return $validator->getValidatedData();
     }
 
-    private function getExistingNotificationData(?int $id): array
+    private function getExistingNotificationData(string $key): array
     {
-        if ($id) {
-            $eventNotification = EventNotification::find($id);
+            $eventNotification = $this->eventNotificationRepository
+                ->findByField('key', $key)->first();
             return $eventNotification ? $eventNotification->toArray() : [];
-        }
-
-        return [];
     }
 
 
-    private function getEventNotification(int $id): EventNotification
+    private function getEventNotification(string $key): EventNotification
     {
-        return EventNotification::find($id);
+        return $this->eventNotificationRepository
+            ->findByField('key', $key)->first();
     }
 
     private function getCoreEvent(int $eventId): Event|Model
@@ -81,7 +80,7 @@ class EventNotificationProcessor
         return Event::query()->find($eventId);
     }
 
-    private function prepareNotification($validatedData, EventNotification $eventNotification)
+    private function prepareNotification($validatedData, EventNotification $eventNotification): Notification
     {
         if ($eventNotification->exists) {
             $notification = $eventNotification->notification;
@@ -118,15 +117,13 @@ class EventNotificationProcessor
             ->setCreatorId(auth()->user()->id)
             ->setEventId($coreEvent->id)
             ->setNotificationId($notification->id)
-//            ->setEntityType($validatedData->get('entity_type'))
-//            ->setEntityId($validatedData->get('entity_id'))
             ->setUserIdColumn($validatedData->get('user_id_column'))
             ->setIsActive(!empty($validatedData->get('is_active')))
             ->setCondition(BusinessEventUtil::getConditionProperties($coreEvent, $validatedData->all()))
             ->setPayload($validatedData->get('payload'));
 
         $this->eventNotificationRepository->updateOrCreate(
-            ['id' => $notificationData['id'] ?? null],
+            ['key' => $validatedData['key'] ?? null],
             $eventNotificationData->toArray()
         );
     }

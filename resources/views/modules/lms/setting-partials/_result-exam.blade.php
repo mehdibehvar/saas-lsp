@@ -4,14 +4,14 @@
             <div class="header lg"><i class="si-megaphone-r"></i>اطلاع رسانی</div>
             <div class="t-subtitle mt-neg-10">{{$viewData['after_test_result']['notification']['title']}}</div>
         </div>
-        <input type="hidden" name="notifications[7][user_id_column]" value="cms_posts.author_id">
-        <input type="hidden" name="notifications[7][title]" value="{{$viewData['after_test_result']['notification']['title']}}">
+        <input type="hidden" name="notifications[after_test_result][user_id_column]" value="cms_posts.author_id">
+        <input type="hidden" name="notifications[after_test_result][title]" value="{{$viewData['after_test_result']['notification']['title']}}">
         <div class="scroll">
             <div onclick="event.stopPropagation()"
                  class="item activable {{ empty($viewData['after_test_result']['condition_data']['is_send_sms']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" name="notifications[7][is_send_sms]" class="switch" value="1"
+                        <input type="checkbox" name="notifications[after_test_result][is_send_sms]" class="switch" value="1"
                             {{ !empty($viewData['after_test_result']['condition_data']['is_send_sms']) ? 'checked' : '' }}>
                         پیامک
                     </label>
@@ -19,14 +19,14 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <textarea name="notifications[7][content_sms]" rows="3"
+                <textarea name="notifications[after_test_result][content_sms]" rows="3"
                           placeholder="متن پیامک">{{ $viewData['after_test_result']['notification']['content_sms'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
                  class="item activable {{ empty($viewData['after_test_result']['condition_data']['is_send_email']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
-                        <input type="checkbox" class="switch" name="notifications[7][is_send_email]" value="1"
+                        <input type="checkbox" class="switch" name="notifications[after_test_result][is_send_email]" value="1"
                             {{ !empty($viewData['after_test_result']['condition_data']['is_send_email']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
@@ -34,9 +34,9 @@
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
-                <input type="text" name="notifications[7][payload][mail_title]" placeholder="عنوان ایمیل"
+                <input type="text" name="notifications[after_test_result][payload][mail_title]" placeholder="عنوان ایمیل"
                        value="{{ $viewData['after_test_result']['notification']['mail_title'] ?? '' }}">
-                <textarea name="notifications[7][content_mail]" placeholder="متن ایمیل"
+                <textarea name="notifications[after_test_result][content_mail]" placeholder="متن ایمیل"
                           rows="3">{{ $viewData['after_test_result']['notification']['content_mail'] ?? '' }}</textarea>
             </div>
         </div>
