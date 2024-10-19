@@ -15,7 +15,6 @@ return new class extends Migration {
                     $notificationId = $this->createNotification($entry['notify_notifications']);
                     $this->createEventNotification($notificationId, $entry['event_notification_configs']);
                     $this->createNotificationItems($notificationId, $entry['notify_notification_items']);
-
             }
         });
     }
