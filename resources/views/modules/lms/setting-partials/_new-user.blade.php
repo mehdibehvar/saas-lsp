@@ -9,41 +9,41 @@
 
         <div class="scroll">
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_send_sms']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($viewData['after_user_registered']['condition_data']['is_send_sms']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
                         <input type="checkbox" name="notifications[6][is_send_sms]" class="switch" value="1"
-                            {{ !empty($viewData['notification_6']['condition_data']['is_send_sms']) ? 'checked' : '' }}>
+                            {{ !empty($viewData['after_user_registered']['condition_data']['is_send_sms']) ? 'checked' : '' }}>
                         پیامک
                     </label>
-                    @if(empty($viewData['notification_6']['condition_data']['is_send_sms']))
+                    @if(empty($viewData['after_user_registered']['condition_data']['is_send_sms']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <textarea name="notifications[6][content_sms]" rows="3"
-                          placeholder="متن پیامک">{{ $viewData['notification_6']['notification']['content_sms'] ?? '' }}</textarea>
+                          placeholder="متن پیامک">{{ $viewData['after_user_registered']['notification']['content_sms'] ?? '' }}</textarea>
             </div>
             <div onclick="event.stopPropagation()"
-                 class="item activable {{ empty($viewData['notification_6']['condition_data']['is_send_email']) ? 'disable' : '' }}">
+                 class="item activable {{ empty($viewData['after_user_registered']['condition_data']['is_send_email']) ? 'disable' : '' }}">
                 <div class="header">
                     <label>
                         <input type="checkbox" class="switch" name="notifications[6][is_send_email]" value="1"
-                            {{ !empty($viewData['notification_6']['condition_data']['is_send_email']) ? 'checked' : '' }}>
+                            {{ !empty($viewData['after_user_registered']['condition_data']['is_send_email']) ? 'checked' : '' }}>
                         ایمیل
                     </label>
-                    @if(empty($viewData['notification_6']['condition_data']['is_send_email']))
+                    @if(empty($viewData['after_user_registered']['condition_data']['is_send_email']))
                         <span class="badge badge-secondary-light sm me-auto">غیرفعال</span>
                     @endif
                 </div>
                 <input type="text" name="notifications[6][payload][mail_title]" placeholder="عنوان ایمیل"
-                       value="{{ $viewData['notification_6']['notification']['mail_title'] ?? '' }}">
+                       value="{{ $viewData['after_user_registered']['notification']['mail_title'] ?? '' }}">
                 <textarea name="notifications[6][content_mail]" placeholder="متن ایمیل"
-                          rows="3">{{ $viewData['notification_6']['notification']['content_mail'] ?? '' }}</textarea>
+                          rows="3">{{ $viewData['after_user_registered']['notification']['content_mail'] ?? '' }}</textarea>
             </div>
         </div>
         <div class="footer">
             <span class="ms-auto t-subtitle">متغیرهای قابل استفاده در متن:</span>
-            @foreach($viewData['notification_6']['customVariableKeys'] as $key)
+            @foreach($viewData['after_user_registered']['customVariableKeys'] as $key)
                 <div data-jsc="copy" data-value="#{{$key}}#" data-tooltip="برای کپی کلیک کنید"
                      class="badge-primary-light rounded sm ltr hoverable cursor-pointer copy-toast">
                     #{{$key}}#

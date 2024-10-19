@@ -19,13 +19,13 @@ class NotificationDataService
         $this->eventNotificationRepository = $eventNotificationRepository;
     }
 
-    public function collectEventNotification(array $notificationIds): array
+    public function collectEventNotification(array $notificationKeys): array
     {
         $request = request();
         $result = [];
 
-        foreach ($notificationIds as $notificationId) {
-            $eventNotification = $this->eventNotificationRepository->findOrFail($notificationId);
+        foreach ($notificationKeys as $notificationKey) {
+            $eventNotification = $this->eventNotificationRepository->findByField('key', $notificationKey)->first();
 
             $event = $eventNotification->event;
 
@@ -33,10 +33,9 @@ class NotificationDataService
             $eventData['condition_data'] = $eventNotification->condition;
             $notificationData = self::transformNotification($eventNotification->notification, $request);
 
-            $key = "notification_{$notificationId}";
-            $result[$key] = array_merge($eventData, $notificationData);
+            $result[$notificationKey] = array_merge($eventData, $notificationData);
         }
-
+//        dd($result);
         return $result;
     }
 

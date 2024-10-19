@@ -1,5 +1,5 @@
 @php
-    $viewData = app(\App\Core\Notify\Services\EventNotification\NotificationDataService::class)->collectEventNotification([6,7]);
+    $viewData = app(\App\Core\Notify\Services\EventNotification\NotificationDataService::class)->collectEventNotification(["after_test_result","after_user_registered"]);
 @endphp
 
 <div class="tab-content padding active">
