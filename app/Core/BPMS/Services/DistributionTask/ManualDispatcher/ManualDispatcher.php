@@ -49,12 +49,17 @@ class ManualDispatcher
             ->chunk(
                 25,
                 function ($tasks) use ($bulkDispatchData) {
+                    /** @var Task $task */
                     foreach ($tasks as $task) {
                         $this->dispatch(
                             $task,
                             $bulkDispatchData->dateRange,
-                            $bulkDispatchData->owners
+                            $bulkDispatchData->owners,
                         );
+                        if ($bulkDispatchData->pinned) {
+                            $task->pinned = true;
+                            $task->save();
+                        }
                     }
                 }
             );

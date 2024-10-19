@@ -41,6 +41,7 @@ class ReferTaskToManager
         $this->createFollowup->execute($followupDTO);
 
         $task->owner_id = $task->workflow->workflow_manager;
+        $task->pinned = true;
         $task->save();
     }
 }

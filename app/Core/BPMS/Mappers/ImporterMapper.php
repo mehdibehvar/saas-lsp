@@ -38,6 +38,7 @@ class ImporterMapper
             dispatcherDuration: OrNull::intOrNull($request->get('dispatcher_duration')),
             entityType        : $entityType,
             entityId          : (int) $entityId,
+            pinned            : $request->filled('pinned'),
         );
     }
 }

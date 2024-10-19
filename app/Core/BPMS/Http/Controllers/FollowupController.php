@@ -57,6 +57,9 @@ class FollowupController
         $task->priority          = $priority ? TaskPriority::from($priority) : $task->priority;
         $task->owner_id          = $referId;
         $task->failure_reason_id = OrNull::intOrNull($request->get('failureReason'));
+        if (FollowupType::Refer === $type) {
+            $task->pinned = true;
+        }
         $task->save();
 
         return JsonResponse::success(

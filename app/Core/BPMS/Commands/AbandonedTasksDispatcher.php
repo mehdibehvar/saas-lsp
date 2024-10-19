@@ -53,6 +53,7 @@ class AbandonedTasksDispatcher extends Command
                     ->orWhereNull('next_followup_date')
                 ;
             })
+            ->where('pinned', '=', false)
             ->whereHas('state', static function (Builder $query): void {
                 $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
             })

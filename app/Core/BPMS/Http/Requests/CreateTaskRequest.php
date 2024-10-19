@@ -57,6 +57,7 @@ class CreateTaskRequest extends BaseRequest
                 'email'           => 'nullable|email|max:255',
                 'state'           => 'required|numeric|exists:bpms_workflow_states,id',
                 'variable_values' => 'nullable|array',
+                'pinned' => 'nullable|in:on',
             ],
             $workflow->variablesValidation('variable_values.')
         );

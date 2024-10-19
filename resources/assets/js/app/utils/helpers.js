@@ -60,17 +60,17 @@ export const redirectTo = (tag, response) => {
     redirectTo = customUrl;
   }
 
-  if (response.backUrl !== undefined && Utils.isURL(response.backUrl)) {
+  if (response?.backUrl !== undefined && Utils.isURL(response.backUrl)) {
     redirectTo = response.backUrl;
   }
   if (
-    response.data?.backUrl !== undefined &&
+    response?.data?.backUrl !== undefined &&
     Utils.isURL(response.data.backUrl)
   ) {
     redirectTo = response.data.backUrl;
   }
   if (
-    response.data?.data?.backUrl !== undefined &&
+    response?.data?.data?.backUrl !== undefined &&
     Utils.isURL(response.data.data.backUrl)
   ) {
     redirectTo = response.data.data.backUrl;

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -54,16 +54,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string             $full_name
  * @property string             $entity_type
  * @property int                $entity_id
- * @property StatePosition      $current_state_position
- * @property TaskPriority       $priority
- * @property SuccessProbability $current_success_probability
- * @property bool               $under_review
- * @property array              $variable_values
- * @property TaskPayloadObject  $payload
  * @property int                $payment_id
  * @property int                $income
  * @property int                $seconds_to_done
  * @property int                $followup_count
+ *
+ * Casts
+ * @property StatePosition      $current_state_position
+ * @property TaskPriority       $priority
+ * @property SuccessProbability $current_success_probability
+ * @property TaskPayloadObject  $payload
+ * @property bool               $under_review
+ * @property bool               $pinned
+ * @property array              $variable_values
+ *
+ * Dates
  * @property Carbon             $paid_at
  * @property Carbon             $last_followup_date
  * @property Carbon             $next_followup_date
@@ -116,6 +121,7 @@ class Task extends BaseModel
         'variable_values'             => 'array',
         'payload'                     => TaskPayload::class,
         'under_review'                => 'boolean',
+        'pinned'                      => 'boolean',
     ];
 
     protected $dates = [

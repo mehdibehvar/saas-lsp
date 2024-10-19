@@ -45,21 +45,27 @@
                     <img src="{{ $task->current_success_probability->toImage() }}" alt="{{ $task->current_success_probability->toPersian() }}">
                 @endif
             </div>
-                <div class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
-                    @if($task->priority->isEmergency())
-                        <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
-                    @endif
-                    {{ $task->priority->toPersian() }}
-                    @if($task->entity && $task->entity->price)
-                        <span class="pe-1">{{ summary_nice_price($task->entity->price) }}</span>
-                    @endif
-                </div>
+            <div class="board-badge {{ $task->priority->bgColor().' '.$task->priority->textColor() }}">
+                @if($task->priority->isEmergency())
+                    <img src="{{ Vite::image('gifts/emergency.gif') }}" alt="emergency">
+                @endif
+                {{ $task->priority->toPersian() }}
+                @if($task->entity && $task->entity->price)
+                    <span class="pe-1">{{ summary_nice_price($task->entity->price) }}</span>
+                @endif
+            </div>
         </div>
     </div>
     <small class="footer subtitle sm">
         @if($task->owner)
-            <img class="avatar xs" src="{{ $task->owner->avatar_image_url }}" alt="{{ $task->owner->display_name }}">
-            <span>{{ $task->owner->display_name }}</span>
+            <span class="position-relative">
+                @if($task->pinned)
+                    <img src="{{ Vite::image('icons/pin.svg') }}" alt="Pinned" class="position-relative"
+                         style="width: 12px;margin-bottom: -8px;margin-left: -8px;z-index: 999;">
+                @endif
+                <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+                <span>{{ $task->owner->display_name }}</span>
+            </span>
         @else
             <span>بدون پیگیری کننده</span>
         @endif

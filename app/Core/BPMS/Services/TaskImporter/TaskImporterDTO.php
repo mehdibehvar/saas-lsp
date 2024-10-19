@@ -28,6 +28,7 @@ class TaskImporterDTO
         public readonly int $dispatcherDuration,
         public readonly string $entityType,
         public readonly int $entityId,
+        public readonly bool $pinned = false,
     ) {
     }
 }

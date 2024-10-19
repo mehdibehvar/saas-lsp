@@ -574,5 +574,6 @@ return [
         'issue'                 => 'موضوع',
         'attachment'            => 'فایل ضمیمه',
         'next_followup_date'    => 'زمان پیگیری بعدی',
+        'full_name'    => 'نام',
     ],
 ];

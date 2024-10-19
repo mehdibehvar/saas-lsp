@@ -35,6 +35,7 @@ class FixCallConflictRepo
                        GROUP_CONCAT(owner_id) AS owner_ids
                 FROM `bpms_tasks`
                 WHERE current_state_position NOT LIKE '%final%'
+                  AND pinned = 0
                   AND user_id IS NOT NULL
                   AND deleted_at IS NULL
                   AND EXISTS(
@@ -55,6 +56,7 @@ class FixCallConflictRepo
                        GROUP_CONCAT(owner_id) AS owner_ids
                 FROM `bpms_tasks`
                 WHERE current_state_position NOT LIKE '%final%'
+                  AND pinned = 0
                   AND mobile IS NOT NULL
                   AND deleted_at IS NULL
                   AND EXISTS(
@@ -75,6 +77,7 @@ class FixCallConflictRepo
                        GROUP_CONCAT(owner_id) AS owner_ids
                 FROM `bpms_tasks`
                 WHERE current_state_position NOT LIKE '%final%'
+                  AND pinned = 0
                   AND email IS NOT NULL
                   AND deleted_at IS NULL
                   AND EXISTS(

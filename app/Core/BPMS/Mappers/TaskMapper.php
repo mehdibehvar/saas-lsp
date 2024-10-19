@@ -69,6 +69,7 @@ class TaskMapper
         $taskData->description      = $description;
         $source                     = $request->get('source');
         $taskData->sourceTitle      = SourceReader::extractTitle($source);
+        $taskData->pinned      = $request->filled('pinned');
 
         list($taskData->sourceType, $taskData->sourceId) = SourceReader::extractEntity($source);
         $taskData->payload
@@ -118,6 +119,7 @@ class TaskMapper
         $task->payload = (new TaskPayloadObject($payloadData['timeToCall']))
             ->setOtherData($payloadData)
         ;
+        $task->pinned = $taskData->pinned;
         $task->next_followup_date = $taskData->nextFollowupDate;
         $task->must_done_at ??= now()->addSeconds($taskData->workflow->max_duration);
         $task->source_id    ??= $source?->id;

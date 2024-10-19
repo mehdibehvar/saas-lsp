@@ -54,6 +54,7 @@ class TaskCreator
         $taskData->creator     = $this->getCreator($record, $currentUser);
         $taskData->priority    = $this->getPriority($record);
         $taskData->description = $this->getDescription($taskData, $record);
+        $taskData->pinned = $importerDTO->pinned;
         $task                  = $this->createTask->execute($taskData);
         $this->dispatcher->dispatch(
             new CreatedTask($task, $taskData->creator)

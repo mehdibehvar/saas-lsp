@@ -10,6 +10,9 @@
     @if(!isset($taskInfo))
         <input type="hidden" name="source" value="ثبت دستی">
     @endif
+    @if(isset($task))
+        <input type="hidden" name="owner" value="{{ $task->owner_id }}">
+    @endif
     <div id="response-message"></div>
 
     <div class="col-xxl-4 col-md-6">
@@ -67,19 +70,21 @@
         </div>
     </div>
 
-    <div class="col-xxl-4 col-md-6">
-        <div class="input-group">
-            <label>مسئول پیگیری</label>
-            <select name="owner" class="select2-template" data-template="users"
-                    data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}">
-                @if(isset($taskInfo) && $taskInfo->owner_display_name)
-                    <option value="{{ $taskInfo->owner_id }}">{{ $taskInfo->owner_display_name }}</option>
-                @elseif(isset($currentUser))
-                    <option value="{{ $currentUser->id }}">{{ $currentUser->display_name }}</option>
-                @endif
-            </select>
+    @if(! isset($task))
+        <div class="col-xxl-4 col-md-6">
+            <div class="input-group">
+                <label>مسئول پیگیری</label>
+                <select name="owner" class="select2-template" data-template="users"
+                        data-ajax_url="{{ safe_route('bpms.workflow.task.available.owners', $workflow->id) }}">
+                    @if(isset($taskInfo) && $taskInfo->owner_display_name)
+                        <option value="{{ $taskInfo->owner_id }}">{{ $taskInfo->owner_display_name }}</option>
+                    @elseif(isset($currentUser))
+                        <option value="{{ $currentUser->id }}">{{ $currentUser->display_name }}</option>
+                    @endif
+                </select>
+            </div>
         </div>
-    </div>
+    @endif
 
     <div class="col-12">
         <div class="col-12">
@@ -118,6 +123,15 @@
             <input type="text" name="next_followup_date" autocomplete="off"
                    class="datepicker-middle ltr" value="{{ $taskInfo->next_followup_date ?? '' }}">
         </div>
+    </div>
+
+    <div class="col-12">
+        <label>
+            <input type="checkbox" name="pinned" {{ ! isset($task) || $task->pinned ? 'checked' : '' }}>
+            <span>پین شدن تسک‌ها</span>
+            <i data-tooltip="در صورتی که تسک پین شود الگوریتم های توزیع و تداخل پیگیری، تسک را نمی توانند از فرد بگیرد"
+               class="si-info text-secondary-70"></i>
+        </label>
     </div>
 
     <div class="col-12">

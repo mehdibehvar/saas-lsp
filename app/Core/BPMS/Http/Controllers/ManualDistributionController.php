@@ -62,6 +62,7 @@ class ManualDistributionController
                 taskIds  : explode(',', $request->get('task_ids')),
                 owners   : (array) $request->get('owners'),
                 dateRange: $dateRange,
+                pinned: $request->filled('pinned')
             ),
         );
 
