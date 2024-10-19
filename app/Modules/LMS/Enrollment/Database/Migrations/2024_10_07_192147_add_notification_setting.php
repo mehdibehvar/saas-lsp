@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Platform\Enums\SettingType;
+use App\Modules\LMS\Enrollment\Services\EventNotificationViewManager;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
@@ -46,29 +47,11 @@ return new class extends Migration
     private function getDefaultValue(): array
     {
         return [
-            'users' => [
-                'sms' => 'on',
-                'sms_content' => "#user.display.name# عزیز\n" .
-                    "باتشکر از خرید شما دوره #cource.title# برای شما فعال شد.\n" .
-                    "برای نحوه مشاهده دوره روی لینک زیر بزنید.\n" .
-                    "#cource.url#",
-                'email_title' => 'دوره #cource.title# برای شما فعال شد',
-                'email_content' => "#user.display.name# عزیز\n" .
-                    "باتشکر از خرید شما دوره #cource.title# برای شما فعال شد.\n" .
-                    "برای نحوه مشاهده دوره روی لینک زیر بزنید.\n" .
-                    "#cource.url#"
-            ],
-            'result_exam' => [
-                'sms_content' => "#user.display_name# عزیز\n" .
-                    "شما با امتیاز #answersheet.score# در آزمون #exam.title#\n" .
-                    "#answersheet.status# شدید\n" .
-                    "مشاهده آزمون #answersheet.url#",
-                'email_title' => 'نتیجه آزمون #exam.title# مشخص شد',
-                'email' => 'on',
-                'email_content' => "#user.display_name# عزیز\n" .
-                    "شما با امتیاز #answersheet.score# در آزمون #exam.title#\n" .
-                    "#answersheet.status# شدید\n" .
-                    "مشاهده آزمون #answersheet.url#"
+            'setting' => [
+                'customService' => [
+                    'className' => EventNotificationViewManager::class,
+                    'params' => ["after_test_result","after_user_registered"],
+                ],
             ],
         ];
     }

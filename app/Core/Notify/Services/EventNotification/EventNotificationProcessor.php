@@ -43,7 +43,7 @@ class EventNotificationProcessor
 
         $notification = $this->prepareNotification($validatedData, $eventNotification);
         $validatedData['key'] = $key;
-        $this->updateEventNotification($coreEvent,$notification,$validatedData,$notificationData);
+        $this->updateEventNotification($coreEvent,$notification,$validatedData);
 
     }
 
@@ -111,7 +111,6 @@ class EventNotificationProcessor
         Event $coreEvent,
         Notification $notification,
         $validatedData,
-        array $notificationData
     ) {
         $eventNotificationData = (new EventNotificationDto())
             ->setCreatorId(auth()->user()->id)

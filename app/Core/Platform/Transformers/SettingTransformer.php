@@ -17,11 +17,13 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Transformers;
 
+use App\Core\Platform\Contracts\CustomServiceInterface;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Services\HtmlGenerators\SettingInputHtmlGenerator;
 use App\Core\Platform\Services\SettingViewFinder;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class SettingTransformer extends BaseTransformer
 {
@@ -51,7 +53,6 @@ class SettingTransformer extends BaseTransformer
             $transformed = $tabSettings->map(fn ($setting) => $this->transformSetting($setting))->toArray();
 
             $hasView = collect($transformed)->contains(static fn ($setting) => $setting['hasView']);
-
             return [
                 $tabSlug => [
                     'settings' => $transformed,
@@ -60,7 +61,6 @@ class SettingTransformer extends BaseTransformer
             ];
         })->toArray();
     }
-
     protected function transformSetting(Setting $setting): array
     {
         $transformed = collect(parent::transform($setting))
@@ -69,16 +69,41 @@ class SettingTransformer extends BaseTransformer
             })
         ;
 
-        if ($transformed['hasView']) {
-            $transformed->put('value', $this->parseValue($setting['value']));
+        if ($transformed['hasView'] || $this->isCustomServiceJson($setting['value'])) {
+            $transformed->put('value', $this->decodeOrHandleCustomService($setting['value']));
         }
 
         return $transformed->toArray();
     }
 
-    protected function parseValue(mixed $value): mixed
+    protected function isCustomServiceJson(mixed $value): bool
     {
         $decoded = json_decode($value, true);
+
+        return is_array($decoded) && isset($decoded['customService']);
+    }
+    protected function decodeOrHandleCustomService(mixed $value): mixed
+    {
+        $decoded = json_decode($value, true);
+
+        if (isset($decoded['customService'])) {
+            $customServiceData = $decoded['customService'];
+
+            $className = $customServiceData['className'] ?? null;
+            $params = $customServiceData['params'] ?? [];
+
+            if (!$className || !class_exists($className)) {
+                return $decoded;
+            }
+
+            $service = App::make($className);
+
+            if (!$service instanceof CustomServiceInterface) {
+                return $decoded;
+            }
+
+            return $service->handle($params);
+        }
 
         return \is_string($value) && \is_array($decoded) ? $decoded : $value;
     }

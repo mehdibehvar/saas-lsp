@@ -1,7 +1,3 @@
-@php
-    $viewData = app(\App\Core\Notify\Services\EventNotification\NotificationDataService::class)->collectEventNotification(["after_test_result","after_user_registered"]);
-@endphp
-
 <div class="tab-content padding active">
     <form class="ajax-form" method="post" action="{{ safe_route('core.eventNotification.updatev2') }}"
           data-jsc="ajax-form" data-after-success="refresh">
