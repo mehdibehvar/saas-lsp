@@ -16,10 +16,11 @@ declare(strict_types = 1);
  */
 
 return [
-    'default_driver'     => env('MEDIA_DEFAULT_DRIVER', 'media-library'),
-    'memory_limit'       => env('MEDIA_MEMORY_LIMIT', '512M'),
-    'max_execution_time' => env('MEDIA_MAX_EXECUTION_TIME', '600'),
-    'time_logger_enable' => env('MEDIA_TIME_LOGGER_ENABLE', false),
+    'default_driver'        => env('MEDIA_DEFAULT_DRIVER', 'media-library'),
+    'memory_limit'          => env('MEDIA_MEMORY_LIMIT', '512M'),
+    'max_execution_time'    => env('MEDIA_MAX_EXECUTION_TIME', '600'),
+    'time_logger_enable'    => env('MEDIA_TIME_LOGGER_ENABLE', false),
+    'clear_store_fake_time' => env('MEDIA_CLEAR_STORE_FAKE_TIME', 60), // Minutes
 
     'mime_types' => [
         'documents' => [
