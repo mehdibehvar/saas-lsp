@@ -33,25 +33,6 @@ const handleAjaxForm = (ajaxForm) => {
     }
   }
 
-  ajaxForm.beforeFilesUpload(() => {
-    const closure = ajaxForm.form.data('before-send');
-    if (closure && window[closure]) {
-      window[closure]({ tag: ajaxForm.form });
-    }
-    ajaxForm.form
-      .find('button:not([type=button]),[type=submit]')
-      .addClass('spinner-left');
-  });
-
-  ajaxForm.onFailedFileUpload((error) => {
-    ajaxForm.form
-      .find('button:not([type=button]),[type=submit]')
-      .removeClass('spinner-left');
-    ajaxForm.form.find('input[type=file]').addClass('is-invalid');
-    ajaxForm.form.find('.upload-progress').remove();
-    dumpErrors(error);
-  });
-
   ajaxForm.onSuccess((response) => {
     handleSuccessAjaxForm(ajaxForm, response, isVThree);
     ajaxForm.form.data('in-processing', false);
@@ -61,8 +42,6 @@ const handleAjaxForm = (ajaxForm) => {
     handleErrorAjaxForm(ajaxForm, response, isVThree);
     ajaxForm.form.data('in-processing', false);
   });
-
-  ajaxForm.afterFileUpload(() => {});
 
   ajaxForm.submit();
 };
@@ -127,7 +106,7 @@ const handleAjaxRequest = async (tag) => {
   try {
     const method = tag.data('method') ?? 'post';
     const response = await request(method, route, data, {});
-    if (response.status && response.status === 200) {
+    if ((response.status && (response.status === true || response.status === 200)) || response.data.success === true) {
       handleSuccessAjaxRequest(tag, response, isVThree);
     } else {
       handleErrorAjaxRequest(tag, response);
