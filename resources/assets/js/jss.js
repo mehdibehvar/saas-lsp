@@ -23,7 +23,6 @@ import './app/inline-search.js';
 
 import './app/ajax-form.js';
 
-import './app/attachment.js';
 
 import './app/tooltiper.js';
 
