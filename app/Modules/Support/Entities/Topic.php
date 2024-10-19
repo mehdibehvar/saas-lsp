@@ -18,6 +18,7 @@ declare (strict_types = 1);
 namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Entities\Attachment;
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
@@ -90,6 +91,7 @@ class Topic extends BaseModel implements HasCoreMedia
     use SoftDeletes;
     use InteractsWithCoreMedia;
     use AppendsAttributesToArray;
+    use HasAttachment;
 
     protected $table = 'support_topics';
 
