@@ -17,9 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Services\Contracts;
 
+use App\Models\Contracts\HasOwnerKey;
 use Spatie\MediaLibrary\HasMedia;
 
-interface HasCoreMedia extends HasMedia
+interface HasCoreMedia extends HasMedia, HasOwnerKey
 {
     public function getModuleName(): string;
 }

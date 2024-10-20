@@ -55,6 +55,7 @@ class BacklogTasksDispatcher extends Command
             })
             ->whereNotNull('owner_id')
             ->whereNotNull('next_followup_date')
+            ->where('pinned', '=', false)
             ->where('next_followup_date', '<', now())
         ;
 

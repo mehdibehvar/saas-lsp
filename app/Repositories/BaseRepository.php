@@ -224,6 +224,16 @@ abstract class BaseRepository extends BaseRepo
         return $this->parserResult($model);
     }
 
+    public function findOrFail($id, $columns = ['*'])
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+        $model = $this->model->findOrFail($id, $columns);
+        $this->resetModel();
+
+        return $this->parserResult($model);
+    }
+
     /**
      * Apply criteria in current Query.
      *

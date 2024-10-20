@@ -25,7 +25,6 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -228,9 +227,9 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         return Attribute::make(
             get: fn () => (int) ($this->meta['rates'] ?? 0),
             set: fn ($value) => [
-                'meta' => array_merge($this->meta, [
+                'meta' => json_encode(array_merge($this->meta, [
                     'rates' => $value,
-                ]),
+                ])),
             ]
         );
     }
@@ -254,17 +253,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
-    protected function mainThumbnail(): Attribute
+    protected function thumbnail(): Attribute
     {
         return Attribute::make(
             get: function () {
                 return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
-//                $mediaThumbnail = $this->getFirstMediaUrl(
-//                    MediaCollectionEnum::IMAGE->value
-//                );
-//
-//                return $mediaThumbnail ?: $this->thumbnail;
-
             }
         );
     }
@@ -329,5 +322,10 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::ATTACHMENT,
             ])->toBase()->get()->groupBy('type')
         );
+    }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
     }
 }

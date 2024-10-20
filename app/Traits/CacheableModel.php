@@ -29,21 +29,37 @@ trait CacheableModel
     {
         if (preg_match('/^(set|get)(.+)Attribute$/', $name, $matches)) {
             $key = str($matches[2])->snake()->value();
-            if (\in_array($key, array_keys($this::$cacheKey), true)) {
-                return $this->{$this->cacheFieldName}[$key] ?? null;
+            if (\in_array($key, array_keys($this::$cacheKey))) {
+                $null = null;
+                settype($null, self::$cacheKey[$key]['cast']);
+                return $this->{$this->cacheFieldName}[$key] ?? $null;
             }
         }
 
         return parent::__call($name, $arguments);
     }
 
+    public function __get($key)
+    {
+        if (\in_array($key, array_keys($this::$cacheKey))) {
+            $null = null;
+            settype($null, self::$cacheKey[$key]['cast']);
+            return $this->{$this->cacheFieldName}[$key] ?? $null;
+        }
+
+        return parent::__get($key);
+    }
+
     public function initializeCacheableModel(): void
     {
+        $this->append(array_keys($this::$cacheKey));
+        if (!empty($this->fillable)) {
+            $this->mergeFillable([$this->cacheFieldName]);
+        }
         $this->makeHidden($this->cacheFieldName);
         $this->mergeCasts([
             $this->cacheFieldName => 'array',
         ]);
-        $this->append(array_keys($this::$cacheKey));
     }
 
     public static function bootCacheableModel(): void
@@ -143,5 +159,10 @@ trait CacheableModel
         }
 
         return $validators[$expectedType];
+    }
+
+    public function clearCache(): void
+    {
+        self::query()->update([$this->cacheFieldName => null]);
     }
 }

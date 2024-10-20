@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Core\Providers;
 
 use App\Providers\RouteServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
@@ -30,7 +29,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Attribute' => ['v3'],
         'Platform'  => ['v3'],
         'Term'      => ['v3'],
-        'Media'      => ['v3'],
+        'Media'     => ['v3'],
         'BPMS'      => ['v3'],
         'Notify'    => ['v3'],
         'Location'  => ['v3'],
@@ -54,7 +53,6 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Term/Routes/web.php',
             'Comment/Routes/web.php',
             'Attachment/Routes/web.php',
-            'Authentication/Routes/web.php',
             'SuperType/Routes/web.php',
             'WpImporter/Routes/web.php',
             'Platform/Routes/web.php',
@@ -75,7 +73,7 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Brand/Routes/web.php',
             'AutoAction/Routes/web.php',
             'Media/Routes/web.php',
-            'Switcher/Routes/web.php'
+            'Switcher/Routes/web.php',
         ];
 
         foreach ($routes as $route) {
@@ -90,11 +88,6 @@ class CoreRouteServiceProvider extends ServiceProvider
         Route::prefix('api/v1')
             ->middleware('api')
             ->group(core_path('User/Routes/api/v1.php'))
-        ;
-
-        Route::prefix('api/v1')
-            ->middleware('api')
-            ->group(core_path('Authentication/Routes/api/v1.php'))
         ;
 
         Route::prefix('api/v1')
@@ -150,7 +143,8 @@ class CoreRouteServiceProvider extends ServiceProvider
 
         Route::prefix('api/v1')
             ->middleware('api')
-            ->group(core_path('BPMS/Routes/api/v1.php'));
+            ->group(core_path('BPMS/Routes/api/v1.php'))
+        ;
 
         Route::prefix('api/v3')
             // ->middleware('api')

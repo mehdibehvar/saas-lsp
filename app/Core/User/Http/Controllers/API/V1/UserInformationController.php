@@ -21,6 +21,7 @@ use App\Core\Comment\Entities\Comment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Resources\UserMeResourceCollection;
+use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use App\Core\User\Services\UserRichCollector;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -44,7 +45,7 @@ class UserInformationController extends Controller
     public function getCurrentUserData()
     {
         /** @var User $user */
-        $user = Auth::user();
+        $user = Auth::guard(AuthConfig::$authGuard)->user();
         $user->load(['employee.position']);
 
         $user->cart_items_count = CartItem::query()
@@ -68,7 +69,7 @@ class UserInformationController extends Controller
     public function getStats(Request $request)
     {
         $stats = [
-            'courses_count'    => Enrollment::query()->where('user_id', $request->user()->id)->count(),
+            'courses_count'    => Enrollment::query()->has('entity')->where('user_id', $request->user()->id)->count(),
             'questions_count'  => Topic::query()->where('creator_id', $request->user()->id)->count(),
             'comments_count'   => Comment::query()->where('author_id', $request->user()->id)->count(),
             'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),

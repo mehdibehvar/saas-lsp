@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,14 +32,13 @@ use Illuminate\Http\Request;
 class ManualDistributionController
 {
     public function manualDistributionScreen(
-        Workflow $workflow,
-        Request $request,
+        Workflow       $workflow,
+        Request        $request,
         TaskRepository $taskRepository
     ) {
         $tWaitingForDispatch = $taskRepository
             ->pushCriteria(new WaitingForDistribution($workflow->id))
-            ->get()
-        ;
+            ->get();
         $tWaitingForDispatch = WaitingForDistributionTasks::collection($request, $tWaitingForDispatch);
 
         return WebResponse::view(
@@ -49,9 +48,9 @@ class ManualDistributionController
     }
 
     public function manualDistribution(
-        Workflow $workflow,
+        Workflow                  $workflow,
         ManualDistributionRequest $request,
-        ManualDispatcher $manualDispatcher,
+        ManualDispatcher          $manualDispatcher,
     ) {
         $dateRange = new DateRange(
             now(),
@@ -59,20 +58,32 @@ class ManualDistributionController
         );
         $response = $manualDispatcher->bulkDispatch(
             new BulkDispatchDTO(
+                workflow : $workflow,
                 taskIds  : explode(',', $request->get('task_ids')),
                 owners   : (array) $request->get('owners'),
                 dateRange: $dateRange,
+                pinned: $request->filled('pinned')
             ),
         );
 
-        return JsonResponse::success(
-            trans(
-                'bpms::success-messages.manual_distribution',
-                [
-                    'tasks_count' => $response->distributedCount,
-                    'owner_count' => \count($response->chosenOwners),
-                ]
-            ),
+        $algorithmMessage = trans(
+            'bpms::success-messages.manual_distribution_algorithm',
+            [
+                'task_count' => $response->algorithmDistributedCount,
+                'owner_count' => \count($response->algorithmOwners),
+            ]
         );
+        if ($response->callConflictDistributedCount > 0) {
+            $callConflictMessage = trans(
+                'bpms::success-messages.manual_distribution_call_conflict',
+                [
+                    'task_count' => $response->callConflictDistributedCount,
+                    'owner_count' => \count($response->callConflictOwners),
+                ]
+            );
+        }
+        session()->flash('message', $algorithmMessage . '<br />' . ($callConflictMessage ?? ''));
+
+        return JsonResponse::success($algorithmMessage . '<br />' . ($callConflictMessage ?? ''));
     }
 }

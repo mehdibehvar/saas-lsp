@@ -3,6 +3,8 @@
 namespace App\Modules\Marketing\PageEditor\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Modules\Marketing\PageEditor\Database\Factories\PageMetaFactory;
 use App\Modules\Marketing\PageEditor\Enums\MetaType;
@@ -29,9 +31,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property-read User $creator
  * @property-read User $updater
  */
-class PageMeta extends BaseModel
+class PageMeta extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment, InteractsWithCoreMedia;
 
     protected $table = 'marketing_page_meta';
 

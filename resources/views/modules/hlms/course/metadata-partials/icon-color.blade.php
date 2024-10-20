@@ -14,7 +14,6 @@
                 <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
                 <div class="px-0">
                     <div class="row">
-{{--                        @if(isset($course->payload['icon_single_color']) && $course->payload['icon_single_color'])--}}
                         @if(get_media_url($course->icon_single_color) !== '')
                             <div class="col-12 padding-bottom">
                                 <div class="row justify-content-center">

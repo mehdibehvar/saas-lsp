@@ -32,15 +32,18 @@ class FetchEvents
                 $explode = explode('\\', $event);
                 $name = class_basename($event);
                 Event::query()
-                    ->updateOrCreate([
-                                         'interface' => $interface,
-                                         'event' => $event,
-                                     ], [
-                                         'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
-                                         'name_en' => Str::snake($name, ' '),
-                                         'name_fa' => $event::toPersian(),
-                                         'payload' => $this->getProperties($event),
-                                     ]);
+                    ->updateOrCreate(
+                        [
+                            'interface' => $interface,
+                            'event' => $event,
+                        ],
+                        [
+                            'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
+                            'name_en' => Str::snake($name, ' '),
+                            'name_fa' => $event::toPersian(),
+                            'payload' => $this->getProperties($event),
+                        ]
+                    );
             }
         }
     }
@@ -72,7 +75,8 @@ class FetchEvents
         try {
             $reflection = (new ReflectionClass($class));
 
-            return $reflection->implementsInterface($interface) && ! $reflection->isAbstract();
+            return $reflection->implementsInterface($interface)
+                && ! $reflection->isAbstract();
         } catch (Exception | ReflectionException $e) {
             return false;
         }
@@ -90,29 +94,30 @@ class FetchEvents
 
         foreach ($reflection as $param) {
             $type = $param->getType();
-            if (! class_exists($type->getName()
-               && ! is_subclass_of($type->getName(), \UnitEnum::class))) {
+            if (! class_exists($type->getName())
+               || ! is_subclass_of($type->getName(), Model::class)) {
                 continue;
             }
             $obj = resolve($type->getName());
-            if ($obj instanceof Model) {
-                $properties[$obj->getTable()] = $param->name;
-                $databaseDriver = config('database.default');
-                $databaseName = config("database.connections.$databaseDriver.database");
-                $DBColumns = collect(
-                    DB::select("SELECT COLUMN_NAME, COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS
-                                                  WHERE TABLE_SCHEMA = '$databaseName' AND TABLE_NAME = '{$obj->getTable()}'
-                                                    and (DATA_TYPE = 'bigint' OR DATA_TYPE = 'int')")
-                )->pluck('COLUMN_COMMENT', 'COLUMN_NAME');
-                $DBColumns = $this->ignoreUselessColumns($DBColumns);
+            $properties[$obj->getTable()] = $param->name;
+            $databaseDriver = config('database.default');
+            $databaseName = config("database.connections.$databaseDriver.database");
+            $DBColumns = collect(
+                DB::select(
+                    "SELECT COLUMN_NAME, COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS
+                              WHERE TABLE_SCHEMA = '$databaseName'
+                                AND TABLE_NAME = '{$obj->getTable()}'
+                                AND (DATA_TYPE = 'bigint' OR DATA_TYPE = 'int')"
+                )
+            )->pluck('COLUMN_COMMENT', 'COLUMN_NAME');
+            $DBColumns = $this->ignoreUselessColumns($DBColumns);
 
-                foreach ($DBColumns as $column => $comment) {
-                    $columnWithTable = $obj->getTable().'.'.$column;
-                    if (str_contains($columnWithTable, '.id') && $columnWithTable != 'users.id') {
-                        continue;
-                    }
-                    $columns[$columnWithTable] = $comment;
+            foreach ($DBColumns as $column => $comment) {
+                $columnWithTable = $obj->getTable().'.'.$column;
+                if (str_contains($columnWithTable, '.id') && $columnWithTable != 'users.id') {
+                    continue;
                 }
+                $columns[$columnWithTable] = $comment;
             }
         }
 

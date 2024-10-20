@@ -2,7 +2,7 @@
     data-tooltip="
     تاریخ ایجاد تسک: {{ nice_date($task->created_at) }}
     \
-    ایجاد کننده تسک: {{ $task->creator->display_name ?? 'سیستم' }}
+    ایجاد کننده تسک: {{ $task->creator?->display_name ?? config('user.system_name') }}
     \
     تاریخ پیگیری بعدی {{ nice_date($task->next_followup_date, '%d %B Y h:i') }}
     ">
@@ -15,7 +15,7 @@
     <li class="header py-4">
         <div class="avatar-info xxl p-0">
             <img class="avatar ms-2" alt="{{ $task->username }}"
-                 src="{{ $task?->user?->avatar_image_url }}">
+                 src="{{ $task->user?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}">
             @if($task->current_success_probability)
                 <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></div>

@@ -14,6 +14,7 @@ declare(strict_types = 1);
  *
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
+'callConflictOwners';
 
 return [
     'consultation_request_successfully_registered' => 'درخواست مشاوره شما با موفقیت ثبت شد',
@@ -24,5 +25,8 @@ return [
     'workflow_deleted'                             => 'فرایند با موفقیت حذف شد',
     'default_workflow_toggled'                     => 'ورکفلو مورد نظر به عنوان ورکفلو پیشفرض در تایپ :type انتخاب شد',
     'banner_uploaded'                              => 'بنر با موفقیت بارگزاری شد',
-    'manual_distribution'                          => ':tasks_count تسک موفق برای :owner_count نفر ارسال شد.',
+    //'manual_distribution_algorithm'                => 'تعداد :task_count تسک توسط سیستم توزیع به :owner_count پیگیری کننده ارجاع داده شد.',
+    'manual_distribution_algorithm'                => 'تعداد :task_count تسک توسط سیستم توزیع به پیگیری کننده ها ارجاع داده شد.',
+    //'manual_distribution_call_conflict'            => 'همچنین تعداد :task_count تسک جهت جلوگیری از تداخل پیگیری به :owner_count پیگیری کننده ارجاع داده شد.',
+    'manual_distribution_call_conflict'            => 'همچنین تعداد :task_count تسک توسط الگوریتم جلوگیری از تداخل پیگیری به پیگیری کننده ها ارجاع داده شد.',
 ];

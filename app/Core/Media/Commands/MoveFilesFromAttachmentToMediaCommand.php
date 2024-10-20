@@ -3,6 +3,7 @@
 namespace App\Core\Media\Commands;
 
 use App\Core\Attachment\Entities\HasAttachment;
+use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Media\DTOs\MoveAttachmentCommandCollectionDTO;
 use App\Core\Media\DTOs\MoveAttachmentCommandDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
@@ -10,9 +11,14 @@ use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Core\User\Entities\User;
+use App\Modules\CMS\Entities\Hook;
+use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\Support\Entities\Community;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class MoveFilesFromAttachmentToMediaCommand extends Command
@@ -25,7 +31,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'media:move-files-from-attachment {--entityType=} {--entityId=}';
+    protected $signature = 'media:move-files-from-attachment {--entityType=} {--entityId=} {--testMode}';
 
     /**
      * The console command description.
@@ -46,6 +52,10 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //        $clearMedia = !($this->option('clearMedia') === 'false');
         $entityType = $this->option('entityType');
         $entityId = $this->option('entityId');
+        $testMode = $this->option('testMode');
+        $addedEntities = [];
+
+        $this->handleEntitiesWithoutAttachment($entityType, $entityId);
 
         HasAttachment::query()
             ->whereDoesntHave('attachment')
@@ -73,16 +83,12 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
         $this->counts = $hasAttachments->count();
 
-        $hasAttachments->each(function ($hasAttachment) {
+        $hasAttachments->each(function ($hasAttachment) use ($testMode, &$addedEntities) {
             $realModel = $this->getRealModel($hasAttachment->entity_type, $hasAttachment->entity_id);
             $attachmentsArray = $realModel?->attachments()
                 ->whereDoesntHave('media')
                 ->get()
-                ->map(function ($attachment) use ($hasAttachment) {
-//                $fileSize = $this->getFileSizeFromUrl($attachment->full_url);
-//                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
-//                    return null;
-//                }
+                ->map(function ($attachment) use ($hasAttachment, $testMode, &$addedEntities) {
                     if ($hasAttachment->entity_type == 'cms_posts' && $attachment->type->value == 'attachment') {
                         HasAttachment::query()->where('attachment_id', $attachment->id)->update([
                             'transfer_status' => 'skipped'
@@ -91,6 +97,17 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                     }
 
                     $collectionName = $this->getAttachmentCollectionName($hasAttachment, $attachment);
+
+                    if ($testMode) {
+                        if (in_array($hasAttachment->entity_type . '-' . $collectionName, $addedEntities)) {
+                            return null;
+                        }
+                        $fileSize = $this->getFileSizeFromUrl($attachment->full_url);
+                        if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
+                            return null;
+                        }
+                        $addedEntities[] = $hasAttachment->entity_type . '-' . $collectionName;
+                    }
 
                     $status = isset($attachment->payload['status']) && $attachment->payload['status'] == false ? MediaStatusEnum::INACTIVE->value : MediaStatusEnum::ACTIVE->value;
                     return new MoveAttachmentCommandDTO(
@@ -124,9 +141,10 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
                     return $query->where('id', $entityId);
                 }
                 return $query;
-            })->get();
+            })
+            ->get();
         $this->counts += $lmsProducts->count();
-        $lmsProducts->each(function ($lmsProduct) {
+        $lmsProducts->each(function ($lmsProduct) use ($testMode, &$addedEntities) {
             $attachments = [];
             $lmsProductMeta = $lmsProduct->meta;
 
@@ -137,6 +155,12 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                    return null;
 //                }
 
+                if ($testMode) {
+                    if (in_array('lms_products-' . MediaCollectionEnum::DOCUMENT->value, $addedEntities)) {
+                        return null;
+                    }
+                    $addedEntities[] = 'lms_products-' . MediaCollectionEnum::DOCUMENT->value;
+                }
                 $attachments[] = new MoveAttachmentCommandDTO(
                     url: $this->getValidFullUrl($lmsProduct->meta['catalogue_url']['url']),
                     title: $lmsProduct->meta['catalogue_url']['title'] ?? '',
@@ -147,10 +171,16 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
             // Intro video
             if (isset($lmsProduct->meta['intro_video']) && !empty($lmsProduct->meta['intro_video']) && !isset($lmsProductMeta['media_id']['intro_video'])) {
-//                $fileSize = $this->getFileSizeFromUrl($lmsProduct->intro_video);
-//                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
-//                    return null;
-//                }
+                if ($testMode) {
+                    $fileSize = $this->getFileSizeFromUrl($lmsProduct->meta['intro_video']['url']);
+                    if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
+                        return null;
+                    }
+                    if (in_array('lms_products-' . MediaCollectionEnum::VIDEO->value, $addedEntities)) {
+                        return null;
+                    }
+                    $addedEntities[] = 'lms_products-' . MediaCollectionEnum::VIDEO->value;
+                }
                 $attachments[] = new MoveAttachmentCommandDTO(
                     url: $this->getValidFullUrl($lmsProduct->meta['intro_video']['url']),
                     title: $lmsProduct->meta['intro_video']['title'] ?? '',
@@ -165,6 +195,12 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
+                if ($testMode) {
+                    if (in_array('lms_products-' . MediaCollectionEnum::BANNER->value, $addedEntities)) {
+                        return null;
+                    }
+                    $addedEntities[] = 'lms_products-' . MediaCollectionEnum::BANNER->value;
+                }
                 $attachments[] = new MoveAttachmentCommandDTO(
                     url: $this->getValidFullUrl($lmsProduct->meta['banner_url']['url']),
                     title: $lmsProduct->meta['banner_url']['title'] ?? '',
@@ -179,6 +215,12 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
+                if ($testMode) {
+                    if (in_array('lms_products-' . MediaCollectionEnum::ICON->value, $addedEntities)) {
+                        return null;
+                    }
+                    $addedEntities[] = 'lms_products-' . MediaCollectionEnum::ICON->value;
+                }
                 $attachments[] = new MoveAttachmentCommandDTO(
                     url: $this->getValidFullUrl($lmsProduct->meta['icon_single_color']),
                     userId: $lmsProduct->creator_id,
@@ -192,6 +234,12 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 //                if ($fileSize === null || $fileSize > 1024 * 1024 * 10) {
 //                    return null;
 //                }
+                if ($testMode) {
+                    if (in_array('lms_products-' . MediaCollectionEnum::ICON_MULTIPLE_COLOR->value, $addedEntities)) {
+                        return null;
+                    }
+                    $addedEntities[] = 'lms_products-' . MediaCollectionEnum::ICON_MULTIPLE_COLOR->value;
+                }
                 $attachments[] = new MoveAttachmentCommandDTO(
                     url: $this->getValidFullUrl($lmsProduct->meta['icon_multi_color']),
                     userId: $lmsProduct->creator_id,
@@ -351,6 +399,9 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         if ($hasAttachment->entity_type == 'lms_products' && $attachment && $attachment->type->value == 'attachment') {
             return MediaCollectionEnum::DOCUMENTS->value;
         }
+        if ($hasAttachment->entity_type == 'core_personas' && $attachment && $attachment->type->value == 'attachment') {
+            return MediaCollectionEnum::IMAGE->value;
+        }
         return MediaCollectionEnum::DEFAULT->value;
     }
 
@@ -378,5 +429,122 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
         // Check if the string changes after decoding
         return $string !== $decoded || rawurlencode($decoded) === $string;
+    }
+
+    private function handleEntitiesWithoutAttachment($entityType, $entityId)
+    {
+        $uploaderBaseUrl = config('filesystems.disks.uploader.url');
+        $defaultUser = User::query()->whereHas('employee.position', function ($query) {
+            $query->where('name_en', 'platform_owner');
+        })->first();
+
+        $cmsPosts = Post::query()
+            ->whereNotNull('thumbnail')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'cms_posts' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })
+            ->whereDoesntHave('media', function ($query) {
+                $query->where('collection_name', MediaCollectionEnum::IMAGE->value);
+            })
+            ->with('user')
+            ->get();
+        $cmsPosts->each(function ($cmsPost) use ($uploaderBaseUrl, $defaultUser) {
+            if ($cmsPost->attachments()->where('type', AttachmentType::THUMBNAIL->value)->exists()) {
+                return;
+            }
+            $userId = $cmsPost->user?->id ?? $defaultUser->id;
+            $cmsPost->attachments()->create([
+                'type' => AttachmentType::THUMBNAIL->value,
+                'title' => 'thumbnail',
+                'url' => Str::replace($uploaderBaseUrl, '', $cmsPost->getRawOriginal('thumbnail')),
+                'created_by' => $userId,
+                'size' => 0,
+                'payload' => json_encode([
+                    'is_gallery_item' => false
+                ])
+            ]);
+        });
+
+        $hooks = Hook::query()
+            ->whereNotNull('banner')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'cms_hooks' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })
+            ->whereDoesntHave('media', function ($query) {
+                $query->where('collection_name', MediaCollectionEnum::BANNER->value);
+            })
+            ->get();
+        $hooks->each(function ($hook) use ($uploaderBaseUrl, $defaultUser) {
+            if ($hook->attachments()->where('type', AttachmentType::BANNER->value)->exists()) {
+                return;
+            }
+            $hook->attachments()->create([
+                'type' => AttachmentType::BANNER->value,
+                'title' => 'banner',
+                'url' => Str::replace($uploaderBaseUrl, '', $hook->getRawOriginal('banner')),
+                'created_by' => $defaultUser->id,
+                'size' => 0,
+                'payload' => json_encode([
+                    'is_gallery_item' => false
+                ])
+            ]);
+        });
+
+        $communities = Community::query()
+            ->whereNotNull('icon_image')
+            ->when($entityId, function ($query, $entityId) use ($entityType) {
+                if ($entityType === 'support_communities' && $entityId !== null) {
+                    return $query->where('id', $entityId);
+                }
+                return $query;
+            })
+            ->whereDoesntHave('media', function ($query) {
+                $query->where('collection_name', MediaCollectionEnum::ICON->value);
+            })
+            ->get();
+        $communities->each(function ($hook) use ($uploaderBaseUrl, $defaultUser) {
+            if ($hook->attachments()->where('type', AttachmentType::ICON->value)->exists()) {
+                return;
+            }
+            $hook->attachments()->create([
+                'type' => AttachmentType::ICON->value,
+                'title' => 'icon',
+                'url' => Str::replace($uploaderBaseUrl, '', $hook->getRawOriginal('icon_image')),
+                'created_by' => $defaultUser->id,
+                'size' => 0,
+                'payload' => json_encode([
+                    'is_gallery_item' => false
+                ])
+            ]);
+        });
+    }
+
+    private function getFileSizeFromUrl(string $url): ?int
+    {
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_NOBODY, true);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HEADER, true);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true); // Follow redirects
+        curl_setopt($ch, CURLOPT_MAXREDIRS, 3); // Limit the number of redirects
+
+        $data = curl_exec($ch);
+        curl_close($ch);
+
+        if ($data === false) {
+            return null;
+        }
+
+        if (preg_match('/Content-Length: (\d+)/', $data, $matches)) {
+            return (int)$matches[1];
+        }
+
+        return null;
     }
 }

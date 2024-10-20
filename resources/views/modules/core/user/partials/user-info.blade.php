@@ -37,6 +37,13 @@
                     <span class="title">آدرس</span>
                 </div>
             </div>
+            <div class="tab item">
+                <i class="d-none d-sm-block icon si-sign-out"></i>
+                <div class="text">
+                    <span class="title">لاگین های فعال</span>
+                </div>
+                <span class="xs badge-primary bg-primary-30 rounded circle">{{ $user->tokens->count() }}</span>
+            </div>
 {{--            <div class="tab item">
                 <i class="d-none d-sm-block icon si-chart-bar-r"></i>
                 <div class="text">
@@ -61,6 +68,9 @@
         </div>
         <div class="content padding tab-content">
             @relativeInclude('address-form', ['address' => $user->addresses->first()])
+        </div>
+        <div class="content padding tab-content">
+            @relativeInclude('active-logins')
         </div>
 {{--        <div class="content padding tab-content">
             @relativeInclude('education-form')

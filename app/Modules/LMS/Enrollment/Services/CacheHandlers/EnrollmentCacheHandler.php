@@ -18,14 +18,16 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Enrollment\Services\CacheHandlers;
 
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Product\Enums\ProductItemType;
 use Illuminate\Database\Eloquent\Model;
 
 class EnrollmentCacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {
-        return match (\get_class($relatedModel)) {
-            EnrollmentLog::class => (int)$relatedModel->enrollment_id,
+        $class = \get_class($relatedModel);
+        return match (true) {
+            $class === EnrollmentLog::class => (int)$relatedModel->enrollment_id,
             default              => null
         };
     }
@@ -35,14 +37,16 @@ class EnrollmentCacheHandler
         $enrollmentLog = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('last_visited_at')
+            ->whereHas('productItem', fn ($query) => $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]))
             ->orderByDesc('last_visited_at')
             ->first()
         ;
 
-        if (!$enrollmentLog) {
+        $productItem = $enrollmentLog?->productItem;
+
+        if (!$enrollmentLog || !$productItem) {
             return [];
         }
-        $productItem = $enrollmentLog->productItem;
 
         return [
             'item_id'   => $productItem->id,
@@ -57,15 +61,16 @@ class EnrollmentCacheHandler
         $enrollmentLog = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('completed_at')
+            ->whereHas('productItem', fn ($query) => $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]))
             ->orderByDesc('completed_at')
             ->first()
         ;
 
-        if (!$enrollmentLog) {
+        $productItem = $enrollmentLog?->productItem;
+
+        if (!$enrollmentLog || !$productItem) {
             return [];
         }
-
-        $productItem = $enrollmentLog->productItem;
 
         return [
             'item_id'   => $productItem->id,
@@ -73,5 +78,15 @@ class EnrollmentCacheHandler
             'title'     => $productItem->title,
             'date'      => $enrollmentLog->completed_at,
         ];
+    }
+
+    public function completedItemCount(int $enrollmentId, string $eventName): int
+    {
+        return EnrollmentLog::query()
+            ->where('enrollment_id', $enrollmentId)
+            ->whereNotNull('completed_at')
+            ->whereHas('productItem', fn ($query) => $query->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading]))
+            ->count()
+        ;
     }
 }

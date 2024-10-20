@@ -26,8 +26,6 @@ use Illuminate\Contracts\Support\Arrayable;
 
 class TaskDTO implements Arrayable
 {
-    public ?User $creator = null;
-
     public ?string $email = null;
 
     public ?int $userId = null;
@@ -36,15 +34,9 @@ class TaskDTO implements Arrayable
 
     public ?int $entityId = null;
 
-    public TaskPayloadObject $payload;
-
     public ?int $stateId = null;
 
     public ?int $ownerId = null;
-
-    public ?Carbon $nextFollowupDate = null;
-
-    public TaskPriority $priority = TaskPriority::Medium;
 
     public ?int $failureReasonId = null;
 
@@ -54,21 +46,31 @@ class TaskDTO implements Arrayable
 
     public ?int $paymentId = null;
 
-    public ?Carbon $paidAt = null;
-
     public ?int $income = null;
 
     public ?int $secondsToDone = null;
 
     public ?int $currentSuccessProbability = null;
 
-    public ?Carbon $lastFollowupDate = null;
-
     public ?int $finalizedAt = null;
 
     public ?string $sourceTitle = null;
 
     public ?string $sourceType = null;
+
+    public bool $pinned = false;
+
+    public TaskPriority $priority = TaskPriority::Medium;
+
+    public ?User $creator = null;
+
+    public TaskPayloadObject $payload;
+
+    public ?Carbon $nextFollowupDate = null;
+
+    public ?Carbon $paidAt = null;
+
+    public ?Carbon $lastFollowupDate = null;
 
     public ?int $sourceId = null;
 

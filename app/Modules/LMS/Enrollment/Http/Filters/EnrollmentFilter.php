@@ -26,7 +26,7 @@ class EnrollmentFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Enrollment::query();
+        $this->query = Enrollment::query()->has('entity');
     }
 
     public function initEnrollmentQuery(?int $minProgress = null): self

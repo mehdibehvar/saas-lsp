@@ -26,6 +26,7 @@ class ProductItemRepository extends BaseRepository
 {
     protected $fieldSearchable = [
         'product_id'   => '=',
+        'parent_id'    => '=',
         'type'         => 'in',
         'title'        => 'like',
         'is_demo'      => '=',

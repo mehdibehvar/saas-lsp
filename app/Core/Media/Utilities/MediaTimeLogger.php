@@ -13,13 +13,10 @@ class MediaTimeLogger implements MediaTimeLoggerService
 
     private static ?self $instance = null;
 
-    private static ?BaseModelContract $entity = null;
-
-    public static function getInstance(?BaseModelContract $entity = null): self
+    public static function getInstance(): self
     {
         if (self::$instance === null) {
             self::$instance = new self();
-            self::$entity = $entity;
             register_shutdown_function([self::$instance, 'log']);
         }
 
@@ -45,11 +42,11 @@ class MediaTimeLogger implements MediaTimeLoggerService
             $endTime = microtime(true);
             $startTime = self::$timers[$processName]['start_time'];
             $duration = $endTime - $startTime;
-            self::$timers[$processName]['duration'] = $duration;
+            self::$timers[$processName]['duration'] = round($duration, 3);
         }
     }
 
-    public function addLog(string $key, string $message): void
+    public function addLog(string $key, $message): void
     {
         self::$logs[$key] = $message;
     }
@@ -74,9 +71,8 @@ class MediaTimeLogger implements MediaTimeLoggerService
             $logMessages[] = "'{$key}': {$message}";
         }
 
-        $logKey = self::$entity ? self::$entity->getMorphClass() . "-" . self::$entity->id : 'MediaTimeLogger';
         if (config('media.time_logger_enable')) {
-            Log::debug($logKey . ": " , $logMessages);
+            Log::debug("Media time logger" , $logMessages);
         }
 
         self::$timers = [];

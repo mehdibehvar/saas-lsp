@@ -21,7 +21,6 @@ use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

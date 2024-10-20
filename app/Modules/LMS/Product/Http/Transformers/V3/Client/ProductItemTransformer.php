@@ -18,10 +18,12 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Http\Transformers\V3\ProductItemPayloadTransformer;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
+use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
 use App\Modules\Support\Http\Transformers\V3\Client\TopicTransformer;
@@ -33,10 +35,12 @@ use League\Fractal\Resource\Item;
 class ProductItemTransformer extends BaseTransformer
 {
     public ?ProductItemLockService $productItemLockService = null;
+    public ?Enrollment $enrollment = null;
 
     protected array $additionalFields = [
         'locked',
         'videos_duration',
+        'videos_feedbacks_emojis',
     ];
 
     protected array $availableIncludes = [
@@ -51,11 +55,6 @@ class ProductItemTransformer extends BaseTransformer
         'rootItem',
         'children',
         'publishedChildren',
-        'media'
-    ];
-
-    protected array $defaultIncludes = [
-        'log',
         'media'
     ];
 
@@ -144,7 +143,10 @@ class ProductItemTransformer extends BaseTransformer
 
     public function includeMedia(ProductItem $productItem): Collection
     {
-        $media = $productItem->media;
+        $media = [];
+        if ($this->enrollment) {
+            $media = $productItem->media;
+        }
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
@@ -156,6 +158,21 @@ class ProductItemTransformer extends BaseTransformer
 
     public function addVideosDuration($model): array|Collection
     {
-        return (new DurationTransformer($this->request))->transform($model->attachment_duration_sum);
+        return (new DurationTransformer($this->request))->transform($model->duration);
+    }
+
+    public function addVideosFeedbacksEmojis($model): array
+    {
+        $feedbacks = [];
+        foreach (ReviewRate::cases() as $case) {
+            $feedbacks[] = [
+                'key' => $case->value,
+                'name' => $case->name,
+                'title' => $case->toPersian(),
+                'emoji_url' => $case->toEmoji(),
+                'icon' => $case->toIcon(),
+            ];
+        }
+        return $feedbacks;
     }
 }

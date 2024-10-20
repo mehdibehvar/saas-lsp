@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,13 +18,16 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 
 use App\Core\BPMS\DTOs\DateRange;
+use App\Core\BPMS\Entities\Workflow;
 
 class BulkDispatchDTO
 {
     public function __construct(
-        public array $taskIds,
-        public array $owners,
+        public Workflow  $workflow,
+        public array     $taskIds,
+        public array     $owners,
         public DateRange $dateRange,
+        public bool $pinned = false,
     ) {
     }
 }

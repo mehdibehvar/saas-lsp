@@ -67,7 +67,7 @@ $(function () {
 const handleSubmit = async (url, method, formPayload) => {
   try {
     const response = await request(method, url, formPayload);
-    if (response.status) {
+    if (response.status === true || response.success || response.status === 200) {
       toast('با موفقیت انجام شد', 'success');
       endLoading(saveBtn);
     } else {

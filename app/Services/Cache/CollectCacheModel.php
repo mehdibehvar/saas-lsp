@@ -42,6 +42,11 @@ class CollectCacheModel
         return self::$instance;
     }
 
+    public function getAllModelListen(): array
+    {
+        return $this->eventCacheKeyMap;
+    }
+
     public function getModelListen(string $modelNamespace): array
     {
         if (\array_key_exists($modelNamespace, $this->eventCacheKeyMap)) {
@@ -53,7 +58,7 @@ class CollectCacheModel
 
     public function getCacheKey(string $modelNamespace): array
     {
-        if (\array_key_exists($modelNamespace, $this->eventCacheKeyMap)) {
+        if (\property_exists($modelNamespace, 'cacheKey')) {
             return $modelNamespace::$cacheKey;
         }
 

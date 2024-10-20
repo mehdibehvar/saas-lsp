@@ -6,9 +6,7 @@ use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Answersheet;
-use App\Core\User\Http\Transformers\V3\Client\UserTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
+use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 
 class AnswersheetTransformer extends BaseTransformer
 {
@@ -23,7 +21,7 @@ class AnswersheetTransformer extends BaseTransformer
     {
         $user = $answersheet->user;
 
-        return $this->item($user, new UserTransformer($this->request), 'user');
+        return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCorrector(Answersheet $answersheet): ?Item
@@ -34,7 +32,7 @@ class AnswersheetTransformer extends BaseTransformer
             return null;
         }
 
-        return $this->item($corrector, new UserTransformer($this->request), 'corrector');
+        return $this->item($corrector, new SafeUserTransformer($this->request), 'corrector');
     }
 
     public function includeQuiz(Answersheet $answersheet): Item

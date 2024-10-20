@@ -2,6 +2,7 @@ import { ref } from 'vue';
 import { post } from '../../../utilities/httpClient/httpClient';
 import { endLoading, startLoading } from '../../../utilities/loading';
 import { authApi } from '../../../utilities/apiPath';
+import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
 export const useOtpManagment = () => {
   const countDownTimer = ref(120);
@@ -37,7 +38,7 @@ export const useOtpManagment = () => {
         startCountDown();
       } else {
         endLoading(reSendTokenBtnRef.value);
-        toast(response.message.text, 'danger');
+        toastErrorMessages(response);
       }
     } catch (error) {
       console.log(error);

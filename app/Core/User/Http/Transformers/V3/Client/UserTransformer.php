@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Http\Transformers\V3\Client;
 
 use App\Core\Bank\Http\Transformers\V3\Client\BankAccountTransformer;
@@ -10,11 +25,9 @@ use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\User\Entities\User;
-use League\Fractal\Resource\Item;
 use App\Modules\Calendar\Http\Transformers\V3\Client\OccasionTransformer;
 use App\Modules\CMS\Http\Transformers\V3\Client\PostTransformer;
 use App\Modules\HR\Shared\Http\Transformers\V3\Client\EmployeeTransformer;
-use App\Modules\LMS\Assessment\Http\Transformers\V3\Client\AssessmentTransformer;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\NoteTransformer;
 use App\Modules\Messenger\Conversation\Http\Transformers\V3\Client\ConversationTransformer;
@@ -25,6 +38,7 @@ use App\Transformers\BaseTransformer;
 use App\Transformers\DateTimeTransformer;
 use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
+use League\Fractal\Resource\Item;
 
 class UserTransformer extends BaseTransformer
 {
@@ -42,16 +56,16 @@ class UserTransformer extends BaseTransformer
         'remember_token',
         'deleted_at',
         'created_at_fa',
-        'password'
+        'password',
     ];
 
     protected array $fieldsTransformer = [
-        'birth_date' => DateTimeTransformer::class,
-        'last_payment_at' => DateTimeTransformer::class,
+        'birth_date'         => DateTimeTransformer::class,
+        'last_payment_at'    => DateTimeTransformer::class,
         'last_enrollment_at' => DateTimeTransformer::class,
-        'last_login_at' => DateTimeTransformer::class,
-        'payment_sum' => PriceTransformer::class,
-        'payment_avg' => PriceTransformer::class,
+        'last_login_at'      => DateTimeTransformer::class,
+        'payment_sum'        => PriceTransformer::class,
+        'payment_avg'        => PriceTransformer::class,
     ];
 
     protected array $availableIncludes = [
@@ -78,38 +92,30 @@ class UserTransformer extends BaseTransformer
     ];
     // ****  You can un-comment fields that want never present:
     //  protected array $hiddenFieldsInTransformMany = [
-    // 	'id',
-    // 	'slug',
-    // 	'is_blocked',
-    // 	'funnel_status',
-    // 	'wallet_balance',
-    // 	'payment_count',
-    // 	'payment_sum',
-    // 	'payment_avg',
+    //  'id',
+    //  'slug',
+    //  'is_blocked',
+    //  'funnel_status',
+    //  'wallet_balance',
+    //  'payment_count',
+    //  'payment_sum',
+    //  'payment_avg',
     // ];
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-        'id',
-        'slug',
-        'is_blocked',
-        'funnel_status',
-        'wallet_balance',
-        'payment_count',
-        'payment_sum',
-        'payment_avg',
-    ];*/
+     * 'payment_avg',
+     * ];*/
 
     //  You can un-comment fields that want never present:
     // protected array $blackListFields = [
-    // 	'id',
-    // 	'slug',
-    // 	'is_blocked',
-    // 	'funnel_status',
-    // 	'wallet_balance',
-    // 	'payment_count',
-    // 	'payment_sum',
-    // 	'payment_avg',
+    //  'id',
+    //  'slug',
+    //  'is_blocked',
+    //  'funnel_status',
+    //  'wallet_balance',
+    //  'payment_count',
+    //  'payment_sum',
+    //  'payment_avg',
     // ];
 
     public function includeEmployee(User $user): Item

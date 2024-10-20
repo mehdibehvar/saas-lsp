@@ -9,7 +9,6 @@ use App\Modules\LMS\QC\Repositories\ReviewRepository;
 use App\Modules\LMS\QC\Http\Transformers\V3\Client\ReviewTransformer;
 use App\Modules\LMS\QC\Http\Requests\V3\Client\ReviewStoreRequest;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ReviewController extends BaseClientAPIController
@@ -17,17 +16,6 @@ class ReviewController extends BaseClientAPIController
     public function __construct(ReviewRepository $repository, ReviewTransformer $transformer)
     {
         parent::__construct($repository, $transformer);
-    }
-
-    public function index(Request $request): JsonResponse
-    {
-        if ($request->filled('product_id')) {
-            $this->repository->whereHas('entity', fn ($query) => $query->where('product_id', $request->product_id));
-        }
-
-        $this->repository->where('status' , true);
-
-        return parent::index($request);
     }
 
     public function store(ReviewStoreRequest $request): JsonResponse

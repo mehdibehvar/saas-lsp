@@ -132,7 +132,7 @@ class ImportAPA extends Command
                                 'funnel_meta'  => json_encode(['source' => 'apa']),
                                 'city'         => $city->id,
                                 'meta'         => $data,
-                                'password'     => Hash::make($scooleCode),
+                                'password'     => $scooleCode,
                             ]
                         );
 
@@ -163,7 +163,7 @@ class ImportAPA extends Command
                             'gender'        => in_array(trim($data[$keyByNames['جنسیت (m,f)']]), ['m', 'f']) ? trim($data[$keyByNames['جنسیت (m,f)']]) : (trim($data[$keyByNames['جنسیت (m,f)']]) == 'دختر' ? 'f':'m'),
                             'city'          => $city->id,
                             'meta'          => $data,
-                            'password'      => Hash::make($nationalCode),
+                            'password'      => $nationalCode,
                         ]
                     );
 
@@ -175,7 +175,7 @@ class ImportAPA extends Command
                 if (strlen((string) $nationalCode) < 10) {
                     $nationalCode        = str_pad($nationalCode, 10, "0", STR_PAD_LEFT);
                     $tmpU->national_code = $nationalCode;
-                    $tmpU->password      = Hash::make($nationalCode);
+                    $tmpU->password      = $nationalCode;
                     $tmpU->save();
                 }
 

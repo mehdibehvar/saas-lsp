@@ -65,6 +65,7 @@ class EnrollmentController extends Controller
     public function getEnrollments(Request $request)
     {
         $enrollments = Enrollment::query()
+            ->has('entity')
             ->where('entity_type', (new Product())->getMorphClass())
             ->where('user_id', Auth::id())
             ->whereNull('refunded_at')
@@ -128,6 +129,7 @@ class EnrollmentController extends Controller
     public function start(int $id): \Illuminate\Http\JsonResponse
     {
         $enrollment = Enrollment::query()
+            ->has('entity')
             ->where('id', $id)
             ->where('user_id', Auth::id())
             ->firstOrFail();
@@ -141,6 +143,7 @@ class EnrollmentController extends Controller
     public function resume(int $id): \Illuminate\Http\JsonResponse
     {
         $enrollment = Enrollment::query()
+            ->has('entity')
             ->where('id', $id)
             ->where('user_id', Auth::id())
             ->firstOrFail();

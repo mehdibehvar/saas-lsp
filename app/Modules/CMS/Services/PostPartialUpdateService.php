@@ -49,6 +49,7 @@ class PostPartialUpdateService
         $this->post->persona_ids   = $this->partialDTO->getPersonaIds()   ?? $this->post->persona_ids;
         $this->post->vocabulary_en = $this->partialDTO->getVocabularyEn() ?? $this->post->vocabulary_en;
         $this->post->vocabulary_fa = $this->partialDTO->getVocabularyFa() ?? $this->post->vocabulary_fa;
+        $this->post->deadline      = $this->partialDTO->getDeadLine()     ?? $this->post->deadline;
         $this->post->save();
 
         $this->updateTerms($this->post);

@@ -29,6 +29,7 @@ class ManualDistributionRequest extends BaseRequest
             'owners.*'            => 'numeric|exists:users,id',
             'dispatcher_duration' => 'required|integer',
             'verify'              => 'required|in:on',
+            'pinned'              => 'nullable|in:on',
         ];
     }
 

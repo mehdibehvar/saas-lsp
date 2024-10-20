@@ -270,4 +270,9 @@ trait InteractsWithCoreMedia
     {
         return $this->mediaTmpFile;
     }
+
+    public function getOwnerId(): ?int
+    {
+        return null;
+    }
 }

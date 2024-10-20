@@ -40,6 +40,7 @@ class ReferTaskToSystem
         $this->createFollowup->execute($followupDTO);
 
         $task->owner_id = null;
+        $task->pinned = true;
         $task->save();
     }
 }

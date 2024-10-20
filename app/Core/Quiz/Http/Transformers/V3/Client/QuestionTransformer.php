@@ -19,10 +19,6 @@ class QuestionTransformer extends BaseTransformer
         'currentUserAnswer'
 	];
 
-    protected array $defaultIncludes = [
-        'media'
-    ];
-
     protected array $fieldsTransformer = [
         'question' => LongTextTransformer::class
     ];

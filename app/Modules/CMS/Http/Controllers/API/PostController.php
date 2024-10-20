@@ -72,18 +72,28 @@ class PostController extends Controller
         $postCommentService = new PostCommentService($post);
         $post->comments = $postCommentService->comments();
         $post->mainCategory = $post->mainCategory;
+
         $post->related_posts = RelatedEntity::query()
             ->where('entity_type', Post::class)
             ->where('entity_id', $post->id)
-            ->first()
-            ?->related_entities_objects['post'];
+            ->first();
 
-        $post->related_posts->each(function ($post) {
-             $post->thumbnail = MediaTransformUtility::handle($post, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
-             $post->mainCategory = $post->mainCategory;
-        });
+        if (null !== $post->related_posts) {
+            $post->related_posts = $post->related_posts->related_entities_objects['post'];
+            $post->related_posts?->each(function ($post) {
+                $post->thumbnail = MediaTransformUtility::handle($post, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
+                $post->mainCategory = $post->mainCategory;
+            });
+        }
 
         RelatedEntitiesService::update($post);
+
+        $postGalleries = MediaTransformUtility::handleMany($post, MediaCollectionEnum::GALLERY);
+        $postMedia = MediaTransformUtility::handleMany($post, MediaCollectionEnum::MEDIA);
+        $post->media_transformed = array_merge(
+            !is_array($postGalleries) ? $postGalleries->toArray() : $postGalleries,
+            !is_array($postMedia) ? $postMedia->toArray() : $postMedia
+        );
 
         return PostResource::make($post)
             ->additional(['success' => 'true', 'message' => '']);

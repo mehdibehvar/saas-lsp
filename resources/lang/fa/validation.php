@@ -242,6 +242,9 @@ return [
 
     'attributes' => [
         'name'                  => 'نام',
+        'name_en'               => 'عنوان انگلیسی',
+        'name_fa'               => 'عنوان انگلیسی',
+        'display_name'          => 'نام و نام خانوادگی',
         'username'              => 'نام کاربری',
         'email'                 => 'ایمیل',
         'first_name'            => 'نام',
@@ -573,5 +576,6 @@ return [
         'issue'                 => 'موضوع',
         'attachment'            => 'فایل ضمیمه',
         'next_followup_date'    => 'زمان پیگیری بعدی',
+        'full_name'    => 'نام',
     ],
 ];

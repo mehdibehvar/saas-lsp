@@ -32,7 +32,7 @@ class LastFollower implements OwnerSelectorStrategy
     ) {
     }
 
-    public function select(Task $task): User
+    public function select(Task $task): ?User
     {
         $ownerCandidates = $task->workflow
             ->ownerCandidates
@@ -51,12 +51,6 @@ class LastFollower implements OwnerSelectorStrategy
             ->first()
         ;
 
-        $owner = $followup?->task?->owner;
-
-        if (null === $owner) {
-            throw DispatchException::ownerNotFound();
-        }
-
-        return $owner;
+        return $followup?->task?->owner;
     }
 }

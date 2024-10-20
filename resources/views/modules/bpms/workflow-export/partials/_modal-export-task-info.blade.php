@@ -110,7 +110,7 @@
                             <input type="text" name="followup_end_date" class="datepicker datepicker-end sm" placeholder="تاریخ پایان">
                     </div>
                 </div>
-                
+
                 <div class="footer col-12 me-auto d-flex align-items-center">
                     <div class="text-primary gray p-2">
                         <span class="update-target tasks-number">0</span>

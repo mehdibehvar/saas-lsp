@@ -110,7 +110,7 @@ class AppServiceProvider extends ServiceProvider
         $trans->addResource('array', require base_path('resources/lang/fa/carbon.php'), 'fa');
         $trans->setLocale('fa');
 
-        $this->app->singleton(CollectCacheModel::class, static function ($app) {
+        $this->app->singleton(CollectCacheModel::class, function ($app) {
             return CollectCacheModel::getInstance();
         });
         $this->listenEloquentEvent();

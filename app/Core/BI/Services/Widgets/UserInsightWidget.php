@@ -20,6 +20,7 @@ class UserInsightWidget extends BaseWidget
     public function card(): Card
     {
         $enrollmentCount = Enrollment::query()
+            ->has('entity')
             ->where('user_id', '=', $this->user->id)
             ->count();
         $topicCount = Topic::query()

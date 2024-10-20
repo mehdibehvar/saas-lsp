@@ -109,8 +109,10 @@ class QuestionService
         }
 
         $correctedAnswer = $this->getCorrectedAnswer($question);
+        ksort($correctedAnswer);
+        ksort($answer);
 
-        return empty(array_diff($correctedAnswer, $answer));
+        return json_encode($correctedAnswer) === json_encode($answer);
     }
 
     private function getCorrectedAnswer(Question $question): ?array

@@ -1,22 +1,35 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Entities;
 
 use App\Core\User\Enums\UsermetaType;
-use Carbon\Carbon;
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * @property-read int $id
- * @property int $user_id
+ * @property int    $id
+ * @property int    $user_id
  * @property string $meta_key
  * @property string $meta_value
- *
  * @property Carbon $created_at
  * @property Carbon $updated_at
- *
- * @property-read User $user
+ * @property User   $user
  */
 class UserSetting extends BaseModel
 {
@@ -27,13 +40,15 @@ class UserSetting extends BaseModel
     protected $hidden = ['type'];
 
     protected $attributes = [
-        'type' => UsermetaType::Settings
+        'type' => UsermetaType::Settings,
     ];
 
     // Set default where condition for type column.
-    public function newQuery(){
+    public function newQuery()
+    {
         return parent::newQuery()
-            ->where('type', '=', UsermetaType::Settings);
+            ->where('type', '=', UsermetaType::Settings)
+        ;
     }
 
     public function user(): BelongsTo

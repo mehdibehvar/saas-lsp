@@ -51,6 +51,8 @@ class PostUpdatePartialDTO
 
     private ?string $vocabularyFa;
 
+    private ?string $deadLine;
+
     private ?int $mainCategory;
 
     private ?PostStatus $status;
@@ -72,6 +74,7 @@ class PostUpdatePartialDTO
         $self->mainCategory = OrNull::intOrNull($request->get('main_category'));
         $self->status       = $request->has('status') ? PostStatus::tryFrom($request->get('status')) : null;
         $self->personaIds   = $request->get('persona_ids');
+        $self->deadLine     = $request->get('deadline');
 
         return $self;
     }
@@ -248,6 +251,16 @@ class PostUpdatePartialDTO
     public function setVocabularyFa(string $vocabularyFa): void
     {
         $this->vocabularyFa = $vocabularyFa;
+    }
+
+    public function getDeadLine(): ?string
+    {
+        return $this->deadLine;
+    }
+
+    public function setDeadLine(string $deadLine): void
+    {
+        $this->deadLine = $deadLine;
     }
 
     public function isTypePodcastOrVideo(): bool

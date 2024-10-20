@@ -32,7 +32,7 @@ class LeastLead implements OwnerSelectorStrategy
     ) {
     }
 
-    public function select(Task $task): User
+    public function select(Task $task): ?User
     {
         $ownerCandidates = $task->workflow
             ->ownerCandidates
@@ -40,14 +40,11 @@ class LeastLead implements OwnerSelectorStrategy
             ->toArray()
         ;
         $owners = $this->ownerRepository
+            ->newQuery()
             ->pushCriteria(resolve(JustOwnerCandidates::class, compact('ownerCandidates')))
             ->pushCriteria(resolve(WithLeadTasksCount::class))
             ->get(['id', 'display_name'])
         ;
-
-        if ($owners->isEmpty()) {
-            throw DispatchException::ownerNotFound();
-        }
 
         return $owners
             ->sortBy('lead_tasks_count')

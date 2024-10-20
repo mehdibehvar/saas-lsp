@@ -1,5 +1,5 @@
 <v-uploader :simple-uploader="true" :has-preview="true" entity-type="{{ $entityType }}"
-            entity-id="{{ $entityId }}" thumb-class="full-width" uploader-text="{{ $name }}">
+            entity-id="{{ $entityId }}" thumb-class="full-width" uploader-text="{{ $name }}" collection-name="image">
 </v-uploader>
 
 @if($fileUrl)

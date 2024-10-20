@@ -17,234 +17,188 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Contracts;
 
-use App\Core\Authentication\Entities\TemporaryCode;
-use App\Core\Authentication\Utilities\OTPSender;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\User\Entities\User;
+use App\Core\User\Events\UserRegistered;
+use App\Core\User\Services\AccessTokenService;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Types\Authed;
+use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthToken;
-use App\Modules\HR\Shared\DTOs\EmployeeDTO;
+use App\Core\User\Services\OTPService\OTPService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
+use Illuminate\Contracts\Auth\Guard;
+use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Route;
 
 abstract class AuthProviderAbstract
 {
-    public const INVALID_OTP_MSG = 'کد یکبارمصرفی که وارد کردید اشتباه است. کد جدید گرفته و مجدد تلاش کنید.';
-
-    public const WELLCOME_MSG = 'سلام. خیلی خوش آمدید...';
-
-    protected $auther;
+    protected Guard|StatefulGuard $author;
 
     public function __construct(
-        protected string $uniqueKey
+        protected string $uniqueKey,
+        protected AccessTokenService $accessToken,
+        protected OTPService $otpService,
+        protected Request $request,
     ) {
-        $this->auther = Auth::guard(AuthConfig::$authGuard);
+        $this->author = Auth::guard(AuthConfig::$authGuard);
     }
 
     public function findUser(string $input): ?User
     {
         return User::query()
-            ->where('mobile', $input)
-            ->orWhere('email', $input)
-            ->orWhere('username', $input)
-            ->orWhere('national_code', $input)
+            ->where(static function (Builder $query) use ($input): void {
+                $query
+                    ->where('mobile', $input)
+                    ->orWhere('email', $input)
+                    ->orWhere('username', $input)
+                    ->orWhere('national_code', $input)
+                ;
+            })
             ->first()
         ;
     }
 
     public function logout(?string $token = null): bool
     {
-        $userStatus = $this->getUserAuthStatus();
-        if (!$userStatus['isLogin']) {
+        if (!$this->author->check()) {
             return false;
         }
 
         if (null !== $token) {
-            $this->auther->user()->withAccessToken($token);
-
-            return true;
+            $this->accessToken->withAccessToken(
+                $this->author->user(),
+                $token
+            );
         }
 
-        // delete all tokens, essentially logging the user out
-        $this->auther->user()->tokens()->delete();
-        if ($userStatus['hasSession'] && request()->session()) {
-            request()->session()->invalidate();
-        }
-
-        return true;
+        // logout current access token
+        return $this->accessToken->logout(
+            $this->author->user()
+        );
     }
 
-    public function changePassword(User $user, string $pass, string $newPass): Authed
-    {
-        $resp = new Authed();
-
-        $otpCheck = $this->checkOTPCode($pass);
-        if (!$otpCheck) {
-            $resp->message = self::INVALID_OTP_MSG;
-
-            return $resp;
-        }
-
-        $user->password = Hash::make($newPass);
-        $user->save();
-
-        $this->userVerifications($user);
-
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = 'رمز عبور شما با موفقیت ثبت شد.';
-
-        return $resp;
-    }
-
-    public function resetPassword(User $user, string $code, string $pass, string $repeatPass): Authed
-    {
-        $resp = new Authed();
-
-        $otpCheck = $this->checkOTPCode($code);
-        if (!$otpCheck) {
-            $resp->message = self::INVALID_OTP_MSG;
-
-            return $resp;
+    public function resetPassword(
+        User $user,
+        string $code,
+        string $pass,
+        string $repeatPass
+    ): Authed {
+        if (false === $this->otpService->check($this->uniqueKey, $code)) {
+            return $this->failedResponse(
+                trans('user::error-messages.invalid_otp_message')
+            );
         }
 
         if ($pass !== $repeatPass) {
-            $resp->message = 'رمز عبور جدید و تکرار آن یکسان نیستند. مجدد وارد کنید.';
-
-            return $resp;
+            return $this->failedResponse(
+                trans('user::error-messages.invalid_reset_password')
+            );
         }
 
-        $user->password = Hash::make($pass);
+        $this->changeUserPassword($user, $pass);
+        $this->userVerifications($user);
         $user->save();
 
-        $this->userVerifications($user);
-
-        $resp->user    = $user;
-        $resp->token   = $this->loginUser($user);
-        $resp->success = true;
-        $resp->message = 'رمز عبور شما با موفقیت تغییر کرد. خوش آمدید';
-
-        return $resp;
+        return $this->successResponse(
+            $user,
+            trans('user::success-messages.password_reset')
+        );
     }
 
-    public function sendCode(NotificationChannel $notifType, ?User $user = null): void
+    public function sendCode(?User $user = null): void
     {
-        $code = $this->generateOTP($notifType, $user);
-        OTPSender::send($code, $this->uniqueKey);
+        $this->otpService->send($this->uniqueKey, $user);
     }
 
-    protected function userUniqueKey(User $user): string
+    public function register(User $newUser): Authed
     {
-        return trim((string) $user->email) .
-        trim((string) $user->mobile) .
-        trim((string) $user->username) .
-        trim((string) $user->national_code);
-    }
-
-    protected function getUserAuthStatus(): array
-    {
-        $status = [
-            'isLogin'    => true,
-            'hasSession' => false,
-        ];
-
-        if (\in_array('web', Route::current()->gatherMiddleware(), true)) {
-            $status['hasSession'] = true;
+        $user = $this->findUser($this->uniqueKey);
+        if (null !== $user) {
+            return $this->failedResponse(
+                trans('user::error-messages.duplicate_register')
+            );
         }
 
-        if (null === $this->auther->user()) {
-            $status['isLogin'] = false;
-        }
+        $newUser->save();
+        $user = $newUser;
+        event(new UserRegistered($user));
+        $this->assignPositionPermissions($user);
 
-        return $status;
+        return $this->successResponse($user, null, true);
+    }
+
+    protected function changeUserPassword(User $user, string $newPass): void
+    {
+        $user->password = $newPass;
     }
 
     protected function loginUser(User $user): AuthToken
     {
-        $token     = $user->createToken(config('sanctum.token_name'));
-        $authToken = new AuthToken();
-        Auth::login($user);
-
-        $authToken->token = $token->plainTextToken;
-        $authToken->type  = 'Brearer';
-
-        return $authToken;
-    }
-
-    protected function startCookieManually(): void
-    {
-        $cookieVarName     = request()->session()->getName();
-        $sessionID         = request()->session()->getId();
-        $sessionExpiration = config('session.lifetime') * 60;
-        $cookiePath        = config('session.path');
-        $cookieDomain      = config('session.domain') ?? '';
-
-        setcookie($cookieVarName, $sessionID, time() + $sessionExpiration, $cookiePath, $cookieDomain);
-    }
-
-    protected function generateOTP(NotificationChannel $notifType, ?User $user = null): TemporaryCode
-    {
-        $type = match ($notifType) {
-            NotificationChannel::EMAIL => 'email',
-            NotificationChannel::SMS   => 'mobile',
-            default                    => (is_valid_national_code($this->uniqueKey) ? 'national_code' : 'username')
-        };
-
-        $codeLen = setting('_env_sms_verification_code_length', 6);
-        $code    = '';
-        for ($i = 0; $i < $codeLen; ++$i) {
-            $code .= (string) random_int(0, 9);
+        $loginLimitationCount = $this->accessToken->getLoginLimitationCount();
+        if ($this->accessToken->isLoginLimitExceeded(
+            $user,
+            $loginLimitationCount,
+            $this->request->get('fingerprint')
+        )) {
+            throw new AuthException(
+                trans(
+                    'user::error-messages.login_limit_exceeded',
+                    compact('loginLimitationCount')
+                )
+            );
         }
 
-        return TemporaryCode::query()->updateOrCreate([
-            'type'    => $type,
-            'value'   => $this->uniqueKey,
-            'user_id' => $user->id ?? null,
-        ], [
-            'code'       => $code,
-            'expires_at' => now()->addMinutes(2),
-        ]);
+        $token = $user->createToken(
+            config('sanctum.token_name'),
+            $this->request->ip(),
+            $this->request->get('fingerprint'),
+            $this->request->header('user-agent'),
+        );
+
+        Auth::login($user);
+        $this->updateLastLoginUser($user);
+        $user->save();
+
+        return new AuthToken(
+            token: $token->plainTextToken,
+            type : 'Brearer'
+        );
     }
 
-    protected function checkOTPCode(string $pass): bool
+    protected function userVerifications(User $user): User
     {
-        return TemporaryCode::query()
-            ->where('value', '=', $this->uniqueKey)
-            ->where('type', '=', AuthUtilities::keyType($this->uniqueKey))
-            ->where('code', '=', $pass)
-            ->where('expires_at', '>', now())
-            ->exists()
-        ;
-    }
+        switch (AuthUtilities::keyType($this->uniqueKey)) {
+            case 'mobile':
+                if (!$user->mobile_verified) {
+                    $user = $user->verifyMobile();
+                }
 
-    protected function userVerifications(User &$user): User
-    {
-        $type = AuthUtilities::keyType($this->uniqueKey);
-        if ('mobile' === $type && !$user->mobile_verified) {
-            $user = $user->verifyMobile();
-            $user->save();
-        } elseif ('email' === $type && !$user->email_verified) {
-            $user = $user->verifyEmail();
-            $user->save();
+                break;
+
+            case 'email':
+                if (!$user->email_verified) {
+                    $user = $user->verifyEmail();
+                }
+
+                break;
         }
 
         return $user;
     }
 
-    // TODO: refactor after ReDevelop! postion and permission system
-    protected function assignPositionPermisions(User $user): self
+    // TODO: refactor after ReDevelop! position and permission system
+    protected function assignPositionPermissions(User $user): self
     {
         // TODO: this module must not lock to Employee! AND HR
         $defaultPosition = Position::query()
-            ->where('name_en', 'user') // TODO: hardcode position name!
+            ->where('name_en', '=', 'user') // TODO: hardcode position name!
             ->first()
         ;
 
@@ -267,5 +221,73 @@ abstract class AuthProviderAbstract
         (new EmployeeService($user))->assignPermissions($defaultPosition->id);
 
         return $this;
+    }
+
+    protected function registerUser(
+        ?string $password = null
+    ): User {
+        $user = new User();
+
+        $keyType          = AuthUtilities::keyType($this->uniqueKey);
+        $user->{$keyType} = $this->uniqueKey;
+
+        if (null !== $password) {
+            $user->password = $password;
+        }
+
+        $user->save();
+
+        event(new UserRegistered($user));
+
+        return $user;
+    }
+
+    protected function successResponse(
+        User $user,
+        ?string $message = null,
+        bool $isRegistered = false,
+    ): Authed {
+        $message ??= trans('user::success-messages.welcome_message');
+        $response       = new Authed();
+        $response->user = $user;
+
+        try {
+            $response->token = $this->loginUser($user);
+        } catch (AuthException $exception) {
+            return $this->failedResponse($exception->getMessage());
+        }
+        $response->success      = true;
+        $response->message      = $message;
+        $response->isRegistered = $isRegistered;
+
+        return $response;
+    }
+
+    protected function changePasswordResponse(User $user): Authed
+    {
+        $response        = new Authed();
+        $response->user  = $user;
+        $response->token = new AuthToken(
+            token: AuthUtilities::getBearerToken(),
+            type : 'Brearer'
+        );
+        $response->success = true;
+        $response->message = trans('user::success-messages.password_changed');
+
+        return $response;
+    }
+
+    protected function failedResponse(string $message): Authed
+    {
+        $response          = new Authed();
+        $response->message = $message;
+        $response->success = false;
+
+        return $response;
+    }
+
+    private function updateLastLoginUser(User $user): void
+    {
+        $user->last_login_at = now();
     }
 }

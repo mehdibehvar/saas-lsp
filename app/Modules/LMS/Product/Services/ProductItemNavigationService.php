@@ -33,7 +33,8 @@ class ProductItemNavigationService
 
     public function firstChapterOfProduct(Product $product, ?User $user = null): ?ProductItem
     {
-        $item = $product->items()
+        $item = ProductItem::query()
+            ->where('product_id', $product->id)
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderBy('order')
@@ -45,7 +46,8 @@ class ProductItemNavigationService
 
     public function lastChapterOfProduct(Product $product, ?User $user = null): ?ProductItem
     {
-        $item = $product->items()
+        $item = ProductItem::query()
+            ->where('product_id', $product->id)
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
             ->orderByDesc('order')
@@ -57,7 +59,8 @@ class ProductItemNavigationService
 
     public function firstCourseOfChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        $item = $chapter->items()
+        $item = ProductItem::query()
+            ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderBy('order')
@@ -69,7 +72,8 @@ class ProductItemNavigationService
 
     public function lastCourseOfChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        $item = $chapter->items()
+        $item = ProductItem::query()
+            ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->orderByDesc('order')
@@ -81,7 +85,8 @@ class ProductItemNavigationService
 
     public function nextChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        $item = $chapter->product->items()
+        $item = ProductItem::query()
+            ->where('product_id', $chapter->product_id)
             ->has('publishedItems')
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
@@ -95,7 +100,8 @@ class ProductItemNavigationService
 
     public function prevChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
-        $item = $chapter->product->items()
+        $item = ProductItem::query()
+            ->where('product_id', $chapter->product_id)
             ->has('publishedItems')
             ->whereNotNull('published_at')
             ->where('type', ProductItemType::Chapter)
@@ -153,7 +159,8 @@ class ProductItemNavigationService
 
     public function nextCourseOfChapter(ProductItem $chapter, int $orderId, ?User $user = null): ?ProductItem
     {
-        $item = $chapter->items()
+        $item = ProductItem::query()
+            ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '>', $orderId)
@@ -166,7 +173,8 @@ class ProductItemNavigationService
 
     public function prevCourseOfChapter(ProductItem $chapter, int $orderId, ?User $user = null): ?ProductItem
     {
-        $item = $chapter->items()
+        $item = ProductItem::query()
+            ->where('parent_id', $chapter->id)
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
             ->where('order', '<', $orderId)
@@ -179,7 +187,8 @@ class ProductItemNavigationService
 
     public function resumeCourse(Enrollment $enrollment, User $user, EnrollmentLogType $type = EnrollmentLogType::Completed): ?ProductItem
     {
-        $course = $enrollment->entity->items()
+        $course = ProductItem::query()
+            ->where('product_id', $enrollment->entity_id)
             ->select('lms_product_items.*')
             ->whereNotNull('published_at')
             ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
@@ -206,6 +215,28 @@ class ProductItemNavigationService
         }
 
         return $this->nextCourse($course, $user, true);
+    }
+
+    public function next(ProductItem $item, ?User $user = null): ?ProductItem
+    {
+        if (ProductItemType::Chapter === $item->type) {
+            $chapter = $this->nextChapter($item, $user);
+
+            return $chapter ? $this->nextCourseOfChapter($chapter, $item->order, $user) : null;
+        }
+
+        return $this->nextCourse($item, $user);
+    }
+
+    public function prev(ProductItem $item, ?User $user = null): ?ProductItem
+    {
+        if (ProductItemType::Chapter === $item->type) {
+            $chapter = $this->prevChapter($item, $user);
+
+            return $chapter ? $this->prevCourseOfChapter($chapter, $item->order, $user) : null;
+        }
+
+        return $this->prevCourse($item, $user);
     }
 
     private function addIsLocked(?ProductItem $item = null, ?User $user = null): ?ProductItem

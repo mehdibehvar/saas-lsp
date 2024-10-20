@@ -1,5 +1,4 @@
 import { Utils } from './utils.js';
-import Attachment from './attachment.js';
 import { request } from './utilities/httpClient/httpClient.js';
 import { checkVThree } from './utils/consts.js';
 import { handleSubmitForm } from './vthree-ajax-form.js';
@@ -8,86 +7,25 @@ class AjaxForm {
   constructor(form) {
     this.form = form;
     this.afterSuccessAction = form.attr('data-after-success');
-    this.beforeFilesUploadHandler = null;
-    this.afterFilesUploadHandler = null;
     this.onSuccessHandler = null;
     this.onErrorHandler = null;
-    this.onFailedFileUploadHandler = null;
   }
 
   async submit() {
     try {
       this.reset();
-      this.beforeFilesUploadHandler();
-
-      const uploadedFiles = await this.uploadFiles().catch((error) =>
-        this.onFailedFileUploadHandler(error),
-      );
-
-      this.afterFilesUploadHandler();
-      await this.submitToServer(uploadedFiles);
+      await this.submitToServer();
     } catch (error) {
       console.error('An error occurred during submission:', error);
     }
   }
 
-  selectedFiles() {
-    const matchedFiles = this.form.find(
-      'input[type="file"]:not([upload="false"])',
-    );
-    const files = {};
-    Object.keys(matchedFiles).forEach(function (key) {
-      if (!isNaN(parseInt(key))) {
-        const inputFiles = matchedFiles[key].files;
-        if (inputFiles.length > 0) {
-          files[matchedFiles[key].name] = matchedFiles[key].files[0];
-        }
-      }
-    });
-    return files;
-  }
-
   reset() {}
 
-  async uploadFiles() {
-    const _this = this;
-    const files = this.selectedFiles();
-    if (Object.keys(files).length === 0) {
-      return Promise.all([]);
-    }
-    return Promise.all(
-      Object.keys(files).map(function (fileName) {
-        return new Promise(function (resolve, reject) {
-          const attachment = new Attachment(_this.form, fileName);
-          attachment.onSuccess(function (response) {
-            toast(response.data.data.message);
-            resolve({
-              name: fileName,
-              response: JSON.stringify(response.data.data),
-            });
-          });
-          attachment.onError(function (response) {
-            reject({
-              name: fileName,
-              response: JSON.stringify(response.data),
-            });
-          });
-          attachment.upload(files[fileName]);
-        });
-      }),
-    );
-  }
-
-  async submitToServer(files) {
+  async submitToServer() {
     const formPayload = new FormData(this.form[0]);
-    if (files === undefined) {
-      return;
-    }
-    Object.values(files).forEach(function (file) {
-      if (formPayload.has(file.name)) {
-        formPayload.set(file.name, file.response);
-      }
-    });
+    const submitBtn = this.form.find('button:not([type=button]),[type=submit]');
+
     try {
       const method = this.form.attr('method');
       const url = this.form.attr('action');
@@ -98,13 +36,17 @@ class AjaxForm {
       ) {
         headers = { 'Content-Type': 'multipart/form-data' };
       }
+      submitBtn.addClass('spinner-left');
       const response = await request(method, url, formPayload, {
         headers: headers,
       });
-      if (response.status) {
+
+      if ((response.status && (response.status === true || response.status === 200)) || response?.data?.success === true) {
         this.onSuccessHandler(response);
+        submitBtn.removeClass('spinner-left');
       } else {
         this.onErrorHandler(response);
+        submitBtn.removeClass('spinner-left');
       }
     } catch (error) {
       console.log(error);
@@ -119,17 +61,6 @@ class AjaxForm {
     this.onErrorHandler = callback;
   }
 
-  onFailedFileUpload(callback) {
-    this.onFailedFileUploadHandler = callback;
-  }
-
-  beforeFilesUpload(callback) {
-    this.beforeFilesUploadHandler = callback;
-  }
-
-  afterFileUpload(callback) {
-    this.afterFilesUploadHandler = callback;
-  }
 }
 
 $(function () {

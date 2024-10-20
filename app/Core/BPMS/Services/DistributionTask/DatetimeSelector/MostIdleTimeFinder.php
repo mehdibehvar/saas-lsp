@@ -133,6 +133,7 @@ class MostIdleTimeFinder
     private function getOwnerTasks(User $owner, DateRange $dateRange): mixed
     {
         return $this->taskRepository
+            ->newQuery()
             ->pushCriteria(
                 resolve(OwnerTasksOnDateRange::class, compact('owner', 'dateRange'))
             )

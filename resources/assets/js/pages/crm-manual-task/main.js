@@ -14,6 +14,26 @@ function updateTaskIds(_this) {
     }
 }
 
+function beforeDispatch(response) {
+    let form = response.tag;
+
+    form.find('button[type=submit]')
+        .addClass('spinner-left success')
+        .attr('disabled', 'disabled')
+        .text('در حال توزیع ...');
+    form.find('button[type=submit] > i')
+        .remove();
+}
+
+function afterFailedDispatch(response) {
+    let form = response.tag;
+
+    form.find('button[type=submit]')
+        .removeClass('spinner-left').removeClass('success')
+        .attr('disabled', false)
+        .text('توزیع');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTable();
 
@@ -42,5 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $(document).on('keyup', '#tr-search-input', function () {
       updateTaskIds($('#task-table tr:first-of-type input[name=tasks]'));
-  })
+  });
+
+  $(document).on('click', '.alert .close', function () {
+      $(this).closest('.alert').remove();
+  });
 });
+
+window.beforeDispatch = beforeDispatch;
+window.afterFailedDispatch = afterFailedDispatch;

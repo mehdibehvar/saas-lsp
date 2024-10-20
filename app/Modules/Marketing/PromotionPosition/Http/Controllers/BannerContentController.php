@@ -17,16 +17,22 @@ declare(strict_types = 1);
 
 namespace App\Modules\Marketing\PromotionPosition\Http\Controllers;
 
-use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
 use App\Modules\Marketing\PromotionPosition\Entities\PromotionPosition;
-use App\Modules\Marketing\PromotionPosition\Validators\CreateOrUpdateBannerContentValidator;
+use App\Modules\Marketing\PromotionPosition\Services\BannerContentService;
 use Illuminate\Http\Request;
 
 class BannerContentController
 {
+    protected BannerContentService $bannerContentService;
+
+    public function __construct(BannerContentService $bannerContentService)
+    {
+        $this->bannerContentService = $bannerContentService;
+    }
+
     public function list(PromotionPosition $promotionPosition, Request $request)
     {
         $pageSize = $request->get('p', config('pagination.default_per_page'));
@@ -52,35 +58,13 @@ class BannerContentController
 
     public function save(Request $request)
     {
-        $storeBannerContentValidator = CreateOrUpdateBannerContentValidator::validateOrFail($request->all());
-        if ($request->filled('banner_content_id')) {
-            $bannerContent = BannerContent::find($request->get('banner_content_id'));
-            $bannerContent->update($storeBannerContentValidator->validated());
-        } else {
-            $bannerContent = BannerContent::create($storeBannerContentValidator->validated());
-        }
+        try {
+            $this->bannerContentService->handleSave($request);
 
-        $imageMobileData = json_decode($storeBannerContentValidator->get('mobile_image'), true);
-        if ($imageMobileData) {
-            $imageMobileData['entity_type']  = 'marketing_banner_contents';
-            $imageMobileData['entity_id']    = $bannerContent->getKey();
-            $imageMobile                     = Attachment::createOrUpdate($imageMobileData, $bannerContent->title);
-            $bannerContent->mobile_image_url = $imageMobile->url ?? null;
-            $bannerContent->mobileImage()->associate($imageMobile);
-            $bannerContent->save();
+            return JsonResponse::success('بنر با موفقیت ذخیره شد.');
+        } catch (\Exception $e) {
+            return JsonResponse::error($e->getMessage());
         }
-
-        $imageDesktopData = json_decode($storeBannerContentValidator->get('desktop_image'), true);
-        if ($imageDesktopData) {
-            $imageDesktopData['entity_type']  = 'marketing_banner_contents';
-            $imageDesktopData['entity_id']    = $bannerContent->getKey();
-            $imageDesktop                     = Attachment::createOrUpdate($imageDesktopData, $bannerContent->title);
-            $bannerContent->desktop_image_url = $imageDesktop->url ?? null;
-            $bannerContent->desktopImage()->associate($imageDesktop);
-            $bannerContent->save();
-        }
-
-        return JsonResponse::success('بنر با موفقیت ذخیره شد.');
     }
 
     public function delete(PromotionPosition $promotionPosition, BannerContent $bannerContent)

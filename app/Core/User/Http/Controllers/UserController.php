@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Core\User\Http\Controllers;
 
@@ -36,7 +49,7 @@ class UserController extends Controller
     public function list(Request $request)
     {
         $paginatePerPage = $request->get('paginate_per_page') ?? config('pagination.default_per_page');
-        $users = (new UsersFilter())
+        $users           = (new UsersFilter())
             ->with([
                 'employee',
                 'employee.position',
@@ -49,7 +62,8 @@ class UserController extends Controller
             ->orderByDesc('created_at')
             ->role($request->get('role'))
             ->search($request->get('s'))
-            ->paginate($paginatePerPage);
+            ->paginate($paginatePerPage)
+        ;
 
         $positions = Position::all();
 
@@ -66,18 +80,19 @@ class UserController extends Controller
         $data = User::query()
             ->with('media')
             ->search($searchKey)
-            ->select(['id', 'display_name', 'mobile', 'email'])
+            ->select(['id', 'avatar_url', 'display_name', 'mobile', 'email'])
             ->paginate((int) $request->get('p', config('pagination.default_per_page')))
             ->each(function (User $user) {
                 $user->avatar_image_url = $user->avatar_image_url;
-            });
+            })
+        ;
 
         return JsonResponse::success('', compact('data'));
     }
 
     public function create(Request $request, Employee $employee)
     {
-        ['data' => $data, 'password' => $password, 'validator' => $validator] = $this->userService->validateCreateRequest($request->all());
+        list('data' => $data, 'password' => $password, 'validator' => $validator) = $this->userService->validateCreateRequest($request->all());
 
         $createdUser = $this->userService->createUser($data, $validator);
         $this->userService->assignMediaToUser($validator, $createdUser);
@@ -121,7 +136,8 @@ class UserController extends Controller
     {
         $availablePositions = Position::query()
             ->whereIn('name_en', ['user', 'employee'])
-            ->get();
+            ->get()
+        ;
 
         return WebResponse::view(
             'modules.core.user.import-form',
@@ -133,10 +149,11 @@ class UserController extends Controller
     {
         ImportCsvValidator::validateOrFail($request->all());
         $importUserService = ImportUserService::make($request->all());
-        $users = $importUserService->getUsers();
-        $position = Position::query()
+        $users             = $importUserService->getUsers();
+        $position          = Position::query()
             ->where('name_en', $request->get('position') ?? 'user')
-            ->firstOrFail();
+            ->firstOrFail()
+        ;
         foreach ($users as $user) {
             CompleteImportUsers::dispatch($user, $position);
         }
@@ -145,7 +162,7 @@ class UserController extends Controller
             ->route('core.user.import')
             ->with(
                 'message',
-                sprintf('%s کاربر با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', \count($users))
+                \sprintf('%s کاربر با موفقیت در صف ایمپورت قرار گرفت و به زودی ایمپورت میشوند.', \count($users))
             );
     }
 }

@@ -67,8 +67,9 @@ class TopicRichCollector extends RichCollector
             ->find($data['id']);
 
         foreach ($validator->get('with') as $withItem) {
-            if (in_array($withItem, ['resolver', 'lastReplier', 'creator'])) {
-                $topic->{$withItem}->avatar = MediaTransformUtility::handle($topic->{$withItem}, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
+            if (in_array($withItem, ['resolver', 'lastReplier', 'creator']) && $topic->relationLoaded($withItem) && isset($topic->{$withItem})) {
+                $loaded = $topic->{$withItem};
+                $loaded->avatar = MediaTransformUtility::handle($loaded, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
             }
         }
 

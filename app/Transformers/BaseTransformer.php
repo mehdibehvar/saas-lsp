@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -123,12 +123,12 @@ class BaseTransformer extends TransformerAbstract
      *
      * @return array
      */
-    public function transform($model): null | array | Collection
+    public function transform($model): null|array|Collection
     {
         $data = $model;
         if ($model instanceof Model) {
             // single model without relations
-            $data = $model->attributesToArray();
+            $data = array_merge($model->attributesToArray(), $model->relationsToArray());
             $data = $this->ignoreBlackList($data);
 
             foreach ($data as $name => $value) {
@@ -193,7 +193,7 @@ class BaseTransformer extends TransformerAbstract
         return $this->defaultWithCounts;
     }
 
-    public function pushKeyValue(string $key, mixed $value, self $transformer = null): self
+    public function pushKeyValue(string $key, mixed $value, ?self $transformer = null): self
     {
         if (($value instanceof Model || $value instanceof \Illuminate\Database\Eloquent\Collection) && !$transformer) {
             throw new \Exception('transformer must passed.');

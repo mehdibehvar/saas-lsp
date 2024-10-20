@@ -19,7 +19,6 @@ class QuestionFactory extends Factory
             'quiz_id' => 0,
             'group' => null,
             'question' => $faker_fa->realText(rand(150, 350)),
-            'media' => $this->faker->imageUrl(),
             'answer_description' => $faker_fa->realText(rand(50, 200)),
             'max_point' => rand(1, 10),
             'is_survey' => rand(0, 1),

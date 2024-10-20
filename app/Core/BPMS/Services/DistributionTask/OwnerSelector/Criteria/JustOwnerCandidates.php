@@ -30,6 +30,7 @@ class JustOwnerCandidates implements CriteriaInterface
     public function apply($model, RepositoryInterface $repository)
     {
         return $model
+            ->select(['id', 'display_name'])
             ->whereIn('id', $this->ownerCandidates)
         ;
     }

@@ -25,6 +25,7 @@ use App\Core\BPMS\Repositories\WorkflowStateRepository;
 use App\Core\BPMS\Services\CreateFollowup;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class UpdateTaskOwner
@@ -66,11 +67,16 @@ class UpdateTaskOwner
         Carbon $nextFollowupDate
     ): void {
         $state = $this->getState($task);
-        $task->state_id               = $state->id       ?? $task->state_id;
-        $task->current_state_position = $state->position ?? $task->current_state_position;
-        $task->owner_id               = $owner->id;
-        $task->next_followup_date     = $nextFollowupDate;
-        $task->save();
+        // Lock the task for updating
+        DB::transaction(function () use ($task, $owner, $nextFollowupDate, $state) {
+            $task = Task::query()->where('id', '=', $task->id)->lockForUpdate()->first();
+
+            $task->state_id               = $state->id       ?? $task->state_id;
+            $task->current_state_position = $state->position ?? $task->current_state_position;
+            $task->owner_id               = $owner->id;
+            $task->next_followup_date     = $nextFollowupDate;
+            $task->save();
+        });
     }
 
     private function preferredTimeToCallMessage(Task $task): string

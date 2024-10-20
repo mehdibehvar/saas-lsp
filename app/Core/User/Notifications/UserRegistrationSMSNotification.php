@@ -25,11 +25,15 @@ class UserRegistrationSMSNotification extends Notification implements ShouldQueu
 {
     use Queueable;
 
-    public function __construct(public string $mobile, public string $password) {}
+    public function __construct(
+        public string $mobile,
+        public string $password
+    ) {
+    }
 
     public function via($notifiable)
     {
-        return [SmsCh::class];
+        return ['sms'];
     }
 
     public function toSms($notifiable)
@@ -37,7 +41,7 @@ class UserRegistrationSMSNotification extends Notification implements ShouldQueu
         return [
             'type'    => 'message',
             'to'      => [$notifiable->mobile],
-            'message' => sprintf('شما با شماره موبایل %s و رمز عبور %s ثبت نام شده اید', $this->mobile, $this->password),
+            'message' => \sprintf('شما با شماره موبایل %s و رمز عبور %s ثبت نام شده اید', $this->mobile, $this->password),
         ];
     }
 }

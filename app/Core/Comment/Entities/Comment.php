@@ -1,23 +1,47 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Comment\Entities;
 
+use App\Core\Comment\Database\Factories\CommentFactory;
+use App\Core\General\Utilities\DateTime;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Core\General\Utilities\DateTime;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Core\Comment\Database\Factories\CommentFactory;
 
 class Comment extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
+
+    public array $protectedFields = [
+        'author_email',
+        'author_name',
+    ];
 
     protected $table = 'core_comments';
+
     protected $perPage = 20;
+
     protected $guarded = [];
+
     protected $fillable = [
         'entity_id',
         'entity_type',
@@ -29,22 +53,12 @@ class Comment extends BaseModel
         'meta',
         'status',
         'parent_id',
-        'ip'
+        'ip',
     ];
 
     protected $casts = [
-        'meta' => 'array'
+        'meta' => 'array',
     ];
-
-    public array $protectedFields = [
-        'author_email',
-        'author_name',
-    ];
-
-    protected static function newFactory()
-    {
-        return CommentFactory::new();
-    }
 
     public function commentable(): MorphTo
     {
@@ -56,7 +70,7 @@ class Comment extends BaseModel
         return $this->belongsTo(User::class, 'author_id');
     }
 
-    public function getRateAttribute()
+    public function getRateAttribute(): ?int
     {
         return $this->meta['rate'] ?? null;
     }
@@ -64,6 +78,7 @@ class Comment extends BaseModel
     public function getProfileImageAttribute()
     {
         $hash = md5(strtolower($this->attributes['author_email']));
+
         return 'https://s.gravatar.com/avatar/' . $hash . '?d=mm';
     }
 
@@ -72,27 +87,32 @@ class Comment extends BaseModel
         return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
     }
 
-    public function getCommentableDataAttribute(): BaseModel|null
+    public function getCommentableDataAttribute(): ?BaseModel
     {
-        return $this->{Comment::class} ?? null;
+        return $this->{self::class} ?? null;
     }
 
-    public function setRateAttribute($value)
+    public function setRateAttribute($value): void
     {
-        $meta = $this->meta;
+        $meta         = $this->meta;
         $meta['rate'] = $value;
-        $this->meta = $meta;
+        $this->meta   = $meta;
     }
 
     // relation for comment children
     public function children()
     {
-        return $this->hasMany(Comment::class, 'parent_id', 'id');
+        return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
     // relation for comment parent
     public function parent()
     {
-        return $this->belongsTo(Comment::class, 'parent_id', 'id');
+        return $this->belongsTo(self::class, 'parent_id', 'id');
+    }
+
+    protected static function newFactory()
+    {
+        return CommentFactory::new();
     }
 }

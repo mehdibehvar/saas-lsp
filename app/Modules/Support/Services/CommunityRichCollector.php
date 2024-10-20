@@ -92,7 +92,17 @@ class CommunityRichCollector extends RichCollector
             $communitiesId = array_merge($communityChildren, [$community->id]);
         }
 
-        $topics = Topic::with(['creator', 'community', 'lastReplier', 'resolver'])
+        $topics = Topic::with([
+            'media',
+            'creator',
+            'community',
+            'lastReplier',
+            'resolver',
+            'creator.media',
+            'community.media',
+            'lastReplier.media',
+            'resolver.media',
+        ])
             ->whereIn('community_id', $communitiesId);
 
         $topics = match (($data['filter_by'] ?? null)) {
@@ -162,7 +172,11 @@ class CommunityRichCollector extends RichCollector
             return;
         }
 
-        $topics = Topic::with(['replies'])
+        $topics = Topic::with([
+            'media',
+            'replies',
+            'replies.media'
+        ])
             ->withCount(['replies'])
             ->where('community_id', $community->id)
             ->orderByDesc('replies_count')
@@ -188,7 +202,6 @@ class CommunityRichCollector extends RichCollector
             ->whereHas('replier.media', function ($query) {
                     $query->where('collection_name', MediaCollectionEnum::AVATAR);
             })
-//            ->whereNotNull('users.avatar_url')
             ->inRandomOrder()
             ->take($request->get('users_count', config('support.default_community_users_count')))
             ->groupBy('replier_id')

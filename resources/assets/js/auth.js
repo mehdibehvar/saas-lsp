@@ -1,3 +1,5 @@
+import fingerprint from "./app/utilities/fingerprint";
+
 // Global
 $(document).on('click', '.wizard-cta', function () {
   let _this = $(this),
@@ -33,10 +35,6 @@ $(document).on('click', '.toggle-password', function () {
 $(document).on('submit', '.loading-after-submit', function () {
   $(this).find('.send-code').trigger('focus').addClass('spinner-left');
 });
-
-// Auth
-transformTag('pre-login', 'form');
-transformTag('register-form', 'form');
 
 $('.btn-submit').each(function () {
   let _this = $(this);
@@ -316,6 +314,11 @@ function sendVerificationCode(elm) {
     });
   });
 }
+
+// Auth
+transformTag('pre-login', 'form');
+transformTag('register-form', 'form');
+fingerprint.setFingerprint();
 
 window.addInputValue = addInputValue;
 window.inputUpdate = inputUpdate;

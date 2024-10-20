@@ -23,6 +23,7 @@ use App\Core\BPMS\Enums\TaskPriority;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Exceptions\InvalidOwnerException;
 use App\Core\BPMS\Http\Requests\CreateTaskRequest;
 use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
 use App\Core\BPMS\Mappers\TaskMapper;
@@ -129,7 +130,6 @@ class TaskController
         Task $task,
         UpdateTaskRequest $request,
         UpdateTask $updateTask,
-        TaskAssignmentGuard $taskAssignmentGuard
     ) {
         $beforeUpdate = clone $task;
         $currentUser  = Auth::user();
@@ -141,11 +141,6 @@ class TaskController
         );
         $taskData->payload = $task->payload;
 
-        $guardResponse = $taskAssignmentGuard->validate($taskData);
-        if (!$guardResponse->isValid) {
-            return JsonResponse::unprocessableEntity($guardResponse->message);
-        }
-
         try {
             $task = $updateTask->execute($task, $taskData);
         } catch (DuplicateTaskException $exception) {
@@ -156,6 +151,8 @@ class TaskController
             );
 
             return JsonResponse::unprocessableEntity($htmlMessage);
+        } catch (InvalidOwnerException $exception) {
+            return JsonResponse::unprocessableEntity($exception->getMessage());
         }
 
         event(new TaskUpdated($beforeUpdate, $task, $currentUser));

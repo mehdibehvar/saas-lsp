@@ -61,7 +61,6 @@ class PostResource extends JsonResource
 
     private function author(): User
     {
-//        $this->user->avatar_url = AvatarUtility::user($this->user);
         $this->user->avatar = MediaTransformUtility::handle($this->user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
 
         return $this->user;

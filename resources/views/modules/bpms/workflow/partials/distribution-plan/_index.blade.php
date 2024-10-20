@@ -105,7 +105,7 @@
                 </div>
 
                 <div class="col-12 mt-4">
-                    <x-distribution-hours :distributionPlan="$distributionPlan"/>
+                    <x-distribution-hours :distributionPlan="$distributionPlan ?? []"/>
                 </div>
 
                 <div class="col-12 mb-5 d-flex">

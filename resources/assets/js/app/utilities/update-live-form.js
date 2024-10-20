@@ -1,6 +1,7 @@
 import { publicApi } from './apiPath.js';
 import { request } from './httpClient/httpClient';
 import { endLoading, startLoading } from './loading.js';
+import { toastErrorMessages } from './v3-errorHandler.js';
 
 $(function () {
   const updateTarget = $('.update-target');
@@ -13,19 +14,14 @@ $(function () {
     startLoading(targetParent, 'spinner-right');
     updateTarget.hide();
     const response = await request(method, url, json);
-    if (response.status) {
+    if (response.status === true || response.success || response.status === 200) {
       endLoading(targetParent, 'spinner-right');
       updateTarget.show();
       $('.tasks-number').text(response.data.result.count);
     } else {
       endLoading(targetParent, 'spinner-right');
       updateTarget.show();
-      toast(
-        response.message.text +
-          '<br>' +
-          response.errors.map((obj) => obj.message).join('<br>'),
-        'danger',
-      );
+      toastErrorMessages(response);
     }
   };
   const triggerUpdate = () => {

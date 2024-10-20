@@ -71,17 +71,11 @@ class ResponseBuilder
     /**
      * set response message
      *
-     * @param string $text
-     * @param array $view
-     *
-     * @return \Services\ResponseBuilders\ResponseBuilder
+     * @param string $message
      */
-    public function setMessage(string $text, array $view = []): self
+    public function setMessage(string $message): self
     {
-        $this->data['message'] = [
-            'text' => $text,
-            'view' => $view,
-        ];
+        $this->data['message'] = $message;
 
         return $this;
     }
@@ -155,7 +149,6 @@ class ResponseBuilder
         return $this->response;
     }
 
-
     /**
      * @param array|object $data
      * @return JsonResponse
@@ -209,7 +202,6 @@ class ResponseBuilder
         return $this->build();
     }
 
-
     /**
      * @param array|object $data
      * @return JsonResponse
@@ -226,7 +218,6 @@ class ResponseBuilder
 
         return $this->build();
     }
-
 
     /**
      * @param string $message
@@ -263,9 +254,9 @@ class ResponseBuilder
         return $this->failed($message, Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
-
     /**
      * @param string $message
+     * @param int $code
      * @return JsonResponse
      */
     public function failed(string $message = 'Failed', int $code = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse

@@ -16,6 +16,8 @@ class ImageTransformer extends BaseTransformer
     {
         if (is_string($model)) {
             $url = $model;
+        } elseif (is_array($model)) {
+            $url = $model['url'] ?? null;
         } else {
             $url = $model->url;
         }

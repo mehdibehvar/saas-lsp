@@ -3,6 +3,7 @@ export const lspOrigin = window.location.origin;
 
 const exposedEnvVariables = import.meta.env;
 
+export const showIframe = exposedEnvVariables.VITE_SHOW_IFRAME === 'true' ? true : false;
 const appUrl = exposedEnvVariables.APP_URL
   ? exposedEnvVariables.APP_URL
   : lspOrigin;

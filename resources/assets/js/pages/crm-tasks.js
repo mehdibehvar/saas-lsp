@@ -191,7 +191,7 @@ const initializeHandlers = () => {
       }
 
       const response = await request('post', route, data, {});
-      if (response.status === 200) {
+      if (response.status === true || response.success || response.status === 200) {
         $('#response-message').html('');
         form.find('button[type=submit]').attr('disabled', false);
       } else {
