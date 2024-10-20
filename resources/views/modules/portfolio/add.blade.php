@@ -84,15 +84,6 @@
                                 <div class="col-sm-12">
                                     @relativeInclude('partials._attribute')
                                 </div>
-                                <div class="col-12 mb-3">
-                                    <v-uploader
-                                        unique-id="{{  $unique_id }}"
-                                        user-interface="gallery"
-                                        :has-gallerylistrow="true"
-                                        collection-name="gallery"
-                                        uploader-text="آپلود تصویر/ویدیو جدید" clear-media="0">
-                                    </v-uploader>
-                                </div>
                             </div>
 
                         </div>
