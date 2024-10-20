@@ -24,12 +24,6 @@ return new class () extends Migration {
                     'otp' => 'کد یکبار مصرف'
                 ]),
                 'value' => 'opt',
-                'tab'   => json_encode(
-                    [
-                        'title' => 'تنظیمات احراز هویت',
-                        'slug'  => 'authenticate',
-                    ]
-                ),
             ]
         );
     }
