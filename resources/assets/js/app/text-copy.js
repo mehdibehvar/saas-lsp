@@ -11,7 +11,7 @@ $(function () {
   $(document).on('click', '[data-jsc=copy]', function (e) {
     e.stopPropagation();
     e.preventDefault();
-    let _this = $(this),
+    const _this = $(this),
       value = _this.attr('data-value');
 
     const copyContent = async () => {
@@ -19,7 +19,7 @@ $(function () {
         try {
           await navigator.clipboard.writeText(value);
           _this.addClass('text-success');
-          toast('با موفقیت کپی شد','success',2000);
+          toast('با موفقیت کپی شد', 'success', 2000);
         } catch (err) {
           console.error('Failed to copy: ', err);
         } finally {
@@ -28,7 +28,7 @@ $(function () {
       } else {
         fallbackCopyTextToClipboard(value);
         _this.addClass('text-success');
-        toast('با موفقیت کپی شد','success',2000);
+        toast('با موفقیت کپی شد', 'success', 2000);
         setTimeout(() => _this.removeClass('text-success'), 2000);
       }
     };
