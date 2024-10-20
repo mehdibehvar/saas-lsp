@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Core\Platform\Services;
+use App\Core\Platform\Entities\Setting;
+use App\Core\Attachment\Entities\Attachment;
+use App\Core\General\Utilities\DotEnvEditor;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+class StoreSettingService
+{
+    protected DotEnvEditor $dotEnv;
+    protected array $envSettings = [];
+    protected array $updates = [];
+
+    public function __construct(DotEnvEditor $dotEnv)
+    {
+        $this->dotEnv = $dotEnv;
+    }
+
+    public function storeSettings(Request $request, string $module): void
+    {
+        $params = $this->fetchSettings($module);
+
+        foreach ($params->pluck('key')->toArray() as $key) {
+            if (!$request->has($key)) {
+                continue;
+            }
+
+            $value = $request->get($key);
+            $this->processSetting($key, $value, $params);
+        }
+
+        $this->applyUpdates();
+        $this->updateEnvSettings();
+    }
+
+    private function fetchSettings(string $module)
+    {
+        return Setting::query()
+            ->select(['id', 'key', 'type'])
+            ->where('module', '=', $module)
+            ->get()
+            ->keyBy('key');
+    }
+
+    private function processSetting(string $key, $value, $params): void
+    {
+        if (str_contains($key, '_env_')) {
+            $this->processEnvSetting($key, $value);
+        }
+
+        $param = $params->get($key);
+
+        if ($param->type->isFile()) {
+            $value = $this->handleFileType($value, $key);
+        }
+
+        if ($param->type->isJson()) {
+            $value = $this->handleJsonType($value);
+        }
+
+        $this->updates[$key] = ['value' => $value];
+    }
+
+    private function processEnvSetting(string $key, $value): void
+    {
+        $data = json_decode($value, true);
+        if (\is_array($data) && JSON_ERROR_NONE === json_last_error()) {
+            foreach ($data as $jsonKey => $jsonValue) {
+                $this->envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
+            }
+        } else {
+            $this->envSettings[str_replace('_env_', '', $key)] = $value;
+        }
+    }
+
+    private function handleFileType($value, string $key): ?string
+    {
+        $file = Attachment::createOrUpdate(json_decode($value, true), $key);
+        return $file?->url ? Storage::url($file->url) : null;
+    }
+
+    private function handleJsonType($value): bool|string
+    {
+        return json_encode(is_string($value) ? json_decode($value, true) : $value, JSON_UNESCAPED_UNICODE);
+    }
+
+    private function applyUpdates(): void
+    {
+        $caseStatements = [];
+        $keys = array_keys($this->updates);
+
+        foreach ($this->updates as $key => $update) {
+            $caseStatements[] = "WHEN `key` = '$key' THEN '{$update['value']}'";
+        }
+
+        $caseQuery = implode(" ", $caseStatements);
+
+        Setting::query()
+            ->whereIn('key', $keys)
+            ->update(['value' => DB::raw("(CASE $caseQuery END)")]);
+    }
+
+    private function updateEnvSettings(): void
+    {
+        $this->dotEnv->write($this->envSettings);
+    }
+}
