@@ -44,7 +44,7 @@ abstract class BaseNotificationJobHandler
     protected function validateEvent($event): void
     {
         if (empty($event->user->mobile)) {
-            throw new \RuntimeException("User mobile number is missing");
+            throw new \Exception("User mobile number is missing");
         }
     }
 

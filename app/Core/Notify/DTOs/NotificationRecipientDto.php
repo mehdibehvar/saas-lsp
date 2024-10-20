@@ -31,7 +31,7 @@ class NotificationRecipientDto
     public function __construct(
         private readonly NotificationContent $content,
         private readonly array               $inputs,
-        private readonly int $delay = 0
+        private int $delay = 0
     ) {
     }
 
@@ -77,7 +77,7 @@ class NotificationRecipientDto
         return $this->inputs[NotificationChannel::TELEGRAM->value] ?? null;
     }
 
-    public function getAllRecipientData()
+    public function getAllRecipientData(): array
     {
         return $this->getInputs();
     }
@@ -85,6 +85,12 @@ class NotificationRecipientDto
     public function getDelay(): int
     {
         return $this->delay;
+    }
+
+    public function setDelay(int $delay): self
+    {
+        $this->delay = $delay;
+        return $this;
     }
 
     public function getRecipientData(): array
