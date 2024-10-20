@@ -7,10 +7,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
+    public const KEY = 'auth_type_priority';
     public function up(): void
     {
         DB::table('core_settings')->updateOrInsert(
-            ['key' => 'auth_type_priority'],
+            ['key' => self::KEY],
             [
                 'module' => 'platform',
                 'hidden' => 1,
@@ -34,7 +35,7 @@ return new class extends Migration {
     public function down(): void
     {
             DB::table('core_settings')
-                ->where('key', '=', 'auth_type_priority')
+                ->where('key', '=', self::KEY)
                 ->delete();
     }
 };
