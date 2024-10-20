@@ -1,20 +1,34 @@
 <?php
 
-namespace App\Modules\LMS\Enrollment\Listeners;
+declare(strict_types = 1);
 
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Modules\LMS\Enrollment\Listeners;
 
 use App\Core\Notify\Services\EventNotification\BaseNotificationJobHandler;
 use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
 
 class SendSmsAfterRegisterEnrollment extends BaseNotificationJobHandler
 {
-    protected static function getNotificationKey(): string
-    {
-        return 'after_user_registered';
-    }
-
     public function handle(EnrollmentRegistered $event): void
     {
         $this->processNotification($event);
+    }
+
+    protected static function getNotificationKey(): string
+    {
+        return 'after_user_registered';
     }
 }

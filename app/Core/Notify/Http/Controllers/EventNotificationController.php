@@ -38,15 +38,19 @@ use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
 
 class EventNotificationController extends Controller
 {
     private EventTransformer $eventTransformer;
 
-    public function __construct(EventTransformer $eventTransformer)
-    {
+    private EventNotificationProcessor $eventProcessor;
+
+    public function __construct(
+        EventTransformer $eventTransformer,
+        EventNotificationProcessor $eventProcessor
+    ) {
         $this->eventTransformer = $eventTransformer;
+        $this->eventProcessor   = $eventProcessor;
     }
 
     public function list(Request $request)
@@ -56,7 +60,8 @@ class EventNotificationController extends Controller
             ->where('entity_type', '=', null)
             ->search($request->get('s'))
             ->latest()
-            ->paginate((int)$request->get('p', config('pagination.default_per_page')));
+            ->paginate((int) $request->get('p', config('pagination.default_per_page')))
+        ;
         $eventNotifications = EventNotificationTransformer::collection($request, $eventNotifications);
 
         return WebResponse::view(
@@ -78,19 +83,21 @@ class EventNotificationController extends Controller
     public function edit(EventNotification $eventNotification, Request $request)
     {
         $events = BusinessEventUtil::getEvents(BusinessEvent::class);
-        $event = $eventNotification->event;
+        $event  = $eventNotification->event;
         if (!BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
-        $columns = $event->payload['columns'] ?? [];
-        $conditions = BusinessEventUtil::getConditions($event);
-        $customVariableKeys = BusinessEventUtil::getCustomVariableKeys($event);
+        $columns              = $event->payload['columns'] ?? [];
+        $conditions           = BusinessEventUtil::getConditions($event);
+        $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys($event);
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::activeChannels())
-            ->toArray();
+            ->toArray()
+        ;
         $mailThemes = (new EnumTransformer($request))
             ->transformMany(EmailTheme::cases())
-            ->toArray();
+            ->toArray()
+        ;
 
         return WebResponse::view(
             'modules.core.notify.event-notification.form',
@@ -123,23 +130,25 @@ class EventNotificationController extends Controller
             ->setMailContent($validator->get('content_mail'))
             ->setSmsContent($validator->get('content_sms'))
             ->setAppContent($validator->get('content_app'))
-            ->setTelegramContent($validator->get('content_telegram'));
+            ->setTelegramContent($validator->get('content_telegram'))
+        ;
         $notificationData = new NotificationData($content, [], NotificationType::EventBase);
         if ($eventNotification->exists) {
             $notification = $eventNotification->notification;
         }
         $notification = resolve(NotificationCreator::class)
-            ->handle($notificationData, $notification ?? null);
+            ->handle($notificationData, $notification ?? null)
+        ;
 
-        $eventNotification->creator_id = Auth::id();
-        $eventNotification->event_id = $event->id;
+        $eventNotification->creator_id      = Auth::id();
+        $eventNotification->event_id        = $event->id;
         $eventNotification->notification_id = $notification->id;
-        $eventNotification->entity_type = $validator->get('entity_type');
-        $eventNotification->entity_id = $validator->get('entity_id');
-        $eventNotification->user_id_column = $validator->get('user_id_column');
-        $eventNotification->is_active = !empty($validator->get('is_active'));
-        $eventNotification->condition = BusinessEventUtil::getConditionProperties($event, $request->all());
-        $eventNotification->payload = $validator->get('payload');
+        $eventNotification->entity_type     = $validator->get('entity_type');
+        $eventNotification->entity_id       = $validator->get('entity_id');
+        $eventNotification->user_id_column  = $validator->get('user_id_column');
+        $eventNotification->is_active       = !empty($validator->get('is_active'));
+        $eventNotification->condition       = BusinessEventUtil::getConditionProperties($event, $request->all());
+        $eventNotification->payload         = $validator->get('payload');
         $eventNotification->save();
 
         return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
@@ -155,10 +164,10 @@ class EventNotificationController extends Controller
     public function updateForm(Request $request)
     {
         try {
-            $event = Event::query()->find((int)$request->get('event'));
-            $eventData = $this->eventTransformer->transform($event);
+            $event               = Event::query()->find((int) $request->get('event'));
+            $eventData           = $this->eventTransformer->transform($event);
             $eventData['events'] = BusinessEventUtil::getEvents(BusinessEvent::class);
-            $html = WebResponse::viewRender(
+            $html                = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',
                 $eventData
             );
@@ -171,11 +180,10 @@ class EventNotificationController extends Controller
 
     public function updatev2(Request $request)
     {
-        $data = $request->all();
+        $data          = $request->all();
         $notifications = $data['notifications'] ?? [];
 
-        $notificationService = resolve(EventNotificationProcessor::class);
-        $notificationService->processNotifications($notifications);
+        $this->eventProcessor->processNotifications($notifications);
 
         return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
     }

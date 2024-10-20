@@ -53,6 +53,7 @@ class SettingTransformer extends BaseTransformer
             $transformed = $tabSettings->map(fn ($setting) => $this->transformSetting($setting))->toArray();
 
             $hasView = collect($transformed)->contains(static fn ($setting) => $setting['hasView']);
+
             return [
                 $tabSlug => [
                     'settings' => $transformed,
@@ -61,6 +62,7 @@ class SettingTransformer extends BaseTransformer
             ];
         })->toArray();
     }
+
     protected function transformSetting(Setting $setting): array
     {
         $transformed = collect(parent::transform($setting))
@@ -80,32 +82,24 @@ class SettingTransformer extends BaseTransformer
     {
         $decoded = json_decode($value, true);
 
-        return is_array($decoded) && isset($decoded['customService']);
+        return \is_array($decoded) && isset($decoded['customService']);
     }
+
     protected function decodeOrHandleCustomService(mixed $value): mixed
     {
         $decoded = json_decode($value, true);
 
-        if (isset($decoded['customService'])) {
-            $customServiceData = $decoded['customService'];
-
-            $className = $customServiceData['className'] ?? null;
-            $params = $customServiceData['params'] ?? [];
-
-            if (!$className || !class_exists($className)) {
-                return $decoded;
-            }
-
-            $service = App::make($className);
-
-            if (!$service instanceof CustomServiceInterface) {
-                return $decoded;
-            }
-
-            return $service->handle($params);
+        if (!$this->hasCustomService($decoded)) {
+            return $this->handleDecodedValue($value, $decoded);
         }
 
-        return \is_string($value) && \is_array($decoded) ? $decoded : $value;
+        $service = $this->getCustomServiceInstance($decoded['customService']);
+
+        if (!$service) {
+            return $decoded;
+        }
+
+        return $service->handle($decoded['customService']['params'] ?? []);
     }
 
     /**
@@ -121,5 +115,28 @@ class SettingTransformer extends BaseTransformer
     protected function addView(Setting $setting): ?string
     {
         return $this->viewFinder->findViewPath($setting);
+    }
+
+    private function hasCustomService(?array $decoded): bool
+    {
+        return isset($decoded['customService']);
+    }
+
+    private function getCustomServiceInstance(array $customServiceData): ?CustomServiceInterface
+    {
+        $className = $customServiceData['className'] ?? null;
+
+        if (!$className || !class_exists($className)) {
+            return null;
+        }
+
+        $service = App::make($className);
+
+        return $service instanceof CustomServiceInterface ? $service : null;
+    }
+
+    private function handleDecodedValue(mixed $value, mixed $decoded): mixed
+    {
+        return \is_string($value) && \is_array($decoded) ? $decoded : $value;
     }
 }

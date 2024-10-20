@@ -60,8 +60,9 @@ Route::prefix('core/event-notifications')
             ->can('delete', 'eventNotification')
             ->name('delete')
         ;
-        Route::post('update',[EventNotificationController::class,'updatev2'])
-            ->name('updatev2');
+        Route::post('update', [EventNotificationController::class, 'updatev2'])
+            ->name('updatev2')
+        ;
     })
 ;
 
@@ -95,9 +96,9 @@ Route::prefix('core/mass-notifications')
         Route::get('get-for-select/entities', [MassNotificationController::class, 'getForSelect'])
             ->name('getForSelect')
         ;
-    });
+    })
+;
 
 Route::get('core/marketing/sms-codes', [SmsCodeController::class, 'screen'])
     ->can('screen', SmsCodeConfig::class)
-    ->name('core.notify.sms-code-config')
-;
+    ->name('core.notify.sms-code-config');

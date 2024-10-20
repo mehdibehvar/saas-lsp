@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,7 +21,7 @@ use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 
 /**
- * @property-read array<string, string> $inputs
+ * @property array<string, string>                   $inputs
  * @property array<string, BaseNotificationTemplate> $templates
  */
 class NotificationRecipientDto
@@ -30,7 +30,7 @@ class NotificationRecipientDto
 
     public function __construct(
         private readonly NotificationContent $content,
-        private readonly array               $inputs,
+        private readonly array $inputs,
         private int $delay = 0
     ) {
     }
@@ -90,6 +90,7 @@ class NotificationRecipientDto
     public function setDelay(int $delay): self
     {
         $this->delay = $delay;
+
         return $this;
     }
 
