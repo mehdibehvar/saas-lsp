@@ -49,10 +49,10 @@ function appendShortLinks(row, shortLinks) {
         let shortLink = shortLinks[i];
 
         let shortLinkElement = row.find('.shortlink-item').first().clone();
-
         if (shortLink['statistics']['clicks'] === null) {
             shortLinkElement.find('.shortlink-short-url-label').css('display', 'none');
         }
+        shortLinkElement.find('.shortlink-short-url-label').attr('data-value', shortLink['short_url']);
         shortLinkElement.find('.shortlink-clicks').text(shortLink['statistics']['clicks'] ?? '-');
         shortLinkElement.find('.shortlink-short-url').text(shortLink['short_url']);
         shortLinkElement.find('.shortlink-user').text(shortLink['statistics']['user']);
