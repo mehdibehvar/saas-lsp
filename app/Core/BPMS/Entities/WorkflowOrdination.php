@@ -21,6 +21,7 @@ use App\Core\BPMS\Enums\WorkflowOrdinationType;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HR\Shared\Entities\Position;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Concerns\AsPivot;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,14 +32,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int                    $user_id
  * @property int                    $position_id
  * @property WorkflowOrdinationType $ordination_type
+ * @property Carbon                 $created_at
+ * @property Carbon                 $updated_at
  */
 class WorkflowOrdination extends BaseModel
 {
     use AsPivot;
 
-    public $timestamps = false;
-
-    protected $guarded = [];
+    protected $guarded = ['id'];
 
     protected $table = 'bpms_workflow_ordinations';
 

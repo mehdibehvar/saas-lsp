@@ -30,6 +30,7 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\HR\Shared\Entities\Position;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -67,7 +68,6 @@ use Illuminate\Support\Carbon;
  * @property Collection<FailureReason>    $failureReasons
  * @property Collection<Position>         $allowedInitiators
  * @property Collection<User>             $ownerCandidates
- * @property Collection<User>             $dedicatedOwners
  * @property Collection<User>             $distributionManagers
  * @property Collection<User>             $authorizedImporters
  */
@@ -97,60 +97,22 @@ class Workflow extends BaseModel implements HasCoreMedia
         return ['banner'];
     }
 
-    public function variablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
-    {
-        return $this->variables
-            ->when($isClientSide, static function ($query) use ($isClientSide) {
-                return $query->where('display_in_client_form', '=', $isClientSide);
-            })
-            ->map(static function ($item) use ($prefixKeys) {
-                // @var WorkflowVariable $item
-                return [
-                    "{$prefixKeys}{$item->normalizedName()}" => $item->validation,
-                ];
-            })->collapse()->toArray()
-        ;
-    }
-
-    public function errorMessagesVariablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
-    {
-        return $this->variables
-            ->when($isClientSide, static function ($query) use ($isClientSide) {
-                return $query->where('display_in_client_form', '=', $isClientSide);
-            })
-            ->map(static function ($item) use ($prefixKeys) {
-                $errorMessage = \sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa);
-
-                // @var WorkflowVariable $item
-                return [
-                    "{$prefixKeys}{$item->normalizedName()}" => $errorMessage,
-                ];
-            })->collapse()->toArray()
-        ;
-    }
-
-    public function isTimeToCallOutOfRange(string $timeToCall): bool
-    {
-        if (!isset($this->distribution_plan['hours'])) {
-            return false;
-        }
-
-        list($start, $end) = explode('-', $timeToCall);
-        foreach ($this->distribution_plan['hours'] as $day) {
-            if (!isset($day['status']) || 1 !== $day['status']) {
-                continue;
-            }
-            if ($start <= $day['end'] && $end >= $day['start']) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     public function getModuleName(): string
     {
         return 'bpms';
+    }
+
+    public function banner(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                return MediaTransformUtility::handle(
+                    $this,
+                    MediaCollectionEnum::BANNER,
+                    MediaTransformTypeEnum::IMAGE
+                );
+            }
+        );
     }
 
     public function manager(): BelongsTo
@@ -229,11 +191,6 @@ class Workflow extends BaseModel implements HasCoreMedia
     public function failureReasons(): HasMany
     {
         return $this->hasMany(FailureReason::class, 'workflow_id');
-    }
-
-    public function getBannerAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 
     protected static function newFactory(): WorkflowFactory

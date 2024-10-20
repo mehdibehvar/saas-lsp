@@ -17,12 +17,9 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Services;
 
-use App\Core\BPMS\Entities\WorkflowDedicatedOwner;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowOrdination;
 use App\Core\BPMS\Enums\WorkflowOrdinationType;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class WorkflowOrdinationService
 {

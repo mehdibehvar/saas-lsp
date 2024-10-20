@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
+use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rules\RequiredIf;
@@ -30,6 +31,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
         $userTable         = (new User())->getTable();
         $ownerSelectors    = implode(',', array_column(OwnerSelectorMap::cases(), 'value'));
         $datetimeSelectors = implode(',', array_column(DatetimeSelectorMap::cases(), 'value'));
+        $plan              = $this->get('distribution_plan') ?? [];
 
         return [
             'distribution_plan'                   => 'required|array',
@@ -39,14 +41,14 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                 'string',
                 'in:' . $datetimeSelectors,
                 new RequiredIf(
-                    fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
+                    static fn () => !WorkflowDistributionPlan::isManual($plan)
                 ),
             ],
             'distribution_managers' => [
                 'nullable',
                 'array',
                 new RequiredIf(
-                    fn () => $this->get('distribution_plan')['owner_selector'] === OwnerSelectorMap::Manual->value
+                    static fn () => WorkflowDistributionPlan::isManual($plan)
                 ),
             ],
             'distribution_managers.*' => [
@@ -57,7 +59,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                 'nullable',
                 'array',
                 new RequiredIf(
-                    fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
+                    static fn () => WorkflowDistributionPlan::isManual($plan)
                 ),
             ],
             'owner_candidates.*'                        => "numeric|exists:{$userTable},id",

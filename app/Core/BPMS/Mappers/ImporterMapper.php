@@ -20,18 +20,21 @@ namespace App\Core\BPMS\Mappers;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Services\TaskImporter\TaskImporterDTO;
 use App\Core\General\Utilities\OrNull;
+use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 
 class ImporterMapper
 {
     public static function requestMap(
         Request $request,
+        User $currentUser,
         Workflow $workflow,
         array $rows
     ): TaskImporterDTO {
-        [$entityType, $entityId] = explode(',', $request->get('related_product'));
+        list($entityType, $entityId) = explode(',', $request->get('related_product'));
 
         return new TaskImporterDTO(
+            currentUser       : $currentUser,
             workflow          : $workflow,
             records           : $rows,
             availableOwnerIds : $request->get('owners'),

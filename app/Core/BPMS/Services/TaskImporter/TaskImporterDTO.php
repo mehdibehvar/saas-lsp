@@ -18,10 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\TaskImporter;
 
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\User\Entities\User;
 
 class TaskImporterDTO
 {
     public function __construct(
+        public readonly User $currentUser,
         public readonly Workflow $workflow,
         public readonly array $records,
         public readonly array $availableOwnerIds,

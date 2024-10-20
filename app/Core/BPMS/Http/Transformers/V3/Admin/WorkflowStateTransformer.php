@@ -1,16 +1,28 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Transformers\V3\Admin;
 
+use App\Core\AutoAction\Http\Transformers\V3\Admin\AutoActionTransformer;
+use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\Notify\Http\Transformers\V3\Admin\EventNotificationTransformer;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowVariableTransformer;
-use App\Core\AutoAction\Http\Transformers\V3\Admin\AutoActionTransformer;
-use App\Core\Notify\Http\Transformers\V3\Admin\EventNotificationTransformer;
 
 class WorkflowStateTransformer extends BaseTransformer
 {
@@ -23,38 +35,16 @@ class WorkflowStateTransformer extends BaseTransformer
     ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-        'id',
-        'workflow_id',
-        'position',
-        'name_en',
-        'name_fa',
-        'is_active',
-        'order',
-    ];*/
+     * 'order',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-        'id',
-        'workflow_id',
-        'position',
-        'name_en',
-        'name_fa',
-        'is_active',
-        'order',
-    ];*/
+     * 'order',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-        'id',
-        'workflow_id',
-        'position',
-        'name_en',
-        'name_fa',
-        'is_active',
-        'order',
-    ];*/
-
+     * 'order',
+     * ];*/
     public function includeWorkflow(WorkflowState $workflowState): Item
     {
         $workflow = $workflowState->workflow;
@@ -93,5 +83,4 @@ class WorkflowStateTransformer extends BaseTransformer
             'eventNotifications'
         );
     }
-
 }

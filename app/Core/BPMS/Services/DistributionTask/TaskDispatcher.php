@@ -23,7 +23,12 @@ use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
+use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
+use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwnerDTO;
+use App\Core\BPMS\Utilities\DedicatedOwner;
+use App\Core\BPMS\Utilities\PreferredTimeToCall;
 use App\Core\BPMS\Utilities\UserIdentifier;
+use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
 
 class TaskDispatcher
@@ -38,7 +43,7 @@ class TaskDispatcher
 
     public function dispatch(Task $task): void
     {
-        if (!$this->existsDistributionPlan($task)) {
+        if (!WorkflowDistributionPlan::isValid($task->workflow)) {
             throw DispatchException::planDoesNotExists();
         }
 
@@ -50,13 +55,31 @@ class TaskDispatcher
             return;
         }
 
-        $owner = $this->findOwner($task);
-        if (null === $owner) {
-            return;
-        }
+        $owner            = $this->findOwner($task);
         $nextFollowupDate = $this->followupDateSelector->select($task, $owner);
 
-        $this->updateTaskOwner->update($task, $owner, $nextFollowupDate);
+        $this->updateTaskOwner->update(
+            new UpdateTaskOwnerDTO(
+                task            : $task,
+                owner           : $owner,
+                description     : $this->getFollowupDescription($task, $owner),
+                nextFollowupDate: $nextFollowupDate
+            )
+        );
+    }
+
+    private function getFollowupDescription(Task $task, User $owner): string
+    {
+        $preferredMessage = PreferredTimeToCall::getMessage($task);
+        $defaultMessage   = trans(
+            'bpms::dispatcher.dispatched',
+            [
+                'dispatcher' => 'سیستم توزیع',
+                'owner'      => $owner->full_name,
+            ]
+        );
+
+        return $preferredMessage . ' ' . $defaultMessage;
     }
 
     private function isDistributionPlanManual(Task $task): bool
@@ -66,43 +89,13 @@ class TaskDispatcher
 
     private function findOwner(Task $task): ?User
     {
-        if (!$task->workflow->fix_call_conflict) {
-            return $this->ownerSelector->select($task);
+        if ($task->workflow->fix_call_conflict) {
+            $owner = $this->mainOwnerFinder->findOwner(
+                UserIdentifier::fromTask($task),
+                DedicatedOwner::find($task->workflow, $task->entity)
+            );
         }
-        $userIdentifiers = UserIdentifier::fromTask($task);
-        $owner           = $this->mainOwnerFinder->findOwner($userIdentifiers);
 
         return $owner ?? $this->ownerSelector->select($task);
-    }
-
-    private function existsDistributionPlan(Task $task): bool
-    {
-        $plan = $task->workflow->distribution_plan;
-
-        if ($this->isInvalidPlan($plan)) {
-            return false;
-        }
-
-        if ($this->isManualSelector($plan)) {
-            return true;
-        }
-
-        return $this->hasValidDatetimeSelector($plan, $task);
-    }
-
-    private function isInvalidPlan(?array $plan): bool
-    {
-        return empty($plan) || !\is_array($plan) || !isset($plan['owner_selector']);
-    }
-
-    private function isManualSelector(array $plan): bool
-    {
-        return $plan['owner_selector'] === OwnerSelectorMap::Manual->value;
-    }
-
-    private function hasValidDatetimeSelector(array $plan, Task $task): bool
-    {
-        return isset($plan['datetime_selector'], $plan['hours'])
-            && !$task->workflow->ownerCandidates->isEmpty();
     }
 }

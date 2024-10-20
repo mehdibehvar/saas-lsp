@@ -51,6 +51,8 @@ return new class extends Migration {
 
             $table->tinyInteger('ordination_type');
 
+            $table->timestamps();
+
             $table->unique(
                 [
                     'state_id',

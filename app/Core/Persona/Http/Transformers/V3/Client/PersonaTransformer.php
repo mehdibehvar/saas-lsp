@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Persona\Http\Transformers\V3\Client;
 
-use App\Core\Persona\Entities\Persona;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
 use App\Core\Persona\Entities\Persona;
 use App\Transformers\BaseTransformer;

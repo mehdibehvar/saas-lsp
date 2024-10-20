@@ -1,11 +1,13 @@
 <h4>پیگیری کنندگان اختصاصی</h4>
-<p class="">
-    <span>اگر قرار است تسک های این محصول فقط به افراد خاص داده شوند لطفا از اینجا تنظیم شود</span>
+<p>اگر قرار است تسک های این محصول فقط به افراد خاص داده شوند لطفا از اینجا تنظیم شود</p>
+<p class="d-flex align-items-center gap-2">
+    <i class="si-alert-triangle text-danger fs-22"></i>
+    <span>توجه داشته باشید که در صورت تعریف پیگیری کننده اختصاصی برای دوره، تمامی تسک های آن دوره (پین نشده‌ها) بین پیگیری کننده های اختصاصی آن دروه توزیع میگردند.</span>
 </p>
 
 <div class="col-12">
     <div id="dedicated-follower-items">
-        @if(!empty($dedicatedOwners))
+        @if($dedicatedOwners->count() > 0)
             @php($i=0)
             @foreach($dedicatedOwners as $entity_type => $grouped)
                 @foreach($grouped as $dedicatedOwner)

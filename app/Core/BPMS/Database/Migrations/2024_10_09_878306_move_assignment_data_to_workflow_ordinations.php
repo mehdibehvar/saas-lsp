@@ -31,6 +31,8 @@ return new class extends Migration {
                                 'user_id'         => $result->user_id,
                                 'position_id'     => $result->position_id,
                                 'ordination_type' => $result->type,
+                                'created_at'      => now(),
+                                'updated_at'      => now(),
                             ]
                         )
                     ;

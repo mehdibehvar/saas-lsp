@@ -19,11 +19,12 @@ namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\MostIdleOwnerFinder;
 use App\Core\User\Entities\User;
 
-class MostIdle implements OwnerSelectorStrategy
+class MostIdle extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
         private readonly MostIdleOwnerFinder $ownerFinder
@@ -32,12 +33,11 @@ class MostIdle implements OwnerSelectorStrategy
 
     public function select(Task $task): ?User
     {
-        $ownerCandidates = $task->workflow
-            ->ownerCandidates
-            ->pluck('id')
-            ->toArray()
-        ;
+        $availableOwnerIds = $this->getAvailableOwners($task);
 
-        return $this->ownerFinder->find(DateRange::today(), $ownerCandidates);
+        return $this->ownerFinder->find(
+            DateRange::today(),
+            $availableOwnerIds
+        );
     }
 }

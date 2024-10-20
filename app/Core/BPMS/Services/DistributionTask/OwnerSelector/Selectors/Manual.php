@@ -18,10 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\User\Entities\User;
 
-class Manual implements OwnerSelectorStrategy
+class Manual extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function select(Task $task): User
     {

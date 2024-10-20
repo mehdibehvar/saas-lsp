@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,6 +23,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
+use App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -30,21 +31,21 @@ class MainOwnerFinder
 {
     public function __construct(
         private readonly WorkflowRepository $workflowRepository,
-        private readonly OwnerRepository    $ownerRepository,
+        private readonly OwnerRepository $ownerRepository,
     ) {
     }
 
     /**
      * @param array<UserIdentifierDTO> $userIdentifiers
      */
-    public function find(array $userIdentifiers): ?OwnerFinderResponse
+    public function find(array $userIdentifiers, array $dedicatedOwnerIds = []): ?OwnerFinderResponse
     {
-        $ownerId = $this->findTopOwnerIdForUser($userIdentifiers);
+        $ownerId = $this->findTopOwnerIdForUser($userIdentifiers, $dedicatedOwnerIds);
         if (null !== $ownerId) {
             return new OwnerFinderResponse('topOwner', $ownerId);
         }
 
-        $ownerId = $this->findFirstOwnerIdForUser($userIdentifiers);
+        $ownerId = $this->findFirstOwnerIdForUser($userIdentifiers, $dedicatedOwnerIds);
         if (null !== $ownerId) {
             return new OwnerFinderResponse('firstOwner', $ownerId);
         }
@@ -54,10 +55,16 @@ class MainOwnerFinder
 
     /**
      * @param array<UserIdentifierDTO> $userIdentifiers
+     *
+     * @throws OwnerFinderException
      */
-    public function findOwner(array $userIdentifiers): ?User
+    public function findOwner(array $userIdentifiers, array $dedicatedOwnerIds = []): ?User
     {
-        $ownerId = $this->find($userIdentifiers)?->ownerId;
+        if (!$this->isIdentifiersValid($userIdentifiers) || !$this->isDedicatedOwnerIdsValid($dedicatedOwnerIds)) {
+            throw OwnerFinderException::invalidData();
+        }
+
+        $ownerId = $this->find($userIdentifiers, $dedicatedOwnerIds)?->ownerId;
         if (null === $ownerId) {
             return null;
         }
@@ -65,24 +72,26 @@ class MainOwnerFinder
         return $this->ownerRepository
             ->newQuery()
             ->where('id', '=', $ownerId)
-            ->first();
+            ->first()
+        ;
     }
 
     /**
      * @param array<UserIdentifierDTO> $userIdentifiers
      */
-    private function findTopOwnerIdForUser(array $userIdentifiers): ?int
+    private function findTopOwnerIdForUser(array $userIdentifiers, array $dedicatedOwnerIds = []): ?int
     {
         return Followup::query()
             ->selectRaw('created_by, count(id) as followup_count')
-            ->whereIn('type', [FollowupType::Followup, FollowupType::Refer, FollowupType::Coupon, FollowupType::Notice])
-            ->whereNotNull('created_by')
-            ->whereHas('task', static function (Builder $query) use ($userIdentifiers): void {
-                foreach ($userIdentifiers as $counter => $userIdentifier) {
-                    $method = 0 === ((int) $counter) ? 'where' : 'orWhere';
-                    $query->{$method}($userIdentifier->identifierType, '=', $userIdentifier->identifier);
-                }
+            ->where(static function (Builder $query) use ($dedicatedOwnerIds): void {
+                $this->applyDedicatedOwnerCondition($query, $dedicatedOwnerIds, 'created_by');
             })
+            ->whereIn('type', $this->getAllowedFollowupTypes())
+            ->whereNotNull('created_by')
+            ->whereHas(
+                'task',
+                fn (Builder $query) => $this->filterByUserIdentifiers($query, $userIdentifiers)
+            )
             ->groupBy('created_by')
             ->orderByDesc('followup_count')
             ->first()
@@ -93,14 +102,14 @@ class MainOwnerFinder
     /**
      * @param array<UserIdentifierDTO> $userIdentifiers
      */
-    private function findFirstOwnerIdForUser(array $userIdentifiers): ?int
+    private function findFirstOwnerIdForUser(array $userIdentifiers, array $dedicatedOwnerIds = []): ?int
     {
         return Task::query()
             ->where(static function (Builder $query) use ($userIdentifiers): void {
-                foreach ($userIdentifiers as $counter => $userIdentifier) {
-                    $method = 0 === ((int) $counter) ? 'where' : 'orWhere';
-                    $query->{$method}($userIdentifier->identifierType, '=', $userIdentifier->identifier);
-                }
+                $this->filterByUserIdentifiers($query, $userIdentifiers);
+            })
+            ->where(static function (Builder $query) use ($dedicatedOwnerIds): void {
+                $this->applyDedicatedOwnerCondition($query, $dedicatedOwnerIds, 'owner_id');
             })
             ->whereNotIn('owner_id', $this->workflowRepository->allWorkflowManagerIds())
             ->whereNotNull('owner_id')
@@ -109,5 +118,47 @@ class MainOwnerFinder
             ->first()
             ?->owner_id
         ;
+    }
+
+    private function isIdentifiersValid(array $userIdentifiers): bool
+    {
+        return \count($userIdentifiers) === \count(
+            array_filter($userIdentifiers, static function ($element) {
+                return $element instanceof UserIdentifierDTO;
+            })
+        );
+    }
+
+    private function isDedicatedOwnerIdsValid(array $dedicatedOwnerIds): bool
+    {
+        return \count($dedicatedOwnerIds) === \count(array_filter($dedicatedOwnerIds, 'is_numeric'));
+    }
+
+    private function getAllowedFollowupTypes(): array
+    {
+        return [
+            FollowupType::Followup,
+            FollowupType::Refer,
+            FollowupType::Coupon,
+            FollowupType::Notice,
+        ];
+    }
+
+    private function filterByUserIdentifiers(Builder $query, array $userIdentifiers): void
+    {
+        foreach ($userIdentifiers as $counter => $userIdentifier) {
+            $method = (0 === ((int) $counter)) ? 'where' : 'orWhere';
+            $query->{$method}($userIdentifier->identifierType, '=', $userIdentifier->identifier);
+        }
+    }
+
+    private function applyDedicatedOwnerCondition(
+        Builder $query,
+        array $dedicatedOwnerIds,
+        string $column
+    ): void {
+        if (!empty($dedicatedOwnerIds)) {
+            $query->whereIn($column, $dedicatedOwnerIds);
+        }
     }
 }

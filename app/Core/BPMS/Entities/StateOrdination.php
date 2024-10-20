@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\BPMS\Enums\StateOrdinationType;
 use App\Models\BaseModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\Concerns\AsPivot;
 
 /**
@@ -27,12 +28,12 @@ use Illuminate\Database\Eloquent\Relations\Concerns\AsPivot;
  * @property int                 $user_id
  * @property int                 $position_id
  * @property StateOrdinationType $ordination_type
+ * @property Carbon              $created_at
+ *                                                * @property Carbon $updated_at
  */
 class StateOrdination extends BaseModel
 {
     use AsPivot;
-
-    public $timestamps = false;
 
     protected $guarded = [];
 

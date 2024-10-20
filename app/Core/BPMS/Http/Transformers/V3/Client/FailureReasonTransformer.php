@@ -1,53 +1,56 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Transformers\V3\Client;
 
+use App\Core\BPMS\Entities\FailureReason;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
-use App\Core\BPMS\Entities\FailureReason;
-use App\Core\BPMS\Http\Transformers\V3\Client\WorkflowTransformer;
-use App\Core\BPMS\Http\Transformers\V3\Client\TaskTransformer;
 
 class FailureReasonTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'workflow',
-		'tasks',
-	];
+        'workflow',
+        'tasks',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'workflow_id',
-		'reason',
-	];*/
+     * 'reason',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'workflow_id',
-		'reason',
-	];*/
+     * 'reason',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'workflow_id',
-		'reason',
-	];*/
-
+     * 'reason',
+     * ];*/
     public function includeWorkflow(FailureReason $failureReason): Item
     {
         $workflow = $failureReason->workflow;
 
         return $this->item($workflow, new WorkflowTransformer($this->request), 'workflow');
     }
-    public function includeTasks(FailureReason $failureReason): Collection
+
+    public function includeTasks(FailureReason $failureReason): Collection
     {
         $tasks = $failureReason->tasks;
 
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
     }
-
 }

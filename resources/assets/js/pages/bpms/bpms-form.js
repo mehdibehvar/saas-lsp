@@ -36,7 +36,7 @@ $(function () {
   });
 
   $(document).on('change', '.workflow-variable-type', function () {
-    let _this = $(this),
+    const _this = $(this),
       form = _this.closest('form');
 
     if (_this.val() == 'select') {
@@ -53,25 +53,25 @@ $(function () {
   });
 
   $(document).on('click', '#add-item', function () {
-    let wrapper = $('#dedicated-follower-items'),
+    const wrapper = $('#dedicated-follower-items'),
       content = $(this)
         .parent()
         .find('.dedicated-follower-item:first-of-type')
         .clone(),
-    counter = wrapper.find('.dedicated-follower-item').length,
-    selects = content.find('select');
+      counter = wrapper.find('.dedicated-follower-item').length,
+      selects = content.find('select');
     selects.val('');
     selects.find('option').remove();
     content.find('.select2-container').remove();
     wrapper.data('counter', counter);
 
     selects.each(function (index, elm) {
-        let _elm = $(elm);
-        if (_elm.attr('name').indexOf('entity') != -1) {
-            _elm.attr('name', 'dedicated_owner_candidates[' + counter + '][entity]')
-        } else {
-            _elm.attr('name', 'dedicated_owner_candidates[' + counter + '][owners][]')
-        }
+      const _elm = $(elm);
+      if (_elm.attr('name').indexOf('entity') != -1) {
+        _elm.attr('name', `dedicated_owner_candidates[${counter}][entity]`);
+      } else {
+        _elm.attr('name', `dedicated_owner_candidates[${counter}][owners][]`);
+      }
     });
 
     $('#dedicated-follower-items').append(content);
