@@ -132,20 +132,20 @@ class FakeProtectedData extends Command
             $this->info('try to check ' . $table);
 
             $model = resolve($entity['namespace']);
-            if (
-                (
-                    isset($model->protectedFields)
-                    && !empty($model->protectedFields)
-                )
-                ||
-                (
-                    isset($dangrousFields[$table])
-                    && !empty($dangrousFields[$table])
-                )
-            ) {
-                
-                $protected[$table] = array_merge($model->protectedFields, $dangrousFields[$table] ?? []);
 
+            $protectedField = [];
+            if (isset($model->protectedFields) && !empty($model->protectedFields)) {
+                $protectedField = $model->protectedFields;
+            }
+
+            $dangerousField = [];
+            if (isset($dangrousFields[$table]) && !empty($dangrousFields[$table])) {
+                $dangerousField = $dangrousFields[$table];
+            }
+
+            $protected[$table] = array_merge($protectedField, $dangerousField);
+
+            if (!empty($protected[$table])) {
                 $this->warn(' --- protected fiedls: ' . implode(', ', $protected[$table]));
 
                 $tableUniques = $this->getUniqueFields($table);
