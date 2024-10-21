@@ -13,23 +13,20 @@
             <div class="header p-0 card-info sticky-header">
                 @relativeInclude('partials._setting-tab', [
                     'isActive' => !request()->filled('tab'),
-                    'tabs' => $tabs,
+                    'tabs' => $transformedSettings,
                 ])
-{{--                <x-setting-modules :module="$module" type="tab"></x-setting-modules>--}}
             </div>
-            @foreach($transformedSettings as $tab => $tabSettings)
-                <div class="tab-content padding {{ $tabs[$tab]['isActive'] ? 'active' : '' }}" id="{{ $tab }}">
-                    @if($tabSettings['hasView'])
-                    @foreach($tabSettings['settings'] as $setting)
-                            @if(isset($setting['view']) && $setting['view'])
+            @foreach($transformedSettings as $tab )
+                <div class="tab-content padding {{ $tab->isActive() ? 'active' : '' }}" id="{{ $tab->getSlug() }}">
+                @if($tab->hasView())
+                        @foreach($tab->getViews() as $setting)
                                 @include($setting['view'], [
                                        'settings' => $setting['value'],
                                        'module' => $module
                                    ])
-                            @endif
                         @endforeach
-                    @elseif(!empty($tabSettings['settings']))
-                        @relativeInclude('partials._setting-form', ['tabSettings' => $tabSettings, 'module' => $module])
+                    @elseif($tab->hasSettings())
+                        @relativeInclude('partials._setting-form', ['tabSettings' => $tab->settings, 'module' => $module])
                     @else
                         <p class="alert bg-warning sm">در حال حاضر برای ماژول {{ $modules[$module] ?? '' }} تنظیماتی وجود ندارد.</p>
                     @endif
