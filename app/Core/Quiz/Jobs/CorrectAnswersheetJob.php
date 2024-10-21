@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Quiz\Jobs;
 
 use App\Core\Quiz\Entities\Answersheet;
-use App\Core\Quiz\Services\NewAnswersheetService;
+use App\Core\Quiz\Services\AnswersheetService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -40,6 +40,8 @@ class CorrectAnswersheetJob implements ShouldQueue
 
     public function handle(): void
     {
-        resolve(NewAnswersheetService::class)->correction($this->answersheet);
+        $service = resolve(AnswersheetService::class);
+        $answersheet = $service->endAnswersheet($this->answersheet);
+        $service->correction($answersheet);
     }
 }

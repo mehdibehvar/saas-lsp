@@ -21,7 +21,7 @@ use App\Core\Quiz\Exceptions\QuizExceptions;
 use App\Core\Quiz\Http\Requests\V3\Client\AnswerStoreRequest;
 use App\Core\Quiz\Http\Transformers\V3\Client\AnswerTransformer;
 use App\Core\Quiz\Repositories\AnswerRepository;
-use App\Core\Quiz\Services\NewQuestionService;
+use App\Core\Quiz\Services\QuestionService;
 use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
@@ -61,7 +61,7 @@ class AnswerController extends BaseClientAPIController
     public function store(AnswerStoreRequest $request): JsonResponse
     {
         try {
-            $answer = resolve(NewQuestionService::class)->answer(
+            $answer = resolve(QuestionService::class)->answer(
                 Auth::user(),
                 $request->quiz_id,
                 $request->question_id,

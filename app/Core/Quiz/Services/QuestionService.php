@@ -1,20 +1,33 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Quiz\Services;
 
 use App\Core\Quiz\Entities\Answer;
+use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
+use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
-use App\Core\Quiz\Enums\QuestionType;
-use App\Core\Quiz\Events\AnswerStored;
+use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Exceptions\QuizExceptions;
+use App\Core\Quiz\Jobs\CorrectAnswersheetJob;
 use App\Core\Quiz\Repositories\AnswerRepository;
 use App\Core\Quiz\Repositories\QuestionRepository;
-use App\Core\Quiz\Services\Types\DescriptiveAnswer;
-use App\Core\Quiz\Services\Types\FileAnswer;
-use App\Core\Quiz\Services\Types\LikertAnswer;
-use App\Core\Quiz\Services\Types\MultiChoiceAnswer;
-use App\Core\Quiz\Services\Types\RepositoryAnswer;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -24,66 +37,92 @@ class QuestionService
     public function __construct(
         private QuestionRepository $questionRepository,
         private AnswerRepository $answerRepository,
+        private AnswersheetService $answersheetService,
     ) {
     }
 
-    public function answer(User $user, int $quizId, int $questionId, mixed $answer): Answer
+    public function answer(User $user, int $quizId, int $questionId, mixed $userAnswer): Answer
     {
         $question = $this->questionRepository
             ->where('quiz_id', $quizId)
             ->where('id', $questionId)
-            ->first();
+            ->first()
+        ;
 
-        if (! $question) {
+        if (!$question) {
             throw QuizExceptions::questionNotFound();
         }
 
-        $strategy = [
-            QuestionType::Descriptive->name => DescriptiveAnswer::class,
-            QuestionType::File->name => FileAnswer::class,
-            QuestionType::Repository->name => RepositoryAnswer::class,
-            QuestionType::MultiChoice->name => MultiChoiceAnswer::class,
-            QuestionType::Likert->name => LikertAnswer::class,
-        ];
-
-        $class = resolve($strategy[$question->type->name]);
-
-        $class->validate($question, $answer);
-
         try {
             DB::beginTransaction();
-            $answersheet = resolve(AnswersheetService::class)->updateOrCreate($user, $quizId, endsAt: now());
+            $quiz        = $question->quiz;
+            $answersheet = $this->answersheetService->startAnswersheet($user, $quiz->id);
 
-            if (
-                $question->quiz->max_duration &&
-                Carbon::parse($answersheet->starts_at)->addSeconds($question->quiz->max_duration)->isPast()
-            ) {
+            if ($this->checkEndDurationTime($quiz, $answersheet)) {
                 throw QuizExceptions::quizDurationIsPast();
             }
 
-            $normalizeAnswer = $class->normalizeAnswer($answer);
+            if ($this->checkAlreadyAnswer($user, $quiz, $question, $answersheet)) {
+                throw QuizExceptions::quizAlreadyAnswered();
+            }
 
-            $answerModel = $this->answerRepository->updateOrCreate([
-                'quiz_id' => $quizId,
-                'user_id' => $user->id,
-                'answersheet_id' => $answersheet->id,
-                'question_id' => $question->id,
-            ], [
-                'answer' => $normalizeAnswer,
-                'status' => $this->getAnswerStatus($question, $normalizeAnswer),
-                'point' => $this->getPoint($question, $normalizeAnswer),
-                'corrected_answer' => $this->getCorrectedAnswer($question),
-            ]);
-
-            $class->action($answerModel, $answer);
-
-            event(new AnswerStored($answerModel, $user));
+            $answer = $this->submitAnswer($user, $quiz, $question, $answersheet, $userAnswer);
 
             DB::commit();
         } catch (\Exception $exception) {
             DB::rollBack();
+
             throw $exception;
         }
+
+        return $answer;
+    }
+
+    private function checkEndDurationTime(Quiz $quiz, Answersheet $answersheet): bool
+    {
+        if (QuizType::Descriptive === $quiz->type && AnswersheetStatus::Inprogress !== $answersheet->status) {
+            return true;
+        }
+        if (QuizType::MultiChoice === $quiz->type
+            && $quiz->max_duration
+            && Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration)->isPast()
+        ) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private function checkAlreadyAnswer(User $user, Quiz $quiz, Question $question, Answersheet $answersheet) : bool
+    {
+        return (bool) $this->answerRepository
+            ->where('quiz_id',$quiz->id )
+            ->where('user_id', $user->id)
+            ->where('answersheet_id', $answersheet->id)
+            ->where('question_id',$question->id )
+            ->first();
+    }
+
+    private function submitAnswer(User $user, Quiz $quiz, Question $question, Answersheet $answersheet, mixed $answer): Answer
+    {
+        $class = $question->type->getAnswerStrategy();
+
+        $class->validate($question, $answer);
+
+        $normalizeAnswer = $class->normalizeAnswer($answer);
+
+        $answerModel = $this->answerRepository->create([
+            'quiz_id'          => $quiz->id,
+            'user_id'          => $user->id,
+            'answersheet_id'   => $answersheet->id,
+            'question_id'      => $question->id,
+            'answer'           => $normalizeAnswer,
+            'status'           => $this->getAnswerStatus($question, $normalizeAnswer),
+            'point'            => $this->getPoint($question, $normalizeAnswer),
+            'corrected_answer' => $this->getCorrectedAnswer($question),
+        ]);
+
+        $class->action($answerModel, $answer);
 
         return $answerModel;
     }
@@ -104,10 +143,6 @@ class QuestionService
 
     private function isAnswerCorrect(Question $question, $answer): bool
     {
-        if (! $question->type->isMultiChoice()) {
-            return false;
-        }
-
         $correctedAnswer = $this->getCorrectedAnswer($question);
         ksort($correctedAnswer);
         ksort($answer);
@@ -117,14 +152,14 @@ class QuestionService
 
     private function getCorrectedAnswer(Question $question): ?array
     {
-        if (! $question->type->isMultiChoice()) {
+        if (!$question->type->isMultiChoice()) {
             return null;
         }
 
         $options = $question->payload['options'] ?? [];
 
         $corrects = array_filter($options, function ($option) {
-            return $option['is_correct'] == 1;
+            return 1 === intval($option['is_correct']);
         });
 
         return array_keys($corrects);
@@ -132,10 +167,26 @@ class QuestionService
 
     private function getPoint(Question $question, $answer): ?int
     {
-        if (! $question->type->isMultiChoice()) {
+        if (!$question->type->isMultiChoice()) {
             return null;
         }
 
         return $this->isAnswerCorrect($question, $answer) ? $question->max_point : 0;
+    }
+
+    public function checkFinishAnswering(Answer $answer): void
+    {
+        $answeredCount       = $this->answerRepository
+            ->where('answersheet_id', $answer->answersheet_id)
+            ->count();
+        $totalQuestionsCount = $this->questionRepository
+            ->where('quiz_id', $answer->quiz_id)
+            ->count();
+
+        if ($answeredCount === $totalQuestionsCount) {
+            $this->answersheetService->endAnswersheet($answer->answersheet);
+
+            CorrectAnswersheetJob::dispatchSync($answer->answersheet);
+        }
     }
 }

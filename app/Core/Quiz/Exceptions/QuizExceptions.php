@@ -41,6 +41,8 @@ class QuizExceptions extends TechnicalException
 
     private const ANSWERSHEET_NOT_IN_PROGRESS = 'امکان ثبت پاسخ وجود ندارد.';
 
+    private const QUIZ_ALREADY_ANSWERED = 'شما قبلا به این سوال پاسخ داده‌اید.';
+
     public static function questionNotFound()
     {
         return new self(self::QUESTION_NOT_FOUND);
@@ -89,5 +91,10 @@ class QuizExceptions extends TechnicalException
     public static function answersheetNotInProgress()
     {
         return new self(self::ANSWERSHEET_NOT_IN_PROGRESS);
+    }
+
+    public static function quizAlreadyAnswered()
+    {
+        return new self(self::QUIZ_ALREADY_ANSWERED);
     }
 }

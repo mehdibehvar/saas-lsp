@@ -55,16 +55,6 @@ class AnswerLog extends BaseModel implements HasCoreMedia
         $answerLog->save();
     }
 
-    public function normalizeAnswer()
-    {
-        $answer = $this->answer;
-        if (is_array($answer)) {
-            return implode(', ', $answer);
-        }
-
-        return $answer;
-    }
-
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');

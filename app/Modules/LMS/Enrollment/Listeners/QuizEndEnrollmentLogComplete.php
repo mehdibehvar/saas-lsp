@@ -21,6 +21,7 @@ use App\Core\Quiz\Events\AnswersheetCorrected;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
+use App\Modules\LMS\Product\Entities\ProductItem;
 
 class QuizEndEnrollmentLogComplete
 {
@@ -31,11 +32,14 @@ class QuizEndEnrollmentLogComplete
 
     public function handle(AnswersheetCorrected $event): void
     {
-        if (!$event->answersheet->ends_at) {
+        $quiz = $event->answersheet->quiz;
+        if (
+            $quiz->entity_type !== (new ProductItem())->getMorphClass() ||
+            !$event->answersheet->ends_at
+        ) {
             return;
         }
 
-        $quiz = $event->answersheet->quiz;
         $user = $event->answersheet->user;
 
         $enrollmentLogDto = new EnrollmentLogDTO(
