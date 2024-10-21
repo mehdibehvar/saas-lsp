@@ -33,4 +33,14 @@ abstract class BaseBusinessEvent implements BusinessEvent
             },
         ];
     }
+
+    public function filterRecipients(array $users): array
+    {
+        return $users;
+    }
+
+    public function notificationDelay(): int
+    {
+        return 0;
+    }
 }

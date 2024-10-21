@@ -143,7 +143,8 @@ class BusinessEventNotifier implements ShouldQueue
         $recipient = new NotificationRecipientDto($content, $inputs);
         $notificationData = new NotificationData($content, [$recipient], NotificationType::EventBase);
         foreach ($eventNotification->notification->items as $notificationItem) {
-            PrepareNotificationJob::dispatch($eventNotification->notification, $notificationItem, $notificationData);
+            PrepareNotificationJob::dispatch($eventNotification->notification, $notificationItem, $notificationData)
+            ->delay(now()->addMinutes($event->notificationDelay()));
         }
     }
 }

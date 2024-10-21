@@ -68,8 +68,10 @@ class BusinessEventUtil
             return null;
         }
         $userId = $businessEvent->{$varName}->{$column};
+        $user = User::query()->find($userId);
+        $filteredUsers = $businessEvent->filterRecipients([$user]);
 
-        return User::query()->find($userId);
+        return !empty($filteredUsers) ? $filteredUsers[0] : null;
     }
 
     public static function getConditionProperties(BusinessEvent|Event|string $event, array $requestData): array
