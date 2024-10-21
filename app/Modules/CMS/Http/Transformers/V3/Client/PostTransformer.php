@@ -52,19 +52,20 @@ class PostTransformer extends BaseTransformer
     public function includeUser(Post $post): Item
     {
         $user = $post->user;
+
         return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
     public function includeCategories(Post $post): Collection
     {
-        $categories = $post->categories;
+        $categories = $post->relationLoaded('categories') ? $post->categories : $post->categories()->get();
 
         return $this->collection($categories, new TermTransformer($this->request), 'categories');
     }
 
     public function includeMainCategory(Post $post)
     {
-        $category = $post->mainCategory()->first();
+        $category = $post->relationLoaded('mainCategory') ? $post->mainCategory : $post->mainCategory()->first();
 
         return null === $category
             ? $this->null() :
@@ -73,7 +74,7 @@ class PostTransformer extends BaseTransformer
 
     public function includeTags(Post $post): Collection
     {
-        $tags = $post->tags;
+        $tags = $post->relationLoaded('tags') ? $post->tags : $post->tags()->get();
 
         return $this->collection($tags, new TermTransformer($this->request), 'tags');
     }
