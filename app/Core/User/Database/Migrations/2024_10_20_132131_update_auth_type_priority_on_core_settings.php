@@ -21,7 +21,7 @@ return new class extends Migration {
                     'password' => 'رمز عبور ثابت',
                     'otp' => 'کد یکبار مصرف'
                 ]),
-                'value' => 'opt',
+                'value' => 'otp',
                 'tab'   => json_encode(
                     [
                         'title' => 'تنظیمات احراز هویت',
