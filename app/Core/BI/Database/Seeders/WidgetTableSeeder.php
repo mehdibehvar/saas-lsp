@@ -138,24 +138,7 @@ class WidgetTableSeeder extends Seeder
             'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/swiper-banner.webp')],
         ]);
 
-        Widget::query()->updateOrCreate(['slug' => 'user-insight'], [
-            'title' => 'فعالیت کاربر',
-            'required_modules' => ['lms', 'enrollment', 'support', 'comment'],
-            'order' => 2,
-            'is_active' => 0,
-            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/user-dashboard.png')],
-        ]);
-
         Widget::query()->where('slug', '=', 'business-insight')->delete();
-        Widget::query()->where('slug', '=', 'hlms-user-courses')->delete();
-
-        Widget::query()->updateOrCreate(['slug' => 'lms-user-course'], [
-            'title' => 'دوره های من',
-            'required_modules' => ['lms', 'enrollment'],
-            'order' => 2,
-            'is_active' => 0,
-            'payload' => ['thumbnail' => Vite::asset('resources/assets/img/widget-manager/my-course.png')],
-        ]);
 
         Widget::query()->updateOrCreate(['slug' => 'support-summary'], [
             'title' => 'آخرین تیکت های پشتیبانی',
