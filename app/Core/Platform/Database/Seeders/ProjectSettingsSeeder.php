@@ -30,12 +30,6 @@ class ProjectSettingsSeeder extends Seeder
     private const MODULE = 'platform';
 
     private const DEFAULT_VISIBILITY = 1;
-
-    private const DEFAULT_TAB = [
-        'title' => 'تنظیمات سایت',
-        'slug'  => 'settings',
-    ];
-
     public function run(): void
     {
         Cache::forget('settings.all:' . App::getLocale());
@@ -202,20 +196,12 @@ class ProjectSettingsSeeder extends Seeder
                     'method' => 'getForSelect',
                 ],
                 'value' => 'user',
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'   => 'username_label',
                 'type'  => SettingType::Text,
                 'title' => 'لیبل نام کاربری',
                 'value' => 'نام کاربری',
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'password_difficulty',
@@ -228,10 +214,6 @@ class ProjectSettingsSeeder extends Seeder
                     '^(?=.*[a-z|A-Z])(?=.*[0-9])(?=.*[\W]).{8,}' => 'حداقل ۸ حرف حاوی حروف، اعداد و کاراکترهای خاص',
                 ],
                 'value' => '^.{8,}',
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'user_login_fields',
@@ -242,10 +224,6 @@ class ProjectSettingsSeeder extends Seeder
                     'is_multiple' => 1,
                 ],
                 'value' => json_encode(config('platform.default_user_login_fields')),
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'registration_fields',
@@ -256,10 +234,6 @@ class ProjectSettingsSeeder extends Seeder
                     'is_multiple' => 1,
                 ],
                 'value' => json_encode(config('platform.default_registration_fields')),
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'required_registration_fields',
@@ -270,10 +244,6 @@ class ProjectSettingsSeeder extends Seeder
                     'is_multiple' => 1,
                 ],
                 'value' => json_encode(config('platform.default_required_registration_fields')),
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'verification_fields',
@@ -284,10 +254,6 @@ class ProjectSettingsSeeder extends Seeder
                     'is_multiple' => 1,
                 ],
                 'value' => json_encode(config('platform.default_verification_fields')),
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'user_have_access_to_panel',
@@ -295,10 +261,6 @@ class ProjectSettingsSeeder extends Seeder
                 'title'   => 'آیا کاربر عادی به پنل دسترسی داشته باشد؟',
                 'options' => ['0' => 'خیر', '1' => 'بله'],
                 'value' => "0",
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
             [
                 'key'     => 'can_user_logged_in_with_password',
@@ -309,10 +271,6 @@ class ProjectSettingsSeeder extends Seeder
                     '1' => 'بله',
                 ],
                 'value' => '1',
-                'tab'   => [
-                    'title' => 'تنظیمات احراز هویت',
-                    'slug'  => 'authenticate',
-                ],
             ],
         ];
     }
@@ -324,41 +282,25 @@ class ProjectSettingsSeeder extends Seeder
                 'key'   => 'top_of_head_script',
                 'type'  => SettingType::TextArea,
                 'title' => 'اسکریپت بالای تگ head',
-                'value' => '',
-                'tab'   => [
-                    'title' => 'اسکریپت‌ها',
-                    'slug'  => 'scripts',
-                ],
+                'value' => ''
             ],
             [
                 'key'   => 'bottom_of_head_script',
                 'type'  => SettingType::TextArea,
                 'title' => 'اسکریپت پایین تگ head',
                 'value' => '',
-                'tab'   => [
-                    'title' => 'اسکریپت‌ها',
-                    'slug'  => 'scripts',
-                ],
             ],
             [
                 'key'   => 'top_of_body_script',
                 'type'  => SettingType::TextArea,
                 'title' => 'اسکریپت بالا تگ body',
                 'value' => '',
-                'tab'   => [
-                    'title' => 'اسکریپت‌ها',
-                    'slug'  => 'scripts',
-                ],
             ],
             [
                 'key'   => 'bottom_of_body_script',
                 'type'  => SettingType::TextArea,
                 'title' => 'اسکریپت پایین تگ body',
                 'value' => '',
-                'tab'   => [
-                    'title' => 'اسکریپت‌ها',
-                    'slug'  => 'scripts',
-                ],
             ],
         ];
     }
@@ -377,7 +319,6 @@ class ProjectSettingsSeeder extends Seeder
                     'title'   => $setting['title'],
                     'options' => $setting['options'] ?? null,
                     'value'   => $setting['value'],
-                    'tab'     => $setting['tab'] ?? self::DEFAULT_TAB,
                 ]
             );
         }

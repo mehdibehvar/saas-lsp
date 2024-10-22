@@ -95,11 +95,8 @@
             @elseif($setting->type->isBoolean())
                 <div class="col-sm-4">
                     <label class="ms-3 @if($setting->payload?->is_ltr) ltr @endif">
-                        <input type="hidden" name="{{ $setting->key }}" value="0"
-                               @if($setting->value == 0) checked="checked" @endif>
                         <input class="switch" type="checkbox" name="{{ $setting->key }}"
-                               value="1"
-                               @if($setting->value == 1) checked="checked" @endif>
+                               @if($setting->value == 'on') checked="checked" @endif>
                         {{ $setting->title }}
                     </label>
                 </div>
