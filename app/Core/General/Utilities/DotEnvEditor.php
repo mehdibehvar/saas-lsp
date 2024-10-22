@@ -79,17 +79,10 @@ class DotEnvEditor
         if ($value === 0 || $value === false) $value = 'false';
         if ($value === 1 || $value === true) $value = 'true';
         if ( ! $value) $value = 'null';
+
         $value = trim($value);
 
-        // wrap string in quotes, if it contains whitespace or special characters
-        if (preg_match('/\s/', $value) || Str::contains($value, '#')) {
-            //replace double quotes with single quotes
-            $value = str_replace('"', "'", $value);
-
-            //wrap string in quotes
-            $value = '"'.$value.'"';
-        }
-
-        return $value;
+       return "'".$value."'";
     }
+
 }

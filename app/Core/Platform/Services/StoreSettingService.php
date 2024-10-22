@@ -71,7 +71,7 @@ class StoreSettingService
                 $this->envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
             }
         } else {
-            $this->envSettings[str_replace('_env_', '', $key)] = "'$value'";
+            $this->envSettings[str_replace('_env_', '', $key)] = $value;
         }
     }
 
