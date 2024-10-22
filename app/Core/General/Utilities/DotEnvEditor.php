@@ -80,9 +80,20 @@ class DotEnvEditor
         if ($value === 1 || $value === true) $value = 'true';
         if ( ! $value) $value = 'null';
 
+        $value = $this->escapeSpecialCharacters($value);
+
+        return "'".$value."'";
+    }
+
+    private function escapeSpecialCharacters(string $value): string
+    {
         $value = trim($value);
 
-       return "'".$value."'";
+        return str_replace(
+            ['\\', "'", "\n", "\t", "\r"],
+            ['\\\\', "", '\\n', '\\t', '\\r'],
+            $value
+        );
     }
 
 }
