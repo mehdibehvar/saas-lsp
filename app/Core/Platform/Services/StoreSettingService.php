@@ -71,7 +71,7 @@ class StoreSettingService
                 $this->envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
             }
         } else {
-            $this->envSettings[str_replace('_env_', '', $key)] = $value;
+            $this->envSettings[str_replace('_env_', '', $key)] = "'$value'";
         }
     }
 
@@ -92,7 +92,10 @@ class StoreSettingService
         $keys = array_keys($this->updates);
 
         foreach ($this->updates as $key => $update) {
-            $caseStatements[] = "WHEN `key` = '$key' THEN '{$update['value']}'";
+            $value = $update['value'];
+            $escapedValue = $this->escapeValue($key, $value);
+
+            $caseStatements[] = "WHEN `key` = '$key' THEN $escapedValue";
         }
 
         $caseQuery = implode(" ", $caseStatements);
@@ -100,6 +103,15 @@ class StoreSettingService
         Setting::query()
             ->whereIn('key', $keys)
             ->update(['value' => DB::raw("(CASE $caseQuery END)")]);
+    }
+    private function escapeValue(string $key, string $value): string
+    {
+        if (str_starts_with($key, '_env')) {
+            $escapedValue = addslashes($value);
+            return "'$escapedValue'";
+        }
+
+        return "'$value'";
     }
 
     private function updateEnvSettings(): void
