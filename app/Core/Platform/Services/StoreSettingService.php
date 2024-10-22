@@ -56,7 +56,7 @@ class StoreSettingService
             $value = $this->handleFileType($value, $key);
         }
 
-        if ($param->type->isJson()) {
+        if ($param->type->isJson() || is_array($value)) {
             $value = $this->handleJsonType($value);
         }
 
