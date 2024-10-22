@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Platform\Transformers;
 
 use App\Core\Platform\Contracts\CustomServiceInterface;
+use App\Core\Platform\DTOs\TabDTO;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Services\HtmlGenerators\SettingInputHtmlGenerator;
 use App\Core\Platform\Services\SettingViewFinder;
@@ -43,25 +44,22 @@ class SettingTransformer extends BaseTransformer
         $this->viewFinder         = $viewFinder;
     }
 
-    public function transform($model, array $tabs = []): array
+    public function transform($model, array $tabs =[]): array
     {
-        return collect($tabs)->mapWithKeys(function ($tab) use ($model) {
-            $tabSlug = $tab['slug'] ?? 'default';
+        return collect($tabs)->map(function ($tab) use ($model) {
+            $tabSettings = $model->filter(fn ($setting) => ($setting->tab['slug'] ?? 'default') === $tab['slug']);
 
-            $tabSettings = $model->filter(static fn ($setting) => ($setting->tab['slug'] ?? 'default') === $tabSlug);
+            $tabDTO = new TabDTO($tabSettings->toArray(), $tab);
 
-            $transformed = $tabSettings->map(fn ($setting) => $this->transformSetting($setting))->toArray();
+            $transformedSettings = $tabSettings->map(function (Setting $setting) {
+                return $this->transformSetting($setting);
+            })->toArray();
 
-            $hasView = collect($transformed)->contains(static fn ($setting) => $setting['hasView']);
-
-            return [
-                $tabSlug => [
-                    'settings' => $transformed,
-                    'hasView'  => $hasView,
-                ],
-            ];
+            $tabDTO->settings = $transformedSettings;
+            return $tabDTO;
         })->toArray();
     }
+
 
     protected function transformSetting(Setting $setting): array
     {
@@ -80,7 +78,7 @@ class SettingTransformer extends BaseTransformer
 
     protected function isCustomServiceJson(mixed $value): bool
     {
-        $decoded = json_decode($value, true);
+        $decoded = json_decode($value ?? '', true);
 
         return \is_array($decoded) && isset($decoded['customService']);
     }

@@ -31,7 +31,7 @@ class EventServiceProvider extends BaseEventServiceProvider
         ],
     ];
 
-    public function listens()
+    public function listens(): array
     {
         $listen = [];
         $events = EventsMapService::getInstance()->getEvents();
