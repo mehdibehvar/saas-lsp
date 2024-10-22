@@ -108,7 +108,7 @@ class StoreSettingService
             return "'$escapedValue'";
         }
 
-        return "'$value'";
+        return $value;
     }
 
     private function updateEnvSettings(): void
