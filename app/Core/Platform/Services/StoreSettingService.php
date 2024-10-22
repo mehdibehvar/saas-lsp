@@ -101,7 +101,7 @@ class StoreSettingService
             ->whereIn('key', $keys)
             ->update(['value' => DB::raw("(CASE $caseQuery END)")]);
     }
-    private function escapeValue(string $key, string $value): string
+    private function escapeValue(string $key, mixed $value): string
     {
         if (str_starts_with($key, '_env')) {
             $escapedValue = addslashes($value);
