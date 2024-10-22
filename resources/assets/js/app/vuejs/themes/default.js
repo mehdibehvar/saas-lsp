@@ -3,7 +3,6 @@ import { createApp, defineAsyncComponent } from 'vue';
 import VueCookies from 'vue-cookies';
 import CKEditor from '@ckeditor/ckeditor5-vue';
 import Toast, { useToast } from 'vue-toastification';
-import './custom-toast-style.scss';
 import PrimeVue from 'primevue/config';
 import { createPinia } from 'pinia';
 import 'primevue/resources/themes/saga-blue/theme.css';
@@ -14,8 +13,8 @@ import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker';
 
 const pinia = createPinia();
 const vtoastOptions = {
-  position: 'top-left',
-  timeout: 3000,
+  position: 'top-right',
+  timeout: 5000,
   closeOnClick: true,
   pauseOnFocusLoss: true,
   pauseOnHover: true,
@@ -24,7 +23,7 @@ const vtoastOptions = {
   showCloseButtonOnHover: false,
   hideProgressBar: true,
   closeButton: 'button',
-  icon: true,
+  icon: false,
   rtl: true,
 };
 const app = createApp({
