@@ -1,17 +1,19 @@
 <?php
 
 namespace App\Core\Platform\Services;
-use App\Core\Platform\Entities\Setting;
+
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Utilities\DotEnvEditor;
+use App\Core\Platform\Entities\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+
 class StoreSettingService
 {
     protected DotEnvEditor $dotEnv;
     protected array $envSettings = [];
-    protected array $updates = [];
+    protected array $updates     = [];
 
     public function __construct(DotEnvEditor $dotEnv)
     {
@@ -81,7 +83,7 @@ class StoreSettingService
         return $file?->url ? Storage::url($file->url) : null;
     }
 
-    private function handleJsonType($value): bool|string
+    private function handleJsonType($value): bool | string
     {
         return json_encode(is_string($value) ? json_decode($value, true) : $value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
@@ -89,10 +91,13 @@ class StoreSettingService
     private function applyUpdates(): void
     {
         $caseStatements = [];
-        $keys = array_keys($this->updates);
+        $keys           = array_keys($this->updates);
 
         foreach ($this->updates as $key => $update) {
-            $caseStatements[] = "WHEN `key` = '$key' THEN '{$update['value']}'";
+            $value        = $update['value'];
+            $escapedValue = $this->escapeValue($key, $value);
+
+            $caseStatements[] = "WHEN `key` = '$key' THEN $escapedValue";
         }
 
         $caseQuery = implode(" ", $caseStatements);
@@ -103,12 +108,8 @@ class StoreSettingService
     }
     private function escapeValue(string $key, mixed $value): string
     {
-        if (str_starts_with($key, '_env')) {
-            $escapedValue = addslashes($value);
-            return "'$escapedValue'";
-        }
-
-        return $value;
+        $escapedValue = addslashes($value);
+        return "'$escapedValue'";
     }
 
     private function updateEnvSettings(): void
