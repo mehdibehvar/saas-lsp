@@ -83,7 +83,7 @@ class StoreSettingService
 
     private function handleJsonType($value): bool|string
     {
-        return json_encode(is_string($value) ? json_decode($value, true) : $value, JSON_UNESCAPED_UNICODE);
+        return json_encode(is_string($value) ? json_decode($value, true) : $value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     private function applyUpdates(): void
