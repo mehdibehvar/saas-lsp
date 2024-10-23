@@ -11,25 +11,25 @@ abstract class TestCase extends BaseTestCase
 
     public User $user;
 
-    public function actAsGuess(): self
+    public function actingAsGuess(): self
     {
         return $this;
     }
 
-    public function actAsClient(): self
+    public function actingAsClient(): self
     {
         $this->user = User::factory()->verifed()->create();
 
-        return $this;
+        return $this->actingAs($this->user);
     }
 
-    public function actAsAdmin(): self
+    public function actingAsAdmin(): self
     {
         $this->user = User::factory()
             ->verifed()
             ->withPosition('manager')
             ->create();
 
-        return $this;
+        return $this->actingAs($this->user);
     }
 }

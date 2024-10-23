@@ -1,7 +1,7 @@
 <?php
 
-use Tests\APITestInterface;
 use Tests\APITestBase;
+use Tests\APITestInterface;
 
 class GetPostAPITest extends APITestBase implements APITestInterface
 {
@@ -12,10 +12,10 @@ class GetPostAPITest extends APITestBase implements APITestInterface
 
     public function testHappyCases(): self
     {
-        $this->actAsGuess();
-
         // Act
-        $response = $this->getJson(route('cms.api.client.v3.post.show', ['id' => 78530]));
+        $response = $this->actingAsGuess()
+            ->getJson(route('cms.api.client.v3.post.show', ['id' => 78530]));
+            
         // Assert
         $response->assertStatus(200);
 
