@@ -106,12 +106,8 @@ class StoreSettingService
     }
     private function escapeValue(string $key, mixed $value): string
     {
-        if (str_starts_with($key, '_env')) {
             $escapedValue = addslashes($value);
             return "'$escapedValue'";
-        }
-
-        return "'$value'";
     }
 
     private function updateEnvSettings(): void
