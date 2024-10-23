@@ -1,0 +1,57 @@
+config:
+  target: "https://7learn.com"
+  phases:
+    # این پارامتر تعداد کاربران جدیدی را که در هر ثانیه به سیستم اضافه می‌شوند، مشخص می‌کند.
+    # فاز اول: 5 کاربر جدید در هر ثانیه به مدت 60 ثانیه اضافه می‌شوند.
+    - duration: 60
+      arrivalRate: 5
+      name: "Warm up"
+    # فاز دوم: شروع با 10 کاربر جدید در ثانیه و افزایش تدریجی به 50 کاربر در ثانیه طی 120 ثانیه.
+    - duration: 120
+      arrivalRate: 10
+      rampTo: 50
+      name: "Ramp up load"
+    # فاز سوم: 30 کاربر جدید در هر ثانیه به مدت 60 ثانیه اضافه می‌شوند.
+    - duration: 60
+      arrivalRate: 30
+      name: "Sustained load"
+  variables:
+    token:
+      env: TOKEN
+  defaults:
+    headers:
+      User-Agent: "Artillery.io Test"
+
+scenarios:
+  - name: "7learn Navigation and Panel Access"
+    flow:
+      # Step 1: Visit homepage
+      - get:
+          url: "/"
+      
+      # Step 2: Visit courses page
+      - get:
+          url: "/courses"
+      
+      # Step 3-5: Repeated 10 times
+      - loop:
+        - get:
+            url: "/panel/course/list"
+            headers:
+              Cookie: "token={{ token }}"
+            capture:
+              - selector: "html"
+                as: "pageContent"
+          expect:
+            - statusCode: 200
+            - hasProperty: "pageContent"
+            - contains:
+                - "جلسه بعدی"
+        
+        # Step 5: Visit specific enrollment page
+        - get:
+            url: "/panel/enrollments/2588/resume"
+            headers:
+              Cookie: "token={{ token }}"
+        
+        count: 10
