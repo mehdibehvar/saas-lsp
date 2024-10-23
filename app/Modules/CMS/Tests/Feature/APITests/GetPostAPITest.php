@@ -1,9 +1,9 @@
 <?php
 
 use Tests\APITestInterface;
-use Tests\IntegrationTestBase;
+use Tests\APITestBase;
 
-class GetPostAPITest extends IntegrationTestBase implements APITestInterface
+class GetPostAPITest extends APITestBase implements APITestInterface
 {
     public function ArrangeData(): self
     {
@@ -12,11 +12,7 @@ class GetPostAPITest extends IntegrationTestBase implements APITestInterface
 
     public function testHappyCases(): self
     {
-        $this->withHeader('Api-Key', setting('_env_client_web_key'));
-
-        // $response = $this->getJson(route('cms.api.client.v3.post.show', ['id' => 0]));
-
-        // $response->assertStatus(404);
+        $this->actAsGuess();
 
         // Act
         $response = $this->getJson(route('cms.api.client.v3.post.show', ['id' => 78530]));
