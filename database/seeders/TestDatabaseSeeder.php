@@ -66,9 +66,9 @@ class TestDatabaseSeeder extends Seeder
             SeoSettingsSeeder::class,
             MonitoringSettingsSeeder::class,
             BPMSSettingsSeeder::class,
-            CustomStatusTableSeeder::class,
-            ThemesTableSeeder::class,
-            IconSeeder::class,
+//            CustomStatusTableSeeder::class,
+//            ThemesTableSeeder::class,
+//            IconSeeder::class,
         ]);
     }
 }
