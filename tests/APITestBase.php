@@ -7,13 +7,13 @@ class APITestBase extends TestCase
     {
         $this->withHeader('Api-Key', setting('_env_client_web_key'));
 
-        return $this->actingAsGuess();
+        return parent::actingAsGuess();
     }
 
     public function actingAsClient(): TestCase
     {
         $this->withHeader('Api-Key', setting('_env_client_web_key'));
 
-        return $this->actingAsClient();
+        return parent::actingAsClient();
     }
 }

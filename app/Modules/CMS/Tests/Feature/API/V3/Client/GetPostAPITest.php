@@ -1,10 +1,15 @@
 <?php
 
+namespace App\Modules\CMS\Tests\Feature\API\V3\Client;
+
 use Tests\APITestBase;
 use Tests\APITestInterface;
+use Tests\RefreshDatabase;
 
 class GetPostAPITest extends APITestBase implements APITestInterface
 {
+    use RefreshDatabase;
+
     public function ArrangeData(): self
     {
         return $this;
@@ -14,8 +19,8 @@ class GetPostAPITest extends APITestBase implements APITestInterface
     {
         // Act
         $response = $this->actingAsGuess()
-            ->getJson(route('cms.api.client.v3.post.show', ['id' => 78530]));
-            
+            ->getJson($this->getRoute(78530));
+
         // Assert
         $response->assertStatus(200);
 
@@ -52,4 +57,8 @@ class GetPostAPITest extends APITestBase implements APITestInterface
         return $this;
     }
 
+    private function getRoute(int $id): string
+    {
+        return route('cms.api.client.v3.post.show', ['id' => $id]);
+    }
 }
