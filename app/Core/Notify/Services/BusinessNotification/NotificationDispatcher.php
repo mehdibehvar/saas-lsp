@@ -36,7 +36,7 @@ class NotificationDispatcher
         $content = (new NotificationContent($notification->channels, $notification->title))
             ->setSubject(BusinessEventUtil::applyCustomVariables($event, $notification->subject));
 
-        $this->channelManager->sendNotifications($inputs, $content, $event, $eventNotification->notification);
+        $this->channelManager->sendNotifications($inputs, $content, $event, $notification);
 
         $recipient = new NotificationRecipientDto($content, $inputs);
         $notificationData = new NotificationData($content, [$recipient], NotificationType::EventBase);
