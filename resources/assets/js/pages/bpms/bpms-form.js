@@ -1,33 +1,5 @@
 import { select2Standard } from '../../configs/select2-config';
 
-function updateDistributionPlanForm(selectedAlgorithm) {
-  if (selectedAlgorithm === 'manual') {
-    $('#owner_candidates')
-      .attr('disabled', true)
-      .parent()
-      .parent()
-      .addClass('d-none');
-
-    $('#distribution_manager')
-      .attr('disabled', false)
-      .parent()
-      .parent()
-      .removeClass('d-none');
-  } else {
-    $('#owner_candidates')
-      .attr('disabled', false)
-      .parent()
-      .parent()
-      .removeClass('d-none');
-
-    $('#distribution_manager')
-      .attr('disabled', true)
-      .parent()
-      .parent()
-      .addClass('d-none');
-  }
-}
-
 $(function () {
   $('.workflow-variable-type').each(function (index, elm) {
     if ($(elm).val() == 'select') {
@@ -44,12 +16,6 @@ $(function () {
     } else {
       form.find('.select-choices').addClass('d-none');
     }
-  });
-
-  updateDistributionPlanForm($('.distribution-plan-algorithm-1').val());
-
-  $(document).on('change', '.distribution-plan-algorithm-1', function () {
-    updateDistributionPlanForm($(this).val());
   });
 
   $(document).on('click', '#add-item', function () {
