@@ -1,10 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Transformers\V3\Admin;
 
+use App\Core\BPMS\Entities\WorkflowVariable;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Item;
-use App\Core\BPMS\Entities\WorkflowVariable;
 
 class WorkflowVariableTransformer extends BaseTransformer
 {
@@ -14,41 +29,16 @@ class WorkflowVariableTransformer extends BaseTransformer
     ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-        'id',
-        'workflow_id',
-        'name_en',
-        'name_fa',
-        'validation',
-        'type',
-        'is_key',
-        'display_in_client_form',
-    ];*/
+     * 'display_in_client_form',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-        'id',
-        'workflow_id',
-        'name_en',
-        'name_fa',
-        'validation',
-        'type',
-        'is_key',
-        'display_in_client_form',
-    ];*/
+     * 'display_in_client_form',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-        'id',
-        'workflow_id',
-        'name_en',
-        'name_fa',
-        'validation',
-        'type',
-        'is_key',
-        'display_in_client_form',
-    ];*/
-
+     * 'display_in_client_form',
+     * ];*/
     public function includeWorkflow(WorkflowVariable $workflowVariable): Item
     {
         $workflow = $workflowVariable->workflow;
@@ -62,5 +52,4 @@ class WorkflowVariableTransformer extends BaseTransformer
 
         return $this->item($state, new WorkflowStateTransformer($this->request), 'state');
     }
-
 }

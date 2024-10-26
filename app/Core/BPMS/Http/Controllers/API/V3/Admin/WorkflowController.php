@@ -23,9 +23,11 @@ use App\Core\BPMS\Http\Requests\ValidateCallConflictRequest;
 use App\Core\BPMS\Http\Transformers\V3\Admin\WorkflowTransformer;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Repositories\WorkflowRepository;
+use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\AssignmentGuardException;
 use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use App\Http\Controllers\BaseAdminAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 
 class WorkflowController extends BaseAdminAPIController
 {
@@ -100,8 +102,15 @@ class WorkflowController extends BaseAdminAPIController
         TaskAssignmentGuard $taskAssignmentGuard,
     ): JsonResponse {
         $workflow = $this->repository->find($workflowId);
-        $taskData      = TaskMapper::requestMap($workflow, $request);
-        $guardResponse = $taskAssignmentGuard->validate($taskData);
+        $taskData = TaskMapper::requestMap($workflow, $request);
+
+        try {
+            $guardResponse = $taskAssignmentGuard->validate($taskData);
+        } catch (AssignmentGuardException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return $this->response->unprocessableEntity('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+        }
 
         if (!$guardResponse->isValid) {
             return $this->response->unprocessableEntity($guardResponse->message);

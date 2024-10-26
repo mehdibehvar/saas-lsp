@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 return [
     'preferred_time_to_call'       => 'ساعت ترجیحی تماس با کاربر :time می باشد.',
-    'dispatched'                   => 'تسک مورد نظر توسط سیستم توزیع به :owner ارجاع داده شد.',
+    'dispatched'                   => 'این تسک توسط :dispatcher به :owner ارجاع داده شد.',
     'distribution_plan_not_exists' => 'برنامه ای برای توزیع تسک ها یافت نشد!',
     'owner_not_found'              => 'پیگیری کننده ای برای تسک مورد نظر یافت نشد!',
 ];

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,24 +17,23 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services;
 
-use App\Core\BPMS\Entities\Assignment;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Enums\AssignmentType;
-use Illuminate\Support\Facades\DB;
+use App\Core\BPMS\Entities\WorkflowOrdination;
+use App\Core\BPMS\Enums\WorkflowOrdinationType;
 
-class WorkflowAssignment
+class WorkflowOrdinationService
 {
     public function assignAllowedInitiators(
         Workflow $workflow,
-        array $initiators
+        array    $initiators
     ): void {
         $this->cleanAssignments(
             $workflow,
-            AssignmentType::WorkflowAllowedInitiators
+            WorkflowOrdinationType::AllowedInitiators
         );
         $syncData = $this->getSyncData(
             $workflow,
-            AssignmentType::WorkflowAllowedInitiators,
+            WorkflowOrdinationType::AllowedInitiators,
             $initiators,
             'position_id',
         );
@@ -44,15 +43,15 @@ class WorkflowAssignment
 
     public function assignOwnerCandidates(
         Workflow $workflow,
-        array $owners
+        array    $owners
     ): void {
         $this->cleanAssignments(
             $workflow,
-            AssignmentType::WorkflowOwnerCandidates
+            WorkflowOrdinationType::OwnerCandidates
         );
         $syncData = $this->getSyncData(
             $workflow,
-            AssignmentType::WorkflowOwnerCandidates,
+            WorkflowOrdinationType::OwnerCandidates,
             $owners,
         );
 
@@ -61,15 +60,15 @@ class WorkflowAssignment
 
     public function assignDistributionManagers(
         Workflow $workflow,
-        array $managers
+        array    $managers
     ): void {
         $this->cleanAssignments(
             $workflow,
-            AssignmentType::WorkflowDistributionManagers
+            WorkflowOrdinationType::DistributionManagers
         );
         $syncData = $this->getSyncData(
             $workflow,
-            AssignmentType::WorkflowDistributionManagers,
+            WorkflowOrdinationType::DistributionManagers,
             $managers,
         );
 
@@ -78,44 +77,43 @@ class WorkflowAssignment
 
     public function assignAuthorizedImporters(
         Workflow $workflow,
-        array $importers
+        array    $importers
     ): void {
         $this->cleanAssignments(
             $workflow,
-            AssignmentType::WorkflowAuthorizedImporters
+            WorkflowOrdinationType::AuthorizedImporters
         );
         $syncData = $this->getSyncData(
             $workflow,
-            AssignmentType::WorkflowAuthorizedImporters,
+            WorkflowOrdinationType::AuthorizedImporters,
             $importers,
         );
 
         $this->attach($syncData);
     }
 
-    public function cleanAssignments(
-        Workflow $workflow,
-        AssignmentType $type
+    private function cleanAssignments(
+        Workflow               $workflow,
+        WorkflowOrdinationType $type
     ): void {
-        DB::table(Assignment::TABLE)
-            ->where('type', '=', $type->value)
+        WorkflowOrdination::query()
+            ->where('ordination_type', '=', $type->value)
             ->where('workflow_id', '=', $workflow->id)
-            ->delete()
-        ;
+            ->delete();
     }
 
     private function getSyncData(
-        Workflow $workflow,
-        AssignmentType $type,
-        array $foreignIds,
-        string $foreignKey = 'user_id',
+        Workflow               $workflow,
+        WorkflowOrdinationType $type,
+        array                  $foreignIds,
+        string                 $foreignKey = 'user_id',
     ): array {
         $syncData = [];
         foreach ($foreignIds as $foreignId) {
             $syncData[] = [
-                'type'        => $type->value,
+                'ordination_type' => $type->value,
                 'workflow_id' => $workflow->id,
-                $foreignKey   => $foreignId,
+                $foreignKey => $foreignId,
             ];
         }
 
@@ -124,8 +122,7 @@ class WorkflowAssignment
 
     private function attach(array $syncData): void
     {
-        DB::table(Assignment::TABLE)
-            ->insert($syncData)
-        ;
+        WorkflowOrdination::query()
+            ->insert($syncData);
     }
 }

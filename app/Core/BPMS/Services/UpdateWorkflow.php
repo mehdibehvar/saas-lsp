@@ -24,7 +24,7 @@ use App\Core\BPMS\Mappers\WorkflowMapper;
 class UpdateWorkflow
 {
     public function __construct(
-        private readonly WorkflowAssignment $assignment
+        private readonly WorkflowOrdinationService $assignment,
     ) {
     }
 
