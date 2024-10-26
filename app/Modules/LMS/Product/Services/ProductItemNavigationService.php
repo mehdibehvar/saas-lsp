@@ -239,6 +239,26 @@ class ProductItemNavigationService
         return $this->prevCourse($item, $user);
     }
 
+    public function navigator(Enrollment $enrollment, ProductItem $item, User $user, array $methods): array
+    {
+        $data = [];
+        foreach ($methods as $method) {
+            if (! method_exists($this, $method)) {
+                continue;
+            }
+            if ($method === 'resumeCourse') {
+                $data[$method] = $this->{$method}($enrollment, $user);
+                continue;
+            }
+            if (in_array($method,  ['firstChapterOfProduct', 'lastChapterOfProduct'])) {
+                $data[$method] = $this->{$method}($item->product, $user);
+                continue;
+            }
+            $data[$method] = $this->{$method}($item, $user);
+        }
+        return $data;
+    }
+
     private function addIsLocked(?ProductItem $item = null, ?User $user = null): ?ProductItem
     {
         if (!$item) {
