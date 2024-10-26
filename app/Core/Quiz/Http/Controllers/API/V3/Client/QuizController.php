@@ -29,7 +29,7 @@ class QuizController extends BaseClientAPIController
         $model = $this->repository->firstOrFail();
 
         if (! $this->quizAccessService->access($model, Auth::user())) {
-            return $this->response->forbidden('شما به این قسمت دسترسی ندارید');
+            return $this->response->forbidden('شما دسترسی لازم به این آزمون را ندارید.');
         }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
