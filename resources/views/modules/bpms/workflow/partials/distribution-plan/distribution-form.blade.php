@@ -50,7 +50,7 @@
     </div>
 </div>
 
-<div class="col-12 d-none">
+<div class="col-12">
     <div class="input-group">
         <label>مسئولان توزیع</label>
         <select id="distribution_manager" name="distribution_managers[]" multiple
