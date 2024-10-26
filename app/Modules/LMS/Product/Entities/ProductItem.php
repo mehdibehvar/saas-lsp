@@ -115,15 +115,6 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     protected $guarded = [];
 
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::addGlobalScope('order', function ($builder) {
-            $builder->orderBy('order');
-        });
-    }
-
     // Functions
     public function hasMainVideo(): bool
     {

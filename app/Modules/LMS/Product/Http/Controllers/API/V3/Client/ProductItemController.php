@@ -113,7 +113,7 @@ class ProductItemController extends BaseClientAPIController
         }
 
         if (! $enrollment) {
-            return $this->response->forbidden('شما به این قسمت دسترسی ندارید');
+            return $this->response->forbidden('شما به این دوره دسترسی ندارید، ابتدا باید این دوره را بخرید.');
         }
 
         $data = (new ProductItemNavigationService((new ProductItemLockService($enrollment))))
