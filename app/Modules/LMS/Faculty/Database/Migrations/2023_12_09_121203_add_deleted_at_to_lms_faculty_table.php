@@ -24,8 +24,10 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::table('lms_faculty', function (Blueprint $table) {
-            $table->dropSoftDeletes();
-        });
+        if (Schema::hasTable('lms_faculty')) {
+            Schema::table('lms_faculty', function (Blueprint $table) {
+                $table->dropSoftDeletes();
+            });
+        }
     }
 };

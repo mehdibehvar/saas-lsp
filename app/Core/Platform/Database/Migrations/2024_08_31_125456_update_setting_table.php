@@ -34,6 +34,7 @@ return new class extends Migration {
 
     public function down(): void
     {
+        DB::table('core_settings')->where('type','color')->delete();
         DB::statement("
             ALTER TABLE core_settings CHANGE COLUMN type type
                 ENUM(

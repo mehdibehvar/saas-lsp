@@ -27,8 +27,8 @@ return new class extends Migration
     public function down()
     {
         Schema::table('hr_teams', function (Blueprint $table) {
+            $table->dropForeign(['manger_id']);
             $table->dropColumn('manger_id');
-            $table->dropForeign('manger_id');
         });
     }
 };

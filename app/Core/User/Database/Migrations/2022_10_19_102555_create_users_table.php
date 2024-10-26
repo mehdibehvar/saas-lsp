@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration {
@@ -64,6 +65,18 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('users');
+            $foreignKeys = DB::select("
+            SELECT CONSTRAINT_NAME, TABLE_NAME
+            FROM information_schema.KEY_COLUMN_USAGE
+            WHERE REFERENCED_TABLE_NAME = 'users'
+                AND CONSTRAINT_SCHEMA = DATABASE()
+        ");
+
+            foreach ($foreignKeys as $foreignKey) {
+                DB::statement("ALTER TABLE `{$foreignKey->TABLE_NAME}` DROP FOREIGN KEY `{$foreignKey->CONSTRAINT_NAME}`");
+            }
+
+            Schema::dropIfExists('users');
     }
+
 };

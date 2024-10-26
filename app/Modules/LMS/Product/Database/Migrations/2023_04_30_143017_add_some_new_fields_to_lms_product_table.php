@@ -34,7 +34,7 @@ return new class extends Migration {
      */
     public function down()
     {
-        Schema::table('lms_product', function (Blueprint $table) {
+        Schema::table('lms_products', function (Blueprint $table) {
             $table->dropColumn([
                 'free_access',
                 'required_interview',

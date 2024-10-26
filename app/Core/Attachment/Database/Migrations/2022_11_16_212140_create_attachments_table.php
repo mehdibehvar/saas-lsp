@@ -31,6 +31,9 @@ return new class extends Migration
 
     public function down()
     {
+        Schema::table('core_gallery_images', function (Blueprint $table) {
+            $table->dropForeign(['attachment_id']);
+        });
         Schema::dropIfExists('core_attachments');
     }
 };

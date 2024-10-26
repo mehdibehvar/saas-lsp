@@ -30,6 +30,7 @@ return new class() extends Migration {
     public function down(): void
     {
         Schema::table('media', static function (Blueprint $table): void {
+            $table->dropForeign(['user_id']);
             $table->dropColumn('user_id');
         });
     }
