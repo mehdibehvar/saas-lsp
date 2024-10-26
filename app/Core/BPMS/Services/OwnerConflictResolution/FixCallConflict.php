@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Services\OwnerConflictResolution;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\BalanceState;
 use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException;
 use App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
@@ -116,6 +117,8 @@ class FixCallConflict
                 if (null === $owner) {
                     continue;
                 }
+                $balanceState = BalanceState::getInstance();
+                $balanceState->updateOwnerState($owner->id);
                 $this->updateTaskOwner($task, $owner);
             }
 
