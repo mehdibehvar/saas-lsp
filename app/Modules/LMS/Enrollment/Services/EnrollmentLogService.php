@@ -149,6 +149,10 @@ class EnrollmentLogService
     {
         $log = $this->getLogOfProductItemForUser($enrollment, $enrollmentLogDTO->getProductItem(), $enrollmentLogDTO->getUser());
 
+        if ($log && $log->completed_at) {
+            return $log;
+        }
+
         if ($log) {
             $log
                 ->updateCompletedAt(Carbon::now())
