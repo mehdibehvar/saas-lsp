@@ -23,7 +23,7 @@ class MediaObjectGenerator
             size: $media->size,
             humanReadableSize: $media->humanReadableSize,
             status: $media->status,
-            originalName: $media->original_name,
+            originalName: $media->original_name ?? $media->file_name,
             id: $media->uuid,
             title: $media->title,
             keyName: $media->key_name,
