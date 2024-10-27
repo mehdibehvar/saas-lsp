@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Quiz\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
@@ -10,6 +25,7 @@ use App\Core\Quiz\Database\Factories\QuestionFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuestionType;
 use App\Models\BaseModel;
+use App\Traits\CacheableModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -20,48 +36,48 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * @property-read integer $id
- * @property integer $quiz_id
- * @property string $group
- * @property string $question
- * @property string $answer_description
- * @property integer $max_point
- * @property boolean $is_survey
- * @property boolean $do_shared
- *
- * @property array $payload
- * @property QuestionType $type
+ * @property int             $id
+ * @property int             $quiz_id
+ * @property string          $group
+ * @property string          $question
+ * @property string          $answer_description
+ * @property int             $max_point
+ * @property bool            $is_survey
+ * @property bool            $do_shared
+ * @property array           $payload
+ * @property QuestionType    $type
  * @property DifficultyLevel $difficulty_level
- *
- * @property Carbon $created_at
- * @property Carbon $updated_at
- *
- * @property-read Quiz $quiz
- * @property-read HasMany $answers
+ * @property Carbon          $created_at
+ * @property Carbon          $updated_at
+ * @property Quiz            $quiz
+ * @property HasMany         $answers
  */
 class Question extends BaseModel implements HasCoreMedia
 {
-    use HasFactory;
-    use SoftDeletes;
+    use CacheableModel;
     use HasAttachment;
+    use HasFactory;
     use InteractsWithCoreMedia;
+    use SoftDeletes;
+
+    public static array $cacheKey = [
+        'answer_count' => [
+            'relatedEntity' => Answer::class,
+            'cast'          => 'int',
+        ],
+    ];
 
     protected $table = 'quiz_questions';
 
     protected $guarded = ['id'];
 
     protected $casts = [
-        'type' => QuestionType::class,
+        'type'             => QuestionType::class,
         'difficulty_level' => DifficultyLevel::class,
-        'payload' => 'array',
-        'is_survey' => 'boolean',
-        'do_shared' => 'boolean',
+        'payload'          => 'array',
+        'is_survey'        => 'boolean',
+        'do_shared'        => 'boolean',
     ];
-
-    protected static function newFactory()
-    {
-        return QuestionFactory::new();
-    }
 
     public function getMultiChoiceDataChart()
     {
@@ -69,13 +85,13 @@ class Question extends BaseModel implements HasCoreMedia
         if (!$options) {
             return [];
         }
-        $stats = [];
+        $stats       = [];
         $optionsText = array_column($options, 'text');
         foreach ($optionsText as $option) {
             $stats[$option] = 0;
         }
         foreach ($this->answers->pluck('answer')->toArray() as $answers) {
-            $answers = (array)$answers;
+            $answers = (array) $answers;
             foreach ($answers as $answer) {
                 isset($stats[$answer]) && ++$stats[$answer];
             }
@@ -83,8 +99,9 @@ class Question extends BaseModel implements HasCoreMedia
         $totalAnswers = $this->answers->count();
 
         foreach ($stats as $answer => $count) {
-            if ($totalAnswers == 0) {
+            if (0 === $totalAnswers) {
                 $stats[$answer] = 0;
+
                 continue;
             }
 
@@ -96,15 +113,15 @@ class Question extends BaseModel implements HasCoreMedia
 
     public function getLikertDataChart()
     {
-        $stats = [];
+        $stats   = [];
         $maxRang = $this->payload['max_range'] ?? 10;
-        $i = 0;
-        while ($i <= (int)$maxRang) {
+        $i       = 0;
+        while ($i <= (int) $maxRang) {
             $stats[$i] = 0;
             ++$i;
         }
         foreach ($this->answers->pluck('answer')->toArray() as $answer) {
-            isset($stats[$answer]) && ++$stats[intval($answer)];
+            isset($stats[$answer]) && ++$stats[(int) $answer];
         }
 
         return $stats;
@@ -118,7 +135,7 @@ class Question extends BaseModel implements HasCoreMedia
 
         $correctOptions = [];
         foreach ($this->payload['options'] as $option) {
-            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+            if (isset($option['is_correct']) && 1 === $option['is_correct']) {
                 $correctOptions[] = $option['text'];
             }
         }
@@ -133,7 +150,7 @@ class Question extends BaseModel implements HasCoreMedia
         }
         $correctOptionCount = 0;
         foreach ($this->payload['options'] as $option) {
-            if (isset($option['is_correct']) && $option['is_correct'] == 1) {
+            if (isset($option['is_correct']) && 1 === $option['is_correct']) {
                 if (++$correctOptionCount > 1) {
                     return true;
                 }
@@ -151,13 +168,13 @@ class Question extends BaseModel implements HasCoreMedia
 
         $options = $this->payload['options'] ?? [];
         foreach ($options as $option) {
-            $isOptionCorrect = isset($option['is_correct']) && $option['is_correct'] == 1;
+            $isOptionCorrect = isset($option['is_correct']) && 1 === $option['is_correct'];
             // If the correct option is not in the answers
-            if ($isOptionCorrect && !in_array($option['text'], (array)$answer)) {
+            if ($isOptionCorrect && !\in_array($option['text'], (array) $answer, true)) {
                 return false;
             }
             // If the wrong option was in the answers
-            if (!$isOptionCorrect && in_array($option['text'], (array)$answer)) {
+            if (!$isOptionCorrect && \in_array($option['text'], (array) $answer, true)) {
                 return false;
             }
         }
@@ -197,14 +214,19 @@ class Question extends BaseModel implements HasCoreMedia
     public function question(): Attribute
     {
         return Attribute::make(
-            get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: static fn (?string $value = null) => $value ? html_anti_xss($value) : null,
         );
     }
 
     public function answerDescription(): Attribute
     {
         return Attribute::make(
-            get: fn (string|null $value = null) => $value ? html_anti_xss($value) : null,
+            get: static fn (?string $value = null) => $value ? html_anti_xss($value) : null,
         );
+    }
+
+    protected static function newFactory()
+    {
+        return QuestionFactory::new();
     }
 }

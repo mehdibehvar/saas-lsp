@@ -21,7 +21,6 @@ use App\Core\BI\DTOs\DashboardDTO;
 use App\Core\BI\Entities\Dashboard;
 use App\Core\BI\Entities\Widget;
 use App\Core\BI\Services\DashboardService;
-use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Seeder;
 
 class DashboardTableSeeder extends Seeder
@@ -35,25 +34,21 @@ class DashboardTableSeeder extends Seeder
         $this->mentorDashboard();
         $this->saleDashboard();
         $this->crmMonitoringDashboard();
+        $this->MaliDashboard();
     }
 
     private function userDashboard(): void
     {
-        $roles = Position::all()->pluck('name_en')->toArray();
-
-        $widgets[] = Widget::query()->where('slug', 'user-insight')->first(['id'])->id;
-        $widgets[] = Widget::query()->where('slug', 'lms-user-course')->first(['id'])->id;
-
-        resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
-            'user',
-            'user',
-            'داشبورد کاربری',
-            1,
-            true,
-            $roles,
-            [],
-            $widgets
-        ));
+        // TODO remove this section
+        $dashboard = Dashboard::query()->where('slug', 'user')->first();
+        if($dashboard) {
+            $widgets = $dashboard->widgets;
+            $dashboard->widgets()->detach();
+            foreach ($widgets as $widget) {
+                $widget->forceDelete();
+            }
+            $dashboard->forceDelete();
+        }
     }
 
     private function managementDashboard(): void
@@ -86,7 +81,7 @@ class DashboardTableSeeder extends Seeder
             'teacher',
             'teacher dashboard',
             'داشبورد مدرس',
-            1,
+            2,
             true,
             ['teacher', 'platform_owner'],
             [],
@@ -105,7 +100,7 @@ class DashboardTableSeeder extends Seeder
             'teacher-sale',
             'teacher sale dashboard',
             'داشبورد جزئیات درآمد مدرس',
-            1,
+            7,
             true,
             ['teacher', 'platform_owner'],
             [],
@@ -123,7 +118,7 @@ class DashboardTableSeeder extends Seeder
             'mentor',
             'mentor dashboard',
             'داشبورد منتور',
-            1,
+            3,
             true,
             ['teacher', 'senior_lms_support', 'lms_support', 'platform_owner'],
             [],
@@ -140,8 +135,8 @@ class DashboardTableSeeder extends Seeder
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
             'lms-sale',
             'lms sale dashboard',
-            'داشبورد فروش آموزش',
-            1,
+            'داشبورد فروش',
+            4,
             true,
             ['manager', 'marketing_manager', 'sales_manager', 'platform_owner'],
             [],
@@ -152,7 +147,7 @@ class DashboardTableSeeder extends Seeder
     private function crmMonitoringDashboard(): void
     {
         // TODO remove this section
-        $dashboard = \App\Core\BI\Entities\Dashboard::query()->where('slug', 'crm_monitoring')->first();
+        $dashboard = Dashboard::query()->where('slug', 'crm_monitoring')->first();
         if($dashboard) {
             $dashboard->widgets()->detach();
             $dashboard->delete();
@@ -162,10 +157,29 @@ class DashboardTableSeeder extends Seeder
         resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
             'crm-monitoring',
             'crm monitoring',
-            'داشبورد مانیتورینگ CRM',
-            1,
+            'مانیتورینگ CRM',
+            5,
             true,
             ['manager', 'marketing_manager','sales_manager', 'platform_owner'],
+            [],
+            $widgets
+        ));
+    }
+
+
+    private function MaliDashboard(): void
+    {
+        $widgets[] = Widget::query()->where('slug', 'collective-sales')->first('id')->id;
+        $widgets[] = Widget::query()->where('slug', 'finance')->first('id')->id;
+        $widgets[] = Widget::query()->where('slug', 'customer-sale-times')->first('id')->id;
+
+        resolve(DashboardService::class)->updateOrCreate(new DashboardDTO(
+            'mali',
+            'mali',
+            'داشبورد مالی',
+            6,
+            true,
+            ['manager', 'financial_manager', 'platform_owner'],
             [],
             $widgets
         ));

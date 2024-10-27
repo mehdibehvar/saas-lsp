@@ -1,56 +1,61 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Transformers\V3\Client;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Task;
 use App\Core\User\Http\Transformers\V3\Client\SafeUserTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CouponTransformer;
 use App\Modules\SalesFlow\Payment\Http\Transformers\V3\Client\PaymentTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Collection;
+use League\Fractal\Resource\Item;
 
 class TaskTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'entity',
-		'followups',
-		'creator',
-		'owner',
-		'user',
-		'workflow',
-		'state',
-		'failureReason',
-		'coupons',
-		'payment',
-	];
+        'entity',
+        'followups',
+        'creator',
+        'owner',
+        'user',
+        'workflow',
+        'state',
+        'failureReason',
+        'coupons',
+        'payment',
+    ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'current_state_position',
-		'priority',
-	];*/
+     * 'priority',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'current_state_position',
-		'priority',
-	];*/
+     * 'priority',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'current_state_position',
-		'priority',
-	];*/
-
+     * 'priority',
+     * ];*/
     public function includeEntity(Task $task): Item
     {
         $entity = $task->entity;
 
-        return $this->item($entity, new TaskTransformer($this->request), 'entity');
+        return $this->item($entity, new self($this->request), 'entity');
     }
 
     public function includeFollowups(Task $task): Collection
@@ -115,5 +120,4 @@ class TaskTransformer extends BaseTransformer
 
         return $this->item($payment, new PaymentTransformer($this->request), 'payment');
     }
-
 }

@@ -24,7 +24,7 @@ use App\Core\BPMS\Mappers\StateMapper;
 class CreateState
 {
     public function __construct(
-        private readonly StateAssignment $assignment,
+        private readonly StateOrdinationService $assignment,
     ) {
     }
 

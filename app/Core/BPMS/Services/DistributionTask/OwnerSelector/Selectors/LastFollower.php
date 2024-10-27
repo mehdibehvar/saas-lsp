@@ -20,12 +20,12 @@ namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Repositories\FollowupRepository;
+use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
-use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\LastFollowerCriteria;
 use App\Core\User\Entities\User;
 
-class LastFollower implements OwnerSelectorStrategy
+class LastFollower extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
         private readonly FollowupRepository $followupRepository
@@ -34,18 +34,14 @@ class LastFollower implements OwnerSelectorStrategy
 
     public function select(Task $task): ?User
     {
-        $ownerCandidates = $task->workflow
-            ->ownerCandidates
-            ->pluck('id')
-            ->toArray()
-        ;
+        $availableOwners = $this->getAvailableOwners($task);
 
         /** @var Followup $followup */
         $followup = $this->followupRepository
             ->pushCriteria(
                 resolve(
                     LastFollowerCriteria::class,
-                    compact('task', 'ownerCandidates')
+                    compact('task', 'availableOwners')
                 )
             )
             ->first()

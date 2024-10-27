@@ -1,17 +1,19 @@
 <?php
 
 namespace App\Core\Platform\Services;
-use App\Core\Platform\Entities\Setting;
+
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Utilities\DotEnvEditor;
+use App\Core\Platform\Entities\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+
 class StoreSettingService
 {
     protected DotEnvEditor $dotEnv;
     protected array $envSettings = [];
-    protected array $updates = [];
+    protected array $updates     = [];
 
     public function __construct(DotEnvEditor $dotEnv)
     {
@@ -56,7 +58,7 @@ class StoreSettingService
             $value = $this->handleFileType($value, $key);
         }
 
-        if ($param->type->isJson()) {
+        if ($param->type->isJson() || is_array($value)) {
             $value = $this->handleJsonType($value);
         }
 
@@ -81,18 +83,21 @@ class StoreSettingService
         return $file?->url ? Storage::url($file->url) : null;
     }
 
-    private function handleJsonType($value): bool|string
+    private function handleJsonType($value): bool | string
     {
-        return json_encode(is_string($value) ? json_decode($value, true) : $value, JSON_UNESCAPED_UNICODE);
+        return json_encode(is_string($value) ? json_decode($value, true) : $value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     private function applyUpdates(): void
     {
         $caseStatements = [];
-        $keys = array_keys($this->updates);
+        $keys           = array_keys($this->updates);
 
         foreach ($this->updates as $key => $update) {
-            $caseStatements[] = "WHEN `key` = '$key' THEN '{$update['value']}'";
+            $value        = $update['value'];
+            $escapedValue = $this->escapeValue($key, $value);
+
+            $caseStatements[] = "WHEN `key` = '$key' THEN $escapedValue";
         }
 
         $caseQuery = implode(" ", $caseStatements);
@@ -100,6 +105,11 @@ class StoreSettingService
         Setting::query()
             ->whereIn('key', $keys)
             ->update(['value' => DB::raw("(CASE $caseQuery END)")]);
+    }
+    private function escapeValue(string $key, mixed $value): string
+    {
+        $escapedValue = addslashes($value);
+        return "'$escapedValue'";
     }
 
     private function updateEnvSettings(): void

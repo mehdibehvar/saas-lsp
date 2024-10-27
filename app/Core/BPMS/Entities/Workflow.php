@@ -19,7 +19,7 @@ namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\Database\Factories\WorkflowFactory;
-use App\Core\BPMS\Enums\AssignmentType;
+use App\Core\BPMS\Enums\WorkflowOrdinationType;
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
@@ -30,6 +30,7 @@ use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Models\Traits\AppendsAttributesToArray;
 use App\Modules\HR\Shared\Entities\Position;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -72,11 +73,11 @@ use Illuminate\Support\Carbon;
  */
 class Workflow extends BaseModel implements HasCoreMedia
 {
+    use AppendsAttributesToArray;
     use HasAttachment;
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
-    use AppendsAttributesToArray;
 
     protected $table = 'bpms_workflows';
 
@@ -96,60 +97,22 @@ class Workflow extends BaseModel implements HasCoreMedia
         return ['banner'];
     }
 
-    public function variablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
-    {
-        return $this->variables
-            ->when($isClientSide, static function ($query) use ($isClientSide) {
-                return $query->where('display_in_client_form', '=', $isClientSide);
-            })
-            ->map(static function ($item) use ($prefixKeys) {
-                // @var WorkflowVariable $item
-                return [
-                    "{$prefixKeys}{$item->normalizedName()}" => $item->validation,
-                ];
-            })->collapse()->toArray()
-        ;
-    }
-
-    public function errorMessagesVariablesValidation(string $prefixKeys = '', bool $isClientSide = false): array
-    {
-        return $this->variables
-            ->when($isClientSide, static function ($query) use ($isClientSide) {
-                return $query->where('display_in_client_form', '=', $isClientSide);
-            })
-            ->map(static function ($item) use ($prefixKeys) {
-                $errorMessage = sprintf('پاسخ به سوال %s الزامی می باشد.', $item->name_fa);
-
-                // @var WorkflowVariable $item
-                return [
-                    "{$prefixKeys}{$item->normalizedName()}" => $errorMessage,
-                ];
-            })->collapse()->toArray()
-        ;
-    }
-
-    public function isTimeToCallOutOfRange(string $timeToCall): bool
-    {
-        if (!isset($this->distribution_plan['hours'])) {
-            return false;
-        }
-
-        list($start, $end) = explode('-', $timeToCall);
-        foreach ($this->distribution_plan['hours'] as $day) {
-            if (!isset($day['status']) || 1 !== $day['status']) {
-                continue;
-            }
-            if ($start <= $day['end'] && $end >= $day['start']) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     public function getModuleName(): string
     {
         return 'bpms';
+    }
+
+    public function banner(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                return MediaTransformUtility::handle(
+                    $this,
+                    MediaCollectionEnum::BANNER,
+                    MediaTransformTypeEnum::IMAGE
+                );
+            }
+        );
     }
 
     public function manager(): BelongsTo
@@ -159,50 +122,43 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     public function allowedInitiators(): BelongsToMany
     {
-        return $this->belongsToMany(
-            Position::class,
-            Assignment::TABLE,
-            'workflow_id',
-            'position_id',
-        )
-            ->where('type', '=', AssignmentType::WorkflowAllowedInitiators)
+        $table = (new WorkflowOrdination())->getTable();
+
+        return $this->belongsToMany(Position::class, $table, 'workflow_id', 'position_id')
+            ->where('ordination_type', '=', WorkflowOrdinationType::AllowedInitiators)
         ;
     }
 
     public function ownerCandidates(): BelongsToMany
     {
-        return $this->belongsToMany(
-            User::class,
-            Assignment::TABLE,
-            'workflow_id',
-            'user_id',
-        )
-            ->where('type', '=', AssignmentType::WorkflowOwnerCandidates)
+        $table = (new WorkflowOrdination())->getTable();
+
+        return $this->belongsToMany(User::class, $table, 'workflow_id', 'user_id')
+            ->where('ordination_type', '=', WorkflowOrdinationType::OwnerCandidates)
         ;
     }
 
     public function authorizedImporters(): BelongsToMany
     {
-        return $this->belongsToMany(
-            User::class,
-            Assignment::TABLE,
-            'workflow_id',
-            'user_id',
-        )
-            ->where('type', '=', AssignmentType::WorkflowAuthorizedImporters)
+        $table = (new WorkflowOrdination())->getTable();
+
+        return $this->belongsToMany(User::class, $table, 'workflow_id', 'user_id')
+            ->where('ordination_type', '=', WorkflowOrdinationType::AuthorizedImporters)
         ;
     }
 
     public function distributionManagers(): BelongsToMany
     {
-        return $this->belongsToMany(
-            User::class,
-            Assignment::TABLE,
-            'workflow_id',
-            'user_id',
-        )
-            ->where('type', '=', AssignmentType::WorkflowDistributionManagers)
+        $table = (new WorkflowOrdination())->getTable();
+
+        return $this->belongsToMany(User::class, $table, 'workflow_id', 'user_id')
+            ->where('ordination_type', '=', WorkflowOrdinationType::DistributionManagers)
         ;
+    }
+
+    public function ordinations(): HasMany
+    {
+        return $this->hasMany(WorkflowOrdination::class, 'workflow_id');
     }
 
     public function creator(): BelongsTo
@@ -240,10 +196,5 @@ class Workflow extends BaseModel implements HasCoreMedia
     protected static function newFactory(): WorkflowFactory
     {
         return WorkflowFactory::new();
-    }
-
-    public function getBannerAttribute(): array
-    {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::BANNER, MediaTransformTypeEnum::IMAGE);
     }
 }

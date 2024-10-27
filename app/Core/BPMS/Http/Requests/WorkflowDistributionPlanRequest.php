@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
+use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
 use App\Http\Requests\BaseRequest;
 use Illuminate\Validation\Rules\RequiredIf;
@@ -30,6 +31,7 @@ class WorkflowDistributionPlanRequest extends BaseRequest
         $userTable         = (new User())->getTable();
         $ownerSelectors    = implode(',', array_column(OwnerSelectorMap::cases(), 'value'));
         $datetimeSelectors = implode(',', array_column(DatetimeSelectorMap::cases(), 'value'));
+        $plan              = $this->get('distribution_plan') ?? [];
 
         return [
             'distribution_plan'                   => 'required|array',
@@ -39,14 +41,14 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                 'string',
                 'in:' . $datetimeSelectors,
                 new RequiredIf(
-                    fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
+                    static fn () => !WorkflowDistributionPlan::isManual($plan)
                 ),
             ],
             'distribution_managers' => [
                 'nullable',
                 'array',
                 new RequiredIf(
-                    fn () => $this->get('distribution_plan')['owner_selector'] === OwnerSelectorMap::Manual->value
+                    static fn () => WorkflowDistributionPlan::isManual($plan)
                 ),
             ],
             'distribution_managers.*' => [
@@ -57,10 +59,14 @@ class WorkflowDistributionPlanRequest extends BaseRequest
                 'nullable',
                 'array',
                 new RequiredIf(
-                    fn () => $this->get('distribution_plan')['owner_selector'] !== OwnerSelectorMap::Manual->value
+                    static fn () => WorkflowDistributionPlan::isManual($plan)
                 ),
             ],
             'owner_candidates.*'                        => "numeric|exists:{$userTable},id",
+            'dedicated_owner_candidates'                => 'nullable|array',
+            'dedicated_owner_candidates.*.entity'       => 'string',
+            'dedicated_owner_candidates.*.owners'       => 'array',
+            'dedicated_owner_candidates.*.owners.*'     => "numeric|exists:{$userTable},id",
             'authorized_importers'                      => 'nullable|array',
             'authorized_importers.*'                    => "numeric|exists:{$userTable},id",
             'distribution_plan.redistribution_per_hour' => 'required|numeric|min:0',
@@ -75,21 +81,14 @@ class WorkflowDistributionPlanRequest extends BaseRequest
     public function attributes(): array
     {
         return [
-            'distribution_manager' => 'مسئول توزیع',
-            'authorized_importers' => 'مسئول ایمپورت تسک',
+            'distribution_manager'       => 'مسئول توزیع',
+            'authorized_importers'       => 'مسئول ایمپورت تسک',
+            'dedicated_owner_candidates' => 'پیگیری کنندگان اختصاصی',
         ];
     }
 
     public function messages(): array
     {
-        return [
-            'distribution_plan.required'                         => 'برنامه توزیع را تنظیم کنید',
-            'distribution_plan.owner_selector.required'          => 'الگوریتم انتخاب دریافت کننده تسک را مشخص کنید',
-            'distribution_plan.datetime_selector.required'       => 'الگوریتم انتخاب زمان توزیع را مشخص کنید',
-            'distribution_plan.distribution_manager.exists'      => 'مسئول توزیع اشتباه انتخاب شده است',
-            'owner_candidates.required'                          => 'دریافت کنندگان مجاز را مشخص کنید',
-            'distribution_plan.redistribution_per_hour.required' => 'مقدار ارجاع به دیگری در صورت به تاخیر افتاده تسک را مشخص کنید',
-            'distribution_plan.propagation_delay.required'       => 'مقدار تاخیر در توزیع تسک را مشخص کنید',
-        ];
+        return trans('bpms::validation.distribution_plan_request');
     }
 }

@@ -240,9 +240,9 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         return Attribute::make(
             get: fn () => isset($this->meta['is_featured']) && true === $this->meta['is_featured'],
             set: fn ($value) => [
-                'meta' => array_merge($this->meta, [
+                'meta' => json_encode(array_merge($this->meta, [
                     'is_featured' => $value,
-                ]),
+                ])),
             ]
         );
     }

@@ -18,14 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
-use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithLeadTasksCount;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
 
-class LeastLead implements OwnerSelectorStrategy
+class LeastLead extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
         private readonly OwnerRepository $ownerRepository
@@ -34,15 +34,11 @@ class LeastLead implements OwnerSelectorStrategy
 
     public function select(Task $task): ?User
     {
-        $ownerCandidates = $task->workflow
-            ->ownerCandidates
-            ->pluck('id')
-            ->toArray()
-        ;
-        $owners = $this->ownerRepository
+        $availableOwners = $this->getAvailableOwners($task);
+        $owners          = $this->ownerRepository
             ->newQuery()
-            ->pushCriteria(resolve(JustOwnerCandidates::class, compact('ownerCandidates')))
-            ->pushCriteria(resolve(WithLeadTasksCount::class))
+            ->pushCriteria(new JustOwnerCandidates($availableOwners))
+            ->pushCriteria(new WithLeadTasksCount())
             ->get(['id', 'display_name'])
         ;
 

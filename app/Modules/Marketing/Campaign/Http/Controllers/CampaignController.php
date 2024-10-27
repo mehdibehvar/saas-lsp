@@ -20,6 +20,7 @@ namespace App\Modules\Marketing\Campaign\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\ShortLink\Enums\ShortLinkSource;
+use App\Core\ShortLink\Services\LinkShortener\LinkShortenerManager;
 use App\Modules\Marketing\Campaign\DTOs\CampaignData;
 use App\Modules\Marketing\Campaign\Entities\Campaign;
 use App\Modules\Marketing\Campaign\Events\CampaignUpdated;
@@ -35,6 +36,13 @@ use Illuminate\Support\Facades\Auth;
 
 class CampaignController
 {
+    public function __construct(
+        private readonly LinkShortenerManager $linkShortenerManager
+    )
+    {
+
+    }
+
     public function list(Request $request)
     {
         $campaigns = (new CampaginFilter())
@@ -66,12 +74,16 @@ class CampaignController
         $coupon            = $campaign->findPrimaryCoupon();
         $shortLinks        = $campaign->shortLinks;
         $sources           = ShortLinkSource::cases();
+        $clicks = $this->linkShortenerManager->getClicks(
+            $shortLinks->pluck('provider_id')->toArray(),
+            config('shortLink.timeout_for_click_statistics')
+        );
 
         $couponEntities = $coupon?->couponEntities()->with('entity')->get();
 
         return WebResponse::view(
             'modules.marketing.campaign.form',
-            compact('defaultCouponType', 'campaign', 'coupon', 'sources', 'couponEntities', 'shortLinks')
+            compact('defaultCouponType', 'campaign', 'coupon', 'sources', 'couponEntities', 'shortLinks', 'clicks')
         );
     }
 

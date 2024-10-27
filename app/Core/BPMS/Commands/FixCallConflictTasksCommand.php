@@ -17,8 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Commands;
 
+use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException;
 use App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\Console\Command\Command as SymfonyCommand;
 
 class FixCallConflictTasksCommand extends Command
 {
@@ -32,17 +35,26 @@ class FixCallConflictTasksCommand extends Command
         parent::__construct();
     }
 
-    public function handle(): void
+    public function handle(): int
     {
         $this->info(' ');
         $this->info('Starting ...');
 
-        $updatedTasksCount = $this->fixCallConflict
-            ->inCliMode()
-            ->fix()
-        ;
+        try {
+            $updatedTasksCount = $this->fixCallConflict
+                ->inCliMode()
+                ->fix()
+            ;
+        } catch (CallConflictException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+            $this->error('Command failed!');
+
+            return SymfonyCommand::FAILURE;
+        }
 
         $this->info(' ');
         $this->info("{$updatedTasksCount} Tasks was updated");
+
+        return SymfonyCommand::SUCCESS;
     }
 }

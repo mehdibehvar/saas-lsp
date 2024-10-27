@@ -34,9 +34,7 @@ class MostIdleOwnerFinder
     {
         $owners = $this->ownerRepository
             ->newQuery()
-            ->pushCriteria(resolve(JustOwnerCandidates::class, [
-                'ownerCandidates' => $availableOwnerIds,
-            ]))
+            ->pushCriteria(new JustOwnerCandidates($availableOwnerIds))
             ->pushCriteria(resolve(WithDoingTaskCount::class, compact('dateRange')))
             ->pushCriteria(resolve(WithDelayedTaskCount::class))
             ->get(['id', 'display_name'])

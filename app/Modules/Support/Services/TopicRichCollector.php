@@ -66,15 +66,15 @@ class TopicRichCollector extends RichCollector
             ->cloneQuery()
             ->find($data['id']);
 
+        if (!$topic) {
+            throw new LSPInvalidData('تاپیک پیدا نشد');
+        }
+
         foreach ($validator->get('with') as $withItem) {
             if (in_array($withItem, ['resolver', 'lastReplier', 'creator']) && $topic->relationLoaded($withItem) && isset($topic->{$withItem})) {
                 $loaded = $topic->{$withItem};
                 $loaded->avatar = MediaTransformUtility::handle($loaded, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE);
             }
-        }
-
-        if (!$topic) {
-            throw new LSPInvalidData('تاپیک پیدا نشد');
         }
 
         if (isset($topic->toArray()['replies'])) {

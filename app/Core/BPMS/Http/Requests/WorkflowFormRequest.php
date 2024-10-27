@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Utilities\VariableValidation;
 use App\Http\Requests\BaseRequest;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
@@ -49,7 +50,7 @@ class WorkflowFormRequest extends BaseRequest
                 'sourceId'    => 'nullable|numeric',
                 'description' => 'nullable|max:512',
             ],
-            $workflow->variablesValidation('variable_values.', true)
+            (new VariableValidation($workflow, 'variable_values.'))->clientVars(),
         );
     }
 
@@ -62,12 +63,11 @@ class WorkflowFormRequest extends BaseRequest
             [
                 'time2call.required' => 'لطفا مشخص کنید که در چه ساعتی با شما تماس بگیریم',
                 'entity_type.string' => 'اطلاعات وارد شده صحیح نمی باشد',
-                'entity_type.in'     => 'اطلاعات وارد شده صحیح نمی باشد',
-                'entity_type.in'  => 'محصول انتخاب شده معتبر نمی باشد',
+                'entity_type.in'     => 'محصول انتخاب شده معتبر نمی باشد',
                 'entity_id.numeric'  => 'اطلاعات وارد شده صحیح نمی باشد',
                 'entity_id.exists'   => 'اطلاعات وارد شده صحیح نمی باشد',
             ],
-            $workflow->errorMessagesVariablesValidation('variable_values.', true)
+            (new VariableValidation($workflow, 'variable_values.'))->clientErrors(),
         );
     }
 

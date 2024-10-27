@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,8 +20,8 @@ namespace App\Core\BPMS\Services\TaskImporter;
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
 use App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException;
-use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -33,26 +33,23 @@ class TaskImporter
 {
     public function __construct(
         private readonly TaskImporterDTO $importerDTO,
-        private readonly User $currentUser,
         private readonly Dispatcher $dispatcher,
         private readonly RecordNormalizer $recordNormalizer,
         private readonly TaskImporterResponse $response,
         private readonly TaskCreator $taskCreator,
         private readonly UserRepository $userRepository,
         private readonly TaskRepository $taskRepository,
+        private readonly ManualDispatcher $manualDispatcher,
     ) {
     }
 
     public function handle(): TaskImporterResponse
     {
         $this->preventRegisterUtmLogs();
-        $countOfOwners    = \count($this->importerDTO->availableOwnerIds);
         $durationInMinute = $this->getDurationInMinute();
         $now              = now();
 
         foreach ($this->importerDTO->records as $key => $record) {
-            $key                          = (int) $key;
-            $record                       = $this->setOwnerId($record, $countOfOwners, $key);
             $record['last_followup_date'] = $now->toDateTimeString();
             $record['next_followup_date'] = $now->toDateTimeString();
             $now->addMinutes($durationInMinute);
@@ -64,7 +61,12 @@ class TaskImporter
                 $record['user_id']   = $this->findUserId($record);
                 $record['full_name'] = $this->findFullName($record);
                 RecordValidator::validate($this->importerDTO->workflow, $record, $key);
-                $this->taskCreator->create($this->importerDTO, $this->currentUser, $record);
+                $task = $this->taskCreator->create($this->importerDTO, $this->importerDTO->currentUser, $record);
+                $this->manualDispatcher->dispatch(
+                    task: $task,
+                    availableOwnerIds: $this->importerDTO->availableOwnerIds,
+                    dispatcher: $this->importerDTO->currentUser
+                );
             } catch (InvalidRecordException $exception) {
                 $this->handleInvalidTask($key);
 
@@ -89,14 +91,6 @@ class TaskImporter
         );
 
         return $this->response;
-    }
-
-    private function setOwnerId(array $record, int $countOfOwners, int $key): array
-    {
-        $indexOfOwner       = $key % $countOfOwners;
-        $record['owner_id'] = $this->importerDTO->availableOwnerIds[$indexOfOwner];
-
-        return $record;
     }
 
     /**
@@ -143,7 +137,7 @@ class TaskImporter
 
     private function findUserId(array $record): ?int
     {
-        if (! empty($record['user_id'])) {
+        if (!empty($record['user_id'])) {
             return (int) $record['user_id'];
         }
 
@@ -211,7 +205,6 @@ class TaskImporter
         return $this->taskRepository
             ->findByField('email', $record['email'])
             ->first()
-            ?->full_name
-        ;
+            ?->full_name;
     }
 }
