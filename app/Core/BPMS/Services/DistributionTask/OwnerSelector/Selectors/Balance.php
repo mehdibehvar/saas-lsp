@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -21,38 +21,28 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use App\Criteria\InRandomOrder;
 
 class Balance extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
-        private readonly OwnerRepository $ownerRepository,
+        private readonly UserRepository $ownerRepository,
     ) {
     }
 
     public function select(Task $task, array $ownerCandidates = []): ?User
     {
-        $state = BalanceState::getInstance();
+        $state           = BalanceState::getInstance();
         $availableOwners = $this->getAvailableOwners($task, $ownerCandidates);
-        $ownerId = $state->getOwnerIdWithFewestTasks($availableOwners);
-        if (null === $ownerId) {
-            $owner = $this->randomOwner($availableOwners);
-            $state->updateOwnerState($owner->id);
+        $ownerId         = $state->selectIdleOwner($availableOwners);
 
-            return $owner;
-        }
-
-        $owner = $this->ownerRepository
+        return $this->ownerRepository
             ->newQuery()
             ->pushCriteria(new JustOwnerCandidates($availableOwners))
             ->where('id', '=', $ownerId)
-            ->first(['id', 'display_name'])
-        ;
-        $state->updateOwnerState($owner->id);
-
-        return $owner;
+            ->first(['id', 'display_name']);
     }
 
     private function randomOwner(array $availableOwners): ?User

@@ -24,19 +24,22 @@ use Carbon\Carbon;
 
 class DatetimeSelector
 {
-    public function select(Task $task, User $owner): Carbon
-    {
-        return $this->getSelector($task)
+    public function select(
+        Task $task,
+        User $owner,
+        ?DatetimeSelectorMap $selector = null,
+    ): Carbon {
+        return $this->getSelector($task, $selector)
             ->select($task, $owner)
         ;
     }
 
-    private function getSelector(Task $task): DatetimeSelectorStrategy
+    private function getSelector(Task $task, ?DatetimeSelectorMap $selector = null): DatetimeSelectorStrategy
     {
-        $selectorCase = DatetimeSelectorMap::from(
+        $selector ??= DatetimeSelectorMap::from(
             $task->workflow->distribution_plan['datetime_selector']
         );
 
-        return resolve($selectorCase->getSelectorClass());
+        return resolve($selector->getSelectorClass());
     }
 }

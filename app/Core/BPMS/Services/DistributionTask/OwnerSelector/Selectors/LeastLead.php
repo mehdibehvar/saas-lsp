@@ -22,19 +22,19 @@ use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithLeadTasksCount;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 
 class LeastLead extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
-        private readonly OwnerRepository $ownerRepository
+        private readonly UserRepository $ownerRepository
     ) {
     }
 
-    public function select(Task $task): ?User
+    public function select(Task $task, array $ownerCandidates = []): ?User
     {
-        $availableOwners = $this->getAvailableOwners($task);
+        $availableOwners = $this->getAvailableOwners($task, $ownerCandidates);
         $owners          = $this->ownerRepository
             ->newQuery()
             ->pushCriteria(new JustOwnerCandidates($availableOwners))

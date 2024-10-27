@@ -17,8 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 
-use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\User\Entities\User;
 
 class BulkDispatchDTO
@@ -27,8 +28,9 @@ class BulkDispatchDTO
         public Workflow $workflow,
         public array $taskIds,
         public array $owners,
-        public DateRange $dateRange,
         public User $dispatcher,
+        public OwnerSelectorMap $ownerSelector,
+        public DatetimeSelectorMap $datetimeSelector,
         public bool $pinned = false,
     ) {
     }

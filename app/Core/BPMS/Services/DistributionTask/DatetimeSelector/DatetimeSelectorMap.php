@@ -43,8 +43,8 @@ enum DatetimeSelectorMap: string
     {
         return match ($this) {
             self::InTheMoment  => 'در لحظه',
-            self::AfterOneHour => 'یک ساعت پس از ایجاد تسک',
-            self::AfterOnDay   => '۲۴ ساعت پس از ایجاد تسک',
+            self::AfterOneHour => 'یک ساعت بعد',
+            self::AfterOnDay   => '۲۴ ساعت بعد',
             self::MostIdle     => 'خلوت ترین زمان امروز',
         };
     }

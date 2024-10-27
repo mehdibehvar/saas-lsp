@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -23,19 +23,19 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\WorkflowRepository;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException;
 use App\Core\BPMS\Utilities\DedicatedOwner;
 use App\Core\BPMS\Utilities\OwnerValidator;
 use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use Illuminate\Database\Eloquent\Builder;
 
 class MainOwnerFinder
 {
     public function __construct(
         private readonly WorkflowRepository $workflowRepository,
-        private readonly OwnerRepository $ownerRepository,
+        private readonly UserRepository $ownerRepository,
     ) {
     }
 
@@ -65,7 +65,7 @@ class MainOwnerFinder
      */
     public function findOwner(Task $task): ?User
     {
-        $userIdentifiers = UserIdentifier::fromTask($task);
+        $userIdentifiers   = UserIdentifier::fromTask($task);
         $dedicatedOwnerIds = DedicatedOwner::find($task->workflow, $task->entity);
 
         if (!$this->isIdentifiersValid($userIdentifiers) || !$this->isDedicatedOwnerIdsValid($dedicatedOwnerIds)) {
