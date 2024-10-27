@@ -17,14 +17,11 @@ declare(strict_types=1);
 
 namespace App\Modules\LMS\Product\Http\Resources;
 
-use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
-use App\Core\Media\Http\Transformers\V3\Client\VideoTransformer;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
 
 class ProductItemResourceCollection extends JsonResource
 {

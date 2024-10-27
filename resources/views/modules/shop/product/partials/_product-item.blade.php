@@ -6,7 +6,7 @@
                     <div class="title fw-700 d-flex">
 {{--                        <img src="{{$product->main_image == null ? setting("default_image_url"): $product?->main_image?->attachment?->full_url}}"--}}
 {{--                             alt="">--}}
-                        <img src="{{ get_media_url($product->main_image, get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::SHOP_PRODUCT_IMAGE)) }}"
+                        <img src="{{ get_media_url($product->main_image) }}"
                              alt="">
                         <span>
                             <div class="md">{{$product->title_fa}}</div>

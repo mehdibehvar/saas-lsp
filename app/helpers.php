@@ -719,9 +719,9 @@ if (! function_exists('get_media_title')) {
     }
 }
 
-if (! function_exists('get_default_media')) {
-    function get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum $mediaCollection): string
+if (! function_exists('file_size_human_readable')) {
+    function file_size_human_readable(int $size): string
     {
-        return \App\Core\Media\Utilities\MediaDefaultReplacement::getDefaultMedia($mediaCollection);
+        return ByteConverter::toReadable($size)->toPersianReadableText();
     }
 }

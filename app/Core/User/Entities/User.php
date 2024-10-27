@@ -28,7 +28,7 @@ use App\Core\Location\Entities\Address;
 use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
-use App\Core\Media\Enums\MediaDefaultReplacementEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -785,8 +785,16 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     protected function getAvatarImageUrlAttribute(): string
     {
-        return get_media_url($this->avatar_image, get_default_media(MediaDefaultReplacementEnum::AVATAR));
+        return get_media_url($this->avatar_image);
     }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::AVATAR->value => MediaDefaultsEnum::USER->value,
+        ];
+    }
+
 
     protected static function newFactory()
     {

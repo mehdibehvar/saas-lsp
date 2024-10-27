@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Platform\Enums\SettingType;
@@ -87,6 +89,14 @@ class Setting extends BaseModel implements HasCoreMedia
             'value' => $value,
         ]);
     }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::LOGO->value,
+        ];
+    }
+
     //
     //    public function getModuleName(): string
     //    {

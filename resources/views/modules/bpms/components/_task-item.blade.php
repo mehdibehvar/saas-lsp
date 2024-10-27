@@ -9,7 +9,7 @@
     <div class="header">
         <div class="avatar-info lg">
             <img class="avatar"
-                 src="{{ $task?->user?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}"
+                 src="{{ $task?->user?->avatar_image_url ?? Vite::asset(\App\Core\Media\Enums\MediaDefaultsEnum::USER->value) }}"
                  alt="{{ $task->username }}">
             @if($task->user_id)
                 <img src="{{ Vite::asset('resources/assets/img/icons/verify.svg') }}" class="info bg-transparent">

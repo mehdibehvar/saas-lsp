@@ -23,4 +23,6 @@ use Spatie\MediaLibrary\HasMedia;
 interface HasCoreMedia extends HasMedia, HasOwnerKey
 {
     public function getModuleName(): string;
+
+    public function getMediaDefaultReplacements(): array;
 }

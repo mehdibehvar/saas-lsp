@@ -5,7 +5,7 @@ namespace App\Core\Media\Utilities;
 use App\Core\Media\DTOs\MediaParserUrlDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
-use App\Core\Media\Enums\MediaDefaultReplacementEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use Illuminate\Support\Facades\Log;
 
 class MediaParser
@@ -14,7 +14,7 @@ class MediaParser
     {
         $media = $DTO->getMedia();
         if (!self::isValidMedia($media)) {
-            return self::getDefaultMedia($DTO->getDefaultMedia());
+            return MediaDefaultReplacement::handleDefaultMedia(MediaDefaultsEnum::IMAGE1280x720->value)->getUrl();
         }
 
         if ($DTO->getConversion() === MediaConversionEnum::ORIGINAL) {
@@ -39,14 +39,5 @@ class MediaParser
             Log::channel('sentry_and_default')->error('Null media received', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         }
         return !empty($media) && isset($media['collection_name']) && isset($media['url']);
-    }
-
-    private static function getDefaultMedia(string $defaultMedia): string
-    {
-        if ($defaultMedia === '') {
-            return get_default_media(MediaDefaultReplacementEnum::DEFAULT);
-        }
-
-        return $defaultMedia;
     }
 }
