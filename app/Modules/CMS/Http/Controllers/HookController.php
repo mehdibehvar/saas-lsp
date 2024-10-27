@@ -21,8 +21,6 @@ use App\Core\General\Contracts\Exceptions\BusinessException;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\General\Utilities\RemoteFile;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Enums\MediaConversionEnum;
 use App\Core\Persona\Entities\Persona;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermType;
@@ -126,11 +124,13 @@ class HookController extends Controller
         }
         $hash        = $request->get('h');
         $decodedHash = (new HookFileHashMakerService())->decode($hash);
+
         if (empty($decodedHash)) {
             abort(403, 'شما به این فایل دسترسی ندارید');
         }
 
         $fileMedia = $hook->file;
+
         if (!$fileMedia || !RemoteFile::exists(get_media_url($fileMedia))) {
             abort(404, 'فایل مورد نظر وجود ندارد');
         }
@@ -139,8 +139,7 @@ class HookController extends Controller
         $hookDownload        = HookDownload::query()->findOrFail($decodedHash[0]);
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
-        $fileName = $fileMedia['name'] ?? $fileMedia['file_name'];
-
+        $fileName = $fileMedia['original_name'] ?? $fileMedia['title'] ?? '';
         if ($downloadType === HookDownloadType::Displayable->value) {
             return response()->redirectTo(get_media_url($fileMedia));
         }
@@ -243,7 +242,7 @@ class HookController extends Controller
 
         return Excel::download(
             $excel,
-            sprintf('%s.%s', $hook->slug, $fileExtension),
+            \sprintf('%s.%s', $hook->slug, $fileExtension),
             ucfirst($fileExtension),
         );
     }
