@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,10 +20,14 @@ namespace App\Core\BPMS\Services\OwnerFinder;
 use App\Core\BPMS\DTOs\UserIdentifierDTO;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException;
+use App\Core\BPMS\Utilities\DedicatedOwner;
+use App\Core\BPMS\Utilities\OwnerValidator;
+use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -38,15 +42,18 @@ class MainOwnerFinder
     /**
      * @param array<UserIdentifierDTO> $userIdentifiers
      */
-    public function find(array $userIdentifiers, array $dedicatedOwnerIds = []): ?OwnerFinderResponse
-    {
+    public function find(
+        Workflow $workflow,
+        array $userIdentifiers,
+        array $dedicatedOwnerIds = []
+    ): ?OwnerFinderResponse {
         $ownerId = $this->findTopOwnerIdForUser($userIdentifiers, $dedicatedOwnerIds);
-        if (null !== $ownerId) {
+        if (null !== $ownerId && OwnerValidator::isValid($workflow, $ownerId)) {
             return new OwnerFinderResponse('topOwner', $ownerId);
         }
 
         $ownerId = $this->findFirstOwnerIdForUser($userIdentifiers, $dedicatedOwnerIds);
-        if (null !== $ownerId) {
+        if (null !== $ownerId && OwnerValidator::isValid($workflow, $ownerId)) {
             return new OwnerFinderResponse('firstOwner', $ownerId);
         }
 
@@ -54,17 +61,22 @@ class MainOwnerFinder
     }
 
     /**
-     * @param array<UserIdentifierDTO> $userIdentifiers
-     *
      * @throws OwnerFinderException
      */
-    public function findOwner(array $userIdentifiers, array $dedicatedOwnerIds = []): ?User
+    public function findOwner(Task $task): ?User
     {
+        $userIdentifiers = UserIdentifier::fromTask($task);
+        $dedicatedOwnerIds = DedicatedOwner::find($task->workflow, $task->entity);
+
         if (!$this->isIdentifiersValid($userIdentifiers) || !$this->isDedicatedOwnerIdsValid($dedicatedOwnerIds)) {
             throw OwnerFinderException::invalidData();
         }
 
-        $ownerId = $this->find($userIdentifiers, $dedicatedOwnerIds)?->ownerId;
+        $ownerId = $this->find(
+            workflow: $task->workflow,
+            userIdentifiers: $userIdentifiers,
+            dedicatedOwnerIds: $dedicatedOwnerIds
+        )?->ownerId;
         if (null === $ownerId) {
             return null;
         }

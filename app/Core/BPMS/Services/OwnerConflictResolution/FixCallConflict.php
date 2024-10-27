@@ -187,9 +187,6 @@ class FixCallConflict
      */
     private function findPrimaryOwner(Task $task): ?User
     {
-        return $this->ownerFinder->findOwner(
-            UserIdentifier::fromTask($task),
-            DedicatedOwner::find($task->workflow, $task->entity)
-        );
+        return $this->ownerFinder->findOwner($task);
     }
 }

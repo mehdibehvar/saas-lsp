@@ -90,10 +90,7 @@ class TaskDispatcher
     private function findOwner(Task $task): ?User
     {
         if ($task->workflow->fix_call_conflict) {
-            $owner = $this->mainOwnerFinder->findOwner(
-                UserIdentifier::fromTask($task),
-                DedicatedOwner::find($task->workflow, $task->entity)
-            );
+            $owner = $this->mainOwnerFinder->findOwner($task);
         }
 
         return $owner ?? $this->ownerSelector->select($task);

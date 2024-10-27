@@ -129,10 +129,7 @@ class ManualDispatcher
             return null;
         }
 
-        return $this->mainOwnerFinder->findOwner(
-            UserIdentifier::fromTask($task),
-            DedicatedOwner::find($task->workflow, $task->entity)
-        );
+        return $this->mainOwnerFinder->findOwner($task);
     }
 
     private function updateAlgorithmState(User $owner): void
