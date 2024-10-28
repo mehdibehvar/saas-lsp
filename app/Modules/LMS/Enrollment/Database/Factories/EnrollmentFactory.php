@@ -21,7 +21,6 @@ use App\Core\Brand\Entities\Brand;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Enrollment\Utilities\EnrollmentHashGenerator;
-use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EnrollmentFactory extends Factory
