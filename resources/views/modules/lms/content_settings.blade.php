@@ -1,5 +1,5 @@
 <div class="tab-content padding active">
-    <form class="ajax-form" method="post" action="{{ safe_route('core.eventNotification.updateEventNotification') }}"
+    <form class="ajax-form" method="post" action="{{ safe_route('core.eventNotification.updatev2') }}"
           data-jsc="ajax-form" data-after-success="refresh">
         @csrf
         <input type="hidden" name="module" value="{{ $module }}">

@@ -19,6 +19,8 @@ namespace App\Modules\LMS\Enrollment\Services;
 
 use App\Core\Notify\Services\EventNotification\NotificationDataService;
 use App\Core\Platform\Contracts\CustomServiceInterface;
+use App\Core\Platform\DTOs\BaseCustomServiceDTO;
+use App\Modules\LMS\Enrollment\DTOs\NotificationSettingsDTO;
 
 class EventNotificationViewManager implements CustomServiceInterface
 {
@@ -30,8 +32,9 @@ class EventNotificationViewManager implements CustomServiceInterface
         $this->service = $service;
     }
 
-    public function handle(array $params): array
+    public function handle(array $params): NotificationSettingsDTO
     {
-        return $this->service->collectEventNotification($params);
+        $data = $this->service->collectEventNotification($params);
+        return new NotificationSettingsDTO($data);
     }
 }
