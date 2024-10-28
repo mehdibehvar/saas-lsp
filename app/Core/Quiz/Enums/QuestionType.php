@@ -77,7 +77,7 @@ enum QuestionType: string
             self::MultiChoice => 'چند گزینه ای',
             self::Descriptive => 'تشریحی',
             self::Likert      => 'طیفی',
-            self::Repository  => 'ریپازیتوری',
+            self::Repository  => 'مخزن کد (گیت)',
             self::File        => 'فایل',
         };
     }
