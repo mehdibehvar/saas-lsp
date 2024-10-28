@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Listeners;
 
+use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException;
 use App\Core\BPMS\Services\OwnerConflictResolution\FixCallConflict as FixCallConflictService;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\Log;
 
 class FixCallConflict implements ShouldQueue
 {
@@ -29,6 +31,10 @@ class FixCallConflict implements ShouldQueue
 
     public function handle(object $event): void
     {
-        $this->fixCallConflict->fix();
+        try {
+            $this->fixCallConflict->fix();
+        } catch (CallConflictException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+        }
     }
 }

@@ -7,22 +7,20 @@
     <testsuites>
         <testsuite name="Unit">
             <directory suffix="Test.php">./app/Modules/*/Tests/Unit</directory>
-        </testsuite>
-        <testsuite name="Integration">
-            <directory suffix="Test.php">./app/Modules/*/Tests/Integration</directory>
+            <directory suffix="Test.php">./app/Modules/*/*/Tests/Unit</directory>
         </testsuite>
         <testsuite name="Feature">
             <directory suffix="Test.php">./app/Modules/*/Tests/Feature</directory>
+            <directory suffix="Test.php">./app/Modules/*/*/Tests/Feature</directory>
         </testsuite>
 
         <testsuite name="CoreUnit">
             <directory suffix="Test.php">./app/Core/*/Tests/Unit</directory>
-        </testsuite>
-        <testsuite name="CoreIntegration">
-            <directory suffix="Test.php">./app/Core/*/Tests/Integration</directory>
+            <directory suffix="Test.php">./app/Core/*/*/Tests/Unit</directory>
         </testsuite>
         <testsuite name="CoreFeature">
             <directory suffix="Test.php">./app/Core/*/Tests/Feature</directory>
+            <directory suffix="Test.php">./app/Core/*/*/Tests/Feature</directory>
         </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">

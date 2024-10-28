@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace BPM\Database\Migrations;
 
-use App\Core\BPMS\Enums\AssignmentType;
+use App\Core\BPMS\Enums\WorkflowOrdinationType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class() extends Migration {
+return new class extends Migration {
     public function up(): void
     {
         DB::table('bpms_workflows')
@@ -48,7 +48,7 @@ return new class() extends Migration {
                                     [
                                         'workflow_id' => $workflow->id,
                                         'position_id' => $positionId,
-                                        'type'        => AssignmentType::WorkflowAllowedInitiators->value,
+                                        'type'        => WorkflowOrdinationType::AllowedInitiators->value,
                                     ]
                                 )
                             ;
@@ -68,7 +68,7 @@ return new class() extends Migration {
                 static function ($workflows): void {
                     foreach ($workflows as $workflow) {
                         $positionIds = DB::table('bpms_workflow_state_assignments')
-                            ->where('type', '=', AssignmentType::WorkflowAllowedInitiators->value)
+                            ->where('type', '=', WorkflowOrdinationType::AllowedInitiators->value)
                             ->where('workflow_id', '=', $workflow->id)
                             ->whereNotNull('position_id')
                             ->get(['position_id'])
@@ -98,7 +98,7 @@ return new class() extends Migration {
             )
         ;
         DB::table('bpms_workflow_state_assignments')
-            ->where('type', '=', AssignmentType::WorkflowAllowedInitiators->value)
+            ->where('type', '=', WorkflowOrdinationType::AllowedInitiators->value)
             ->delete();
     }
 };

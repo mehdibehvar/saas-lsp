@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,7 +17,10 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Http\Requests;
 
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Utilities\VariableValidation;
 use App\Http\Requests\BaseRequest;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
@@ -30,16 +33,17 @@ class UpdateTaskRequest extends BaseRequest
     {
         $entityType = $this->get('entity_type');
 
-        /** @var \App\Core\BPMS\Entities\Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
-        /** @var \App\Core\BPMS\Entities\Task $task */
-        $task = request()->route('task');
+
+        /** @var Task $task */
+        $task             = request()->route('task');
         $validEntityTypes = implode(',', $this->getValidEntityTypes());
 
         return array_merge(
             [
                 // Prevent the change of the owner
-                'owner' => "required|numeric|in:{$task->owner_id}",
+                'owner'    => "required|numeric|in:{$task->owner_id}",
                 'priority' => [
                     'required',
                     'string',
@@ -59,23 +63,23 @@ class UpdateTaskRequest extends BaseRequest
                 'email'           => 'nullable|email|max:255',
                 'state'           => 'required|numeric|exists:bpms_workflow_states,id',
                 'variable_values' => 'nullable|array',
-                'pinned' => 'nullable|in:on',
+                'pinned'          => 'nullable|in:on',
             ],
-            $workflow->variablesValidation('variable_values.')
+            (new VariableValidation($workflow, 'variable_values.'))->vars(),
         );
     }
 
     public function messages(): array
     {
-        /** @var \App\Core\BPMS\Entities\Workflow $workflow */
+        /** @var Workflow $workflow */
         $workflow = request()->route('workflow');
 
         return array_merge(
-            $workflow->errorMessagesVariablesValidation('variable_values.'),
+            (new VariableValidation($workflow, 'variable_values.'))->errors(),
             [
                 'entity_type.required' => 'انتخاب محصول الزامی می باشد.',
                 'entity_id.required'   => 'انتخاب محصول الزامی می باشد.',
-                'owner.in'   => trans('bpms::error-messages.cannot_change_follower'),
+                'owner.in'             => trans('bpms::error-messages.cannot_change_follower'),
             ]
         );
     }

@@ -1,11 +1,26 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Http\Transformers\V3\Admin;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Item;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class FollowupTransformer extends BaseTransformer
 {
@@ -18,26 +33,16 @@ class FollowupTransformer extends BaseTransformer
     ];
 
     /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-        'id',
-        'task_id',
-        'type',
-    ];*/
+     * 'type',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-        'id',
-        'task_id',
-        'type',
-    ];*/
+     * 'type',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-        'id',
-        'task_id',
-        'type',
-    ];*/
-
+     * 'type',
+     * ];*/
     public function includeCreator(Followup $followup): Item
     {
         $creator = $followup->creator;
@@ -72,5 +77,4 @@ class FollowupTransformer extends BaseTransformer
 
         return $this->item($nextState, new WorkflowStateTransformer($this->request), 'nextState');
     }
-
 }

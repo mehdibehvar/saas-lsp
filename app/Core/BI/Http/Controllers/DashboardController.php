@@ -56,19 +56,10 @@ class DashboardController extends Controller
             ;
         }
         if (!$defaultDashboard) {
-            // We are sure of the existence of this dashboard because it was created in Seeders.
-            $defaultDashboard = Dashboard::query()
-                ->where('slug', '=', 'user')
-                ->first()
-            ;
+            return WebResponse::view('modules.dashboard.default');
         }
 
-        return WebResponse::redirectWithParameter(
-            'dashboard.screen',
-            [
-                'dashboard' => $defaultDashboard->slug,
-            ],
-        );
+        return WebResponse::redirectWithParameter('dashboard.screen', ['dashboard' => $defaultDashboard->slug]);
     }
 
     public function screen(Dashboard $dashboard)
