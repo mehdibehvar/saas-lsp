@@ -178,7 +178,7 @@ class EventNotificationController extends Controller
         }
     }
 
-    public function updatev2(Request $request)
+    public function handleNotificationProcessing(Request $request)
     {
         $data = $request->all();
         $notifications = $data['notifications'] ?? [];
