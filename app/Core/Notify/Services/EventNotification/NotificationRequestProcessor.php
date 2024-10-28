@@ -92,7 +92,7 @@ class NotificationRequestProcessor
             $fieldKey = 'is_send_' . $channel->value;
             $this->data[$fieldKey] ??= 0;
 
-            if (!empty($this->data[$fieldKey]) && 1 === $this->data[$fieldKey]) {
+            if (!empty($this->data[$fieldKey]) && 1 == $this->data[$fieldKey]) {
                 $channels[] = $channel->value;
             }
         }

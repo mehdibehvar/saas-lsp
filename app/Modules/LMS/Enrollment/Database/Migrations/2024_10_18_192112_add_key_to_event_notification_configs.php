@@ -18,11 +18,13 @@ declare(strict_types = 1);
 use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Enums\NotificationStatus;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 
 return new class() extends Migration {
     public function up(): void
     {
+        Artisan::call('fetch:events');
         DB::transaction(function (): void {
             $this->processEventConfigData();
         });

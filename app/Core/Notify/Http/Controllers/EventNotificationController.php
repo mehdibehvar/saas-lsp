@@ -180,7 +180,7 @@ class EventNotificationController extends Controller
 
     public function updatev2(Request $request)
     {
-        $data          = $request->all();
+        $data = $request->all();
         $notifications = $data['notifications'] ?? [];
 
         $this->eventProcessor->processNotifications($notifications);

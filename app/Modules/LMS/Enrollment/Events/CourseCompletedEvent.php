@@ -41,4 +41,31 @@ class CourseCompletedEvent extends BaseBusinessEvent
     {
         return 'enrollment';
     }
+    public static function conditions(): array
+    {
+        return [
+            'is_send_email' => [
+                'label'      => 'پس از ثبت نام یک کاربر ایمیل ارسال شود؟',
+                'input_type' => 'select',
+                'choices'    => [
+                    'false' => 'خیر',
+                    'true'  => 'بله',
+                ],
+                'callback' => static function (self $event, array $conditions) {
+                    return true === $conditions['is_email_send'];
+                },
+            ],
+            'is_send_sms' => [
+                'label'      => 'پس از ثبت نام یک کاربر پیامک ارسال شود؟',
+                'input_type' => 'select',
+                'choices'    => [
+                    'false' => 'خیر',
+                    'true'  => 'بله',
+                ],
+                'callback' => static function (self $event, array $conditions) {
+                    return true === $conditions['is_send_sms'];
+                },
+            ],
+        ];
+    }
 }

@@ -63,12 +63,10 @@ return new class() extends Migration {
     private function getDefaultValue(): array
     {
         return [
-            'setting' => [
                 'customService' => [
                     'className' => EventNotificationViewManager::class,
                     'params'    => ['after_test_result', 'after_user_registered', 'course_complete_notification'],
                 ],
-            ],
         ];
     }
 };
