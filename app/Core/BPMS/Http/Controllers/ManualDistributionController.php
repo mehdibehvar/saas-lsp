@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -27,18 +27,21 @@ use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\BulkDispatchDTO;
 use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ManualDistributionController
 {
     public function manualDistributionScreen(
-        Workflow       $workflow,
-        Request        $request,
+        Workflow $workflow,
+        Request $request,
         TaskRepository $taskRepository
     ) {
         $tWaitingForDispatch = $taskRepository
             ->pushCriteria(new WaitingForDistribution($workflow->id))
-            ->get();
+            ->get()
+        ;
         $tWaitingForDispatch = WaitingForDistributionTasks::collection($request, $tWaitingForDispatch);
 
         return WebResponse::view(
@@ -48,9 +51,9 @@ class ManualDistributionController
     }
 
     public function manualDistribution(
-        Workflow                  $workflow,
+        Workflow $workflow,
         ManualDistributionRequest $request,
-        ManualDispatcher          $manualDispatcher,
+        ManualDispatcher $manualDispatcher,
     ) {
         $dateRange = new DateRange(
             now(),
@@ -62,6 +65,7 @@ class ManualDistributionController
                 taskIds  : explode(',', $request->get('task_ids')),
                 owners   : (array) $request->get('owners'),
                 dateRange: $dateRange,
+                dispatcher: Auth::guard(AuthConfig::$authGuard)->user(),
                 pinned: $request->filled('pinned')
             ),
         );
@@ -69,7 +73,7 @@ class ManualDistributionController
         $algorithmMessage = trans(
             'bpms::success-messages.manual_distribution_algorithm',
             [
-                'task_count' => $response->algorithmDistributedCount,
+                'task_count'  => $response->algorithmDistributedCount,
                 'owner_count' => \count($response->algorithmOwners),
             ]
         );
@@ -77,7 +81,7 @@ class ManualDistributionController
             $callConflictMessage = trans(
                 'bpms::success-messages.manual_distribution_call_conflict',
                 [
-                    'task_count' => $response->callConflictDistributedCount,
+                    'task_count'  => $response->callConflictDistributedCount,
                     'owner_count' => \count($response->callConflictOwners),
                 ]
             );

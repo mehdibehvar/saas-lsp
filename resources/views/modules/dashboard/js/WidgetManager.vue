@@ -66,7 +66,6 @@
 <script>
 import Filter from "./components/Filter.vue";
 import Text from "./components/Text.vue";
-import Course from "./components/Course.vue";
 import List from "./components/List.vue";
 import Table from "./components/Table.vue";
 import Chart from "./components/Chart.vue";
@@ -82,7 +81,6 @@ export default {
     'v-loading': Loading,
     Filter,
     Text,
-    Course,
     Chart,
     Table,
     Card,

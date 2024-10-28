@@ -30,9 +30,9 @@ return new class extends Migration {
                 [
                     'module'  => 'platform.services',
                     'hidden'  => 1,
-                    'payload' => [
+                    'payload' => json_encode([
                         'is_ltr' => 1,
-                    ],
+                    ]),
                     'type'        => SettingType::Text,
                     'title'       => 'کلید الگوی اعتبارسنجی پیامک',
                     'value'       => null,

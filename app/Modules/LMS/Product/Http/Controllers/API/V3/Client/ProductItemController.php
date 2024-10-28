@@ -21,10 +21,12 @@ use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Http\Requests\V3\Client\ProductItemNavigateRequest;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Modules\LMS\Product\Repositories\ProductItemRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
+use App\Modules\LMS\Product\Services\UserProductService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -97,5 +99,31 @@ class ProductItemController extends BaseClientAPIController
         $this->transformer->pushKeyValue('prev_item', $prev, $this->transformer);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
+    public function navigate(int $id, ProductItemNavigateRequest $request): JsonResponse
+    {
+        $productItem = $this->repository->findOrFail($id);
+
+        $userProductService = resolve(UserProductService::class);
+
+        $enrollment = $userProductService->getEnrollment($productItem->product, Auth::user());
+        if (! $enrollment) {
+            $enrollment = $userProductService->getEnrollment($productItem, Auth::user());;
+        }
+
+        if (! $enrollment) {
+            return $this->response->forbidden('شما به این دوره دسترسی ندارید، ابتدا باید این دوره را بخرید.');
+        }
+
+        $data = (new ProductItemNavigationService((new ProductItemLockService($enrollment))))
+            ->navigator($enrollment, $productItem, Auth::user(), $request->keys);
+
+        $response = [];
+        foreach ($data as $key => $value) {
+            $response[$key] = $this->transformer->transformOne($value);
+        }
+
+        return $this->response->success($response);
     }
 }

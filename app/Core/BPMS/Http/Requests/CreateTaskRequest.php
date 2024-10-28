@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Requests;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Utilities\VariableValidation;
 use App\Http\Requests\BaseRequest;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
@@ -57,9 +58,9 @@ class CreateTaskRequest extends BaseRequest
                 'email'           => 'nullable|email|max:255',
                 'state'           => 'required|numeric|exists:bpms_workflow_states,id',
                 'variable_values' => 'nullable|array',
-                'pinned' => 'nullable|in:on',
+                'pinned'          => 'nullable|in:on',
             ],
-            $workflow->variablesValidation('variable_values.')
+            (new VariableValidation($workflow, 'variable_values.'))->vars(),
         );
     }
 
@@ -69,7 +70,7 @@ class CreateTaskRequest extends BaseRequest
         $workflow = request()->route('workflow');
 
         return array_merge(
-            $workflow->errorMessagesVariablesValidation('variable_values.'),
+            (new VariableValidation($workflow, 'variable_values.'))->errors(),
             [
                 'entity_type.required' => 'انتخاب محصول الزامی می باشد.',
                 'entity_id.required'   => 'انتخاب محصول الزامی می باشد.',

@@ -18,9 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\OwnerConflictResolution;
 
 use App\Core\BPMS\DTOs\TaskDTO;
+use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\AssignmentGuardException;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\OwnerFinder\OwnerFinderResponse;
+use App\Core\BPMS\Utilities\DedicatedOwner;
 use App\Core\BPMS\Utilities\UserIdentifier;
+use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +36,9 @@ class TaskAssignmentGuard
     ) {
     }
 
+    /**
+     * @throws AssignmentGuardException
+     */
     public function validate(TaskDTO $taskData): TaskAssignmentResponse
     {
         if ($this->shouldAllowAssignment($taskData)) {
@@ -59,6 +65,9 @@ class TaskAssignmentGuard
         );
     }
 
+    /**
+     * @throws AssignmentGuardException
+     */
     private function resolveConflict(
         ?OwnerFinderResponse $ownerFinderResponse,
         User $selectedOwner
@@ -98,6 +107,9 @@ class TaskAssignmentGuard
             && $selectedOwnerId !== $ownerFinderResponse->ownerId;
     }
 
+    /**
+     * @throws AssignmentGuardException
+     */
     private function getOwnerWithId(int $ownerId): User
     {
         $owner = $this->userRepository
@@ -107,12 +119,15 @@ class TaskAssignmentGuard
         ;
 
         if (null === $owner) {
-            throw new \RuntimeException('Requested data is invalid!');
+            throw AssignmentGuardException::ownerNotFound($ownerId);
         }
 
         return $owner;
     }
 
+    /**
+     * @throws AssignmentGuardException
+     */
     private function topOwnerConflict(
         ?OwnerFinderResponse $ownerFinderResponse,
         User $selectedOwner
@@ -128,6 +143,9 @@ class TaskAssignmentGuard
         );
     }
 
+    /**
+     * @throws AssignmentGuardException
+     */
     private function firstOwnerConflict(
         ?OwnerFinderResponse $ownerFinderResponse,
         User $selectedOwner
@@ -156,7 +174,11 @@ class TaskAssignmentGuard
     private function getOwnerFinderResponse(TaskDTO $taskData): ?OwnerFinderResponse
     {
         return $this->ownerFinder->find(
-            UserIdentifier::fromTaskData($taskData)
+            UserIdentifier::fromTaskData($taskData),
+            DedicatedOwner::find(
+                $taskData->workflow,
+                EntitiesMap::getEntity($taskData->entityType, $taskData->entityId)
+            )
         );
     }
 

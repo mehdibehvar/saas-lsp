@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace BPM\Database\Migrations;
 
-use App\Core\BPMS\Enums\AssignmentType;
+use App\Core\BPMS\Enums\WorkflowOrdinationType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class() extends Migration {
+return new class extends Migration {
     public function up(): void
     {
         DB::table('bpms_workflows')
@@ -43,7 +43,7 @@ return new class() extends Migration {
                             $data[] = [
                                 'workflow_id' => $workflow->id,
                                 'user_id'     => $ownerId,
-                                'type'        => AssignmentType::WorkflowOwnerCandidates->value,
+                                'type'        => WorkflowOrdinationType::OwnerCandidates->value,
                             ];
                         }
                         DB::table('bpms_workflow_state_assignments')
@@ -73,7 +73,7 @@ return new class() extends Migration {
                 static function ($workflows): void {
                     foreach ($workflows as $workflow) {
                         $ownerIds = DB::table('bpms_workflow_state_assignments')
-                            ->where('type', '=', AssignmentType::WorkflowOwnerCandidates->value)
+                            ->where('type', '=', WorkflowOrdinationType::OwnerCandidates->value)
                             ->where('workflow_id', '=', $workflow->id)
                             ->whereNotNull('user_id')
                             ->get(['user_id'])
@@ -101,8 +101,7 @@ return new class() extends Migration {
         ;
 
         DB::table('bpms_workflow_state_assignments')
-            ->where('type', '=', AssignmentType::WorkflowOwnerCandidates->value)
-            ->delete()
-        ;
+            ->where('type', '=', WorkflowOrdinationType::OwnerCandidates->value)
+            ->delete();
     }
 };

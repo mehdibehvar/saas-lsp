@@ -3,6 +3,7 @@
 namespace App\Modules\HR\Shared\Database\factories;
 
 use App\Modules\HR\Shared\Entities\Employee;
+use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
@@ -18,8 +19,26 @@ class EmployeeFactory extends Factory
             'salary'        => $this->faker->numberBetween(10000000, 500000000),
             'contract_type' => $this->faker->randomElement(EmployeeContractType::cases()),
             'status'        => $this->faker->randomElement(EmployeeStatus::cases()),
-            'position_id'   => 0,
-            'user_id'       => 0
         ];
+    }
+
+    public function withPosition(Position|string $position): Factory
+    {
+        if (is_string($position)) {
+            $position = Position::query()
+                ->where('name_en', '=', $position)
+                ->first()
+            ;
+        }
+
+        if (null === $position) {
+            throw new \InvalidArgumentException("The position `{$position}` does not exist");
+        }
+
+        return $this->state(function ($attributes) use ($position) {
+            return [
+                'position_id' => $position->id
+            ];
+        });
     }
 }

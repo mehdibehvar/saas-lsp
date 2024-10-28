@@ -20,10 +20,12 @@ namespace App\Core\BPMS\Providers;
 use App\Core\BPMS\Entities\Followup;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowExport;
+use App\Core\BPMS\Events\DedicatedOwnerAssigned;
 use App\Core\BPMS\Events\DuplicateTaskRequested;
 use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Events\TaskUpdated;
+use App\Core\BPMS\Listeners\DedicatedOwnerRedistributor;
 use App\Core\BPMS\Listeners\FixCallConflict;
 use App\Core\BPMS\Listeners\RegisterChangesTaskFollowup;
 use App\Core\BPMS\Listeners\RegisterFollowupDuplicatedRequest;
@@ -50,8 +52,9 @@ class EventServiceProvider extends ServiceProvider
             UpdateStateTaskDuplicateRequest::class,
             UpdateNextFollowupDateAfterDuplicatedRequest::class,
         ],
-        ManuallyCreatedTask::class => [RegisterFollowupOfManualCreatedTask::class],
-        TasksImported::class       => [FixCallConflict::class],
+        ManuallyCreatedTask::class    => [RegisterFollowupOfManualCreatedTask::class],
+        TasksImported::class          => [FixCallConflict::class],
+        DedicatedOwnerAssigned::class => [DedicatedOwnerRedistributor::class],
     ];
 
     protected $observers = [

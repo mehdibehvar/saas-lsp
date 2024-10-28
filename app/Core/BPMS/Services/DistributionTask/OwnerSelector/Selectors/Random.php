@@ -18,13 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
 use App\Criteria\InRandomOrder;
 
-class Random implements OwnerSelectorStrategy
+class Random extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
         private readonly OwnerRepository $ownerRepository
@@ -33,20 +34,12 @@ class Random implements OwnerSelectorStrategy
 
     public function select(Task $task, array $ownerCandidates = []): ?User
     {
-        $ownerCandidates = ! empty($ownerCandidates) ? $ownerCandidates : $task->workflow
-            ->ownerCandidates
-            ->pluck('id')
-            ->toArray()
-        ;
+        $availableOwners = $this->getAvailableOwners($task, $ownerCandidates);
 
         return $this->ownerRepository
             ->newQuery()
-            ->pushCriteria(
-                resolve(JustOwnerCandidates::class, compact('ownerCandidates'))
-            )
-            ->pushCriteria(
-                resolve(InRandomOrder::class)
-            )
+            ->pushCriteria(new JustOwnerCandidates($availableOwners))
+            ->pushCriteria(new InRandomOrder())
             ->first(['id', 'display_name'])
         ;
     }

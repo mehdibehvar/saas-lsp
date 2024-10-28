@@ -18,9 +18,9 @@ class DotEnvEditor
      */
     public function load(string $fileName = '.env', string $path = null): array
     {
-        $path = $path ?: base_path();
-        $dotEnv = Dotenv::create(new AdapterRepository([], [], true), [$path], $fileName);
-        $values = $dotEnv->load();
+        $path            = $path ?: base_path();
+        $dotEnv          = Dotenv::create(new AdapterRepository([], [], true), [$path], $fileName);
+        $values          = $dotEnv->load();
         $lowercaseValues = [];
 
         foreach ($values as $key => $value) {
@@ -54,11 +54,11 @@ class DotEnvEditor
 
         foreach ($values as $key => $value) {
             $value = $this->formatValue($value);
-            $key = strtoupper($key);
+            $key   = strtoupper($key);
 
-            if (Str::contains($content, $key.'=')) {
+            if (Str::contains($content, $key . '=')) {
                 preg_match("/($key=)(.*?)(\n|\Z)/msi", $content, $matches);
-                $content = str_replace($matches[1].$matches[2], $matches[1].$value, $content);
+                $content = str_replace($matches[1] . $matches[2], $matches[1] . $value, $content);
             } else {
                 $content .= "\n$key=$value";
             }
@@ -76,13 +76,21 @@ class DotEnvEditor
      */
     private function formatValue(?string $value): string
     {
-        if ($value === 0 || $value === false) $value = 'false';
-        if ($value === 1 || $value === true) $value = 'true';
-        if ( ! $value) $value = 'null';
+        if ($value === 0 || $value === false) {
+            $value = 'false';
+        }
+
+        if ($value === 1 || $value === true) {
+            $value = 'true';
+        }
+
+        if (!$value) {
+            $value = 'null';
+        }
 
         $value = $this->escapeSpecialCharacters($value);
 
-        return "'".$value."'";
+        return "'" . $value . "'";
     }
 
     private function escapeSpecialCharacters(string $value): string

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Providers;
 
+use App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware;
 use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
@@ -34,6 +35,12 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Notify'    => ['v3'],
         'Location'  => ['v3'],
     ];
+
+    public function boot()
+    {
+        parent::boot();
+        $this->app['router']->aliasMiddleware('quiz-access', QuizAccessMiddleware::class);
+    }
 
     public function map(): void
     {

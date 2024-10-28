@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace BPM\Database\Migrations;
 
-use App\Core\BPMS\Enums\AssignmentType;
+use App\Core\BPMS\Enums\WorkflowOrdinationType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class() extends Migration {
+return new class extends Migration {
     public function up(): void
     {
         DB::table('bpms_workflows')
@@ -39,7 +39,7 @@ return new class() extends Migration {
                                 [
                                     'workflow_id' => $workflow->id,
                                     'user_id'     => $managerId,
-                                    'type'        => AssignmentType::WorkflowDistributionManagers->value,
+                                    'type'        => WorkflowOrdinationType::DistributionManagers->value,
                                 ]
                             )
                         ;
@@ -52,7 +52,7 @@ return new class() extends Migration {
     public function down(): void
     {
         DB::table('bpms_workflow_state_assignments')
-            ->where('type', '=', AssignmentType::WorkflowDistributionManagers->value)
+            ->where('type', '=', WorkflowOrdinationType::DistributionManagers->value)
             ->whereNotNull('workflow_id')
             ->whereNotNull('user_id')
             ->orderBy('id')
@@ -74,8 +74,7 @@ return new class() extends Migration {
         ;
 
         DB::table('bpms_workflow_state_assignments')
-            ->where('type', '=', AssignmentType::WorkflowDistributionManagers->value)
-            ->delete()
-        ;
+            ->where('type', '=', WorkflowOrdinationType::DistributionManagers->value)
+            ->delete();
     }
 };

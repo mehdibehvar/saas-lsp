@@ -33,6 +33,9 @@ class CampaignService
         DB::reconnect();
 
         $entityIds  = $model->pluck('id')->filter()->toArray();
+        if (! $model->first()) {
+            return $model;
+        }
         $entityType = $model->first()->getMorphClass();
 
         $globalCampaign = self::getGlobalPrimaryCampaigns()->first();
