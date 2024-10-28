@@ -52,7 +52,7 @@ class CourseCompletedEvent extends BaseBusinessEvent
                     'true'  => 'بله',
                 ],
                 'callback' => static function (self $event, array $conditions) {
-                    return true === $conditions['is_email_send'];
+                    return 1 == $conditions['is_send_email'];
                 },
             ],
             'is_send_sms' => [
@@ -63,7 +63,7 @@ class CourseCompletedEvent extends BaseBusinessEvent
                     'true'  => 'بله',
                 ],
                 'callback' => static function (self $event, array $conditions) {
-                    return true === $conditions['is_send_sms'];
+                    return 1 == $conditions['is_send_sms'];
                 },
             ],
         ];
