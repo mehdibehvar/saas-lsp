@@ -2,6 +2,9 @@
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use Carbon\Carbon;
@@ -25,8 +28,11 @@ use Illuminate\Support\Facades\Auth;
  *
  * @property Answer $relatedAnswer
  */
-class AnswerLog extends BaseModel
+class AnswerLog extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
+    use HasAttachment;
+
     protected $table = 'quiz_answer_change_logs';
 
     protected $guarded = ['id'];
