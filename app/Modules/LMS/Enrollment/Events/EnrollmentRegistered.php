@@ -45,7 +45,7 @@ class EnrollmentRegistered extends BaseBusinessEvent
     {
         return [
             'user.display_name' => static function (self $event) {
-                return "محمدشونم";
+                return $event->user->display_name;
             },
             'enrollment.ip' => static function () {
                 return request()->ip();
@@ -54,7 +54,7 @@ class EnrollmentRegistered extends BaseBusinessEvent
                 return $event->isGift ? 'بله' : 'خیر';
             },
             'course.title' => static function (self $event) {
-                return "دوره php";
+                return $event->enrollment->entity->title;
             },
         ];
     }
