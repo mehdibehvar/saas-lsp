@@ -17,23 +17,13 @@ return new class extends Migration
             $table->unsignedBigInteger('size');
             $table->unsignedInteger('duration')->nullable();
             $table->unsignedTinyInteger('type');
-
-            $table->unsignedBigInteger('created_by');
-            $table->foreign('created_by')
-                ->on('users')
-                ->references('id')
-                ->noActionOnDelete();
-
             $table->softDeletes();
             $table->timestamps();
         });
     }
 
-    public function down()
+    public function down(): void
     {
-        Schema::table('core_gallery_images', function (Blueprint $table) {
-            $table->dropForeign(['attachment_id']);
-        });
         Schema::dropIfExists('core_attachments');
     }
 };
