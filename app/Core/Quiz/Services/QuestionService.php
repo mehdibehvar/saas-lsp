@@ -83,11 +83,9 @@ class QuestionService
         if (QuizType::Descriptive === $quiz->type && AnswersheetStatus::Inprogress !== $answersheet->status) {
             return true;
         }
-        if (QuizType::MultiChoice === $quiz->type
-            && $quiz->max_duration
-            && Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration)->isPast()
-        ) {
-            return true;
+
+        if (QuizType::MultiChoice === $quiz->type && $quiz->max_duration) {
+            return Carbon::parse($answersheet->starts_at)->addSeconds($quiz->max_duration)->isPast();
         }
 
         return false;
