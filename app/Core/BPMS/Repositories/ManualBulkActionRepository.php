@@ -17,19 +17,18 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Repositories;
 
-use App\Core\BPMS\Entities\WorkflowExportLog;
+use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Repositories\BaseRepository;
 
-class WorkflowExportLogRepository extends BaseRepository
+class ManualBulkActionRepository extends BaseRepository
 {
     protected $fieldSearchable = [
         'id' => '=',
         'user_id' => '=',
-        'workflow_export_id' => '=',
     ];
 
     public function model()
     {
-        return WorkflowExportLog::class;
+        return ManualBulkAction::class;
     }
 }

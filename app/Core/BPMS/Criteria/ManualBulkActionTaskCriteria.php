@@ -17,13 +17,13 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Criteria;
 
-use App\Core\BPMS\DTOs\WorkflowExportDTO;
+use App\Core\BPMS\DTOs\ManualBulkActionDTO;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
-class WorkflowExportedTaskCriteria implements CriteriaInterface
+class ManualBulkActionTaskCriteria implements CriteriaInterface
 {
-    public function __construct(private WorkflowExportDTO $dto)
+    public function __construct(private ManualBulkActionDTO $dto)
     {
     }
 
@@ -48,10 +48,13 @@ class WorkflowExportedTaskCriteria implements CriteriaInterface
         }
 
         $query = $model
-            ->select($columns)
             ->with($with)
             ->where('workflow_id', $this->dto->workflowId)
             ->whereIn('state_id', $this->dto->statesId);
+
+        if (! empty($columns)) {
+            $query->select($columns);
+        }
 
         if (! empty($this->dto->entitiesType)) {
             foreach ($this->dto->entitiesType as $index => $entityType) {

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Http\Transformers;
 
+use App\Core\BPMS\Enums\ManualBulkAction;
 use App\Http\Resources\BaseResourceTransformer;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
@@ -24,7 +25,7 @@ use Illuminate\Support\Facades\Storage;
 /**
  * @property Carbon $created_at
  */
-class WorkflowExportTransformer extends BaseResourceTransformer
+class ManualBulkActionTransformer extends BaseResourceTransformer
 {
     public function transform(): array
     {
@@ -37,13 +38,15 @@ class WorkflowExportTransformer extends BaseResourceTransformer
         $diff = $this->created_at->addHours($disableDownloadHour)->shortAbsoluteDiffForHumans(now());
 
         return [
-            'user_name' => $this->user->full_name,
-            'download_url' => route('bpms.workflowExport.download', $this->id),
-            'record_count' => $this->record_count.' رکورد',
-            'created_at' => verta($this->created_at)->format('%d %B %Y ساعت H:i'),
-            'disableDownload' => ! $filePathExist || $disableDownload,
-            'tooltip' => (! $filePathExist && ! $disableDownload) ?
-                'در حال ایجاد فایل اکسل' : (! $filePathExist || $disableDownload ? 'منقضی شده' : "$diff تا منقضی شدن")
+            'user_name'        => $this->user->full_name,
+            'badge'            => $this->action->toPersian(),
+            'download_url'     => route('bpms.manualBulkAction.download', $this->id),
+            'record_count'     => $this->record_count . ' رکورد',
+            'created_at'       => verta($this->created_at)->format('%d %B %Y ساعت H:i'),
+            'show_download'    => ManualBulkAction::ExportExcel === $this->action,
+            'disable_download' => !$filePathExist || $disableDownload,
+            'tooltip'          => (!$filePathExist && !$disableDownload) ?
+                'در حال ایجاد فایل اکسل' : (!$filePathExist || $disableDownload ? 'منقضی شده' : "{$diff} تا منقضی شدن"),
         ];
     }
 }

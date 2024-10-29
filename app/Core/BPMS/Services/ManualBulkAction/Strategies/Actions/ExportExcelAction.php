@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,20 +15,15 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Repositories;
+namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions;
 
-use App\Core\BPMS\Entities\WorkflowExport;
-use App\Repositories\BaseRepository;
+use App\Core\BPMS\Entities\ManualBulkAction;
+use App\Core\BPMS\Jobs\WorkflowExportExcelJob;
 
-class WorkflowExportRepository extends BaseRepository
+class ExportExcelAction implements ActionInterface
 {
-    protected $fieldSearchable = [
-        'id' => '=',
-        'user_id' => '=',
-    ];
-
-    public function model()
+    public function handle(ManualBulkAction $manualBulkAction): void
     {
-        return WorkflowExport::class;
+        WorkflowExportExcelJob::dispatch($manualBulkAction);
     }
 }

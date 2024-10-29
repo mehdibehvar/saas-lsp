@@ -18,54 +18,54 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowExport;
-use App\Core\BPMS\Http\Transformers\WorkflowExportTransformer;
-use App\Core\BPMS\Repositories\WorkflowExportLogRepository;
-use App\Core\BPMS\Repositories\WorkflowExportRepository;
+use App\Core\BPMS\Entities\ManualBulkAction;
+use App\Core\BPMS\Http\Transformers\ManualBulkActionTransformer;
+use App\Core\BPMS\Repositories\ManualBulkActionLogRepository;
+use App\Core\BPMS\Repositories\ManualBulkActionRepository;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
-class WorkflowExportController
+class ManualBulkActionController
 {
     public function __construct(
-        private WorkflowExportRepository $workflowExportRepository,
-        private WorkflowExportLogRepository $workflowExportLogRepository
+        private ManualBulkActionRepository $manualBulkActionRepository,
+        private ManualBulkActionLogRepository $manualBulkActionLogRepository
     ) {
     }
 
     public function index(Workflow $workflow, Request $request)
     {
-        $workflowExports = $this->workflowExportRepository
+        $manualBulkActions = $this->manualBulkActionRepository
             ->with(['user'])
             ->where('workflow_id', $workflow->id)
             ->orderBy('id', 'desc')
             ->paginate()
         ;
 
-        $workflowExports = WorkflowExportTransformer::collection($request, $workflowExports);
+        $manualBulkActions = ManualBulkActionTransformer::collection($request, $manualBulkActions);
         $states          = $workflow->states->sortBy('order');
 
-        return WebResponse::view('modules.bpms.workflow-export.index', [
-            'workflow'        => $workflow,
-            'states'          => $states,
-            'workflowExports' => $workflowExports,
+        return WebResponse::view('modules.bpms.manual-bulk-action.index', [
+            'workflow'          => $workflow,
+            'states'            => $states,
+            'manualBulkActions' => $manualBulkActions,
         ]);
     }
 
-    public function download(WorkflowExport $workflowExport)
+    public function download(ManualBulkAction $manualBulkAction)
     {
         $disableDownloadHour = config('workflow.workflow_export_disable_download_hour');
-        if ($workflowExport->created_at->addHours($disableDownloadHour)->isPast()) {
+        if ($manualBulkAction->created_at->addHours($disableDownloadHour)->isPast()) {
             return JsonResponse::forbidden('زمان دانلود فایل به اتمام رسیده است.');
         }
-        $this->workflowExportLogRepository->create([
-            'user_id'            => Auth::id(),
-            'workflow_export_id' => $workflowExport->id,
+        $this->manualBulkActionLogRepository->create([
+            'user_id'               => Auth::id(),
+            'manual_bulk_action_id' => $manualBulkAction->id,
         ]);
 
-        return WebResponse::download(Storage::disk('public')->path($workflowExport->filePath));
+        return WebResponse::download(Storage::disk('public')->path($manualBulkAction->filePath));
     }
 }

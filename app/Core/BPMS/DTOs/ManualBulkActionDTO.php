@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\DTOs;
 
-class WorkflowExportDTO
+class ManualBulkActionDTO
 {
     public int $workflowId;
     public array $statesId;
@@ -33,7 +33,7 @@ class WorkflowExportDTO
         $object = new self();
         $object->workflowId = (int) $filters['workflow_id'];
         $object->statesId = $filters['states_id'];
-        $object->column = $filters['column'];
+        $object->column = $filters['column'] ?? [];
         $object->entitiesType = $filters['entities_type'];
         $object->entitiesId = $filters['entities_id'];
         $object->ownersId = $filters['owners_id'] ?? [];

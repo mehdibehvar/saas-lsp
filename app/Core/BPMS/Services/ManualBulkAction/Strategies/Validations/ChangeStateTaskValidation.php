@@ -15,17 +15,29 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Http\Requests\V3\Admin;
+namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\User\Entities\User;
-use App\Http\Requests\BaseRequest;
 use App\Modules\LMS\Product\Entities\Product;
+use Illuminate\Http\Request;
 
-class WorkflowExportRequest extends BaseRequest
+class ChangeStateTaskValidation implements ValidationInterface
 {
-    public function rules()
+    public function data(Request $request): array
+    {
+        $entities_type = [];
+        $entities_id   = [];
+        foreach ($request->get('entity', []) as $entity) {
+            [$entities_type[], $entities_id[]] = explode(',', $entity);
+        }
+        $request->merge(compact('entities_type', 'entities_id'));
+
+        return $request->all();
+    }
+
+    public function rules(): array
     {
         $workflowTable      = (new Workflow())->getTable();
         $workflowStateTable = (new WorkflowState())->getTable();
@@ -36,8 +48,7 @@ class WorkflowExportRequest extends BaseRequest
             'workflow_id'         => ['required', "exists:{$workflowTable},id"],
             'states_id'           => ['required', 'array'],
             'states_id.*'         => ['required', "exists:{$workflowStateTable},id"],
-            'column'              => ['required', 'array'],
-            'column.*'            => ['required', 'string', 'in:mobile,email,full_name,followup_count,last_followup_date,owner_name,state_name,entity_name'],
+            'new_state_id'        => ['required', "exists:{$workflowStateTable},id"],
             'entities_type'       => ['nullable', 'array'],
             'entities_type.*'     => ['required', 'string', "in:{$lmsProductTable}"],
             'entities_id'         => ['nullable', 'array'],
@@ -46,36 +57,35 @@ class WorkflowExportRequest extends BaseRequest
             'owners_id.*'         => ['required', 'string', "exists:{$userTable},id"],
             'followup_start_date' => ['nullable', 'date_format:Y-m-d'],
             'followup_end_date'   => ['nullable', 'date_format:Y-m-d'],
+            'sure'                => ['required', 'in:true'],
         ];
     }
 
-    public function attributes()
+    public function messages(): array
+    {
+        return [
+            'sure' => 'برای انجام این کار لازم است گزینه اطمینان از انجام کار را انتخاب کنید.',
+        ];
+    }
+
+    public function attributes(): array
     {
         return [
             'workflow_id'         => 'فرآیند',
             'states_id'           => 'مرحله',
             'states_id.*'         => 'مرحله',
-            'column'              => 'فیلدهای خروجی',
-            'column.*'            => 'فیلدهای خروجی',
+            'new_state_id'        => 'مرحله جدید',
             'entity'              => 'فیلتر محصول',
             'entities_type'       => 'فیلتر محصول',
             'entities_type.*'     => 'فیلتر محصول',
             'entities_id'         => 'فیلتر محصول',
             'entities_id.*'       => 'فیلتر محصول',
-            'owners_id'           => 'کارشناس فروش',
-            'owners_id.*'         => 'کارشناس فروش',
-            'followup_start_date' => 'ابندای بازه آخرین پیگری',
+            'owners_id'           => 'مسئول تسک',
+            'owners_id.*'         => 'مسئول تسک',
+            'new_owners_id'       => 'پیگیری کننده جدید',
+            'new_owners_id.*'     => 'پیگیری کننده جدید',
+            'followup_start_date' => 'ابتدای بازه آخرین پیگری',
             'followup_end_date'   => 'انتهای بازه آخرین پیگری',
         ];
-    }
-
-    protected function prepareForValidation(): void
-    {
-        $entities_type = [];
-        $entities_id   = [];
-        foreach ($this->get('entity', []) as $entity) {
-            [$entities_type[], $entities_id[]] = explode(',', $entity);
-        }
-        $this->merge(compact('entities_type', 'entities_id'));
     }
 }

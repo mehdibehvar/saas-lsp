@@ -17,15 +17,15 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Policies;
 
-use App\Core\BPMS\Entities\WorkflowExport;
+use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 
-class WorkflowExportPolicy extends Policy
+class ManualBulkActionPolicy extends Policy
 {
     protected string $module = 'bpms';
 
-    public function download(User $user, WorkflowExport $workflowExport): bool
+    public function download(User $user, ManualBulkAction $manualBulkAction): bool
     {
         return $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager']);
     }

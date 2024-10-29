@@ -25,15 +25,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property int $id
  * @property int $user_id
- * @property int $workflow_export_id
+ * @property int $manual_bulk_action_id
  * @property Carbon $created_at
  * @property User $user
- * @property WorkflowExport $workflowExport
+ * @property ManualBulkAction $manualBulkAction
  *
  */
-class WorkflowExportLog extends BaseModel
+class ManualBulkActionLog extends BaseModel
 {
-    protected $table = 'bpms_workflow_export_logs';
+    protected $table = 'bpms_manual_bulk_action_logs';
 
     protected $guarded = ['id'];
 
@@ -44,8 +44,8 @@ class WorkflowExportLog extends BaseModel
         return $this->belongsTo(User::class);
     }
 
-    public function workflowExport(): BelongsTo
+    public function manualBulkAction(): BelongsTo
     {
-        return $this->belongsTo(WorkflowExport::class);
+        return $this->belongsTo(ManualBulkAction::class);
     }
 }
