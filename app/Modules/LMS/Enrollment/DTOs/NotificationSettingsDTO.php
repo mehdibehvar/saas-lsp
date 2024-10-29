@@ -47,4 +47,9 @@ class NotificationSettingsDTO extends BaseCustomServiceDTO
     {
         return $this->data['customVariableKeys'] ?? [];
     }
+
+    public function getNotificationKeys(): array
+    {
+        return array_keys($this->all());
+    }
 }

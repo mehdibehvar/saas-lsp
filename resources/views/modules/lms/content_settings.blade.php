@@ -4,10 +4,9 @@
         @csrf
         <input type="hidden" name="module" value="{{ $module }}">
 
-        @relativeInclude('setting-partials._new-user')
-        @relativeInclude('setting-partials._result-exam')
-        @relativeInclude('setting-partials._cource-complete')
-
+        @foreach ($settings->getNotificationKeys() as $configKey)
+            @include('modules.lms.setting-partials._notification-settings', ['configKey' => $configKey])
+        @endforeach
 
         <div class="col-12">
             <button type="submit" class="btn-primary px-5">ذخیره</button>
