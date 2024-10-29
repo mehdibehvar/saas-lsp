@@ -10,7 +10,6 @@ class ReplyValidator extends EntityValidator
     {
         return [
             'content' => 'required|min:10',
-            'attachment' => 'nullable',
             'unique_id' => 'string|size:32',
         ];
     }
