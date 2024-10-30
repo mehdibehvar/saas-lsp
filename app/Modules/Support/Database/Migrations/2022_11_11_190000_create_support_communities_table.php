@@ -34,6 +34,12 @@ return new class extends Migration
 
     public function down()
     {
+        Schema::table('support_topics', function (Blueprint $table) {
+            $table->dropForeign(['community_id']);
+        });
+        Schema::table('support_communities', function (Blueprint $table) {
+            $table->dropForeign(['parent_id']);
+        });
         Schema::dropIfExists('support_communities');
     }
 };

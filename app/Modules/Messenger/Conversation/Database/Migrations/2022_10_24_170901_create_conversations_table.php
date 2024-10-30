@@ -35,6 +35,9 @@ return new class extends Migration
      */
     public function down()
     {
+        Schema::table('messenger_messages', function (Blueprint $table) {
+            $table->dropForeign(['conversation_id']);
+        });
         Schema::dropIfExists('messenger_conversations');
     }
 };

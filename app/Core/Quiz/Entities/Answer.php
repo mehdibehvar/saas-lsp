@@ -189,6 +189,10 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
                     return [];
                 }
                 $answer = [];
+                $decodedValue = json_decode($value, true);
+                if (!is_array($decodedValue)) {
+                    return [];
+                }
                 foreach (json_decode($value, true) as $item) {
                     $answer[] = html_anti_xss($item);
                 }

@@ -26,6 +26,7 @@ return new class extends Migration
     public function down()
     {
         Schema::table('bpms_workflow_variables', function (Blueprint $table) {
+            $table->dropForeign(['workflow_id']);
             $table->dropUnique('workflow_variable_unique_name');
         });
     }

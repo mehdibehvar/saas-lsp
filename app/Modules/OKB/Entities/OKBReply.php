@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\OKB\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Services\Like\Casts\LikesLogCast;
 use App\Core\General\Services\Like\ValueObjects\LikesLogObject;
 use App\Core\Media\Enums\MediaCollectionEnum;
@@ -50,6 +51,7 @@ class OKBReply extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
     use InteractsWithCoreMedia;
+    use HasAttachment;
     use AppendsAttributesToArray;
 
     protected $table = 'okb_replies';

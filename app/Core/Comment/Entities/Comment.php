@@ -17,8 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Comment\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Database\Factories\CommentFactory;
 use App\Core\General\Utilities\DateTime;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,10 +29,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Comment extends BaseModel
+class Comment extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
     use HasFactory;
     use SoftDeletes;
+    use HasAttachment;
 
     public array $protectedFields = [
         'author_email',

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Database\Factories\AnswersheetFactory;
@@ -55,6 +56,7 @@ class Answersheet extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasAttachment;
 
     protected $table = 'quiz_answersheets';
 

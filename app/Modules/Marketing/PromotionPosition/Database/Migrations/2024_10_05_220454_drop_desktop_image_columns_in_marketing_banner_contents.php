@@ -36,7 +36,7 @@ return new class() extends Migration {
     public function down(): void
     {
         Schema::table('marketing_banner_contents', static function (Blueprint $table): void {
-            $table->unsignedBigInteger('desktop_image_id')->nullable()->after('mobile_image_url');
+            $table->unsignedBigInteger('desktop_image_id')->nullable();
             $table->string('desktop_image_url', 1024)->nullable();
         });
     }
