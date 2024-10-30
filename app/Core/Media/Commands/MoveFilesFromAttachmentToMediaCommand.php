@@ -365,10 +365,10 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         if (in_array($hasAttachment->entity_type, ['gamification_units'])) {
             return MediaCollectionEnum::LOGO->value;
         }
-        if ($hasAttachment->entity_type == 'cms_hooks' && $attachmentPayload['type'] == 'banner') {
+        if ($hasAttachment->entity_type == 'cms_hooks' && isset($attachmentPayload['type']) && $attachmentPayload['type'] == 'banner') {
             return MediaCollectionEnum::BANNER->value;
         }
-        if ($hasAttachment->entity_type == 'cms_hooks' && $attachmentPayload['type'] == 'file') {
+        if ($hasAttachment->entity_type == 'cms_hooks' && isset($attachmentPayload['type']) && $attachmentPayload['type'] == 'file') {
             return MediaCollectionEnum::ATTACHMENT->value;
         }
         if ($hasAttachment->entity_type == 'cms_posts' && $attachment && $attachment->type->value == 'thumbnail') {
