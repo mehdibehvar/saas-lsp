@@ -9,7 +9,9 @@ use App\Core\Media\DTOs\MoveAttachmentCommandDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaStatusEnum;
+use App\Core\Media\Enums\MediaTypeEnum;
 use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
+use App\Core\Media\Utilities\MimeTypeManager;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Hook;
@@ -364,6 +366,12 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
         }
         if (in_array($hasAttachment->entity_type, ['gamification_units'])) {
             return MediaCollectionEnum::LOGO->value;
+        }
+        if ($hasAttachment->entity_type == 'cms_hooks' && !isset($attachmentPayload['type'])) {
+            if (MimeTypeManager::getMediaType($this->getValidFullUrl($attachment->url)) === MediaTypeEnum::IMAGE) {
+                return MediaCollectionEnum::BANNER->value;
+            }
+            return MediaCollectionEnum::ATTACHMENT->value;
         }
         if ($hasAttachment->entity_type == 'cms_hooks' && $attachmentPayload['type'] == 'banner') {
             return MediaCollectionEnum::BANNER->value;
