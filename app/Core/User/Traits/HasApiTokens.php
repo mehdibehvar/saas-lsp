@@ -19,6 +19,7 @@ namespace App\Core\User\Traits;
 
 use App\Core\User\Http\Transformers\AccessTokenTransformer;
 use Illuminate\Contracts\Pagination\Paginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Laravel\Sanctum\NewAccessToken;
 
@@ -32,12 +33,21 @@ trait HasApiTokens
     {
         return $this->allTokens()
             ->whereNull('logout_at')
+            ->where(static function (Builder $query): void {
+                $query
+                    ->whereNull('expires_at')
+                    ->orWhereDate('expires_at', '<=', now())
+                ;
+            })
         ;
     }
 
     public function transformedTokens(): \ArrayAccess|Paginator
     {
-        return AccessTokenTransformer::collection(request(), $this->allTokens);
+        return AccessTokenTransformer::collection(
+            request(),
+            $this->allTokens->sortByDesc('created_at')
+        );
     }
 
     public function createToken(

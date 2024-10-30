@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -22,11 +22,11 @@ use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\AuthService;
 use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Validators\Authentication\ResetPasswordValidator;
 use App\Core\User\Validators\Authentication\VerifyVerificationCodeValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class PasswordResetController
 {
@@ -37,20 +37,18 @@ class PasswordResetController
 
     public function verifyRequest(Request $request)
     {
-        $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-
-        $data = $validator->only(['input', 'otp']);
+        $validator = VerifyVerificationCodeValidator::validateOrFail($request->all());
+        $data      = $validator->only(['input', 'otp']);
 
         $authService = new AuthService(
-            $data['input'],
+            UniqueKey::normalizeUniqueKey(
+                $data['input']
+            ),
             AuthType::OTP
         );
         $authResponse = $authService->login((string) $data['otp']);
 
-        if (! $authResponse->success) {
+        if (!$authResponse->success) {
             return JsonResponse::unprocessableEntity($authResponse->message);
         }
 
@@ -68,7 +66,7 @@ class PasswordResetController
     {
         /** @var User $user */
         $user = Auth::user();
-        if (! $user->canResetPassword()) {
+        if (!$user->canResetPassword()) {
             return WebResponse::redirect('dashboard');
         }
 
@@ -79,7 +77,7 @@ class PasswordResetController
     {
         /** @var User $user */
         $user = Auth::user();
-        if (! $user->canResetPassword()) {
+        if (!$user->canResetPassword()) {
             return JsonResponse::unprocessableEntity('شما دسترسی لازم را ندارید.');
         }
 

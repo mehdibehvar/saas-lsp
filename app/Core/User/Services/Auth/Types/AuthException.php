@@ -17,6 +17,22 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Types;
 
-class AuthException extends \Exception
+use App\Core\General\Contracts\Exceptions\BusinessException;
+
+class AuthException extends BusinessException
 {
+    public static function invalidAuthType(): self
+    {
+        return new self('Invalid auth type!');
+    }
+
+    public static function loginLimitExceeded(int $loginLimitationCount): self
+    {
+        return new self(
+            trans(
+                'user::error-messages.login_limit_exceeded',
+                compact('loginLimitationCount')
+            )
+        );
+    }
 }

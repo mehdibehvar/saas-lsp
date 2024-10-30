@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -39,7 +39,10 @@ class UserInformationController extends Controller
     {
         $collector = new UserRichCollector();
 
-        return JsonResponse::success('', $collector->fromRequest($request)->result());
+        return JsonResponse::success(
+            '',
+            $collector->fromRequest($request)->result()
+        );
     }
 
     public function getCurrentUserData()
@@ -60,19 +63,34 @@ class UserInformationController extends Controller
         ;
 
         if (!empty($user->employee)) {
-            $user->positions_name_en = $user->employee->allPositions()->pluck('name_en')->toArray();
+            $user->positions_name_en = $user->employee
+                ->allPositions()
+                ->pluck('name_en')
+                ->toArray()
+            ;
         }
 
-        return JsonResponse::success('', new UserMeResourceCollection($user));
+        return JsonResponse::success(
+            '',
+            new UserMeResourceCollection($user)
+        );
     }
 
     public function getStats(Request $request)
     {
         $stats = [
-            'courses_count'    => Enrollment::query()->has('entity')->where('user_id', $request->user()->id)->count(),
-            'questions_count'  => Topic::query()->where('creator_id', $request->user()->id)->count(),
-            'comments_count'   => Comment::query()->where('author_id', $request->user()->id)->count(),
-            'days_with_7learn' => Carbon::parse($request->user()->created_at)->diffInDays(Carbon::now()),
+            'courses_count'    => Enrollment::query()
+                ->has('entity')
+                ->where('user_id', $request->user()->id)
+                ->count(),
+            'questions_count'  => Topic::query()
+                ->where('creator_id', $request->user()->id)
+                ->count(),
+            'comments_count'   => Comment::query()
+                ->where('author_id', $request->user()->id)
+                ->count(),
+            'days_with_7learn' => Carbon::parse($request->user()->created_at)
+                ->diffInDays(Carbon::now()),
         ];
 
         return JsonResponse::success('', $stats);

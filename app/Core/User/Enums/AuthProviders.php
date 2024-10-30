@@ -1,23 +1,25 @@
 <?php
 
-namespace App\Core\User\Enums;
+declare(strict_types = 1);
 
-use App\Core\User\Services\AuthService\Providers\OtpProvider;
-use App\Core\User\Services\AuthService\Providers\PasswordProvider;
-use App\Core\User\Services\AuthService\Providers\SocialProvider;
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
+namespace App\Core\User\Enums;
 
 enum AuthProviders: string
 {
-    case OtpProvider = 'otp';
+    case OtpProvider      = 'otp';
     case PasswordProvider = 'password';
-    case SocialProvider = 'social';
-
-    public function getProvider()
-    {
-        return match ($this) {
-            self::OtpProvider => app(OtpProvider::class),
-            self::PasswordProvider => app(PasswordProvider::class),
-            self::SocialProvider => app(SocialProvider::class),
-        };
-    }
+    case SocialProvider   = 'social';
 }

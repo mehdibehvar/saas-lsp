@@ -17,29 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth;
 
-use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 class AuthUtilities
 {
-    public static function keyType(string $key): string
-    {
-        if (is_valid_email($key)) {
-            return 'email';
-        }
-
-        if (is_valid_mobile(StringUtility::transformMobile($key))) {
-            return 'mobile';
-        }
-
-        return is_valid_national_code($key) ? 'national_code' : 'username';
-    }
-
     /**
      * @throws AuthException
      */
@@ -71,16 +58,18 @@ class AuthUtilities
             return;
         }
 
-        Auth::login($user);
+        if (method_exists(Auth::guard(), 'login')) {
+            Auth::login($user);
+        }
     }
 
-    public static function uniqueKeyFromRequest(Request $request): string
+    public static function uniqueKeyFromRequest(Request $request): UniqueKey
     {
         $fields = ['unique_key', 'mobile', 'email', 'national_code', 'username'];
         foreach ($fields as $field) {
             $uniqueKey = $request->get($field);
             if (!empty($uniqueKey)) {
-                return $uniqueKey;
+                return UniqueKey::normalizeUniqueKey($uniqueKey);
             }
         }
 

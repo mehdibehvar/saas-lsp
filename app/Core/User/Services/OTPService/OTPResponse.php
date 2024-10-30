@@ -15,10 +15,15 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Http\Controllers\API\V3\Admin;
+namespace App\Core\User\Services\OTPService;
 
-use App\Core\User\Http\Controllers\API\BaseAuthAPIController;
+use App\Core\Notify\Enums\NotificationChannel;
 
-class AuthController extends BaseAuthAPIController
+class OTPResponse
 {
+    public function __construct(
+        public readonly string $receiver,
+        public readonly NotificationChannel $channel,
+    ) {
+    }
 }
