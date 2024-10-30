@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
@@ -61,6 +62,7 @@ class Resume extends BaseModel implements HasCoreMedia
 {
     use InteractsWithCoreMedia;
     use AppendsAttributesToArray;
+    use HasAttachment;
 
     public $table = 'user_resumes';
 

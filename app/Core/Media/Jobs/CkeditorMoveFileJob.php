@@ -104,9 +104,17 @@ class CkeditorMoveFileJob implements ShouldQueue
         ));
 
         $entityColumn = $this->storeMultipleMediaFromUrlDTO->getColumn();
-        $entity->update([
-            $this->storeMultipleMediaFromUrlDTO->getColumn() => Str::replace($attachmentDTO->getUrl(), $media->getUrl(), $entity->{$entityColumn})
-        ]);
+        $originalValue = $entity->getOriginal($entityColumn);
+        if (is_array($originalValue)) {
+            $originalValue = json_encode($originalValue);
+            $entity->update([
+                $this->storeMultipleMediaFromUrlDTO->getColumn() => json_decode(Str::replace($attachmentDTO->getUrl(), $media->getUrl(), $originalValue), true)
+            ]);
+        } else {
+            $entity->update([
+                $this->storeMultipleMediaFromUrlDTO->getColumn() => Str::replace($attachmentDTO->getUrl(), $media->getUrl(), $entity->{$entityColumn})
+            ]);
+        }
 
         $this->updateAttachmentStatus($entity, $attachmentDTO->getAttachmentId());
     }
