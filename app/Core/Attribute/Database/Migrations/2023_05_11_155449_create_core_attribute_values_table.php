@@ -30,13 +30,5 @@ return new class extends Migration {
     public function down()
     {
         Schema::dropIfExists('core_attribute_values');
-        Schema::create('core_filter_values', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('filter_id');
-            $table->string('value_fa');
-            $table->string('value_en')->nullable();
-            $table->foreign('filter_id')->on('core_filters')->references('id')->onDelete('cascade');
-            $table->timestamps();
-        });
     }
 };

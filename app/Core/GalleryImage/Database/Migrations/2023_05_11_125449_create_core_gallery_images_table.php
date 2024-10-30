@@ -16,9 +16,7 @@ return new class extends Migration {
             $table->id();
             $table->string('entity_type');
             $table->unsignedBigInteger('entity_id');
-            $table->foreignId('attachment_id')->nullable();
             $table->integer('sort_order')->nullable();
-            $table->foreign('attachment_id')->on('core_attachments')->references('id')->cascadeOnDelete();
             $table->timestamps();
         });
     }

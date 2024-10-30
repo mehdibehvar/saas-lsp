@@ -10,7 +10,6 @@ class PlatformDatabaseSeeder extends Seeder
     {
         $this->call([
             SettingsTableSeeder::class,
-            ProjectSettingsSeeder::class,
             ThemesTableSeeder::class,
         ]);
     }

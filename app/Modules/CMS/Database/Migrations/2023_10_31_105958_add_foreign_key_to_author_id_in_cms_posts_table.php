@@ -31,8 +31,8 @@
         public function down()
         {
             Schema::table('cms_posts', function (Blueprint $table) {
-                $table->bigInteger('author_id')->change();
-                $table->dropForeign('cms_posts_author_id_foreign');
+                $table->dropForeign(['author_id']);
+                $table->unsignedBigInteger('author_id')->change();
             });
         }
     };

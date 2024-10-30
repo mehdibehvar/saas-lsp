@@ -30,6 +30,7 @@ return new class() extends Migration {
     public function down(): void
     {
         Schema::table('core_files', static function (Blueprint $table): void {
+            $table->dropUnique('core_files_unique_id_unique');
             $table->string('unique_id')->unique()->change();
         });
     }
