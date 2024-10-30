@@ -20,11 +20,13 @@ namespace App\Core\Media\Entities;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class File extends BaseModel implements HasCoreMedia
 {
     use InteractsWithCoreMedia;
+    use HasFactory;
 
     protected $guarded = [];
 
