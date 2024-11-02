@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Term\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
+use App\Core\Media\Entities\MediaLibrary;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
@@ -32,6 +33,7 @@ use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\ProductStatus;
+use App\Traits\CacheableModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -40,9 +42,18 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Term extends BaseModel implements HasCoreMedia
 {
+    use CacheableModel;
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+
+    // Cache key for model
+    public static array $cacheKey = [
+        'thumbnail' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+    ];
 
     protected $table = 'core_terms';
 
@@ -126,14 +137,5 @@ class Term extends BaseModel implements HasCoreMedia
     protected static function newFactory()
     {
         return TermFactory::new();
-    }
-
-    protected function thumbnail(): \Illuminate\Database\Eloquent\Casts\Attribute
-    {
-        return \Illuminate\Database\Eloquent\Casts\Attribute::make(
-            get: function () {
-                return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
-            }
-        );
     }
 }

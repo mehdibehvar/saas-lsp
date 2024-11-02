@@ -47,7 +47,7 @@ class TermController extends Controller
         $module = $request->get('type') === TermType::Tag->value ? '' : $request->get('module');
 
         $terms = (new TermFilter())
-            ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'is_featured', 'parent_id', 'slug'])
+            ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'is_featured', 'parent_id', 'slug', 'cache'])
             ->search($request->get('s'))
             ->byType($request->get('type'))
             ->with(['terms'])
