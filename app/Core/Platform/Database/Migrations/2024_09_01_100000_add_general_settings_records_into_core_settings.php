@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         DB::transaction(function () {
             foreach ($this->getGeneralSettings() as $setting) {
-                DB::table('core_settings')->insertOrIgnore([
+                !DB::table('core_settings')->where('key', $setting['key'])->exists() && DB::table('core_settings')->insert([
                     'key'     => $setting['key'],
                     'module'  => 'platform',
                     'hidden'  => true,
@@ -24,6 +24,7 @@ return new class extends Migration {
             }
         });
     }
+
 
     public function down(): void
     {

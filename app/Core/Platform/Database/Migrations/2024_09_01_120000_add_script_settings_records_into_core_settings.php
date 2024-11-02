@@ -9,13 +9,14 @@ return new class extends Migration {
     {
         DB::transaction(function () {
             foreach ($this->getScriptSettings() as $setting) {
-                DB::table('core_settings')->insertOrIgnore([
+                !DB::table('core_settings')->where('key', $setting['key'])->exists() && DB::table('core_settings')->insert([
                     'key'     => $setting['key'],
                     'module'  => 'platform',
                     'hidden'  => true,
                     'type'    => $setting['type'],
                     'title'   => $setting['title'],
                     'value'   => $setting['value'],
+                    'options' => json_encode($setting['options'] ?? null),
                 ]);
             }
         });
