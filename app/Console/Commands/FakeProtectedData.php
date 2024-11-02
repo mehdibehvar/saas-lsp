@@ -243,7 +243,17 @@ class FakeProtectedData extends Command
 
     private function fakerHasMethod(string $methodName): bool
     {
-        return method_exists($this->fakerFa, $methodName);
+        if (method_exists($this->fakerFa, $methodName)) {
+            return true;
+        }
+
+        try {
+            $this->fakerFa->getFormatter($methodName);
+        } catch (\InvalidArgumentException $exception) {
+            return false;
+        }
+
+        return true;
     }
 
     private function getDangerousFields(): array
