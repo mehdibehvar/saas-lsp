@@ -41,12 +41,6 @@ use App\Core\Platform\Icon\Policies\IconPolicy;
 use App\Core\Platform\Policies\ThemePolicy;
 use App\Core\Platform\Quickbar\Entities\QuickbarLink;
 use App\Core\Platform\Quickbar\Policies\QuickbarLinkPolicy;
-use App\Core\Quiz\Entities\Answer;
-use App\Core\Quiz\Entities\Question;
-use App\Core\Quiz\Entities\Quiz;
-use App\Core\Quiz\Policies\AnswerPolicy;
-use App\Core\Quiz\Policies\QuestionPolicy;
-use App\Core\Quiz\Policies\QuizPolicy;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Policies\ShortLinkPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider;
@@ -59,9 +53,6 @@ class CorePoliciesServiceProvider extends AuthServiceProvider
         Event::class               => EventPolicy::class,
         Announcement::class        => AnnouncementPolicy::class,
         Theme::class               => ThemePolicy::class,
-        Quiz::class                => QuizPolicy::class,
-        Question::class            => QuestionPolicy::class,
-        Answer::class              => AnswerPolicy::class,
         Icon::class                => IconPolicy::class,
         QuickbarLink::class        => QuickbarLinkPolicy::class,
         Workflow::class            => WorkflowPolicy::class,

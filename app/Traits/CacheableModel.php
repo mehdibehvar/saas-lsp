@@ -114,6 +114,7 @@ trait CacheableModel
 
     protected function validateCacheData(array $data): void
     {
+        info('data', $data);
         foreach ($data as $key => $val) {
             $this->validateCacheKey($key);
             $this->validateCacheValue($key, $val);
@@ -131,6 +132,10 @@ trait CacheableModel
     {
         $expectedType      = self::$cacheKey[$key]['cast'];
         $validatorFunction = $this->getValidatorFunction($expectedType);
+
+        if ($expectedType === 'float' && $val === 0) {
+            return;
+        }
 
         if (!$validatorFunction($val)) {
             $actualType = \gettype($val);
