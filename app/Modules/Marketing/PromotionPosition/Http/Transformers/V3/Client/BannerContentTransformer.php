@@ -11,35 +11,34 @@ use App\Modules\Marketing\PromotionPosition\Entities\BannerContent;
 class BannerContentTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'position',
+        'position',
         'media'
-	];
+    ];
 
     protected array $additionalFields = [
-        'desktop_image',
-        'mobile_image',
+        'image',
     ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'promotion_position_id',
-		'is_active',
-	];*/
+        'id',
+        'promotion_position_id',
+        'is_active',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'promotion_position_id',
-		'is_active',
-	];*/
+        'id',
+        'promotion_position_id',
+        'is_active',
+    ];*/
 
     /** You can un-comment fields that want never present:
     protected array $blackListFields = [
-		'id',
-		'promotion_position_id',
-		'is_active',
-	];*/
+        'id',
+        'promotion_position_id',
+        'is_active',
+    ];*/
 
     public function includePosition(BannerContent $bannerContent): Item
     {
@@ -48,14 +47,9 @@ class BannerContentTransformer extends BaseTransformer
         return $this->item($position, new PromotionPositionTransformer($this->request), 'position');
     }
 
-    public function addDesktopImage(BannerContent $bannerContent): array
+    public function addImage(BannerContent $bannerContent): array
     {
-        return $bannerContent->desktop_image;
-    }
-
-    public function addMobileImage(BannerContent $bannerContent): array
-    {
-        return $bannerContent->mobile_image;
+        return $bannerContent->image;
     }
 
     public function includeMedia(BannerContent $bannerContent): Collection
