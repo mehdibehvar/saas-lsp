@@ -51,6 +51,7 @@ class QuickPayController
                 backUrl: $backUrl,
                 requestIp: $request->ip()
             );
+            $data->coupon = $request->get('coupon');
             $payment = resolve(QuickPay::class)->handle($data);
         } catch (CartBuilderExceptions|CouponApplierException $e) {
             return WebResponse::redirectFailed($backUrl, $e->getMessage());
