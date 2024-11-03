@@ -125,6 +125,7 @@ class PaymentController extends BaseClientAPIController
                 backUrl: $backUrl,
                 requestIp: $request->ip()
             );
+            $data->coupon = $request->get('coupon');
             $payment = resolve(QuickPay::class)->handle($data);
         } catch (CartBuilderExceptions|CouponApplierException $exception) {
             Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
