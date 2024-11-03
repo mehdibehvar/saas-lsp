@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Term\Database\Factories;
 
 use App\Core\Term\Entities\Term;
@@ -15,21 +30,20 @@ class TermFactory extends Factory
     public function definition()
     {
         $faker_fa = \Faker\Factory::create('fa_IR');
-        $name_en = $this->faker->unique()->name;
-        $name_fa = $faker_fa->name;
+        $name_en  = $this->faker->unique()->name;
+        $name_fa  = $faker_fa->name;
+
         return [
-            'type' => $this->faker->randomElement(TermType::cases())->value,
-            'slug' => Str::slug($name_en),
-            'name_en' => $name_en,
-            'name_fa' => $name_fa,
+            'type'             => $this->faker->randomElement(TermType::cases())->value,
+            'slug'             => Str::slug($name_en),
+            'name_en'          => $name_en,
+            'name_fa'          => $name_fa,
             'related_keywords' => null,
-            'content' => $faker_fa->realText(rand(50, 200)),
-            'media' => null,
-            'meta' => null,
-            'parent_id' => null,
-            'module' => $this->faker->randomElement(TermModule::cases())->value,
-            'related' => null
+            'content'          => $faker_fa->realText(random_int(50, 200)),
+            'is_featured'      => false,
+            'parent_id'        => null,
+            'module'           => $this->faker->randomElement(TermModule::cases())->value,
+            'related'          => null,
         ];
     }
 }
-
