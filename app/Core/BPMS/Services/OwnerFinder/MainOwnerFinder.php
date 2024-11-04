@@ -83,7 +83,7 @@ class MainOwnerFinder
     {
         return Followup::query()
             ->selectRaw('created_by, count(id) as followup_count')
-            ->where(static function (Builder $query) use ($dedicatedOwnerIds): void {
+            ->where(function (Builder $query) use ($dedicatedOwnerIds): void {
                 $this->applyDedicatedOwnerCondition($query, $dedicatedOwnerIds, 'created_by');
             })
             ->whereIn('type', $this->getAllowedFollowupTypes())
@@ -105,10 +105,10 @@ class MainOwnerFinder
     private function findFirstOwnerIdForUser(array $userIdentifiers, array $dedicatedOwnerIds = []): ?int
     {
         return Task::query()
-            ->where(static function (Builder $query) use ($userIdentifiers): void {
+            ->where(function (Builder $query) use ($userIdentifiers): void {
                 $this->filterByUserIdentifiers($query, $userIdentifiers);
             })
-            ->where(static function (Builder $query) use ($dedicatedOwnerIds): void {
+            ->where(function (Builder $query) use ($dedicatedOwnerIds): void {
                 $this->applyDedicatedOwnerCondition($query, $dedicatedOwnerIds, 'owner_id');
             })
             ->whereNotIn('owner_id', $this->workflowRepository->allWorkflowManagerIds())

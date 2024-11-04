@@ -3,10 +3,8 @@
       data-after-failed="taskAfterFailedAction" data-without-toast="true"
       data-after-success="{{ $afterSuccess ?? 'refresh' }}" {{ $actionData ?? '' }}>
     @csrf
-    @if($workflow->fix_call_conflict)
-        <input type="hidden" name="validate_call_conflict_route"
-               value="{{ safe_route('core.bpms.api.admin.v3.workflow.task.validate-call-conflict', $workflow->id) }}">
-    @endif
+    <input type="hidden" name="validate_task_assignment_route"
+           value="{{ safe_route('core.bpms.api.admin.v3.workflow.task.assignment.guard', $workflow->id) }}">
     @if(!isset($taskInfo))
         <input type="hidden" name="source" value="ثبت دستی">
     @endif

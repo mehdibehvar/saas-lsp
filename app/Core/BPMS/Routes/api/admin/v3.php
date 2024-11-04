@@ -52,9 +52,9 @@ Route::prefix('workflow')->name('workflow.')->middleware('auth:api')->group(stat
     Route::put('/{id}', [WorkflowController::class, 'update'])->name('update');
     Route::delete('/{id}', [WorkflowController::class, 'delete'])->name('delete');
 
-    Route::post('{workflow:id}/validate-call-conflict', [WorkflowController::class, 'checkCallConflict'])
+    Route::post('{workflow:id}/task-assignment-guard', [WorkflowController::class, 'taskAssignmentGuard'])
         ->can('create', Task::class)
-        ->name('task.validate-call-conflict')
+        ->name('task.assignment.guard')
     ;
 });
 Route::prefix('task')->name('task.')->middleware('auth:api')->group(static function (): void {

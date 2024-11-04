@@ -28,6 +28,7 @@ use App\Core\BPMS\Http\Requests\CreateTaskRequest;
 use App\Core\BPMS\Http\Requests\UpdateTaskRequest;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateTask;
+use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\AssignmentGuardException;
 use App\Core\BPMS\Services\OwnerConflictResolution\TaskAssignmentGuard;
 use App\Core\BPMS\Services\UpdateTask;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
@@ -37,6 +38,7 @@ use App\Modules\HR\Shared\Entities\Position;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class TaskController
 {
@@ -100,7 +102,13 @@ class TaskController
         ]);
         $taskData = TaskMapper::requestMap($workflow, $request, $description, $currentUser);
 
-        $guardResponse = $taskAssignmentGuard->validate($taskData);
+        try {
+            $guardResponse = $taskAssignmentGuard->validate($taskData);
+        } catch (AssignmentGuardException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return $this->response->unprocessableEntity('پیگیری کننده مورد نظر شما یافت نشد!');
+        }
         if (!$guardResponse->isValid) {
             return JsonResponse::unprocessableEntity($guardResponse->message);
         }
