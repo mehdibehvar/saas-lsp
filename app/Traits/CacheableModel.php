@@ -114,7 +114,6 @@ trait CacheableModel
 
     protected function validateCacheData(array $data): void
     {
-        info('data', $data);
         foreach ($data as $key => $val) {
             $this->validateCacheKey($key);
             $this->validateCacheValue($key, $val);

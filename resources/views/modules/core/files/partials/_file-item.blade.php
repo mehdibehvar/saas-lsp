@@ -12,7 +12,7 @@
             {{ $media->title }}
             <span class="subtitle">{{ $media->original_name }}</span>
             <div class="options ha-show">
-                <a href="#" class="copy-text" data-value="{{ $media->getFullUrl() }}">
+                <a href="#" class="copy-text" data-jsc="copy" data-value="{{ $media->getFullUrl() }}">
                     <i class="si-copy-r"></i>
                     کپی
                 </a>
