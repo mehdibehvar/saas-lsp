@@ -43,7 +43,7 @@ class Authenticate extends Middleware
         }
 
         if (!$request->expectsJson()) {
-            Cookie::queue(AuthController::panelAuthReferer, $request->url(), time() + 3600);
+            Cookie::queue(AuthController::PANEL_AUTH_REFERER, $request->url(), time() + 3600);
 
             return route('auth.login.form');
         }

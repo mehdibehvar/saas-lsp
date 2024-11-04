@@ -29,7 +29,6 @@ use App\Core\User\Validators\UpdatePasswordValidator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class UserUpdateController extends Controller
 {

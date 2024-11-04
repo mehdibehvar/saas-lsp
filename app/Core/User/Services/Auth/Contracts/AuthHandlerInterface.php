@@ -19,6 +19,7 @@ namespace App\Core\User\Services\Auth\Contracts;
 
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\Types\Authed;
+use App\Core\User\Services\OTPService\OTPResponse;
 
 interface AuthHandlerInterface
 {
@@ -34,5 +35,5 @@ interface AuthHandlerInterface
 
     public function resetPassword(User $user, string $code, string $pass, string $repeatPass): Authed;
 
-    public function sendCode(?User $user = null): void;
+    public function sendCode(?User $user = null): OTPResponse;
 }

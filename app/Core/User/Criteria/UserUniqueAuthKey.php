@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types = 1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,23 +17,22 @@ declare (strict_types = 1);
 
 namespace App\Core\User\Criteria;
 
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
 class UserUniqueAuthKey implements CriteriaInterface
 {
     public function __construct(
-        private string $uniqueKey
+        private UniqueKey $uniqueKey
     ) {
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
-        return $model->where(function ($q) {
-            return $q->orWhere('mobile', $this->uniqueKey)
-                ->orWhere('email', $this->uniqueKey)
-                ->orWhere('username', $this->uniqueKey)
-                ->orWhere('national_code', $this->uniqueKey);
-        });
+        return $model->where(
+            $this->uniqueKey->type->value,
+            $this->uniqueKey->value
+        );
     }
 }

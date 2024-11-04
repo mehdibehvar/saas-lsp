@@ -59,7 +59,9 @@ class DashboardController extends Controller
             return WebResponse::view('modules.dashboard.default');
         }
 
-        return WebResponse::redirectWithParameter('dashboard.screen', ['dashboard' => $defaultDashboard->slug]);
+        return WebResponse::redirectWithParameter('dashboard.screen', [
+            'dashboard' => $defaultDashboard->slug,
+        ]);
     }
 
     public function screen(Dashboard $dashboard)
