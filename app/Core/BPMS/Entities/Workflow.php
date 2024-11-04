@@ -173,7 +173,9 @@ class Workflow extends BaseModel implements HasCoreMedia
 
     public function variables(): HasMany
     {
-        return $this->hasMany(WorkflowVariable::class, 'workflow_id');
+        return $this->hasMany(WorkflowVariable::class, 'workflow_id')
+            ->orderBy('id')
+        ;
     }
 
     public function primaryVariable(): HasMany
