@@ -107,7 +107,7 @@ class TaskController
         } catch (AssignmentGuardException $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 
-            return $this->response->unprocessableEntity('مشکلی رخ داده است، لطفا مجددا تلاش کنید.');
+            return $this->response->unprocessableEntity('پیگیری کننده مورد نظر شما یافت نشد!');
         }
         if (!$guardResponse->isValid) {
             return JsonResponse::unprocessableEntity($guardResponse->message);
