@@ -50,7 +50,7 @@ class MediaLibraryFilter extends EntityFilter
             $query->where(static function (Builder $query) use ($searchKey): void {
                 $query->where('id', '=', $searchKey)
                     ->orWhere('title', 'LIKE', "%{$searchKey}%")
-                    ->orWhere('original_name', 'LIKE', "%{$searchKey}%")
+                    ->orWhere('name', 'LIKE', "%{$searchKey}%")
                 ;
             });
         });

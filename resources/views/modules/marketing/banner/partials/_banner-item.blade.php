@@ -16,7 +16,7 @@
                 </span>
             @endif
         </div>
-        <a href="{{ $banner->imageDownloadLink }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
+        <a href="{{ get_media_url($banner->main_image) }}" class="row-icon btn-circle sm si-file-download" target="_blank"></a>
         <a href="{{ safe_route('marketing.banner.edit', $banner->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
         <a class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
            data-modal='{"action":"{{ safe_route('marketing.banner.delete', $banner->id) }}","header":"حذف بنر","message":"آیا قصد دارید این بنر را حذف کنید؟","btn":"بستن"}'>

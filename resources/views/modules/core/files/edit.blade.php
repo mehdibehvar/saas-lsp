@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', 'ویرایش فایل '.$media->getTitle() ?? $media->getOriginalName())
+@section('title', 'ویرایش فایل '.$media->getTitle() ?? $media->getName())
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('core.files.list') => 'فایل منیجر', 'ویرایش فایل '.$media->getTitle() ?? $media->getOriginalName()])
+        @slot('items', [route('core.files.list') => 'فایل منیجر', 'ویرایش فایل '.$media->getTitle() ?? $media->getName()])
     @endcomponent
 @endsection
 @section('content')

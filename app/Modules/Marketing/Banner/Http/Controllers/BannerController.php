@@ -5,6 +5,8 @@ namespace App\Modules\Marketing\Banner\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Marketing\Banner\Entities\Banner;
 use App\Modules\Marketing\Banner\Validators\CreateBannerValidator;
 use App\Modules\Marketing\Banner\Validators\UpdateBannerValidator;
@@ -14,6 +16,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class BannerController extends Controller
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+    }
+
     public function list()
     {
         $banners = Banner::latest()->paginate();
@@ -30,16 +38,15 @@ class BannerController extends Controller
     {
         $createBannerValidator = CreateBannerValidator::validateOrFail($request->all());
 
-        $attachmentImage = $this->setAttachment($request);
+        $banner = Banner::create($createBannerValidator->all());
 
-        $banner = Banner::create(array_merge(
-            $createBannerValidator->all(),
-            [
-                'image' => $attachmentImage->url
-            ]
-        ));
-
-        $banner->attachments()->sync($attachmentImage);
+        if ($createBannerValidator->get('unique_id')) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                $createBannerValidator->get('unique_id'),
+                $banner->id,
+                $banner->getMorphClass()
+            ));
+        }
 
         return JsonResponse::json('بنر با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
             'backUrl' => route('marketing.banner.edit', $banner->id),
@@ -55,20 +62,10 @@ class BannerController extends Controller
     {
         $updateBannerValidator = UpdateBannerValidator::validateOrFail($request->all());
 
-        $attachmentImage = $this->setAttachment($request);
-
-        $banner->update(
-            array_merge($updateBannerValidator->all(),
-                [
-                    'image' => $attachmentImage->url ?? $banner->image
-                ]
-            )
-        );
-
-        $banner->attachments()->sync($attachmentImage);
+        $banner->update($updateBannerValidator->all());
 
         return JsonResponse::json('بنر با موفقیت بروز شد!', Response::HTTP_ACCEPTED, [
-            'html' => "<img width='690' src='$banner->imageDownloadLink'>"
+            'html' => "<img width='690' src='" . get_media_url($banner->main_image) . "'>"
         ]);
     }
 
@@ -76,18 +73,5 @@ class BannerController extends Controller
     {
         $banner->delete();
         return JsonResponse::json('بنر با موفقیت حذف شد!', Response::HTTP_ACCEPTED);
-    }
-
-    /**
-     * @param Request $request
-     * @return Attachment|null
-     */
-    public function setAttachment(Request $request): ?Attachment
-    {
-        if ($request->has('image')) {
-            $image = json_decode($request->get('image'), true);
-            $attachmentImage = Attachment::createOrUpdate($image);
-        }
-        return $attachmentImage;
     }
 }

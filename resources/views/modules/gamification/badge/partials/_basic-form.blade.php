@@ -40,7 +40,7 @@
                 </div>
                 <div class="col-lg-6 col-12">
                     <v-uploader :simple-uploader="true" unique-id="{{ $unique_id }}" uploader-text="تصویر ایکون"
-                        collection-name="logo">
+                        collection-name="icon">
                     </v-uploader>
                     <input type="hidden" name="unique_id" value="{{ $unique_id }}">
                 </div>

@@ -42,7 +42,7 @@ interface MediaValueObjectContract
 
     public function getStatus(): MediaStatusEnum;
 
-    public function getOriginalName(): ?string;
+    public function getName(): ?string;
 
     public function getMimeType(): string;
 

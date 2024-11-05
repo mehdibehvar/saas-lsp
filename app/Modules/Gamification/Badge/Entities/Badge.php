@@ -2,8 +2,11 @@
 
 namespace App\Modules\Gamification\Badge\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
@@ -58,4 +61,8 @@ class Badge extends BaseModel implements HasCoreMedia
             ->get(['name_en', 'name_fa', 'id'])->toArray();
     }
 
+    public function getIconAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
+    }
 }
