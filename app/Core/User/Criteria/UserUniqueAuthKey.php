@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -30,9 +30,11 @@ class UserUniqueAuthKey implements CriteriaInterface
 
     public function apply($model, RepositoryInterface $repository)
     {
-        return $model->where(
-            $this->uniqueKey->type->value,
-            $this->uniqueKey->value
-        );
+        return $model->where(function ($q) {
+            return $q->orWhere('mobile', $this->uniqueKey->value)
+                ->orWhere('email', $this->uniqueKey->value)
+                ->orWhere('username', $this->uniqueKey->value)
+                ->orWhere('national_code', $this->uniqueKey->value);
+        });
     }
 }
