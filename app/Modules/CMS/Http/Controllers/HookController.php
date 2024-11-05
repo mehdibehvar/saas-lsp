@@ -139,7 +139,7 @@ class HookController extends Controller
         $hookDownload        = HookDownload::query()->findOrFail($decodedHash[0]);
         $hookDownload->count = ++$hookDownload->count;
         $hookDownload->save();
-        $fileName = $fileMedia['original_name'] ?? $fileMedia['title'] ?? '';
+        $fileName = $fileMedia['original_name'] ?? $hook->slug;
         if ($downloadType === HookDownloadType::Displayable->value) {
             return response()->redirectTo(get_media_url($fileMedia));
         }
