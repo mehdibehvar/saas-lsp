@@ -4,6 +4,8 @@ namespace App\Modules\LMS\Product\Http\Controllers\API\V1;
 
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
+use App\Core\Media\DTOs\CopyMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Controllers\Controller;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -15,10 +17,15 @@ use App\Modules\LMS\Product\Validators\Product\AddItemValidator;
 use App\Modules\LMS\Product\Validators\Product\ImportChapterValidator;
 use App\Modules\LMS\Product\Validators\Product\UpdateOrdersValidator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class ProductEditorController extends Controller
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+
+    }
     public function rich(Request $request, Product $product)
     {
         $allItems = $this->getAllItemsAsFlat($product, false, ['media']);
@@ -325,9 +332,11 @@ class ProductEditorController extends Controller
                 ];
                 $newItem = $product->items()->create($params);
 
-                # add attachments
-                foreach ($sourceItem->attachments as $attachment) {
-                    $newItem->attachments()->save($attachment);
+                # add medias
+                foreach ($sourceItem->media as $media) {
+                    $this->mediaService->copy(
+                        new CopyMediaToModelDTO($media->uuid, $newItem->getMorphClass(), $newItem->id)
+                    );
                 }
             }
             $newChapters[] = $newChapter->load('items');
@@ -420,20 +429,9 @@ class ProductEditorController extends Controller
 
                     $item->watch_item_link = route('course.item', [$product->slug, $item->parent_id, $item->id]);
                     $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
-                    if (!empty($with) and !is_null($with)) {
-                        $attachments = $item->attachments;
-                        $attachmentsCount = [];
-                        foreach ($attachments as $attachment) {
-                            if (!is_null($attachment->url)) {
-                                $attachment->full_url = Storage::url($attachment->url);
-                            }
-                            isset($attachmentsCount[$attachment->type->value]) ?
-                                $attachmentsCount[$attachment->type->name] += 1 :
-                                $attachmentsCount[$attachment->type->name] = 1;
-                        }
-                        $item->attachments_count = $attachmentsCount;
+                    if (!empty($with)) {
+                        $item->attachments_count = $item->media->groupBy('collection_name')->map->count();
                     }
-
                 })->toArray();
             }
         })->toArray();
@@ -487,16 +485,9 @@ class ProductEditorController extends Controller
 
     private function getItemsOfChapter(Product $product, array $chapter): array
     {
-        return ProductItem::query()->with('attachments')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
+        return ProductItem::query()->with('media')->where('product_id', $product->id)->where('parent_id', $chapter['id'])->orderBy('order')->get()->each(function ($item) {
             $item->persian_scheduled_for = is_null($item->scheduled_for) ? null : nice_date($item->scheduled_for, 'Y-m-d H:i:s');
-            $attachments = $item->attachments;
-            $attachmentsCount = [];
-            foreach ($attachments as $attachment) {
-                isset($attachmentsCount[$attachment->type->value]) ?
-                    $attachmentsCount[$attachment->type->name] += 1 :
-                    $attachmentsCount[$attachment->type->name] = 1;
-            }
-            $item->attachments_count = $attachmentsCount;
+            $item->attachments_count = $item->media->groupBy('collection_name')->map->count();
         })->toArray();
     }
 }

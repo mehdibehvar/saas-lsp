@@ -16,6 +16,7 @@ return new class extends Migration {
                     'type'    => $setting['type'],
                     'title'   => $setting['title'],
                     'value'   => $setting['value'],
+                    'options' => json_encode($setting['options'] ?? null),
                 ]);
             }
         });

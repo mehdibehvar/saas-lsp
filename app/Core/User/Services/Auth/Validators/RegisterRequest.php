@@ -50,28 +50,45 @@ class RegisterRequest extends BaseRequest
             ],
             'username' => [
                 Rule::requiredIf(static fn () => \in_array('username', $requiredFields, true)),
-                'nullable', 'string', 'min:3', 'unique:users,username',
+                'nullable',
+                'string',
+                'min:3',
+                'unique:users,username',
             ],
             'email' => [
                 Rule::requiredIf(static fn () => \in_array('email', $requiredFields, true)),
-                'nullable', 'email', 'unique:users,email',
+                'nullable',
+                'email',
+                'unique:users,email',
             ],
             'mobile' => [
                 Rule::requiredIf(static fn () => \in_array('mobile', $requiredFields, true)),
-                'nullable', 'numeric', 'mobile', 'unique:users,mobile',
+                'nullable',
+                'mobile',
+                'unique:users,mobile',
             ],
             'password' => [
                 Rule::requiredIf(static fn () => \in_array('password', $requiredFields, true)),
-                'nullable', "regex:/{$passwordRegex}/", 'confirmed',
+                'nullable',
+                "regex:/{$passwordRegex}/",
+                'confirmed',
             ],
             'gender' => [
                 Rule::requiredIf(static fn () => \in_array('gender', $requiredFields, true)),
-                'nullable', 'in:male,female',
+                'nullable',
+                'in:male,female',
             ],
             'g-recaptcha-response' => [
                 $recaptchaStatus ? 'required' : 'sometimes',
                 $recaptchaStatus ? 'captcha' : null,
             ],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'auth_method' => 'متد لاگین',
         ];
     }
 

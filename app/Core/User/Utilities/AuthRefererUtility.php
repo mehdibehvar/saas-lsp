@@ -14,13 +14,13 @@ class AuthRefererUtility
             return;
         }
 
-        Cookie::queue(AuthController::panelAuthReferer, $referer, time() + 3600);
+        Cookie::queue(AuthController::PANEL_AUTH_REFERER, $referer, time() + 3600);
     }
 
     public static function getBackUrl(): ?string
     {
-        $backUrl = Cookie::get(AuthController::panelAuthReferer);
-        Cookie::queue(AuthController::panelAuthReferer, null, time() - 3600);
+        $backUrl = Cookie::get(AuthController::PANEL_AUTH_REFERER);
+        Cookie::queue(AuthController::PANEL_AUTH_REFERER, null, time() - 3600);
 
         return $backUrl;
     }

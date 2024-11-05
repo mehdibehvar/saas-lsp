@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,6 +26,7 @@ use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
+use App\Models\Contracts\BaseModelContract;
 use Illuminate\Support\Facades\Auth;
 
 class TaskAssignmentGuard
@@ -41,21 +42,26 @@ class TaskAssignmentGuard
      */
     public function validate(TaskDTO $taskData): TaskAssignmentResponse
     {
-        if ($this->shouldAllowAssignment($taskData)) {
+        $taskEntity = EntitiesMap::getEntity($taskData->entityType, $taskData->entityId);
+        $dedicatedOwners = DedicatedOwner::find($taskData->workflow, $taskEntity);
+        $selectedOwner = $this->getOwnerWithId($taskData->ownerId);
+        if ($this->hasDedicatedOwnersConflict($dedicatedOwners, $taskData)) {
+            return $this->mismatchedOwnerResponse($selectedOwner, $taskEntity);
+        }
+
+        if ($this->canSkipCallConflict($taskData)) {
             return new TaskAssignmentResponse(true);
         }
 
-        $selectedOwner       = $this->getOwnerWithId($taskData->ownerId);
-        $ownerFinderResponse = $this->getOwnerFinderResponse($taskData);
-
-        if ($this->hasOwnerConflict($ownerFinderResponse, $selectedOwner->id)) {
-            return $this->resolveConflict($ownerFinderResponse, $selectedOwner);
+        $ownerFinderResponse = $this->getOwnerFinderResponse($taskData, $dedicatedOwners);
+        if ($this->hasCallConflict($ownerFinderResponse, $selectedOwner->id)) {
+            return $this->resolveCallConflict($ownerFinderResponse, $selectedOwner);
         }
 
         return new TaskAssignmentResponse(true);
     }
 
-    private function hasOwnerConflict(
+    private function hasCallConflict(
         ?OwnerFinderResponse $ownerFinderResponse,
         int $selectedOwnerId
     ): bool {
@@ -68,7 +74,7 @@ class TaskAssignmentGuard
     /**
      * @throws AssignmentGuardException
      */
-    private function resolveConflict(
+    private function resolveCallConflict(
         ?OwnerFinderResponse $ownerFinderResponse,
         User $selectedOwner
     ): TaskAssignmentResponse {
@@ -166,24 +172,46 @@ class TaskAssignmentGuard
         return $taskData->workflow->fix_call_conflict;
     }
 
-    private function shouldAllowAssignment(TaskDTO $taskData): bool
+    private function canSkipCallConflict(TaskDTO $taskData): bool
     {
-        return null === $taskData->ownerId || !$this->activeFixCallConflict($taskData) || $this->isPinned($taskData);
+        return null === $taskData->ownerId
+            || !$this->activeFixCallConflict($taskData)
+            || $this->isPinned($taskData);
     }
 
-    private function getOwnerFinderResponse(TaskDTO $taskData): ?OwnerFinderResponse
+    private function getOwnerFinderResponse(TaskDTO $taskData, array $dedicatedOwners): ?OwnerFinderResponse
     {
         return $this->ownerFinder->find(
             UserIdentifier::fromTaskData($taskData),
-            DedicatedOwner::find(
-                $taskData->workflow,
-                EntitiesMap::getEntity($taskData->entityType, $taskData->entityId)
-            )
+            $dedicatedOwners
         );
     }
 
     private function isPinned(TaskDTO $taskData): bool
     {
         return $taskData->pinned;
+    }
+
+    private function mismatchedOwnerResponse(
+        User $selectedOwner,
+        ?BaseModelContract $taskEntity
+    ): TaskAssignmentResponse {
+        return new TaskAssignmentResponse(
+            false,
+            trans('bpms::error-messages.mismatched_with_dedicated_owners', [
+                'selected_owner' => $selectedOwner->full_name,
+                'product' => $taskEntity->title_short ?? ($taskEntity->title ?? (
+                    $taskEntity->name_fa ?? ($taskEntity->title_fa ?? 'نامشخص')
+                )),
+            ])
+        );
+    }
+
+    private function hasDedicatedOwnersConflict(
+        array $dedicatedOwners,
+        TaskDTO $taskData
+    ): bool {
+        return ! empty($dedicatedOwners)
+            && ! in_array($taskData->ownerId, $dedicatedOwners);
     }
 }

@@ -22,6 +22,7 @@ return new class extends Migration {
                     'options' => json_encode($setting['options'] ?? null),
                 ]);
             }
+
         });
     }
 

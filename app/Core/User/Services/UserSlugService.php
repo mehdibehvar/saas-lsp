@@ -23,9 +23,9 @@ use Illuminate\Support\Str;
 
 class UserSlugService
 {
-    private int $defaultRandomNumberFrom = 100;
+    private int $defaultNumberFrom = 100;
 
-    private int $defaultRandomNumberTo = 1000;
+    private int $defaultNumberTo = 1000;
 
     public function make(User $user): string
     {
@@ -85,16 +85,25 @@ class UserSlugService
 
     private function extractFromName(string $name): string
     {
-        return \sprintf('%s%s', preg_replace('/\s+/', '', Str::slug($name, '-')), $this->generateRandomNumber());
+        return \sprintf(
+            '%s%s',
+            preg_replace('/\s+/', '', Str::slug($name, '-')),
+            $this->generateRandomNumber()
+        );
     }
 
     private function makeRandomSlug(User $user): string
     {
-        return \sprintf('%s%s%s', strtolower(StringUtility::randomString()), substr($user->mobile, -4), $this->generateRandomNumber());
+        return \sprintf(
+            '%s%s%s',
+            strtolower(StringUtility::randomString()),
+            substr($user->mobile, -4),
+            $this->generateRandomNumber()
+        );
     }
 
     private function generateRandomNumber(): int
     {
-        return random_int($this->defaultRandomNumberFrom, $this->defaultRandomNumberTo);
+        return random_int($this->defaultNumberFrom, $this->defaultNumberTo);
     }
 }

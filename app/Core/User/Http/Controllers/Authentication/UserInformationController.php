@@ -1,9 +1,25 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Http\Controllers\Authentication;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Validators\Authentication\EmailUpdateValidator;
 use App\Core\User\Validators\Authentication\MobileUpdateValidator;
@@ -15,10 +31,12 @@ class UserInformationController
 {
     public function mobileUpdate(Request $request)
     {
-        // If this condition is not checked, in case the mobile value is null, it will be changed to an empty string value
+        // If this condition is not checked,
+        // in case the mobile value is null,
+        // it will be changed to an empty string value
         if ($request->has('input')) {
             $request->merge([
-                'mobile' => str_replace('+98', '0', number_to_en($request->get('input')))
+                'mobile' => str_replace('+98', '0', number_to_en($request->get('input'))),
             ]);
         }
         $validator = MobileUpdateValidator::fromRequest($request->all());
@@ -26,20 +44,21 @@ class UserInformationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $mobile = $validator->get('input');
+        $uniqueKey = UniqueKey::normalizeUniqueKey($validator->get('input'));
+
         /** @var User $user */
-        $user = Auth::user();
-        $user->mobile = $mobile;
+        $user                            = Auth::user();
+        $user->{$uniqueKey->type->value} = $uniqueKey->value;
         $user->unVerifyMobile()->save();
 
         $otpService = resolve(OTPService::class);
-        if ($otpService->exists($mobile)) {
+        if ($otpService->exists($uniqueKey)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
         try {
             $otpService->send(
-                $mobile,
+                $uniqueKey,
                 Auth::user(),
                 $request->get('app_signature')
             );
@@ -50,7 +69,6 @@ class UserInformationController
         }
 
         return JsonResponse::success('کد احراز هویت به موبایل شما ارسال شد.');
-
     }
 
     public function emailUpdate(Request $request)
@@ -61,8 +79,9 @@ class UserInformationController
         }
 
         $email = number_to_en($validator->get('input'));
+
         /** @var User $user */
-        $user = Auth::user();
+        $user        = Auth::user();
         $user->email = $email;
         $user->unVerifyEmail()->save();
 

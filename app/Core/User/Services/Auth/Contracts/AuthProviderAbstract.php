@@ -17,13 +17,18 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Contracts;
 
+use App\Core\User\Criteria\UserUniqueAuthKey;
 use App\Core\User\Entities\User;
+use App\Core\User\Enums\UniqueKeyTypes;
 use App\Core\User\Events\UserRegistered;
+use App\Core\User\Repositories\UserRepository;
 use App\Core\User\Services\AccessTokenService;
 use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\Types\Authed;
 use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthToken;
+use App\Core\User\Services\Auth\Types\UniqueKey;
+use App\Core\User\Services\OTPService\OTPResponse;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
@@ -32,35 +37,28 @@ use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Auth\StatefulGuard;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 abstract class AuthProviderAbstract
 {
     protected Guard|StatefulGuard $author;
 
     public function __construct(
-        protected string $uniqueKey,
+        protected UniqueKey $uniqueKey,
         protected AccessTokenService $accessToken,
         protected OTPService $otpService,
+        protected UserRepository $userRepository,
         protected Request $request,
     ) {
         $this->author = Auth::guard(AuthConfig::$authGuard);
     }
 
-    public function findUser(string $input): ?User
+    public function findUser(UniqueKey $uniqueKey): ?User
     {
-        return User::query()
-            ->where(static function (Builder $query) use ($input): void {
-                $query
-                    ->where('mobile', $input)
-                    ->orWhere('email', $input)
-                    ->orWhere('username', $input)
-                    ->orWhere('national_code', $input)
-                ;
-            })
+        return $this->userRepository
+            ->newQuery()
+            ->pushCriteria(new UserUniqueAuthKey($uniqueKey))
             ->first()
         ;
     }
@@ -112,9 +110,9 @@ abstract class AuthProviderAbstract
         );
     }
 
-    public function sendCode(?User $user = null): void
+    public function sendCode(?User $user = null): OTPResponse
     {
-        $this->otpService->send($this->uniqueKey, $user);
+        return $this->otpService->send($this->uniqueKey, $user);
     }
 
     public function register(User $newUser): Authed
@@ -147,12 +145,7 @@ abstract class AuthProviderAbstract
             $loginLimitationCount,
             $this->request->get('fingerprint')
         )) {
-            throw new AuthException(
-                trans(
-                    'user::error-messages.login_limit_exceeded',
-                    compact('loginLimitationCount')
-                )
-            );
+            throw AuthException::loginLimitExceeded($loginLimitationCount);
         }
 
         $token = $user->createToken(
@@ -174,19 +167,23 @@ abstract class AuthProviderAbstract
 
     protected function userVerifications(User $user): User
     {
-        switch (AuthUtilities::keyType($this->uniqueKey)) {
-            case 'mobile':
+        switch ($this->uniqueKey->type) {
+            case UniqueKeyTypes::Mobile:
                 if (!$user->mobile_verified) {
                     $user = $user->verifyMobile();
                 }
 
                 break;
 
-            case 'email':
+            case UniqueKeyTypes::Email:
                 if (!$user->email_verified) {
                     $user = $user->verifyEmail();
                 }
 
+                break;
+
+            case UniqueKeyTypes::Username:
+            case UniqueKeyTypes::NationalCode:
                 break;
         }
 
@@ -228,8 +225,8 @@ abstract class AuthProviderAbstract
     ): User {
         $user = new User();
 
-        $keyType          = AuthUtilities::keyType($this->uniqueKey);
-        $user->{$keyType} = $this->uniqueKey;
+        $keyType          = $this->uniqueKey->type->value;
+        $user->{$keyType} = $this->uniqueKey->value;
 
         if (null !== $password) {
             $user->password = $password;

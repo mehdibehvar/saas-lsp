@@ -17,8 +17,173 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Http\Controllers\API\V3\Client;
 
-use App\Core\User\Http\Controllers\API\BaseAuthAPIController;
+use App\Core\General\Utilities\OrNull;
+use App\Core\User\Criteria\UserUniqueAuthKey;
+use App\Core\User\Entities\User;
+use App\Core\User\Http\Transformers\V3\Client\AuthTransformer;
+use App\Core\User\Repositories\UserRepository;
+use App\Core\User\Services\Auth\AuthService;
+use App\Core\User\Services\Auth\AuthSetting;
+use App\Core\User\Services\Auth\AuthUtilities;
+use App\Core\User\Services\Auth\Types\AuthException;
+use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\Auth\Types\UniqueKey;
+use App\Core\User\Services\Auth\Validators\CodeRequest;
+use App\Core\User\Services\Auth\Validators\LoginRequest;
+use App\Core\User\Services\Auth\Validators\RegisterRequest;
+use App\Http\Controllers\BaseController;
+use ElfSundae\Laravel\Hashid\Facades\Hashid;
+use Illuminate\Http\Request;
+use Prettus\Repository\Exceptions\RepositoryException;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
-class AuthController extends BaseAuthAPIController
+class AuthController extends BaseController
 {
+    public function __construct(
+        UserRepository $userRepository,
+        AuthTransformer $authTransformer,
+    ) {
+        parent::__construct($userRepository, $authTransformer);
+    }
+
+    public function authSetting()
+    {
+        $setting = AuthSetting::getInstance();
+
+        return $this->response->success($setting->settings);
+    }
+
+    /**
+     * @throws AuthException
+     * @throws RepositoryException
+     */
+    public function sendToken(CodeRequest $request)
+    {
+        $uniqueKey = UniqueKey::normalizeUniqueKey(
+            $request->get('unique_key')
+        );
+        $user = $this->repository
+            ->pushCriteria(new UserUniqueAuthKey($uniqueKey))
+            ->first()
+        ;
+        $authService = new AuthService($uniqueKey);
+        $response    = $authService->sendCode($user);
+
+        return $this->response->success(
+            [
+                'send' => $response->channel->value,
+                // TODO: after refactor OTPSender should remove uniquid
+                'track_code' => Hashid::driver('hashids')->encode(uniqid()),
+            ],
+            trans("user::success-messages.channel_messages.{$response->channel->value}")
+        );
+    }
+
+    /**
+     * @throws AuthException
+     */
+    public function auth(LoginRequest $request)
+    {
+        $authService = new AuthService(
+            UniqueKey::normalizeUniqueKey(
+                $request->get('unique_key')
+            ),
+            AuthUtilities::authTypeFromRequest(
+                $request->get('auth_type')
+            )
+        );
+        $authResponse = $authService->auth(
+            (string) $request->get('password')
+        );
+
+        if (!$authResponse->success) {
+            return $this->response->unprocessableEntity(
+                $authResponse->message
+            );
+        }
+
+        return $this->response->success(
+            $this->transformer->transformOne($authResponse)->toArray(),
+            $authResponse->message
+        );
+    }
+
+    /**
+     * @throws AuthException
+     */
+    public function login(LoginRequest $request)
+    {
+        $authService = new AuthService(
+            UniqueKey::normalizeUniqueKey(
+                $request->get('unique_key')
+            ),
+            AuthUtilities::authTypeFromRequest(
+                $request->get('auth_type')
+            )
+        );
+        $authResponse = $authService->login(
+            (string) $request->get('password')
+        );
+
+        if (!$authResponse->success) {
+            return $this->response->unprocessableEntity(
+                $authResponse->message
+            );
+        }
+
+        return $this->response->success(
+            $this->transformer->transformOne($authResponse)->toArray(),
+            $authResponse->message
+        );
+    }
+
+    /**
+     * @throws AuthException
+     */
+    public function logout(Request $request)
+    {
+        $authService = new AuthService(
+            UniqueKey::empty(),
+            AuthType::OTP
+        ); // type is not important!
+        $result = $authService->logout(
+            OrNull::stringOrNull($request->get('authorization'))
+        );
+
+        if (!$result) {
+            return $this->response->failed(
+                trans('user::error-messages.logout_failed'),
+                SymfonyResponse::HTTP_NOT_MODIFIED
+            );
+        }
+
+        return $this->response->success(
+            [],
+            trans('user::success-messages.logout')
+        );
+    }
+
+    /**
+     * @throws AuthException
+     */
+    public function register(RegisterRequest $request)
+    {
+        $authService = new AuthService(
+            AuthUtilities::uniqueKeyFromRequest($request),
+        );
+        $authResponse = $authService->register(
+            User::new($request->validated()),
+        );
+
+        if (!$authResponse->success) {
+            return $this->response->unprocessableEntity(
+                $authResponse->message
+            );
+        }
+
+        return $this->response->success(
+            $this->transformer->transformOne($authResponse)->toArray(),
+            $authResponse->message
+        );
+    }
 }

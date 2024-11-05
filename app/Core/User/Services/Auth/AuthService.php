@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth;
 
-use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\Contracts\AuthHandlerInterface;
 use App\Core\User\Services\Auth\Providers\OTP;
@@ -25,6 +24,8 @@ use App\Core\User\Services\Auth\Providers\Password;
 use App\Core\User\Services\Auth\Types\Authed;
 use App\Core\User\Services\Auth\Types\AuthException;
 use App\Core\User\Services\Auth\Types\AuthType;
+use App\Core\User\Services\Auth\Types\UniqueKey;
+use App\Core\User\Services\OTPService\OTPResponse;
 
 class AuthService implements AuthHandlerInterface
 {
@@ -34,21 +35,11 @@ class AuthService implements AuthHandlerInterface
      * @throws AuthException
      */
     public function __construct(
-        private string $uniqueKey,
+        private UniqueKey $uniqueKey,
         private ?AuthType $type = null
     ) {
-        $this->normalizeUniqueKey();
         $this->setType();
         $this->setProvider();
-    }
-
-    public static function typeFromKey(string $key): AuthType
-    {
-        if (is_valid_email($key) || is_valid_mobile($key)) {
-            return AuthType::OTP;
-        }
-
-        return AuthType::Password;
     }
 
     /**
@@ -98,8 +89,8 @@ class AuthService implements AuthHandlerInterface
 
     public function sendCode(
         ?User $user = null
-    ): void {
-        $this->provider->sendCode($user);
+    ): OTPResponse {
+        return $this->provider->sendCode($user);
     }
 
     /**
@@ -115,17 +106,8 @@ class AuthService implements AuthHandlerInterface
                 'uniqueKey' => $this->uniqueKey,
             ]),
             // AuthType::Social => new Social(),
-            default => throw new AuthException('Invalid auth type!'),
+            default => throw AuthException::invalidAuthType(),
         };
-    }
-
-    private function normalizeUniqueKey(): void
-    {
-        $this->uniqueKey = number_to_en(trim($this->uniqueKey));
-        $mobile          = StringUtility::transformMobile($this->uniqueKey);
-        if (is_valid_mobile($mobile)) {
-            $this->uniqueKey = $mobile;
-        }
     }
 
     private function setType(): void
@@ -134,6 +116,6 @@ class AuthService implements AuthHandlerInterface
             return;
         }
 
-        $this->type = self::typeFromKey($this->uniqueKey);
+        $this->type = $this->uniqueKey->type->getAuthenticationProvider();
     }
 }

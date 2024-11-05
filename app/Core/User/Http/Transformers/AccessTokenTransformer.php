@@ -20,7 +20,6 @@ namespace App\Core\User\Http\Transformers;
 use App\Core\ActionLog\Utilities\ParseUserAgent;
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Http\Resources\BaseResourceTransformer;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Vite;
 
 /**
@@ -33,13 +32,6 @@ class AccessTokenTransformer extends BaseResourceTransformer
         $agentInfo = ParseUserAgent::getInfo($this->resource->user_agent);
         $osName    = strtolower($agentInfo['os'] ?? '');
 
-        try {
-            $thumbnail = Vite::image("icons/platforms/{$osName}.svg");
-        } catch (\Throwable $exception) {
-            Log::error($exception->getMessage(), compact('exception', 'agentInfo'));
-            $thumbnail = Vite::image('icons/platforms/default.svg');
-        }
-
         return [
             'os'           => $osName,
             'token'        => $this->resource->token,
@@ -50,7 +42,17 @@ class AccessTokenTransformer extends BaseResourceTransformer
             'last_used_at' => $this->resource->last_used_at,
             'is_active'    => null === $this->resource->logout_at
                 && (null === $this->resource->expires_at || !$this->resource->expires_at->isPast()),
-            'thumbnail' => $thumbnail,
+            'thumbnail' => $this->getThumbnail($osName),
         ];
+    }
+
+    private function getThumbnail(string $osName): string
+    {
+        $path = "resources/assets/img/icons/platforms/{$osName}.svg";
+        if (file_exists(base_path($path))) {
+            return Vite::asset($path);
+        }
+
+        return Vite::asset('resources/assets/img/icons/platforms/default.svg');
     }
 }

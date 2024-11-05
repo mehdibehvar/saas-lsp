@@ -96,7 +96,7 @@ class WorkflowController extends BaseAdminAPIController
     }
     */
 
-    public function checkCallConflict(
+    public function taskAssignmentGuard(
         int $workflowId,
         ValidateCallConflictRequest $request,
         TaskAssignmentGuard $taskAssignmentGuard,

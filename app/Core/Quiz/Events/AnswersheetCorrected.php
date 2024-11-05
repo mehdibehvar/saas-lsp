@@ -15,10 +15,14 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Http\Controllers\API\V3\Admin;
+namespace App\Core\Quiz\Events;
 
-use App\Core\User\Http\Controllers\API\BaseAuthAPIController;
+use App\Core\Quiz\Entities\Answersheet;
 
-class AuthController extends BaseAuthAPIController
+class AnswersheetCorrected
 {
+    public function __construct(
+        public Answersheet $answersheet
+    ) {
+    }
 }

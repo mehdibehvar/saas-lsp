@@ -25,7 +25,6 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 class CoreRouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
-        'Quiz'      => ['v3'],
         'Brand'     => ['v3'],
         'Attribute' => ['v3'],
         'Platform'  => ['v3'],
@@ -70,7 +69,6 @@ class CoreRouteServiceProvider extends ServiceProvider
             'Announcement/Routes/web.php',
             'Location/Routes/web.php',
             'Bank/Routes/web.php',
-            'Quiz/Routes/web.php',
             'Attribute/Routes/web.php',
             'Bookmark/Routes/web.php',
             'Translator/Routes/web.php',

@@ -36,7 +36,6 @@ class LoginOrRegisterRequest extends BaseRequest
             ],
             'otp' => [
                 Rule::requiredIf(static fn () => $method === AuthProviders::OtpProvider->value),
-                'numeric',
             ],
         ];
     }

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,6 +24,8 @@ use App\Modules\HR\Shared\Entities\Position;
 use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use App\Modules\HR\Shared\Services\EmployeeService;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
@@ -86,8 +88,7 @@ class UsersSeeder extends Seeder
 
         $platformOwner = Position::query()
             ->where('name_en', 'platform_owner')
-            ->first()
-        ;
+            ->first();
         foreach ($this->usersData as $userInfo) {
             /** @var User $user */
             $user = User::query()
@@ -97,13 +98,7 @@ class UsersSeeder extends Seeder
                 })
                 ->first();
 
-            if (null === $user) {
-                $userInfo['password'] = $userInfo['password'];
-
-                $user = User::query()
-                    ->create($userInfo)
-                ;
-            }
+            $user = $this->updatePasswordOrCreate($userInfo, $user);
 
             Employee::query()
                 ->firstOrCreate(
@@ -130,5 +125,18 @@ class UsersSeeder extends Seeder
         });
 
         return $user[$field] ?? null;
+    }
+
+    private function updatePasswordOrCreate(array $userInfo, ?User $user = null): User
+    {
+        if (null === $user) {
+            return User::query()
+                ->create($userInfo);
+        }
+
+        $user->password = $userInfo['password'];
+        $user->save();
+
+        return $user;
     }
 }

@@ -1,12 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Providers;
 
-use Barryvdh\Debugbar\Facades\Debugbar;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
@@ -42,7 +42,7 @@ class RouteServiceProvider extends ServiceProvider
 
     private function loadModuleRoutes()
     {
-        if (get_class($this) === __CLASS__) {
+        if (static::class === __CLASS__) {
             return;
         }
 
@@ -50,8 +50,8 @@ class RouteServiceProvider extends ServiceProvider
             throw new \Exception('every route service provider implement mapRoutesModule property.');
         }
 
-        $module = str(get_class($this))->between('Modules\\', '\\Providers')->value();
-        if ($module === 'App\Core') {
+        $module = str(static::class)->between('Modules\\', '\\Providers')->value();
+        if (str($module)->startsWith('App\Core')) {
             $module = 'Core';
         }
         $lowerModule = str($module)->lower()->value();
@@ -59,10 +59,10 @@ class RouteServiceProvider extends ServiceProvider
             $lowerSubModule = str($subModule)->lower()->value();
             foreach ($versions as $version) {
                 foreach (['admin', 'client'] as $side) {
-                    list($dir, $routeName) = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
+                    [$dir, $routeName] = $this->getRoutePathModule($module, $subModule, $side, $version, $lowerModule, $lowerSubModule);
                     Route::prefix("api/{$side}/{$version}/{$lowerModule}/")
                         ->middleware('api')
-                        ->name($routeName."api.$side.$version.")
+                        ->name($routeName."api.{$side}.{$version}.")
                         ->group($dir);
                 }
             }
