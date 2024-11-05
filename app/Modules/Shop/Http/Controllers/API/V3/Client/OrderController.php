@@ -41,11 +41,11 @@ class OrderController extends BaseClientAPIController
         return parent::index($request);
     }
 
-    public function show(int $itemId, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
         $this->repository->pushCriteria(AuthUserOrderCriteria::class);
 
-        return parent::show($itemId, $request);
+        return parent::show($identifier, $request, $field);
     }
 
     public function store(StoreOrderRequest $request): JsonResponse

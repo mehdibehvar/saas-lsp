@@ -23,6 +23,7 @@ use Doctrine\DBAL\Query\QueryBuilder as DBALQueryBuilder;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Prettus\Repository\Contracts\CriteriaInterface;
 use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
@@ -91,6 +92,21 @@ abstract class BaseRepository extends BaseRepo
     public function when($value = null, ?callable $callback = null, ?callable $default = null): self
     {
         $this->model = $this->model->when($value, $callback, $default);
+
+        return $this;
+    }
+
+    public function whereUnique(string $column, mixed $value): self
+    {
+        $table = $this->model->getModel()->getTable();
+
+        $unique = $this->checkExistUniqueField($this->getModel()->getConnection()->getDatabaseName(), $table, $column);
+
+        if (! $unique) {
+            throw new RepositoryException("This {$column} is not unique for this table: {$table}");
+        }
+
+        $this->where($column, '=', $value);
 
         return $this;
     }
@@ -317,5 +333,15 @@ abstract class BaseRepository extends BaseRepo
         }
 
         return $query;
+    }
+
+    public function checkExistUniqueField(string $database, string $table, string $column): bool
+    {
+        return DB::table('information_schema.STATISTICS')
+            ->where('TABLE_SCHEMA', $database)
+            ->where('TABLE_NAME', $table)
+            ->where('COLUMN_NAME', $column)
+            ->where('NON_UNIQUE', 0)
+            ->exists();
     }
 }

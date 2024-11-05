@@ -37,8 +37,8 @@ class ProductItemCacheHandler
         $class = \get_class($relatedModel);
         $morphClass = (new ProductItem())->getMorphClass();
         return match (true) {
-            $class === Quiz::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,
-            $class === Question::class && $relatedModel->quiz->entity_type === $morphClass => (int) $relatedModel->quiz->entity_id,
+            $class === Quiz::class => (int) $relatedModel->product_item_id,
+            $class === Question::class && $relatedModel->quiz->entity_type === $morphClass => (int) $relatedModel->quiz->product_item_id,
             $class === MediaLibrary::class && $relatedModel->model_type === $morphClass => (int) $relatedModel->model_id,
             $class === ProductItem::class => (int) $relatedModel->parent_id,
             $class === Review::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,
@@ -52,8 +52,7 @@ class ProductItemCacheHandler
             ->whereHas(
                 'quiz',
                 static fn ($query) => $query
-                    ->where('entity_type', (new ProductItem())->getMorphClass())
-                    ->where('entity_id', $productItemId)
+                    ->where('product_item_id', $productItemId)
             )
             ->count();
     }
@@ -61,8 +60,7 @@ class ProductItemCacheHandler
     public function quizDuration(int $productItemId, string $eventName): int
     {
         $quiz = Quiz::query()
-            ->where('entity_type', (new ProductItem())->getMorphClass())
-            ->where('entity_id', $productItemId)
+            ->where('product_item_id', $productItemId)
             ->first();
 
         return $quiz->max_duration ?? 0;

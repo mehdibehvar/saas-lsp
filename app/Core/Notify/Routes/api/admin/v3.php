@@ -28,8 +28,8 @@ Route::prefix('notification-user')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('/', [NotificationUserController::class, 'index'])->name('index');
-        Route::get('/{id}', [NotificationUserController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [NotificationUserController::class, 'keyValList'])
+        Route::get('/{id}/{field?}', [NotificationUserController::class, 'show'])->name('show');
+        Route::get('/key-val-list/{field}', [NotificationUserController::class, 'keyValList'])
             ->name('keyValList')
         ;
         Route::patch('/{id}', [NotificationUserController::class, 'signal'])->name('signal');
@@ -44,8 +44,8 @@ Route::prefix('user-telegram')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('/', [UserTelegramController::class, 'index'])->name('index');
-        Route::get('/{id}', [UserTelegramController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [UserTelegramController::class, 'keyValList'])
+        Route::get('/{id}/{field?}', [UserTelegramController::class, 'show'])->name('show');
+        Route::get('/key-val-list/{field}', [UserTelegramController::class, 'keyValList'])
             ->name('keyValList')
         ;
         Route::patch('/{id}', [UserTelegramController::class, 'signal'])->name('signal');
@@ -60,8 +60,8 @@ Route::prefix('notification')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('/', [NotificationController::class, 'index'])->name('index');
-        Route::get('/{id}', [NotificationController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [NotificationController::class, 'keyValList'])
+        Route::get('/{id}/{field?}', [NotificationController::class, 'show'])->name('show');
+        Route::get('/key-val-list/{field}', [NotificationController::class, 'keyValList'])
             ->name('keyValList')
         ;
         Route::patch('/{id}', [NotificationController::class, 'signal'])->name('signal');
@@ -76,8 +76,8 @@ Route::prefix('sms-code')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('/', [SmsCodeConfigController::class, 'index'])->name('index');
-        Route::get('/{id}', [SmsCodeConfigController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [SmsCodeConfigController::class, 'keyValList'])
+        Route::get('/{id}/{field?}', [SmsCodeConfigController::class, 'show'])->name('show');
+        Route::get('/key-val-list/{field}', [SmsCodeConfigController::class, 'keyValList'])
             ->name('keyValList')
         ;
         Route::patch('/{id}', [SmsCodeConfigController::class, 'signal'])->name('signal');
@@ -92,8 +92,8 @@ Route::prefix('notification-template')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('/', [NotificationTemplateController::class, 'index'])->name('index');
-        Route::get('/{id}', [NotificationTemplateController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [NotificationTemplateController::class, 'keyValList'])
+        Route::get('/{id}/{field?}', [NotificationTemplateController::class, 'show'])->name('show');
+        Route::get('/key-val-list/{field}', [NotificationTemplateController::class, 'keyValList'])
             ->name('keyValList')
         ;
         Route::patch('/{id}', [NotificationTemplateController::class, 'signal'])->name('signal');
@@ -108,8 +108,8 @@ Route::prefix('notification-message')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('/', [EventNotificationController::class, 'index'])->name('index');
-        Route::get('/{id}', [EventNotificationController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [EventNotificationController::class, 'keyValList'])
+        Route::get('/{id}/{field?}', [EventNotificationController::class, 'show'])->name('show');
+        Route::get('/key-val-list/{field}', [EventNotificationController::class, 'keyValList'])
             ->name('keyValList')
         ;
         Route::patch('/{id}', [EventNotificationController::class, 'signal'])->name('signal');

@@ -13,7 +13,7 @@ Route::prefix('gateway')->name('gateway.')->group(function () {
 });
 
 Route::prefix('payment')->name('payment.')->group(function () {
-    Route::get('/{id}', [PaymentController::class, 'show'])
+    Route::get('/{id}/{field?}', [PaymentController::class, 'show'])
         ->name('show')
         ->middleware('auth:api');
     Route::get('quick/pay/{gateway}', [PaymentController::class, 'qPay'])

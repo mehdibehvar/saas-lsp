@@ -5,8 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('product-faculty')->name('product-faculty.')->middleware('auth:api')->group(function () {
     Route::get('/', [ProductFacultyController::class, 'index'])->name('index');
-    Route::get('/{id}', [ProductFacultyController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ProductFacultyController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ProductFacultyController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [ProductFacultyController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [ProductFacultyController::class, 'signal'])->name('signal');
     Route::post('/', [ProductFacultyController::class, 'store'])->name('store');
     Route::put('/{id}', [ProductFacultyController::class, 'update'])->name('update');

@@ -16,14 +16,8 @@ class ProductFacultyController extends BaseClientAPIController
         parent::__construct($repository, $transformer);
     }
 
-    public function show(int $itemId, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'user_id'): JsonResponse
     {
-        $this->repository
-            ->where('user_id', $itemId)
-            ->pushCriteria(new RequestCriteria($this->transformer, $request));
-
-        $model = $this->repository->first();
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return parent::show($identifier, $request, $field);
     }
 }

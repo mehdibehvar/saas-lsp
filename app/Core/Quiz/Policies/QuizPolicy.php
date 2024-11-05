@@ -33,9 +33,8 @@ class QuizPolicy extends Policy
     public function update(User $user, Quiz $quiz)
     {
         if (
-            $quiz->entity_type === 'lms_product_items' &&
-            $quiz->entity?->product &&
-            $this->hasAccessByFaculty($user, $quiz->entity->product)
+            $quiz->productItem?->product &&
+            $this->hasAccessByFaculty($user, $quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }
@@ -49,7 +48,7 @@ class QuizPolicy extends Policy
 
     public function participate(User $user, Quiz $quiz)
     {
-        if ($quiz->entity_type == 'hlms_sections' && $quiz->isUserParticipated($user->getKey())) {
+        if ($quiz->isUserParticipated($user->getKey())) {
             return AccessResponse::deny('شما قبلا پاسخ خود را ارسال کرده اید.');
         }
 

@@ -39,6 +39,7 @@ Route::prefix('product-item')->name('product-item.')->group(static function (): 
     Route::get('/simple', [ProductItemController::class, 'simpleIndex'])->name('index');
     Route::get('/{id}', [ProductItemController::class, 'show'])->name('show');
     Route::get('/{id}/navigate', [ProductItemController::class, 'navigate'])->name('navigate')->middleware('auth:api');
+    Route::get('/{id}/{field?}', [ProductItemController::class, 'show'])->name('show');
 });
 
 Route::prefix('opus')->name('opus.')->middleware('auth:api')->group(static function (): void {

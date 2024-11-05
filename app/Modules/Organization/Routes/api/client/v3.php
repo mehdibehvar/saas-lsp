@@ -6,11 +6,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('organization-resource')->name('organization-resource.')->group(function () {
     Route::get('/', [OrganizationResourceController::class, 'index'])->name('index');
-    Route::get('/{id}', [OrganizationResourceController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [OrganizationResourceController::class, 'show'])->name('show');
     Route::patch('/{id}', [OrganizationResourceController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 Route::prefix('organization')->name('organization.')->group(function () {
     Route::get('/', [OrganizationController::class, 'index'])->name('index');
-    Route::get('/{id}', [OrganizationController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [OrganizationController::class, 'show'])->name('show');
     Route::patch('/{id}', [OrganizationController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
