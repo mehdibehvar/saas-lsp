@@ -4,6 +4,7 @@ import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { toFaNumber } from '../app/number-formatters.js';
 import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
+import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -267,14 +268,12 @@ const reloadCurrentTask = (data) => {
 
 const taskAfterFailedAction = (data) => {
   const response = data.response;
-  data.tag
-    .find('#response-message')
-    .html(
-      '<div class="alert bg-danger" ' +
-        'style="line-height:34px">' +
-        (response.message.text ?? response.message) +
-        '</div>',
-    );
+  const form = data.tag;
+  form.find('.error-field').each(function () {
+    const errField = $(this);
+    errField.remove();
+  });
+  v3handleError(form, response);
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
