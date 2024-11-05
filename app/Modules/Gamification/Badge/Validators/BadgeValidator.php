@@ -14,7 +14,7 @@ class BadgeValidator extends EntityValidator
             'badge_group' => 'required|string|max:256',
             'order_in_group' => 'required|numeric',
             'is_active' => 'nullable|in:on',
-            'icon_url' => 'nullable',
+//            'icon_url' => 'nullable',
             // payload properties
             'payload' => 'required|array',
             'payload.title' => 'required|string|max:512',
@@ -25,6 +25,7 @@ class BadgeValidator extends EntityValidator
             'assignment_conditions.required_units.*' => 'numeric',
             'assignment_conditions.positions' => 'required_with:assignment_conditions|array',
             'assignment_conditions.positions.*' => 'string|exists:hr_positions,name_en',
+            'unique_id' => 'string|size:32',
         ];
     }
 

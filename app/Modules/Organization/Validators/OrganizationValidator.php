@@ -18,7 +18,7 @@ class OrganizationValidator extends EntityValidator
             'max_discount_percent' => 'required|nullable',
             'slug' => [
                 'required', 'max:64',
-                Rule::unique('organizations', 'slug')->ignore($organization->id ?? null),
+                Rule::unique('org_organizations', 'slug')->ignore($organization->id ?? null),
             ],
             'name_en' => 'required|max:128',
             'name_fa' => 'required|max:256',
@@ -27,6 +27,7 @@ class OrganizationValidator extends EntityValidator
             'description' => 'required|string',
             'supervisors_id' => 'required|array',
             'supervisors_id.*' => 'exists:users,id',
+            'unique_id' => 'string|size:32',
         ];
     }
 }

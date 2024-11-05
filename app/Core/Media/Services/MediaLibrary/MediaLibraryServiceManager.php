@@ -502,7 +502,7 @@ class MediaLibraryServiceManager implements MediaService
                 'title' => html_anti_xss($DTO->getTitle()),
                 'key_name' => html_anti_xss($DTO->getKeyName()),
                 'status' => $DTO->getStatus()->value,
-                'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
+//                'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
                 'path' => $media->getPath(),
                 'user_id' => Auth::id(),
             ]);
@@ -519,7 +519,7 @@ class MediaLibraryServiceManager implements MediaService
         $media = null;
         $collectionName = $attachment->getCollectionName();
         if ($attachment->getUrl()) {
-            $originalName = MediaFile::getMediaOriginalNameFromUrl($attachment->getUrl());
+//            $originalName = MediaFile::getMediaOriginalNameFromUrl($attachment->getUrl());
             if (!$collectionName) {
                 $mimeType = MimeTypeManager::getMimeType($attachment->getUrl());
                 $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
@@ -543,7 +543,7 @@ class MediaLibraryServiceManager implements MediaService
                 'stream_service' => $attachment->getStreamService(),
                 'status' => $attachment->getStatus(),
                 'user_id' => $userId,
-                'original_name' => $originalName,
+//                'original_name' => $originalName,
                 'path' => $media->getPath(),
             ]);
 

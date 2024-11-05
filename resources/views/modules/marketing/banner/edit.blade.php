@@ -41,14 +41,19 @@
                                 </div>
                             </div>
                             <div class="col-6">
-                                <label class="btn sm w-100 position-relative" for="file-banner">
-                                    <i class="si-image-upload-r"></i>
-                                    انتخاب تصویر
-                                    <input type="file" name="image" id="file-banner" class="d-none">
-                                </label>
+                                <v-uploader :simple-uploader="true"
+                                            entity-type="{{ $banner->getMorphClass() }}"
+                                            entity-id="{{ $banner->id }}" collection-name="image"
+                                            uploader-text="آپلود تصویر">
+                                </v-uploader>
+                                {{--                                <label class="btn sm w-100 position-relative" for="file-banner">--}}
+{{--                                    <i class="si-image-upload-r"></i>--}}
+{{--                                    انتخاب تصویر--}}
+{{--                                    <input type="file" name="image" id="file-banner" class="d-none">--}}
+{{--                                </label>--}}
                             </div>
                             <div class="col-12" id="image-file">
-                                <img width="690" src="{{ $banner->imageDownloadLink }}">
+                                <img width="690" src="{{ get_media_url($banner->main_image) }}">
                             </div>
                         </div>
                         <div class="row mt-3">
