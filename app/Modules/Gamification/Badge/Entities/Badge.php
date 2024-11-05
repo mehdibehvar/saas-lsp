@@ -10,6 +10,7 @@ use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
 use Illuminate\Support\Carbon;
@@ -61,8 +62,10 @@ class Badge extends BaseModel implements HasCoreMedia
             ->get(['name_en', 'name_fa', 'id'])->toArray();
     }
 
-    public function getIconAttribute(): array
+    public function icon(): Attribute
     {
-        return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
+        return Attribute::make(
+            get: fn() => MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE)
+        );
     }
 }
