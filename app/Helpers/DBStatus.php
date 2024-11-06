@@ -3,6 +3,7 @@
 namespace App\Helpers;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redis;
 
 class DBStatus
@@ -12,7 +13,8 @@ class DBStatus
         $isReady = true;
         try {
             DB::connection($connection)->getPdo();
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
             $isReady = false;
         }
 
@@ -26,7 +28,8 @@ class DBStatus
             $redis = Redis::connection($connection);
             $redis->connect();
             $redis->disconnect();
-        } catch (\Exception $e) {
+        } catch (\Exception $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
             $isReady = false;
         }
 

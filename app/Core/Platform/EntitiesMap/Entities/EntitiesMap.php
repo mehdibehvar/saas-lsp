@@ -50,7 +50,7 @@ class EntitiesMap extends BaseModel
         });
     }
 
-    public static function getMap()
+    public static function getMap(): array
     {
         if (!DBUtilities::isEntitiesMapped()) {
             return [];
