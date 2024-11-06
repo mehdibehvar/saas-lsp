@@ -123,7 +123,10 @@ class CoreServiceProvider extends ServiceProvider
 
     private function enforceMorphMap(): void
     {
-        Relation::enforceMorphMap(EntitiesMap::getMap());
+        $map = EntitiesMap::getMap();
+        if (! empty($map)) {
+            Relation::enforceMorphMap($map);
+        }
     }
 
     private function registerConfigs(): void
