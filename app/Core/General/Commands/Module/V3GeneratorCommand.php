@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Core\General\Commands\Module;
 
-use App\Core\Platform\EntitiesMap\Services\FetchEntitiesMapService;
+use App\Services\FetchEntitiesMapService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 
 class V3GeneratorCommand extends Command
 {
-    protected $signature = 'generate:v3 
+    protected $signature = 'generate:v3
     {--e|exclude=* : Array of namespace module or entity for exclude generate}
     {--i|include=* : Array of namespace module or entity for include generate}
     {--f|force : Generate force if already exist.}

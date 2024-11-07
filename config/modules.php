@@ -19,7 +19,6 @@ use App\Core\Access\Commands\InitRolesCommand;
 use App\Core\General\Commands\Module\GenerateMetaDataCommand;
 use App\Core\General\Commands\Module\ModuleMakeCommandAdapter;
 use App\Core\General\Commands\Module\PersistModulesToTheTableCommand;
-use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Services\DatabaseActivator;
 use Nwidart\Modules\Activators\FileActivator;
@@ -372,7 +371,6 @@ return [
         InitRolesCommand::class,
         FetchEvents::class,
         OneTimeOperationsProcessCommand::class,
-        FetchEntitiesMap::class,
     ],
 
     /*

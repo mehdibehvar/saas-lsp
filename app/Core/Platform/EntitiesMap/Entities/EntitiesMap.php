@@ -50,28 +50,6 @@ class EntitiesMap extends BaseModel
         });
     }
 
-    public static function getMap(): array
-    {
-        if (!DBUtilities::isEntitiesMapped()) {
-            return [];
-        }
-
-        try {
-            return Cache::remember('morph_map_relations', 60 * 60 * 24 * 365, static function () {
-                return self::query()->pluck('namespace', 'table_name')->toArray();
-            });
-        } catch (\Exception|QueryException $e) {
-            return [];
-        }
-    }
-
-    public static function allTableName()
-    {
-        $map = self::getMap();
-
-        return array_keys($map);
-    }
-
     public static function toPersian($tableName): string
     {
         if (null === self::$entitiesMap) {
@@ -82,24 +60,5 @@ class EntitiesMap extends BaseModel
         $item = self::$entitiesMap->where('table_name', '=', $tableName)->first();
 
         return $item->payload['toPersian'] ?? '';
-    }
-
-    public static function getNamespaceModel($tableName): ?string
-    {
-        return self::getMap()[$tableName] ?? null;
-    }
-
-    public static function getEntity(?string $entityType, ?int $entityId): ?BaseModelContract
-    {
-        if (null === $entityId || null === $entityType) {
-            return null;
-        }
-
-        $modelNamespace = self::getNamespaceModel($entityType);
-        if (!$modelNamespace || !method_exists($modelNamespace, 'query')) {
-            return null;
-        }
-
-        return $modelNamespace::query()->find($entityId);
     }
 }

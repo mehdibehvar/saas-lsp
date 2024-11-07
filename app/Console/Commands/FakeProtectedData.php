@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Core\Platform\EntitiesMap\Services\FetchEntitiesMapService;
+use App\Services\FetchEntitiesMapService;
 use Database\Seeders\UsersSeeder;
 use Faker\Factory;
 use Faker\Generator;

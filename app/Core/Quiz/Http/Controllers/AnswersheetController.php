@@ -12,6 +12,8 @@ use App\Core\Quiz\Http\Transformers\AnswersheetListTransformer;
 use App\Core\Quiz\Http\Transformers\AnswersheetShowTransformer;
 use App\Core\Quiz\Services\AnswersheetService;
 use App\Core\Quiz\Validators\AnswersheetValidator;
+use App\Modules\LMS\Product\Entities\ProductItem;
+use App\Services\EntitiesMapService;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,12 +29,12 @@ class AnswersheetController
         }
 
         $title = EntitiesMap::toPersian($entityType);
-        if ($entity = EntitiesMap::getEntity($entityType, $entityId)) {
+        if ($entity = EntitiesMapService::getEntity($entityType, $entityId)) {
             $title = $entity->name_fa ?? ($entity->name ?? $entity->title);
 
             if (
                 $entityType === 'lms_product_items' &&
-                ($product = EntitiesMap::getEntity('lms_products', $entity->product_id))
+                ($product = EntitiesMapService::getEntity('lms_products', $entity->product_id))
             ) {
                 $title = $product->title.' ('.$title.')';
             }
@@ -51,11 +53,13 @@ class AnswersheetController
                     ->withTrashed()
                     ->withCount('questions')
                     ->with(['entity' => function (MorphTo $morphTo) {
-                        $morphTo->constrain([
-                            $morphTo->getModel()->mapMorphClass('lms_product_items') => function ($query) {
-                                $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
-                            },
-                        ]);
+                        $morphTo->constrain(
+                            [
+                                ProductItem::class => function ($query) {
+                                    $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
+                                },
+                            ]
+                        );
                     }]),
                 'user'
             ])
@@ -76,11 +80,13 @@ class AnswersheetController
             ->with([
                 'quiz' => fn ($query) => $query
                     ->with(['entity' => function (MorphTo $morphTo) {
-                        $morphTo->constrain([
-                            $morphTo->getModel()->mapMorphClass('lms_product_items') => function ($query) {
-                                $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
-                            },
-                        ]);
+                        $morphTo->constrain(
+                            [
+                                ProductItem::class => function ($query) {
+                                    $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()]);
+                                },
+                            ]
+                        );
                     }, 'questions']),
                 'user',
                 'answers'

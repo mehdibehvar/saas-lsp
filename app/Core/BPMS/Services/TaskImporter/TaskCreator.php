@@ -26,7 +26,7 @@ use App\Core\BPMS\Events\ManuallyCreatedTask;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Utilities\TaskUtility;
 use App\Core\General\Utilities\OrNull;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
 use Illuminate\Contracts\Events\Dispatcher;
 
@@ -127,7 +127,7 @@ class TaskCreator
             return $record['description'];
         }
 
-        $relatedEntity = EntitiesMap::getEntity(
+        $relatedEntity = EntitiesMapService::getEntity(
             $taskData->entityType,
             $taskData->entityId
         );

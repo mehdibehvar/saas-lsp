@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Modules\Support\Mappers;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\Support\DTOs\TopicDTO;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Enums\TopicSection;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\Request;
 
 class TopicMapper
@@ -55,7 +55,7 @@ class TopicMapper
         $topicData->communityId   = null !== $request->get('community') ? (int) $request->get('community') : null;
         $topicData->department    = null !== $request->get('department') ? (int) $request->get('department') : null;
         $topicData->uniqueId      = $request->get('unique_id');
-        $topicData->relatedEntity = EntitiesMap::getEntity(
+        $topicData->relatedEntity = EntitiesMapService::getEntity(
             $request->get('entity_type'),
             (null !== $request->get('entity_id') ? (int) $request->get('entity_id') : null)
         );

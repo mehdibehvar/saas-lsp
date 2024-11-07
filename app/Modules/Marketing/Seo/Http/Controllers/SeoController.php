@@ -5,7 +5,7 @@ namespace App\Modules\Marketing\Seo\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Entities\Setting;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Schema;
@@ -25,7 +25,7 @@ class SeoController extends Controller
             return JsonResponse::unprocessableEntity('موجودیت انتخاب شده نامعتبر می باشد.');
         }
 
-        $entity = EntitiesMap::getEntity($entityType, $entityId);
+        $entity = EntitiesMapService::getEntity($entityType, $entityId);
         if (null === $entity) {
             return JsonResponse::unprocessableEntity('موجودیت انتخاب شده یافت نشد!');
         }

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Utilities;
 
+use App\Services\EntitiesMapService;
 use Illuminate\Support\Facades\Validator;
 
 class CustomRequestValidator
@@ -52,6 +53,17 @@ class CustomRequestValidator
                 return CustomValidator::isMobileValid($mobile);
             },
             'شماره موبایل وارد شده معتبر نمی باشد'
+        );
+    }
+
+    public static function registerTableNameValidator(): void
+    {
+        Validator::extend(
+            'tableName',
+            static function ($attribute, $value) {
+                return in_array($value, EntitiesMapService::allTableName());
+            },
+            'اطلاعات وارد شده صحیح نمی باشد'
         );
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Modules\SalesFlow\Cart\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class AddToCartValidator extends EntityValidator
 {
@@ -12,7 +11,7 @@ class AddToCartValidator extends EntityValidator
         $entity_type = $this->get('entity_type');
 
         return [
-            'entity_type' => 'required|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_type' => 'required|string|tableName',
             'entity_id' => "required|numeric|exists:$entity_type,id",
             'variant_type' => 'nullable|string|in:shop_product_variants',
             'variant_id' => "nullable|numeric|exists:shop_product_variants,id",

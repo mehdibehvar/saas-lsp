@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands\CodeCheckers;
 
-use App\Core\Platform\EntitiesMap\Services\FetchEntitiesMapService;
+use App\Services\FetchEntitiesMapService;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use ReflectionClass;
