@@ -23,7 +23,7 @@ use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\OwnerFinder\OwnerFinderResponse;
 use App\Core\BPMS\Utilities\DedicatedOwner;
 use App\Core\BPMS\Utilities\UserIdentifier;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use App\Models\Contracts\BaseModelContract;
@@ -42,7 +42,7 @@ class TaskAssignmentGuard
      */
     public function validate(TaskDTO $taskData): TaskAssignmentResponse
     {
-        $taskEntity = EntitiesMap::getEntity($taskData->entityType, $taskData->entityId);
+        $taskEntity = EntitiesMapService::getEntity($taskData->entityType, $taskData->entityId);
         $dedicatedOwners = DedicatedOwner::find($taskData->workflow, $taskEntity);
         $selectedOwner = $this->getOwnerWithId($taskData->ownerId);
         if ($this->hasDedicatedOwnersConflict($dedicatedOwners, $taskData)) {

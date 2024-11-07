@@ -23,6 +23,7 @@ use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
 use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Core\Platform\Event\Entities\Event;
 use App\Modules\LMS\Enrollment\Events\EnrollmentRegistered;
+use App\Services\EventsMapService;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as BaseEventServiceProvider;
 
 class EventServiceProvider extends BaseEventServiceProvider
@@ -39,8 +40,8 @@ class EventServiceProvider extends BaseEventServiceProvider
     public function listens()
     {
         $listen = [];
-        $events = Event::getAllBusinessEvents();
-        if (\is_array($events) && !empty($events)) {
+        $events = EventsMapService::getInstance()->getEvents();
+        if (!empty($events)) {
             foreach ($events as $event) {
                 $listen[$event] = [BusinessEventNotifier::class];
             }

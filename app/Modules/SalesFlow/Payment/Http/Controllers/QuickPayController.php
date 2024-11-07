@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Payment\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Validators\AddToCartValidator;
@@ -26,6 +25,7 @@ use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPayDto;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -39,7 +39,7 @@ class QuickPayController
     public function qPay(Request $request, Gateway $gateway)
     {
         $validator = AddToCartValidator::validateOrFail($request->all());
-        $entity    = EntitiesMap::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
+        $entity    = EntitiesMapService::getEntity($validator->get('entity_type'), $validator->get('entity_id'));
         $backUrl   = $request->has('backUrl') ? $request->get('backUrl') : $request->header('referer');
         Cookie::queue('payment_back_url', $backUrl, 60 * 24);
 

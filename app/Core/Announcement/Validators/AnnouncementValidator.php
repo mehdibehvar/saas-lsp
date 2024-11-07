@@ -3,7 +3,6 @@
 namespace App\Core\Announcement\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class AnnouncementValidator extends EntityValidator
 {
@@ -12,7 +11,7 @@ class AnnouncementValidator extends EntityValidator
         $entity_type = $this->get('entity_type');
 
         return [
-            'entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_type' => 'nullable|string|tableName',
             'entity_id' => "nullable|numeric|exists:$entity_type,id",
             'just_for_users' => 'nullable|array',
             'just_for_users.*' => 'numeric|exists:users,id',

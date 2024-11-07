@@ -20,7 +20,7 @@ namespace App\Core\Platform\Event\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Event\Http\Filters\EventFilter;
-use App\Core\Platform\Event\Listeners\FetchEvents;
+use App\Core\Platform\Event\Listeners\FetchEvents as FetchEventsListener;
 use Illuminate\Http\Request;
 
 class EventController
@@ -40,7 +40,7 @@ class EventController
 
     public function fetch()
     {
-        FetchEvents::dispatch();
+        resolve(FetchEventsListener::class)->handle();
 
         return JsonResponse::success('رویداد ها سیستم بازنویسی شد.');
     }

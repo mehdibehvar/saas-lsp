@@ -2,10 +2,14 @@
 
 namespace App\Core\Notify\Entities;
 
+use App\Models\Contracts\BaseModelContract;
+use App\Models\Traits\CustomRelations;
 use Illuminate\Notifications\DatabaseNotification;
 
-class LaravelNotification extends DatabaseNotification
+class LaravelNotification extends DatabaseNotification implements BaseModelContract
 {
+    use CustomRelations;
+
     protected $table = 'laravel_notifications';
 
     protected $casts = [

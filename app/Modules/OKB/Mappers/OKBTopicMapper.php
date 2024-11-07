@@ -17,17 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Modules\OKB\Mappers;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\OKB\DTOs\OKBTopicDTO;
 use App\Modules\OKB\Entities\OKBTopic;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\Request;
 
 class OKBTopicMapper
 {
     public static function requestMap(Request $request, User $currentUser): OKBTopicDTO
     {
-        $entity    = EntitiesMap::getEntity($request->get('entity_type'), (int) $request->get('entity_id'));
+        $entity    = EntitiesMapService::getEntity($request->get('entity_type'), (int) $request->get('entity_id'));
         $isPrivate = (bool) ($request->get('is_private') ?? false);
         $topicData = new OKBTopicDTO(
             creator: $currentUser,
