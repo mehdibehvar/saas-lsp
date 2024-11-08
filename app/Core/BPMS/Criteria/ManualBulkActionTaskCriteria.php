@@ -29,49 +29,91 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
 
     public function apply($model, RepositoryInterface $repository)
     {
-        $columns = array_diff($this->dto->column, ['state_name', 'entity_name', 'owner_name']);
-        $columns[] = 'id';
+        $query = $this->initializeQuery($model);
 
-        $with = [];
-        if (in_array('state_name', $this->dto->column)) {
-            $with[] = 'state:id,name_fa';
-            $columns[] = 'state_id';
-        }
-        if (in_array('entity_name', $this->dto->column)) {
-            $with[] = 'entity:id,title';
-            $columns[] = 'entity_type';
-            $columns[] = 'entity_id';
-        }
-        if (in_array('owner_name', $this->dto->column)) {
-            $with[] = 'owner:id,real_name,display_name';
-            $columns[] = 'owner_id';
-        }
+        $this->applyEntityFilters($query);
+        $this->applyOwnerFilters($query);
+        $this->applyFollowupDateFilters($query);
 
-        $query = $model
+        return $query;
+    }
+
+    private function initializeQuery($model)
+    {
+        [$columns, $with] = $this->getColumnsAndRelations();
+
+        return $model
+            ->select($columns)
             ->with($with)
             ->where('workflow_id', $this->dto->workflowId)
             ->whereIn('state_id', $this->dto->statesId);
+    }
 
-        if (! empty($columns)) {
-            $query->select($columns);
-        }
-
+    private function applyEntityFilters($query): void
+    {
         if (! empty($this->dto->entitiesType)) {
             foreach ($this->dto->entitiesType as $index => $entityType) {
-                $query->where(fn ($query) => $query->where('entity_type', $entityType)
-                    ->where('entity_id', $this->dto->entitiesId[$index]));
+                $this->applyEntityTypeFilter($query, $entityType, $this->dto->entitiesId[$index]);
             }
         }
+    }
+
+    private function applyEntityTypeFilter($query, string $entityType, int $entityId): void
+    {
+        $query->where(function ($query) use ($entityType, $entityId) {
+            $query->where('entity_type', $entityType)
+                ->where('entity_id', $entityId);
+        });
+    }
+
+    private function applyOwnerFilters($query): void
+    {
         if (! empty($this->dto->ownersId)) {
             $query->whereIn('owner_id', $this->dto->ownersId);
         }
+    }
+
+    private function applyFollowupDateFilters($query): void
+    {
         if (! empty($this->dto->followupStartDate)) {
             $query->where('last_followup_date', '>=', $this->dto->followupStartDate);
         }
         if (! empty($this->dto->followupEndDate)) {
             $query->where('last_followup_date', '<', $this->dto->followupEndDate);
         }
+    }
 
-        return $query;
+    public function getColumnsAndRelations(): array
+    {
+        $columns = $this->getBaseColumns();
+        $with = $this->getRelations();
+
+        return [$columns, $with];
+    }
+
+    private function getBaseColumns(): array
+    {
+        $columns = array_diff($this->dto->column, ['state_name', 'entity_name', 'owner_name']);
+        $columns[] = 'id';
+
+        return $columns;
+    }
+
+    private function getRelations(): array
+    {
+        $relations = [];
+
+        if (in_array('state_name', $this->dto->column)) {
+            $relations[] = 'state:id,name_fa';
+        }
+        if (in_array('entity_name', $this->dto->column)) {
+            $relations[] = 'entity:id,title';
+        }
+        if (in_array('owner_name', $this->dto->column)) {
+            $relations[] = 'owner:id,real_name,display_name';
+        }
+
+        return $relations;
     }
 }
+

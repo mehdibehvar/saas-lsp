@@ -17,12 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
-use Illuminate\Http\Request;
-
 interface ValidationInterface
 {
-    public function data(Request $request): array;
-
     public function rules(): array;
 
     public function messages(): array;

@@ -93,7 +93,6 @@ class Handler extends ExceptionHandler
         $debugInfo = config('app.debug') ? [$e->getMessage(), $e->getTrace()] : [];
 
         return match (true) {
-            $e instanceof BaseException => $e->render($request),
             $e instanceof LSPInvalidData => $this->handleLSPInvalidDataException($request, $e),
             $e instanceof ValidateException => $this->handleValidateException($request, $e),
             $e instanceof ValidationException => $this->handleValidationException($request, $e),

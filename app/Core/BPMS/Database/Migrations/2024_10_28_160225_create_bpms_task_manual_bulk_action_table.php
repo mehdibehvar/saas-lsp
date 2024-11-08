@@ -26,7 +26,6 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::create('bpms_task_manual_bulk_action', static function (Blueprint $table): void {
-            $table->id();
             $table->foreignId('task_id');
             $table->foreignId('manual_bulk_action_id');
 

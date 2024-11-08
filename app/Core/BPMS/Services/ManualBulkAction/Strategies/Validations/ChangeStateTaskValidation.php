@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,47 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
-use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\User\Entities\User;
-use App\Modules\LMS\Product\Entities\Product;
-use Illuminate\Http\Request;
 
 class ChangeStateTaskValidation implements ValidationInterface
 {
-    public function data(Request $request): array
-    {
-        $entities_type = [];
-        $entities_id   = [];
-        foreach ($request->get('entity', []) as $entity) {
-            [$entities_type[], $entities_id[]] = explode(',', $entity);
-        }
-        $request->merge(compact('entities_type', 'entities_id'));
-
-        return $request->all();
-    }
-
     public function rules(): array
     {
-        $workflowTable      = (new Workflow())->getTable();
         $workflowStateTable = (new WorkflowState())->getTable();
-        $lmsProductTable    = (new Product())->getTable();
-        $userTable          = (new User())->getTable();
 
         return [
-            'workflow_id'         => ['required', "exists:{$workflowTable},id"],
-            'states_id'           => ['required', 'array'],
-            'states_id.*'         => ['required', "exists:{$workflowStateTable},id"],
-            'new_state_id'        => ['required', "exists:{$workflowStateTable},id"],
-            'entities_type'       => ['nullable', 'array'],
-            'entities_type.*'     => ['required', 'string', "in:{$lmsProductTable}"],
-            'entities_id'         => ['nullable', 'array'],
-            'entities_id.*'       => ['required', 'string', "exists:{$lmsProductTable},id"],
-            'owners_id'           => ['nullable', 'array'],
-            'owners_id.*'         => ['required', 'string', "exists:{$userTable},id"],
-            'followup_start_date' => ['nullable', 'date_format:Y-m-d'],
-            'followup_end_date'   => ['nullable', 'date_format:Y-m-d'],
-            'sure'                => ['required', 'in:true'],
+            'new_state_id' => ['required', "exists:{$workflowStateTable},id"],
+            'sure' => ['required', 'in:true'],
         ];
     }
 
@@ -71,21 +41,7 @@ class ChangeStateTaskValidation implements ValidationInterface
     public function attributes(): array
     {
         return [
-            'workflow_id'         => 'فرآیند',
-            'states_id'           => 'مرحله',
-            'states_id.*'         => 'مرحله',
-            'new_state_id'        => 'مرحله جدید',
-            'entity'              => 'فیلتر محصول',
-            'entities_type'       => 'فیلتر محصول',
-            'entities_type.*'     => 'فیلتر محصول',
-            'entities_id'         => 'فیلتر محصول',
-            'entities_id.*'       => 'فیلتر محصول',
-            'owners_id'           => 'مسئول تسک',
-            'owners_id.*'         => 'مسئول تسک',
-            'new_owners_id'       => 'پیگیری کننده جدید',
-            'new_owners_id.*'     => 'پیگیری کننده جدید',
-            'followup_start_date' => 'ابتدای بازه آخرین پیگری',
-            'followup_end_date'   => 'انتهای بازه آخرین پیگری',
+            'new_state_id' => 'مرحله جدید',
         ];
     }
 }

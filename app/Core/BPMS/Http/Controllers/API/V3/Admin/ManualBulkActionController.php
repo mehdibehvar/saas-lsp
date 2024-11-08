@@ -17,29 +17,27 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers\API\V3\Admin;
 
+use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
+use App\Core\BPMS\Http\Requests\V3\Admin\ManualBulkActionRequest;
 use App\Core\BPMS\Repositories\ManualBulkActionRepository;
 use App\Core\BPMS\Services\ManualBulkAction\ManualBulkActionManager;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 
 class ManualBulkActionController extends BaseAdminAPIController
 {
     public function __construct(
         ManualBulkActionRepository $repository,
         BaseTransformer $transformer,
-        private ManualBulkActionManager $bulkActionManager,
     ) {
         parent::__construct($repository, $transformer);
     }
 
-    public function count(Request $request): JsonResponse
+    public function count(ManualBulkActionRequest $request): JsonResponse
     {
-        $count = $this->bulkActionManager
-            ->strategy($request->action)
-            ->validate($request)
-            ->count($request)
+        $count = resolve(ManualBulkActionManager::class, ['actionName' => $request->action])
+            ->count($request->validated())
         ;
 
         return $this->response->success([
@@ -47,12 +45,10 @@ class ManualBulkActionController extends BaseAdminAPIController
         ]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(ManualBulkActionRequest $request): JsonResponse
     {
-        $manualBulkAction = $this->bulkActionManager
-            ->strategy($request->action)
-            ->validate($request)
-            ->action($request)
+        $manualBulkAction = resolve(ManualBulkActionManager::class, ['actionName' => $request->action])
+            ->action(ManualBulkActionEnum::fromName($request->action), $request->validated())
         ;
 
         return $this->response->success([

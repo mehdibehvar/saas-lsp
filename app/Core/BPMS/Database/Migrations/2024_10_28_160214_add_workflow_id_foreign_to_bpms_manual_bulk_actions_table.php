@@ -25,15 +25,7 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        Schema::table('bpms_workflow_exports', static function (Blueprint $table): void {
-            $table->dropForeign(['user_id']);
-            $table->dropForeign(['workflow_id']);
-        });
-
-        Schema::rename('bpms_workflow_exports', 'bpms_manual_bulk_actions');
-
         Schema::table('bpms_manual_bulk_actions', static function (Blueprint $table): void {
-            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
             $table->foreign('workflow_id')->on('bpms_workflows')->references('id')->onDelete('cascade');
         });
     }
@@ -44,15 +36,7 @@ return new class() extends Migration {
     public function down(): void
     {
         Schema::table('bpms_manual_bulk_actions', static function (Blueprint $table): void {
-            $table->dropForeign(['user_id']);
             $table->dropForeign(['workflow_id']);
-        });
-
-        Schema::rename('bpms_manual_bulk_actions', 'bpms_workflow_exports');
-
-        Schema::table('bpms_workflow_exports', static function (Blueprint $table): void {
-            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
-            $table->foreign('workflow_id')->on('bpms_workflows')->references('id')->onDelete('cascade');
         });
     }
 };

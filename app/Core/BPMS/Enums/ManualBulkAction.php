@@ -34,7 +34,7 @@ enum ManualBulkAction: int
         };
     }
 
-    public static function fromName(string $name): self
+    public static function fromName(string $name): ?self
     {
         foreach (self::cases() as $case) {
             if ($name === $case->name) {
@@ -42,14 +42,11 @@ enum ManualBulkAction: int
             }
         }
 
-        throw new \ValueError("{$name} is not a valid backing value for enum " . self::class);
+        return null;
     }
 
-    public function getStrategy(): string
+    public static function toString(): string
     {
-        return str($this->name)
-            ->prepend('App\Core\BPMS\Services\ManualBulkAction\Strategies\\')
-            ->value()
-        ;
+        return implode(',', data_get(self::cases(), '*.name'));
     }
 }

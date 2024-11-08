@@ -15,7 +15,6 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Core\BPMS\Enums\ManualBulkAction;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -26,8 +25,8 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        Schema::table('bpms_manual_bulk_actions', static function (Blueprint $table): void {
-            $table->tinyInteger('action')->after('id')->default(ManualBulkAction::ExportExcel->value);
+        Schema::table('bpms_workflow_exports', static function (Blueprint $table): void {
+            $table->dropForeign(['user_id']);
         });
     }
 
@@ -36,8 +35,8 @@ return new class() extends Migration {
      */
     public function down(): void
     {
-        Schema::table('bpms_manual_bulk_actions', static function (Blueprint $table): void {
-            $table->dropColumn('action');
+        Schema::table('bpms_workflow_exports', static function (Blueprint $table): void {
+            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
         });
     }
 };

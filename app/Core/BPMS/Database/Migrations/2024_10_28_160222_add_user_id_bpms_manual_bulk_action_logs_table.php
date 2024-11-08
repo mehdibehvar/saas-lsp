@@ -25,17 +25,8 @@ return new class() extends Migration {
      */
     public function up(): void
     {
-        Schema::table('bpms_workflow_export_logs', static function (Blueprint $table): void {
-            $table->dropForeign(['user_id']);
-            $table->dropForeign(['workflow_export_id']);
-            $table->renameColumn('workflow_export_id', 'manual_bulk_action_id');
-        });
-
-        Schema::rename('bpms_workflow_export_logs', 'bpms_manual_bulk_action_logs');
-
         Schema::table('bpms_manual_bulk_action_logs', static function (Blueprint $table): void {
             $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
-            $table->foreign('manual_bulk_action_id')->on('bpms_manual_bulk_actions')->references('id')->onDelete('cascade');
         });
     }
 
@@ -46,15 +37,6 @@ return new class() extends Migration {
     {
         Schema::table('bpms_manual_bulk_action_logs', static function (Blueprint $table): void {
             $table->dropForeign(['user_id']);
-            $table->dropForeign(['manual_bulk_action_id']);
-            $table->renameColumn('manual_bulk_action_id', 'workflow_export_id');
-        });
-
-        Schema::rename('bpms_manual_bulk_action_logs', 'bpms_workflow_export_logs');
-
-        Schema::table('bpms_workflow_export_logs', static function (Blueprint $table): void {
-            $table->foreign('user_id')->on('users')->references('id')->onDelete('cascade');
-            $table->foreign('workflow_export_id')->on('bpms_workflow_export_logs')->references('id')->onDelete('cascade');
         });
     }
 };

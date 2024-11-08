@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -42,11 +42,20 @@ class WorkflowExportExcelJob implements ShouldQueue
 
     public function handle(): void
     {
+        $filters = $this->manualBulkAction->filters;
         $query = resolve(TaskRepository::class)
             ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, [
-                'dto' => ManualBulkActionDTO::fromArray($this->manualBulkAction->filters),
-            ]))
-        ;
+                'dto' => new ManualBulkActionDTO(
+                    workflowId: (int) $filters['workflow_id'],
+                    statesId: $filters['states_id'],
+                    column: $filters['column'] ?? [],
+                    entitiesType: $filters['entities_type'],
+                    entitiesId: $filters['entities_id'],
+                    ownersId: $filters['owners_id'] ?? [],
+                    followupStartDate: $filters['followup_start_date'],
+                    followupEndDate: $filters['followup_end_date'],
+                ),
+            ]));
 
         $data = [];
         $query->chunk(100, static function ($tasks) use (&$data): void {
@@ -58,13 +67,11 @@ class WorkflowExportExcelJob implements ShouldQueue
         (new WorkflowExportExcel())
             ->setColumns($this->manualBulkAction->filters['column'])
             ->setCollection($data)
-            ->store($this->manualBulkAction->filePath, 'public')
-        ;
+            ->store($this->manualBulkAction->filePath, 'public');
 
         $disableDownloadHour = config('workflow.workflow_export_disable_download_hour');
 
         WorkflowExportExcelDeleteJob::dispatch($this->manualBulkAction)
-            ->delay($this->manualBulkAction->created_at->addHours($disableDownloadHour))
-        ;
+            ->delay($this->manualBulkAction->created_at->addHours($disableDownloadHour));
     }
 }

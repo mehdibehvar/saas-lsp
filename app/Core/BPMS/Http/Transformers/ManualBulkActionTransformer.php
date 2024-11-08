@@ -45,8 +45,19 @@ class ManualBulkActionTransformer extends BaseResourceTransformer
             'created_at'       => verta($this->created_at)->format('%d %B %Y ساعت H:i'),
             'show_download'    => ManualBulkAction::ExportExcel === $this->action,
             'disable_download' => !$filePathExist || $disableDownload,
-            'tooltip'          => (!$filePathExist && !$disableDownload) ?
-                'در حال ایجاد فایل اکسل' : (!$filePathExist || $disableDownload ? 'منقضی شده' : "{$diff} تا منقضی شدن"),
+            'tooltip'          => $this->getTooltip($filePathExist, $disableDownload, $diff),
         ];
+    }
+
+    private function getTooltip(bool $filePathExist, bool $disableDownload, string $diff): string
+    {
+        if (! $filePathExist && ! $disableDownload) {
+            return 'در حال ایجاد فایل اکسل';
+        }
+        if (! $filePathExist || $disableDownload) {
+            return 'منقضی شده';
+        }
+
+        return "{$diff} تا منقضی شدن";
     }
 }
