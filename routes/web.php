@@ -87,8 +87,3 @@ Route::get('/crm-manual-task-distribution', static function () {
 });
 
 Route::view('/ui/monitoring', 'ui.monitoring.index')->name('ui.monitoring');
-
-Route::get('/test', static function () {
-    $entity = \App\Modules\LMS\Product\Entities\Product::find(120);
-    return \App\Core\Media\Utilities\MediaTransformUtility::handle($entity, \App\Core\Media\Enums\MediaCollectionEnum::BANNER, \App\Core\Media\Enums\MediaTransformTypeEnum::IMAGE);
-});
