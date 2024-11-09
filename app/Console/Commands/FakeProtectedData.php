@@ -101,12 +101,14 @@ class FakeProtectedData extends Command
                     try {
                         $this->processModelFields($data, $table, $tableUniques, $protectedFields);
                         $data->save();
+                       echo '-';
                     } catch (\Throwable $exception) {
                         Log::error($exception->getMessage(), compact('exception'));
 
                         continue;
                     }
                 }
+                $this->info('');
             }
         );
     }
