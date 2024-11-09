@@ -13,12 +13,17 @@ return new class extends Migration
      */
     public function up()
     {
-        $quiz = \App\Core\Quiz\Entities\Quiz::query()
+        $quiz = \Illuminate\Support\Facades\DB::table('quiz_quizzes')
             ->where('entity_type', '!=', 'lms_product_items')
+            ->whereNull('deleted_at')
             ->first();
         if ($quiz) {
-            $quiz->questions()->forceDelete();
-            $quiz->forceDelete();
+            \Illuminate\Support\Facades\DB::table('quiz_questions')
+                ->where('quiz_id', $quiz->id)
+                ->delete();
+            \Illuminate\Support\Facades\DB::table('quiz_quizzes')
+                ->where('id', $quiz->id)
+                ->delete();
         }
 
         Schema::table('quiz_quizzes', function (Blueprint $table) {

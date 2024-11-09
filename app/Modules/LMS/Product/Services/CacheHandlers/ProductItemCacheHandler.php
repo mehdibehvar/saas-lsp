@@ -38,7 +38,7 @@ class ProductItemCacheHandler
         $morphClass = (new ProductItem())->getMorphClass();
         return match (true) {
             $class === Quiz::class => (int) $relatedModel->product_item_id,
-            $class === Question::class && $relatedModel->quiz->entity_type === $morphClass => (int) $relatedModel->quiz->product_item_id,
+            $class === Question::class => (int) $relatedModel->quiz->product_item_id,
             $class === MediaLibrary::class && $relatedModel->model_type === $morphClass => (int) $relatedModel->model_id,
             $class === ProductItem::class => (int) $relatedModel->parent_id,
             $class === Review::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,

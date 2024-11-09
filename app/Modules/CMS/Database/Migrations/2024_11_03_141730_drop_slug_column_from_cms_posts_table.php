@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::table('cms_posts', function (Blueprint $table) {
             $table->dropUnique(['slug']);
-            $table->uniqueSoftDeleteBy(['slug']);
         });
     }
 
@@ -27,7 +26,6 @@ return new class extends Migration
     public function down()
     {
         Schema::table('cms_posts', function (Blueprint $table) {
-            $table->dropUniqueSoftDeleteBy(['slug']);
             $table->unique(['slug']);
         });
     }

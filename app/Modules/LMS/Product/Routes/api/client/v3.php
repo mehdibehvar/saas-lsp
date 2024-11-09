@@ -31,13 +31,12 @@ Route::prefix('product-type')->name('product-type.')->group(static function (): 
 Route::prefix('product')->name('product.')->group(static function (): void {
     Route::get('/', [ProductController::class, 'index'])->name('index');
     Route::get('/simple', [ProductController::class, 'simpleIndex'])->name('index');
-    Route::get('/{slug}', [ProductController::class, 'show'])->name('show');
+    Route::get('/{slug}/{field?}', [ProductController::class, 'show'])->name('show');
     Route::get('/key-val-list/{filed}', [ProductController::class, 'keyValList'])->name('keyValList');
 });
 Route::prefix('product-item')->name('product-item.')->group(static function (): void {
     Route::get('/', [ProductItemController::class, 'index'])->name('index');
     Route::get('/simple', [ProductItemController::class, 'simpleIndex'])->name('index');
-    Route::get('/{id}', [ProductItemController::class, 'show'])->name('show');
     Route::get('/{id}/navigate', [ProductItemController::class, 'navigate'])->name('navigate')->middleware('auth:api');
     Route::get('/{id}/{field?}', [ProductItemController::class, 'show'])->name('show');
 });

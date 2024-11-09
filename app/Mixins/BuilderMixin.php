@@ -2,7 +2,7 @@
 
 namespace App\Mixins;
 
-class Builder
+class BuilderMixin
 {
     // issue: https://github.com/laravel/framework/pull/39210
     // solution: https://github.com/Sy-Dante/laravel-eloquent-with-not-overwritten

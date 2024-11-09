@@ -148,7 +148,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function loadMacro(): void
     {
-        Builder::mixin(new \App\Mixins\Builder());
-        Blueprint::mixin(new \App\Mixins\Blueprint());
+        Builder::mixin(new \App\Mixins\BuilderMixin());
+        Blueprint::mixin(new \App\Mixins\BlueprintMixin());
     }
 }

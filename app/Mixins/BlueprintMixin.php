@@ -2,7 +2,7 @@
 
 namespace App\Mixins;
 
-class Blueprint
+class BlueprintMixin
 {
     public function uniqueSoftDeleteBy()
     {
