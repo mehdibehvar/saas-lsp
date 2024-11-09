@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Entities;
 
+use App\Core\Media\Database\Factories\FileFactory;
+use App\Core\Media\Database\Factories\MediaFactory;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Models\BaseModel;
@@ -37,6 +39,11 @@ class File extends BaseModel implements HasCoreMedia
         return $this->morphTo('entity');
     }
 
+
+    protected static function newFactory(): FileFactory
+    {
+        return FileFactory::new();
+    }
 //    public function getModuleName(): string
 //    {
 //        return 'media';

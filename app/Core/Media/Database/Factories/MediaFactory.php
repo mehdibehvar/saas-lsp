@@ -17,12 +17,13 @@ class MediaFactory extends Factory
         $file = File::factory()->create();
 
         return [
-            'model_type' => get_class($file),
+            'model_type' => $file->getMorphClass(),
             'model_id' => $file->id,
             'title' => $this->faker->word(),
             'uuid' => $this->faker->uuid(),
             'name' => $this->faker->word(),
-            'original_name' => $this->faker->word(),
+            'file_name' => $this->faker->word(),
+//            'original_name' => $this->faker->word(),
             'path' => parse_url($this->faker->imageUrl(), PHP_URL_PATH),
             'collection_name' => $this->faker->randomElement(MediaCollectionEnum::getValues()),
             'size' => $this->faker->numberBetween(1024,51200),
@@ -37,6 +38,7 @@ class MediaFactory extends Factory
                 'duration' => 0,
             ],
             'responsive_images' => [],
+            'generated_conversions' => [],
             'order_column' => 1,
             'user_id' => User::factory()
         ];

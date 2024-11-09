@@ -10,13 +10,13 @@ use Tests\RefreshDatabase;
 
 class ShowMediaAPITest extends APITestBase implements APITestInterface
 {
-    use RefreshDatabase;
+//    use RefreshDatabase;
 
-    private readonly MediaEntityContract $mediaEntity;
+    private readonly MediaEntityContract $media;
 
     public function ArrangeData(): self
     {
-        $this->mediaEntity = MediaLibrary::factory()->create();
+        $this->media = MediaLibrary::factory()->create();
         return $this;
     }
 
@@ -24,10 +24,9 @@ class ShowMediaAPITest extends APITestBase implements APITestInterface
     {
         self::ArrangeData();
 
-        dd($this->mediaEntity);
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute(78530));
+            ->getJson($this->getRoute($this->media->uuid));
 
         // Assert
         $response->assertStatus(200);
@@ -65,8 +64,8 @@ class ShowMediaAPITest extends APITestBase implements APITestInterface
         return $this;
     }
 
-    private function getRoute(int $id): string
+    private function getRoute(string $uuid): string
     {
-        return route('cms.api.client.v3.post.show', ['id' => $id]);
+        return route('core.media.api.client.v3.media.show', ['uuid' => $uuid]);
     }
 }
