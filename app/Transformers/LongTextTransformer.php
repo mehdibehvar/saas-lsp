@@ -32,8 +32,16 @@ class LongTextTransformer extends BaseTransformer
 
         preg_match_all("/\n|<\\/br>/u", $model, $matches);
         $lineCount = \count($matches[0]) + 1;
-        $toc = new TOC();
-        $toc = $toc->generate(do_shortcode($model));
+        $toc       = new TOC();
+
+        if ('many' === $this->transformType) {
+            return [
+                'short'      => $short,
+                'lines'      => $lineCount,
+                'words'      => $wordCount,
+                'read_times' => ceil($wordCount / 200),
+            ];
+        }
 
         return [
             'short'      => $short,
@@ -41,7 +49,7 @@ class LongTextTransformer extends BaseTransformer
             'lines'      => $lineCount,
             'words'      => $wordCount,
             'read_times' => ceil($wordCount / 200),
-            'toc_menus'  => $toc,
+            'toc_menus'  => $toc->generate(do_shortcode($model)),
         ];
     }
 }

@@ -47,11 +47,7 @@ trait HasTerm
     public function getMainCategoryAttribute(): ?Term
     {
         if (!\array_key_exists('mainCategory', $this->relations)) {
-            $this->load([
-                'mainCategory' => static function ($query): void {
-                    $query->wherePivot('is_main', '=', true);
-                },
-            ]);
+            $this->load('mainCategory');
         }
 
         return $this->getRelation('mainCategory')->first() ?? null;

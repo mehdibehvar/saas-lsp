@@ -39,6 +39,7 @@ class PostController extends BaseClientAPIController
     public function index(Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+        $this->repository->with(['media', 'user.media']);
 
         $collection = $this->repository->paginate($request->get('per_page'));
 
