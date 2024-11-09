@@ -4,6 +4,7 @@ namespace App\Core\Media\Tests\Feature\API\V3\Client;
 
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Tests\Traits\MediaAssertionsTrait;
 use Tests\APITestBase;
 use Tests\APITestInterface;
 use Tests\RefreshDatabase;
@@ -11,6 +12,7 @@ use Tests\RefreshDatabase;
 class ShowMediaAPITest extends APITestBase implements APITestInterface
 {
 //    use RefreshDatabase;
+    use MediaAssertionsTrait;
 
     private readonly MediaEntityContract $media;
 
@@ -23,6 +25,7 @@ class ShowMediaAPITest extends APITestBase implements APITestInterface
     public function testHappyCases(): self
     {
         self::ArrangeData();
+        $mediaData = $this->prepareMediaData($this->media);
 
         // Act
         $response = $this->actingAsGuess()
@@ -30,6 +33,10 @@ class ShowMediaAPITest extends APITestBase implements APITestInterface
 
         // Assert
         $response->assertStatus(200);
+        $response->assertJson([
+            'status' => true,
+            'result' => $mediaData,
+        ]);
 
         return $this;
     }
