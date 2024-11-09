@@ -50,7 +50,7 @@ const handleUpdateListTitle = (item) => {
   emit('updateListTitle', item);
 };
 const openChangeTitleModal = (item) => {
-  currentTitle.value = item.title ? item.title : item.original_name;
+  currentTitle.value = item.title ? item.title : item.name;
   showModal.value = true;
   currentItem.value = item;
 };
@@ -113,7 +113,7 @@ watch(props.attachments, (newValue, oldValue) => {
             </template>
             <div class="list-col flex-grow-1 me-2">
               <span title="(۲۰ اسفند ۱۴۰۲)">{{
-                item.title ? item.title : item.original_name
+                item.title ? item.title : item.name
               }}</span>
               <div class="options ha-show">
                 <span
@@ -172,7 +172,7 @@ watch(props.attachments, (newValue, oldValue) => {
               </template>
               <div class="list-col flex-grow-1 me-2">
                 <span title="(۲۰ اسفند ۱۴۰۲)">{{
-                  item.title ? item.title : item.original_name
+                  item.title ? item.title : item.name
                 }}</span>
                 <span class="subtitle ltr me-auto"> {{ item.size }}</span>
               </div>

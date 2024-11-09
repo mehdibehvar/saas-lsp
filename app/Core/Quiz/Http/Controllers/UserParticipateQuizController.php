@@ -8,6 +8,7 @@ use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
+use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\Quiz\Validators\UserParticipateQuizValidator;
 use Illuminate\Http\Request;
@@ -18,7 +19,14 @@ class UserParticipateQuizController
     public function store(Quiz $quiz, Request $request)
     {
         $validator = UserParticipateQuizValidator::validateOrFail($request->all());
-        $answersheet = Answersheet::init($quiz);
+        $answersheet = Answersheet::query()
+            ->updateOrCreate([
+                'quiz_id' => $quiz->id,
+                'user_id' => Auth::id(),
+            ], [
+                'status' => AnswersheetStatus::Inprogress,
+                'ends_at' => now(),
+            ]);
 
         $answers = $validator->get('answers');
         $questions = $quiz->questions;

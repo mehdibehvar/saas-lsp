@@ -50,8 +50,7 @@
     .Vue-Toastification__container.top-right .Vue-Toastification__toast--rtl,
     .Vue-Toastification__container.bottom-right
       .Vue-Toastification__toast--rtl {
-      margin-left: unset;
-      margin-right: auto;
+      margin-right: 0;
     }
   }
   .Vue-Toastification__container.top-center,

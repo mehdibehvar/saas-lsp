@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -44,7 +44,7 @@ class CustomRequestValidator
             'mobile',
             static function ($attribute, $value) {
                 try {
-                    $mobile = (string) $value;
+                    $mobile = StringUtility::transformMobile((string) $value);
                 } catch (\Throwable $exception) {
                     return false;
                 }

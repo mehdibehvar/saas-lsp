@@ -101,7 +101,7 @@ class AnswersheetController
         $data = $validator->only(['note']);
         $answersheet = Answersheet::query()->findOrFail($id);
 
-        resolve(AnswersheetService::class)->update($answersheet, Auth::user(), note: $data['note']);
+        resolve(AnswersheetService::class)->correction($answersheet, Auth::user(), $data['note']);
 
         return JsonResponse::success('پاسخ نامه مورد نظر بروزرسانی شد.', ['backUrl' => route('core.quiz.answersheet.next', $answersheet->quiz_id)]);
     }

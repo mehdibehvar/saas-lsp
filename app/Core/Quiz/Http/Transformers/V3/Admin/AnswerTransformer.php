@@ -1,59 +1,36 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Quiz\Http\Transformers\V3\Admin;
 
-use App\Transformers\BaseTransformer;
-use League\Fractal\Resource\Collection;
-use League\Fractal\Resource\Item;
 use App\Core\Quiz\Entities\Answer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\QuestionTransformer;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\QuizTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\AnswersheetTransformer;
-use App\Core\Quiz\Http\Transformers\V3\Admin\AnswerLogTransformer;
+use App\Transformers\BaseTransformer;
+use League\Fractal\Resource\Item;
 
 class AnswerTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'question',
-		'user',
-		'quiz',
-		'answersheet',
-		'logs',
-	];
-
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'user_id',
-		'quiz_id',
-		'answersheet_id',
-		'question_id',
-		'answer',
-		'status',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'user_id',
-		'quiz_id',
-		'answersheet_id',
-		'question_id',
-		'answer',
-		'status',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'user_id',
-		'quiz_id',
-		'answersheet_id',
-		'question_id',
-		'answer',
-		'status',
-	];*/
+        'question',
+        'user',
+        'quiz',
+        'answersheet',
+        'logs',
+    ];
 
     public function includeQuestion(Answer $answer): Item
     {
@@ -61,29 +38,25 @@ class AnswerTransformer extends BaseTransformer
 
         return $this->item($question, new QuestionTransformer($this->request), 'question');
     }
-    public function includeUser(Answer $answer): Item
+
+    public function includeUser(Answer $answer): Item
     {
         $user = $answer->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
     }
-    public function includeQuiz(Answer $answer): Item
+
+    public function includeQuiz(Answer $answer): Item
     {
         $quiz = $answer->quiz;
 
         return $this->item($quiz, new QuizTransformer($this->request), 'quiz');
     }
-    public function includeAnswersheet(Answer $answer): Item
+
+    public function includeAnswersheet(Answer $answer): Item
     {
         $answersheet = $answer->answersheet;
 
         return $this->item($answersheet, new AnswersheetTransformer($this->request), 'answersheet');
     }
-    public function includeLogs(Answer $answer): Collection
-    {
-        $logs = $answer->logs;
-
-        return $this->collection($logs, new AnswerLogTransformer($this->request), 'logs');
-    }
-
 }

@@ -2,11 +2,15 @@
 
 namespace App\Modules\Gamification\Badge\Entities;
 
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\HR\Shared\Entities\Position;
 use App\Models\BaseModel;
 use App\Core\Attachment\Traits\HasAttachment;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Modules\Gamification\Badge\Database\Factories\BadgeFactory;
 use Illuminate\Support\Carbon;
@@ -58,4 +62,10 @@ class Badge extends BaseModel implements HasCoreMedia
             ->get(['name_en', 'name_fa', 'id'])->toArray();
     }
 
+    public function icon(): Attribute
+    {
+        return Attribute::make(
+            get: fn() => MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE)
+        );
+    }
 }

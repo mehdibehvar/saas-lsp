@@ -147,7 +147,7 @@ class Formatter extends Command
     {
         $result = explode("\n", trim($output));
 
-        return (int) substr(trim($result[8]), -1) !== 0;
+        return isset($result[8]) && (int) substr(trim($result[8]), -1) !== 0;
     }
 
     private function retryProcess(string $fileOrDirectory, string $commandTemplate): ?string

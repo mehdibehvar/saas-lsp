@@ -25,7 +25,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::table('survey_items', function (Blueprint $table) {
-            $table->tinyInteger('ord')->nullable(false)->default(0)->change();
+            $table->smallInteger('ord')->nullable(false)->default(0)->change();
         });
     }
 };

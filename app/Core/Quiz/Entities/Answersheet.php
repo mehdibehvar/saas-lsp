@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Quiz\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Database\Factories\AnswersheetFactory;
 use App\Core\Quiz\Enums\AnswersheetStatus;
-use App\Core\Quiz\Enums\AnswerStatus;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use Carbon\Carbon;
@@ -30,7 +30,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -55,6 +54,7 @@ class Answersheet extends BaseModel implements HasCoreMedia
     use HasFactory;
     use InteractsWithCoreMedia;
     use SoftDeletes;
+    use HasAttachment;
 
     protected $table = 'quiz_answersheets';
 
@@ -75,55 +75,9 @@ class Answersheet extends BaseModel implements HasCoreMedia
         'duration',
     ];
 
-    public static function init(Quiz $quiz): self
+    protected static function newFactory()
     {
-        return self::query()
-            ->updateOrCreate([
-                'quiz_id' => $quiz->id,
-                'user_id' => Auth::id(),
-            ], [
-                'status'  => AnswersheetStatus::Inprogress,
-                'ends_at' => now(),
-            ])
-        ;
-    }
-
-    public function setStatusAfterCorrection(): void
-    {
-        if ($this->quiz->is_wrapper) {
-            $this->status = AnswersheetStatus::Survey;
-
-            return;
-        }
-        // most reload answers
-        $answers = $this->answers()->with('question')
-            ->where('status', '!=', AnswerStatus::Survey->value)
-            ->get()
-        ;
-
-        // If there is an answer that has not yet been corrected
-        if ($answers->where('status', '=', AnswerStatus::Pending->value)->first()) {
-            $this->status = AnswersheetStatus::AwaitingCorrection;
-
-            return;
-        }
-
-        $passingPercent = $this->quiz->passing_percent;
-        $sumEarnPercent = 0;
-
-        /** @var Answer $answer */
-        foreach ($answers as $answer) {
-            $sumEarnPercent += $answer->getEarnPercent();
-        }
-        $earnPercent = $sumEarnPercent / $answers->count();
-
-        if ($earnPercent >= $passingPercent) {
-            $this->status = AnswersheetStatus::Passed;
-
-            return;
-        }
-
-        $this->status = AnswersheetStatus::Failed;
+        return AnswersheetFactory::new();
     }
 
     public function user(): BelongsTo
@@ -175,10 +129,5 @@ class Answersheet extends BaseModel implements HasCoreMedia
     public function scopeGetWithRowNumber($query)
     {
         return $query->addSelect(['*', DB::raw('1+(SELECT count(*) from quiz_answersheets a WHERE a.point > quiz_answersheets.point and a.quiz_id = quiz_answersheets.quiz_id) as ranking')]);
-    }
-
-    protected static function newFactory()
-    {
-        return AnswersheetFactory::new();
     }
 }

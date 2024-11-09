@@ -24,6 +24,7 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Bank\Entities\BankAccount;
 use App\Core\BPMS\Traits\HasTask;
 use App\Core\General\Utilities\Lang;
+use App\Core\General\Utilities\StringUtility;
 use App\Core\Location\Entities\Address;
 use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
@@ -71,7 +72,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\Str;
@@ -184,13 +184,13 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
     public static function new(array $data): self
     {
         $user                = new self();
-        $user->mobile        = $data['mobile']               ?? null;
+        $user->mobile        = !empty($data['mobile']) ? StringUtility::transformMobile((string) $data['mobile']) : null;
         $user->email         = $data['email']                 ?? null;
         $user->national_code = $data['national_code'] ?? null;
         $user->username      = $data['username']           ?? null;
         $user->display_name  = $data['name']           ?? ($data['display_name'] ?? $data['real_name'] ?? null);
         $user->real_name     = $data['real_name']         ?? ($data['name'] ?? $data['display_name'] ?? null);
-        $user->password      = $data['password'] ?? null;
+        $user->password      = $data['password']           ?? null;
         $user->created_at    = now();
         $user->updated_at    = now();
 
@@ -691,7 +691,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
         $month              = $createdAtInPersian->format('%B');
         $year               = Lang::toPersian($createdAtInPersian->format('%Y'));
 
-        return sprintf('%s %s %s', $day, $month, $year);
+        return \sprintf('%s %s %s', $day, $month, $year);
     }
 
     public function addMeta($key, $value): void

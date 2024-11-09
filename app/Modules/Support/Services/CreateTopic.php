@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\Support\Services;
 
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Support\DTOs\TopicDTO;
 use App\Modules\Support\Entities\Topic;
 use App\Modules\Support\Mappers\TopicMapper;
@@ -27,7 +29,8 @@ class CreateTopic
     private static array $eventHandlers;
 
     public function __construct(
-        private readonly Dispatcher $dispatcher
+        private readonly Dispatcher $dispatcher,
+        private readonly MediaService $mediaService
     ) {
     }
 
@@ -40,6 +43,15 @@ class CreateTopic
     {
         $topic = TopicMapper::entityMap(new Topic(), $topicData);
         $topic->save();
+
+        if ($topicData->uniqueId) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $topicData->uniqueId,
+                entityId: $topic->id,
+                entityType: $topic->getMorphClass(),
+            ));
+        }
+
 
         foreach (self::$eventHandlers as $eventHandler) {
             $this->dispatcher->dispatch(

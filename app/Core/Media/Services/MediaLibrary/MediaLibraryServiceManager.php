@@ -24,6 +24,7 @@ use App\Core\Media\DTOs\AddFileToModelFromUrlDTO;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\DTOs\ClearAllMediaDTO;
 use App\Core\Media\DTOs\ClearMediaCollectionDTO;
+use App\Core\Media\DTOs\CopyMediaToModelDTO;
 use App\Core\Media\DTOs\LoadAllMediaDTO;
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\MediaValueObjectCollectionResponseDTO;
@@ -58,6 +59,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class MediaLibraryServiceManager implements MediaService
@@ -411,8 +413,25 @@ class MediaLibraryServiceManager implements MediaService
     {
         $media = $this->getMediaByUUID($uuid);
         $filePath = $media->getPath();
-        Storage::disk(config('media-library.disk_name'))->delete($filePath);
+        if (!MediaLibrary::query()->where('path', $media->path)->whereNot('id', $media->id)->exists()) {
+            Storage::disk(config('media-library.disk_name'))->delete($filePath);
+        }
         $media->delete();
+    }
+
+    /**
+     * Copy media by uuid.
+     */
+    public function copy(CopyMediaToModelDTO $DTO): void
+    {
+        $media = $this->getMediaByUUID($DTO->getUUID());
+        $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
+
+        $clonedMedia = $media->replicate();
+        $clonedMedia->model_type = $realModel->getMorphClass();
+        $clonedMedia->model_id = $realModel->id;
+        $clonedMedia->uuid = (string) Str::uuid();
+        $clonedMedia->save();
     }
 
     /**
@@ -482,7 +501,7 @@ class MediaLibraryServiceManager implements MediaService
                 'title' => html_anti_xss($DTO->getTitle()),
                 'key_name' => html_anti_xss($DTO->getKeyName()),
                 'status' => $DTO->getStatus()->value,
-                'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
+//                'original_name' => html_anti_xss($DTO->getFile()->getClientOriginalName()),
                 'path' => $media->getPath(),
                 'user_id' => Auth::id(),
             ]);
@@ -499,7 +518,7 @@ class MediaLibraryServiceManager implements MediaService
         $media = null;
         $collectionName = $attachment->getCollectionName();
         if ($attachment->getUrl()) {
-            $originalName = MediaFile::getMediaOriginalNameFromUrl($attachment->getUrl());
+//            $originalName = MediaFile::getMediaOriginalNameFromUrl($attachment->getUrl());
             if (!$collectionName) {
                 $mimeType = MimeTypeManager::getMimeType($attachment->getUrl());
                 $collectionName = MimeTypeManager::getDefaultMediaCollection($mimeType);
@@ -523,7 +542,7 @@ class MediaLibraryServiceManager implements MediaService
                 'stream_service' => $attachment->getStreamService(),
                 'status' => $attachment->getStatus(),
                 'user_id' => $userId,
-                'original_name' => $originalName,
+//                'original_name' => $originalName,
                 'path' => $media->getPath(),
             ]);
 

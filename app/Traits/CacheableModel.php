@@ -132,6 +132,10 @@ trait CacheableModel
         $expectedType      = self::$cacheKey[$key]['cast'];
         $validatorFunction = $this->getValidatorFunction($expectedType);
 
+        if ($expectedType === 'float' && $val === 0) {
+            return;
+        }
+
         if (!$validatorFunction($val)) {
             $actualType = \gettype($val);
 

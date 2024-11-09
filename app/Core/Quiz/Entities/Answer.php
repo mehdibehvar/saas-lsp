@@ -61,8 +61,8 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
         'show_answer'
     ];
 
-    private const MIN_PERCENT_CORRECT = 80;
-    private const MIN_PERCENT_SEMI_CORRECT = 40;
+    public const MIN_PERCENT_CORRECT = 80;
+    public const MIN_PERCENT_SEMI_CORRECT = 40;
 
     public static function reactionOptions(): array
     {
@@ -81,52 +81,6 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
     protected static function newFactory()
     {
         return AnswerFactory::new();
-    }
-
-    public function setStatusAfterCorrection($point = null): void
-    {
-        if ($this->question->type->isMultiChoice()) {
-            $this->status = $this->question->isAnswerCorrect($this->answer) ?
-                AnswerStatus::Correct : AnswerStatus::Incorrect;
-
-            return;
-        }
-
-        if (!is_null($point) && $this->question->type->needToBeCorrection()) {
-            $earnPercent = $point > 0 ? ($point * 100) / $this->question->max_point : 0;
-
-            if ($earnPercent >= $this::MIN_PERCENT_CORRECT) {
-                $this->status = AnswerStatus::Correct;
-            } elseif ($earnPercent >= $this::MIN_PERCENT_SEMI_CORRECT) {
-                $this->status = AnswerStatus::SemiCorrect;
-            } else {
-                $this->status = AnswerStatus::Incorrect;
-            }
-
-            return;
-        }
-
-        $this->status = AnswerStatus::Survey;
-    }
-
-    public function getEarnPercent(): int|float
-    {
-        // If point zero or null
-        if (!$this->point) {
-            return 0;
-        }
-
-        return ($this->point * 100) / $this->question->max_point;
-    }
-
-    public function normalizeAnswer()
-    {
-        $answer = $this->answer;
-        if (is_array($answer)) {
-            return implode(', ', $answer);
-        }
-
-        return $answer;
     }
 
     public function question(): BelongsTo
@@ -189,6 +143,10 @@ class Answer extends BaseModel implements ReactableInterface, HasCoreMedia
                     return [];
                 }
                 $answer = [];
+                $decodedValue = json_decode($value, true);
+                if (!is_array($decodedValue)) {
+                    return [];
+                }
                 foreach (json_decode($value, true) as $item) {
                     $answer[] = html_anti_xss($item);
                 }

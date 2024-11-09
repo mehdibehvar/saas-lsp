@@ -3,6 +3,11 @@
 namespace App\Modules\Marketing\Banner\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Modules\Marketing\Banner\Database\factories\BannerFactory;
 use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -24,9 +29,9 @@ use Illuminate\Support\Facades\Storage;
  * @property \Illuminate\Support\Carbon $created_at
  * @property \Illuminate\Support\Carbon $updated_at
  */
-class Banner extends BaseModel
+class Banner extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, HasAttachment;
+    use HasFactory, HasAttachment, InteractsWithCoreMedia;
 
     protected $table = 'marketing_banners';
 
@@ -54,5 +59,10 @@ class Banner extends BaseModel
     public function getImageDownloadLinkAttribute()
     {
         return Storage::url($this->attributes['image']);
+    }
+
+    public function getMainImageAttribute(): array
+    {
+        return MediaTransformUtility::handle($this, MediaCollectionEnum::IMAGE, MediaTransformTypeEnum::IMAGE);
     }
 }

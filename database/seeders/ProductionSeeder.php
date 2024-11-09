@@ -21,7 +21,6 @@ use App\Core\BI\Database\Seeders\BiDatabaseSeeder;
 use App\Core\BPMS\Database\Seeders\BPMSSettingsSeeder;
 use App\Core\CustomStatus\Database\Seeders\CustomStatusTableSeeder;
 use App\Core\Platform\Database\Seeders\MonitoringSettingsSeeder;
-use App\Core\Platform\Database\Seeders\ProjectSettingsSeeder;
 use App\Core\Platform\Database\Seeders\ServicesSettingsSeeder;
 use App\Core\Platform\Database\Seeders\SettingsTableSeeder;
 use App\Core\Platform\Database\Seeders\ThemesTableSeeder;
@@ -57,7 +56,6 @@ class ProductionSeeder extends Seeder
         $this->call([
             SettingSeeder::class,
             SettingsTableSeeder::class,
-            ProjectSettingsSeeder::class,
             EventsTableSeeder::class,
             EntitiesMapTableSeeder::class,
             BiDatabaseSeeder::class,

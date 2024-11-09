@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 
 use App\Core\User\Http\Controllers\API\V3\Client\AccessTokenController;
+use App\Core\User\Http\Controllers\API\V3\Client\AccountSetupController;
 use App\Core\User\Http\Controllers\API\V3\Client\AuthController;
 use App\Core\User\Http\Controllers\API\V3\Client\ResumeController;
 use App\Core\User\Http\Controllers\API\V3\Client\UserController;
@@ -30,7 +31,8 @@ Route::prefix('user')
     ->middleware(['auth:sanctum', 'throttle:20'])
     ->group(static function (): void {
         Route::get('/', [UserController::class, 'profile'])->name('profile');
-    });
+    })
+;
 
 Route::prefix('user-setting')
     ->name('user-setting.')
@@ -40,8 +42,10 @@ Route::prefix('user-setting')
         Route::get('/{id}', [UserSettingController::class, 'show'])->name('show');
         Route::patch('/{id}', [UserSettingController::class, 'signal'])
             ->name('signal')
-            ->middleware('auth:api');
-    });
+            ->middleware('auth:api')
+        ;
+    })
+;
 
 Route::prefix('user-request')
     ->name('user-request.')
@@ -51,8 +55,10 @@ Route::prefix('user-request')
         Route::get('/{id}', [UserRequestController::class, 'show'])->name('show');
         Route::patch('/{id}', [UserRequestController::class, 'signal'])
             ->name('signal')
-            ->middleware('auth:api');
-    });
+            ->middleware('auth:api')
+        ;
+    })
+;
 Route::prefix('resume')
     ->name('resume.')
     ->middleware('throttle:20')
@@ -61,14 +67,16 @@ Route::prefix('resume')
         Route::get('/{id}', [ResumeController::class, 'show'])->name('show');
         Route::patch('/{id}', [ResumeController::class, 'signal'])
             ->name('signal')
-            ->middleware('auth:api');
-    });
+            ->middleware('auth:api')
+        ;
+    })
+;
 
 Route::prefix('auth')
     ->middleware([
-                     StartSession::class,
-                     'throttle:15',
-                 ])
+        StartSession::class,
+        'throttle:15',
+    ])
     ->name('v3.auth.')
     ->group(static function (): void {
         Route::get('/setting', [AuthController::class, 'authSetting'])->name('setting-get');
@@ -83,25 +91,28 @@ Route::prefix('auth')
         Route::get('/auth', [AuthController::class, 'auth'])->name('auth-get');
         Route::post('/auth', [AuthController::class, 'auth'])->name('auth');
 
-        Route::put('/reset-password', [AuthController::class, 'resetPassword'])->name('resetPassword');
+        Route::put('/reset-password', [AccountSetupController::class, 'resetPassword'])->name('resetPassword');
 
         Route::middleware(['auth:sanctum', 'throttle:20'])
             ->group(static function (): void {
-                Route::put('/change-password', [AuthController::class, 'changePassword'])->name('changePassword');
+                Route::put('/change-password', [AccountSetupController::class, 'changePassword'])->name('changePassword');
                 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
-                Route::put('/onboarding', [AuthController::class, 'onboarding'])->name('onboarding');
-            });
+                Route::put('/onboarding', [AccountSetupController::class, 'onboarding'])->name('onboarding');
+            })
+        ;
 
-        Route::post('/check-exists', [AuthController::class, 'checkExists'])->name('checkExists');
-    });
+        Route::post('/check-exists', [AccountSetupController::class, 'checkExists'])->name('checkExists');
+    })
+;
 
 Route::prefix('user-last-activity-log')
     ->name('user-last-activity-log.')
     ->middleware(['auth:api', 'throttle:20'])
     ->group(static function (): void {
         Route::post('/', [UserLastActivityLogController::class, 'store'])->name('store');
-    });
+    })
+;
 
 Route::prefix('access-token')
     ->name('access-token.')

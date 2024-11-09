@@ -17,12 +17,15 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Entities;
 
+use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Casts\TaskPayload;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\SuccessProbability;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
@@ -99,10 +102,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @method static Builder relatedTask(?int $userId, ?string $mobile, ?string $email)
  */
-class Task extends BaseModel
+class Task extends BaseModel implements HasCoreMedia
 {
+    use InteractsWithCoreMedia;
     use HasFactory;
     use SoftDeletes;
+    use HasAttachment;
 
     public array $protectedFields = [
         'mobile',

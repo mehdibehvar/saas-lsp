@@ -18,6 +18,7 @@ class CreateBannerValidator extends EntityValidator
             'is_active' => 'required',
             'starts_at' => 'date',
             'ends_at' => 'date',
+            'unique_id' => 'string|size:32',
         ];
     }
 }

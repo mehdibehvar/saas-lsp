@@ -4,6 +4,7 @@ import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { toFaNumber } from '../app/number-formatters.js';
 import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
+import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -23,8 +24,11 @@ const CREATE_TASK_MOBILE_INPUT = '#create_task form input[name=mobile]';
 const CREATE_TASK_EMAIL_INPUT = '#create_task form input[name=email]';
 const CREATE_TASK_OWNER_INPUT = '#create_task form select[name=owner]';
 const CREATE_TASK_NAME_INPUT = '#create_task form input[name=full_name]';
-const CALL_CONFLICT_ROUTE =
-  '#create_task form input[name=validate_call_conflict_route]';
+const CREATE_TASK_ENTITY_INPUT = '#create_task form select.related_to';
+const CREATE_TASK_ENTITY_TYPE_INPUT = '#create_task form input[name=entity_type]';
+const CREATE_TASK_ENTITY_ID_INPUT = '#create_task form input[name=entity_id]';
+const TASK_ASSIGNMENT_ROUTE =
+  '#create_task form input[name=validate_task_assignment_route]';
 const BOARD_LIST_CARDS = '.board-list-cards .simplebar-content-wrapper';
 
 const initializeSelect2 = () => {
@@ -158,7 +162,9 @@ const initializeHandlers = () => {
       ',' +
       CREATE_TASK_EMAIL_INPUT +
       ',' +
-      CREATE_TASK_NAME_INPUT,
+      CREATE_TASK_NAME_INPUT +
+      ',' +
+      CREATE_TASK_ENTITY_INPUT,
     async function () {
       let form = $(CREATE_TASK_FORM);
       if (form.data('in-processing')) {
@@ -171,13 +177,17 @@ const initializeHandlers = () => {
         email = $(CREATE_TASK_EMAIL_INPUT).val(),
         owner = $(CREATE_TASK_OWNER_INPUT).val(),
         name = $(CREATE_TASK_NAME_INPUT).val(),
-        route = $(CALL_CONFLICT_ROUTE).val(),
+        route = $(TASK_ASSIGNMENT_ROUTE).val(),
+        entityType = $(CREATE_TASK_ENTITY_TYPE_INPUT).val(),
+        entityId = $(CREATE_TASK_ENTITY_ID_INPUT).val(),
         data = {
           user: user,
           mobile: mobile,
           email: email,
           owner: owner,
           full_name: name,
+          entity_type: entityType,
+          entity_id: entityId,
         };
 
       if (route === undefined) {
@@ -258,14 +268,12 @@ const reloadCurrentTask = (data) => {
 
 const taskAfterFailedAction = (data) => {
   const response = data.response;
-  data.tag
-    .find('#response-message')
-    .html(
-      '<div class="alert bg-danger" ' +
-        'style="line-height:34px">' +
-        (response.message.text ?? response.message) +
-        '</div>',
-    );
+  const form = data.tag;
+  form.find('.error-field').each(function () {
+    const errField = $(this);
+    errField.remove();
+  });
+  v3handleError(form, response);
 };
 
 window.reloadCurrentTask = reloadCurrentTask;
