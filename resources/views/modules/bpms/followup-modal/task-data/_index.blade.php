@@ -49,7 +49,7 @@
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">کاربر مربوطه</div>
                         <div class="flex-row p-0 align-items-center">
                             <img class="avatar" data-tooltip="{{ $task->username }}"
-                                 src="{{ $task->user?->avatar_image_url ?? Vite::asset(\App\Core\Media\Enums\MediaDefaultsEnum::USER->value) }}">
+                                 src="{{ $task->user?->avatar_image_url ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                             <span>{{ $task->username }}</span>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                                      style="width: 12px;margin-bottom: -8px;margin-left: -15px;z-index: 999;">
                             @endif
                             <img class="avatar" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
-                                 src="{{ $task->owner?->avatar_image_url ?? Vite::asset(\App\Core\Media\Enums\MediaDefaultsEnum::USER->value) }}">
+                                 src="{{ $task->owner?->avatar_image_url ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                             <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>
                         </div>
                     </div>
@@ -80,7 +80,7 @@
                                 <span>{{ $task->creator->display_name }}</span>
                             @else
                                 <img class="avatar" data-tooltip="{{ config('user.system_name') }}"
-                                     src="{{ Vite::asset(\App\Core\Media\Enums\MediaDefaultsEnum::USER->value) }}">
+                                     src="{{ \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                                 {{ config('user.system_name') }}
                             @endif
                         </div>

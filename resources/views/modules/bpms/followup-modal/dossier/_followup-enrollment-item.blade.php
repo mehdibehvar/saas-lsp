@@ -4,7 +4,7 @@
         <div class="scrollable">
             <div class="avatar-info xl me-0 ms-3">
                 <img class="avatar ms-2" data-tooltip="{{ $enrollment->user->display_name }}"
-                     src="{{ $enrollment->user?->avatar_image_url ?? Vite::asset(\App\Core\Media\Enums\MediaDefaultsEnum::USER->value) }}">
+                     src="{{ $enrollment->user?->avatar_image_url ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
             </div>
             <div class="list-col">
                 <span class="title">اقدامات کاربر</span>

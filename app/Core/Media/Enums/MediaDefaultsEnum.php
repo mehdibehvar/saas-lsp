@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Enums;
 
+use Illuminate\Support\Facades\Vite;
+
 enum MediaDefaultsEnum: string
 {
     case IMAGE1280x720 = 'resources/assets/img/defaults/default-rectangle.png';
@@ -40,4 +42,9 @@ enum MediaDefaultsEnum: string
     case OS_ANDROID = 'resources/assets/img/defaults/os/android.png';
     case OS_IOS = 'resources/assets/img/defaults/os/ios.png';
     case OS_UNKNOWN = 'resources/assets/img/defaults/os/unknown.png';
+
+    public function getViteUrl(): string
+    {
+        return Vite::asset($this->value);
+    }
 }
