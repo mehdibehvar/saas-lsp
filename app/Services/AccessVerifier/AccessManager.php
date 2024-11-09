@@ -26,8 +26,6 @@ use App\Services\AccessVerifier\Verifiers\Panel\GloballyRouteAccessor as PanelGl
 use App\Services\AccessVerifier\Verifiers\Panel\OfficialAccessVerifier;
 use App\Services\AccessVerifier\Verifiers\Panel\UserAccessVerifier;
 use App\Services\AccessVerifier\Verifiers\RequestMethodAccessor;
-use App\Services\AccessVerifier\Verifiers\UnverifiedEmailDenieder;
-use App\Services\AccessVerifier\Verifiers\UnverifiedMobileDenieder;
 use Illuminate\Http\Request;
 
 class AccessManager

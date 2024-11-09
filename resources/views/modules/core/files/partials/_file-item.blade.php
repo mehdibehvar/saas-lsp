@@ -10,9 +10,9 @@
         @endif
         <div class="list-col flex-grow-1">
             {{ $media->title }}
-            <span class="subtitle">{{ $media->original_name }}</span>
+            <span class="subtitle">{{ $media->name_with_extension }}</span>
             <div class="options ha-show">
-                <a href="#" class="copy-text" data-value="{{ $media->getFullUrl() }}">
+                <a href="#" class="copy-text" data-jsc="copy" data-value="{{ $media->getFullUrl() }}">
                     <i class="si-copy-r"></i>
                     کپی
                 </a>

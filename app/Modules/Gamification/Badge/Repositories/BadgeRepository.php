@@ -11,7 +11,7 @@ class BadgeRepository extends BaseRepository
 		'id' => '=',
 		'name_en' => 'like',
 		'name_fa' => 'like',
-		'icon_url' => 'like',
+//		'icon_url' => 'like',
 		'is_active' => 'like',
 		'badge_group' => 'like',
 		'order_in_group' => 'like',

@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Services\Auth\Validators;
 
-use App\Core\User\Services\Auth\AuthUtilities;
 use App\Core\User\Services\Auth\FieldsConfig;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use Illuminate\Contracts\Validation\InvokableRule;
 
 class UniqueKeyRule implements InvokableRule
@@ -32,10 +32,10 @@ class UniqueKeyRule implements InvokableRule
      */
     public function __invoke($attribute, $value, $fail): void
     {
+        $uniqueKey = UniqueKey::normalizeUniqueKey($value);
         $validKeys = get_user_login_fields();
-        $keyType   = AuthUtilities::keyType($value);
 
-        if (!\in_array($keyType, $validKeys, true)) {
+        if (!\in_array($uniqueKey->type->value, $validKeys, true)) {
             $configs = app(FieldsConfig::class);
             foreach ($validKeys as $key => $value) {
                 $validKeys[$key] = $configs->getFieldConfig($value)->label ?? __($value);

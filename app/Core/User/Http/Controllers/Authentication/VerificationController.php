@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,8 +19,9 @@ namespace App\Core\User\Http\Controllers\Authentication;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use App\Core\User\Enums\UniqueKeyTypes;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\OTPService\Exceptions\OTPException;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Utilities\AuthRefererUtility;
@@ -37,29 +38,20 @@ class VerificationController
 
     public function send(Request $request)
     {
-        if (! is_null($request->get('input'))) {
-            $request['input'] = number_to_en(trim($request->get('input')));
-            $mobile = StringUtility::transformMobile($request['input']);
-            if (is_valid_mobile($mobile)) {
-                $request['input'] = $mobile;
-            }
-        }
-
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
-        $input = (string) $validator->get('input');
-
-        if (! is_valid_mobile($input) && ! is_valid_email($input)) {
+        $uniqueKey = UniqueKey::normalizeUniqueKey((string) $validator->get('input'));
+        if (!\in_array($uniqueKey->type, [UniqueKeyTypes::Mobile, UniqueKeyTypes::Email], true)) {
             return JsonResponse::error('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
         }
 
         $otpService = resolve(OTPService::class);
-        if ($otpService->exists($input)) {
+        if ($otpService->exists($uniqueKey)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
         }
 
         try {
             $otpService->send(
-                $input,
+                $uniqueKey,
                 Auth::user(),
                 $request->get('app_signature')
             );
@@ -79,11 +71,10 @@ class VerificationController
         );
 
         /** @var User $user */
-        $user = Auth::user();
+        $user               = Auth::user();
         $verificationFields = get_verification_fields();
-        if (
-            (! in_array('email', $verificationFields) || $user->email_verified) &&
-            (! in_array('mobile', $verificationFields) || $user->mobile_verified)
+        if ((!\in_array('email', $verificationFields, true) || $user->email_verified)
+            && (!\in_array('mobile', $verificationFields, true) || $user->mobile_verified)
         ) {
             return WebResponse::redirect('dashboard');
         }
@@ -93,28 +84,18 @@ class VerificationController
 
     public function verify(Request $request)
     {
-        $mobile = $request->get('input');
-        if (! is_null($mobile)) {
-            $mobile = StringUtility::transformMobile($mobile);
-            if (is_valid_mobile($mobile)) {
-                $request['input'] = $mobile;
-            }
-        }
-
-        $request['otp'] = number_to_en($request->get('otp'));
-        $validator = VerifyVerificationCodeValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
+        $validator = VerifyVerificationCodeValidator::validateOrFail($request->all());
 
         /** @var User $user */
-        $user = Auth::user();
-        $data = $validator->only(['input', 'otp']);
+        $user      = Auth::user();
+        $data      = $validator->only(['input', 'otp']);
+        $uniqueKey = UniqueKey::normalizeUniqueKey($data['input']);
 
         try {
             resolve(OTPService::class)
-                ->validateOrFail($data['input'], $data['otp']);
-            Verification::verifyUserInput($user, $data['input']);
+                ->validateOrFail($uniqueKey, $data['otp'])
+            ;
+            Verification::verifyUserInput($user, $uniqueKey);
         } catch (OTPException $e) {
             return JsonResponse::unprocessableEntity($e->getMessage());
         } catch (\Throwable $e) {

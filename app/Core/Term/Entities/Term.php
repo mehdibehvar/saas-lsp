@@ -1,40 +1,74 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Term\Entities;
 
 use App\Core\Attribute\Entities\Attribute;
+use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaTransformTypeEnum;
+use App\Core\Media\Services\Contracts\HasCoreMedia;
+use App\Core\Media\Traits\InteractsWithCoreMedia;
+use App\Core\Media\Utilities\MediaTransformUtility;
+use App\Core\Term\Database\Factories\TermFactory;
 use App\Core\Term\Enums\TermModule;
-use App\Core\Term\Utilities\TermUtility;
+use App\Models\BaseModel;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Shop\Entities\Product as ShopProduct;
 use App\Modules\Shop\Enums\ProductStatus;
-use App\Models\BaseModel;
+use App\Traits\CacheableModel;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use App\Core\Term\Database\Factories\TermFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class Term extends BaseModel
+class Term extends BaseModel implements HasCoreMedia
 {
-    use HasFactory, SoftDeletes;
+    use CacheableModel;
+    use HasFactory;
+    use InteractsWithCoreMedia;
+    use SoftDeletes;
+
+    // Cache key for model
+    public static array $cacheKey = [
+        'thumbnail' => [
+            'relatedEntity' => MediaLibrary::class,
+            'cast'          => 'array',
+        ],
+    ];
 
     protected $table = 'core_terms';
+
     protected $perPage = 20;
+
     protected $guarded = [];
+
     protected $casts = [
         'module' => TermModule::class,
     ];
 
-    protected static function newFactory()
+    public function getModuleName(): string
     {
-        return TermFactory::new();
+        return 'term';
     }
-
 
     public function children(): HasMany
     {
@@ -45,7 +79,6 @@ class Term extends BaseModel
     {
         return $this->children()->with('childrenNodes');
     }
-
 
     public function posts(): MorphToMany
     {
@@ -72,11 +105,11 @@ class Term extends BaseModel
         return $this->hasMany(ShopProduct::class, 'category_id');
     }
 
-
     public function onSaleShopProducts(): HasMany
     {
         return $this->hasMany(ShopProduct::class, 'category_id')
-            ->where('status', ProductStatus::OnSale->value);
+            ->where('status', ProductStatus::OnSale->value)
+        ;
     }
 
     public function onSaleShopProductsWithLimit()
@@ -92,12 +125,17 @@ class Term extends BaseModel
     // relation for term children
     public function terms(): HasMany
     {
-        return $this->hasMany(Term::class, 'parent_id', 'id');
+        return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
     // relation for term parent
     public function term(): BelongsTo
     {
-        return $this->belongsTo(Term::class, 'parent_id', 'id');
+        return $this->belongsTo(self::class, 'parent_id', 'id');
+    }
+
+    protected static function newFactory()
+    {
+        return TermFactory::new();
     }
 }

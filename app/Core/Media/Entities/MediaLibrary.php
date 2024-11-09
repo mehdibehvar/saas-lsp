@@ -83,6 +83,10 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
         return "$baseURL/$bucket/{$this->path}";
     }
 
+    public function getNameWithExtensionAttribute(): string
+    {
+        return $this->name. '.' . $this->file_extension;
+    }
 
     protected function streamEmbedScript(): Attribute
     {

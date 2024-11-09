@@ -17,9 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Services\Contracts;
 
+use App\Core\Access\Enums\RoleLevel;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\DTOs\ClearAllMediaDTO;
 use App\Core\Media\DTOs\ClearMediaCollectionDTO;
+use App\Core\Media\DTOs\CopyMediaToModelDTO;
 use App\Core\Media\DTOs\LoadAllMediaDTO;
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
 use App\Core\Media\DTOs\MoveMediaToModelDTO;
@@ -92,6 +94,11 @@ interface MediaService
      * Delete media by id.
      */
     public function delete(string $uuid): void;
+
+    /**
+     * Copy media by uuid.
+     */
+    public function copy(CopyMediaToModelDTO $DTO): void;
 
     /**
      * Show media by id.

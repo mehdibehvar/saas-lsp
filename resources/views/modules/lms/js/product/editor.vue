@@ -238,31 +238,31 @@
                               >
                                 <span
                                   v-if="
-                                    item.attachments_count.MAIN_VIDEO !==
+                                    item.attachments_count.video !==
                                     undefined
                                   "
                                   class="badge-success sm ha-d-none me-2 me-lg-0 mx-1"
                                 >
-                                  {{ item.attachments_count.MAIN_VIDEO }}
+                                  {{ item.attachments_count.video }}
                                   <i class="si-play-circle"></i>
                                 </span>
                                 <span
                                   v-if="
-                                    item.attachments_count.VOICE !== undefined
+                                    item.attachments_count.audios !== undefined
                                   "
                                   class="badge-success sm ha-d-none me-2 me-lg-0 mx-1"
                                 >
-                                  {{ item.attachments_count.VOICE }}
+                                  {{ item.attachments_count.audios }}
                                   <i class="si-fast-forward"></i>
                                 </span>
                                 <span
                                   v-if="
-                                    item.attachments_count.ATTACHMENT !==
+                                    item.attachments_count.attachments !==
                                     undefined
                                   "
                                   class="badge-success sm ha-d-none me-2 me-lg-0 mx-1"
                                 >
-                                  {{ item.attachments_count.ATTACHMENT }}
+                                  {{ item.attachments_count.attachments }}
                                   <i class="si-paperclip-2-r"></i>
                                 </span>
                                 <span

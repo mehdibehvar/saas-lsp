@@ -19,34 +19,34 @@ namespace App\Core\User\Services\OTPService;
 
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
-use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\TemporaryCode;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\OTPService\Exceptions\OTPException;
 use App\Core\User\Services\OTPService\Templates\EmailOTPTemplate;
 use App\Core\User\Services\OTPService\Templates\SmsOTPTemplate;
 
 class OTPService
 {
-    public function check(string $input, string $code): bool
+    public function check(UniqueKey $uniqueKey, string $code): bool
     {
-        /** @var TemporaryCode $code */
-        $code = TemporaryCode::query()
-            ->where('channel', '=', $this->channelFromInput($input))
-            ->where('value', '=', $input)
-            ->where('code', '=', $code)
+        /** @var TemporaryCode $tempCode */
+        $tempCode = TemporaryCode::query()
+            ->where('channel', '=', $uniqueKey->type->getChannel())
+            ->where('value', '=', $uniqueKey->value)
+            ->where('code', '=', number_to_en($code))
             ->where('expires_at', '>', now())
             ->first()
         ;
 
-        if (null === $code) {
+        if (null === $tempCode) {
             return false;
         }
         // Expire code after use.
-        $code->expires_at = now()->subSecond();
-        $code->save();
+        $tempCode->expires_at = now()->subSecond();
+        $tempCode->save();
 
         return true;
     }
@@ -54,37 +54,38 @@ class OTPService
     /**
      * @throws OTPException
      */
-    public function validateOrFail(string $input, string $code): void
+    public function validateOrFail(UniqueKey $uniqueKey, string $code): void
     {
-        if ($this->check($input, $code)) {
+        if ($this->check($uniqueKey, $code)) {
             return;
         }
 
         throw OTPException::incorrect();
     }
 
-    public function exists(string $input): bool
+    public function exists(UniqueKey $uniqueKey): bool
     {
         return TemporaryCode::query()
-            ->where('channel', '=', $this->channelFromInput($input))
-            ->where('value', '=', $input)
+            ->where('channel', '=', $uniqueKey->type->getChannel())
+            ->where('value', '=', $uniqueKey->value)
             ->where('expires_at', '>', now())
             ->exists()
         ;
     }
 
     public function send(
-        string $input,
+        UniqueKey $uniqueKey,
         ?User $user = null,
         ?string $signature = null
-    ): void {
-        $tempCode = $this->create($input, $user);
+    ): OTPResponse {
+        $channel  = $uniqueKey->type->getChannel();
+        $tempCode = $this->create($uniqueKey, $user);
         $template = $this->getTemplate($tempCode, $signature);
         $inputs   = [
-            $tempCode->channel->value => $input,
+            $channel->value => $uniqueKey->value,
         ];
         $content = new NotificationContent(
-            [$tempCode->channel->value],
+            [$channel->value],
             'Verification code'
         );
         $content->setSubject('کد یکبار مصرف');
@@ -92,19 +93,8 @@ class OTPService
         $notifyData->addTemplate($tempCode->channel, $template);
 
         AnonymousNotification::send($notifyData);
-    }
 
-    public function channelFromInput(string $input): NotificationChannel
-    {
-        if (is_valid_mobile($input)) {
-            return NotificationChannel::SMS;
-        }
-
-        if (is_valid_email($input)) {
-            return NotificationChannel::EMAIL;
-        }
-
-        throw new \RuntimeException('Channel is invalid!');
+        return new OTPResponse($uniqueKey->value, $channel);
     }
 
     private function getTemplate(
@@ -123,14 +113,14 @@ class OTPService
     }
 
     private function create(
-        string $input,
+        UniqueKey $uniqueKey,
         ?User $user = null,
     ): TemporaryCode {
         return TemporaryCode::query()
             ->updateOrCreate(
                 [
-                    'channel' => $this->channelFromInput($input),
-                    'value'   => $input,
+                    'channel' => $uniqueKey->type->getChannel(),
+                    'value'   => $uniqueKey->value,
                     'user_id' => $user->id ?? null,
                 ],
                 [

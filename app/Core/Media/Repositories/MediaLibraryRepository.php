@@ -25,7 +25,7 @@ class MediaLibraryRepository extends BaseRepository implements MediaRepository
 {
     protected $fieldSearchable = [
         'id'              => '=',
-        'original_name'   => 'like',
+//        'original_name'   => 'like',
         'name'            => 'like',
         'mime_type'       => 'like',
         'size'            => '=',

@@ -15,7 +15,7 @@ return new class extends Migration {
                 DB::table('core_settings')->insertOrIgnore([
                     'key'     => $setting['key'],
                     'module'  => 'platform',
-                    'hidden'  => true,
+                    'hidden'  => 1,
                     'type'    => $setting['type'],
                     'title'   => $setting['title'],
                     'value'   => $setting['value'],
@@ -24,6 +24,7 @@ return new class extends Migration {
             }
         });
     }
+
 
     public function down(): void
     {

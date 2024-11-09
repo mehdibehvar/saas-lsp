@@ -39,7 +39,7 @@ use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
-use App\Core\Quiz\View\UserParticipateQuizForm;
+use App\Core\Quiz\Providers\QuizServiceProvider;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Providers\UserServiceProvider;
 use App\Core\User\Services\UserRichCollector;
@@ -73,6 +73,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(LanguageServiceProvider::class);
         $this->app->register(BPMSServiceProvider::class);
         $this->app->register(ShortLinkServiceProvider::class);
+        $this->app->register(QuizServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
@@ -111,11 +112,10 @@ class CoreServiceProvider extends ServiceProvider
             ClientCacheCleanerCommand::class,
         ]);
         Blade::components([
-            'current-theme'              => CurrentTheme::class,
-            'theme-changer'              => ThemeChanger::class,
-            'quickbar-links'             => QuickbarLinks::class,
-            'user-participate-quiz-form' => UserParticipateQuizForm::class,
-//            'setting-modules'            => SettingModules::class,
+            'current-theme'  => CurrentTheme::class,
+            'theme-changer'  => ThemeChanger::class,
+            'quickbar-links' => QuickbarLinks::class,
+            //            'setting-modules'            => SettingModules::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
@@ -161,7 +161,6 @@ class CoreServiceProvider extends ServiceProvider
             'Location/Database/Migrations',
             'Bank/Database/Migrations',
             'Attribute/Database/Migrations',
-            'Quiz/Database/Migrations',
             'GalleryImage/Database/Migrations',
             'Bookmark/Database/Migrations',
             'RelatedEntity/Database/Migrations',
