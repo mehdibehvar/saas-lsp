@@ -19,7 +19,7 @@ class MediaDefaultReplacement
             extension: $fileDetails['extension'],
             size: $fileDetails['size'],
             humanReadableSize: $fileDetails['human_readable_size'],
-            originalName: $fileDetails['original_name'],
+            name: $fileDetails['name'],
             metaData: $fileDetails['meta_data'],
             mediumThumbnail: $fileDetails['medium_thumbnail'],
             smallThumbnail: $fileDetails['small_thumbnail']
@@ -42,7 +42,7 @@ class MediaDefaultReplacement
                 'extension' => File::extension($baseFilePath),
                 'size' => $fileSize,
                 'human_readable_size' => file_size_human_readable($fileSize),
-                'original_name' => File::name($baseFilePath),
+                'name' => File::name($baseFilePath),
                 'meta_data' => [
                     'original_width' => (int) getimagesize($baseFilePath)[0] ?? 0,
                     'original_height' => (int) getimagesize($baseFilePath)[1] ?? 0,

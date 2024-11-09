@@ -5,23 +5,23 @@ namespace App\Core\Media\DTOs;
 class MediaValueObjectResponseDTO
 {
     public function __construct(
-        private readonly string $collectionName,
-        private readonly string $url,
-        private readonly string $mimeType,
-        private readonly string $extension,
-        private readonly string $size,
-        private readonly string $humanReadableSize,
-        private readonly string $status,
-        private readonly ?string $originalName,
+        private readonly string  $collectionName,
+        private readonly string  $url,
+        private readonly string  $mimeType,
+        private readonly string  $extension,
+        private readonly string  $size,
+        private readonly string  $humanReadableSize,
+        private readonly string  $status,
+        private readonly ?string $name,
         private readonly ?string $id = null,
         private readonly ?string $title = null,
         private readonly ?string $keyName = null,
         private readonly ?string $streamId = null,
         private readonly ?string $streamService = null,
-        private readonly array $user = [],
-        private readonly array $metaData = [],
-        private readonly array $mediumThumbnail = [],
-        private readonly array $smallThumbnail = []
+        private readonly array   $user = [],
+        private readonly array   $metaData = [],
+        private readonly array   $mediumThumbnail = [],
+        private readonly array   $smallThumbnail = []
     )
     {
 
@@ -52,9 +52,9 @@ class MediaValueObjectResponseDTO
         return $this->status;
     }
 
-    public function getOriginalName(): ?string
+    public function getName(): ?string
     {
-        return $this->originalName;
+        return $this->name;
     }
 
     public function getId(): ?string
@@ -126,7 +126,7 @@ class MediaValueObjectResponseDTO
             'stream_id'       => $this->getStreamId(),
             'stream_service'  => $this->getStreamService(),
             'status'          => $this->getStatus(),
-            'original_name'   => $this->getOriginalName(),
+            'name'   => $this->getName(),
             'meta_data'       => $this->getMetaData(),
         ];
 

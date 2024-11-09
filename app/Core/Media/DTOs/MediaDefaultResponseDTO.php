@@ -10,10 +10,10 @@ class MediaDefaultResponseDTO
         private readonly string $extension,
         private readonly string $size,
         private readonly string $humanReadableSize,
-        private readonly string $originalName,
-        private readonly array $metaData = [],
-        private readonly array $mediumThumbnail = [],
-        private readonly array $smallThumbnail = []
+        private readonly string $name,
+        private readonly array  $metaData = [],
+        private readonly array  $mediumThumbnail = [],
+        private readonly array  $smallThumbnail = []
     )
     {
     }
@@ -33,9 +33,9 @@ class MediaDefaultResponseDTO
         return $this->size;
     }
 
-    public function getOriginalName(): string
+    public function getName(): string
     {
-        return $this->originalName;
+        return $this->name;
     }
 
     public function getMetaData(): array
