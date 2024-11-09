@@ -27,15 +27,9 @@ use Illuminate\Http\Request;
 
 class SettingController
 {
-    public function list(Request $request)
+    public function list()
     {
-        $validator = ApiSettingValidator::fromRequest($request->all());
-        if ($validator->hasErrors()) {
-            return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
-        }
-        $keys     = $validator->get('keys');
         $settings = Setting::query()
-            ->whereIn('key', $keys)
             ->where('is_private', false)
             ->get(['id', 'key', 'value', 'type'])
         ;
