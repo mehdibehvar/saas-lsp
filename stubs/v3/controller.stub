@@ -25,6 +25,15 @@ class $MODEL_NAME$Controller extends Base$SIDE$APIController
     }
     */
 
+    /* // in base controller we have simpleIndex method
+       // If you want to overwrite simpleIndex method un-comment it:
+    public function simpleIndex(Request $request): JsonResponse
+    {
+       // You can get response and work on it by un-comment:
+       // $response = parent::simpleIndex($request);
+    }
+    */
+
     /* // in base controller we have keyValList method
        // If you want to overwrite keyValList method un-comment it:
     public function keyValList(string $field, Request $request): JsonResponse
