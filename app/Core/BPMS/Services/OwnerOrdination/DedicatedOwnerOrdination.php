@@ -27,7 +27,7 @@ use App\Core\BPMS\Services\OwnerOrdination\DTOs\DedicatedOwnersEntityDTO;
 use App\Core\BPMS\Services\OwnerOrdination\DTOs\OwnerOrdinationDTO;
 use App\Core\BPMS\Services\OwnerOrdination\Exceptions\OwnerOrdinationException;
 use App\Core\General\Utilities\OrNull;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
 use App\Models\Contracts\BaseModelContract;
 use Illuminate\Support\Facades\DB;
@@ -174,6 +174,6 @@ class DedicatedOwnerOrdination
     {
         list($entityType, $entityId) = explode(',', $entity1);
 
-        return EntitiesMap::getEntity($entityType, OrNull::intOrNull($entityId));
+        return EntitiesMapService::getEntity($entityType, OrNull::intOrNull($entityId));
     }
 }

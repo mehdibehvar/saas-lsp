@@ -20,7 +20,7 @@ namespace App\Core\Media\Jobs;
 use App\Core\Attachment\Entities\HasAttachment;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -57,7 +57,7 @@ class MoveFileFromOldStorageJob implements ShouldQueue
 
         // We should get entity after storing media, Don't move this line before storing media
         $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
-        $entity = EntitiesMap::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
+        $entity = EntitiesMapService::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
         if (
             $this->storeMultipleMediaFromUrlDTO->getUpdateEntityTable()
             && Schema::hasColumn($entityType, 'meta')
@@ -87,7 +87,7 @@ class MoveFileFromOldStorageJob implements ShouldQueue
     {
         logger()->channel('media')->error($exception);
         $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
-        $entity = EntitiesMap::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
+        $entity = EntitiesMapService::getEntity($entityType, $this->storeMultipleMediaFromUrlDTO->getEntityId());
 
         if (
             $this->storeMultipleMediaFromUrlDTO->getUpdateEntityTable()

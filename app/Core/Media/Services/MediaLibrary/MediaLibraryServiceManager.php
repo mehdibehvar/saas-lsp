@@ -50,7 +50,7 @@ use App\Core\Media\ValueObjects\Contracts\MediaCollectionValueObjectContract;
 use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Modules\LMS\Product\Entities\Product;
@@ -580,7 +580,7 @@ class MediaLibraryServiceManager implements MediaService
      */
     private function getRealModel(string $entityType, int $entityId, RoleLevel $roleLevel, bool $checkAccess = true): Model
     {
-        $entity = EntitiesMap::getEntity($entityType, $entityId);
+        $entity = EntitiesMapService::getEntity($entityType, $entityId);
 
         if (!$entity) {
             throw MediaExceptions::entityNotFound();

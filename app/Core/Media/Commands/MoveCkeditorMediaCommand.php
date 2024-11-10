@@ -7,7 +7,6 @@ use App\Core\Brand\Entities\Brand;
 use App\Core\Comment\Entities\Comment;
 use App\Core\Media\Jobs\CkeditorEntityMoveFileJob;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Answer;
 use App\Core\Quiz\Entities\AnswerLog;
 use App\Core\Quiz\Entities\Answersheet;
@@ -17,13 +16,12 @@ use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\HLMS\Entities\Section;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\Marketing\PageEditor\Entities\PageMeta;
 use App\Modules\OKB\Entities\OKBReply;
 use App\Modules\OKB\Entities\OKBTopic;
-use App\Modules\Portfolio\Entities\Portfolio;
 use App\Modules\Shop\Entities\OrderLog;
 use App\Modules\Support\Entities\Reply;
 use App\Modules\Support\Entities\Topic;
+use App\Services\EntitiesMapService;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
 
@@ -71,7 +69,7 @@ class MoveCkeditorMediaCommand extends Command
             $column = $this->option('column');
             $entityId = $this->option('entityId');
             $creatorColumn = $this->option('creatorColumn');
-            $model = EntitiesMap::getNamespaceModel($entityType);
+            $model = EntitiesMapService::getNamespaceModel($entityType);
 
             CkeditorEntityMoveFileJob::dispatch($model, $column, $creatorColumn, $testMode, $entityId);
 

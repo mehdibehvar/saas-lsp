@@ -32,9 +32,7 @@ use App\Core\Notify\Providers\NotifyServiceProvider;
 use App\Core\Notify\Services\SmsCode\Commands\CheckSmsCodeCommand;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
-use App\Core\Platform\EntitiesMap\Commands\FetchEntitiesMap;
 use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
@@ -46,7 +44,7 @@ use App\Core\User\Services\UserRichCollector;
 use App\Core\User\Services\UserSlugService;
 use App\Modules\CMS\Services\HookFileHashMakerService;
 use App\Modules\LMS\Product\Services\UserProductService;
-use Illuminate\Database\Eloquent\Relations\Relation;
+use App\Services\EntitiesMapService;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\Channels\DatabaseChannel;
 use Illuminate\Support\Facades\Blade;
@@ -98,13 +96,12 @@ class CoreServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->enforceMorphMap();
+        EntitiesMapService::enforceMorphMap();
         $this->loadMigrations();
         $this->registerTranslations();
         $this->registerCustomValidations();
         $this->commands([
             FetchEvents::class,
-            FetchEntitiesMap::class,
             UpdateEntityTypeColumns::class,
             V3MakeCommand::class,
             V3GeneratorCommand::class,
@@ -119,14 +116,6 @@ class CoreServiceProvider extends ServiceProvider
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
-    }
-
-    private function enforceMorphMap(): void
-    {
-        $map = EntitiesMap::getMap();
-        if (! empty($map)) {
-            Relation::enforceMorphMap($map);
-        }
     }
 
     private function registerConfigs(): void
@@ -201,5 +190,6 @@ class CoreServiceProvider extends ServiceProvider
     {
         CustomRequestValidator::registerMobileValidation();
         CustomRequestValidator::registerFullNameValidation();
+        CustomRequestValidator::registerTableNameValidator();
     }
 }

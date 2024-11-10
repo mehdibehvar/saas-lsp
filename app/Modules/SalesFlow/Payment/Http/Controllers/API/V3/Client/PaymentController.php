@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Payment\Http\Controllers\API\V3\Client;
 
 use App\Core\General\Utilities\OrNull;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Controllers\BaseClientAPIController;
 use App\Modules\SalesFlow\Cart\Services\CartBuilder\Exceptions\CartBuilderExceptions;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
@@ -31,6 +30,7 @@ use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 use App\Modules\SalesFlow\Payment\Services\PayFlow\PayHasher;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPay;
 use App\Modules\SalesFlow\Payment\Services\QuickPay\QuickPayDto;
+use App\Services\EntitiesMapService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
@@ -110,7 +110,7 @@ class PaymentController extends BaseClientAPIController
      */
     public function qPay(AddToCartRequest $request, PayHasher $hasher, Gateway $gateway)
     {
-        $entity = EntitiesMap::getEntity(
+        $entity = EntitiesMapService::getEntity(
             $request->get('entity_type'),
             OrNull::intOrNull($request->get('entity_id'))
         );

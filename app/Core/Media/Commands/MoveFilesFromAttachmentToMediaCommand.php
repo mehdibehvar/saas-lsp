@@ -12,7 +12,7 @@ use App\Core\Media\Enums\MediaStatusEnum;
 use App\Core\Media\Enums\MediaTypeEnum;
 use App\Core\Media\Jobs\MoveFileFromOldStorageJob;
 use App\Core\Media\Utilities\MimeTypeManager;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Entities\Post;
@@ -270,7 +270,7 @@ class MoveFilesFromAttachmentToMediaCommand extends Command
 
     private function getRealModel(string $entityType, int $entityId): ?\Illuminate\Database\Eloquent\Model
     {
-        return EntitiesMap::getEntity($entityType, $entityId);
+        return EntitiesMapService::getEntity($entityType, $entityId);
     }
 
     private function moveFiles($entity, MoveAttachmentCommandCollectionDTO $attachments, HasAttachment $attachment): void

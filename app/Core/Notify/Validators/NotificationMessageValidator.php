@@ -17,8 +17,6 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Validators;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-
 class NotificationMessageValidator extends NotificationContentValidator
 {
     public function rules(): array
@@ -26,7 +24,7 @@ class NotificationMessageValidator extends NotificationContentValidator
         $entityType = $this->get('entity_type');
 
         return array_merge(parent::rules(), [
-            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+            'entity_type' => 'nullable|string|tableName',
             'entity_id' => "nullable|numeric|exists:{$entityType},id",
             'event' => 'required|exists:core_events,id',
             'user_id_column' => 'required|string|max:128',
