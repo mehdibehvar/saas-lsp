@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -242,7 +243,7 @@ class BaseTransformer extends TransformerAbstract
 
     protected function collection($data, $transformer, ?string $resourceKey = null): Collection
     {
-        if ($data instanceof Paginator) {
+        if ($data instanceof LengthAwarePaginator) {
             $resource = $this->collection($data->getCollection(), $transformer, $resourceKey);
 
             return $resource->setPaginator(new IlluminatePaginatorAdapter($data));
