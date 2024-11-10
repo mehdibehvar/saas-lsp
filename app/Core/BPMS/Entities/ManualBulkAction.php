@@ -22,9 +22,12 @@ use App\Models\BaseModel;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property int $id
+ * @property ManualBulkActionEnum $action
  * @property int $user_id
  * @property int $workflow_id
  * @property array $filters
@@ -37,13 +40,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * * Accessor
  * * @property string filePath
  */
-class WorkflowExport extends BaseModel
+class ManualBulkAction extends BaseModel
 {
-    protected $table = 'bpms_workflow_exports';
+    protected $table = 'bpms_manual_bulk_actions';
 
     protected $guarded = ['id'];
 
     protected $casts = [
+        'action' => ManualBulkActionEnum::class,
         'filters' => 'array',
     ];
 
@@ -55,6 +59,11 @@ class WorkflowExport extends BaseModel
     public function workflow(): BelongsTo
     {
         return $this->belongsTo(Workflow::class);
+    }
+
+    public function tasks(): BelongsToMany
+    {
+        return $this->belongsToMany(Task::class, 'bpms_task_manual_bulk_action', 'manual_bulk_action_id', 'task_id');
     }
 
     protected function filePath(): Attribute

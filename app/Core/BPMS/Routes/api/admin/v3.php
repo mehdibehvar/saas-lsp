@@ -18,9 +18,9 @@ declare(strict_types = 1);
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FailureReasonController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FollowupController;
+use App\Core\BPMS\Http\Controllers\API\V3\Admin\ManualBulkActionController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\TaskController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowController;
-use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowStateController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowVariableController;
 use Illuminate\Support\Facades\Route;
@@ -90,8 +90,7 @@ Route::prefix('workflow-state')->name('workflow-state.')->middleware('auth:api')
     Route::put('/{id}', [WorkflowStateController::class, 'update'])->name('update');
     Route::delete('/{id}', [WorkflowStateController::class, 'delete'])->name('delete');
 });
-Route::prefix('workflow-export')->name('workflow-export.')->middleware('auth:api')->group(static function (): void {
-    Route::post('/count', [WorkflowExportController::class, 'count'])->name('count');
-    Route::post('/store', [WorkflowExportController::class, 'store'])->name('store');
-    // Route::post('/download', [WorkflowExportController::class, 'download'])->name('download');
+Route::prefix('manual-bulk-action')->name('manual-bulk-action.')->middleware('auth:api')->group(static function (): void {
+    Route::post('/count', [ManualBulkActionController::class, 'count'])->name('count');
+    Route::post('/store', [ManualBulkActionController::class, 'store'])->name('store');
 });

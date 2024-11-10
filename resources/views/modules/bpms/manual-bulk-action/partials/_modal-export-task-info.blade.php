@@ -7,9 +7,10 @@
         </div>
         <div class="content">
             <form class="row export-task-form update-live-form ajax-form"
-                  action="{{ safe_route('core.bpms.api.admin.v3.workflow-export.store') }}"
+                  action="{{ safe_route('core.bpms.api.admin.v3.manual-bulk-action.store') }}"
                   method="post" data-jsc="ajax-form" data-after-success="refresh">
                 <input type="hidden" name="workflow_id" value="{{ $workflow->id }}">
+                <input type="hidden" name="action" value="{{ \App\Core\BPMS\Enums\ManualBulkAction::ExportExcel->name }}">
 
                 <div class="col-12">
                     <div class="input-group step">
