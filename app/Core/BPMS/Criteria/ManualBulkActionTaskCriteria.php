@@ -53,7 +53,7 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
     {
         if (! empty($this->dto->entitiesType)) {
             foreach ($this->dto->entitiesType as $index => $entityType) {
-                $this->applyEntityTypeFilter($query, $entityType, $this->dto->entitiesId[$index]);
+                $this->applyEntityTypeFilter($query, $entityType, (int) $this->dto->entitiesId[$index]);
             }
         }
     }

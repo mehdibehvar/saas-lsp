@@ -22,12 +22,14 @@ $(function () {
       toastErrorMessages(response);
     }
   };
-  const triggerUpdate = (event) => {
-    updateTasksNumber(event.target.closest('form'), publicApi.GETTASKSNUMBER, 'post');
+  const triggerUpdate = (element) => {
+    updateTasksNumber(element.closest('form'), publicApi.GETTASKSNUMBER, 'post');
   };
   $(
     '.update-live-form input:not([exclude="true"]), .update-live-form select:not([exclude="true"])',
-  ).on('change', triggerUpdate);
+  ).on('change', function (event) {
+    triggerUpdate(event.target);
+  });
 
   const observeGDateChange = (element) => {
     const observer = new MutationObserver((mutations) => {
@@ -36,7 +38,7 @@ $(function () {
           mutation.type === 'attributes' &&
           mutation.attributeName === 'data-gdate'
         ) {
-          triggerUpdate();
+          triggerUpdate(element);
         }
       });
     });
