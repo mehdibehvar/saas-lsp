@@ -24,7 +24,7 @@
                     @if($sms->entity)
                         <option value="{{$sms->entity_id}}" selected>{{ "دوره : ".$sms->entity->title}}</option>
                     @else
-                        <option>دوره یافت نشد!</option>
+                        <option>محصول یافت نشد!</option>
                     @endif
                 </select>
                 <button class="sm si-edit-2" data-jsc="footer.edit-form"></button>
