@@ -21,9 +21,8 @@ class AnswerPolicy extends Policy
     public function correction(User $user, Answer $answer)
     {
         if (
-            $answer->quiz->entity_type === 'lms_product_items' &&
-            $answer->quiz?->entity?->product &&
-            $this->hasAccessByFaculty($user, $answer->quiz->entity->product)
+            $answer->quiz?->productItem?->product &&
+            $this->hasAccessByFaculty($user, $answer->quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }

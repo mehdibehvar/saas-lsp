@@ -14,7 +14,7 @@
             <div class="header p-0 card-info sticky-header">
                 <div class="item active">
                     <div class="text">
-                        <span class="title">{{ 'پاسخنامه ('.$answersheet->quiz->entity->product->title . ' > ' .$answersheet->quiz->entity->title.')'}}</span>
+                        <span class="title">{{ 'پاسخنامه ('.$answersheet->quiz->productItem->product->title . ' > ' .$answersheet->quiz->productItem->title.')'}}</span>
                     </div>
                 </div>
             </div>
@@ -32,7 +32,7 @@
                         <div class="col-12">
                             <label for="">توضیحات تکمیلی شما به دانشجو در خصوص این تمرین</label>
                             <textarea name="note" class="editor"
-                                      data-et="{{ $answersheet->entity_type }}" data-ei="{{ $answersheet->id }}"
+                                      data-unique_id="{{ $answersheet->id }}"
                                       placeholder="متن سوال">{!! $answersheet->note ?? '' !!}</textarea>
                         </div>
 

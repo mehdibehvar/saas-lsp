@@ -5,7 +5,6 @@ namespace App\Modules\HLMS\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
-use App\Core\Quiz\Traits\HasQuiz;
 use App\Core\User\Entities\User;
 use App\Modules\HLMS\Database\Factories\SectionFactory;
 use Illuminate\Database\Eloquent\Collection;
@@ -37,7 +36,6 @@ class Section extends BaseModel implements HasCoreMedia
 {
     use HasFactory;
     use SoftDeletes;
-    use HasQuiz;
     use HasAttachment;
     use InteractsWithCoreMedia;
 

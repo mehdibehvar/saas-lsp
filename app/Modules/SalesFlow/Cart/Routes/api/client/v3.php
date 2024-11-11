@@ -8,21 +8,21 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('cart-item')->name('cart-item.')->group(function () {
     Route::get('/', [CartItemController::class, 'index'])->name('index');
-    Route::get('/{id}', [CartItemController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [CartItemController::class, 'show'])->name('show');
     Route::patch('/{id}', [CartItemController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 Route::prefix('cart')->name('cart.')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
-    Route::get('/{id}', [CartController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [CartController::class, 'show'])->name('show');
     Route::patch('/{id}', [CartController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 Route::prefix('additive')->name('additive.')->group(function () {
     Route::get('/', [AdditiveController::class, 'index'])->name('index');
-    Route::get('/{id}', [AdditiveController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [AdditiveController::class, 'show'])->name('show');
     Route::patch('/{id}', [AdditiveController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 Route::prefix('coupon')->name('coupon.')->group(function () {
     Route::get('/', [CouponController::class, 'index'])->name('index');
-    Route::get('/{id}', [CouponController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [CouponController::class, 'show'])->name('show');
     Route::patch('/{id}', [CouponController::class, 'signal'])->name('signal')->middleware('auth:api');
 });

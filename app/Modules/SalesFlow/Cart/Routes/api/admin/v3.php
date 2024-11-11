@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('cart-item')->name('cart-item.')->middleware('auth:api')->group(function () {
     Route::get('/', [CartItemController::class, 'index'])->name('index');
-    Route::get('/{id}', [CartItemController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [CartItemController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [CartItemController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [CartItemController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [CartItemController::class, 'signal'])->name('signal');
     Route::post('/', [CartItemController::class, 'store'])->name('store');
     Route::put('/{id}', [CartItemController::class, 'update'])->name('update');
@@ -17,8 +17,8 @@ Route::prefix('cart-item')->name('cart-item.')->middleware('auth:api')->group(fu
 });
 Route::prefix('cart')->name('cart.')->middleware('auth:api')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
-    Route::get('/{id}', [CartController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [CartController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [CartController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [CartController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [CartController::class, 'signal'])->name('signal');
     Route::post('/', [CartController::class, 'store'])->name('store');
     Route::put('/{id}', [CartController::class, 'update'])->name('update');
@@ -26,8 +26,8 @@ Route::prefix('cart')->name('cart.')->middleware('auth:api')->group(function () 
 });
 Route::prefix('additive')->name('additive.')->middleware('auth:api')->group(function () {
     Route::get('/', [AdditiveController::class, 'index'])->name('index');
-    Route::get('/{id}', [AdditiveController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [AdditiveController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [AdditiveController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [AdditiveController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [AdditiveController::class, 'signal'])->name('signal');
     Route::post('/', [AdditiveController::class, 'store'])->name('store');
     Route::put('/{id}', [AdditiveController::class, 'update'])->name('update');
@@ -35,8 +35,8 @@ Route::prefix('additive')->name('additive.')->middleware('auth:api')->group(func
 });
 Route::prefix('coupon')->name('coupon.')->middleware('auth:api')->group(function () {
     Route::get('/', [CouponController::class, 'index'])->name('index');
-    Route::get('/{id}', [CouponController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [CouponController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [CouponController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [CouponController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [CouponController::class, 'signal'])->name('signal');
     Route::post('/', [CouponController::class, 'store'])->name('store');
     Route::put('/{id}', [CouponController::class, 'update'])->name('update');

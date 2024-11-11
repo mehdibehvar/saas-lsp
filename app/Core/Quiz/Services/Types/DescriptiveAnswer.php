@@ -38,7 +38,6 @@ class DescriptiveAnswer implements AnswerContract
 
     public function action(Answer $answer, mixed $data): void
     {
-        logger('DescriptiveAnswer action', [$data]);
         $this->mediaService->assignToModel(new AssignMediaToModelDTO(
             uniqueId: $data,
             entityId: $answer->id,

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,7 +18,6 @@ declare(strict_types = 1);
 namespace App\Criteria;
 
 use App\Criteria\Components\CriteriaComponentFactory;
-use App\Criteria\Components\CriteriaComponentInterface;
 use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;
 use Prettus\Repository\Contracts\CriteriaInterface;
@@ -26,30 +25,35 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 
 class RequestCriteria implements CriteriaInterface
 {
-    private CriteriaComponentInterface $conditionComponent;
+    private bool $offCondition = false;
 
-    private CriteriaComponentInterface $withComponent;
-
-    private CriteriaComponentInterface $orderComponent;
-
-    private CriteriaComponentInterface $filterComponent;
+    private array $components = [];
 
     public function __construct(
         private BaseTransformer $transformer,
         private Request $request
     ) {
-        $this->conditionComponent = CriteriaComponentFactory::createConditionComponent($request);
-        $this->withComponent      = CriteriaComponentFactory::createWithComponent($transformer, $request);
-        $this->orderComponent     = CriteriaComponentFactory::createOrderComponent($transformer, $request);
-        $this->filterComponent    = CriteriaComponentFactory::createFilterComponent($transformer, $request);
+        if (! $this->offCondition) {
+            $this->components[] = CriteriaComponentFactory::createConditionComponent($request);
+        }
+        $this->components[] = CriteriaComponentFactory::createWithComponent($transformer, $request);
+        $this->components[] = CriteriaComponentFactory::createOrderComponent($transformer, $request);
+        $this->components[] = CriteriaComponentFactory::createFilterComponent($transformer, $request);
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
-        $model = $this->conditionComponent->execute($model, $repository);
-        $model = $this->orderComponent->execute($model, $repository);
-        $model = $this->filterComponent->execute($model, $repository);
+        foreach ($this->components as $component) {
+            $model = $component->execute($model, $repository);
+        }
 
-        return $this->withComponent->execute($model, $repository);
+        return $model;
+    }
+
+    public function offCondition(): self
+    {
+        $this->offCondition = true;
+
+        return $this;
     }
 }

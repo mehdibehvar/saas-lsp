@@ -7,8 +7,7 @@
     @csrf
     <input type="hidden" name="backurl"
         value="{{ safe_route('core.quiz.manager', [
-            'entity_type' => $quiz->entity_type,
-            'entity_id' => $quiz->entity_id,
+            'product_item_id' => $quiz->product_item_id,
             'type' => $quiz->type,
             'is_wrapper' => $quiz->is_wrapper
       ]) }}">

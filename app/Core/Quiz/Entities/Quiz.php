@@ -6,6 +6,7 @@ use App\Core\Quiz\Database\Factories\QuizFactory;
 use App\Core\Quiz\Enums\DifficultyLevel;
 use App\Core\Quiz\Enums\QuizType;
 use App\Core\User\Entities\User;
+use App\Modules\LMS\Product\Entities\ProductItem;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,14 +14,12 @@ use App\Models\BaseModel;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Auth;
 
 /**
  * @property-read integer $id
- * @property string $entity_type
- * @property integer $entity_id
+ * @property integer $product_item_id
  * @property integer $created_by
  *
  * @property integer $max_duration
@@ -37,7 +36,7 @@ use Illuminate\Support\Facades\Auth;
  * @property Carbon $updated_at
  *
  * @property-read User $creator
- * @property-read BaseModel $entity
+ * @property-read BaseModel $productItem
  * @property-read Collection|Question[] $questions
  * @property-read Collection $answersheets
  */
@@ -66,29 +65,29 @@ class Quiz extends BaseModel
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function entity(): MorphTo
+    public function productItem(): BelongsTo
     {
-        return $this->morphTo('entity');
+        return $this->belongsTo(ProductItem::class);
     }
 
     public function questions(): HasMany
     {
-        return $this->hasMany(Question::class, 'quiz_id');
+        return $this->hasMany(Question::class);
     }
 
     public function answers(): HasMany
     {
-        return $this->hasMany(Answer::class, 'quiz_id');
+        return $this->hasMany(Answer::class);
     }
 
     public function answersheets(): HasMany
     {
-        return $this->hasMany(Answersheet::class, 'quiz_id');
+        return $this->hasMany(Answersheet::class);
     }
 
     public function currentUserAnswersheet(): HasOne
     {
-        return $this->hasOne(Answersheet::class, 'quiz_id')
+        return $this->hasOne(Answersheet::class)
             ->where('user_id', Auth::id())
             ->getWithRowNumber();
     }

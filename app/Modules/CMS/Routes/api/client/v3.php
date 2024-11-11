@@ -22,13 +22,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('post')->name('post.')->group(static function (): void {
     Route::get('/', [PostController::class, 'index'])->name('index');
-    Route::get('/{id}', [PostController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [PostController::class, 'show'])->name('show');
     Route::patch('/{id}', [PostController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 
 Route::prefix('hook')->name('hook.')->group(static function (): void {
     Route::get('/', [HookController::class, 'index'])->name('index');
-    Route::get('/{slug}', [HookController::class, 'show'])->name('show');
+    Route::get('/{slug}/{field?}', [HookController::class, 'show'])->name('show');
     Route::patch('/{id}', [HookController::class, 'customSignal'])->name('signal');
 });
 

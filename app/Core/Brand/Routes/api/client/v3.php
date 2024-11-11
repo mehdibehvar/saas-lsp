@@ -21,13 +21,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('brand')->name('brand.')->group(static function (): void {
     Route::get('/', [BrandController::class, 'index'])->name('index');
-    Route::get('/{id}', [BrandController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [BrandController::class, 'show'])->name('show');
     Route::patch('/{id}', [BrandController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 
 Route::prefix('brand-contact-info')->name('brand-contact-info.')->group(static function (): void {
     Route::get('/', [BrandContactInfoController::class, 'index'])->name('index');
     Route::get('/types', [BrandContactInfoController::class, 'types'])->name('types');
-    Route::get('/{id}', [BrandContactInfoController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [BrandContactInfoController::class, 'show'])->name('show');
     Route::patch('/{id}', [BrandContactInfoController::class, 'signal'])->name('signal')->middleware('auth:api');
 });

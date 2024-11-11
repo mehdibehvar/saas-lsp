@@ -707,11 +707,11 @@ export default {
         quiz_type = 'descriptive';
         is_wrapper = 1;
       }
-      let url = `/core/quiz/manager?entity_type=lms_product_items&entity_id=${item.id}&type=${quiz_type}&is_wrapper=${is_wrapper}&menu=lms`;
+      let url = `/core/quiz/manager?product_item_id=${item.id}&type=${quiz_type}&is_wrapper=${is_wrapper}&menu=lms`;
       window.open(url);
     },
     openAnswersheetItem(item) {
-      let url = `/core/quiz/answersheet/list?entity_type=lms_product_items&entity_id=${item.id}&menu=lms`;
+      let url = `/core/quiz/answersheet/list?product_item_id=${item.id}&menu=lms`;
       window.open(url);
     },
     openChapterBox(wrapperItem) {

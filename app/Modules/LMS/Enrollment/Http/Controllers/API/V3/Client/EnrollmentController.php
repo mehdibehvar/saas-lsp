@@ -53,16 +53,16 @@ class EnrollmentController extends BaseClientAPIController
         return parent::index($request);
     }
 
-    public function show(int $id, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
-        $this->repository
+        $model = $this->repository
+            ->whereUnique($field, $identifier)
             ->has('entity')
-            ->pushCriteria(new RequestCriteria($this->transformer, $request))
+            ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
             ->pushCriteria(resolve(UserActiveEnrollmentCriteria::class, [
                 'userId' => Auth::id(),
-            ]));
-
-        $model = $this->repository->findOrFail($id);
+            ]))
+            ->firstOrFail();
 
         $productItemTransformer = new ProductItemTransformer($request);
         $productItemLockService = new ProductItemLockService($model);

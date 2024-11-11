@@ -38,20 +38,11 @@ class HookController extends BaseClientAPIController
         parent::__construct($this->hookRepository, $this->hookTransformer);
     }
 
-    public function show(int|string $slug, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'slug'): JsonResponse
     {
-        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+        $this->repository->where('status', HookStatus::Published);
 
-        $model = $this->repository
-            ->where('slug', $slug)
-            ->where('status', HookStatus::Published)
-            ->first();
-
-        if(!$model){
-            return $this->response->notFound();
-        }
-
-        return $this->response->success($this->transformer->transformOne($model)->toArray());
+        return parent::show($identifier, $request, $field);
     }
 
     public function customSignal(int $id, HookSignalRequest $request): JsonResponse

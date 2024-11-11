@@ -39,11 +39,12 @@ class BaseAPIController extends BaseController
         return $this->response->success((new KeyValTransformer($request, $field))->transform($collection));
     }
 
-    public function show(int $itemId, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
-        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
-
-        $model = $this->repository->findOrFail($itemId);
+        $model = $this->repository
+            ->whereUnique($field, $identifier)
+            ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
+            ->firstOrFail();
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

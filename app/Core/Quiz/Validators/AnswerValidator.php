@@ -14,7 +14,15 @@ class AnswerValidator extends EntityValidator
 
         return [
             'corrected_answer' => 'nullable|string',
-            'point' => 'nullable|numeric|min:0|max:'.($answer->question->max_point ?? 10)
+            'point' => 'required|numeric|min:0|max:'.($answer->question->max_point ?? 10)
+        ];
+    }
+
+    protected function attributes(): array
+    {
+        return [
+            'corrected_answer' => 'پاسخ صحیح',
+            'point' => 'نمره',
         ];
     }
 }

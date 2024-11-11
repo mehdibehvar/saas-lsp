@@ -12,7 +12,7 @@ class QuizTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
 		'creator',
-		'entity',
+		'productItem',
 		'questions',
 		'answersheets',
 	];
@@ -57,11 +57,11 @@ class QuizTransformer extends BaseTransformer
         return $this->item($creator, new UserTransformer($this->request), 'creator');
     }
 
-    public function includeEntity(Quiz $quiz): Item
+    public function includeProductItem(Quiz $quiz): Item
     {
-        $entity = $quiz->entity;
+        $productItem = $quiz->productItem;
 
-        return $this->item($entity, new QuizTransformer($this->request), 'entity');
+        return $this->item($productItem, new QuizTransformer($this->request), 'productItem');
     }
 
     public function includeQuestions(Quiz $quiz): Collection
