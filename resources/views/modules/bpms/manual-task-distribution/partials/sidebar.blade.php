@@ -28,19 +28,21 @@
                         class="select2-standard" data-placeholder="دریافت کنندگان"
                         data-ajax_url="{{ safe_route('hr.employees.getForSelect', ['key' => 'user_id']) }}">
                 </select>
-                <select name="dispatcher_duration" class="select2"
-                        data-placeholder="بازه زمانی توزیع"
-                        data-minimum-results-for-search="Infinity">
-                    <option value="">بازه زمانی توزیع</option>
-                    <option value="1">توزیع در ۱ ساعت</option>
-                    <option value="3">توزیع در ۳ ساعت</option>
-                    <option value="12">توزیع در ۱۲ ساعت</option>
-                    <option value="24">توزیع در ۱ روز</option>
-                    <option value="48">توزیع در ۲ روز</option>
-                    <option value="72">توزیع در ۳ روز</option>
-                    <option value="120">توزیع در ۵ روز</option>
-                    <option value="168">توزیع در ۷ روز</option>
-                    <option value="720">توزیع در ۳۰ روز</option>
+                <select name="owner_selector" id="owner_selector"
+                        data-placeholder="الگوریتم انتخاب دریافت کننده تسک" >
+                    @foreach($ownerSelectors as $ownerSelector)
+                        <option value="{{ $ownerSelector['value'] }}"
+                            {{ $ownerSelector['value'] === $defaultOwnerSelector->value ? 'selected' : '' }}
+                        >{{ $ownerSelector['to_persian'] }}</option>
+                    @endforeach
+                </select>
+                <select name="datetime_selector" id="datetime_selector"
+                        data-placeholder="الگوریتم انتخاب زمان توزیع" >
+                    @foreach($datetimeSelectors as $datetimeSelector)
+                        <option value="{{ $datetimeSelector['value'] }}"
+                            {{ $datetimeSelector['value'] === $defaultTimeSelector->value ? 'selected' : '' }}
+                        >{{ $datetimeSelector['to_persian'] }}</option>
+                    @endforeach
                 </select>
                 <div class="col-12">
                     <label>

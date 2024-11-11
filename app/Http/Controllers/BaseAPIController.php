@@ -21,6 +21,15 @@ class BaseAPIController extends BaseController
         return $this->response->success($this->transformer->transformMany($collection)->toArray());
     }
 
+    public function simpleIndex(Request $request): JsonResponse
+    {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
+        $collection = $this->repository->simplePaginate($request->get('per_page'));
+
+        return $this->response->success($this->transformer->transformMany($collection)->toArray());
+    }
+
     public function keyValList(string $field, Request $request): JsonResponse
     {
         $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));

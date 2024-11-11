@@ -18,35 +18,56 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Controllers;
 
 use App\Core\BPMS\Criteria\WaitingForDistribution;
-use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Http\Requests\ManualDistributionRequest;
 use App\Core\BPMS\Http\Resources\WaitingForDistributionTasks;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\BulkDispatchDTO;
 use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Services\Auth\Contracts\AuthConfig;
+use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ManualDistributionController
 {
     public function manualDistributionScreen(
         Workflow $workflow,
         Request $request,
-        TaskRepository $taskRepository
+        TaskRepository $taskRepository,
     ) {
         $tWaitingForDispatch = $taskRepository
             ->pushCriteria(new WaitingForDistribution($workflow->id))
             ->get()
         ;
         $tWaitingForDispatch = WaitingForDistributionTasks::collection($request, $tWaitingForDispatch);
+        $ownerSelectors      = (new EnumTransformer($request))
+            ->transformMany(OwnerSelectorMap::cases())
+            ->toArray()
+        ;
+        $defaultOwnerSelector = OwnerSelectorMap::Balance;
+        $datetimeSelectors    = (new EnumTransformer($request))
+            ->transformMany(DatetimeSelectorMap::cases())
+            ->toArray()
+        ;
+        $defaultTimeSelector = DatetimeSelectorMap::InTheMoment;
 
         return WebResponse::view(
             'modules.bpms.manual-task-distribution.index',
-            compact('tWaitingForDispatch', 'workflow')
+            compact(
+                'tWaitingForDispatch',
+                'workflow',
+                'ownerSelectors',
+                'defaultOwnerSelector',
+                'datetimeSelectors',
+                'defaultTimeSelector',
+            )
         );
     }
 
@@ -55,20 +76,23 @@ class ManualDistributionController
         ManualDistributionRequest $request,
         ManualDispatcher $manualDispatcher,
     ) {
-        $dateRange = new DateRange(
-            now(),
-            now()->addHours($request->get('dispatcher_duration'))
-        );
-        $response = $manualDispatcher->bulkDispatch(
-            new BulkDispatchDTO(
-                workflow : $workflow,
-                taskIds  : explode(',', $request->get('task_ids')),
-                owners   : (array) $request->get('owners'),
-                dateRange: $dateRange,
-                dispatcher: Auth::guard(AuthConfig::$authGuard)->user(),
-                pinned: $request->filled('pinned')
-            ),
-        );
+        try {
+            $response = $manualDispatcher->bulkDispatch(
+                new BulkDispatchDTO(
+                    workflow        : $workflow,
+                    taskIds         : explode(',', $request->get('task_ids')),
+                    owners          : (array) $request->get('owners'),
+                    dispatcher      : Auth::guard(AuthConfig::$authGuard)->user(),
+                    ownerSelector   : OwnerSelectorMap::from($request->get('owner_selector')),
+                    datetimeSelector: DatetimeSelectorMap::from($request->get('datetime_selector')),
+                    pinned          : $request->filled('pinned'),
+                )
+            );
+        } catch (DispatchException $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return JsonResponse::error($exception->getMessage());
+        }
 
         $algorithmMessage = trans(
             'bpms::success-messages.manual_distribution_algorithm',

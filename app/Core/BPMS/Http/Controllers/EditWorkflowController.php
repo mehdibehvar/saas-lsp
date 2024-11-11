@@ -52,7 +52,7 @@ class EditWorkflowController
             'states.autoActions',
             'media',
         ]);
-        $ownerSelectors      = OwnerSelectorMap::cases();
+        $ownerSelectors      = OwnerSelectorMap::forDistributionPlan();
         $datetimeSelectors   = DatetimeSelectorMap::cases();
         $variableTypes       = WorkflowVariablesType::cases();
         $delayedActionTypes  = DelayedActionType::cases();

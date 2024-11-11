@@ -24,7 +24,7 @@ use App\Core\User\Entities\User;
 
 class Manual extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
-    public function select(Task $task): User
+    public function select(Task $task, array $ownerCandidates = []): User
     {
         throw new \RuntimeException(
             trans('bpms::dispatcher.owner_not_found')

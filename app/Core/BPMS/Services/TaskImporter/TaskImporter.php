@@ -20,7 +20,10 @@ namespace App\Core\BPMS\Services\TaskImporter;
 use App\Core\BPMS\Events\TasksImported;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\BulkDispatchDTO;
 use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\BPMS\Services\TaskImporter\Exceptions\InvalidRecordException;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\Marketing\UtmLog\Listeners\RegisterUtmLogs;
@@ -48,6 +51,7 @@ class TaskImporter
         $this->preventRegisterUtmLogs();
         $durationInMinute = $this->getDurationInMinute();
         $now              = now();
+        $createdTaskIds   = [];
 
         foreach ($this->importerDTO->records as $key => $record) {
             $record['last_followup_date'] = $now->toDateTimeString();
@@ -61,12 +65,12 @@ class TaskImporter
                 $record['user_id']   = $this->findUserId($record);
                 $record['full_name'] = $this->findFullName($record);
                 RecordValidator::validate($this->importerDTO->workflow, $record, $key);
-                $task = $this->taskCreator->create($this->importerDTO, $this->importerDTO->currentUser, $record);
-                $this->manualDispatcher->dispatch(
-                    task: $task,
-                    availableOwnerIds: $this->importerDTO->availableOwnerIds,
-                    dispatcher: $this->importerDTO->currentUser
+                $task = $this->taskCreator->create(
+                    $this->importerDTO,
+                    $this->importerDTO->currentUser,
+                    $record
                 );
+                $createdTaskIds[] = $task->id;
             } catch (InvalidRecordException $exception) {
                 $this->handleInvalidTask($key);
 
@@ -85,6 +89,18 @@ class TaskImporter
 
             $this->response->incrementStoredCount();
         }
+
+        $this->manualDispatcher->bulkDispatch(
+            new BulkDispatchDTO(
+                workflow: $this->importerDTO->workflow,
+                taskIds: $createdTaskIds,
+                owners: $this->importerDTO->availableOwnerIds,
+                dispatcher: $this->importerDTO->currentUser,
+                ownerSelector: OwnerSelectorMap::Balance,
+                datetimeSelector: DatetimeSelectorMap::MostIdle,
+                pinned: $this->importerDTO->pinned,
+            )
+        );
 
         $this->dispatcher->dispatch(
             new TasksImported($this->response)

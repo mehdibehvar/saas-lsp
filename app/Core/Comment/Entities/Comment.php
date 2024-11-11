@@ -24,8 +24,10 @@ use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -65,6 +67,40 @@ class Comment extends BaseModel implements HasCoreMedia
         'meta' => 'array',
     ];
 
+    public function profileImage(): Attribute
+    {
+        return Attribute::make(
+            get: function($value) {
+                $hash = md5(strtolower($this->attributes['author_email']));
+
+                return 'https://s.gravatar.com/avatar/' . $hash . '?d=mm';
+            },
+        );
+    }
+
+    protected function createdAtInPersian(): Attribute
+    {
+        return Attribute::make(
+            get: function($value) {
+                return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
+            },
+        );
+    }
+
+    protected function rate(): Attribute
+    {
+        return Attribute::make(
+            get: function($value) {
+                return $this->meta['rate'] ?? null;
+            },
+            set: function($value) {
+                $meta         = $this->meta;
+                $meta['rate'] = $value;
+                $this->meta   = $meta;
+            },
+        );
+    }
+
     public function commentable(): MorphTo
     {
         return $this->morphTo('entity');
@@ -75,43 +111,14 @@ class Comment extends BaseModel implements HasCoreMedia
         return $this->belongsTo(User::class, 'author_id');
     }
 
-    public function getRateAttribute(): ?int
-    {
-        return $this->meta['rate'] ?? null;
-    }
-
-    public function getProfileImageAttribute()
-    {
-        $hash = md5(strtolower($this->attributes['author_email']));
-
-        return 'https://s.gravatar.com/avatar/' . $hash . '?d=mm';
-    }
-
-    public function getCreatedAtInPersianAttribute(): string
-    {
-        return DateTime::toJalaliWithPersianNumber($this->attributes['created_at']);
-    }
-
-    public function getCommentableDataAttribute(): ?BaseModel
-    {
-        return $this->{self::class} ?? null;
-    }
-
-    public function setRateAttribute($value): void
-    {
-        $meta         = $this->meta;
-        $meta['rate'] = $value;
-        $this->meta   = $meta;
-    }
-
     // relation for comment children
-    public function children()
+    public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
     // relation for comment parent
-    public function parent()
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id', 'id');
     }

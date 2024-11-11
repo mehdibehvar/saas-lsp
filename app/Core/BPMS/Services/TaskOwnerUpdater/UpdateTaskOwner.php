@@ -74,6 +74,7 @@ class UpdateTaskOwner
             $task->current_state_position = $state->position ?? $task->current_state_position;
             $task->owner_id               = $updateData->owner->id;
             $task->next_followup_date     = $updateData->nextFollowupDate ?? $updateData->task->next_followup_date;
+            $task->pinned                 = $updateData->pinned;
             $task->save();
         });
     }

@@ -21,14 +21,14 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerRepository;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use App\Criteria\InRandomOrder;
 
 class Random extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
-        private readonly OwnerRepository $ownerRepository
+        private readonly UserRepository $ownerRepository
     ) {
     }
 

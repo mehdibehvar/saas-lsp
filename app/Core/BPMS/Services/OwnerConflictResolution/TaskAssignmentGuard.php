@@ -182,8 +182,9 @@ class TaskAssignmentGuard
     private function getOwnerFinderResponse(TaskDTO $taskData, array $dedicatedOwners): ?OwnerFinderResponse
     {
         return $this->ownerFinder->find(
-            UserIdentifier::fromTaskData($taskData),
-            $dedicatedOwners
+            workflow: $taskData->workflow,
+            userIdentifiers: UserIdentifier::fromTaskData($taskData),
+            dedicatedOwnerIds: $dedicatedOwners,
         );
     }
 

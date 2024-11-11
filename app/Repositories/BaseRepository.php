@@ -134,6 +134,14 @@ abstract class BaseRepository extends BaseRepo
         return (int) $this->model->update($attributes);
     }
 
+    public function deleteAll(): int
+    {
+        $this->applyCriteria();
+        $this->applyScope();
+
+        return (int) $this->model->delete();
+    }
+
     public function with($relations): self
     {
         if (empty($relations)) {
