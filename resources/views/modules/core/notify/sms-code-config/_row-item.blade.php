@@ -21,7 +21,11 @@
                 <input type="hidden" name="entity_type" value="lms_products">
                 <select name="entity_id" class="select2-standard"
                         data-ajax-url="{{ safe_route('lms.product.getForSelect') }}">
-                    <option value="{{$sms->entity_id}}" selected>{{ "دوره : ".$sms->entity->title}}</option>
+                    @if($sms->entity)
+                        <option value="{{$sms->entity_id}}" selected>{{ "دوره : ".$sms->entity->title}}</option>
+                    @else
+                        <option>دوره یافت نشد!</option>
+                    @endif
                 </select>
                 <button class="sm si-edit-2" data-jsc="footer.edit-form"></button>
                 <button role="button" href="" class="ha-show sm si-trash" data-jsc="modal#action-modal"
