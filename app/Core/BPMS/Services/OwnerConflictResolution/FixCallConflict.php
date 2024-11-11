@@ -20,13 +20,12 @@ namespace App\Core\BPMS\Services\OwnerConflictResolution;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\BalanceState;
 use App\Core\BPMS\Services\OwnerConflictResolution\Exceptions\CallConflictException;
 use App\Core\BPMS\Services\OwnerFinder\Exceptions\OwnerFinderException;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwnerDTO;
-use App\Core\BPMS\Utilities\DedicatedOwner;
-use App\Core\BPMS\Utilities\UserIdentifier;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use Illuminate\Support\Collection;
@@ -55,8 +54,8 @@ class FixCallConflict
      */
     public function fix(): int
     {
-        $chunk = 25;
-        $i     = 0;
+        $chunk   = 25;
+        $counter = 0;
 
         $totalCount = FixCallConflictRepo::getTotalCount();
         if ($totalCount <= 0) {
@@ -67,8 +66,8 @@ class FixCallConflict
             $this->startProgressBar($totalCount);
         }
 
-        while ($this->processChunk($chunk, $i)) {
-            ++$i;
+        while ($this->processChunk($chunk, $counter)) {
+            ++$counter;
         }
 
         return \count(array_unique($this->updatedTaskIds));
@@ -98,34 +97,61 @@ class FixCallConflict
      * @throws CallConflictException
      * @throws OwnerFinderException
      */
-    private function processChunk(int $chunk, int $i): bool
+    private function processChunk(int $chunk, int $counter): bool
     {
-        $initialData = FixCallConflictRepo::getChunkedData($chunk, $chunk * $i);
+        $initialData = $this->getInitialData($chunk, $counter);
 
         if (empty($initialData)) {
             return false;
         }
+
+        $this->updatedTaskIds = $this->processData($initialData);
+
+        return true;
+    }
+
+    private function getInitialData(int $chunk, int $counter): array
+    {
+        return FixCallConflictRepo::getChunkedData($chunk, $chunk * $counter);
+    }
+
+    /**
+     * @throws CallConflictException
+     * @throws OwnerFinderException
+     */
+    private function processData(array $initialData): array
+    {
+        $taskIds = [];
 
         foreach ($initialData as $data) {
             if (!$this->hasMultipleOwner($data)) {
                 continue;
             }
 
-            foreach ($this->getTasks($data) as $task) {
-                $owner = $this->findPrimaryOwner($task);
-                if (null === $owner) {
-                    continue;
-                }
-                $this->updateTaskOwner($task, $owner);
-            }
+            $taskIds = array_merge($taskIds, $this->processTasks($data));
+            $this->advanceProgress();
+        }
 
-            if ($this->cliMode) {
-                $this->progressBar->advance();
+        return $taskIds;
+    }
+
+    /**
+     * @throws OwnerFinderException
+     */
+    private function processTasks($data): array
+    {
+        $taskIds = [];
+
+        foreach ($this->getTasks($data) as $task) {
+            $task = $this->handleTaskOwner($task);
+            if (null !== $task) {
+                $taskIds[] = $task->id;
             }
         }
 
-        return true;
+        return $taskIds;
     }
+
 
     private function getFollowupDescription(User $owner): string
     {
@@ -151,7 +177,7 @@ class FixCallConflict
         return \count($uniqueOwnerIds) > 1;
     }
 
-    private function updateTaskOwner(Task $task, User $owner): void
+    private function updateTaskOwner(Task $task, User $owner): Task
     {
         $this->updateTaskOwner->update(
             new UpdateTaskOwnerDTO(
@@ -163,7 +189,7 @@ class FixCallConflict
             )
         );
 
-        $this->updatedTaskIds[] = $task->id;
+        return $task;
     }
 
     private function getTasks(object $data): Collection
@@ -184,9 +210,39 @@ class FixCallConflict
      */
     private function findPrimaryOwner(Task $task): ?User
     {
-        return $this->ownerFinder->findOwner(
-            UserIdentifier::fromTask($task),
-            DedicatedOwner::find($task->workflow, $task->entity)
-        );
+        return $this->ownerFinder->findOwner($task);
+    }
+
+    /**
+     * @param mixed $task
+     *
+     * @throws OwnerFinderException
+     */
+    private function handleTaskOwner(Task $task): ?Task
+    {
+        $owner = $this->findPrimaryOwner($task);
+        if (null === $owner) {
+            return null;
+        }
+        $balanceState = BalanceState::getInstance();
+        $balanceState->updateOwnerState($owner->id);
+
+        return $this->updateTaskOwner($task, $owner);
+    }
+
+    /**
+     * @throws CallConflictException
+     */
+    private function advanceProgress(): void
+    {
+        if (! $this->cliMode) {
+            return;
+        }
+
+        if (null === $this->progressBar) {
+            throw CallConflictException::progressBarException();
+        }
+
+        $this->progressBar->advance();
     }
 }

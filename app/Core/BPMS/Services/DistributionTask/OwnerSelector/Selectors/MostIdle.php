@@ -21,23 +21,50 @@ use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\Contracts\BaseOwnerSelector;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\MostIdleOwnerFinder;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\JustOwnerCandidates;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDelayedTaskCount;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Criteria\WithDoingTaskCount;
 use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 
 class MostIdle extends BaseOwnerSelector implements OwnerSelectorStrategy
 {
     public function __construct(
-        private readonly MostIdleOwnerFinder $ownerFinder
+        private readonly UserRepository $ownerRepository
     ) {
     }
 
-    public function select(Task $task): ?User
+    public function select(Task $task, array $ownerCandidates = []): ?User
     {
-        $availableOwnerIds = $this->getAvailableOwners($task);
-
-        return $this->ownerFinder->find(
+        return $this->find(
             DateRange::today(),
-            $availableOwnerIds
+            $this->getAvailableOwners($task, $ownerCandidates)
         );
+    }
+
+    private function find(DateRange $dateRange, array $availableOwnerIds): ?User
+    {
+        $owners = $this->ownerRepository
+            ->newQuery()
+            ->pushCriteria(new JustOwnerCandidates($availableOwnerIds))
+            ->pushCriteria(resolve(WithDoingTaskCount::class, compact('dateRange')))
+            ->pushCriteria(resolve(WithDelayedTaskCount::class))
+            ->get(['id', 'display_name'])
+        ;
+
+        if ($owners->isEmpty()) {
+            return null;
+        }
+
+        $owners->each(static function ($owner): void {
+            // Applying the penalty factor for delayed tasks.
+            $delayedTaskPenalty           = $owner->delayed_tasks_count * setting('delayed_task_penalty_factor', 2);
+            $owner->count_tasks_to_follow = $delayedTaskPenalty + $owner->incoming_tasks_count;
+        });
+
+        return $owners
+            ->sortBy('count_tasks_to_follow')
+            ->first()
+        ;
     }
 }

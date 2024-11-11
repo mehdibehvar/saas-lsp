@@ -15,10 +15,20 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector;
+namespace App\Core\BPMS\Tests\Feature;
 
-use App\Core\User\Repositories\UserRepository;
+use Tests\TestCase;
 
-class OwnerRepository extends UserRepository
+/**
+ * Just for me (AKhosravi).
+ *
+ * @internal
+ *
+ * @coversNothing
+ */
+final class DevTest extends TestCase
 {
+    public function testDevTest(): void
+    {
+    }
 }

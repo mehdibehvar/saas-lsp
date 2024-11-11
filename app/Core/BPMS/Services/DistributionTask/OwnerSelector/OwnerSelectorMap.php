@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector;
 
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Balance;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\LastFollower;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\LeastLead;
 use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Manual;
@@ -30,10 +31,22 @@ enum OwnerSelectorMap: string
     case LeastLead    = 'least_lead';
     case MostIdle     = 'most_idle';
     case Manual       = 'manual';
+    case Balance      = 'balance';
 
     public static function default(): self
     {
         return self::LastFollower;
+    }
+
+    public static function forDistributionPlan(): array
+    {
+        return [
+            self::Random,
+            self::LastFollower,
+            self::LeastLead,
+            self::MostIdle,
+            self::Manual,
+        ];
     }
 
     public function isDefault(): bool
@@ -49,6 +62,7 @@ enum OwnerSelectorMap: string
             self::LeastLead    => 'کمترین دارنده سرنخ',
             self::MostIdle     => 'خلوت ترین فرد',
             self::Manual       => 'ارسال مستقیم به مسئول توزیع',
+            self::Balance      => 'توزیع برابر',
         };
     }
 
@@ -60,6 +74,7 @@ enum OwnerSelectorMap: string
             self::LeastLead    => LeastLead::class,
             self::MostIdle     => MostIdle::class,
             self::Manual       => Manual::class,
+            self::Balance      => Balance::class,
         };
     }
 

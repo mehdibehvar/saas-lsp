@@ -18,34 +18,42 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\DistributionTask\ManualDispatcher;
 
 use App\Core\BPMS\Criteria\WaitingForDistribution;
-use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Repositories\TaskRepository;
-use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DateRangeFinder;
-use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\MostIdleTimeFinder;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Random;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelector;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelector;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use App\Core\BPMS\Services\OwnerFinder\MainOwnerFinder;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwnerDTO;
-use App\Core\BPMS\Utilities\DedicatedOwner;
-use App\Core\BPMS\Utilities\UserIdentifier;
+use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
 
 class ManualDispatcher
 {
     public function __construct(
         private readonly UpdateTaskOwner $updateTaskOwner,
-        private readonly Random $randomFinder,
+        private readonly OwnerSelector $ownerSelector,
+        private readonly DatetimeSelector $datetimeSelector,
         private readonly MainOwnerFinder $mainOwnerFinder,
         private readonly TaskRepository $taskRepository,
         private readonly ManualDispatchResponse $response,
     ) {
     }
 
+    /**
+     * @throws DispatchException
+     */
     public function bulkDispatch(BulkDispatchDTO $bulkDispatchData): ManualDispatchResponse
     {
+        if (!WorkflowDistributionPlan::isValid($bulkDispatchData->workflow)) {
+            throw DispatchException::planDoesNotExists();
+        }
+
         $this->taskRepository
+            ->newQuery()
             ->whereIn('id', $bulkDispatchData->taskIds)
             ->pushCriteria(new WaitingForDistribution($bulkDispatchData->workflow->id))
             ->chunk(
@@ -54,15 +62,15 @@ class ManualDispatcher
                     /** @var Task $task */
                     foreach ($tasks as $task) {
                         $this->dispatch(
-                            task             : $task,
-                            availableOwnerIds: $bulkDispatchData->owners,
-                            dispatcher       : $bulkDispatchData->dispatcher,
-                            dateRange        : $bulkDispatchData->dateRange,
+                            new ManualDispatchDTO(
+                                task            : $task,
+                                owners          : $bulkDispatchData->owners,
+                                dispatcher      : $bulkDispatchData->dispatcher,
+                                ownerSelector   : $bulkDispatchData->ownerSelector,
+                                datetimeSelector: $bulkDispatchData->datetimeSelector,
+                                pinned          : $bulkDispatchData->pinned,
+                            )
                         );
-                        if ($bulkDispatchData->pinned) {
-                            $task->pinned = true;
-                            $task->save();
-                        }
                     }
                 }
             )
@@ -71,33 +79,30 @@ class ManualDispatcher
         return $this->response;
     }
 
-    public function dispatch(
-        Task $task,
-        array $availableOwnerIds,
-        User $dispatcher,
-        ?DateRange $dateRange = null,
-    ): void {
-        list($owner, $isMainOwner) = $this->findOwner($task, $availableOwnerIds);
+    public function dispatch(ManualDispatchDTO $dispatchData): void
+    {
+        list($owner, $isMainOwner) = $this->findOwner(
+            $dispatchData->task,
+            $dispatchData->owners,
+            $dispatchData->ownerSelector
+        );
         if (null === $owner) {
             return;
         }
-        $plan       = $task->workflow->distribution_plan;
-        $timeFinder = resolve(MostIdleTimeFinder::class, [
-            'dateRangeSelector' => resolve(DateRangeFinder::class, [
-                'distributionPlan' => $plan,
-            ]),
-            'maxHourlyTask' => $plan['max_hourly_task'] ?? 0,
-        ]);
-        $nextFollowupDate = $timeFinder->find($owner, $dateRange);
-
+        $nextFollowupDate = $this->datetimeSelector->select(
+            $dispatchData->task,
+            $owner,
+            $dispatchData->datetimeSelector
+        );
         $this->updateTaskOwner->update(
             new UpdateTaskOwnerDTO(
-                task            : $task,
+                task            : $dispatchData->task,
                 owner           : $owner,
-                description     : $this->getFollowupDescription($dispatcher, $owner),
+                description     : $this->getFollowupDescription($dispatchData->dispatcher, $owner),
                 nextFollowupDate: $nextFollowupDate,
                 followupType    : FollowupType::Dispatch,
-                updater         : $dispatcher
+                updater         : $dispatchData->dispatcher,
+                pinned: $dispatchData->pinned
             )
         );
         if ($isMainOwner) {
@@ -110,7 +115,8 @@ class ManualDispatcher
 
     private function findOwner(
         Task $task,
-        array $availableOwnerIds
+        array $availableOwnerIds,
+        ?OwnerSelectorMap $selector = null
     ): array {
         $owner = $this->findMainOwner($task);
         if (null !== $owner) {
@@ -118,7 +124,7 @@ class ManualDispatcher
         }
 
         return [
-            $this->randomFinder->select($task, $availableOwnerIds),
+            $this->ownerSelector->select($task, $availableOwnerIds, $selector),
             false,
         ];
     }
@@ -129,10 +135,7 @@ class ManualDispatcher
             return null;
         }
 
-        return $this->mainOwnerFinder->findOwner(
-            UserIdentifier::fromTask($task),
-            DedicatedOwner::find($task->workflow, $task->entity)
-        );
+        return $this->mainOwnerFinder->findOwner($task);
     }
 
     private function updateAlgorithmState(User $owner): void

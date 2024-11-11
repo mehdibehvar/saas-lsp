@@ -32,7 +32,7 @@ class LastFollower extends BaseOwnerSelector implements OwnerSelectorStrategy
     ) {
     }
 
-    public function select(Task $task): ?User
+    public function select(Task $task, array $ownerCandidates = []): ?User
     {
         $availableOwners = $this->getAvailableOwners($task);
 

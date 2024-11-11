@@ -47,6 +47,7 @@ class WorkflowDistributionPlan
     {
         $plan = \is_array($plan) ? $plan : $plan->distribution_plan;
 
-        return $plan['owner_selector'] === OwnerSelectorMap::Manual->value;
+        return isset($plan['owner_selector'])
+            && $plan['owner_selector'] === OwnerSelectorMap::Manual->value;
     }
 }
