@@ -52,6 +52,7 @@ class PostTransformer extends BaseTransformer
     public function includeUser(Post $post): Item
     {
         $user = $post->user;
+
         return $this->item($user, new SafeUserTransformer($this->request), 'user');
     }
 
