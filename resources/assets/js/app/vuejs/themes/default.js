@@ -10,7 +10,7 @@ import 'primevue/resources/primevue.min.css';
 import 'primeicons/primeicons.css';
 import ConfirmationService from 'primevue/confirmationservice';
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker';
-
+import { useUploaderConfigStore } from '../stores/uploaderStore';
 const pinia = createPinia();
 const vtoastOptions = {
   position: 'top-right',
@@ -96,6 +96,16 @@ app.use(Vue3PersianDatetimePicker, {
     border: 'none',
   },
 });
+// get uploader allowed config once at the root level
+const uploaderConfigStore = useUploaderConfigStore();
+console.log(new Date())
+const fetchAlowedConfigs = async () => {
+ await uploaderConfigStore.getAllowedConfigs();
+ console.log(uploaderConfigStore.allowedConfigs);
+
+}
+await fetchAlowedConfigs();
+console.log(new Date())
 app.mount('#app');
 
 export default app;

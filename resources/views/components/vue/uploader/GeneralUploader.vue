@@ -66,7 +66,6 @@ const {
   fetchUploadedFile,
   preViewLoading,
   previewUrl,
-  getUploaderConfig,
   validation,
   fileSizes,
   setPreviewUrl,
@@ -201,7 +200,6 @@ const handlePreViewLoading = (status) => {
   preViewLoading.value = status;
 };
 onMounted(() => {
-  getUploaderConfig();
   if (!props.uniqueId) {
     if (props.hasPreview || props.showDownloadBtn) {
       fetchUploadedFile();
