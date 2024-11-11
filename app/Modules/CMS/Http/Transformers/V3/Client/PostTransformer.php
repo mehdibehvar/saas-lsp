@@ -58,14 +58,14 @@ class PostTransformer extends BaseTransformer
 
     public function includeCategories(Post $post): Collection
     {
-        $categories = $post->relationLoaded('categories') ? $post->categories : $post->categories()->get();
+        $categories = $post->categories;
 
         return $this->collection($categories, new TermTransformer($this->request), 'categories');
     }
 
     public function includeMainCategory(Post $post)
     {
-        $category = $post->relationLoaded('mainCategory') ? $post->mainCategory : $post->mainCategory()->first();
+        $category = $post->mainCategory()->first();
 
         return null === $category
             ? $this->null() :
@@ -74,7 +74,7 @@ class PostTransformer extends BaseTransformer
 
     public function includeTags(Post $post): Collection
     {
-        $tags = $post->relationLoaded('tags') ? $post->tags : $post->tags()->get();
+        $tags = $post->tags;
 
         return $this->collection($tags, new TermTransformer($this->request), 'tags');
     }

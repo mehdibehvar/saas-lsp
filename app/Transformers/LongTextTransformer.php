@@ -34,7 +34,7 @@ class LongTextTransformer extends BaseTransformer
         $lineCount = \count($matches[0]) + 1;
         $toc       = new TOC();
 
-        if ('many' === $this->transformType) {
+        if (true === $this->isTransformMany) {
             return [
                 'short'      => $short,
                 'lines'      => $lineCount,
