@@ -267,6 +267,11 @@ class Topic extends BaseModel implements HasCoreMedia
         return TopicFactory::new ();
     }
 
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
+    }
+
 //    public function getModuleName(): string
 //    {
 //        return 'support';

@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('page-meta')->name('page-meta.')->middleware('auth:api')->group(function () {
     Route::get('/', [PageMetaController::class, 'index'])->name('index');
-    Route::get('/{id}', [PageMetaController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [PageMetaController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PageMetaController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [PageMetaController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [PageMetaController::class, 'signal'])->name('signal');
     Route::post('/', [PageMetaController::class, 'store'])->name('store');
     Route::put('/{id}', [PageMetaController::class, 'update'])->name('update');
@@ -15,8 +15,8 @@ Route::prefix('page-meta')->name('page-meta.')->middleware('auth:api')->group(fu
 });
 Route::prefix('page-meta-history')->name('page-meta-history.')->middleware('auth:api')->group(function () {
     Route::get('/', [PageMetaHistoryController::class, 'index'])->name('index');
-    Route::get('/{id}', [PageMetaHistoryController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [PageMetaHistoryController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PageMetaHistoryController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [PageMetaHistoryController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [PageMetaHistoryController::class, 'signal'])->name('signal');
     Route::post('/', [PageMetaHistoryController::class, 'store'])->name('store');
     Route::put('/{id}', [PageMetaHistoryController::class, 'update'])->name('update');

@@ -7,8 +7,8 @@
                 <div class="separator"></div>
 
                 <div class="list-col">
-                    <span class="title">{{ $answersheet->entity_title }}</span>
-                    <small class="subtitle">{{ $answersheet->entity_subtitle }}</small>
+                    <span class="title">{{ $answersheet->title }}</span>
+                    <small class="subtitle">{{ $answersheet->subtitle }}</small>
                 </div>
 
                 <div class="separator"></div>

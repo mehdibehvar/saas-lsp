@@ -22,8 +22,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('product')->name('product.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [ProductController::class, 'index'])->name('index');
-    Route::get('/{id}', [ProductController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ProductController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ProductController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [ProductController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [ProductController::class, 'signal'])->name('signal');
     Route::post('/', [ProductController::class, 'store'])->name('store');
     Route::put('/{id}', [ProductController::class, 'update'])->name('update');
@@ -31,8 +31,8 @@ Route::prefix('product')->name('product.')->middleware('auth:api')->group(static
 });
 Route::prefix('product-item')->name('product-item.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [ProductItemController::class, 'index'])->name('index');
-    Route::get('/{id}', [ProductItemController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ProductItemController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ProductItemController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [ProductItemController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [ProductItemController::class, 'signal'])->name('signal');
     Route::post('/', [ProductItemController::class, 'store'])->name('store');
     Route::put('/{id}', [ProductItemController::class, 'update'])->name('update');
@@ -41,7 +41,7 @@ Route::prefix('product-item')->name('product-item.')->middleware('auth:api')->gr
 
 Route::prefix('opus')->name('opus.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [ProductOpusController::class, 'index'])->name('index');
-    Route::get('/{id}', [ProductOpusController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [ProductOpusController::class, 'show'])->name('show');
     Route::put('/{id}', [ProductOpusController::class, 'update'])->name('update');
     Route::delete('/{id}', [ProductOpusController::class, 'delete'])->name('delete');
     Route::patch('{id}/toggle-featured', [ProductOpusController::class, 'toggleFeatured'])->name('toggle-featured');

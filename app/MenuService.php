@@ -269,7 +269,6 @@ class MenuService
                         'title' => 'تمرین‌ها',
                         'icon'  => 'si-comment-2-question-r',
                         'url'   => safe_route('core.quiz.list', [
-                            'entity_type' => 'lms_product_items',
                             'type'        => 'descriptive',
                             'menu'        => 'lms',
                         ]),
@@ -280,7 +279,6 @@ class MenuService
                         'title' => 'آزمون‌ها',
                         'icon'  => 'si-list-unordered-4-r',
                         'url'   => safe_route('core.quiz.list', [
-                            'entity_type' => 'lms_product_items',
                             'type'        => 'multi_choice',
                             'menu'        => 'lms',
                         ]),
