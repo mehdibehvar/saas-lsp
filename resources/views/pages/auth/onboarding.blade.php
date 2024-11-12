@@ -20,7 +20,6 @@
                                     <p class="text-warning">کاربر گرامی جهت استفاده از خدمات سایت باید اطلاعات حساب کاربری خود را تکمیل کنید.</p>
 
                                     @php($registerFields = (app('\App\Core\User\Services\Auth\AuthSetting'))->RegisterationFields);
-                                    <?php dd($registerFields); ?>
                                 </div>
                                 <div class="footer d-flex">
                                     <form action="{{ route('v3.auth.logout') }}" class="me-auto" method="get"
