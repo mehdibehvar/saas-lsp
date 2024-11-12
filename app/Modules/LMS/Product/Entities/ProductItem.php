@@ -100,6 +100,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
             'relatedEntity' => Review::class,
             'cast'          => 'array',
         ],
+        'topic_count' => [
+            'relatedEntity' => Topic::class,
+            'cast'          => 'int',
+        ],
     ];
 
     protected $dates = ['published_at', 'scheduled_for'];

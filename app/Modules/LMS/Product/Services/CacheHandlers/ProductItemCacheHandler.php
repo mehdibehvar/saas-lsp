@@ -28,6 +28,8 @@ use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
+use App\Modules\Support\Entities\Topic;
+use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class ProductItemCacheHandler
@@ -42,6 +44,7 @@ class ProductItemCacheHandler
             $class === MediaLibrary::class && $relatedModel->model_type === $morphClass => (int) $relatedModel->model_id,
             $class === ProductItem::class => (int) $relatedModel->parent_id,
             $class === Review::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,
+            $class === Topic::class && $relatedModel->entity_type === $morphClass => (int) $relatedModel->entity_id,
             default => null
         };
     }
@@ -130,5 +133,14 @@ class ProductItemCacheHandler
         }
 
         return $reviews;
+    }
+
+    public function topicCount(int $productItemId, string $eventName): int
+    {
+        return Topic::query()
+            ->where('entity_type', (new ProductItem())->getMorphClass())
+            ->where('entity_id', $productItemId)
+            ->where('status', TopicStatus::OPENED)
+            ->count();
     }
 }
