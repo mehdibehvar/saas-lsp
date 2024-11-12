@@ -23,6 +23,7 @@ export const useUploaderConfigStore = defineStore('uploaderConfig', () => {
         ? (allowedConfigs.value = response.result)
         : toastResponseMsg(response);
     } catch (error) {
+      toast(messages.TRY_AGAIN, 'danger');
       console.error('Error fetching uploader config:', error);
     }
   };
