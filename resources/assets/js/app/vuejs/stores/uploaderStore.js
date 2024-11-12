@@ -5,23 +5,31 @@ import { uploadApi } from '../../utilities/apiPath';
 import { messages } from '../../utilities/static-messages';
 
 export const useUploaderConfigStore = defineStore('uploaderConfig', () => {
-  const allowedConfigs = ref({});
+  const allowedConfigs = ref(null);
 
   const toastResponseMsg = (res) => {
-    const messagesToDisplay = res.errors?.map((error) => error.message) || [
-      res.message || messages.SOMETHING_WENT_WRONG,
-    ];
-    messagesToDisplay.forEach((msg) => toast(msg, 'danger'));
+    if (res.errors) {
+      res.errors.map((error) => {
+        toast(error.message, 'danger');
+      });
+    } else {
+      toast(
+        res.message ? res.message : messages.SOMETHING_WENT_WRONG,
+        'danger',
+      );
+    }
   };
-
   const getAllowedConfigs = async () => {
     try {
       const response = await get(
         uploadApi('core.media.api.admin.v3.media.allowed_configs'),
       );
-      response.status
-        ? (allowedConfigs.value = response.result)
-        : toastResponseMsg(response);
+
+      if (response.status === true) {
+        allowedConfigs.value = response.result;
+      } else {
+        toastResponseMsg(response);
+      }
     } catch (error) {
       toast(messages.TRY_AGAIN, 'danger');
       console.error('Error fetching uploader config:', error);

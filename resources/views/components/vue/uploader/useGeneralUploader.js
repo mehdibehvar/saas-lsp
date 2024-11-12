@@ -98,8 +98,6 @@ export default function useGeneralUploader(
       if (collectionName) {
         setValidation(collectionName);
       }
-    } else {
-      vtoast.error(messages.SOMETHING_WENT_WRONG);
     }
   };
   setUploaderConfig();
