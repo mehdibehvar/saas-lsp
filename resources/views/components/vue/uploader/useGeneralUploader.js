@@ -91,12 +91,9 @@ export default function useGeneralUploader(
 
     vtoast.error(res.message ? res.message : messages.SOMETHING_WENT_WRONG);
   };
-  const getUploaderConfig = () => {
+  const setUploaderConfig = () => {
     if (allowedConfigs) {
       uploaderConfig.value = allowedConfigs;
-      console.log(uploaderConfig.value);
-      console.log(allowedConfigs);
-
       fileSizes.value = uploaderConfig.value.file_sizes;
       if (collectionName) {
         setValidation(collectionName);
@@ -105,7 +102,7 @@ export default function useGeneralUploader(
       vtoast.error(messages.SOMETHING_WENT_WRONG);
     }
   };
-  getUploaderConfig();
+  setUploaderConfig();
   return {
     currentItemsId,
     previewUrl,

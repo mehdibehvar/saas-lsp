@@ -71,9 +71,7 @@ const app = createApp({
     'v-onboarding-page': defineAsyncComponent(
       () => import('../components/auth/OnboardingPage.vue'),
     ),
-      'v-loading': defineAsyncComponent(
-          () => import('@/Loading.vue')
-      ),
+    'v-loading': defineAsyncComponent(() => import('@/Loading.vue')),
   },
 });
 
@@ -96,16 +94,11 @@ app.use(Vue3PersianDatetimePicker, {
     border: 'none',
   },
 });
-// get uploader allowed config once at the root level
-const uploaderConfigStore = useUploaderConfigStore();
-console.log(new Date())
-const fetchAlowedConfigs = async () => {
- await uploaderConfigStore.getAllowedConfigs();
- console.log(uploaderConfigStore.allowedConfigs);
+const initializeApp = async () => {
+  const { getAllowedConfigs } = useUploaderConfigStore();
+  await getAllowedConfigs();
+  app.mount('#app');
+};
 
-}
-await fetchAlowedConfigs();
-console.log(new Date())
-app.mount('#app');
-
+initializeApp();
 export default app;

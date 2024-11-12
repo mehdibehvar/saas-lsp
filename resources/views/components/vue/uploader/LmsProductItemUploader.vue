@@ -59,7 +59,6 @@ const {
   attachment.value.collectionName,
 );
 const {
-  getUploaderConfig,
   validation,
   setValidation,
   fileSizes,
@@ -164,7 +163,6 @@ const changeAttachmentType = (type) => {
 };
 
 onMounted(async () => {
-  await getUploaderConfig();
   fetchAttachmentsList();
   changeAttachmentType('main_video');
 });
