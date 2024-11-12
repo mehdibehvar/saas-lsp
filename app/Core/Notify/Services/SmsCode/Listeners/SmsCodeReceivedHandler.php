@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,10 +17,14 @@ declare(strict_types=1);
 
 namespace App\Core\Notify\Services\SmsCode\Listeners;
 
+use App\Core\Notify\DTOs\NotificationContent;
+use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Entities\ReceivedSms;
 use App\Core\Notify\Entities\SmsCodeConfig;
+use App\Core\Notify\Enums\NotificationChannel;
 use App\Core\Notify\Repositories\ReceivedSmsRepository;
 use App\Core\Notify\Repositories\SmsCodeConfigRepository;
+use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\SmsCode\Contracts\SmsCodeHandler;
 use App\Core\Notify\Services\SmsCode\Events\NewSmsCodeReceived;
 use App\Core\User\Entities\User;
@@ -55,29 +59,26 @@ class SmsCodeReceivedHandler implements ShouldQueue
             $receivedSms   = $this->getReceivedSms($event);
             $sender        = $this->findUserSender($receivedSms);
         } catch (\Exception $exception) {
-            Log::error($exception->getMessage(), debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+            Log::error(
+                $exception->getMessage(),
+                debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS)
+            );
 
             return;
         }
 
-        foreach (self::$handlers as $key => $handlerClass) {
-            if (!is_subclass_of($handlerClass, SmsCodeHandler::class)) {
-                continue;
-            }
+        if (null === $smsCodeConfig->entity) {
+            $this->handleSmsCodeWithoutProduct($receivedSms);
 
-            /**
-             * after register user @see \App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode
-             */
-            if (1 === $key && null === $sender) {
-                $sender = $this->findUserSender($receivedSms);
-            }
-
-            /** @var SmsCodeHandler $handler */
-            $handler = resolve($handlerClass, [
-                'event' => $event,
-            ]);
-            $handler->handle($smsCodeConfig, $receivedSms, $sender);
+            return;
         }
+
+        $this->runHandlers(
+            $sender,
+            $receivedSms,
+            $event,
+            $smsCodeConfig
+        );
     }
 
     private function getSmsCodeConfig(NewSmsCodeReceived $event): SmsCodeConfig
@@ -114,5 +115,46 @@ class SmsCodeReceivedHandler implements ShouldQueue
             ->newQuery()
             ->findByMobile($receivedSms->sender)
         ;
+    }
+
+    private function handleSmsCodeWithoutProduct(ReceivedSms $receivedSms): void
+    {
+        $inputs = [
+            NotificationChannel::SMS->value => $receivedSms->sender,
+        ];
+        $channels = [
+            NotificationChannel::SMS->value,
+        ];
+        $title   = 'The SMS code does not have an associated product';
+        $message = 'کاربر گرامی در حال حاضر امکان ثبت نام در دوره مورد نظر وجود ندارد.';
+        $content = (new NotificationContent($channels, $title))
+            ->setSmsContent($message)
+        ;
+        $notifyData = (new NotificationRecipientDto($content, $inputs));
+        AnonymousNotification::send($notifyData);
+    }
+
+    private function runHandlers(
+        ?User $sender,
+        ReceivedSms $receivedSms,
+        NewSmsCodeReceived $event,
+        SmsCodeConfig $smsCodeConfig
+    ): void {
+        foreach (self::$handlers as $key => $handlerClass) {
+            if (!is_subclass_of($handlerClass, SmsCodeHandler::class)) {
+                continue;
+            }
+
+            // after register user @see \App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode
+            if (1 === $key && null === $sender) {
+                $sender = $this->findUserSender($receivedSms);
+            }
+
+            /** @var SmsCodeHandler $handler */
+            $handler = resolve($handlerClass, [
+                'event' => $event,
+            ]);
+            $handler->handle($smsCodeConfig, $receivedSms, $sender);
+        }
     }
 }
