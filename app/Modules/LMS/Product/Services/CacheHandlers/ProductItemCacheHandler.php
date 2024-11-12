@@ -29,7 +29,6 @@ use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Enums\TopicStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class ProductItemCacheHandler
@@ -140,7 +139,6 @@ class ProductItemCacheHandler
         return Topic::query()
             ->where('entity_type', (new ProductItem())->getMorphClass())
             ->where('entity_id', $productItemId)
-            ->where('status', TopicStatus::OPENED)
             ->count();
     }
 }
