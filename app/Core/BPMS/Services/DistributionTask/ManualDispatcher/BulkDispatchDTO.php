@@ -32,6 +32,7 @@ class BulkDispatchDTO
         public OwnerSelectorMap $ownerSelector,
         public DatetimeSelectorMap $datetimeSelector,
         public bool $pinned = false,
+        public bool $dispatchAll = false,
     ) {
     }
 }
