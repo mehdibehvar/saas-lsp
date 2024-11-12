@@ -653,7 +653,7 @@ class Product extends BaseModel implements HasCoreMedia
     {
         return [
             MediaCollectionEnum::BANNER->value => MediaDefaultsEnum::LMS_PRODUCT->value,
-            MediaCollectionEnum::ICON  ->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::ICON->value => MediaDefaultsEnum::LMS_PRODUCT->value,
             MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => MediaDefaultsEnum::LMS_PRODUCT->value,
         ];
     }

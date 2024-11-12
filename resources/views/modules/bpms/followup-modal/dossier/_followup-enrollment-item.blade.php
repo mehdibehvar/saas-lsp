@@ -11,7 +11,7 @@
                 <small style="white-space: nowrap;overflow: hidden;"
                        class="subtitle">{{ $enrollment->entity->title ?? $enrollment->entity->name_fa }}</small>
             </div>
-            <img src="{{ get_media_url($enrollment->entity->icon_single_color) }}" class="separator">
+            <img src="{{ $enrollment->entity->icon_single_color['url'] ?? '' }}" class="separator">
             <div class="list-col lg">
                 <p class="subtitle fa-number">
                     در {{ nice_date($enrollment->created_at) }} با

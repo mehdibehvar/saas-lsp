@@ -3,6 +3,7 @@
 namespace App\Core\Media\Utilities;
 
 use App\Core\Media\DTOs\MediaDefaultResponseDTO;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
@@ -11,7 +12,11 @@ class MediaDefaultReplacement
 {
     public static function handleDefaultMedia(string $defaultFilePath): MediaDefaultResponseDTO
     {
-        $fileDetails = self::getFileDetails($defaultFilePath);
+        try {
+            $fileDetails = self::getFileDetails($defaultFilePath);
+        } catch (\Exception $e) {
+            $fileDetails = self::getFileDetails(MediaDefaultsEnum::IMAGE1280x720->value);
+        }
 
         return new MediaDefaultResponseDTO(
             url: $fileDetails['url'],
@@ -35,6 +40,7 @@ class MediaDefaultReplacement
     {
         return Cache::rememberForever('media_default_replacement:' . $filePath, function () use ($filePath) {
             $baseFilePath = base_path($filePath);
+            $imageSize = getimagesize($baseFilePath);
             $fileSize = File::size($baseFilePath);
             return [
                 'url' => Vite::asset($filePath),
@@ -44,25 +50,28 @@ class MediaDefaultReplacement
                 'human_readable_size' => file_size_human_readable($fileSize),
                 'name' => File::name($baseFilePath),
                 'meta_data' => [
-                    'original_width' => (int) getimagesize($baseFilePath)[0] ?? 0,
-                    'original_height' => (int) getimagesize($baseFilePath)[1] ?? 0,
+                    'original_width' => (int) $imageSize[0] ?? 0,
+                    'original_height' => (int) $imageSize[1] ?? 0,
                     'duration' => 0,
                 ],
-                'small_thumbnail' => [
-                    'url' => self::getConversionUrl($filePath, 'small'),
-                    'width' => (int) getimagesize($baseFilePath)[0] ?? 0,
-                    'height' => (int) getimagesize($baseFilePath)[1] ?? 0,
-                ],
-                'medium_thumbnail' => [
-                    'url' => self::getConversionUrl($filePath, 'medium'),
-                    'width' => (int) getimagesize($baseFilePath)[0] ?? 0,
-                    'height' => (int) getimagesize($baseFilePath)[1] ?? 0,
-                ],
+                'small_thumbnail' => self::getConversion($filePath, 'small'),
+                'medium_thumbnail' => self::getConversion($filePath, 'medium'),
             ];
         });
     }
 
-    private static function getConversionUrl(string $filePath, string $conversion): string
+    private static function getConversion(string $filePath, string $conversion): array
+    {
+        $baseFilePath = self::getConversionPath($filePath, $conversion);
+        $imageSize = getimagesize(base_path($baseFilePath));
+        return [
+            'url' => Vite::asset($baseFilePath),
+            'width' => (int) $imageSize[0] ?? 0,
+            'height' => (int) $imageSize[1] ?? 0,
+        ];
+    }
+
+    private static function getConversionPath(string $filePath, string $conversion): string
     {
         $directoryPath = dirname($filePath);
         $fileNameWithoutExtension = File::name(base_path($filePath));
@@ -70,9 +79,9 @@ class MediaDefaultReplacement
 
         $conversionFullPath = $fullPathWithoutExtension . '-' . $conversion . '.' . File::extension(base_path($filePath));
         if (self::fileExistsInResourcesAssets(base_path($conversionFullPath))) {
-            return Vite::asset($conversionFullPath);
+            return $conversionFullPath;
         }
 
-        return Vite::asset($filePath);
+        return $filePath;
     }
 }

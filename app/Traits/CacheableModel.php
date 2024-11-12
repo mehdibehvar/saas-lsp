@@ -41,6 +41,7 @@ trait CacheableModel
 
     public function __get($key)
     {
+        dump($key);
         if (\in_array($key, array_keys($this::$cacheKey))) {
             $null = null;
             settype($null, self::$cacheKey[$key]['cast']);

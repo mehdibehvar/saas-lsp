@@ -785,7 +785,7 @@ class User extends Authenticatable implements BaseModelContract, ReactsInterface
 
     protected function getAvatarImageUrlAttribute(): string
     {
-        return get_media_url($this->avatar_image);
+        return $this->avatar_image['url'] ?? '';
     }
 
     public function getMediaDefaultReplacements(): array

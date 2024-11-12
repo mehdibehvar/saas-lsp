@@ -1,7 +1,7 @@
 <div class="col-xl-4 col-sm-6">
     <div class="card-enrollment h-100" style="--theme: {{ $product->color }}">
         <div class="thumbnail mb-2 mb-sm-2 mb-md-0 {{ $product->banner_class }}">
-            <img src="{{ get_media_url($product->banner) }}" alt="{{ $product->title }}">
+            <img src="{{ $product->banner['url'] ?? '' }}" alt="{{ $product->title }}">
             <div class="header">
                 <div class="text">
                     <span class="title">{{ $product->title }}</span>

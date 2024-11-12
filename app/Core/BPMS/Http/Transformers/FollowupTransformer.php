@@ -32,7 +32,7 @@ class FollowupTransformer extends BaseResourceTransformer
         return [
             'creator_name'            => $this->resource->creator->display_name     ?? config('user.system_name'),
             'creator_avatar'          => $this->resource->creator
-                ? get_media_url($this->resource->creator->avatar_image)
+                ? $this->resource->creator->avatar_image['url'] ?? ''
                 : Vite::asset(MediaDefaultsEnum::USER->value),
             'workflow_name'           => $this->resource->task?->workflow?->name_fa ?? '',
             'task_entity_title'       => $this->resource->task?->entity_title       ?? '',

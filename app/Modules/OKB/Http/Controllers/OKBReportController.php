@@ -179,7 +179,7 @@ class OKBReportController
                 'real_name' => $user['real_name'],
                 'display_name' => $user['display_name'],
                 'email' => $user['email'],
-                'avatar_image_url' => get_media_url(MediaTransformUtility::handle($user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE)),
+                'avatar_image_url' => MediaTransformUtility::handle($user, MediaCollectionEnum::AVATAR, MediaTransformTypeEnum::IMAGE)['url'] ?? '',
                 'topics' => $topics->where('creator_id', '=', $user['id']),
             ]);
         }

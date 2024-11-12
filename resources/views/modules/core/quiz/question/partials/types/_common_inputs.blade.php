@@ -22,10 +22,10 @@
             unique-id="{{ $uniqueId }}">
         </v-uploader>
     @endif
-    @if (isset($question) && !empty(get_media_url($question->document)))
+    @if (isset($question) && isset($question->document['url']))
         <div class="d-flex justify-content-end align-items-center mt-1 gap-1">
             <i class="icon sm si-cloud-download-r"></i>
-            <a class="text-primary fs-14" href="{{ get_media_url($question->document) }}" target="_blank" download="download">دانلود
+            <a class="text-primary fs-14" href="{{ $question->document['url'] }}" target="_blank" download="download">دانلود
                 فایل</a>
         </div>
     @endisset

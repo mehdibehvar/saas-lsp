@@ -50,8 +50,8 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
         }
 
         return match ($this->resource->entity_type) {
-            (new Product())->getMorphClass()     => get_media_url($this->resource?->icon_multi_color ?? []),
-            (new ShopProduct())->getMorphClass() => get_media_url($this->resource?->main_image ?? []),
+            (new Product())->getMorphClass()     => $this->resource?->icon_multi_color['url'] ?? '',
+            (new ShopProduct())->getMorphClass() => $this->resource?->main_image['url'] ?? '',
             (new Course())->getMorphClass()      => null,
         };
     }

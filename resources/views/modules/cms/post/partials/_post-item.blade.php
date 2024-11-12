@@ -1,7 +1,7 @@
 <div class="list-row type-text post approved hover-action">
     <div class="content">
         <div class='bg-cover-45'
-             style="background: url('{{ get_media_url($post->thumbnail) }}');"
+             style="background: url('{{ $post->thumbnail['url'] ?? '' }}');"
              data-tooltip="{{ $post->type->toPersian() }}"
         >
         </div>
