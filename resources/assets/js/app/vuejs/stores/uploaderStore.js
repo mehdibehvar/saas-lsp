@@ -8,14 +8,20 @@ export const useUploaderConfigStore = defineStore('uploaderConfig', () => {
   const allowedConfigs = ref({});
 
   const toastResponseMsg = (res) => {
-    const messagesToDisplay = res.errors?.map((error) => error.message) || [res.message || messages.SOMETHING_WENT_WRONG];
+    const messagesToDisplay = res.errors?.map((error) => error.message) || [
+      res.message || messages.SOMETHING_WENT_WRONG,
+    ];
     messagesToDisplay.forEach((msg) => toast(msg, 'danger'));
   };
 
   const getAllowedConfigs = async () => {
     try {
-      const response = await get(uploadApi('core.media.api.admin.v3.media.allowed_configs'));
-      response.status ? (allowedConfigs.value = response.result) : toastResponseMsg(response);
+      const response = await get(
+        uploadApi('core.media.api.admin.v3.media.allowed_configs'),
+      );
+      response.status
+        ? (allowedConfigs.value = response.result)
+        : toastResponseMsg(response);
     } catch (error) {
       console.error('Error fetching uploader config:', error);
     }

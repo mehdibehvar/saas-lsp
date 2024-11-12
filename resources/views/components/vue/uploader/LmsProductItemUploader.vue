@@ -1,5 +1,5 @@
 <script setup>
-import { defineComponent, onMounted, ref, defineProps, defineEmits } from 'vue';
+import { defineComponent, onMounted, ref, defineProps } from 'vue';
 import { useToast } from 'vue-toastification';
 import useAttachmentManagement from './useAttachmentManagement';
 import FooterInfo from './FooterInfo.vue';
@@ -65,7 +65,6 @@ const {
   checkFileSize,
   toastResponseMsg,
 } = useGeneralUploader();
-const UPLOAD_ERROR_MESSAGE = 'خطایی رخ داده است';
 const FILE_SELECTION_ERROR_MESSAGE = 'فایل را انتخاب کنید.';
 const UPLOAD_SUCCESS_MESSAGE = 'آپلود شد';
 
