@@ -8,7 +8,7 @@
     <div class="header {{ $isMinimal ? 'ps-2' : 'padding-s' }}">
         <div class="avatar-info xl">
             <img class="avatar"
-                 src="{{ $task->user?->avatar_image_url ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}"
+                 src="{{ $task->user?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}"
                  alt="{{ $task->username }}">
             @if($task->user_id)
                 <img src="{{ Vite::asset('resources/assets/img/icons/verify.svg') }}" class="info bg-transparent">
@@ -64,7 +64,7 @@
                 <div class="workflow-states without-icon">
                     @if($task->owner)
                         <span style="--theme: var(--primary-20)" data-tooltip="{{ $task->owner->display_name }}">
-                            <img class="avatar" src="{{ $task->owner->avatar_image_url }}"
+                            <img class="avatar" src="{{ $task->owner->avatar_image['url'] ?? '' }}"
                                  alt="{{ $task->owner->display_name }}">
                         </span>
                     @endif

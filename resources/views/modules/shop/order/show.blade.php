@@ -32,7 +32,7 @@
                             <div class="d-flex align-items-center justify-content-between">
                                 <div class="d-flex align-items-center justify-content-center gap-3">
                                     <div class="">
-                                        <img class="avatar lg" src="{{ $order->user?->avatar_image_url  }}"
+                                        <img class="avatar lg" src="{{ $order->user?->avatar_image['url'] ?? ''  }}"
                                              data-tooltip=" آیدی کاربر: {{ $order->user?->id }}">
                                     </div>
                                     <div>

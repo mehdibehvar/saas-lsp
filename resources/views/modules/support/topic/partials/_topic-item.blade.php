@@ -11,7 +11,7 @@
                 <span class="title md">{{ $topic->title }}</span>
                 <small class="subtitle">
                     <img class="avatar sm d-none d-sm-inline" title="{{ $topic->creator->display_name }}"
-                         src="{{ $topic->creator->avatar_image_url }}">
+                         src="{{ $topic->creator->avatar_image['url'] ?? '' }}">
                     {{ $topic->creator->display_name }}
                 </small>
             </div>
@@ -24,7 +24,7 @@
         @if($topic->replies_count > 0)
             <span class="subtitle d-none d-lg-flex" title="{{ $topic?->lastReplier?->display_name }}">
             <span class="fa-number">{{ nice_date($topic?->last_replied_at) }}</span>
-            <img class="avatar sm left" src="{{ $topic?->lastReplier?->avatar_image_url }}">
+            <img class="avatar sm left" src="{{ $topic?->lastReplier?->avatar_image['url'] ?? '' }}">
         </span>
         @else
             <span class="subtitle d-none d-lg-flex">بدون پاسخ</span>
