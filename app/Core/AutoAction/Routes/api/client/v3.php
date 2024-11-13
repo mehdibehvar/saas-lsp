@@ -5,6 +5,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('auto-action')->name('auto-action.')->group(function () {
     Route::get('/', [AutoActionController::class, 'index'])->name('index');
-    Route::get('/{id}', [AutoActionController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [AutoActionController::class, 'show'])->name('show');
     Route::patch('/{id}', [AutoActionController::class, 'signal'])->name('signal')->middleware('auth:api');
 });

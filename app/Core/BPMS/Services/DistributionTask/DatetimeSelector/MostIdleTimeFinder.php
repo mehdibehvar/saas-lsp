@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,6 +20,7 @@ namespace App\Core\BPMS\Services\DistributionTask\DatetimeSelector;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\Criteria\OwnerTasksOnDateRange;
+use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\User\Entities\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
@@ -31,15 +32,18 @@ class MostIdleTimeFinder
     private const HOUR = 'H';
 
     public function __construct(
-        private readonly TaskRepository    $taskRepository,
+        private readonly TaskRepository $taskRepository,
         protected readonly DateRangeFinder $dateRangeSelector,
-        private readonly int               $maxHourlyTask = 0,
+        private readonly int $maxHourlyTask = 0,
     ) {
     }
 
+    /**
+     * @throws DispatchException
+     */
     public function find(User $owner, ?DateRange $dateRange = null): Carbon
     {
-        $dateRange          ??= $this->dateRangeSelector->availableDateRange();
+        $dateRange ??= $this->dateRangeSelector->availableDateRange();
         $availableHours     = $this->availableHours($dateRange);
         $tasksGroupedByHour = $this->getOwnerTasksMap($owner, $dateRange, self::HOUR);
         if ($this->isSelectedHoursFull($availableHours, $tasksGroupedByHour)) {

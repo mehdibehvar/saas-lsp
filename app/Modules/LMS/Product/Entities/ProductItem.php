@@ -100,6 +100,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
             'relatedEntity' => Review::class,
             'cast'          => 'array',
         ],
+        'topic_count' => [
+            'relatedEntity' => Topic::class,
+            'cast'          => 'int',
+        ],
     ];
 
     protected $dates = ['published_at', 'scheduled_for'];
@@ -253,7 +257,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
         if (!$this->isPublished()
             && (ProductItemType::Quiz === $this->type || ProductItemType::Kata === $this->type)
-            && !Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
+            && !Quiz::query()->where('product_item_id', $this->id)->has('questions')->exists()
         ) {
             throw ProductItemApplicationException::canNotPublishQuizWithNoQuestion();
         }

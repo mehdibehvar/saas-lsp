@@ -37,6 +37,7 @@ class FixCallConflictRepo
                 WHERE current_state_position NOT LIKE '%final%'
                   AND pinned = 0
                   AND user_id IS NOT NULL
+                  And user_id <> ''
                   AND deleted_at IS NULL
                   AND EXISTS(
                     SELECT * FROM `bpms_workflows`
@@ -58,6 +59,7 @@ class FixCallConflictRepo
                 WHERE current_state_position NOT LIKE '%final%'
                   AND pinned = 0
                   AND mobile IS NOT NULL
+                  And mobile <> ''
                   AND deleted_at IS NULL
                   AND EXISTS(
                     SELECT * FROM `bpms_workflows`
@@ -79,6 +81,7 @@ class FixCallConflictRepo
                 WHERE current_state_position NOT LIKE '%final%'
                   AND pinned = 0
                   AND email IS NOT NULL
+                  And email <> ''
                   AND deleted_at IS NULL
                   AND EXISTS(
                     SELECT * FROM `bpms_workflows`

@@ -31,6 +31,7 @@ class UpdateTaskOwnerDTO
         public readonly ?Carbon $nextFollowupDate = null,
         public readonly FollowupType $followupType = FollowupType::Dispatch,
         public readonly ?User $updater = null,
+        public bool $pinned = false,
     ) {
     }
 }

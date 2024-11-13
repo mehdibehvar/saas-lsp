@@ -12,7 +12,5 @@ class PersonaTableSeeder extends Seeder
         Persona::factory()
             ->count(5)
             ->create();
-
-        $this->call(PersonaQuizSeeder::class);
     }
 }

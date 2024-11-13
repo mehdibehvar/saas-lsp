@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('product')->name('product.')->group(static function (): void {
     Route::get('/', [ProductController::class, 'index'])->name('index');
     Route::get('filter', [ProductController::class, 'filter']);
-    Route::get('/{id}', [ProductController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [ProductController::class, 'show'])->name('show');
 });
 
 Route::get('sent-calendar', [SentCalendarController::class, 'index'])
@@ -37,5 +37,5 @@ Route::prefix('order')
     ->group(static function (): void {
         Route::get('/', [OrderController::class, 'index'])->name('index');
         Route::post('/', [OrderController::class, 'store']);
-        Route::get('{id}', [OrderController::class, 'show'])->name('show');
+        Route::get('{id}/{field?}', [OrderController::class, 'show'])->name('show');
     });

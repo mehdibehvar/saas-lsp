@@ -36,7 +36,7 @@
             </select>
         </div>
     </div>
-    <div class="col-lg-4 col-12">
+    <div class="col-lg-4 col-12 mt-neg-7">
             <v-uploader :simple-uploader="true" entity-type="core_terms" entity-id="{{ $term?->id }}"
                         uploader-text="آپلود تصویر" thumb-class="full-width" collection-name="image"
                         clear-media="0">
@@ -46,10 +46,19 @@
         <textarea name="content" rows="3" placeholder="توضیحات">{!! $term->content ?? '' !!}</textarea>
     </div>
     <div class="col-12">
-        @php $termTypeName = ($term?->type == 'tag') ? 'برچسب' : 'دسته بندی'; @endphp
         <label class="ms-3">
             <input class="switch" type="checkbox" name="is_featured" @if ($term?->is_featured) checked="checked" @endif>
-            {{$termTypeName}} ویژه (نمایش برجسته محتواهای این {{$termTypeName}} در سایت) </label>
+                @switch($term?->type)
+                    @case('tag')
+                    برچسب ویژه (ایجاد پیلار پیچ براساس برچسب)
+                        @break
+                    @case('category')
+                    دسته بندی ویژه (نمایش برجسته این دسته بندی در سایت)
+                        @break
+                    @default
+                        ویژه
+                @endswitch
+        </label>
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">
         <button type="submit" class="btn-primary px-5 me-auto">ذخیره

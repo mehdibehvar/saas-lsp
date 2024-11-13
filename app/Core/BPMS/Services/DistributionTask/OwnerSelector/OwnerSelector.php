@@ -19,30 +19,36 @@ namespace App\Core\BPMS\Services\DistributionTask\OwnerSelector;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Services\DistributionTask\Contracts\OwnerSelectorStrategy;
-use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\MostIdle;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\Selectors\Random;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Facades\Log;
 
 class OwnerSelector
 {
-    public function select(Task $task): ?User
-    {
+    public function select(
+        Task $task,
+        array $ownerCandidates = [],
+        ?OwnerSelectorMap $selector = null
+    ): ?User {
         try {
-            return $this->getSelector($task)
-                ->select($task)
+            return $this->getSelector($task, $selector)
+                ->select($task, $ownerCandidates)
             ;
-        } catch (\RuntimeException $exception) {
-            return resolve(MostIdle::class)
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return resolve(Random::class)
                 ->select($task)
             ;
         }
     }
 
-    private function getSelector(Task $task): OwnerSelectorStrategy
+    private function getSelector(Task $task, ?OwnerSelectorMap $selector = null): OwnerSelectorStrategy
     {
-        $selectorCase = OwnerSelectorMap::from(
+        $selector ??= OwnerSelectorMap::from(
             $task->workflow->distribution_plan['owner_selector']
         );
 
-        return resolve($selectorCase->getSelectorClass());
+        return resolve($selector->getSelectorClass());
     }
 }

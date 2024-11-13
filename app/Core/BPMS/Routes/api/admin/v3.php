@@ -18,17 +18,17 @@ declare(strict_types = 1);
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FailureReasonController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\FollowupController;
+use App\Core\BPMS\Http\Controllers\API\V3\Admin\ManualBulkActionController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\TaskController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowController;
-use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowStateController;
 use App\Core\BPMS\Http\Controllers\API\V3\Admin\WorkflowVariableController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('failure-reason')->name('failure-reason.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [FailureReasonController::class, 'index'])->name('index');
-    Route::get('/{id}', [FailureReasonController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [FailureReasonController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [FailureReasonController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [FailureReasonController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [FailureReasonController::class, 'signal'])->name('signal');
     Route::post('/', [FailureReasonController::class, 'store'])->name('store');
     Route::put('/{id}', [FailureReasonController::class, 'update'])->name('update');
@@ -36,8 +36,8 @@ Route::prefix('failure-reason')->name('failure-reason.')->middleware('auth:api')
 });
 Route::prefix('followup')->name('followup.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [FollowupController::class, 'index'])->name('index');
-    Route::get('/{id}', [FollowupController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [FollowupController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [FollowupController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [FollowupController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [FollowupController::class, 'signal'])->name('signal');
     Route::post('/', [FollowupController::class, 'store'])->name('store');
     Route::put('/{id}', [FollowupController::class, 'update'])->name('update');
@@ -45,8 +45,8 @@ Route::prefix('followup')->name('followup.')->middleware('auth:api')->group(stat
 });
 Route::prefix('workflow')->name('workflow.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [WorkflowController::class, 'index'])->name('index');
-    Route::get('/{id}', [WorkflowController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [WorkflowController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [WorkflowController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [WorkflowController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [WorkflowController::class, 'signal'])->name('signal');
     Route::post('/', [WorkflowController::class, 'store'])->name('store');
     Route::put('/{id}', [WorkflowController::class, 'update'])->name('update');
@@ -59,8 +59,8 @@ Route::prefix('workflow')->name('workflow.')->middleware('auth:api')->group(stat
 });
 Route::prefix('task')->name('task.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [TaskController::class, 'index'])->name('index');
-    Route::get('/{id}', [TaskController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [TaskController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [TaskController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [TaskController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [TaskController::class, 'signal'])->name('signal');
     Route::post('/', [TaskController::class, 'store'])->name('store');
     Route::put('/{id}', [TaskController::class, 'update'])->name('update');
@@ -74,8 +74,8 @@ Route::prefix('task')->name('task.')->middleware('auth:api')->group(static funct
 
 Route::prefix('workflow-variable')->name('workflow-variable.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [WorkflowVariableController::class, 'index'])->name('index');
-    Route::get('/{id}', [WorkflowVariableController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [WorkflowVariableController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [WorkflowVariableController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [WorkflowVariableController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [WorkflowVariableController::class, 'signal'])->name('signal');
     Route::post('/', [WorkflowVariableController::class, 'store'])->name('store');
     Route::put('/{id}', [WorkflowVariableController::class, 'update'])->name('update');
@@ -83,15 +83,14 @@ Route::prefix('workflow-variable')->name('workflow-variable.')->middleware('auth
 });
 Route::prefix('workflow-state')->name('workflow-state.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [WorkflowStateController::class, 'index'])->name('index');
-    Route::get('/{id}', [WorkflowStateController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [WorkflowStateController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [WorkflowStateController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [WorkflowStateController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [WorkflowStateController::class, 'signal'])->name('signal');
     Route::post('/', [WorkflowStateController::class, 'store'])->name('store');
     Route::put('/{id}', [WorkflowStateController::class, 'update'])->name('update');
     Route::delete('/{id}', [WorkflowStateController::class, 'delete'])->name('delete');
 });
-Route::prefix('workflow-export')->name('workflow-export.')->middleware('auth:api')->group(static function (): void {
-    Route::post('/count', [WorkflowExportController::class, 'count'])->name('count');
-    Route::post('/store', [WorkflowExportController::class, 'store'])->name('store');
-    // Route::post('/download', [WorkflowExportController::class, 'download'])->name('download');
+Route::prefix('manual-bulk-action')->name('manual-bulk-action.')->middleware('auth:api')->group(static function (): void {
+    Route::post('/count', [ManualBulkActionController::class, 'count'])->name('count');
+    Route::post('/store', [ManualBulkActionController::class, 'store'])->name('store');
 });

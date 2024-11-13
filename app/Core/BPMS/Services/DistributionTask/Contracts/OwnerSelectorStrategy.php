@@ -22,5 +22,5 @@ use App\Core\User\Entities\User;
 
 interface OwnerSelectorStrategy
 {
-    public function select(Task $task): ?User;
+    public function select(Task $task, array $ownerCandidates = []): ?User;
 }

@@ -2,9 +2,7 @@
       action="{{ safe_route('core.quiz.update', $quiz->id) }}">
     @csrf
     <input type="hidden" name="backurl"
-           value="{{ safe_route('core.quiz.manager', ['entity_type' => $quiz->entity_type, 'entity_id' => $quiz->entity_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
-    <input type="hidden" name="entity_type" value="{{ $quiz->entity_type }}">
-    <input type="hidden" name="entity_id" value="{{ $quiz->entity_id }}">
+           value="{{ safe_route('core.quiz.manager', ['product_item_id' => $quiz->product_item_id, 'type' => $quiz->type, 'is_wrapper' => $quiz->is_wrapper]) }}">
     <input type="hidden" name="is_wrapper" value="{{ $quiz->is_wrapper }}">
 
     <div class="row mt-2 mb-3 align-items-center">

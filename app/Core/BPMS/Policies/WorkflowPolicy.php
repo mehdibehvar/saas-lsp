@@ -42,13 +42,13 @@ class WorkflowPolicy extends Policy
             ? AccessResponse::allow() : AccessResponse::deny(parent::forbiddenMessage);
     }
 
+    public function manualBulkAction(User $user, Workflow $workflow): bool
+    {
+        return $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager']);
+    }
+
     protected function isOwner(User $user, BaseModelContract $entity): bool
     {
         return $entity->workflow_manager === $user->id;
-    }
-
-    public function workflowExport(User $user, Workflow $workflow): bool
-    {
-        return $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager']);
     }
 }

@@ -80,7 +80,7 @@ class HookFileCacheManager
     public function fullPath(): string
     {
         $fileMedia = $this->hook->file;
-        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, $fileMedia['file_name']);
+        return sprintf('%s/%s/%s', $this->cacheDirectoryPath, $this->hook->slug, $fileMedia['name']);
     }
 
     private function createCacheDownloadFile(): bool

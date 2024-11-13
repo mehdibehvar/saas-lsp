@@ -15,6 +15,7 @@ import {
 import path from 'path';
 import dotenv from 'dotenv';
 import fs from 'fs';
+import postcssNesting from 'postcss-nesting';
 // مسیر فایل env لاراول را مشخص کنید
 const envPath = path.resolve(__dirname, './.env');
 // Load environment variables from .env file and put them in proccess.env
@@ -82,5 +83,10 @@ export default defineConfig({
         "import.meta.env.CLIENT_URL": process.env.CLIENT_URL ? JSON.stringify(
             process.env.CLIENT_URL
         ) : null,
+    },
+    css: {
+        postcss: {
+          plugins: [postcssNesting()],
+        },
     },
 });

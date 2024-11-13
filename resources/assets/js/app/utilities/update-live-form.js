@@ -6,10 +6,8 @@ import { toastErrorMessages } from './v3-errorHandler.js';
 $(function () {
   const updateTarget = $('.update-target');
   const targetParent = updateTarget.parent();
-  const updateTasksNumber = async (url, method) => {
-    const formPayload = document.querySelector('.update-live-form');
-
-    const json = formDataToJson(formPayload);
+  const updateTasksNumber = async (tag, url, method) => {
+    const json = formDataToJson(tag);
 
     startLoading(targetParent, 'spinner-right');
     updateTarget.hide();
@@ -24,12 +22,14 @@ $(function () {
       toastErrorMessages(response);
     }
   };
-  const triggerUpdate = () => {
-    updateTasksNumber(publicApi.GETTASKSNUMBER, 'post');
+  const triggerUpdate = (element) => {
+    updateTasksNumber(element.closest('form'), publicApi.GETTASKSNUMBER, 'post');
   };
   $(
-    '.update-live-form input:not([exculde="true"]), .update-live-form select:not([exculde="true"])',
-  ).on('change', triggerUpdate);
+    '.update-live-form input:not([exclude="true"]), .update-live-form select:not([exclude="true"])',
+  ).on('change', function (event) {
+    triggerUpdate(event.target);
+  });
 
   const observeGDateChange = (element) => {
     const observer = new MutationObserver((mutations) => {
@@ -38,7 +38,7 @@ $(function () {
           mutation.type === 'attributes' &&
           mutation.attributeName === 'data-gdate'
         ) {
-          triggerUpdate();
+          triggerUpdate(element);
         }
       });
     });

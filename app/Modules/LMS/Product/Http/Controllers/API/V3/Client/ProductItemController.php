@@ -70,11 +70,12 @@ class ProductItemController extends BaseClientAPIController
         return $this->response->success($this->transformer->transformMany($collection)->toArray());
     }
 
-    public function show(int $id, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
         $model = $this->repository
-            ->pushCriteria(new RequestCriteria($this->transformer, $request))
-            ->findOrFail($id);
+            ->whereUnique($field, $identifier)
+            ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
+            ->firstOrFail();
 
         $enrollment = $this->enrollmentRepository
             ->where('user_id', Auth::id())

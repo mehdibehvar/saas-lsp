@@ -1,7 +1,7 @@
 import { messages } from './static-messages';
 
 export const toastErrorMessages = (response) => {
-  if (response.errors) {
+  if (response.errors && response.errors.length > 0) {
     response.errors.forEach((err, index) => {
       toast(err.message, 'danger', 5000, 'top-left', index * 70 + 40);
     });

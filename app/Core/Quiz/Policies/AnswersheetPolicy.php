@@ -23,9 +23,8 @@ class AnswersheetPolicy extends Policy
         $answersheet = Answersheet::query()->find($answersheetId);
 
         if (
-            $answersheet->quiz->entity_type === 'lms_product_items' &&
-            $answersheet->quiz?->entity?->product &&
-            $this->hasAccessByFaculty($user, $answersheet->quiz->entity->product)
+            $answersheet->quiz?->productItem?->product &&
+            $this->hasAccessByFaculty($user, $answersheet->quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }
@@ -42,8 +41,7 @@ class AnswersheetPolicy extends Policy
         $answersheet = Answersheet::query()->find($answersheetId);
 
         if (
-            $answersheet->quiz->entity_type === 'lms_product_items' &&
-            $this->hasAccessByFaculty($user, $answersheet->quiz->entity->product)
+            $this->hasAccessByFaculty($user, $answersheet->quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }

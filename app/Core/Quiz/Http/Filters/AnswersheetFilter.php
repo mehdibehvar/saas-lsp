@@ -41,23 +41,16 @@ class AnswersheetFilter extends EntityFilter
 
         [$productType, $productId] = explode(',', $product);
         $this->query->whereHas('quiz', fn ($query) => $query
-            ->whereHasMorph('entity', ['lms_product_items'], function ($query) use ($productId) {
+            ->whereHas('productItem', function ($query) use ($productId) {
                 $query->where('product_id', $productId);
             }));
 
         return $this;
     }
 
-    public function entity(?string $entityType, ?int $entityId): static
+    public function productItem(?int $productItemId): static
     {
-        if (! $entityType) {
-            return $this;
-        }
-
-        $this->query->whereHas('quiz', fn ($query) => $query
-            ->where('entity_type', $entityType)
-            ->where('entity_id', $entityId)
-        );
+        $this->query->whereHas('quiz', fn ($query) => $query->where('product_item_id', $productItemId));
 
         return $this;
     }
@@ -77,7 +70,7 @@ class AnswersheetFilter extends EntityFilter
             return $this;
         }
         $this->query->whereHas('quiz', fn ($query) => $query
-            ->whereHasMorph('entity', ['lms_product_items'], fn ($query) => $query
+            ->whereHas('productItem', fn ($query) => $query
                 ->whereHas('product', fn ($query) => $query
                     ->whereHas('userFaculty', fn ($query) => $query
                         ->where('users.id', $user->id)

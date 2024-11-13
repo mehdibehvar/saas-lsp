@@ -16,19 +16,19 @@ declare(strict_types = 1);
  */
 
 use App\Core\BPMS\Entities\Followup;
+use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
-use App\Core\BPMS\Entities\WorkflowExport;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Http\Controllers\EditWorkflowController;
 use App\Core\BPMS\Http\Controllers\FollowupController;
+use App\Core\BPMS\Http\Controllers\ManualBulkActionController;
 use App\Core\BPMS\Http\Controllers\ManualDistributionController;
 use App\Core\BPMS\Http\Controllers\TaskController;
 use App\Core\BPMS\Http\Controllers\TaskGloballySearchController;
 use App\Core\BPMS\Http\Controllers\TaskModalController;
 use App\Core\BPMS\Http\Controllers\WorkflowController;
 use App\Core\BPMS\Http\Controllers\WorkflowDistributionPlanController;
-use App\Core\BPMS\Http\Controllers\WorkflowExportController;
 use App\Core\BPMS\Http\Controllers\WorkflowFailureReasonController;
 use App\Core\BPMS\Http\Controllers\WorkflowScreenController;
 use App\Core\BPMS\Http\Controllers\WorkflowStateController;
@@ -257,14 +257,14 @@ Route::prefix('core/bpms/failure-reason/{workflow:id}')
     })
 ;
 
-Route::prefix('core/bpms/workflow-export/')
-    ->name('bpms.workflowExport.')
+Route::prefix('core/bpms/manual-bulk-action/')
+    ->name('bpms.manualBulkAction.')
     ->group(static function (): void {
-        Route::get('{workflow}', [WorkflowExportController::class, 'index'])
-            ->can('workflowExport', Workflow::class . ',workflow')
+        Route::get('{workflow}', [ManualBulkActionController::class, 'index'])
+            ->can('manualBulkAction', Workflow::class . ',workflow')
             ->name('index');
 
-        Route::get('{workflowExport}/download', [WorkflowExportController::class, 'download'])
-            ->can('download', WorkflowExport::class . ',workflowExport')
+        Route::get('{manualBulkAction}/download', [ManualBulkActionController::class, 'download'])
+            ->can('download', ManualBulkAction::class . ',manualBulkAction')
             ->name('download');
     });

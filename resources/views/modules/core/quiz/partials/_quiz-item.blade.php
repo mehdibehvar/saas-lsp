@@ -3,8 +3,8 @@
         <div class="content nestable-collapse-toggle">
             <div class="scrollable">
                 <div class="list-col lg">
-                    <span class="title">{{ $quiz->entity_title }}</span>
-                    <a href="{{ $quiz->entity_subtitle_page_link }}" class="subtitle">{{ $quiz->entity_subtitle }}</a>
+                    <span class="title">{{ $quiz->title }}</span>
+                    <a href="{{ $quiz->subtitle_page_link }}" class="subtitle">{{ $quiz->subtitle }}</a>
                 </div>
 
                 <div class="separator"></div>
@@ -16,7 +16,7 @@
 
                 <div class="separator"></div>
 
-                <div href="{{ $quiz->answersheet_page_link }}" class="list-col lg">
+                <div href="{{ $quiz->answersheet_page_link }}" class="list-col sm">
                     <small class="title">تصحیح نشده {{ $quiz->answersheets_no_correction_count }}</small>
                     <small class="subtitle">میانگین نمره: {{ $quiz->answersheets_avg_point }} از {{ $quiz->questions_sum_max_point }}</small>
                 </div>
