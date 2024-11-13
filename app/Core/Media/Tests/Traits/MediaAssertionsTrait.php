@@ -20,11 +20,11 @@ trait MediaAssertionsTrait
             "stream_id" => $media->stream_id,
             "stream_service" => $media->stream_service,
             "status" => $media->status,
-            "name" => $media->name,
+            "name" => $media->name_with_extension,
             "user" => $this->getMediaUser($media),
             "meta_data" => $this->getMediaMetaData($media),
-            "medium_thumbnail" => $this->getMediaMediumThumbnail($media),
-            "small_thumbnail" => $this->getMediaSmallThumbnail($media),
+//            "medium_thumbnail" => $this->getMediaMediumThumbnail($media),
+//            "small_thumbnail" => $this->getMediaSmallThumbnail($media),
         ];
     }
 

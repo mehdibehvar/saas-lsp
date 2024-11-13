@@ -33,7 +33,7 @@ class ShowMediaAPITest extends APITestBase implements APITestInterface
 
         // Assert
         $response->assertStatus(200);
-        $response->assertJson([
+        $response->assertExactJson([
             'status' => true,
             'result' => $mediaData,
         ]);
