@@ -43,18 +43,24 @@ class TermController extends Controller
         if (!$request->has('type') || ('tag' !== $request->get('type') && !$request->has('module'))) {
             abort(401);
         }
-
+        $type   = $request->get('type');
         $module = $request->get('type') === TermType::Tag->value ? '' : $request->get('module');
 
         $terms = (new TermFilter())
             ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'is_featured', 'parent_id', 'slug', 'cache'])
             ->search($request->get('s'))
-            ->byType($request->get('type'))
+            ->byType($type)
             ->with(['terms'])
             ->byModule($module)
             ->latest()
-            ->get()
         ;
+
+        if (TermType::Tag->value === $type) {
+            $terms = $terms->paginate();
+        }
+        if (TermType::Category->value === $type) {
+            $terms = $terms->get();
+        }
 
         foreach ($terms as $term) {
             switch ($request->get('module')) {
