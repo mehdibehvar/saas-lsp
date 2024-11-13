@@ -24,9 +24,9 @@ use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInt
 
 class DeleteTask implements ManualBulkActionStrategiesInterface
 {
-    public function validation(): ValidationInterface
+    public function validation(bool $isStoreRequest): ValidationInterface
     {
-        return resolve(DeleteTaskValidation::class);
+        return resolve(DeleteTaskValidation::class, compact('isStoreRequest'));
     }
 
     public function action(): ActionInterface

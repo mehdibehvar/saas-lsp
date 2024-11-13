@@ -17,10 +17,14 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
-class DeleteTaskValidation implements ValidationInterface
+class DeleteTaskValidation extends ValidationInterface
 {
     public function rules(): array
     {
+        if (! $this->isStoreRequest) {
+            return [];
+        }
+
         return [
             'sure' => ['required', 'in:true'],
         ];

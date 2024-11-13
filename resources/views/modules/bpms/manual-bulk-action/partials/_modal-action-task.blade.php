@@ -66,7 +66,8 @@
                             <label class="action-option my-2">
                                 <input type="radio" name="action"
                                        value="{{ \App\Core\BPMS\Enums\ManualBulkAction::DeleteTask->name }}"
-                                       checked>
+                                       checked
+                                       exclude="true">
                                 حذف تسک ها
                             </label>
 
@@ -81,7 +82,8 @@
                                 <div class="input-group">
                                     <select name="new_state_id"
                                             data-placeholder="انتخاب مرحله"
-                                            class="select2">
+                                            class="select2"
+                                            exclude="true">
                                         @foreach($states as $state)
                                             <option value="{{ $state->id }}">{{ $state->name_fa }}</option>
                                         @endforeach
@@ -103,7 +105,8 @@
                                                 data-placeholder="پیگیری کنندگان جدید (می تواند چند مسئول انتخاب شود)"
                                                 class="select2-template" multiple
                                                 data-template="users"
-                                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                                                data-ajax_url="{{ safe_route('core.user.getForSelect') }}"
+                                                exclude="true">
                                         </select>
                                     </div>
                                 </div>

@@ -57,9 +57,9 @@ class ManualBulkActionManager
         return new $class();
     }
 
-    public function validate(): ValidationInterface
+    public function validate(bool $isStoreRequest): ValidationInterface
     {
-        return $this->strategy->validation();
+        return $this->strategy->validation($isStoreRequest);
     }
 
     public function count(array $filters): int

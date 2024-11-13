@@ -24,9 +24,9 @@ use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInt
 
 class ChangeStateTask implements ManualBulkActionStrategiesInterface
 {
-    public function validation(): ValidationInterface
+    public function validation(bool $isStoreRequest): ValidationInterface
     {
-        return resolve(ChangeStateTaskValidation::class);
+        return resolve(ChangeStateTaskValidation::class, compact('isStoreRequest'));
     }
 
     public function action(): ActionInterface

@@ -22,7 +22,7 @@ use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInt
 
 interface ManualBulkActionStrategiesInterface
 {
-    public function validation(): ValidationInterface;
+    public function validation(bool $isStoreRequest): ValidationInterface;
 
     public function action(): ActionInterface;
 }
