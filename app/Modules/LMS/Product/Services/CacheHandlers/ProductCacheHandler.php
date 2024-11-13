@@ -25,9 +25,10 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Services\Cache\CacheHandler;
 use Illuminate\Database\Eloquent\Model;
 
-class ProductCacheHandler
+class ProductCacheHandler implements CacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {

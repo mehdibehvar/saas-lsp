@@ -18,9 +18,10 @@ declare(strict_types = 1);
 namespace App\Core\Quiz\Services\CacheHandlers;
 
 use App\Core\Quiz\Entities\Answer;
+use App\Services\Cache\CacheHandler;
 use Illuminate\Database\Eloquent\Model;
 
-class QuestionCacheHandler
+class QuestionCacheHandler implements CacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {

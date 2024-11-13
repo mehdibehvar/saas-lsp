@@ -22,9 +22,10 @@ use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\Term;
+use App\Services\Cache\CacheHandler;
 use Illuminate\Database\Eloquent\Model;
 
-class TermCacheHandler
+class TermCacheHandler implements CacheHandler
 {
     public function relationId(Model $relatedModel): ?int
     {

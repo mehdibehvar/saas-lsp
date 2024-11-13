@@ -34,12 +34,16 @@ class CacheHandlerBuilder
             ->value()
         ;
 
-        self::$handler = resolve(
-            str($relatedEntity)
-                ->beforeLast('Entities')
-                ->append("Services\\CacheHandlers\\{$handlerName}CacheHandler")
-                ->value()
-        );
+        $handler = resolve(str($relatedEntity)
+            ->beforeLast('Entities')
+            ->append("Services\\CacheHandlers\\{$handlerName}CacheHandler")
+            ->value());
+
+        if (! $handler instanceof CacheHandler) {
+            throw new \Exception('Handler must implements `App\Services\Cache\CacheHandler` interface.');
+        }
+
+        self::$handler = $handler;
 
         self::$method = str($cacheKeyName)
             ->camel()
