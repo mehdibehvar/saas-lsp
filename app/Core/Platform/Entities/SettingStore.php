@@ -37,6 +37,9 @@ class SettingStore implements ArrayAccess
 
     public function set($settings = [])
     {
+        foreach ($settings as $key => $value) {
+            $this->settings->put($key, $value);
+        }
         Setting::setMany($settings);
     }
 

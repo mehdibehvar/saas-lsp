@@ -3,6 +3,8 @@
 namespace Tests;
 
 use App\Core\User\Entities\User;
+use Faker\Factory;
+use Faker\Generator;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase

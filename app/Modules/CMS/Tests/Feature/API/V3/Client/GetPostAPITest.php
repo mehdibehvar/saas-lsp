@@ -8,7 +8,7 @@ use Tests\RefreshDatabase;
 
 class GetPostAPITest extends APITestBase implements APITestInterface
 {
-    use RefreshDatabase;
+    //use RefreshDatabase;
 
     public function ArrangeData(): self
     {
