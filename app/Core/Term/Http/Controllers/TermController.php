@@ -89,8 +89,10 @@ class TermController extends Controller
 
     public function create(Request $request)
     {
+        $request->merge([
+            'is_featured' => filter_var($request->get('is_featured') ?? false, FILTER_VALIDATE_BOOLEAN),
+        ]);
         $createTermValidator              = CreateTermValidator::validateOrFail($request->all())->all();
-        $createTermValidator['meta']      = json_encode([]); // TODO complete this later
         $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
 
         if ('tag' === $createTermValidator['type']) {
