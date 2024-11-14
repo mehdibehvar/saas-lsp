@@ -30,6 +30,8 @@ use App\Core\User\Services\OTPService\Templates\SmsOTPTemplate;
 
 class OTPService
 {
+    const TEST_CODE = '123456';
+
     public function check(UniqueKey $uniqueKey, string $code): bool
     {
         /** @var TemporaryCode $tempCode */
@@ -133,6 +135,10 @@ class OTPService
 
     private function generateCode(): string
     {
+        if (app()->runningUnitTests()) {
+            return self::TEST_CODE;
+        }
+
         $codeLength = config('services.sms.verification_code_length');
 
         return implode(
