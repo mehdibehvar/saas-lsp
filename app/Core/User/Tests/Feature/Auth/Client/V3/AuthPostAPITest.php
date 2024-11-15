@@ -2,13 +2,12 @@
 
 namespace App\Core\User\Tests\Feature\Auth\Client\V3;
 
-use App\Core\User\Entities\User;
+use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
+use App\Core\User\Services\OTPService\Generators\FakeGenerator;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Tests\AuthTestBase;
-use Faker\Factory;
 use Illuminate\Support\Facades\Auth;
-use Tests\APITestBase;
 use Tests\APITestInterface;
 
 class AuthPostAPITest extends AuthTestBase implements APITestInterface
@@ -73,12 +72,13 @@ class AuthPostAPITest extends AuthTestBase implements APITestInterface
     ): void
     {
         // Arrange
+        $this->app->bind(OTPGenerator::class, FakeGenerator::class);
         setting()->set(['user_login_fields' => json_encode($loginFields)]);
         $user = $this->arrangeUser($inputType, $input, $password);
         resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
         $data = [
             'unique_key' => $input,
-            'password' => OTPService::TEST_CODE,
+            'password' => FakeGenerator::TEST_CODE,
             'auth_type' => 'otp',
         ];
 

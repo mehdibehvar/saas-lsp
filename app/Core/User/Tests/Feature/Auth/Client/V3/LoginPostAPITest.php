@@ -2,7 +2,9 @@
 
 namespace App\Core\User\Tests\Feature\Auth\Client\V3;
 
+use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
+use App\Core\User\Services\OTPService\Generators\FakeGenerator;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Tests\AuthTestBase;
 use Faker\Factory;
@@ -18,10 +20,14 @@ class LoginPostAPITest extends AuthTestBase implements APITestInterface
      * @dataProvider mobileList
      * @dataProvider emailList
      */
-    public function login_with_password(string $inputType, string $input): void
-    {
+    public function login_with_password(
+        string $inputType,
+        string $input,
+        string $password,
+        array  $registerFields
+    ): void {
         // Arrange
-        setting()->set(['user_login_fields' => json_encode(['mobile', 'email'])]);
+        setting()->set(['user_login_fields' => json_encode($registerFields)]);
         $fakerFa = Factory::create('fa_IR');
         $password = $fakerFa->password(8);
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
@@ -52,15 +58,20 @@ class LoginPostAPITest extends AuthTestBase implements APITestInterface
      * @dataProvider mobileList
      * @dataProvider emailList
      */
-    public function login_with_otp(string $inputType, string $input): void
-    {
+    public function login_with_otp(
+        string $inputType,
+        string $input,
+        string $password,
+        array  $registerFields
+    ): void {
         // Arrange
-        setting()->set(['user_login_fields' => json_encode(['mobile', 'email'])]);
+        $this->app->bind(OTPGenerator::class, FakeGenerator::class);
+        setting()->set(['user_login_fields' => json_encode($registerFields)]);
         $user = $this->arrangeOrRegisterUser($inputType, $input);
         resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
         $data = [
             'unique_key' => $input,
-            'password' => OTPService::TEST_CODE,
+            'password' => FakeGenerator::TEST_CODE,
             'auth_type' => 'otp',
         ];
 

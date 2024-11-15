@@ -184,7 +184,7 @@ class AuthTestBase extends APITestBase
         string $input,
         ?string $password = null
     ): User {
-        $user = $this->arrangeUser3($inputType, $input, $password);
+        $user = $this->arrangeUser($inputType, $input, $password);
         if (null !== $user) {
             return $user;
         }
