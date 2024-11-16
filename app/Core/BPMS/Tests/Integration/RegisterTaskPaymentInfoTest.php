@@ -9,8 +9,6 @@ use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\WorkflowType;
-use App\Core\General\Utilities\DBUtilities;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -18,9 +16,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Events\SalesFlowCompleted;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
 
 class RegisterTaskPaymentInfoTest extends TestCase
@@ -801,14 +797,5 @@ class RegisterTaskPaymentInfoTest extends TestCase
         $this->assertEquals($finalSuccessState->id, $task->state_id);
         $this->assertEquals($successPayment->id, $task->payment_id);
         $this->assertEquals($successPayment->verified_at, $task->paid_at);
-    }
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        if (!DBUtilities::isPlatformLoaded()) {
-            Artisan::call('init:project');
-        }
-        Relation::enforceMorphMap(EntitiesMap::getMap());
     }
 }

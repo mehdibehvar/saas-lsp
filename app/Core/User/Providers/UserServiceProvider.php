@@ -18,9 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\User\Providers;
 
 use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
+use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Http\Middlewares\CheckUserAccessToken;
 use App\Core\User\Listeners\RegisterUserAfterReceivedSmsCode;
+use App\Core\User\Services\OTPService\Generators\RealGenerator;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Sanctum\Sanctum;
@@ -33,6 +35,7 @@ class UserServiceProvider extends ServiceProvider
 
         $this->app->register(EventServiceProvider::class);
         $this->app->register(PoliciesServiceProvider::class);
+        $this->app->bind(OTPGenerator::class, RealGenerator::class);
     }
 
     public function boot(): void
