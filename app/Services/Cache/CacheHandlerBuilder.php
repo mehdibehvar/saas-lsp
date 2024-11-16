@@ -21,9 +21,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class CacheHandlerBuilder
 {
-    private static $handler;
+    private static CacheHandler $handler;
 
-    private static $method;
+    private static string $method;
 
     private mixed $value;
 
@@ -34,16 +34,10 @@ class CacheHandlerBuilder
             ->value()
         ;
 
-        $handler = resolve(str($relatedEntity)
+        self::$handler = resolve(str($relatedEntity)
             ->beforeLast('Entities')
             ->append("Services\\CacheHandlers\\{$handlerName}CacheHandler")
             ->value());
-
-        if (! $handler instanceof CacheHandler) {
-            throw new \Exception('Handler must implements `App\Services\Cache\CacheHandler` interface.');
-        }
-
-        self::$handler = $handler;
 
         self::$method = str($cacheKeyName)
             ->camel()
@@ -67,9 +61,9 @@ class CacheHandlerBuilder
         return $this;
     }
 
-    public function getRelationId(Model $model): ?int
+    public function getHostModelID(Model $model): ?int
     {
-        return self::$handler->relationId($model);
+        return self::$handler->getHostModelID($model);
     }
 
     public function getValue(): mixed

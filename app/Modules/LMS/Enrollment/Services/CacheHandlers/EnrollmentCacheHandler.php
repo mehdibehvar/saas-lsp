@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class EnrollmentCacheHandler implements CacheHandler
 {
-    public function relationId(Model $relatedModel): ?int
+    public function getHostModelID(Model $relatedModel): ?int
     {
         $class = \get_class($relatedModel);
         return match (true) {

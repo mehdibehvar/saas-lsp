@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 interface CacheHandler
 {
-    public function relationId(Model $relatedModel): ?int;
+    public function getHostModelID(Model $relatedModel): ?int;
 }

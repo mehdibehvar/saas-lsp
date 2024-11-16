@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class QuestionCacheHandler implements CacheHandler
 {
-    public function relationId(Model $relatedModel): ?int
+    public function getHostModelID(Model $relatedModel): ?int
     {
         $class = \get_class($relatedModel);
 
