@@ -55,4 +55,12 @@ class CreateTermValidator extends EntityValidator
 
         return false;
     }
+
+    /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->requestData['is_featured'] = filter_var($this->requestData['is_featured'] ?? false, FILTER_VALIDATE_BOOLEAN);
+    }
 }

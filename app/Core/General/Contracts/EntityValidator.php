@@ -47,6 +47,7 @@ abstract class EntityValidator
     {
         $validator              = new static();
         $validator->requestData = $data;
+        $validator->prepareForValidation();
 
         $validation = $validator->validator::make(
             $validator->requestData,
@@ -193,6 +194,13 @@ abstract class EntityValidator
     protected function attributes(): array
     {
         return [];
+    }
+
+    /**
+     * Prepare the data for validation.
+     */
+    protected function prepareForValidation(): void
+    {
     }
 
     /**
