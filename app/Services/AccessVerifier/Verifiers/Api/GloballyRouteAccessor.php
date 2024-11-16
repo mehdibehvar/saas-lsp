@@ -48,6 +48,8 @@ class GloballyRouteAccessor extends BaseVerifier
         'api.commentstore',
         // LMS
         'lms.enrollment.api.client.v3.enrollment.aps',
+        // Media
+        'core.media.api.admin.v3.media.allowed_configs',
     ];
 
     public function verify(Request $request): AccessResponse
