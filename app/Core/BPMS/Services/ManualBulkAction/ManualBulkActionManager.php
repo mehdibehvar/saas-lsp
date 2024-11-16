@@ -23,19 +23,19 @@ use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
 use App\Core\BPMS\Repositories\ManualBulkActionRepository;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\AbstractManualBulkActionStrategies;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\ChangeOwnerTask;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\ChangeStateTask;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\DeleteTask;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\ExportExcel;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\ManualBulkActionStrategiesInterface;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ManualBulkActionManager
 {
-    private ManualBulkActionStrategiesInterface $strategy;
+    private AbstractManualBulkActionStrategies $strategy;
 
     public function __construct(
         string $actionName,
@@ -45,7 +45,7 @@ class ManualBulkActionManager
         $this->strategy = $this->strategy(ManualBulkActionEnum::fromName($actionName));
     }
 
-    private function strategy(ManualBulkActionEnum $action): ManualBulkActionStrategiesInterface
+    private function strategy(ManualBulkActionEnum $action): AbstractManualBulkActionStrategies
     {
         $class = match ($action) {
             ManualBulkActionEnum::ExportExcel => ExportExcel::class,
@@ -57,9 +57,9 @@ class ManualBulkActionManager
         return new $class();
     }
 
-    public function validate(bool $isStoreRequest): ValidationInterface
+    public function validate(): AbstractValidation
     {
-        return $this->strategy->validation($isStoreRequest);
+        return $this->strategy->validation();
     }
 
     public function count(array $filters): int

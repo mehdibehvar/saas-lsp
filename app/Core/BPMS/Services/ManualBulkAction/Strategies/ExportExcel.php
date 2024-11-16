@@ -19,14 +19,14 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ExportExcelAction;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ExportExcelValidation;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
 
-class ExportExcel implements ManualBulkActionStrategiesInterface
+class ExportExcel extends AbstractManualBulkActionStrategies
 {
-    public function validation(bool $isStoreRequest): ValidationInterface
+    public function validation(): AbstractValidation
     {
-        return resolve(ExportExcelValidation::class, compact('isStoreRequest'));
+        return resolve(ExportExcelValidation::class);
     }
 
     public function action(): ActionInterface

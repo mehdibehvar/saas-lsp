@@ -121,7 +121,7 @@
                 <div class="col-12">
                     <div class="input-group actions">
                         <label class="action-option">
-                            <input type="checkbox" name="sure" value="true">
+                            <input type="checkbox" name="sure" value="true" exclude="true">
                             از انجام این اقدام غیرقابل بازگشت مطمئن هستم.
                         </label>
                     </div>

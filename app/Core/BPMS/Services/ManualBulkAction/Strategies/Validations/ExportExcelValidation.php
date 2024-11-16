@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
-class ExportExcelValidation extends ValidationInterface
+class ExportExcelValidation extends AbstractValidation
 {
     public function rules(): array
     {

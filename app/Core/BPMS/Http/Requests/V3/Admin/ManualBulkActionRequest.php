@@ -56,7 +56,12 @@ class ManualBulkActionRequest extends BaseRequest
             return;
         }
 
-        $validation = resolve(ManualBulkActionManager::class, ['actionName' => $this->action])->validate($this->routeIs('*.store'));
+        $validation = resolve(ManualBulkActionManager::class, ['actionName' => $this->action])->validate();
+
+        if($this->routeIs('*.store')) {
+            $validation->isStore();
+        }
+
         $validator->addRules($validation->rules());
         $validator->setCustomMessages($validation->messages());
         $validator->addCustomAttributes($validation->attributes());
