@@ -29,11 +29,12 @@ use App\Modules\LMS\QC\Entities\Review;
 use App\Modules\LMS\QC\Enums\ReviewRate;
 use App\Modules\LMS\QC\Enums\ReviewStatus;
 use App\Modules\Support\Entities\Topic;
+use App\Services\Cache\CacheHandler;
 use Illuminate\Database\Eloquent\Model;
 
-class ProductItemCacheHandler
+class ProductItemCacheHandler implements CacheHandler
 {
-    public function relationId(Model $relatedModel): ?int
+    public function getHostModelID(Model $relatedModel): ?int
     {
         $class = \get_class($relatedModel);
         $morphClass = (new ProductItem())->getMorphClass();
