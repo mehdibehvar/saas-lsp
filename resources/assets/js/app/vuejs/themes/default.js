@@ -10,7 +10,7 @@ import 'primevue/resources/primevue.min.css';
 import 'primeicons/primeicons.css';
 import ConfirmationService from 'primevue/confirmationservice';
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker';
-
+import { useUploaderConfigStore } from '../stores/uploaderStore';
 const pinia = createPinia();
 const vtoastOptions = {
   position: 'top-right',
@@ -71,9 +71,7 @@ const app = createApp({
     'v-onboarding-page': defineAsyncComponent(
       () => import('../components/auth/OnboardingPage.vue'),
     ),
-      'v-loading': defineAsyncComponent(
-          () => import('@/Loading.vue')
-      ),
+    'v-loading': defineAsyncComponent(() => import('@/Loading.vue')),
   },
 });
 
@@ -96,6 +94,11 @@ app.use(Vue3PersianDatetimePicker, {
     border: 'none',
   },
 });
-app.mount('#app');
+const initializeApp = async () => {
+  const { getAllowedConfigs } = useUploaderConfigStore();
+  await getAllowedConfigs();
+  app.mount('#app');
+};
 
+initializeApp();
 export default app;

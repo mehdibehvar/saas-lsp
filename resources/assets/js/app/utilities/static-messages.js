@@ -4,4 +4,5 @@ export const messages = {
   SOMETHING_WENT_WRONG: 'خطایی رخ داده است.',
   FILL_TITLE_FIRST: 'ابتدا عنوان را وارد کنید',
   CHOOSE_FILE: 'فایل را انتخاب کنید.',
+  TRY_AGAIN: 'خطایی رخ داده است، لطفا دوباره امتحان کنید.',
 };
