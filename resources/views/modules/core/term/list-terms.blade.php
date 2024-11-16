@@ -8,4 +8,11 @@
             آیتمی یافت نشد!
         @endif
     </div>
+    @if (method_exists($terms, 'currentPage'))
+        <div class="row row-fix-m">
+            <div class="col-12 pt-4">
+                {{ $terms->appends(request()->all())->links('Component::pagination') }}
+            </div>
+        </div>
+    @endif
 </div>
