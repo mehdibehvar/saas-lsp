@@ -8,52 +8,17 @@ use Tests\APITestInterface;
 
 class LMSProductShowAPITest extends APITestBase implements APITestInterface
 {
-    private Product $product;
-
-    public function ArrangeData(): APITestInterface
-    {
-        $this->product = Product::factory()->create();
-        return $this;
-    }
-
-    public function testHappyCases(): APITestInterface
+    public function testHappyCases()
     {
         // Arrange
-        $this->ArrangeData();
+        $product = Product::factory()->create();
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute('slug', $this->product->slug));
+            ->getJson($this->getRoute('slug', $product->slug));
 
         // Assert
         $response->assertStatus(200);
-
-        return $this;
-    }
-
-    public function testInvalidInput(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testAuthentication(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testEdgeCases(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testPerformance(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testSecurity(): APITestInterface
-    {
-        return $this;
     }
 
     private function getRoute(string $field, string $slug): string

@@ -11,60 +11,25 @@ use Tests\APITestInterface;
 
 class LMSProductItemShowAPITest extends APITestBase implements APITestInterface
 {
-    private ProductItem $productItem;
-    public function ArrangeData(): APITestInterface
+    public function testHappyCases()
     {
-        $this->user = User::factory()->verified()->create();
+        // Arrange
+        $user = User::factory()->verified()->create();
         $product = Product::factory()->create();
 
         Enrollment::factory()
             ->for($product, 'entity')
-            ->for($this->user)
+            ->for($user)
             ->create();
 
-        $this->productItem = ProductItem::factory()->for($product)->create();
-
-        return $this;
-    }
-
-    public function testHappyCases(): APITestInterface
-    {
-        // Arrange
-        $this->ArrangeData();
+        $productItem = ProductItem::factory()->for($product)->create();
 
         // Act
-        $response = $this->actingAsClient($this->user)
-            ->getJson($this->getRoute('id', $this->productItem->id));
+        $response = $this->actingAsClient($user)
+            ->getJson($this->getRoute('id', $productItem->id));
 
         // Assert
         $response->assertStatus(200);
-
-        return $this;
-    }
-
-    public function testInvalidInput(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testAuthentication(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testEdgeCases(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testPerformance(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testSecurity(): APITestInterface
-    {
-        return $this;
     }
 
     private function getRoute(string $field, mixed $value): string
