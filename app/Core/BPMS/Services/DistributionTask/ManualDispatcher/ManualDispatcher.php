@@ -54,9 +54,13 @@ class ManualDispatcher
 
         $this->taskRepository
             ->newQuery()
-            ->whereIn('id', $bulkDispatchData->taskIds)
-            ->pushCriteria(new WaitingForDistribution($bulkDispatchData->workflow->id))
-            ->chunk(
+            ->whereIn('id', $bulkDispatchData->taskIds);
+
+        if (! $bulkDispatchData->dispatchAll) {
+            $this->taskRepository->pushCriteria(new WaitingForDistribution($bulkDispatchData->workflow->id));
+        }
+
+        $this->taskRepository->chunk(
                 25,
                 function ($tasks) use ($bulkDispatchData): void {
                     /** @var Task $task */

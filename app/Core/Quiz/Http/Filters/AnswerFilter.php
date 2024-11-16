@@ -30,7 +30,7 @@ class AnswerFilter extends EntityFilter
             return $this;
         }
         $this->query->whereHas('quiz', fn ($query) => $query
-            ->whereHasMorph('entity', ['lms_product_items'], fn ($query) => $query
+            ->whereHasMorph('productItem', fn ($query) => $query
                 ->whereHas('product', fn ($query) => $query
                     ->whereHas('userFaculty', fn ($query) => $query
                         ->where('users.id', $user->id)

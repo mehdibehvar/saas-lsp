@@ -22,7 +22,7 @@ class AnswerController
         $answers = (new AnswerFilter())
             ->quizType($request->quiz_type)
             ->accessMine(Auth::user())
-            ->with(['quiz.entity.product', 'user', 'question'])
+            ->with(['quiz.productItem.product', 'user', 'question'])
             ->paginate();
 
             return WebResponse::view(

@@ -2,7 +2,6 @@
 
 namespace App\Core\Quiz\Http\Transformers\V3\Client;
 
-use App\Core\Persona\Http\Transformers\V3\Client\PersonaTransformer;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Transformers\BaseTransformer;
 use App\Transformers\DurationTransformer;
@@ -16,7 +15,7 @@ class QuizTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
         'creator',
-        'entity',
+        'productItem',
         'questions',
         'answersheets',
         'currentUserAnswersheet',
@@ -33,17 +32,11 @@ class QuizTransformer extends BaseTransformer
         return $this->item($creator, new SafeUserTransformer($this->request), 'creator');
     }
 
-    public function includeEntity(Quiz $quiz): Item
+    public function includeProductItem(Quiz $quiz): Item
     {
-        $entity = $quiz->entity;
+        $productItem = $quiz->productItem;
 
-        if ($quiz->entity_type === 'lms_product_items') {
-            $transformer = new ProductItemTransformer($this->request);
-        } else {
-            $transformer = new PersonaTransformer($this->request);
-        }
-
-        return $this->item($entity, $transformer, 'entity');
+        return $this->item($productItem, new ProductItemTransformer($this->request), 'productItem');
     }
 
     public function includeQuestions(Quiz $quiz): Collection

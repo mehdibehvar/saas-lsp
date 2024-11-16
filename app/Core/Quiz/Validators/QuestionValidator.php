@@ -74,22 +74,20 @@ class QuestionValidator extends EntityValidator
             $hasError = true;
         }
 
-        $options = $this->get('payload')['options'] ?? null;
-        $isOptionTextFilled = false;
+        $options = $this->get('payload')['options'] ?? [];
         $isCorrectOptionSelected = false;
         foreach ($options as $option) {
             $textFilled = isset($option['text']) && $option['text'];
-            $isOptionTextFilled = $isOptionTextFilled || $textFilled;
             if (!$textFilled) {
+                $this->setError('گزینه های سوال را وارد کنید.');
+
+                $hasError = true;
+
                 continue;
             }
             $isCorrectOptionSelected = $isCorrectOptionSelected || isset($option['is_correct']) && $option['is_correct'] != 0;
         }
-        if (!$isOptionTextFilled) {
-            $this->setError('گزینه های سوال را وارد کنید.');
 
-            $hasError = true;
-        }
         if (!$isCorrectOptionSelected && !$this->get('is_survey')) {
             $this->setError('هیچ گزینه صحیحی را انتخاب نکرده اید!');
 

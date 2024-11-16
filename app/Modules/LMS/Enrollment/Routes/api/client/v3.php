@@ -20,6 +20,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('enrollment')->name('enrollment.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [EnrollmentController::class, 'index'])->name('index');
-    Route::get('/{id}', [EnrollmentController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [EnrollmentController::class, 'show'])->name('show');
     Route::post('/aps', [EnrollmentController::class, 'aps'])->name('aps')->withoutMiddleware('auth:api');
 });

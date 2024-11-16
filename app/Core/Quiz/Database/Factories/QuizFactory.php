@@ -15,8 +15,7 @@ class QuizFactory extends Factory
     {
         return [
             'created_by' => 0,
-            'entity_type' => null,
-            'entity_id' => 0,
+            'product_item_id' => 0,
             'max_duration' => rand(10, 30) * 60,
             'max_point' => rand(2,10) * 10,
             'is_wrapper' => rand(0,1),

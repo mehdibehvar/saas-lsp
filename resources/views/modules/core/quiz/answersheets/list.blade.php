@@ -4,7 +4,7 @@
     @component('Component::breadcrumbs')
         @slot('items', [
             safe_route('core.quiz.list')=>'پرسشنامه‌ها',
-            $title ? "پاسخنامه‌های {$title}" : "پاسخنامه‌ها"
+            "پاسخنامه‌ها"
         ])
     @endcomponent
 @endsection

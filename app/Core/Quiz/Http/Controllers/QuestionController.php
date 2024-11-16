@@ -8,7 +8,6 @@ use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Validators\QuestionValidator;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class QuestionController
@@ -22,18 +21,18 @@ class QuestionController
 
     public function getForSelect(Request $request)
     {
-        $entityType = $request->get('et');
-        $searchKey = $request->get('s');
-        $questions = Question::query()
-            ->whereHas('quiz', function (Builder $query) use ($entityType) {
-                $query->where('entity_type', '=', $entityType);
-            })
-            ->when($searchKey, function (Builder $query) use ($searchKey) {
-                $query->where('question', 'LIKE', "%$searchKey%");
-            })
-            ->get(['question', 'id']);
+//        $entityType = $request->get('et');
+//        $searchKey = $request->get('s');
+//        $questions = Question::query()
+//            ->whereHas('quiz', function (Builder $query) use ($entityType) {
+//                $query->where('entity_type', '=', $entityType);
+//            })
+//            ->when($searchKey, function (Builder $query) use ($searchKey) {
+//                $query->where('question', 'LIKE', "%$searchKey%");
+//            })
+//            ->get(['question', 'id']);
 
-        return JsonResponse::success('', ['data' => $questions]);
+        return JsonResponse::success('', ['data' => []]);
     }
 
     public function createOrUpdate(Request $request, Quiz $quiz, Question $question)

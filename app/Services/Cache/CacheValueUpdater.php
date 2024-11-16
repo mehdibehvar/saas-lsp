@@ -26,7 +26,7 @@ class CacheValueUpdater
     {
         try {
             $handler         = CacheHandlerBuilder::makeHandler($entityNamespace, $cacheKeyName);
-            $relatedEntityId = $handler->getRelationId($model);
+            $relatedEntityId = $handler->getHostModelID($model);
             if (!$relatedEntityId) {
                 return;
             }

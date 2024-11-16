@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('candidate')->name('candidate.')->middleware('auth:api')->group(function () {
     Route::get('/', [CandidateController::class, 'index'])->name('index');
-    Route::get('/{id}', [CandidateController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [CandidateController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [CandidateController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [CandidateController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [CandidateController::class, 'signal'])->name('signal');
     Route::post('/', [CandidateController::class, 'store'])->name('store');
     Route::put('/{id}', [CandidateController::class, 'update'])->name('update');
@@ -18,8 +18,8 @@ Route::prefix('candidate')->name('candidate.')->middleware('auth:api')->group(fu
 });
 Route::prefix('survey-item')->name('survey-item.')->middleware('auth:api')->group(function () {
     Route::get('/', [SurveyItemController::class, 'index'])->name('index');
-    Route::get('/{id}', [SurveyItemController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [SurveyItemController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [SurveyItemController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [SurveyItemController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [SurveyItemController::class, 'signal'])->name('signal');
     Route::post('/', [SurveyItemController::class, 'store'])->name('store');
     Route::put('/{id}', [SurveyItemController::class, 'update'])->name('update');
@@ -27,8 +27,8 @@ Route::prefix('survey-item')->name('survey-item.')->middleware('auth:api')->grou
 });
 Route::prefix('survey-answersheet')->name('survey-answersheet.')->middleware('auth:api')->group(function () {
     Route::get('/', [SurveyAnswersheetController::class, 'index'])->name('index');
-    Route::get('/{id}', [SurveyAnswersheetController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [SurveyAnswersheetController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [SurveyAnswersheetController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [SurveyAnswersheetController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [SurveyAnswersheetController::class, 'signal'])->name('signal');
     Route::post('/', [SurveyAnswersheetController::class, 'store'])->name('store');
     Route::put('/{id}', [SurveyAnswersheetController::class, 'update'])->name('update');
@@ -36,8 +36,8 @@ Route::prefix('survey-answersheet')->name('survey-answersheet.')->middleware('au
 });
 Route::prefix('survey')->name('survey.')->middleware('auth:api')->group(function () {
     Route::get('/', [SurveyController::class, 'index'])->name('index');
-    Route::get('/{id}', [SurveyController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [SurveyController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [SurveyController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [SurveyController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [SurveyController::class, 'signal'])->name('signal');
     Route::post('/', [SurveyController::class, 'store'])->name('store');
     Route::put('/{id}', [SurveyController::class, 'update'])->name('update');
@@ -45,8 +45,8 @@ Route::prefix('survey')->name('survey.')->middleware('auth:api')->group(function
 });
 Route::prefix('survey-option')->name('survey-option.')->middleware('auth:api')->group(function () {
     Route::get('/', [SurveyOptionController::class, 'index'])->name('index');
-    Route::get('/{id}', [SurveyOptionController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [SurveyOptionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [SurveyOptionController::class, 'show'])->name('show');
+    Route::get('/key-val-list/{field}', [SurveyOptionController::class, 'keyValList'])->name('keyValList');
     Route::patch('/{id}', [SurveyOptionController::class, 'signal'])->name('signal');
     Route::post('/', [SurveyOptionController::class, 'store'])->name('store');
     Route::put('/{id}', [SurveyOptionController::class, 'update'])->name('update');

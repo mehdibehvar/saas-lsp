@@ -5,6 +5,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('utm-log')->name('utm-log.')->group(function () {
     Route::get('/', [UtmLogController::class, 'index'])->name('index');
-    Route::get('/{id}', [UtmLogController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [UtmLogController::class, 'show'])->name('show');
     Route::patch('/{id}', [UtmLogController::class, 'signal'])->name('signal')->middleware('auth:api');
 });

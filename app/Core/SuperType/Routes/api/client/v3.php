@@ -5,6 +5,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('super-type')->name('super-type.')->group(function () {
     Route::get('/', [SuperTypeController::class, 'index'])->name('index');
-    Route::get('/{id}', [SuperTypeController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [SuperTypeController::class, 'show'])->name('show');
     Route::patch('/{id}', [SuperTypeController::class, 'signal'])->name('signal')->middleware('auth:api');
 });

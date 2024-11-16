@@ -16,7 +16,7 @@ declare(strict_types = 1);
  */
 //    Route::get('/', [OKBReplyController::class, 'index'])->name('index');
 //    Route::get('/{id}', [OKBReplyController::class, 'show'])->name('show');
-//    Route::get('/key-val-list/{filed}', [OKBReplyController::class, 'keyValList'])->name('keyValList');
+//    Route::get('/key-val-list/{field}', [OKBReplyController::class, 'keyValList'])->name('keyValList');
 //    Route::patch('/{id}', [OKBReplyController::class, 'signal'])->name('signal');
 //    Route::post('/', [OKBReplyController::class, 'store'])->name('store');
 //    Route::put('/{id}', [OKBReplyController::class, 'update'])->name('update');
@@ -25,7 +25,7 @@ declare(strict_types = 1);
 // Route::prefix('o-k-b-topic')->name('o-k-b-topic.')->middleware('auth:api')->group(function () {
 //    Route::get('/', [OKBTopicController::class, 'index'])->name('index');
 //    Route::get('/{id}', [OKBTopicController::class, 'show'])->name('show');
-//    Route::get('/key-val-list/{filed}', [OKBTopicController::class, 'keyValList'])->name('keyValList');
+//    Route::get('/key-val-list/{field}', [OKBTopicController::class, 'keyValList'])->name('keyValList');
 //    Route::patch('/{id}', [OKBTopicController::class, 'signal'])->name('signal');
 //    Route::post('/', [OKBTopicController::class, 'store'])->name('store');
 //    Route::put('/{id}', [OKBTopicController::class, 'update'])->name('update');

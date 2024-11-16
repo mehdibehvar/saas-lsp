@@ -4,8 +4,6 @@ namespace App\Core\Quiz\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\Quiz\Entities\Quiz;
 use App\Core\Quiz\Enums\AnswersheetStatus;
 use App\Core\Quiz\Enums\QuizType;
@@ -23,11 +21,10 @@ class QuizController
     public function list(Request $request)
     {
         $quizzes = (new QuizFilter())
-            ->entityType($request->entity_type)
             ->type($request->type)
             ->product($request->product_id)
             ->accessMine(Auth::user())
-            ->with(['entity' => fn ($query) => $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()])])
+            ->with(['productItem' => fn ($query) => $query->withTrashed()->with(['product' => fn ($query) => $query->withTrashed()])])
             ->withCount([
                 'questions',
                 'answersheets',
@@ -48,17 +45,16 @@ class QuizController
     {
         $validator = QuizManagerValidator::validateOrFail($request->all());
         $data = $validator->only([
-            'entity_type', 'entity_id', 'is_wrapper', 'type'
+            'product_item_id', 'is_wrapper', 'type'
         ]);
-        $entityType = $data['entity_type'];
-        $entityId = $data['entity_id'] ?? null;
+        $productItemId = $data['product_item_id'];
 
 
         $quiz = Quiz::query()
             ->updateOrCreate(
-                ['entity_type' => $entityType, 'entity_id' => $entityId],
+                ['product_item_id' => $productItemId],
                 [
-                    'is_wrapper' => $data['is_wrapper'] ?? (!$entityId ? 1 : 0),
+                    'is_wrapper' => $data['is_wrapper'] ?? (!$productItemId ? 1 : 0),
                     'created_by' => Auth::id(),
                     'type' => $data['type'] ?? QuizType::Hybrid->value,
                 ]
