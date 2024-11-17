@@ -80,3 +80,7 @@ Route::prefix('me/income')->name('me.income.')->group(static function (): void {
         return view('modules.me.income.list');
     })->name('list');
 });
+
+Route::prefix('cms/series')->name('cms.series.')->group(static function (): void {
+    Route::get('list', [HookController::class, 'list'])->name('list');
+});

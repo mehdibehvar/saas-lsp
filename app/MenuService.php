@@ -178,6 +178,17 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
+                        'title' => 'سری‌های محتوایی',
+                        'icon'  => 'si-stack-r',
+                        'url'   => safe_route('core.term.list', [
+                            'type'   => 'category',
+                            'module' => 'cms',
+                            'et'     => 'cms_posts',
+                        ]),
+                        'module'     => 'cms',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
                         'title' => 'تنظیمات',
                         'icon'  => 'si-gear-2-r',
                         'url'   => safe_route('core.setting', [
