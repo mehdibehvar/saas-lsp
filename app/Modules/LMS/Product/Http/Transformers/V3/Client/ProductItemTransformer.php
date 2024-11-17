@@ -163,8 +163,9 @@ class ProductItemTransformer extends BaseTransformer
 
     public function addVideosFeedbacksEmojis($model): array
     {
+        $cases = array_reverse(ReviewRate::cases());
         $feedbacks = [];
-        foreach (ReviewRate::cases() as $case) {
+        foreach ($cases as $case) {
             $feedbacks[] = [
                 'key' => $case->value,
                 'name' => $case->name,
