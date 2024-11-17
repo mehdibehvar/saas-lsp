@@ -118,7 +118,7 @@ class TopicRichCollector extends RichCollector
             ->unique()
             ->toArray();
 
-        if (!in_array($topic->creator_id, $participants)) {
+        if (!in_array($topic->creator_id, $participants) && !$topic->is_anonymous) {
             $participants[] = $topic->creator_id;
         }
 
