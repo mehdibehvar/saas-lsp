@@ -2,7 +2,6 @@
 
 namespace App\Modules\SalesFlow\Payment\Http\Requests\V3\Client;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Http\Requests\BaseRequest;
 
 class AddToCartRequest extends BaseRequest
@@ -12,7 +11,7 @@ class AddToCartRequest extends BaseRequest
         $entity_type = $this->get('entity_type');
 
         return [
-            'entity_type' => 'required|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_type' => 'required|string|tableName',
             'entity_id' => "required|numeric|exists:$entity_type,id",
             'variant_type' => 'nullable|string|in:shop_product_variants',
             'variant_id' => "nullable|numeric|exists:shop_product_variants,id",

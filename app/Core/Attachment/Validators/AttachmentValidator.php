@@ -3,7 +3,6 @@
 namespace App\Core\Attachment\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 
 class AttachmentValidator extends EntityValidator
 {
@@ -12,7 +11,7 @@ class AttachmentValidator extends EntityValidator
         $entity_type = $this->get('entity_type');
 
         return [
-            'entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'entity_type' => 'nullable|string|tableName',
             'entity_id' => "nullable|numeric|exists:$entity_type,id",
             'title' => 'required|max:250',
             'file' => request()->routeIs('core.file.manager.update') ? 'nullable' : 'required',

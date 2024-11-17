@@ -15,7 +15,7 @@ class FetchEvents extends Command
     {
         $this->info(' ');
         $this->info('Starting ...');
-        FetchEventsListener::dispatch();
+        resolve(FetchEventsListener::class)->handle();
         $this->info('DONE!');
     }
 }

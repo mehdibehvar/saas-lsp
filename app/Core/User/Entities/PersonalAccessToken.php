@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Entities;
 
+use App\Models\Contracts\BaseModelContract;
+use App\Models\Traits\CustomRelations;
 use Carbon\Carbon;
 
 /**
@@ -39,8 +41,10 @@ use Carbon\Carbon;
  * @property Carbon $created_at
  * @property Carbon $updated_at
  */
-class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken
+class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken implements BaseModelContract
 {
+    use CustomRelations;
+
     protected $guarded = ['id'];
 
     protected $fillable = [];
@@ -59,7 +63,7 @@ class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken
             ;
         }
 
-        list($tokenId, $token) = explode('|', $token, 2);
+        [$tokenId, $token] = explode('|', $token, 2);
 
         $instance = static::query()
             ->where('id', '=', $tokenId)

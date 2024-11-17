@@ -4,7 +4,7 @@ namespace App\Core\Platform\EntitiesMap\Commands;
 
 ini_set('memory_limit', '-1');
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -20,7 +20,7 @@ class UpdateEntityTypeColumns extends Command
         $this->info(' ');
         $this->info('Starting ...');
 
-        $map = EntitiesMap::query()->pluck('table_name', 'namespace')->toArray();
+        $map = EntitiesMapService::getInstance()->getMap();
         // add custom types to map
         $map = array_merge($map, [
             'product' => 'lms_products',

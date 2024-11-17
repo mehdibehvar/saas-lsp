@@ -23,7 +23,7 @@ use App\Core\Media\DTOs\StoreCkeditorMultipleMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -58,7 +58,7 @@ class CkeditorMoveFileJob implements ShouldQueue
     {
         $entityType = $this->storeMultipleMediaFromUrlDTO->getEntityType();
         $entityId = $this->storeMultipleMediaFromUrlDTO->getEntityId();
-        $entity = EntitiesMap::getEntity($entityType, $entityId);
+        $entity = EntitiesMapService::getEntity($entityType, $entityId);
 
         $this->createAttachments($entity);
     }
