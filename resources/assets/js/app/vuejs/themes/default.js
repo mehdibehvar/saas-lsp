@@ -97,7 +97,7 @@ app.use(Vue3PersianDatetimePicker, {
 });
 const initializeApp = async () => {
   const { getAllowedConfigs } = useUploaderConfigStore();
-  if (checkLogin.getIsLoggedIn && window.location.pathname !== '/login') {
+  if (checkLogin.getIsLoggedIn() && window.location.pathname !== '/login') {
     await getAllowedConfigs();
   }
   app.mount('#app');

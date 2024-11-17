@@ -1,22 +1,22 @@
+let instance;
 
 class CheckLogin {
-    static #instance = null;// Private property
-    constructor() {
-      if (CheckLogin.#instance) {
-        throw new Error("Singleton classes can't be instantiated more than once.")
-      }
-      this.isLogin = false;
-      CheckLogin.#instance = this;
-    }
+  #isLogin = false;
 
-    getIsLoggedIn() {
-      return this.isLogin;
+  constructor() {
+    if (instance) {
+      throw new Error("Singleton classes can't be instantiated more than once.");
     }
-    setIsLogin(isLogin) {
-      this.isLogin = isLogin;
-    }
+    instance = this;
   }
 
+  getIsLoggedIn() {
+    return this.#isLogin;
+  }
 
-  export const checkLogin =  Object.freeze(new CheckLogin());
+  setIsLogin(isLogin) {
+    this.#isLogin = isLogin;
+  }
+}
 
+export const checkLogin = Object.freeze(new CheckLogin());
