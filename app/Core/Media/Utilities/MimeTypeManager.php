@@ -107,6 +107,11 @@ class MimeTypeManager
             'image/jpg',
             'image/png',
         ];
+
+        if (! $positionId && ! Auth::check()) {
+            return collect($defaultMimeTypes);
+        }
+
         $position = $positionId ? Position::find($positionId) : Auth::user()->position;
         if (!$position) {
             return collect($defaultMimeTypes);
