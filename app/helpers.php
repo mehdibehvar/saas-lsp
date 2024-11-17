@@ -698,6 +698,6 @@ if (!function_exists('create_unique_id')) {
 if (! function_exists('file_size_human_readable')) {
     function file_size_human_readable(int $size): string
     {
-        return ByteConverter::toReadable($size)->toPersianReadableText();
+        return ByteConverter::toReadable($size)->toReadableText();
     }
 }
