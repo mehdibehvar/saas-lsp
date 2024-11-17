@@ -11,6 +11,7 @@ import 'primeicons/primeicons.css';
 import ConfirmationService from 'primevue/confirmationservice';
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker';
 import { useUploaderConfigStore } from '../stores/uploaderStore';
+import { checkLogin } from '../../utilities/check-login';
 const pinia = createPinia();
 const vtoastOptions = {
   position: 'top-right',
@@ -96,7 +97,9 @@ app.use(Vue3PersianDatetimePicker, {
 });
 const initializeApp = async () => {
   const { getAllowedConfigs } = useUploaderConfigStore();
-  await getAllowedConfigs();
+  if (checkLogin.getIsLoggedIn && window.location.pathname !== '/login') {
+    await getAllowedConfigs();
+  }
   app.mount('#app');
 };
 

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
 import { messages } from '../static-messages';
+import { checkLogin } from '../check-login';
 const instance = axios.create({
   headers: {
     'Content-Type': 'application/json',
@@ -22,6 +23,7 @@ instance.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response && error.response.status === 403) {
+      checkLogin.setIsLogin(false);
       toast(messages.LOGIN_FIRST, 'warning');
       window.location.href = '/login';
     }
