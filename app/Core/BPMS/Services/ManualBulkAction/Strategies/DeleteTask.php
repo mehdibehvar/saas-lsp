@@ -20,11 +20,11 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\DeleteTaskAction;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\DeleteTaskValidation;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 
-class DeleteTask implements ManualBulkActionStrategiesInterface
+class DeleteTask extends AbstractManualBulkActionStrategies
 {
-    public function validation(): ValidationInterface
+    public function validation(): AbstractValidation
     {
         return resolve(DeleteTaskValidation::class);
     }

@@ -20,7 +20,8 @@
         </div>
 
         @if($manualBulkAction->show_download)
-            <a href="{{ $manualBulkAction->download_url }}" {{$manualBulkAction->disable_download ? 'disabled="true"' : ''}}
+            <a {{ $manualBulkAction->disable_download ? '' : "href=".$manualBulkAction->download_url }}
+               {{$manualBulkAction->disable_download ? 'disabled="true"' : ''}}
             download="download" class="row-icon btn-circle sm si-file-download" data-tooltip="{{ $manualBulkAction->tooltip }}"></a>
         @endif
     </div>

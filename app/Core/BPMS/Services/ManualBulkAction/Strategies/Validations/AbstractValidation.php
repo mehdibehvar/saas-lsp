@@ -17,11 +17,24 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
-interface ValidationInterface
+abstract class AbstractValidation
 {
-    public function rules(): array;
+    protected bool $isStore = false;
 
-    public function messages(): array;
+    public function __construct()
+    {
+    }
 
-    public function attributes(): array;
+    public abstract function rules(): array;
+
+    public abstract function messages(): array;
+
+    public abstract function attributes(): array;
+
+    public function isStore(): self
+    {
+        $this->isStore = true;
+
+        return $this;
+    }
 }

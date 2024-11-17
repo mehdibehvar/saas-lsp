@@ -19,12 +19,12 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ChangeStateTaskAction;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ChangeStateTaskValidation;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
 
-class ChangeStateTask implements ManualBulkActionStrategiesInterface
+class ChangeStateTask extends AbstractManualBulkActionStrategies
 {
-    public function validation(): ValidationInterface
+    public function validation(): AbstractValidation
     {
         return resolve(ChangeStateTaskValidation::class);
     }

@@ -18,11 +18,11 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 
-interface ManualBulkActionStrategiesInterface
+abstract class AbstractManualBulkActionStrategies
 {
-    public function validation(): ValidationInterface;
+    public abstract function validation(): AbstractValidation;
 
-    public function action(): ActionInterface;
+    public abstract function action(): ActionInterface;
 }
