@@ -19,6 +19,8 @@ namespace App\Core\Term\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Term\Entities\Term;
 use App\Core\Term\Enums\TermModule;
 use App\Core\Term\Enums\TermType;
@@ -37,6 +39,11 @@ use Symfony\Component\HttpFoundation\Response;
 class TermController extends Controller
 {
     private array $children = [];
+
+    public function __construct(
+        private readonly MediaService $mediaService,
+    ) {
+    }
 
     public function list(Request $request)
     {
@@ -97,6 +104,8 @@ class TermController extends Controller
     {
         $createTermValidator              = CreateTermValidator::validateOrFail($request->all())->all();
         $createTermValidator['parent_id'] = empty($createTermValidator['parent_id']) ? null : $createTermValidator['parent_id'];
+        $mediaUniqueId                    = $createTermValidator['unique_id'] ?? null;
+        unset($createTermValidator['unique_id']);
 
         if ('tag' === $createTermValidator['type']) {
             $createTermValidator['module'] = TermModule::General->value;
@@ -104,6 +113,13 @@ class TermController extends Controller
 
         $term = Term::create($createTermValidator);
 
+        if ($mediaUniqueId) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                uniqueId: $mediaUniqueId,
+                entityId: $term->getKey(),
+                entityType: $term->getMorphClass(),
+            ));
+        }
         event(new TermCreated($term, Auth::user()));
 
         return JsonResponse::json('عملیات ایجاد با موفیت انجام شد', Response::HTTP_ACCEPTED, [
