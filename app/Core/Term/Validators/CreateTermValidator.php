@@ -34,6 +34,7 @@ class CreateTermValidator extends EntityValidator
             'related_keywords' => 'nullable',
             'content'          => 'nullable',
             'is_featured'      => 'boolean',
+            'unique_id'        => 'string|size:32',
             'parent_id'        => ['nullable', Rule::exists('core_terms', 'id')->where('type', $this->requestData['type'])],
             'module'           => 'required',
         ];

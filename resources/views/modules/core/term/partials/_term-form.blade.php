@@ -36,29 +36,39 @@
             </select>
         </div>
     </div>
+    @php
+        $unique_id = create_unique_id();
+    @endphp
     <div class="col-lg-4 col-12 mt-neg-7">
-            <v-uploader :simple-uploader="true" entity-type="core_terms" entity-id="{{ $term?->id }}"
-                        uploader-text="آپلود تصویر" thumb-class="full-width" collection-name="image"
-                        clear-media="0">
+        @if (isset($term))
+            <v-uploader :simple-uploader="true" :has-drop-zone="false"
+                        uploader-text="آپلود تصویر" entity-type="core_terms"
+                        entity-id="{{ $term->id }}" collection-name="image" thumb-class="full-width">
             </v-uploader>
+        @else
+            <v-uploader :simple-uploader="true" uploader-text="آپلود تصویر"
+                        unique-id="{{ $unique_id }}" collection-name="image" thumb-class="full-width">
+            </v-uploader>
+            <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+        @endif
     </div>
     <div class="col-12">
         <textarea name="content" rows="3" placeholder="توضیحات">{!! $term->content ?? '' !!}</textarea>
     </div>
     <div class="col-12">
-        @php $termTypeName = ($term?->type ?? request()->get('type') == 'tag') ? 'برچسب' : 'دسته بندی'; @endphp
         <label class="ms-3">
             <input class="switch" type="checkbox" name="is_featured" @if ($term?->is_featured) checked="checked" @endif>
-                @switch($term?->type)
-                    @case('tag')
+            @php $termTypeName = $term?->type ?? request()->get('type'); @endphp
+            @switch($termTypeName)
+                @case('tag')
                     برچسب ویژه (ایجاد پیلار پیچ براساس برچسب)
-                        @break
-                    @case('category')
+                    @break
+                @case('category')
                     دسته بندی ویژه (نمایش برجسته این دسته بندی در سایت)
-                        @break
-                    @default
-                        ویژه
-                @endswitch
+                    @break
+                @default
+                    ویژه
+            @endswitch
         </label>
     </div>
     <div class="col-12 col-sm-4 me-auto d-flex">
