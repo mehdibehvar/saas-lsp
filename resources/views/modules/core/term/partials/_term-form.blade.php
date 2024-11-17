@@ -46,7 +46,7 @@
         <textarea name="content" rows="3" placeholder="توضیحات">{!! $term->content ?? '' !!}</textarea>
     </div>
     <div class="col-12">
-        @php $termTypeName = ($term?->type == 'tag') ? 'برچسب' : 'دسته بندی'; @endphp
+        @php $termTypeName = ($term?->type ?? request()->get('type') == 'tag') ? 'برچسب' : 'دسته بندی'; @endphp
         <label class="ms-3">
             <input class="switch" type="checkbox" name="is_featured" @if ($term?->is_featured) checked="checked" @endif>
             {{$termTypeName}} ویژه (نمایش برجسته محتواهای این {{$termTypeName}} در سایت) </label>
