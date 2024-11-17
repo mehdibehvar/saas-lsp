@@ -49,7 +49,7 @@ use App\Core\Media\Utilities\MediaFile;
 use App\Core\Media\Utilities\MediaObjectGenerator;
 use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Media\Utilities\MimeTypeManager;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Modules\LMS\Product\Entities\Product;
@@ -579,7 +579,7 @@ class MediaLibraryServiceManager implements MediaService
      */
     private function getRealModel(string $entityType, int $entityId, RoleLevel $roleLevel, bool $checkAccess = true): Model
     {
-        $entity = EntitiesMap::getEntity($entityType, $entityId);
+        $entity = EntitiesMapService::getEntity($entityType, $entityId);
 
         if (!$entity) {
             throw MediaExceptions::entityNotFound();

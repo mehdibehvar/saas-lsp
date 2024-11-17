@@ -2,83 +2,45 @@
 
 namespace App\Core\Platform\Event\Listeners;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Core\Platform\Event\Entities\Event;
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\Platform\Event\Entities\Event;
+use App\Services\EventsMapService;
 use Exception;
-use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use ImanGhafoori\ComposerJson\ComposerJson;
 use ReflectionClass;
 use ReflectionException;
-use Symfony\Component\Finder\Finder;
 
 class FetchEvents
 {
-    use Dispatchable;
-
-    protected array $interfaces = [BusinessEvent::class];
+    public function __construct(
+    ) {
+    }
 
     public function handle()
     {
         Cache::forget('business-events');
-        $autoloader = ComposerJson::make(base_path())->readAutoload();
+        EventsMapService::getInstance()->reset();
 
-        foreach ($this->interfaces as $interface) {
-            $events = $this->getEvents($autoloader, $interface);
-            foreach ($events as $event) {
-                $explode = explode('\\', $event);
-                $name = class_basename($event);
-                Event::query()
-                    ->updateOrCreate(
-                        [
-                            'interface' => $interface,
-                            'event' => $event,
-                        ],
-                        [
-                            'module' => str_contains('App\Core', $event) ? 'core' : Str::lower($explode[2]),
-                            'name_en' => Str::snake($name, ' '),
-                            'name_fa' => $event::toPersian(),
-                            'payload' => $this->getProperties($event),
-                        ]
-                    );
-            }
-        }
-    }
-
-    protected function getEvents(array $autoloads, $interface): array
-    {
-        $events = [];
-        foreach ($autoloads as $path => $autoload) {
-            foreach ($autoload as $namespace => $psr4Path) {
-                $path = base_path($psr4Path);
-                foreach (Finder::create()->files()->name('*.php')->in($path) as $file) {
-                    $classNamespace = str_replace('/', '\\', $namespace.$file->getRelativePathname());
-                    $classNamespace = str_replace('.php', '', $classNamespace);
-                    if (str_contains($classNamespace, 'menu')) {
-                        continue;
-                    }
-                    if (class_exists($classNamespace) && $this->checkClassImplementInterface($classNamespace, $interface)) {
-                        $events[] = $classNamespace;
-                    }
-                }
-            }
-        }
-
-        return $events;
-    }
-
-    protected function checkClassImplementInterface(string $class, string $interface): bool
-    {
-        try {
-            $reflection = (new ReflectionClass($class));
-
-            return $reflection->implementsInterface($interface)
-                && ! $reflection->isAbstract();
-        } catch (Exception | ReflectionException $e) {
-            return false;
+        $events = EventsMapService::getInstance()->getEvents();
+        foreach ($events as $event) {
+            $explode = explode('\\', $event);
+            $name = class_basename($event);
+            Event::query()
+                ->updateOrCreate(
+                    [
+                        'interface' => BusinessEvent::class,
+                        'event' => $event,
+                    ],
+                    [
+                        'module' => isset($explode[2]) ? Str::lower($explode[2]) : '',
+                        'name_en' => Str::snake($name, ' '),
+                        'name_fa' => $event::toPersian(),
+                        'payload' => $this->getProperties($event),
+                    ]
+                );
         }
     }
 

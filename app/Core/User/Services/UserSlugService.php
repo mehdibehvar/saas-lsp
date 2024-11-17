@@ -97,7 +97,7 @@ class UserSlugService
         return \sprintf(
             '%s%s%s',
             strtolower(StringUtility::randomString()),
-            substr($user->mobile, -4),
+            ($user->mobile ? substr($user->mobile, -4) : ''),
             $this->generateRandomNumber()
         );
     }

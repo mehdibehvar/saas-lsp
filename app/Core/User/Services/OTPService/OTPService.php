@@ -21,6 +21,7 @@ use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Entities\TemporaryCode;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\Types\UniqueKey;
@@ -30,6 +31,11 @@ use App\Core\User\Services\OTPService\Templates\SmsOTPTemplate;
 
 class OTPService
 {
+    public function __construct(
+        private readonly OTPGenerator $otpGenerator,
+    ) {
+    }
+
     public function check(UniqueKey $uniqueKey, string $code): bool
     {
         /** @var TemporaryCode $tempCode */
@@ -124,23 +130,10 @@ class OTPService
                     'user_id' => $user->id ?? null,
                 ],
                 [
-                    'code'       => $this->generateCode(),
+                    'code'       => $this->otpGenerator->generate(),
                     'expires_at' => now()->addMinutes(2),
                 ]
             )
         ;
-    }
-
-    private function generateCode(): string
-    {
-        $codeLength = config('services.sms.verification_code_length');
-
-        return implode(
-            '',
-            array_map(
-                static fn () => random_int(0, 9),
-                range(1, $codeLength)
-            )
-        );
     }
 }

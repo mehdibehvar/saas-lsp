@@ -3,7 +3,6 @@
 namespace App\Modules\Accounting\Validators;
 
 use App\Core\General\Contracts\EntityValidator;
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Modules\Accounting\Enums\DocumentType;
 
 class DocumentValidator extends EntityValidator
@@ -19,7 +18,7 @@ class DocumentValidator extends EntityValidator
             'is_temporary' => 'nullable|in:0,1',
             'records' => 'required|array',
             'records.*.row_order' => 'nullable|numeric',
-            'records.*.entity_type' => 'nullable|string|in:'.implode(',', EntitiesMap::allTableName()),
+            'records.*.entity_type' => 'nullable|string|tableName',
             'records.*.entity_id' => 'nullable|numeric',
             'records.*.account_id' => 'nullable|numeric|exists:accounting_accounts,id',
             'records.*.debtor_amount' => 'nullable|numeric',

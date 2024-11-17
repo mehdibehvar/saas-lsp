@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Services\Cache;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
+use App\Services\EntitiesMapService;
 use App\Traits\CacheableModel;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -100,7 +100,7 @@ class CollectCacheModel
 
     private function buildAndCacheEventMaps(): void
     {
-        $entities = EntitiesMap::getMap();
+        $entities = EntitiesMapService::getInstance()->getMap();
 
         if (empty($entities) || !is_iterable($entities)) {
             throw new \InvalidArgumentException('Entities map is empty or not iterable.');

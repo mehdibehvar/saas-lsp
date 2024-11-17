@@ -3,6 +3,8 @@
 namespace Tests;
 
 use App\Core\User\Entities\User;
+use Faker\Factory;
+use Faker\Generator;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
@@ -18,7 +20,7 @@ abstract class TestCase extends BaseTestCase
 
     public function actingAsClient(): self
     {
-        $this->user = User::factory()->verifed()->create();
+        $this->user = User::factory()->verified()->create();
 
         return $this->actingAs($this->user);
     }
@@ -26,7 +28,7 @@ abstract class TestCase extends BaseTestCase
     public function actingAsAdmin(): self
     {
         $this->user = User::factory()
-            ->verifed()
+            ->verified()
             ->withPosition('manager')
             ->create();
 

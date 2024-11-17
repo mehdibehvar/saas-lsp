@@ -54,6 +54,7 @@ class ProductItemResourceCollection extends JsonResource
             'other_attachments' => $this->transformOtherAttachments(MediaCollectionEnum::VIDEO->value, MediaCollectionEnum::IMAGE->value),
             'watch_item_link' => route('course.item', [$this->product->slug, $this->parent_id, $this->id]),
             'locked' => $this->locked,
+            'topic_count' => $this->topic_count,
         ];
     }
 

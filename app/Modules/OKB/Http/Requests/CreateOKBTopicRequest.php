@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Modules\OKB\Http\Requests;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\SuperType\Entities\SuperType;
 use App\Core\Term\Entities\Term;
 use App\Http\Requests\BaseRequest;
@@ -31,7 +30,7 @@ class CreateOKBTopicRequest extends BaseRequest
         $superTypeTable = (new SuperType())->getTable();
 
         return [
-            'entity_type' => 'nullable|string|in:' . implode(',', EntitiesMap::allTableName()),
+            'entity_type' => 'nullable|string|tableName',
             'entity_id'   => "nullable|numeric|exists:{$entityType},id",
             'super_type'  => "required|numeric|exists:{$superTypeTable},id",
             'category'    => "required|numeric|exists:{$termTable},id",

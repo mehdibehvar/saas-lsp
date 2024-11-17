@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Media\Entities;
 
 use App\Core\General\Services\VideoStream\VideoStream;
+use App\Core\Media\Database\Factories\MediaFactory;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaConversionEnum;
@@ -28,6 +29,7 @@ use App\Models\Relations\CustomHasOne;
 use App\Models\Traits\CustomRelations;
 use Closure;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -36,6 +38,7 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
 {
     use CustomRelations;
     use SoftDeletes;
+    use HasFactory;
 
     protected $appends = ['full_path_url'];
 
@@ -91,4 +94,10 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
             get: fn($value) => (new VideoStream())->getVideoPlayerScript($this->attributes['stream_id'])
         );
     }
+
+    protected static function newFactory(): MediaFactory
+    {
+        return MediaFactory::new();
+    }
+
 }
