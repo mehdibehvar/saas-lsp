@@ -1,10 +1,12 @@
+
 class CheckLogin {
+    static #instance = null;// Private property
     constructor() {
-      if (CheckLogin.instance) {
-        return CheckLogin.instance;
+      if (CheckLogin.#instance) {
+        throw new Error("Singleton classes can't be instantiated more than once.")
       }
       this.isLogin = false;
-      CheckLogin.instance = this;
+      CheckLogin.#instance = this;
     }
 
     getIsLoggedIn() {
@@ -16,5 +18,5 @@ class CheckLogin {
   }
 
 
-  export const checkLogin = new CheckLogin();
+  export const checkLogin =  Object.freeze(new CheckLogin());
 
