@@ -23,17 +23,27 @@
             <label class="ltr">slug</label>
         </div>
     </div>
+
     <div class="col-lg-8 col-12">
+        {{--        <div class="input-group">--}}
+        {{--            <label for="parent">انتخاب والد</label>--}}
+        {{--            <select name="parent_id" id="parent" class="select2">--}}
+        {{--                <option value="" @if(empty($term) or is_null($term?->parent_id)) selected="selected" @endif>بدون والد--}}
+        {{--                </option>--}}
+        {{--                @foreach($terms as $parentTerm)--}}
+        {{--                    <option value="{{ $parentTerm->id }}"--}}
+        {{--                            @if($term?->parent_id == $parentTerm->id) selected="selected" @endif>{{ $parentTerm->name_fa }}</option>--}}
+        {{--                @endforeach--}}
+        {{--            </select>--}}
+        {{--        </div>--}}
         <div class="input-group">
-            <label for="parent">انتخاب والد</label>
-            <select name="parent_id" id="parent" class="select2">
-                <option value="" @if(empty($term) or is_null($term?->parent_id)) selected="selected" @endif>بدون والد
-                </option>
-                @foreach($terms as $parentTerm)
-                    <option value="{{ $parentTerm->id }}"
-                            @if($term?->parent_id == $parentTerm->id) selected="selected" @endif>{{ $parentTerm->name_fa }}</option>
-                @endforeach
-            </select>
+            <div class="input-group">
+                <label>کاربران</label>
+                <select name="user_id[]" id="users_list" data-placeholder="انتخاب کاربر" class="select2-template"
+                        data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                </select>
+            </div>
+
         </div>
     </div>
     @php

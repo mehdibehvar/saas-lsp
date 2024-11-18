@@ -57,17 +57,12 @@ class TermController extends Controller
             ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'is_featured', 'parent_id', 'slug', 'cache'])
             ->search($request->get('s'))
             ->byType($type)
-            ->with(['terms'])
+            ->where('parent_id', '=', null)
+            ->with(['children'])
             ->byModule($module)
             ->latest()
+            ->paginate()
         ;
-
-        if (TermType::Tag->value === $type) {
-            $terms = $terms->paginate();
-        }
-        if (TermType::Category->value === $type) {
-            $terms = $terms->get();
-        }
 
         foreach ($terms as $term) {
             switch ($request->get('module')) {

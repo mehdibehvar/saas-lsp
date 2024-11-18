@@ -1,6 +1,7 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content {{ $term->terms->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
+        @php $hasChildren = $term->children->count() > 0 ?? false @endphp
+        <div class="content {{ $term->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
                 <div class="list-col md d-flex">
                     <div class="title fw-700">
@@ -12,14 +13,14 @@
                 </div>
                 <i class="separator"></i>
                 <div
-                        class="list-col sm fs-14 fw-700 text-secondary">
+                    class="list-col sm fs-14 fw-700 text-secondary">
                     <span class="text-secondary-20">انتخاب محصول: </span>
                     {{ $term->module->toPersian() }}
                 </div>
                 <i class="separator"></i>
                 @if($term->relation_children_count !== null)
                     <div
-                            class="list-col md fs-14 fw-700 text-secondary">
+                        class="list-col md fs-14 fw-700 text-secondary">
                         <span class="text-secondary-20">تعداد آیتم ها : </span>
                         <a class="text-primary" onclick="event.stopPropagation()"
                            href="{{$term->relation_children_link}}">
@@ -28,7 +29,7 @@
                     </div>
                 @endif
             </div>
-            @if($term->terms->count() > 0)
+            @if($hasChildren)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle" data-tooltip="فرزندها"></button>
             @endif
             <div class="d-flex align-items-center">
@@ -56,8 +57,8 @@
             </div>
         </div>
     </div>
-    @if($terms->where('parent_id', $term->id)->count() > 0)
-        @foreach($terms->where('parent_id', $term->id) as $child)
+    @if($hasChildren)
+        @foreach($term->children as $child)
             @relativeInclude('_term-item', ['term' => $child])
         @endforeach
     @endif
