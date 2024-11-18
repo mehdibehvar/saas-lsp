@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('promotion-position')->name('promotion-position.')->middleware('auth:api')->group(function () {
     Route::get('/', [PromotionPositionController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [PromotionPositionController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [PromotionPositionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PromotionPositionController::class, 'show'])->name('show');
     Route::patch('/{id}', [PromotionPositionController::class, 'signal'])->name('signal');
     Route::post('/', [PromotionPositionController::class, 'store'])->name('store');
     Route::put('/{id}', [PromotionPositionController::class, 'update'])->name('update');
@@ -15,8 +15,8 @@ Route::prefix('promotion-position')->name('promotion-position.')->middleware('au
 });
 Route::prefix('banner-content')->name('banner-content.')->middleware('auth:api')->group(function () {
     Route::get('/', [BannerContentController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [BannerContentController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [BannerContentController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [BannerContentController::class, 'show'])->name('show');
     Route::patch('/{id}', [BannerContentController::class, 'signal'])->name('signal');
     Route::post('/', [BannerContentController::class, 'store'])->name('store');
     Route::put('/{id}', [BannerContentController::class, 'update'])->name('update');
