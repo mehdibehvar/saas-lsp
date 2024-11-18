@@ -172,6 +172,7 @@ class ProductItemTransformer extends BaseTransformer
                 'title' => $case->toPersian(),
                 'emoji_url' => $case->toEmoji(),
                 'icon' => $case->toIcon(),
+                'color' => $case->toColor(),
             ];
         }
         return $feedbacks;
