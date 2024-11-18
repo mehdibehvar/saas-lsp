@@ -76,7 +76,7 @@ const handleStateChange = (_this) => {
   }
 };
 
-const initializeHandlers = () => {
+export const crmTasknitializeHandlers = () => {
   let collapseAllTasksState = 'add-class';
 
   $(document).on('click', '.collapse-all-tasks', function () {
@@ -282,7 +282,7 @@ window.afterLoadTaskModal = afterLoadTaskModal;
 window.afterSelectedUser = afterSelectedUser;
 window.taskModalLoading = taskModalLoading;
 
-$(function () {
-  initializeSelect2();
-  initializeHandlers();
-});
+// $(function () {
+//   initializeSelect2();
+//   initializeHandlers();
+// });

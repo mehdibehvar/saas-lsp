@@ -114,7 +114,7 @@ let wordCount = {
     }
 }
 
-let options = {
+export let options = {
     contentsLangDirection: 'rtl',
     language: 'fa',
     extraPlugins: [CKEditorUploadAdapterPlugin],
@@ -195,16 +195,18 @@ let options = {
     wordCount
 };
 
-if (document.getElementById('initCkeditor_script')) {
-    const initItems = JSON.parse(
-        document.getElementById('initCkeditor_script').dataset.json
-    );
+const initCkeditorScript = () => {
+    if (document.getElementById('initCkeditor_script')) {
+        const initItems = JSON.parse(
+            document.getElementById('initCkeditor_script').dataset.json
+        );
 
-    options.fileUploadAdapter = {
-        bearer_token: initItems.token,
+        options.fileUploadAdapter = {
+            bearer_token: initItems.token,
+        }
     }
 }
-
+initCkeditorScript();
 export const toolbar = {
     items: [
         'heading',
@@ -283,7 +285,7 @@ export const textPlugins = [
     WordCount,
 ];
 
-let miniOptions = {
+export let miniOptions = {
     contentsLangDirection: 'rtl',
     language: 'fa',
     extraPlugins: [CKEditorUploadAdapterPlugin],
@@ -403,16 +405,18 @@ let textOptions = {
     wordCount
 };
 
-if (document.getElementById('initCkeditor_script')) {
-    const initItems = JSON.parse(
-        document.getElementById('initCkeditor_script').dataset.json
-    );
+const initMiniCkeditorScript = () => {
+    if (document.getElementById('initCkeditor_script')) {
+        const initItems = JSON.parse(
+          document.getElementById('initCkeditor_script').dataset.json,
+        );
 
-    miniOptions.fileUploadAdapter = {
-        bearer_token: initItems.token,
-    }
+        miniOptions.fileUploadAdapter = {
+          bearer_token: initItems.token,
+        };
+      }
 }
-
+initMiniCkeditorScript();   
 export const miniToolbar = {
     items: [
         // 'fontFamily',
@@ -457,4 +461,9 @@ export const textEditorConfig = {
     plugins: textPlugins,
     toolbar: textToolbar,
     ...textOptions,
+}
+
+export const initCkeditorScripts = () => {
+    initCkeditorScript()
+    initMiniCkeditorScript()
 }

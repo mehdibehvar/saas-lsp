@@ -2,7 +2,6 @@ import select2 from 'select2';
 import '../../../../node_modules/select2/dist/css/select2.css';
 import templates from './select2-templates';
 
-select2();
 export const select2Base = function (selector, templateName = null) {
   $(selector).each(function () {
     templateName = templateName ?? 'default';
@@ -51,7 +50,8 @@ export const select2Standard = function () {
   select2Base('.select2-standard', 'default');
 };
 
-$(function () {
+export const initAllSelect2 = function () {
+  select2();
   $('.select2').select2({
     placeholder: function () {
       return $(this).data('placeholder') ?? 'انتخاب کنید';
@@ -128,4 +128,4 @@ $(function () {
       .css('left', 'inherit !important');
     select2Dropdown.addClass($(this).data('dropdown-css-class'));
   });
-});
+};

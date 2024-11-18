@@ -65,11 +65,4 @@ export const initCkeditor = () => initializeEditors('.editor', editorConfig, '35
 export const initCkeditorMini = () => initializeEditors('.mini-editor', miniEditorConfig, '150px');
 export const initCkeditorText = () => initializeEditors('.text-editor', textEditorConfig, '150px');
 
-if (!window.ckEditorInitialized) {
-    document.addEventListener("DOMContentLoaded", () => {
-        initCkeditor();
-        initCkeditorMini();
-        initCkeditorText();
-    });
-    window.ckEditorInitialized = true;
-}
+
