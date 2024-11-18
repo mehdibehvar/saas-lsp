@@ -23,8 +23,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('answer')->name('answer.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [AnswerController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [AnswerController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [AnswerController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [AnswerController::class, 'show'])->name('show');
     Route::patch('/{id}', [AnswerController::class, 'signal'])->name('signal');
     Route::post('/', [AnswerController::class, 'store'])->name('store');
     Route::put('/{id}', [AnswerController::class, 'update'])->name('update');
@@ -32,8 +32,8 @@ Route::prefix('answer')->name('answer.')->middleware('auth:api')->group(static f
 });
 Route::prefix('question')->name('question.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [QuestionController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [QuestionController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [QuestionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [QuestionController::class, 'show'])->name('show');
     Route::patch('/{id}', [QuestionController::class, 'signal'])->name('signal');
     Route::post('/', [QuestionController::class, 'store'])->name('store');
     Route::put('/{id}', [QuestionController::class, 'update'])->name('update');
@@ -41,8 +41,8 @@ Route::prefix('question')->name('question.')->middleware('auth:api')->group(stat
 });
 Route::prefix('quiz')->name('quiz.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [QuizController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [QuizController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [QuizController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [QuizController::class, 'show'])->name('show');
     Route::patch('/{id}', [QuizController::class, 'signal'])->name('signal');
     Route::post('/', [QuizController::class, 'store'])->name('store');
     Route::put('/{id}', [QuizController::class, 'update'])->name('update');
@@ -50,8 +50,8 @@ Route::prefix('quiz')->name('quiz.')->middleware('auth:api')->group(static funct
 });
 Route::prefix('answersheet')->name('answersheet.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [AnswersheetController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [AnswersheetController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [AnswersheetController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [AnswersheetController::class, 'show'])->name('show');
     Route::patch('/{id}', [AnswersheetController::class, 'signal'])->name('signal');
     Route::post('/', [AnswersheetController::class, 'store'])->name('store');
     Route::put('/{id}', [AnswersheetController::class, 'update'])->name('update');
