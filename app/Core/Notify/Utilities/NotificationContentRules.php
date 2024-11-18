@@ -1,54 +1,64 @@
 <?php
 
-namespace App\Core\Notify\Validators;
+namespace App\Core\Notify\Utilities;
 
-use App\Core\General\Contracts\EntityValidator;
 use App\Core\Notify\Enums\NotificationChannel;
 use Illuminate\Validation\Rule;
 
-class NotificationContentValidator extends EntityValidator
+class NotificationContentRules
 {
-    public function rules(): array
+    public static function rules(array $channels, string $prefix = ''): array
     {
-        $channels = $this->get('channels', []);
-
         return [
-            'title' => 'required|string|max:255',
-            'channels' => 'required|array',
-            'channels.*' => [
+            "{$prefix}title" => 'required|string|max:255',
+            "{$prefix}channels" => 'required|array',
+            "{$prefix}channels.*" => [
                 'string',
                 'in:' . implode(',', array_column(NotificationChannel::cases(), 'value')),
             ],
-            'content_sms' => [
+            "{$prefix}content_sms" => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::SMS->value, $channels)),
                 'nullable',
                 'string'
             ],
-            'payload.mail_title' => [
+            "{$prefix}payload.mail_title" => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::EMAIL->value, $channels)),
                 'nullable',
                 'string'
             ],
-            'payload.mail_theme' => [
+            "{$prefix}payload.mail_theme" => [
+                'nullable',
+                'string'
+            ],
+            "{$prefix}content_mail" => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::EMAIL->value, $channels)),
                 'nullable',
                 'string'
             ],
-            'content_mail' => [
-                Rule::requiredIf(fn () => in_array(NotificationChannel::EMAIL->value, $channels)),
-                'nullable',
-                'string'
-            ],
-            'content_app' => [
+            "{$prefix}content_app" => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::INAPP->value, $channels)),
                 'nullable',
                 'string'
             ],
-            'content_telegram' => [
+            "{$prefix}content_telegram" => [
                 Rule::requiredIf(fn () => in_array(NotificationChannel::TELEGRAM->value, $channels)),
                 'nullable',
                 'string'
             ],
+        ];
+    }
+
+    public static function attributes(string $prefix = ''): array
+    {
+        return [
+            "{$prefix}title" => 'عنوان',
+            "{$prefix}channels" => 'چنل‌ها',
+            "{$prefix}content_sms" => 'محتوای پیام',
+            "{$prefix}content_mail" => 'محتوای پیام',
+            "{$prefix}content_app" => 'محتوای پیام',
+            "{$prefix}content_telegram" => 'محتوای پیام',
+            "{$prefix}payload.mail_title" => 'عنوان ایمیل',
+            "{$prefix}payload.mail_theme" => 'قالب ایمیل',
         ];
     }
 }

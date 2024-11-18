@@ -15,28 +15,21 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Core\Notify\Services\EventNotification\View\EventNotificationSettingsView;
 use App\Core\Platform\Enums\SettingType;
-use App\Modules\LMS\Enrollment\Services\EventNotificationViewManager;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class() extends Migration {
-    public const MODULE = 'lms';
-
-    public const KEY = 'lms_notifications';
-
-    /**
-     * Run the migrations.
-     */
+return new class extends Migration {
     public function up(): void
     {
         DB::table('core_settings')
             ->updateOrInsert(
                 [
-                    'key' => self::KEY,
+                    'key' => 'lms_notifications',
                 ],
                 [
-                    'module' => self::MODULE,
+                    'module' => 'lms',
                     'type'   => SettingType::Json,
                     'hidden' => true,
                     'tab'    => json_encode([
@@ -49,13 +42,10 @@ return new class() extends Migration {
         ;
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         DB::table('core_settings')
-            ->where('key', self::KEY)
+            ->where('key', 'lms_notifications')
             ->delete()
         ;
     }
@@ -63,10 +53,14 @@ return new class() extends Migration {
     private function getDefaultValue(): array
     {
         return [
-                'customService' => [
-                    'className' => EventNotificationViewManager::class,
-                    'params'    => ['after_test_result', 'after_user_registered', 'course_complete_notification'],
+            'customService' => [
+                'className' => EventNotificationSettingsView::class,
+                'params'    => [
+                    'answersheet_corrected',
+                    'after_user_enrolled',
+                    'course_complete',
                 ],
+            ],
         ];
     }
 };

@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Transformers;
 
-use App\Core\Platform\Contracts\CustomServiceInterface;
+use App\Core\Platform\Contracts\CustomSettingView;
 use App\Core\Platform\DTOs\TabDTO;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Services\HtmlGenerators\SettingInputHtmlGenerator;
@@ -26,22 +26,16 @@ use App\Transformers\BaseTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 
-class SettingTransformer extends BaseTransformer
+class CustomSettingTransformer extends BaseTransformer
 {
     protected array $additionalFields = ['input', 'view'];
 
-    private SettingInputHtmlGenerator $inputHtmlGenerator;
-
-    private SettingViewFinder $viewFinder;
-
     public function __construct(
-        SettingInputHtmlGenerator $inputHtmlGenerator,
-        SettingViewFinder $viewFinder,
-        Request $request
+        private readonly SettingInputHtmlGenerator $inputHtmlGenerator,
+        private readonly SettingViewFinder         $viewFinder,
+        Request                                    $request
     ) {
         parent::__construct($request);
-        $this->inputHtmlGenerator = $inputHtmlGenerator;
-        $this->viewFinder         = $viewFinder;
     }
 
     public function transform($model, array $tabs =[]): array
@@ -120,7 +114,7 @@ class SettingTransformer extends BaseTransformer
         return isset($decoded['customService']);
     }
 
-    private function getCustomServiceInstance(array $customServiceData): ?CustomServiceInterface
+    private function getCustomServiceInstance(array $customServiceData): ?CustomSettingView
     {
         $className = $customServiceData['className'] ?? null;
 
@@ -130,7 +124,7 @@ class SettingTransformer extends BaseTransformer
 
         $service = App::make($className);
 
-        return $service instanceof CustomServiceInterface ? $service : null;
+        return $service instanceof CustomSettingView ? $service : null;
     }
 
     private function handleDecodedValue(mixed $value, mixed $decoded): mixed

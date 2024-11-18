@@ -24,7 +24,7 @@ use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use Carbon\Carbon;
 
 /**
- * @property-read array<\App\Core\Notify\DTOs\NotificationRecipientDto> $recipients
+ * @property array<NotificationRecipientDto>         $recipients
  * @property array<string, BaseNotificationTemplate> $templates
  */
 class NotificationData
@@ -41,11 +41,11 @@ class NotificationData
 
     public function __construct(
         private readonly NotificationContent $content,
-        private readonly array               $recipients,
-        private readonly NotificationType    $type = NotificationType::Custom
+        private readonly array $recipients,
+        private readonly NotificationType $type = NotificationType::Custom
     ) {
         $this->lastTryTimeInHour = config('notification.last_try_time_in_hour');
-        $this->maxTryCount = config('notification.max_try_count');
+        $this->maxTryCount       = config('notification.max_try_count');
     }
 
     public function addTemplate(NotificationChannel $channel, BaseNotificationTemplate $template): self
@@ -58,6 +58,7 @@ class NotificationData
     public function setTiming(?NotificationTiming $timing): self
     {
         $this->timing = $timing;
+
         return $this;
     }
 
@@ -94,7 +95,7 @@ class NotificationData
 
     public function getChannelTemplate(NotificationChannel $channel): BaseNotificationTemplate
     {
-        return $templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
+        return $this->templates[$channel->value] ?? $channel->getDefaultTemplate($this->getContent());
     }
 
     public function getVisibility(): NotificationVisibility

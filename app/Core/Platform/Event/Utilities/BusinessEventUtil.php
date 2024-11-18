@@ -59,19 +59,20 @@ class BusinessEventUtil
         return $businessEvent->user;
     }
 
-    public static function getTargetUser(BusinessEvent $businessEvent, Event $currentEvent, string $userIdColumn): ?User
-    {
+    public static function getTargetUser(
+        BusinessEvent $businessEvent,
+        Event $currentEvent,
+        string $userIdColumn
+    ): ?User {
         list($tableName, $column) = explode('.', $userIdColumn);
         $properties               = $currentEvent->payload['properties'] ?? [];
         $varName                  = $properties[$tableName]              ?? null;
         if (empty($varName)) {
             return null;
         }
-        $userId = $businessEvent->{$varName}->{$column};
-        $user = User::query()->find($userId);
-        $filteredUsers = $businessEvent->filterRecipients([$user]);
+        $userId        = $businessEvent->{$varName}->{$column};
 
-        return !empty($filteredUsers) ? $filteredUsers[0] : null;
+        return User::query()->find($userId);
     }
 
     public static function getConditionProperties(BusinessEvent|Event|string $event, array $requestData): array
@@ -80,7 +81,7 @@ class BusinessEventUtil
         $conditions = self::getConditions($event);
 
         foreach ($conditions as $key => $condition) {
-            $value = $requestData[$key];
+            $value = $requestData[$key] ?? null;
             if (null === $value) {
                 continue;
             }
@@ -156,8 +157,12 @@ class BusinessEventUtil
         return array_merge($event::customVariables(), $event::actorVariables());
     }
 
-    public static function applyCustomVariables(BusinessEvent $event, string $message)
+    public static function applyCustomVariables(BusinessEvent $event, ?string $message): ?string
     {
+        if (null === $message) {
+            return null;
+        }
+
         $customVariables = self::getCustomVariables($event);
         foreach ($customVariables as $key => $callback) {
             if (!\is_callable($callback)) {

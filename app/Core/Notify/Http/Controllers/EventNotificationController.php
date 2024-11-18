@@ -20,18 +20,20 @@ namespace App\Core\Notify\Http\Controllers;
 use App\Core\General\Contracts\Events\BusinessEvent;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Notify\DTOs\NotificationContent;
-use App\Core\Notify\DTOs\NotificationData;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Enums\EmailTheme;
 use App\Core\Notify\Enums\NotificationChannel;
-use App\Core\Notify\Enums\NotificationType;
 use App\Core\Notify\Http\Filters\EventNotificationFilter;
+use App\Core\Notify\Http\Requests\BulkEventNotificationRequest;
+use App\Core\Notify\Http\Requests\CreateEventNotificationRequest;
+use App\Core\Notify\Http\Requests\UpdateEventNotificationRequest;
 use App\Core\Notify\Http\Transformers\EventNotificationTransformer;
 use App\Core\Notify\Http\Transformers\EventTransformer;
-use App\Core\Notify\Services\EventNotification\EventNotificationProcessor;
-use App\Core\Notify\Services\Notification\NotificationCreator;
-use App\Core\Notify\Validators\NotificationMessageValidator;
+use App\Core\Notify\Mappers\EventNotificationMapper;
+use App\Core\Notify\Mappers\NotificationContentMapper;
+use App\Core\Notify\Services\EventNotification\CreateEventNotification;
+use App\Core\Notify\Services\EventNotification\EventNotificationService;
+use App\Core\Notify\Services\EventNotification\UpdateEventNotification;
 use App\Core\Platform\Event\Entities\Event;
 use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Transformers\EnumTransformer;
@@ -41,18 +43,6 @@ use Illuminate\Support\Facades\Auth;
 
 class EventNotificationController extends Controller
 {
-    private EventTransformer $eventTransformer;
-
-    private EventNotificationProcessor $eventProcessor;
-
-    public function __construct(
-        EventTransformer $eventTransformer,
-        EventNotificationProcessor $eventProcessor
-    ) {
-        $this->eventTransformer = $eventTransformer;
-        $this->eventProcessor   = $eventProcessor;
-    }
-
     public function list(Request $request)
     {
         $eventNotifications = (new EventNotificationFilter())
@@ -114,42 +104,54 @@ class EventNotificationController extends Controller
         );
     }
 
-    public function createOrUpdate(EventNotification $eventNotification, Request $request)
-    {
-        $validator = NotificationMessageValidator::validateOrFail($request->all());
-
+    public function create(
+        CreateEventNotificationRequest $request,
+        EventNotificationService $eventNotifyService,
+        CreateEventNotification $createService,
+    ) {
         /** @var Event $event */
-        $event = Event::query()->find($validator->get('event'));
+        $event = Event::query()->find($request->get('event'));
         if (!BusinessEventUtil::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $content = (new NotificationContent($validator->get('channels'), $validator->get('title')))
-            ->setSubject($validator->get('payload')['mail_title'] ?? null)
-            ->setMailTheme($validator->get('payload')['mail_theme'] ?? null)
-            ->setMailContent($validator->get('content_mail'))
-            ->setSmsContent($validator->get('content_sms'))
-            ->setAppContent($validator->get('content_app'))
-            ->setTelegramContent($validator->get('content_telegram'))
-        ;
-        $notificationData = new NotificationData($content, [], NotificationType::EventBase);
-        if ($eventNotification->exists) {
-            $notification = $eventNotification->notification;
-        }
-        $notification = resolve(NotificationCreator::class)
-            ->handle($notificationData, $notification ?? null)
-        ;
+        $content      = NotificationContentMapper::requestMap($request);
+        $notification = $eventNotifyService->storeNotification($content);
 
-        $eventNotification->creator_id      = Auth::id();
-        $eventNotification->event_id        = $event->id;
-        $eventNotification->notification_id = $notification->id;
-        $eventNotification->entity_type     = $validator->get('entity_type');
-        $eventNotification->entity_id       = $validator->get('entity_id');
-        $eventNotification->user_id_column  = $validator->get('user_id_column');
-        $eventNotification->is_active       = !empty($validator->get('is_active'));
-        $eventNotification->condition       = BusinessEventUtil::getConditionProperties($event, $request->all());
-        $eventNotification->payload         = $validator->get('payload');
-        $eventNotification->save();
+        $data = EventNotificationMapper::requestMap(
+            request: $request,
+            creator: Auth::user(),
+            notification: $notification,
+            event: $event
+        );
+        $createService->execute($data);
+
+        return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
+    }
+
+    public function update(
+        EventNotification $eventNotification,
+        UpdateEventNotificationRequest $request,
+        EventNotificationService $eventNotifyService,
+        UpdateEventNotification $updateService,
+    ) {
+        /** @var Event $event */
+        $event = Event::query()->find($request->get('event'));
+        if (!BusinessEventUtil::eventIsValid($event)) {
+            return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
+        }
+
+        $content = NotificationContentMapper::requestMap($request);
+        $content->setNotificationId($eventNotification->notification->id);
+        $notification = $eventNotifyService->storeNotification($content);
+
+        $data = EventNotificationMapper::requestMap(
+            request: $request,
+            creator: Auth::user(),
+            notification: $notification,
+            event: $event
+        );
+        $updateService->execute($eventNotification, $data);
 
         return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
     }
@@ -161,30 +163,63 @@ class EventNotificationController extends Controller
         return JsonResponse::success('نوتیفیکیشن مورد نظر با موفقیت حذف شد.');
     }
 
-    public function updateForm(Request $request)
+    public function updateForm(Request $request, EventTransformer $eventTransformer)
     {
         try {
             $event               = Event::query()->find((int) $request->get('event'));
-            $eventData           = $this->eventTransformer->transform($event);
+            $eventData           = $eventTransformer->transform($event);
             $eventData['events'] = BusinessEventUtil::getEvents(BusinessEvent::class);
             $html                = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',
                 $eventData
             );
-
-            return JsonResponse::success('', compact('html'));
         } catch (\InvalidArgumentException $e) {
             return JsonResponse::forbidden($e->getMessage());
         }
+
+        return JsonResponse::success('', compact('html'));
     }
 
-    public function handleNotificationProcessing(Request $request)
-    {
-        $data = $request->all();
-        $notifications = $data['notifications'] ?? [];
+    public function bulkStore(
+        BulkEventNotificationRequest $request,
+        EventNotificationService $eventNotifyService,
+        UpdateEventNotification $updateService,
+        CreateEventNotification $createService,
+    ) {
+        $allData = $request->get('notifications');
+        foreach ($allData as $eventNotifyName => $data) {
+            /** @var Event $event */
+            $event = Event::query()->find($data['event']);
+            if (!BusinessEventUtil::eventIsValid($event)) {
+                continue;
+            }
 
-        $this->eventProcessor->processNotifications($notifications);
+            $eventNotification = EventNotification::query()
+                ->where('name', $eventNotifyName)
+                ->first()
+            ;
 
-        return JsonResponse::success('نوتیفیکیشن با موفقیت ذخیره شد.');
+            $content = NotificationContentMapper::requestMap($data);
+            $content->setNotificationId($eventNotification?->notification->id);
+            $notification = $eventNotifyService->storeNotification($content);
+
+            $eventNotificationData = EventNotificationMapper::requestMap(
+                request: $data,
+                creator: Auth::user(),
+                notification: $notification,
+                event: $event,
+                name: $eventNotifyName
+            );
+
+            if (!$eventNotification) {
+                $createService->execute($eventNotificationData);
+
+                continue;
+            }
+
+            $updateService->execute($eventNotification, $eventNotificationData);
+        }
+
+        return JsonResponse::success('اطلاعیه ها با موفقیت ذخیره شدند.');
     }
 }

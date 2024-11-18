@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -33,14 +33,14 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
 {
     public function __construct(
         private readonly ReceivedSmsRepository $receivedSmsRepo,
-        private readonly NewSmsCodeReceived    $event,
+        private readonly NewSmsCodeReceived $event,
     ) {
     }
 
     public function handle(
         SmsCodeConfig $smsCodeConfig,
-        ReceivedSms   $receivedSms,
-        ?User         $sender,
+        ReceivedSms $receivedSms,
+        ?User $sender,
     ): void {
         if ($this->event->withoutUserResponse) {
             return;
@@ -65,15 +65,27 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
         );
     }
 
+    public function getRecipientData(string $mobile, ?User $user): array
+    {
+        $data = compact('mobile');
+        if (null === $user) {
+            return $data;
+        }
+
+        return array_unique(
+            array_merge(
+                $user->toArray(),
+                $data
+            )
+        );
+    }
+
     private function send(
         string $mobile,
         string $title,
         string $text,
-        ?User  $user
+        ?User $user
     ): void {
-        $inputs = [
-            NotificationChannel::SMS->value => $mobile,
-        ];
         $variables = [
             '#user.full_name#' => static fn (User $user) => $user->full_name,
         ];
@@ -87,8 +99,10 @@ class SubmitUserResponseAfterReceivedSmsCode implements SmsCodeHandler
             NotificationChannel::SMS->value,
         ];
         $content = (new NotificationContent($channels, $title))
-            ->setSmsContent($text);
-        $notifyData = (new NotificationRecipientDto($content, $inputs));
+            ->setSmsContent($text)
+        ;
+        $recipientData = $this->getRecipientData($mobile, $user);
+        $notifyData    = new NotificationRecipientDto($content, $recipientData);
         AnonymousNotification::send($notifyData);
     }
 }

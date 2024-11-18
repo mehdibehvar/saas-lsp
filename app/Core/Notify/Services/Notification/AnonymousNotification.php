@@ -24,11 +24,9 @@ use Illuminate\Support\Facades\Log;
 
 class AnonymousNotification
 {
-    public static function send(NotificationRecipientDto $recipientNotificationDto): void
+    public static function send(NotificationRecipientDto $recipientData): void
     {
-        SendAnonymousNotificationJob::dispatch($recipientNotificationDto)
-            ->delay(now()->addMinutes($recipientNotificationDto->getDelay()))
-        ;
+        SendAnonymousNotificationJob::dispatch($recipientData);
     }
 
     public static function sendNow(NotificationRecipientDto $data): bool
@@ -43,13 +41,12 @@ class AnonymousNotification
             }
         } catch (\Exception $exception) {
             Log::error($exception->getMessage(), [
-                'api_key_env'      => env('SMS_API_KEY'),
                 'api_key_config'   => config('services.sms.api_key'),
                 'api_key_settings' => setting('_env_sms_api_key'),
                 'sender'           => config('services.sms.sender'),
                 'pattern'          => config('services.sms.pattern'),
                 'channel'          => $channel->value,
-                'inputs'           => $data->getInputs(),
+                'inputs'           => $data->getRecipientData(),
             ]);
 
             return false;

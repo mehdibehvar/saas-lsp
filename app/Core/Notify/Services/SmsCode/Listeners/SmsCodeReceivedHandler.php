@@ -119,18 +119,15 @@ class SmsCodeReceivedHandler implements ShouldQueue
 
     private function handleSmsCodeWithoutProduct(ReceivedSms $receivedSms): void
     {
-        $inputs = [
-            NotificationChannel::SMS->value => $receivedSms->sender,
-        ];
-        $channels = [
-            NotificationChannel::SMS->value,
-        ];
-        $title   = 'The SMS code does not have an associated product';
-        $message = 'کاربر گرامی در حال حاضر امکان ثبت نام در دوره مورد نظر وجود ندارد.';
-        $content = (new NotificationContent($channels, $title))
+        $channels = [NotificationChannel::SMS->value];
+        $title    = 'The SMS code does not have an associated product';
+        $message  = 'کاربر گرامی در حال حاضر امکان ثبت نام در دوره مورد نظر وجود ندارد.';
+        $content  = (new NotificationContent($channels, $title))
             ->setSmsContent($message)
         ;
-        $notifyData = (new NotificationRecipientDto($content, $inputs));
+        $notifyData = (new NotificationRecipientDto($content, [
+            'mobile' => $receivedSms->sender,
+        ]));
         AnonymousNotification::send($notifyData);
     }
 

@@ -44,17 +44,11 @@ class EnrollmentRegistered extends BaseBusinessEvent
     public static function customVariables(): array
     {
         return [
-            'user.display_name' => static function (self $event) {
-                return $event->user->display_name;
-            },
-            'enrollment.ip' => static function () {
-                return request()->ip();
-            },
             'enrollment.is_gift' => static function (self $event) {
                 return $event->isGift ? 'بله' : 'خیر';
             },
             'course.title' => static function (self $event) {
-                return $event->enrollment->entity->title;
+                return $event->enrollment?->entity->title ?? '';
             },
         ];
     }

@@ -17,12 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\Platform\Contracts;
 
-use App\Core\Platform\DTOs\BaseCustomServiceDTO;
-
-interface CustomServiceInterface
+interface CustomSettingResponse
 {
-    /**
-     * Handle the custom logic.
-     */
-    public function handle(array $params): BaseCustomServiceDTO;
 }

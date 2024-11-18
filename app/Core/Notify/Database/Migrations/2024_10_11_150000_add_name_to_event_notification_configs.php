@@ -23,14 +23,16 @@ return new class() extends Migration {
     public function up(): void
     {
         Schema::table('event_notification_configs', static function (Blueprint $table): void {
-            $table->string('key', 64)->after('event_id')->nullable()->index();
+            $table->string('name', 64)->after('event_id')->nullable();
+            $table->index('name', 'event_notification_configs_name_index');
         });
     }
 
     public function down(): void
     {
         Schema::table('event_notification_configs', static function (Blueprint $table): void {
-            $table->dropColumn(['key']);
+            $table->dropIndex('event_notification_configs_name_index');
+            $table->dropColumn('name');
         });
     }
 };

@@ -31,19 +31,19 @@ Route::prefix('core/event-notifications')
             ->name('list')
         ;
 
+        Route::post('update-form', [EventNotificationController::class, 'updateForm'])
+            ->can('create', EventNotification::class)
+            ->name('updateForm')
+        ;
+
         Route::get('add', [EventNotificationController::class, 'add'])
             ->can('create', EventNotification::class)
             ->name('add')
         ;
 
-        Route::post('add', [EventNotificationController::class, 'createOrUpdate'])
+        Route::post('add', [EventNotificationController::class, 'create'])
             ->can('create', EventNotification::class)
             ->name('store')
-        ;
-
-        Route::post('update-form', [EventNotificationController::class, 'updateForm'])
-            ->can('create', EventNotification::class)
-            ->name('updateForm')
         ;
 
         Route::get('{eventNotification}/edit', [EventNotificationController::class, 'edit'])
@@ -51,7 +51,7 @@ Route::prefix('core/event-notifications')
             ->name('edit')
         ;
 
-        Route::post('{eventNotification}/edit', [EventNotificationController::class, 'createOrUpdate'])
+        Route::post('{eventNotification}/edit', [EventNotificationController::class, 'update'])
             ->can('update', 'eventNotification')
             ->name('update')
         ;
@@ -60,8 +60,8 @@ Route::prefix('core/event-notifications')
             ->can('delete', 'eventNotification')
             ->name('delete')
         ;
-        Route::post('update', [EventNotificationController::class, 'handleNotificationProcessing'])
-            ->name('processNotifications')
+        Route::post('bulk-store', [EventNotificationController::class, 'bulkStore'])
+            ->name('bulkStore')
         ;
     })
 ;

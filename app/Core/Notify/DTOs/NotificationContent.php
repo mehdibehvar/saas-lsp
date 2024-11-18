@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\Notify\DTOs;
 
 use App\Core\Notify\Enums\EmailTheme;
@@ -20,12 +35,13 @@ class NotificationContent implements Arrayable
 
     private ?string $telegramContent;
 
+    private ?int $notificationId = null;
+
     public function __construct(
         private readonly array $channels,
         private readonly string $title
     ) {
     }
-
 
     public function setSubject(?string $subject): self
     {
@@ -72,16 +88,22 @@ class NotificationContent implements Arrayable
         return $this;
     }
 
+    public function setNotificationId(?int $notificationId): self
+    {
+        $this->notificationId = $notificationId;
+
+        return $this;
+    }
+
     public function getChannelMessage(NotificationChannel $channel): string
     {
         return match ($channel) {
-            NotificationChannel::EMAIL => $this->mailContent,
-            NotificationChannel::SMS => $this->smsContent,
-            NotificationChannel::INAPP => $this->appContent,
+            NotificationChannel::EMAIL    => $this->mailContent,
+            NotificationChannel::SMS      => $this->smsContent,
+            NotificationChannel::INAPP    => $this->appContent,
             NotificationChannel::TELEGRAM => $this->telegramContent,
         };
     }
-
 
     public function getSubject(): ?string
     {
@@ -114,5 +136,10 @@ class NotificationContent implements Arrayable
             'contentApp'      => $this->appContent,
             'contentTelegram' => $this->telegramContent,
         ];
+    }
+
+    public function getNotificationId(): ?int
+    {
+        return $this->notificationId;
     }
 }

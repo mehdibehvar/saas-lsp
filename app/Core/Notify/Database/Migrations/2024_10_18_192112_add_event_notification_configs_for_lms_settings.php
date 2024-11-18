@@ -43,11 +43,11 @@ return new class() extends Migration {
 
     public function down(): void
     {
-        $keys = ['after_user_registered', 'after_test_result'];
+        $names = ['after_user_enrolled', 'answersheet_corrected', 'course_complete'];
 
-        foreach ($keys as $key) {
+        foreach ($names as $name) {
             $eventNotificationConfig = DB::table('event_notification_configs')
-                ->where('key', $key)
+                ->where('name', $name)
                 ->first()
             ;
 
@@ -97,79 +97,65 @@ return new class() extends Migration {
         return [
             $this->getNotificationConfig(
                 'اطلاع رسانی ثبت نام',
-                'after_user_registered',
+                'after_user_enrolled',
                 'enrollment registered',
                 'دوره #course.title# برای شما فعال شد.',
                 [
                     $this->getNotificationItem(
                         NotificationChannel::SMS->value,
-                        'عزیز #user.display_name#
-باتشکر از خرید شما، دوره #course.title# برای شما فعال شد.
-لطفاً برای نحوه مشاهده دوره روی لینک زیر بزنید.
-#course.url#'
-                    ),
-                    $this->getNotificationItem(
-                        NotificationChannel::EMAIL->value,
-                        'دوره #course.title# برای شما فعال شد.
-عزیز #user.display_name#
-باتشکر از خرید شما، دوره #course.title# برای شما فعال شد.
-لطفاً برای نحوه مشاهده دوره روی لینک زیر بزنید.'
+                        'عزیز #actor.display_name#
+باتشکر از خرید شما، دوره #course.title# برای شما فعال شد.'
                     ),
                 ]
             ),
             $this->getNotificationConfig(
                 'پس از نتیجه آزمون',
-                'after_test_result',
-                'exam result event',
-                'عزیز #user.display_name#',
+                'answersheet_corrected',
+                'answersheet corrected',
+                'عزیز #actor.display_name#',
                 [
                     $this->getNotificationItem(
                         NotificationChannel::SMS->value,
-                        'عزیز #user.display_name#
-شما با امتیاز #answersheet.score# در آزمون #exam.title#
-#answersheet.status# شدید
-مشاهده آزمون: #answersheet.url#'
-                    ),
-                    $this->getNotificationItem(
-                        NotificationChannel::EMAIL->value,
-                        'عزیز #user.display_name#
-شما با امتیاز #answersheet.score# در آزمون #exam.title#
-#answersheet.status# شدید
-مشاهده آزمون: #answersheet.url#'
+                        'عزیز #actor.display_name#
+شما با امتیاز #answersheet.score# در آزمون دوره #course.title#
+#answersheet.status# شدید'
                     ),
                 ]
             ),
             $this->getNotificationConfig(
                 'پس از تکمیل دوره',
                 'course_complete_notification',
-                'course completed event',
+                'course completed',
                 'تشکر کرد',
                 [
                     $this->getNotificationItem(
                         NotificationChannel::SMS->value,
-                        'ثبت نام شما با موفقیت انجام شد'
-                    ),
-                    $this->getNotificationItem(
-                        NotificationChannel::EMAIL->value,
-                        'ثبت نام شما با موفقیت انجام شد'
+                        'عزیز #actor.display_name#
+شما با موفقیت دوره #course.title# را به پایان رساندید'
                     ),
                 ]
             ),
         ];
     }
 
-    private function getNotificationConfig(string $title, string $key, string $eventName, string $mailTitle, array $notificationItems): array
-    {
+    private function getNotificationConfig(
+        string $title,
+        string $name,
+        string $eventName,
+        string $mailTitle,
+        array  $notificationItems
+    ): array {
         return [
             'notify_notifications' => [
                 'title'         => $title,
+                'type'          => 'event_base',
                 'visibility'    => 1,
                 'status'        => NotificationStatus::INIT->value,
                 'max_try_count' => 3,
                 'last_try_time' => now(),
             ],
             'event_notification_configs' => [
-                'key'        => $key,
+                'name'        => $name,
                 'creator_id' => 145564,
                 'event_id'   => DB::table('core_events')->where('name_en', $eventName)->first()->id,
                 'payload'    => json_encode([
@@ -180,7 +166,7 @@ return new class() extends Migration {
                     'is_send_sms'   => 1,
                     'is_send_email' => 1,
                 ]),
-                'user_id_column' => json_encode([]),
+                'user_id_column' => 'users.id',
                 'is_active'      => 1,
             ],
             'notify_notification_items' => $notificationItems,

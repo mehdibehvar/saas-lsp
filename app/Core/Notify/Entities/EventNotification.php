@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -26,23 +26,24 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 
 /**
- * @property-read  int $id
- * @property int $creator_id
- * @property int $event_id
- * @property int $notification_id
+ * @property int    $id
+ * @property int    $creator_id
+ * @property int    $event_id
+ * @property int    $notification_id
+ * @property string $name
  * @property string $user_id_column
  * @property string $entity_type
- * @property int $entity_id
- * @property array $condition
- * @property array $payload
- * @property bool $is_active
+ * @property int    $entity_id
+ * @property array  $condition
+ * @property array  $payload
+ * @property bool   $is_active
  * @property Carbon $created_at
  * @property Carbon $updated_at
  *
  * Relations
- * @property-read Model $entity
- * @property-read Notification $notification
- * @property User $creator
+ * @property Model        $entity
+ * @property Notification $notification
+ * @property User         $creator
  */
 class EventNotification extends BaseModel
 {
@@ -54,7 +55,7 @@ class EventNotification extends BaseModel
 
     protected $casts = [
         'condition' => 'array',
-        'payload' => 'array',
+        'payload'   => 'array',
         'is_active' => 'boolean',
     ];
 

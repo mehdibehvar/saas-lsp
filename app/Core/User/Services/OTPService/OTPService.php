@@ -21,6 +21,7 @@ use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\DTOs\NotificationRecipientDto;
 use App\Core\Notify\Services\Notification\AnonymousNotification;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
+use App\Core\Notify\Utilities\Recipient;
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Entities\TemporaryCode;
 use App\Core\User\Entities\User;
@@ -87,15 +88,12 @@ class OTPService
         $channel  = $uniqueKey->type->getChannel();
         $tempCode = $this->create($uniqueKey, $user);
         $template = $this->getTemplate($tempCode, $signature);
-        $inputs   = [
-            $channel->value => $uniqueKey->value,
-        ];
-        $content = new NotificationContent(
+        $content  = new NotificationContent(
             [$channel->value],
             'Verification code'
         );
         $content->setSubject('کد یکبار مصرف');
-        $notifyData = new NotificationRecipientDto($content, $inputs);
+        $notifyData = new NotificationRecipientDto($content, $this->getRecipientData($uniqueKey, $user));
         $notifyData->addTemplate($tempCode->channel, $template);
 
         AnonymousNotification::send($notifyData);
@@ -135,5 +133,23 @@ class OTPService
                 ]
             )
         ;
+    }
+
+    private function getRecipientData(UniqueKey $uniqueKey, ?User $user): array
+    {
+        $data = [
+            $uniqueKey->type->value => $uniqueKey->value,
+        ];
+
+        if (null === $user) {
+            return $data;
+        }
+
+        return array_unique(
+            array_merge(
+                $data,
+                Recipient::getRecipientDataFromUser($user)
+            )
+        );
     }
 }

@@ -19,7 +19,7 @@ namespace App\Core\Notify\Utilities;
 
 use App\Core\Notify\Enums\NotificationChannel;
 
-class NotificationChannelChecker
+class ChannelNotification
 {
     public static function canEmailBeSent(array $inputs, array $channels): bool
     {

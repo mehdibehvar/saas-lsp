@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,45 +18,47 @@ declare(strict_types=1);
 namespace App\Core\Notify\Entities;
 
 use App\Core\Notify\Database\factories\NotificationUserFactory;
-use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Enums\NotificationRecipientStatus;
+use App\Core\Notify\Enums\NotificationStatus;
 use App\Core\Notify\Services\Notification\Contracts\BaseNotificationTemplate;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
- * @property int $id
- * @property int $notification_id
- * @property int $notification_item_id
- * @property int $channel_id
- * @property int $user_id
- * @property string $email
- * @property string $mobile
- * @property string $telegram_chat_id
- * @property int $try_count
- * @property string $error
+ * @property int                $id
+ * @property int                $notification_id
+ * @property int                $notification_item_id
+ * @property int                $channel_id
+ * @property int                $user_id
+ * @property string             $email
+ * @property string             $mobile
+ * @property string             $telegram_chat_id
+ * @property int                $try_count
+ * @property string             $error
  * @property NotificationStatus $status
- * @property array $recipient_data
+ * @property array              $recipient_data
  *
  * Dates
  * @property ?Carbon $sent_at
  * @property ?Carbon $send_at
  * @property ?Carbon $read_at
- * @property Carbon $created_at
- * @property Carbon $updated_at
- * @property-read Carbon $deleted_at
+ * @property Carbon  $created_at
+ * @property Carbon  $updated_at
+ * @property Carbon  $deleted_at
  *
  * Accessors
- * @property-read BaseNotificationTemplate $template
+ * @property BaseNotificationTemplate $template
+ * @property array                    $all_recipient_data
  *
  * Relations
- * @property-read Notification $notification
- * @property-read NotificationItem $item
- * @property-read User $user
+ * @property Notification     $notification
+ * @property NotificationItem $item
+ * @property User             $user
  */
 class NotificationRecipient extends BaseModel
 {
@@ -68,7 +70,7 @@ class NotificationRecipient extends BaseModel
     protected $table = 'notify_notifications_recipients';
 
     protected $casts = [
-        'status' => NotificationRecipientStatus::class,
+        'status'         => NotificationRecipientStatus::class,
         'recipient_data' => 'array',
     ];
 
@@ -77,11 +79,6 @@ class NotificationRecipient extends BaseModel
         'send_at',
         'read_at',
     ];
-
-    protected static function newFactory(): NotificationUserFactory
-    {
-        return NotificationUserFactory::new();
-    }
 
     public function setTemplateAttribute(BaseNotificationTemplate $value): void
     {
@@ -93,16 +90,20 @@ class NotificationRecipient extends BaseModel
         return decrypt($this->attributes['template']);
     }
 
-    public function getAllRecipientData(): array
+    public function allRecipientData(): Attribute
     {
-        return array_merge(
-            [
-                'email' => $this->email,
-                'mobile' => $this->mobile,
-                'telegram_chat_id' => $this->telegram_chat_id,
-                'user_id' => $this->user_id,
-            ],
-            $this->recipient_data
+        return new Attribute(
+            get: function () {
+                return array_merge(
+                    [
+                        'email'            => $this->email,
+                        'mobile'           => $this->mobile,
+                        'telegram_chat_id' => $this->telegram_chat_id,
+                        'user_id'          => $this->user_id,
+                    ],
+                    $this->recipient_data
+                );
+            },
         );
     }
 
@@ -113,7 +114,7 @@ class NotificationRecipient extends BaseModel
 
     public function isLastTryTimePast(): bool
     {
-        return $this->notification->isLastTryTimePast();
+        return $this->notification->last_try_time->isPast();
     }
 
     public function notification(): BelongsTo
@@ -129,5 +130,10 @@ class NotificationRecipient extends BaseModel
     public function item(): BelongsTo
     {
         return $this->belongsTo(NotificationItem::class, 'notification_item_id');
+    }
+
+    protected static function newFactory(): NotificationUserFactory
+    {
+        return NotificationUserFactory::new();
     }
 }

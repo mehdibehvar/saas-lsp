@@ -18,13 +18,19 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Repositories;
 
 use App\Core\Notify\Entities\EventNotification;
-use App\Repositories\BaseRepository;
 use App\Core\Platform\Event\Entities\Event;
+use App\Models\BaseModel;
+use App\Repositories\BaseRepository;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use App\Models\BaseModel;
+
 class EventNotificationRepository extends BaseRepository
 {
+    protected $fieldSearchable = [
+        'id'   => '=',
+        'name' => 'like',
+    ];
+
     public function model(): string
     {
         return EventNotification::class;
@@ -32,18 +38,21 @@ class EventNotificationRepository extends BaseRepository
 
     public function getNotifications(Event $currentEvent, ?BaseModel $eventEntity): Collection
     {
-        return $this->model
-            ::where('event_id', '=', $currentEvent->id)
-            ->where(function (Builder $query) use ($eventEntity): void {
+        return $this->model::query()
+            ->where('event_id', '=', $currentEvent->id)
+            ->where(static function (Builder $query) use ($eventEntity): void {
                 $query->whereNull('entity_type')
-                    ->when($eventEntity, function (Builder $query) use ($eventEntity): void {
-                        $query->orWhere(function (Builder $query) use ($eventEntity): void {
+                    ->when($eventEntity, static function (Builder $query) use ($eventEntity): void {
+                        $query->orWhere(static function (Builder $query) use ($eventEntity): void {
                             $query->where('entity_type', '=', $eventEntity->getMorphClass())
-                                ->where('entity_id', '=', $eventEntity->getKey());
+                                ->where('entity_id', '=', $eventEntity->getKey())
+                            ;
                         });
-                    });
+                    })
+                ;
             })
             ->where('is_active', '=', true)
-            ->get();
+            ->get()
+        ;
     }
 }

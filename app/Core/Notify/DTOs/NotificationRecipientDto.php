@@ -30,8 +30,7 @@ class NotificationRecipientDto
 
     public function __construct(
         private readonly NotificationContent $content,
-        private readonly array $inputs,
-        private int $delay = 0
+        private readonly array $recipientData,
     ) {
     }
 
@@ -52,58 +51,37 @@ class NotificationRecipientDto
         return $this->content;
     }
 
-    public function getInputs(): array
-    {
-        return $this->inputs;
-    }
-
     public function getUserId(): ?int
     {
-        return $this->inputs['user_id'] ?? null;
+        return $this->recipientData['user_id']
+            ?? $this->recipientData['id']
+            ?? null;
     }
 
     public function getEmail(): ?string
     {
-        return $this->inputs[NotificationChannel::EMAIL->value] ?? null;
+        return $this->recipientData['email']
+            ?? $this->recipientData['mail']
+            ?? null;
     }
 
     public function getMobile(): ?string
     {
-        return $this->inputs[NotificationChannel::SMS->value] ?? null;
+        return $this->recipientData['mobile']
+            ?? $this->recipientData['sms']
+            ?? null;
     }
 
     public function getTelegramChatId(): ?string
     {
-        return $this->inputs[NotificationChannel::TELEGRAM->value] ?? null;
-    }
-
-    public function getAllRecipientData(): array
-    {
-        return $this->getInputs();
-    }
-
-    public function getDelay(): int
-    {
-        return $this->delay;
-    }
-
-    public function setDelay(int $delay): self
-    {
-        $this->delay = $delay;
-
-        return $this;
+        return $this->recipientData['telegram']
+            ?? $this->recipientData['telegram_id']
+            ?? $this->recipientData['telegram_chat_id']
+            ?? null;
     }
 
     public function getRecipientData(): array
     {
-        $recipientData = $this->inputs;
-        unset(
-            $recipientData['user_id'],
-            $recipientData[NotificationChannel::EMAIL->value],
-            $recipientData[NotificationChannel::SMS->value],
-            $recipientData[NotificationChannel::TELEGRAM->value]
-        );
-
-        return $recipientData;
+        return $this->recipientData;
     }
 }
