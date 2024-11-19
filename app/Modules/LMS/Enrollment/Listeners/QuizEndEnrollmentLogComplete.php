@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Listeners;
 
+use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Events\AnswersheetCorrected;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
@@ -32,6 +33,9 @@ class QuizEndEnrollmentLogComplete
     public function handle(AnswersheetCorrected $event): void
     {
         $quiz = $event->answersheet->quiz;
+        if ($quiz->type === QuizType::Hybrid) {
+            return;
+        }
         if (
             !$event->answersheet->ends_at
         ) {
