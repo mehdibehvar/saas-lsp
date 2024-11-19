@@ -1,0 +1,22 @@
+
+import { handleLogout } from './utilities/logout';
+import { initCkeditor, initCkeditorMini, initCkeditorText } from '../plugins/ckeditor/ckeditor';
+import { initCkeditorScripts } from '../plugins/ckeditor/init-ckeditor';
+import { crmTasknitializeHandlers } from '../pages/crm-tasks';
+import { initAllSelect2 } from '../configs/select2-config';
+import { initDatepicker } from '../plugins/datepicker/datepicker';
+
+export const callInitializers = () => {
+  ////put initializer functions here because vue app updates or rewrites the DOM
+  initCkeditorScripts();
+  if (!window.ckEditorInitialized) {
+    initCkeditor();
+    initCkeditorMini();
+    initCkeditorText();
+    window.ckEditorInitialized = true;
+  }
+  initAllSelect2();
+  initDatepicker();
+  crmTasknitializeHandlers();
+  handleLogout();
+};

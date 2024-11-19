@@ -10,24 +10,14 @@ import 'primevue/resources/primevue.min.css';
 import 'primeicons/primeicons.css';
 import ConfirmationService from 'primevue/confirmationservice';
 import Vue3PersianDatetimePicker from 'vue3-persian-datetime-picker';
-import { useUploaderConfigStore } from '../stores/uploaderStore';
-
-import { checkLogin } from '../../utilities/check-login';
-import {
-  initCkeditor,
-  initCkeditorMini,
-  initCkeditorText,
-} from '../../../plugins/ckeditor/ckeditor';
-import { initCkeditorScripts, miniOptions, options } from '../../../plugins/ckeditor/init-ckeditor';
-import { initAllSelect2 } from '../../../configs/select2-config';
+import { callInitializers} from '../../initializers';
 import Cookies from 'js-cookie';
-import { initDatepicker } from '../../../plugins/datepicker/datepicker';
-import { crmTasknitializeHandlers } from '../../../pages/crm-tasks';
+import { useUploaderConfigStore } from '../stores/uploaderStore';
+import { checkLogin } from '../../utilities/check-login';
 const token = Cookies.get('token');
 if (token) {
   checkLogin.setIsLogin(true);
 }
-
 const pinia = createPinia();
 const vtoastOptions = {
   position: 'top-right',
@@ -111,25 +101,14 @@ app.use(Vue3PersianDatetimePicker, {
     border: 'none',
   },
 });
-const initializeApp = async () => {
-  const { getAllowedConfigs } = useUploaderConfigStore();
-  if (checkLogin.getIsLoggedIn() && window.location.pathname !== '/login') {
-    await getAllowedConfigs();
-  }
-
-  app.mount('#app');
-  initCkeditorScripts()
-  if (!window.ckEditorInitialized) {
-    initCkeditor();
-    initCkeditorMini();
-    initCkeditorText();
-    window.ckEditorInitialized = true;
-  }
-  initAllSelect2();
-  initDatepicker();
-  crmTasknitializeHandlers();
+const moutnApp=async ()=>{
+      const { getAllowedConfigs } = useUploaderConfigStore();
+      if (checkLogin.getIsLoggedIn() && window.location.pathname !== '/login') {
+        await getAllowedConfigs();
+      }
+      app.mount('#app');
+      callInitializers();
 };
-
-initializeApp();
-
+moutnApp();
 export default app;
+

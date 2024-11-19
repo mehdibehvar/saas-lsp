@@ -31,9 +31,9 @@ export function deleteTokenCookies() {
   }
 }
 
-$(function () {
+export const handleLogout = () => {
     const logoutBtn = $('.logout_btn');
-    logoutBtn.on('click', async function () {
+    logoutBtn.on('click', async function (e) {
         try {
           const response = await get(authApi.LOGOUT);
           if (response.status) {
@@ -49,4 +49,4 @@ $(function () {
           console.log(error);
         }
       });
-})
+}
