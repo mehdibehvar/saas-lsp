@@ -1,5 +1,5 @@
 <form class="modal sm" id="modal-free-enrollment" data-after-success="refresh"
-      action="{{ safe_route('lms.enrollment.free') }}" method="POST" data-jsc="ajax-form">
+    action="{{ safe_route('lms.enrollment.free') }}" method="POST" data-jsc="ajax-form">
     @csrf
     <div class="card position-relative">
         <div class="header">
@@ -11,11 +11,14 @@
             <div class="input-group">
                 <label>کاربر</label>
                 <select name="user_id" class="select2-template" data-template="users"
-                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
+                    data-ajax_url="{{ safe_route('core.user.getForSelect') }}"></select>
             </div>
             <div class="input-group">
                 <label>دوره</label>
-                <select name="product_id" class="select2" id="product_chapter_lists">
+                {{-- <select name="product_id" class="select2" id="product_chapter_lists"> --}}
+                </select>
+                <select id="product_chapter_lists" name="product_id" data-placeholder="انتخاب دوره" class="select2-standard"
+                    data-class="sm" data-ajax_url="{{ safe_route('getAvailableForPurchase') }}">
                 </select>
             </div>
             <div class="input-group">

@@ -143,7 +143,6 @@
 @section('footer')
     @include('Script::date-picker')
     @include('Script::vue-template')
-    <x-select2-user-avatar :users="$authors" class="select2_user_avatar"></x-select2-user-avatar>
     <script>
         // submit category filter form on change
         document.addEventListener('DOMContentLoaded', function () {

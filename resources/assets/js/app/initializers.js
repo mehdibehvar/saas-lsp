@@ -5,8 +5,11 @@ import { initCkeditorScripts } from '../plugins/ckeditor/init-ckeditor';
 import { crmTasknitializeHandlers } from '../pages/crm-tasks';
 import { initAllSelect2 } from '../configs/select2-config';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
+import { initializeFaculty } from '../pages/lms/lms-add-faculty';
 
 export const callInitializers = () => {
+    console.log(new Date().toLocaleString());
+
   ////put initializer functions here because vue app updates or rewrites the DOM
   initCkeditorScripts();
   if (!window.ckEditorInitialized) {
@@ -19,4 +22,5 @@ export const callInitializers = () => {
   initDatepicker();
   crmTasknitializeHandlers();
   handleLogout();
+  initializeFaculty();
 };
