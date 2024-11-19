@@ -20,13 +20,13 @@ namespace App\Core\BPMS\Http\Controllers\API;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Events\CreatedTask;
 use App\Core\BPMS\Exceptions\DuplicateTaskException;
+use App\Core\BPMS\Http\Requests\WorkflowFormRequest;
 use App\Core\BPMS\Http\Resources\API\V1\WorkflowResource;
 use App\Core\BPMS\Mappers\TaskMapper;
 use App\Core\BPMS\Services\CreateTask;
 use App\Core\BPMS\Services\DistributionTask\Exceptions\DispatchException;
 use App\Core\BPMS\Services\DistributionTask\TaskDispatcher;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class WorkflowFormController
@@ -44,7 +44,7 @@ class WorkflowFormController
 
     public function store(
         Workflow $workflow,
-        Request $request,
+        WorkflowFormRequest $request,
         CreateTask $createTask,
         TaskDispatcher $taskDispatcher
     ) {

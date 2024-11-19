@@ -22,7 +22,9 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('workflow')
     ->name('api.workflow.')
     ->group(static function (): void {
-        Route::get('{workflow:name_en}/form', [WorkflowFormController::class, 'prepareForm']);
+        Route::get('{workflow:name_en}/form', [WorkflowFormController::class, 'prepareForm'])
+            ->name('form')
+        ;
 
         Route::post('{workflow:name_en}/store', [WorkflowFormController::class, 'store'])
             ->name('form.store')
