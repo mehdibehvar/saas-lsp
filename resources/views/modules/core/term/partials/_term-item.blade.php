@@ -13,14 +13,14 @@
                 </div>
                 <i class="separator"></i>
                 <div
-                    class="list-col sm fs-14 fw-700 text-secondary">
+                        class="list-col sm fs-14 fw-700 text-secondary">
                     <span class="text-secondary-20">انتخاب محصول: </span>
                     {{ $term->module->toPersian() }}
                 </div>
                 <i class="separator"></i>
                 @if($term->relation_children_count !== null)
                     <div
-                        class="list-col md fs-14 fw-700 text-secondary">
+                            class="list-col md fs-14 fw-700 text-secondary">
                         <span class="text-secondary-20">تعداد آیتم ها : </span>
                         <a class="text-primary" onclick="event.stopPropagation()"
                            href="{{$term->relation_children_link}}">
@@ -58,8 +58,11 @@
         </div>
     </div>
     @if($hasChildren)
+        @php
+            $parent = ['id' =>$term->id, 'name_fa' =>$term->name_fa ]
+        @endphp
         @foreach($term->children as $child)
-            @relativeInclude('_term-item', ['term' => $child])
+            @relativeInclude('_term-item', ['term' => $child, 'parent' => $parent])
         @endforeach
     @endif
 </div>

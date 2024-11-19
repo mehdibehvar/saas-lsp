@@ -170,4 +170,27 @@ class TermController extends Controller
             $this->findAllChildren($child->id);
         }
     }
+
+    /**
+     * Get terms for select input.
+     */
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $type      = $request->get('type');
+        $module    = $request->get('type') === TermType::Tag->value ? '' : $request->get('module');
+
+        $data = (new TermFilter())
+            ->search($searchKey)
+            ->byType($type)
+            ->isParent()
+            ->byModule($module)
+            ->select(['id as key', 'name_fa as value'])
+            ->latest()
+            ->paginate()
+            ->toArray()
+        ;
+
+        return JsonResponse::success('', compact('data'));
+    }
 }
