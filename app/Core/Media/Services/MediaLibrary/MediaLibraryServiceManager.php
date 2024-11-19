@@ -647,7 +647,7 @@ class MediaLibraryServiceManager implements MediaService
     {
         $allowedFileSize = MimeTypeManager::getMediaCollectionFileSize(MediaCollectionEnum::from($collectionName));
         if (!is_null($allowedFileSize) && $file->getSize() > $allowedFileSize) {
-            $humanReadableFileSize = humanReadableFileSize($allowedFileSize);
+            $humanReadableFileSize = file_size_human_readable($allowedFileSize);
             throw ValidationException::withMessages([
                 'file' => sprintf('حجم فایل بیشتر از حد مجاز (%s) است.', $humanReadableFileSize),
             ]);
