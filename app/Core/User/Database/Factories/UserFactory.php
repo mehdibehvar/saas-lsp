@@ -64,6 +64,7 @@ class UserFactory extends Factory
         return $this
             ->has(
                 Employee::factory()
+                    ->active()
                     ->withPosition($position)
             )
             ->afterCreating(function (User $user) {

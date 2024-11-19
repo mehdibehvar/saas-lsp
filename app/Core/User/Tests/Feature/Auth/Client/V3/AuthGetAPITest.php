@@ -40,7 +40,7 @@ class AuthGetAPITest extends AuthTestBase implements APITestInterface
 
         // Assert
         $result = $response->json('result');
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
@@ -88,7 +88,7 @@ class AuthGetAPITest extends AuthTestBase implements APITestInterface
 
         // Assert
         $result = $response->json('result');
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.welcome_message'),
             $response->json('message')

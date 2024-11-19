@@ -29,7 +29,7 @@ class SendTokenAPITest extends AuthTestBase implements APITestInterface
             ->postJson($this->getRoute(), ['unique_key' => $input]);
 
         // Assert
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.channel_messages.sms'),
             $response->json('message')
@@ -57,7 +57,7 @@ class SendTokenAPITest extends AuthTestBase implements APITestInterface
             ->postJson($this->getRoute(), ['unique_key' => $input]);
 
         // Assert
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.channel_messages.email'),
             $response->json('message')

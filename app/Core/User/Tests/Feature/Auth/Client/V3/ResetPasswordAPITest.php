@@ -44,7 +44,7 @@ class ResetPasswordAPITest extends AuthTestBase implements APITestInterface
 
         // Assert
         $result = $response->json('result');
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.password_reset'),
             $response->json('message')

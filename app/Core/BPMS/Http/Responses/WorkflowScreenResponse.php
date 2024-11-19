@@ -54,7 +54,6 @@ class WorkflowScreenResponse
                     'emergencyTasksCount',
                 ),
                 [
-                    'totalTasks'                  => 5,
                     'currentUser'                 => $params->currentUser,
                     'dateRangeParam'              => $params->dateRange,
                     'relatedEntity'               => $params->relatedEntity(),

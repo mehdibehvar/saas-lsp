@@ -33,7 +33,7 @@ class GetPostAPITest extends APITestBase implements APITestInterface
 
         // Assert
         $result = $response->json('result');
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertTrue($response->json('status'));
         $this->assertEquals($post->id, $result['id']);
         $this->assertTrue(is_array($result['user']));

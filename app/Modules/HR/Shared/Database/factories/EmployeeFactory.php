@@ -41,4 +41,14 @@ class EmployeeFactory extends Factory
             ];
         });
     }
+
+    public function active(): Factory
+    {
+        return $this->state(
+            [
+                'status' => EmployeeStatus::Hired,
+                'ends_at' => null,
+            ]
+        );
+    }
 }

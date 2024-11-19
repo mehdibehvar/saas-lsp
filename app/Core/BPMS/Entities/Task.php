@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\BPMS\Database\Factories\TaskFactory;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Casts\TaskPayload;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
@@ -32,7 +33,6 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\Shop\Entities\Product;
 use Carbon\Carbon;
-use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;

@@ -792,7 +792,7 @@ class User extends Authenticatable implements
         return get_media_url($this->avatar_image, get_default_media(MediaDefaultReplacementEnum::AVATAR));
     }
 
-    protected static function newFactory()
+    protected static function newFactory(): UserFactory
     {
         return UserFactory::new();
     }

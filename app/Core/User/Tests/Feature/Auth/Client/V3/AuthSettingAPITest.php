@@ -15,7 +15,7 @@ class AuthSettingAPITest extends APITestBase implements APITestInterface
             ->getJson($this->getRoute());
 
         // Assert
-        $response->assertStatus(200);
+        $response->assertOk();
     }
 
     private function getRoute(): string

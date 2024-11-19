@@ -38,7 +38,7 @@ class LoginGetAPITest extends AuthTestBase implements APITestInterface
             ->getJson($this->getRoute($data));
 
         // Assert
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
@@ -77,7 +77,7 @@ class LoginGetAPITest extends AuthTestBase implements APITestInterface
             ->getJson($this->getRoute($data));
 
         // Assert
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             trans('user::success-messages.welcome_message'),
             $response->json('message')

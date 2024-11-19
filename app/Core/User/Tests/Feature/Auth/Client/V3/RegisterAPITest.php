@@ -35,7 +35,7 @@ class RegisterAPITest extends AuthTestBase implements APITestInterface
 
         // assert
         $result = $response->json('result');
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals($result['user']['id'], Auth::id());
         $registerUser = User::query()->find(Auth::id())->makeVisible(['password']);
         $this->assertEquals($input, $registerUser->$inputType);

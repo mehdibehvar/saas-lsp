@@ -23,7 +23,7 @@ class TaskObserver
 {
     public function saving(Task $task): void
     {
-        if ($task->state->position->isFinal()) {
+        if ($task->state?->position->isFinal()) {
             $task->finalized_at ??= now();
             return;
         }

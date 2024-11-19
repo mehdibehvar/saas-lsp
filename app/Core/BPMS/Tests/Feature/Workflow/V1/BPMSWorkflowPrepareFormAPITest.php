@@ -2,11 +2,14 @@
 
 namespace App\Core\BPMS\Tests\Feature\Workflow\V1;
 
-use App\Core\BPMS\Tests\WorkflowTestBase;
+use App\Core\BPMS\Tests\WorkflowProvider;
+use Tests\APITestBase;
 use Tests\APITestInterface;
 
-class BPMSWorkflowPrepareFormAPITest extends WorkflowTestBase implements APITestInterface
+class BPMSWorkflowPrepareFormAPITest extends APITestBase implements APITestInterface
 {
+    use WorkflowProvider;
+
     /**
      * @test
      */
@@ -18,12 +21,11 @@ class BPMSWorkflowPrepareFormAPITest extends WorkflowTestBase implements APITest
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute($workflow->name_en))
-        ;
+            ->getJson($this->getRoute($workflow->name_en));
 
         // Assert
         $data = $response->json('data');
-        $response->assertStatus(200);
+        $response->assertOk();
         $this->assertEquals(
             ['id', 'name_en', 'name_fa', 'welcome_message', 'variables'],
             array_keys($data)

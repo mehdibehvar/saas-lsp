@@ -4,11 +4,13 @@ namespace App\Core\BPMS\Tests;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
-use Tests\APITestBase;
 
-class WorkflowTestBase extends APITestBase
+trait WorkflowProvider
 {
-    protected function workflowProvider(int $clientVariablesCount, string $variableValidation = 'nullable'): Workflow
+    protected function workflowProvider(
+        int    $clientVariablesCount = 2,
+        string $variableValidation = 'nullable'
+    ): Workflow
     {
         return Workflow::factory()
             ->forCreator()
