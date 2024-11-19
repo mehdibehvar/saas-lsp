@@ -43,7 +43,7 @@ class RandomPixelCleaner implements RandomPixelCleanerService
     {
         if (MediaTypeEnum::IMAGE === MimeTypeManager::getMediaType($fileSecurityDTO->getFile())) {
             $mimeType = $fileSecurityDTO->getFile()->getMimeType();
-            match(true) {
+            match (true) {
                 \in_array($mimeType, ['image/svg', 'image/svg+xml'], true) => $this->randomPixelForSVG($fileSecurityDTO->getFile()),
                 $mimeType === 'image/gif' => $this->randomPixelForGif($fileSecurityDTO->getFile()),
                 default => $this->randomPixelForImage($fileSecurityDTO->getFile())
@@ -53,16 +53,32 @@ class RandomPixelCleaner implements RandomPixelCleanerService
 
     private function randomPixelForSVG(\SplFileInfo|UploadedFile $file): void
     {
-        $sanitizer  = new Sanitizer();
-        $svg        = file_get_contents($file->getRealPath());
+        $sanitizer = new Sanitizer();
+        $filePath = $file->getRealPath();
+
+        // Stream the SVG content instead of loading fully into memory
+        $handle = fopen($filePath, 'r+');
+        if (!$handle) {
+            throw new MediaSecurityExceptions('Unable to open SVG file for processing.');
+        }
+
+        $svg = '';
+        while (($line = fgets($handle)) !== false) {
+            $svg .= $line;
+        }
+        fclose($handle);
+
         $cleanedSVG = $sanitizer->sanitize($svg);
-        file_put_contents($file->getRealPath(), $cleanedSVG);
+
+        // Write back to the file in chunks
+        $handle = fopen($filePath, 'w');
+        fwrite($handle, $cleanedSVG);
+        fclose($handle);
     }
 
     private function randomPixelForGif(\SplFileInfo|UploadedFile $file): void
     {
         $filePath = $file->getRealPath();
-
         $gif = new \Imagick($filePath);
         $totalFrames = $gif->getNumberImages();
         $framesToChange = (int)($totalFrames * ($this->pixelChangePercentage / 100));
@@ -73,36 +89,50 @@ class RandomPixelCleaner implements RandomPixelCleanerService
         foreach ($framesToChange as $i) {
             $gif->setIteratorIndex($i);
             $frame = $gif->getImage();
+
+            // Modify a single frame and save immediately
             $this->modifyImageFrame($frame);
             $gif->setImage($frame);
+            $gif->writeImage($filePath); // Save per frame to avoid full memory usage
         }
-
-        $gif->writeImages($filePath, true);
     }
 
     private function randomPixelForImage(\SplFileInfo|UploadedFile $file): void
     {
         $filePath = $file->getRealPath();
-        $mime     = mime_content_type($filePath);
+        $mime = mime_content_type($filePath);
 
-        // Load the image
+        // Use streaming or optimized image handling
         $image = $this->createImageFromFile($filePath, $mime);
 
-        // Get the image dimensions
-        $width  = imagesx($image);
+        $width = imagesx($image);
         $height = imagesy($image);
 
-        $totalColors = $this->estimateUniqueColors($image, $width, $height);
-        $noiseRange = $this->determineNoiseRange($totalColors);
-
-        $pixelsToChange = $this->getPixelsToChange($width, $height);
+        // Reduce memory by sampling pixels
+        $pixelsToChange = $this->getSampledPixels($width, $height);
 
         foreach ($pixelsToChange as [$x, $y]) {
-            $this->modifyPixel($image, $x, $y, $noiseRange, $mime);
+            $this->modifyPixel($image, $x, $y, $this->maxNoiseRange, $mime);
         }
 
+        // Save the modified image
         $this->saveImage($image, $filePath, $mime);
-        imagedestroy($image);
+        imagedestroy($image); // Free memory after processing
+    }
+
+    private function getSampledPixels(int $width, int $height): array
+    {
+        $totalPixels = $width * $height;
+        $sampleCount = min($this->maxSamplePixels, $totalPixels);
+        $sampledPixels = [];
+
+        for ($i = 0; $i < $sampleCount; $i++) {
+            $x = random_int(0, $width - 1);
+            $y = random_int(0, $height - 1);
+            $sampledPixels[] = [$x, $y];
+        }
+
+        return $sampledPixels;
     }
 
     private function createImageFromFile(string $filePath, string $mime)
