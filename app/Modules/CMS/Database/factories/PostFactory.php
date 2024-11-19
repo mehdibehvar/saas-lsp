@@ -22,19 +22,11 @@ class PostFactory extends Factory
         return [
             'slug' => Str::slug($name_en),
             'type' => $this->faker->randomElement(PostType::cases())->value,
-            'author_id' => 1,
-            'creator_id' => 1,
             'title' => $name_fa,
             'content' => $faker_fa->realText(800),
-            'thumbnail' => null,
-            'seo' => json_encode([]),
-            'media' => json_encode([]),
-            'meta' => json_encode([]),
-            'properties' => json_encode([]),
             'status' => $this->faker->randomElement(PostStatus::cases())->value,
             'note' => $faker_fa->realText(100),
-            'deadline' => Carbon::now()->addDays(1, 10),
-            'persona_ids' => json_encode([]),
+            'deadline' => Carbon::now()->addDays(rand(1, 10)),
             'published_at' => Carbon::now()->addDays(rand(11, 16)),
         ];
     }

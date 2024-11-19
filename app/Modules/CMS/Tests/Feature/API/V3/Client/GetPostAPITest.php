@@ -2,59 +2,42 @@
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Client;
 
+use App\Modules\CMS\Entities\Post;
+use App\Modules\CMS\Enums\PostStatus;
 use Tests\APITestBase;
 use Tests\APITestInterface;
-use Tests\RefreshDatabase;
 
 class GetPostAPITest extends APITestBase implements APITestInterface
 {
-    //use RefreshDatabase;
-
-    public function ArrangeData(): self
+    /**
+     * @test
+     */
+    public function get_post_details(): void
     {
-        return $this;
-    }
+        // Arrange
+        $post = Post::factory()
+            ->state(
+                [
+                    'status' => PostStatus::Published,
+                    'published_at' => now()->subDay(),
+                ]
+            )
+            ->forUser()
+            ->forCreator()
+            ->create()
+        ;
 
-    public function testHappyCases(): self
-    {
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute(78530));
+            ->getJson($this->getRoute($post->id));
 
         // Assert
+        $result = $response->json('result');
         $response->assertStatus(200);
-
-        return $this;
-    }
-
-    public function testInvalidInput(): self
-    {
-
-        return $this;
-    }
-
-    public function testAuthentication(): self
-    {
-
-        return $this;
-    }
-
-    public function testEdgeCases(): self
-    {
-
-        return $this;
-    }
-
-    public function testPerformance(): self
-    {
-
-        return $this;
-    }
-
-    public function testSecurity(): self
-    {
-
-        return $this;
+        $this->assertTrue($response->json('status'));
+        $this->assertEquals($post->id, $result['id']);
+        $this->assertTrue(is_array($result['user']));
+        $this->assertEquals($post->author_id, $result['user']['id']);
     }
 
     private function getRoute(int $id): string
