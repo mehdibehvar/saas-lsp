@@ -1,47 +1,49 @@
 import { marketingApi } from '../app/utilities/apiPath.js';
 import { get } from '../app/utilities/httpClient/httpClient';
 import { toast } from '../app/toast';
-$(document).ready(function () {
-  const campaignRows = $('.list-row[data-campaign-id]');
 
-  campaignRows.each(function () {
-    const row = $(this);
-    const campaignId = row.data('campaign-id');
-    const detailsElement = row.find('.footer.details');
-    const loader = row.find('.loader');
-    const isLoadingDiv = row.find('.is-loading');
-    isLoadingDiv.css('display', 'none');
+export const initCampaignList = () => {
+        const campaignRows = $('.list-row[data-campaign-id]');
+        campaignRows.each(function () {
+          const row = $(this);
+          const campaignId = row.data('campaign-id');
+          const detailsElement = row.find('.footer.details');
+          const loader = row.find('.loader');
+          const isLoadingDiv = row.find('.is-loading');
+          isLoadingDiv.css('display', 'none');
 
-    const toggleDetails = async function () {
-      if (detailsElement.css('display') === 'none') {
-        detailsElement.css('display', 'block');
+          const toggleDetails = async function () {
+            console.log(new Date().toLocaleString());
 
-        loader.css('display', 'block');
-        await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId)).then(
-          (res) => {
-            if (
-              (typeof res.status === 'boolean' && res.status === true) ||
-              (res.status >= 200 && res.status < 300)
-            ) {
-              loader.css('display', 'none');
-              isLoadingDiv.css('display', 'block');
-              const shortLinks = res.result;
-              appendShortLinks(row, shortLinks);
+            if (detailsElement.css('display') === 'none') {
+              detailsElement.css('display', 'block');
+
+              loader.css('display', 'block');
+              await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId)).then(
+                (res) => {
+                  if (
+                    (typeof res.status === 'boolean' && res.status === true) ||
+                    (res.status >= 200 && res.status < 300)
+                  ) {
+                    loader.css('display', 'none');
+                    isLoadingDiv.css('display', 'block');
+                    const shortLinks = res.result;
+                    appendShortLinks(row, shortLinks);
+                  } else {
+                    loader.css('display', 'none');
+                    isLoadingDiv.css('display', 'block');
+                    toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
+                  }
+                },
+              );
             } else {
-              loader.css('display', 'none');
-              isLoadingDiv.css('display', 'block');
-              toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
+              detailsElement.css('display', 'none');
             }
-          },
-        );
-      } else {
-        detailsElement.css('display', 'none');
-      }
-    };
+          };
 
-    row.find('[data-jsc="footer.details"]').on('click', toggleDetails);
-  });
-});
+          row.find('[data-jsc="footer.details"]').on('click', toggleDetails);
+        });
+};
 
 function appendShortLinks(row, shortLinks) {
   const shortLinksContainer = row.find('.shortlinks-container');
@@ -103,3 +105,5 @@ function appendShortLinks(row, shortLinks) {
     shortLinksContainer.append(shortLinkElement);
   }
 }
+
+

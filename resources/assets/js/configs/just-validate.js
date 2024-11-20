@@ -2,7 +2,7 @@ import JustValidate from 'just-validate';
 
 $(function () {
   let fileForm = $('#file-manager-form')[0];
-  if (fileForm.getAttribute('data-jsc') !== 'ajax-form') {
+  if (fileForm && fileForm.getAttribute('data-jsc') !== 'ajax-form') {
     const FileManagerValidation = new JustValidate('#file-manager-form');
 
     if (fileForm.elements['title']) {

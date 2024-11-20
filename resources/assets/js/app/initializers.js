@@ -6,6 +6,7 @@ import { crmTasknitializeHandlers } from '../pages/crm-tasks';
 import { initAllSelect2 } from '../configs/select2-config';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { initializeFaculty } from '../pages/lms/lms-add-faculty';
+import { initCampaignList } from '../pages/campaign-list';
 
 export const callInitializers = () => {
     console.log(new Date().toLocaleString());
@@ -23,4 +24,5 @@ export const callInitializers = () => {
   crmTasknitializeHandlers();
   handleLogout();
   initializeFaculty();
+  initCampaignList();
 };

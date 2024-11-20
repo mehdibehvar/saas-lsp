@@ -47,7 +47,6 @@ export const pagesInputs = [
     'resources/assets/js/pages/bpms/bpms-form.js',
     'resources/assets/js/pages/cms/form-edit-post.js',
     'resources/assets/js/pages/portfolio-project-form.js',
-    'resources/assets/js/pages/campaign-list.js',
     'resources/assets/js/pages/tabs-handler.js',
     'resources/assets/js/pages/pretty-json.js',
 ];
@@ -85,7 +84,6 @@ export const pluginsJsInputs = [
     'node_modules/apexcharts/dist/apexcharts.js',
     'resources/assets/js/configs/videojs.js',
     'resources/assets/js/plugins/datepicker/datepicker.js',
-    'resources/assets/js/plugins/ckeditor/ckeditor.js',
     'resources/assets/js/plugins/arvancloud/arvanplayer.js',
 ];
 
