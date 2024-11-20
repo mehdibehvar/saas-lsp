@@ -66,7 +66,7 @@ class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken implement
             ;
         }
 
-        [$tokenId, $token] = explode('|', $token, 2);
+        list($tokenId, $token) = explode('|', $token, 2);
 
         $instance = static::query()
             ->where('id', '=', $tokenId)

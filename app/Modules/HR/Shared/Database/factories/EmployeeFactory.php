@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\HR\Shared\Database\factories;
 
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Enums\EmployeeContractType;
 use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Modules\HR\Shared\Enums\EmployeeContractType;
 
 class EmployeeFactory extends Factory
 {
@@ -24,7 +39,7 @@ class EmployeeFactory extends Factory
 
     public function withPosition(Position|string $position): Factory
     {
-        if (is_string($position)) {
+        if (\is_string($position)) {
             $position = Position::query()
                 ->where('name_en', '=', $position)
                 ->first()
@@ -37,7 +52,7 @@ class EmployeeFactory extends Factory
 
         return $this->state(function ($attributes) use ($position) {
             return [
-                'position_id' => $position->id
+                'position_id' => $position->id,
             ];
         });
     }
@@ -46,7 +61,7 @@ class EmployeeFactory extends Factory
     {
         return $this->state(
             [
-                'status' => EmployeeStatus::Hired,
+                'status'  => EmployeeStatus::Hired,
                 'ends_at' => null,
             ]
         );

@@ -1,21 +1,38 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
 use Tests\WebTestBase;
 
-class BPMSCRMToScreenWebTest extends WebTestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class BPMSCRMToScreenWebTest extends WebTestBase
 {
-    /**
-     * @test
-     */
-    public function redirect_to_crm_page_successfully(): void
+    public function testRedirectToCrmPageSuccessfully(): void
     {
         // Arrange
-        $type = WorkflowType::Sale;
-        $menu = 'crm';
+        $type            = WorkflowType::Sale;
+        $menu            = 'crm';
         $defaultWorkflow = $this->workflowProvider($type, true);
         $this->workflowProvider($type);
         $this->workflowProvider(WorkflowType::Task, true);
@@ -32,12 +49,12 @@ class BPMSCRMToScreenWebTest extends WebTestBase
 
     private function workflowProvider(
         WorkflowType $type,
-        bool         $isDefault = false
+        bool $isDefault = false
     ): Workflow {
         return Workflow::factory()
             ->state(
                 [
-                    'type' => $type,
+                    'type'       => $type,
                     'is_default' => $isDefault,
                 ]
             )
@@ -48,7 +65,7 @@ class BPMSCRMToScreenWebTest extends WebTestBase
 
     private function getRoute(
         WorkflowType $type,
-        string       $menu
+        string $menu
     ): string {
         return route(
             'bpms.workflow.toScreen',
@@ -61,13 +78,13 @@ class BPMSCRMToScreenWebTest extends WebTestBase
 
     private function getRedirectedRoute(
         Workflow $workflow,
-        string   $menu
+        string $menu
     ): string {
         return route(
             'bpms.workflow.screen',
             [
                 'workflow' => $workflow->id,
-                'menu' => $menu,
+                'menu'     => $menu,
             ]
         );
     }

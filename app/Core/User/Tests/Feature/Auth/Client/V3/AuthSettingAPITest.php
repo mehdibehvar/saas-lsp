@@ -1,18 +1,37 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Tests\Feature\Auth\Client\V3;
 
 use Tests\APITestBase;
-use Tests\APITestInterface;
 
-class AuthSettingAPITest extends APITestBase implements APITestInterface
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class AuthSettingAPITest extends APITestBase
 {
-    /** @test */
-    public function get_auth_settings(): void
+    public function testGetAuthSettings(): void
     {
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute());
+            ->getJson($this->getRoute())
+        ;
 
         // Assert
         $response->assertOk();

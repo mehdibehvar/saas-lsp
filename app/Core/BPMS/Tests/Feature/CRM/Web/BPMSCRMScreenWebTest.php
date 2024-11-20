@@ -1,28 +1,47 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Tests\Feature\CRM\Web;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Entities\WorkflowState;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Collection;
 use Tests\WebTestBase;
 
-class BPMSCRMScreenWebTest extends WebTestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class BPMSCRMScreenWebTest extends WebTestBase
 {
     use WithFaker;
 
-    /**
-     * @test
-     */
-    public function crm_screen_shows_expected_content(): void
+    public function testCrmScreenShowsExpectedContent(): void
     {
         // Arrange
         $workflow = $this->workflowProvider();
 
         // Act
         $response = $this->actingAsAdmin()
-            ->get($this->getRoute($workflow));
+            ->get($this->getRoute($workflow))
+        ;
 
         // Assert
         $response->assertOk();
@@ -39,9 +58,10 @@ class BPMSCRMScreenWebTest extends WebTestBase
     {
         $workflow = Workflow::factory()
             ->forCreator()
-            ->create();
+            ->create()
+        ;
 
-        /** @var \Illuminate\Support\Collection $states */
+        /** @var Collection $states */
         $states = WorkflowState::factory()
             ->state(
                 [
@@ -49,17 +69,19 @@ class BPMSCRMScreenWebTest extends WebTestBase
                 ]
             )
             ->count(3)
-            ->create();
+            ->create()
+        ;
 
         Task::factory()
             ->state(function () use ($workflow, $states) {
                 return [
                     'workflow_id' => $workflow->id,
-                    'state_id' => $states->random()->id
+                    'state_id'    => $states->random()->id,
                 ];
             })
             ->count(12)
-            ->create();
+            ->create()
+        ;
 
         return $workflow;
     }
@@ -70,7 +92,7 @@ class BPMSCRMScreenWebTest extends WebTestBase
             'bpms.workflow.screen',
             [
                 'workflow' => $workflow->id,
-                'showAny' => 1,
+                'showAny'  => 1,
             ]
         );
     }

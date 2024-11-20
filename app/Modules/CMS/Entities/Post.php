@@ -215,6 +215,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
+    }
+
     protected static function newFactory(): PostFactory
     {
         return PostFactory::new();
@@ -327,10 +332,5 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::ATTACHMENT,
             ])->toBase()->get()->groupBy('type')
         );
-    }
-
-    public function getOwnerId(): ?int
-    {
-        return $this->creator_id;
     }
 }

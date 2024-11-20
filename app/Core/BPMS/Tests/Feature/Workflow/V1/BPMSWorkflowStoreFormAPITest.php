@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Tests\Feature\Workflow\V1;
 
 use App\Core\BPMS\Entities\Task;
@@ -9,40 +24,45 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Tests\APITestBase;
 use Tests\APITestInterface;
 
-class BPMSWorkflowStoreFormAPITest extends APITestBase implements APITestInterface
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class BPMSWorkflowStoreFormAPITest extends APITestBase implements APITestInterface
 {
     use WithFaker;
     use WorkflowProvider;
 
-    /**
-     * @test
-     */
-    public function store_user_request_via_workflow_form(): void
+    public function testStoreUserRequestViaWorkflowForm(): void
     {
         // Arrange
-        setting()->set(['crm_has_email_field' => false]);
-        $taskCount = Task::query()->count();
-        $lmsProduct = Product::factory()->create();
+        setting()->set([
+            'crm_has_email_field' => false,
+        ]);
+        $taskCount            = Task::query()->count();
+        $lmsProduct           = Product::factory()->create();
         $clientVariablesCount = 2;
-        $workflow = $this->workflowProvider($clientVariablesCount);
-        $userRequestData = [
-            'full_name' => $this->faker->name,
-            'mobile' => $this->faker('fa_IR')->mobileNumber,
+        $workflow             = $this->workflowProvider($clientVariablesCount);
+        $userRequestData      = [
+            'full_name'   => $this->faker->name,
+            'mobile'      => $this->faker('fa_IR')->mobileNumber,
             'entity_type' => $lmsProduct->getMorphClass(),
-            'entity_id' => $lmsProduct->id,
+            'entity_id'   => $lmsProduct->id,
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute($workflow->name_en), $userRequestData);
+            ->postJson($this->getRoute($workflow->name_en), $userRequestData)
+        ;
 
         // Assert
         $response->assertOk();
-        $this->assertEquals(
+        self::assertSame(
             trans('bpms::success-messages.consultation_request_successfully_registered'),
             $response->json('message'),
         );
-        $this->assertEquals($taskCount + 1, Task::query()->count());
+        self::assertSame($taskCount + 1, Task::query()->count());
     }
 
     private function getRoute(string $workflowNameEn): string

@@ -1,14 +1,33 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Tests;
 
 use App\Core\General\Utilities\StringUtility;
 use App\Core\User\Entities\User;
+use App\Core\User\Services\Auth\Types\UniqueKey;
 use Faker\Factory;
+use Illuminate\Foundation\Testing\WithFaker;
 use Tests\APITestBase;
 
 class AuthTestBase extends APITestBase
 {
+    use WithFaker;
+
     public static function mobileList(): array
     {
         $fakerFa = Factory::create('fa_IR');
@@ -18,91 +37,91 @@ class AuthTestBase extends APITestBase
                 'inputType' => 'mobile',
                 'input' => '09987654321',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'en_without_zero' => [
                 'inputType' => 'mobile',
                 'input' => '9392344545',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'en_start_with_+98' => [
                 'inputType' => 'mobile',
                 'input' => '+989392341212',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile', 'email', 'username']
+                'loginFields' => ['mobile', 'email', 'username'],
             ],
             'en_start_with_+980' => [
                 'inputType' => 'mobile',
                 'input' => '+9809392343232',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'en_start_with_+098' => [
                 'inputType' => 'mobile',
                 'input' => '+0989392343232',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['email', 'mobile']
+                'loginFields' => ['email', 'mobile'],
             ],
             'fa_simple' => [
                 'inputType' => 'mobile',
                 'input' => '۰۹۹۸۷۶۵۴۳۲۱',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'fa_without_zero' => [
                 'inputType' => 'mobile',
                 'input' => '۹۳۹۳۴۵۱۲۱۲',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'fa_start_with_+98' => [
                 'inputType' => 'mobile',
                 'input' => '+۹۸۹۳۹۲۳۴۱۲۱۲',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'fa_start_with_+980' => [
                 'inputType' => 'mobile',
                 'input' => '+۹۸۰۹۳۹۲۳۴۱۳۴۳',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'fa_start_with_+098' => [
                 'inputType' => 'mobile',
                 'input' => '+۰۹۸۹۳۹۲۳۴۱۳۴۳',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'mix_simple' => [
                 'inputType' => 'mobile',
                 'input' => '09۹۸۷۶۵4321',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'mix_without_zero' => [
                 'inputType' => 'mobile',
                 'input' => '93۹۶۵4321۲',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'mix_start_with_+98' => [
                 'inputType' => 'mobile',
                 'input' => '+۹۸۹۳87412233',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'mix_start_with_+980' => [
                 'inputType' => 'mobile',
                 'input' => '+9۸۰۹۳87412233',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
             'mix_start_with_+098' => [
                 'inputType' => 'mobile',
                 'input' => '+0۹۸۹۳87412233',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile']
+                'loginFields' => ['mobile'],
             ],
         ];
     }
@@ -116,7 +135,21 @@ class AuthTestBase extends APITestBase
                 'inputType' => 'email',
                 'input' => 'test@gmail.com',
                 'password' => $fakerFa->password(8),
-                'loginFields' => ['email']
+                'loginFields' => ['email'],
+            ],
+        ];
+    }
+
+    public static function registerWithUserName(): array
+    {
+        $fakerFa = Factory::create('fa_IR');
+
+        return [
+            'using_username_and_password' => [
+                'inputType' => 'username',
+                'input' => $fakerFa->userName(),
+                'password' => $fakerFa->password(8),
+                'registerFields' => ['username', 'password'],
             ],
         ];
     }
@@ -138,26 +171,12 @@ class AuthTestBase extends APITestBase
                 'password' => $fakerFa->password(8),
                 'registerFields' => ['email', 'password'],
             ],
-            'using_username_and_password' => [
-                'inputType' => 'username',
-                'input' => $fakerFa->userName(),
-                'password' => $fakerFa->password(8),
-                'registerFields' => ['username', 'password'],
-            ],
         ];
     }
 
-    public static function authWithOTPData(): array
-    {
-        $registerData = self::registerData();
-        unset($registerData['using_username_and_password']);
-
-        return array_merge(self::mobileList(), self::emailList(), $registerData);
-    }
-
     protected function arrangeUser(
-        string $inputType,
-        string $input,
+        string  $inputType,
+        string  $input,
         ?string $password = null
     ): ?User {
         $input = 'mobile' === $inputType
@@ -180,8 +199,8 @@ class AuthTestBase extends APITestBase
     }
 
     protected function arrangeOrRegisterUser(
-        string $inputType,
-        string $input,
+        string  $inputType,
+        string  $input,
         ?string $password = null
     ): User {
         $user = $this->arrangeUser($inputType, $input, $password);
@@ -191,12 +210,12 @@ class AuthTestBase extends APITestBase
 
         return User::factory()
             ->verified()
-            ->create(
+            ->state(
                 [
-                    $inputType => $input,
+                    $inputType => UniqueKey::normalizeUniqueKey($input)->value,
                     'password' => $password,
                 ]
-            );
+            )
+            ->create();
     }
-
 }

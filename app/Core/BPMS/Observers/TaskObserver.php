@@ -25,11 +25,13 @@ class TaskObserver
     {
         if ($task->state?->position->isFinal()) {
             $task->finalized_at ??= now();
+
             return;
         }
 
         if (!empty($task->finalized_at)) {
             $task->finalized_at = null;
+
             return;
         }
     }
