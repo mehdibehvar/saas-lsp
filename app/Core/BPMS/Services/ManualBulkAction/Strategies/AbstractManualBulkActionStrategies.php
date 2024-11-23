@@ -18,11 +18,14 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 
 abstract class AbstractManualBulkActionStrategies
 {
     public abstract function validation(): AbstractValidation;
+
+    public abstract function mapper(): MapperContract;
 
     public abstract function action(): ActionInterface;
 }

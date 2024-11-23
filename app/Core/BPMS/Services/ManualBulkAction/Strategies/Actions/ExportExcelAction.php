@@ -17,13 +17,14 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions;
 
+use App\Core\BPMS\DTOs\ManualBulkActionDTO;
 use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Jobs\WorkflowExportExcelJob;
 
 class ExportExcelAction implements ActionInterface
 {
-    public function handle(ManualBulkAction $manualBulkAction): void
+    public function handle(ManualBulkAction $manualBulkAction, ManualBulkActionDTO $dto): void
     {
-        WorkflowExportExcelJob::dispatch($manualBulkAction);
+        WorkflowExportExcelJob::dispatch($manualBulkAction, $dto);
     }
 }

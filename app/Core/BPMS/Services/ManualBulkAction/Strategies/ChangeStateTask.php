@@ -19,6 +19,8 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ChangeStateTaskAction;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\ChangeStateTaskMapper;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ChangeStateTaskValidation;
 
@@ -27,6 +29,11 @@ class ChangeStateTask extends AbstractManualBulkActionStrategies
     public function validation(): AbstractValidation
     {
         return resolve(ChangeStateTaskValidation::class);
+    }
+
+    public function mapper(): MapperContract
+    {
+        return resolve(ChangeStateTaskMapper::class);
     }
 
     public function action(): ActionInterface

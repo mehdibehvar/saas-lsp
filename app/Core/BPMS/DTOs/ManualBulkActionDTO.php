@@ -28,6 +28,7 @@ class ManualBulkActionDTO
         public array $ownersId,
         public ?string $followupStartDate,
         public ?string $followupEndDate,
+        public bool $ownerIdNotNull = false,
     ) {
     }
 }
