@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -127,7 +127,6 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  */
 class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface, HasCoreMedia, BaseModelContract
 {
-    use CustomRelations;
     use HasApiTokens;
     use HasAttachment;
     use HasCart;
@@ -139,6 +138,7 @@ class User extends Authenticatable implements ReactsInterface, MessengerReportsI
     use Notifiable;
     use Reacts;
     use SoftDeletes;
+    use CustomRelations;
 
     public const SYSTEM_ID = 7;
 

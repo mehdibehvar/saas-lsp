@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -19,19 +19,25 @@ namespace App\Core\General\Utilities;
 
 use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
-use App\Core\User\Entities\User;
 use App\Helpers\DBStatus;
-use Illuminate\Database\QueryException;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 class DBUtilities
 {
     public static function isPlatformLoaded(): bool
     {
-        if(!DBStatus::isDatabaseReady() || !DBStatus::isRedisReady()) {
+        if (!DBStatus::isDatabaseReady()) {
+            Log::error('Database is not accessible!');
+
+            return false;
+        }
+
+        if (!DBStatus::isRedisReady()) {
+            Log::error('Redis is not accessible!');
+
             return false;
         }
 
@@ -40,6 +46,7 @@ class DBUtilities
         }
 
         if (!self::checkTable((new Platform())->getTable())) {
+            Log::error('The platform table is not accessible!');
             return false;
         }
 
@@ -53,7 +60,7 @@ class DBUtilities
 
     public static function isEntitiesMapped(): bool
     {
-        if(!self::isPlatformLoaded()) {
+        if (!self::isPlatformLoaded()) {
             return false;
         }
 
@@ -62,6 +69,7 @@ class DBUtilities
         }
 
         if (!self::checkTable((new EntitiesMap())->getTable())) {
+            Log::error('The EntitiesMap table is not accessible!');
             return false;
         }
 
@@ -75,7 +83,16 @@ class DBUtilities
 
     private static function checkTable(string $tableName)
     {
-        if (!Schema::hasTable($tableName) || 0 === DB::table($tableName)->count()) {
+        if (!Schema::hasTable($tableName)) {
+            Log::error("The {$tableName} doesn't exists!");
+
+            return false;
+        }
+
+
+        if (0 === DB::table($tableName)->count()) {
+            Log::error("The {$tableName} is empty!");
+
             return false;
         }
 
