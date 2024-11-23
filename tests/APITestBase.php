@@ -17,11 +17,14 @@ declare(strict_types = 1);
 
 namespace Tests;
 
+use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Entities\User;
 use Illuminate\Testing\TestResponse;
 
 abstract class APITestBase extends TestCase implements APITestInterface
 {
+    protected PersonalAccessToken $accessToken;
+
     public function actingAsGuess(): TestCase
     {
         $this->withHeader('Api-Key', setting('_env_client_web_key'));
@@ -33,7 +36,8 @@ abstract class APITestBase extends TestCase implements APITestInterface
     {
         $parent = parent::actingAsClient($user);
         $this->withHeader('Api-Key', setting('_env_client_web_key'));
-        $accessToken = $this->user->createToken('auth');
+        $accessToken       = $this->user->createToken('auth');
+        $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 
         return $parent
             ->withHeader(
@@ -47,7 +51,8 @@ abstract class APITestBase extends TestCase implements APITestInterface
     {
         $parent = parent::actingAsAdmin($user);
         $this->withHeader('Api-Key', setting('_env_client_web_key'));
-        $accessToken = $this->user->createToken('auth');
+        $accessToken       = $this->user->createToken('auth');
+        $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 
         return $parent
             ->withHeader(

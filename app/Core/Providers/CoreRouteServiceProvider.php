@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\Providers;
 
 use App\Core\Quiz\Http\Middlewares\QuizAccessMiddleware;
+use App\Http\Middleware\SetAPIGuard;
 use App\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
@@ -35,7 +36,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'Location'  => ['v3'],
     ];
 
-    public function boot()
+    public function boot(): void
     {
         parent::boot();
         $this->app['router']->aliasMiddleware('quiz-access', QuizAccessMiddleware::class);
@@ -152,7 +153,13 @@ class CoreRouteServiceProvider extends ServiceProvider
         ;
 
         Route::prefix('api/v3')
-            // ->middleware('api')
+            ->middleware('api')
+            /**
+             * The SetAPIGuard middleware modifies the Auth guard to use the API guard,
+             * which results in an exception being thrown because the `login` method is
+             * not implemented in the API guard.
+             */
+            ->withoutMiddleware(SetAPIGuard::class)
             ->group(core_path('User/Routes/api/client/v3.php'));
     }
 }

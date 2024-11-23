@@ -19,7 +19,6 @@ namespace App\Core\User\Http\Controllers\Authentication;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\General\Utilities\OrNull;
 use App\Core\General\Utilities\URLTools;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Requests\Web\LoginOrRegisterRequest;
@@ -33,6 +32,7 @@ use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\Auth\Validators\RegisterRequest;
 use App\Core\User\Utilities\AuthRefererUtility;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class AuthController
 {
@@ -78,7 +78,7 @@ class AuthController
         }
 
         return JsonResponse::success(
-            'با موفقیت وارد شدید.',
+            trans('user::success-messages.logged_in'),
             [
                 'token'   => $authResponse->token->token,
                 'backUrl' => AuthRefererUtility::getBackUrl(),
@@ -114,7 +114,7 @@ class AuthController
         }
 
         return JsonResponse::success(
-            'شما با موفقیت ثبت نام شدید.',
+            trans('user::success-messages.registered'),
             [
                 'token'   => $authResponse->token->token,
                 'backUrl' => AuthRefererUtility::getBackUrl(),
@@ -159,18 +159,27 @@ class AuthController
             AuthType::OTP
         ); // type is not important!
         $authService->logout(
-            OrNull::stringOrNull($request->get('authorization'))
+            AuthUtilities::getBearerToken($request)
         );
 
         $referer = $request->header('referer');
         $backUrl = $request->cookie(self::LOGOUT_REFERER) ?? (client_url() ?? $referer);
-        remove_shared_cookie(self::LOGOUT_REFERER);
+
+        try {
+            // This method throw an exception in api call
+            remove_shared_cookie(self::LOGOUT_REFERER);
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+        }
 
         if (URLTools::isExternal($backUrl)) {
-            return JsonResponse::success('خارج شدید.', [
-                'success' => true,
-                'backUrl' => $backUrl,
-            ]);
+            return JsonResponse::success(
+                trans('user::success-messages.logout'),
+                [
+                    'success' => true,
+                    'backUrl' => $backUrl,
+                ]
+            );
         }
 
         return redirect()->to($backUrl);

@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
@@ -65,7 +65,7 @@ final class LoginPostAPITest extends AuthTestBase
         ;
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
@@ -105,7 +105,7 @@ final class LoginPostAPITest extends AuthTestBase
         ;
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')

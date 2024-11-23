@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
@@ -66,7 +66,7 @@ final class ResetPasswordAPITest extends AuthTestBase
 
         // Assert
         $result = $response->json('result');
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.password_reset'),
             $response->json('message')

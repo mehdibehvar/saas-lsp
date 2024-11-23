@@ -91,7 +91,7 @@ class AuthUtilities
     public static function hasWebRoute(): bool
     {
         $middlewares        = ['web', 'telescope'];
-        $currentMiddlewares = Route::current()->gatherMiddleware();
+        $currentMiddlewares = Route::current()?->gatherMiddleware() ?? [];
 
         return !empty(array_intersect($middlewares, $currentMiddlewares));
     }
