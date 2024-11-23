@@ -17,9 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Entities;
 
+use App\Core\User\Database\Factories\PersonalAccessTokenFactory;
 use App\Models\Contracts\BaseModelContract;
 use App\Models\Traits\CustomRelations;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * @property int    $id
@@ -44,6 +46,7 @@ use Carbon\Carbon;
 class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken implements BaseModelContract
 {
     use CustomRelations;
+    use HasFactory;
 
     protected $guarded = ['id'];
 
@@ -73,5 +76,10 @@ class PersonalAccessToken extends \Laravel\Sanctum\PersonalAccessToken implement
         if ($instance) {
             return hash_equals($instance->token, hash('sha256', $token)) ? $instance : null;
         }
+    }
+
+    protected static function newFactory(): PersonalAccessTokenFactory
+    {
+        return PersonalAccessTokenFactory::new();
     }
 }

@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('role')->name('role.')->middleware('auth:api')->group(function () {
     Route::get('/', [RoleController::class, 'index'])->name('index');
-    Route::get('/{id}', [RoleController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [RoleController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [RoleController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [RoleController::class, 'show'])->name('show');
     Route::patch('/{id}', [RoleController::class, 'signal'])->name('signal');
     Route::post('/', [RoleController::class, 'store'])->name('store');
     Route::put('/{id}', [RoleController::class, 'update'])->name('update');
@@ -15,8 +15,8 @@ Route::prefix('role')->name('role.')->middleware('auth:api')->group(function () 
 });
 Route::prefix('permission')->name('permission.')->middleware('auth:api')->group(function () {
     Route::get('/', [PermissionController::class, 'index'])->name('index');
-    Route::get('/{id}', [PermissionController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [PermissionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [PermissionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PermissionController::class, 'show'])->name('show');
     Route::patch('/{id}', [PermissionController::class, 'signal'])->name('signal');
     Route::post('/', [PermissionController::class, 'store'])->name('store');
     Route::put('/{id}', [PermissionController::class, 'update'])->name('update');

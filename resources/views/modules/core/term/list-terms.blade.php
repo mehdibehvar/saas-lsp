@@ -8,4 +8,9 @@
             آیتمی یافت نشد!
         @endif
     </div>
+    <div class="row row-fix-m">
+        <div class="col-12 pt-4">
+            {{ $terms->appends(request()->all())->links('Component::pagination') }}
+        </div>
+    </div>
 </div>

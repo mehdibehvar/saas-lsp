@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('position')->name('position.')->middleware('auth:api')->group(function () {
     Route::get('/', [PositionController::class, 'index'])->name('index');
-    Route::get('/{id}', [PositionController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [PositionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [PositionController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PositionController::class, 'show'])->name('show');
     Route::patch('/{id}', [PositionController::class, 'signal'])->name('signal');
     Route::post('/', [PositionController::class, 'store'])->name('store');
     Route::put('/{id}', [PositionController::class, 'update'])->name('update');
@@ -16,8 +16,8 @@ Route::prefix('position')->name('position.')->middleware('auth:api')->group(func
 });
 Route::prefix('employee')->name('employee.')->middleware('auth:api')->group(function () {
     Route::get('/', [EmployeeController::class, 'index'])->name('index');
-    Route::get('/{id}', [EmployeeController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [EmployeeController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [EmployeeController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [EmployeeController::class, 'show'])->name('show');
     Route::patch('/{id}', [EmployeeController::class, 'signal'])->name('signal');
     Route::post('/', [EmployeeController::class, 'store'])->name('store');
     Route::put('/{id}', [EmployeeController::class, 'update'])->name('update');
@@ -25,8 +25,8 @@ Route::prefix('employee')->name('employee.')->middleware('auth:api')->group(func
 });
 Route::prefix('team')->name('team.')->middleware('auth:api')->group(function () {
     Route::get('/', [TeamController::class, 'index'])->name('index');
-    Route::get('/{id}', [TeamController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [TeamController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [TeamController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [TeamController::class, 'show'])->name('show');
     Route::patch('/{id}', [TeamController::class, 'signal'])->name('signal');
     Route::post('/', [TeamController::class, 'store'])->name('store');
     Route::put('/{id}', [TeamController::class, 'update'])->name('update');

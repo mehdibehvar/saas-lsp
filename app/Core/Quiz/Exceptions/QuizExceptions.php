@@ -27,7 +27,7 @@ class QuizExceptions extends TechnicalException
 
     private const INVALID_REPOSITORY_HOST = 'سرویس دهنده غیر مجاز.';
 
-    private const INVALID_FILE_DATA = 'اطلاعات فایل ارسال شده اشتباه است.';
+    private const INVALID_FILE_DATA = 'ابتدا فایل را آپلود کنید.';
 
     private const INVALID_FILE_SIZE = 'اندازه فایل ارسال شده اشتباه است.';
 

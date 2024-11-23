@@ -53,15 +53,12 @@ class ProductController extends BaseClientAPIController
         return $this->response->success($this->transformer->transformMany($collection)->toArray());
     }
 
-    public function show(int|string $slug, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'slug'): JsonResponse
     {
-        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
-
         $model = $this->repository
-            ->where('slug', $slug)
-            ->with([
-                'log',
-            ])
+            ->whereUnique($field, $identifier)
+            ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
+            ->with(['log'])
             ->firstOrFail();
 
         if ($model->custom_landing) {

@@ -22,9 +22,8 @@ class QuestionPolicy extends Policy
     public function create(User $user, Quiz $quiz)
     {
         if (
-            $quiz->entity_type === 'lms_product_items' &&
-            $quiz->entity?->product &&
-            $this->hasAccessByFaculty($user, $quiz->entity->product)
+            $quiz->productItem?->product &&
+            $this->hasAccessByFaculty($user, $quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }
@@ -39,9 +38,8 @@ class QuestionPolicy extends Policy
     public function update(User $user, Quiz $quiz)
     {
         if (
-            $quiz->entity_type === 'lms_product_items' &&
-            $quiz->entity?->product &&
-            $this->hasAccessByFaculty($user, $quiz->entity->product)
+            $quiz->productItem?->product &&
+            $this->hasAccessByFaculty($user, $quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }
@@ -56,9 +54,8 @@ class QuestionPolicy extends Policy
     public function delete(User $user, Question $question)
     {
         if (
-            $question->quiz->entity_type === 'lms_product_items' &&
-            $question->quiz->entity?->product &&
-            $this->hasAccessByFaculty($user, $question->quiz->entity->product)
+            $question->quiz->productItem?->product &&
+            $this->hasAccessByFaculty($user, $question->quiz->productItem->product)
         ) {
             return AccessResponse::allow();
         }

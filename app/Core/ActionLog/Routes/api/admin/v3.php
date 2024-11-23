@@ -5,8 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('action-log')->name('action-log.')->middleware('auth:api')->group(function () {
     Route::get('/', [ActionLogController::class, 'index'])->name('index');
-    Route::get('/{id}', [ActionLogController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ActionLogController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [ActionLogController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ActionLogController::class, 'show'])->name('show');
     Route::patch('/{id}', [ActionLogController::class, 'signal'])->name('signal');
     Route::post('/', [ActionLogController::class, 'store'])->name('store');
     Route::put('/{id}', [ActionLogController::class, 'update'])->name('update');

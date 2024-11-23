@@ -17,7 +17,7 @@ class DescriptiveAnswer implements AnswerContract
 
     public function validate(Question $question, mixed $answer): bool
     {
-        $rawString = str_replace(array("\r", "\n", "\t", "&nbsp;"), ' ', stripcslashes(strip_tags($answer)));
+        $rawString = str_replace(array("\r", "\n", "\t", "&nbsp;"), ' ', stripcslashes(strip_tags($answer['text'])));
 
         $wordCount = str_word_count($rawString, 0, 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی');
 
@@ -33,14 +33,13 @@ class DescriptiveAnswer implements AnswerContract
 
     public function normalizeAnswer(mixed $answer): array
     {
-        return [$answer];
+        return [$answer['text']];
     }
 
     public function action(Answer $answer, mixed $data): void
     {
-        logger('DescriptiveAnswer action', [$data]);
         $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-            uniqueId: $data,
+            uniqueId: $data['unique_id'],
             entityId: $answer->id,
             entityType: $answer->getMorphClass(),
         ));

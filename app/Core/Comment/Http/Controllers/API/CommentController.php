@@ -71,9 +71,9 @@ class CommentController extends Controller
                 'entity_id'    => $createCommentValidator->get('entity_id'),
                 'entity_type'  => $createCommentValidator->get('entity_type'),
                 'meta'         => [
-                    'rate' => $createCommentValidator->get('rate'),
+                    'rate' => $createCommentValidator->get('rate')
                 ],
-                'parent_id' => $createCommentValidator->get('parent_id'),
+                'parent_id'    => $createCommentValidator->get('parent_id'),
             ]);
 
             event(new CommentCreated($comment, $author));

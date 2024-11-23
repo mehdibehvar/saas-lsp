@@ -12,22 +12,13 @@ class QuizFilter extends EntityFilter
 {
     public function __construct()
     {
-        $this->query = Quiz::query()->has('entity');
+        $this->query = Quiz::query()->has('productItem');
     }
 
     public function search(?string $searchKey): static
     {
         $this->query->when($searchKey, function (Builder $query) use ($searchKey) {
             $query->where('id', $searchKey);
-        });
-
-        return $this;
-    }
-
-    public function entityType(?string $entityType): static
-    {
-        $this->query->when($entityType, function (Builder $query) use ($entityType) {
-            $query->where('entity_type', $entityType);
         });
 
         return $this;
@@ -49,7 +40,7 @@ class QuizFilter extends EntityFilter
         }
 
         [$productType, $productId] = explode(',', $product);
-        $this->query->whereHasMorph('entity', ['lms_product_items'], function ($query) use ($productId) {
+        $this->query->whereHas('productItem', function ($query) use ($productId) {
             $query->where('product_id', $productId);
         });
 
@@ -68,7 +59,7 @@ class QuizFilter extends EntityFilter
         if (has_min_access(RoleLevel::Editor, 'quiz', $user)) {
             return $this;
         }
-        $this->query->whereHasMorph('entity', ['lms_product_items'], fn ($query) => $query
+        $this->query->whereHas('productItem', fn ($query) => $query
             ->whereHas('product', fn ($query) => $query
                 ->whereHas('userFaculty', fn ($query) => $query
                     ->where('users.id', $user->id)

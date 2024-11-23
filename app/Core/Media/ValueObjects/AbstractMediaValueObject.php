@@ -51,7 +51,7 @@ abstract class AbstractMediaValueObject implements MediaValueObjectContract
             'stream_id'       => $this->getStreamId(),
             'stream_service'  => $this->getStreamService(),
             'status'          => $this->getStatus()->value,
-            'original_name'   => $this->getOriginalName(),
+            'name'            => $this->getName(),
             'meta_data'       => $this->getMetaData()->toArray(),
         ];
 

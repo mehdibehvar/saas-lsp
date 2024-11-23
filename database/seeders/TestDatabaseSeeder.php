@@ -41,8 +41,8 @@ class TestDatabaseSeeder extends Seeder
         // *****
         // EVERYTHING SHOULD BE firstOrCreate
         // *****
-	// Artisan::call('module:persist-to-table');
-	//  Artisan::call('module:persist-to-table');
+        // Artisan::call('module:persist-to-table');
+        Artisan::call('module:persist-to-table');
         Artisan::call('module:init-roles');
 
         $this->call([
@@ -61,9 +61,9 @@ class TestDatabaseSeeder extends Seeder
             SeoSettingsSeeder::class,
             MonitoringSettingsSeeder::class,
             BPMSSettingsSeeder::class,
-//            CustomStatusTableSeeder::class,
-//            ThemesTableSeeder::class,
-//            IconSeeder::class,
+            //            CustomStatusTableSeeder::class,
+            //            ThemesTableSeeder::class,
+            //            IconSeeder::class,
         ]);
     }
 }

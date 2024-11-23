@@ -37,6 +37,7 @@ use App\Traits\CacheableModel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -99,6 +100,10 @@ class ProductItem extends BaseModel implements HasCoreMedia
         'reviews' => [
             'relatedEntity' => Review::class,
             'cast'          => 'array',
+        ],
+        'topic_count' => [
+            'relatedEntity' => Topic::class,
+            'cast'          => 'int',
         ],
     ];
 
@@ -253,7 +258,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
         if (!$this->isPublished()
             && (ProductItemType::Quiz === $this->type || ProductItemType::Kata === $this->type)
-            && !Quiz::query()->where('entity_id', $this->id)->where('entity_type', $this->getMorphClass())->has('questions')->exists()
+            && !Quiz::query()->where('product_item_id', $this->id)->has('questions')->exists()
         ) {
             throw ProductItemApplicationException::canNotPublishQuizWithNoQuestion();
         }
@@ -540,6 +545,16 @@ class ProductItem extends BaseModel implements HasCoreMedia
             ->whereNotNull('published_at')
             ->orderBy('order')
         ;
+    }
+
+    public function quiz(): HasOne
+    {
+        return $this->hasOne(Quiz::class);
+    }
+
+    public function questions(): HasManyThrough
+    {
+        return $this->hasManyThrough(Question::class, Quiz::class);
     }
 
     public function getModuleName(): string

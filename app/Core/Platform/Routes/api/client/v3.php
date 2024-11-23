@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('setting')->name('setting.')->group(function () {
     Route::get('/', [SettingController::class, 'index'])->name('index');
-    Route::get('/{id}', [SettingController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [SettingController::class, 'show'])->name('show');
     // Route::patch('/{id}', [SettingController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
 

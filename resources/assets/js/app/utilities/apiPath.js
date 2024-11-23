@@ -12,7 +12,7 @@ export const authApi = {
 };
 export const publicApi = {
   GETCITIES: route('core.location.city.getForSelect'),
-  GETTASKSNUMBER: route('core.bpms.api.admin.v3.workflow-export.count'),
+  GETTASKSNUMBER: route('core.bpms.api.admin.v3.manual-bulk-action.count'),
 };
 export const uploadApi = (apiName, parameters) => {
   return route(apiName, parameters);

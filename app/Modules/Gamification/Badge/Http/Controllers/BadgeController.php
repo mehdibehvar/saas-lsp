@@ -20,6 +20,8 @@ namespace App\Modules\Gamification\Badge\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Gamification\Badge\Entities\Badge;
 use App\Modules\Gamification\Badge\Http\Filters\BadgeFilter;
 use App\Modules\Gamification\Badge\Validators\BadgeValidator;
@@ -28,6 +30,12 @@ use Illuminate\Http\Request;
 
 class BadgeController
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+    }
+
     public function list(Request $request)
     {
         $badges = (new BadgeFilter())
@@ -64,7 +72,7 @@ class BadgeController
         $validator = BadgeValidator::validateOrFail($request->all());
         $data      = $validator->only([
             'name_fa', 'name_en', 'badge_group',
-            'order_in_group', 'is_active', 'icon_url',
+            'order_in_group', 'is_active', 'unique_id',
             'payload', 'assignment_conditions',
         ]);
 
@@ -76,15 +84,22 @@ class BadgeController
         $badge->payload               = $data['payload']               ?? null;
         $badge->assignment_conditions = $data['assignment_conditions'] ?? null;
 
-        $badge->icon_url = '';
-        if (isset($data['icon_url'])) {
-            $fileData        = json_decode($data['icon_url'], true);
-            $attachment      = Attachment::createOrUpdate($fileData, $data['name_en']);
-            $badge->icon_url = storage_url($attachment->url);
-        }
+//        $badge->icon_url = '';
+//        if (isset($data['icon_url'])) {
+//            $fileData        = json_decode($data['icon_url'], true);
+//            $attachment      = Attachment::createOrUpdate($fileData, $data['name_en']);
+//            $badge->icon_url = storage_url($attachment->url);
+//        }
 
         $badge->save();
-        isset($attachment) && $badge->attachments()->save($attachment);
+        if (isset($data['unique_id']) && $data['unique_id']) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                $data['unique_id'],
+                $badge->id,
+                $badge->getMorphClass()
+            ));
+        }
+//        isset($attachment) && $badge->attachments()->save($attachment);
 
         return JsonResponse::success(
             'نشان با موفقیت ذخیره شد',
@@ -105,7 +120,8 @@ class BadgeController
     private function getUnites(): array
     {
         return Unit::query()
-            ->select(['id', 'name_fa', 'icon_url', 'name_fa'])->get()->toArray()
+            ->with('media')
+            ->select(['id', 'name_fa', 'name_fa'])->get()->toArray()
         ;
     }
 }

@@ -1,5 +1,6 @@
 import { get } from './httpClient/httpClient';
 import { authApi } from './apiPath';
+import { checkLogin } from './check-login';
 export function deleteTokenCookies() {
   // Get all cookies
   var cookies = document.cookie.split(';');
@@ -37,6 +38,7 @@ $(function () {
           const response = await get(authApi.LOGOUT);
           if (response.status) {
             deleteTokenCookies();
+            checkLogin.setIsLogin(false);
             window.location.href = '/login';
           } else if (response.response.status === 403) {
             deleteTokenCookies();

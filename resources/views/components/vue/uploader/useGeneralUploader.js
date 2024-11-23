@@ -5,6 +5,7 @@ import { get } from '@assets/js/app/utilities/httpClient/httpClient';
 import { useToast } from 'vue-toastification';
 import { uploadApi } from '../../../../assets/js/app/utilities/apiPath';
 import { messages } from '../../../../assets/js/app/utilities/static-messages';
+import { useUploaderConfigStore } from '../../../../assets/js/app/vuejs/stores/uploaderStore';
 export default function useGeneralUploader(
   entityType,
   entityId,
@@ -19,6 +20,7 @@ export default function useGeneralUploader(
   const vtoast = useToast();
   const params = ref({});
   const fileSizes = ref({});
+  const { allowedConfigs } = useUploaderConfigStore();
   const isImage = (file) => {
     return file.type.startsWith('image');
   };
@@ -74,25 +76,6 @@ export default function useGeneralUploader(
     validation.value = uploaderConfig.value.mime_types[collectionName];
   };
 
-  const getUploaderConfig = async () => {
-    try {
-      const response = await get(
-        uploadApi('core.media.api.admin.v3.media.allowed_configs'),
-      );
-      if (response.status) {
-        uploaderConfig.value = response.result;
-        fileSizes.value = uploaderConfig.value.file_sizes;
-        if (collectionName) {
-          setValidation(collectionName);
-        }
-      } else {
-        vtoast.error(messages.SOMETHING_WENT_WRONG);
-      }
-      return response;
-    } catch (error) {
-      console.log(error);
-    }
-  };
   const checkFileSize = (maxFileSize, fileSize) => {
     if (maxFileSize && fileSize > maxFileSize) {
       vtoast.error(`فایل باید حداکثر ${maxFileSize}MB باشد`);
@@ -106,10 +89,18 @@ export default function useGeneralUploader(
         vtoast.error(error.message);
       });
 
-    vtoast.error(
-      res.message? res.message : messages.SOMETHING_WENT_WRONG,
-    );
+    vtoast.error(res.message ? res.message : messages.SOMETHING_WENT_WRONG);
   };
+  const setUploaderConfig = () => {
+    if (allowedConfigs) {
+      uploaderConfig.value = allowedConfigs;
+      fileSizes.value = uploaderConfig.value.file_sizes;
+      if (collectionName) {
+        setValidation(collectionName);
+      }
+    }
+  };
+  setUploaderConfig();
   return {
     currentItemsId,
     previewUrl,
@@ -119,10 +110,9 @@ export default function useGeneralUploader(
     fileSizes,
     checkIsInCurrent,
     setPreviewUrl,
-    getUploaderConfig,
     setValidation,
     fetchUploadedFile,
     checkFileSize,
-    toastResponseMsg
+    toastResponseMsg,
   };
 }

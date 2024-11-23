@@ -19,7 +19,6 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Services\EntitiesMapService;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
 
 class RegisterTaskPaymentInfoTest extends TestCase

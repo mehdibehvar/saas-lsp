@@ -72,9 +72,9 @@ class MediaLibraryValueObject extends AbstractMediaValueObject
         return MediaStatusEnum::from($this->getMedia()->status);
     }
 
-    public function getOriginalName(): ?string
+    public function getName(): ?string
     {
-        return $this->getMedia()->original_name;
+        return $this->getMedia()->name_with_extension;
     }
 
     public function getCollectionName(): string

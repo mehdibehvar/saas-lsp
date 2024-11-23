@@ -24,7 +24,7 @@ class WorkflowDistributionPlan
 {
     public static function isValid(Workflow $workflow): bool
     {
-        $plan = $workflow->distribution_plan;
+        $plan = $workflow->distribution_plan ?? [];
 
         if (!self::existsRequires($plan)) {
             return false;
@@ -45,8 +45,9 @@ class WorkflowDistributionPlan
 
     public static function isManual(array|Workflow $plan): bool
     {
-        $plan = \is_array($plan) ? $plan : $plan->distribution_plan;
+        $plan = \is_array($plan) ? $plan : ($plan->distribution_plan ?? []);
 
-        return $plan['owner_selector'] === OwnerSelectorMap::Manual->value;
+        return isset($plan['owner_selector'])
+            && $plan['owner_selector'] === OwnerSelectorMap::Manual->value;
     }
 }

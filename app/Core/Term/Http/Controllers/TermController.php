@@ -50,17 +50,18 @@ class TermController extends Controller
         if (!$request->has('type') || ('tag' !== $request->get('type') && !$request->has('module'))) {
             abort(401);
         }
-
+        $type   = $request->get('type');
         $module = $request->get('type') === TermType::Tag->value ? '' : $request->get('module');
 
         $terms = (new TermFilter())
             ->select(['id', 'name_en', 'name_fa', 'type', 'content', 'module', 'is_featured', 'parent_id', 'slug', 'cache'])
             ->search($request->get('s'))
-            ->byType($request->get('type'))
-            ->with(['terms'])
+            ->byType($type)
+            ->where('parent_id', '=', null)
+            ->with(['children'])
             ->byModule($module)
             ->latest()
-            ->get()
+            ->paginate()
         ;
 
         foreach ($terms as $term) {
@@ -168,5 +169,28 @@ class TermController extends Controller
             $this->children[] = $child->id;
             $this->findAllChildren($child->id);
         }
+    }
+
+    /**
+     * Get terms for select input.
+     */
+    public function getForSelect(Request $request)
+    {
+        $searchKey = $request->get('s');
+        $type      = $request->get('type');
+        $module    = $request->get('type') === TermType::Tag->value ? '' : $request->get('module');
+
+        $data = (new TermFilter())
+            ->search($searchKey)
+            ->byType($type)
+            ->isParent()
+            ->byModule($module)
+            ->select(['id as key', 'name_fa as value'])
+            ->latest()
+            ->paginate()
+            ->toArray()
+        ;
+
+        return JsonResponse::success('', compact('data'));
     }
 }

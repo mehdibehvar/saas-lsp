@@ -20,6 +20,8 @@ namespace App\Modules\Organization\Http\Controllers;
 use App\Core\Attachment\Entities\Attachment;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
+use App\Core\Media\DTOs\AssignMediaToModelDTO;
+use App\Core\Media\Services\Contracts\MediaService;
 use App\Modules\Organization\Entities\Organization;
 use App\Modules\Organization\Entities\OrganizationResource;
 use App\Modules\Organization\Enums\OrganizationSize;
@@ -32,6 +34,12 @@ use Illuminate\Routing\Controller;
 
 class OrganizationController extends Controller
 {
+    public function __construct(
+        private readonly MediaService $mediaService
+    )
+    {
+    }
+
     public function list(Request $request)
     {
         $organizations = (new OrganizationFilter())
@@ -82,7 +90,7 @@ class OrganizationController extends Controller
         $data      = $validator->only([
             'parent_id', 'max_discount_percent', 'slug',
             'name_en', 'name_fa', 'size', 'type',
-            'description', 'supervisors_id',
+            'description', 'supervisors_id', 'unique_id',
         ]);
 
         $organization->owner_id             = auth()->id();
@@ -98,14 +106,12 @@ class OrganizationController extends Controller
         $organization->payload              = null;
         $organization->save();
 
-        $fileData = json_decode($validator->get('logo_url'), true);
-        $image    = Attachment::createOrUpdate($fileData, $organization->name_fa);
-        if ($image) {
-            $organization->logo_url = $image->url ?? null;
-            $organization->save();
-
-            $organization->attachments()->delete();
-            $organization->attachments()->sync($image);
+        if (isset($data['unique_id']) && $data['unique_id']) {
+            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
+                $data['unique_id'],
+                $organization->id,
+                $organization->getMorphClass()
+            ));
         }
 
         return JsonResponse::success('سازمان با موفقیت ذخیره شد.');

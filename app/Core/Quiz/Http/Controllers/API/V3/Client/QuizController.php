@@ -22,11 +22,13 @@ class QuizController extends BaseClientAPIController
         parent::__construct($repository, $transformer);
     }
 
-    public function show(int|string $itemId, Request $request): JsonResponse
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
-        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+        $this->repository->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition());
 
-        $model = $this->repository->firstOrFail();
+        $model = $this->repository
+            ->whereUnique($field, $identifier)
+            ->firstOrFail();
 
         if (! $this->quizAccessService->access($model, Auth::user())) {
             return $this->response->forbidden('شما دسترسی لازم به این آزمون را ندارید.');

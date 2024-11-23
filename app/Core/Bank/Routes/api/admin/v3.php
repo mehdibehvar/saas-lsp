@@ -6,8 +6,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('bank-account')->name('bank-account.')->middleware('auth:api')->group(function () {
     Route::get('/', [BankAccountController::class, 'index'])->name('index');
-    Route::get('/{id}', [BankAccountController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [BankAccountController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [BankAccountController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [BankAccountController::class, 'show'])->name('show');
     Route::patch('/{id}', [BankAccountController::class, 'signal'])->name('signal');
     Route::post('/', [BankAccountController::class, 'store'])->name('store');
     Route::put('/{id}', [BankAccountController::class, 'update'])->name('update');
@@ -15,8 +15,8 @@ Route::prefix('bank-account')->name('bank-account.')->middleware('auth:api')->gr
 });
 Route::prefix('bank')->name('bank.')->middleware('auth:api')->group(function () {
     Route::get('/', [BankController::class, 'index'])->name('index');
-    Route::get('/{id}', [BankController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [BankController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [BankController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [BankController::class, 'show'])->name('show');
     Route::patch('/{id}', [BankController::class, 'signal'])->name('signal');
     Route::post('/', [BankController::class, 'store'])->name('store');
     Route::put('/{id}', [BankController::class, 'update'])->name('update');

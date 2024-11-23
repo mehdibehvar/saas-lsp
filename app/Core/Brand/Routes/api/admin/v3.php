@@ -21,8 +21,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('brand')->name('brand.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [BrandController::class, 'index'])->name('index');
-    Route::get('/{id}', [BrandController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [BrandController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [BrandController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [BrandController::class, 'show'])->name('show');
     Route::patch('/{id}', [BrandController::class, 'signal'])->name('signal');
     Route::post('/', [BrandController::class, 'store'])->name('store');
     Route::put('/{id}', [BrandController::class, 'update'])->name('update');
@@ -31,8 +31,8 @@ Route::prefix('brand')->name('brand.')->middleware('auth:api')->group(static fun
 });
 Route::prefix('brand-contact-info')->name('brand-contact-info.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [BrandContactInfoController::class, 'index'])->name('index');
-    Route::get('/{id}', [BrandContactInfoController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [BrandContactInfoController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [BrandContactInfoController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [BrandContactInfoController::class, 'show'])->name('show');
     Route::patch('/{id}', [BrandContactInfoController::class, 'signal'])->name('signal');
     Route::post('/', [BrandContactInfoController::class, 'store'])->name('store');
     Route::put('/{id}', [BrandContactInfoController::class, 'update'])->name('update');

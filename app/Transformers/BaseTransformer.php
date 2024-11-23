@@ -17,10 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Transformers;
 
-use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\Paginator;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -65,6 +66,8 @@ class BaseTransformer extends TransformerAbstract
     protected array $hiddenFieldsInTransformOne = [];
 
     protected array $pushedData = [];
+
+    protected bool $isTransformMany = false;
 
     private Manager $manager;
 
@@ -178,7 +181,8 @@ class BaseTransformer extends TransformerAbstract
 
     public function transformMany($model, ?string $resourceKey = null): Scope
     {
-        $resource = $this->collection($model, $this, $this->getResourceKey($model, $resourceKey));
+        $resource              = $this->collection($model, $this, $this->getResourceKey($model, $resourceKey));
+        $this->isTransformMany = true;
 
         return $this->manager->createData($resource);
     }
@@ -242,7 +246,7 @@ class BaseTransformer extends TransformerAbstract
 
     protected function collection($data, $transformer, ?string $resourceKey = null): Collection
     {
-        if ($data instanceof Paginator) {
+        if ($data instanceof LengthAwarePaginator) {
             $resource = $this->collection($data->getCollection(), $transformer, $resourceKey);
 
             return $resource->setPaginator(new IlluminatePaginatorAdapter($data));
@@ -258,20 +262,21 @@ class BaseTransformer extends TransformerAbstract
     protected function transformField($model, string $name)
     {
         $fieldData = $model->{$name};
+
         if (isset($this->fieldsTransformer[$name])) {
-            return (new $this->fieldsTransformer[$name]($this->request))->transformOne($fieldData);
+            return (new $this->fieldsTransformer[$name]($this->request))->withTransformType($this->isTransformMany)->transformOne($fieldData);
         }
         if (isset($this->defaultTransformer[$name])) {
-            return (new $this->defaultTransformer[$name]($this->request))->transformOne($fieldData);
+            return (new $this->defaultTransformer[$name]($this->request))->withTransformType($this->isTransformMany)->transformOne($fieldData);
         }
         if (isset($this->defaultTypeTransformer[\gettype($model->{$name})])) {
-            return (new $this->defaultTypeTransformer[\gettype($model->{$name})]($this->request))->transformOne($fieldData);
+            return (new $this->defaultTypeTransformer[\gettype($model->{$name})]($this->request))->withTransformType($this->isTransformMany)->transformOne($fieldData);
         }
         if (\is_object($model->{$name}) && isset($this->defaultTypeTransformer[\get_class($model->{$name})])) {
-            return (new $this->defaultTypeTransformer[\get_class($model->{$name})]($this->request))->transformOne($fieldData);
+            return (new $this->defaultTypeTransformer[\get_class($model->{$name})]($this->request))->withTransformType($this->isTransformMany)->transformOne($fieldData);
         }
         if ($model->hasCast($name) && str_contains($model->getCasts()[$name], 'Enum')) {
-            return (new EnumTransformer($this->request))->transformOne($fieldData);
+            return (new EnumTransformer($this->request))->withTransformType($this->isTransformMany)->transformOne($fieldData);
         }
 
         return $fieldData;
@@ -304,5 +309,12 @@ class BaseTransformer extends TransformerAbstract
         }
 
         return $data;
+    }
+
+    private function withTransformType(bool $isMany): self
+    {
+        $this->isTransformMany = $isMany;
+
+        return $this;
     }
 }

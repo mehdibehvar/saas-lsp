@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('conversation')->name('conversation.')->middleware('auth:api')->group(function () {
     Route::get('/', [ConversationController::class, 'index'])->name('index');
-    Route::get('/{id}', [ConversationController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ConversationController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [ConversationController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ConversationController::class, 'show'])->name('show');
     Route::patch('/{id}', [ConversationController::class, 'signal'])->name('signal');
     Route::post('/', [ConversationController::class, 'store'])->name('store');
     Route::put('/{id}', [ConversationController::class, 'update'])->name('update');
@@ -16,8 +16,8 @@ Route::prefix('conversation')->name('conversation.')->middleware('auth:api')->gr
 });
 Route::prefix('conversation-user')->name('conversation-user.')->middleware('auth:api')->group(function () {
     Route::get('/', [ConversationUserController::class, 'index'])->name('index');
-    Route::get('/{id}', [ConversationUserController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ConversationUserController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [ConversationUserController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ConversationUserController::class, 'show'])->name('show');
     Route::patch('/{id}', [ConversationUserController::class, 'signal'])->name('signal');
     Route::post('/', [ConversationUserController::class, 'store'])->name('store');
     Route::put('/{id}', [ConversationUserController::class, 'update'])->name('update');
@@ -25,8 +25,8 @@ Route::prefix('conversation-user')->name('conversation-user.')->middleware('auth
 });
 Route::prefix('conversation-user-pivot')->name('conversation-user-pivot.')->middleware('auth:api')->group(function () {
     Route::get('/', [ConversationUserPivotController::class, 'index'])->name('index');
-    Route::get('/{id}', [ConversationUserPivotController::class, 'show'])->name('show');
-    Route::get('/key-val-list/{filed}', [ConversationUserPivotController::class, 'keyValList'])->name('keyValList');
+    Route::get('/key-val-list/{field}', [ConversationUserPivotController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [ConversationUserPivotController::class, 'show'])->name('show');
     Route::patch('/{id}', [ConversationUserPivotController::class, 'signal'])->name('signal');
     Route::post('/', [ConversationUserPivotController::class, 'store'])->name('store');
     Route::put('/{id}', [ConversationUserPivotController::class, 'update'])->name('update');

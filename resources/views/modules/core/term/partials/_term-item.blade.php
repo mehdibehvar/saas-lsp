@@ -1,6 +1,7 @@
 <div class="nestable">
     <div class="list-row sm grid">
-        <div class="content {{ $term->terms->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
+        @php $hasChildren = $term->children->count() > 0 ?? false @endphp
+        <div class="content {{ $term->children->count() > 0 ? 'nestable-collapse-toggle' : '' }}">
             <div class="scrollable">
                 <div class="list-col md d-flex">
                     <div class="title fw-700">
@@ -28,7 +29,7 @@
                     </div>
                 @endif
             </div>
-            @if($term->terms->count() > 0)
+            @if($hasChildren)
                 <button class="row-icon btn-circle sm si-arrow-bottom-circle" data-tooltip="فرزندها"></button>
             @endif
             <div class="d-flex align-items-center">
@@ -56,9 +57,12 @@
             </div>
         </div>
     </div>
-    @if($terms->where('parent_id', $term->id)->count() > 0)
-        @foreach($terms->where('parent_id', $term->id) as $child)
-            @relativeInclude('_term-item', ['term' => $child])
+    @if($hasChildren)
+        @php
+            $parent = ['id' =>$term->id, 'name_fa' =>$term->name_fa ]
+        @endphp
+        @foreach($term->children as $child)
+            @relativeInclude('_term-item', ['term' => $child, 'parent' => $parent])
         @endforeach
     @endif
 </div>

@@ -4,32 +4,38 @@ import { endLoading, startLoading } from './loading.js';
 import { toastErrorMessages } from './v3-errorHandler.js';
 
 $(function () {
-  const updateTarget = $('.update-target');
-  const targetParent = updateTarget.parent();
-  const updateTasksNumber = async (url, method) => {
-    const formPayload = document.querySelector('.update-live-form');
+  const updateTasksNumber = async (tag, url, method) => {
+    const tagCount = tag.querySelector('.tasks-number')
+    const tagParent = tagCount.parentElement
 
-    const json = formDataToJson(formPayload);
+    const json = formDataToJson(tag);
 
-    startLoading(targetParent, 'spinner-right');
-    updateTarget.hide();
+    tag.querySelector('button').disabled = false
+    startLoading(tagParent, 'spinner-right');
+    tagCount.style.display = 'none';
     const response = await request(method, url, json);
     if (response.status === true || response.success || response.status === 200) {
-      endLoading(targetParent, 'spinner-right');
-      updateTarget.show();
-      $('.tasks-number').text(response.data.result.count);
+      endLoading(tagParent, 'spinner-right');
+      tagCount.style.display = 'inline-block';
+      tagCount.textContent = response.data.result.count
+      if (response.data.result.count === 0) {
+        tag.querySelector('button').disabled = true
+      }
     } else {
-      endLoading(targetParent, 'spinner-right');
-      updateTarget.show();
+      endLoading(tagParent, 'spinner-right');
+      tagCount.style.display = 'inline-block';
       toastErrorMessages(response);
     }
   };
-  const triggerUpdate = () => {
-    updateTasksNumber(publicApi.GETTASKSNUMBER, 'post');
+  const triggerUpdate = (element) => {
+    updateTasksNumber(element.closest('form'), publicApi.GETTASKSNUMBER, 'post');
   };
+  $('.update-live-form button').prop('disabled', true)
   $(
-    '.update-live-form input:not([exculde="true"]), .update-live-form select:not([exculde="true"])',
-  ).on('change', triggerUpdate);
+    '.update-live-form input:not([exclude="true"]), .update-live-form select:not([exclude="true"])',
+  ).on('change', function (event) {
+    triggerUpdate(event.target);
+  });
 
   const observeGDateChange = (element) => {
     const observer = new MutationObserver((mutations) => {
@@ -38,7 +44,7 @@ $(function () {
           mutation.type === 'attributes' &&
           mutation.attributeName === 'data-gdate'
         ) {
-          triggerUpdate();
+          triggerUpdate(element);
         }
       });
     });

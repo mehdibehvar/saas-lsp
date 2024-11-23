@@ -27,7 +27,7 @@ class WorkflowPolicy extends Policy
 {
     protected string $module = 'bpms';
 
-    public function canImportTasks(User $user, Workflow $workflow)
+    public function canImportTasks(User $user, Workflow $workflow): AccessResponse
     {
         return $user->id === $workflow->workflow_manager
             || \in_array($user->id, $workflow->authorizedImporters->pluck('id')->toArray(), true)
@@ -35,20 +35,20 @@ class WorkflowPolicy extends Policy
             ? AccessResponse::allow() : AccessResponse::deny(parent::forbiddenMessage);
     }
 
-    public function distributionTasks(User $user, Workflow $workflow)
+    public function distributionTasks(User $user, Workflow $workflow): AccessResponse
     {
         return \in_array($user->id, $workflow->distributionManagers->pluck('id')->toArray(), true)
             || $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager'])
             ? AccessResponse::allow() : AccessResponse::deny(parent::forbiddenMessage);
     }
 
+    public function manualBulkAction(User $user, Workflow $workflow): bool
+    {
+        return $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager']);
+    }
+
     protected function isOwner(User $user, BaseModelContract $entity): bool
     {
         return $entity->workflow_manager === $user->id;
-    }
-
-    public function workflowExport(User $user, Workflow $workflow): bool
-    {
-        return $user->hasPosition(['platform_owner', 'sales_manager', 'bpms_manager']);
     }
 }

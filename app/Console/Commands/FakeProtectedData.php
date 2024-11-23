@@ -9,20 +9,32 @@ use Faker\Generator;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Symfony\Component\Console\Command\Command as CommandAlias;
 
 class FakeProtectedData extends Command
 {
+    const USER_PASSWORD = '123456qwert';
+
     protected $signature = 'fake:protected';
 
     protected $description = 'Command description';
 
     private Generator $fakerFa;
 
-    private array $tableUniques = [];
+    private array $tableUniqueColumns = [];
+
+    private array $generatedUniqueData = [];
+
+    private array $dataMapper = [];
+
+    private array $currentTableProtectedColumns = [];
+
+    private array $currentTableCastColumns = [];
 
     private array $nameMapper = [
         'full_name'    => 'name',
@@ -57,94 +69,116 @@ class FakeProtectedData extends Command
         'picture_uri'  => 'imageUrl',
     ];
 
-    private array $dataMapper = [];
-
-    public function handle()
+    public function handle(): int
     {
+        ini_set('max_execution_time', 2400);
         $this->fakerFa = Factory::create('fa_IR');
+
         $dangerousFields = $this->getDangerousFields();
-        $this->processEntities($dangerousFields);
+        $entities = FetchEntitiesMapService::handle(['App']);
+
+        foreach ($entities as $entity) {
+            $this->processEntity($entity, $dangerousFields);
+        }
+
         $this->call('db:seed', ['--class' => UsersSeeder::class]);
 
         return CommandAlias::SUCCESS;
     }
 
-    private function processEntities(array $dangerousFields)
-    {
-        $entities = FetchEntitiesMapService::handle(['App']);
-        foreach ($entities as $entity) {
-            $this->processEntity($entity, $dangerousFields);
-        }
-    }
-
-    private function processEntity(array $entity, array $dangerousFields)
+    private function processEntity(
+        array $entity,
+        array $dangerousFields
+    ): void
     {
         $table = $entity['table_name'];
         $this->info("Checking table: $table");
 
+        /** @var Model $model */
         $model = resolve($entity['namespace']);
-        $protectedFields = $this->mergeProtectedAndDangerousFields($model, $table, $dangerousFields);
-
-        if (! empty($protectedFields)) {
-            $this->warn("Protected fields: ".implode(', ', $protectedFields));
-            $this->processModels($model, $table, $protectedFields);
-        }
-    }
-
-    private function processModels($model, string $table, array $protectedFields)
-    {
-        $tableUniques = $this->getUniqueFields($table);
-        $model->chunkById(
-            100,
-            function ($models) use ($tableUniques, $table, $protectedFields) {
-                foreach ($models as $data) {
-                    try {
-                        $this->processModelFields($data, $table, $tableUniques, $protectedFields);
-                        $data->save();
-                    } catch (\Throwable $exception) {
-                        Log::error($exception->getMessage(), compact('exception'));
-
-                        continue;
-                    }
-                }
-            }
+        $this->currentTableProtectedColumns = $this->mergeProtectedAndDangerousFields(
+            $model,
+            $table,
+            $dangerousFields
         );
-    }
+        $this->currentTableCastColumns = $model->getCasts();
 
-    private function processModelFields($data, string $table, array $tableUniques, array $protectedFields)
-    {
-        foreach ($protectedFields as $field) {
-            $before = $data->$field;
-            $data->$field = $this->fakeFieldData($table, $tableUniques, $field, $before);
-            if ($this->isShortString($before)) {
-                $this->dataMapper[$before] = $data->$field;
-            }
+        if (! empty($this->currentTableProtectedColumns)) {
+            $this->warn("Protected fields: ".implode(', ', $this->currentTableProtectedColumns));
+            $this->processModelEntities($model, $table);
         }
     }
 
-    private function fakeFieldData(string $table, array $tableUniques, string $field, $value)
+    private function processModelEntities(Model $model, string $table): void {
+        $tableUniques = $this->getUniqueFields($table);
+        $model
+            ->select(array_merge(['id'], $this->currentTableProtectedColumns))
+            ->chunkById(
+                100,
+                function ($models) use ($tableUniques, $table) {
+                    $this->generatedUniqueData = [];
+                    $this->fakeEntities($models, $table, $tableUniques);
+                    echo "-";
+                }
+            );
+        $this->info('');
+        $totalCount = DB::table($table)->count();
+        $this->info("{$totalCount} records in the {$table} table were updated!");
+    }
+
+    private function fakeFieldData(
+        string $table,
+        array  $tableUniques,
+        string $field,
+        mixed $value
+    ): mixed
     {
-        if (is_null($value)) {
+        if (0 === $value) {
+            return 0;
+        }
+
+        if (null === $value) {
             return null;
         }
 
+        if ('[]' === $value) {
+            return '[]';
+        }
+
+        if (empty($value)) {
+            return '';
+        }
+
         if (is_array($value)) {
-            return $this->fakeArrayData($table, $tableUniques, $field, $value);
+            return $this->fakeArrayData($table, $tableUniques, $value);
         }
 
         return $this->generateFakeData($table, $tableUniques, $field, $value);
     }
 
-    private function fakeArrayData(string $table, array $tableUniques, string $field, array $value)
-    {
+    private function fakeArrayData(
+        string $table,
+        array  $tableUniques,
+        array  $value
+    ): array {
         foreach ($value as $subField => $subValue) {
-            $value[$subField] = $this->fakeFieldData($table, $tableUniques, $subField, $subValue);
+            $value[$subField] = $this->fakeFieldData(
+                table: $table,
+                tableUniques: $tableUniques,
+                field: $subField,
+                value: $subValue
+            );
         }
 
         return $value;
     }
 
-    private function generateFakeData(string $table, array $tableUniques, string $field, $value)
+    private function generateFakeData(
+        string $table,
+        array  $tableUniques,
+        string $field,
+        mixed $value
+    ): mixed
     {
         $isUnique = in_array($field, $tableUniques);
         if (! $isUnique && isset($this->dataMapper[$value])) {
@@ -152,13 +186,26 @@ class FakeProtectedData extends Command
         }
 
         $fakerMethod = $this->determineFakerMethod($field, $value);
-        if ($fakerMethod) {
-            return $isUnique
-                ? $this->getUniqueData($table, $field, $value, $fakerMethod)
-                : $this->fakerFa->$fakerMethod();
+        if (null === $fakerMethod) {
+            return $this->fallbackFakeData($value);
         }
 
-        return $this->fallbackFakeData($value);
+        if ($isUnique) {
+            return $this->getUniqueData(
+                table      : $table,
+                field      : $field,
+                value      : $value,
+                fakerMethod: $fakerMethod
+            );
+        }
+
+        if ($field === 'password' && $table === 'users') {
+            return Hash::make(self::USER_PASSWORD);
+        }
+
+        return $fakerMethod === 'shuffleString'
+            ? $this->fakerFa->$fakerMethod($value)
+            : $this->fakerFa->$fakerMethod();
     }
 
     private function determineFakerMethod(string $field, $value): ?string
@@ -166,7 +213,7 @@ class FakeProtectedData extends Command
         return $this->nameMapper[$field] ?? $this->inferFakerMethodFromField($field, $value);
     }
 
-    private function inferFakerMethodFromField(string $field, $value): ?string
+    private function inferFakerMethodFromField(string $field, mixed $value): ?string
     {
         $camel = Str::camel($field);
         $type = gettype($value);
@@ -177,7 +224,7 @@ class FakeProtectedData extends Command
             $this->fakerHasMethod($camel) => $camel,
             $this->isUrl($field) => 'url',
             $this->isImage($field) => 'imageUrl',
-            $this->isMobile($field) => 'phoneNumber',
+            $this->isMobile($field) => 'mobileNumber',
             $this->isEmail($field) => 'email',
             $this->isName($field) => 'name',
             $this->isDateTime($field) => 'dateTime',
@@ -187,7 +234,7 @@ class FakeProtectedData extends Command
         };
     }
 
-    private function fallbackFakeData(mixed $value)
+    private function fallbackFakeData(mixed $value): mixed
     {
         if (! is_numeric($value) && strtotime($value) !== false) {
             if (strtotime($value) > 0) {
@@ -198,7 +245,7 @@ class FakeProtectedData extends Command
         }
 
         return match (gettype($value)) {
-            'string' => $this->fakerFa->text(),
+            'string' => $this->fakerFa->text(24),
             default => $this->fakerFa->shuffleString((string) $value),
         };
     }
@@ -265,11 +312,11 @@ class FakeProtectedData extends Command
 
     private function getUniqueFields(string $table): array
     {
-        if (! isset($this->tableUniques[$table])) {
-            $this->tableUniques[$table] = $this->fetchUniqueFields($table);
+        if (! isset($this->tableUniqueColumns[$table])) {
+            $this->tableUniqueColumns[$table] = $this->fetchUniqueFields($table);
         }
 
-        return $this->tableUniques[$table];
+        return $this->tableUniqueColumns[$table];
     }
 
     private function getDangerousFieldsQuery(): string
@@ -324,15 +371,123 @@ class FakeProtectedData extends Command
         mixed $value,
         string $fakerMethod
     ): mixed {
+        $i = 0;
+
         do {
-            if ($fakerMethod === 'shuffleString') {
-                $newData = Str::random();
-                continue;
+            $newData = $fakerMethod === 'shuffleString'
+                ? $this->fakerFa->$fakerMethod($value)
+                : $this->fakerFa->$fakerMethod();
+            if ($i > 3) {
+                if (is_numeric($newData)) {
+                    $newData .= random_int(100, 100000);
+                } else {
+                    $str = Str::random(3);
+                    $newData = "$str{$newData}";
+                }
             }
-            $newData = $this->fakerFa->$fakerMethod();
-        } while ($newData === $value || DB::table($table)->where($field, $newData)->exists());
+            ++$i;
+        } while (
+            $newData === $value
+            || in_array($newData, ($this->generatedUniqueData[$field] ?? []))
+            || DB::table($table)->where($field, '=', $newData)->exists()
+        );
+
+        $this->generatedUniqueData[$field][] = $newData;
 
         return $newData;
+    }
+
+    private function fakeEntities(
+        Collection|array $models,
+        string $table,
+        array $tableUniques
+    ): void
+    {
+        $needToUpdateData = [];
+        foreach ($models as $entity) {
+            $newData = $this->fakeEntity(
+                $entity->makeVisible($this->currentTableProtectedColumns)->toArray(),
+                $table,
+                $tableUniques,
+            );
+            if (empty($newData)) {
+                return;
+            }
+            $needToUpdateData[] = $newData;
+        }
+        if (! empty($needToUpdateData)) {
+            try {
+                $this->bulkUpdate($needToUpdateData, $table);
+            }catch (\Throwable $exception) {
+                Log::error($exception->getMessage(), compact('exception'));
+            }
+        }
+    }
+
+    private function fakeEntity(
+        array  $entity,
+        string $table,
+        array  $tableUniques,
+    ): array
+    {
+        $newData = [];
+        foreach ($entity as $field => $before) {
+
+            if ('id' === $field) {
+                $newData['id'] = $before;
+                continue;
+            }
+
+            $newValue = $this->fakeFieldData(
+                table       : $table,
+                tableUniques: $tableUniques,
+                field       : $field,
+                value       : $before
+            );
+
+            $newData[$field] = $this->normalizeValue($newValue, $field);
+
+            if ($this->isShortString($before)) {
+                $this->dataMapper[$before] = $newData[$field];
+            }
+        }
+
+        return $newData;
+    }
+
+    private function bulkUpdate(
+        array  $newData,
+        string $tableName,
+    ): void {
+        $ids = implode(',', array_column($newData, 'id'));
+
+        $cases = [];
+        foreach ($newData as $row) {
+            foreach ($this->currentTableProtectedColumns as $field) {
+                $value = $row[$field] ?? null;
+
+                if (null !== $value) {
+                    $cases[$field][] = "WHEN id = {$row['id']} THEN '{$value}'";
+                    continue;
+                }
+
+                $cases[$field][] = "WHEN id = {$row['id']} THEN null";
+            }
+        }
+
+        if (empty($cases)) {
+            return;
+        }
+
+        $caseQueries = [];
+        foreach ($cases as $field => $cases) {
+            $casesStr = implode(' ', $cases);
+            $caseQueries[] = "{$field} = CASE {$casesStr} END";
+        }
+
+        $query = "UPDATE {$tableName} SET %cases% WHERE id IN ({$ids})";
+        $query = str_replace('%cases%', implode(',', $caseQueries), $query);
+        DB::statement($query);
     }
 
     private function isIdOrUrlField(string $fieldName): bool
@@ -402,5 +557,28 @@ class FakeProtectedData extends Command
             || str_contains($fieldName, '_name')
             || str_contains($fieldName, 'name_')
         ) && !str_contains($fieldName, 'user');
+    }
+
+    private function normalizeValue(mixed $value, string $field): mixed
+    {
+        if (
+            is_array($value)
+            || (
+                isset($this->currentTableCastColumns[$field])
+                && in_array($this->currentTableCastColumns[$field], ['array', 'object'])
+            )
+        ) {
+            return json_encode($value, JSON_UNESCAPED_UNICODE);
+        }
+
+        if ($value instanceof \DateTime) {
+            return $value->format('Y-m-d H:i:s');
+        }
+
+        if (is_numeric($value) && ! is_valid_mobile($value)) {
+            return (int) $value;
+        }
+
+        return $value;
     }
 }

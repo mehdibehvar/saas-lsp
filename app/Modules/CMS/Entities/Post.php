@@ -201,6 +201,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         return $this->belongsTo(User::class, 'author_id', 'id');
     }
 
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id', 'id');
+    }
+
     // Accessor
     public function personaIds(): Attribute
     {
@@ -208,6 +213,11 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
             get: fn () => json_decode($this->attributes['persona_ids'] ?? '', true) ?? [],
             set: fn (array $value) => $this->attributes['persona_ids'] = json_encode($value)
         );
+    }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
     }
 
     protected static function newFactory(): PostFactory
@@ -322,10 +332,5 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::ATTACHMENT,
             ])->toBase()->get()->groupBy('type')
         );
-    }
-
-    public function getOwnerId(): ?int
-    {
-        return $this->creator_id;
     }
 }

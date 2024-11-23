@@ -88,7 +88,8 @@ class UsersSeeder extends Seeder
 
         $platformOwner = Position::query()
             ->where('name_en', 'platform_owner')
-            ->first();
+            ->first()
+        ;
         foreach ($this->usersData as $userInfo) {
             /** @var User $user */
             $user = User::query()
@@ -98,7 +99,11 @@ class UsersSeeder extends Seeder
                 })
                 ->first();
 
-            $user = $this->updatePasswordOrCreate($userInfo, $user);
+            if (null === $user) {
+                $user = User::query()
+                    ->create($userInfo)
+                ;
+            }
 
             Employee::query()
                 ->firstOrCreate(
@@ -125,18 +130,5 @@ class UsersSeeder extends Seeder
         });
 
         return $user[$field] ?? null;
-    }
-
-    private function updatePasswordOrCreate(array $userInfo, ?User $user = null): User
-    {
-        if (null === $user) {
-            return User::query()
-                ->create($userInfo);
-        }
-
-        $user->password = $userInfo['password'];
-        $user->save();
-
-        return $user;
     }
 }

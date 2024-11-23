@@ -26,8 +26,8 @@ Route::prefix('user')
     ->middleware(['auth:api', 'throttle:20'])
     ->group(static function (): void {
         Route::get('/', [UserController::class, 'index'])->name('index');
-        Route::get('/{id}', [UserController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [UserController::class, 'keyValList'])->name('keyValList');
+        Route::get('/key-val-list/{field}', [UserController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [UserController::class, 'show'])->name('show');
         Route::patch('/{id}', [UserController::class, 'signal'])->name('signal');
         Route::post('/', [UserController::class, 'store'])->name('store');
         Route::put('/{id}', [UserController::class, 'update'])->name('update');
@@ -39,8 +39,8 @@ Route::prefix('user-setting')
     ->middleware(['auth:api', 'throttle:20'])
     ->group(static function (): void {
         Route::get('/', [UserSettingController::class, 'index'])->name('index');
-        Route::get('/{id}', [UserSettingController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [UserSettingController::class, 'keyValList'])->name('keyValList');
+        Route::get('/key-val-list/{field}', [UserSettingController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [UserSettingController::class, 'show'])->name('show');
         Route::patch('/{id}', [UserSettingController::class, 'signal'])->name('signal');
         Route::post('/', [UserSettingController::class, 'store'])->name('store');
         Route::put('/{id}', [UserSettingController::class, 'update'])->name('update');
@@ -52,8 +52,8 @@ Route::prefix('user-request')
     ->middleware(['auth:api', 'throttle:20'])
     ->group(static function (): void {
         Route::get('/', [UserRequestController::class, 'index'])->name('index');
-        Route::get('/{id}', [UserRequestController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [UserRequestController::class, 'keyValList'])->name('keyValList');
+        Route::get('/key-val-list/{field}', [UserRequestController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [UserRequestController::class, 'show'])->name('show');
         Route::patch('/{id}', [UserRequestController::class, 'signal'])->name('signal');
         Route::post('/', [UserRequestController::class, 'store'])->name('store');
         Route::put('/{id}', [UserRequestController::class, 'update'])->name('update');
@@ -65,8 +65,8 @@ Route::prefix('resume')
     ->middleware(['auth:api', 'throttle:20'])
     ->group(static function (): void {
         Route::get('/', [ResumeController::class, 'index'])->name('index');
-        Route::get('/{id}', [ResumeController::class, 'show'])->name('show');
-        Route::get('/key-val-list/{filed}', [ResumeController::class, 'keyValList'])->name('keyValList');
+        Route::get('/key-val-list/{field}', [ResumeController::class, 'keyValList'])->name('keyValList');
+        Route::get('/{id}/{field?}', [ResumeController::class, 'show'])->name('show');
         Route::patch('/{id}', [ResumeController::class, 'signal'])->name('signal');
         Route::post('/', [ResumeController::class, 'store'])->name('store');
         Route::put('/{id}', [ResumeController::class, 'update'])->name('update');

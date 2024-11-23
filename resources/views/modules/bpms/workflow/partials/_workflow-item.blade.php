@@ -53,10 +53,6 @@
                     ورکفلو پیشفرض
                 </label>
                 <div class="separator"></div>
-                <a href="#" target="_blank">
-                    <i class="icon si-chart-column"></i>
-                    آمار
-                </a>
                 <a href="{{ safe_route('bpms.workflow.edit', $workflow->id) }}" target="_blank">
                     <i class="icon si-edit-3"></i>
                     ویرایش
@@ -79,11 +75,11 @@
                 data-jsc="modal#action-modal"
                 data-modal='{"action":"{{ safe_route('bpms.workflow.toggleDefault', $workflow->id) }}","header":"انتخاب به عنوان پیشفرض","message":"آیا قصد دارید این ورکفلو را به عنوان ورکفلو پیشفرض در تایپ {{ $workflow->type->toPersian() }} انتخاب کنید؟","btn":"ذخیره"}'
             >
-            <a href="{{ safe_route('bpms.workflowExport.index', $workflow->id) }}" data-tooltip="استخراج اکسل"
-               class="row-icon btn-circle sm si-file-download">
+            <a href="{{ safe_route('bpms.manualBulkAction.index', $workflow->id) }}" data-tooltip="حذف، انتقال و خروجی گرفتن از تسک‌ها"
+               class="row-icon btn-circle sm si-wrench">
             </a>
-            <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}" target="_blank"
-               class="row-icon btn-circle sm si-chart-column"></a>
+{{--            <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}" target="_blank"--}}
+{{--               class="row-icon btn-circle sm si-chart-column"></a>--}}
             <a href="{{ safe_route('bpms.workflow.edit', $workflow->id) }}" class="row-icon btn-circle sm si-edit-3"></a>
             <span data-tooltip="حذف" class="row-icon btn-circle sm si-trash" data-jsc="modal#action-modal"
                   data-modal='{"action":"{{ safe_route('bpms.workflow.delete', $workflow->id) }}","header":"حذف فرایند","message":"آیا قصد دارید این فرایند را حذف کنید؟","btn":"حذف"}'></span>

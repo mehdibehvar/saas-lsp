@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Listeners;
 
+use App\Core\Quiz\Enums\QuizType;
 use App\Core\Quiz\Events\AnswersheetCorrected;
 use App\Modules\LMS\Enrollment\DTOs\EnrollmentLogDTO;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentLogType;
 use App\Modules\LMS\Enrollment\Services\EnrollmentLogService;
-use App\Modules\LMS\Product\Entities\ProductItem;
 
 class QuizEndEnrollmentLogComplete
 {
@@ -33,8 +33,10 @@ class QuizEndEnrollmentLogComplete
     public function handle(AnswersheetCorrected $event): void
     {
         $quiz = $event->answersheet->quiz;
+        if ($quiz->type === QuizType::Hybrid) {
+            return;
+        }
         if (
-            $quiz->entity_type !== (new ProductItem())->getMorphClass() ||
             !$event->answersheet->ends_at
         ) {
             return;
@@ -43,8 +45,8 @@ class QuizEndEnrollmentLogComplete
         $user = $event->answersheet->user;
 
         $enrollmentLogDto = new EnrollmentLogDTO(
-            $quiz->entity->product,
-            $quiz->entity,
+            $quiz->productItem->product,
+            $quiz->productItem,
             $user,
             request()->ip(),
             EnrollmentLogType::Completed,

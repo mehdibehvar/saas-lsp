@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\User\Database\Factories;
 
 use App\Core\User\Entities\User;
@@ -17,11 +32,13 @@ class UserFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'real_name' => $fakerFa->name,
+            'real_name'    => $fakerFa->name,
             'display_name' => $fakerFa->name,
-            'code' => rand(111111, 999999),
-            'email' => $this->faker->email,
-            'password' => $this->faker->password,
+            'code'         => random_int(111111, 999999),
+            'email'        => $this->faker->email,
+            'mobile'       => $fakerFa->mobileNumber(),
+            'username'     => $this->faker->userName,
+            'password'     => $this->faker->password,
         ];
     }
 
@@ -31,8 +48,8 @@ class UserFactory extends Factory
             return [
                 'meta' => [
                     'mobile_verified' => true,
-                    'email_verified' => true,
-                ]
+                    'email_verified'  => true,
+                ],
             ];
         });
     }
@@ -43,7 +60,7 @@ class UserFactory extends Factory
             return [
                 'meta' => [
                     'mobile_verified' => true,
-                ]
+                ],
             ];
         });
     }
@@ -54,7 +71,7 @@ class UserFactory extends Factory
             return [
                 'meta' => [
                     'email_verified' => true,
-                ]
+                ],
             ];
         });
     }
@@ -64,9 +81,10 @@ class UserFactory extends Factory
         return $this
             ->has(
                 Employee::factory()
+                    ->active()
                     ->withPosition($position)
             )
-            ->afterCreating(function (User $user) {
+            ->afterCreating(function (User $user): void {
                 (new EmployeeService($user))
                     ->assignPermissions(
                         $user->employee->position_id,

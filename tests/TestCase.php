@@ -1,13 +1,30 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace Tests;
 
 use App\Core\User\Entities\User;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
+    use DatabaseTransactions;
 
     public User $user;
 
@@ -16,19 +33,29 @@ abstract class TestCase extends BaseTestCase
         return $this;
     }
 
-    public function actingAsClient(): self
+    public function actingAsClient(?User $user = null): self
     {
-        $this->user = User::factory()->verifed()->create();
+        if (null === $user) {
+            $user = User::factory()
+                ->verified()
+                ->create()
+            ;
+        }
+        $this->user = $user;
 
         return $this->actingAs($this->user);
     }
 
-    public function actingAsAdmin(): self
+    public function actingAsAdmin(?User $user = null): self
     {
-        $this->user = User::factory()
-            ->verifed()
-            ->withPosition('manager')
-            ->create();
+        if (null === $user) {
+            $user = User::factory()
+                ->verified()
+                ->withPosition('platform_owner')
+                ->create()
+            ;
+        }
+        $this->user = $user;
 
         return $this->actingAs($this->user);
     }

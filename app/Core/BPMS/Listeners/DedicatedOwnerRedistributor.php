@@ -23,7 +23,10 @@ use App\Core\BPMS\Criteria\TaskNotFinalCriteria;
 use App\Core\BPMS\Criteria\TaskNotPinnedCriteria;
 use App\Core\BPMS\Events\DedicatedOwnerAssigned;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\DistributionTask\DatetimeSelector\DatetimeSelectorMap;
+use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatchDTO;
 use App\Core\BPMS\Services\DistributionTask\ManualDispatcher\ManualDispatcher;
+use App\Core\BPMS\Services\DistributionTask\OwnerSelector\OwnerSelectorMap;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -56,9 +59,13 @@ class DedicatedOwnerRedistributor implements ShouldQueue
                 function ($tasks) use ($event): void {
                     foreach ($tasks as $task) {
                         $this->manualDispatcher->dispatch(
-                            task: $task,
-                            availableOwnerIds: $event->ownerIds,
-                            dispatcher: $event->actor
+                            new ManualDispatchDTO(
+                                task            : $task,
+                                owners          : $event->ownerIds,
+                                dispatcher      : $event->actor,
+                                ownerSelector   : OwnerSelectorMap::Random,
+                                datetimeSelector: DatetimeSelectorMap::MostIdle
+                            )
                         );
                     }
                 }

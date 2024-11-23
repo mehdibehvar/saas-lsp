@@ -1,10 +1,25 @@
 <?php
 
+declare(strict_types=1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Jobs;
 
-use App\Core\BPMS\Criteria\WorkflowExportedTaskCriteria;
-use App\Core\BPMS\DTOs\WorkflowExportDTO;
-use App\Core\BPMS\Entities\WorkflowExport;
+use App\Core\BPMS\Criteria\ManualBulkActionTaskCriteria;
+use App\Core\BPMS\DTOs\ManualBulkActionDTO;
+use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Excel\WorkflowExportExcel;
 use App\Core\BPMS\Repositories\TaskRepository;
 use Illuminate\Bus\Queueable;
@@ -15,34 +30,37 @@ use Illuminate\Queue\SerializesModels;
 
 class WorkflowExportExcelJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable;
+    use InteractsWithQueue;
+    use Queueable;
+    use SerializesModels;
 
-    public function __construct(private readonly WorkflowExport $workflowExport)
-    {
+    public function __construct(
+        private readonly ManualBulkAction $manualBulkAction, private readonly ManualBulkActionDTO $dto
+    ) {
     }
 
     public function handle(): void
     {
+        $dto = $this->dto;
         $query = resolve(TaskRepository::class)
-            ->pushCriteria(resolve(WorkflowExportedTaskCriteria::class, [
-                'dto' => WorkflowExportDTO::fromArray($this->workflowExport->filters)
-            ]));
+            ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, compact('dto')));
 
         $data = [];
-        $query->chunk(100, function ($tasks) use (&$data) {
+        $query->chunk(100, static function ($tasks) use (&$data): void {
             foreach ($tasks as $task) {
                 $data[] = $task;
             }
         });
 
         (new WorkflowExportExcel())
-            ->setColumns($this->workflowExport->filters['column'])
+            ->setColumns($this->dto->column)
             ->setCollection($data)
-            ->store($this->workflowExport->filePath, 'public');
+            ->store($this->manualBulkAction->filePath, 'public');
 
         $disableDownloadHour = config('workflow.workflow_export_disable_download_hour');
 
-        WorkflowExportExcelDeleteJob::dispatch($this->workflowExport)
-            ->delay($this->workflowExport->created_at->addHours($disableDownloadHour));
+        WorkflowExportExcelDeleteJob::dispatch($this->manualBulkAction)
+            ->delay($this->manualBulkAction->created_at->addHours($disableDownloadHour));
     }
 }
