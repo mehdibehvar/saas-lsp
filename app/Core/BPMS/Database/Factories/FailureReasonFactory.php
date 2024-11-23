@@ -15,20 +15,19 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Tests\Feature;
+namespace App\Core\BPMS\Database\Factories;
 
-use Tests\TestCase;
+use App\Core\BPMS\Entities\FailureReason;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * Just for me (AKhosravi).
- *
- * @internal
- *
- * @coversNothing
- */
-final class DevTest extends TestCase
+class FailureReasonFactory extends Factory
 {
-    public function testDevTest(): void
+    protected $model = FailureReason::class;
+
+    public function definition(): array
     {
+        return [
+            'reason' => $this->faker->realText(30),
+        ];
     }
 }
