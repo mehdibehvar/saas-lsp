@@ -281,8 +281,3 @@ window.taskAfterFailedAction = taskAfterFailedAction;
 window.afterLoadTaskModal = afterLoadTaskModal;
 window.afterSelectedUser = afterSelectedUser;
 window.taskModalLoading = taskModalLoading;
-
-// $(function () {
-//   initializeSelect2();
-//   initializeHandlers();
-// });

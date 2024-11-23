@@ -13,7 +13,7 @@ const props = defineProps({
   uniqueId: String,
   placeholder: String,
   className: String,
-  name:String,
+  name: String,
   description: {
     default: null,
   },
@@ -64,7 +64,7 @@ watch(
 </script>
 
 <template>
-    <ckeditor
+  <ckeditor
     v-if="editorType === 'mini'"
     :class="props.className"
     dir="rtl"
@@ -82,5 +82,10 @@ watch(
     :config="fullEditorConfig"
     :placeholder="placeholder"
   ></ckeditor>
-  <textarea :name="name" v-model="fields.description" class="d-none" ></textarea>
+  <textarea :name="name" v-model="fields.description" class="d-none"></textarea>
 </template>
+<style  lang="scss">
+.ck-editor .ck-editor__main .ck-content {
+    min-height: 300px!important;
+}
+</style>

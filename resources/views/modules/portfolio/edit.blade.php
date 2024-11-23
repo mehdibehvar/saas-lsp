@@ -195,6 +195,5 @@
 @section('footer')
    @include('Script::date-picker')
     @include('Script::ckeditor')
-    <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js') }}" type="module"></script>
     @include('Script::ziggy')
 @endsection

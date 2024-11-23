@@ -6,9 +6,7 @@
     @endcomponent
 @endsection
 @section('content')
-    @php
-        $unique_id = create_unique_id();
-    @endphp
+    @php($uniqueId = create_unique_id())
     <div class="dash-content p-stable">
         <section class="parent">
             <form class="ajax-form row" data-jsc="ajax-form" method="post"
@@ -66,7 +64,8 @@
 
                                 <div class="col-12">
                                     <label class="my-3 fw-700"> توضیحات پروژه </label>
-                                    <textarea class="editor" name="description" placeholder="توضیحات برند را وارد کنید">{{ old('description') ?? '' }}</textarea>
+                                    <v-ckeditor name="description" placeholder="توضیحات برند را وارد کنید" unique-id={{ $uniqueId }}>
+                                    </v-ckeditor>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="input-group">
@@ -121,11 +120,11 @@
                                 <div class="row">
                                     <div class="col-12">
                                         <v-uploader :simple-uploader="true" :has-preview="true"
-                                            unique-id="{{ $unique_id }}" thumb-class="full-width"
+                                            unique-id="{{ $uniqueId }}" thumb-class="full-width"
                                             uploader-text="عکس اصلی پروژه" collection-name="image">
                                             >
                                         </v-uploader>
-                                        <input type="hidden" name="unique_id" value="{{ $unique_id }}">
+                                        <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
                                     </div>
                                 </div>
                             </div>
@@ -140,7 +139,7 @@
                                 <div class="row">
                                     <div class="col-12">
                                         <v-uploader :simple-uploader="true" :has-preview="true"
-                                            unique-id="{{ $unique_id }}" thumb-class="full-width"
+                                            unique-id="{{ $uniqueId }}" thumb-class="full-width"
                                             uploader-text="ویدیوی اصلی پروژه" collection-name="video">
                                             >
                                         </v-uploader>
@@ -170,5 +169,4 @@
     @include('Script::date-picker')
     @include('Script::ckeditor')
     @include('Script::ziggy')
-    <script src="{{ Vite::asset('resources/assets/js/pages/portfolio-project-form.js') }}" type="module"></script>
 @endsection

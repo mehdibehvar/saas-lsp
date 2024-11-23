@@ -7,6 +7,8 @@ import { initAllSelect2 } from '../configs/select2-config';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
 import { initializeFaculty } from '../pages/lms/lms-add-faculty';
 import { initCampaignList } from '../pages/campaign-list';
+import { initializeListRowDropdown } from './dashboard/openClose-dropdown';
+import { initPortfolio } from '../pages/portfolio-project-form';
 
 export const callInitializers = () => {
     console.log(new Date().toLocaleString());
@@ -25,4 +27,6 @@ export const callInitializers = () => {
   handleLogout();
   initializeFaculty();
   initCampaignList();
+  initializeListRowDropdown();
+  initPortfolio();
 };
