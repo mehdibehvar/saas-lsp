@@ -47,12 +47,10 @@ class ManualBulkActionController extends BaseAdminAPIController
 
     public function store(ManualBulkActionRequest $request): JsonResponse
     {
-        $manualBulkAction = resolve(ManualBulkActionManager::class, ['actionName' => $request->action])
+        resolve(ManualBulkActionManager::class, ['actionName' => $request->action])
             ->action(ManualBulkActionEnum::fromName($request->action), $request->validated())
         ;
 
-        return $this->response->success([
-            'count' => $manualBulkAction->record_count,
-        ]);
+        return $this->response->success();
     }
 }

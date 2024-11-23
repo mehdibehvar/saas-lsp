@@ -19,8 +19,8 @@ namespace App\Core\BPMS\Services\ManualBulkAction;
 
 use App\Core\BPMS\Criteria\ManualBulkActionTaskCriteria;
 use App\Core\BPMS\DTOs\ManualBulkActionDTO;
-use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
+use App\Core\BPMS\Jobs\BulkActionAsignTaskJob;
 use App\Core\BPMS\Repositories\ManualBulkActionRepository;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\AbstractManualBulkActionStrategies;
@@ -83,12 +83,15 @@ class ManualBulkActionManager
             ->count();
     }
 
-    public function action(ManualBulkActionEnum $action, array $filters): ManualBulkAction
+    public function action(ManualBulkActionEnum $action, array $filters): int
     {
         $records = $this->getRecords($filters);
 
-        DB::beginTransaction();
+        if ($records->count() === 0) {
+            return 0;
+        }
 
+        DB::beginTransaction();
         try {
             $manualBulkAction = $this->repository->create([
                 'action' => $action,
@@ -98,7 +101,7 @@ class ManualBulkActionManager
                 'record_count' => $records->count(),
             ]);
 
-            $this->repository->sync($manualBulkAction->id, 'tasks', $records->pluck('id')->toArray());
+            BulkActionAsignTaskJob::dispatch($manualBulkAction->id, $records->pluck('id')->toArray());
 
             $this->strategy->action()->handle($manualBulkAction);
 
@@ -110,7 +113,7 @@ class ManualBulkActionManager
 
         DB::commit();
 
-        return $manualBulkAction;
+        return $manualBulkAction->record_count;
     }
 
     public function getRecords(array $filters): Collection
