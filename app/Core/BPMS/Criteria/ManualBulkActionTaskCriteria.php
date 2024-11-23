@@ -34,6 +34,7 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
         $this->applyEntityFilters($query);
         $this->applyOwnerFilters($query);
         $this->applyFollowupDateFilters($query);
+        $this->applyOwnerIdNotNullFilters($query);
 
         return $query;
     }
@@ -80,6 +81,13 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
         }
         if (! empty($this->dto->followupEndDate)) {
             $query->where('last_followup_date', '<', $this->dto->followupEndDate);
+        }
+    }
+
+    private function applyOwnerIdNotNullFilters($query): void
+    {
+        if ($this->dto->ownerIdNotNull) {
+            $query->where('owner_id', '!=', null);
         }
     }
 

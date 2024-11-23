@@ -19,6 +19,8 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\DeleteTaskAction;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\DeleteTaskMapper;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\DeleteTaskValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 
@@ -27,6 +29,11 @@ class DeleteTask extends AbstractManualBulkActionStrategies
     public function validation(): AbstractValidation
     {
         return resolve(DeleteTaskValidation::class);
+    }
+
+    public function mapper(): MapperContract
+    {
+        return resolve(DeleteTaskMapper::class);
     }
 
     public function action(): ActionInterface

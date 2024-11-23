@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Http\Controllers\API\V3\Admin;
 
-use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
 use App\Core\BPMS\Http\Requests\V3\Admin\ManualBulkActionRequest;
 use App\Core\BPMS\Repositories\ManualBulkActionRepository;
 use App\Core\BPMS\Services\ManualBulkAction\ManualBulkActionManager;
@@ -48,7 +47,7 @@ class ManualBulkActionController extends BaseAdminAPIController
     public function store(ManualBulkActionRequest $request): JsonResponse
     {
         resolve(ManualBulkActionManager::class, ['actionName' => $request->action])
-            ->action(ManualBulkActionEnum::fromName($request->action), $request->validated())
+            ->action($request->validated())
         ;
 
         return $this->response->success();
