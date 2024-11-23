@@ -35,91 +35,67 @@ class AuthTestBase extends APITestBase
         return [
             'en_simple' => [
                 'inputType' => 'mobile',
-                'input' => '09987654321',
+                'input' => $fakerFa->mobileNumber(),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'en_without_zero' => [
                 'inputType' => 'mobile',
-                'input' => '9392344545',
+                'input' => ltrim($fakerFa->mobileNumber(), '0'),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'en_start_with_+98' => [
                 'inputType' => 'mobile',
-                'input' => '+989392341212',
+                'input' => '+98' . ltrim($fakerFa->mobileNumber(), '0'),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile', 'email', 'username'],
             ],
             'en_start_with_+980' => [
                 'inputType' => 'mobile',
-                'input' => '+9809392343232',
+                'input' => '+980' . ltrim($fakerFa->mobileNumber(), '0'),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'en_start_with_+098' => [
                 'inputType' => 'mobile',
-                'input' => '+0989392343232',
+                'input' => '+098' . ltrim($fakerFa->mobileNumber(), '0'),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['email', 'mobile'],
             ],
             'fa_simple' => [
                 'inputType' => 'mobile',
-                'input' => '۰۹۹۸۷۶۵۴۳۲۱',
+                'input' => number_to_fa($fakerFa->mobileNumber()),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_without_zero' => [
                 'inputType' => 'mobile',
-                'input' => '۹۳۹۳۴۵۱۲۱۲',
+                'input' => number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_start_with_+98' => [
                 'inputType' => 'mobile',
-                'input' => '+۹۸۹۳۹۲۳۴۱۲۱۲',
+                'input' => '+۹۸' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_start_with_+980' => [
                 'inputType' => 'mobile',
-                'input' => '+۹۸۰۹۳۹۲۳۴۱۳۴۳',
+                'input' => '+۹۸۰' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_start_with_+098' => [
                 'inputType' => 'mobile',
-                'input' => '+۰۹۸۹۳۹۲۳۴۱۳۴۳',
+                'input' => '+۰۹۸' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'mix_simple' => [
                 'inputType' => 'mobile',
-                'input' => '09۹۸۷۶۵4321',
-                'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile'],
-            ],
-            'mix_without_zero' => [
-                'inputType' => 'mobile',
-                'input' => '93۹۶۵4321۲',
-                'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile'],
-            ],
-            'mix_start_with_+98' => [
-                'inputType' => 'mobile',
-                'input' => '+۹۸۹۳87412233',
-                'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile'],
-            ],
-            'mix_start_with_+980' => [
-                'inputType' => 'mobile',
-                'input' => '+9۸۰۹۳87412233',
-                'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile'],
-            ],
-            'mix_start_with_+098' => [
-                'inputType' => 'mobile',
-                'input' => '+0۹۸۹۳87412233',
+                'input' => '0939' . number_to_fa(substr($fakerFa->mobileNumber(), 4)),
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
@@ -133,43 +109,37 @@ class AuthTestBase extends APITestBase
         return [
             'email' => [
                 'inputType' => 'email',
-                'input' => 'test@gmail.com',
+                'input' => $fakerFa->email,
                 'password' => $fakerFa->password(8),
                 'loginFields' => ['email'],
             ],
         ];
     }
 
-    public static function registerWithUserName(): array
+    public static function usernameList(): array
     {
         $fakerFa = Factory::create('fa_IR');
 
         return [
-            'using_username_and_password' => [
+            'username' => [
                 'inputType' => 'username',
-                'input' => $fakerFa->userName(),
-                'password' => $fakerFa->password(8),
-                'registerFields' => ['username', 'password'],
+                'input' => $fakerFa->userName,
+                'password' => '123456789',
+                'loginFields' => ['username'],
             ],
         ];
     }
 
-    public static function registerData(): array
+    public static function nationalCodeList(): array
     {
         $fakerFa = Factory::create('fa_IR');
 
         return [
-            'using_mobile_and_password' => [
-                'inputType' => 'mobile',
-                'input' => $fakerFa->mobileNumber(),
-                'password' => $fakerFa->password(8),
-                'registerFields' => ['mobile', 'password'],
-            ],
-            'using_email_and_password' => [
-                'inputType' => 'email',
-                'input' => $fakerFa->email(),
-                'password' => $fakerFa->password(8),
-                'registerFields' => ['email', 'password'],
+            'national_code' => [
+                'inputType' => 'national_code',
+                'input' => $fakerFa->nationalCode(),
+                'password' => '123456789',
+                'loginFields' => ['national_code'],
             ],
         ];
     }

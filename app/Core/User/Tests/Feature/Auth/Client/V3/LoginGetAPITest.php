@@ -34,6 +34,8 @@ final class LoginGetAPITest extends AuthTestBase
     /**
      * @dataProvider mobileList
      * @dataProvider emailList
+     * @dataProvider usernameList
+     * @dataProvider nationalCodeList
      */
     public function testLoginWithPassword(
         string $inputType,

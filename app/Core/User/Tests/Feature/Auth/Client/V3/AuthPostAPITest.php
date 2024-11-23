@@ -34,6 +34,8 @@ final class AuthPostAPITest extends AuthTestBase
     /**
      * @dataProvider mobileList
      * @dataProvider emailList
+     * @dataProvider usernameList
+     * @dataProvider nationalCodeList
      */
     public function testLoginWithPassword(
         string $inputType,
@@ -76,8 +78,11 @@ final class AuthPostAPITest extends AuthTestBase
     }
 
     /**
-     * @dataProvider registerData
-     * @dataProvider registerWithUsername
+     * @dataProvider mobileList
+     * @dataProvider usernameList
+     * @dataProvider emailList
+     * @dataProvider usernameList
+     * @dataProvider nationalCodeList
      */
     public function testRegisterWithPassword(
         string $inputType,
@@ -161,7 +166,8 @@ final class AuthPostAPITest extends AuthTestBase
     }
 
     /**
-     * @dataProvider registerData
+     * @dataProvider mobileList
+     * @dataProvider emailList
      */
     public function testRegisterWithOtp(
         string $inputType,

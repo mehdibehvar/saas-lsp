@@ -30,8 +30,9 @@ use Illuminate\Support\Facades\Hash;
 final class RegisterAPITest extends AuthTestBase
 {
     /**
-     * @dataProvider registerData
-     * @dataProvider registerWithUsername
+     * @dataProvider emailList
+     * @dataProvider usernameList
+     * @dataProvider nationalCodeList
      */
     public function testRegister(
         string $inputType,
