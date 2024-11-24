@@ -11,7 +11,10 @@ Route::prefix('setting')->name('setting.')->group(function () {
 });
 
 Route::prefix('theme')->name('theme.')->group(function () {
-     Route::get('/', [ThemeController::class, 'index'])->name('index');
+     Route::get('/', [ThemeController::class, 'index'])
+         ->name('index')
+         ->middleware('response.cache:60')
+     ;
      Route::get('/{id}/{field?}', [ThemeController::class, 'show'])
          ->name('show')
          ->middleware('response.cache:60')
