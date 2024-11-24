@@ -15,10 +15,16 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
+use App\Modules\Support\Http\Controllers\API\V3\Client\CommunityController;
 use App\Modules\Support\Http\Controllers\API\V3\Client\TopicController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('topic')->name('topic.')->group(static function (): void {
     Route::get('/', [TopicController::class, 'index'])->name('index');
     Route::get('/{id}', [TopicController::class, 'show'])->name('show');
+});
+
+Route::prefix('community')->name('topic.')->group(static function (): void {
+    Route::get('/', [CommunityController::class, 'index'])->name('index');
+    Route::get('/{id}', [CommunityController::class, 'show'])->name('show');
 });
