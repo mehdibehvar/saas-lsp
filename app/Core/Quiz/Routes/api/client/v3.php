@@ -17,7 +17,7 @@ Route::prefix('quiz')->name('quiz.')->middleware('auth:api')->group(function () 
 //});
 Route::prefix('answersheet')->name('answersheet.')->middleware(['auth:api', 'quiz-access'])->group(function () {
     Route::get('/', [AnswersheetController::class, 'index'])->name('index');
-    Route::get('/{id}', [AnswersheetController::class, 'show'])->name('show');
+    Route::get('/{id}/{field?}', [AnswersheetController::class, 'show'])->name('show');
     Route::post('/', [AnswersheetController::class, 'store'])->name('store');
 });
 Route::prefix('answer')->name('answer.')->middleware(['auth:api', 'quiz-access'])->group(function () {
