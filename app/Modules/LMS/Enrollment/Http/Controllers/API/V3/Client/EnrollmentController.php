@@ -27,6 +27,7 @@ use App\Modules\LMS\Enrollment\Http\Requests\V3\Client\EnrollmentAPSRequest;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentTransformer;
 use App\Modules\LMS\Enrollment\Repositories\EnrollmentRepository;
 use App\Modules\LMS\Enrollment\Services\EnrollmentService;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Client\ProductItemTransformer;
 use App\Modules\LMS\Product\Repositories\ProductRepository;
 use App\Modules\LMS\Product\Services\ProductItemLockService;
@@ -68,10 +69,12 @@ class EnrollmentController extends BaseClientAPIController
         $productItemLockService = new ProductItemLockService($model);
         $productItemTransformer->productItemLockService = $productItemLockService;
 
-        $productItemNavigationService = new ProductItemNavigationService($productItemLockService);
-        $resume = $productItemNavigationService->resumeCourse($model, Auth::user());
+        if ($model->entity_type === (new Product())->getMorphClass()) {
+            $productItemNavigationService = new ProductItemNavigationService($productItemLockService);
+            $resume = $productItemNavigationService->resumeCourse($model, Auth::user());
 
-        $this->transformer->pushKeyValue('resume_item', $resume, $productItemTransformer);
+            $this->transformer->pushKeyValue('resume_item', $resume, $productItemTransformer);
+        }
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }

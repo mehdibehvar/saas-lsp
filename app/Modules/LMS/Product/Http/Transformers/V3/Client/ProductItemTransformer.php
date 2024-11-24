@@ -57,7 +57,9 @@ class ProductItemTransformer extends BaseTransformer
         'rootItem',
         'children',
         'publishedChildren',
-        'media'
+        'media',
+        'currentUserEnrollment',
+        'currentUserEnrollmentLog',
     ];
 
     protected array $fieldsTransformer = [
@@ -120,6 +122,20 @@ class ProductItemTransformer extends BaseTransformer
         $log = $productItem->log;
 
         return $this->item($log, new EnrollmentLogTransformer($this->request), 'log');
+    }
+
+    public function includeCurrentUserEnrollment(ProductItem $productItem): ?Item
+    {
+        $currentUserEnrollment = $productItem->currentUserEnrollment;
+
+        return $this->item($currentUserEnrollment, new EnrollmentLogTransformer($this->request), 'currentUserEnrollment');
+    }
+
+    public function includeCurrentUserEnrollmentLog(ProductItem $productItem): ?Item
+    {
+        $currentUserEnrollmentLog = $productItem->currentUserEnrollmentLog;
+
+        return $this->item($currentUserEnrollmentLog, new EnrollmentLogTransformer($this->request), 'currentUserEnrollmentLog');
     }
 
     public function includeRootItem(ProductItem $productItem): Item

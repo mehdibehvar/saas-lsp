@@ -77,11 +77,7 @@ class ProductItemController extends BaseClientAPIController
             ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
             ->firstOrFail();
 
-        $enrollment = $this->enrollmentRepository
-            ->where('user_id', Auth::id())
-            ->where('entity_id', $model->product_id)
-            ->where('entity_type', (new Product())->getMorphClass())
-            ->first();
+        $enrollment = (new UserProductService())->getEnrollment($model, Auth::user());
 
         if (! $enrollment) {
             return $this->response->forbidden('شما به این قسمت دسترسی ندارید');
