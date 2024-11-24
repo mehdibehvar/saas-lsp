@@ -26,10 +26,13 @@ class DurationTransformer extends BaseTransformer
     {
         return [
             'seconds'   => $duration,
-            'minutes'   => floor($duration / 60),
-            'hours'     => floor($duration / 3600),
+            'minutes'   => $minutes = floor($duration / 60),
+            'hours'     => $hours = floor($duration / 3600),
             'line_time' => $this->convertToTimeLine((int) $duration),
-            'human'     => CarbonInterval::seconds($duration)->cascade()->forHumans(),
+            'human'     => [
+                'long' => CarbonInterval::seconds($duration)->cascade()->forHumans(),
+                'short' => $hours > 0 ? "$hours ساعت" : "$minutes دقیقه",
+            ],
         ];
     }
 
