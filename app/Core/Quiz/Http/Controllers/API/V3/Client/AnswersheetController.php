@@ -23,6 +23,7 @@ use App\Core\Quiz\Repositories\AnswersheetRepository;
 use App\Core\Quiz\Services\AnswersheetService;
 use App\Http\Controllers\BaseClientAPIController;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AnswersheetController extends BaseClientAPIController
@@ -37,5 +38,11 @@ class AnswersheetController extends BaseClientAPIController
         $model = resolve(AnswersheetService::class)->startAnswersheet(Auth::user(), $request->quiz_id);
 
         return $this->response->success($this->transformer->transformOne($model)->toArray());
+    }
+
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
+    {
+        $this->repository->where("user_id", Auth::user()->id);
+        return parent::show($identifier, $request, $field);
     }
 }
