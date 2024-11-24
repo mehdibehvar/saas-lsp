@@ -17,77 +17,83 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Controllers;
 
-use App\Core\General\Services\ResponseFactory\JsonResponse;
-use App\Core\Media\DTOs\AssignMediaToModelDTO;
-use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Term\Repositories\TermRepository;
-use App\Core\User\Entities\User;
-use App\Modules\CMS\DTOs\CreatePostDTO;
-use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Events\Posts\PostCreated;
-use App\Modules\CMS\Events\Posts\PostDeleted;
-use App\Modules\CMS\Validators\CreatePostValidator;
-use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Response;
 
-class SeriesController extends Controller
+use App\Modules\CMS\Http\Requests\Web\CreateSeriesRequest;
+
+class SeriesController
 {
-    public function __construct(
-        private TermRepository $termRepository,
-        private MediaService $mediaService
-    ) {}
-
-    public function create(Request $request)
-    {
-        CreatePostValidator::validateOrFail($request->all());
-        $createPostDTO     = CreatePostDTO::fromRequest($request);
-
-        $data = [
-            'title'       => $createPostDTO->getTitle(),
-            'slug'        => $createPostDTO->getSlug(),
-            'type'        => $createPostDTO->getType(),
-            'persona_ids' => $createPostDTO->getPersonaIds(),
-            'deadline'    => $createPostDTO->getDeadline(),
-            'author_id'   => $createPostDTO->getAuthorId(),
-            'note'        => $createPostDTO->getNote(),
-            'creator_id'  => Auth::id(),
-            'meta'        => [
-                'is_featured' => false,
-            ],
-        ];
-
-        $post = Post::query()->create($data);
-
-        if ($createPostDTO->getUniqueId()) {
-            $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $createPostDTO->getUniqueId(),
-                entityId: $post->id,
-                entityType: $post->getMorphClass()
-            ));
-        }
-
-        $this->termRepository->syncTerms(
-            $post,
-            $createPostDTO->getTags(),
-            $createPostDTO->getCategories(),
-            (int) $createPostDTO->getMainCategory()
+    public function create(
+        CreateSeriesRequest $request,
+    ) {
+        $topic = $createTopic->execute(
+            TopicMapper::requestMap($request, Auth::user())
         );
 
-        event(new PostCreated($post, User::find($post->author_id), Auth::user()));
-
-        return JsonResponse::json('پست با موفقیت ایجاد شد!', Response::HTTP_ACCEPTED, [
-            'backUrl' => route('cms.post.edit', $post->id),
-        ]);
+        return JsonResponse::success(
+            'تاپیک با موفقیت ذخیره شد',
+            [
+                'id'        => $topic->id,
+                'title'     => $topic->title,
+                'slug'      => $topic->slug,
+                'community' => $topic->community,
+            ]
+        );
     }
 
-    public function delete(Post $post)
+    public function update(
+        UpdateTopicRequest $request,
+        Topic $topic,
+        UpdateTopic $updateTopic
+    ) {
+        $topicData = TopicMapper::requestMap($request, Auth::user());
+        $topic     = $updateTopic->execute($topic, $topicData);
+
+        return JsonResponse::success(
+            'تاپیک با موفقیت ذخیره شد',
+            [
+                'id'        => $topic->id,
+                'title'     => $topic->title,
+                'slug'      => $topic->slug,
+                'community' => $topic->community,
+            ]
+        );
+    }
+
+    public function delete(Topic $topic)
     {
-        $post->delete();
+        $topic->delete();
 
-        event(new PostDeleted($post, Auth::user()));
+        event(new TopicDeleted($topic, Auth::user()));
 
-        return JsonResponse::success('پست با موفقیت حذف شد!');
+        return JsonResponse::success("تاپیک {$topic->title} حذف شد.");
+    }
+
+    public function close(Topic $topic)
+    {
+        $user = Auth::user();
+        $topic->close($user)->save();
+
+        event(new TopicClosed($topic, $user));
+
+        return JsonResponse::success('تاپیک با موفقیت بسته شد.');
+    }
+
+    public function like(Topic $topic)
+    {
+        $user    = Auth::user();
+        $isLiked = StoreLike::store($user, $topic);
+        $html    = WebResponse::view(
+            'Component::like',
+            [
+                'entity' => $topic,
+                'route'  => route('support.topic.like', $topic->id),
+            ]
+        )->render();
+
+        $isLiked ? event(new TopicLiked($topic, $user)) : event(new TopicDisliked($topic, $user));
+
+        return JsonResponse::success('', [
+            'html' => $html,
+        ]);
     }
 }
