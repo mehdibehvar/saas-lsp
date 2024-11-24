@@ -20,4 +20,5 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('topic')->name('topic.')->group(static function (): void {
     Route::get('/', [TopicController::class, 'index'])->name('index');
+    Route::get('/{id}', [TopicController::class, 'show'])->name('show');
 });
