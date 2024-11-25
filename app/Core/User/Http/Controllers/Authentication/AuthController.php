@@ -169,6 +169,9 @@ class AuthController
             // This method throw an exception in tests
             remove_shared_cookie(self::LOGOUT_REFERER);
         } catch (\Throwable $exception) {
+            if (!app()->runningUnitTests()) {
+                Log::error($exception->getMessage(), compact('exception'));
+            }
         }
 
         if (URLTools::isExternal($backUrl)) {
