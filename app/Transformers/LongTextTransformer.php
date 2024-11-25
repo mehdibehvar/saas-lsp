@@ -34,22 +34,13 @@ class LongTextTransformer extends BaseTransformer
         $lineCount = \count($matches[0]) + 1;
         $toc       = new TOC();
 
-        if (true === $this->isTransformMany) {
-            return [
-                'short'      => $short,
-                'lines'      => $lineCount,
-                'words'      => $wordCount,
-                'read_times' => ceil($wordCount / 200),
-            ];
-        }
-
         return [
             'short'      => $short,
-            'full'       => do_shortcode($model),
+            'full'       => $this->isTransformMany ? $model : do_shortcode($model),
             'lines'      => $lineCount,
             'words'      => $wordCount,
             'read_times' => ceil($wordCount / 200),
-            'toc_menus'  => $toc->generate(do_shortcode($model)),
+            'toc_menus'  => $this->isTransformMany ? [] : $toc->generate(do_shortcode($model)),
         ];
     }
 }
