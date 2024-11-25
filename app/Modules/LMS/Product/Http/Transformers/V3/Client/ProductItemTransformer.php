@@ -18,6 +18,8 @@ declare(strict_types = 1);
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Client;
 
 use App\Core\Media\Http\Transformers\V3\Client\MediaTransformer;
+use App\Core\Quiz\Http\Transformers\V3\Client\QuestionTransformer;
+use App\Core\Quiz\Http\Transformers\V3\Client\QuizTransformer;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Http\Transformers\V3\Client\EnrollmentLogTransformer;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -55,7 +57,9 @@ class ProductItemTransformer extends BaseTransformer
         'rootItem',
         'children',
         'publishedChildren',
-        'media'
+        'media',
+        'currentUserEnrollment',
+        'currentUserEnrollmentLog',
     ];
 
     protected array $fieldsTransformer = [
@@ -120,6 +124,20 @@ class ProductItemTransformer extends BaseTransformer
         return $this->item($log, new EnrollmentLogTransformer($this->request), 'log');
     }
 
+    public function includeCurrentUserEnrollment(ProductItem $productItem): ?Item
+    {
+        $currentUserEnrollment = $productItem->currentUserEnrollment;
+
+        return $this->item($currentUserEnrollment, new EnrollmentLogTransformer($this->request), 'currentUserEnrollment');
+    }
+
+    public function includeCurrentUserEnrollmentLog(ProductItem $productItem): ?Item
+    {
+        $currentUserEnrollmentLog = $productItem->currentUserEnrollmentLog;
+
+        return $this->item($currentUserEnrollmentLog, new EnrollmentLogTransformer($this->request), 'currentUserEnrollmentLog');
+    }
+
     public function includeRootItem(ProductItem $productItem): Item
     {
         $rootItem = $productItem->rootItem;
@@ -151,14 +169,28 @@ class ProductItemTransformer extends BaseTransformer
         return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 
+    public function includeQuiz(ProductItem $productItem): Item
+    {
+        $quiz = $productItem->quiz;
+
+        return $this->item($quiz, new QuizTransformer($this->request), 'quiz');
+    }
+
+    public function includeQuestions(ProductItem $productItem): Collection
+    {
+        $questions = $productItem->questions;
+
+        return $this->collection($questions, new QuestionTransformer($this->request), 'questions');
+    }
+
     public function addLocked($model): bool
     {
         return $this->productItemLockService && $this->productItemLockService->isLock($model);
     }
 
-    public function addVideosDuration($model): array|Collection
+    public function addVideosDuration($model): null|array|Collection
     {
-        return (new DurationTransformer($this->request))->transform($model->duration);
+        return $model->duration === 0 ? null : (new DurationTransformer($this->request))->transform($model->duration);
     }
 
     public function addVideosFeedbacksEmojis($model): array
@@ -172,6 +204,8 @@ class ProductItemTransformer extends BaseTransformer
                 'title' => $case->toPersian(),
                 'emoji_url' => $case->toEmoji(),
                 'icon' => $case->toIcon(),
+                'color' => $case->toColor(),
+                'fa_icon' => $case->toFaIcon(),
             ];
         }
         return $feedbacks;

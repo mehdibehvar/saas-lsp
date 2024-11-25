@@ -1,7 +1,12 @@
 <script setup>
 const props = defineProps({
   uploadedFile: Object,
+  downloadBtnText: {
+    type: String,
+    default: "دانلود",
+  },
 });
+
 </script>
 <template>
   <div class="col-12 mt-3">
@@ -10,10 +15,10 @@ const props = defineProps({
       class="btn-success w-100 sm"
       target="_blank"
       :href="uploadedFile.url"
-      >دانلود</a
+      >{{ downloadBtnText }}</a
     >
     <button v-else type="button" class="btn btn-secondary w-100 sm" disabled>
-      دانلود
+        {{ downloadBtnText }}
     </button>
   </div>
 </template>

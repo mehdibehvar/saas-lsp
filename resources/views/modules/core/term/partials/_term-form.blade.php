@@ -25,14 +25,14 @@
     </div>
     <div class="col-lg-8 col-12">
         <div class="input-group">
-            <label for="parent">انتخاب والد</label>
-            <select name="parent_id" id="parent" class="select2">
-                <option value="" @if(empty($term) or is_null($term?->parent_id)) selected="selected" @endif>بدون والد
-                </option>
-                @foreach($terms as $parentTerm)
-                    <option value="{{ $parentTerm->id }}"
-                            @if($term?->parent_id == $parentTerm->id) selected="selected" @endif>{{ $parentTerm->name_fa }}</option>
-                @endforeach
+            <label>والد</label>
+            <select name="parent_id" class="related_to select2-standard"
+                    data-ajax_url="{{ safe_route('core.term.getForSelect', ['type' => $term->type ?? request()->get('type'), 'module' => request()->get('module') ?? 'cms']) }}"
+                    data-placeholder="انتخاب والد">
+                @if(isset($parent))
+                    <option value="{{ $parent['id'] }}"
+                    >{{ $parent['name_fa'] }}</option>
+                @endif
             </select>
         </div>
     </div>

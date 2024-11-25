@@ -46,4 +46,26 @@ enum ReviewRate: int
 
         return Vite::asset("resources/assets/img/face/{$emoji}.svg");
     }
+
+    public function toColor(): string
+    {
+        return match ($this) {
+            self::VeryBad => '#c12511',
+            self::Bad => '#c18b11',
+            self::Goodish => '#3d3f3d',
+            self::Good => '#117ec1',
+            self::Excellent => '#04ad0a',
+        };
+    }
+
+    public function toFaIcon(): string
+    {
+        return match ($this) {
+            self::VeryBad => 'fa-face-angry',
+            self::Bad => 'fa-face-frown',
+            self::Goodish => 'fa-face-meh',
+            self::Good => 'fa-face-smile',
+            self::Excellent => 'fa-face-grin-hearts',
+        };
+    }
 }

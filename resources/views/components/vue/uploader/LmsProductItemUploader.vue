@@ -140,7 +140,7 @@ const uploadMedia = async (formData, uploadUrl) => {
       onUploadProgress,
     });
 
-    if (res.status) {
+    if (res.status === true || res.success === true || res.status === 200) {
       isLoading.value = false;
       fileChoosed.value = false;
       await handleUpdateAttachmentsList(res.result);
