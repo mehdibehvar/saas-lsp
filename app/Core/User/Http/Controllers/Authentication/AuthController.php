@@ -166,10 +166,9 @@ class AuthController
         $backUrl = $request->cookie(self::LOGOUT_REFERER) ?? (client_url() ?? $referer);
 
         try {
-            // This method throw an exception in api call
+            // This method throw an exception in tests
             remove_shared_cookie(self::LOGOUT_REFERER);
         } catch (\Throwable $exception) {
-            Log::error($exception->getMessage(), compact('exception'));
         }
 
         if (URLTools::isExternal($backUrl)) {
