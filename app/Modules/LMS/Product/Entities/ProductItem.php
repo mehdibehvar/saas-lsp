@@ -26,6 +26,7 @@ use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Quiz\Entities\Question;
 use App\Core\Quiz\Entities\Quiz;
 use App\Models\BaseModel;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Enums\ProductItemType;
@@ -40,9 +41,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 /**
  * @property int id
@@ -517,16 +520,27 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    //TODO please don't use this relation anywhere. use against `currentUserEnrollmentLog`
     public function log(): HasOne
+    {
+        Log::channel('sentry_and_default')->error('product item log relation', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
+        return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
+            ->where('user_id', Auth::id())
+            ;
+    }
+
+    public function currentUserEnrollmentLog(): HasOne
     {
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
             ->where('user_id', Auth::id())
         ;
     }
 
-    public function enrollmentLog(): HasOne
+    public function currentUserEnrollment(): MorphOne
     {
-        return $this->hasOne(EnrollmentLog::class);
+        return $this->morphOne(Enrollment::class, 'entity')
+            ->where('user_id', Auth::id())
+            ;
     }
 
     public function rootItem(): BelongsTo

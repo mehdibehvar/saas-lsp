@@ -9,8 +9,11 @@ class ProductItemLockService
 {
     private int $lastAccessOrder;
 
-    public function __construct(Enrollment $enrollment)
+    public function __construct(private Enrollment $enrollment)
     {
+        if ($enrollment->entity_type === 'lms_product_items') {
+            return;
+        }
         $items = ProductItem::query()
             ->publishedItems($enrollment->entity_id)
             ->orderBy('order')
@@ -30,6 +33,9 @@ class ProductItemLockService
 
     public function isLock(ProductItem $productItem): bool
     {
+        if ($this->enrollment->entity_type === 'lms_product_items') {
+            return $productItem->parent_id !== $this->enrollment->entity_id;
+        }
         return $productItem->order > $this->lastAccessOrder;
     }
 }
