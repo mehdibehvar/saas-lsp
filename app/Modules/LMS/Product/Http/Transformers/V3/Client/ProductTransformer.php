@@ -57,6 +57,7 @@ class ProductTransformer extends BaseTransformer
         'productGifts',
         'media',
         'log',
+        'currentUserEnrollment',
     ];
 
     protected array $additionalFields = [
@@ -202,6 +203,13 @@ class ProductTransformer extends BaseTransformer
         $gifts = $product->productGifts;
 
         return $this->collection($gifts, new $this($this->request), 'productGifts');
+    }
+
+    public function includeCurrentUserEnrollment(Product $product): Item
+    {
+        $currentUserEnrollment = $product->currentUserEnrollment;
+
+        return $this->item($currentUserEnrollment, new EnrollmentTransformer($this->request), 'currentUserEnrollment');
     }
 
     public function includeLog(Product $product): Item

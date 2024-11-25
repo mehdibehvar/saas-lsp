@@ -33,16 +33,17 @@ class RequestCriteria implements CriteriaInterface
         private BaseTransformer $transformer,
         private Request $request
     ) {
-        if (! $this->offCondition) {
-            $this->components[] = CriteriaComponentFactory::createConditionComponent($request);
-        }
-        $this->components[] = CriteriaComponentFactory::createWithComponent($transformer, $request);
-        $this->components[] = CriteriaComponentFactory::createOrderComponent($transformer, $request);
-        $this->components[] = CriteriaComponentFactory::createFilterComponent($transformer, $request);
     }
 
     public function apply($model, RepositoryInterface $repository)
     {
+        if (! $this->offCondition) {
+            $this->components[] = CriteriaComponentFactory::createConditionComponent($this->request);
+        }
+        $this->components[] = CriteriaComponentFactory::createWithComponent($this->transformer, $this->request);
+        $this->components[] = CriteriaComponentFactory::createOrderComponent($this->transformer, $this->request);
+        $this->components[] = CriteriaComponentFactory::createFilterComponent($this->transformer, $this->request);
+
         foreach ($this->components as $component) {
             $model = $component->execute($model, $repository);
         }

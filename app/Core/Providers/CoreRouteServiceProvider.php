@@ -33,6 +33,7 @@ class CoreRouteServiceProvider extends ServiceProvider
         'BPMS'      => ['v3'],
         'Notify'    => ['v3'],
         'Location'  => ['v3'],
+        'Comment'  => ['v3'],
     ];
 
     public function boot()

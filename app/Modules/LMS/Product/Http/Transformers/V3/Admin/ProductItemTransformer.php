@@ -23,7 +23,7 @@ class ProductItemTransformer extends BaseTransformer
 		'publishedItems',
 		'parent',
 		'log',
-		'enrollmentLog',
+		'currentUserEnrollmentLog',
 		'rootItem',
 		'children',
 		'publishedChildren',
@@ -122,11 +122,11 @@ class ProductItemTransformer extends BaseTransformer
         return $this->item($log, new EnrollmentLogTransformer($this->request), 'log');
     }
 
-    public function includeEnrollmentLog(ProductItem $productItem): Item
+    public function includeCurrentUserEnrollmentLog(ProductItem $productItem): Item
     {
-        $enrollmentLog = $productItem->enrollmentLog;
+        $currentUserEnrollmentLog = $productItem->currentUserEnrollmentLog;
 
-        return $this->item($enrollmentLog, new EnrollmentLogTransformer($this->request), 'enrollmentLog');
+        return $this->item($currentUserEnrollmentLog, new EnrollmentLogTransformer($this->request), 'currentUserEnrollmentLog');
     }
 
     public function includeRootItem(ProductItem $productItem): Item

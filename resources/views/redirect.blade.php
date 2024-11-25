@@ -11,19 +11,29 @@
         @endif
     </title>
     <style>
+        @font-face {
+            font-family: iransans;
+            src: url(https://cdn.jsdelivr.net/npm/iransans@1.0.0/woff/IRANSansWeb.woff);
+        }
+        body *{
+            font-family: iransans,tahoma;
+            text-align: center;
+        }
         body {
-            font-family: Arial, sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
             height: 100vh;
             margin: 0;
             direction: rtl;
+            color: #ffffff;
+            background: #272727 url(https://up.7learn.com/1/bg/bgt-70.png) !important;
+            background-repeat: repeat-x !important;
         }
 
         #loader {
             border: 8px solid #f3f3f3;
-            border-top: 8px solid #3498db;
+            border-top: 8px solid #4CAF50;
             border-radius: 50%;
             width: 50px;
             height: 50px;
@@ -40,19 +50,20 @@
             }
         }
 
-        .my-button {
-            background-color: #4CAF50; /* Green */
-            border: none;
+        .gobtn:hover {
+            background-color: #499F50;
+        }
+        .gobtn {
+            background-color: #333;
             color: white;
-            padding: 15px 32px;
+            padding: 10px 32px;
+            margin: 30px auto;
             text-align: center;
-            text-decoration: none;
             display: block;
-            font-size: 16px;
-            margin: 10px auto;
+            font-size: 20px;
             cursor: pointer;
             border-radius: 8px;
-            width: 200px;
+            border: none;
         }
 
         .red {
@@ -62,28 +73,24 @@
         .green {
             color: #4CAF50;
         }
-
-        .text-center {
-            text-align: center;
-        }
     </style>
 </head>
 <body>
 <div>
     @php($webDevice = \App\Modules\SalesFlow\Payment\Enums\PaymentSourceDevice::WEB->value)
     @if($form === 'callback')
-        <h3 class="text-center {{$status === 1 ? 'green' : 'red'}}">{{$message}}</h3>
-        <p class="text-center">در صورت منتقل نشدن به {{$device === $webDevice ? 'سایت' : 'اپلیکیشن'}}روی دکمه زیر کلیک کنید ...</p>
+        <h3 style="font-size: 25px;" class="{{$status === 1 ? 'green' : 'red'}}">{{$message}}</h3>
+        <p>در صورت منتقل نشدن به {{$device === $webDevice ? 'سایت' : 'اپلیکیشن'}} روی دکمه زیر کلیک کنید ...</p>
         @if($device === $webDevice)
-            <button class="my-button" onclick="submitForm()" href="{{$action}}">بازگشت به سایت</button>
+            <button class="gobtn" onclick="submitForm()">بازگشت به سایت</button>
         @else
             <a href="{{$action}}" class="my-button">بازگشت به اپلیکیشن</a>
         @endif
     @endif
     @if($form === 'redirect')
-        <h3 class="text-center">در حال انتقال به درگاه بانک ...</h3>
-        <p class="text-center">در صورت منتقل نشدن به بانک روی دکمه زیر کلیک کنید ...</p>
-        <button class="my-button" onclick="submitForm()">کلیک کنید</button>
+        <h3 style="font-size: 25px;">در حال انتقال به درگاه بانک ...</h3>
+        <p>در صورت منتقل نشدن به بانک روی دکمه زیر کلیک کنید ...</p>
+        <button class="gobtn" onclick="submitForm()">کلیک کنید</button>
     @endif
     <div id="loader"></div>
 </div>
