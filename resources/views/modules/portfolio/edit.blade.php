@@ -91,11 +91,8 @@
                                     @relativeInclude('partials._attribute', ['selectedIds' => $transformer['attributes']['portfolio-attributes-ids']])
                                 </div>
                                 <div class="col-12">
-                                    <v-uploader
-                                        user-interface="gallery"
-                                        :has-gallerylistrow="true"
-                                        collection-name="gallery"
-                                        uploader-text="آپلود تصویر/ویدیو جدید" clear-media="0"
+                                    <v-uploader user-interface="gallery" :has-gallerylistrow="true"
+                                        collection-name="gallery" uploader-text="آپلود تصویر/ویدیو جدید" clear-media="0"
                                         entity-type="{{ $transformer['portfolio']->getMorphClass() }}"
                                         entity-id="{{ $transformer['portfolio']->id }}">
                                     </v-uploader>
@@ -193,7 +190,7 @@
     @include('Component::action-modal')
 @endsection
 @section('footer')
-   @include('Script::date-picker')
-    @include('Script::ckeditor')
+    @include('Script::date-picker')
+
     @include('Script::ziggy')
 @endsection

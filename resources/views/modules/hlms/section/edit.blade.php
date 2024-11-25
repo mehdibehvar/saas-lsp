@@ -2,9 +2,10 @@
 @section('title', 'ویرایش')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('hlms.course.screen', $course->id) => 'جزییات دوره '.$course->name_fa, 'ویرایش محتوا '.$module->name_fa])
-    @endcomponent
-@endsection
+        @slot('items', [route('hlms.course.screen', $course->id) => 'جزییات دوره ' . $course->name_fa, 'ویرایش محتوا ' .
+            $module->name_fa])
+        @endcomponent
+    @endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -12,7 +13,7 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span class="title">{{ 'ویرایش محتوا '.$module->name_fa }}</span>
+                        <span class="title">{{ 'ویرایش محتوا ' . $module->name_fa }}</span>
                     </div>
                 </div>
             </div>
@@ -23,21 +24,18 @@
                     </div>
                 </div>
             </div>
-            @if($questions && $questions->count() > 0)
+            @if ($questions && $questions->count() > 0)
                 <div class="mt-4 mb-5">
                     <div class="px-4">
-                        <div class="title">{{ $questions->count() }} سوال (<span
-                                class="text-secondary-50">مجموع نمرات {{ $questions->sum('max_point') }}</span>)
+                        <div class="title">{{ $questions->count() }} سوال (<span class="text-secondary-50">مجموع نمرات
+                                {{ $questions->sum('max_point') }}</span>)
                         </div>
                     </div>
-                    @foreach($questions as $question)
+                    @foreach ($questions as $question)
                         @relativeInclude('partials._question-item')
                     @endforeach
                 </div>
             @endif
         </section>
     </div>
-@endsection
-@section('footer')
-    @include('Script::ckeditor')
 @endsection

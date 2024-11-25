@@ -195,18 +195,24 @@ export let options = {
     wordCount
 };
 
-const initCkeditorScript = () => {
-    if (document.getElementById('initCkeditor_script')) {
-        const initItems = JSON.parse(
-            document.getElementById('initCkeditor_script').dataset.json
-        );
+export const initCkeditorScript = (editor,data) => {
+        if (data?.unique_id) {
+            options.fileUploadAdapter = {
+                unique_id: data.unique_id,
 
-        options.fileUploadAdapter = {
-            bearer_token: initItems.token,
+            };
+            CKEditorUploadAdapterPlugin(editor, options.fileUploadAdapter);
+        } else if (data?.entity_id) {
+            options.fileUploadAdapter = {
+                entity_id: data.entity_id,
+                entity_type: data.entity_type,
+
+            };
+            CKEditorUploadAdapterPlugin(editor, options.fileUploadAdapter);
+        } else {
+         throw new Error("form data not valid");
         }
-    }
 }
-initCkeditorScript();
 export const toolbar = {
     items: [
         'heading',
@@ -405,18 +411,24 @@ let textOptions = {
     wordCount
 };
 
-const initMiniCkeditorScript = () => {
-    if (document.getElementById('initCkeditor_script')) {
-        const initItems = JSON.parse(
-          document.getElementById('initCkeditor_script').dataset.json,
-        );
-
+export const initMiniCkeditorScriptMini = (editor,data) => {
+    if (data?.unique_id) {
         miniOptions.fileUploadAdapter = {
-          bearer_token: initItems.token,
+            unique_id: data.unique_id,
+
         };
-      }
+        CKEditorUploadAdapterPlugin(editor, miniOptions.fileUploadAdapter);
+    } else if (data?.entity_id) {
+        miniOptions.fileUploadAdapter = {
+            entity_id: data.entity_id,
+            entity_type: data.entity_type,
+
+        };
+        CKEditorUploadAdapterPlugin(editor, miniOptions.fileUploadAdapter);
+    } else {
+        throw new Error("form data not valid");
+    }
 }
-initMiniCkeditorScript();   
 export const miniToolbar = {
     items: [
         // 'fontFamily',
@@ -438,7 +450,6 @@ export const miniEditorConfig = {
     toolbar: miniToolbar,
     ...miniOptions,
 }
-
 
 export const textToolbar = {
     items: [
@@ -463,7 +474,3 @@ export const textEditorConfig = {
     ...textOptions,
 }
 
-export const initCkeditorScripts = () => {
-    initCkeditorScript()
-    initMiniCkeditorScript()
-}

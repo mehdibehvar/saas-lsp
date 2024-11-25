@@ -32,6 +32,8 @@ class CKEditorUploadAdapter {
             formData.append("file", file);
             formData.append("collection_name", "ckeditor")
             let url;
+            console.log("u2222",this.options);
+
             if (this.options.entity_type) {
                 url = uploadApi(
                     'core.media.api.admin.v3.media.store',
@@ -91,10 +93,8 @@ class CKEditorUploadAdapter {
     }
 }
 
-export function CKEditorUploadAdapterPlugin(editor) {
+export function CKEditorUploadAdapterPlugin(editor, options) {
     editor.plugins.get("FileRepository").createUploadAdapter = (loader) => {
-        let options = editor.config.get("fileUploadAdapter");
-
         // Configure the URL to the upload script in your back-end here!
         return new CKEditorUploadAdapter(loader, options);
     };

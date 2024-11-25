@@ -2,7 +2,7 @@
 @section('title', 'جزییات دوره')
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('hlms.course.list') => 'دوره ها', 'جزییات دوره '.$course->name_fa])
+        @slot('items', [route('hlms.course.list') => 'دوره ها', 'جزییات دوره ' . $course->name_fa])
     @endcomponent
 @endsection
 @section('content')
@@ -46,7 +46,7 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::ckeditor')
+
     <style>
         .ck-editor__editable {
             min-height: 250px;

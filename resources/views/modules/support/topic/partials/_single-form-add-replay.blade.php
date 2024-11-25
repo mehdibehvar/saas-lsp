@@ -3,7 +3,6 @@
     @csrf
     @php($uniqueId = create_unique_id())
     <input type="hidden" name="unique_id" value="{{ $uniqueId }}">
-
     <textarea class="mini-editor" name="content" id="content" data-unique_id="{{ $uniqueId }}" rows="1"></textarea>
     <div class="container-fluid">
         <div class="row align-items-center justify-content-between mt-4">

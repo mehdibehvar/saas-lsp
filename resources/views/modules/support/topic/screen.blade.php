@@ -1,8 +1,8 @@
 @extends('layouts.base')
-@section('title', 'پشتیبانی | '.$topic->title)
+@section('title', 'پشتیبانی | ' . $topic->title)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
-        @slot('items', [route('support.topic.list')=>'تاپیک‌های پشتیبانی','پشتیبانی | '.$topic->title])
+        @slot('items', [route('support.topic.list') => 'تاپیک‌های پشتیبانی', 'پشتیبانی | ' . $topic->title])
     @endcomponent
 @endsection
 @section('content')
@@ -21,7 +21,7 @@
                 </div>
             </div>
             @relativeInclude('partials._single-replay')
-            @foreach($topic->replies as $reply)
+            @foreach ($topic->replies as $reply)
                 @relativeInclude('partials._single-timeline')
             @endforeach
             <div class="line-separator transparent pe-md-5 me-lg-4 me-md-2" id="form">
@@ -34,7 +34,4 @@
 @endsection
 @section('modals')
     @include('Component::action-modal')
-@endsection
-@section('footer')
-    @include('Script::ckeditor')
 @endsection

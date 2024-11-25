@@ -1,5 +1,5 @@
 // ckeditor.js
-import { editor, editorConfig, miniEditorConfig, textEditorConfig } from "./init-ckeditor";
+import { editor, editorConfig, initCkeditorScript, initMiniCkeditorScriptMini, miniEditorConfig, textEditorConfig } from "./init-ckeditor";
 
 const ckeditorInstances = window.ckeditorInstances || {};
 
@@ -9,17 +9,17 @@ const configureEditor = (elm, config, minHeight) => {
     if (editorName && ckeditorInstances[editorName]) {
         return;
     }
-
-    if (editorConfig.fileUploadAdapter !== undefined) {
-        if (elm.getAttribute('data-et') !== undefined) {
-            editorConfig.fileUploadAdapter.entity_type = elm.getAttribute('data-et');
-            editorConfig.fileUploadAdapter.entity_id = elm.getAttribute('data-ei');
-        } else if (elm.getAttribute('data-unique_id') !== undefined) {
-            editorConfig.fileUploadAdapter.unique_id = elm.getAttribute('data-unique_id');
-        }else{
-            throw Error("form data not valid")
-        }
-    }
+    // console.log("00",editorConfig.fileUploadAdapter,miniEditorConfig.fileUploadAdapter);
+    // if (editorConfig.fileUploadAdapter) {
+    //     if (elm.getAttribute('data-et') && elm.getAttribute('data-ei') ) {
+    //         editorConfig.fileUploadAdapter.entity_type = elm.getAttribute('data-et');
+    //         editorConfig.fileUploadAdapter.entity_id = elm.getAttribute('data-ei');
+    //     } else if (elm.getAttribute('data-unique_id')) {
+    //         editorConfig.fileUploadAdapter.unique_id = elm.getAttribute('data-unique_id');
+    //     }else{
+    //         throw Error("form data not valid")
+    //     }
+    // }
 
     editor.create(elm, config)
         .then(editor => {
@@ -48,6 +48,9 @@ const configureEditor = (elm, config, minHeight) => {
                 window.ckeditorInstances = ckeditorInstances; // Update the global object
             }
             window.editor = editor;
+            const data={unique_id:elm.getAttribute('data-unique_id'),entity_id:elm.getAttribute('data-ei'),entity_type:elm.getAttribute('data-et')}
+            initMiniCkeditorScriptMini(editor,data);
+            initCkeditorScript(editor,data);
         })
         .catch(error => {
             console.error(error.stack);

@@ -1,7 +1,6 @@
 
 import { handleLogout } from './utilities/logout';
 import { initCkeditor, initCkeditorMini, initCkeditorText } from '../plugins/ckeditor/ckeditor';
-import { initCkeditorScripts } from '../plugins/ckeditor/init-ckeditor';
 import { crmTasknitializeHandlers } from '../pages/crm-tasks';
 import { initAllSelect2 } from '../configs/select2-config';
 import { initDatepicker } from '../plugins/datepicker/datepicker';
@@ -10,12 +9,11 @@ import { initCampaignList } from '../pages/campaign-list';
 import { initializeListRowDropdown } from './dashboard/openClose-dropdown';
 import { initPortfolio } from '../pages/portfolio-project-form';
 import { initAccountingEdit } from '../pages/accounting-edit';
+import { initDrawerSection } from './dashboard/drawer-section';
 
 export const callInitializers = () => {
     console.log(new Date().toLocaleString());
-
   ////put initializer functions here because vue app updates or rewrites the DOM
-  initCkeditorScripts();
   if (!window.ckEditorInitialized) {
     initCkeditor();
     initCkeditorMini();
@@ -31,4 +29,5 @@ export const callInitializers = () => {
   initializeListRowDropdown();
   initPortfolio();
   initAccountingEdit();
+  initDrawerSection();
 };

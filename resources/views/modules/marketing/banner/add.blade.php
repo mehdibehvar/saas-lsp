@@ -15,7 +15,7 @@
                 </div>
             </div>
             <form class="content ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ safe_route('marketing.banner.create') }}" data-after-success="refresh">
+                action="{{ safe_route('marketing.banner.create') }}" data-after-success="refresh">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="backurl" value="">
@@ -43,17 +43,16 @@
                                 </div>
                             </div>
                             <div class="col-6">
-                                <v-uploader :simple-uploader="true" :has-preview="true"
-                                            unique-id="{{ $unique_id }}" thumb-class="full-width"
-                                            uploader-text="آپلود عکس" collection-name="image">
+                                <v-uploader :simple-uploader="true" :has-preview="true" unique-id="{{ $unique_id }}"
+                                    thumb-class="full-width" uploader-text="آپلود عکس" collection-name="image">
                                     >
                                 </v-uploader>
                                 <input type="hidden" name="unique_id" value="{{ $unique_id }}">
-                                {{--                                <label class="btn sm w-100 position-relative" for="file-banner">--}}
-{{--                                    <i class="si-image-upload-r"></i>--}}
-{{--                                    انتخاب تصویر--}}
-{{--                                    <input type="file" name="image" id="file-banner" class="d-none">--}}
-{{--                                </label>--}}
+                                {{--                                <label class="btn sm w-100 position-relative" for="file-banner"> --}}
+                                {{--                                    <i class="si-image-upload-r"></i> --}}
+                                {{--                                    انتخاب تصویر --}}
+                                {{--                                    <input type="file" name="image" id="file-banner" class="d-none"> --}}
+                                {{--                                </label> --}}
                             </div>
                         </div>
                         <div class="row mt-3">
@@ -110,6 +109,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::ckeditor')
+
     @include('Script::date-picker')
 @endsection

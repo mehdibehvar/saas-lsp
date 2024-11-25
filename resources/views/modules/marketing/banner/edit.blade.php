@@ -12,8 +12,8 @@
                 </div>
             </div>
             <form class="content ajax-form" data-jsc="ajax-form" method="post"
-                  action="{{ safe_route('marketing.banner.update', $banner->id) }}"
-                  data-after-success="replace" data-target="#image-file">
+                action="{{ safe_route('marketing.banner.update', $banner->id) }}" data-after-success="replace"
+                data-target="#image-file">
                 @csrf
                 <input type="hidden" name="api_key" value="{{ generateStorageJWTToken(auth()->id()) }}">
                 <input type="hidden" name="id" value="{{ $banner->id }}">
@@ -41,16 +41,14 @@
                                 </div>
                             </div>
                             <div class="col-6">
-                                <v-uploader :simple-uploader="true"
-                                            entity-type="{{ $banner->getMorphClass() }}"
-                                            entity-id="{{ $banner->id }}" collection-name="image"
-                                            uploader-text="آپلود تصویر">
+                                <v-uploader :simple-uploader="true" entity-type="{{ $banner->getMorphClass() }}"
+                                    entity-id="{{ $banner->id }}" collection-name="image" uploader-text="آپلود تصویر">
                                 </v-uploader>
-                                {{--                                <label class="btn sm w-100 position-relative" for="file-banner">--}}
-{{--                                    <i class="si-image-upload-r"></i>--}}
-{{--                                    انتخاب تصویر--}}
-{{--                                    <input type="file" name="image" id="file-banner" class="d-none">--}}
-{{--                                </label>--}}
+                                {{--                                <label class="btn sm w-100 position-relative" for="file-banner"> --}}
+                                {{--                                    <i class="si-image-upload-r"></i> --}}
+                                {{--                                    انتخاب تصویر --}}
+                                {{--                                    <input type="file" name="image" id="file-banner" class="d-none"> --}}
+                                {{--                                </label> --}}
                             </div>
                             <div class="col-12" id="image-file">
                                 <img width="690" src="{{ get_media_url($banner->main_image) }}">
@@ -74,14 +72,14 @@
                             <div class="col-6">
                                 <div class="input sm">
                                     <input type="text" class="datepicker ltr" name="starts_at"
-                                           value="{{ $banner->starts_at }}">
+                                        value="{{ $banner->starts_at }}">
                                     <label>تاریخ شروع نمایش</label>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="input sm">
                                     <input type="text" class="datepicker ltr" name="ends_at"
-                                           value="{{ $banner->ends_at }}">
+                                        value="{{ $banner->ends_at }}">
                                     <label>تاریخ پایان نمایش</label>
                                 </div>
                             </div>
@@ -92,9 +90,9 @@
                             </div>
                             <div class="col-6">
                                 <label class="ms-3">
-                                    @if($banner->is_active)
+                                    @if ($banner->is_active)
                                         <input class="switch" type="checkbox" name="is_active" value="1"
-                                               checked="checked">
+                                            checked="checked">
                                     @else
                                         <input class="switch" type="checkbox" name="is_active" value="0">
                                     @endif
@@ -116,6 +114,6 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::ckeditor')
+
     @include('Script::date-picker')
 @endsection

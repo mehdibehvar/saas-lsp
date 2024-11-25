@@ -35,6 +35,3 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
-@section('footer')
-    @include('Script::ckeditor')
-@endsection

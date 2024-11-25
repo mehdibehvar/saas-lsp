@@ -64,7 +64,8 @@
 
                                 <div class="col-12">
                                     <label class="my-3 fw-700"> توضیحات پروژه </label>
-                                    <v-ckeditor name="description" placeholder="توضیحات برند را وارد کنید" unique-id={{ $uniqueId }}>
+                                    <v-ckeditor name="description" placeholder="توضیحات برند را وارد کنید"
+                                        unique-id={{ $uniqueId }}>
                                     </v-ckeditor>
                                 </div>
                                 <div class="col-sm-12">
@@ -167,6 +168,6 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::ckeditor')
+
     @include('Script::ziggy')
 @endsection
