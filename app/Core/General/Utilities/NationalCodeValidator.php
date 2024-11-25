@@ -19,8 +19,12 @@ namespace App\Core\General\Utilities;
 
 class NationalCodeValidator
 {
-    public static function isValid(string $nationalCode): bool
+    public static function isValid(?string $nationalCode): bool
     {
+        if (empty($nationalCode)) {
+            return false;
+        }
+
         // Check if the national code is a 10-digit numeric value
         if (!self::isValidFormat($nationalCode)) {
             return false;

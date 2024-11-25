@@ -132,7 +132,7 @@ final class AuthGetAPITest extends AuthTestBase
                        ]);
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password' => FakeGenerator::TEST_CODE,
@@ -176,7 +176,7 @@ final class AuthGetAPITest extends AuthTestBase
                            'user_login_fields' => json_encode($loginFields),
                        ]);
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password' => FakeGenerator::TEST_CODE,

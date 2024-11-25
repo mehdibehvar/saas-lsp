@@ -89,7 +89,7 @@ final class LoginAPITest extends AuthTestBase
             ]
         );
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'auth_method' => 'otp',
             'input'       => $input,

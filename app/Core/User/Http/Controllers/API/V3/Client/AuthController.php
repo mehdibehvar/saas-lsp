@@ -58,7 +58,7 @@ class AuthController extends BaseController
      */
     public function sendToken(CodeRequest $request)
     {
-        $uniqueKey = UniqueKey::normalizeUniqueKey(
+        $uniqueKey = UniqueKey::normalize(
             $request->get('unique_key')
         );
         $user = $this->repository
@@ -84,7 +84,7 @@ class AuthController extends BaseController
     public function auth(LoginRequest $request)
     {
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('unique_key')
             ),
             AuthUtilities::authTypeFromRequest(
@@ -113,7 +113,7 @@ class AuthController extends BaseController
     public function login(LoginRequest $request)
     {
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('unique_key')
             ),
             AuthUtilities::authTypeFromRequest(

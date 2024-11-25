@@ -183,7 +183,7 @@ abstract class AuthTestBase extends APITestBase
             ->verified()
             ->state(
                 [
-                    $inputType => UniqueKey::normalizeUniqueKey($input)->value,
+                    $inputType => UniqueKey::normalize($input)->value,
                     'password' => $password,
                 ]
             )

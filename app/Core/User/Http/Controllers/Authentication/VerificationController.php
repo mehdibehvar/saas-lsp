@@ -39,7 +39,7 @@ class VerificationController
     public function send(Request $request)
     {
         $validator = SendVerificationCodeValidator::validateOrFail($request->all());
-        $uniqueKey = UniqueKey::normalizeUniqueKey((string) $validator->get('input'));
+        $uniqueKey = UniqueKey::normalize((string) $validator->get('input'));
         if (!\in_array($uniqueKey->type, [UniqueKeyTypes::Mobile, UniqueKeyTypes::Email], true)) {
             return JsonResponse::error('شماره موبایل یا ایمیل وارد شده معتبر نمی باشد.');
         }
@@ -89,7 +89,7 @@ class VerificationController
         /** @var User $user */
         $user      = Auth::user();
         $data      = $validator->only(['input', 'otp']);
-        $uniqueKey = UniqueKey::normalizeUniqueKey($data['input']);
+        $uniqueKey = UniqueKey::normalize($data['input']);
 
         try {
             resolve(OTPService::class)

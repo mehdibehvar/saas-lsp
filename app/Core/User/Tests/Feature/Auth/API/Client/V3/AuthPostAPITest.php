@@ -135,7 +135,7 @@ final class AuthPostAPITest extends AuthTestBase
             'user_login_fields' => json_encode($loginFields),
         ]);
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password'   => FakeGenerator::TEST_CODE,
@@ -180,7 +180,7 @@ final class AuthPostAPITest extends AuthTestBase
         setting()->set([
             'user_login_fields' => json_encode($loginFields),
         ]);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password'   => FakeGenerator::TEST_CODE,
