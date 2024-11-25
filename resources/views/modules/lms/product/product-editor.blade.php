@@ -10,6 +10,4 @@
         <v-product-editor product-id='@json($product->id)'></v-product-editor>
     </div>
 @endsection
-@section('footer')
-    @include('Script::init-ckeditor')
-@endsection
+

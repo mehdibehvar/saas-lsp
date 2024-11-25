@@ -32,7 +32,6 @@ class CKEditorUploadAdapter {
             formData.append("file", file);
             formData.append("collection_name", "ckeditor")
             let url;
-            console.log("u2222",this.options);
 
             if (this.options.entity_type) {
                 url = uploadApi(
@@ -97,5 +96,11 @@ export function CKEditorUploadAdapterPlugin(editor, options) {
     editor.plugins.get("FileRepository").createUploadAdapter = (loader) => {
         // Configure the URL to the upload script in your back-end here!
         return new CKEditorUploadAdapter(loader, options);
+    };
+}
+export function vueCKEditorUploadAdapterPlugin(editor) {
+    editor.plugins.get("FileRepository").createUploadAdapter = (loader) => {
+        // Configure the URL to the upload script in your back-end here!
+        return new CKEditorUploadAdapter(loader,editor.config.get("fileUploadAdapter"));
     };
 }

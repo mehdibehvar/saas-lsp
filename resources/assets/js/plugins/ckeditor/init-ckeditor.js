@@ -199,18 +199,16 @@ export const initCkeditorScript = (editor,data) => {
         if (data?.unique_id) {
             options.fileUploadAdapter = {
                 unique_id: data.unique_id,
-
             };
             CKEditorUploadAdapterPlugin(editor, options.fileUploadAdapter);
         } else if (data?.entity_id) {
             options.fileUploadAdapter = {
                 entity_id: data.entity_id,
                 entity_type: data.entity_type,
-
             };
             CKEditorUploadAdapterPlugin(editor, options.fileUploadAdapter);
         } else {
-         throw new Error("form data not valid");
+         throw new Error("editor data not valid");
         }
 }
 export const toolbar = {
@@ -426,7 +424,7 @@ export const initMiniCkeditorScriptMini = (editor,data) => {
         };
         CKEditorUploadAdapterPlugin(editor, miniOptions.fileUploadAdapter);
     } else {
-        throw new Error("form data not valid");
+        throw new Error("minieditor data not valid");
     }
 }
 export const miniToolbar = {

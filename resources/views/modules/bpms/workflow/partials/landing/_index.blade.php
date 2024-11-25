@@ -52,7 +52,7 @@
                     <div class="col-12">
                         <label class="my-3 fw-700"> توضیحات کامل </label>
                         @if (isset($workflow))
-                            <textarea class="editor" date-ei="{{ $workflow->id }}" data-et="{{ $workflow->getMorphClass()}}" name="description" placeholder="توضیحات کامل را وارد کنید">{{ old('note') ?? '' }}</textarea>
+                            <textarea class="editor"  data-et="{{ $workflow->getMorphClass()}}" data-ei="{{ $workflow->id }}" name="description" placeholder="توضیحات کامل را وارد کنید">{{ old('note') ?? '' }}</textarea>
                         @endif
                     </div>
                     <div class="col-12 mb-4">

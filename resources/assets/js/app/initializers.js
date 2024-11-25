@@ -10,6 +10,7 @@ import { initializeListRowDropdown } from './dashboard/openClose-dropdown';
 import { initPortfolio } from '../pages/portfolio-project-form';
 import { initAccountingEdit } from '../pages/accounting-edit';
 import { initDrawerSection } from './dashboard/drawer-section';
+import { initAddFeature } from './utilities/feature-add';
 
 export const callInitializers = () => {
     console.log(new Date().toLocaleString());
@@ -30,4 +31,5 @@ export const callInitializers = () => {
   initPortfolio();
   initAccountingEdit();
   initDrawerSection();
+  initAddFeature();
 };

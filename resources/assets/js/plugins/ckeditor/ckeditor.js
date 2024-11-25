@@ -9,18 +9,6 @@ const configureEditor = (elm, config, minHeight) => {
     if (editorName && ckeditorInstances[editorName]) {
         return;
     }
-    // console.log("00",editorConfig.fileUploadAdapter,miniEditorConfig.fileUploadAdapter);
-    // if (editorConfig.fileUploadAdapter) {
-    //     if (elm.getAttribute('data-et') && elm.getAttribute('data-ei') ) {
-    //         editorConfig.fileUploadAdapter.entity_type = elm.getAttribute('data-et');
-    //         editorConfig.fileUploadAdapter.entity_id = elm.getAttribute('data-ei');
-    //     } else if (elm.getAttribute('data-unique_id')) {
-    //         editorConfig.fileUploadAdapter.unique_id = elm.getAttribute('data-unique_id');
-    //     }else{
-    //         throw Error("form data not valid")
-    //     }
-    // }
-
     editor.create(elm, config)
         .then(editor => {
             editor.editing.view.change(writer => {
@@ -49,8 +37,11 @@ const configureEditor = (elm, config, minHeight) => {
             }
             window.editor = editor;
             const data={unique_id:elm.getAttribute('data-unique_id'),entity_id:elm.getAttribute('data-ei'),entity_type:elm.getAttribute('data-et')}
-            initMiniCkeditorScriptMini(editor,data);
-            initCkeditorScript(editor,data);
+            if (elm.getAttribute('class')==='mini-editor') {
+                initMiniCkeditorScriptMini(editor,data);
+            } else if(elm.getAttribute('class')==='editor') {
+                initCkeditorScript(editor,data);
+            }
         })
         .catch(error => {
             console.error(error.stack);

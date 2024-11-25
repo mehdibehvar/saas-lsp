@@ -5,6 +5,7 @@ import {
   editorConfig,
   textEditorConfig,
 } from '@assets/js/plugins/ckeditor/init-ckeditor';
+import { vueCKEditorUploadAdapterPlugin } from '../../../../assets/js/plugins/ckeditor/uploader-adapter';
 
 const props = defineProps({
   editorType: String,
@@ -35,6 +36,7 @@ onBeforeMount(() => {
   if (props.uniqueId) {
     fullEditorConfig.value = {
       ...editorConfig,
+      extraPlugins: [vueCKEditorUploadAdapterPlugin],
       fileUploadAdapter: {
         ...editorConfig.fileUploadAdapter,
         unique_id: props.uniqueId,
@@ -43,6 +45,7 @@ onBeforeMount(() => {
   } else if (props.entityId) {
     fullEditorConfig.value = {
       ...editorConfig,
+      extraPlugins: [vueCKEditorUploadAdapterPlugin],
       fileUploadAdapter: {
         ...editorConfig.fileUploadAdapter,
         entity_id: props.entityId,
