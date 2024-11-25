@@ -58,7 +58,7 @@ class ProductController extends BaseClientAPIController
         $model = $this->repository
             ->whereUnique($field, $identifier)
             ->pushCriteria((new RequestCriteria($this->transformer, $request))->offCondition())
-            ->with(['log'])
+            ->with(['currentUserEnrollment'])
             ->firstOrFail();
 
         if ($model->custom_landing) {
@@ -70,8 +70,8 @@ class ProductController extends BaseClientAPIController
 
         $model = CampaignService::lazyLoadCampaign(new Collection([$model]))->first();
 
-        if ($model->relationLoaded('log') && $model->log) {
-            $enrollment = $model->log;
+        if ($model->relationLoaded('currentUserEnrollment') && $model->currentUserEnrollment) {
+            $enrollment = $model->currentUserEnrollment;
             $type = EnrollmentLogType::Completed;
             if ($enrollment->progress_percent === 100) {
                 $type = EnrollmentLogType::Visited;
