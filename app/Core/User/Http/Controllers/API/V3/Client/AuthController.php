@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Http\Controllers\API\V3\Client;
 
-use App\Core\General\Utilities\OrNull;
 use App\Core\User\Criteria\UserUniqueAuthKey;
 use App\Core\User\Entities\User;
 use App\Core\User\Http\Transformers\V3\Client\AuthTransformer;
@@ -59,7 +58,7 @@ class AuthController extends BaseController
      */
     public function sendToken(CodeRequest $request)
     {
-        $uniqueKey = UniqueKey::normalizeUniqueKey(
+        $uniqueKey = UniqueKey::normalize(
             $request->get('unique_key')
         );
         $user = $this->repository
@@ -85,7 +84,7 @@ class AuthController extends BaseController
     public function auth(LoginRequest $request)
     {
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('unique_key')
             ),
             AuthUtilities::authTypeFromRequest(
@@ -114,7 +113,7 @@ class AuthController extends BaseController
     public function login(LoginRequest $request)
     {
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('unique_key')
             ),
             AuthUtilities::authTypeFromRequest(
@@ -147,7 +146,7 @@ class AuthController extends BaseController
             AuthType::OTP
         ); // type is not important!
         $result = $authService->logout(
-            OrNull::stringOrNull($request->get('authorization'))
+            AuthUtilities::getBearerToken($request)
         );
 
         if (!$result) {

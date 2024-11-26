@@ -15,14 +15,13 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
 use App\Core\User\Services\OTPService\Generators\FakeGenerator;
 use App\Core\User\Services\OTPService\OTPService;
 use App\Core\User\Tests\AuthTestBase;
-use Faker\Factory;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -30,10 +29,8 @@ use Illuminate\Support\Facades\Auth;
  *
  * @coversNothing
  */
-final class LoginPostAPITest extends AuthTestBase
+final class LoginGetAPITest extends AuthTestBase
 {
-    public const USER_PASSWORD = '123456qwert';
-
     /**
      * @dataProvider mobileList
      * @dataProvider emailList
@@ -44,16 +41,14 @@ final class LoginPostAPITest extends AuthTestBase
         string $inputType,
         string $input,
         string $password,
-        array $registerFields
+        array $loginFields
     ): void {
         // Arrange
         setting()->set([
-            'user_login_fields' => json_encode($registerFields),
+            'user_login_fields' => json_encode($loginFields),
         ]);
-        $fakerFa  = Factory::create('fa_IR');
-        $password = $fakerFa->password(8);
-        $user     = $this->arrangeOrRegisterUser($inputType, $input, $password);
-        $data     = [
+        $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
+        $data = [
             'unique_key' => $input,
             'password'   => $password,
             'auth_type'  => 'password',
@@ -61,11 +56,11 @@ final class LoginPostAPITest extends AuthTestBase
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute(), $data)
+            ->getJson($this->getRoute($data))
         ;
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
@@ -84,15 +79,15 @@ final class LoginPostAPITest extends AuthTestBase
         string $inputType,
         string $input,
         string $password,
-        array $registerFields
+        array $loginFields
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
         setting()->set([
-            'user_login_fields' => json_encode($registerFields),
+            'user_login_fields' => json_encode($loginFields),
         ]);
         $user = $this->arrangeOrRegisterUser($inputType, $input);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password'   => FakeGenerator::TEST_CODE,
@@ -101,11 +96,11 @@ final class LoginPostAPITest extends AuthTestBase
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute(), $data)
+            ->getJson($this->getRoute($data))
         ;
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
@@ -116,8 +111,8 @@ final class LoginPostAPITest extends AuthTestBase
         );
     }
 
-    private function getRoute(): string
+    private function getRoute(array $data): string
     {
-        return route('v3.auth.login');
+        return route('v3.auth.login-get') . '?' . http_build_query($data);
     }
 }

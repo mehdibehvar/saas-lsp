@@ -32,7 +32,7 @@ class UniqueKeyRule implements InvokableRule
      */
     public function __invoke($attribute, $value, $fail): void
     {
-        $uniqueKey = UniqueKey::normalizeUniqueKey($value);
+        $uniqueKey = UniqueKey::normalize($value);
         $validKeys = get_user_login_fields();
 
         if (!\in_array($uniqueKey->type->value, $validKeys, true)) {

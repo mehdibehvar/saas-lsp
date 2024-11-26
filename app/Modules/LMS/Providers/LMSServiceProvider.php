@@ -21,6 +21,7 @@ use App\Core\Notify\Services\SmsCode\Listeners\SmsCodeReceivedHandler;
 use App\Modules\LMS\Console\ImportAPA;
 use App\Modules\LMS\Console\ImportAPAEnrollments;
 use App\Modules\LMS\Console\ImportAPAPhones;
+use App\Modules\LMS\Console\ImportStudentsFromExcel;
 use App\Modules\LMS\Enrollment\Listeners\EnrollLmsProductAfterReceivedSmsCode;
 use App\Modules\LMS\Product\Commands\ProductItemSortCommand;
 use App\Modules\LMS\Product\Commands\ProductItemUpdateDurationCommand;
@@ -55,6 +56,7 @@ class LMSServiceProvider extends ServiceProvider
             ImportAPA::class,
             ImportAPAEnrollments::class,
             ImportAPAPhones::class,
+            ImportStudentsFromExcel::class,
         ]);
 
         OneTimeOperationManager::loadOperationsFrom(module_path($this->moduleName, 'Product/OneTimeOperations'));

@@ -15,7 +15,7 @@ declare(strict_types=1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
@@ -59,8 +59,8 @@ final class AuthGetAPITest extends AuthTestBase
             ->getJson($this->getRoute($data));
 
         // Assert
+        $this->assertSuccessAPIResponse($response);
         $result = $response->json('result');
-        $response->assertOk();
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
@@ -132,7 +132,7 @@ final class AuthGetAPITest extends AuthTestBase
                        ]);
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password' => FakeGenerator::TEST_CODE,
@@ -176,7 +176,7 @@ final class AuthGetAPITest extends AuthTestBase
                            'user_login_fields' => json_encode($loginFields),
                        ]);
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password' => FakeGenerator::TEST_CODE,

@@ -19,9 +19,17 @@ namespace App\Core\General\Utilities;
 
 class CustomValidator
 {
-    public static function isMobileValid(string $mobile): bool
+    public const EMAIL_REGEX = '/^(?i)[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,63}$/';
+
+    public const MOBILE_REGEX = '/^(\\+98|0)?9\\d{9}$/';
+
+    public static function isMobileValid(?string $mobile): bool
     {
-        return (bool) preg_match('/^(\\+98|0)?9\\d{9}$/', $mobile);
+        if (empty($mobile)) {
+            return false;
+        }
+
+        return (bool) preg_match(self::MOBILE_REGEX, $mobile);
     }
 
     public static function isFullNameValid(string $fullName): bool
@@ -31,11 +39,11 @@ class CustomValidator
 
     public static function isEmailValid(?string $email): bool
     {
-        if (null === $email) {
+        if (empty($email)) {
             return false;
         }
 
-        return (bool) filter_var($email, FILTER_VALIDATE_EMAIL);
+        return (bool) preg_match(self::EMAIL_REGEX, $email);
     }
 
     public static function isJalaliDateValid(string $date): bool

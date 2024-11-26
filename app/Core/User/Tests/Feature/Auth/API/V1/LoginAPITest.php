@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\V1;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Auth;
  *
  * @coversNothing
  */
-final class LoginGetAPITest extends AuthTestBase
+final class LoginAPITest extends AuthTestBase
 {
     /**
      * @dataProvider mobileList
@@ -37,45 +37,45 @@ final class LoginGetAPITest extends AuthTestBase
      * @dataProvider usernameList
      * @dataProvider nationalCodeList
      */
-    public function testLoginWithPassword(
+    public function testLoginUsingPassword(
         string $inputType,
         string $input,
         string $password,
         array $loginFields
     ): void {
         // Arrange
-        setting()->set([
-            'user_login_fields' => json_encode($loginFields),
-        ]);
+        setting()->set(
+            [
+                'user_login_fields' => json_encode($loginFields),
+            ]
+        );
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
         $data = [
-            'unique_key' => $input,
-            'password'   => $password,
-            'auth_type'  => 'password',
+            'auth_method' => 'password',
+            'input'       => $input,
+            'password'    => $password,
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute($data))
+            ->postJson($this->getRoute(), $data)
         ;
 
-        // Assert
         $response->assertOk();
         self::assertSame(
-            trans('user::success-messages.welcome_message'),
+            trans('user::success-messages.logged_in'),
             $response->json('message')
         );
-        self::assertSame(
-            Auth::id(),
-            $user->id
-        );
+        self::assertNull($response->json('backUrl'));
+        self::assertNotEmpty($response->json('data.token'));
+        self::assertSame($user->id, Auth::id());
     }
 
     /**
      * @dataProvider mobileList
      * @dataProvider emailList
      */
-    public function testLoginWithOtp(
+    public function testLoginUsingOTP(
         string $inputType,
         string $input,
         string $password,
@@ -83,36 +83,36 @@ final class LoginGetAPITest extends AuthTestBase
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
-        setting()->set([
-            'user_login_fields' => json_encode($loginFields),
-        ]);
-        $user = $this->arrangeOrRegisterUser($inputType, $input);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        setting()->set(
+            [
+                'user_login_fields' => json_encode($loginFields),
+            ]
+        );
+        $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
-            'unique_key' => $input,
-            'password'   => FakeGenerator::TEST_CODE,
-            'auth_type'  => 'otp',
+            'auth_method' => 'otp',
+            'input'       => $input,
+            'otp'         => FakeGenerator::TEST_CODE,
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->getJson($this->getRoute($data))
+            ->postJson($this->getRoute(), $data)
         ;
 
-        // Assert
         $response->assertOk();
         self::assertSame(
-            trans('user::success-messages.welcome_message'),
+            trans('user::success-messages.logged_in'),
             $response->json('message')
         );
-        self::assertSame(
-            Auth::id(),
-            $user->id
-        );
+        self::assertNull($response->json('backUrl'));
+        self::assertNotEmpty($response->json('data.token'));
+        self::assertSame($user->id, Auth::id());
     }
 
-    private function getRoute(array $data): string
+    private function getRoute(): string
     {
-        return route('v3.auth.login-get') . '?' . http_build_query($data);
+        return route('api.auth.login');
     }
 }

@@ -69,7 +69,7 @@ class AuthUtilities
         foreach ($fields as $field) {
             $uniqueKey = $request->get($field);
             if (!empty($uniqueKey)) {
-                return UniqueKey::normalizeUniqueKey($uniqueKey);
+                return UniqueKey::normalize($uniqueKey);
             }
         }
 
@@ -91,7 +91,7 @@ class AuthUtilities
     public static function hasWebRoute(): bool
     {
         $middlewares        = ['web', 'telescope'];
-        $currentMiddlewares = Route::current()->gatherMiddleware();
+        $currentMiddlewares = Route::current()?->gatherMiddleware() ?? [];
 
         return !empty(array_intersect($middlewares, $currentMiddlewares));
     }
