@@ -69,7 +69,7 @@ class AuthUtilities
         foreach ($fields as $field) {
             $uniqueKey = $request->get($field);
             if (!empty($uniqueKey)) {
-                return UniqueKey::normalizeUniqueKey($uniqueKey);
+                return UniqueKey::normalize($uniqueKey);
             }
         }
 

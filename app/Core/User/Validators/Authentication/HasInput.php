@@ -24,7 +24,7 @@ trait HasInput
 {
     public function hasCustomError(): bool
     {
-        $uniqueKey       = UniqueKey::normalizeUniqueKey((string) $this->get('input'));
+        $uniqueKey       = UniqueKey::normalize((string) $this->get('input'));
         $userLoginFields = get_user_login_fields();
 
         if ($this->isSingleFieldInvalid(

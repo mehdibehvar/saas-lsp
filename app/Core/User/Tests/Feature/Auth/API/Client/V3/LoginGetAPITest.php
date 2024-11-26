@@ -87,7 +87,7 @@ final class LoginGetAPITest extends AuthTestBase
             'user_login_fields' => json_encode($loginFields),
         ]);
         $user = $this->arrangeOrRegisterUser($inputType, $input);
-        resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
+        resolve(OTPService::class)->send(UniqueKey::normalize($input));
         $data = [
             'unique_key' => $input,
             'password'   => FakeGenerator::TEST_CODE,

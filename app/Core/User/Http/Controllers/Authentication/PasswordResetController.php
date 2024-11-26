@@ -41,7 +41,7 @@ class PasswordResetController
         $data      = $validator->only(['input', 'otp']);
 
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $data['input']
             ),
             AuthType::OTP

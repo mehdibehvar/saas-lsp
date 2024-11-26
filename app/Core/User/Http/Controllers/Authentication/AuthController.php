@@ -64,7 +64,7 @@ class AuthController
     {
         $authType    = $request->get('auth_method');
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('input')
             ),
             AuthUtilities::authTypeFromRequest($authType)
@@ -129,7 +129,7 @@ class AuthController
     {
         $authType    = $request->get('auth_method');
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('input')
             ),
             AuthUtilities::authTypeFromRequest($authType)

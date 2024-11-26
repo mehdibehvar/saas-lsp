@@ -44,7 +44,7 @@ class UserInformationController
             return JsonResponse::unprocessableEntity($validator->errorsForApi()[0]);
         }
 
-        $uniqueKey = UniqueKey::normalizeUniqueKey($validator->get('input'));
+        $uniqueKey = UniqueKey::normalize($validator->get('input'));
 
         /** @var User $user */
         $user                            = Auth::user();
