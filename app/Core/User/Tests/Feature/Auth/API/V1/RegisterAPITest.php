@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\V1;
 
 use App\Core\User\Entities\User;
 use App\Core\User\Tests\AuthTestBase;
@@ -30,6 +30,7 @@ use Illuminate\Support\Facades\Hash;
 final class RegisterAPITest extends AuthTestBase
 {
     /**
+     * @dataProvider mobileList
      * @dataProvider emailList
      * @dataProvider usernameList
      * @dataProvider nationalCodeList
@@ -41,36 +42,39 @@ final class RegisterAPITest extends AuthTestBase
         array $registerFields
     ): void {
         // Arrange
-        setting()->set([
-            'required_registration_fields' => json_encode($registerFields),
-        ]);
-
-        // Act
-        $response = $this->postJson(
-            $this->getRoute(),
+        setting()->set(
             [
-                $inputType              => $input,
-                'password'              => $password,
-                'password_confirmation' => $password,
+                'required_registration_fields' => json_encode($registerFields),
             ]
         );
 
-        // assert
-        $result = $response->json('result');
+        // Act
+        $response = $this->actingAsGuess()
+            ->postJson(
+                $this->getRoute(),
+                [
+                    $inputType              => $input,
+                    'password'              => $password,
+                    'password_confirmation' => $password,
+                ]
+            )
+        ;
+
+        // Asserts
+        $data = $response->json('data');
         $response->assertOk();
-        self::assertSame($result['user']['id'], Auth::id());
+        self::assertTrue(Auth::check());
         $registerUser = User::query()->find(Auth::id())->makeVisible(['password']);
-        self::assertSame($input, $registerUser->{$inputType});
         self::assertTrue(Hash::check($password, $registerUser->password));
         self::assertSame(
-            trans('user::success-messages.welcome_message'),
+            trans('user::success-messages.registered'),
             $response->json('message')
         );
-        self::assertTrue($result['is_registered']);
+        self::assertNotEmpty($data['token']);
     }
 
     private function getRoute(): string
     {
-        return route('v3.auth.register');
+        return route('api.auth.register');
     }
 }

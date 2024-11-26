@@ -17,7 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\User\Traits;
 
+use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Http\Transformers\AccessTokenTransformer;
+use App\Core\User\Services\Auth\AuthUtilities;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -47,6 +49,13 @@ trait HasApiTokens
         return AccessTokenTransformer::collection(
             request(),
             $this->allTokens->sortByDesc('created_at')
+        );
+    }
+
+    public function findCurrentAccessToken(): ?PersonalAccessToken
+    {
+        return PersonalAccessToken::findToken(
+            AuthUtilities::getBearerToken()
         );
     }
 

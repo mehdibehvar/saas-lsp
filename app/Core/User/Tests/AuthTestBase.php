@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -24,7 +24,7 @@ use Faker\Factory;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\APITestBase;
 
-class AuthTestBase extends APITestBase
+abstract class AuthTestBase extends APITestBase
 {
     use WithFaker;
 
@@ -34,69 +34,69 @@ class AuthTestBase extends APITestBase
 
         return [
             'en_simple' => [
-                'inputType' => 'mobile',
-                'input' => $fakerFa->mobileNumber(),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => $fakerFa->mobileNumber(),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'en_without_zero' => [
-                'inputType' => 'mobile',
-                'input' => ltrim($fakerFa->mobileNumber(), '0'),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => ltrim($fakerFa->mobileNumber(), '0'),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'en_start_with_+98' => [
-                'inputType' => 'mobile',
-                'input' => '+98' . ltrim($fakerFa->mobileNumber(), '0'),
-                'password' => $fakerFa->password(8),
-                'loginFields' => ['mobile', 'email', 'username'],
+                'inputType'   => 'mobile',
+                'input'       => '+98' . ltrim($fakerFa->mobileNumber(), '0'),
+                'password'    => $fakerFa->password(8),
+                'loginFields' => ['mobile'],
             ],
             'en_start_with_+980' => [
-                'inputType' => 'mobile',
-                'input' => '+980' . ltrim($fakerFa->mobileNumber(), '0'),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => '+980' . ltrim($fakerFa->mobileNumber(), '0'),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'en_start_with_+098' => [
-                'inputType' => 'mobile',
-                'input' => '+098' . ltrim($fakerFa->mobileNumber(), '0'),
-                'password' => $fakerFa->password(8),
-                'loginFields' => ['email', 'mobile'],
+                'inputType'   => 'mobile',
+                'input'       => '+098' . ltrim($fakerFa->mobileNumber(), '0'),
+                'password'    => $fakerFa->password(8),
+                'loginFields' => ['mobile'],
             ],
             'fa_simple' => [
-                'inputType' => 'mobile',
-                'input' => number_to_fa($fakerFa->mobileNumber()),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => number_to_fa($fakerFa->mobileNumber()),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_without_zero' => [
-                'inputType' => 'mobile',
-                'input' => number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_start_with_+98' => [
-                'inputType' => 'mobile',
-                'input' => '+۹۸' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => '+۹۸' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_start_with_+980' => [
-                'inputType' => 'mobile',
-                'input' => '+۹۸۰' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => '+۹۸۰' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'fa_start_with_+098' => [
-                'inputType' => 'mobile',
-                'input' => '+۰۹۸' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => '+۰۹۸' . number_to_fa(ltrim($fakerFa->mobileNumber(), '0')),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
             'mix_simple' => [
-                'inputType' => 'mobile',
-                'input' => '0939' . number_to_fa(substr($fakerFa->mobileNumber(), 4)),
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'mobile',
+                'input'       => '0939' . number_to_fa(substr($fakerFa->mobileNumber(), 4)),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['mobile'],
             ],
         ];
@@ -108,9 +108,9 @@ class AuthTestBase extends APITestBase
 
         return [
             'email' => [
-                'inputType' => 'email',
-                'input' => $fakerFa->email,
-                'password' => $fakerFa->password(8),
+                'inputType'   => 'email',
+                'input'       => 'alikhosravi175@gmail.com',
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['email'],
             ],
         ];
@@ -122,9 +122,9 @@ class AuthTestBase extends APITestBase
 
         return [
             'username' => [
-                'inputType' => 'username',
-                'input' => $fakerFa->userName,
-                'password' => '123456789',
+                'inputType'   => 'username',
+                'input'       => $fakerFa->userName,
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['username'],
             ],
         ];
@@ -136,17 +136,17 @@ class AuthTestBase extends APITestBase
 
         return [
             'national_code' => [
-                'inputType' => 'national_code',
-                'input' => $fakerFa->nationalCode(),
-                'password' => '123456789',
+                'inputType'   => 'national_code',
+                'input'       => $fakerFa->nationalCode(),
+                'password'    => $fakerFa->password(8),
                 'loginFields' => ['national_code'],
             ],
         ];
     }
 
     protected function arrangeUser(
-        string  $inputType,
-        string  $input,
+        string $inputType,
+        string $input,
         ?string $password = null
     ): ?User {
         $input = 'mobile' === $inputType
@@ -154,9 +154,10 @@ class AuthTestBase extends APITestBase
             : $input;
         $user = User::query()
             ->where($inputType, '=', $input)
-            ->first();
+            ->first()
+        ;
 
-        if (! $user) {
+        if (!$user) {
             return null;
         }
 
@@ -169,8 +170,8 @@ class AuthTestBase extends APITestBase
     }
 
     protected function arrangeOrRegisterUser(
-        string  $inputType,
-        string  $input,
+        string $inputType,
+        string $input,
         ?string $password = null
     ): User {
         $user = $this->arrangeUser($inputType, $input, $password);
@@ -186,6 +187,7 @@ class AuthTestBase extends APITestBase
                     'password' => $password,
                 ]
             )
-            ->create();
+            ->create()
+        ;
     }
 }

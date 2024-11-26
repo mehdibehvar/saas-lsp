@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 
 use Tests\APITestBase;
 

@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\V1;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\Auth\Types\UniqueKey;
@@ -29,10 +29,11 @@ use Illuminate\Support\Facades\Auth;
  *
  * @coversNothing
  */
-final class AuthPostAPITest extends AuthTestBase
+final class LoginOrRegisterAPITest extends AuthTestBase
 {
     /**
      * @dataProvider mobileList
+     * @dataProvider usernameList
      * @dataProvider emailList
      * @dataProvider usernameList
      * @dataProvider nationalCodeList
@@ -41,40 +42,35 @@ final class AuthPostAPITest extends AuthTestBase
         string $inputType,
         string $input,
         string $password,
-        array $loginFields
+        array  $loginFields
     ): void {
         // Arrange
-        setting()->set([
-                           'user_login_fields' => json_encode($loginFields),
-                       ]);
+        setting()->set(
+            [
+                'user_login_fields' => json_encode($loginFields),
+            ]
+        );
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
         $data = [
-            'unique_key' => $input,
-            'password'   => $password,
-            'auth_type'  => 'password',
+            'input' => $input,
+            'password' => $password,
+            'auth_method' => 'password',
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute(), $data)
-        ;
+            ->postJson($this->getRoute(), $data);
 
         // Assert
-        $result = $response->json('result');
-        $response->assertOk();
+        $result = $response->json('data');
+        $response->assertOK();
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
         );
-        self::assertSame(
-            Auth::id(),
-            $result['user']['id']
-        );
-        self::assertFalse($result['is_registered']);
-        self::assertSame(
-            $user->id,
-            $result['user']['id']
-        );
+        self::assertFalse($result['is_user_registered']);
+        self::assertNotNull($result['token']);
+        self::assertSame($user->id, Auth::id());
     }
 
     /**
@@ -88,35 +84,35 @@ final class AuthPostAPITest extends AuthTestBase
         string $inputType,
         string $input,
         string $password,
-        array $loginFields
+        array  $loginFields
     ): void {
         // Arrange
-        setting()->set([
-                           'user_login_fields' => json_encode($loginFields),
-                       ]);
+        setting()->set(
+            [
+                'user_login_fields' => json_encode($loginFields),
+            ]
+        );
         $data = [
-            'unique_key' => $input,
-            'password'   => $password,
-            'auth_type'  => 'password',
+            'input' => $input,
+            'password' => $password,
+            'auth_method' => 'password',
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute(), $data)
-        ;
+            ->postJson($this->getRoute(), $data);
 
         // Assert
-        $result = $response->json('result');
-        $response->assertOk();
+        $result = $response->json('data');
+        $response->assertOK();
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
         );
-        self::assertSame(
-            Auth::id(),
-            $result['user']['id']
-        );
-        self::assertTrue($result['is_registered']);
+        self::assertTrue(Auth::check());
+        self::assertNotNull(Auth::id());
+        self::assertTrue($result['is_user_registered']);
+        self::assertNotNull($result['token']);
     }
 
     /**
@@ -127,42 +123,37 @@ final class AuthPostAPITest extends AuthTestBase
         string $inputType,
         string $input,
         string $password,
-        array $loginFields
+        array  $loginFields
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
-        setting()->set([
-            'user_login_fields' => json_encode($loginFields),
-        ]);
+        setting()->set(
+            [
+                'user_login_fields' => json_encode($loginFields),
+            ]
+        );
         $user = $this->arrangeOrRegisterUser($inputType, $input, $password);
         resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
         $data = [
-            'unique_key' => $input,
-            'password'   => FakeGenerator::TEST_CODE,
-            'auth_type'  => 'otp',
+            'input' => $input,
+            'otp' => FakeGenerator::TEST_CODE,
+            'auth_method' => 'otp',
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute(), $data)
-        ;
+            ->postJson($this->getRoute(), $data);
 
         // Assert
-        $result = $response->json('result');
-        $response->assertOk();
+        $result = $response->json('data');
+        $response->assertOK();
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
         );
-        self::assertSame(
-            Auth::id(),
-            $result['user']['id']
-        );
-        self::assertFalse($result['is_registered']);
-        self::assertSame(
-                $user->id,
-                $result['user']['id']
-            );
+        self::assertSame($user->id, Auth::id());
+        self::assertFalse($result['is_user_registered']);
+        self::assertNotNull($result['token']);
     }
 
     /**
@@ -173,41 +164,41 @@ final class AuthPostAPITest extends AuthTestBase
         string $inputType,
         string $input,
         string $password,
-        array $loginFields
+        array  $loginFields
     ): void {
         // Arrange
         $this->app->bind(OTPGenerator::class, FakeGenerator::class);
-        setting()->set([
-            'user_login_fields' => json_encode($loginFields),
-        ]);
+        setting()->set(
+            [
+                'user_login_fields' => json_encode($loginFields),
+            ]
+        );
         resolve(OTPService::class)->send(UniqueKey::normalizeUniqueKey($input));
         $data = [
-            'unique_key' => $input,
-            'password'   => FakeGenerator::TEST_CODE,
-            'auth_type'  => 'otp',
+            'input' => $input,
+            'otp' => FakeGenerator::TEST_CODE,
+            'auth_method' => 'otp',
         ];
 
         // Act
         $response = $this->actingAsGuess()
-            ->postJson($this->getRoute(), $data)
-        ;
+            ->postJson($this->getRoute(), $data);
 
         // Assert
-        $result = $response->json('result');
-        $response->assertOk();
+        $result = $response->json('data');
+        $response->assertOK();
         self::assertSame(
             trans('user::success-messages.welcome_message'),
             $response->json('message')
         );
-        self::assertSame(
-            Auth::id(),
-            $result['user']['id']
-        );
-        self::assertTrue($result['is_registered']);
+        self::assertTrue(Auth::check());
+        self::assertNotNull(Auth::id());
+        self::assertTrue($result['is_user_registered']);
+        self::assertNotNull($result['token']);
     }
 
     private function getRoute(): string
     {
-        return route('v3.auth.auth');
+        return route('api.auth.loginOrRegister');
     }
 }

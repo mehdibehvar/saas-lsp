@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\User\Tests\Feature\Auth\Client\V3;
+namespace App\Core\User\Tests\Feature\Auth\API\Client\V3;
 
 use App\Core\User\Contracts\OTPGenerator;
 use App\Core\User\Services\OTPService\Generators\FakeGenerator;
@@ -52,7 +52,7 @@ final class SendTokenAPITest extends AuthTestBase
         ;
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.channel_messages.sms'),
             $response->json('message')
@@ -83,7 +83,7 @@ final class SendTokenAPITest extends AuthTestBase
         ;
 
         // Assert
-        $response->assertOk();
+        $this->assertSuccessAPIResponse($response);
         self::assertSame(
             trans('user::success-messages.channel_messages.email'),
             $response->json('message')
