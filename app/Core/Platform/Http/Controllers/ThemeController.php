@@ -110,7 +110,6 @@ class ThemeController
         } else {
             $theme->is_current = true;
             Theme::query()
-                ->where('mode', '=', $theme->mode->value)
                 ->where('id', '!=', $theme->id)
                 ->update(['is_current' => false])
             ;
