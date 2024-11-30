@@ -6,7 +6,7 @@ import PriorityTwoCard from './PriorityTwoCard.vue';
 import { defineComponent, ref, onBeforeMount } from 'vue';
 import { authApi } from '../../../utilities/apiPath';
 import { get } from '../../../utilities/httpClient/httpClient';
-import { URLS, expireDays } from './useAuth';
+import { URLS, expireDays, showIframe } from './useAuth';
 import PassCard from './PassCard.vue';
 import RetriveCard from './RetriveCard.vue';
 import { useAuthStore } from '../../stores/authStore';
@@ -118,6 +118,7 @@ onBeforeMount(() => {
 
 <template>
   <iframe
+    v-if="showIframe"
     :src="clientUrl"
     frameborder="0"
     id="client_iframe"
