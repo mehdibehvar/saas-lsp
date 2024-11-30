@@ -71,6 +71,33 @@ return [
         ],
     ],
 
+    'validators' => [
+        'is-uploaded-file' => [
+            'enable' => env('MEDIA_VALIDATOR_IS_UPLOADED_FILE_ENABLE', true),
+        ],
+        'amw-scanner' => [
+            'enable' => env('MEDIA_VALIDATOR_AMW_SCANNER_ENABLE', true),
+        ],
+        'double-extension' => [
+            'enable' => env('MEDIA_VALIDATOR_DOUBLE_EXTENSION_ENABLE', true),
+        ],
+        'image-size' => [
+            'enable' => env('MEDIA_VALIDATOR_IMAGE_SIZE_ENABLE', true),
+        ],
+        'magic-type' => [
+            'enable' => env('MEDIA_VALIDATOR_MAGIC_TYPE_ENABLE', true),
+        ],
+        'generate-by-imagick' => [
+            'enable' => env('MEDIA_VALIDATOR_GENERATE_BY_IMAGICK_ENABLE', true),
+        ],
+        'convert-to-pbm' => [
+            'enable' => env('MEDIA_VALIDATOR_CONVERT_TO_PBM_ENABLE', false),
+        ],
+        'null-byte-in-file-name' => [
+            'enable' => env('MEDIA_VALIDATOR_NULL_BYTE_IN_FILE_NAME_ENABLE', true),
+        ],
+    ],
+
     'default_replacements' => [
         'avatar'              => env('MEDIA_DEFAULT_REPLACEMENT_AVATAR', 'resources/assets/img/gravatar.jpeg'),
         'workflow_avatar'     => env('MEDIA_DEFAULT_REPLACEMENT_WORKFLOW_AVATAR', 'resources/assets/img/7l-robot-light.png'),
