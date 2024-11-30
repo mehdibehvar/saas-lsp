@@ -180,10 +180,8 @@ class MenuService
                     [
                         'title' => 'سری‌های محتوایی',
                         'icon'  => 'si-stack-r',
-                        'url'   => safe_route('core.term.list', [
-                            'type'   => 'category',
+                        'url'   => safe_route('cms.series.list', [
                             'module' => 'cms',
-                            'et'     => 'cms_posts',
                         ]),
                         'module'     => 'cms',
                         'min_access' => RoleLevel::Reader,
@@ -280,8 +278,8 @@ class MenuService
                         'title' => 'تمرین‌ها',
                         'icon'  => 'si-comment-2-question-r',
                         'url'   => safe_route('core.quiz.list', [
-                            'type'        => 'descriptive',
-                            'menu'        => 'lms',
+                            'type' => 'descriptive',
+                            'menu' => 'lms',
                         ]),
                         'module'     => 'quiz',
                         'min_access' => RoleLevel::Reader,
@@ -290,8 +288,8 @@ class MenuService
                         'title' => 'آزمون‌ها',
                         'icon'  => 'si-list-unordered-4-r',
                         'url'   => safe_route('core.quiz.list', [
-                            'type'        => 'multi_choice',
-                            'menu'        => 'lms',
+                            'type' => 'multi_choice',
+                            'menu' => 'lms',
                         ]),
                         'module'     => 'quiz',
                         'min_access' => RoleLevel::Reader,

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 use App\Modules\CMS\Http\Controllers\API\V3\Client\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\PostController;
+use App\Modules\CMS\Http\Controllers\API\V3\Client\SeriesController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('post')->name('post.')->group(static function (): void {
@@ -39,4 +40,10 @@ Route::prefix('hook-download')->name('hook-download.')->group(static function ()
 Route::prefix('terminology')->name('terminology.')->group(static function (): void {
     Route::get('/', [PostController::class, 'terminologyIndex'])->name('index');
     Route::get('/count', [PostController::class, 'terminologyPostsCount'])->name('count');
+});
+
+Route::prefix('series')->name('series.')->group(static function (): void {
+    Route::get('/', [SeriesController::class, 'index'])->name('index');
+    Route::get('/{id}/{field?}', [SeriesController::class, 'show'])->name('show');
+    Route::patch('/{id}', [SeriesController::class, 'signal'])->name('signal')->middleware('auth:api');
 });

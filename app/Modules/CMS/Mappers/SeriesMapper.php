@@ -17,51 +17,46 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Mappers;
 
-use App\Core\Platform\EntitiesMap\Entities\EntitiesMap;
 use App\Core\User\Entities\User;
 use App\Modules\CMS\DTOs\SeriesDTO;
 use App\Modules\CMS\Entities\Series;
-use App\Modules\Support\DTOs\TopicDTO;
-use App\Modules\Support\Entities\Topic;
-use App\Modules\Support\Enums\TopicSection;
+use App\Modules\CMS\Enums\SeriesStatus;
+use App\Modules\CMS\Enums\SeriesType;
 use Illuminate\Http\Request;
 
 class SeriesMapper
 {
-    public static function entityMap(Series $series, SeriesDTO $seriesData): Series
+    public static function entityMap(Series $series, SeriesDTO $seriesDTO): Series
     {
-        $series->creator_id ??= $seriesData->creator->id;
-        $series->title        = $seriesData->title;
-        $series->content      = $seriesData->content;
-        $series->status       = $seriesData->status;
-        $series->is_anonymous = $seriesData->isAnonymous;
-        $series->section      = $seriesData->section;
-        $series->community_id = $seriesData->communityId;
-        $series->entity_type  = $seriesData->relatedEntity?->getMorphClass();
-        $series->entity_id    = $seriesData->relatedEntity?->getKey();
+        $series->slug        = $seriesDTO->slug;
+        $series->title_fa    = $seriesDTO->titleFa;
+        $series->title_en    = $seriesDTO->titleEn;
+        $series->type        = $seriesDTO->type;
+        $series->description = $seriesDTO->description;
+        $series->thumbnail   = $seriesDTO->thumbnail;
+        $series->status      = $seriesDTO->status;
+        $series->cache       = $seriesDTO->cache;
+        $series->created_by  = $seriesDTO->createdBy;
 
         return $series;
     }
 
-    public static function requestMap(Request $request, User $user): TopicDTO
+    public static function requestMap(Request $request, User $user): SeriesDTO
     {
-        $seriesData = new SeriesDTO(
-            $request->get('title'),
-            $request->get('content'),
+        $seriesDTO = new SeriesDTO(
+            $request->get('slug'),
             $user
         );
-        $seriesData->isAnonymous = (bool) $request->get('is_anonymous');
-        if (null !== $request->get('section')) {
-            $seriesData->section = TopicSection::from((int) $request->get('section'));
-        }
-        $seriesData->communityId   = null !== $request->get('community') ? (int) $request->get('community') : null;
-        $seriesData->department    = null !== $request->get('department') ? (int) $request->get('department') : null;
-        $seriesData->uniqueId      = $request->get('unique_id');
-        $seriesData->relatedEntity = EntitiesMap::getEntity(
-            $request->get('entity_type'),
-            (null !== $request->get('entity_id') ? (int) $request->get('entity_id') : null)
-        );
 
-        return $seriesData;
+        $seriesDTO->titleFa     = $request->get('title_fa');
+        $seriesDTO->titleEn     = $request->get('title_en');
+        $seriesDTO->type        = SeriesType::tryFrom($request->get('type', SeriesType::General->value));
+        $seriesDTO->description = $request->get('description');
+        $seriesDTO->thumbnail   = $request->get('thumbnail');
+        $seriesDTO->status      = SeriesStatus::tryFrom($request->get('status', SeriesStatus::Draft->value));
+        $seriesDTO->cache       = $request->get('cache');
+        $seriesDTO->createdBy   = $user->id;
+
+        return $seriesDTO;
     }
 }
