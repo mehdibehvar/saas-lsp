@@ -19,17 +19,22 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
 use App\Core\User\Entities\User;
 
-class ChangeOwnerTaskValidation implements ValidationInterface
+class ChangeOwnerTaskValidation extends AbstractValidation
 {
     public function rules(): array
     {
         $userTable = (new User())->getTable();
 
-        return [
+        $rules = [
             'new_owners_id' => ['required', 'array'],
             'new_owners_id.*' => ['required', 'string', "exists:{$userTable},id"],
-            'sure' => ['required', 'in:true'],
         ];
+
+        if($this->isStore) {
+            $rules['sure'] = ['required', 'in:true'];
+        }
+
+        return $rules;
     }
 
     public function messages(): array

@@ -19,33 +19,35 @@ namespace App\Core\BPMS\Services\ManualBulkAction;
 
 use App\Core\BPMS\Criteria\ManualBulkActionTaskCriteria;
 use App\Core\BPMS\DTOs\ManualBulkActionDTO;
-use App\Core\BPMS\Entities\ManualBulkAction;
 use App\Core\BPMS\Enums\ManualBulkAction as ManualBulkActionEnum;
+use App\Core\BPMS\Jobs\BulkActionAsignTaskJob;
 use App\Core\BPMS\Repositories\ManualBulkActionRepository;
 use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\AbstractManualBulkActionStrategies;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\ChangeOwnerTask;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\ChangeStateTask;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\DeleteTask;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\ExportExcel;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\ManualBulkActionStrategiesInterface;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class ManualBulkActionManager
 {
-    private ManualBulkActionStrategiesInterface $strategy;
+    private ManualBulkActionEnum $action;
+    private AbstractManualBulkActionStrategies $strategy;
 
     public function __construct(
         string $actionName,
         private TaskRepository $taskRepository,
         private ManualBulkActionRepository $repository
     ) {
-        $this->strategy = $this->strategy(ManualBulkActionEnum::fromName($actionName));
+        $this->action = ManualBulkActionEnum::fromName($actionName);
+        $this->strategy = $this->strategy($this->action);
     }
 
-    private function strategy(ManualBulkActionEnum $action): ManualBulkActionStrategiesInterface
+    private function strategy(ManualBulkActionEnum $action): AbstractManualBulkActionStrategies
     {
         $class = match ($action) {
             ManualBulkActionEnum::ExportExcel => ExportExcel::class,
@@ -57,50 +59,42 @@ class ManualBulkActionManager
         return new $class();
     }
 
-    public function validate(): ValidationInterface
+    public function validate(): AbstractValidation
     {
         return $this->strategy->validation();
     }
 
     public function count(array $filters): int
     {
+        $dto = $this->strategy->mapper()->getDTO($filters);
+
         return $this->taskRepository
-            ->pushCriteria(resolve(
-                ManualBulkActionTaskCriteria::class,
-                [
-                    'dto' => new ManualBulkActionDTO(
-                        workflowId: (int) $filters['workflow_id'],
-                        statesId: $filters['states_id'],
-                        column: $filters['column'] ?? [],
-                        entitiesType: $filters['entities_type'],
-                        entitiesId: $filters['entities_id'],
-                        ownersId: $filters['owners_id'] ?? [],
-                        followupStartDate: $filters['followup_start_date'],
-                        followupEndDate: $filters['followup_end_date'],
-                    ),
-                ]
-            ))
+            ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, compact('dto')))
             ->count();
     }
 
-    public function action(ManualBulkActionEnum $action, array $filters): ManualBulkAction
+    public function action(array $filters): int
     {
-        $records = $this->getRecords($filters);
+        $dto = $this->strategy->mapper()->getDTO($filters);
+        $records = $this->getRecords($dto);
+
+        if ($records->count() === 0) {
+            return 0;
+        }
 
         DB::beginTransaction();
-
         try {
             $manualBulkAction = $this->repository->create([
-                'action' => $action,
+                'action' => $this->action,
                 'user_id' => Auth::id(),
                 'workflow_id' => $filters['workflow_id'],
                 'filters' => $filters,
                 'record_count' => $records->count(),
             ]);
 
-            $this->repository->sync($manualBulkAction->id, 'tasks', $records->pluck('id')->toArray());
+            BulkActionAsignTaskJob::dispatch($manualBulkAction->id, $records->pluck('id')->toArray());
 
-            $this->strategy->action()->handle($manualBulkAction);
+            $this->strategy->action()->handle($manualBulkAction, $dto);
 
         } catch (\Exception $exception) {
             DB::rollBack();
@@ -110,27 +104,13 @@ class ManualBulkActionManager
 
         DB::commit();
 
-        return $manualBulkAction;
+        return $manualBulkAction->record_count;
     }
 
-    public function getRecords(array $filters): Collection
+    public function getRecords(ManualBulkActionDTO $dto): Collection
     {
         return $this->taskRepository
-            ->pushCriteria(resolve(
-                ManualBulkActionTaskCriteria::class,
-                [
-                    'dto' => new ManualBulkActionDTO(
-                        workflowId: (int) $filters['workflow_id'],
-                        statesId: $filters['states_id'],
-                        column: $filters['column'] ?? [],
-                        entitiesType: $filters['entities_type'],
-                        entitiesId: $filters['entities_id'],
-                        ownersId: $filters['owners_id'] ?? [],
-                        followupStartDate: $filters['followup_start_date'],
-                        followupEndDate: $filters['followup_end_date'],
-                    ),
-                ]
-            ))
+            ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, compact('dto')))
             ->get();
     }
 }

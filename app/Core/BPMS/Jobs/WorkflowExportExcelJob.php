@@ -36,26 +36,15 @@ class WorkflowExportExcelJob implements ShouldQueue
     use SerializesModels;
 
     public function __construct(
-        private readonly ManualBulkAction $manualBulkAction
+        private readonly ManualBulkAction $manualBulkAction, private readonly ManualBulkActionDTO $dto
     ) {
     }
 
     public function handle(): void
     {
-        $filters = $this->manualBulkAction->filters;
+        $dto = $this->dto;
         $query = resolve(TaskRepository::class)
-            ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, [
-                'dto' => new ManualBulkActionDTO(
-                    workflowId: (int) $filters['workflow_id'],
-                    statesId: $filters['states_id'],
-                    column: $filters['column'] ?? [],
-                    entitiesType: $filters['entities_type'],
-                    entitiesId: $filters['entities_id'],
-                    ownersId: $filters['owners_id'] ?? [],
-                    followupStartDate: $filters['followup_start_date'],
-                    followupEndDate: $filters['followup_end_date'],
-                ),
-            ]));
+            ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, compact('dto')));
 
         $data = [];
         $query->chunk(100, static function ($tasks) use (&$data): void {
@@ -65,7 +54,7 @@ class WorkflowExportExcelJob implements ShouldQueue
         });
 
         (new WorkflowExportExcel())
-            ->setColumns($this->manualBulkAction->filters['column'])
+            ->setColumns($this->dto->column)
             ->setCollection($data)
             ->store($this->manualBulkAction->filePath, 'public');
 

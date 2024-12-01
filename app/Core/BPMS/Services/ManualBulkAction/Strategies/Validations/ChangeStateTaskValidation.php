@@ -19,16 +19,21 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
 
 use App\Core\BPMS\Entities\WorkflowState;
 
-class ChangeStateTaskValidation implements ValidationInterface
+class ChangeStateTaskValidation extends AbstractValidation
 {
     public function rules(): array
     {
         $workflowStateTable = (new WorkflowState())->getTable();
 
-        return [
+        $rules = [
             'new_state_id' => ['required', "exists:{$workflowStateTable},id"],
-            'sure' => ['required', 'in:true'],
         ];
+
+        if($this->isStore) {
+            $rules['sure'] = ['required', 'in:true'];
+        }
+
+        return $rules;
     }
 
     public function messages(): array

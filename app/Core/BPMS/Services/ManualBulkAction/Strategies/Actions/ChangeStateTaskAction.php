@@ -29,25 +29,10 @@ class ChangeStateTaskAction implements ActionInterface
     ) {
     }
 
-    public function handle(ManualBulkAction $manualBulkAction): void
+    public function handle(ManualBulkAction $manualBulkAction, ManualBulkActionDTO $dto): void
     {
-        $filters = $manualBulkAction->filters;
         $this->taskRepository
-            ->pushCriteria(resolve(
-                ManualBulkActionTaskCriteria::class,
-                [
-                    'dto' => new ManualBulkActionDTO(
-                        workflowId: (int) $filters['workflow_id'],
-                        statesId: $filters['states_id'],
-                        column: $filters['column'] ?? [],
-                        entitiesType: $filters['entities_type'],
-                        entitiesId: $filters['entities_id'],
-                        ownersId: $filters['owners_id'] ?? [],
-                        followupStartDate: $filters['followup_start_date'],
-                        followupEndDate: $filters['followup_end_date'],
-                    ),
-                ]
-            ))
+            ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, compact('dto')))
             ->updateAll([
                 'state_id' => $manualBulkAction->filters['new_state_id'],
             ])

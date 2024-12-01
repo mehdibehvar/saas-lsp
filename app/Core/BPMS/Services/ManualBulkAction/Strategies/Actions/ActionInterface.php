@@ -17,9 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions;
 
+use App\Core\BPMS\DTOs\ManualBulkActionDTO;
 use App\Core\BPMS\Entities\ManualBulkAction;
 
 interface ActionInterface
 {
-    public function handle(ManualBulkAction $manualBulkAction): void;
+    public function handle(ManualBulkAction $manualBulkAction, ManualBulkActionDTO $dto): void;
 }

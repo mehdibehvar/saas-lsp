@@ -186,7 +186,7 @@ if (!function_exists('is_valid_email')) {
 if (!function_exists('is_valid_mobile')) {
     function is_valid_mobile(?string $mobile = null): bool
     {
-        return !empty($mobile) && CustomValidator::isMobileValid($mobile);
+        return CustomValidator::isMobileValid($mobile);
     }
 }
 
@@ -559,6 +559,37 @@ if (!function_exists('number_to_en')) {
                 '٧' => '7',
                 '٨' => '8',
                 '٩' => '9',
+            ]
+        );
+    }
+}
+
+if (!function_exists('number_to_fa')) {
+    function number_to_fa($string): string
+    {
+        return strtr(
+            (string) $string,
+            [
+                '0' => '۰',
+                '1' => '۱',
+                '2' => '۲',
+                '3' => '۳',
+                '4' => '۴',
+                '5' => '۵',
+                '6' => '۶',
+                '7' => '۷',
+                '8' => '۸',
+                '9' => '۹',
+                '0' => '٠',
+                '1' => '١',
+                '2' => '٢',
+                '3' => '٣',
+                '4' => '٤',
+                '5' => '٥',
+                '6' => '٦',
+                '7' => '٧',
+                '8' => '٨',
+                '9' => '٩',
             ]
         );
     }

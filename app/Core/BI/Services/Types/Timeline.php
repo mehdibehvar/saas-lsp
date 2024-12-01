@@ -66,6 +66,7 @@ class Timeline extends BaseType
         $this->options['channel_name'] = $this->channelName;
         $this->options['event_name'] = $this->eventName;
 
+        $this->options['data'] = [];
         foreach ($this->items as $key => $items) {
             usort($items, function ($a, $b) {
                 return $b['date'] - $a['date'];

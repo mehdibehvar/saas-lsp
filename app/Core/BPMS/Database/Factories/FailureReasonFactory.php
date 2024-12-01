@@ -15,13 +15,19 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations;
+namespace App\Core\BPMS\Database\Factories;
 
-interface ValidationInterface
+use App\Core\BPMS\Entities\FailureReason;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class FailureReasonFactory extends Factory
 {
-    public function rules(): array;
+    protected $model = FailureReason::class;
 
-    public function messages(): array;
-
-    public function attributes(): array;
+    public function definition(): array
+    {
+        return [
+            'reason' => $this->faker->realText(30),
+        ];
+    }
 }

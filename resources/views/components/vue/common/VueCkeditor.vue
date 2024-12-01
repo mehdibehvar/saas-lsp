@@ -23,7 +23,7 @@ const emit = defineEmits(['update:description']);
 // Local state
 const fields = ref({
   title: '',
-  description: props.description,
+  description: props.description ?? '',
   type: 1,
 });
 const fullEditorConfig = ref(editorConfig);

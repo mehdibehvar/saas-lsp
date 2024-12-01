@@ -56,7 +56,7 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
         $tasks = Task::query()
             ->where('created_at', '>', $date)
             ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
-            ->with('entity', 'user', 'owner', 'workflow')
+            ->with(['entity' => fn ($query) => $query->withTrashed(), 'user', 'owner', 'workflow'])
             ->get();
 
         foreach ($tasks as $task) {

@@ -15,20 +15,8 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Core\BPMS\Tests\Feature;
+namespace Tests;
 
-use Tests\TestCase;
-
-/**
- * Just for me (AKhosravi).
- *
- * @internal
- *
- * @coversNothing
- */
-final class DevTest extends TestCase
+interface WebTestInterface
 {
-    public function testDevTest(): void
-    {
-    }
 }

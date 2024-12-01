@@ -49,6 +49,7 @@ const props = defineProps({
   hasUploadBtn: false,
   displayCheck: true,
   showDownloadBtn: false,
+  downloadBtnText: String,
 });
 const fileNum = import.meta.env.VITE_Gallery_UPLOAD_MAX_FILE_NUM;
 const vtoast = useToast();
@@ -174,7 +175,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       onUploadProgress,
     });
 
-    if (res.status) {
+    if (res.status === true || res.success === true || res.status === 200) {
       if (refreshAfterUpload) {
         window.location.reload();
         return;
@@ -314,7 +315,7 @@ onMounted(() => {
       />
     </div>
     <!-- ///download btn  -->
-    <DownloadBtn v-if="showDownloadBtn" :uploadedFile="uploadedFile" />
+    <DownloadBtn v-if="showDownloadBtn" :uploadedFile="uploadedFile" :downloadBtnText="downloadBtnText"/>
     <!-- Drop Zone -->
     <DropZone
       v-if="hasDropZone"

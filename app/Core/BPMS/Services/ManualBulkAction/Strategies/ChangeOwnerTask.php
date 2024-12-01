@@ -19,14 +19,21 @@ namespace App\Core\BPMS\Services\ManualBulkAction\Strategies;
 
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ActionInterface;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Actions\ChangeOwnerTaskAction;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\ChangeOwnerTaskMapper;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Mappers\MapperContract;
+use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\AbstractValidation;
 use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ChangeOwnerTaskValidation;
-use App\Core\BPMS\Services\ManualBulkAction\Strategies\Validations\ValidationInterface;
 
-class ChangeOwnerTask implements ManualBulkActionStrategiesInterface
+class ChangeOwnerTask extends AbstractManualBulkActionStrategies
 {
-    public function validation(): ValidationInterface
+    public function validation(): AbstractValidation
     {
         return resolve(ChangeOwnerTaskValidation::class);
+    }
+
+    public function mapper(): MapperContract
+    {
+        return resolve(ChangeOwnerTaskMapper::class);
     }
 
     public function action(): ActionInterface

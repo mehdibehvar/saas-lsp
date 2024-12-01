@@ -125,11 +125,7 @@ use Qirolab\Laravel\Reactions\Traits\Reacts;
  * @property Collection|UserSetting[] $userSettings
  * @property Cart[]|Collection        $cards
  */
-class User extends Authenticatable implements
-    ReactsInterface,
-    MessengerReportsInterface,
-    HasCoreMedia,
-    BaseModelContract
+class User extends Authenticatable implements ReactsInterface, MessengerReportsInterface, HasCoreMedia, BaseModelContract
 {
     use HasApiTokens;
     use HasAttachment;
@@ -800,7 +796,7 @@ class User extends Authenticatable implements
     }
 
 
-    protected static function newFactory()
+    protected static function newFactory(): UserFactory
     {
         return UserFactory::new();
     }

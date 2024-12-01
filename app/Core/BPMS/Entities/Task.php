@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace App\Core\BPMS\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
+use App\Core\BPMS\Database\Factories\TaskFactory;
 use App\Core\BPMS\DTOs\DateRange;
 use App\Core\BPMS\Entities\Casts\TaskPayload;
 use App\Core\BPMS\Entities\ValueObjects\TaskPayloadObject;
@@ -32,7 +33,6 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\Shop\Entities\Product;
 use Carbon\Carbon;
-use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -44,23 +44,23 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * @property int                $id
- * @property int                $created_by
- * @property int                $owner_id
- * @property int                $workflow_id
- * @property int                $state_id
- * @property int                $user_id
- * @property int                $failure_reason_id
- * @property int                $source_id
- * @property string             $mobile
- * @property string             $email
- * @property string             $full_name
- * @property string             $entity_type
- * @property int                $entity_id
- * @property int                $payment_id
- * @property int                $income
- * @property int                $seconds_to_done
- * @property int                $followup_count
+ * @property int    $id
+ * @property int    $created_by
+ * @property int    $owner_id
+ * @property int    $workflow_id
+ * @property int    $state_id
+ * @property int    $user_id
+ * @property int    $failure_reason_id
+ * @property int    $source_id
+ * @property string $mobile
+ * @property string $email
+ * @property string $full_name
+ * @property string $entity_type
+ * @property int    $entity_id
+ * @property int    $payment_id
+ * @property int    $income
+ * @property int    $seconds_to_done
+ * @property int    $followup_count
  *
  * Casts
  * @property StatePosition      $current_state_position
@@ -72,14 +72,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property array              $variable_values
  *
  * Dates
- * @property Carbon             $paid_at
- * @property Carbon             $last_followup_date
- * @property Carbon             $next_followup_date
- * @property Carbon             $must_done_at
- * @property Carbon             $finalized_at
- * @property Carbon             $created_at
- * @property Carbon             $updated_at
- * @property Carbon             $deleted_at
+ * @property Carbon $paid_at
+ * @property Carbon $last_followup_date
+ * @property Carbon $next_followup_date
+ * @property Carbon $must_done_at
+ * @property Carbon $finalized_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon $deleted_at
  *
  * Relations
  * @property ?User                    $owner
@@ -104,10 +104,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Task extends BaseModel implements HasCoreMedia
 {
-    use InteractsWithCoreMedia;
-    use HasFactory;
-    use SoftDeletes;
     use HasAttachment;
+    use HasFactory;
+    use InteractsWithCoreMedia;
+    use SoftDeletes;
 
     public array $protectedFields = [
         'mobile',

@@ -135,14 +135,14 @@ class Topic extends BaseModel implements HasCoreMedia
         return $this;
     }
 
-    public function close($user): self
+    public function close(?User $user = null): self
     {
         if ($this->status->isClosed()) {
             return $this;
         }
 
         $this->status    = TopicStatus::CLOSED;
-        $this->closed_by = $user->id;
+        $this->closed_by = $user->id ?? null;
         $this->closed_at = Carbon::now();
 
         return $this;

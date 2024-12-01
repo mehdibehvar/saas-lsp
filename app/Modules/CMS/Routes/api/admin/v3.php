@@ -22,8 +22,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('post')->name('post.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [PostController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [PostController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [PostController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PostController::class, 'show'])->name('show');
     Route::patch('/{id}', [PostController::class, 'signal'])->name('signal');
     Route::post('/', [PostController::class, 'store'])->name('store');
     Route::put('/{id}', [PostController::class, 'update'])->name('update');
@@ -32,8 +32,8 @@ Route::prefix('post')->name('post.')->middleware('auth:api')->group(static funct
 
 Route::prefix('hook')->name('hook.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [HookController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [HookController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [HookController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [HookController::class, 'show'])->name('show');
     Route::patch('/{id}', [HookController::class, 'signal'])->name('signal');
     Route::post('/', [HookController::class, 'store'])->name('store');
     Route::put('/{id}', [HookController::class, 'update'])->name('update');
@@ -41,8 +41,8 @@ Route::prefix('hook')->name('hook.')->middleware('auth:api')->group(static funct
 });
 Route::prefix('hook-download')->name('hook-download.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [HookDownloadController::class, 'index'])->name('index');
-    Route::get('/{id}/{field?}', [HookDownloadController::class, 'show'])->name('show');
     Route::get('/key-val-list/{field}', [HookDownloadController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [HookDownloadController::class, 'show'])->name('show');
     Route::patch('/{id}', [HookDownloadController::class, 'signal'])->name('signal');
     Route::post('/', [HookDownloadController::class, 'store'])->name('store');
     Route::put('/{id}', [HookDownloadController::class, 'update'])->name('update');

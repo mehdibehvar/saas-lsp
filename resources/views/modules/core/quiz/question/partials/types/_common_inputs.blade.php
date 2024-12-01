@@ -15,20 +15,13 @@
 <div class="col-12 mb-3">
     @if (isset($question))
         <v-uploader :simple-uploader="true" uploader-text="پیوست" entity-id="{{ $question->id }}"
-            entity-type="{{ $question->getMorphClass() }}" collection-name="document">
+            entity-type="{{ $question->getMorphClass() }}" collection-name="document" :show-download-btn="true" download-btn-text="دانلود فایل">
         </v-uploader>
     @else
         <v-uploader :simple-uploader="true" uploader-text="پیوست" collection-name="document"
             unique-id="{{ $uniqueId }}">
         </v-uploader>
     @endif
-    @if (isset($question) && isset($question->document['url']))
-        <div class="d-flex justify-content-end align-items-center mt-1 gap-1">
-            <i class="icon sm si-cloud-download-r"></i>
-            <a class="text-primary fs-14" href="{{ $question->document['url'] }}" target="_blank" download="download">دانلود
-                فایل</a>
-        </div>
-    @endisset
 </div>
 @if(!empty($media))
     <div class="col-12">

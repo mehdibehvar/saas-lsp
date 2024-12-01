@@ -36,6 +36,15 @@ class GloballyRouteAccessor extends BaseVerifier
         'api.auth.reset-password.verify',
         'api.auth.send.verification.code',
         'api.auth.verify.verification.code',
+        // Auth V3
+        'v3.auth.send-token',
+        'v3.auth.resetPassword',
+        'v3.auth.register',
+        'v3.auth.login',
+        'v3.auth.login-get',
+        'v3.auth.setting-get',
+        'v3.auth.auth',
+        'v3.auth.auth-get',
         // CMS
         'api.cms.signal',
         // Hook
@@ -48,6 +57,8 @@ class GloballyRouteAccessor extends BaseVerifier
         'api.commentstore',
         // LMS
         'lms.enrollment.api.client.v3.enrollment.aps',
+        // Media
+        'core.media.api.admin.v3.media.allowed_configs',
     ];
 
     public function verify(Request $request): AccessResponse

@@ -58,6 +58,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 /**
  * @property int id
@@ -578,8 +579,17 @@ class Product extends BaseModel implements HasCoreMedia
         return $this->morphMany(Enrollment::class, 'entity');
     }
 
+    public function currentUserEnrollment(): MorphOne
+    {
+        return $this->morphOne(Enrollment::class, 'entity')
+            ->where('user_id', Auth::id())
+        ;
+    }
+
+    //TODO please don't use this relation anywhere, use against currentUserEnrollment
     public function log(): MorphOne
     {
+        Log::channel('sentry_and_default')->error('product log relation', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
         return $this->morphOne(Enrollment::class, 'entity')
             ->where('user_id', Auth::id())
         ;

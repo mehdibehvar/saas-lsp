@@ -31,7 +31,7 @@ class WorkflowFactory extends Factory
 
         return [
             'type'            => $this->faker->randomElement(WorkflowType::cases())->value,
-            'name_en'         => $this->faker->realText(random_int(25, 45)),
+            'name_en'         => $this->faker->slug(),
             'name_fa'         => $fakerFa->realText(random_int(25, 45)),
             'max_duration'    => random_int(1, 9) * 60 * 60,
             'welcome_message' => $this->faker->realText(random_int(25, 45)),

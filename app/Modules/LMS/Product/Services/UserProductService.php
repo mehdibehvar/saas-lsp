@@ -13,25 +13,24 @@ class UserProductService
 {
     public function getEnrollment(Product|ProductItem $entity, User $user): ?Enrollment
     {
-        return Enrollment::query()
-            ->has('entity')
+        return Enrollment::has('entity')
             ->whereNull('refunded_at')
             ->where('is_active', true)
             ->where('user_id', $user->id)
             ->where(function ($query) use ($entity) {
-                $query->where(function ($query) {
-                    $query->whereIn('entity_type', [
-                        (new Product())->getMorphClass(),
-                        (new ProductItem())->getMorphClass()
-                    ]);
+                $query->where(function ($query) use ($entity) {
+                    $query->where('entity_type', (new Product())->getMorphClass())
+                        ->where('entity_id', $entity->product_id);
                 });
 
-                $query->where(function ($query) use ($entity) {
-                    $query->where('entity_id', $entity->id);
+                $query->orWhere(function ($query) use ($entity) {
+                    $query->where('entity_type', (new ProductItem())->getMorphClass())
+                        ->where('entity_id', $entity->parent_id);
+                });
 
-                    if (!is_null($entity?->parent_id)) {
-                        $query->orWhere('entity_id', $entity->parent_id);
-                    }
+                $query->orWhere(function ($query) use ($entity) {
+                    $query->where('entity_type', (new ProductItem())->getMorphClass())
+                        ->where('entity_id', $entity->id);
                 });
             })
             ->first();
