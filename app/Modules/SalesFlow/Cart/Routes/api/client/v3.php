@@ -6,12 +6,12 @@ use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\CartController;
 //use App\Modules\SalesFlow\Cart\Http\Controllers\API\V3\Client\CouponController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('cart-item')->name('cart-item.')->group(function () {
+Route::prefix('cart-item')->name('cart-item.')->middleware('auth:api')->group(function () {
     Route::get('/', [CartItemController::class, 'index'])->name('index');
     Route::get('/{id}/{field?}', [CartItemController::class, 'show'])->name('show');
 //    Route::patch('/{id}', [CartItemController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
-Route::prefix('cart')->name('cart.')->group(function () {
+Route::prefix('cart')->name('cart.')->middleware('auth:api')->group(function () {
     Route::get('/', [CartController::class, 'index'])->name('index');
     Route::get('/{id}/{field?}', [CartController::class, 'show'])->name('show');
 //    Route::patch('/{id}', [CartController::class, 'signal'])->name('signal')->middleware('auth:api');
