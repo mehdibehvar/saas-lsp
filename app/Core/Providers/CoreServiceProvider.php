@@ -21,6 +21,7 @@ use App\Core\AutoAction\Providers\AutoActionEventServiceProvider;
 use App\Core\AutoAction\Providers\AutoActionPoliciesServiceProvider;
 use App\Core\BI\Providers\BIServiceProvider;
 use App\Core\BPMS\Providers\BPMSServiceProvider;
+use App\Core\Brand\Providers\BrandServiceProvider;
 use App\Core\General\Commands\ClientCacheCleanerCommand;
 use App\Core\General\Commands\Module\V3GeneratorCommand;
 use App\Core\General\Commands\Module\V3MakeCommand;
@@ -72,6 +73,7 @@ class CoreServiceProvider extends ServiceProvider
         $this->app->register(BPMSServiceProvider::class);
         $this->app->register(ShortLinkServiceProvider::class);
         $this->app->register(QuizServiceProvider::class);
+        $this->app->register(BrandServiceProvider::class);
 
         $this->app->singleton('setting', static function () {
             return new SettingStore(Setting::allCached());
@@ -158,7 +160,6 @@ class CoreServiceProvider extends ServiceProvider
             'RelatedEntity/Database/Migrations',
             'AutoAction/Database/Migrations',
             'CustomStatus/Database/Migrations',
-            'Brand/Database/Migrations',
         ];
         foreach ($migrations as $migration) {
             $this->loadMigrationsFrom(core_path($migration));

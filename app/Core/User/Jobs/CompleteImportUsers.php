@@ -61,7 +61,7 @@ class CompleteImportUsers implements ShouldQueue
         }
     }
 
-    private function addPositionToUser(User $user, string $positionId): void
+    private function addPositionToUser(User $user, int $positionId): void
     {
         Employee::create([
             'user_id'       => $user->id,
