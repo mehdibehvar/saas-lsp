@@ -29,10 +29,10 @@ class MediaLibraryFileNamerAdapter extends DefaultFileNamer
         $pathInfo = pathinfo($fileName);
         $originalFileName = $pathInfo['filename'];
 
-        $cryptoService = resolve(CryptoService::class);
-        $encryptedName = $cryptoService->encrypt($originalFileName);
+//        $cryptoService = resolve(CryptoService::class);
+//        $encryptedName = $cryptoService->encrypt($originalFileName);
 
-        return Str::substr($this->clearUrlCharacters($encryptedName), 0, 16);
+        return sanitizeFileName($fileName);
     }
 
     public function conversionFileName(string $fileName, Conversion $conversion): string

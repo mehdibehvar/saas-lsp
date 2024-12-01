@@ -756,3 +756,39 @@ if (! function_exists('get_default_media')) {
         return \App\Core\Media\Utilities\MediaDefaultReplacement::getDefaultMedia($mediaCollection);
     }
 }
+
+if (! function_exists('sanitizeFileName')) {
+    function sanitizeFileName($filename): string
+    {
+        // جدا کردن نام و پسوند فایل
+        $pathInfo = pathinfo($filename);
+        $name = $pathInfo['filename'];
+        $extension = isset($pathInfo['extension']) ? strtolower($pathInfo['extension']) : '';
+        // تعریف تبدیل حروف فارسی به انگلیسی
+        $persian = ['ا','ب','پ','ت','ث','ج','چ','ح','خ','د','ذ','ر','ز','ژ','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ک','گ','ل','م','ن','و','ه','ی','آ','ؤ','ئ','إ','أ','ة'];
+        $latin = ['a','b','p','t','s','j','ch','h','kh','d','z','r','z','zh','s','sh','s','z','t','z','a','gh','f','gh','k','g','l','m','n','v','h','y','a','v','e','e','a','h'];
+        // تبدیل حروف فارسی به انگلیسی
+        $name = str_replace($persian, $latin, $name);
+        // جایگزینی کاراکترهای غیرمجاز با '-'
+        $name = preg_replace('/[ _(),]+/', '-', $name);
+        // حذف کاراکترهای غیر الفبایی و غیر عددی و '-'
+        $name = preg_replace('/[^A-Za-z0-9\-]/', '', $name);
+        // تبدیل به حروف کوچک
+        $name = strtolower($name);
+        // حذف چندین '-' متوالی
+        $name = preg_replace('/-+/', '-', $name);
+        // حذف '-' از ابتدا و انتها
+        $name = trim($name, '-');
+        // محدود کردن نام به ۲۳ کاراکتر
+        $name = substr($name, 0, 23);
+        // تولید ۸ کاراکتر رندوم
+        $random = substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyz'), 0, 8);
+        // ترکیب نام و رشته رندوم
+        $newName = $name . '-' . $random;
+        // اضافه کردن پسوند فایل در صورت وجود
+//        if ($extension) {
+//            $newName .= '.' . $extension;
+//        }
+        return $newName;
+    }
+}

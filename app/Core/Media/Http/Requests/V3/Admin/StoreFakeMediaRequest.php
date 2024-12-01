@@ -27,7 +27,7 @@ class StoreFakeMediaRequest extends BaseRequest
     public function rules()
     {
         return [
-            'file' => ['required', 'file', new FileNameSize()],
+            'file' => ['required', 'file'],
             'collection_name' => ['string', 'in:' . implode(',', MediaCollectionEnum::getValues())],
             'unique_id' => ['required', 'string', 'size:32'],
             'title' => ['string', 'max:191'],
