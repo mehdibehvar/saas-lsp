@@ -11,6 +11,7 @@ import { initPortfolio } from '../pages/portfolio-project-form';
 import { initAccountingEdit } from '../pages/accounting-edit';
 import { initDrawerSection } from './dashboard/drawer-section';
 import { initAddFeature } from './utilities/feature-add';
+import { initUpdateLiveForm } from './utilities/update-live-form';
 
 export const callInitializers = () => {
     console.log(new Date().toLocaleString());
@@ -32,4 +33,5 @@ export const callInitializers = () => {
   initAccountingEdit();
   initDrawerSection();
   initAddFeature();
+  initUpdateLiveForm();
 };
