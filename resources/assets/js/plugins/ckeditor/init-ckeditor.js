@@ -409,7 +409,7 @@ let textOptions = {
     wordCount
 };
 
-export const initMiniCkeditorScriptMini = (editor,data) => {
+export const initMiniCkeditorScript = (editor,data) => {
     if (data?.unique_id) {
         miniOptions.fileUploadAdapter = {
             unique_id: data.unique_id,

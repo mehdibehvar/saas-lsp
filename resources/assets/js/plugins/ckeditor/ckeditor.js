@@ -1,5 +1,5 @@
 // ckeditor.js
-import { editor, editorConfig, initCkeditorScript, initMiniCkeditorScriptMini, miniEditorConfig, textEditorConfig } from "./init-ckeditor";
+import { editor, editorConfig, initCkeditorScript, initMiniCkeditorScript, miniEditorConfig, textEditorConfig } from "./init-ckeditor";
 
 const ckeditorInstances = window.ckeditorInstances || {};
 
@@ -38,7 +38,7 @@ const configureEditor = (elm, config, minHeight) => {
             window.editor = editor;
             const data={unique_id:elm.getAttribute('data-unique_id'),entity_id:elm.getAttribute('data-ei'),entity_type:elm.getAttribute('data-et')}
             if (elm.getAttribute('class')==='mini-editor') {
-                initMiniCkeditorScriptMini(editor,data);
+                initMiniCkeditorScript(editor,data);
             } else if(elm.getAttribute('class')==='editor') {
                 initCkeditorScript(editor,data);
             }
