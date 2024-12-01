@@ -27,6 +27,9 @@ class CacheValueUpdater
         try {
             $handler         = CacheHandlerBuilder::makeHandler($entityNamespace, $cacheKeyName);
             $relatedEntityId = $handler->getHostModelID($model);
+            if ($eventName === 'create') {
+                $relatedEntityId = $model->id;
+            }
             if (!$relatedEntityId) {
                 return;
             }
