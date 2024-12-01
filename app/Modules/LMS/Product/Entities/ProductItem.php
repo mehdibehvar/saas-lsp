@@ -28,7 +28,6 @@ use App\Core\Quiz\Entities\Quiz;
 use App\Models\BaseModel;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use App\Modules\LMS\QC\Entities\Note;
@@ -574,10 +573,5 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function getModuleName(): string
     {
         return 'product';
-    }
-
-    protected static function newFactory(): ProductItemFactory
-    {
-        return ProductItemFactory::new();
     }
 }
