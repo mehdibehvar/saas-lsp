@@ -67,4 +67,17 @@ class StringUtility
 
         return $mobile;
     }
+
+    public static function normalizeSearchKey(?string $searchKey): string
+    {
+        if (empty($searchKey)) {
+            return $searchKey;
+        }
+
+        if (CustomValidator::isMobileValid($searchKey)) {
+            return self::transformMobile($searchKey);
+        }
+
+        return $searchKey;
+    }
 }

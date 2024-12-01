@@ -25,6 +25,7 @@ use App\Http\Middleware\CheckIfLoginAsUserIsNotPlatformOwner;
 use App\Http\Middleware\CheckIfUserIsGod;
 use App\Http\Middleware\ClientApiKeyAuthorization;
 use App\Http\Middleware\EncryptCookies;
+use App\Http\Middleware\NormalizeSearchKey;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
 use App\Http\Middleware\RedirectToLoginIfTokenIsExpired;
@@ -69,6 +70,7 @@ class Kernel extends HttpKernel
         ValidatePostSize::class,
         TrimStrings::class,
         ConvertEmptyStringsToNull::class,
+        NormalizeSearchKey::class,
     ];
 
     /**
