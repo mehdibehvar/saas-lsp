@@ -27,6 +27,7 @@ use App\Core\General\Utilities\CustomValidator;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\NationalCodeValidator;
 use App\Core\General\Utilities\PriceFormatter;
+use App\Core\Media\Utilities\RandomStringGenerator;
 use App\Core\Platform\Services\PlatformService;
 use App\Core\User\Entities\User;
 use App\Core\User\Utilities\UserPosition;
@@ -782,7 +783,7 @@ if (! function_exists('sanitizeFileName')) {
         // محدود کردن نام به ۲۳ کاراکتر
         $name = substr($name, 0, 23);
         // تولید ۸ کاراکتر رندوم
-        $random = substr(str_shuffle('0123456789abcdefghijklmnopqrstuvwxyz'), 0, 8);
+        $random = RandomStringGenerator::getInstance()->getRandomString();
         // ترکیب نام و رشته رندوم
         $newName = $name . '-' . $random;
         // اضافه کردن پسوند فایل در صورت وجود

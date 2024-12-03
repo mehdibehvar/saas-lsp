@@ -486,7 +486,9 @@ class MediaLibraryServiceManager implements MediaService
             }
 
             $this->mediaTimeLoggerService->start('media-obj-init');
-            $media = $DTO->getEntity()?->addMedia($DTO->getFile())
+            $media = $DTO->getEntity()
+                ?->addMedia($DTO->getFile())
+                ->usingName(sanitizeFileName($DTO->getFile()->getClientOriginalName()))
                 ->withCustomProperties($metaData);
             $this->mediaTimeLoggerService->finish('media-obj-init');
             $this->mediaTimeLoggerService->start('save-and-upload-to-disk');
