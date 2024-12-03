@@ -34,4 +34,11 @@ class LoginRequest extends BaseRequest
             'auth_type' => 'nullable|in:' . implode(',', array_column(AuthType::cases(), 'value')),
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'unique_key' => auth_label(),
+        ];
+    }
 }

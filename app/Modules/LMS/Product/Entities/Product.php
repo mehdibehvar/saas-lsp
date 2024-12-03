@@ -31,7 +31,6 @@ use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
-use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
@@ -655,10 +654,5 @@ class Product extends BaseModel implements HasCoreMedia
     public function getModuleName(): string
     {
         return 'lms';
-    }
-
-    protected static function newFactory(): ProductFactory
-    {
-        return ProductFactory::new();
     }
 }

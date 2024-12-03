@@ -14,6 +14,10 @@ class RelatedEntitiesProcessor
     public function process(string $modelClass, string $eventName, Model $model): array
     {
         $relatedEntities = $this->collectCacheModel->getModelListen($modelClass);
+        if ($eventName === 'create' && array_key_exists($modelClass, $this->collectCacheModel->getAllModelListen())) {
+            $relatedEntities[] = $modelClass;
+        }
+
         $updatedModels = [];
 
         foreach ($relatedEntities as $entityNamespace) {

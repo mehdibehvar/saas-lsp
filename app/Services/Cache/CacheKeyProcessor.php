@@ -16,7 +16,7 @@ class CacheKeyProcessor
         $cacheKeys = $this->collectCacheModel->getCacheKey($entityNamespace);
 
         foreach ($cacheKeys as $cacheKeyName => $cacheKeyItem) {
-            if ($cacheKeyItem['relatedEntity'] === $modelClass) {
+            if ($cacheKeyItem['relatedEntity'] === $modelClass || ($eventName === 'create' && $modelClass === $entityNamespace)) {
                 $this->cacheValueUpdater->update($entityNamespace, $cacheKeyName, $cacheKeyItem, $eventName, $model, $updatedModels);
             }
         }

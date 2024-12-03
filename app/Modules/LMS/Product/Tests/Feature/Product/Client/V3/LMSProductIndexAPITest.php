@@ -7,12 +7,7 @@ use Tests\APITestInterface;
 
 class LMSProductIndexAPITest extends APITestBase implements APITestInterface
 {
-    public function ArrangeData(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testHappyCases(): APITestInterface
+    public function testHappyCases()
     {
         // Act
         $response = $this->actingAsGuess()
@@ -20,33 +15,6 @@ class LMSProductIndexAPITest extends APITestBase implements APITestInterface
 
         // Assert
         $response->assertStatus(200);
-
-        return $this;
-    }
-
-    public function testInvalidInput(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testAuthentication(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testEdgeCases(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testPerformance(): APITestInterface
-    {
-        return $this;
-    }
-
-    public function testSecurity(): APITestInterface
-    {
-        return $this;
     }
 
     private function getRoute(): string
