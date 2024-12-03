@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Services\MediaLibrary;
 
+use App\Core\Media\Utilities\MediaFile;
 use Spatie\MediaLibrary\Conversions\Conversion;
 use Spatie\MediaLibrary\Support\FileNamer\DefaultFileNamer;
 
@@ -24,7 +25,7 @@ class MediaLibraryFileNamerAdapter extends DefaultFileNamer
 {
     public function originalFileName(string $fileName): string
     {
-        return sanitizeFileName($fileName);
+        return MediaFile::sanitizeFileName($fileName);
     }
 
     public function conversionFileName(string $fileName, Conversion $conversion): string
