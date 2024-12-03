@@ -1,19 +1,39 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Entities;
 
 use App\Models\BaseModel;
-use App\Modules\CMS\Entities\Post;
-use App\Modules\CMS\Entities\Series;
 
 class PostsSeries extends BaseModel
 {
     protected $table = 'cms_posts_series';
 
-    protected $fillable = [
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array<string>
+     */
+    protected $guarded = [
+        'id',
         'post_id',
         'series_id',
-        'order',
+        'created_at',
+        'updated_at',
     ];
 
     /**

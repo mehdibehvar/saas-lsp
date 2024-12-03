@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Database\Factories;
 
@@ -39,7 +52,6 @@ class SeriesFactory extends Factory
             'title_en'    => $title_en,
             'type'        => fake()->randomElement(SeriesType::cases())->value,
             'description' => fake()->optional()->paragraph(),
-            'thumbnail'   => null,
             'status'      => fake()->randomElement(SeriesStatus::cases())->value,
             'cache'       => null,
             'created_by'  => User::factory(),
@@ -47,14 +59,14 @@ class SeriesFactory extends Factory
     }
 
     /**
-     * Indicate that the series is published.
+     * Indicate that the series is completed.
      *
      * @return $this
      */
-    public function published(): self
+    public function completed(): self
     {
-        return $this->state(fn (array $attributes) => [
-            'status' => SeriesStatus::Published->value,
+        return $this->state(static fn (array $attributes) => [
+            'status' => SeriesStatus::Completed->value,
         ]);
     }
 
@@ -65,7 +77,7 @@ class SeriesFactory extends Factory
      */
     public function draft(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(static fn (array $attributes) => [
             'status' => SeriesStatus::Draft->value,
         ]);
     }
@@ -77,7 +89,7 @@ class SeriesFactory extends Factory
      */
     public function archived(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(static fn (array $attributes) => [
             'status' => SeriesStatus::Archived->value,
         ]);
     }

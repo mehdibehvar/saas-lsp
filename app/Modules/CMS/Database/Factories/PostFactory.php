@@ -15,7 +15,7 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\CMS\Database\factories;
+namespace App\Modules\CMS\Database\Factories;
 
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;

@@ -24,8 +24,27 @@ use App\Modules\CMS\Enums\SeriesStatus;
 use App\Modules\CMS\Enums\SeriesType;
 use Illuminate\Http\Request;
 
+/**
+ * Mapper class for Series entity and DTO conversions.
+ *
+ * This class provides static methods to map between Series entities, DTOs,
+ * and HTTP requests. It ensures proper data transformation and type safety
+ * during these conversions.
+ */
 class SeriesMapper
 {
+    /**
+     * Maps a SeriesDTO to a Series entity.
+     *
+     * Updates or creates a Series entity with data from the provided DTO.
+     * This method handles the conversion of DTO properties to their corresponding
+     * entity fields, maintaining proper data types and relationships.
+     *
+     * @param Series    $series    The target Series entity to map data into
+     * @param SeriesDTO $seriesDTO The source DTO containing the data
+     *
+     * @return Series The updated Series entity
+     */
     public static function entityMap(Series $series, SeriesDTO $seriesDTO): Series
     {
         $series->slug        = $seriesDTO->slug;
@@ -33,7 +52,6 @@ class SeriesMapper
         $series->title_en    = $seriesDTO->titleEn;
         $series->type        = $seriesDTO->type;
         $series->description = $seriesDTO->description;
-        $series->thumbnail   = $seriesDTO->thumbnail;
         $series->status      = $seriesDTO->status;
         $series->cache       = $seriesDTO->cache;
         $series->created_by  = $seriesDTO->createdBy;
@@ -41,21 +59,31 @@ class SeriesMapper
         return $series;
     }
 
+    /**
+     * Creates a SeriesDTO from an HTTP request.
+     *
+     * Extracts data from the request and user to create a new SeriesDTO instance.
+     * Handles proper type conversion for enums and provides default values where needed.
+     *
+     * @param Request $request The HTTP request containing series data
+     * @param User    $user    The authenticated user creating/updating the series
+     *
+     * @return SeriesDTO A new DTO instance populated with request data
+     */
     public static function requestMap(Request $request, User $user): SeriesDTO
     {
         $seriesDTO = new SeriesDTO(
-            $request->get('slug'),
-            $user
+            slug: $request->get('slug'),
+            creator: $user,
+            status: SeriesStatus::tryFrom($request->get('status', SeriesStatus::Draft->value)),
+            type: SeriesType::tryFrom($request->get('type', SeriesType::General->value))
         );
 
         $seriesDTO->titleFa     = $request->get('title_fa');
         $seriesDTO->titleEn     = $request->get('title_en');
-        $seriesDTO->type        = SeriesType::tryFrom($request->get('type', SeriesType::General->value));
         $seriesDTO->description = $request->get('description');
-        $seriesDTO->thumbnail   = $request->get('thumbnail');
-        $seriesDTO->status      = SeriesStatus::tryFrom($request->get('status', SeriesStatus::Draft->value));
         $seriesDTO->cache       = $request->get('cache');
-        $seriesDTO->createdBy   = $user->id;
+        $seriesDTO->uniqueId    = $request->get('unique_id');
 
         return $seriesDTO;
     }

@@ -26,7 +26,7 @@ class SeriesTransformer extends BaseTransformer
 {
     protected array $availableIncludes = ['media', 'user'];
 
-    public function includeMedia(Series $series): array
+    public function includeMedia(Series $series)
     {
         if (!$series->media) {
             return [];
@@ -35,7 +35,7 @@ class SeriesTransformer extends BaseTransformer
         return MediaResource::collection($series->media)->resolve();
     }
 
-    public function includeUser(Series $series): array
+    public function includeUser(Series $series)
     {
         $user = $series->user;
 

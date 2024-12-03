@@ -44,14 +44,13 @@ class CreateSeriesRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'slug'            => 'required|string|unique:cms_series,slug',
-            'title_fa'        => 'required|max:255|string',
-            'title_en'        => 'required|max:255|string',
-            'type'            => 'required|string|in:' . implode(',', array_column(SeriesType::cases(), 'value')),
-            'description'     => 'nullable|string',
-            'thumbnail'       => 'nullable|string',
-            'status'          => 'required|string|in:' . implode(',', array_column(SeriesStatus::cases(), 'value')),
-            'media_unique_id' => 'nullable|string',
+            'slug'        => 'required|string|unique:cms_series,slug',
+            'title_fa'    => 'required|string|min:3|max:255',
+            'title_en'    => 'required|string|min:3|max:255',
+            'type'        => 'required|string|in:' . implode(',', array_column(SeriesType::cases(), 'value')),
+            'description' => 'nullable|string|min:10',
+            'status'      => 'required|string|in:' . implode(',', array_column(SeriesStatus::cases(), 'value')),
+            'unique_id'   => 'string|size:32',
         ];
     }
 
@@ -70,10 +69,13 @@ class CreateSeriesRequest extends BaseRequest
             'slug.unique'       => 'این اسلاگ قبلاً استفاده شده است',
             'title_fa.required' => 'عنوان فارسی سری الزامی است.',
             'title_en.required' => 'عنوان انگلیسی سری الزامی است.',
+            'title_fa.min'      => 'عنوان فارسی باید حداقل 3 کاراکتر باشد.',
+            'title_en.min'      => 'عنوان انگلیسی باید حداقل 3 کاراکتر باشد.',
             'type.required'     => 'نوع سری الزامی است',
             'type.in'           => 'نوع سری نامعتبر است',
             'status.required'   => 'وضعیت الزامی است',
             'status.in'         => 'وضعیت نامعتبر است',
+            'description.min'   => 'توضیحات باید حداقل 10 کاراکتر باشد.',
         ];
     }
 
@@ -93,7 +95,6 @@ class CreateSeriesRequest extends BaseRequest
             'title_en'    => 'عنوان انگلیسی',
             'type'        => 'نوع',
             'description' => 'توضیحات',
-            'thumbnail'   => 'تصویر',
             'status'      => 'وضعیت',
         ];
     }

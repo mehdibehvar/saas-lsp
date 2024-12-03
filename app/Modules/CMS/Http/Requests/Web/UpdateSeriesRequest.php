@@ -49,11 +49,10 @@ class UpdateSeriesRequest extends FormRequest
     {
         return [
             'slug'        => 'required|string|max:255',
-            'title_fa'    => 'required|string|max:255',
-            'title_en'    => 'required|string|max:255',
+            'title_fa'    => 'required|string|min:3|max:255',
+            'title_en'    => 'required|string|min:3|max:255',
             'type'        => 'required|string|in:' . implode(',', array_column(SeriesType::cases(), 'value')),
-            'description' => 'nullable|string',
-            'thumbnail'   => 'nullable|string',
+            'description' => 'nullable|string|min:10',
             'status'      => 'required|string|in:' . implode(',', array_column(SeriesStatus::cases(), 'value')),
         ];
     }
@@ -75,6 +74,9 @@ class UpdateSeriesRequest extends FormRequest
             'type.in'           => 'نوع سری نامعتبر است',
             'status.required'   => 'وضعیت الزامی است',
             'status.in'         => 'وضعیت نامعتبر است',
+            'title_fa.min'      => 'عنوان فارسی باید حداقل 3 کاراکتر باشد',
+            'title_en.min'      => 'عنوان انگلیسی باید حداقل 3 کاراکتر باشد',
+            'description.min'   => 'توضیحات باید حداقل 10 کاراکتر باشد',
         ];
     }
 }

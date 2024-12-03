@@ -89,20 +89,16 @@ class Series extends BaseModel implements HasCoreMedia
     protected $table = 'cms_series';
 
     /**
-     * The attributes that are mass assignable.
+     * The attributes that aren't mass assignable.
      *
      * @var array<string>
      */
-    protected $fillable = [
-        'slug',
-        'title_fa',
-        'title_en',
-        'type',
-        'description',
-        'thumbnail',
-        'status',
-        'cache',
+    protected $guarded = [
+        'id',
         'created_by',
+        'created_at',
+        'updated_at',
+        'deleted_at',
     ];
 
     /**
@@ -179,10 +175,8 @@ class Series extends BaseModel implements HasCoreMedia
      * This is more efficient than loading all posts just to count them.
      *
      * @param Builder $query
-     *
-     * @return Builder
      */
-    public function scopeWithPostsCount($query)
+    public function scopeWithPostsCount($query): Builder
     {
         return $query->withCount('posts');
     }

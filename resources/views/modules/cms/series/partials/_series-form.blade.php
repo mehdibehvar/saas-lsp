@@ -26,17 +26,18 @@
         $unique_id = create_unique_id();
     @endphp
     <div class="col-lg-4 col-12 mt-neg-7">
-    @if (isset($series))
+        @if (isset($series))
             <v-uploader :simple-uploader="true" :has-drop-zone="false"
-                        uploader-text="آپلود تصویر" entity-type="cms_series"
+                        uploader-text="آپلود تصویر" entity-type="{{ $series->getMorphClass() }}"
                         entity-id="{{ $series->id }}" collection-name="image" thumb-class="full-width">
             </v-uploader>
         @else
             <v-uploader :simple-uploader="true" uploader-text="آپلود تصویر"
                         unique-id="{{ $unique_id }}" collection-name="image" thumb-class="full-width">
             </v-uploader>
-            <input type="hidden" name="media_unique_id" value="{{ $unique_id }}">
+            <input type="hidden" name="unique_id" value="{{ $unique_id }}">
         @endif
+
     </div>
     <div class="col-lg-4">
         <div class="input-group">

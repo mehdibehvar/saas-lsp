@@ -80,14 +80,12 @@ class SeriesController extends Controller
     public function store(CreateSeriesRequest $request)
     {
         $seriesDTO = SeriesMapper::requestMap($request, Auth::user());
-        $series    = new Series();
-        $series    = SeriesMapper::entityMap($series, $seriesDTO);
+        $series    = SeriesMapper::entityMap(new Series(), $seriesDTO);
         $series->save();
-        // assign media
-        $mediaUniqueId = $request->get('media_unique_id') ?? null;
-        if ($mediaUniqueId) {
+
+        if ($seriesDTO->uniqueId) {
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
-                uniqueId: $mediaUniqueId,
+                uniqueId: $seriesDTO->uniqueId,
                 entityId: $series->getKey(),
                 entityType: $series->getMorphClass(),
             ));
