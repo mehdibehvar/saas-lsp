@@ -88,7 +88,7 @@ const handleSubmitForm = async (values, actions) => {
   try {
     startLoading(submitBtnRef.value);
     const response = await put(authApi.ONBOARDING, values);
-    if (response.status) {
+    if (response.status === true) {
       endLoading(submitBtnRef.value);
       toastSuccessMessage(response);
       let redirectPath = response.result.redirect_path;
@@ -114,7 +114,7 @@ const sendToken = async (uniqueKey) => {
   const unique_key = uniqueKey;
   try {
     const response = await post(authApi.SENDTOKEN, { unique_key });
-    if (response.status) {
+    if (response.status === true) {
       endLoading(confirmEmailBtn.value);
       endLoading(confirmMobileBtn.value);
       toast('کد ارسال شد');
@@ -178,7 +178,6 @@ onMounted(() => {
     isMobileVerified.value = mobile_verified;
     avatarUrl.value = avatar_url ? avatar_url : '';
   }
-
 });
 watch(selectedCity, (newCity) => {
   if (newCity) {

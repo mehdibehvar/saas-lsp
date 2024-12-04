@@ -12,8 +12,7 @@ import { post } from '../../../utilities/httpClient/httpClient';
 import Cookies from 'js-cookie';
 import { Form } from 'vee-validate';
 import { authApi } from '../../../utilities/apiPath';
-import { postData } from '../../../utilities/common';
-import { lspDomain, lspOrigin, showIframe } from './useAuth';
+import { lspDomain } from './useAuth';
 import Button from './common/Button.vue';
 import { useOtpManagment } from './useOtpManagment';
 import { useAuthStore } from '../../stores/authStore';
@@ -21,11 +20,9 @@ import { deleteTokenCookies } from '../../../utilities/logout';
 import OtpFields from './common/OtpFields.vue';
 import { toastSuccessMessage } from '../../../utilities/v3-successHandler';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
-import fingerprintUtility from "../../../utilities/fingerprint.js";
-const clientIframe = document.getElementById('client_iframe');
+import fingerprintUtility from '../../../utilities/fingerprint.js';
 const props = defineProps({
   prevCard: String,
-  clientUrl: String,
   help: String,
 });
 const { expireAt, uniqueKey } = useAuthStore();
@@ -53,18 +50,18 @@ const handleSetOtp = (otp) => {
 };
 
 const handleSubmit = async () => {
-  let fingerprint = await fingerprintUtility.getFingerprint();
+  const fingerprint = await fingerprintUtility.getFingerprint();
   const otpValue = otpCode.value;
   const data = {
-      unique_key: uniqueKey,
-      password: otpValue,
-      auth_type: 'otp',
-      fingerprint: fingerprint,
+    unique_key: uniqueKey,
+    password: otpValue,
+    auth_type: 'otp',
+    fingerprint: fingerprint,
   };
   try {
     startLoading(submitVerifFormBtn.value);
     const response = await post(authApi.AUTH, data);
-    if (response.status) {
+    if (response.status === true) {
       if (props.prevCard === 'onboarding_card') {
         goToCard('onboarding_card', '', uniqueKey);
         toast('تایید شد');
@@ -77,13 +74,6 @@ const handleSubmit = async () => {
         domain: lspDomain,
       });
       endLoading(submitVerifFormBtn.value);
-      if (showIframe) {
-        postData(
-          clientIframe,
-          { token: response.result.auth.token, origin: lspOrigin },
-          props.clientUrl,
-        );
-      };
       toastSuccessMessage(response);
       Cookies.remove('currentCard');
       Cookies.remove('uniqueKey');
@@ -114,7 +104,7 @@ watch(
 
 <template>
   <Form autocomplete="off" class="card form-card">
-    <input type="hidden" name="fingerprint" value="">
+    <input type="hidden" name="fingerprint" value="" />
     <div class="header d-flex align-items-center">
       <Button
         text="بازگشت"

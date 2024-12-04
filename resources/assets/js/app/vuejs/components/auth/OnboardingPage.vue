@@ -39,7 +39,7 @@ const getAuthSetting = async () => {
     isLoading.value = true;
     const response = await get(authApi.SETTING);
     const userInfoRes = await get(authApi.PROFILE);
-    if (response.status && userInfoRes.status) {
+    if (response.status === true && userInfoRes.status) {
       authSetting.value = response.result;
       userInfo.value = userInfoRes.result;
       isLoading.value = false;
@@ -85,14 +85,16 @@ onBeforeMount(() => {
 
           <!-- /////onboarding card -->
           <div v-else class="content pt-0">
-            <Loading
-              v-model:active="isLoading"
-              :can-cancel="false"
-              :is-full-page="true"
-              :backgroundColor="'var(--primary)'"
-              :color="'var(--primary)'"
-            />
-            <div v-if="!isLoading">
+            <div v-if="isLoading" class="p-2 d-flex justify-content-center">
+              <Loading
+                v-model:active="isLoading"
+                :can-cancel="false"
+                :is-full-page="true"
+                :backgroundColor="'var(--primary)'"
+                :color="'var(--primary)'"
+              />
+            </div>
+            <div v-else>
               <OnboardingForm
                 v-show="currentCard === 'onboarding_card'"
                 :apiKey="apiKey"

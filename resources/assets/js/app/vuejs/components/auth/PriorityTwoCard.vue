@@ -10,7 +10,6 @@ import FormHeader from './common/FormHeader.vue';
 const props = defineProps({
   authTitle: String,
   priority2: Object,
-  clientUrl: String,
 });
 
 const sendTokenBtnRef = ref(null);
@@ -24,12 +23,7 @@ const goToCard = (cardName, uniqueKey) => {
   emit('goToCard', { cardName, uniqueKey });
 };
 
-const { sendToken } = useAuthManagment(
-  props.clientUrl,
-  submitBtnRef,
-  sendTokenBtnRef,
-  goToCard,
-);
+const { sendToken } = useAuthManagment(submitBtnRef, goToCard);
 const handleGoToPassCard = (values) => {
   goToCard('pass_card', values.uniqueKey);
 };
@@ -72,7 +66,7 @@ function onInvalidSubmit({ values, errors, results }) {
   </Form>
   <Form
     v-if="priority2.authType === 'otp'"
-    @submit="(values) => sendToken(values)"
+    @submit="(values) => sendToken(values, sendTokenBtnRef.value.buttonRef)"
     @invalid-submit="onInvalidSubmit"
     :validation-schema="schema"
     class="card form-card"
