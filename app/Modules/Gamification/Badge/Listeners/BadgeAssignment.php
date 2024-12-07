@@ -28,7 +28,7 @@ class BadgeAssignment implements ShouldQueue
             ->get();
 
         foreach ($badges as $badge) {
-            $positions = $badge->assignment_conditions['positions'] ?? null;
+            $positions = $badge->assignment_conditions['positions'] ?? [];
             if (!BusinessEventUtil::userPositionIsValid($user, $positions)) {
                 continue;
             }

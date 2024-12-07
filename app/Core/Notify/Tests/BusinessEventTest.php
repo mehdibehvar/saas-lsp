@@ -5,8 +5,8 @@ namespace App\Core\Notify\Tests;
 use App\Core\Notify\Enums\NotificationRecipientStatus;
 use App\Core\Notify\Listeners\BusinessEventNotifier;
 use App\Core\Notify\Services\ParameterResolver;
-use App\Core\Platform\Event\Entities\Event as EventEntity;
 use App\Core\User\Entities\User;
+use App\Services\EventsMapService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Event;
 use ReflectionClass;
@@ -20,11 +20,11 @@ class BusinessEventTest extends TestCase
      */
     public function testAllBusinessEvents()
     {
-        $events = EventEntity::getAllBusinessEvents();
+        $events = EventsMapService::getInstance()->getEvents();
 
         foreach ($events as $eventClass) {
             try {
-                Event::fakeFor(fn() => $this->setupEventListener($eventClass));
+                $this->setupEventListener($eventClass);
                 $this->displaySuccessMessage($eventClass);
             } catch (\Exception $e) {
                 $this->displayErrorMessage($eventClass, $e);
@@ -78,7 +78,7 @@ class BusinessEventTest extends TestCase
 
         $this->assertDatabaseHas('notify_notifications_recipients', [
             'user_id' => $user->id,
-            'status' => NotificationRecipientStatus::QUEUED->value,
+            'status' => NotificationRecipientStatus::SENT->value,
         ]);
     }
 
