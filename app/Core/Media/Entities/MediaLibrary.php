@@ -79,8 +79,7 @@ class MediaLibrary extends Media implements MediaEntityContract, BaseModelContra
     public function getFullPathUrlAttribute(): string
     {
         $baseURL = config('filesystems.disks.s3.url');
-        $bucket = config('filesystems.disks.s3.bucket');
-        return "$baseURL/$bucket/{$this->path}";
+        return "$baseURL/{$this->path}";
     }
 
     public function getNameWithExtensionAttribute(): string
