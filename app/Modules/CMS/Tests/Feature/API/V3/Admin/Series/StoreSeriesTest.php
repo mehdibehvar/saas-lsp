@@ -92,9 +92,9 @@ class StoreSeriesTest extends APITestBase
         $response->assertStatus(422);
         $response->assertJson([
             'errors' => [
+                ['field' => 'slug'],
                 ['field' => 'title_fa'],
                 ['field' => 'title_en'],
-                ['field' => 'slug'],
                 ['field' => 'type'],
                 ['field' => 'status']
             ]

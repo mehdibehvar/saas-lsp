@@ -40,6 +40,9 @@ class SeriesMapper
      * This method handles the conversion of DTO properties to their corresponding
      * entity fields, maintaining proper data types and relationships.
      *
+     * Required fields (slug, titleFa, titleEn) and optional fields are mapped
+     * from the DTO to their corresponding database columns.
+     *
      * @param Series    $series    The target Series entity to map data into
      * @param SeriesDTO $seriesDTO The source DTO containing the data
      *
@@ -53,7 +56,6 @@ class SeriesMapper
         $series->type        = $seriesDTO->type;
         $series->description = $seriesDTO->description;
         $series->status      = $seriesDTO->status;
-        $series->cache       = $seriesDTO->cache;
         $series->created_by  = $seriesDTO->createdBy;
 
         return $series;
@@ -65,6 +67,18 @@ class SeriesMapper
      * Extracts data from the request and user to create a new SeriesDTO instance.
      * Handles proper type conversion for enums and provides default values where needed.
      *
+     * Required fields:
+     * - slug: URL-friendly identifier
+     * - title_fa: Persian title
+     * - title_en: English title
+     *
+     * Optional fields:
+     * - status: Series status (defaults to Draft)
+     * - type: Series type (defaults to General)
+     * - description: Series description
+     * - cache: Cache data
+     * - unique_id: Unique identifier for media
+     *
      * @param Request $request The HTTP request containing series data
      * @param User    $user    The authenticated user creating/updating the series
      *
@@ -74,15 +88,14 @@ class SeriesMapper
     {
         $seriesDTO = new SeriesDTO(
             slug: $request->get('slug'),
+            titleFa: $request->get('title_fa'),
+            titleEn: $request->get('title_en'),
             creator: $user,
             status: SeriesStatus::tryFrom($request->get('status', SeriesStatus::Draft->value)),
             type: SeriesType::tryFrom($request->get('type', SeriesType::General->value))
         );
 
-        $seriesDTO->titleFa     = $request->get('title_fa');
-        $seriesDTO->titleEn     = $request->get('title_en');
         $seriesDTO->description = $request->get('description');
-        $seriesDTO->cache       = $request->get('cache');
         $seriesDTO->uniqueId    = $request->get('unique_id');
 
         return $seriesDTO;

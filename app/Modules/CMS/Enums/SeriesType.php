@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
+use Illuminate\Contracts\Support\Arrayable;
 
 /**
  * Enum SeriesType.
@@ -25,7 +26,7 @@ use App\Core\General\Contracts\EnumHasPersianListTrait;
  * This enum represents the different types of series available in the CMS.
  * It includes methods to convert the enum values to Persian and to list all enum cases.
  */
-enum SeriesType: string
+enum SeriesType: string implements Arrayable
 {
     use EnumHasPersianListTrait;
 
@@ -45,6 +46,19 @@ enum SeriesType: string
             SeriesType::Podcast => 'پادکست',
             SeriesType::Book    => 'کتاب',
         };
+    }
+
+    /**
+     * Get the instance as an array.
+     *
+     * @return array<string, string>
+     */
+    public function toArray(): array
+    {
+        return [
+            'value' => $this->value,
+            'label' => $this->toPersian(),
+        ];
     }
 
     /**

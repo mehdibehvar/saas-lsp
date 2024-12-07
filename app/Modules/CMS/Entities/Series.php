@@ -47,7 +47,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string                    $title_en    English title
  * @property SeriesType                $type        Type of the series
  * @property null|string               $description Optional description of the series
- * @property null|string               $thumbnail   Path or identifier for series thumbnail
  * @property SeriesStatus              $status      Current status of the series
  * @property null|array                $cache       Cached data for the series
  * @property int                       $created_by  User ID who created the series
@@ -64,7 +63,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static \Illuminate\Database\Eloquent\Builder|Series whereType($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Series whereStatus($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Series whereCreatedBy($value)
- * @method static \Illuminate\Database\Eloquent\Builder|Series withPostsCount()
+ *
+ * @method static \Illuminate\Database\Eloquent\Builder|Series newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder|Series newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder|Series query()
  */
 class Series extends BaseModel implements HasCoreMedia
 {
@@ -109,6 +111,13 @@ class Series extends BaseModel implements HasCoreMedia
         'type'   => SeriesType::class,
         'status' => SeriesStatus::class,
     ];
+
+    /**
+     * The relationships that should be counted and included by default.
+     *
+     * @var array<string>
+     */
+    protected $withCount = ['posts'];
 
     /**
      * Get the user who created this series.
@@ -167,17 +176,6 @@ class Series extends BaseModel implements HasCoreMedia
     public function getModuleName(): string
     {
         return 'cms';
-    }
-
-    /**
-     * Scope to include the count of posts for each series.
-     * This is more efficient than loading all posts just to count them.
-     *
-     * @param Builder $query
-     */
-    public function scopeWithPostsCount($query): Builder
-    {
-        return $query->withCount('posts');
     }
 
     /**

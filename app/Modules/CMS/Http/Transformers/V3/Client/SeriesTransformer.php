@@ -24,16 +24,9 @@ use App\Transformers\BaseTransformer;
 
 class SeriesTransformer extends BaseTransformer
 {
-    protected array $availableIncludes = ['media', 'user'];
+    protected array $availableIncludes = ['user'];
 
-    public function includeMedia(Series $series)
-    {
-        if (!$series->media) {
-            return [];
-        }
-
-        return MediaResource::collection($series->media)->resolve();
-    }
+    protected array $hiddenFieldsInTransformMany = [];
 
     public function includeUser(Series $series)
     {

@@ -27,9 +27,9 @@ return new class extends Migration {
     {
         Schema::create('cms_series', static function (Blueprint $table): void {
             $table->id();
-            $table->string('slug', 512)->unique();
-            $table->string('title_fa', 255)->nullable();
-            $table->string('title_en', 255)->nullable();
+            $table->string('slug', 160)->unique();
+            $table->string('title_fa', 160)->nullable();
+            $table->string('title_en', 160)->nullable();
             $table->enum('type', ['general', 'podcast', 'book']);
             $table->longText('description')->nullable();
             $table->enum('status', ['draft', 'in_progress', 'completed', 'archived'])->default('draft');

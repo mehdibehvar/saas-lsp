@@ -29,7 +29,6 @@ class SeriesTransformer extends BaseTransformer
     protected array $availableIncludes = [
         'posts',
         'user',
-        'media',
     ];
 
     public function includePosts(Series $series): Collection
@@ -44,12 +43,5 @@ class SeriesTransformer extends BaseTransformer
         $user = $series->user;
 
         return $this->item($user, new UserTransformer($this->request), 'user');
-    }
-
-    public function includeMedia(Series $series): Collection
-    {
-        $media = $series->media;
-
-        return $this->collection($media, new MediaTransformer($this->request), 'media');
     }
 }

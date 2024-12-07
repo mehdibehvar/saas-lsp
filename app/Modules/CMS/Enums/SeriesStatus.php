@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\CMS\Enums;
 
 use App\Core\General\Contracts\EnumHasPersianListTrait;
+use Illuminate\Contracts\Support\Arrayable;
 
 /**
  * Enum SeriesStatus.
@@ -25,7 +26,7 @@ use App\Core\General\Contracts\EnumHasPersianListTrait;
  * This enum represents the different statuses a series can have in the CMS.
  * It includes methods to convert the enum values to Persian and to list all enum cases.
  */
-enum SeriesStatus: string
+enum SeriesStatus: string implements Arrayable
 {
     use EnumHasPersianListTrait;
 
@@ -47,6 +48,19 @@ enum SeriesStatus: string
             SeriesStatus::Completed  => 'تکمیل شده',
             SeriesStatus::Archived   => 'آرشیو شده',
         };
+    }
+
+    /**
+     * Get the instance as an array.
+     *
+     * @return array<string, string>
+     */
+    public function toArray(): array
+    {
+        return [
+            'value' => $this->value,
+            'label' => $this->toPersian(),
+        ];
     }
 
     /**

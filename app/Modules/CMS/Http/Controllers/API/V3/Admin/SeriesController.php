@@ -60,7 +60,7 @@ class SeriesController extends BaseAdminAPIController
         $data               = $request->validated();
         $data['created_by'] = auth()->id();
         $model              = $this->repository->create($data);
-        if ($data['unique_id']) {
+        if (!empty($data['unique_id'])) {
             $this->mediaService->assignToModel(new AssignMediaToModelDTO(
                 uniqueId: $data['unique_id'],
                 entityId: $model->getKey(),
@@ -111,9 +111,7 @@ class SeriesController extends BaseAdminAPIController
         }
 
         if ($model->trashed()) {
-            return $this->response->error([
-                'message' => 'این سری قبلا حذف شده است',
-            ], 422);
+            return $this->response->failed('Series already deleted');
         }
 
         $this->repository->delete($id);

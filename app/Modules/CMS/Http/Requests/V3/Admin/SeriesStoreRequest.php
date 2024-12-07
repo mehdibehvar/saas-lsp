@@ -46,9 +46,9 @@ class SeriesStoreRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'slug'        => 'required|string|min:3|max:150|unique:cms_series,slug',
-            'title_fa'    => 'required|string|min:3|max:255',
-            'title_en'    => 'required|string|min:3|max:255',
+            'slug'        => 'required|string|min:3|max:160|unique:cms_series,slug',
+            'title_fa'    => 'required|string|min:3|max:160',
+            'title_en'    => 'required|string|min:3|max:160',
             'type'        => 'required|string|in:' . implode(',', array_column(SeriesType::cases(), 'value')),
             'description' => 'nullable|string|min:10',
             'status'      => 'required|string|in:' . implode(',', array_column(SeriesStatus::cases(), 'value')),
@@ -76,11 +76,11 @@ class SeriesStoreRequest extends BaseRequest
             'title_en.required' => 'نام انگلیسی باید وارد شود',
             'slug.required'     => 'نامک باید وارد شود',
             'slug.min'          => 'نامک باید بیشتر از 3 کاراکتر باشد',
-            'slug.max'          => 'نامک باید کمتر از 150 کاراکتر باشد',
+            'slug.max'          => 'نامک باید کمتر از 160 کاراکتر باشد',
             'title_fa.min'      => 'نام فارسی باید بیشتر از 3 کاراکتر باشد',
-            'title_fa.max'      => 'نام فارسی باید کمتر از 255 کاراکتر باشد',
+            'title_fa.max'      => 'نام فارسی باید کمتر از 160 کاراکتر باشد',
             'title_en.min'      => 'نام انگلیسی باید بیشتر از 3 کاراکتر باشد',
-            'title_en.max'      => 'نام انگلیسی باید کمتر از 255 کاراکتر باشد',
+            'title_en.max'      => 'نام انگلیسی باید کمتر از 160 کاراکتر باشد',
             'type.required'     => 'نوع باید انتخاب شود',
             'status.required'   => 'وضعیت باید انتخاب شود',
             'type.in'           => 'نوع باید یکی از مقادیر مجاز باشد',

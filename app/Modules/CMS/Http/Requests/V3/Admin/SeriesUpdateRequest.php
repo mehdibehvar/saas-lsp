@@ -51,9 +51,9 @@ class SeriesUpdateRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'slug'        => ['sometimes', 'string', 'min:3', 'max:150', Rule::unique('cms_series', 'slug')->ignore($this->route('id'))],
-            'title_fa'    => ['sometimes', 'string', 'min:3', 'max:255'],
-            'title_en'    => ['sometimes', 'string', 'min:3', 'max:255'],
+            'slug'        => ['sometimes', 'string', 'min:3', 'max:160', Rule::unique('cms_series', 'slug')->ignore($this->route('id'))],
+            'title_fa'    => ['sometimes', 'string', 'min:3', 'max:160'],
+            'title_en'    => ['sometimes', 'string', 'min:3', 'max:160'],
             'type'        => ['sometimes', 'string', 'in:' . implode(',', array_column(SeriesType::cases(), 'value'))],
             'description' => ['nullable', 'string', 'min:10'],
             'status'      => ['sometimes', 'string', 'in:' . implode(',', array_column(SeriesStatus::cases(), 'value'))],
@@ -85,11 +85,11 @@ class SeriesUpdateRequest extends BaseRequest
             'title_en.required' => 'نام انگلیسی باید وارد شود',
             'slug.required'     => 'نامک باید وارد شود',
             'slug.min'          => 'نامک باید بیشتر از 3 کاراکتر باشد',
-            'slug.max'          => 'نامک باید کمتر از 150 کاراکتر باشد',
+            'slug.max'          => 'نامک باید کمتر از 160 کاراکتر باشد',
             'title_fa.min'      => 'نام فارسی باید بیشتر از 3 کاراکتر باشد',
-            'title_fa.max'      => 'نام فارسی باید کمتر از 255 کاراکتر باشد',
+            'title_fa.max'      => 'نام فارسی باید کمتر از 160 کاراکتر باشد',
             'title_en.min'      => 'نام انگلیسی باید بیشتر از 3 کاراکتر باشد',
-            'title_en.max'      => 'نام انگلیسی باید کمتر از 255 کاراکتر باشد',
+            'title_en.max'      => 'نام انگلیسی باید کمتر از 160 کاراکتر باشد',
             'type.required'     => 'نوع باید انتخاب شود',
             'status.required'   => 'وضعیت باید انتخاب شود',
             'type.in'           => 'نوع باید یکی از مقادیر مجاز باشد',

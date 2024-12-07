@@ -29,30 +29,11 @@ use App\Modules\CMS\Enums\SeriesType;
  */
 class SeriesDTO
 {
-    /**
-     * Persian title of the series.
-     */
-    public ?string $titleFa = null;
-
-    /**
-     * English title of the series.
-     */
-    public ?string $titleEn = null;
 
     /**
      * Description of the series content.
      */
     public ?string $description = null;
-
-    /**
-     * Thumbnail image path or identifier.
-     */
-    public ?string $thumbnail = null;
-
-    /**
-     * Cache data for the series.
-     */
-    public ?string $cache = null;
 
     /**
      * ID of the user who created the series.
@@ -68,12 +49,16 @@ class SeriesDTO
      * Initialize a new Series DTO instance.
      *
      * @param string       $slug    The URL-friendly identifier for the series
+     * @param string       $titleFa The Persian title of the series
+     * @param string       $titleEn The English title of the series
      * @param User         $creator The user creating or updating the series
      * @param SeriesStatus $status  The current status of the series (defaults to Draft)
      * @param SeriesType   $type    The type of series content (defaults to General)
      */
     public function __construct(
         public string $slug,
+        public string $titleFa,
+        public string $titleEn,
         public User $creator,
         public SeriesStatus $status = SeriesStatus::Draft,
         public SeriesType $type = SeriesType::General
