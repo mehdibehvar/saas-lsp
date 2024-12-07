@@ -20,9 +20,6 @@ namespace App\Modules\CMS\Repositories;
 use App\Modules\CMS\Entities\Series;
 use App\Repositories\BaseRepository;
 
-/**
- * Class SeriesRepository.
- */
 class SeriesRepository extends BaseRepository
 {
     /**
@@ -31,12 +28,12 @@ class SeriesRepository extends BaseRepository
      * @var array<string, string>
      */
     protected $fieldSearchable = [
-        'title_fa' => 'like',
-        'title_en' => 'like',
-        'slug'     => 'like',
-        'type'     => '=',
-        'status'   => '=',
-        'user'     => '=',
+        'title_fa'   => 'like',
+        'title_en'   => 'like',
+        'slug'       => 'like',
+        'type'       => '=',
+        'status'     => '=',
+        'created_by' => '=',
     ];
 
     /**

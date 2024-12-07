@@ -1,7 +1,10 @@
-<form class="content row" enctype="multipart/form-data" method="post"
+<form class="content row" enctype="multipart/form-data" method="POST"
       data-after-success="refresh" data-jsc="ajax-form"
-      action="{{ $series ? safe_route('cms.series.update', $series) : safe_route('cms.series.create') }}">
+      action="{{ $series ? safe_route('cms.api.admin.v3.series.update', $series) : safe_route('cms.api.admin.v3.series.store') }}">
     @csrf
+    @if($series)
+        @method('PUT')
+    @endif
     <input type="hidden" name="module" value="{{ request()->get('module') ?? 'general' }}">
     <input type="hidden" name="id" value="{{ $series?->id }}">
     <div class="col-lg-4 col-12">

@@ -37,7 +37,7 @@ return new class extends Migration {
             $table->unsignedBigInteger('created_by');
             $table->timestamps();
             $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
-            $table->index(['status', 'type']);
+            $table->index(['status', 'type', 'deleted_at']);
             $table->softDeletes();
         });
     }

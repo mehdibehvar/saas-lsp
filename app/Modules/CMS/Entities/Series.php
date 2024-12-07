@@ -95,7 +95,6 @@ class Series extends BaseModel implements HasCoreMedia
      */
     protected $guarded = [
         'id',
-        'created_by',
         'created_at',
         'updated_at',
         'deleted_at',

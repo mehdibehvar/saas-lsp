@@ -28,7 +28,7 @@
                       data-tooltip="ویرایش"></span>
                 <a href="" class="row-icon ha-show btn-circle sm si-trash-r" data-tooltip="حدف"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ safe_route('cms.series.delete', $seriesItem) }}","header":"حذف سری", "message":"آیا قصد دارید این سری را حذف کنید؟","btn":"حذف"}'>
+                   data-modal='{"action":"{{ safe_route('cms.api.admin.v3.series.delete', $seriesItem) }}","header":"حذف سری", "message":"آیا قصد دارید این سری را حذف کنید؟","btn":"حذف","method":"delete"}'>
                 </a>
                 <a href="{{safe_route('cms.series.list', ['series' => $seriesItem->id])}}"
                    class="row-icon ha-show btn-circle sm si-playlist-plus-r" data-tooltip="مدیریت مقالات">
