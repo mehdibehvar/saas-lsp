@@ -15,9 +15,7 @@ defineComponent({
     OtpCard,
   },
 });
-const props = defineProps({
-  apiKey: String,
-});
+
 const authStore = useAuthStore();
 
 ////refs////
@@ -90,7 +88,6 @@ onBeforeMount(() => {
             <div v-else>
               <OnboardingForm
                 v-show="currentCard === 'onboarding_card'"
-                :apiKey="apiKey"
                 :userInfo="userInfo"
                 @goToCard="setCurrentCard"
                 :registrationFields="authSetting.registrationFields"

@@ -1,10 +1,5 @@
 <script setup>
-import {
-  ref,
-  defineComponent,
-  onMounted,
-  watch,
-} from 'vue';
+import { ref, defineComponent, onMounted, watch } from 'vue';
 import { Form, ErrorMessage, Field } from 'vee-validate';
 import { createRetriveValidationSchema } from './createValidation.js';
 import Button from './common/Button.vue';
@@ -46,7 +41,7 @@ const schema = createRetriveValidationSchema();
 const handleSetCode = (otp) => {
   code.value = otp;
 };
-function onInvalidSubmit({ values }) {
+function onInvalidSubmit() {
   toast('لطفا فرم را بادقت پر کنید.', 'warning');
 }
 
@@ -59,7 +54,7 @@ onMounted(() => {
 });
 watch(
   () => resetOtpInputs.value,
-  (prev) => {
+  () => {
     code.value = '';
   },
 );

@@ -1,11 +1,5 @@
 <script setup>
-import {
-  ref,
-  defineComponent,
-  computed,
-  onMounted,
-  watch,
-} from 'vue';
+import { ref, defineComponent, computed, onMounted, watch } from 'vue';
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { authApi, publicApi } from '../../../utilities/apiPath.js';
 import { get, post, put } from '../../../utilities/httpClient/httpClient.js';
@@ -29,7 +23,6 @@ defineComponent({
 const props = defineProps({
   registrationFields: Object,
   userInfo: Object,
-  apiKey: String,
   currentVerifideField: String,
 });
 
@@ -67,9 +60,7 @@ const excludedFields = [
 const shouldShowField = computed(
   () => (field) => !excludedFields.includes(field.name),
 );
-const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment(
-  props.apiKey,
-);
+const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment();
 
 const handleAvatarChange = async (event) => {
   file.value = event.target.files[0];
@@ -178,7 +169,7 @@ onMounted(() => {
 watch(selectedCity, (newCity) => {
   if (newCity) {
     const c = citiesList.value.find((c) => c.value === newCity);
-    cityCode.value = c ? c.key : undefined;
+    cityCode.value = c ? c.key : '';
   }
 });
 watch(
@@ -358,7 +349,8 @@ watch(
           type="password"
           :labelText="field.configs.label"
           labelClass="right-30 top-sm-neg-2"
-        ></InputGroup>
+        >
+        </InputGroup>
 
         <div
           v-if="shouldShowField(field)"

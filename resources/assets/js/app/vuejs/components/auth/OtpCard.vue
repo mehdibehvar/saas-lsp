@@ -1,10 +1,5 @@
 <script setup>
-import {
-  ref,
-  onMounted,
-  onUnmounted,
-  watch,
-} from 'vue';
+import { ref, onMounted, onUnmounted, watch } from 'vue';
 import { endLoading, startLoading } from '../../../utilities/loading';
 import { post } from '../../../utilities/httpClient/httpClient';
 import Cookies from 'js-cookie';
@@ -94,7 +89,7 @@ onUnmounted(() => {
 });
 watch(
   () => resetOtpInputs.value,
-  (prev) => {
+  () => {
     otpCode.value = '';
   },
 );
