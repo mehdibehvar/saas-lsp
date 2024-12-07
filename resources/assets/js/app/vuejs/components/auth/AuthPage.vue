@@ -27,7 +27,7 @@ defineComponent({
 
 const authStore = useAuthStore();
 ////refs////
-const isLoading = ref(false);
+const isLoading = ref(true);
 const showErrorMsg = ref(false);
 
 const authSetting = ref(null);
@@ -40,16 +40,15 @@ let otpHelp = ref('');
 
 const getAuthSetting = async () => {
   try {
-    isLoading.value = true;
     const response = await get(authApi.SETTING);
     if (response.status === true) {
       authSetting.value = response.result;
       authStore.setExpireAt(expireDays(authSetting.value.expireAt));
       isLoading.value = false;
 
-      otpHelp = authSetting.value.loginFields.priority1.help;
-      if (authSetting.value.loginFields.priority2.authType == 'otp') {
-        otpHelp = authSetting.value.loginFields.priority2.help;
+      otpHelp = authSetting.value?.loginFields.priority1.help;
+      if (authSetting.value?.loginFields.priority2.authType === 'otp') {
+        otpHelp = authSetting.value?.loginFields.priority2.help;
       }
     } else {
       toastErrorMessages(response);
@@ -111,7 +110,7 @@ onBeforeMount(() => {
             <div v-else>
               <PriorityOneCard
                 v-if="currentCard === 'priority_one_card'"
-                :priority1="authSetting.loginFields.priority1"
+                :priority1="authSetting?.loginFields.priority1"
                 :authTitle="authSetting.authTitle"
                 @goToCard="setCurrentCard"
               >
@@ -119,10 +118,11 @@ onBeforeMount(() => {
               <PriorityTwoCard
                 v-if="currentCard === 'priority_two_card'"
                 :authTitle="authSetting.authTitle"
-                :priority2="authSetting.loginFields.priority2"
+                :priority2="authSetting?.loginFields.priority2"
                 @goToCard="setCurrentCard"
               >
               </PriorityTwoCard>
+
               <OtpCard
                 v-if="currentCard === 'otpCard'"
                 :prevCard="prevCard"

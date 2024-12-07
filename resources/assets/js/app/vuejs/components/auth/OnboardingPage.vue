@@ -21,22 +21,15 @@ const props = defineProps({
 const authStore = useAuthStore();
 
 ////refs////
-const isLoading = ref(false);
+const isLoading = ref(true);
 const showErrorMsg = ref(false);
 const currentVerifideField = ref('');
-const authSetting = ref({
-  registrationFields: {},
-  OTP: {
-    enable: true,
-    codeLen: 6,
-  },
-});
+const authSetting = ref(null);
 const userInfo = ref(null);
 const currentCard = ref('onboarding_card');
 
 const getAuthSetting = async () => {
   try {
-    isLoading.value = true;
     const response = await get(authApi.SETTING);
     const userInfoRes = await get(authApi.PROFILE);
     if (response.status === true && userInfoRes.status) {

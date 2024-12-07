@@ -1,12 +1,5 @@
 <script setup>
-import {
-  defineProps,
-  defineEmits,
-  ref,
-  defineComponent,
-  computed,
-  onMounted,
-} from 'vue';
+import { ref, defineComponent, computed } from 'vue';
 import { Form } from 'vee-validate';
 import { createValidationSchema } from './createValidation.js';
 import { useAuthManagment } from './useAuthManagment.js';

@@ -125,8 +125,5 @@
     "vuedraggable": "^4.1.0",
     "yup": "^1.4.0",
     "ziggy-js": "^2.2.1"
-  },
-  "lint-staged": {
-    "**/*.{js,jsx,ts,tsx,vue}": "eslint --fix"
   }
 }

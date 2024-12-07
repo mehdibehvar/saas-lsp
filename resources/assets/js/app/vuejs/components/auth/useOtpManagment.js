@@ -5,7 +5,7 @@ import { authApi } from '../../../utilities/apiPath';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
 export const useOtpManagment = () => {
-  const countDownTimer = ref(10);
+  const countDownTimer = ref(120);
   const intervalId = ref(null);
   const resetOtpInputs = ref(false);
   const isBtnDisabled = ref(true);

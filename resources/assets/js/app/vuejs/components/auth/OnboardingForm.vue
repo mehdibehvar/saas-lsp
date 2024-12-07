@@ -1,6 +1,5 @@
 <script setup>
 import {
-  defineProps,
   ref,
   defineComponent,
   computed,
@@ -91,10 +90,7 @@ const handleSubmitForm = async (values, actions) => {
     if (response.status === true) {
       endLoading(submitBtnRef.value);
       toastSuccessMessage(response);
-      let redirectPath = response.result.redirect_path;
-      if (redirectPath == undefined) {
-        redirectPath = URLS.APP_URL;
-      }
+      const redirectPath = response.result?.redirect_path || URLS.APP_URL;
       window.location.href = `${redirectPath}`;
     } else {
       endLoading(submitBtnRef.value);
@@ -181,7 +177,7 @@ onMounted(() => {
 });
 watch(selectedCity, (newCity) => {
   if (newCity) {
-    const c = citiesList.value.find((c) => c.value == newCity);
+    const c = citiesList.value.find((c) => c.value === newCity);
     cityCode.value = c ? c.key : undefined;
   }
 });

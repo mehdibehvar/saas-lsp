@@ -4,7 +4,7 @@ import { uploadApi } from '../../../utilities/apiPath';
 import { post } from '../../../utilities/httpClient/httpClient';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
-export const useOnboardingManagment = (apiKey) => {
+export const useOnboardingManagment = () => {
   const uploadPercent = ref(0);
   const avatarUrl = ref(null);
   const onUploadProgress = (progressEvent) => {

@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, defineEmits, ref, defineExpose } from 'vue';
+import { ref } from 'vue';
 
 const props = defineProps({
   text: String,

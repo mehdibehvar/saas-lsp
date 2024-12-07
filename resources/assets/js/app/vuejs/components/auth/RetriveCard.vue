@@ -1,7 +1,5 @@
 <script setup>
 import {
-  defineProps,
-  defineEmits,
   ref,
   defineComponent,
   onMounted,
