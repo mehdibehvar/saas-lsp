@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img src="{{ get_media_url($portfolio->thumbnail) }}" alt="{{ $portfolio->name }}" data-tooltip="آیدی: {{ to_persian($portfolio->id) }}" class="avatar lg border-radius-0">
+            <img src="{{ $portfolio->thumbnail['url'] ?? '' }}" alt="{{ $portfolio->name }}" data-tooltip="آیدی: {{ to_persian($portfolio->id) }}" class="avatar lg border-radius-0">
 
             <div class="list-col lg">
                 <span class="title">{{ $portfolio->name }}</span>

@@ -18,9 +18,9 @@
                 <div class="vote-box d-inline-flex align-items-center">
                     @include('Component::like', ['entity' => $topic, 'route' => safe_route('okb.topic.like', $topic->id)])
                 </div>
-                @if(get_media_url($topic->document) !== '')
+                @if(isset($topic->document['url']))
                     <a class="btn btn-outline-primary fs-14 mx-3" target="_blank"
-                       href="{{ get_media_url($topic->document) }}">
+                       href="{{ $topic->document['url'] }}">
                         <i class="si-paperclip-r"></i>
                         <span>دانلود پیوست</span>
                     </a>
@@ -29,11 +29,11 @@
             <div class="col-lg-4 col-5 me-auto">
                 <div class="badge-info">
                     <div class="avatar">
-                        <img class="avatar" src="{{ $topic->creator->avatar_image_url }}">
+                        <img class="avatar" src="{{ $topic->creator?->avatar_image['url'] ?? '' }}">
                         <i class="si-quotes bg-danger"></i>
                     </div>
                     <div class="text">
-                        <span class="title">{{ $topic->creator->display_name }}</span>
+                        <span class="title">{{ $topic->creator?->display_name }}</span>
                         <span
                             class="subtitle">{{ $topic->updated_at ? nice_remaining_time($topic->updated_at) : '' }}</span>
                     </div>

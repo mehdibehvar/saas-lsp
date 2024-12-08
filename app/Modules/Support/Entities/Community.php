@@ -4,6 +4,7 @@ namespace App\Modules\Support\Entities;
 
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -92,6 +93,14 @@ class Community extends BaseModel implements HasCoreMedia
     {
         return MediaTransformUtility::handle($this, MediaCollectionEnum::ICON, MediaTransformTypeEnum::IMAGE);
     }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::ICON->value => MediaDefaultsEnum::COMMUNITY->value,
+        ];
+    }
+
 //    public function getModuleName(): string
 //    {
 //        return 'support';

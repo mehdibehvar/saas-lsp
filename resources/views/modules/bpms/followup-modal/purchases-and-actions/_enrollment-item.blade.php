@@ -1,7 +1,7 @@
 <div class="list-row grid sm mb-0">
     <div class="content">
         <div class="scrollable">
-            <img src="{{ get_media_url($enrollment->entity->icon_single_color) }}"
+            <img src="{{ $enrollment->entity->icon_single_color['url'] ?? '' }}"
                  alt="{{ $enrollment->entity->title ?? $enrollment->entity->name_fa }}">
             <div class="list-col md">
                 <span class="title">{{ $enrollment->entity->title ?? $enrollment->entity->name_fa }}</span>

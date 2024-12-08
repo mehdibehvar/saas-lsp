@@ -14,9 +14,9 @@
         @endif
         <div class="content">
             {!! $reply->content !!}
-            @if (get_media_url($reply->document) !== '')
+            @if (isset($reply->document['url']))
                 <div class="mt-3">
-                    <a class="btn btn-outline-primary fs-14" target="_blank" href="{{ get_media_url($reply->document) }}">
+                    <a class="btn btn-outline-primary fs-14" target="_blank" href="{{ $reply->document['url'] ?? '' }}">
                         <i class="si-paperclip-r"></i>
                         <span>دانلود پیوست</span>
                     </a>
@@ -33,11 +33,11 @@
             <div class="col-xl-4 col-6 me-auto">
                 <div class="badge-info">
                     <div class="avatar">
-                        <img class="avatar" src="{{ $reply->replier->avatar_image_url }}">
+                        <img class="avatar" src="{{ $reply->replier?->avatar_image['url'] ?? '' }}">
                         <i class="si-user bg-secondary-70" title="مدرس دوره"></i>
                     </div>
                     <div class="text">
-                        <span class="title">{{ $reply->replier->display_name }}</span>
+                        <span class="title">{{ $reply->replier?->display_name }}</span>
                         <span
                             class="subtitle">{{ $reply->updated_at ? nice_remaining_time($reply->updated_at) : '' }}</span>
                     </div>

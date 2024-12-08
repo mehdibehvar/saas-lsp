@@ -20,6 +20,7 @@ namespace App\Core\Brand\Entities;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Location\Entities\City;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -86,5 +87,12 @@ class Brand extends BaseModel implements HasCoreMedia
     public function getLogoAttribute(): array
     {
         return MediaTransformUtility::handle($this, MediaCollectionEnum::LOGO, MediaTransformTypeEnum::IMAGE);
+    }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::LOGO->value => MediaDefaultsEnum::LOGO->value,
+        ];
     }
 }

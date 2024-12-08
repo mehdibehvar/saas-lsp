@@ -20,6 +20,7 @@ namespace App\Core\Media\Http\Transformers\V3\Admin;
 use App\Core\ActionLog\Entities\ActionLog;
 use App\Core\Media\Entities\Contracts\MediaEntityContract;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Utilities\MediaObjectGenerator;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
 use App\Transformers\BaseTransformer;
@@ -39,7 +40,7 @@ class ImageTransformer extends BaseTransformer
 
     public function transform($model): array|Collection|null
     {
-        $data = (new MediaLibraryValueObject($model))->toArray();
+        $data = MediaObjectGenerator::handleMedia($model)->toArray();
 
         $this->data = $this->unsetExcludes($data);
 

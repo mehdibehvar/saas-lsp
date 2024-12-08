@@ -7,8 +7,8 @@
                         @if($community->icon_code)
                             <span>{!! $community->icon_code !!}</span>
                         @endif
-                        @if(!$community->icon_code && get_media_url($community->icon) !== '')
-                            <img class="icon" src="{{ get_media_url($community->icon) }}"
+                        @if(!$community->icon_code && isset($community->icon['url']))
+                            <img class="icon" src="{{ $community->icon['url'] }}"
                                  alt="{{ $community->name_fa }}">
                         @endif
                         <span>

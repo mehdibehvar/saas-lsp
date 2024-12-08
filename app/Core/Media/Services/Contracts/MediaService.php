@@ -24,6 +24,8 @@ use App\Core\Media\DTOs\ClearMediaCollectionDTO;
 use App\Core\Media\DTOs\CopyMediaToModelDTO;
 use App\Core\Media\DTOs\LoadAllMediaDTO;
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
+use App\Core\Media\DTOs\MediaValueObjectCollectionResponseDTO;
+use App\Core\Media\DTOs\MediaValueObjectResponseDTO;
 use App\Core\Media\DTOs\MoveMediaToModelDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
 use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
@@ -31,8 +33,6 @@ use App\Core\Media\DTOs\StoreMediaFromUrlDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaForFileModelDTO;
 use App\Core\Media\DTOs\StoreMultipleMediaFromUrlDTO;
 use App\Core\Media\DTOs\UpdateMediaDTO;
-use App\Core\Media\ValueObjects\Contracts\MediaCollectionValueObjectContract;
-use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
 use Illuminate\Validation\ValidationException;
 
 interface MediaService
@@ -42,43 +42,43 @@ interface MediaService
      *
      * @throws ValidationException
      */
-    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaValueObjectContract;
+    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaValueObjectResponseDTO;
 
     /**
      * Store new file for entity model.
      */
-    public function store(StoreMediaDTO $DTO): MediaValueObjectContract;
+    public function store(StoreMediaDTO $DTO): MediaValueObjectResponseDTO;
 
     /**
      * @throws ValidationException
      * @throws \Exception
      */
-    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectContract;
+    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectResponseDTO;
 
     /**
      * Store multiple files for fake model to move them to entity model later.
      */
-    public function storeMultipleForFileModel(StoreMultipleMediaForFileModelDTO $DTO): ?MediaCollectionValueObjectContract;
+    public function storeMultipleForFileModel(StoreMultipleMediaForFileModelDTO $DTO): ?MediaValueObjectCollectionResponseDTO;
 
     /**
      * @throws ValidationException
      * @throws \Exception
      */
-    public function storeMultipleFromUrl(StoreMultipleMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract;
+    public function storeMultipleFromUrl(StoreMultipleMediaFromUrlDTO $DTO): MediaValueObjectCollectionResponseDTO;
 
     /**
      *  Assign media from fake model to real model.
      *
      * @throws \Exception
      */
-    public function assignToModel(AssignMediaToModelDTO $DTO): MediaCollectionValueObjectContract;
+    public function assignToModel(AssignMediaToModelDTO $DTO): MediaValueObjectCollectionResponseDTO;
 
     /**
      * Move all media from source model to destination model.
      *
      * @throws \Exception
      */
-    public function moveToModel(MoveMediaToModelDTO $DTO): MediaCollectionValueObjectContract;
+    public function moveToModel(MoveMediaToModelDTO $DTO): MediaValueObjectCollectionResponseDTO;
 
     /**
      * Clear all media from entity model.
@@ -103,25 +103,25 @@ interface MediaService
     /**
      * Show media by id.
      */
-    public function show(string $uuid): MediaValueObjectContract;
+    public function show(string $uuid): MediaValueObjectResponseDTO;
 
     /**
      * Show media by id.
      */
-    public function showByUniqueId(string $uniqueId): ?MediaValueObjectContract;
+    public function showByUniqueId(string $uniqueId): ?MediaValueObjectResponseDTO;
 
     /**
      * Update only title and status of media.
      */
-    public function update(UpdateMediaDTO $DTO): MediaValueObjectContract;
+    public function update(UpdateMediaDTO $DTO): MediaValueObjectResponseDTO;
 
     /**
      * Load all media from entity model.
      */
-    public function loadAllMedia(LoadAllMediaDTO $DTO): MediaCollectionValueObjectContract;
+    public function loadAllMedia(LoadAllMediaDTO $DTO): MediaValueObjectCollectionResponseDTO;
 
     /**
      * Load media collection from entity model.
      */
-    public function loadMediaCollection(LoadMediaCollectionDTO $DTO): MediaCollectionValueObjectContract;
+    public function loadMediaCollection(LoadMediaCollectionDTO $DTO): MediaValueObjectCollectionResponseDTO;
 }

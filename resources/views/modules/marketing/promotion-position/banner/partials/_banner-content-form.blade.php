@@ -1,7 +1,7 @@
 @if (isset($bannerContent) && $promotionPosition->is_image_type)
     <div class="d-flex align-items-center justify-content-center gap-4 my-4">
         <div>
-            <img src="{{ get_media_url($bannerContent->image) }}" style="max-height:150px">
+            <img src="{{ $bannerContent->image['url'] ?? '' }}" style="max-height:150px">
         </div>
     </div>
 @endif

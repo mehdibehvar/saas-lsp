@@ -6,8 +6,8 @@
                     @foreach($users as $user)
                 {
                     id: {{ $user?->id }},
-                    selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ $user?->avatar_image_url }}"> {{ $user?->real_name ?? $user?->display_name }}</div>',
-                    result: '<div class="select2-custom-option"> <img class="avatar" src="{{ $user?->avatar_image_url }}"> {{ $user?->real_name ?? $user?->display_name }}</div>',
+                    selection: '<div class="select2-custom-option"> <img class="avatar" src="{{ $user?->avatar_image['url'] ?? '' }}"> {{ $user?->real_name ?? $user?->display_name }}</div>',
+                    result: '<div class="select2-custom-option"> <img class="avatar" src="{{ $user?->avatar_image['url'] ?? '' }}"> {{ $user?->real_name ?? $user?->display_name }}</div>',
                     text: '{{ $user?->real_name ?? $user?->display_name }}'
                 },
                 @endforeach

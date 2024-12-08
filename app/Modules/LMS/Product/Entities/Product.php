@@ -21,6 +21,8 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Entities\Persona;
@@ -654,5 +656,19 @@ class Product extends BaseModel implements HasCoreMedia
     public function getModuleName(): string
     {
         return 'lms';
+    }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::BANNER->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::ICON->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+        ];
+    }
+
+    protected static function newFactory(): ProductFactory
+    {
+        return ProductFactory::new();
     }
 }

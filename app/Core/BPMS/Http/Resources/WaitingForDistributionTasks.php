@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Http\Resources;
 
 use App\Core\BPMS\Entities\Task;
-use App\Core\Media\Enums\MediaDefaultReplacementEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Http\Resources\BaseResourceTransformer;
 use App\Modules\HLMS\Entities\Course;
 use App\Modules\LMS\Product\Entities\Product;
@@ -35,7 +35,7 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
             'id'               => $this->resource->id,
             'username'         => $this->resource->username,
             'mobile'           => $this->resource->mobile,
-            'user_avatar'      => $this->resource?->user?->avatar_image_url ?? get_default_media(MediaDefaultReplacementEnum::AVATAR),
+            'user_avatar'      => $this->resource?->user?->avatar_image_url ?? MediaDefaultsEnum::USER->getViteUrl(),
             'entity_title'     => $this->resource->entity_title,
             'entity_thumbnail' => $this->getEntityThumbnail(),
             'entity_price'     => $this->resource->entity_price ?? '-',
@@ -46,13 +46,12 @@ class WaitingForDistributionTasks extends BaseResourceTransformer
     private function getEntityThumbnail(): string
     {
         if (null === $this->resource->entity_type) {
-            return get_default_media(MediaDefaultReplacementEnum::LOGO);
+            return MediaDefaultsEnum::LOGO->getViteUrl();
         }
 
         return match ($this->resource->entity_type) {
-            (new Product())->getMorphClass()     => get_media_url($this->resource?->icon_multi_color ?? [], get_default_media(MediaDefaultReplacementEnum::LOGO)),
-            (new ShopProduct())->getMorphClass() => get_media_url($this->resource?->main_image ?? [], get_default_media(MediaDefaultReplacementEnum::LOGO)),
-//            (new Product())->getMorphClass()     => $this->resource->icon_multi_color,
+            (new Product())->getMorphClass()     => $this->entity?->icon_multi_color['url'] ?? '',
+            (new ShopProduct())->getMorphClass() => $this->entity?->main_image['url'] ?? '',
             (new Course())->getMorphClass()      => null,
         };
     }

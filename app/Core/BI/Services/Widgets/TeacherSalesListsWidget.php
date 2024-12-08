@@ -68,7 +68,7 @@ class TeacherSalesListsWidget extends BaseWidget implements WidgetTabable
 
         foreach ($accounting as $account) {
             $list->makeRow(
-                $list->makeImageColumn(get_media_url($account->entity->icon_multi_color), $account->entity->title_short),
+                $list->makeImageColumn($account->entity->icon_multi_color['url'] ?? '', $account->entity->title_short),
                 $list->makeTitleSubtitleColumn($account->user->full_name, $account->entity->title_short),
                 $list->makeTextColumn(summary_nice_price($account->sum_amount)),
                 $list->makeTitleSubtitleColumn(nice_date($account->created_at), Carbon::parse($account->created_at)->format('H:i')),

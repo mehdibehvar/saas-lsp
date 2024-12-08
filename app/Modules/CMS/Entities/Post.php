@@ -25,6 +25,7 @@ use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\General\Utilities\StringUtility;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -215,11 +216,6 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
-    public function getOwnerId(): ?int
-    {
-        return $this->creator_id;
-    }
-
     protected static function newFactory(): PostFactory
     {
         return PostFactory::new();
@@ -332,5 +328,17 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::ATTACHMENT,
             ])->toBase()->get()->groupBy('type')
         );
+    }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::POST->value,
+        ];
+    }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
     }
 }

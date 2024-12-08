@@ -17,7 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Core\Media\Http\Transformers\V3\Client;
 
-use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Utilities\MediaObjectGenerator;
 use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Transformers\BaseTransformer;
 use League\Fractal\Resource\Collection;
@@ -33,7 +33,7 @@ class VideoTransformer extends BaseTransformer
 
     public function transform($model): array|Collection|null
     {
-        $data = (new MediaLibraryValueObject($model))->toArray();
+        $data = MediaObjectGenerator::handleMedia($model)->toArray();
 
         $this->data = $this->unsetExcludes($data);
 

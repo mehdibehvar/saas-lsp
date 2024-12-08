@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img src="{{ get_media_url($enrollment->entity->icon_multi_color) }}" alt="">
+            <img src="{{ $enrollment->entity?->icon_multi_color['url'] ?? '' }}" alt="">
             <div class="list-col lg">
                 <span class="title">{{ $enrollment->entity->title }}</span>
             </div>
