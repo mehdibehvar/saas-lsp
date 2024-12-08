@@ -26,4 +26,12 @@ class ThemeObserver
         Cache::forget('is-show-theme-changer');
         Cache::forget('current-theme');
     }
+
+    public function deleted(Theme $theme): void
+    {
+        if ($theme->deleted_at !== null) {
+            $theme->is_active = false;
+            $theme->save();
+        }
+    }
 }

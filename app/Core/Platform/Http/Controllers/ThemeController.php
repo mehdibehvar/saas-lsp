@@ -115,7 +115,7 @@ class ThemeController
             created_by: $theme->created_by,
             name_en: $theme->name_en,
             name_fa: $theme->name_fa,
-            variables: $theme->variables,
+            variables: (array) $theme->variables,
             is_active: false,
             version: $theme->version,
             rendered_css: $theme->rendered_css,

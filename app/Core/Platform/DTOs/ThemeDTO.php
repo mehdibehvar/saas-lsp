@@ -8,7 +8,7 @@ class ThemeDTO
         public int     $created_by,
         public string  $name_en,
         public string  $name_fa,
-        public object  $variables,
+        public array  $variables,
         public bool    $is_active,
         public int     $version,
         public ?string $rendered_css = null
