@@ -114,7 +114,7 @@ class ThemeController
         $themeDto = new ThemeDto(
             created_by: $theme->created_by,
             name_en: $theme->name_en,
-            name_fa: $theme->name_fa,
+            name_fa: "{$theme->name_fa} کپی",
             variables: (array) $theme->variables,
             is_active: false,
             version: $theme->version,
