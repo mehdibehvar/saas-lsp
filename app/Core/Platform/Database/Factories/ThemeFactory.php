@@ -3,7 +3,6 @@
 namespace App\Core\Platform\Database\Factories;
 
 use App\Core\Platform\Entities\Theme;
-use App\Core\Platform\Enums\ThemeMode;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ThemeFactory extends Factory
