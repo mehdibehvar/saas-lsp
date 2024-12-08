@@ -32,8 +32,10 @@ use App\Core\Notify\Providers\NotifyServiceProvider;
 use App\Core\Notify\Services\SmsCode\Commands\CheckSmsCodeCommand;
 use App\Core\Platform\Entities\Setting;
 use App\Core\Platform\Entities\SettingStore;
+use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\EntitiesMap\Commands\UpdateEntityTypeColumns;
 use App\Core\Platform\Event\Commands\FetchEvents;
+use App\Core\Platform\Observers\ThemeObserver;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
 use App\Core\Platform\View\ThemeChanger;
@@ -115,6 +117,7 @@ class CoreServiceProvider extends ServiceProvider
             //            'setting-modules'            => SettingModules::class,
         ]);
 
+        Theme::observe(ThemeObserver::class);
         OneTimeOperationManager::loadOperationsFrom(core_path('Access/OneTimeOperations'));
     }
 

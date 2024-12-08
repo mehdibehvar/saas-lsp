@@ -20,7 +20,6 @@ namespace App\Core\Platform\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Entities\Theme;
-use App\Core\Platform\Enums\ThemeMode;
 use App\Core\Platform\Http\Filters\ThemeFilter;
 use App\Core\Platform\Utilities\ThemeVars;
 use App\Core\Platform\Validators\ThemeValidator;
@@ -34,7 +33,6 @@ class ThemeController
     {
         $themes = (new ThemeFilter())
             ->search($request->get('s'))
-            ->mode($request->get('type'))
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
@@ -105,21 +103,9 @@ class ThemeController
 
     public function currentChange(Theme $theme)
     {
-        if ($theme->is_current) {
-            $theme->is_current = false;
-        } else {
-            $theme->is_current = true;
-            Theme::query()
-                ->where('id', '!=', $theme->id)
-                ->update(['is_current' => false])
-            ;
-        }
-        $theme->save();
-        Cache::forget('is-show-theme-changer');
-        Cache::forget('current-theme-' . ThemeMode::Light->value);
-        Cache::forget('current-theme-' . ThemeMode::Dark->value);
+        $theme->update(['is_active' => !$theme->is_active]);
 
-        return JsonResponse::success('تم مورد نظر با موفقیت ' . ($theme->is_current ? 'فعال' : 'غیرفعال') . ' شد.');
+        return JsonResponse::success('تم مورد نظر با موفقیت ' . ($theme->is_active ? 'فعال' : 'غیرفعال') . ' شد.');
     }
 
     public function duplicate(Theme $theme)
@@ -128,7 +114,6 @@ class ThemeController
         $newTheme->created_by   = $theme->created_by;
         $newTheme->name_en      = $theme->name_en;
         $newTheme->name_fa      = $theme->name_fa;
-        $newTheme->mode         = $theme->mode;
         $newTheme->variables    = $theme->variables;
         $newTheme->rendered_css = $theme->rendered_css;
         $newTheme->version      = $theme->version;
