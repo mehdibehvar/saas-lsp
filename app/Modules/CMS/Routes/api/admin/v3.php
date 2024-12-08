@@ -18,6 +18,7 @@ declare(strict_types = 1);
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\HookDownloadController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController;
+use App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('post')->name('post.')->middleware('auth:api')->group(static function (): void {
@@ -39,6 +40,7 @@ Route::prefix('hook')->name('hook.')->middleware('auth:api')->group(static funct
     Route::put('/{id}', [HookController::class, 'update'])->name('update');
     Route::delete('/{id}', [HookController::class, 'delete'])->name('delete');
 });
+
 Route::prefix('hook-download')->name('hook-download.')->middleware('auth:api')->group(static function (): void {
     Route::get('/', [HookDownloadController::class, 'index'])->name('index');
     Route::get('/key-val-list/{field}', [HookDownloadController::class, 'keyValList'])->name('keyValList');
@@ -47,4 +49,14 @@ Route::prefix('hook-download')->name('hook-download.')->middleware('auth:api')->
     Route::post('/', [HookDownloadController::class, 'store'])->name('store');
     Route::put('/{id}', [HookDownloadController::class, 'update'])->name('update');
     Route::delete('/{id}', [HookDownloadController::class, 'delete'])->name('delete');
+});
+
+Route::prefix('series')->name('series.')->middleware('auth:api')->group(static function (): void {
+    Route::get('/', [SeriesController::class, 'index'])->name('index');
+    Route::get('/key-val-list/{field}', [SeriesController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [SeriesController::class, 'show'])->name('show');
+    Route::patch('/{id}', [SeriesController::class, 'signal'])->name('signal');
+    Route::post('/', [SeriesController::class, 'store'])->name('store');
+    Route::put('/{id}', [SeriesController::class, 'update'])->name('update');
+    Route::delete('/{id}', [SeriesController::class, 'delete'])->name('delete');
 });

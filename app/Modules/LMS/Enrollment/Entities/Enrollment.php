@@ -17,12 +17,12 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Entities;
 
+use App\Core\Brand\Entities\Brand;
 use App\Core\General\Utilities\DateTime;
 use App\Core\General\Utilities\Lang;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
 use App\Modules\HLMS\Entities\Course as HlmsCourse;
-use App\Modules\LMS\Enrollment\Database\Factories\EnrollmentFactory;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
@@ -387,6 +387,10 @@ class Enrollment extends BaseModel
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class);
+    }
     public function affiliateAgent(): BelongsTo
     {
         return $this->belongsTo(User::class, 'aff_id');
@@ -400,11 +404,6 @@ class Enrollment extends BaseModel
     public function completedEnrollmentLogs(): HasMany
     {
         return $this->enrollmentLogs()->whereNotNull('completed_at');
-    }
-
-    protected static function newFactory()
-    {
-        return EnrollmentFactory::new();
     }
 
     protected static function boot(): void

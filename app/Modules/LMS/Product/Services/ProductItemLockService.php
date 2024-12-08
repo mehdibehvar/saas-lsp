@@ -11,7 +11,7 @@ class ProductItemLockService
 
     public function __construct(private Enrollment $enrollment)
     {
-        if ($enrollment->entity_type === 'lms_product_items') {
+        if ($enrollment->entity_type === 'lms_product_items' || !$enrollment->id) {
             return;
         }
         $items = ProductItem::query()

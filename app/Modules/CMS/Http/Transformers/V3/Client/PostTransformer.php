@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -34,11 +34,8 @@ class PostTransformer extends BaseTransformer
     protected array $availableIncludes = [
         'comments',
         'approved_comments',
-    ];
-
-    protected array $defaultIncludes = [
         'user',
-        'main_category',
+        'mainCategory',
         'categories',
         'tags',
     ];
@@ -65,9 +62,9 @@ class PostTransformer extends BaseTransformer
 
     public function includeMainCategory(Post $post)
     {
-        $category = $post->mainCategory()->first();
+        $category = $post->mainCategory;
 
-        return null === $category
+        return $category === null
             ? $this->null() :
             $this->item($category, new TermTransformer($this->request), 'mainCategory');
     }

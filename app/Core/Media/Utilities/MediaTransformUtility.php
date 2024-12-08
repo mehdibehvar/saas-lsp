@@ -2,6 +2,7 @@
 
 namespace App\Core\Media\Utilities;
 
+use App\Core\Media\DTOs\MediaWithDefaultGeneratorDTO;
 use App\Core\Media\Enums\MediaCollectionEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Http\Transformers\V3\Client\ImageTransformer;
@@ -16,6 +17,10 @@ class MediaTransformUtility
         MediaTransformTypeEnum $transformType = MediaTransformTypeEnum::DEFAULT
     )
     {
+        if ($transformType === MediaTransformTypeEnum::IMAGE) {
+            return self::transformImageWithDefault($entity, $collection);
+        }
+
         if (!$entity?->media) {
             return [];
         }
@@ -58,5 +63,20 @@ class MediaTransformUtility
             MediaTransformTypeEnum::VIDEO => resolve(VideoTransformer::class),
             default => resolve(MediaTransformer::class),
         };
+    }
+
+    private static function transformImageWithDefault($entity, MediaCollectionEnum $collection): array
+    {
+        $mediaObject = MediaObjectGenerator::handleMediaWithDefault(new MediaWithDefaultGeneratorDTO(
+            model: $entity,
+            collectionName: $collection->value,
+        ))->toArray();
+
+        unset($mediaObject['user']);
+        unset($mediaObject['key_name']);
+        unset($mediaObject['stream_id']);
+        unset($mediaObject['stream_service']);
+
+        return $mediaObject;
     }
 }

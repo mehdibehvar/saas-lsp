@@ -13,7 +13,6 @@ return new class () extends OneTimeOperation {
         Artisan::call('module:persist-to-table');
         Artisan::call('fetch:entitiesMap');
         Artisan::call('module:init-roles');
-        Artisan::call('db:seed --class=PositionSeeder');
         Artisan::call('employees:update-permission');
         Artisan::call('cache:clear');
     }

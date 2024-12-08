@@ -17,14 +17,18 @@ declare(strict_types = 1);
 
 namespace Tests;
 
+use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Entities\User;
 
 abstract class WebTestBase extends TestCase implements WebTestInterface
 {
+    protected PersonalAccessToken $accessToken;
+
     public function actingAsClient(?User $user = null): self
     {
-        $parent      = parent::actingAsClient($user);
-        $accessToken = $this->user->createToken('auth');
+        $parent            = parent::actingAsClient($user);
+        $accessToken       = $this->user->createToken('auth');
+        $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 
         return $parent
             ->disableCookieEncryption()
@@ -37,8 +41,9 @@ abstract class WebTestBase extends TestCase implements WebTestInterface
 
     public function actingAsAdmin(?User $user = null): self
     {
-        $parent      = parent::actingAsAdmin($user);
-        $accessToken = $this->user->createToken('auth');
+        $parent            = parent::actingAsAdmin($user);
+        $accessToken       = $this->user->createToken('auth');
+        $this->accessToken = PersonalAccessToken::findToken($accessToken->plainTextToken);
 
         return $parent
             ->disableCookieEncryption()

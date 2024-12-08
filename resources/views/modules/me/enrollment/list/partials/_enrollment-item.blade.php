@@ -2,8 +2,8 @@
         <div class="card-enrollment" style="--theme: {{ $enrollment->entity->color != "" ? $enrollment->entity->color : 'var(--primary)' }}">
             <div class="header">
                 <div class="icon">
-                    @if(get_media_url($enrollment->entity->icon_single_color) != '')
-                        <img src="{{ get_media_url($enrollment->entity->icon_single_color) }}" alt="{{ $enrollment->entity->title }}">
+                    @if(isset($enrollment->entity->icon_single_color['url']))
+                        <img src="{{ $enrollment->entity->icon_single_color['url'] }}" alt="{{ $enrollment->entity->title }}">
                     @else
                         <i class="si-play-circle"></i>
                         @endif

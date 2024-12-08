@@ -107,20 +107,19 @@
                         <div class="card padding h-100 bg-secondary-3 gap-2">
                             <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
                             <div class="px-0">
-                                <div class="row">
-                                    @if (get_media_url($product->icon_single_color) !== '')
+                                <div class="row" >
+                                    @if(isset($product->icon_single_color['url']))
                                         <div class="col-12 padding-bottom">
                                             <div class="row justify-content-center">
                                                 <div class="col-lg-6">
-                                                    <img class="w-100"
-                                                        src="{{ get_media_url($product->icon_single_color) }}"
-                                                        alt="">
+                                                    <img class="w-100" src="{{ $product->icon_single_color['url'] }}"
+                                                         alt="">
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <a class="btn sm w-100" target="_blank"
-                                                href="{{ get_media_url($product->icon_single_color) }}">دانلود</a>
+                                               href="{{ $product->icon_single_color['url'] }}">دانلود</a>
                                         </div>
                                     @else
                                         <div class="col-12 text-center">
@@ -142,19 +141,18 @@
                             <div class="header justify-content-center mb-auto">آیکون چند‌‌رنگ</div>
                             <div class="px-0">
                                 <div class="row">
-                                    @if (get_media_url($product->icon_multi_color) != '')
+                                    @if(isset($product->icon_multi_color['url']))
                                         <div class="col-12 padding-bottom">
                                             <div class="row justify-content-center">
                                                 <div class="col-lg-6">
-                                                    <img class="w-100"
-                                                        src="{{ get_media_url($product->icon_multi_color) }}"
-                                                        alt="">
+                                                    <img class="w-100" src="{{ $product->icon_multi_color['url'] }}"
+                                                         alt="">
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-12">
                                             <a class="btn sm w-100" target="_blank"
-                                                href="{{ get_media_url($product->icon_multi_color) }}">دانلود</a>
+                                               href="{{ $product->icon_multi_color['url'] }}">دانلود</a>
                                         </div>
                                     @else
                                         <div class="col-12 text-center">

@@ -3,19 +3,14 @@ export const lspOrigin = window.location.origin;
 
 const exposedEnvVariables = import.meta.env;
 
-export const showIframe = exposedEnvVariables.VITE_SHOW_IFRAME === 'true' ? true : false;
 const appUrl = exposedEnvVariables.APP_URL
   ? exposedEnvVariables.APP_URL
   : lspOrigin;
 const apiBaseUrl = exposedEnvVariables.API_BASE_URL
   ? exposedEnvVariables.API_BASE_URL
   : `${appUrl}/api`;
-const clientUrl = exposedEnvVariables.CLIENT_URL
-  ? exposedEnvVariables.CLIENT_URL
-  : lspOrigin;
 
 export const URLS = {
-  CLIENT_URL: clientUrl,
   API_BASE_URL: apiBaseUrl,
   APP_URL: appUrl,
 };

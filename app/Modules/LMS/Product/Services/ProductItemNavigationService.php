@@ -83,6 +83,32 @@ class ProductItemNavigationService
         return $this->addIsLocked($item, $user);
     }
 
+    public function firstCourseOfProduct(Product $product, ?User $user = null): ?ProductItem
+    {
+        $item = ProductItem::query()
+            ->where('product_id', $product->id)
+            ->whereNotNull('published_at')
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->orderBy('order')
+            ->first()
+        ;
+
+        return $this->addIsLocked($item, $user);
+    }
+
+    public function lastCourseOfProduct(Product $product, ?User $user = null): ?ProductItem
+    {
+        $item = ProductItem::query()
+            ->where('product_id', $product->id)
+            ->whereNotNull('published_at')
+            ->whereNotIn('type', [ProductItemType::Chapter, ProductItemType::Heading])
+            ->orderByDesc('order')
+            ->first()
+        ;
+
+        return $this->addIsLocked($item, $user);
+    }
+
     public function nextChapter(ProductItem $chapter, ?User $user = null): ?ProductItem
     {
         $item = ProductItem::query()

@@ -1,9 +1,9 @@
 <p class="profile name">{{ auth()->user()?->full_name }}</p>
 <div class="btn-circle dropdown user left me-auto me-lg-0" data-jsc="dropdown">
-    <img src="{{ auth()->user()?->avatar_image_url }}" alt="" class="avatar">
+    <img src="{{ auth()->user()?->avatar_image['url'] ?? '' }}" alt="" class="avatar">
     <div class="menu lg">
         <a href="{{ safe_route('me.profile') }}" class="header">
-            <img class="avatar xxl fs-8" src="{{ auth()->user()?->avatar_image_url }}" alt="{{ auth()->user()?->real_name }}">
+            <img class="avatar xxl fs-8" src="{{ auth()->user()?->avatar_image['url'] ?? '' }}" alt="{{ auth()->user()?->real_name }}">
             <div class="text pe-1 p-md-0">
                 <div class="title truncate pt-2">
                     {{ auth()->user()?->full_name }}

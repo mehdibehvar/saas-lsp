@@ -1,7 +1,7 @@
 <div class="list-row hover-action">
     <div class="content">
         <div class="scrollable">
-            <img class="avatar lg" src="{{ get_media_url($persona->storage_image, '', \App\Core\Media\Enums\MediaConversionEnum::MEDIUM_THUMBNAIL) }}" alt="{{ $persona->name }}">
+            <img class="avatar lg" src="{{ $persona->storage_image['url'] ?? '' }}" alt="{{ $persona->name }}">
             <div class="list-col md">
                 <span class="title">{{ $persona->name }}</span>
                 <span class="subtitle">{{ $persona?->public_name }}</span>

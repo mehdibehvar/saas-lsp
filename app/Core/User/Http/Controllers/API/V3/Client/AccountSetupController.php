@@ -48,7 +48,7 @@ class AccountSetupController extends BaseController
     public function changePassword(ChangePasswordRequest $request)
     {
         $authService = new AuthService(
-            UniqueKey::normalizeUniqueKey(
+            UniqueKey::normalize(
                 $request->get('unique_key')
             ),
             AuthUtilities::authTypeFromRequest(
@@ -79,7 +79,7 @@ class AccountSetupController extends BaseController
      */
     public function resetPassword(ResetPasswordRequest $request)
     {
-        $uniqueKey = UniqueKey::normalizeUniqueKey(
+        $uniqueKey = UniqueKey::normalize(
             $request->get('unique_key')
         );
         $authService = new AuthService($uniqueKey);
@@ -136,7 +136,7 @@ class AccountSetupController extends BaseController
 
     public function checkExists(Request $request)
     {
-        $uniqueKey = UniqueKey::normalizeUniqueKey(
+        $uniqueKey = UniqueKey::normalize(
             $request->get('unique_key')
         );
         $this->repository->pushCriteria(

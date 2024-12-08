@@ -62,7 +62,7 @@ class UserActionController
             ]);
         }
         $validator  = UpdateMobileNumberValidator::validateOrFail($request->all());
-        $uniqueKey  = UniqueKey::normalizeUniqueKey((string) $validator->get('input'));
+        $uniqueKey  = UniqueKey::normalize((string) $validator->get('input'));
         $otpService = resolve(OTPService::class);
         if ($otpService->exists($uniqueKey)) {
             return JsonResponse::unprocessableEntity('کد احراز هویت برای شما قبلا ارسال شده است.');
@@ -90,7 +90,7 @@ class UserActionController
         /** @var User $user */
         $user      = Auth::user();
         $data      = $validator->only(['input', 'otp']);
-        $uniqueKey = UniqueKey::normalizeUniqueKey((string) $validator->get('input'));
+        $uniqueKey = UniqueKey::normalize((string) $validator->get('input'));
 
         try {
             resolve(OTPService::class)

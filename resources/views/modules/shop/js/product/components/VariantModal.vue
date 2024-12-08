@@ -92,7 +92,6 @@ import {
   reactive,
   onMounted,
   defineEmits,
-  defineExpose,
   nextTick,
 } from 'vue';
 import { component as VueNumber } from '@coders-tm/vue-number-format';

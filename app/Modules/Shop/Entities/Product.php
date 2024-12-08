@@ -20,6 +20,7 @@ namespace App\Modules\Shop\Entities;
 use App\Core\Attribute\Entities\Attribute;
 use App\Core\Attribute\Enums\AttributeTemplate;
 use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Enums\MediaTransformTypeEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
@@ -127,6 +128,13 @@ class Product extends BaseModel implements HasCoreMedia
                     ->orWhere('short_description', 'LIKE', "%{$searchKey}%")
                     ->orWhere('long_description', 'LIKE', "%{$searchKey}%");
             });
+    }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::SHOP_PRODUCT->value,
+        ];
     }
 
 //    public function getModuleName(): string

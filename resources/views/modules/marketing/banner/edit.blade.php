@@ -51,7 +51,7 @@
                                 {{--                                </label> --}}
                             </div>
                             <div class="col-12" id="image-file">
-                                <img width="690" src="{{ get_media_url($banner->main_image) }}">
+                                <img width="690" src="{{ $banner->main_image['url'] ?? '' }}">
                             </div>
                         </div>
                         <div class="row mt-3">

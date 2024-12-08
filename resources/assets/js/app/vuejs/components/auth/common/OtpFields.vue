@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, onUnmounted, ref, defineEmits } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import InputOtp from 'primevue/inputotp';
 const props = defineProps({
   fieldName: String,
@@ -14,7 +14,7 @@ const checkDeviceType = () => {
       navigator.userAgent,
     ) || window.innerWidth <= 768;
 };
-const handleChangeOtp = (e) => {
+const handleChangeOtp = () => {
   emit('setOtpCode', otpCode.value);
 };
 const handleKeyDown = (event) => {
@@ -39,7 +39,7 @@ const handleKeyDown = (event) => {
       previousInput.focus();
       event.preventDefault();
     }
-  } else if (isBackspace && currentIndex == 0) {
+  } else if (isBackspace && currentIndex === 0) {
     currentInput.value = '';
   }
 };

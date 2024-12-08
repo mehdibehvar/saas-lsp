@@ -15,31 +15,22 @@ defineComponent({
     OtpCard,
   },
 });
-const props = defineProps({
-  apiKey: String,
-});
+
 const authStore = useAuthStore();
 
 ////refs////
-const isLoading = ref(false);
+const isLoading = ref(true);
 const showErrorMsg = ref(false);
 const currentVerifideField = ref('');
-const authSetting = ref({
-  registrationFields: {},
-  OTP: {
-    enable: true,
-    codeLen: 6,
-  },
-});
+const authSetting = ref(null);
 const userInfo = ref(null);
 const currentCard = ref('onboarding_card');
 
 const getAuthSetting = async () => {
   try {
-    isLoading.value = true;
     const response = await get(authApi.SETTING);
     const userInfoRes = await get(authApi.PROFILE);
-    if (response.status && userInfoRes.status) {
+    if (response.status === true && userInfoRes.status) {
       authSetting.value = response.result;
       userInfo.value = userInfoRes.result;
       isLoading.value = false;
@@ -85,17 +76,18 @@ onBeforeMount(() => {
 
           <!-- /////onboarding card -->
           <div v-else class="content pt-0">
-            <Loading
-              v-model:active="isLoading"
-              :can-cancel="false"
-              :is-full-page="true"
-              :backgroundColor="'var(--primary)'"
-              :color="'var(--primary)'"
-            />
-            <div v-if="!isLoading">
+            <div v-if="isLoading" class="p-2 d-flex justify-content-center">
+              <Loading
+                v-model:active="isLoading"
+                :can-cancel="false"
+                :is-full-page="true"
+                :backgroundColor="'var(--primary)'"
+                :color="'var(--primary)'"
+              />
+            </div>
+            <div v-else>
               <OnboardingForm
                 v-show="currentCard === 'onboarding_card'"
-                :apiKey="apiKey"
                 :userInfo="userInfo"
                 @goToCard="setCurrentCard"
                 :registrationFields="authSetting.registrationFields"

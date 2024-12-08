@@ -75,12 +75,12 @@ class Hook extends BaseModel implements HasCoreMedia
 
     public function getBannerDownloadLinkAttribute(): string
     {
-        return get_media_url($this->banner);
+        return $this->banner['url'] ?? '';
     }
 
     public function getFileDownloadLinkAttribute(): string
     {
-        return get_media_url($this->file);
+        return $this->file['url'] ?? '';
     }
 
     public function getFileDownloadCountAttribute(): int

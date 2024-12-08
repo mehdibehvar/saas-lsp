@@ -11,7 +11,7 @@
     <div class="dash-content section-enrollment-chapters p-stable">
         <section class="parent p-stable">
             <section class="course-header bg-secondary"
-                     style="--banner: url('{{ get_media_url($product->banner) }}')">
+                     style="--banner: url('{{ $product->banner['url'] ?? '' }}')">
                 <div class="text primary">
                     <span class="title">{{ $product->title }}</span>
                     @if(!is_null($product->main_teacher))

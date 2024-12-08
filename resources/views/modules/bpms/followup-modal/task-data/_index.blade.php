@@ -49,7 +49,7 @@
                         <div class="header p-0 t-subtitle fw-400 lh-1-5">کاربر مربوطه</div>
                         <div class="flex-row p-0 align-items-center">
                             <img class="avatar" data-tooltip="{{ $task->username }}"
-                                 src="{{ $task->user?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}">
+                                 src="{{ $task->user?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                             <span>{{ $task->username }}</span>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                                      style="width: 12px;margin-bottom: -8px;margin-left: -15px;z-index: 999;">
                             @endif
                             <img class="avatar" data-tooltip="{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}"
-                                 src="{{ $task->owner?->avatar_image_url ?? get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::AVATAR) }}">
+                                 src="{{ $task->owner?->avatar_image['url'] ?? \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                             <span>{{ $task->owner->display_name ?? 'فاقد پیگیری کننده' }}</span>
                         </div>
                     </div>
@@ -76,11 +76,11 @@
                         <div class="flex-row p-0 align-items-center">
                             @if(!is_null($task->creator))
                                 <img class="avatar" data-tooltip="{{ $task->creator->display_name }}"
-                                     src="{{ $task->creator->avatar_image_url }}">
+                                     src="{{ $task->creator->avatar_image['url'] ?? '' }}">
                                 <span>{{ $task->creator->display_name }}</span>
                             @else
                                 <img class="avatar" data-tooltip="{{ config('user.system_name') }}"
-                                     src="{{ get_default_media(\App\Core\Media\Enums\MediaDefaultReplacementEnum::WORKFLOW_CREATOR_AVATAR) }}">
+                                     src="{{ \App\Core\Media\Enums\MediaDefaultsEnum::USER->getViteUrl() }}">
                                 {{ config('user.system_name') }}
                             @endif
                         </div>

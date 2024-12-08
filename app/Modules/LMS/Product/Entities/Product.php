@@ -21,6 +21,8 @@ use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\Comment\Entities\Comment;
 use App\Core\General\Utilities\Lang;
 use App\Core\Media\Entities\MediaLibrary;
+use App\Core\Media\Enums\MediaCollectionEnum;
+use App\Core\Media\Enums\MediaDefaultsEnum;
 use App\Core\Media\Services\Contracts\HasCoreMedia;
 use App\Core\Media\Traits\InteractsWithCoreMedia;
 use App\Core\Persona\Entities\Persona;
@@ -31,7 +33,6 @@ use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
-use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
@@ -655,6 +656,15 @@ class Product extends BaseModel implements HasCoreMedia
     public function getModuleName(): string
     {
         return 'lms';
+    }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::BANNER->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::ICON->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+        ];
     }
 
     protected static function newFactory(): ProductFactory

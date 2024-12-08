@@ -55,7 +55,7 @@
                         <div class="header">
                             <div class="avatar-info xxl">
                                 <img class="avatar ms-2" alt="{{ $answersheet->user->full_name }}"
-                                    src="{{ $answersheet->user?->avatar_image_url }}">
+                                     src="{{ $answersheet->user?->avatar_image['url'] ?? '' }}">
                             </div>
                             <span class="title lg d-flex flex-column">
                                 <span>{{ $answersheet->user->full_name }}</span>

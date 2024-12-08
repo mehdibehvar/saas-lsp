@@ -20,10 +20,8 @@ namespace App\Core\User\Services;
 use App\Core\User\Entities\PersonalAccessToken;
 use App\Core\User\Entities\User;
 use App\Core\User\Services\Auth\AuthUtilities;
-use App\Core\User\Services\Auth\Contracts\AuthConfig;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
 
 class AccessTokenService
@@ -47,14 +45,15 @@ class AccessTokenService
             ->whereNull('logout_at')
             ->where('tokenable_type', '=', $user->getMorphClass())
             ->where('tokenable_id', '=', $user->id)
-            ->whereHas('tokenable', function (Builder $query) {
-                $query->where(function (Builder $query) {
+            ->whereHas('tokenable', static function (Builder $query): void {
+                $query->where(static function (Builder $query): void {
                     $query->doesntHave('employee')
-                        ->orWhereHas('employee', function (Builder $query) {
-                            $query->whereHas('position', function (Builder $query) {
+                        ->orWhereHas('employee', static function (Builder $query): void {
+                            $query->whereHas('position', static function (Builder $query): void {
                                 $query->whereIn('name_en', ['user', 'employee']);
                             });
-                        });
+                        })
+                    ;
                 });
             })
             ->when(null !== $fingerprint, static function (Builder $query) use ($fingerprint): void {
@@ -74,8 +73,8 @@ class AccessTokenService
 
     public function logout(User $user): bool
     {
-        $accessToken = $user->currentAccessToken();
-        if ($accessToken instanceof PersonalAccessToken && null === $accessToken->logout_at) {
+        $accessToken = $user->findCurrentAccessToken();
+        if (null !== $accessToken && null === $accessToken->logout_at) {
             $accessToken->update(
                 [
                     'logout_at' => now(),
@@ -88,7 +87,7 @@ class AccessTokenService
             $this->request->session()->invalidate();
         }
 
-        return !Auth::guard(AuthConfig::$authGuard)->check();
+        return true;
     }
 
     public function withAccessToken(User $user, string $token): static

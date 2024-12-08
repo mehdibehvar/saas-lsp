@@ -19,6 +19,7 @@ namespace App\Core\Media\Services\Security;
 
 use App\Core\Media\DTOs\FileSecurityDTO;
 use App\Core\Media\Enums\AMWScannerFlagEnum;
+use App\Core\Media\Enums\FileSecurityTypeEnum;
 use App\Core\Media\Services\Contracts\Security\FileSecurityCleanerServiceContract;
 use App\Core\Media\Services\Contracts\Security\FileSecurityManagerContract;
 use App\Core\Media\Services\Contracts\Security\FileSecurityValidatorServiceContract;
@@ -45,34 +46,71 @@ class FileSecurityManager implements FileSecurityManagerContract
     {
         $mediaTimeLogger = MediaTimeLogger::getInstance();
         $mediaTimeLogger->start('FileSecurityManager::runDefault');
-        $this->validator()
-            ->isUploadedFile()
-            ->amwScanner([
-                AMWScannerFlagEnum::AUTO_DELETE->value,
-            ])
-            ->doubleExtension()
-            ->getImageSize()
-            ->checkMagicType()
-            ->generateByImagick()
-//            ->convertToPBM()
-            ->nullByteInFileName()
-        ;
-
-        $mediaTimeLogger->finish('FileSecurityManager::runDefault');
-
-        $mediaTimeLogger->start('FileSecurityManager::cleaner');
-        $cleaners = [
-            'random-pixel' => 'randomPixel',
-            'exif-data' => 'clearExifData',
-            'svg' => 'clearSVG',
+        $securities = [
+            'is-uploaded-file' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'isUploadedFile',
+                'options' => null,
+            ],
+            'amw-scanner' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'amwScanner',
+                'options' => [
+                    AMWScannerFlagEnum::AUTO_DELETE->value,
+                ],
+            ],
+            'double-extension' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'doubleExtension',
+                'options' => null,
+            ],
+            'image-size' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'getImageSize',
+                'options' => null,
+            ],
+            'magic-type' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'checkMagicType',
+                'options' => null,
+            ],
+            'generate-by-imagick' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'generateByImagick',
+                'options' => null,
+            ],
+            'convert-to-pbm' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'convertToPBM',
+                'options' => null,
+            ],
+            'null-byte-in-file-name' => [
+                'type' => FileSecurityTypeEnum::VALIDATOR->value,
+                'method' => 'nullByteInFileName',
+                'options' => null,
+            ],
+            'random-pixel' => [
+                'type' => FileSecurityTypeEnum::CLEANER->value,
+                'method' => 'randomPixel',
+                'options' => null,
+            ],
+            'exif-data' => [
+                'type' => FileSecurityTypeEnum::CLEANER->value,
+                'method' => 'clearExifData',
+                'options' => null,
+            ],
+            'svg' => [
+                'type' => FileSecurityTypeEnum::CLEANER->value,
+                'method' => 'clearSVG',
+                'options' => null,
+            ],
         ];
 
-        foreach ($cleaners as $configKey => $method) {
-            if (config("media.cleaners.$configKey.enable")) {
-                $this->cleaner()->$method();
+        foreach ($securities as $configKey => $security) {
+            if (config("media.validators.$configKey.enable")) {
+                $this->{$security['type']}()->{$security['method']}($security['options']);
             }
         }
-
-        $mediaTimeLogger->finish('FileSecurityManager::cleaner');
+        $mediaTimeLogger->finish('FileSecurityManager::runDefault');
     }
 }

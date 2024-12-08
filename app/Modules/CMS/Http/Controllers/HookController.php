@@ -131,7 +131,7 @@ class HookController extends Controller
 
         $fileMedia = $hook->file;
 
-        if (!$fileMedia || !RemoteFile::exists(get_media_url($fileMedia))) {
+        if (!$fileMedia || (isset($fileMedia['url']) && !RemoteFile::exists($fileMedia['url']))) {
             abort(404, 'فایل مورد نظر وجود ندارد');
         }
 
@@ -141,7 +141,7 @@ class HookController extends Controller
         $hookDownload->save();
         $fileName = $fileMedia['name'] ?? $hook->slug;
         if ($downloadType === HookDownloadType::Displayable->value) {
-            return response()->redirectTo(get_media_url($fileMedia));
+            return response()->redirectTo($fileMedia['url']);
         }
 
         try {

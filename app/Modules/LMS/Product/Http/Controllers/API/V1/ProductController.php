@@ -479,12 +479,14 @@ class ProductController extends Controller
         $mainTeacher = $faculty->where('pivot.is_main', true)
             ->where('pivot.type', FacultyType::Teacher->value)
             ->first();
+        $mainTeacher->avatar = $mainTeacher->avatar_image;
 
         $others = [];
         $otherTeacher = $faculty->where('pivot.is_main', false)->values();
         foreach ($otherTeacher as $index => $item) {
             $others[$index]['type'] = $item->pivot->type === FacultyType::Teacher->value ? 'teacher' : 'mentor';
             $others[$index]['user'] = $item->toArray();
+            $others[$index]['user']['avatar'] = $item->avatar_image;
         }
         //TODO: Avatar
         return JsonResponse::success('', [
@@ -535,9 +537,11 @@ class ProductController extends Controller
         $productsByBestSellOrder = collect();
         foreach ($bestSell as $item) {
             $product = Product::find($item['entity_id']);
-            $product->total_duration = $product->total_attachments_durations;
+            if ($product) {
+                $product->total_duration = $product->total_attachments_durations;
 
-            $productsByBestSellOrder->push($product);
+                $productsByBestSellOrder->push($product);
+            }
         }
 
         $perPage = $request->get('per_page') ?? config('pagination.default_per_page');
