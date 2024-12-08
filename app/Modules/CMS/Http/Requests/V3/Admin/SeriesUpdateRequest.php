@@ -51,14 +51,13 @@ class SeriesUpdateRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'slug'        => ['sometimes', 'string', 'min:3', 'max:160', Rule::unique('cms_series', 'slug')->ignore($this->route('id'))],
+            'slug'        => ['sometimes', 'string', 'min:3', 'max:160', Rule::unique('cms_series', 'slug')->ignore($this->route('id'))->whereNull('deleted_at')],
             'title_fa'    => ['sometimes', 'string', 'min:3', 'max:160'],
             'title_en'    => ['sometimes', 'string', 'min:3', 'max:160'],
             'type'        => ['sometimes', 'string', 'in:' . implode(',', array_column(SeriesType::cases(), 'value'))],
             'description' => ['nullable', 'string', 'min:10'],
             'status'      => ['sometimes', 'string', 'in:' . implode(',', array_column(SeriesStatus::cases(), 'value'))],
             'unique_id'   => ['string', 'size:32'],
-            'cache'       => ['nullable', 'array'],
         ];
     }
 

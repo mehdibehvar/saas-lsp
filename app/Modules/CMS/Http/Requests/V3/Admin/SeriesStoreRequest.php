@@ -20,6 +20,7 @@ namespace App\Modules\CMS\Http\Requests\V3\Admin;
 use App\Http\Requests\BaseRequest;
 use App\Modules\CMS\Enums\SeriesStatus;
 use App\Modules\CMS\Enums\SeriesType;
+use Illuminate\Validation\Rule;
 
 /**
  * Request validator for creating new series in the CMS.
@@ -46,7 +47,7 @@ class SeriesStoreRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'slug'        => 'required|string|min:3|max:160|unique:cms_series,slug',
+            'slug'        => ['required', 'string', 'min:3', 'max:160', Rule::unique('cms_series')->whereNull('deleted_at')],
             'title_fa'    => 'required|string|min:3|max:160',
             'title_en'    => 'required|string|min:3|max:160',
             'type'        => 'required|string|in:' . implode(',', array_column(SeriesType::cases(), 'value')),

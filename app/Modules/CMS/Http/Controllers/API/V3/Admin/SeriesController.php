@@ -104,14 +104,10 @@ class SeriesController extends BaseAdminAPIController
      */
     public function delete(int $id): JsonResponse
     {
-        $model = $this->repository->find($id);
-
-        if (!$model) {
-            return $this->response->notFound();
-        }
+        $model = $this->repository->findOrFail($id);
 
         if ($model->trashed()) {
-            return $this->response->failed('Series already deleted');
+            return $this->response->failed('سری قبلا حذف شده است');
         }
 
         $this->repository->delete($id);

@@ -27,7 +27,7 @@ return new class extends Migration {
     {
         Schema::create('cms_series', static function (Blueprint $table): void {
             $table->id();
-            $table->string('slug', 160)->unique();
+            $table->string('slug', 160);
             $table->string('title_fa', 160)->nullable();
             $table->string('title_en', 160)->nullable();
             $table->enum('type', ['general', 'podcast', 'book']);
@@ -39,6 +39,7 @@ return new class extends Migration {
             $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
             $table->index(['status', 'type', 'deleted_at']);
             $table->softDeletes();
+            $table->uniqueSoftDeleteBy(['slug']);
         });
     }
 
