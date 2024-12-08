@@ -9,6 +9,7 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
 {
     protected $mapRoutesModule = [
         'Payment' => ['v3'],
+        'Cart' => ['v3'],
     ];
 
     public function boot()

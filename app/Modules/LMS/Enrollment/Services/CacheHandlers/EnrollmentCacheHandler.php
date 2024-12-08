@@ -17,13 +17,19 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Enrollment\Services\CacheHandlers;
 
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
 use App\Modules\LMS\Product\Enums\ProductItemType;
+use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Services\Cache\CacheHandler;
 use Illuminate\Database\Eloquent\Model;
 
 class EnrollmentCacheHandler implements CacheHandler
 {
+    public function __construct(private ProductItemNavigationService $navigationService)
+    {
+    }
+
     public function getHostModelID(Model $relatedModel): ?int
     {
         $class = \get_class($relatedModel);
@@ -35,6 +41,7 @@ class EnrollmentCacheHandler implements CacheHandler
 
     public function lastSeenItem(int $enrollmentId, string $eventName): array
     {
+        $enrollment = Enrollment::withoutEvents(fn () => Enrollment::query()->with('entity')->find($enrollmentId));
         $enrollmentLog = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('last_visited_at')
@@ -46,7 +53,10 @@ class EnrollmentCacheHandler implements CacheHandler
         $productItem = $enrollmentLog?->productItem;
 
         if (!$enrollmentLog || !$productItem) {
-            return [];
+            if (! $enrollment?->entity) {
+                return [];
+            }
+            $productItem = $this->navigationService->firstCourseOfProduct($enrollment->entity);
         }
 
         return [
@@ -59,6 +69,7 @@ class EnrollmentCacheHandler implements CacheHandler
 
     public function lastCompletedItem(int $enrollmentId, string $eventName): array
     {
+        $enrollment = Enrollment::withoutEvents(fn () => Enrollment::query()->with('entity')->find($enrollmentId));
         $enrollmentLog = EnrollmentLog::query()
             ->where('enrollment_id', $enrollmentId)
             ->whereNotNull('completed_at')
@@ -70,7 +81,10 @@ class EnrollmentCacheHandler implements CacheHandler
         $productItem = $enrollmentLog?->productItem;
 
         if (!$enrollmentLog || !$productItem) {
-            return [];
+            if (! $enrollment?->entity) {
+                return [];
+            }
+            $productItem = $this->navigationService->firstCourseOfProduct($enrollment->entity);
         }
 
         return [
