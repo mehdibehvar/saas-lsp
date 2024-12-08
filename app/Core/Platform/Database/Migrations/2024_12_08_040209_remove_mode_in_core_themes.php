@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('core_themes', function (Blueprint $table) {
-           $table->removeColumn('mode');
+            $table->dropColumn('mode');
         });
     }
 
