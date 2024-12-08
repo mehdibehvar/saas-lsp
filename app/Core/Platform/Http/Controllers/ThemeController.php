@@ -87,13 +87,10 @@ class ThemeController
         $theme->created_by   = Auth::id();
         $theme->name_en      = $data['name_en'];
         $theme->name_fa      = $data['name_fa'];
-        $theme->mode         = $data['mode'];
         $theme->variables    = $variables;
         $theme->rendered_css = ThemeVars::render($variables);
         $theme->version      = $theme->exists ? ++$theme->version : 1;
         $theme->save();
-        Cache::forget('current-theme-' . $theme->mode->value);
-        Cache::forget('is-show-theme-changer');
 
         return JsonResponse::success(
             'تم مورد نظر با موفقیت ایجاد شد.',
@@ -118,8 +115,6 @@ class ThemeController
         $newTheme->rendered_css = $theme->rendered_css;
         $newTheme->version      = $theme->version;
         $newTheme->save();
-        Cache::forget('current-theme-' . $theme->mode->value);
-        Cache::forget('is-show-theme-changer');
 
         return JsonResponse::success(
             'تم مورد نظر با موفقیت کپی شد.',

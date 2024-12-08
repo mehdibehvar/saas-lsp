@@ -21,11 +21,9 @@ class ThemeObserver
         }
     }
 
-    public function updated(Theme $theme): void
+    public function saved(): void
     {
-        if ($theme->wasChanged('is_active')) {
-            Cache::forget('is-show-theme-changer');
-            Cache::forget('current-theme');
-        }
+        Cache::forget('is-show-theme-changer');
+        Cache::forget('current-theme');
     }
 }
