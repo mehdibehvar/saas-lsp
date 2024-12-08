@@ -29,7 +29,7 @@ class ThemeActiveStatusTest extends TestCase
         // Act
         $theme2->update(['is_active' => true]);
 
-        // Assert: Only the second theme should be active
+        // Assert
         $this->assertFalse($theme1->fresh()->is_active);
         $this->assertTrue($theme2->fresh()->is_active);
     }
