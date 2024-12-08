@@ -8,6 +8,8 @@ use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Client\CartTransformer;
 use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CartStoreRequest;
 use App\Modules\SalesFlow\Cart\Http\Requests\V3\Client\CartUpdateRequest;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CartController extends BaseClientAPIController
 {
@@ -16,14 +18,12 @@ class CartController extends BaseClientAPIController
         parent::__construct(resolve(CartRepository::class), resolve(CartTransformer::class));
     }
 
-    /* // in base controller we have index method
-       // If you want to overwrite index method un-comment it:
+
     public function index(Request $request): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::index($request);
+        $this->repository->where("user_id", Auth::user()->id);
+        return parent::index(request: $request);
     }
-    */
 
     /* // in base controller we have keyValList method
        // If you want to overwrite keyValList method un-comment it:
@@ -34,14 +34,12 @@ class CartController extends BaseClientAPIController
     }
     */
 
-    /* // in base controller we have show method
-       // If you want to overwrite show method un-comment it:
-    public function show(int $id, Request $request): JsonResponse
+
+    public function show(int|string $identifier, Request $request, ?string $field = 'id'): JsonResponse
     {
-       // You can get response and work on it by un-comment:
-       // $response = parent::show($id, $request);
+      $this->repository->where("user_id", Auth::user()->id);
+      return parent::show(identifier: $identifier, request: $request, field: $field);
     }
-    */
 
     public function store(CartStoreRequest $request): JsonResponse
     {

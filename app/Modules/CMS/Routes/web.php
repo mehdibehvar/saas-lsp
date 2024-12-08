@@ -20,6 +20,7 @@ use App\Modules\CMS\Http\Controllers\HookController;
 use App\Modules\CMS\Http\Controllers\PostController;
 use App\Modules\CMS\Http\Controllers\PostShowController;
 use App\Modules\CMS\Http\Controllers\PostUpdateController;
+use App\Modules\CMS\Http\Controllers\SeriesController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('cms/post')->name('cms.post.')->group(static function (): void {
@@ -79,4 +80,44 @@ Route::prefix('me/income')->name('me.income.')->group(static function (): void {
     Route::get('list', static function () {
         return view('modules.me.income.list');
     })->name('list');
+});
+
+/*
+ * Series Management Routes
+ *
+ * This route group handles all operations related to content series management.
+ * All routes are prefixed with 'cms/series' and named with 'cms.series.' prefix.
+ */
+Route::prefix('cms/series')->name('cms.series.')->group(static function (): void {
+    /*
+     * Display series listing page
+     * GET /cms/series/list
+     * Name: cms.series.list
+     */
+    Route::get('list', [SeriesController::class, 'index'])->name('list');
+
+    /*
+     * Create new series
+     * POST /cms/series/create
+     * Name: cms.series.create
+     */
+    Route::post('create', [SeriesController::class, 'store'])->name('create');
+
+    /*
+     * Delete existing series (soft delete)
+     * POST /cms/series/{series}/delete
+     * Name: cms.series.delete
+     * Parameters:
+     *  - series: Series model instance (auto-resolved)
+     */
+    Route::post('{series}/delete', [SeriesController::class, 'destroy'])->name('delete');
+
+    /*
+     * Update existing series
+     * POST /cms/series/{series}/update
+     * Name: cms.series.update
+     * Parameters:
+     *  - series: Series model instance (auto-resolved)
+     */
+    Route::post('{series}/update', [SeriesController::class, 'update'])->name('update');
 });
