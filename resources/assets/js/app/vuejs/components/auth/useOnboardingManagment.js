@@ -2,15 +2,14 @@
 import { ref } from 'vue';
 import { uploadApi } from '../../../utilities/apiPath';
 import { post } from '../../../utilities/httpClient/httpClient';
-import { messages } from '../../../utilities/static-messages';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler';
 
-export const useOnboardingManagment = (apiKey) => {
+export const useOnboardingManagment = () => {
   const uploadPercent = ref(0);
   const avatarUrl = ref(null);
   const onUploadProgress = (progressEvent) => {
     const { loaded, total } = progressEvent;
-    let percent = Math.floor((loaded * 100) / total);
+    const percent = Math.floor((loaded * 100) / total);
     if (percent <= 100) {
       uploadPercent.value = percent;
     }

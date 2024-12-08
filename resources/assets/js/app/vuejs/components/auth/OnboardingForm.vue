@@ -1,12 +1,5 @@
 <script setup>
-import {
-  defineProps,
-  ref,
-  defineComponent,
-  computed,
-  onMounted,
-  watch,
-} from 'vue';
+import { ref, defineComponent, computed, onMounted, watch } from 'vue';
 import { Form, Field, ErrorMessage } from 'vee-validate';
 import { authApi, publicApi } from '../../../utilities/apiPath.js';
 import { get, post, put } from '../../../utilities/httpClient/httpClient.js';
@@ -30,7 +23,6 @@ defineComponent({
 const props = defineProps({
   registrationFields: Object,
   userInfo: Object,
-  apiKey: String,
   currentVerifideField: String,
 });
 
@@ -68,9 +60,7 @@ const excludedFields = [
 const shouldShowField = computed(
   () => (field) => !excludedFields.includes(field.name),
 );
-const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment(
-  props.apiKey,
-);
+const { handleUploadFile, avatarUrl, uploadPercent } = useOnboardingManagment();
 
 const handleAvatarChange = async (event) => {
   file.value = event.target.files[0];
@@ -88,13 +78,10 @@ const handleSubmitForm = async (values, actions) => {
   try {
     startLoading(submitBtnRef.value);
     const response = await put(authApi.ONBOARDING, values);
-    if (response.status) {
+    if (response.status === true) {
       endLoading(submitBtnRef.value);
       toastSuccessMessage(response);
-      let redirectPath = response.result.redirect_path;
-      if (redirectPath == undefined) {
-        redirectPath = URLS.APP_URL;
-      }
+      const redirectPath = response.result?.redirect_path || URLS.APP_URL;
       window.location.href = `${redirectPath}`;
     } else {
       endLoading(submitBtnRef.value);
@@ -114,7 +101,7 @@ const sendToken = async (uniqueKey) => {
   const unique_key = uniqueKey;
   try {
     const response = await post(authApi.SENDTOKEN, { unique_key });
-    if (response.status) {
+    if (response.status === true) {
       endLoading(confirmEmailBtn.value);
       endLoading(confirmMobileBtn.value);
       toast('کد ارسال شد');
@@ -178,12 +165,11 @@ onMounted(() => {
     isMobileVerified.value = mobile_verified;
     avatarUrl.value = avatar_url ? avatar_url : '';
   }
-
 });
 watch(selectedCity, (newCity) => {
   if (newCity) {
-    const c = citiesList.value.find((c) => c.value == newCity);
-    cityCode.value = c ? c.key : undefined;
+    const c = citiesList.value.find((c) => c.value === newCity);
+    cityCode.value = c ? c.key : '';
   }
 });
 watch(
@@ -363,7 +349,8 @@ watch(
           type="password"
           :labelText="field.configs.label"
           labelClass="right-30 top-sm-neg-2"
-        ></InputGroup>
+        >
+        </InputGroup>
 
         <div
           v-if="shouldShowField(field)"
