@@ -1,6 +1,5 @@
 <?php
 
-use App\Core\Platform\Enums\ThemeMode;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -18,7 +17,7 @@ return new class extends Migration{
                 ->references('id')
                 ->noActionOnDelete();
 
-            $table->enum('mode', array_column(ThemeMode::cases(), 'value'))->index();
+            $table->enum('mode', ['light', 'dark'])->index();
             $table->string('name_en', 256);
             $table->string('name_fa', 512);
             $table->json('variables');
