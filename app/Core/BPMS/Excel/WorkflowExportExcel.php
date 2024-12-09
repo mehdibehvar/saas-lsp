@@ -5,10 +5,12 @@ namespace App\Core\BPMS\Excel;
 use Maatwebsite\Excel\Concerns\Exportable;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithTitle;
+use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 
-class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, WithTitle
+class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, WithTitle, WithColumnFormatting
 {
     use Exportable;
 
@@ -50,6 +52,13 @@ class WorkflowExportExcel implements FromArray, WithHeadings, ShouldAutoSize, Wi
     {
         $date = verta()->format('Y-m-d H');
         return "تسک‌های فرایند$date";
+    }
+
+    public function columnFormats(): array
+    {
+        return [
+            'A' => NumberFormat::FORMAT_TEXT
+        ];
     }
 
     public function setColumns(array $columns): self

@@ -53,18 +53,15 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
     private function applyEntityFilters($query): void
     {
         if (! empty($this->dto->entitiesType)) {
-            foreach ($this->dto->entitiesType as $index => $entityType) {
-                $this->applyEntityTypeFilter($query, $entityType, (int) $this->dto->entitiesId[$index]);
-            }
+            $query->where(function ($query) {
+                foreach ($this->dto->entitiesType as $index => $entityType) {
+                    $query->orWhere(fn ($query) => $query
+                        ->where('entity_type', $entityType)
+                        ->where('entity_id', $this->dto->entitiesId[$index])
+                    );
+                }
+            });
         }
-    }
-
-    private function applyEntityTypeFilter($query, string $entityType, int $entityId): void
-    {
-        $query->where(function ($query) use ($entityType, $entityId) {
-            $query->where('entity_type', $entityType)
-                ->where('entity_id', $entityId);
-        });
     }
 
     private function applyOwnerFilters($query): void
@@ -103,6 +100,17 @@ class ManualBulkActionTaskCriteria implements CriteriaInterface
     {
         $columns = array_diff($this->dto->column, ['state_name', 'entity_name', 'owner_name']);
         $columns[] = 'id';
+
+        if (in_array('state_name', $this->dto->column)) {
+            $columns[] = 'state_id';
+        }
+        if (in_array('entity_name', $this->dto->column)) {
+            $columns[] = 'entity_type';
+            $columns[] = 'entity_id';
+        }
+        if (in_array('owner_name', $this->dto->column)) {
+            $columns[] = 'owner_id';
+        }
 
         return $columns;
     }
