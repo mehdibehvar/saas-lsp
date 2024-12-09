@@ -18,7 +18,6 @@ class ThemeObserver
 
     public function saved(): void
     {
-        Cache::forget('is-show-theme-changer');
         Cache::forget('current-theme');
     }
 

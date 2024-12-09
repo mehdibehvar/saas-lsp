@@ -17,7 +17,7 @@
 
         <label class="btn btn-rounded sm ms-2">
             <input type="checkbox" name="current_light"
-                   data-ajax='{"route":"{{ safe_route('platform.theme.currentChange', $theme->id) }}"}'
+                   data-ajax='{"route":"{{ safe_route('platform.theme.toggleActiveTheme', $theme->id) }}"}'
                    data-jsc="ajax-request-onChange"
                    data-after-success="refresh" {{ $theme->is_active ? 'checked' : '' }}>
             <span>فعال</span>

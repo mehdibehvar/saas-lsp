@@ -38,7 +38,6 @@ use App\Core\Platform\Event\Commands\FetchEvents;
 use App\Core\Platform\Observers\ThemeObserver;
 use App\Core\Platform\Quickbar\View\QuickbarLinks;
 use App\Core\Platform\View\CurrentTheme;
-use App\Core\Platform\View\ThemeChanger;
 use App\Core\Quiz\Providers\QuizServiceProvider;
 use App\Core\ShortLink\Providers\ShortLinkServiceProvider;
 use App\Core\User\Providers\UserServiceProvider;
@@ -112,7 +111,6 @@ class CoreServiceProvider extends ServiceProvider
         ]);
         Blade::components([
             'current-theme'  => CurrentTheme::class,
-            'theme-changer'  => ThemeChanger::class,
             'quickbar-links' => QuickbarLinks::class,
             //            'setting-modules'            => SettingModules::class,
         ]);

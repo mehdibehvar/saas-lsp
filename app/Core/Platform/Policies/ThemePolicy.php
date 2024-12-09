@@ -25,7 +25,7 @@ class ThemePolicy
         return AccessResponse::allow();
     }
 
-    public function currentChange(User $user, Theme $topic): AccessResponse
+    public function toggleActiveTheme(User $user, Theme $topic): AccessResponse
     {
         return AccessResponse::allow();
     }

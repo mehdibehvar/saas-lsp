@@ -102,7 +102,7 @@ class ThemeController
         );
     }
 
-    public function currentChange(Theme $theme)
+    public function toggleActiveTheme(Theme $theme)
     {
         $theme->update(['is_active' => !$theme->is_active]);
 
