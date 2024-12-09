@@ -19,7 +19,6 @@ namespace App\Core\Platform\Http\Controllers;
 
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
-use App\Core\Platform\DTOs\ThemeDTO;
 use App\Core\Platform\Entities\Theme;
 use App\Core\Platform\Http\Filters\ThemeFilter;
 use App\Core\Platform\Mappers\ThemeMapper;
@@ -84,7 +83,8 @@ class ThemeController
             'base_gutter', 'btn_radius', 'input_radius', 'sidebar_accordion_links_radius',
         ]);
 
-        $themeDto = new ThemeDto(
+        $theme = ThemeMapper::entityMap(
+            theme: $theme,
             created_by: Auth::id(),
             name_en: $data['name_en'],
             name_fa: $data['name_fa'],
@@ -93,7 +93,6 @@ class ThemeController
             version: $theme->exists ? ++$theme->version : 1,
             rendered_css: ThemeVars::render($variables)
         );
-        $theme = ThemeMapper::entityMap(theme: $theme, themeDTO: $themeDto);
         $theme->save();
 
         return JsonResponse::success(
@@ -111,16 +110,16 @@ class ThemeController
 
     public function duplicate(Theme $theme)
     {
-        $themeDto = new ThemeDto(
+        $newTheme = ThemeMapper::entityMap(
+            new Theme(),
             created_by: $theme->created_by,
             name_en: $theme->name_en,
             name_fa: "{$theme->name_fa} کپی",
-            variables: (array) $theme->variables,
+            variables: (array)$theme->variables,
             is_active: false,
             version: $theme->version,
-            rendered_css: $theme->rendered_css,
+            rendered_css: $theme->rendered_css
         );
-        $newTheme = ThemeMapper::entityMap(new Theme(), $themeDto);
         $newTheme->save();
 
         return JsonResponse::success(

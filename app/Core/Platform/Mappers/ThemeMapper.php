@@ -2,22 +2,28 @@
 
 namespace App\Core\Platform\Mappers;
 
-use App\Core\Platform\DTOs\ThemeDTO;
 use App\Core\Platform\Entities\Theme;
 
 class ThemeMapper
 {
     public static function entityMap(
-        Theme    $theme,
-        ThemeDTO $themeDTO
+        Theme  $theme,
+        int    $created_by,
+        string $name_en,
+        string $name_fa,
+        array  $variables,
+        bool   $is_active,
+        int    $version,
+        ?string $rendered_css = null
     ): Theme
     {
-        $theme->created_by = $themeDTO->created_by;
-        $theme->name_en = $themeDTO->name_en;
-        $theme->name_fa = $themeDTO->name_fa;
-        $theme->variables = $themeDTO->variables;
-        $theme->rendered_css = $themeDTO->rendered_css;
-        $theme->version = $themeDTO->version;
+        $theme->created_by = $created_by;
+        $theme->name_en = $name_en;
+        $theme->name_fa = $name_fa;
+        $theme->variables = $variables;
+        $theme->rendered_css = $rendered_css;
+        $theme->version = $version;
+        $theme->is_active = $is_active;
 
         return $theme;
     }
