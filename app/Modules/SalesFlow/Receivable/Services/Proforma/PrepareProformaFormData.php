@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
+
+use App\Core\BPMS\Entities\Task;
+use App\Core\BPMS\Entities\WorkflowState;
+use App\Core\BPMS\Enums\StatePosition;
+use App\Core\BPMS\Repositories\TaskRepository;
+use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
+use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
+
+class PrepareProformaFormData
+{
+    public function __construct(
+        private readonly UserRepository $userRepository,
+        private readonly TaskRepository $taskRepository,
+    ) {
+    }
+
+    public function prepareData(string $mobile): ProformaTransformer
+    {
+        /** @var null|\App\Core\User\Entities\User $user */
+        $user = $this->userRepository
+            ->withCount('enrollments')
+            ->where('mobile', '=', $mobile)
+            ->first()
+        ;
+
+        if (! empty($user)) {
+            return $this->getDataFromUser($user);
+        }
+
+        return $this->getDataFromTask($mobile);
+    }
+
+    private function getDataFromUser(User $user): ProformaTransformer
+    {
+        $products = collect();
+
+        $user->currentCart()
+            ?->items
+            ->each(function ($cartItem) use ($products) {
+                $products->push($cartItem->entity);
+            });
+
+        $user->tasks()
+            ->whereHas('state', function (Builder $query) {
+                $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+            })
+            ->get()
+            ->each(function ($task) use ($products) {
+                $products->push($task->entity);
+            });
+
+        return $this->buildResponse($user, $products);
+    }
+
+    private function getDataFromTask(string $mobile): ProformaTransformer
+    {
+        $tasks = $this->taskRepository
+            ->where('mobile', '=', $mobile)
+            ->get()
+        ;
+
+        if ($tasks->isEmpty()) {
+            return $this->emptyResponse();
+        }
+
+        $products = collect();
+        $tasks->each(function ($task) use ($products) {
+            $products->push($task->entity);
+        });
+
+        return $this->buildResponse($tasks->first(), $products);
+    }
+
+    private function emptyResponse(): ProformaTransformer
+    {
+        return new ProformaTransformer([]);
+    }
+
+    private function buildResponse(
+        User|Task $entity,
+        Collection $products
+    ): ProformaTransformer {
+        $daysWithUs = $entity instanceof Task
+            ? 0
+            : $entity->created_at->diffInDays(now());
+
+        return new ProformaTransformer(
+            [
+                'enrollments_count' => $entity->enrollments_count ?? 0,
+                'full_name' => $entity->full_name,
+                'mobile' => $entity->mobile,
+                'days_with_us' => $daysWithUs,
+                'products' => (new ProductTransformer(request()))
+                    ->transformMany($products),
+                'total' => ProformaTotalTransformer::make(request(), $products),
+            ]
+        );
+    }
+}

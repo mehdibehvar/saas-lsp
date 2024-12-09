@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Listeners;
 
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Events\CartPaid;
 use App\Modules\SalesFlow\Payment\Events\PaymentPaid;
 use App\Modules\SalesFlow\Payment\Exceptions\Business\CartException;
@@ -30,12 +31,10 @@ class UpdateCartToPaid
     public function handle(PaymentPaid $event): void
     {
         $cart = $event->payment->cart;
-        resolve(CartStatusManager::class, [
-            'cart' => $cart,
-        ])
-            ->paid()
-            ->save()
-        ;
+        $cart = (new CartStatusManager($cart))->paid();
+        $cart->type = CartType::INVOICE;
+        $cart->save();
+
         event(new CartPaid($cart, $event->user, $event->payment));
     }
 }

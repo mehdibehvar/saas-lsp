@@ -40,6 +40,13 @@
         <i class="si-clipboard-text-r"></i>
         <span class="title">پرونده کاربر</span>
     </li>
+    <li class="item {{ isset($currentTab) && $currentTab == 'proforma' ? 'active' : '' }}"
+        data-jsc="ajax-request" data-after-success="replace" data-method="get"
+        data-target="#proforma" data-before-send="taskModalLoading"
+        data-ajax='{"route": "{{ route('mg.proforma.form', $task->mobile) }}"}'>
+        <i class="si-book-plus-r"></i>
+        <span class="title">صدور پیش فاکتور</span>
+    </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'open-tasks' ? 'active' : '' }}">
         <i class="si-book-open-r"></i>
         <span class="title">تسک های باز</span>

@@ -3,7 +3,9 @@
 namespace App\Modules\LMS\Product\Http\Transformers\V3\Admin;
 
 use App\Core\Media\Http\Transformers\V3\Admin\MediaTransformer;
+use App\Services\Tax;
 use App\Transformers\BaseTransformer;
+use App\Transformers\PriceTransformer;
 use League\Fractal\Resource\Collection;
 use League\Fractal\Resource\Item;
 use App\Modules\LMS\Product\Entities\Product;
@@ -24,6 +26,11 @@ class ProductTransformer extends BaseTransformer
 		'community',
         'media'
 	];
+
+    protected array $additionalFields = [
+        'tax_value',
+        'price_with_tax',
+    ];
 
     /** You can un-comment fields that want never present:
      protected array $hiddenFieldsInTransformMany = [
@@ -145,6 +152,21 @@ class ProductTransformer extends BaseTransformer
         $media = $product->media;
 
         return $this->collection($media, new MediaTransformer($this->request), 'media');
+    }
+
+    public function addTaxValue(Product $product): array|Collection
+    {
+        $priceVat = (new Tax())->getAmountVat($product->price);
+
+        return (new PriceTransformer($this->request))->transform($priceVat);
+    }
+
+    public function addPriceWithTax(Product $product): array|Collection
+    {
+        $priceVat = (new Tax())->getAmountVat($product->price);
+        $priceWithTax = $product->price + $priceVat;
+
+        return (new PriceTransformer($this->request))->transform($priceWithTax);
     }
 
 }

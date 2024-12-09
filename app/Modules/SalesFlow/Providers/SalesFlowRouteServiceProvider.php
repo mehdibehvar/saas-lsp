@@ -10,6 +10,7 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
     protected $mapRoutesModule = [
         'Payment' => ['v3'],
         'Cart' => ['v3'],
+        'Receivable' => ['v3'],
     ];
 
     public function boot()
@@ -30,6 +31,9 @@ class SalesFlowRouteServiceProvider extends ServiceProvider
 
         Route::middleware('web')
             ->group(module_path('SalesFlow', 'Payment/Routes/web.php'));
+
+        Route::middleware('web')
+            ->group(module_path('SalesFlow', 'Receivable/Routes/mg_route.php'));
     }
 
     protected function mapApiRoutes()

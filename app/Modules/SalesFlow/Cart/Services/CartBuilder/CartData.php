@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -36,8 +36,8 @@ class CartData
     private bool $hidden = false;
 
     public function __construct(
-        private readonly Model $entity,
-        private readonly User $user,
+        private readonly Model  $entity,
+        private readonly User   $user,
         private readonly string $userIp,
     ) {
     }
@@ -115,12 +115,5 @@ class CartData
     public function getCouponLabel(): ?string
     {
         return $this->couponLabel;
-    }
-
-    public function applyCartPolicy(): AccessResponse
-    {
-        $policy = $this->isHidden() ? 'addHidden' : 'add';
-
-        return Gate::inspect($policy, [Cart::class, $this->getEntity()]);
     }
 }

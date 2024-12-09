@@ -2,6 +2,7 @@
 
 namespace App\Modules\SalesFlow\Cart\Database\Factories;
 
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -13,11 +14,11 @@ class CartItemFactory extends Factory
     {
         return [
             'coupon_id' => null,
-            'entity_type' => '',
-            'entity_id' => 0,
+            'entity_type' => (new Product())->getMorphClass(),
+            'entity_id' => Product::factory(),
             'price' => 0,
-            'quantity' => 1,
             'final_price' => 0,
+            'quantity' => 1,
         ];
     }
 }

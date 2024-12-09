@@ -25,8 +25,9 @@
             </div>
         </div>
         <div class="col-xxl-9-5 col-lg-8">
-            <div class="pe-0 pe-lg-4 tab-contents">
+            <div class="pe-0 pe-lg-4 tab-contents h-100">
                 @relativeInclude('dossier._dossier')
+                <div id="proforma" class="tab-content h-100 {{ isset($currentTab) && $currentTab === 'proforma' ? 'active' : '' }}"></div>
                 @relativeInclude('open-tasks._index')
                 @relativeInclude('purchases-and-actions._index')
                 @relativeInclude('coupon._index')

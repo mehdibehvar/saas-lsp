@@ -29,7 +29,7 @@ class CartFactory extends Factory
     public function definition()
     {
         return [
-            'user_id'   => User::query()->inRandomOrder()->first()->getKey(),
+            'user_id'   => User::factory(),
             'coupon_id' => null,
             'ip'        => $this->faker->ipv4,
             'status'    => $this->faker->randomElement(CartStatus::cases())->value,

@@ -15,6 +15,7 @@ class DateTimeTransformer extends BaseTransformer {
     public string $monthName;
     public int $day;
     public int $diffInMin;
+    public int $diffInDay;
     public string $diffForHuman;
     public string $timezone;
     public int $timestamp;
@@ -41,6 +42,7 @@ class DateTimeTransformer extends BaseTransformer {
 
         $now = Carbon::now();
         $this->diffInMin = (int) $date->diffInMinutes($now);
+        $this->diffInDay = (int) $date->diffInDays($now);
         $this->diffForHuman = $date->diffForHumans($now);
         $this->timezone = $date->tzName;
 
@@ -54,6 +56,7 @@ class DateTimeTransformer extends BaseTransformer {
             'day' => $this->day,
             'timestamp' => $this->timestamp,
             'diff_in_min' => $this->diffInMin,
+            'diff_in_day' => $this->diffInDay,
             'diff_for_human' => $this->diffForHuman,
             'timezone' => $this->timezone,
             'jalali' => [
@@ -65,6 +68,7 @@ class DateTimeTransformer extends BaseTransformer {
                 'month_name' => $jalaliDate->format('%B'),
                 'day' => $jalaliDate->day,
                 'diff_in_min' => $jalaliDate->diffMinutes(),
+                'diff_in_day' => $jalaliDate->diffDays(),
                 'diff_for_human' => $jalaliDate->formatDifference(),
                 'human' => $jalaliDate->format('%d %B %Y'),
                 'timezone' => $jalaliDate->timezone,

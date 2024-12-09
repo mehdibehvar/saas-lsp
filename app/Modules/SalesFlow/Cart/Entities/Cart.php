@@ -22,6 +22,7 @@ use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -41,6 +42,7 @@ use Illuminate\Support\Carbon;
  * @property int              $try_pay_count
  * @property string           $ip
  * @property CartStatus       $status
+ * @property CartType         $type
  * @property bool             $hidden
  * @property CartSourceDevice $source_device
  * @property Carbon           $created_at
@@ -66,6 +68,7 @@ class Cart extends BaseModel
 
     protected $casts = [
         'status'        => CartStatus::class,
+        'type'          => CartType::class,
         'source_device' => CartSourceDevice::class,
         'hidden'        => 'boolean',
     ];
