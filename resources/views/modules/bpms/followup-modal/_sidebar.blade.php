@@ -20,6 +20,11 @@
                 <div data-tooltip="{{ $task->current_success_probability->toPersian() }}" class="radio-image info"
                      style="background-image: url({{ $task->current_success_probability->toImage() }}) !important;opacity: 1 !important;"></div>
             @endif
+            @if($task->pinned)
+                <img src="{{ Vite::image('icons/pin.svg') }}"
+                     alt="Pinned" class="position-absolute"
+                     style="width: 18px;z-index: 999;bottom: 0;right: 30px;">
+            @endif
         </div>
         <span class="title lg d-flex flex-column">
             <span>{{ $task->username }}</span>
