@@ -9,7 +9,7 @@ return new class extends Migration {
     {
         Schema::table('core_themes', function (Blueprint $table) {
             $table->boolean('is_active')
-                ->after('id')
+                ->index()
                 ->change();
         });
     }
@@ -17,6 +17,7 @@ return new class extends Migration {
     public function down(): void
     {
         Schema::table('core_themes', function (Blueprint $table) {
+            $table->dropIndex(['is_active']);
             $table->string('is_active')->change();
         });
     }
