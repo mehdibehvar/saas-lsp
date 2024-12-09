@@ -62,6 +62,10 @@ class StoreSettingService
             $value = $this->handleJsonType($value);
         }
 
+        if (is_numeric($value)) {
+            $value = (int)$value;
+        }
+
         $this->updates[$key] = ['value' => $value];
     }
 
@@ -73,6 +77,9 @@ class StoreSettingService
                 $this->envSettings[str_replace('_env_', '', $jsonKey)] = $jsonValue;
             }
         } else {
+            if (is_numeric($value)) {
+                $value = (int)$value;
+            }
             $this->envSettings[str_replace('_env_', '', $key)] = $value;
         }
     }

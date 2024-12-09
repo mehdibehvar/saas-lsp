@@ -74,7 +74,7 @@ class DotEnvEditor
      *
      * @return string
      */
-    private function formatValue(?string $value): string
+    private function formatValue(mixed $value): string
     {
         if ($value === 0 || $value === false) {
             $value = 'false';

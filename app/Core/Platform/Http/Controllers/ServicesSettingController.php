@@ -33,7 +33,8 @@ class ServicesSettingController extends Controller
         ];
         $videoStreamingSettingKeys = [
             '_env_video_streaming_provider',
-            '_env_video_streaming_api_key'
+            '_env_video_streaming_api_key',
+            '_env_video_streaming_enable',
         ];
         $linkShortenerSettingKeys = [
             '_env_link_shortener_provider',
