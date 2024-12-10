@@ -19,6 +19,7 @@ namespace App\Modules\LMS\Enrollment\Services\CacheHandlers;
 
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Services\ProductItemNavigationService;
 use App\Services\Cache\CacheHandler;
@@ -53,17 +54,18 @@ class EnrollmentCacheHandler implements CacheHandler
         $productItem = $enrollmentLog?->productItem;
 
         if (!$enrollmentLog || !$productItem) {
-            if (! $enrollment?->entity) {
+            $product = $enrollment?->entity instanceof Product ? $enrollment?->entity : $enrollment?->entity?->product;
+            if (! $product) {
                 return [];
             }
-            $productItem = $this->navigationService->firstCourseOfProduct($enrollment->entity);
+            $productItem = $this->navigationService->firstCourseOfProduct($product);
         }
 
         return [
             'item_id'   => $productItem->id,
             'item_type' => $productItem->getMorphClass(),
             'title'     => $productItem->title,
-            'date'      => $enrollmentLog->last_visited_at,
+            'date'      => $enrollmentLog->last_visited_at ?? now(),
         ];
     }
 
@@ -81,17 +83,18 @@ class EnrollmentCacheHandler implements CacheHandler
         $productItem = $enrollmentLog?->productItem;
 
         if (!$enrollmentLog || !$productItem) {
-            if (! $enrollment?->entity) {
+            $product = $enrollment?->entity instanceof Product ? $enrollment?->entity : $enrollment?->entity?->product;
+            if (! $product) {
                 return [];
             }
-            $productItem = $this->navigationService->firstCourseOfProduct($enrollment->entity);
+            $productItem = $this->navigationService->firstCourseOfProduct($product);
         }
 
         return [
             'item_id'   => $productItem->id,
             'item_type' => $productItem->getMorphClass(),
             'title'     => $productItem->title,
-            'date'      => $enrollmentLog->completed_at,
+            'date'      => $enrollmentLog->completed_at ?? now(),
         ];
     }
 
