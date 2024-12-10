@@ -33,7 +33,7 @@ class ProductItemLockService
 
     public function isLock(ProductItem $productItem): bool
     {
-        if ($this->enrollment->entity_type === 'lms_product_items') {
+        if ($this->enrollment->entity_type === 'lms_product_items' || !$this->enrollment->id) {
             return $productItem->parent_id !== $this->enrollment->entity_id;
         }
         return $productItem->order > $this->lastAccessOrder;
