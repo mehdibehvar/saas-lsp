@@ -62,7 +62,7 @@ class DocumentRegistrarForLmsEnroll
         $document = $this->registerDocument($amount);
 
         // Value added tax percentage
-        $amountVat = (new Tax())->getAmountVat($amount);
+        $amountVat     = (new Tax())->getAmountVat($amount);
         $price         = $amount - $amountVat;
         $feePercentage = GatewayConfigs::getFeePercentage($this->getGateway());
         if ($feePercentage > 0) {
@@ -90,7 +90,7 @@ class DocumentRegistrarForLmsEnroll
             type: DocumentType::Sale,
             amount: $amount
         );
-        $data->description1 = sprintf('سند پرداخت %s', $this->item->entity_title);
+        $data->description1 = \sprintf('سند پرداخت %s', $this->item->entity_title);
         $document           = DocumentMapper::entityMap(new AccountingDocument(), $data);
         $document->save();
 

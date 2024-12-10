@@ -30,8 +30,8 @@ class UpdateCartToPaid
      */
     public function handle(PaymentPaid $event): void
     {
-        $cart = $event->payment->cart;
-        $cart = (new CartStatusManager($cart))->paid();
+        $cart       = $event->payment->cart;
+        $cart       = (new CartStatusManager($cart))->paid();
         $cart->type = CartType::INVOICE;
         $cart->save();
 

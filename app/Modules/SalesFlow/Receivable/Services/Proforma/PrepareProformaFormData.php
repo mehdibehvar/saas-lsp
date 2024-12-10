@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
 use App\Core\BPMS\Entities\Task;
@@ -22,14 +37,14 @@ class PrepareProformaFormData
 
     public function prepareData(string $mobile): ProformaTransformer
     {
-        /** @var null|\App\Core\User\Entities\User $user */
+        /** @var null|User $user */
         $user = $this->userRepository
             ->withCount('enrollments')
             ->where('mobile', '=', $mobile)
             ->first()
         ;
 
-        if (! empty($user)) {
+        if (!empty($user)) {
             return $this->getDataFromUser($user);
         }
 
@@ -42,22 +57,24 @@ class PrepareProformaFormData
 
         $user->currentCart()
             ?->items
-            ->each(function ($cartItem) use ($products) {
+            ->each(static function ($cartItem) use ($products): void {
                 if ($cartItem->entity instanceof Product) {
                     $products->push($cartItem->entity);
                 }
-            });
+            })
+        ;
 
         $user->tasks()
-            ->whereHas('state', function (Builder $query) {
+            ->whereHas('state', static function (Builder $query): void {
                 $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
             })
             ->get()
-            ->each(function ($task) use ($products) {
+            ->each(static function ($task) use ($products): void {
                 if ($task->entity instanceof Product) {
                     $products->push($task->entity);
                 }
-            });
+            })
+        ;
 
         return $this->buildResponse($user, $products);
     }
@@ -74,7 +91,7 @@ class PrepareProformaFormData
         }
 
         $products = collect();
-        $tasks->each(function ($task) use ($products) {
+        $tasks->each(static function ($task) use ($products): void {
             $products->push($task->entity);
         });
 
@@ -87,7 +104,7 @@ class PrepareProformaFormData
     }
 
     private function buildResponse(
-        User|Task $entity,
+        Task|User $entity,
         Collection $products
     ): ProformaTransformer {
         $daysWithUs = $entity instanceof Task
@@ -97,10 +114,10 @@ class PrepareProformaFormData
         return new ProformaTransformer(
             [
                 'enrollments_count' => $entity->enrollments_count ?? 0,
-                'full_name' => $entity->full_name,
-                'mobile' => $entity->mobile,
-                'days_with_us' => $daysWithUs,
-                'products' => (new ProductTransformer(request()))
+                'full_name'         => $entity->full_name,
+                'mobile'            => $entity->mobile,
+                'days_with_us'      => $daysWithUs,
+                'products'          => (new ProductTransformer(request()))
                     ->transformMany($products),
                 'total' => ProformaTotalTransformer::make(request(), $products),
             ]

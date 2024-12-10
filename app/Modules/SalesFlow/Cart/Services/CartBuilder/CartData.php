@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,11 +17,8 @@ declare(strict_types=1);
 
 namespace App\Modules\SalesFlow\Cart\Services\CartBuilder;
 
-use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Gate;
 
 class CartData
 {
@@ -36,8 +33,8 @@ class CartData
     private bool $hidden = false;
 
     public function __construct(
-        private readonly Model  $entity,
-        private readonly User   $user,
+        private readonly Model $entity,
+        private readonly User $user,
         private readonly string $userIp,
     ) {
     }

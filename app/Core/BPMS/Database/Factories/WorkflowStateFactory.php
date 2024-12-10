@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Core\BPMS\Database\Factories;
 
 use App\Core\BPMS\Entities\Workflow;
@@ -17,24 +32,25 @@ class WorkflowStateFactory extends Factory
 
         return [
             'workflow_id' => Workflow::factory(),
-            'name_en' => $this->faker->realText(rand(25, 45)),
-            'name_fa' => $fakerFa->realText(rand(25, 45)),
-            'payload' => ['color' => $this->faker->colorName],
-            'position' => $this->faker->randomElement(StatePosition::cases())->value,
-            'max_duration' => rand(1, 9) * 60 * 60,
-            'is_active' => rand(0, 1),
-            'order' => rand(0, 15),
-            'docs' => $this->faker->realText(rand(250, 350)),
+            'name_en'     => $this->faker->realText(random_int(25, 45)),
+            'name_fa'     => $fakerFa->realText(random_int(25, 45)),
+            'payload'     => [
+                'color' => $this->faker->colorName,
+            ],
+            'position'     => $this->faker->randomElement(StatePosition::cases())->value,
+            'max_duration' => random_int(1, 9) * 60 * 60,
+            'is_active'    => random_int(0, 1),
+            'order'        => random_int(0, 15),
+            'docs'         => $this->faker->realText(random_int(250, 350)),
         ];
     }
 
     public function withMiddleStatePosition(): Factory
     {
         return $this->state(
-            fn(array $attributes) => [
+            fn (array $attributes) => [
                 'position' => StatePosition::Middle,
             ]
         );
     }
 }
-

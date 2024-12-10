@@ -1,10 +1,23 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\V3;
 
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\WorkflowState;
-use App\Core\BPMS\Enums\StatePosition;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -14,45 +27,56 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\APITestBase;
 
-class ProformaFormDataAPITest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class ProformaFormDataAPITest extends APITestBase
 {
     use WithFaker;
 
-    public static function dataProvider(): array
+    public static function provideGetFormDataCases(): iterable
     {
         return [
             'without_any_tasks' => [
-                'daysWithUs' => 3,
+                'daysWithUs'       => 3,
                 'enrollmentsCount' => 2,
-                'productsCount' => 2,
-                'taskCount' => 0,
+                'productsCount'    => 2,
+                'taskCount'        => 0,
             ],
             'without_any_carts' => [
-                'daysWithUs' => 7,
+                'daysWithUs'       => 7,
                 'enrollmentsCount' => 1,
-                'productsCount' => 0,
-                'taskCount' => 2,
+                'productsCount'    => 0,
+                'taskCount'        => 2,
             ],
             'with_carts_and_tasks' => [
-                'daysWithUs' => 9,
+                'daysWithUs'       => 9,
                 'enrollmentsCount' => 0,
-                'productsCount' => 1,
-                'taskCount' => 2,
+                'productsCount'    => 1,
+                'taskCount'        => 2,
             ],
             'without_any_items' => [
-                'daysWithUs' => 25,
+                'daysWithUs'       => 25,
                 'enrollmentsCount' => 0,
-                'productsCount' => 0,
-                'taskCount' => 0,
+                'productsCount'    => 0,
+                'taskCount'        => 0,
             ],
         ];
     }
 
     /**
-     * @dataProvider dataProvider
+     * @dataProvider provideGetFormDataCases
+     *
+     * @param mixed $daysWithUs
+     * @param mixed $enrollmentsCount
+     * @param mixed $productsCount
+     * @param mixed $tasksCount
+     *
      * @throws \Exception
      */
-    public function test_get_form_data(
+    public function testGetFormData(
         $daysWithUs,
         $enrollmentsCount,
         $productsCount,
@@ -60,38 +84,39 @@ class ProformaFormDataAPITest extends APITestBase
     ): void {
         // Arrange
         $fullName = $this->faker('fa_IR')->name;
-        $mobile = $this->faker('fa_IR')->mobileNumber();
-        $user = $this->provideUser($enrollmentsCount, $daysWithUs, $fullName, $mobile);
+        $mobile   = $this->faker('fa_IR')->mobileNumber();
+        $user     = $this->provideUser($enrollmentsCount, $daysWithUs, $fullName, $mobile);
         $this->provideCart($user, $productsCount);
         $this->provideTasks($user, $tasksCount);
 
         // Act
         $response = $this->actingAsAdmin()
-            ->getJson($this->getRoute($user));
+            ->getJson($this->getRoute($user))
+        ;
 
         // Asserts
         $this->assertSuccessAPIResponse($response);
         $result = $response->json('result');
-        $this->assertEquals($enrollmentsCount, $result['enrollments_count']);
-        $this->assertEquals($daysWithUs, $result['days_with_us']);
-        $this->assertEquals($fullName, $result['full_name']);
-        $this->assertEquals($mobile, $result['mobile']);
+        self::assertSame($enrollmentsCount, $result['enrollments_count']);
+        self::assertSame($daysWithUs, $result['days_with_us']);
+        self::assertSame($fullName, $result['full_name']);
+        self::assertSame($mobile, $result['mobile']);
 
-        $this->assertTrue(isset($result['products']));
-        $this->assertEquals(($productsCount + $tasksCount), $result['total']['count']);
+        self::assertTrue(isset($result['products']));
+        self::assertSame($productsCount + $tasksCount, $result['total']['count']);
     }
 
-    public function test_get_form_for_guests(): void
+    public function testGetFormForGuests(): void
     {
         // Arrange
-        $fullName = $this->faker('fa_IR')->name;
-        $mobile = $this->faker('fa_IR')->mobileNumber();
+        $fullName  = $this->faker('fa_IR')->name;
+        $mobile    = $this->faker('fa_IR')->mobileNumber();
         $taskCount = 3;
-        $tasks = Task::factory()
+        $tasks     = Task::factory()
             ->state(
                 [
                     'full_name' => $fullName,
-                    'mobile' => $mobile,
+                    'mobile'    => $mobile,
                 ]
             )
             ->count($taskCount)
@@ -100,19 +125,20 @@ class ProformaFormDataAPITest extends APITestBase
 
         // Act
         $response = $this->actingAsAdmin()
-            ->getJson($this->getRoute($tasks->first()));
+            ->getJson($this->getRoute($tasks->first()))
+        ;
 
         // Asserts
         $this->assertSuccessAPIResponse($response);
         $result = $response->json('result');
-        $this->assertEquals($fullName, $result['full_name']);
-        $this->assertEquals($mobile, $result['mobile']);
+        self::assertSame($fullName, $result['full_name']);
+        self::assertSame($mobile, $result['mobile']);
 
-        $this->assertTrue(isset($result['products']));
-        $this->assertEquals($taskCount, $result['total']['count']);
+        self::assertTrue(isset($result['products']));
+        self::assertSame($taskCount, $result['total']['count']);
     }
 
-    private function getRoute(User|Task $entity): string
+    private function getRoute(Task|User $entity): string
     {
         return route(
             'salesflow.receivable.api.admin.v3.proforma.formData',
@@ -123,23 +149,24 @@ class ProformaFormDataAPITest extends APITestBase
     }
 
     private function provideUser(
-        int    $enrollmentsCount,
-        int    $daysWithUs,
+        int $enrollmentsCount,
+        int $daysWithUs,
         string $fullName,
         string $mobile
     ): User {
         return User::factory()
             ->state([
-                        'display_name' => $fullName,
-                        'real_name' => $fullName,
-                        'mobile' => $mobile,
-                    ])
+                'display_name' => $fullName,
+                'real_name'    => $fullName,
+                'mobile'       => $mobile,
+            ])
             ->hasEnrollments($enrollmentsCount)
             ->create(
                 [
                     'created_at' => now()->subDays($daysWithUs),
                 ]
-            );
+            )
+        ;
     }
 
     private function provideCart(User $user, int $productsCount): ?Cart
@@ -160,7 +187,7 @@ class ProformaFormDataAPITest extends APITestBase
             $response = resolve(CartBuilder::class, compact('cartData'))->build();
         }
 
-        if (! isset($response)) {
+        if (!isset($response)) {
             throw new \Exception('Cart builder response not found');
         }
 
@@ -181,7 +208,6 @@ class ProformaFormDataAPITest extends APITestBase
             )
             ->withMiddleStatePosition()
             ->count($tasksCount)
-            ->create()
-        ;
+            ->create();
     }
 }

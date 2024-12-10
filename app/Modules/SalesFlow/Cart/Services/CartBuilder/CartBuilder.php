@@ -34,7 +34,6 @@ use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use App\Modules\Shop\Entities\Product;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Prettus\Validator\Exceptions\ValidatorException;
 
@@ -65,7 +64,7 @@ class CartBuilder
     }
 
     /**
-     * @throws CartBuilderExceptions|\Prettus\Validator\Exceptions\ValidatorException
+     * @throws CartBuilderExceptions|ValidatorException
      */
     private function findOrCreateCart(): Cart
     {
@@ -74,7 +73,9 @@ class CartBuilder
             if (!$this->cartData->isHidden()) {
                 return $cart;
             }
-            $this->cartRepository->update(['status' => CartStatus::CANCELED], $cart->id);
+            $this->cartRepository->update([
+                'status' => CartStatus::CANCELED,
+            ], $cart->id);
         }
 
         $response = $this->applyCartPolicy();

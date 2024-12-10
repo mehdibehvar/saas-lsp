@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\LMS\Enrollment\Database\Factories;
 
 use App\Core\Brand\Entities\Brand;
@@ -16,14 +31,14 @@ class EnrollmentFactory extends Factory
     public function definition()
     {
         return [
-            'hash' => EnrollmentHashGenerator::generate(),
-            'type' => EnrollmentType::Product->value,
-            'user_id' => rand(1, 4),
+            'hash'        => EnrollmentHashGenerator::generate(),
+            'type'        => EnrollmentType::Product->value,
+            'user_id'     => random_int(1, 4),
             'entity_type' => (new Product())->getMorphClass(),
-            'entity_id' => Product::factory(),
-            'brand_id' => Brand::factory(),
-            'pay_amount' => rand(1000000, 3000000),
-            'is_active' => 1,
+            'entity_id'   => Product::factory(),
+            'brand_id'    => Brand::factory(),
+            'pay_amount'  => random_int(1000000, 3000000),
+            'is_active'   => 1,
         ];
     }
 }

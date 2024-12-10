@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\V3;
 
 use App\Core\User\Entities\User;
@@ -9,39 +24,45 @@ use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
 use Tests\APITestBase;
 
-class ProformaListAPITest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class ProformaListAPITest extends APITestBase
 {
-    public static function dataProvider(): array
+    public static function provideGetProformaListCases(): iterable
     {
         return [
             'cash' => [
-                'price' => 6_512_000,
-                'expiresAt' => now()->addDays(3),
-                'is_installment' => false,
+                'price'            => 6_512_000,
+                'expiresAt'        => now()->addDays(3),
+                'is_installment'   => false,
                 'installmentCount' => 0,
             ],
             'installment' => [
-                'price' => 10_000_000,
-                'expiresAt' => now()->subDays(3),
-                'is_installment' => true,
+                'price'            => 10_000_000,
+                'expiresAt'        => now()->subDays(3),
+                'is_installment'   => true,
                 'installmentCount' => 3,
             ],
         ];
     }
 
     /**
-     * @dataProvider dataProvider
+     * @dataProvider provideGetProformaListCases
      */
-    public function test_get_proforma_list(
+    public function testGetProformaList(
         int $price,
         Carbon $expiresAt,
         bool $isInstallment,
         int $installmentCount,
     ): void {
-    	// Arrange
+        // Arrange
         $user = User::factory()
             ->verified()
-            ->create();
+            ->create()
+        ;
         $this->provideProformaCart(
             user: $user,
             price: $price,
@@ -51,20 +72,21 @@ class ProformaListAPITest extends APITestBase
         );
 
         // Act
-    	$response = $this->actingAsAdmin()
-    		->getJson($this->getRoute($user));
+        $response = $this->actingAsAdmin()
+            ->getJson($this->getRoute($user))
+        ;
 
-    	// Asserts
+        // Asserts
         $this->assertSuccessAPIResponse($response);
         $result = $response->json('result');
-        $this->assertEquals(1, count($result));
-        $this->assertNotEmpty($result[0]['creator']['full_name']);
-        $this->assertNotEmpty($result[0]['creator']['avatar_url']);
-        $this->assertEquals($price, $result[0]['final_price']['main']);
-        $this->assertEquals((string) $expiresAt, $result[0]['expires_at']['main']);
-        $this->assertEquals($isInstallment, $result[0]['is_installment']);
+        self::assertCount(1, $result);
+        self::assertNotEmpty($result[0]['creator']['full_name']);
+        self::assertNotEmpty($result[0]['creator']['avatar_url']);
+        self::assertSame($price, $result[0]['final_price']['main']);
+        self::assertSame((string) $expiresAt, $result[0]['expires_at']['main']);
+        self::assertSame($isInstallment, (bool) $result[0]['is_installment']);
         if ($isInstallment) {
-            $this->assertEquals($installmentCount, $result[0]['payments_count']);
+            self::assertSame($installmentCount, $result[0]['payments_count']);
         }
     }
 
@@ -79,46 +101,49 @@ class ProformaListAPITest extends APITestBase
     }
 
     private function provideProformaCart(
-        User   $user,
-        int    $price,
-        bool   $isInstallment,
-        int   $installmentCount,
+        User $user,
+        int $price,
+        bool $isInstallment,
+        int $installmentCount,
         Carbon $expiresAt
     ): void {
         $cart = Cart::factory()
             ->state([
-                        'user_id' => $user->id,
-                        'coupon_id' => null,
-                        'expires_at' => $expiresAt,
-                        'is_installment' => $isInstallment,
-                    ])
+                'user_id'        => $user->id,
+                'coupon_id'      => null,
+                'expires_at'     => $expiresAt,
+                'is_installment' => $isInstallment,
+            ])
             ->forCreator()
             ->pending()
             ->proforma()
-            ->create();
+            ->create()
+        ;
         CartItem::factory()
-            ->forEntity(['price' => $price])
+            ->forEntity([
+                'price' => $price,
+            ])
             ->state(
                 [
                     'coupon_id' => null,
-                    'cart_id' => $cart->id,
-                    'price' => $price,
+                    'cart_id'   => $cart->id,
+                    'price'     => $price,
                 ]
             )
             ->realPrice()
-            ->create();
+            ->create()
+        ;
         if ($isInstallment) {
             Payment::factory()
                 ->state(
                     [
                         'is_installment' => true,
-                        'cart_id' => $cart->id,
-                        'amount' => ($cart->final_price / $installmentCount),
+                        'cart_id'        => $cart->id,
+                        'amount'         => ($cart->final_price / $installmentCount),
                     ]
                 )
                 ->count($installmentCount)
-                ->create()
-            ;
+                ->create();
         }
     }
 }

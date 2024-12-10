@@ -35,13 +35,13 @@ class TaskFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'entity_type' => (new Product())->getMorphClass(),
-            'entity_id' => Product::factory(),
-            'created_by' => User::factory(),
-            'owner_id' => User::factory(),
-            'user_id' => User::factory(),
-            'workflow_id' => Workflow::factory(),
-            'state_id' => WorkflowState::factory(),
+            'entity_type'            => (new Product())->getMorphClass(),
+            'entity_id'              => Product::factory(),
+            'created_by'             => User::factory(),
+            'owner_id'               => User::factory(),
+            'user_id'                => User::factory(),
+            'workflow_id'            => Workflow::factory(),
+            'state_id'               => WorkflowState::factory(),
             'mobile'                 => $fakerFa->mobileNumber(),
             'full_name'              => $fakerFa->name,
             'current_state_position' => $this->faker->randomElement(StatePosition::cases())->value,
@@ -52,9 +52,9 @@ class TaskFactory extends Factory
     public function withMiddleStatePosition(): Factory
     {
         return $this->state(
-            fn(array $attributes) => [
+            fn (array $attributes) => [
                 'current_state_position' => StatePosition::Middle,
-                'state_id' => WorkflowState::factory()->withMiddleStatePosition()
+                'state_id'               => WorkflowState::factory()->withMiddleStatePosition(),
             ]
         );
     }

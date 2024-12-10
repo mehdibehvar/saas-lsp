@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin;
 
 use App\Core\User\Http\Transformers\V3\Admin\UserTransformer;
@@ -13,51 +28,32 @@ use League\Fractal\Resource\Item;
 class CartTransformer extends BaseTransformer
 {
     protected array $availableIncludes = [
-		'user',
-		'creator',
-		'coupon',
-		'items',
-		'shopProductItems',
-		'lmsProductItems',
-		'hlmsCourseItems',
-		'payments',
-	];
+        'user',
+        'creator',
+        'coupon',
+        'items',
+        'shopProductItems',
+        'lmsProductItems',
+        'hlmsCourseItems',
+        'payments',
+    ];
 
-     protected array $fieldsTransformer = [
-         'final_price' => PriceTransformer::class,
-         'total_price' => PriceTransformer::class,
-     ];
-
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'user_id',
-		'items_count',
-		'status',
-		'source_device',
-		'ip',
-	];*/
+    protected array $fieldsTransformer = [
+        'final_price' => PriceTransformer::class,
+        'total_price' => PriceTransformer::class,
+    ];
 
     /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'user_id',
-		'items_count',
-		'status',
-		'source_device',
-		'ip',
-	];*/
+     * 'ip',
+     * ];*/
 
     /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'user_id',
-		'items_count',
-		'status',
-		'source_device',
-		'ip',
-	];*/
+     * 'ip',
+     * ];*/
 
+    /** You can un-comment fields that want never present:
+     * 'ip',
+     * ];*/
     public function includeUser(Cart $cart): Item
     {
         $user = $cart->user;
@@ -113,5 +109,4 @@ class CartTransformer extends BaseTransformer
 
         return $this->collection($payments, new PaymentTransformer($this->request), 'payments');
     }
-
 }

@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Providers;
 
-use App\Modules\SalesFlow\Cart\Commands\RegisterTaskAbandonedCart;
 use App\Modules\SalesFlow\Cart\Commands\CouponGenerator;
+use App\Modules\SalesFlow\Cart\Commands\RegisterTaskAbandonedCart;
 use App\Modules\SalesFlow\Cart\Commands\UpdateFinalPriceOfCartItems;
 use App\Modules\SalesFlow\Payment\Commands\ActivateSnapGateway;
 use App\Modules\SalesFlow\Payment\Commands\CheckSnapPayments;
