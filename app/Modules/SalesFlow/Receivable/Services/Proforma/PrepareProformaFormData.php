@@ -3,11 +3,11 @@
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
 use App\Core\BPMS\Entities\Task;
-use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
+use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
@@ -43,7 +43,9 @@ class PrepareProformaFormData
         $user->currentCart()
             ?->items
             ->each(function ($cartItem) use ($products) {
-                $products->push($cartItem->entity);
+                if ($cartItem->entity instanceof Product) {
+                    $products->push($cartItem->entity);
+                }
             });
 
         $user->tasks()
@@ -52,7 +54,9 @@ class PrepareProformaFormData
             })
             ->get()
             ->each(function ($task) use ($products) {
-                $products->push($task->entity);
+                if ($task->entity instanceof Product) {
+                    $products->push($task->entity);
+                }
             });
 
         return $this->buildResponse($user, $products);
@@ -88,7 +92,7 @@ class PrepareProformaFormData
     ): ProformaTransformer {
         $daysWithUs = $entity instanceof Task
             ? 0
-            : $entity->created_at->diffInDays(now());
+            : $entity->created_at?->diffInDays(now()) ?? 0;
 
         return new ProformaTransformer(
             [

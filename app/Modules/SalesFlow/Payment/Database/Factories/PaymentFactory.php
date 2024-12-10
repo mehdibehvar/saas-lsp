@@ -2,6 +2,8 @@
 
 namespace App\Modules\SalesFlow\Payment\Database\Factories;
 
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -12,9 +14,9 @@ class PaymentFactory extends Factory
     public function definition()
     {
         return [
-            'cart_id' => 0,
-            'gateway_id' => 0,
-            'amount' => 0,
+            'cart_id' => Cart::factory(),
+            'gateway_id' => Gateway::factory(),
+            'amount' => $this->faker->numberBetween(100000, 99999999),
             'ip' => $this->faker->ipv4,
         ];
     }

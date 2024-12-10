@@ -166,13 +166,10 @@ class CartBuilder
 
     private function getPrice(): float
     {
-        $entity  = $this->cartData->getEntity();
-        $variant = $this->cartData->getVariant();
-        if ($entity instanceof Product && null !== $variant) {
-            return $variant->price_percent ?? $variant->getAttribute('price');
-        }
-
-        return $entity->getAttribute('price') ?? $entity->payload['price'];
+        return CartItemPriceUtility::getPriceEntity(
+            $this->cartData->getEntity(),
+            $this->cartData->getVariant()
+        );
     }
 
     private function storeAdditive(int $cartItemId): void

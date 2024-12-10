@@ -187,6 +187,13 @@ class BaseTransformer extends TransformerAbstract
         return $this->manager->createData($resource);
     }
 
+    public function setDefaultWithCounts(array $defaultWithCounts): self
+    {
+        $this->defaultWithCounts = $defaultWithCounts;
+
+        return $this;
+    }
+
     public function getDefaultIncludes(): array
     {
         return $this->defaultIncludes;

@@ -8,8 +8,12 @@ Route::prefix('proforma')
     ->middleware('auth:api')
     ->group(function () {
 
-    Route::get('form-data/{mobile}', [ProformaController::class, 'formData'])
-        ->name('formData')
-    ;
+        Route::get('index', [ProformaController::class, 'index'])
+            ->name('index')
+        ;
+
+        Route::get('form-data/{mobile}', [ProformaController::class, 'formData'])
+            ->name('formData')
+        ;
 
 });
