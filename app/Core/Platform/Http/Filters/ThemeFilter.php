@@ -25,13 +25,4 @@ class ThemeFilter extends EntityFilter
 
         return $this;
     }
-
-    public function mode($mode): static
-    {
-        $this->query->when($mode, function (Builder $query) use ($mode) {
-            $query->where('mode', '=', $mode);
-        });
-
-        return $this;
-    }
 }

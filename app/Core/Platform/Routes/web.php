@@ -60,9 +60,9 @@ Route::middleware('is.god')
             ->can('update', 'theme')
             ->name('update');
 
-        Route::post('{theme}/current-change', [ThemeController::class, 'currentChange'])
-            ->can('currentChange', 'theme')
-            ->name('currentChange');
+        Route::post('{theme}/toggle-theme', [ThemeController::class, 'toggleActiveTheme'])
+            ->can('toggleActiveTheme', 'theme')
+            ->name('toggleActiveTheme');
 
         Route::post('{theme}/duplicate', [ThemeController::class, 'duplicate'])
             ->can('create', Theme::class)

@@ -12,11 +12,10 @@ class ThemeUpdateRequest extends BaseRequest
         /*return [
 		'id' => 'required',
 		'created_by' => 'required',
-		'mode' => 'required',
 		'name_en' => 'required',
 		'name_fa' => 'required',
 		'variables' => 'required',
-		'is_current' => 'required',
+		'is_active' => 'required',
 		'version' => 'required',
 	];*/
     }

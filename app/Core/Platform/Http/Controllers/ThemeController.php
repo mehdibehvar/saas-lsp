@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -20,13 +20,12 @@ namespace App\Core\Platform\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Entities\Theme;
-use App\Core\Platform\Enums\ThemeMode;
 use App\Core\Platform\Http\Filters\ThemeFilter;
+use App\Core\Platform\Mappers\ThemeMapper;
 use App\Core\Platform\Utilities\ThemeVars;
 use App\Core\Platform\Validators\ThemeValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 
 class ThemeController
 {
@@ -34,10 +33,8 @@ class ThemeController
     {
         $themes = (new ThemeFilter())
             ->search($request->get('s'))
-            ->mode($request->get('type'))
             ->orderByDesc('created_at')
-            ->paginate($request->get('p', config('pagination.default_per_page')))
-        ;
+            ->paginate($request->get('p', config('pagination.default_per_page')));
 
         return WebResponse::view(
             'modules.core.platform.theme.list',
@@ -61,7 +58,7 @@ class ThemeController
     public function createOrUpdate(Theme $theme, Request $request)
     {
         $validator = ThemeValidator::validateOrFail($request->all());
-        $data      = $validator->only(['name_en', 'name_fa', 'mode']);
+        $data = $validator->only(['name_en', 'name_fa', 'mode']);
         $variables = $validator->only([
             'primary', 'primary_90', 'primary_85', 'primary_70', 'primary_60', 'primary_50',
             'primary_40', 'primary_30', 'primary_20', 'primary_15', 'primary_13', 'primary_10',
@@ -86,16 +83,17 @@ class ThemeController
             'base_gutter', 'btn_radius', 'input_radius', 'sidebar_accordion_links_radius',
         ]);
 
-        $theme->created_by   = Auth::id();
-        $theme->name_en      = $data['name_en'];
-        $theme->name_fa      = $data['name_fa'];
-        $theme->mode         = $data['mode'];
-        $theme->variables    = $variables;
-        $theme->rendered_css = ThemeVars::render($variables);
-        $theme->version      = $theme->exists ? ++$theme->version : 1;
+        $theme = ThemeMapper::entityMap(
+            theme: $theme,
+            created_by: Auth::id(),
+            name_en: $data['name_en'],
+            name_fa: $data['name_fa'],
+            variables: $variables,
+            is_active: false,
+            version: $theme->exists ? ++$theme->version : 1,
+            rendered_css: ThemeVars::render($variables)
+        );
         $theme->save();
-        Cache::forget('current-theme-' . $theme->mode->value);
-        Cache::forget('is-show-theme-changer');
 
         return JsonResponse::success(
             'تم مورد نظر با موفقیت ایجاد شد.',
@@ -103,39 +101,26 @@ class ThemeController
         );
     }
 
-    public function currentChange(Theme $theme)
+    public function toggleActiveTheme(Theme $theme)
     {
-        if ($theme->is_current) {
-            $theme->is_current = false;
-        } else {
-            $theme->is_current = true;
-            Theme::query()
-                ->where('mode', '=', $theme->mode->value)
-                ->where('id', '!=', $theme->id)
-                ->update(['is_current' => false])
-            ;
-        }
-        $theme->save();
-        Cache::forget('is-show-theme-changer');
-        Cache::forget('current-theme-' . ThemeMode::Light->value);
-        Cache::forget('current-theme-' . ThemeMode::Dark->value);
+        $theme->update(['is_active' => !$theme->is_active]);
 
-        return JsonResponse::success('تم مورد نظر با موفقیت ' . ($theme->is_current ? 'فعال' : 'غیرفعال') . ' شد.');
+        return JsonResponse::success('تم مورد نظر با موفقیت ' . ($theme->is_active ? 'فعال' : 'غیرفعال') . ' شد.');
     }
 
     public function duplicate(Theme $theme)
     {
-        $newTheme               = new Theme();
-        $newTheme->created_by   = $theme->created_by;
-        $newTheme->name_en      = $theme->name_en;
-        $newTheme->name_fa      = $theme->name_fa;
-        $newTheme->mode         = $theme->mode;
-        $newTheme->variables    = $theme->variables;
-        $newTheme->rendered_css = $theme->rendered_css;
-        $newTheme->version      = $theme->version;
+        $newTheme = ThemeMapper::entityMap(
+            new Theme(),
+            created_by: $theme->created_by,
+            name_en: $theme->name_en,
+            name_fa: "{$theme->name_fa} کپی",
+            variables: (array)$theme->variables,
+            is_active: false,
+            version: $theme->version,
+            rendered_css: $theme->rendered_css
+        );
         $newTheme->save();
-        Cache::forget('current-theme-' . $theme->mode->value);
-        Cache::forget('is-show-theme-changer');
 
         return JsonResponse::success(
             'تم مورد نظر با موفقیت کپی شد.',

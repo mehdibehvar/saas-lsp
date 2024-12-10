@@ -15,12 +15,13 @@ Route::prefix('theme')->name('theme.')->group(function () {
          ->name('index')
          ->middleware('response.cache:60')
      ;
-     Route::get('/{id}/{field?}', [ThemeController::class, 'show'])
+    Route::get('/active/current', [ThemeController::class, 'current'])->name('current');
+
+    Route::get('/{id}/{field?}', [ThemeController::class, 'show'])
          ->name('show')
          ->middleware('response.cache:60')
      ;
     // Route::patch('/{id}', [ThemeController::class, 'signal'])->name('signal')->middleware('auth:api');
-    Route::get('/active/current', [ThemeController::class, 'current'])->name('current');
 });
 // Route::prefix('platform')->name('platform.')->group(function () {
 //     Route::get('/', [PlatformController::class, 'index'])->name('index');

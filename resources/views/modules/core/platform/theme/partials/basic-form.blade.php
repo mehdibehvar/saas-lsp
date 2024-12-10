@@ -11,15 +11,4 @@
             <label class="ltr">نام انگلیسی</label>
         </div>
     </div>
-    <div class="col-lg-4 col-md-6 col-12">
-        <div class="input-group">
-            <label>مود تم</label>
-            <select name="mode" id="mode" class="sm">
-                @foreach(\App\Core\Platform\Enums\ThemeMode::cases() as $mode)
-                    <option value="{{ $mode->value }}"
-                        {{ isset($theme) && $theme->mode == $mode ? 'selected' : '' }}>{{ $mode->toPersian() }}</option>
-                @endforeach
-            </select>
-        </div>
-    </div>
 </div>
