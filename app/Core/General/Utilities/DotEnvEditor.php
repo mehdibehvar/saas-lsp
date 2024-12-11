@@ -4,6 +4,7 @@ namespace App\Core\General\Utilities;
 
 use Dotenv\Dotenv;
 use Dotenv\Repository\AdapterRepository;
+use Hekmatinasser\Jalali\Jalali;
 use Illuminate\Support\Str;
 
 class DotEnvEditor
@@ -74,19 +75,13 @@ class DotEnvEditor
      *
      * @return string
      */
-    private function formatValue(mixed $value): string
+    private function formatValue(?string $value): string
     {
-        if ($value === 0 || $value === false) {
-            $value = 'false';
-        }
+        $numeric_value = $value !== null ? Jalali::faToEnNumbers($value) : null;
 
-        if ($value === 1 || $value === true) {
-            $value = 'true';
-        }
-
-        if (!$value) {
-            $value = 'null';
-        }
+        $value = ($numeric_value === "0" || $value === false) ? 'false' : $value;
+        $value = ($numeric_value === "1" || $value === true) ? 'true' : $value;
+        $value = (!$value) ? 'null' : $value;
 
         $value = $this->escapeSpecialCharacters($value);
 
