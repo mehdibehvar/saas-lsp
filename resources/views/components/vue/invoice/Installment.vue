@@ -1,17 +1,15 @@
-
-
 <script setup>
 import { onMounted, ref, watch } from 'vue';
-const props=defineProps({
-    totalPrice:Number,
+const props = defineProps({
+    totalPrice: Number,
 })
 const paymentMode = ref('cash');
-const totalAmount = ref(0); 
+const totalAmount = ref(0);
 const installmentCount = ref(2);
 
 const currentDate = new Date().toLocaleDateString('fa-IR');
 const installments = ref([]);
-
+const emit = defineEmits(['updateInstallment']);
 // تابع محاسبه اقساط اولیه
 const calculateInstallments = () => {
     const baseAmount = Math.floor(totalAmount.value / installmentCount.value);
@@ -22,6 +20,7 @@ const calculateInstallments = () => {
         date: new Date(new Date().setMonth(new Date().getMonth() + i)).toLocaleDateString('fa-IR'),
         amount: i === 0 ? baseAmount + remainder : baseAmount,
     }));
+    emit('updateInstallment', { installments });
 };
 
 // مشاهده تغییر تعداد اقساط
@@ -42,14 +41,17 @@ const adjustInstallments = (changedIndex) => {
 
 // مقداردهی اولیه اقساط
 onMounted(() => {
-    totalAmount.value=props.totalPrice;
+    totalAmount.value = props.totalPrice;
     calculateInstallments();
 
 });
+
+// مشاهده تغییر مقدار totalPrice و به‌روزرسانی totalAmount و اقساط 
+watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calculateInstallments(); });
 </script>
 <template>
     <div>
-        <div>
+        <div class="d-flex gap-2">
             <label>
                 <input type="radio" v-model="paymentMode" value="cash" /> نقدی
             </label>
@@ -59,7 +61,7 @@ onMounted(() => {
         </div>
 
         <div v-if="paymentMode === 'cash'">
-            <table>
+            <table class="text-center bordered striped  item-padding">
                 <thead>
                     <tr>
                         <th>مرحله</th>
@@ -78,12 +80,12 @@ onMounted(() => {
         </div>
 
         <div v-if="paymentMode === 'installment'">
-            <div>
-                <label>تعداد پیش‌فرض:</label>
+            <div class="input-group">
+                <label>تعداد اقساط:</label>
                 <input type="number" v-model.number="installmentCount" min="1" />
             </div>
 
-            <table>
+            <table class="text-center bordered striped  item-padding">
                 <thead>
                     <tr>
                         <th>مرحله</th>

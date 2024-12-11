@@ -6,6 +6,7 @@ import { salesflowApi } from "../../../../assets/js/app/utilities/apiPath";
 import { get } from "../../../../assets/js/app/utilities/httpClient/httpClient";
 import { formatNumberWithCommas } from "./useInvoice";
 import Installment from "./Installment.vue";
+import Proforma from "./Proforma.vue";
 import Loading from 'vue-loading-overlay';
 
 const props = defineProps({
@@ -18,9 +19,7 @@ const products = ref([]);
 const filteredProducts = ref();
 const proformaIndex = ref([]);
 const loading = ref(false);
-const totalSumForInstallment = computed(() =>
-  rows.value.reduce((sum, row) => sum + row.product.price, 0)
-);
+const installmentData = ref([]);
 function addRow() {
   rows.value = [...rows.value, {
     product: { price: 0, title: "" },
@@ -35,7 +34,9 @@ function removeRow(index) {
 function updateTotal(row) {
   // row.total = row.product ? (row.product.price + row.product.valueAdded) * row.quantity : 0;
 }
-
+const handleUpdateInstallment = (data) => {
+  installmentData.value = data;
+}
 function updatePrice(row) {
   console.log(row);
 }
@@ -92,23 +93,24 @@ onMounted(async () => {
 
 async function handleSubmit() {
   try {
-    const dataToSend = rows.map((row) => ({
-      // productId: row.product?.id || null,
-      // quantity: row.quantity,
-      // totalrow: row.total,
+    const dataToSend = rows.value.map((row) => ({
+      productId: row.product?.id || null,
+      quantity: row.quantity,
     }));
 
-    const response = await axios.post("test", {
+    const response = await axios.post("/lms/invoice/create", {
       rows: dataToSend,
       totalSum: totalSum.value,
-      mobile: mobile.value,
+      mobile: props.mobile,
+      installmentData: installmentData.value
     });
 
-    console.log("Response:", response.data);
-    alert("فرم با موفقیت ارسال شد!");
+    if (response.status === true) {
+      toast("فرم با موفقیت ارسال شد!");
+    }
   } catch (error) {
     console.error("Error submitting form:", error);
-    alert("ارسال فرم با خطا مواجه شد!");
+    toast("ارسال فرم با خطا مواجه شد!");
   }
 }
 </script>
@@ -118,7 +120,7 @@ async function handleSubmit() {
       :color="'var(--primary)'" />
   </div>
   <form v-else @submit.prevent="handleSubmit" class="p-4">
-    <div class="table-responsive pb-3 ">
+    <div class="table-responsive pb-3">
       <table class="text-center bordered striped  item-padding">
         <thead>
           <tr>
@@ -165,10 +167,10 @@ async function handleSubmit() {
                     <div>{{ slotProps.option.title }}</div>
                   </div>
                 </template>
-                    <template #header>
+<template #header>
                   <div class="font-medium px-3 py-2">Available products</div>
                 </template>
-                   </AutoComplete> -->
+</AutoComplete> -->
             </td>
             <td> <input disabled v-model.number="row.quantity" @input="updateTotal(row)"
                 class="input text-center w-30" /></td>
@@ -227,7 +229,8 @@ async function handleSubmit() {
       </table>
     </div>
     <div class="table-responsive pb-3 ">
-      <Installment :totalPrice="totalSumForInstallment" />
+      <Installment :totalPrice="totalSum - ((discountPercent / 100) * totalSum)"
+        @updateInstallment="handleUpdateInstallment" />
     </div>
     <div class="footer d-flex justify-content-end">
       <button type="submit" class="btn btn-success">
@@ -235,4 +238,11 @@ async function handleSubmit() {
       </button>
     </div>
   </form>
+  <div class="table-responsive pb-3 ">
+    <div class="py-2 d-flex justify-content-center" v-if="loading">
+      <Loading v-model:active="loading" :can-cancel="false" :is-full-page="true" :backgroundColor="'var(--primary)'"
+        :color="'var(--primary)'" />
+    </div>
+    <Proforma v-else :proformaList="proformaIndex" />
+  </div>
 </template>
