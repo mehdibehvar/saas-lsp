@@ -7,6 +7,7 @@ import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
 import {deleteTokenCookies} from "../app/utilities/logout";
 import {setCookie} from "../app/cookie";
+import { mountApp } from '../app/vuejs/themes/second-vue-app.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -34,6 +35,7 @@ const TASK_ASSIGNMENT_ROUTE =
 const BOARD_LIST_CARDS = '.board-list-cards .simplebar-content-wrapper';
 const REMOVE_FILTER_BTN = 'a.remove-filters';
 
+let currentTaskMobile;
 const initializeSelect2 = () => {
   select2Template();
   select2Standard();
@@ -123,6 +125,9 @@ export const crmTasknitializeHandlers = () => {
     parent
       .find('.tab-contents > .tab-content:eq(' + ($(this).index() - 1) + ')')
       .addClass('active');
+      if($(this).attr('id')==="proforma-invoice-tab"){
+        mountApp(currentTaskMobile)
+      }
   });
 
   $(document).on('change', SELECTOR_SHOW_ALL_TASK, function () {
@@ -233,6 +238,7 @@ export const crmTasknitializeHandlers = () => {
 };
 
 const afterLoadTaskModal = (data) => {
+  currentTaskMobile=data.response.mobile;
   const target = data.tag.data('target');
   $(target).html(data.response.html);
   if ($(target).is(':hidden')) {

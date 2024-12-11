@@ -69,12 +69,12 @@ class PrepareProformaFormData
                 $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
             })
             ->get()
-            ->each(static function ($task) use ($products): void {
+            ->each(function ($task) use ($products) {
                 if ($task->entity instanceof Product) {
                     $products->push($task->entity);
                 }
-            })
-        ;
+
+            });
 
         return $this->buildResponse($user, $products);
     }

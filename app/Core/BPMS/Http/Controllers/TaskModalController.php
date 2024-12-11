@@ -113,6 +113,9 @@ class TaskModalController
         );
         $mobile = $task->mobile;
 
+        $mobile = $task->mobile;
+
         return JsonResponse::success('', compact('html', 'mobile'));
+
     }
 }

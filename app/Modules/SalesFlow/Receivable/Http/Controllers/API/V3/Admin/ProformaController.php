@@ -79,6 +79,12 @@ class ProformaController extends BaseAdminAPIController
             ->prepareData($mobile)
         ;
 
+        // if ($response->isEmpty()) {
+        //     return $this->response->failed(
+        //         'مقادیر ارسال شده صحیح نمی باشد.'
+        //     );
+        // }
+
         return $this->response->success(
             $response->toArray()
         );
