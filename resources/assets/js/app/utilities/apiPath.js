@@ -22,5 +22,5 @@ export const marketingApi={
 }
  export const salesflowApi={
   GETPROFORMAFORMDATA:(mobile)=> route('salesflow.receivable.api.admin.v3.proforma.formData',{mobile:mobile}),
-  GETPROFORMAIndex:(mobile)=> route('salesflow.receivable.api.admin.v3.proforma.index',{mobile:mobile}),
+  GETPROFORMAIndex:(mobile)=> route('salesflow.receivable.api.admin.v3.invoice.index',{mobile:mobile}),
 }

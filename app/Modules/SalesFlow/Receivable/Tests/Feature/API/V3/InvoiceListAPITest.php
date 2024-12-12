@@ -20,8 +20,10 @@ namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\V3;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Carbon\Carbon;
+use Illuminate\Support\Arr;
 use Tests\APITestBase;
 
 /**
@@ -29,9 +31,9 @@ use Tests\APITestBase;
  *
  * @coversNothing
  */
-final class ProformaListAPITest extends APITestBase
+final class InvoiceListAPITest extends APITestBase
 {
-    public static function provideGetProformaListCases(): iterable
+    public static function provideGetInvoiceListCases(): iterable
     {
         return [
             'cash' => [
@@ -50,9 +52,9 @@ final class ProformaListAPITest extends APITestBase
     }
 
     /**
-     * @dataProvider provideGetProformaListCases
+     * @dataProvider provideGetInvoiceListCases
      */
-    public function testGetProformaList(
+    public function testGetInvoiceList(
         int $price,
         Carbon $expiresAt,
         bool $isInstallment,
@@ -63,7 +65,7 @@ final class ProformaListAPITest extends APITestBase
             ->verified()
             ->create()
         ;
-        $this->provideProformaCart(
+        $this->provideCart(
             user: $user,
             price: $price,
             isInstallment: $isInstallment,
@@ -93,14 +95,14 @@ final class ProformaListAPITest extends APITestBase
     private function getRoute(User $user): string
     {
         return route(
-            'salesflow.receivable.api.admin.v3.proforma.index',
+            'salesflow.receivable.api.admin.v3.invoice.index',
             [
                 'mobile' => $user->mobile,
             ]
         );
     }
 
-    private function provideProformaCart(
+    private function provideCart(
         User $user,
         int $price,
         bool $isInstallment,
@@ -108,15 +110,15 @@ final class ProformaListAPITest extends APITestBase
         Carbon $expiresAt
     ): void {
         $cart = Cart::factory()
-            ->state([
+            ->state(fn (array $attributes) => [
                 'user_id'        => $user->id,
                 'coupon_id'      => null,
                 'expires_at'     => $expiresAt,
                 'is_installment' => $isInstallment,
+                'type' => Arr::random([CartType::PROFORMA, CartType::INVOICE])
             ])
-            ->forCreator()
             ->pending()
-            ->proforma()
+            ->forCreator()
             ->create()
         ;
         CartItem::factory()
