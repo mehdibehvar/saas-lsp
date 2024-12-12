@@ -173,7 +173,7 @@ async function handleSubmit() {
 </AutoComplete> -->
             </td>
             <td> <input disabled v-model.number="row.quantity" @input="updateTotal(row)"
-                class="input text-center w-30" /></td>
+                class="input text-center w-30 p-0" /></td>
             <td>
               <span class="text-primary">{{ formatNumberWithCommas(row.product.price) }}</span>
             </td>

@@ -2,8 +2,9 @@
 
 namespace App\Modules\LMS\Product\Database\Factories;
 
+use App\Core\Term\Entities\Term;
+use App\Core\User\Entities\User;
 use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
 use App\Modules\LMS\Product\Enums\ProductType;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -29,7 +30,7 @@ class ProductFactory extends Factory
             'stream_service' => $this->faker->name,
             'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => $this->faker->dateTime,
-            'category_id' => $this->faker->numberBetween(1, 50),
+            'category_id' => Term::factory()->category(),
             'pre_reqs' => '{}',
             'tags' => '{}',
             'estimated_time' => rand(1000, 9000),
@@ -37,7 +38,7 @@ class ProductFactory extends Factory
             'max_discount_percent' => $this->faker->numberBetween(1, 100),
             'status' => $this->faker->randomElement(ProductStatus::cases())->value,
             'is_on_sale' => rand(0, 1),
-            'creator_id' => 0,
+            'creator_id' => User::factory(),
         ];
     }
 }

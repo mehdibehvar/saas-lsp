@@ -46,4 +46,11 @@ class TermFactory extends Factory
             'related'          => null,
         ];
     }
+
+    public function category(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => TermType::Category,
+        ]);
+    }
 }

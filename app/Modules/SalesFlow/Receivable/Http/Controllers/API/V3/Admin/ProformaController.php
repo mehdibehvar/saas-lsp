@@ -45,7 +45,7 @@ class ProformaController extends BaseAdminAPIController
         }
         $this->repository
             ->withCount(['payments'])
-            ->where('type', '=', CartType::PROFORMA)
+            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
         ;
         if (!empty($user)) {
             $this->repository
@@ -78,12 +78,6 @@ class ProformaController extends BaseAdminAPIController
         $response = resolve(PrepareProformaFormData::class)
             ->prepareData($mobile)
         ;
-
-        // if ($response->isEmpty()) {
-        //     return $this->response->failed(
-        //         'مقادیر ارسال شده صحیح نمی باشد.'
-        //     );
-        // }
 
         return $this->response->success(
             $response->toArray()

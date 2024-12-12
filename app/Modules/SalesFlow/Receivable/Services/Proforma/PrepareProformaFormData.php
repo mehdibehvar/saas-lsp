@@ -22,6 +22,7 @@ use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
+use App\Models\Contracts\BaseModelContract;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use Illuminate\Database\Eloquent\Builder;
@@ -57,23 +58,18 @@ class PrepareProformaFormData
 
         $user->currentCart()
             ?->items
-            ->each(static function ($cartItem) use ($products): void {
-                if ($cartItem->entity instanceof Product) {
-                    $products->push($cartItem->entity);
-                }
+            ->each(function ($cartItem) use ($products): void {
+                $this->addItem($products, $cartItem->entity);
             })
         ;
 
         $user->tasks()
-            ->whereHas('state', static function (Builder $query): void {
+            ->whereHas('state', function (Builder $query): void {
                 $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
             })
             ->get()
             ->each(function ($task) use ($products) {
-                if ($task->entity instanceof Product) {
-                    $products->push($task->entity);
-                }
-
+                $this->addItem($products, $task->entity);
             });
 
         return $this->buildResponse($user, $products);
@@ -91,8 +87,8 @@ class PrepareProformaFormData
         }
 
         $products = collect();
-        $tasks->each(static function ($task) use ($products): void {
-            $products->push($task->entity);
+        $tasks->each(function ($task) use ($products): void {
+            $this->addItem($products, $task->entity);
         });
 
         return $this->buildResponse($tasks->first(), $products);
@@ -122,5 +118,18 @@ class PrepareProformaFormData
                 'total' => ProformaTotalTransformer::make(request(), $products),
             ]
         );
+    }
+
+    private function addItem(Collection $products, BaseModelContract $entity): void
+    {
+        if (! $entity instanceof Product) {
+            return;
+        }
+
+        if (null !== $products->where('id', '=', $entity->id)->first()) {
+            return;
+        }
+
+        $products->push($entity);
     }
 }

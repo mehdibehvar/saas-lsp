@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
+import {formatNumberWithCommas} from "./useInvoice";
 const props = defineProps({
     totalPrice: Number,
 })
@@ -46,7 +47,7 @@ onMounted(() => {
 
 });
 
-// مشاهده تغییر مقدار totalPrice و به‌روزرسانی totalAmount و اقساط 
+// مشاهده تغییر مقدار totalPrice و به‌روزرسانی totalAmount و اقساط
 watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calculateInstallments(); });
 </script>
 <template>
@@ -73,14 +74,14 @@ watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calc
                     <tr>
                         <td>پرداخت نقدی</td>
                         <td>{{ currentDate }}</td>
-                        <td>{{ totalAmount }} تومان</td>
+                        <td>{{ formatNumberWithCommas(totalAmount) }} تومان</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
         <div v-if="paymentMode === 'installment'">
-            <div class="input-group">
+            <div class="input-group mb-3">
                 <label>تعداد اقساط:</label>
                 <input type="number" v-model.number="installmentCount" min="1" />
             </div>
@@ -98,7 +99,8 @@ watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calc
                         <td>{{ installment.step }}</td>
                         <td>{{ installment.date }}</td>
                         <td>
-                            <input type="number" v-model.number="installment.amount"
+                            <input style="max-with: 200px" class="ltr"
+                                type="number" v-model.number="installment.amount"
                                 @input="adjustInstallments(index)" />
                         </td>
                     </tr>

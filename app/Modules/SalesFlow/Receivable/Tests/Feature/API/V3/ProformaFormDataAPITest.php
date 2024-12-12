@@ -77,10 +77,10 @@ final class ProformaFormDataAPITest extends APITestBase
      * @throws \Exception
      */
     public function testGetFormData(
-        $daysWithUs,
-        $enrollmentsCount,
-        $productsCount,
-        $tasksCount,
+        int $daysWithUs,
+        int $enrollmentsCount,
+        int $productsCount,
+        int $tasksCount,
     ): void {
         // Arrange
         $fullName = $this->faker('fa_IR')->name;

@@ -16,13 +16,13 @@ class ProductItemFactory extends Factory
     public function definition()
     {
         return [
-            'product_id' => rand(0, Product::all()->count()),
+            'product_id' => Product::factory(),
             'type' => $this->faker->randomElement(ProductType::cases())->value,
             'title' => $this->faker->title,
             'is_demo' => rand(0, 1),
             'is_wrapper' => rand(0, 1),
             'order' => rand(0, 10000),
-            'creator_id' => rand(0, User::all()->count()),
+            'creator_id' => User::factory(),
         ];
     }
 }
