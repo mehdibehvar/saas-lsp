@@ -15,23 +15,18 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\V3;
+namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\Admin\V3;
 
 use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Entities\CartItem;
-use App\Modules\SalesFlow\Cart\Enums\CartType;
-use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Receivable\Tests\Feature\ReceivableTestBase;
 use Carbon\Carbon;
-use Illuminate\Support\Arr;
-use Tests\APITestBase;
 
 /**
  * @internal
  *
  * @coversNothing
  */
-final class InvoiceListAPITest extends APITestBase
+final class InvoiceListAPITest extends ReceivableTestBase
 {
     public static function provideGetInvoiceListCases(): iterable
     {
@@ -100,52 +95,5 @@ final class InvoiceListAPITest extends APITestBase
                 'mobile' => $user->mobile,
             ]
         );
-    }
-
-    private function provideCart(
-        User $user,
-        int $price,
-        bool $isInstallment,
-        int $installmentCount,
-        Carbon $expiresAt
-    ): void {
-        $cart = Cart::factory()
-            ->state(fn (array $attributes) => [
-                'user_id'        => $user->id,
-                'coupon_id'      => null,
-                'expires_at'     => $expiresAt,
-                'is_installment' => $isInstallment,
-                'type' => Arr::random([CartType::PROFORMA, CartType::INVOICE])
-            ])
-            ->pending()
-            ->forCreator()
-            ->create()
-        ;
-        CartItem::factory()
-            ->forEntity([
-                'price' => $price,
-            ])
-            ->state(
-                [
-                    'coupon_id' => null,
-                    'cart_id'   => $cart->id,
-                    'price'     => $price,
-                ]
-            )
-            ->realPrice()
-            ->create()
-        ;
-        if ($isInstallment) {
-            Payment::factory()
-                ->state(
-                    [
-                        'is_installment' => true,
-                        'cart_id'        => $cart->id,
-                        'amount'         => ($cart->final_price / $installmentCount),
-                    ]
-                )
-                ->count($installmentCount)
-                ->create();
-        }
     }
 }

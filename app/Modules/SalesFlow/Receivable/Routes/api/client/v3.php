@@ -14,3 +14,14 @@ declare(strict_types = 1);
  *
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
+
+use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Client\InvoiceController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('invoice')
+    ->name('invoice.')
+    ->group(static function (): void {
+        Route::get('{id}/{field?}', [InvoiceController::class, 'show'])
+            ->name('show')
+        ;
+    });

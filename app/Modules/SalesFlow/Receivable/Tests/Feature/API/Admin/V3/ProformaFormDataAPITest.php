@@ -15,24 +15,20 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\V3;
+namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\Admin\V3;
 
 use App\Core\BPMS\Entities\Task;
 use App\Core\User\Entities\User;
-use App\Modules\LMS\Product\Entities\Product;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
-use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartBuilder;
-use App\Modules\SalesFlow\Cart\Services\CartBuilder\CartData;
+use App\Modules\SalesFlow\Receivable\Tests\Feature\ReceivableTestBase;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\WithFaker;
-use Tests\APITestBase;
 
 /**
  * @internal
  *
  * @coversNothing
  */
-final class ProformaFormDataAPITest extends APITestBase
+final class ProformaFormDataAPITest extends ReceivableTestBase
 {
     use WithFaker;
 
@@ -167,31 +163,6 @@ final class ProformaFormDataAPITest extends APITestBase
                 ]
             )
         ;
-    }
-
-    private function provideCart(User $user, int $productsCount): ?Cart
-    {
-        if (0 === $productsCount) {
-            return null;
-        }
-
-        $products = Product::factory()
-            ->hasItems(2)
-            ->count($productsCount)
-            ->create()
-        ;
-
-        $this->actingAsClient($user);
-        foreach ($products as $product) {
-            $cartData = (new CartData($product, $user, $this->faker->ipv4()));
-            $response = resolve(CartBuilder::class, compact('cartData'))->build();
-        }
-
-        if (!isset($response)) {
-            throw new \Exception('Cart builder response not found');
-        }
-
-        return $response->getCart();
     }
 
     private function provideTasks(?User $user, int $tasksCount): ?Collection
