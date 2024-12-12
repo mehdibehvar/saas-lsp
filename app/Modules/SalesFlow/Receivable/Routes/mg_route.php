@@ -15,14 +15,14 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Modules\SalesFlow\Receivable\Http\Controllers\ProformaFormController;
+use App\Modules\SalesFlow\Receivable\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('mg/proforma')
+Route::prefix('salesflow/invoice')
     ->middleware(['auth'])
-    ->name('mg.proforma.')
+    ->name('salesflow.invoice.')
     ->group(static function (): void {
-        Route::get('form/{mobile}', [ProformaFormController::class, 'form'])
-            ->name('form')
+        Route::get('list', [InvoiceController::class, 'list'])
+            ->name('list')
         ;
     });

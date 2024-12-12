@@ -558,6 +558,15 @@ class MenuService
                         'min_access' => RoleLevel::Reader,
                     ],
                     [
+                        'title' => 'وصول مطالبات',
+                        'icon'  => 'si-cash-r',
+                        'url'   => safe_route('salesflow.invoice.list', [
+                            'menu' => 'accounting',
+                        ]),
+                        'module'     => 'payment',
+                        'min_access' => RoleLevel::Reader,
+                    ],
+                    [
                         'title' => 'درگاه‌ها',
                         'icon'  => 'si-arrow-swap-r',
                         'url'   => safe_route('salesflow.gateway.list', [
