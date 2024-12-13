@@ -89,6 +89,22 @@ class ReceivableTestBase extends APITestBase
         ;
     }
 
+    protected function createProductsFromData(array $productData): Collection
+    {
+        $products = collect();
+        foreach ($productData as $product) {
+            $products->push(
+                Product::factory()
+                    ->state(fn(array $attributes) => [
+                        'price' => $product['price'],
+                    ])
+                    ->create()
+            );
+        }
+
+        return $products;
+    }
+
     protected function createCart(User $user, \DateTime|Carbon $expiresAt, ?bool $isInstallment)
     {
         return Cart::factory()

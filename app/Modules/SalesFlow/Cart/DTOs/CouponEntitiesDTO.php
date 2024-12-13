@@ -24,21 +24,22 @@ use Illuminate\Support\Collection;
 
 class CouponEntitiesDTO
 {
-    private array $applicableUsers;
-
-    private array $applicableEntities;
-
-    private int $couponId;
+    public function __construct(
+        private readonly int   $couponId,
+        private readonly array $applicableUsers,
+        private readonly array $applicableEntities,
+    ) {
+    }
 
     public static function fromRequest(Request $request, int $couponId): self
     {
-        $self = new self();
+        $entities = $request->get('applicable_entities', []);
 
-        $self->applicableEntities = CouponEntities::fromArray($request->get('applicable_entities', []))->entities();
-        $self->applicableUsers    = $request->get('applicable_users', []);
-        $self->couponId           = $couponId;
-
-        return $self;
+        return new self(
+            $couponId,
+            $request->get('applicable_users', []),
+            CouponEntities::fromArray($entities)->entities(),
+        );
     }
 
     public function getApplicableEntities(): array

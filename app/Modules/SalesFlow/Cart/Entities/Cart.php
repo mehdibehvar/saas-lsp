@@ -36,6 +36,7 @@ use Illuminate\Support\Carbon;
  * @property int              $id
  * @property int              $user_id
  * @property int              $coupon_id
+ * @property int              $creator_id
  * @property int              $total_price
  * @property int              $final_price
  * @property int              $items_count
@@ -44,7 +45,9 @@ use Illuminate\Support\Carbon;
  * @property CartStatus       $status
  * @property CartType         $type
  * @property bool             $hidden
+ * @property bool             $is_installment
  * @property CartSourceDevice $source_device
+ * @property Carbon           $expires_at
  * @property Carbon           $created_at
  * @property Carbon           $updated_at
  *
@@ -72,7 +75,10 @@ class Cart extends BaseModel
         'type'          => CartType::class,
         'source_device' => CartSourceDevice::class,
         'hidden'        => 'boolean',
+        'is_installment'=> 'boolean',
     ];
+
+    protected $dates = ['expires_at'];
 
     public function discountAmount(): Attribute
     {

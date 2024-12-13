@@ -11,9 +11,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductFactory extends Factory
 {
-
     protected $model = Product::class;
-
 
     public function definition()
     {
@@ -26,18 +24,18 @@ class ProductFactory extends Factory
             'age_range' => $ageRange[count($ageRange) - 1],
             'support_type' => $supportType[count($supportType) - 1],
             'slug' => $this->faker->slug,
-            'title' => $fakerFa->realText(rand(25, 75)),
+            'title' => $fakerFa->realText(random_int(25, 75)),
             'stream_service' => $this->faker->name,
             'stream_id' => $this->faker->randomNumber(1, 20),
             'starts_at' => $this->faker->dateTime,
             'category_id' => Term::factory()->category(),
             'pre_reqs' => '{}',
             'tags' => '{}',
-            'estimated_time' => rand(1000, 9000),
+            'estimated_time' => random_int(1000, 9000),
             'price' => $this->faker->numberBetween(100000, 99999999),
             'max_discount_percent' => $this->faker->numberBetween(1, 100),
             'status' => $this->faker->randomElement(ProductStatus::cases())->value,
-            'is_on_sale' => rand(0, 1),
+            'is_on_sale' => random_int(0, 1),
             'creator_id' => User::factory(),
         ];
     }

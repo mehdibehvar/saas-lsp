@@ -51,6 +51,8 @@ use Illuminate\Support\Collection;
  * @property int                 $try_count
  * @property string              $ip
  * @property string              $redirect_url
+ * @property string              $is_installment
+ * @property Carbon              $due_date
  * @property Carbon              $verified_at
  * @property Carbon              $created_at
  * @property Carbon              $updated_at
@@ -79,9 +81,10 @@ class Payment extends BaseModel
         'params'            => 'array',
         'gateway_responses' => 'array',
         'error_messages'    => 'array',
+        'is_installment'    => 'boolean',
     ];
 
-    protected $dates = ['verified_at'];
+    protected $dates = ['verified_at', 'due_date'];
 
     public function cart(): BelongsTo
     {

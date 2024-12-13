@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Modules\SalesFlow\Receivable\Mappers;
+
+use App\Core\User\Entities\User;
+use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
+use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+class ProformaMapper
+{
+    public static function requestMap(
+        Request $request,
+        User $creator,
+        User $user,
+    ): ProformaDTO {
+        return new ProformaDTO(
+            creator: $creator,
+            user: $user,
+            items: $request->get('entities'),
+            isInstallment: $request->get('is_installment'),
+            expiresAt: Carbon::parse($request->get('expires_at')),
+            totalPrice: $request->get('total_price'),
+            finalPrice: $request->get('final_price'),
+            userIp: 'None',
+            installments: $request->get('installment_data')['installments'] ?? [],
+            discountPercentage: $request->get('discount_percentage'),
+        );
+    }
+
+    public static function entityMap(Cart $cart, ProformaDTO $data): Cart
+    {
+        $cart->creator()->associate($data->creator);
+        $cart->user()->associate($data->user);
+        $cart->type = CartType::PROFORMA;
+        $cart->status = CartStatus::DRAFT;
+        $cart->ip = $data->userIp;
+        $cart->expires_at = $data->expiresAt;
+        $cart->is_installment = $data->isInstallment;
+
+        return $cart;
+    }
+}

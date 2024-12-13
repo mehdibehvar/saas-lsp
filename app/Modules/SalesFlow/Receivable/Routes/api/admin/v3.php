@@ -26,6 +26,10 @@ Route::prefix('proforma')
         Route::get('form-data/{mobile}', [ProformaController::class, 'formData'])
             ->name('formData')
         ;
+
+        Route::post('store', [ProformaController::class, 'store'])
+            ->name('store')
+        ;
     });
 
 Route::prefix('invoice')

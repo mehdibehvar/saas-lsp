@@ -17,11 +17,19 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin;
 
+use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\ProformaFormDataRequest;
+use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\ProformaStoreRequest;
+use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
+use App\Modules\SalesFlow\Receivable\Services\Proforma\CreateProforma;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\PrepareProformaFormData;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ProformaController extends BaseAdminAPIController
 {
@@ -32,21 +40,44 @@ class ProformaController extends BaseAdminAPIController
         parent::__construct($this->cartRepository, $this->cartTransformer);
     }
 
-    public function formData(Request $request)
-    {
-        $mobile = $request->route('mobile');
-        if (empty($mobile) || !is_valid_mobile($mobile)) {
-            return $this->response->failed(
-                'مقادیر ارسال شده صحیح نمی باشد.'
-            );
-        }
-
-        $response = resolve(PrepareProformaFormData::class)
-            ->prepareData($mobile)
-        ;
+    public function formData(
+        ProformaFormDataRequest $request,
+        PrepareProformaFormData $proformaFormData
+    ): JsonResponse {
+        $response = $proformaFormData->prepareData(
+            $request->route('mobile')
+        );
 
         return $this->response->success(
             $response->toArray()
+        );
+    }
+
+    public function store(
+        ProformaStoreRequest $request,
+        CreateProforma       $createProforma
+    ): JsonResponse {
+        $creator = Auth::user();
+        /** @var null|User $user */
+        $user = resolve(UserRepository::class)
+            ->findByMobile($request->get('mobile'))
+        ;
+
+        try {
+            $proformaData = ProformaMapper::requestMap($request, $creator, $user);
+            $proforma = $createProforma->execute($proformaData);
+            $proforma->load(['items', 'user', 'payments']);
+            unset($proforma->creator);
+        } catch (\Throwable $exception) {
+            Log::error($exception->getMessage(), compact('exception'));
+
+            return $this->response->failed('اطلاعات پیش فاکتور شما صحیح نمی باشد.');
+        }
+
+        return $this->response->success(
+            $this->transformer
+                ->transformOne($proforma)
+                ->toArray()
         );
     }
 }
