@@ -2,13 +2,15 @@
 
 namespace App\ValueObjects;
 
+use InvalidArgumentException;
+
 class Stat
 {
     private string $key;
     private mixed $value;
 
-    private const ALLOWED_TYPES = ['string', 'integer', 'bool'];
-    private const DISALLOWED_TYPES = ['array', 'object'];
+    private const ALLOWED_TYPES = ['string', 'integer', 'bool' , 'array'];
+    private const DISALLOWED_TYPES = [ 'object'];
 
     public function __construct(string $key, mixed $value)
     {
@@ -23,11 +25,11 @@ class Stat
         $type = gettype($value);
 
         if (in_array($type, self::DISALLOWED_TYPES)) {
-            throw new \InvalidArgumentException("The value type '{$type}' is disallowed.");
+            throw new InvalidArgumentException("The value type '{$type}' is disallowed.");
         }
 
         if (!in_array($type, self::ALLOWED_TYPES)) {
-            throw new \InvalidArgumentException("The value type '{$type}' is not allowed.");
+            throw new InvalidArgumentException("The value type '{$type}' is not allowed.");
         }
     }
 

@@ -4,8 +4,8 @@ namespace App\Services\Stats;
 
 use App\Contracts\StatsModuleInterface;
 use Illuminate\Support\Collection;
-use LogicException;
-use UnexpectedValueException;
+use RuntimeException;
+use TypeError;
 
 class StatService
 {
@@ -29,7 +29,7 @@ class StatService
                 $module = app($moduleClass);
 
                 if (!$module instanceof StatsModuleInterface) {
-                    throw new UnexpectedValueException("The module {$moduleClass} must implement StatsModuleInterface.");
+                    throw new TypeError("The module {$moduleClass} must implement StatsModuleInterface.");
                 }
 
                 return $module;
@@ -43,7 +43,7 @@ class StatService
         $duplicates = $allStats->map(fn($key) => $key->getKey())->duplicates()->all();
 
         if (!empty($duplicates)) {
-            throw new LogicException('Duplicate keys found in stats: ' . implode(', ', $duplicates));
+            throw new RuntimeException('Duplicate keys found in stats: ' . implode(', ', $duplicates));
         }
     }
 }
