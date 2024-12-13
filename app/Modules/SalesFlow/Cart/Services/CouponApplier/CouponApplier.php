@@ -6,7 +6,7 @@ use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Events\CouponApplied;
-use Illuminate\Support\Facades\Gate;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCoupon;
 
 class CouponApplier
 {
@@ -31,7 +31,7 @@ class CouponApplier
             throw CouponApplierException::couponDoesNotExist();
         }
 
-        $response = Gate::inspect('apply', [Coupon::class, $coupon, $this->cart]);
+        $response = CheckApplyCoupon::check($this->user, $coupon, $this->cart);
         if ($response->denied()) {
             throw CouponApplierException::customMessage($response->message());
         }

@@ -15,14 +15,14 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers;
+namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\ApplyChecker;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 use Illuminate\Database\Eloquent\Collection;
 
 class CheckCouponEntitiesApplicable extends ApplyChecker

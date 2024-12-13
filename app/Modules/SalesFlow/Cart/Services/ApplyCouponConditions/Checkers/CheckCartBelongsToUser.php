@@ -15,21 +15,21 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers;
+namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\ApplyChecker;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
-class CheckCouponUserLimit extends ApplyChecker
+class CheckCartBelongsToUser extends ApplyChecker
 {
-    private const ACCESS_DENY = 'شما قبلا از این کدتخفیف استفاده کرده اید';
+    private const ACCESS_DENY = 'شما نمی توانید برروی این سبد کدتخفیف اعمال کنید';
 
     public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
     {
-        if ($coupon->hasUserUsedMoreThanLimitPerUser($user)) {
+        if ($user->id !== $cart->user_id) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 

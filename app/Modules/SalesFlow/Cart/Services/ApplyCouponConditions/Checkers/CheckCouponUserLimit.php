@@ -15,29 +15,24 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-namespace App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers;
+namespace App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Checkers;
 
 use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\ApplyChecker;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\Contracts\ApplyChecker;
 
-class CheckCouponNotExpired extends ApplyChecker
+class CheckCouponUserLimit extends ApplyChecker
 {
-    private const ACCESS_DENY = 'کدتخفیف شما منقضی شده است';
+    private const ACCESS_DENY = 'شما قبلا از این کدتخفیف استفاده کرده اید';
 
     public function check(User $user, Coupon $coupon, Cart $cart): AccessResponse
     {
-        if ($this->isExpired($coupon)) {
+        if ($coupon->hasUserUsedMoreThanLimitPerUser($user)) {
             return AccessResponse::deny(self::ACCESS_DENY);
         }
 
         return parent::check($user, $coupon, $cart);
-    }
-
-    private function isExpired(Coupon $coupon): bool
-    {
-        return null !== $coupon->expires_at && $coupon->expires_at <= now();
     }
 }
