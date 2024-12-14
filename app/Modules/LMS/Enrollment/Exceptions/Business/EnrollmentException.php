@@ -24,7 +24,7 @@ class EnrollmentException extends BusinessException
 {
     private const USER_DOES_NOT_HAVE_ACCESS_TO_PRODUCT = 'شما دسترسی به این محصول را ندارید';
 
-    private const ALREADY_ENROLLED = 'قبلا ثبت نام کرده اید';
+    private const ALREADY_ENROLLED = 'کاربر %s در دوره "%s" قبلا ثبت نام شده است.';
 
     private const PRODUCT_IS_NOT_FREE = 'این محصول رایگان نیست';
 
@@ -36,7 +36,7 @@ class EnrollmentException extends BusinessException
 
     private const ENROLLMENT_IS_ALREADY_REFUNDED = 'ثبت نام از پیش ثبت انصراف شده است';
 
-    private const PAY_AMOUNT_CAN_NOT_BE_MORE_THAN_PRODUCT = 'قیمت وارد شده (%s) بیشتر از قیمت محصول (%s) می باشد';
+    private const PAY_AMOUNT_CAN_NOT_BE_MORE_THAN_PRODUCT = 'قیمت وارد شده بیشتر از قیمت محصول "%s" با قیمت "%s" می باشد';
 
     private const PAY_AMOUNT_CAN_NOT_BE_UNDER_ZERO = 'قیمت نمیتواند کمتر از صفر باشد';
 
@@ -47,9 +47,9 @@ class EnrollmentException extends BusinessException
         return new self(self::USER_DOES_NOT_HAVE_ACCESS_TO_PRODUCT);
     }
 
-    public static function alreadyEnrolled(): self
+    public static function alreadyEnrolled(?string $userName, string $entityName): self
     {
-        return new self(self::ALREADY_ENROLLED);
+        return new self(sprintf(self::ALREADY_ENROLLED, $userName, $entityName));
     }
 
     public static function productIsNotFree(): self
@@ -77,12 +77,12 @@ class EnrollmentException extends BusinessException
         return new self(self::ENROLLMENT_IS_ALREADY_REFUNDED);
     }
 
-    public static function payAmountCanNotBeMoreThanProduct(int $enrollmentPayAmount, int $productPrice): self
+    public static function payAmountCanNotBeMoreThanProduct(string $productTitle, int $productPrice): self
     {
         return new self(
             sprintf(
                 self::PAY_AMOUNT_CAN_NOT_BE_MORE_THAN_PRODUCT,
-                Lang::toPersian($enrollmentPayAmount),
+                $productTitle,
                 Lang::toPersian($productPrice)
             )
         );
