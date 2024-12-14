@@ -27,13 +27,16 @@ class InvoiceController extends BaseAdminAPIController
         $model = $this->repository
             ->whereUnique($field, $identifier)
             ->whereIn('type', [CartType::INVOICE, CartType::PROFORMA])
+            ->withCount(['items', 'payments'])
             ->pushCriteria(
                 (new RequestCriteria($this->transformer, $request))->offCondition()
             )
             ->firstOrFail();
 
         return $this->response->success(
-            $this->transformer->transformOne($model)->toArray()
+            $this->transformer
+                ->transformOne($model)
+                ->toArray()
         );
     }
 }

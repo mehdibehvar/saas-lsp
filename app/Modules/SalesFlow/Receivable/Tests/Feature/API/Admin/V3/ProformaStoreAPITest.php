@@ -153,7 +153,7 @@ class ProformaStoreAPITest extends ReceivableTestBase
         self::assertEquals($data['expires_at'], $result['expires_at']['main']);
         if ($data['is_installment'] === 1) {
             self::assertNotEmpty($result['payments']);
-            self::assertCount(count($data['installments']), $result['payments']);
+            self::assertEquals(count($data['installments']), $result['payments_count']);
             self::assertEquals($data['final_price'], array_sum(array_column($result['payments'], 'amount')));
         }
     }

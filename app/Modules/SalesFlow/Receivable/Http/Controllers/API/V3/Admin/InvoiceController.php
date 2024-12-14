@@ -27,15 +27,15 @@ class InvoiceController extends BaseAdminAPIController
         ;
 
         $mobile = $request->get('mobile');
-        if ($mobile) {
+        if (! empty($mobile)) {
             $user = resolve(UserRepository::class)
                 ->findByMobile($mobile)
             ;
-        }
-        if (!empty($user)) {
+            if (empty($user)) {
+                return $this->response->success([]);
+            }
             $this->repository
-                ->where('user_id', '=', $user->id)
-            ;
+                ->where('user_id', '=', $user->id);
         }
 
         $collection = $this->repository
