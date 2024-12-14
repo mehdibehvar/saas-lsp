@@ -7,7 +7,7 @@ const props = defineProps({
   proformaList: Array,
 });
 onMounted(() => {
-  console.log(props.proformaList);
+//   console.log(props.proformaList);
 });
 
 </script>

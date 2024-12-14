@@ -1,40 +1,55 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
-import {formatNumberWithCommas} from "./useInvoice";
+import { formatNumberWithCommas } from "./useInvoice";
+import { toast } from '../../../../assets/js/app/toast';
 const props = defineProps({
-    totalPrice: Number,
+    finalPrice: Number,
 })
-const paymentMode = ref('cash');
+const paymentMode = ref('0');
 const totalAmount = ref(0);
 const installmentCount = ref(2);
-
-const currentDate = new Date().toLocaleDateString('fa-IR');
+const startDate = ref(new Date());
 const installments = ref([]);
-const emit = defineEmits(['updateInstallment']);
+const reservedInstallment = ref([]);
+const emit = defineEmits(['updateInstallment', 'updateInstallmentMode']);
 // تابع محاسبه اقساط اولیه
 const calculateInstallments = () => {
-    const baseAmount = Math.floor(totalAmount.value / installmentCount.value);
-    const remainder = totalAmount.value % installmentCount.value;
+    const totalInThousands = Math.round(totalAmount.value / 1000);
+    const baseAmount = Math.floor(totalInThousands / installmentCount.value);
+    const remainder = totalInThousands % installmentCount.value;
 
     installments.value = Array.from({ length: installmentCount.value }, (_, i) => ({
         step: i + 1,
         date: new Date(new Date().setMonth(new Date().getMonth() + i)).toLocaleDateString('fa-IR'),
-        amount: i === 0 ? baseAmount + remainder : baseAmount,
+        amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
     }));
-    emit('updateInstallment', { installments });
+    emit('updateInstallment', { installments: installments.value });
 };
-
+const handleChangeMode = () => {
+    emit('updateInstallmentMode', paymentMode.value);
+}
 // مشاهده تغییر تعداد اقساط
 watch(installmentCount, calculateInstallments);
 
 // توزیع تغییر مبلغ بین اقساط دیگر
 const adjustInstallments = (changedIndex) => {
-    const totalCurrent = installments.value.reduce((sum, inst) => sum + inst.amount, 0);
+
+    if (!reservedInstallment.value.includes(changedIndex)) {
+        reservedInstallment.value = [...reservedInstallment.value, changedIndex];
+    }
+
+    if (installments.value.length === reservedInstallment.value.length) {
+        toast('بقیه اقساط باید تغییر کنند.', 'warning');
+        reservedInstallment.value = [];
+        return;
+    }
+
+    const totalCurrent = installments.value.reduce((sum, inst) => sum + inst.amount , 0);
     const difference = totalAmount.value - totalCurrent;
-    const adjustAmount = Math.floor(difference / (installments.value.length - 1));
+    const adjustAmount = Math.floor(difference / (installments.value.length - reservedInstallment.value.length));
 
     installments.value.forEach((inst, index) => {
-        if (index !== changedIndex) {
+        if (!reservedInstallment.value.includes(index)) {
             inst.amount += adjustAmount;
         }
     });
@@ -42,26 +57,29 @@ const adjustInstallments = (changedIndex) => {
 
 // مقداردهی اولیه اقساط
 onMounted(() => {
-    totalAmount.value = props.totalPrice;
+    totalAmount.value = props.finalPrice;
     calculateInstallments();
-
 });
 
 // مشاهده تغییر مقدار totalPrice و به‌روزرسانی totalAmount و اقساط
-watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calculateInstallments(); });
+watch(() => props.finalPrice, (newValue) => {
+    totalAmount.value = newValue; calculateInstallments();
+    reservedInstallment.value = [];
+});
+
 </script>
 <template>
     <div>
         <div class="d-flex gap-2">
             <label>
-                <input type="radio" v-model="paymentMode" value="cash" /> نقدی
+                <input type="radio" @change="handleChangeMode" v-model="paymentMode" value="0" /> نقدی
             </label>
             <label>
-                <input type="radio" v-model="paymentMode" value="installment" /> اقساطی
+                <input type="radio" @change="handleChangeMode" v-model="paymentMode" value="1" /> اقساطی
             </label>
         </div>
 
-        <div v-if="paymentMode === 'cash'">
+        <div v-show="paymentMode === '0'">
             <table class="text-center bordered striped  item-padding">
                 <thead>
                     <tr>
@@ -72,15 +90,16 @@ watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calc
                 </thead>
                 <tbody>
                     <tr>
+                        <td>1</td>
                         <td>پرداخت نقدی</td>
-                        <td>{{ currentDate }}</td>
+                        <td>{{ startDate.toLocaleDateString('fa-IR') }}</td>
                         <td>{{ formatNumberWithCommas(totalAmount) }} تومان</td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <div v-if="paymentMode === 'installment'">
+        <div v-show="paymentMode === '1'">
             <div class="input-group mb-3">
                 <label>تعداد اقساط:</label>
                 <input type="number" v-model.number="installmentCount" min="1" />
@@ -96,12 +115,12 @@ watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calc
                 </thead>
                 <tbody>
                     <tr v-for="(installment, index) in installments" :key="index">
-                        <td>{{ installment.step }}</td>
+                        <td>{{ installment.step === 1 ? "پیش پرداخت" : `قسط ${installment.step}` }}</td>
+                        <!-- <td> <input type="text" name="proforma" class="datepicker  datepicker-start sm"
+                                placeholder="تاریخ شروع" @input="handleSetDate"></td> -->
                         <td>{{ installment.date }}</td>
                         <td>
-                            <input style="max-with: 200px" class="ltr"
-                                type="number" v-model.number="installment.amount"
-                                @input="adjustInstallments(index)" />
+                            <input class="ltr" v-model.number="installment.amount" @input="adjustInstallments(index)" />
                         </td>
                     </tr>
                 </tbody>
@@ -109,21 +128,3 @@ watch(() => props.totalPrice, (newValue) => { totalAmount.value = newValue; calc
         </div>
     </div>
 </template>
-<style>
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-}
-
-th,
-td {
-    border: 1px solid #ddd;
-    padding: 0.5rem;
-    text-align: center;
-}
-
-input[type="number"] {
-    width: 100%;
-}
-</style>

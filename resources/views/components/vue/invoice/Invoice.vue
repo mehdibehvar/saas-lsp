@@ -1,13 +1,16 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import axios from "axios";
-import AutoComplete from 'primevue/autocomplete';
+import Dropdown from 'primevue/autocomplete';
 import { salesflowApi } from "../../../../assets/js/app/utilities/apiPath";
 import { get } from "../../../../assets/js/app/utilities/httpClient/httpClient";
-import { formatNumberWithCommas } from "./useInvoice";
+import { formatNumberWithCommas, useInvoice } from "./useInvoice";
 import Installment from "./Installment.vue";
 import Proforma from "./Proforma.vue";
 import Loading from 'vue-loading-overlay';
+import { initDatepicker } from '../../../../assets/js/plugins/datepicker/datepicker';
+import select2 from 'select2';
+import { select2Standard } from "../../../../assets/js/configs/select2-config";
 
 const props = defineProps({
   mobile: String,
@@ -19,7 +22,11 @@ const products = ref([]);
 const filteredProducts = ref();
 const proformaIndex = ref([]);
 const loading = ref(false);
+const isSure = ref('0');
 const installmentData = ref([]);
+const expiresAtDatepicker = ref(null);
+const { totalSum, totalQuantities } = useInvoice(rows);
+const isInstallment = ref('0');
 function addRow() {
   rows.value = [...rows.value, {
     product: { price: 0, title: "" },
@@ -30,20 +37,14 @@ function addRow() {
 function removeRow(index) {
   rows.value.splice(index, 1);
 }
-
-function updateTotal(row) {
-  // row.total = row.product ? (row.product.price + row.product.valueAdded) * row.quantity : 0;
+const handleUpdateInstallmentMode = (data) => {
+  isInstallment.value = data;
 }
+
 const handleUpdateInstallment = (data) => {
-  installmentData.value = data;
-}
-function updatePrice(row) {
-  console.log(row);
+  installmentData.value = data.installments;
 }
 
-const totalSum = computed(() =>
-  rows.value.reduce((sum, row) => sum + row.product.price, 0)
-);
 const searchProducts = async (event) => {
   try {
     // `/lms/product/search?product_search_keyword=${event.query}&without_chapters=true&per_page=20`
@@ -51,7 +52,6 @@ const searchProducts = async (event) => {
     if (response.success) {
       products.value = response.data;
       filteredProducts.value = products.value;
-      console.log(products.value);
     } else {
       toast('خطا', 'danger');
     }
@@ -62,6 +62,7 @@ const searchProducts = async (event) => {
 onMounted(async () => {
   try {
     loading.value = true;
+    searchProducts();
     const response = await axios.get(salesflowApi.GETPROFORMAFORMDATA(props.mobile));
     const data = response.data;
     if (data.status === true) {
@@ -77,32 +78,41 @@ onMounted(async () => {
   } catch (error) {
     console.error("Error fetching invoicesData:", error);
     loading.value = false;
+  } finally {
+    setTimeout(() => {
+      initDatepicker();
+    }, 1000);
+
   }
 });
 onMounted(async () => {
   try {
-
     const res = await axios.get(salesflowApi.GETPROFORMAIndex(props.mobile));
     proformaIndex.value = res.data;
-    console.log(proformaIndex.value);
-
   } catch (error) {
     console.error("Error fetching :", error);
   }
 });
 
 async function handleSubmit() {
+
   try {
-    const dataToSend = rows.value.map((row) => ({
-      productId: row.product?.id || null,
+    const entitiesData = rows.value.map((row) => ({
+      entity_id: row.product?.id || null,
+      entity_type: 'lms_products',
       quantity: row.quantity,
     }));
 
-    const response = await axios.post("/lms/invoice/create", {
-      rows: dataToSend,
-      totalSum: totalSum.value,
+    const response = await axios.post(salesflowApi.CREATEINVOICE, {
+      entities: entitiesData,
       mobile: props.mobile,
-      installmentData: installmentData.value
+      installments: isInstallment.value === '1' ? installmentData.value : null,
+      discount_percentage: discountPercent.value,
+      total_price: totalSum.value,
+      final_price: totalSum.value - (discountPercent.value / 100) * totalSum.value,
+      expires_at: expiresAtDatepicker.value.attributes.getNamedItem('data-gdate')?.value,
+      is_installment: isInstallment.value,
+      is_sure: isSure.value,
     });
 
     if (response.status === true) {
@@ -110,9 +120,10 @@ async function handleSubmit() {
     }
   } catch (error) {
     console.error("Error submitting form:", error);
-    toast("ارسال فرم با خطا مواجه شد!");
+    toast("ارسال فرم با خطا مواجه شد!", "danger");
   }
 }
+
 </script>
 <template>
   <div class="py-5 d-flex justify-content-center" v-if="loading">
@@ -151,7 +162,7 @@ async function handleSubmit() {
           <tr v-for="(row, index) in rows" :key="index">
             <td>{{ index + 1 }}</td>
             <td>
-              <select v-model="row.product" @click="searchProducts" @change="updatePrice(row)" class="select w-100">
+              <select v-model="row.product" class="select2 select2-standard w-100">
                 <option selected :value="row.product">
                   {{ row.product.title }}
                 </option>
@@ -159,18 +170,7 @@ async function handleSubmit() {
                   {{ product.title }}
                 </option>
               </select>
-              <!-- <AutoComplete v-model="row.product" optionLabel="title" :suggestions="filteredProducts"
-                @complete="searchProducts" placeholder="جستجوی محصول...">
-                <template #option="slotProps">
-                  <div class="d-flex align-items-center p-1">
-                    <i class="icon si-hashtag-circle-r p-1"></i>
-                    <div>{{ slotProps.option.title }}</div>
-                  </div>
-                </template>
-<template #header>
-                  <div class="font-medium px-3 py-2">Available products</div>
-                </template>
-</AutoComplete> -->
+
             </td>
             <td> <input disabled v-model.number="row.quantity" @input="updateTotal(row)"
                 class="input text-center w-30 p-0" /></td>
@@ -193,7 +193,7 @@ async function handleSubmit() {
               </button>
             </td>
             <td>مجموع</td>
-            <td>{{ rows.length }}</td>
+            <td>{{ totalQuantities }}</td>
             <td></td>
             <td></td>
             <td> {{ formatNumberWithCommas(totalSum) }}</td>
@@ -212,9 +212,11 @@ async function handleSubmit() {
 
           </tr>
           <tr>
-            <td>
-            </td>
             <td></td>
+            <td style="min-width:300px">
+              <input ref="expiresAtDatepicker" type="text" class=".datepicker datepicker-vue sm" name="expires_at"
+                placeholder="مهلت پرداخت">
+            </td>
             <td></td>
             <td></td>
             <td>
@@ -229,10 +231,15 @@ async function handleSubmit() {
       </table>
     </div>
     <div class="table-responsive pb-3 ">
-      <Installment :totalPrice="totalSum - ((discountPercent / 100) * totalSum)"
-        @updateInstallment="handleUpdateInstallment" />
+      <Installment :finalPrice="totalSum - ((discountPercent / 100) * totalSum)"
+        @updateInstallment="handleUpdateInstallment" @updateInstallmentMode="handleUpdateInstallmentMode" />
     </div>
-    <div class="footer d-flex justify-content-end">
+    <div class="footer d-flex justify-content-between mt-2">
+      <div>
+        <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
+          <input v-model="isSure" type="checkbox" name="isSure" > پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم. 
+        </label>
+      </div>
       <button type="submit" class="btn btn-success">
         صدور پیش فاکتور
       </button>
