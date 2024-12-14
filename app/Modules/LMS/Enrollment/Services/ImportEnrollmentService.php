@@ -116,8 +116,8 @@ class ImportEnrollmentService
         $newEnrollments = [];
         $errors         = [];
 
-        foreach ($enrollments as $enr) {
-            $this->processSingleEnrollment($enr, $newEnrollments, $errors);
+        foreach ($enrollments as $index => $enr) {
+            $this->processSingleEnrollment($index + 1, $enr, $newEnrollments, $errors);
         }
 
         if (\count($errors)) {
@@ -188,7 +188,7 @@ class ImportEnrollmentService
         return $products ?? collect([]);
     }
 
-    private function processSingleEnrollment(array $enr, array &$newEnrollments, array &$errors): void
+    private function processSingleEnrollment(int $index, array $enr, array &$newEnrollments, array &$errors): void
     {
         try {
             if (!$this->isValidUser($enr['user'])) {
@@ -200,9 +200,9 @@ class ImportEnrollmentService
             $newEnrollments[] = $this->createEnrollment($enr);
         } catch (EnrollmentException $e) {
             $errors[] = sprintf(
-                'کاربر %s پیش از این در دوره %s ثبت نام شده است.',
-                $enr['user']->real_name,
-                $enr['entity']->title ?? $enr['entity']->name_fa
+                'شماره ردیف %s - %s',
+                $index,
+                $e->getMessage()
             );
         }
     }

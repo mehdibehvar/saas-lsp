@@ -86,13 +86,13 @@ class EnrollmentService
     private function enroll(array $data): Enrollment
     {
         if (Enrollment::haveAlreadyEnrolled($data['entity'], $this->user)) {
-            throw EnrollmentException::alreadyEnrolled();
+            throw EnrollmentException::alreadyEnrolled($this->user->full_name, $this->entity->title_short);
         }
 
         if (! ($this->entity instanceof ProductItem) && $this->getPayAmount() > $this->entity->price) {
             throw EnrollmentException::payAmountCanNotBeMoreThanProduct(
-                $this->payAmount,
-                $this->entity->price
+                $this->entity->title_short,
+                $this->entity->price,
             );
         }
 
