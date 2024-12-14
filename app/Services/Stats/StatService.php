@@ -13,13 +13,13 @@ class StatService
     {
         $modules = $this->loadModules();
 
-        $this->ensureNoDuplicateKeys($modules);
+        $stats = $this->prepareStatsData($modules);
 
-        return $modules
-            ->flatMap(fn($module) => $module->getStats())
-            ->filter(fn($stat) => in_array($stat->getKey(), $keys))
-            ->mapWithKeys(fn($stat) => [$stat->getKey() => $stat->getValue()])
-            ->toArray();
+        return array_filter(
+            $stats,
+            fn($key) => in_array($key, $keys, true),
+            ARRAY_FILTER_USE_KEY
+        );
     }
 
     private function loadModules(): Collection
@@ -36,14 +36,29 @@ class StatService
             });
     }
 
-    private function ensureNoDuplicateKeys(Collection $modules): void
+    private function prepareStatsData(Collection $modules): array
     {
-        $allStats = $modules->flatMap(fn($module) => $module->getStats());
+        $stats = [];
+        foreach ($modules as $module) {
+            $moduleName = $module->getModuleName();
 
-        $duplicates = $allStats->map(fn($key) => $key->getKey())->duplicates()->all();
+            foreach ($module->getStats()->toArray() as $key => $value) {
+                $prefixedKey = "{$moduleName}_{$key}";
 
-        if (!empty($duplicates)) {
-            throw new RuntimeException('Duplicate keys found in stats: ' . implode(', ', $duplicates));
+                $this->checkDuplicateKey($prefixedKey, $stats);
+
+                $stats[$prefixedKey] = $value;
+            }
+        }
+
+        return $stats;
+    }
+
+    private function checkDuplicateKey(string $key, array $stats): void
+    {
+        if (array_key_exists($key, $stats)) {
+            throw new RuntimeException("Duplicate keys found in stats: {$key}");
         }
     }
+
 }

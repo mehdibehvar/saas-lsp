@@ -14,4 +14,9 @@ class UserStatService implements StatsModuleInterface
             "total_register" => 50
         ]);
     }
+
+    public function getModuleName(): string
+    {
+        return "User";
+    }
 }

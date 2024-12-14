@@ -19,8 +19,12 @@ class StatsCollection extends Collection
 
     public function toArray(): array
     {
-        return $this->mapWithKeys(fn (Stat $stat) => [
-            $stat->getKey() => $stat->getValue()
-        ])->toArray();
+        $result = [];
+
+        foreach ($this->all() as $stat) {
+            $result[$stat->getKey()] = $stat->getValue();
+        }
+
+        return $result;
     }
 }
