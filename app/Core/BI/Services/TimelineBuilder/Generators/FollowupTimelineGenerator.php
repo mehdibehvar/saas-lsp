@@ -23,6 +23,12 @@ class FollowupTimelineGenerator
             return $timeline;
         }
 
+        if ($followup->task->owner) {
+            $badges[] = $timeline->addAvatarBadge($followup->task->owner->avatar_url, $followup->task->owner->full_name);
+        }
+        $badges[] = $timeline->addBadge($followup->task->workflow->type->toPersian(), ColorEnum::Gray);
+        $badges[] = $timeline->addBadge($followup->task->current_state_position->toPersian(), ColorEnum::Brown);
+
         $timeline->addItem(
             $followup->created_at,
             $followup->type->toClass(),
@@ -31,9 +37,7 @@ class FollowupTimelineGenerator
             $description,
             $followup?->task?->user?->full_name ?? $followup?->task?->full_name ?? 'کاربر',
             $followup?->task?->user?->avatar_url,
-            $timeline->addAvatarBadge($followup->task->owner->avatar_url, $followup->task->owner->full_name),
-            $timeline->addBadge($followup->task->workflow->type->toPersian(), ColorEnum::Gray),
-            $timeline->addBadge($followup->task->current_state_position->toPersian(), ColorEnum::Brown),
+            ...$badges
         );
 
         return $timeline;
