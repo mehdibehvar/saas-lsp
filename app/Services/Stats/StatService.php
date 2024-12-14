@@ -2,9 +2,10 @@
 
 namespace App\Services\Stats;
 
+use App\Collections\StatsCollection;
 use App\Contracts\StatsModuleInterface;
+use App\ValueObjects\Stat;
 use Illuminate\Support\Collection;
-use RuntimeException;
 use TypeError;
 
 class StatService
@@ -38,27 +39,20 @@ class StatService
 
     private function prepareStatsData(Collection $modules): array
     {
-        $stats = [];
+        $stats = StatsCollection::getInstance();
+
         foreach ($modules as $module) {
             $moduleName = $module->getModuleName();
 
             foreach ($module->getStats()->toArray() as $key => $value) {
                 $prefixedKey = "{$moduleName}_{$key}";
+                $stat = new Stat($prefixedKey, $value);
 
-                $this->checkDuplicateKey($prefixedKey, $stats);
-
-                $stats[$prefixedKey] = $value;
+                $stats->add($stat);
             }
         }
 
-        return $stats;
-    }
-
-    private function checkDuplicateKey(string $key, array $stats): void
-    {
-        if (array_key_exists($key, $stats)) {
-            throw new RuntimeException("Duplicate keys found in stats: {$key}");
-        }
+        return $stats->toArray();
     }
 
 }
