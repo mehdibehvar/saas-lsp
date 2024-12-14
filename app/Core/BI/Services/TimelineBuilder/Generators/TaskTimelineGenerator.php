@@ -18,13 +18,16 @@ class TaskTimelineGenerator
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
         $timeline->addItem(
-            dateTime: now(),
-            icon: 'si-user',
-            title: FAKER('question'),
-            color: ColorEnum::Success,
-            description: FAKER('article'),
-            badgeName: FAKER('full_name'),
-            badgeImage: Vite::asset('resources/assets/img/demo/avatar/' . rand(1, 22) . '.png'),
+            now(),
+            'si-user',
+            FAKER('question'),
+            ColorEnum::Success,
+            FAKER('article'),
+            FAKER('full_name'),
+            Vite::asset('resources/assets/img/demo/avatar/'.rand(1, 22).'.png'),
+            $timeline->addAvatarBadge(Vite::asset('resources/assets/img/demo/avatar/'.rand(1, 22).'.png'), FAKER('full_name')),
+            $timeline->addBadge('فروش', ColorEnum::Gray),
+            $timeline->addBadge('سرنخ', ColorEnum::Brown),
         );
 
         event(new TimelineEvent($timeline));
@@ -38,21 +41,29 @@ class TaskTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $userFullName = $task?->user?->full_name ?? $task->full_name;
+        [$title, $description] = self::getTitleAndDescription($task);
+
+        if (empty($title) || empty($description)) {
+            return $timeline;
+        }
+
         $timeline->addItem(
-            dateTime: $task->created_at,
-            icon: 'si-note',
-            title: 'ایجاد تسک',
-            color: ColorEnum::Success,
-            description: "یک تسک جدید برای پیگیری دوره {$task->entity->title} برای کاربر {$userFullName} ایجاد کرد",
-            badgeName: $task?->owner?->full_name,
-            badgeImage: $task?->owner?->avatar_url,
+            $task->created_at,
+            'si-note',
+            $title,
+            ColorEnum::Success,
+            $description,
+            $task?->user?->full_name ?? $task->full_name ?? 'کاربر',
+            $task?->user?->avatar_url,
+            $timeline->addAvatarBadge($task->owner->avatar_url, $task->owner->full_name),
+            $timeline->addBadge($task->workflow->type->toPersian(), ColorEnum::Gray),
+            $timeline->addBadge($task->current_state_position->toPersian(), ColorEnum::Brown),
         );
 
         return $timeline;
     }
 
-    public function update(Timeline $timeline, $task): Timeline
+    public static function retry(Timeline $timeline, $task, $taskData): Timeline
     {
         if ($task->workflow->type !== WorkflowType::Sale) {
             return $timeline;
@@ -60,17 +71,67 @@ class TaskTimelineGenerator
         $timeline->setChannelName(CrmTimelineWidget::ChannelName);
         $timeline->setEventName(CrmTimelineWidget::EventName);
 
-        $userFullName = $task?->user?->full_name ?? $task->full_name;
+        $title = 'درخواست مجدد کاربر';
+        $source = $taskData->sourceTitle;
+        $user = $task->user?->full_name ?? $task->full_name;
+        $description = sprintf("از طریق %s درخواست پیگیری مجدد این تسک برای %s ثبت شد.", $source, $user);
+
         $timeline->addItem(
-            dateTime: $task->created_at,
-            icon: 'si-note',
-            title: 'ایجاد تسک',
-            color: ColorEnum::Success,
-            description: "یک تسک جدید برای پیگیری دوره {$task->entity->title} برای کاربر {$userFullName} ایجاد کرد",
-            badgeName: $task?->owner?->full_name,
-            badgeImage: $task?->owner?->avatar_url,
+            $task->created_at,
+            'si-note',
+            $title,
+            ColorEnum::Success,
+            $description,
+            $task?->user?->full_name ?? $task->full_name ?? 'کاربر',
+            $task?->user?->avatar_url,
+            $timeline->addAvatarBadge($task->owner->avatar_url, $task->owner->full_name),
+            $timeline->addBadge($task->workflow->type->toPersian(), ColorEnum::Gray),
+            $timeline->addBadge($task->current_state_position->toPersian(), ColorEnum::Brown),
         );
 
         return $timeline;
+    }
+
+    public static function import(Timeline $timeline, $count, $callCenterName, $date): Timeline
+    {
+        $timeline->setChannelName(CrmTimelineWidget::ChannelName);
+        $timeline->setEventName(CrmTimelineWidget::EventName);
+
+        $title = 'تسک جدید از اکسل';
+        $description = sprintf("%s تسک جدیدی توسط %s از طریق بارگذاری فایل اکسل ایجاد شد.", $count, $callCenterName);
+
+        $timeline->addItem(
+            $date,
+            'si-note',
+            $title,
+            ColorEnum::Success,
+            $description
+        );
+
+        return $timeline;
+    }
+    public static function getTitleAndDescription($task): array
+    {
+        $title = '';
+        $description = '';
+        if ($task->source->title === 'فرم فرایند در سایت') {
+            $title = 'تسک جدید از سایت';
+            $user = $task->user?->full_name ?? 'کاربر';
+            $description = sprintf("با تکمیل فرم از طریق سایت یک تسک جدید توسط %s ایجاد شد.", $user);
+        }
+
+        if ($task->source->title === 'کد پیامکی') {
+            $title = 'تسک جدید از کد پیامکی';
+            $user = $task->user?->full_name ?? 'کاربر';
+            $description = sprintf("با ارسال کد پیامکی 70 تسک جدیدی برای %s ساخته شد.", $user);
+        }
+
+        if ($task->source->title === 'ثبت دستی') {
+            $title = 'تسک جدید دستی';
+            $callCenter = $task->creator?->full_name ?? 'کالسنتر';
+            $description = sprintf("%s به صورت دستی تسک جدیدی ایجاد کرد.", $callCenter);
+        }
+
+        return [$title, $description];
     }
 }

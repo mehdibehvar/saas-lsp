@@ -56,11 +56,34 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
         $tasks = Task::query()
             ->where('created_at', '>', $date)
             ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
-            ->with(['entity' => fn ($query) => $query->withTrashed(), 'user', 'owner', 'workflow'])
+            ->whereHas('source', fn ($query) => $query->where('title', '!=', 'ورودی اکسل'))
+            ->with([
+                'entity' => fn ($query) => $query->withTrashed(),
+                'user' => fn ($query) => $query->withTrashed(),
+                'owner' => fn ($query) => $query->withTrashed(),
+                'creator' => fn ($query) => $query->withTrashed(),
+                'source' => fn ($query) => $query->withTrashed(),
+                'workflow'
+            ])
             ->get();
 
         foreach ($tasks as $task) {
             $timeline = TaskTimelineGenerator::create($timeline, $task);
+        }
+
+        $tasks = Task::query()
+            ->selectRaw('*, COUNT(id) as count')
+            ->where('created_at', '>', $date)
+            ->whereHas('workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
+            ->whereHas('source', fn ($query) => $query->where('title', 'ورودی اکسل'))
+            ->with([
+                'creator' => fn ($query) => $query->withTrashed(),
+            ])
+            ->groupBy('source_id')
+            ->get();
+
+        foreach ($tasks as $task) {
+            $timeline = TaskTimelineGenerator::import($timeline, $task->count, $task->creator->full_name, $task->created_at);
         }
 
         return $timeline;
@@ -71,7 +94,17 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
         $followups = Followup::query()
             ->where('created_at', '>', $date)
             ->whereHas('task.workflow', fn ($query) => $query->where('type', WorkflowType::Sale))
-            ->with('creator', 'task.workflow')
+            ->with([
+                'creator',
+                'referTo',
+                'task' => fn ($query) => $query->with([
+                    'user' => fn ($query) => $query->withTrashed(),
+                    'owner' => fn ($query) => $query->withTrashed(),
+                    'creator' => fn ($query) => $query->withTrashed(),
+                    'workflow',
+                    'coupons',
+                ])
+            ])
             ->get();
 
         foreach ($followups as $followup) {
