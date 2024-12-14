@@ -54,7 +54,7 @@ class DedicatedOwnerRedistributor implements ShouldQueue
             ->pushCriteria(new TaskBelongsToEntityCriteria($event->entity))
             ->pushCriteria(new TaskNotFinalCriteria())
             ->pushCriteria(new TaskNotPinnedCriteria())
-            ->chunk(
+            ->chunkById(
                 20,
                 function ($tasks) use ($event): void {
                     foreach ($tasks as $task) {

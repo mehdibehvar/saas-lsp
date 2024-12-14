@@ -30,6 +30,8 @@ use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwner;
 use App\Core\BPMS\Services\TaskOwnerUpdater\UpdateTaskOwnerDTO;
 use App\Core\Notify\Utilities\WorkflowDistributionPlan;
 use App\Core\User\Entities\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class ManualDispatcher
 {
@@ -60,7 +62,7 @@ class ManualDispatcher
             $this->taskRepository->pushCriteria(new WaitingForDistribution($bulkDispatchData->workflow->id));
         }
 
-        $this->taskRepository->chunk(
+        $this->taskRepository->chunkById(
                 25,
                 function ($tasks) use ($bulkDispatchData): void {
                     /** @var Task $task */
@@ -85,7 +87,7 @@ class ManualDispatcher
 
     public function dispatch(ManualDispatchDTO $dispatchData): void
     {
-        list($owner, $isMainOwner) = $this->findOwner(
+        [$owner, $isMainOwner] = $this->findOwner(
             $dispatchData->task,
             $dispatchData->owners,
             $dispatchData->ownerSelector
