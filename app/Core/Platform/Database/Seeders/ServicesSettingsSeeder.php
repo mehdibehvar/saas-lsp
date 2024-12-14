@@ -205,6 +205,18 @@ class ServicesSettingsSeeder extends Seeder
             'title' => 'کلید api سرویس دهنده ویدیو',
             'value' => null,
         ]);
+        Setting::query()->firstOrCreate(['key' => '_env_video_streaming_enable'], [
+            'module' => 'platform.services',
+            'hidden' => 1,
+            'payload' => ['is_ltr' => 1],
+            'type' => SettingType::Radio,
+            'title' => 'سرویس دهنده استریم ویدیو فعال باشد؟',
+            'options' => [
+                'خیر',
+                'بله',
+            ],
+            'value' => 0,
+        ]);
     }
 
     public function seedClientKeys(): void
