@@ -47,6 +47,12 @@ class TaskTimelineGenerator
             return $timeline;
         }
 
+        if ($task->owner) {
+            $badges[] = $timeline->addAvatarBadge($task->owner->avatar_url, $task->owner->full_name);
+        }
+        $badges[] = $timeline->addBadge($task->workflow->type->toPersian(), ColorEnum::Gray);
+        $badges[] = $timeline->addBadge($task->current_state_position->toPersian(), ColorEnum::Brown);
+
         $timeline->addItem(
             $task->created_at,
             'si-note',
@@ -55,9 +61,7 @@ class TaskTimelineGenerator
             $description,
             $task?->user?->full_name ?? $task->full_name ?? 'کاربر',
             $task?->user?->avatar_url,
-            $timeline->addAvatarBadge($task->owner->avatar_url, $task->owner->full_name),
-            $timeline->addBadge($task->workflow->type->toPersian(), ColorEnum::Gray),
-            $timeline->addBadge($task->current_state_position->toPersian(), ColorEnum::Brown),
+            ...$badges
         );
 
         return $timeline;
@@ -76,6 +80,13 @@ class TaskTimelineGenerator
         $user = $task->user?->full_name ?? $task->full_name;
         $description = sprintf("از طریق %s درخواست پیگیری مجدد این تسک برای %s ثبت شد.", $source, $user);
 
+        if ($task->owner) {
+            $badges[] = $timeline->addAvatarBadge($task->owner->avatar_url, $task->owner->full_name);
+        }
+        $badges[] = $timeline->addBadge($task->workflow->type->toPersian(), ColorEnum::Gray);
+        $badges[] = $timeline->addBadge($task->current_state_position->toPersian(), ColorEnum::Brown);
+
+
         $timeline->addItem(
             $task->created_at,
             'si-note',
@@ -84,9 +95,7 @@ class TaskTimelineGenerator
             $description,
             $task?->user?->full_name ?? $task->full_name ?? 'کاربر',
             $task?->user?->avatar_url,
-            $timeline->addAvatarBadge($task->owner->avatar_url, $task->owner->full_name),
-            $timeline->addBadge($task->workflow->type->toPersian(), ColorEnum::Gray),
-            $timeline->addBadge($task->current_state_position->toPersian(), ColorEnum::Brown),
+            ...$badges
         );
 
         return $timeline;
@@ -110,6 +119,7 @@ class TaskTimelineGenerator
 
         return $timeline;
     }
+
     public static function getTitleAndDescription($task): array
     {
         $title = '';
