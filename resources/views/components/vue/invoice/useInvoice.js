@@ -13,18 +13,11 @@ export const useInvoice = (rows) => {
   return { totalSum, totalQuantities };
 };
 
-function splitInstallments(totalAmount, installmentCount) {
-    const totalInThousands = Math.round(totalAmount / 1000);
-    const baseInstallment = Math.floor(totalInThousands / installmentCount);
-    let remainder = totalInThousands % installmentCount;
-    const installments = Array(installmentCount).fill(baseInstallment);
-    for (let i = 0; i < remainder; i++) {
-        installments[i] += 1;
-    }
-    return installments.map(amount => amount * 1000);
+export const  incrementMonths=(date, incrementBy = 1)=>{
+  if (!date) {
+    return '';
+  }
+  const newDate = new Date(date);
+  newDate.setMonth(newDate.getMonth() + incrementBy);
+  return newDate.toISOString().split('T')[0];
 }
-
-const totalAmount = 1105000;
-const installmentCount = 6;
-const result = splitInstallments(totalAmount, installmentCount);
-console.log(result);

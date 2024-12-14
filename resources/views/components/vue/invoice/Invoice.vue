@@ -1,16 +1,14 @@
 <script setup>
-import { computed, onMounted, ref, watch } from "vue";
-import axios from "axios";
-import Dropdown from 'primevue/autocomplete';
+import { computed, onMounted, ref } from "vue";
 import { salesflowApi } from "../../../../assets/js/app/utilities/apiPath";
-import { get } from "../../../../assets/js/app/utilities/httpClient/httpClient";
+import { get, post } from "../../../../assets/js/app/utilities/httpClient/httpClient";
 import { formatNumberWithCommas, useInvoice } from "./useInvoice";
 import Installment from "./Installment.vue";
 import Proforma from "./Proforma.vue";
 import Loading from 'vue-loading-overlay';
 import { initDatepicker } from '../../../../assets/js/plugins/datepicker/datepicker';
-import select2 from 'select2';
-import { select2Standard } from "../../../../assets/js/configs/select2-config";
+import { toastErrorMessages } from "../../../../assets/js/app/utilities/v3-errorHandler";
+import DatePicker from 'vue3-persian-datetime-picker';
 
 const props = defineProps({
   mobile: String,
@@ -22,9 +20,11 @@ const products = ref([]);
 const filteredProducts = ref();
 const proformaIndex = ref([]);
 const loading = ref(false);
+const proformaLoading = ref(false);
 const isSure = ref('0');
 const installmentData = ref([]);
-const expiresAtDatepicker = ref(null);
+const expiresAt = ref('');
+
 const { totalSum, totalQuantities } = useInvoice(rows);
 const isInstallment = ref('0');
 function addRow() {
@@ -63,10 +63,9 @@ onMounted(async () => {
   try {
     loading.value = true;
     searchProducts();
-    const response = await axios.get(salesflowApi.GETPROFORMAFORMDATA(props.mobile));
-    const data = response.data;
-    if (data.status === true) {
-      invoicesData.value = data.result;
+    const response = await get(salesflowApi.GETPROFORMAFORMDATA(props.mobile));
+    if (response.status === true) {
+      invoicesData.value = response.result;
       rows.value = invoicesData.value.products.map((product) => {
         return {
           product: { id: product.id, title: product.title, price: product.price.main },
@@ -74,21 +73,30 @@ onMounted(async () => {
         };
       });
       loading.value = false;
+    } else {
+      toastErrorMessages(response);
+      loading.value = false;
     }
   } catch (error) {
     console.error("Error fetching invoicesData:", error);
-    loading.value = false;
   } finally {
     setTimeout(() => {
       initDatepicker();
     }, 1000);
-
   }
 });
 onMounted(async () => {
   try {
-    const res = await axios.get(salesflowApi.GETPROFORMAIndex(props.mobile));
-    proformaIndex.value = res.data;
+    proformaLoading.value = true;
+    const response = await get(salesflowApi.GETPROFORMAIndex(props.mobile));
+
+    if (response.status === true) {
+      proformaIndex.value = response.result;
+      proformaLoading.value = false;
+    } else {
+      toastErrorMessages(response);
+      proformaLoading.value = false;
+    }
   } catch (error) {
     console.error("Error fetching :", error);
   }
@@ -102,25 +110,34 @@ async function handleSubmit() {
       entity_type: 'lms_products',
       quantity: row.quantity,
     }));
-
-    const response = await axios.post(salesflowApi.CREATEINVOICE, {
+    if (isSure.value === '0') {
+      toast('پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید', 'danger');
+      return;
+    }
+    proformaLoading.value = true;
+    const response = await post(salesflowApi.CREATEINVOICE, {
       entities: entitiesData,
       mobile: props.mobile,
       installments: isInstallment.value === '1' ? installmentData.value : null,
       discount_percentage: discountPercent.value,
       total_price: totalSum.value,
       final_price: totalSum.value - (discountPercent.value / 100) * totalSum.value,
-      expires_at: expiresAtDatepicker.value.attributes.getNamedItem('data-gdate')?.value,
+      expires_at: expiresAt.value,
       is_installment: isInstallment.value,
       is_sure: isSure.value,
     });
-
+    console.log(response.result);
     if (response.status === true) {
       toast("فرم با موفقیت ارسال شد!");
+      proformaIndex.value = [response.result, ...proformaIndex.value];
+      proformaLoading.value = false;
+    } else {
+      toastErrorMessages(response);
+      proformaLoading.value = false;
     }
   } catch (error) {
-    console.error("Error submitting form:", error);
-    toast("ارسال فرم با خطا مواجه شد!", "danger");
+    console.log("Error submitting form:", error);
+
   }
 }
 
@@ -214,8 +231,12 @@ async function handleSubmit() {
           <tr>
             <td></td>
             <td style="min-width:300px">
-              <input ref="expiresAtDatepicker" type="text" class=".datepicker datepicker-vue sm" name="expires_at"
-                placeholder="مهلت پرداخت">
+              <!-- <input ref="expiresAtDatepicker" type="text" class=".datepicker datepicker-vue" name="expires_at"
+                placeholder="مهلت پرداخت"> -->
+              <div>
+                <date-picker placeholder="مهلت پرداخت" name="expires_at" v-model="expiresAt">
+                </date-picker>
+              </div>
             </td>
             <td></td>
             <td></td>
@@ -231,13 +252,13 @@ async function handleSubmit() {
       </table>
     </div>
     <div class="table-responsive pb-3 ">
-      <Installment :finalPrice="totalSum - ((discountPercent / 100) * totalSum)"
+      <Installment :finalPrice="totalSum - ((discountPercent / 100) * totalSum)" :expiresAt="expiresAt"
         @updateInstallment="handleUpdateInstallment" @updateInstallmentMode="handleUpdateInstallmentMode" />
     </div>
     <div class="footer d-flex justify-content-between mt-2">
       <div>
         <label class="bg-transparent flex-grow-1 min-w-fit cursor-pointer">
-          <input v-model="isSure" type="checkbox" name="isSure" > پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم. 
+          <input v-model="isSure" type="checkbox" name="isSure"> پیش فاکتور را بررسی کردم و از ثبت آن مطمئن هستم.
         </label>
       </div>
       <button type="submit" class="btn btn-success">
@@ -246,10 +267,10 @@ async function handleSubmit() {
     </div>
   </form>
   <div class="table-responsive pb-3 ">
-    <div class="py-2 d-flex justify-content-center" v-if="loading">
-      <Loading v-model:active="loading" :can-cancel="false" :is-full-page="true" :backgroundColor="'var(--primary)'"
-        :color="'var(--primary)'" />
+    <div class="py-2 d-flex justify-content-center" v-if="proformaLoading">
+      <Loading v-model:active="proformaLoading" :can-cancel="false" :is-full-page="true"
+        :backgroundColor="'var(--primary)'" :color="'var(--primary)'" />
     </div>
-    <Proforma v-else :proformaList="proformaIndex" />
+    <Proforma v-else :proformaList="proformaIndex" :expiresAt="expiresAt" />
   </div>
 </template>

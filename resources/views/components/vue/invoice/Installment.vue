@@ -1,37 +1,43 @@
 <script setup>
 import { onMounted, ref, watch } from 'vue';
-import { formatNumberWithCommas } from "./useInvoice";
+import { formatNumberWithCommas, incrementMonths } from "./useInvoice";
 import { toast } from '../../../../assets/js/app/toast';
+import DatePicker from 'vue3-persian-datetime-picker';
 const props = defineProps({
     finalPrice: Number,
+    expiresAt: String,
 })
 const paymentMode = ref('0');
 const totalAmount = ref(0);
 const installmentCount = ref(2);
-const startDate = ref(new Date());
-const installments = ref([]);
+const startDate = ref('');
+const installments = ref([{ step: 1, date: '', amount: 0 }]);
 const reservedInstallment = ref([]);
 const emit = defineEmits(['updateInstallment', 'updateInstallmentMode']);
-// تابع محاسبه اقساط اولیه
+
 const calculateInstallments = () => {
     const totalInThousands = Math.round(totalAmount.value / 1000);
     const baseAmount = Math.floor(totalInThousands / installmentCount.value);
     const remainder = totalInThousands % installmentCount.value;
 
-    installments.value = Array.from({ length: installmentCount.value }, (_, i) => ({
+    installments.value = Array.from({ length: installmentCount.value }, (_, i) => {
+        // new Date(new Date(startDate.value).setMonth(new Date(startDate.value).getMonth() + i)).toLocaleDateString('fa-IR')
+        console.log(incrementMonths(startDate.value, i));
+        
+        return {
         step: i + 1,
-        date: new Date(new Date().setMonth(new Date().getMonth() + i)).toLocaleDateString('fa-IR'),
+        date: installments.value[i]?.date ? installments.value[i].date : incrementMonths(startDate.value, i),
         amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
-    }));
+    };
+    });
     emit('updateInstallment', { installments: installments.value });
 };
+
 const handleChangeMode = () => {
     emit('updateInstallmentMode', paymentMode.value);
 }
-// مشاهده تغییر تعداد اقساط
 watch(installmentCount, calculateInstallments);
 
-// توزیع تغییر مبلغ بین اقساط دیگر
 const adjustInstallments = (changedIndex) => {
 
     if (!reservedInstallment.value.includes(changedIndex)) {
@@ -44,7 +50,7 @@ const adjustInstallments = (changedIndex) => {
         return;
     }
 
-    const totalCurrent = installments.value.reduce((sum, inst) => sum + inst.amount , 0);
+    const totalCurrent = installments.value.reduce((sum, inst) => sum + inst.amount, 0);
     const difference = totalAmount.value - totalCurrent;
     const adjustAmount = Math.floor(difference / (installments.value.length - reservedInstallment.value.length));
 
@@ -55,18 +61,22 @@ const adjustInstallments = (changedIndex) => {
     });
 };
 
-// مقداردهی اولیه اقساط
 onMounted(() => {
     totalAmount.value = props.finalPrice;
+    startDate.value = props.expiresAt;
     calculateInstallments();
+    console.log(props.expiresAt);
 });
 
-// مشاهده تغییر مقدار totalPrice و به‌روزرسانی totalAmount و اقساط
 watch(() => props.finalPrice, (newValue) => {
-    totalAmount.value = newValue; calculateInstallments();
+    totalAmount.value = newValue;
+    calculateInstallments();
     reservedInstallment.value = [];
 });
-
+watch(() => props.expiresAt, (newValue) => {
+    startDate.value = newValue;
+    calculateInstallments();
+});
 </script>
 <template>
     <div>
@@ -92,7 +102,7 @@ watch(() => props.finalPrice, (newValue) => {
                     <tr>
                         <td>1</td>
                         <td>پرداخت نقدی</td>
-                        <td>{{ startDate.toLocaleDateString('fa-IR') }}</td>
+                        <td>{{ startDate }} </td>
                         <td>{{ formatNumberWithCommas(totalAmount) }} تومان</td>
                     </tr>
                 </tbody>
@@ -116,9 +126,13 @@ watch(() => props.finalPrice, (newValue) => {
                 <tbody>
                     <tr v-for="(installment, index) in installments" :key="index">
                         <td>{{ installment.step === 1 ? "پیش پرداخت" : `قسط ${installment.step}` }}</td>
-                        <!-- <td> <input type="text" name="proforma" class="datepicker  datepicker-start sm"
-                                placeholder="تاریخ شروع" @input="handleSetDate"></td> -->
-                        <td>{{ installment.date }}</td>
+                        <td>
+                            <div>
+                                <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at"
+                                    v-model="installment.date">
+                                </date-picker>
+                            </div>
+                        </td>
                         <td>
                             <input class="ltr" v-model.number="installment.amount" @input="adjustInstallments(index)" />
                         </td>
