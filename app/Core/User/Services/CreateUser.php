@@ -36,7 +36,7 @@ class CreateUser
             $user->verifyMobile();
         }
         if ($data->isEmailVerified) {
-            $user->verifyMobile();
+            $user->verifyEmail();
         }
         $user->save();
 

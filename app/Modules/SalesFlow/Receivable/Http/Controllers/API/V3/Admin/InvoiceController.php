@@ -47,7 +47,7 @@ class InvoiceController extends BaseAdminAPIController
                 ->findByMobile($mobile)
             ;
             if (empty($user)) {
-                return $this->response->success([]);
+                return $this->response->success([], 'هیچ پیش فاکتوری یافت نشده است');
             }
             $this->repository
                 ->where('user_id', '=', $user->id)

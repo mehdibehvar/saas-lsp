@@ -28,18 +28,18 @@ class ProformaStoreRequest extends BaseRequest
 
         return [
             'mobile'                  => 'required|mobile',
-            'total_price'             => 'required|numeric',
-            'final_price'             => 'required|numeric',
+            'total_price'             => 'required|numeric|min:0',
+            'final_price'             => 'required|numeric|min:0',
             'is_installment'          => 'required|in:0,1',
-            'expires_at'              => 'required|date',
-            'discount_percentage'     => 'nullable|numeric',
+            'expires_at'              => 'required|date|after:today',
+            'discount_percentage'     => 'nullable|numeric|max:100',
             'entities'                => 'required|array',
             'entities.*.entity_type'  => "string|in:{$productTable}",
             'entities.*.entity_id'    => 'numeric|exists:' . $productTable . ',id',
             'installments'            => 'nullable|required_if:is_installment,1|array',
             'installments.*.step'     => 'numeric',
-            'installments.*.due_date' => 'string|date',
-            'installments.*.amount'   => 'numeric',
+            'installments.*.due_date' => 'string|date|after:today',
+            'installments.*.amount'   => 'numeric|min:0',
             'is_sure'                 => 'required|boolean|in:1',
         ];
     }

@@ -29,7 +29,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Tests\APITestBase;
 
-class ReceivableTestBase extends APITestBase
+abstract class ReceivableTestBase extends APITestBase
 {
     use WithFaker;
 

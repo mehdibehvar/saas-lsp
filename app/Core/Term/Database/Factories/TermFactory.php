@@ -47,7 +47,7 @@ class TermFactory extends Factory
         ];
     }
 
-    public function category(): static
+    public function asCategory(): static
     {
         return $this->state(fn (array $attributes) => [
             'type' => TermType::Category,

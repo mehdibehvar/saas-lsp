@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Receivable\DTOs;
 
 use App\Core\User\Entities\User;
+use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use Carbon\Carbon;
 
 class ProformaDTO
@@ -34,5 +35,8 @@ class ProformaDTO
         public readonly array $installments = [],
         public readonly ?int $discountPercentage = null,
     ) {
+        if ($this->creator->id === $this->user->id) {
+            throw ProformaException::selfInvoicing();
+        }
     }
 }

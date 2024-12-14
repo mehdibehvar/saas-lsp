@@ -27,6 +27,9 @@ use Illuminate\Http\Request;
 
 class ProformaMapper
 {
+    /**
+     * @throws \App\Modules\SalesFlow\Receivable\Exceptions\ProformaException
+     */
     public static function requestMap(
         Request $request,
         User $creator,
@@ -38,11 +41,11 @@ class ProformaMapper
             items: $request->get('entities'),
             isInstallment: (bool) $request->get('is_installment'),
             expiresAt: Carbon::parse($request->get('expires_at')),
-            totalPrice: $request->get('total_price'),
-            finalPrice: $request->get('final_price'),
+            totalPrice: (int) $request->get('total_price'),
+            finalPrice: (int) $request->get('final_price'),
             userIp: 'None',
             installments: $request->get('installments') ?? [],
-            discountPercentage: $request->get('discount_percentage'),
+            discountPercentage: (int) $request->get('discount_percentage'),
         );
     }
 

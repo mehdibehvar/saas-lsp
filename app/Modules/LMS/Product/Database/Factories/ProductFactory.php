@@ -43,7 +43,7 @@ class ProductFactory extends Factory
             'stream_service'       => $this->faker->name,
             'stream_id'            => $this->faker->randomNumber(1, 20),
             'starts_at'            => $this->faker->dateTime,
-            'category_id'          => Term::factory()->category(),
+            'category_id'          => Term::factory()->asCategory(),
             'pre_reqs'             => '{}',
             'tags'                 => '{}',
             'estimated_time'       => random_int(1000, 9000),

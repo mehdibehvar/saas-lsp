@@ -27,6 +27,8 @@ class ProformaException extends BusinessException
 
     private const SELECTED_ENTITY_NOT_FOUND = 'محصول انتخاب شده یافت نشد';
 
+    private const SELF_INVOICING = 'شما نمی توانید برای خودتان پیش فاکتور صادر کنید.';
+
     public static function totalInstallmentsMismatch(): self
     {
         return new self(self::TOTAL_INSTALLMENTS_MISMATCH);
@@ -40,5 +42,10 @@ class ProformaException extends BusinessException
     public static function selectedEntityNotFound(): self
     {
         return new self(self::SELECTED_ENTITY_NOT_FOUND);
+    }
+
+    public static function selfInvoicing(): self
+    {
+        return new self(self::SELF_INVOICING);
     }
 }
