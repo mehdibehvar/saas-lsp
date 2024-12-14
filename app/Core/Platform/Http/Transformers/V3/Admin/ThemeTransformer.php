@@ -17,11 +17,10 @@ class ThemeTransformer extends BaseTransformer
      protected array $hiddenFieldsInTransformMany = [
 		'id',
 		'created_by',
-		'mode',
 		'name_en',
 		'name_fa',
 		'variables',
-		'is_current',
+		'is_active',
 		'version',
 	];*/
 
@@ -29,11 +28,10 @@ class ThemeTransformer extends BaseTransformer
     protected array $hiddenFieldsInTransformOne = [
 		'id',
 		'created_by',
-		'mode',
 		'name_en',
 		'name_fa',
 		'variables',
-		'is_current',
+		'is_active',
 		'version',
 	];*/
 
@@ -41,11 +39,10 @@ class ThemeTransformer extends BaseTransformer
     protected array $blackListFields = [
 		'id',
 		'created_by',
-		'mode',
 		'name_en',
 		'name_fa',
 		'variables',
-		'is_current',
+		'is_active',
 		'version',
 	];*/
 

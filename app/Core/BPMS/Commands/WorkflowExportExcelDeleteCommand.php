@@ -51,7 +51,7 @@ class WorkflowExportExcelDeleteCommand extends Command
         $total = $query->count();
         $this->progressBar->start($total);
 
-        $query->chunk(100, function ($workflowExports): void {
+        $query->chunkById(100, function ($workflowExports): void {
             foreach ($workflowExports as $workflowExport) {
                 WorkflowExportExcelDeleteJob::dispatch($workflowExport);
 

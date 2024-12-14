@@ -1,7 +1,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <i class="icon {{ get_media_url($product->icon_single_color) ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>
+            <i class="icon {{ $product->icon_single_color['url'] ?? FAKER('course_icon') }}" style="color: <?=COLOR_MAKER() ?>"></i>
             <div class="list-col md">
                 <small class="subtitle"> (مجازی - دوره آموزشی)
                 </small>

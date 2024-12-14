@@ -64,8 +64,9 @@ class BannerController extends Controller
 
         $banner->update($updateBannerValidator->all());
 
+        $bannerImage = $banner->main_image['url'] ?? '';
         return JsonResponse::json('بنر با موفقیت بروز شد!', Response::HTTP_ACCEPTED, [
-            'html' => "<img width='690' src='" . get_media_url($banner->main_image) . "'>"
+            'html' => "<img width='690' src='$bannerImage'>"
         ]);
     }
 

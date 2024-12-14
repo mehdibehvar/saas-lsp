@@ -18,16 +18,16 @@ class AppInstallBoxesWidget extends BaseWidget
     public function card(): Card
     {
         $totalAppInstall = User::query()
-            ->whereDate('app_last_use_date', '>=', now()->startOfDay())
+            ->whereDate('app_install_date', '>=', now()->startOfDay())
             ->count();
         $recent1MonthAppInstall = User::query()
-            ->where('app_last_use_date', '>=', now()->subMonth()->startOfDay())
+            ->where('app_install_date', '>=', now()->subMonth()->startOfDay())
             ->count();
         $recent3MonthAppInstall = User::query()
-            ->whereDate('app_last_use_date', '>=', now()->subMonths(3)->startOfDay())
+            ->whereDate('app_install_date', '>=', now()->subMonths(3)->startOfDay())
             ->count();
         $recent12MonthAppInstall = User::query()
-            ->whereDate('app_last_use_date', '>=', now()->subMonths(12)->startOfDay())
+            ->whereDate('app_install_date', '>=', now()->subMonths(12)->startOfDay())
             ->count();
 
         return (new Card())

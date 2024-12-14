@@ -13,7 +13,7 @@
 
                     <div class="col-xl-6">
                         <div class="input">
-                            <input type="text" name="title" value="{{ get_media_title($course->banner) }}">
+                            <input type="text" name="title" value="{{ $course->banner['title'] ?? '' }}">
                             <label>عنوان</label>
                         </div>
                     </div>
@@ -30,15 +30,15 @@
                         <button type="submit" class="btn-primary px-5 w-100 sm">آپلود بنر</button>
                     </div>
 
-                    @if(get_media_url($course->banner) !== '')
+                    @if(isset($course->banner['url']))
                         <div class="col-md-1">
                             <a class="btn-success w-100 sm" target="_blank"
-                               href="{{ get_media_url($course->banner) }}">دانلود</a>
+                               href="{{ $course->banner['url'] }}">دانلود</a>
                         </div>
 
                         <div id="banner-container">
                             <img class="mt-3 radius-3" height="100"
-                                 src="{{ get_media_url($course->banner) }}" alt="">
+                                 src="{{ $course->banner['url'] }}" alt="">
                         </div>
                     @else
                         <div class="col-md-1">

@@ -45,7 +45,7 @@ class SettingController
                 'pwa_icon-192-maskable',
                 'pwa_icon-192',
             ], true)) {
-                $setting->value = get_media_url(MediaTransformUtility::handle($setting, MediaCollectionEnum::IMAGE));
+                $setting->value = MediaTransformUtility::handle($setting, MediaCollectionEnum::IMAGE)['url'] ?? '';
             }
             $setting->id    = null;
             $setting->media = null;

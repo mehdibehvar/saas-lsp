@@ -2,8 +2,6 @@
 
 namespace App\Modules\LMS\Product\Http\Resources\API\V1;
 
-use App\Core\Media\Enums\MediaCollectionEnum;
-use App\Core\Media\Http\Transformers\V3\Admin\VideoTransformer;
 use App\Modules\LMS\Product\Entities\Product;
 use Illuminate\Http\Resources\Json\JsonResource;
 

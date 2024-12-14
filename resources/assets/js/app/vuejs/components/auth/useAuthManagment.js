@@ -2,21 +2,14 @@
 import { post, put } from '../../../utilities/httpClient/httpClient.js';
 import Cookies from 'js-cookie';
 import { endLoading, startLoading } from '../../../utilities/loading.js';
-import { postData } from '../../../utilities/common.js';
 import { authApi } from '../../../utilities/apiPath.js';
-import { lspDomain, lspOrigin, showIframe } from './useAuth.js';
+import { lspDomain } from './useAuth.js';
 import { useAuthStore } from '../../stores/authStore.js';
 import { deleteTokenCookies } from '../../../utilities/logout.js';
-import fingerprintUtility from "../../../utilities/fingerprint.js";
+import fingerprintUtility from '../../../utilities/fingerprint.js';
 import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
 import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
-export const useAuthManagment = (
-  clientUrl,
-  submitBtnRef,
-  sendTokenBtnRef,
-  goToCard,
-) => {
-  const clientIframe = document.getElementById('client_iframe');
+export const useAuthManagment = (submitBtnRef, goToCard) => {
   const { expireAt } = useAuthStore();
   const authRequest = async (method, url, data, btnRef, actions) => {
     try {
@@ -30,7 +23,7 @@ export const useAuthManagment = (
         throw new Error(`Unsupported method: ${method}`);
       }
 
-      if (response.status) {
+      if (response.status === true) {
         const { auth } = response.result;
         deleteTokenCookies();
         Cookies.set('token', auth.token, {
@@ -39,14 +32,6 @@ export const useAuthManagment = (
         });
 
         endLoading(btnRef.value);
-        if (showIframe) {
-          postData(
-            clientIframe,
-            { token: auth.token, origin: lspOrigin },
-            clientUrl,
-          );
-        }
-
         toastSuccessMessage(response);
         Cookies.remove('currentCard');
         Cookies.remove('uniqueKey');
@@ -66,7 +51,7 @@ export const useAuthManagment = (
     }
   };
   const handleSubmitWithData = async (values, actions) => {
-    let fingerprint = await fingerprintUtility.getFingerprint();
+    const fingerprint = await fingerprintUtility.getFingerprint();
 
     const data = {
       password: values.password,
@@ -76,15 +61,13 @@ export const useAuthManagment = (
     };
     authRequest('post', authApi.AUTH, data, submitBtnRef, actions);
   };
-  const sendToken = async (values) => {
+  const sendToken = async (values, btnRef) => {
     const unique_key = values.uniqueKey;
     try {
-      startLoading(sendTokenBtnRef.value);
-      sendTokenBtnRef.value.$el?.classList.add('spinner-left');
+      startLoading(btnRef);
       const response = await post(authApi.SENDTOKEN, { unique_key });
-      if (response.status) {
-        endLoading(sendTokenBtnRef.value);
-        sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
+      if (response.status === true) {
+        endLoading(btnRef);
         toastSuccessMessage(response);
         if (values.retrivePass) {
           goToCard('retrive_card', unique_key);
@@ -92,8 +75,7 @@ export const useAuthManagment = (
           goToCard('otpCard', unique_key);
         }
       } else {
-        endLoading(sendTokenBtnRef.value);
-        sendTokenBtnRef.value.$el?.classList.remove('spinner-left');
+        endLoading(btnRef);
         toastErrorMessages(response);
       }
       return response;
@@ -102,7 +84,7 @@ export const useAuthManagment = (
     }
   };
   return {
-    handleSubmitWithData: handleSubmitWithData,
+    handleSubmitWithData,
     sendToken,
     goToCard,
     authRequest,

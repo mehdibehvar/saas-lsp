@@ -29,6 +29,9 @@ use Prettus\Repository\Eloquent\BaseRepository as BaseRepo;
 use Prettus\Repository\Exceptions\RepositoryException;
 use Spatie\QueryBuilder\QueryBuilder;
 
+/**
+ * @property Builder $model
+*/
 abstract class BaseRepository extends BaseRepo
 {
     private array $filters = [];
@@ -194,7 +197,7 @@ abstract class BaseRepository extends BaseRepo
         return $this;
     }
 
-    public function chunk(int $limit, callable $callback)
+    public function chunkById(int $limit, callable $callback)
     {
         $this->applyCriteria();
         $this->applyScope();
@@ -203,7 +206,7 @@ abstract class BaseRepository extends BaseRepo
             return $callback($this->parserResult($results), $page);
         }, $this);
 
-        return $this->model->chunk($limit, $presenterFunction);
+        return $this->model->chunkById($limit, $presenterFunction);
     }
 
     public function getQuery(): string

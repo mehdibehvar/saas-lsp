@@ -26,7 +26,7 @@
         @elseif($topic['lastReplier'] != null)
             <span class="subtitle d-none d-lg-flex" title="آخرین پاسخ توسط {{ $topic['lastReplier']?->full_name }}">
             آخرین پاسخ توسط {{ $topic['lastReplier']?->full_name }}
-                <img class="avatar sm left" src="{{ $topic['lastReplier']->avatar_image_url }}" title="{{ $topic['lastReplier']?->full_name }}">
+                <img class="avatar sm left" src="{{ $topic['lastReplier']->avatar_image['url'] ?? '' }}" title="{{ $topic['lastReplier']?->full_name }}">
         </span>
 
 

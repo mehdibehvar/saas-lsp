@@ -3,7 +3,7 @@
         <div class="content">
             <div class="scrollable">
                 <div class="list-col sm d-flex" style="max-width:60px">
-                    <img src="{{ get_media_url($bannerContent->image) }}" style="max-height:150px">
+                    <img src="{{ $bannerContent->image['url'] ?? '' }}" style="max-height:150px">
                 </div>
                 <div class="list-col md d-flex">
                     <div class="title fw-700">

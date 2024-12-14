@@ -92,7 +92,7 @@
 
                         <div class="col-xl-6">
                             <div class="input">
-                                <input type="text" name="title" value="{{ get_media_title($product->banner) }}">
+                                <input type="text" name="title" value="{{ $product->banner['title'] ?? '' }}">
                                 <label>عنوان</label>
                             </div>
                         </div>
@@ -110,9 +110,9 @@
                         </div>
 
                         <div class="col-md-1">
-                            @if(!empty($product->banner))
+                            @if(isset($product->banner['url']))
                                 <a class="btn-success w-100 sm" target="_blank"
-                                   href="{{ get_media_url($product->banner) }}">دانلود</a>
+                                   href="{{ $product->banner['url'] }}">دانلود</a>
                             @else
                                 <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
                                 </button>
@@ -120,7 +120,7 @@
                         </div>
                         <div id="banner-container">
                             <img class="mt-3 radius-3" height="100"
-                                 src="{{ get_media_url($product->banner) }}" alt="">
+                                 src="{{ $product->banner['url'] }}" alt="">
                         </div>
                     </div>
 
@@ -149,7 +149,7 @@
 
                         <div class="col-xl-6">
                             <div class="input">
-                                <input type="text" name="title" value="{{ get_media_title($product->intro_video) }}">
+                                <input type="text" name="title" value="{{ $product->intro_video['title'] ?? '' }}">
                                 <label>عنوان</label>
                             </div>
                         </div>
@@ -167,18 +167,18 @@
                         </div>
 
                         <div class="col-md-1">
-                            @if(get_media_url($product->intro_video) !== '')
+                            @if(isset($product->intro_video['url']))
                                 <a class="btn-success w-100 sm" target="_blank"
-                                   href="{{ get_media_url($product->intro_video) }}">دانلود</a>
+                                   href="{{ $product->intro_video['url'] }}">دانلود</a>
                             @else
                                 <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
                                 </button>
                             @endif
                         </div>
-                        @if(get_media_url($product->intro_video) !== '')
+                        @if(isset($product->intro_video['url']))
                             <div>
                                 <video controls class="img-fluid" width="400px"
-                                       src="{{ get_media_url($product?->intro_video) }}" type="video/mp4"></video>
+                                       src="{{ $product?->intro_video['url'] }}" type="video/mp4"></video>
                             </div>
                         @endif
                     </div>
@@ -210,7 +210,7 @@
                         <div class="col-xl-6">
                             <div class="input">
                                 <input type="text" name="title"
-                                       value="{{ get_media_title($product->catalogue) }}">
+                                       value="{{ $product->catalogue['title'] ?? '' }}">
                                 <label>عنوان</label>
                             </div>
                         </div>
@@ -229,9 +229,9 @@
                         </div>
 
                         <div class="col-md-1">
-                            @if(get_media_url($product->catalogue) !== '')
+                            @if(isset($product->catalogue['url']))
                                 <a class="btn-success w-100 sm" target="_blank"
-                                   href="{{ get_media_url($product->catalogue) }}">دانلود</a>
+                                   href="{{ $product->catalogue['url'] }}">دانلود</a>
                             @else
                                 <button type="button" class="btn btn-secondary w-100 sm" disabled>دانلود
                                 </button>

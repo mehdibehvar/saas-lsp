@@ -275,4 +275,9 @@ trait InteractsWithCoreMedia
     {
         return null;
     }
+
+    public function getMediaDefaultReplacements(): array
+    {
+        return [];
+    }
 }

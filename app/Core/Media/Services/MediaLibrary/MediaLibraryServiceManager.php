@@ -27,6 +27,8 @@ use App\Core\Media\DTOs\ClearMediaCollectionDTO;
 use App\Core\Media\DTOs\CopyMediaToModelDTO;
 use App\Core\Media\DTOs\LoadAllMediaDTO;
 use App\Core\Media\DTOs\LoadMediaCollectionDTO;
+use App\Core\Media\DTOs\MediaValueObjectCollectionResponseDTO;
+use App\Core\Media\DTOs\MediaValueObjectResponseDTO;
 use App\Core\Media\DTOs\MoveMediaToModelDTO;
 use App\Core\Media\DTOs\StoreMediaDTO;
 use App\Core\Media\DTOs\StoreMediaForFileModelDTO;
@@ -44,12 +46,9 @@ use App\Core\Media\Jobs\UploadToStreamServiceJob;
 use App\Core\Media\Repositories\FileModelRepository;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Core\Media\Utilities\MediaFile;
+use App\Core\Media\Utilities\MediaObjectGenerator;
 use App\Core\Media\Utilities\MediaTimeLogger;
 use App\Core\Media\Utilities\MimeTypeManager;
-use App\Core\Media\ValueObjects\Contracts\MediaCollectionValueObjectContract;
-use App\Core\Media\ValueObjects\Contracts\MediaValueObjectContract;
-use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryCollectionValueObject;
-use App\Core\Media\ValueObjects\MediaLibrary\MediaLibraryValueObject;
 use App\Services\EntitiesMapService;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
@@ -81,7 +80,7 @@ class MediaLibraryServiceManager implements MediaService
      * @throws ValidationException
      * @throws \Exception
      */
-    public function store(StoreMediaDTO $DTO): MediaValueObjectContract
+    public function store(StoreMediaDTO $DTO): MediaValueObjectResponseDTO
     {
         $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor);
         $this->mediaTimeLoggerService = MediaTimeLogger::getInstance();
@@ -138,7 +137,7 @@ class MediaLibraryServiceManager implements MediaService
      * @throws ValidationException
      * @throws \Exception
      */
-    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectContract
+    public function storeFromUrl(StoreMediaFromUrlDTO $DTO): MediaValueObjectResponseDTO
     {
         $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
         if ($this->attachmentIsTransferred($realModel, $DTO->getAttachmentId(), $DTO->getCollectionName())) {
@@ -191,7 +190,7 @@ class MediaLibraryServiceManager implements MediaService
      * @throws ValidationException
      * @throws \Exception
      */
-    public function storeMultipleFromUrl(StoreMultipleMediaFromUrlDTO $DTO): MediaCollectionValueObjectContract
+    public function storeMultipleFromUrl(StoreMultipleMediaFromUrlDTO $DTO): MediaValueObjectCollectionResponseDTO
     {
         $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Editor, false);
 
@@ -241,7 +240,7 @@ class MediaLibraryServiceManager implements MediaService
      *
      * @throws ValidationException
      */
-    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaValueObjectContract
+    public function storeForFileModel(StoreMediaForFileModelDTO $DTO): MediaValueObjectResponseDTO
     {
         $media = DB::transaction(function () use ($DTO) {
 
@@ -279,7 +278,7 @@ class MediaLibraryServiceManager implements MediaService
      *
      * @throws ValidationException
      */
-    public function storeMultipleForFileModel(StoreMultipleMediaForFileModelDTO $DTO): ?MediaCollectionValueObjectContract
+    public function storeMultipleForFileModel(StoreMultipleMediaForFileModelDTO $DTO): ?MediaValueObjectCollectionResponseDTO
     {
         $fileModel = DB::transaction(function () use ($DTO) {
 
@@ -315,7 +314,7 @@ class MediaLibraryServiceManager implements MediaService
      *
      * @throws \Exception
      */
-    public function assignToModel(AssignMediaToModelDTO $DTO): MediaCollectionValueObjectContract
+    public function assignToModel(AssignMediaToModelDTO $DTO): MediaValueObjectCollectionResponseDTO
     {
         $this->validateCollectionName($DTO->getCollectionName());
         $fileModel = $this->getFileModel($DTO->getUniqueId());
@@ -342,7 +341,7 @@ class MediaLibraryServiceManager implements MediaService
      *
      * @throws \Exception
      */
-    public function moveToModel(MoveMediaToModelDTO $DTO): MediaCollectionValueObjectContract
+    public function moveToModel(MoveMediaToModelDTO $DTO): MediaValueObjectCollectionResponseDTO
     {
         DB::transaction(function () use ($DTO) {
             $this->validateCollectionName($DTO->getCollectionName());
@@ -368,23 +367,23 @@ class MediaLibraryServiceManager implements MediaService
     /**
      * Load media collection from entity model.
      */
-    public function loadMediaCollection(LoadMediaCollectionDTO $DTO): MediaCollectionValueObjectContract
+    public function loadMediaCollection(LoadMediaCollectionDTO $DTO): MediaValueObjectCollectionResponseDTO
     {
         $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Reader, $DTO->getCheckAccess());
         $mediaCollection = $realModel->getMedia($DTO->getCollectionName() ?? '*');
 
-        return new MediaLibraryCollectionValueObject($mediaCollection);
+        return MediaObjectGenerator::handleMediaCollection($mediaCollection);
     }
 
     /**
      * Load all media from entity model.
      */
-    public function loadAllMedia(LoadAllMediaDTO $DTO): MediaCollectionValueObjectContract
+    public function loadAllMedia(LoadAllMediaDTO $DTO): MediaValueObjectCollectionResponseDTO
     {
         $realModel = $this->getRealModel($DTO->getEntityType(), $DTO->getEntityId(), RoleLevel::Reader);
-        $mediaCollections = $realModel->getMedia('*');
+        $mediaCollection = $realModel->getMedia('*');
 
-        return new MediaLibraryCollectionValueObject($mediaCollections);
+        return MediaObjectGenerator::handleMediaCollection($mediaCollection);
     }
 
     /**
@@ -438,15 +437,15 @@ class MediaLibraryServiceManager implements MediaService
     /**
      * Show media by id.
      */
-    public function show(string $uuid): MediaValueObjectContract
+    public function show(string $uuid): MediaValueObjectResponseDTO
     {
-        return new MediaLibraryValueObject($this->getMediaByUUID($uuid));
+        return MediaObjectGenerator::handleMedia($this->getMediaByUUID($uuid));
     }
 
     /**
      * Show media by id.
      */
-    public function showByUniqueId(string $uniqueId): ?MediaValueObjectContract
+    public function showByUniqueId(string $uniqueId): ?MediaValueObjectResponseDTO
     {
         $file = File::query()->where('unique_id', $uniqueId)->first();
         if (!$file) {
@@ -455,13 +454,13 @@ class MediaLibraryServiceManager implements MediaService
         if (!($media = $file->media->firstOrFail())) {
             return null;
         }
-        return new MediaLibraryValueObject($media);
+        return MediaObjectGenerator::handleMedia($media);
     }
 
     /**
      * Update only title and status of media.
      */
-    public function update(UpdateMediaDTO $DTO): MediaValueObjectContract
+    public function update(UpdateMediaDTO $DTO): MediaValueObjectResponseDTO
     {
         $media = $this->getMediaByUUID($DTO->getUuid());
 
@@ -471,7 +470,7 @@ class MediaLibraryServiceManager implements MediaService
             'key_name' => $DTO->getKeyName()
         ]);
 
-        return new MediaLibraryValueObject($media);
+        return $this->show($media->uuid);
     }
 
     private function addFileToModel(AddFileToModelDTO $DTO): ?MediaEntityContract
@@ -650,7 +649,7 @@ class MediaLibraryServiceManager implements MediaService
     {
         $allowedFileSize = MimeTypeManager::getMediaCollectionFileSize(MediaCollectionEnum::from($collectionName));
         if (!is_null($allowedFileSize) && $file->getSize() > $allowedFileSize) {
-            $humanReadableFileSize = humanReadableFileSize($allowedFileSize);
+            $humanReadableFileSize = file_size_human_readable($allowedFileSize);
             throw ValidationException::withMessages([
                 'file' => sprintf('حجم فایل بیشتر از حد مجاز (%s) است.', $humanReadableFileSize),
             ]);

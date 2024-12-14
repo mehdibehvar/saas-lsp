@@ -14,17 +14,17 @@
                 <div class="header justify-content-center mb-auto">آیکون تک‌رنگ</div>
                 <div class="px-0">
                     <div class="row">
-                        @if(get_media_url($course->icon_single_color) !== '')
+                        @if(isset($course->icon_single_color['url']))
                             <div class="col-12 padding-bottom">
                                 <div class="row justify-content-center">
                                     <div class="col-lg-6">
-                                        <img class="w-100" src="{{ get_media_url($course->icon_single_color) }}" alt="">
+                                        <img class="w-100" src="{{ $course->icon_single_color['url'] }}" alt="">
                                     </div>
                                 </div>
                             </div>
                             <div class="col">
                                 <a class="btn sm w-100" target="_blank"
-                                   href="{{ get_media_url($course->icon_single_color) }}">دانلود</a>
+                                   href="{{ $course->icon_single_color['url'] }}">دانلود</a>
                             </div>
                         @else
                             <div class="col-12 text-center">
@@ -49,17 +49,17 @@
                 <div class="px-0">
                     <div class="row">
 {{--                        @if(isset($course->payload['icon_multi_color']) && $course->payload['icon_multi_color'])--}}
-                        @if(get_media_url($course->icon_multi_color) !== '')
+                        @if(isset($course->icon_multi_color['url']))
                             <div class="col-12 padding-bottom">
                                 <div class="row justify-content-center">
                                     <div class="col-lg-6">
-                                        <img class="w-100" src="{{ get_media_url($course->icon_multi_color) }}" alt="">
+                                        <img class="w-100" src="{{ $course->icon_multi_color['url'] }}" alt="">
                                     </div>
                                 </div>
                             </div>
                             <div class="col">
                                 <a class="btn sm w-100" target="_blank"
-                                   href="{{ get_media_url($course->icon_multi_color) }}">دانلود</a>
+                                   href="{{ $course->icon_multi_color['url'] }}">دانلود</a>
                             </div>
                         @else
                             <div class="col-12 text-center">

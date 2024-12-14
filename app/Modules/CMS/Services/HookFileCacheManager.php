@@ -88,7 +88,7 @@ class HookFileCacheManager
         $this->makeCacheDirectory();
         $guzzleClient = new Client();
 
-        $response = $guzzleClient->get(get_media_url($this->hook->file), [
+        $response = $guzzleClient->get($this->hook->file['url'], [
             'sink' => $this->fullPath(),
         ]);
 

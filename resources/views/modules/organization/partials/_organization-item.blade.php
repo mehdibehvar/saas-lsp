@@ -2,7 +2,7 @@
 <div class="list-row">
     <div class="content">
         <div class="scrollable">
-            <img src="{{ get_media_url($organization->logo) }}" alt="{{ $organization->name_fa }}">
+            <img src="{{ $organization->logo['url'] ?? '' }}" alt="{{ $organization->name_fa }}">
             <div class="list-col full">
                 <span class="title md">{{ $organization->name_fa }}</span>
                 <small class="subtitle">{{ $organization->name_en }}</small>
