@@ -27,7 +27,7 @@ enum FollowupType: string
     case TaskChanges = 'task_changes';
     case Dispatch    = 'dispatch';
 
-    public function toPersian()
+    public function toPersian(): string
     {
         return match ($this) {
             self::Followup    => 'پیگیری',
@@ -40,7 +40,7 @@ enum FollowupType: string
         };
     }
 
-    public function toClass()
+    public function toClass(): string
     {
         return match ($this) {
             self::Followup    => 'si-call-calling-r',
@@ -53,22 +53,32 @@ enum FollowupType: string
         };
     }
 
-    public function isNotice()
+    public function isFollowup(): bool
     {
-        return self::Notice === $this;
+        return self::Followup === $this;
     }
 
-    public function isTaskChanges()
-    {
-        return self::TaskChanges === $this;
-    }
-
-    public function isRefer()
+    public function isRefer(): bool
     {
         return self::Refer === $this;
     }
 
-    public function isAutoAction()
+    public function isCoupon(): bool
+    {
+        return self::Coupon === $this;
+    }
+
+    public function isNotice(): bool
+    {
+        return self::Notice === $this;
+    }
+
+    public function isTaskChanges(): bool
+    {
+        return self::TaskChanges === $this;
+    }
+
+    public function isAutoAction(): bool
     {
         return self::AutoAction === $this;
     }

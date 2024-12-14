@@ -53,6 +53,8 @@ class TaskImporter
         $now              = now();
         $createdTaskIds   = [];
 
+        $this->response->createdBy = $this->importerDTO->currentUser;
+
         foreach ($this->importerDTO->records as $key => $record) {
             $record['last_followup_date'] = $now->toDateTimeString();
             $record['next_followup_date'] = $now->toDateTimeString();

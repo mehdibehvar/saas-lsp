@@ -18,11 +18,32 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Events;
 
 use App\Core\BPMS\Services\TaskImporter\TaskImporterResponse;
+use App\Core\General\Contracts\Events\BroadcastEvent;
+use App\Core\General\Enums\EventType;
 
-class TasksImported
+class TasksImported implements BroadcastEvent
 {
     public function __construct(
         public readonly TaskImporterResponse $importerResponse,
     ) {
+    }
+
+    public static function entityVarName(): string
+    {
+        return 'task';
+    }
+
+    public function eventType(): EventType
+    {
+        return EventType::IMPORT;
+    }
+
+    public function broadcastData(): array
+    {
+        return [
+            'count' => $this->importerResponse->storedCount,
+            'callCenterName' => $this->importerResponse->createdBy->full_name,
+            'date' => now(),
+        ];
     }
 }
