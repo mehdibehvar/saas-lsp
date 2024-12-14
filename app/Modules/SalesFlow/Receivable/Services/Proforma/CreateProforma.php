@@ -63,7 +63,7 @@ class CreateProforma
 
         $this->itemsAddToCart($items, $proforma);
         $coupon = $this->createCoupon($proforma, $data->discountPercentage);
-        $payments = $this->registerInstallments($proforma, $data);
+        $payments = $this->registerPayments($data, $proforma);
         $proforma->refresh();
 
         return $proforma;
@@ -103,9 +103,6 @@ class CreateProforma
     private function registerInstallments(Cart $proforma, ProformaDTO $data): Collection
     {
         $payments = collect();
-        if (empty($data->installments)) {
-            return $payments;
-        }
         $installmentsAmount = array_sum(
             array_column($data->installments, 'amount')
         );
@@ -225,5 +222,23 @@ class CreateProforma
                 throw ProformaException::userHaveAlreadyEnrolled($item['entity']);
             }
         }
+    }
+
+    /**
+     * @throws ProformaException
+     */
+    private function registerPayments(ProformaDTO $data, Cart $proforma): Collection
+    {
+        if ($data->isInstallment && ! empty($data->installments)) {
+            return $this->registerInstallments($proforma, $data);
+        }
+
+        return collect($this->registerCashPayment());
+    }
+
+    private function registerCashPayment(): Payment
+    {
+        // TODO: cash -> create one payment.
+        return new Payment();
     }
 }

@@ -80,6 +80,7 @@ final class InvoiceShowApiTest extends ReceivableTestBase
             [
                 'id'       => $cart->id,
                 'includes' => implode(',', ['items', 'items.entity']),
+                'withCount' => implode(',', ['items', 'payments']),
             ]
         );
     }
