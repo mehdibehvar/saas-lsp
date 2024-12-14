@@ -17,8 +17,10 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin;
 
+use App\Core\User\DTOs\UserDTO;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
+use App\Core\User\Services\CreateUser;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
@@ -59,10 +61,17 @@ class ProformaController extends BaseAdminAPIController
         CreateProforma       $createProforma
     ): JsonResponse {
         $creator = Auth::user();
+        $mobile = $request->get('mobile');
         /** @var null|User $user */
         $user = resolve(UserRepository::class)
-            ->findByMobile($request->get('mobile'))
+            ->findByMobile($mobile)
         ;
+
+        if (empty($user)) {
+            $user = (new CreateUser())->execute(
+                new UserDTO($mobile, true)
+            );
+        }
 
         try {
             $proformaData = ProformaMapper::requestMap($request, $creator, $user);

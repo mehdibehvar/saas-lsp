@@ -25,13 +25,15 @@ class ProformaStoreRequest extends BaseRequest
             'installments.*.step' => 'numeric',
             'installments.*.due_date' => 'string|date',
             'installments.*.amount' => 'numeric',
+            'is_sure' => 'required|boolean|in:1',
         ];
     }
 
     public function messages(): array
     {
         return [
-
+            'isSure.required' => 'آیا از صدور پیش فاکتور اطمینان دارید؟',
+            'isSure.in' => 'آیا از صدور پیش فاکتور اطمینان دارید؟',
         ];
     }
 
