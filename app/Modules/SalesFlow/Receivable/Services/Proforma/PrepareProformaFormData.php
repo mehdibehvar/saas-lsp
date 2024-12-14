@@ -68,9 +68,10 @@ class PrepareProformaFormData
                 $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
             })
             ->get()
-            ->each(function ($task) use ($products) {
+            ->each(function ($task) use ($products): void {
                 $this->addItem($products, $task->entity);
-            });
+            })
+        ;
 
         return $this->buildResponse($user, $products);
     }
@@ -122,7 +123,7 @@ class PrepareProformaFormData
 
     private function addItem(Collection $products, BaseModelContract $entity): void
     {
-        if (! $entity instanceof Product) {
+        if (!$entity instanceof Product) {
             return;
         }
 

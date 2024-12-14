@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Receivable\Tests\Feature;
 
 use App\Core\User\Entities\User;
@@ -19,23 +34,23 @@ class ReceivableTestBase extends APITestBase
     use WithFaker;
 
     protected function provideCart(
-        User    $user,
-        int     $itemsCount = 1,
-        ?int    $price = null,
-        ?bool   $isInstallment = null,
-        ?int    $installmentCount = null,
+        User $user,
+        int $itemsCount = 1,
+        ?int $price = null,
+        ?bool $isInstallment = null,
+        ?int $installmentCount = null,
         ?Carbon $expiresAt = null,
     ): ?Cart {
-        if ($itemsCount === 0) {
+        if (0 === $itemsCount) {
             return null;
         }
 
-        $price = $price ?? $this->faker->numberBetween(100000, 99999999);
-        $expiresAt = $expiresAt ?? $this->faker->dateTime;
+        $price     ??= $this->faker->numberBetween(100000, 99999999);
+        $expiresAt ??= $this->faker->dateTime;
         $cart = $this->createCart($user, $expiresAt, $isInstallment);
 
         $priceItem = $price / $itemsCount;
-        $products = $this->createProducts($priceItem, $itemsCount);
+        $products  = $this->createProducts($priceItem, $itemsCount);
         foreach ($products as $product) {
             $this->createCartItem($product, $cart, $priceItem);
         }
@@ -53,8 +68,8 @@ class ReceivableTestBase extends APITestBase
             ->state(
                 [
                     'is_installment' => true,
-                    'cart_id' => $cart->id,
-                    'amount' => ($cart->final_price / ($installmentCount ?? 1)),
+                    'cart_id'        => $cart->id,
+                    'amount'         => ($cart->final_price / ($installmentCount ?? 1)),
                 ]
             )
             ->count($installmentCount)
@@ -67,21 +82,22 @@ class ReceivableTestBase extends APITestBase
         return CartItem::factory()
             ->state(
                 [
-                    'coupon_id' => null,
+                    'coupon_id'   => null,
                     'entity_type' => $product->getMorphClass(),
-                    'entity_id' => $product->id,
-                    'cart_id' => $cart->id,
-                    'price' => $price,
+                    'entity_id'   => $product->id,
+                    'cart_id'     => $cart->id,
+                    'price'       => $price,
                 ]
             )
             ->realPrice()
-            ->create();
+            ->create()
+        ;
     }
 
-    protected function createProducts(float $priceItem, int $itemsCount): Product|Collection
+    protected function createProducts(float $priceItem, int $itemsCount): Collection|Product
     {
         return Product::factory()
-            ->state(fn(array $attributes) => [
+            ->state(fn (array $attributes) => [
                 'price' => $priceItem,
             ])
             ->count($itemsCount)
@@ -95,7 +111,7 @@ class ReceivableTestBase extends APITestBase
         foreach ($productData as $product) {
             $products->push(
                 Product::factory()
-                    ->state(fn(array $attributes) => [
+                    ->state(fn (array $attributes) => [
                         'price' => $product['price'],
                     ])
                     ->create()
@@ -105,19 +121,18 @@ class ReceivableTestBase extends APITestBase
         return $products;
     }
 
-    protected function createCart(User $user, \DateTime|Carbon $expiresAt, ?bool $isInstallment)
+    protected function createCart(User $user, Carbon|\DateTime $expiresAt, ?bool $isInstallment)
     {
         return Cart::factory()
-            ->state(fn(array $attributes) => [
-                'user_id' => $user->id,
-                'coupon_id' => null,
-                'expires_at' => $expiresAt,
+            ->state(fn (array $attributes) => [
+                'user_id'        => $user->id,
+                'coupon_id'      => null,
+                'expires_at'     => $expiresAt,
                 'is_installment' => $isInstallment ?? random_int(0, 1),
-                'type' => Arr::random([CartType::PROFORMA, CartType::INVOICE]),
+                'type'           => Arr::random([CartType::PROFORMA, CartType::INVOICE]),
             ])
             ->pending()
             ->forCreator()
-            ->create()
-        ;
+            ->create();
     }
 }

@@ -30,13 +30,13 @@ Route::prefix('proforma')
         Route::post('store', [ProformaController::class, 'store'])
             ->name('store')
         ;
-    });
+    })
+;
 
 Route::prefix('invoice')
     ->name('invoice.')
     ->middleware('auth:api')
     ->group(static function (): void {
         Route::get('index', [InvoiceController::class, 'index'])
-            ->name('index')
-        ;
+            ->name('index');
     });

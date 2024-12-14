@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
@@ -10,6 +25,7 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
+use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Services\CreateCartItem;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -27,7 +43,7 @@ class CreateProforma
     }
 
     /**
-     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
+     * @throws CouponApplierException
      * @throws ProformaException
      */
     public function execute(ProformaDTO $data): Cart
@@ -40,7 +56,7 @@ class CreateProforma
         }
 
         $coupon = $this->createCoupon($data);
-        if(null !== $coupon) {
+        if (null !== $coupon) {
             (new CouponApplier($proforma, $coupon->label, $data->user))->apply();
         }
 
@@ -111,11 +127,11 @@ class CreateProforma
             $payment->cart()->associate($proforma);
             $payment->gateway()->associate($this->getDefaultGateway());
             $payment->amount = $installmentData['amount'];
-            $payment->ip = 'None';
+            $payment->ip     = 'None';
             // TODO: redirect user to proforma page in client
-            $payment->redirect_url = client_url('payment/###payment_id###');
+            $payment->redirect_url   = client_url('payment/###payment_id###');
             $payment->is_installment = true;
-            $payment->due_date = $installmentData['due_date'];
+            $payment->due_date       = $installmentData['due_date'];
             $payment->save();
             $payments->push($payment);
         }

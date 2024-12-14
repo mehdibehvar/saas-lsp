@@ -25,7 +25,7 @@ use Illuminate\Support\Collection;
 class CouponEntitiesDTO
 {
     public function __construct(
-        private readonly int   $couponId,
+        private readonly int $couponId,
         private readonly array $applicableUsers,
         private readonly array $applicableEntities,
     ) {

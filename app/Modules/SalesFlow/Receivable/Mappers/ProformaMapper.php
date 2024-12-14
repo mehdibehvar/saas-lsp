@@ -1,5 +1,20 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\SalesFlow\Receivable\Mappers;
 
 use App\Core\User\Entities\User;
@@ -21,7 +36,7 @@ class ProformaMapper
             creator: $creator,
             user: $user,
             items: $request->get('entities'),
-            isInstallment: $request->get('is_installment'),
+            isInstallment: (bool) $request->get('is_installment'),
             expiresAt: Carbon::parse($request->get('expires_at')),
             totalPrice: $request->get('total_price'),
             finalPrice: $request->get('final_price'),
@@ -35,10 +50,10 @@ class ProformaMapper
     {
         $cart->creator()->associate($data->creator);
         $cart->user()->associate($data->user);
-        $cart->type = CartType::PROFORMA;
-        $cart->status = CartStatus::DRAFT;
-        $cart->ip = $data->userIp;
-        $cart->expires_at = $data->expiresAt;
+        $cart->type           = CartType::PROFORMA;
+        $cart->status         = CartStatus::DRAFT;
+        $cart->ip             = $data->userIp;
+        $cart->expires_at     = $data->expiresAt;
         $cart->is_installment = $data->isInstallment;
 
         return $cart;

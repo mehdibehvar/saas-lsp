@@ -71,11 +71,11 @@ class Cart extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'status'        => CartStatus::class,
-        'type'          => CartType::class,
-        'source_device' => CartSourceDevice::class,
-        'hidden'        => 'boolean',
-        'is_installment'=> 'boolean',
+        'status'         => CartStatus::class,
+        'type'           => CartType::class,
+        'source_device'  => CartSourceDevice::class,
+        'hidden'         => 'boolean',
+        'is_installment' => 'boolean',
     ];
 
     protected $dates = ['expires_at'];

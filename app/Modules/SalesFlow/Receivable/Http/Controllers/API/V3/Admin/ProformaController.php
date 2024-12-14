@@ -58,10 +58,11 @@ class ProformaController extends BaseAdminAPIController
 
     public function store(
         ProformaStoreRequest $request,
-        CreateProforma       $createProforma
+        CreateProforma $createProforma
     ): JsonResponse {
         $creator = Auth::user();
-        $mobile = $request->get('mobile');
+        $mobile  = $request->get('mobile');
+
         /** @var null|User $user */
         $user = resolve(UserRepository::class)
             ->findByMobile($mobile)
@@ -75,10 +76,10 @@ class ProformaController extends BaseAdminAPIController
 
         try {
             $proformaData = ProformaMapper::requestMap($request, $creator, $user);
-            $proforma = $createProforma->execute($proformaData);
+            $proforma     = $createProforma->execute($proformaData);
             $proforma->loadCount(['payments']);
             $proforma->load(['items', 'user', 'payments']);
-            unset($proforma->creator);
+            $proforma->creator = null;
         } catch (ProformaException $exception) {
             return $this->response->failed($exception->getMessage());
         } catch (\Throwable $exception) {
