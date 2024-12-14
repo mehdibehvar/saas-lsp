@@ -89,7 +89,7 @@ class ThemeController
             name_en: $data['name_en'],
             name_fa: $data['name_fa'],
             variables: $variables,
-            is_active: false,
+            is_active: $theme->is_active,
             version: $theme->exists ? ++$theme->version : 1,
             rendered_css: ThemeVars::render($variables)
         );
