@@ -14,6 +14,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\WorkflowType;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 
 class CrmTimelineWidget extends BaseWidget implements WidgetTabable
 {
@@ -79,7 +80,7 @@ class CrmTimelineWidget extends BaseWidget implements WidgetTabable
             ->with([
                 'creator' => fn ($query) => $query->withTrashed(),
             ])
-            ->groupBy('source_id')
+            ->groupBy('created_by', DB::raw('DATE_FORMAT(created_at, "%Y%m%d%H%i")'))
             ->get();
 
         foreach ($tasks as $task) {
