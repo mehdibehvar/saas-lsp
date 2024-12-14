@@ -1,12 +1,11 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
+import { onMounted, ref } from "vue";
 import { salesflowApi } from "../../../../assets/js/app/utilities/apiPath";
 import { get, post } from "../../../../assets/js/app/utilities/httpClient/httpClient";
 import { formatNumberWithCommas, useInvoice } from "./useInvoice";
 import Installment from "./Installment.vue";
 import Proforma from "./Proforma.vue";
 import Loading from 'vue-loading-overlay';
-import { initDatepicker } from '../../../../assets/js/plugins/datepicker/datepicker';
 import { toastErrorMessages } from "../../../../assets/js/app/utilities/v3-errorHandler";
 import DatePicker from 'vue3-persian-datetime-picker';
 
@@ -79,10 +78,6 @@ onMounted(async () => {
     }
   } catch (error) {
     console.error("Error fetching invoicesData:", error);
-  } finally {
-    setTimeout(() => {
-      initDatepicker();
-    }, 1000);
   }
 });
 onMounted(async () => {
@@ -167,11 +162,11 @@ async function handleSubmit() {
         </thead>
         <thead>
           <tr>
-            <td>ردیف</td>
+            <td class="row-num">ردیف</td>
             <td>محصول</td>
             <td>تعداد</td>
             <td style="min-width:160px">قیمت واحد (تومان)</td>
-            <td>ارزش افزوده</td>
+            <td style="min-width:100px">ارزش افزوده</td>
             <td style="min-width:100px">مبلغ کل</td>
           </tr>
         </thead>
@@ -190,7 +185,7 @@ async function handleSubmit() {
 
             </td>
             <td> <input disabled v-model.number="row.quantity" @input="updateTotal(row)"
-                class="input text-center w-30 p-0" /></td>
+                class="input text-center p-0" /></td>
             <td>
               <span class="text-primary">{{ formatNumberWithCommas(row.product.price) }}</span>
             </td>
@@ -231,8 +226,6 @@ async function handleSubmit() {
           <tr>
             <td></td>
             <td style="min-width:300px">
-              <!-- <input ref="expiresAtDatepicker" type="text" class=".datepicker datepicker-vue" name="expires_at"
-                placeholder="مهلت پرداخت"> -->
               <div>
                 <date-picker placeholder="مهلت پرداخت" name="expires_at" v-model="expiresAt">
                 </date-picker>
@@ -274,3 +267,8 @@ async function handleSubmit() {
     <Proforma v-else :proformaList="proformaIndex" :expiresAt="expiresAt" />
   </div>
 </template>
+<style >
+.row-num {
+  width: 50px;
+}
+</style>

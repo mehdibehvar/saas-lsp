@@ -94,13 +94,14 @@ watch(() => props.expiresAt, (newValue) => {
                 <thead>
                     <tr>
                         <th>مرحله</th>
+                        <th></th>
                         <th>تاریخ</th>
                         <th>مبلغ</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>1</td>
+                        <td class="row-num">1</td>
                         <td>پرداخت نقدی</td>
                         <td>{{ startDate }} </td>
                         <td>{{ formatNumberWithCommas(totalAmount) }} تومان</td>
