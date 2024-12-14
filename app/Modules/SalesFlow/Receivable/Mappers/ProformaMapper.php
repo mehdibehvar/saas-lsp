@@ -26,7 +26,7 @@ class ProformaMapper
             totalPrice: $request->get('total_price'),
             finalPrice: $request->get('final_price'),
             userIp: 'None',
-            installments: $request->get('installment_data')['installments'] ?? [],
+            installments: $request->get('installments') ?? [],
             discountPercentage: $request->get('discount_percentage'),
         );
     }

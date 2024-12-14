@@ -22,6 +22,7 @@ use App\Core\User\Repositories\UserRepository;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\ProformaFormDataRequest;
 use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\ProformaStoreRequest;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
@@ -66,8 +67,11 @@ class ProformaController extends BaseAdminAPIController
         try {
             $proformaData = ProformaMapper::requestMap($request, $creator, $user);
             $proforma = $createProforma->execute($proformaData);
+            $proforma->loadCount(['payments']);
             $proforma->load(['items', 'user', 'payments']);
             unset($proforma->creator);
+        } catch (ProformaException $exception) {
+            return $this->response->failed($exception->getMessage());
         } catch (\Throwable $exception) {
             Log::error($exception->getMessage(), compact('exception'));
 

@@ -21,11 +21,10 @@ class ProformaStoreRequest extends BaseRequest
             'entities' => 'required|array',
             'entities.*.entity_type' => "string|in:{$productTable}",
             'entities.*.entity_id' => 'numeric|exists:' . $productTable . ',id',
-            'installment_data' => 'nullable|required_if:is_installment,1|array',
-            'installment_data.installments' => 'array',
-            'installment_data.installments.*.step' => 'numeric',
-            'installment_data.installments.*.due_date' => 'string|date',
-            'installment_data.installments.*.amount' => 'numeric',
+            'installments' => 'nullable|required_if:is_installment,1|array',
+            'installments.*.step' => 'numeric',
+            'installments.*.due_date' => 'string|date',
+            'installments.*.amount' => 'numeric',
         ];
     }
 

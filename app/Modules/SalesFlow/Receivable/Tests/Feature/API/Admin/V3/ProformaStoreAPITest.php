@@ -52,23 +52,21 @@ class ProformaStoreAPITest extends ReceivableTestBase
                         ['price' => 100_000],
                     ],
                     'is_installment' => 1,
-                    'installment_data' => [
-                        'installments' => [
-                            [
-                                'step' => 1,
-                                'due_date' => (string) now()->addDays(3),
-                                'amount' => 700_000,
-                            ],
-                            [
-                                'step' => 2,
-                                'due_date' => (string) now()->addMonth()->addDays(3),
-                                'amount' => 500_000,
-                            ],
-                            [
-                                'step' => 3,
-                                'due_date' => (string) now()->addMonths(2)->addDays(3),
-                                'amount' => 500_000,
-                            ],
+                    'installments' => [
+                        [
+                            'step' => 1,
+                            'due_date' => (string) now()->addDays(3),
+                            'amount' => 700_000,
+                        ],
+                        [
+                            'step' => 2,
+                            'due_date' => (string) now()->addMonth()->addDays(3),
+                            'amount' => 500_000,
+                        ],
+                        [
+                            'step' => 3,
+                            'due_date' => (string) now()->addMonths(2)->addDays(3),
+                            'amount' => 500_000,
                         ],
                     ],
                     'total_price' => 3_400_000,
@@ -86,33 +84,31 @@ class ProformaStoreAPITest extends ReceivableTestBase
                         ['price' => 45_000_000],
                     ],
                     'is_installment' => 1,
-                    'installment_data' => [
-                        'installments' => [
-                            [
-                                'step' => 1,
-                                'due_date' => (string) now()->addDays(3),
-                                'amount' => 3_050_000,
-                            ],
-                            [
-                                'step' => 2,
-                                'due_date' => (string) now()->addMonth()->addDays(3),
-                                'amount' => 2_800_000,
-                            ],
-                            [
-                                'step' => 3,
-                                'due_date' => (string) now()->addMonths(2)->addDays(3),
-                                'amount' => 2_000_000,
-                            ],
-                            [
-                                'step' => 4,
-                                'due_date' => (string) now()->addMonths(2)->addDays(3),
-                                'amount' => 3_555_000,
-                            ],
-                            [
-                                'step' => 5,
-                                'due_date' => (string) now()->addMonths(2)->addDays(3),
-                                'amount' => 2_800_000,
-                            ],
+                    'installments' => [
+                        [
+                            'step' => 1,
+                            'due_date' => (string) now()->addDays(3),
+                            'amount' => 3_050_000,
+                        ],
+                        [
+                            'step' => 2,
+                            'due_date' => (string) now()->addMonth()->addDays(3),
+                            'amount' => 2_800_000,
+                        ],
+                        [
+                            'step' => 3,
+                            'due_date' => (string) now()->addMonths(2)->addDays(3),
+                            'amount' => 2_000_000,
+                        ],
+                        [
+                            'step' => 4,
+                            'due_date' => (string) now()->addMonths(3)->addDays(3),
+                            'amount' => 3_555_000,
+                        ],
+                        [
+                            'step' => 5,
+                            'due_date' => (string) now()->addMonths(4)->addDays(3),
+                            'amount' => 2_800_000,
                         ],
                     ],
                     'total_price' => 47_350_000,
@@ -157,8 +153,7 @@ class ProformaStoreAPITest extends ReceivableTestBase
         self::assertEquals($data['expires_at'], $result['expires_at']['main']);
         if ($data['is_installment'] === 1) {
             self::assertNotEmpty($result['payments']);
-            $installments = $data['installment_data']['installments'];
-            self::assertCount(count($installments), $result['payments']);
+            self::assertCount(count($data['installments']), $result['payments']);
             self::assertEquals($data['final_price'], array_sum(array_column($result['payments'], 'amount')));
         }
     }
