@@ -17,6 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
+use App\Core\User\DTOs\UserDTO;
+use App\Core\User\Entities\User;
+use App\Core\User\Repositories\UserRepository;
+use App\Core\User\Services\CreateUser;
+use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
 use App\Modules\SalesFlow\Cart\DTOs\CouponEntitiesDTO;
@@ -25,7 +30,6 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
-use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Services\CreateCartItem;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -43,68 +47,54 @@ class CreateProforma
     }
 
     /**
-     * @throws CouponApplierException
      * @throws ProformaException
+     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
      */
     public function execute(ProformaDTO $data): Cart
     {
-        $proforma = ProformaMapper::entityMap(new Cart(), $data);
+        if ($this->hasDuplicateEntity($data->items)) {
+            throw ProformaException::existsDuplicatedEntity();
+        }
+        $user = $this->getUserByMobile($data->mobile);
+        $items = $this->normalizeItems($data->items);
+        $this->checkHaveAlreadyEnrolled($user, $items);
+        $proforma = ProformaMapper::entityMap(new Cart(), $user, $data);
         $proforma->save();
 
-        foreach ($data->items as $item) {
-            $this->createItem($proforma, $item);
-        }
-
-        $coupon = $this->createCoupon($data);
-        if (null !== $coupon) {
-            (new CouponApplier($proforma, $coupon->label, $data->user))->apply();
-        }
-
-        $proforma->refresh();
+        $this->itemsAddToCart($items, $proforma);
+        $coupon = $this->createCoupon($proforma, $data->discountPercentage);
         $payments = $this->registerInstallments($proforma, $data);
+        $proforma->refresh();
 
         return $proforma;
     }
 
-    private function createCoupon(ProformaDTO $data): ?Coupon
+    /**
+     * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
+     */
+    private function createCoupon(Cart $proforma, ?int $discountPercentage = null): ?Coupon
     {
-        if (null === $data->discountPercentage) {
+        if (null === $discountPercentage) {
             return null;
         }
 
         $couponData = new CouponData(
-            creatorId     : $data->creator->id,
+            creatorId     : $proforma->creator->id,
             label         : Coupon::newLabel(),
             type          : CouponType::PERCENT,
-            value         : $data->discountPercentage,
+            value         : $discountPercentage,
             capacity      : 1,
             availableCount: 1,
         );
 
         $coupon = (new Coupon())->prepareCoupon($couponData);
         $coupon->save();
-        $couponEntitiesData = new CouponEntitiesDTO($coupon->id, [$data->user->id], []);
+        $couponEntitiesData = new CouponEntitiesDTO($coupon->id, [$proforma->user->id], []);
         CouponEntity::sync($coupon, $couponEntitiesData);
 
-        return $coupon;
-    }
+        (new CouponApplier($proforma, $coupon->label, $proforma->user))->apply();
 
-    /**
-     * @throws ProformaException
-     */
-    private function createItem(Cart $cart, array $item): void
-    {
-        $entity = EntitiesMapService::getEntity($item['entity_type'], $item['entity_id']);
-        if (null === $entity) {
-            throw ProformaException::selectedEntityNotFound();
-        }
-        $this->createCartItem->execute(
-            new CartItemDTO(
-                cart    : $cart,
-                entity  : $entity,
-                quantity: $item['quantity'],
-            )
-        );
+        return $coupon;
     }
 
     /**
@@ -119,7 +109,7 @@ class CreateProforma
         $installmentsAmount = array_sum(
             array_column($data->installments, 'amount')
         );
-        if ($proforma->final_price !== $installmentsAmount) {
+        if ((int) $proforma->final_price !== (int) $installmentsAmount) {
             throw ProformaException::totalInstallmentsMismatch();
         }
         foreach ($data->installments as $installmentData) {
@@ -131,7 +121,7 @@ class CreateProforma
             // TODO: redirect user to proforma page in client
             $payment->redirect_url   = client_url('payment/###payment_id###');
             $payment->is_installment = true;
-            $payment->due_date       = $installmentData['due_date'];
+            $payment->due_date       = $installmentData['date'];
             $payment->save();
             $payments->push($payment);
         }
@@ -156,5 +146,84 @@ class CreateProforma
         }
 
         return $defaultGateway;
+    }
+
+    private function getUserByMobile(string $mobile): User
+    {
+        if (! is_valid_mobile($mobile)) {
+            throw ProformaException::invalidMobile();
+        }
+
+        /** @var null|User $user */
+        $user = resolve(UserRepository::class)
+            ->findByMobile($mobile);
+
+        if (empty($user)) {
+            $user = (new CreateUser)->execute(
+                new UserDTO($mobile, true)
+            );
+        }
+
+        return $user;
+    }
+
+    private function hasDuplicateEntity(array $entities): bool
+    {
+        $seen = [];
+
+        foreach ($entities as $entity) {
+            $key = $entity['entity_type'] . '-' . $entity['entity_id'];
+            if (isset($seen[$key])) {
+                return true;
+            }
+            $seen[$key] = true;
+        }
+
+        return false;
+    }
+
+    private function normalizeItems(array $items): array
+    {
+        $data = [];
+        foreach ($items as $item) {
+            $entity = EntitiesMapService::getEntity($item['entity_type'], $item['entity_id']);
+            if (null === $entity) {
+                throw ProformaException::selectedEntityNotFound();
+            }
+            $item['entity'] = $entity;
+            $data[] = $item;
+        }
+
+        return $data;
+    }
+
+    private function itemsAddToCart(array $items, Cart $proforma): Collection
+    {
+        $data = collect();
+        foreach ($items as $item) {
+            $data->push(
+                $this->createCartItem->execute(
+                    new CartItemDTO(
+                        cart    : $proforma,
+                        entity  : $item['entity'],
+                        quantity: $item['quantity'],
+                    )
+                )
+            );
+        }
+
+        return $data;
+    }
+
+    /**
+     * @throws ProformaException
+     */
+    private function checkHaveAlreadyEnrolled(User $user, array $items): void
+    {
+        foreach ($items as $item) {
+            if (Enrollment::haveAlreadyEnrolled($item['entity'], $user)) {
+                throw ProformaException::userHaveAlreadyEnrolled($item['entity']);
+            }
+        }
     }
 }

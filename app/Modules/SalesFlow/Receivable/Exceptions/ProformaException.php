@@ -18,6 +18,9 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Receivable\Exceptions;
 
 use App\Core\General\Contracts\Exceptions\BusinessException;
+use App\Modules\HLMS\Entities\Course as HlmsCourse;
+use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\LMS\Product\Entities\ProductItem;
 
 class ProformaException extends BusinessException
 {
@@ -27,7 +30,13 @@ class ProformaException extends BusinessException
 
     private const SELECTED_ENTITY_NOT_FOUND = 'محصول انتخاب شده یافت نشد';
 
-    private const SELF_INVOICING = 'شما نمی توانید برای خودتان پیش فاکتور صادر کنید.';
+    private const SELF_INVOICING = 'شما نمی توانید برای خودتان پیش فاکتور صادر کنید';
+
+    private const INVALID_MOBILE = 'موبایل وارد شده نامعتبر می باشد';
+
+    private const EXISTS_DUPLICATED_ENTITY = 'لیست محصولات انتخاب شده شامل محصول تکراری می باشد، لطفا محصول تکراری را حذف کنید';
+
+    private const USER_HAVE_ALREADY_ENROLLED = 'کاربر مورد نظر محصول %s رو قبلا خریداری کرده است، شما نمی توانید این محصول را به پیش فاکتور اضافه کنید';
 
     public static function totalInstallmentsMismatch(): self
     {
@@ -47,5 +56,22 @@ class ProformaException extends BusinessException
     public static function selfInvoicing(): self
     {
         return new self(self::SELF_INVOICING);
+    }
+
+    public static function invalidMobile(): self
+    {
+        return new self(self::INVALID_MOBILE);
+    }
+
+    public static function existsDuplicatedEntity(): self
+    {
+        return new self(self::EXISTS_DUPLICATED_ENTITY);
+    }
+
+    public static function userHaveAlreadyEnrolled(HlmsCourse|Product|ProductItem $entity): self
+    {
+        return new self(
+            sprintf(self::USER_HAVE_ALREADY_ENROLLED, ($entity->title ?? $entity->name_fa))
+        );
     }
 }

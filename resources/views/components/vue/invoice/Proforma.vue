@@ -25,9 +25,9 @@ const determineExpireDate = (item) => {
         return `<p><span class="text-success">پرداخت شده</span> تا ${item.expires_at.jalali.human}</p>`;
     }
 
-    if (item.is_installment) {        
+    if (item.is_installment) {
         return `<p>${isExpired===true ? '<span class="text-warning"> منقضی شده</span>' : '<span class="text-success">فعال</span>'} تا ${item.expires_at.jalali.human}</p>`;
-    } else {        
+    } else {
         return `<p>${isExpired===true ? '<span class="text-danger"> تمام</span>' : '<span class="text-success">فعال</span>'} تا ${item.expires_at.jalali.human}</p>`;
     }
 };
@@ -59,7 +59,7 @@ watch(() => props.expiresAt, (newValue) => {
                 <tr v-for="(item, index) in list" :key="index">
                     <td> {{ determineTitle(item) }} </td>
                     <td v-html="determineExpireDate(item)"></td>
-                    <td>{{ item.final_price.readable }} </td>
+                    <td>{{ item.final_price.readable }} تومان</td>
                 </tr>
             </tbody>
         </table>

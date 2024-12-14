@@ -106,17 +106,17 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     'installments'   => [
                         [
                             'step'     => 1,
-                            'due_date' => (string) now()->addDays(3),
+                            'date' => (string) now()->addDays(3),
                             'amount'   => 700_000,
                         ],
                         [
                             'step'     => 2,
-                            'due_date' => (string) now()->addMonth()->addDays(3),
+                            'date' => (string) now()->addMonth()->addDays(3),
                             'amount'   => 500_000,
                         ],
                         [
                             'step'     => 3,
-                            'due_date' => (string) now()->addMonths(2)->addDays(3),
+                            'date' => (string) now()->addMonths(2)->addDays(3),
                             'amount'   => 500_000,
                         ],
                     ],
@@ -144,27 +144,27 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     'installments'   => [
                         [
                             'step'     => 1,
-                            'due_date' => (string) now()->addDays(3),
+                            'date' => (string) now()->addDays(3),
                             'amount'   => 3_050_000,
                         ],
                         [
                             'step'     => 2,
-                            'due_date' => (string) now()->addMonth()->addDays(3),
+                            'date' => (string) now()->addMonth()->addDays(3),
                             'amount'   => 2_800_000,
                         ],
                         [
                             'step'     => 3,
-                            'due_date' => (string) now()->addMonths(2)->addDays(3),
+                            'date' => (string) now()->addMonths(2)->addDays(3),
                             'amount'   => 2_000_000,
                         ],
                         [
                             'step'     => 4,
-                            'due_date' => (string) now()->addMonths(3)->addDays(3),
+                            'date' => (string) now()->addMonths(3)->addDays(3),
                             'amount'   => 3_555_000,
                         ],
                         [
                             'step'     => 5,
-                            'due_date' => (string) now()->addMonths(4)->addDays(3),
+                            'date' => (string) now()->addMonths(4)->addDays(3),
                             'amount'   => 2_800_000,
                         ],
                     ],

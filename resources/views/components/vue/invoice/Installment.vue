@@ -23,7 +23,7 @@ const calculateInstallments = () => {
     installments.value = Array.from({ length: installmentCount.value }, (_, i) => {
         // new Date(new Date(startDate.value).setMonth(new Date(startDate.value).getMonth() + i)).toLocaleDateString('fa-IR')
         console.log(incrementMonths(startDate.value, i));
-        
+
         return {
         step: i + 1,
         date: installments.value[i]?.date ? installments.value[i].date : incrementMonths(startDate.value, i),
@@ -129,8 +129,8 @@ watch(() => props.expiresAt, (newValue) => {
                         <td>{{ installment.step === 1 ? "پیش پرداخت" : `قسط ${installment.step}` }}</td>
                         <td>
                             <div>
-                                <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at"
-                                    v-model="installment.date">
+                                <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at" class="ltr"
+                                    format="YYYY/MM/DD" v-model="installment.date">
                                 </date-picker>
                             </div>
                         </td>

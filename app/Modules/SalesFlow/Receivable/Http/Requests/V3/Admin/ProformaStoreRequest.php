@@ -31,14 +31,14 @@ class ProformaStoreRequest extends BaseRequest
             'total_price'             => 'required|numeric|min:0',
             'final_price'             => 'required|numeric|min:0',
             'is_installment'          => 'required|in:0,1',
-            'expires_at'              => 'required|date|after:today',
+            'expires_at'              => 'required|date|after_or_equal:today',
             'discount_percentage'     => 'nullable|numeric|max:100',
             'entities'                => 'required|array',
             'entities.*.entity_type'  => "string|in:{$productTable}",
             'entities.*.entity_id'    => 'numeric|exists:' . $productTable . ',id',
             'installments'            => 'nullable|required_if:is_installment,1|array',
             'installments.*.step'     => 'numeric',
-            'installments.*.due_date' => 'string|date|after:today',
+            'installments.*.date'     => 'string|date|after:today',
             'installments.*.amount'   => 'numeric|min:0',
             'is_sure'                 => 'required|boolean|in:1',
         ];
@@ -47,8 +47,9 @@ class ProformaStoreRequest extends BaseRequest
     public function messages(): array
     {
         return [
-            'isSure.required' => 'آیا از صدور پیش فاکتور اطمینان دارید؟',
-            'isSure.in'       => 'آیا از صدور پیش فاکتور اطمینان دارید؟',
+            'is_sure.required' => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
+            'is_sure.in'       => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
+            'expires_at.after_or_equal' => 'مهلت پرداخت باید تاریخی مربوط به آینده باشد',
         ];
     }
 
@@ -58,6 +59,7 @@ class ProformaStoreRequest extends BaseRequest
             'is_installment'   => 'روش پرداخت',
             'installment_data' => 'اطلاعات اقساط',
             'entities'         => 'محصولات',
+            'expires_at'         => 'مهلت پرداخت',
         ];
     }
 }

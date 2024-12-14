@@ -25,7 +25,7 @@ class ProformaDTO
 {
     public function __construct(
         public readonly User $creator,
-        public readonly User $user,
+        public readonly string $mobile,
         public readonly array $items,
         public readonly bool $isInstallment,
         public readonly Carbon $expiresAt,
@@ -35,7 +35,7 @@ class ProformaDTO
         public readonly array $installments = [],
         public readonly ?int $discountPercentage = null,
     ) {
-        if ($this->creator->id === $this->user->id) {
+        if ($this->creator->mobile === $mobile) {
             throw ProformaException::selfInvoicing();
         }
     }

@@ -32,6 +32,7 @@ use App\Modules\SalesFlow\Receivable\Services\Proforma\CreateProforma;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\PrepareProformaFormData;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
 class ProformaController extends BaseAdminAPIController
@@ -61,28 +62,20 @@ class ProformaController extends BaseAdminAPIController
         CreateProforma $createProforma
     ): JsonResponse {
         $creator = Auth::user();
-        $mobile  = $request->get('mobile');
-
-        /** @var null|User $user */
-        $user = resolve(UserRepository::class)
-            ->findByMobile($mobile)
-        ;
-
-        if (empty($user)) {
-            $user = (new CreateUser())->execute(
-                new UserDTO($mobile, true)
-            );
-        }
-
+        DB::beginTransaction();
         try {
-            $proformaData = ProformaMapper::requestMap($request, $creator, $user);
+            $proformaData = ProformaMapper::requestMap($request, $creator);
             $proforma     = $createProforma->execute($proformaData);
             $proforma->loadCount(['payments']);
             $proforma->load(['items', 'user', 'payments']);
             $proforma->creator = null;
+            DB::commit();
         } catch (ProformaException $exception) {
+            DB::rollBack();
+
             return $this->response->failed($exception->getMessage());
         } catch (\Throwable $exception) {
+            DB::rollBack();
             Log::error($exception->getMessage(), compact('exception'));
 
             return $this->response->failed('اطلاعات پیش فاکتور شما صحیح نمی باشد.');

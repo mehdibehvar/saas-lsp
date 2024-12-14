@@ -77,7 +77,7 @@ abstract class ReceivableTestBase extends APITestBase
         ;
     }
 
-    protected function createCartItem($product, $cart, int $price): CartItem
+    protected function createCartItem($product, $cart, float $price): CartItem
     {
         return CartItem::factory()
             ->state(

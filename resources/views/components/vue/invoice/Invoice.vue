@@ -227,7 +227,8 @@ async function handleSubmit() {
             <td></td>
             <td style="min-width:300px">
               <div>
-                <date-picker placeholder="مهلت پرداخت" name="expires_at" v-model="expiresAt">
+                <date-picker placeholder="مهلت پرداخت" name="expires_at" class="ltr"
+                             format="YYYY/MM/DD" v-model="expiresAt">
                 </date-picker>
               </div>
             </td>

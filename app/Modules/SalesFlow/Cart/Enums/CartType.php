@@ -22,4 +22,13 @@ enum CartType: int
     case CART     = 1;
     case PROFORMA = 2;
     case INVOICE  = 3;
+
+    public function toPersian(): string
+    {
+        return match($this) {
+            self::CART => 'سبد',
+            self::PROFORMA => 'پیش فاکتور',
+            self::INVOICE => 'فاکتور',
+        };
+    }
 }

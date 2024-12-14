@@ -33,11 +33,10 @@ class ProformaMapper
     public static function requestMap(
         Request $request,
         User $creator,
-        User $user,
     ): ProformaDTO {
         return new ProformaDTO(
             creator: $creator,
-            user: $user,
+            mobile: $request->get('mobile'),
             items: $request->get('entities'),
             isInstallment: (bool) $request->get('is_installment'),
             expiresAt: Carbon::parse($request->get('expires_at')),
@@ -49,10 +48,10 @@ class ProformaMapper
         );
     }
 
-    public static function entityMap(Cart $cart, ProformaDTO $data): Cart
+    public static function entityMap(Cart $cart, User $user, ProformaDTO $data): Cart
     {
         $cart->creator()->associate($data->creator);
-        $cart->user()->associate($data->user);
+        $cart->user()->associate($user);
         $cart->type           = CartType::PROFORMA;
         $cart->status         = CartStatus::DRAFT;
         $cart->ip             = $data->userIp;
