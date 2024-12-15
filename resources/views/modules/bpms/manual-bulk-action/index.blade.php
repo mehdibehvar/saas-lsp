@@ -45,6 +45,5 @@
     @relativeInclude('partials._modal-action-task')
 @endsection
 @section('footer')
-    @include('Script::update-live-form')
     @include('Script::date-picker')
 @endsection

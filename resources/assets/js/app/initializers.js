@@ -11,11 +11,9 @@ import { initPortfolio } from '../pages/portfolio-project-form';
 import { initAccountingEdit } from '../pages/accounting-edit';
 import { initDrawerSection } from './dashboard/drawer-section';
 import { initAddFeature } from './utilities/feature-add';
-import { initUpdateLiveForm } from './utilities/update-live-form';
+import { initUpdateLiveForm } from './utilities/update-form/update-live-form';
 
 export const callInitializers = async () => {
-    console.log(new Date().toLocaleString());
-
     // Check if CKEditor is initialized
     if (!window.ckEditorInitialized) {
         try {

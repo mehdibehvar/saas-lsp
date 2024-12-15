@@ -30,7 +30,6 @@ export const appJsInputs = [
     'resources/assets/js/pages/video-player-handler.js',
     'resources/assets/js/pages/crm-manual-task/main.js',
     'resources/assets/js/app/utilities/apiPath.js',
-    'resources/assets/js/app/utilities/update-live-form.js',
     'resources/assets/js/pages/theme.js',
     'resources/assets/js/pages/accounting-edit.js'
 ];
