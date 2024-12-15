@@ -22,15 +22,9 @@ class StatServiceTest extends TestCase
     public function test_get_stats_returns_prefixed_keys_from_custom_service()
     {
         // Arrange
-        $testService = $this->createTestService([
-            'key1' => 'value1',
-            'key2' => 'value2',
-        ], 'TestService');
-
-        $this->mockStatsLoader(['TestService']);
-        app()->instance('TestService', $testService);
-
-        $statService = new StatService();
+        $statService = $this->prepareStatService([
+            'TestService' => ['key1' => 'value1', 'key2' => 'value2'],
+        ]);
 
         // Act
         $result = $statService->getStats(['TestService_key1', 'TestService_key2']);
@@ -48,9 +42,7 @@ class StatServiceTest extends TestCase
         $invalidService = new class {
             public function getStats()
             {
-                return [
-                    'key1' => 'value1'
-                ];
+                return ['key1' => 'value1'];
             }
         };
         $this->mockStatsLoader(['InvalidService']);
@@ -66,14 +58,9 @@ class StatServiceTest extends TestCase
     public function test_exception_thrown_for_invalid_stat_values_with_prefixed_keys()
     {
         // Arrange
-        $invalidService = $this->createTestService([
-            'key1' => new \stdClass(),
-        ], 'InvalidService');
-
-        $this->mockStatsLoader(['InvalidService']);
-        app()->instance('InvalidService', $invalidService);
-
-        $statService = new StatService();
+        $statService = $this->prepareStatService([
+            'InvalidService' => ['key1' => new \stdClass()],
+        ]);
 
         // Act & Assert
         $this->expectException(InvalidArgumentException::class);
@@ -83,13 +70,8 @@ class StatServiceTest extends TestCase
     public function test_exception_thrown_for_duplicate_prefixed_keys()
     {
         // Arrange
-        $serviceOne = $this->createTestService([
-            'key1' => 'value1',
-        ], 'ServiceOne');
-
-        $serviceTwo = $this->createTestService([
-            'key1' => 'value2',
-        ], 'ServiceOne');
+        $serviceOne = $this->createTestService(['key1' => 'value1'], 'ServiceOne');
+        $serviceTwo = $this->createTestService(['key1' => 'value2'], 'ServiceOne');
 
         $this->mockStatsLoader(['ServiceOne', 'ServiceTwo']);
         app()->instance('ServiceOne', $serviceOne);
@@ -100,14 +82,26 @@ class StatServiceTest extends TestCase
         // Act & Assert
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Duplicate keys found in stats: ServiceOne_key1');
-        $statService->getStats(['ServiceOne_key1']);
+        $statService->getStats(['ServiceOne_key1', 'ServiceOne_key1']);
+    }
+
+    private function prepareStatService(array $servicesData): StatService
+    {
+        $serviceNames = [];
+        foreach ($servicesData as $moduleName => $data) {
+            $service = $this->createTestService($data, $moduleName);
+            $serviceNames[] = $moduleName;
+            app()->instance($moduleName, $service);
+        }
+        $this->mockStatsLoader($serviceNames);
+
+        return new StatService();
     }
 
     private function createTestService(array $data, string $moduleName): object
     {
-        return new class($data,$moduleName) implements StatsModuleInterface {
-
-            public function __construct(public array $data,public readonly string $moduleName){}
+        return new class($data, $moduleName) implements StatsModuleInterface {
+            public function __construct(public array $data, public readonly string $moduleName) {}
 
             public function getStats(): StatsCollection
             {

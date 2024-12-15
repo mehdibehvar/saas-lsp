@@ -47,7 +47,6 @@ class StatService
             foreach ($module->getStats()->toArray() as $key => $value) {
                 $prefixedKey = "{$moduleName}_{$key}";
                 $stat = new Stat($prefixedKey, $value);
-
                 $stats->add($stat);
             }
         }
