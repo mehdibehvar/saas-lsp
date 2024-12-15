@@ -75,6 +75,7 @@ return [
     'video_streaming' => [
         'provider' => env('VIDEO_STREAMING_PROVIDER', 'kavimo'),
         'api_key'  => env('VIDEO_STREAMING_API_KEY'),
+        'enable'   => env('VIDEO_STREAMING_ENABLE'),
     ],
 
     'video_streaming_arvan' => [

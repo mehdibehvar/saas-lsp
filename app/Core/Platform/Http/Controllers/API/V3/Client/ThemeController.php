@@ -66,7 +66,7 @@ class ThemeController extends BaseClientAPIController
 
     public  function current():JsonResponse
     {
-        $model = $this->repository->where('is_current', true)->first();
+        $model = $this->repository->where('is_active', true)->first();
         return $this->response->success($this->transformer->transformOne($model)->toArray());
     }
 

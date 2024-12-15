@@ -47,7 +47,7 @@ class WorkflowExportExcelJob implements ShouldQueue
             ->pushCriteria(resolve(ManualBulkActionTaskCriteria::class, compact('dto')));
 
         $data = [];
-        $query->chunk(100, static function ($tasks) use (&$data): void {
+        $query->chunkById(100, static function ($tasks) use (&$data): void {
             foreach ($tasks as $task) {
                 $data[] = $task;
             }

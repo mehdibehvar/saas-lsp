@@ -15,11 +15,11 @@
             </div>
         </div>
 
-        <label class="btn btn-rounded {{ $theme->mode->isDark() ? 'bg-secondary text-white b-0' : '' }} sm ms-2">
-            <input type="checkbox" name="{{ $theme->mode->isDark() ? 'current_dark' : 'current_light' }}"
-                   data-ajax='{"route":"{{ safe_route('platform.theme.currentChange', $theme->id) }}"}'
+        <label class="btn btn-rounded sm ms-2">
+            <input type="checkbox" name="current_light"
+                   data-ajax='{"route":"{{ safe_route('platform.theme.toggleActiveTheme', $theme->id) }}"}'
                    data-jsc="ajax-request-onChange"
-                   data-after-success="refresh" {{ $theme->is_current ? 'checked' : '' }}>
+                   data-after-success="refresh" {{ $theme->is_active ? 'checked' : '' }}>
             <span>فعال</span>
         </label>
         <a href="{{ safe_route('platform.theme.edit', $theme->id) }}" class="row-icon btn-circle sm si-edit-3"></a>

@@ -58,7 +58,7 @@ class DelayedTaskMonitor
             ->newQuery()
             ->with(['state', 'workflow'])
             ->pushCriteria(new DelayedTaskCriteria())
-            ->chunk(
+            ->chunkById(
                 25,
                 function ($results): void {
                     $this->handleTasks($results);

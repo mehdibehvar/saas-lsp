@@ -128,36 +128,36 @@
 <div class="list-row-simple mx-0 sticky-top" style="top: calc(var(--base-gutter) * 1.5)">
     <div class="row gap-2">
         <div class="col-lg-4">
-            <button class="btn-primary w-100">primary</button>
+            <button type="button" class="btn-primary w-100">primary</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-secondary w-100">secondary</button>
+            <button type="button" class="btn-secondary w-100">secondary</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-success w-100">success</button>
+            <button type="button" class="btn-success w-100">success</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-warning w-100">warning</button>
+            <button type="button" class="btn-warning w-100">warning</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-danger w-100">danger</button>
+            <button type="button" class="btn-danger w-100">danger</button>
         </div>
     </div>
     <div class="row gap-2 mt-5">
         <div class="col-lg-4">
-            <button class="btn-outline-primary w-100">primary</button>
+            <button type="button" class="btn-outline-primary w-100">primary</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-outline-secondary w-100">secondary</button>
+            <button type="button" class="btn-outline-secondary w-100">secondary</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-outline-success w-100">success</button>
+            <button type="button" class="btn-outline-success w-100">success</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-outline-warning w-100">warning</button>
+            <button type="button" class="btn-outline-warning w-100">warning</button>
         </div>
         <div class="col-lg-4">
-            <button class="btn-outline-danger w-100">danger</button>
+            <button type="button" class="btn-outline-danger w-100">danger</button>
         </div>
     </div>
     <div class="row gap-2 mt-5">

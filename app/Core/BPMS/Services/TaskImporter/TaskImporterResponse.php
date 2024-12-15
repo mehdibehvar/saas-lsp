@@ -17,6 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Core\BPMS\Services\TaskImporter;
 
+use App\Core\User\Entities\User;
+
 class TaskImporterResponse
 {
     private const STORED_TASKS_MESSAGE = '%d تسک ذخیره و توزیع گردید.';
@@ -40,6 +42,8 @@ class TaskImporterResponse
     public int $failedCount = 0;
 
     public array $failedRecordsKey = [];
+
+    public ?User $createdBy = null;
 
     public function addDuplicatedRecord(int $key): void
     {

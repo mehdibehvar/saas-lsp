@@ -10,11 +10,10 @@ class ThemeRepository extends BaseRepository
     protected $fieldSearchable = [
 		'id' => '=',
 		'created_by' => '=',
-		'mode' => 'in',
 		'name_en' => 'like',
 		'name_fa' => 'like',
 		'variables' => 'like',
-		'is_current' => 'like',
+		'is_active' => '=',
 		'version' => 'like',
 	];
 
