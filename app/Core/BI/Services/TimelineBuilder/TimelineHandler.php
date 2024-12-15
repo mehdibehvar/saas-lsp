@@ -17,7 +17,9 @@ class TimelineHandler
         if (class_exists($class) && method_exists($class, $methodName)) {
             $timeline = call_user_func_array([new $class, $methodName], [(new Timeline()), ...$event->broadcastData()]);
 
-            event(new TimelineEvent($timeline));
+            if (!empty($timeline->getOptions())) {
+                event(new TimelineEvent($timeline));
+            }
         }
     }
 }

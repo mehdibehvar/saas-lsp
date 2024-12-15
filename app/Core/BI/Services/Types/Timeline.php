@@ -17,24 +17,31 @@ class Timeline extends BaseType
         string $title,
         ColorEnum $color,
         ?string $description = null,
-        ?string $badgeName = null,
-        ?string $badgeImage = null,
+        ?string $userName = null,
+        ?string $userImage = null,
         ...$badges
     ): self {
         $key = $dateTime->format('Ymd');
         $date = $dateTime->timestamp;
 
-        $badge_name = $badgeName;
-        $badge_image = $badgeImage;
+        $user_name = $userName;
+        $user_image = $userImage;
 
-        $this->items[$key][] = compact('date', 'icon', 'title', 'description', 'color', 'badge_name', 'badge_image', 'badges');
+        $this->items[$key][] = compact('date', 'icon', 'title', 'description', 'color', 'user_name', 'user_image', 'badges');
 
         return $this;
     }
 
+    public function addAvatarBadge(string $url, string $title, ColorEnum $color = ColorEnum::Primary60): array
+    {
+        $type = 'avatarBadge';
+        return compact('type', 'url', 'title', 'color');
+    }
+
     public function addBadge(string $title, ColorEnum $color, ?string $icon = null): array
     {
-        return compact('icon', 'title', 'color');
+        $type = 'badge';
+        return compact('type', 'icon', 'title', 'color');
     }
 
     public function setChannelName(string $channelName): self
