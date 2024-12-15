@@ -18,6 +18,6 @@ export const  incrementMonths=(date, incrementBy = 1)=>{
     return '';
   }
   const newDate = new Date(date);
-  newDate.setMonth(newDate.getMonth() + incrementBy);
+  newDate.setMonth(newDate.getMonth() + incrementBy);  
   return newDate.toISOString().split('T')[0];
 }

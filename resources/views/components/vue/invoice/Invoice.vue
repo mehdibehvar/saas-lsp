@@ -26,14 +26,14 @@ const expiresAt = ref('');
 
 const { totalSum, totalQuantities } = useInvoice(rows);
 const isInstallment = ref('0');
-function addRow() {
+const addRow = () => {
   rows.value = [...rows.value, {
     product: { price: 0, title: "" },
     quantity: 1,
   }];
 }
 
-function removeRow(index) {
+const removeRow = (index) => {
   rows.value.splice(index, 1);
 }
 const handleUpdateInstallmentMode = (data) => {
@@ -43,7 +43,18 @@ const handleUpdateInstallmentMode = (data) => {
 const handleUpdateInstallment = (data) => {
   installmentData.value = data.installments;
 }
-
+const handleSelectProduct = (event, rowIndex) => {
+  const selectedProduct = JSON.parse(event.target.value);
+  const isAlreadySelected = rows.value.some(
+    (row, index) => row.product.id === selectedProduct.id && index !== rowIndex
+  );
+  if (isAlreadySelected) {
+    event.target.value = JSON.stringify({ id: null, price: 0, title: "" });
+    toast('محصول قبلا انتخاب شده است', 'warning');
+  } else {
+    rows.value[rowIndex].product = selectedProduct;
+  }
+};
 const searchProducts = async (event) => {
   try {
     // `/lms/product/search?product_search_keyword=${event.query}&without_chapters=true&per_page=20`
@@ -121,7 +132,6 @@ async function handleSubmit() {
       is_installment: isInstallment.value,
       is_sure: isSure.value,
     });
-    console.log(response.result);
     if (response.status === true) {
       toast("فرم با موفقیت ارسال شد!");
       proformaIndex.value = [response.result, ...proformaIndex.value];
@@ -132,7 +142,6 @@ async function handleSubmit() {
     }
   } catch (error) {
     console.log("Error submitting form:", error);
-
   }
 }
 
@@ -168,17 +177,18 @@ async function handleSubmit() {
             <td style="min-width:160px">قیمت واحد (تومان)</td>
             <td style="min-width:100px">ارزش افزوده</td>
             <td style="min-width:100px">مبلغ کل</td>
+            <td>حذف</td>
           </tr>
         </thead>
         <tbody>
           <tr v-for="(row, index) in rows" :key="index">
-            <td>{{ index + 1 }}</td>
-            <td>
-              <select v-model="row.product" class="select2 select2-standard w-100">
-                <option selected :value="row.product">
-                  {{ row.product.title }}
+            <td class="row-num">{{ index + 1 }}</td>
+            <td class="product-td">
+              <select class="select2 select2-standard" @change="handleSelectProduct($event, index)">
+                <option :value="JSON.stringify(row.product)" selected>
+                  {{ row.product.title || 'انتخاب محصول' }}
                 </option>
-                <option v-if="products" v-for="product in products" :key="product.id" :value="product">
+                <option v-if="products" v-for="product in products" :key="product.id" :value="JSON.stringify(product)">
                   {{ product.title }}
                 </option>
               </select>
@@ -194,14 +204,14 @@ async function handleSubmit() {
             </td>
             <td>{{ formatNumberWithCommas(row.product.price * row.quantity) }}</td>
             <td>
-              <button @click="removeRow(index)" type="button" class="btn btn-circle btn-outline-danger sm"> <i
+              <button @click="removeRow(index)" type="button" class="btn btn-circle btn-outline-danger xs"> <i
                   class="si-minus-r"></i>
               </button>
             </td>
           </tr>
           <tr>
-            <td class="flex justify-center">
-              <button @click="addRow" type="button" class="btn btn-circle btn-success  sm"><i class="si-plus-r"></i>
+            <td class="row-num">
+              <button @click="addRow" type="button" class="btn btn-circle btn-success xs"><i class="si-plus-r"></i>
               </button>
             </td>
             <td>مجموع</td>
@@ -227,8 +237,8 @@ async function handleSubmit() {
             <td></td>
             <td style="min-width:300px">
               <div>
-                <date-picker placeholder="مهلت پرداخت" name="expires_at" class="ltr"
-                             format="YYYY/MM/DD" v-model="expiresAt">
+                <date-picker placeholder="مهلت پرداخت" name="expires_at" class="ltr" format="YYYY/MM/DD"  display-format="jYYYY/jMM/jDD"
+                  v-model="expiresAt">
                 </date-picker>
               </div>
             </td>
@@ -268,8 +278,12 @@ async function handleSubmit() {
     <Proforma v-else :proformaList="proformaIndex" :expiresAt="expiresAt" />
   </div>
 </template>
-<style >
+<style>
 .row-num {
-  width: 50px;
+  padding-right: 5px!important;
+  padding-left: 5px;
+}
+.product-td {
+  width: 150px;
 }
 </style>

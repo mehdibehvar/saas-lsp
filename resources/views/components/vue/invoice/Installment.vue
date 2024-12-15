@@ -10,7 +10,7 @@ const props = defineProps({
 const paymentMode = ref('0');
 const totalAmount = ref(0);
 const installmentCount = ref(2);
-const startDate = ref('');
+const startDate = ref(new Date().toISOString().split('T')[0]);
 const installments = ref([{ step: 1, date: '', amount: 0 }]);
 const reservedInstallment = ref([]);
 const emit = defineEmits(['updateInstallment', 'updateInstallmentMode']);
@@ -21,12 +21,9 @@ const calculateInstallments = () => {
     const remainder = totalInThousands % installmentCount.value;
 
     installments.value = Array.from({ length: installmentCount.value }, (_, i) => {
-        // new Date(new Date(startDate.value).setMonth(new Date(startDate.value).getMonth() + i)).toLocaleDateString('fa-IR')
-        console.log(incrementMonths(startDate.value, i));
-
         return {
         step: i + 1,
-        date: installments.value[i]?.date ? installments.value[i].date : incrementMonths(startDate.value, i),
+        date: incrementMonths(startDate.value, i),
         amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
     };
     });
@@ -63,9 +60,10 @@ const adjustInstallments = (changedIndex) => {
 
 onMounted(() => {
     totalAmount.value = props.finalPrice;
-    startDate.value = props.expiresAt;
+    if (props.expiresAt) {
+        startDate.value = props.expiresAt;
+    }
     calculateInstallments();
-    console.log(props.expiresAt);
 });
 
 watch(() => props.finalPrice, (newValue) => {
@@ -130,7 +128,7 @@ watch(() => props.expiresAt, (newValue) => {
                         <td>
                             <div>
                                 <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at" class="ltr"
-                                    format="YYYY/MM/DD" v-model="installment.date">
+                                display-format="jYYYY/jMM/jDD"  format="YYYY/MM/DD"  v-model="installment.date">
                                 </date-picker>
                             </div>
                         </td>
