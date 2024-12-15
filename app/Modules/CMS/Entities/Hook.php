@@ -29,7 +29,7 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
 use App\Models\Traits\AppendsAttributesToArray;
-use App\Modules\CMS\Database\factories\HooksFactory;
+use App\Modules\CMS\Database\Factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

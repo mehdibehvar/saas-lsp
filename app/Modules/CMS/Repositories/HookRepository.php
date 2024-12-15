@@ -15,7 +15,7 @@ class HookRepository extends BaseRepository
 		'description' => 'like',
 		'file' => 'like',
 		'banner' => 'like',
-		'persona_ids' => 'like',
+		'persona_id' => 'like',
 		'status' => 'in',
 	];
 

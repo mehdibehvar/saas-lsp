@@ -33,7 +33,7 @@ use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Modules\CMS\Database\factories\PostFactory;
+use App\Modules\CMS\Database\Factories\PostFactory;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Carbon\Carbon;

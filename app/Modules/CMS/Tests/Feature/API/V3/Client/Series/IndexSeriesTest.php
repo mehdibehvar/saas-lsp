@@ -64,12 +64,12 @@ class IndexSeriesTest extends APITestBase
         Series::factory()->count(3)->create(['type' => SeriesType::Podcast]);
 
         // Act
-        $response = $this->getJson($this->getRoute() . '?search=type:podcast');
+        $response = $this->getJson($this->getRoute(['search' => 'type:podcast', 'searchFields' => 'type']) . '?search=type:podcast');
         
         // Assert
         $this->assertSuccessAPIResponse($response);
         $result = collect($response->json('result'));
-        $result->each(function ($item) {
+        unset($result['meta']);        $result->each(function ($item) {
             $this->assertEquals(
                 SeriesType::Podcast->value,
                 $item['type']['value'],
@@ -78,8 +78,8 @@ class IndexSeriesTest extends APITestBase
         });
     }
 
-    private function getRoute(): string
+    private function getRoute(array $params = []): string
     {
-        return route('cms.api.client.v3.series.index');
+        return route('cms.api.client.v3.series.index', $params);
     }
 }

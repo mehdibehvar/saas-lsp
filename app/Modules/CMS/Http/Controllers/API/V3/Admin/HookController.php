@@ -59,17 +59,14 @@ class HookController extends BaseAdminAPIController
 
     public function delete(int $id): JsonResponse
     {
-        $this->repository->delete($id);
+      $model = $this->repository->findOrFail($id);
 
-        return $this->response->success();
-    }
+      if ($model->trashed()) {
+          return $this->response->failed('هوک قبلا حذف شده است');
+      }
 
-    /* // in base controller we have signal method
-       // If you want to overwrite signal method un-comment it:
-    public function signal(int $id, string $type): JsonResponse
-    {
-       // You can get response and work on it by un-comment:
-       // $response = parent::signal($id, $type);
+      $this->repository->delete($id);
+
+      return $this->response->success();
     }
-    */
 }
