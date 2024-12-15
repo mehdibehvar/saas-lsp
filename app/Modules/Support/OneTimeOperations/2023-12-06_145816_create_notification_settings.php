@@ -28,7 +28,7 @@ return new class() extends OneTimeOperation {
 
     public function process(): void
     {
-        DB::table('settings')->updateOrInsert(
+        DB::table('core_settings')->updateOrInsert(
             [
                 'key' => 'support_notifications',
             ],
