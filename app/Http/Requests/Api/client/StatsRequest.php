@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Validators;
+namespace App\Http\Requests\Api\client;
 
-use App\Core\General\Contracts\EntityValidator;
+use App\Http\Requests\BaseRequest;
 
-class StatsValidator extends EntityValidator
+class StatsRequest extends BaseRequest
 {
     public function rules(): array
     {

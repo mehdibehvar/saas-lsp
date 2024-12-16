@@ -2,21 +2,20 @@
 
 namespace App\Http\Controllers\API\V3\Client;
 
-use App\Core\General\Contracts\Exceptions\ValidateException;
-use App\Http\Controllers\BaseClientAPIController;
+use App\Helpers\ResponseBuilder;
+use App\Http\Requests\Api\client\StatsRequest;
 use App\Services\Stats\StatService;
-use App\Validators\StatsValidator;
-use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
-class StatsController extends BaseClientAPIController
+class StatsController
 {
-    /**
-     * @throws ValidateException
-     */
-    public function stats(Request $request)
-    {
-        $validator = StatsValidator::validateOrFail($request->all());
+    public function __construct(public StatService $statService,public ResponseBuilder $responseBuilder){}
 
-        return resolve(StatService::class)->getStats($validator->only(['keys']));
+    public function __invoke(StatsRequest $request): JsonResponse
+    {
+        $validatedKeys = $request->validated(['keys']);
+        $result = $this->statService->getStats($validatedKeys);
+
+        return $this->responseBuilder->success($result);
     }
 }

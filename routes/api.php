@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\API\V3\Client\StatsController;
+//use App\Http\Controllers\API\V3\Admin\StatsController as AdminStatsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,3 +26,5 @@ Route::prefix('')
                 404);
         });
     });
+Route::get('client/v3/stats',StatsController::class)->name('client.v3.stats');
+//Route::get('admin/v3/stats',AdminStatsController::class)->name('admin.v3.stats');
