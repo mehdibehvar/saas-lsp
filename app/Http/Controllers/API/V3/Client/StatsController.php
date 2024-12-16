@@ -13,8 +13,7 @@ class StatsController
 
     public function __invoke(StatsRequest $request): JsonResponse
     {
-        $validatedKeys = $request->validated(['keys']);
-        $result = $this->statService->getStats($validatedKeys);
+        $result = $this->statService->getStats($request->get('keys'));
 
         return $this->responseBuilder->success($result);
     }

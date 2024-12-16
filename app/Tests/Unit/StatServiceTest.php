@@ -5,10 +5,9 @@ namespace App\Tests\Unit;
 use App\Collections\StatsCollection;
 use App\Contracts\StatsModuleInterface;
 use App\Services\Stats\StatService;
-use App\Services\Stats\StatsLoader;
 use InvalidArgumentException;
 use Mockery;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 use RuntimeException;
 use TypeError;
 
@@ -45,7 +44,7 @@ class StatServiceTest extends TestCase
                 return ['key1' => 'value1'];
             }
         };
-        $this->mockStatsLoader(['InvalidService']);
+        $this->updateStatsConfig(['InvalidService']);
         app()->instance('InvalidService', $invalidService);
 
         $statService = new StatService();
@@ -71,9 +70,9 @@ class StatServiceTest extends TestCase
     {
         // Arrange
         $serviceOne = $this->createTestService(['key1' => 'value1'], 'ServiceOne');
-        $serviceTwo = $this->createTestService(['key1' => 'value2'], 'ServiceOne');
+        $serviceTwo = $this->createTestService(['key1' => 'value2'], 'ServiceOne'); // Duplicate keys
 
-        $this->mockStatsLoader(['ServiceOne', 'ServiceTwo']);
+        $this->updateStatsConfig(['ServiceOne', 'ServiceTwo']);
         app()->instance('ServiceOne', $serviceOne);
         app()->instance('ServiceTwo', $serviceTwo);
 
@@ -93,7 +92,7 @@ class StatServiceTest extends TestCase
             $serviceNames[] = $moduleName;
             app()->instance($moduleName, $service);
         }
-        $this->mockStatsLoader($serviceNames);
+        $this->updateStatsConfig($serviceNames);
 
         return new StatService();
     }
@@ -115,9 +114,9 @@ class StatServiceTest extends TestCase
         };
     }
 
-    private function mockStatsLoader(array $services): void
+    private function updateStatsConfig(array $services): void
     {
-        $mockLoader = Mockery::mock('overload:' . StatsLoader::class);
-        $mockLoader->shouldReceive('all')->andReturn($services);
+        config(['stats' => $services]);
     }
+
 }

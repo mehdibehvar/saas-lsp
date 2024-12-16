@@ -25,7 +25,9 @@ class StatService
 
     private function loadModules(): Collection
     {
-        return collect(StatsLoader::all())
+        $statServices = config('stats');
+
+        return collect($statServices)
             ->map(function ($moduleClass) {
                 $module = app($moduleClass);
 
