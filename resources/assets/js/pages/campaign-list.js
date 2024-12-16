@@ -3,45 +3,47 @@ import { get } from '../app/utilities/httpClient/httpClient';
 import { toast } from '../app/toast';
 
 export const initCampaignList = () => {
-        const campaignRows = $('.list-row[data-campaign-id]');
+  const campaignRows = $('.list-row[data-campaign-id]');
 
-         campaignRows && campaignRows.each(function () {
-          const row = $(this);
-          const campaignId = row.data('campaign-id');
-          const detailsElement = row.find('.footer.details');
-          const loader = row.find('.loader');
-          const isLoadingDiv = row.find('.is-loading');
-          isLoadingDiv.css('display', 'none');
+  campaignRows &&
+    campaignRows.each(function () {
+      const row = $(this);
+      const campaignId = row.data('campaign-id');
+      const detailsElement = row.find('.footer.details');
+      const loader = row.find('.loader');
+      const isLoadingDiv = row.find('.is-loading');
+      isLoadingDiv.css('display', 'none');
 
-          const toggleDetails = async function () {
-
-            if (detailsElement.css('display') === 'none') {
-               try {
-                detailsElement.css('display', 'block');
-                loader.css('display', 'block');
-                const res= await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId));
-                if (
-                  (typeof res.status === 'boolean' && res.status === true) ||
-                  (res.status >= 200 && res.status < 300)
-                ) {
-                  loader.css('display', 'none');
-                  isLoadingDiv.css('display', 'block');
-                  const shortLinks = res.result;
-                  appendShortLinks(row, shortLinks);
-                } else {
-                  loader.css('display', 'none');
-                  isLoadingDiv.css('display', 'block');
-                  toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
-                }
-               } catch (error) {
-                console.error(error);
-               }
+      const toggleDetails = async function () {
+        if (detailsElement.css('display') === 'none') {
+          try {
+            detailsElement.css('display', 'block');
+            loader.css('display', 'block');
+            const res = await get(
+              marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId),
+            );
+            if (
+              (typeof res.status === 'boolean' && res.status === true) ||
+              (res.status >= 200 && res.status < 300)
+            ) {
+              loader.css('display', 'none');
+              isLoadingDiv.css('display', 'block');
+              const shortLinks = res.result;
+              appendShortLinks(row, shortLinks);
             } else {
-              detailsElement.css('display', 'none');
+              loader.css('display', 'none');
+              isLoadingDiv.css('display', 'block');
+              toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
             }
-          };
-          row.find('[data-jsc="footer.details"]').on('click', toggleDetails);
-        });
+          } catch (error) {
+            console.error(error);
+          }
+        } else {
+          detailsElement.css('display', 'none');
+        }
+      };
+      row.find('[data-jsc="footer.details"]').on('click', toggleDetails);
+    });
 };
 function appendShortLinks(row, shortLinks) {
   const shortLinksContainer = row.find('.shortlinks-container');
@@ -63,7 +65,8 @@ function appendShortLinks(row, shortLinks) {
       '.shortlink-user': shortLink.statistics.user,
       '.shortlink-sales-flow-carts': shortLink.statistics.sales_flow_carts,
       '.shortlink-lms-enrollments': shortLink.statistics.lms_enrollments,
-      '.shortlink-sales-flow-payments': shortLink.statistics.sales_flow_payments,
+      '.shortlink-sales-flow-payments':
+        shortLink.statistics.sales_flow_payments,
       '.shortlink-core-comments': shortLink.statistics.core_comments,
       '.shortlink-bpms-tasks': shortLink.statistics.bpms_tasks,
     };
@@ -82,7 +85,7 @@ function appendShortLinks(row, shortLinks) {
     shortLink.source.icon_style.split(';').forEach((style) => {
       if (style.trim()) {
         const [property, value] = style.split(':').map((s) => s.trim());
-    
+
         shortLinkElement.find('.shortlink-source-icon').css(property, value);
       }
     });
@@ -92,6 +95,3 @@ function appendShortLinks(row, shortLinks) {
     shortLinksContainer.append(shortLinkElement);
   });
 }
-
-
-

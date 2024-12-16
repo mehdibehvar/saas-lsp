@@ -93,10 +93,10 @@
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
                         <label>نویسنده</label>
-                        <select data-placeholder="نویسنده" name="author_id" class="select2-template"
+                        <select data-placeholder="نویسنده" name="author_id" class="select2-template select2-sm-solid"
                         data-template="simple-users"
                         data-ajax_url="{{ safe_route('core.user.getForSelect') }}"
-                        data-class="sm b-0" data-dropdown-class="b-0">
+                        >
                     </select>
                     </div>
                 </div>

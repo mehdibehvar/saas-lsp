@@ -18,8 +18,8 @@ export const initAccountingEdit = function () {
             },
             processResults: function (data) {
               data = data.data.data.data ?? data.data.data;
-              let results = data.map((item) => {
-                let textData = [],
+              const results = data.map((item) => {
+                const textData = [],
                   id = item.id,
                   code = toFaNumber(item.code),
                   title = item.title;
@@ -32,7 +32,7 @@ export const initAccountingEdit = function () {
 
                 return {
                   id: id,
-                  text: code + ': ' + textData.join(' > ') + ' > ' + title,
+                  text: `${code}: ${textData.join(' > ')} > ${title}`,
                 };
               });
               return {
@@ -56,11 +56,11 @@ export const initAccountingEdit = function () {
               };
             },
             processResults: function (data) {
-              let tableName = data.data.table;
+              const tableName = data.data.table;
               data = data.data.data.data ?? data.data.data;
-              let results = data.map((item) => {
+              const results = data.map((item) => {
                 return {
-                  id: tableName + ',' + item.id,
+                  id: `${tableName},${item.id}`,
                   text: item.display_name ?? item.title ?? item.name_fa,
                 };
               });
@@ -77,18 +77,15 @@ export const initAccountingEdit = function () {
           id = lastRecord.find('.row_id').val();
 
         ++id;
-        let newName = 'records[' + id + ']',
+        const newName = `records[${id}]`,
           html = lastRecord.clone();
 
         html.addClass('mt-1');
         html.find('input').val('');
         html.find('.text-row-id').text(id);
-        html
-          .find('.row_id')
-          .attr('name', newName + '[row_order]')
-          .val(id);
+        html.find('.row_id').attr('name', `${newName}[row_order]`).val(id);
 
-        let account = html.find('.account_id');
+        const account = html.find('.account_id');
         account
           .val(null)
           .removeAttr('data-select2-id')
@@ -97,7 +94,7 @@ export const initAccountingEdit = function () {
           .remove();
         html.find('.account_id option').remove();
 
-        let relatedEntity = html.find('.related_entity');
+        const relatedEntity = html.find('.related_entity');
         relatedEntity
           .val(null)
           .removeAttr('data-select2-id')
@@ -133,7 +130,7 @@ export const initAccountingEdit = function () {
           sum = parseInt(item.value != '' ? item.value : 0) + sum;
         });
         $('#sum_creditor').text(sum.toLocaleString('en-US'));
-        let sumD = $('#sum_debtor').text().replace(',', '');
+        const sumD = $('#sum_debtor').text().replace(',', '');
         $('#balance span').text((sum - parseInt(sumD)).toLocaleString('en-US'));
         $('#balance span').trigger('change');
       }
@@ -144,13 +141,13 @@ export const initAccountingEdit = function () {
           sum = parseInt(item.value) + sum;
         });
         $('#sum_debtor').text(sum.toLocaleString('en-US'));
-        let sumC = $('#sum_creditor').text().replace(',', '');
+        const sumC = $('#sum_creditor').text().replace(',', '');
         $('#balance span').text((parseInt(sumC) - sum).toLocaleString('en-US'));
         $('#balance span').trigger('change');
       }
 
       $(document).on('change', '.account_id', function (e) {
-        let _this = $(this),
+        const _this = $(this),
           target = _this.parent().parent().find('.related_entity');
 
         target.attr('data-account', _this.val()).attr('disabled', false);
@@ -183,17 +180,17 @@ export const initAccountingEdit = function () {
           e.preventDefault();
           addRecord();
 
-          let inputs = $(this).parents('form').eq(0).find('input,select'),
+          const inputs = $(this).parents('form').eq(0).find('input,select'),
             idx = inputs.index(this);
 
           if (idx == inputs.length - 1) {
-            let input = inputs[0],
+            const input = inputs[0],
               _input = $(inputs[0]);
             input.focus();
             _input.trigger('change');
             _input.trigger('focus');
           } else {
-            let input = inputs[idx + 1],
+            const input = inputs[idx + 1],
               _input = $(inputs[idx + 1]);
             input.focus();
             _input.trigger('change');
@@ -236,7 +233,7 @@ export const initAccountingEdit = function () {
       });
 
       $(document).on('change', '#balance span', function () {
-        let _this = $(this),
+        const _this = $(this),
           btn = $('#formSubmit');
 
         if (parseInt(_this.text()) != 0) {
@@ -247,11 +244,10 @@ export const initAccountingEdit = function () {
       });
 
       $(document).on('change', 'input.row_id', function () {
-        let _this = $(this),
+        const _this = $(this),
           id = _this.val(),
           newName = `records[${id}]`,
           record = _this.closest('tr'), // Assumes the input is inside a table row
-      
           fields = [
             { class: 'account_id', key: 'account_id' },
             { class: 'related_entity', key: 'related_id' },
@@ -261,7 +257,7 @@ export const initAccountingEdit = function () {
             { class: 'creditor_amount', key: 'creditor_amount' },
             { class: 'description', key: 'description' },
           ];
-      
+
         fields.forEach(({ class: className, key }) => {
           record
             .find(`.${className}`)
@@ -269,7 +265,6 @@ export const initAccountingEdit = function () {
             .attr('id', `${key}${id}`);
         });
       });
-      
     });
   }
 };
