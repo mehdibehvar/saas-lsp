@@ -94,7 +94,10 @@ onMounted(async () => {
 onMounted(async () => {
   try {
     proformaLoading.value = true;
-    const response = await get(salesflowApi.GETPROFORMAIndex(props.mobile));
+
+    const url = salesflowApi.GETPROFORMAIndex+'?search=type:2,3;user.mobile:'+props.mobile+'&searchFields=type:in&searchJoin=and&withCount=payments'
+
+    const response = await get(url);
 
     if (response.status === true) {
       proformaIndex.value = response.result;
@@ -122,6 +125,7 @@ async function handleSubmit() {
     }
     proformaLoading.value = true;
     const response = await post(salesflowApi.CREATEINVOICE, {
+      type: 2,
       entities: entitiesData,
       mobile: props.mobile,
       installments: isInstallment.value === '1' ? installmentData.value : null,

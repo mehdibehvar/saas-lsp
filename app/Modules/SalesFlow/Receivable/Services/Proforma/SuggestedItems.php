@@ -28,7 +28,7 @@ use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
-class PrepareProformaFormData
+class SuggestedItems
 {
     public function __construct(
         private readonly UserRepository $userRepository,

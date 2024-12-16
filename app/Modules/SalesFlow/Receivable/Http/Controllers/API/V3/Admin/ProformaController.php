@@ -25,11 +25,11 @@ use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
-use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\ProformaFormDataRequest;
-use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\ProformaStoreRequest;
+use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\SuggestedItemsRequest;
+use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\CartStoreRequest;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\CreateProforma;
-use App\Modules\SalesFlow\Receivable\Services\Proforma\PrepareProformaFormData;
+use App\Modules\SalesFlow\Receivable\Services\Proforma\SuggestedItems;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -45,10 +45,10 @@ class ProformaController extends BaseAdminAPIController
     }
 
     public function formData(
-        ProformaFormDataRequest $request,
-        PrepareProformaFormData $proformaFormData
+        SuggestedItemsRequest $request,
+        SuggestedItems $suggestedItems
     ): JsonResponse {
-        $response = $proformaFormData->prepareData(
+        $response = $suggestedItems->prepareData(
             $request->route('mobile')
         );
 
@@ -58,7 +58,7 @@ class ProformaController extends BaseAdminAPIController
     }
 
     public function store(
-        ProformaStoreRequest $request,
+        CartStoreRequest $request,
         CreateProforma $createProforma
     ): JsonResponse {
         $creator = Auth::user();

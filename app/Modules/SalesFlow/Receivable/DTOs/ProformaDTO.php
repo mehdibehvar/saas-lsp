@@ -32,8 +32,8 @@ class ProformaDTO
         public readonly int $totalPrice,
         public readonly int $finalPrice,
         public readonly string $userIp,
-        public readonly array $installments = [],
-        public readonly ?int $discountPercentage = null,
+        public readonly array $installments,
+        public readonly int $discountPercentage,
     ) {
         if ($this->creator->mobile === $mobile) {
             throw ProformaException::selfInvoicing();

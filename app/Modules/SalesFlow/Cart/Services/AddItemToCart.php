@@ -22,7 +22,7 @@ use App\Modules\SalesFlow\Cart\Entities\CartItem;
 use App\Modules\SalesFlow\Cart\Events\AddedItemToCart;
 use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 
-class CreateCartItem
+class AddItemToCart
 {
     public function execute(CartItemDTO $data): CartItem
     {

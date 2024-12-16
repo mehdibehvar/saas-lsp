@@ -15,28 +15,22 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\InvoiceController;
-use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\ProformaController;
+use App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('proforma')
-    ->name('proforma.')
+Route::prefix('cart')
+    ->name('cart.')
     ->middleware('auth:api')
     ->group(static function (): void {
-        Route::get('form-data/{mobile}', [ProformaController::class, 'formData'])
-            ->name('formData')
+        Route::get('index', [CartController::class, 'index'])
+            ->name('index')
         ;
 
-        Route::post('store', [ProformaController::class, 'store'])
+        Route::get('suggested-items/{mobile}', [CartController::class, 'suggestedItems'])
+            ->name('suggested-items')
+        ;
+
+        Route::post('store', [CartController::class, 'store'])
             ->name('store')
         ;
-    })
-;
-
-Route::prefix('invoice')
-    ->name('invoice.')
-    ->middleware('auth:api')
-    ->group(static function (): void {
-        Route::get('index', [InvoiceController::class, 'index'])
-            ->name('index');
     });

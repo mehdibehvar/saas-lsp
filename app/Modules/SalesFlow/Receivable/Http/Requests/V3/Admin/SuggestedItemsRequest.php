@@ -19,7 +19,7 @@ namespace App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 
-class ProformaFormDataRequest extends BaseRequest
+class SuggestedItemsRequest extends BaseRequest
 {
     public function rules(): array
     {

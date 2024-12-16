@@ -33,7 +33,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
         $fakerFa = Factory::create('fa_IR');
 
         return [
-/*            'for_guests' => [
+            'for_guests' => [
                 'data' => [
                     'guest'    => true,
                     'mobile'   => $fakerFa->mobileNumber(),
@@ -87,7 +87,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
                     'discount_percentage' => 20,
                     'expires_at'          => (string) now()->addDays(random_int(1, 30)),
                 ],
-            ],*/
+            ],
             'installment_with_discount' => [
                 'data' => [
                     'mobile'   => $fakerFa->mobileNumber(),

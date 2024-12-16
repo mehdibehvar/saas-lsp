@@ -15,14 +15,25 @@ declare(strict_types = 1);
  * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
  */
 
-use App\Modules\SalesFlow\Receivable\Http\Controllers\InvoiceController;
+use App\Core\General\Services\ResponseFactory\WebResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('salesflow/invoice')
     ->middleware(['auth'])
     ->name('salesflow.invoice.')
     ->group(static function (): void {
-        Route::get('list', [InvoiceController::class, 'list'])
-            ->name('list')
-        ;
+        Route::get('list', function () {
+            /** @var \Illuminate\Http\JsonResponse $data */
+            $data = resolve(\App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController::class)->index(
+                request()->merge([
+                    'search' => 'user_id:5510;id:1',
+                    'searchFields' => 'user_id:=',
+                    'searchJoin' => 'and',
+                    'includes' => 'user'
+                ])
+            );
+
+            dd($data->getData()->result);
+            return WebResponse::view('modules.salesflow.invoice.list', $data->getData()->result);
+        })->name('list');
     });

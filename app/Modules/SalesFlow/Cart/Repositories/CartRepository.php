@@ -27,8 +27,10 @@ class CartRepository extends BaseRepository
         'user_id'       => '=',
         'items_count'   => 'like',
         'status'        => 'in',
+        'type'          => 'in',
         'source_device' => 'in',
         'ip'            => 'like',
+        'user.mobile'   => 'like'
     ];
 
     public function model()

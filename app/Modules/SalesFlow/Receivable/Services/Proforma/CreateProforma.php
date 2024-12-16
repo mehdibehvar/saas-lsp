@@ -30,7 +30,7 @@ use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
-use App\Modules\SalesFlow\Cart\Services\CreateCartItem;
+use App\Modules\SalesFlow\Cart\Services\AddItemToCart;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
@@ -42,7 +42,7 @@ use Illuminate\Support\Collection;
 class CreateProforma
 {
     public function __construct(
-        private readonly CreateCartItem $createCartItem,
+        private readonly AddItemToCart $addItemToCart,
     ) {
     }
 
@@ -72,9 +72,9 @@ class CreateProforma
     /**
      * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
      */
-    private function createCoupon(Cart $proforma, ?int $discountPercentage = null): ?Coupon
+    private function createCoupon(Cart $proforma, int $discountPercentage): ?Coupon
     {
-        if (null === $discountPercentage) {
+        if ($discountPercentage === 0) {
             return null;
         }
 
@@ -100,6 +100,34 @@ class CreateProforma
     /**
      * @throws ProformaException
      */
+    private function registerPayments(ProformaDTO $data, Cart $proforma): Collection
+    {
+        if ($data->isInstallment && ! empty($data->installments)) {
+            return $this->registerInstallments($proforma, $data);
+        }
+
+        return collect($this->registerCashPayment($proforma, $data));
+    }
+
+    private function registerCashPayment(Cart $proforma, ProformaDTO $data): Payment
+    {
+        $payment = new Payment();
+        $payment->cart()->associate($proforma);
+        $payment->gateway()->associate($this->getDefaultGateway());
+        $payment->amount = $data->finalPrice;
+        $payment->ip     = $data->userIp;
+        // TODO: redirect user to proforma page in client
+        $payment->redirect_url   = client_url('payment/###payment_id###');
+        $payment->is_installment = true;
+        $payment->due_date       = $data->expiresAt;
+        $payment->save();
+
+        return $payment;
+    }
+
+    /**
+     * @throws ProformaException
+     */
     private function registerInstallments(Cart $proforma, ProformaDTO $data): Collection
     {
         $payments = collect();
@@ -114,7 +142,7 @@ class CreateProforma
             $payment->cart()->associate($proforma);
             $payment->gateway()->associate($this->getDefaultGateway());
             $payment->amount = $installmentData['amount'];
-            $payment->ip     = 'None';
+            $payment->ip     = $data->userIp;
             // TODO: redirect user to proforma page in client
             $payment->redirect_url   = client_url('payment/###payment_id###');
             $payment->is_installment = true;
@@ -199,7 +227,7 @@ class CreateProforma
         $data = collect();
         foreach ($items as $item) {
             $data->push(
-                $this->createCartItem->execute(
+                $this->addItemToCart->execute(
                     new CartItemDTO(
                         cart    : $proforma,
                         entity  : $item['entity'],
@@ -222,23 +250,5 @@ class CreateProforma
                 throw ProformaException::userHaveAlreadyEnrolled($item['entity']);
             }
         }
-    }
-
-    /**
-     * @throws ProformaException
-     */
-    private function registerPayments(ProformaDTO $data, Cart $proforma): Collection
-    {
-        if ($data->isInstallment && ! empty($data->installments)) {
-            return $this->registerInstallments($proforma, $data);
-        }
-
-        return collect($this->registerCashPayment());
-    }
-
-    private function registerCashPayment(): Payment
-    {
-        // TODO: cash -> create one payment.
-        return new Payment();
     }
 }

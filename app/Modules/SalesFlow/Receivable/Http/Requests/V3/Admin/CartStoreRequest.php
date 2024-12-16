@@ -19,14 +19,17 @@ namespace App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin;
 
 use App\Http\Requests\BaseRequest;
 use App\Modules\LMS\Product\Entities\Product;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 
-class ProformaStoreRequest extends BaseRequest
+class CartStoreRequest extends BaseRequest
 {
     public function rules(): array
     {
         $productTable = (new Product())->getTable();
 
+        $types = implode(',', array_column(CartType::cases(), 'value'));
         return [
+            'type'                    => 'required|in:'.$types,
             'mobile'                  => 'required|mobile',
             'total_price'             => 'required|numeric|min:0',
             'final_price'             => 'required|numeric|min:0',
@@ -34,12 +37,12 @@ class ProformaStoreRequest extends BaseRequest
             'expires_at'              => 'required|date|after_or_equal:today',
             'discount_percentage'     => 'nullable|numeric|max:100',
             'entities'                => 'required|array',
-            'entities.*.entity_type'  => "string|in:{$productTable}",
-            'entities.*.entity_id'    => 'numeric|exists:' . $productTable . ',id',
+            'entities.*.entity_type'  => "required|string|in:{$productTable}",
+            'entities.*.entity_id'    => 'required|numeric|exists:' . $productTable . ',id',
             'installments'            => 'nullable|required_if:is_installment,1|array',
-            'installments.*.step'     => 'numeric',
-            'installments.*.date'     => 'string|date|after:today',
-            'installments.*.amount'   => 'numeric|min:0',
+            'installments.*.step'     => 'required|numeric',
+            'installments.*.date'     => 'required|string|date|after:today',
+            'installments.*.amount'   => 'required|numeric|min:0',
             'is_sure'                 => 'required|boolean|in:1',
         ];
     }
@@ -50,16 +53,23 @@ class ProformaStoreRequest extends BaseRequest
             'is_sure.required' => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
             'is_sure.in'       => 'پیش فاکتور را بررسی کرده و از ثبت آن مطمئن شوید',
             'expires_at.after_or_equal' => 'مهلت پرداخت باید تاریخی مربوط به آینده باشد',
+            'installments.*.date.after' => 'تاریخ سررسید باید تاریخی مربوط به آینده باشد',
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'is_installment'   => 'روش پرداخت',
-            'installment_data' => 'اطلاعات اقساط',
-            'entities'         => 'محصولات',
-            'expires_at'         => 'مهلت پرداخت',
+            'is_installment'        => 'روش پرداخت',
+            'installment_data'      => 'اطلاعات اقساط',
+            'entities'              => 'محصولات',
+            'entities.*.entity_id'  => 'شناسه محصول',
+            'expires_at'            => 'مهلت پرداخت',
+            'installments.*.date'   => 'تاریخ سررسید',
         ];
+    }
+
+    public function withValidator($validator){
+
     }
 }
