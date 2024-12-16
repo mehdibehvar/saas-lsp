@@ -14,7 +14,7 @@ class StatService
     {
         $modules = $this->loadModules();
 
-        $stats = $this->prepareStatsData($modules);
+        $stats = $this->getStatsData($modules);
 
         return array_filter(
             $stats,
@@ -26,7 +26,6 @@ class StatService
     private function loadModules(): Collection
     {
         $statServices = config('stats');
-
         return collect($statServices)
             ->map(function ($moduleClass) {
                 $module = app($moduleClass);
@@ -39,21 +38,15 @@ class StatService
             });
     }
 
-    private function prepareStatsData(Collection $modules): array
+    private function getStatsData(Collection $modules): array
     {
-        $stats = StatsCollection::getInstance();
+        $allStats = [];
 
         foreach ($modules as $module) {
-            $moduleName = $module->getModuleName();
-
-            foreach ($module->getStats()->toArray() as $key => $value) {
-                $prefixedKey = "{$moduleName}_{$key}";
-                $stat = new Stat($prefixedKey, $value);
-                $stats->add($stat);
-            }
+            $allStats = array_merge($allStats, $module->getStats()->toArray());
         }
 
-        return $stats->toArray();
+        return $allStats;
     }
 
 }

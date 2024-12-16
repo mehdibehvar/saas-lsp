@@ -11,22 +11,15 @@ use RuntimeException;
 class StatsCollection extends Collection implements Arrayable
 {
     private static ?StatsCollection $instance = null;
+    private function __clone(){}
 
     public static function getInstance(): StatsCollection
     {
         if (self::$instance === null) {
             self::$instance = new self();
         }
-        return self::$instance;
-    }
-    public function __construct(array $items = [])
-    {
-        parent::__construct(array_map([$this, 'createStat'], array_keys($items), $items));
-    }
 
-    private function createStat(string $key, mixed $value): Stat
-    {
-        return new Stat($key, $value);
+        return self::$instance;
     }
 
     public function toArray(): array

@@ -5,6 +5,7 @@ namespace App\Tests\Unit;
 use App\Collections\StatsCollection;
 use App\Contracts\StatsModuleInterface;
 use App\Services\Stats\StatService;
+use App\ValueObjects\Stat;
 use InvalidArgumentException;
 use Mockery;
 use Tests\TestCase;
@@ -18,7 +19,7 @@ class StatServiceTest extends TestCase
         Mockery::close();
     }
 
-    public function test_get_stats_returns_prefixed_keys_from_custom_service()
+    public function test_get_stats_returns_keys_from_custom_service()
     {
         // Arrange
         $statService = $this->prepareStatService([
@@ -26,12 +27,12 @@ class StatServiceTest extends TestCase
         ]);
 
         // Act
-        $result = $statService->getStats(['TestService_key1', 'TestService_key2']);
+        $result = $statService->getStats(['key1', 'key2']);
 
         // Assert
         $this->assertEquals([
-            'TestService_key1' => 'value1',
-            'TestService_key2' => 'value2',
+            'key1' => 'value1',
+            'key2' => 'value2',
         ], $result);
     }
 
@@ -54,7 +55,7 @@ class StatServiceTest extends TestCase
         $statService->getStats(['key1']);
     }
 
-    public function test_exception_thrown_for_invalid_stat_values_with_prefixed_keys()
+    public function test_exception_thrown_for_invalid_stat_values()
     {
         // Arrange
         $statService = $this->prepareStatService([
@@ -63,14 +64,14 @@ class StatServiceTest extends TestCase
 
         // Act & Assert
         $this->expectException(InvalidArgumentException::class);
-        $statService->getStats(['InvalidService_key1']);
+        $statService->getStats(['key1']);
     }
 
-    public function test_exception_thrown_for_duplicate_prefixed_keys()
+    public function test_exception_thrown_for_duplicate_keys()
     {
         // Arrange
         $serviceOne = $this->createTestService(['key1' => 'value1'], 'ServiceOne');
-        $serviceTwo = $this->createTestService(['key1' => 'value2'], 'ServiceOne'); // Duplicate keys
+        $serviceTwo = $this->createTestService(['key1' => 'value2'], 'ServiceTwo'); // Duplicate keys
 
         $this->updateStatsConfig(['ServiceOne', 'ServiceTwo']);
         app()->instance('ServiceOne', $serviceOne);
@@ -80,8 +81,8 @@ class StatServiceTest extends TestCase
 
         // Act & Assert
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Duplicate keys found in stats: ServiceOne_key1');
-        $statService->getStats(['ServiceOne_key1', 'ServiceOne_key1']);
+        $this->expectExceptionMessage('Duplicate keys found in stats: key1');
+        $statService->getStats(['key1', 'key1']);
     }
 
     private function prepareStatService(array $servicesData): StatService
@@ -104,7 +105,13 @@ class StatServiceTest extends TestCase
 
             public function getStats(): StatsCollection
             {
-                return new StatsCollection($this->data);
+                $statsCollection = StatsCollection::getInstance();
+
+                foreach ($this->data as $key => $value) {
+                    $statsCollection->add(item: new Stat($key, $value));
+                }
+
+                return $statsCollection;
             }
 
             public function getModuleName(): string
@@ -118,5 +125,4 @@ class StatServiceTest extends TestCase
     {
         config(['stats' => $services]);
     }
-
 }
