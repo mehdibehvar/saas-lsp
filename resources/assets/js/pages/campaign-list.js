@@ -4,7 +4,8 @@ import { toast } from '../app/toast';
 
 export const initCampaignList = () => {
         const campaignRows = $('.list-row[data-campaign-id]');
-        campaignRows.each(function () {
+
+         campaignRows && campaignRows.each(function () {
           const row = $(this);
           const campaignId = row.data('campaign-id');
           const detailsElement = row.find('.footer.details');
@@ -13,89 +14,75 @@ export const initCampaignList = () => {
           isLoadingDiv.css('display', 'none');
 
           const toggleDetails = async function () {
-            console.log(new Date().toLocaleString());
 
             if (detailsElement.css('display') === 'none') {
-              detailsElement.css('display', 'block');
-
-              loader.css('display', 'block');
-              await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId)).then(
-                (res) => {
-                  if (
-                    (typeof res.status === 'boolean' && res.status === true) ||
-                    (res.status >= 200 && res.status < 300)
-                  ) {
-                    loader.css('display', 'none');
-                    isLoadingDiv.css('display', 'block');
-                    const shortLinks = res.result;
-                    appendShortLinks(row, shortLinks);
-                  } else {
-                    loader.css('display', 'none');
-                    isLoadingDiv.css('display', 'block');
-                    toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
-                  }
-                },
-              );
+               try {
+                detailsElement.css('display', 'block');
+                loader.css('display', 'block');
+                const res= await get(marketingApi.GET_CAMPAIGN_SHORT_LINKS(campaignId));
+                if (
+                  (typeof res.status === 'boolean' && res.status === true) ||
+                  (res.status >= 200 && res.status < 300)
+                ) {
+                  loader.css('display', 'none');
+                  isLoadingDiv.css('display', 'block');
+                  const shortLinks = res.result;
+                  appendShortLinks(row, shortLinks);
+                } else {
+                  loader.css('display', 'none');
+                  isLoadingDiv.css('display', 'block');
+                  toast(res.message.text ?? 'خطایی رخ داده است', 'danger');
+                }
+               } catch (error) {
+                console.error(error);
+               }
             } else {
               detailsElement.css('display', 'none');
             }
           };
-
           row.find('[data-jsc="footer.details"]').on('click', toggleDetails);
         });
 };
-
 function appendShortLinks(row, shortLinks) {
   const shortLinksContainer = row.find('.shortlinks-container');
   shortLinksContainer.empty();
 
-  for (let i = 0; i < shortLinks.length; i++) {
-    const shortLink = shortLinks[i];
-
+  shortLinks.forEach((shortLink) => {
     const shortLinkElement = row.find('.shortlink-item').first().clone();
-    if (shortLink['statistics']['clicks'] === null) {
-      shortLinkElement
-        .find('.shortlink-short-url-label')
-        .css('display', 'none');
+
+    const shortUrlLabel = shortLinkElement.find('.shortlink-short-url-label');
+    if (shortLink.statistics.clicks === null) {
+      shortUrlLabel.hide();
+    } else {
+      shortUrlLabel.attr('data-value', shortLink.short_url);
     }
-    shortLinkElement
-      .find('.shortlink-short-url-label')
-      .attr('data-value', shortLink['short_url']);
-    shortLinkElement
-      .find('.shortlink-clicks')
-      .text(shortLink['statistics']['clicks'] ?? '-');
-    shortLinkElement.find('.shortlink-short-url').text(shortLink['short_url']);
-    shortLinkElement
-      .find('.shortlink-user')
-      .text(shortLink['statistics']['user']);
-    shortLinkElement
-      .find('.shortlink-sales-flow-carts')
-      .text(shortLink['statistics']['sales_flow_carts']);
-    shortLinkElement
-      .find('.shortlink-lms-enrollments')
-      .text(shortLink['statistics']['lms_enrollments']);
-    shortLinkElement
-      .find('.shortlink-sales-flow-payments')
-      .text(shortLink['statistics']['sales_flow_payments']);
-    shortLinkElement
-      .find('.shortlink-core-comments')
-      .text(shortLink['statistics']['core_comments']);
-    shortLinkElement
-      .find('.shortlink-bpms-tasks')
-      .text(shortLink['statistics']['bpms_tasks']);
+
+    const fields = {
+      '.shortlink-clicks': shortLink.statistics.clicks ?? '-',
+      '.shortlink-short-url': shortLink.short_url,
+      '.shortlink-user': shortLink.statistics.user,
+      '.shortlink-sales-flow-carts': shortLink.statistics.sales_flow_carts,
+      '.shortlink-lms-enrollments': shortLink.statistics.lms_enrollments,
+      '.shortlink-sales-flow-payments': shortLink.statistics.sales_flow_payments,
+      '.shortlink-core-comments': shortLink.statistics.core_comments,
+      '.shortlink-bpms-tasks': shortLink.statistics.bpms_tasks,
+    };
+
+    Object.entries(fields).forEach(([selector, value]) => {
+      shortLinkElement.find(selector).text(value);
+    });
+
     shortLinkElement
       .find('.shortlink-source-icon-label')
-      .attr('data-tooltip', shortLink['source']['name']);
+      .attr('data-tooltip', shortLink.source.name);
     shortLinkElement
       .find('.shortlink-source-icon')
-      .addClass(shortLink['source']['icon']);
+      .addClass(shortLink.source.icon);
 
-    const styles = shortLink['source']['icon_style'].split(';');
-    styles.forEach(function (style) {
-      if (style.trim() !== '') {
-        const styleParts = style.split(':');
-        const property = styleParts[0].trim();
-        const value = styleParts[1].trim();
+    shortLink.source.icon_style.split(';').forEach((style) => {
+      if (style.trim()) {
+        const [property, value] = style.split(':').map((s) => s.trim());
+    
         shortLinkElement.find('.shortlink-source-icon').css(property, value);
       }
     });
@@ -103,7 +90,8 @@ function appendShortLinks(row, shortLinks) {
     shortLinkElement.removeAttr('style');
 
     shortLinksContainer.append(shortLinkElement);
-  }
+  });
 }
+
 
 

@@ -1,6 +1,45 @@
 import select2 from 'select2';
 import '../../../../node_modules/select2/dist/css/select2.css';
 import templates from './select2-templates';
+const select2Elements = [
+  { selector: '.select2', placeholder: 'انتخاب کنید' },
+  {
+    selector: '.select2-sm',
+    placeholder: 'انتخاب کنید',
+    selectionCssClass: 'sm',
+  },
+  {
+    selector: '.select2-solid',
+    placeholder: 'انتخاب کنید',
+    selectionCssClass: 'b-0',
+    dropdownCssClass: 'b-0',
+  },
+  {
+    selector: '.select2-sm-solid',
+    placeholder: 'انتخاب کنید',
+    selectionCssClass: 'sm b-0',
+    dropdownCssClass: 'b-0',
+  },
+  { selector: '.select2-tags', placeholder: 'تایپ کنید', tags: true },
+  {
+    selector: '.select2-tags-sm',
+    placeholder: 'تایپ کنید',
+    selectionCssClass: 'sm',
+    tags: true,
+  },
+  {
+    selector: '.select2-tags-solid',
+    placeholder: 'تایپ کنید',
+    selectionCssClass: 'solid',
+    tags: true,
+  },
+  {
+    selector: '.select2-tags-solid-sm',
+    placeholder: 'تایپ کنید',
+    selectionCssClass: 'solid sm',
+    tags: true,
+  },
+];
 
 export const select2Base = function (selector, templateName = null) {
   $(selector).each(function () {
@@ -52,63 +91,16 @@ export const select2Standard = function () {
 
 export const initAllSelect2 = function () {
   select2();
-  $('.select2').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'انتخاب کنید';
-    },
+  select2Elements.forEach((config) => {
+    $(config.selector).select2({
+      placeholder: $(this).data('placeholder') ?? config.placeholder,
+      selectionCssClass: config.selectionCssClass ?? '',
+      dropdownCssClass: config.dropdownCssClass ?? '',
+      tags: config.tags || false,
+    });
   });
-  $('.select2-sm').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'انتخاب کنید';
-    },
-    selectionCssClass: 'sm',
-  });
-  $('.select2-solid').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'انتخاب کنید';
-    },
-    selectionCssClass: 'b-0',
-    dropdownCssClass: 'b-0',
-  });
-  $('.select2-sm-solid').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'انتخاب کنید';
-    },
-    selectionCssClass: 'sm b-0',
-    dropdownCssClass: 'b-0',
-  });
-  $('.select2-tags').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'تایپ کنید';
-    },
-    tags: true,
-  });
-  $('.select2-tags-sm').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'تایپ کنید';
-    },
-    selectionCssClass: 'sm',
-    tags: true,
-  });
-  $('.select2-tags-solid').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'تایپ کنید';
-    },
-    selectionCssClass: 'solid',
-    tags: true,
-  });
-  $('.select2-tags-solid-sm').select2({
-    placeholder: function () {
-      return $(this).data('placeholder') ?? 'تایپ کنید';
-    },
-    selectionCssClass: 'solid sm',
-    tags: true,
-  });
-
   select2Standard();
-
   select2Template();
-
   //Select2 rtl
   let $eventSelect = $('.select2.custom-dropdown');
   $eventSelect.select2();
