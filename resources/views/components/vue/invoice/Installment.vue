@@ -22,10 +22,10 @@ const calculateInstallments = () => {
 
     installments.value = Array.from({ length: installmentCount.value }, (_, i) => {
         return {
-        step: i + 1,
-        date: incrementMonths(startDate.value, i),
-        amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
-    };
+            step: i + 1,
+            date: incrementMonths(startDate.value, i),
+            amount: i === 0 ? (baseAmount + remainder) * 1000 : baseAmount * 1000,
+        };
     });
     emit('updateInstallment', { installments: installments.value });
 };
@@ -101,7 +101,12 @@ watch(() => props.expiresAt, (newValue) => {
                     <tr>
                         <td class="row-num">1</td>
                         <td>پرداخت نقدی</td>
-                        <td>{{ startDate }} </td>
+                        <td>
+                            <div>
+                                <date-picker format="YYYY/MM/DD" display-format="jYYYY/jMM/jDD" v-model="startDate" disabled>
+                                </date-picker>
+                            </div>
+                        </td>
                         <td>{{ formatNumberWithCommas(totalAmount) }} تومان</td>
                     </tr>
                 </tbody>
@@ -127,8 +132,8 @@ watch(() => props.expiresAt, (newValue) => {
                         <td>{{ installment.step === 1 ? "پیش پرداخت" : `قسط ${installment.step}` }}</td>
                         <td>
                             <div>
-                                <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at" class="ltr"
-                                display-format="jYYYY/jMM/jDD"  format="YYYY/MM/DD"  v-model="installment.date">
+                                <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at" 
+                                    display-format="jYYYY/jMM/jDD" format="YYYY/MM/DD" v-model="installment.date">
                                 </date-picker>
                             </div>
                         </td>
