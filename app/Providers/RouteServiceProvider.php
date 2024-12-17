@@ -19,9 +19,17 @@ class RouteServiceProvider extends ServiceProvider
         $this->configureRateLimiting();
 
         $this->routes(function () {
-            Route::prefix('api')
+            Route::prefix('api/v1')
                 ->middleware('api')
                 ->group(base_path('routes/api.php'));
+
+            Route::prefix('api/client/v3')
+                ->middleware('api')
+                ->group(base_path('routes/api/client/v3.php'));
+
+            Route::prefix('api/admin/v3')
+                ->middleware('api')
+                ->group(base_path('routes/api/admin/v3.php'));
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));

@@ -64,10 +64,10 @@ class StatsApiTest extends APITestBase
         $response = $this->makeRequest(['unavailable_key']);
 
         // Assert
-        $response->assertStatus(200)
+        $response->assertStatus(422)
             ->assertJson([
-                'status' => true,
-                'result' => [],
+                'status' => false,
+                'message' => 'No stats available for the provided keys.',
             ]);
     }
 }

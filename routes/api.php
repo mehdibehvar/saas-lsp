@@ -26,5 +26,3 @@ Route::prefix('')
                 404);
         });
     });
-Route::get('client/v3/stats',StatsController::class)->name('client.v3.stats');
-//Route::get('admin/v3/stats',AdminStatsController::class)->name('admin.v3.stats');
