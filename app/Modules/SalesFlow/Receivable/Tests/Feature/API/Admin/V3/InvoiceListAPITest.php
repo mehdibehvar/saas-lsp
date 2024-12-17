@@ -70,7 +70,7 @@ final class InvoiceListAPITest extends ReceivableTestBase
 
         // Act
         $response = $this->actingAsAdmin()
-            ->getJson($this->getRoute($user))
+            ->getJson($this->getRoute()."?search=type:2,3;user.mobile:{$user->mobile}&searchFields=type:in&searchJoin=and&withCount=payments&orderBy=created_at&sortedBy=desc&includes=creator")
         ;
 
         // Asserts
@@ -87,13 +87,10 @@ final class InvoiceListAPITest extends ReceivableTestBase
         }
     }
 
-    private function getRoute(User $user): string
+    private function getRoute(): string
     {
         return route(
-            'salesflow.receivable.api.admin.v3.invoice.index',
-            [
-                'mobile' => $user->mobile,
-            ]
+            'salesflow.receivable.api.admin.v3.cart.index'
         );
     }
 }

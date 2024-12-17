@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Receivable\Tests\Feature\API\Admin\V3;
 
 use App\Core\User\Entities\User;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Receivable\Tests\Feature\ReceivableTestBase;
 use Faker\Factory;
 
@@ -36,6 +37,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             'for_guests' => [
                 'data' => [
                     'guest'    => true,
+                    'type'     => CartType::PROFORMA,
                     'mobile'   => $fakerFa->mobileNumber(),
                     'products' => [
                         [
@@ -52,6 +54,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             ],
             'cash_without_discount' => [
                 'data' => [
+                    'type'     => CartType::PROFORMA,
                     'mobile'   => $fakerFa->mobileNumber(),
                     'products' => [
                         [
@@ -68,6 +71,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             ],
             'cash_with_discount' => [
                 'data' => [
+                    'type'     => CartType::PROFORMA,
                     'mobile'   => $fakerFa->mobileNumber(),
                     'products' => [
                         [
@@ -90,6 +94,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             ],
             'installment_with_discount' => [
                 'data' => [
+                    'type'     => CartType::PROFORMA,
                     'mobile'   => $fakerFa->mobileNumber(),
                     'products' => [
                         [
@@ -128,6 +133,7 @@ final class ProformaStoreAPITest extends ReceivableTestBase
             ],
             'installment_without_discount' => [
                 'data' => [
+                    'type'     => CartType::PROFORMA,
                     'mobile'   => $fakerFa->mobileNumber(),
                     'products' => [
                         [
@@ -231,6 +237,6 @@ final class ProformaStoreAPITest extends ReceivableTestBase
 
     private function getRoute(): string
     {
-        return route('salesflow.receivable.api.admin.v3.proforma.store');
+        return route('salesflow.receivable.api.admin.v3.cart.store');
     }
 }

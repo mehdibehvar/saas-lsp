@@ -28,7 +28,7 @@ use Illuminate\Foundation\Testing\WithFaker;
  *
  * @coversNothing
  */
-final class ProformaFormDataAPITest extends ReceivableTestBase
+final class ProformaSuggestedItemsAPITest extends ReceivableTestBase
 {
     use WithFaker;
 
@@ -137,7 +137,7 @@ final class ProformaFormDataAPITest extends ReceivableTestBase
     private function getRoute(Task|User $entity): string
     {
         return route(
-            'salesflow.receivable.api.admin.v3.proforma.formData',
+            'salesflow.receivable.api.admin.v3.cart.suggested-items',
             [
                 'mobile' => $entity->mobile,
             ]
