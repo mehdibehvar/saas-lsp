@@ -95,7 +95,7 @@ onMounted(async () => {
   try {
     proformaLoading.value = true;
 
-    const url = salesflowApi.GETPROFORMAIndex+'?search=type:2,3;user.mobile:'+props.mobile+'&searchFields=type:in&searchJoin=and&withCount=payments'
+    const url = salesflowApi.GETPROFORMAIndex+'?search=type:2,3;user.mobile:'+props.mobile+'&searchFields=type:in&searchJoin=and&withCount=payments&orderBy=created_at&sortedBy=desc'
 
     const response = await get(url);
 

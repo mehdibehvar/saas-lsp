@@ -33,6 +33,7 @@ use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
 use App\Modules\SalesFlow\Cart\Services\AddItemToCart;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
 use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
 use App\Modules\SalesFlow\Receivable\Mappers\ProformaMapper;
@@ -114,6 +115,7 @@ class CreateProforma
         $payment = new Payment();
         $payment->cart()->associate($proforma);
         $payment->gateway()->associate($this->getDefaultGateway());
+        $payment->status = PaymentStatus::UNPAID;
         $payment->amount = $data->finalPrice;
         $payment->ip     = $data->userIp;
         // TODO: redirect user to proforma page in client
@@ -141,6 +143,7 @@ class CreateProforma
             $payment = new Payment();
             $payment->cart()->associate($proforma);
             $payment->gateway()->associate($this->getDefaultGateway());
+            $payment->status = PaymentStatus::UNPAID;
             $payment->amount = $installmentData['amount'];
             $payment->ip     = $data->userIp;
             // TODO: redirect user to proforma page in client

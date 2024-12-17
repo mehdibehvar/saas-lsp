@@ -23,17 +23,18 @@ Route::prefix('salesflow/invoice')
     ->name('salesflow.invoice.')
     ->group(static function (): void {
         Route::get('list', function () {
+            request()->headers->set('X-Requested-With', 'XMLHttpRequest');
             /** @var \Illuminate\Http\JsonResponse $data */
             $data = resolve(\App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController::class)->index(
                 request()->merge([
-                    'search' => 'user_id:5510;id:1',
-                    'searchFields' => 'user_id:=',
+                    'search' => 'type:2,3',
+                    'searchFields' => 'type:in',
                     'searchJoin' => 'and',
-                    'includes' => 'user'
+                    'includes' => 'user,coupon,items.entity',
+                    'withCount' => 'items'
                 ])
             );
 
-            dd($data->getData()->result);
-            return WebResponse::view('modules.salesflow.invoice.list', $data->getData()->result);
+            return WebResponse::view('modules.salesflow.invoice.list', ['invoices' => $data->getData()->result]);
         })->name('list');
     });

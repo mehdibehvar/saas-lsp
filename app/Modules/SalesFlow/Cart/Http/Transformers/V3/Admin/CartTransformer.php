@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -32,9 +32,6 @@ class CartTransformer extends BaseTransformer
         'creator',
         'coupon',
         'items',
-        'shopProductItems',
-        'lmsProductItems',
-        'hlmsCourseItems',
         'payments',
     ];
 
@@ -43,17 +40,6 @@ class CartTransformer extends BaseTransformer
         'total_price' => PriceTransformer::class,
     ];
 
-    /** You can un-comment fields that want never present:
-     * 'ip',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'ip',
-     * ];*/
-
-    /** You can un-comment fields that want never present:
-     * 'ip',
-     * ];*/
     public function includeUser(Cart $cart): Item
     {
         $user = $cart->user;
@@ -80,27 +66,6 @@ class CartTransformer extends BaseTransformer
         $items = $cart->items;
 
         return $this->collection($items, new CartItemTransformer($this->request), 'items');
-    }
-
-    public function includeShopProductItems(Cart $cart): Collection
-    {
-        $shopProductItems = $cart->shopProductItems;
-
-        return $this->collection($shopProductItems, new CartItemTransformer($this->request), 'shopProductItems');
-    }
-
-    public function includeLmsProductItems(Cart $cart): Collection
-    {
-        $lmsProductItems = $cart->lmsProductItems;
-
-        return $this->collection($lmsProductItems, new CartItemTransformer($this->request), 'lmsProductItems');
-    }
-
-    public function includeHlmsCourseItems(Cart $cart): Collection
-    {
-        $hlmsCourseItems = $cart->hlmsCourseItems;
-
-        return $this->collection($hlmsCourseItems, new CartItemTransformer($this->request), 'hlmsCourseItems');
     }
 
     public function includePayments(Cart $cart): Collection
