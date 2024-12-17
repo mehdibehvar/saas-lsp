@@ -97,6 +97,15 @@ Route::prefix('cms/series')->name('cms.series.')->group(static function (): void
     Route::get('list', [SeriesController::class, 'index'])->name('list');
 
     /*
+     * Display series items page
+     * GET /cms/series/{series}/items
+     * Name: cms.series.items
+     * Parameters:
+     *  - series: Series model instance (auto-resolved)
+     */
+    Route::get('{series}/items', [SeriesController::class, 'items'])->name('items');
+    
+    /*
      * Create new series
      * POST /cms/series/create
      * Name: cms.series.create

@@ -20,10 +20,13 @@ namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Controllers\BaseAdminAPIController;
+use App\Modules\CMS\Http\Requests\V3\Admin\AddPostToSeriesRequest;
+use App\Modules\CMS\Http\Requests\V3\Admin\UpdateSeriesOrderRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\SeriesStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\SeriesUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\SeriesTransformer;
 use App\Modules\CMS\Repositories\SeriesRepository;
+use App\Modules\CMS\Entities\PostsSeries;
 use Illuminate\Http\JsonResponse;
 
 class SeriesController extends BaseAdminAPIController
@@ -114,4 +117,57 @@ class SeriesController extends BaseAdminAPIController
 
         return $this->response->success();
     }
+
+    /**
+     * Add a post to a series.
+     *
+     * This endpoint handles adding a post to a specified series.
+     * It validates the request, checks for the existence of both the post and series,
+     * and creates a relationship between them.
+     *
+     * @param AddPostToSeriesRequest $request The validated request containing post and series IDs
+     *
+     * @return JsonResponse Returns success or error response
+     */
+    public function addPost(AddPostToSeriesRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+
+        $postSeries = new PostsSeries();
+        $postSeries->post_id = $validated['post_id'];
+        $postSeries->series_id = $validated['series_id'];
+        $postSeries->save();
+
+        return $this->response->success(['Post added to series successfully.']);
+    }
+    
+    /**
+     * Update the order of a series.
+     *
+     * This endpoint handles updating the order of a specified series.
+     * It validates the request, checks for the existence of both the post and series,
+     * and updates the order.
+     *
+     * @param UpdateSeriesOrderRequest $request The validated request containing post and series IDs and order
+     *
+     * @return JsonResponse Returns success or error response
+     */
+    public function updateOrder(UpdateSeriesOrderRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+
+        $postSeries = PostsSeries::where('post_id', $validated['post_id'])
+            ->where('series_id', $validated['series_id'])
+            ->first();
+
+        if (!$postSeries) {
+            return $this->response->failed('Post or series not found', 404);
+        }
+
+        $postSeries->order = $validated['order'];
+        $postSeries->save();
+
+        return $this->response->success(['Order updated successfully.']);
+    }
+
 }

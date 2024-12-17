@@ -57,6 +57,8 @@ Route::prefix('series')->name('series.')->middleware('auth:api')->group(static f
     Route::get('/{id}/{field?}', [SeriesController::class, 'show'])->name('show');
     Route::patch('/{id}', [SeriesController::class, 'signal'])->name('signal');
     Route::post('/', [SeriesController::class, 'store'])->name('store');
+    Route::post('/add-post', [SeriesController::class, 'addPost'])->name('addPost');
+    Route::put('/order', [SeriesController::class, 'updateOrder'])->name('updateOrder');
     Route::put('/{id}', [SeriesController::class, 'update'])->name('update');
     Route::delete('/{id}', [SeriesController::class, 'delete'])->name('delete');
 });
