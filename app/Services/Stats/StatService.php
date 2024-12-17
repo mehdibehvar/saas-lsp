@@ -2,9 +2,7 @@
 
 namespace App\Services\Stats;
 
-use App\Collections\StatsCollection;
 use App\Contracts\StatsModuleInterface;
-use App\ValueObjects\Stat;
 use Illuminate\Support\Collection;
 use TypeError;
 
@@ -43,7 +41,7 @@ class StatService
         $allStats = [];
 
         foreach ($modules as $module) {
-            $allStats = array_merge($allStats, $module->getStats()->toArray());
+            $allStats += $module->getStats()->toArray();
         }
 
         return $allStats;

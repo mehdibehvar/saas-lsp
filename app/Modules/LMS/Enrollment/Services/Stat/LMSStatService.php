@@ -12,7 +12,7 @@ class LMSStatService implements StatsModuleInterface
     {
         $statsCollection = StatsCollection::getInstance();
 
-        $statsCollection->add(new Stat("total_users", 5000));
+        $statsCollection->add(new Stat("total_user", 5000));
 
         return $statsCollection;
     }
