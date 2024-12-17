@@ -6,6 +6,7 @@ use App\Collections\StatsCollection;
 use App\Contracts\StatsModuleInterface;
 use App\Services\Stats\StatService;
 use App\ValueObjects\Stat;
+use Mockery;
 
 trait StatServiceTestTrait
 {
@@ -22,27 +23,20 @@ trait StatServiceTestTrait
         return new StatService();
     }
 
-    private function createTestService(array $data, string $moduleName): object
+    private function createTestService(array $data): StatsModuleInterface
     {
-        return new class($data, $moduleName) implements StatsModuleInterface {
-            public function __construct(public array $data, public readonly string $moduleName) {}
+        $mockService = Mockery::mock(StatsModuleInterface::class);
 
-            public function getStats(): StatsCollection
-            {
+        $mockService->shouldReceive('getStats')
+            ->andReturnUsing(function() use ($data) {
                 $statsCollection = StatsCollection::getInstance();
-
-                foreach ($this->data as $key => $value) {
+                foreach ($data as $key => $value) {
                     $statsCollection->add(item: new Stat($key, $value));
                 }
-
                 return $statsCollection;
-            }
+            });
 
-            public function getModuleName(): string
-            {
-                return $this->moduleName;
-            }
-        };
+        return $mockService;
     }
 
     private function updateStatsConfig(array $services): void
