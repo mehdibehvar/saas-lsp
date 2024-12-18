@@ -20,6 +20,7 @@ namespace App\Modules\SalesFlow\Cart\Http\Controllers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Http\Filters\CartFilter;
 use App\Modules\SalesFlow\Cart\Http\Resources\CartResourceTransformer;
 use Illuminate\Http\Request;
@@ -42,6 +43,7 @@ class CartController
         ;
         $carts = (new CartFilter($query))
             ->search($request->get('s'))
+            ->type([CartType::CART])
             ->user($request->get('user'))
             ->status($request->get('status'))
             ->orderByDesc('updated_at')

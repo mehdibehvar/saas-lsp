@@ -48,6 +48,15 @@ class CartFilter extends EntityFilter
         return $this;
     }
 
+    public function type(array $types): static
+    {
+        $this->query->when(!empty($types), function (Builder $query) use ($types) {
+            $query->whereIn('type', $types);
+        });
+
+        return $this;
+    }
+
     public function with(array|string $relations = null): self
     {
         $with = [];

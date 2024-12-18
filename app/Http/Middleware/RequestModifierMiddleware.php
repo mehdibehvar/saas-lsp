@@ -7,11 +7,6 @@ use Illuminate\Http\Request;
 
 class RequestModifierMiddleware
 {
-    // public function __construct(private array $newQueryParams = [])
-    // {
-        
-    // }
-
     /**
      * Handle an incoming request.
      *

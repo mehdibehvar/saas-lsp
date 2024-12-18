@@ -42,7 +42,7 @@ class V3RoutesAdaptor
             $data->result = self::makePaginator($data->meta, collect($data->result));
         }
 
-        return WebResponse::view($viewPath, compact($data));
+        return WebResponse::view($viewPath, ['data' => $data]);
     }
 
     private static function getMiddleware(array $data): string
