@@ -143,6 +143,13 @@ const closeAllFooters = () => {
   $('.list-row [data-jsc^=footer]').removeClass('active');
 };
 
+const closeAllSubFooters = (_this) => {
+  const closesetListRow = _this.closest('.list-row');
+  closesetListRow.removeClass('active');
+  closesetListRow.find('.sub-footer').hide().removeClass('active');
+  _this.removeClass('active');
+};
+
 const closeAllDropdown = () => {
   $('.dropdown').removeClass('show');
 };
@@ -166,6 +173,7 @@ export const Utils = {
   closeAllModals,
   closeNotStableModals,
   closeAllFooters,
+  closeAllSubFooters,
   closeAllDropdown,
   getCsrfToken,
   redirectTo,

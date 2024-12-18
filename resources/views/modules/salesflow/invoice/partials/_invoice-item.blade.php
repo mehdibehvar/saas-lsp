@@ -49,13 +49,14 @@
                     دوم: ۵ روز دیگر</span>
             </span>
             <a href="" target="_blank" data-jsc="footer.payments"
-               class="row-icon btn-circle lg si-invoice d-none d-md-flex" data-tooltip="پرداخت ها">
+               class="row-icon btn-circle lg si-invoice d-none d-md-flex" data-jsc="footer.payments" data-tooltip="پرداخت ها">
                 <span class="badge xs">۳</span>
             </a>
             <span class="row-icon btn-circle lg si-history-r d-none d-md-flex" data-jsc="footer.history"
                   data-tooltip="تاریخچه اقدامات">
         </div>
         <div class="footer payments gap-1 pt-4">
+            payments
             <div class="list-row grid mb-0 ">
                 <div class="content">
                     <div class="scrollable">
@@ -72,10 +73,10 @@
                     </span>
 
 
-                    <span class="row-icon btn-circle lg si-comment-plus" data-jsc="footer.comment"></span>
+                    <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
                 </div>
-                <div class="footer comment">
-                    <!-- اینجا فرم ثبت کامنت با اتچمنت و تاریخ پیگیری -->
+                <div class="footer sub-footer comment">
+                   test11111111111
                 </div>
             </div>
             <div class="list-row grid mb-0">
@@ -92,10 +93,10 @@
                         <div class="title text-danger d-none d-md-flex">تاخیر خورده</div>
                         <div class="subtitle">۴ روز عقب افتاده</div>
                     </span>
-                    <span class="row-icon btn-circle lg si-comment-plus" data-jsc="footer.comment"></span>
+                    <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
                 </div>
-                <div class="footer comment">
-                    <!-- اینجا فرم ثبت کامنت با اتچمنت و تاریخ پیگیری -->
+                <div class="footer sub-footer comment">
+                test222222222
                 </div>
             </div>
             <div class="list-row grid mb-0">
@@ -111,14 +112,15 @@
                     <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                         <span class="title d-none d-md-flex">پرداخت نشده</span>
                     </span>
-                    <span class="row-icon btn-circle lg si-comment-plus" data-jsc="footer.comment"></span>
+                    <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
                 </div>
-                <div class="footer comment">
-                    <!-- اینجا فرم ثبت کامنت با اتچمنت و تاریخ پیگیری -->
+                <div class="footer sub-footer comment">
+                   test333333333333
                 </div>
             </div>
         </div>
         <div class="footer history pt-4">
+            history
             <div id="timelines" class="padding-x" index="0">
                 <div class="timeline-flow-parent">
                     <div class="timeline-flow-heading bg-white"></div>
