@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Database\Factories;
 
-use App\Modules\CMS\Entities\Post;
 use App\Core\User\Entities\User;
+use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Carbon\Carbon;

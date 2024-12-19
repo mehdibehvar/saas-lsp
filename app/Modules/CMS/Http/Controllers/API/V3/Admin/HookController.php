@@ -1,12 +1,27 @@
 <?php
 
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
+
 namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 
 use App\Http\Controllers\BaseAdminAPIController;
-use App\Modules\CMS\Repositories\HookRepository;
-use App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer;
 use App\Modules\CMS\Http\Requests\V3\Admin\HookStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\HookUpdateRequest;
+use App\Modules\CMS\Http\Transformers\V3\Admin\HookTransformer;
+use App\Modules\CMS\Repositories\HookRepository;
 use Illuminate\Http\JsonResponse;
 
 class HookController extends BaseAdminAPIController
@@ -59,14 +74,14 @@ class HookController extends BaseAdminAPIController
 
     public function delete(int $id): JsonResponse
     {
-      $model = $this->repository->findOrFail($id);
+        $model = $this->repository->findOrFail($id);
 
-      if ($model->trashed()) {
-          return $this->response->failed('هوک قبلا حذف شده است');
-      }
+        if ($model->trashed()) {
+            return $this->response->failed('هوک قبلا حذف شده است');
+        }
 
-      $this->repository->delete($id);
+        $this->repository->delete($id);
 
-      return $this->response->success();
+        return $this->response->success();
     }
 }

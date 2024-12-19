@@ -1,14 +1,31 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Hook;
 
 use App\Modules\CMS\Entities\Hook;
-use App\Modules\CMS\Entities\HookDownload;
 use Tests\APITestBase;
 
-class DeleteHookTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class DeleteHookTest extends APITestBase
 {
     private Hook $hook;
 
@@ -30,10 +47,11 @@ class DeleteHookTest extends APITestBase
         $response->assertOk()
             ->assertJson([
                 'status' => true,
-                'result' => []
-            ]);
+                'result' => [],
+            ])
+        ;
         $this->assertSoftDeleted('cms_hooks', [
-            'id' => $this->hook->id
+            'id' => $this->hook->id,
         ]);
     }
 
@@ -60,6 +78,8 @@ class DeleteHookTest extends APITestBase
 
     protected function getRoute(int $id): string
     {
-        return route('cms.api.admin.v3.hook.delete', ['id' => $id]);
+        return route('cms.api.admin.v3.hook.delete', [
+            'id' => $id,
+        ]);
     }
 }

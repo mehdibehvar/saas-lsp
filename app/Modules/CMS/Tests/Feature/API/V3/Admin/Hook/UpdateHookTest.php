@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Hook;
 
@@ -8,7 +21,12 @@ use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use Tests\APITestBase;
 
-class UpdateHookTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class UpdateHookTest extends APITestBase
 {
     private Hook $hook;
 
@@ -23,9 +41,9 @@ class UpdateHookTest extends APITestBase
         // Arrange
         $this->actingAsAdmin();
         $data = [
-            'title_en' => 'Updated Hook',
+            'title_en'    => 'Updated Hook',
             'description' => 'Updated Hook Description',
-            'status' => HookStatus::Published->value
+            'status'      => HookStatus::Published->value,
         ];
 
         // Act
@@ -34,10 +52,10 @@ class UpdateHookTest extends APITestBase
         // Assert
         $this->assertSuccessAPIResponse($response);
         $this->assertDatabaseHas('cms_hooks', [
-            'id' => $this->hook->id,
-            'title_en' => $data['title_en'],
+            'id'          => $this->hook->id,
+            'title_en'    => $data['title_en'],
             'description' => $data['description'],
-            'status' => $data['status']
+            'status'      => $data['status'],
         ]);
     }
 
@@ -45,8 +63,8 @@ class UpdateHookTest extends APITestBase
     {
         // Arrange
         $data = [
-            'title' => 'Updated Hook',
-            'status' => HookStatus::Draft->value
+            'title'  => 'Updated Hook',
+            'status' => HookStatus::Draft->value,
         ];
 
         // Act
@@ -61,8 +79,8 @@ class UpdateHookTest extends APITestBase
         // Arrange
         $this->actingAsAdmin();
         $data = [
-            'title' => 'Updated Hook',
-            'status' => 'invalid_status'
+            'title'  => 'Updated Hook',
+            'status' => 'invalid_status',
         ];
 
         // Act
@@ -72,13 +90,17 @@ class UpdateHookTest extends APITestBase
         $response->assertStatus(422);
         $response->assertJson([
             'errors' => [
-                ['field' => 'status']
-            ]
+                [
+                    'field' => 'status',
+                ],
+            ],
         ]);
     }
 
     protected function getRoute(Hook $hook): string
     {
-        return route('cms.api.admin.v3.hook.update', ['id' => $hook->id]);
+        return route('cms.api.admin.v3.hook.update', [
+            'id' => $hook->id,
+        ]);
     }
 }

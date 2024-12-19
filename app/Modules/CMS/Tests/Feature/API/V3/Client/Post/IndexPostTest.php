@@ -1,6 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Client\Post;
 
@@ -9,14 +22,19 @@ use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Tests\APITestBase;
 
-class IndexPostTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class IndexPostTest extends APITestBase
 {
     public function testCanListPosts(): void
     {
         // Arrange
         Post::factory()->count(3)->create([
             'status' => PostStatus::Published,
-            'type' => PostType::Post,
+            'type'   => PostType::Post,
         ]);
 
         // Act
@@ -34,24 +52,26 @@ class IndexPostTest extends APITestBase
         ]);
 
         // Act
-        $response = $this->actingAsGuess()->getJson($this->getRoute(['page' => 2]));
+        $response = $this->actingAsGuess()->getJson($this->getRoute([
+            'page' => 2,
+        ]));
 
         // Assert
         $this->assertSuccessAPIResponse($response);
-        $this->assertEquals(2, $response->json('result.meta.pagination.current_page'));
+        self::assertSame(2, $response->json('result.meta.pagination.current_page'));
         $response->assertJsonStructure([
             'result' => [
-            'meta'=> [
-                'pagination' => [
-                    'total',
-                    'count',
-                    'per_page',
-                    'current_page',
-                    'total_pages',
-                    'links'
-                ]
-            ]
-            ]
+                'meta' => [
+                    'pagination' => [
+                        'total',
+                        'count',
+                        'per_page',
+                        'current_page',
+                        'total_pages',
+                        'links',
+                    ],
+                ],
+            ],
         ]);
     }
 
@@ -59,21 +79,28 @@ class IndexPostTest extends APITestBase
     {
         // Arrange
         Post::factory()->count(2)->create(
-            ['type' => PostType::Post]
+            [
+                'type' => PostType::Post,
+            ]
         );
         Post::factory()->count(3)->create(
-            ['type' => PostType::Podcast]
+            [
+                'type' => PostType::Podcast,
+            ]
         );
 
         // Act
-        $response = $this->actingAsGuess()->getJson($this->getRoute(['search' => 'type:podcast', 'searchFields' => 'type']));
+        $response = $this->actingAsGuess()->getJson($this->getRoute([
+            'search'       => 'type:podcast',
+            'searchFields' => 'type',
+        ]));
 
         // Assert
         $this->assertSuccessAPIResponse($response);
         $result = collect($response->json('result'));
         unset($result['meta']);
-        $result->each(function ($item) {
-            $this->assertEquals(
+        $result->each(function ($item): void {
+            $this->assertSame(
                 PostType::Podcast->value,
                 $item['type']['value'],
                 'All items should have podcast type'

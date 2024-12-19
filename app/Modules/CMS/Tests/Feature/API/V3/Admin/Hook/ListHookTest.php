@@ -1,13 +1,31 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Hook;
 
 use App\Modules\CMS\Entities\Hook;
 use Tests\APITestBase;
 
-class ListHookTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class ListHookTest extends APITestBase
 {
     public function testAdminCanListHooks(): void
     {
@@ -35,8 +53,12 @@ class ListHookTest extends APITestBase
     {
         // Arrange
         $this->actingAsAdmin();
-        Hook::factory()->create(['title_en' => 'Specific Hook']);
-        Hook::factory()->create(['title_en' => 'Another Hook']);
+        Hook::factory()->create([
+            'title_en' => 'Specific Hook',
+        ]);
+        Hook::factory()->create([
+            'title_en' => 'Another Hook',
+        ]);
 
         // Act
         $response = $this->getJson($this->getRoute() . '?search=Specific');
@@ -44,8 +66,7 @@ class ListHookTest extends APITestBase
         // Assert
         $this->assertSuccessAPIResponse($response);
 
-        $this->assertEquals('Specific Hook', $response->json('result.0.title_en'));
-
+        self::assertSame('Specific Hook', $response->json('result.0.title_en'));
     }
 
     protected function getRoute(): string

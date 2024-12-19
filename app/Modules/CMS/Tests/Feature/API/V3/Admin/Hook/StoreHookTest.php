@@ -1,27 +1,46 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
+
+/*
+ * This file is part of the LSP API and Panels projects
+ *
+ * Copyright (c) >= 2023 LSP
+ *
+ * file that was distributed with this source code.
+ *
+ * Feel free to edit as you please, and have fun.
+ * Please follow OOP, SOLID and linux philosophy in development and becarefull about anti-patterns
+ *
+ * @CTO Mehrdad Dadkhah <dadkhah.ir@gmail.com>
+ */
 
 namespace App\Modules\CMS\Tests\Feature\API\V3\Admin\Hook;
 
-use App\Modules\CMS\Entities\Hook;
 use App\Modules\CMS\Enums\HookStatus;
 use Tests\APITestBase;
 
-class StoreHookTest extends APITestBase
+/**
+ * @internal
+ *
+ * @coversNothing
+ */
+final class StoreHookTest extends APITestBase
 {
     public function testAdminCanSuccessfullyCreateHook(): void
     {
         // Arrange
         $this->actingAsAdmin();
         $data = [
-            'slug' => 'test-hook',
-            'title_en' => 'Test Hook',
-            'title_fa' => 'تست هوک',
+            'slug'        => 'test-hook',
+            'title_en'    => 'Test Hook',
+            'title_fa'    => 'تست هوک',
             'description' => 'Test Hook Description',
-            'status' => HookStatus::Published->value,
-            'fields' => ['field1' => 'value1'],
-            'views' => 0
+            'status'      => HookStatus::Published->value,
+            'fields'      => [
+                'field1' => 'value1',
+            ],
+            'views' => 0,
         ];
 
         // Act
@@ -30,11 +49,11 @@ class StoreHookTest extends APITestBase
         // Assert
         $this->assertSuccessAPIResponse($response);
         $this->assertDatabaseHas('cms_hooks', [
-            'slug' => $data['slug'],
-            'title_en' => $data['title_en'],
-            'title_fa' => $data['title_fa'],
+            'slug'        => $data['slug'],
+            'title_en'    => $data['title_en'],
+            'title_fa'    => $data['title_fa'],
             'description' => $data['description'],
-            'status' => $data['status']
+            'status'      => $data['status'],
         ]);
     }
 
@@ -42,11 +61,11 @@ class StoreHookTest extends APITestBase
     {
         // Arrange
         $data = [
-            'slug' => 'test-hook',
-            'title_en' => 'Test Hook',
-            'title_fa' => 'تست هوک',
+            'slug'        => 'test-hook',
+            'title_en'    => 'Test Hook',
+            'title_fa'    => 'تست هوک',
             'description' => 'Test Hook Description',
-            'status' => HookStatus::Draft->value
+            'status'      => HookStatus::Draft->value,
         ];
 
         // Act
@@ -55,7 +74,6 @@ class StoreHookTest extends APITestBase
         // Assert
         $response->assertForbidden();
     }
-
 
     protected function getRoute(): string
     {
