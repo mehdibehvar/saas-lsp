@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Database\Factories;
 
+use App\Core\User\Entities\User;
 use App\Modules\CMS\Entities\Post;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
@@ -42,6 +43,9 @@ class PostFactory extends Factory
             'status'       => $this->faker->randomElement(PostStatus::cases())->value,
             'note'         => $faker_fa->realText(100),
             'deadline'     => Carbon::now()->addDays(random_int(1, 10)),
+            'creator_id'   => User::factory(),
+            'author_id'    => User::factory(),
+            'persona_ids'  => [],
             'published_at' => Carbon::now()->addDays(random_int(11, 16)),
         ];
     }

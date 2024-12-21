@@ -38,7 +38,7 @@ class HooksFactory extends Factory
             'description' => $faker_fa->realText(800),
             'file'        => 'examples/file.pdf',
             'banner'      => 'examples/banner.jpg',
-            'persona_ids' => json_encode([]),
+            'persona_id'  => null,
             'status'      => $this->faker->randomElement(HookStatus::cases())->value,
         ];
     }
