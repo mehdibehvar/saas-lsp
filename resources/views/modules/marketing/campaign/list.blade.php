@@ -44,8 +44,3 @@
 @section('modals')
     @include('Component::action-modal')
 @endsection
-
-
-@section('footer')
-    <script src="{{ Vite::asset('resources/assets/js/pages/campaign-list.js') }}" type="module"></script>
-@endsection

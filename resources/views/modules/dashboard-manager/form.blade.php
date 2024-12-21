@@ -20,9 +20,8 @@
                 </div>
             </div>
 
-            <form class="content" enctype="multipart/form-data" method="post"
-                  data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ isset($dashboard) ? safe_route('dashboard.manager.update', $dashboard->id) : safe_route('dashboard.manager.store') }}">
+            <form class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+                action="{{ isset($dashboard) ? safe_route('dashboard.manager.update', $dashboard->id) : safe_route('dashboard.manager.store') }}">
                 @csrf
                 <input type="hidden" name="backurl" value="{{ safe_route('dashboard.manager.list') }}">
 
@@ -39,13 +38,13 @@
                                 <div class="input-group">
                                     <label>نام انگلیسی</label>
                                     <input type="text" name="name_en" value="{{ $dashboard->name_en ?? '' }}"
-                                           class="ltr">
+                                        class="ltr">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-12">
                                 <div class="input-group">
                                     <input type="text" name="slug" value="{{ $dashboard->slug ?? '' }}"
-                                           class="ltr slugify">
+                                        class="ltr slugify">
                                     <label style="min-width: auto">Slug</label>
                                 </div>
                             </div>
@@ -55,10 +54,10 @@
                                     <label>نقش‌های مجاز</label>
                                     <select name="allowed_roles[]" multiple class="select2-standard"
                                         data-ajax_url="{{ safe_route('hr.position.getForSelect') }}">
-                                        @if(isset($dashboard) && $dashboard->allowed_roles)
-                                            @foreach($dashboard->allowedRoles() as $position)
-                                                <option value="{{ $position->name_en }}" selected="selected"
-                                                        >{{ $position->name_fa }}</option>
+                                        @if (isset($dashboard) && $dashboard->allowed_roles)
+                                            @foreach ($dashboard->allowedRoles() as $position)
+                                                <option value="{{ $position->name_en }}" selected="selected">
+                                                    {{ $position->name_fa }}</option>
                                             @endforeach
                                         @endif
                                     </select>
@@ -68,12 +67,12 @@
                             <div class="col-12">
                                 <div class="input-group">
                                     <label>کاربران مجاز</label>
-                                    <select name="allowed_users[]" multiple class="select2-template"
-                                            data-template="users" data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
-                                        @if(isset($dashboard) && $dashboard->allowed_users)
-                                            @foreach($dashboard->allowedUsers() as $user)
-                                                <option value="{{ $user->id }}" selected="selected"
-                                                        >{{ $user->display_name }} - {{ $user->email }}</option>
+                                    <select name="allowed_users[]" multiple class="select2-template" data-template="users"
+                                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}">
+                                        @if (isset($dashboard) && $dashboard->allowed_users)
+                                            @foreach ($dashboard->allowedUsers() as $user)
+                                                <option value="{{ $user->id }}" selected="selected">
+                                                    {{ $user->display_name }} - {{ $user->email }}</option>
                                             @endforeach
                                         @endif
                                     </select>
@@ -83,10 +82,10 @@
                             <p>ویجت های این داشبورد را انتخاب کنید:</p>
                             <div class="gap-0">
                                 <div class="card-grid-activable" style="--item-w: 170px !important">
-                                    @foreach($widgets as $widget)
+                                    @foreach ($widgets as $widget)
                                         <div>
                                             <input type="checkbox" name="widgets[]" value="{{ $widget->id }}"
-                                                   class="switch cursor-pointer"
+                                                class="switch cursor-pointer"
                                                 {{ isset($dashboard) && in_array($widget->id, $dashboard->widgets->pluck('id')->toArray()) ? 'checked' : '' }}>
                                             <img src="{{ $widget->payload['thumbnail'] }}" alt="">
                                             <span class="title">{{ $widget->title }}</span>
@@ -99,8 +98,8 @@
 
                             <div class="col-sm-8">
                                 <label>
-                                    <input class="switch" type="checkbox"
-                                           name="is_active" {{ isset($dashboard) && $dashboard->is_active ? 'checked="checked"' : '' }}>
+                                    <input class="switch" type="checkbox" name="is_active"
+                                        {{ isset($dashboard) && $dashboard->is_active ? 'checked="checked"' : '' }}>
                                     وضعیت فعال
                                 </label>
                             </div>
@@ -108,7 +107,7 @@
                                 <div class="input-group ms-3">
                                     <label style="min-width: auto">ترتیب</label>
                                     <input type="number" name="order" class="en-number"
-                                           value="{{ $dashboard->order ?? '' }}">
+                                        value="{{ $dashboard->order ?? '' }}">
                                 </div>
                                 <button type="submit" class="btn-primary px-5 me-auto">
                                     <span>ذخیره</span><i class="si-arrow-left-r"></i>
@@ -120,8 +119,4 @@
             </form>
         </section>
     </div>
-@endsection
-
-@section('footer')
-    @include('Script::ckeditor')
 @endsection

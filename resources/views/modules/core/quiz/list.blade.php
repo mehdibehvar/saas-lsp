@@ -26,7 +26,7 @@
                     <form action="{{ safe_route('core.quiz.list') }}" data-jsc="submit-onChange">
                         <select name="product_id" class="select2-standard"
                                 data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"
-                                data-placeholder="فیلتر محصولات">
+                                data-placeholder="فیلتر محصولات" data-class="sm">
                             @if(request('product_id'))
                                 <option hidden name="product_id" value="{{ request('product_id') }}"></option>
                             @endif

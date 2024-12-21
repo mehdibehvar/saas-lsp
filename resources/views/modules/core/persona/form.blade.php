@@ -79,7 +79,3 @@ $unique_id = create_unique_id();
         </section>
     </div>
 @endsection
-
-@section('footer')
-    @include('Script::ckeditor')
-@endsection

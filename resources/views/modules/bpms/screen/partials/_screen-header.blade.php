@@ -171,26 +171,3 @@
         </div>
     </div>
 </section>
-
-<style>
-    .distribution-btn {
-        padding: 12px 20px;
-        border-radius: 100px;
-        background-color: var(--warning);
-        background-image: radial-gradient(93% 87% at 87% 89%, rgba(0, 0, 0, 0.23) 0%, transparent 86.18%), radial-gradient(66% 87% at 26% 20%, rgba(255, 255, 255, 0.41) 0%, rgba(255, 255, 255, 0) 69.79%, rgba(255, 255, 255, 0) 100%);
-        font-weight: bold;
-        border: 0;
-        font-size: 14px;
-        -webkit-user-select: none;
-        touch-action: manipulation;
-        cursor: pointer;
-    }
-
-    .distribution-btn .int {
-        font-size: 20px;
-    }
-
-    .distribution-btn i, .distribution-btn span {
-        vertical-align: middle;
-    }
-</style>

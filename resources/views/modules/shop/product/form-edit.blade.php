@@ -17,7 +17,6 @@
 @endsection
 @section('footer')
     @include('Component::global-variables')
-    @include('Script::init-ckeditor')
     @include('Script::date-picker')
     @include('Script::ziggy')
 @endsection

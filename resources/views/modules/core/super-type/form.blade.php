@@ -13,17 +13,14 @@
                 <div class="item active">
                     <i class="icon si-file-plus"></i>
                     <div class="text">
-                        <span
-                            class="title">{{ isset($superType) ? 'ویرایش ' . $superType->name : 'افزودن تایپ' }}</span>
+                        <span class="title">{{ isset($superType) ? 'ویرایش ' . $superType->name : 'افزودن تایپ' }}</span>
                     </div>
                 </div>
             </div>
-            <form class="content" enctype="multipart/form-data" method="post"
-                  data-after-success="refresh" data-jsc="ajax-form"
-                  action="{{ isset($superType) ? safe_route('core.superTypes.update', $superType->id) : safe_route('core.superTypes.store') }}">
+            <form id="file-manager-form" class="content" enctype="multipart/form-data" method="post" data-after-success="refresh" data-jsc="ajax-form"
+                action="{{ isset($superType) ? safe_route('core.superTypes.update', $superType->id) : safe_route('core.superTypes.store') }}">
                 @csrf
-                <input type="hidden" name="backurl"
-                       value="{{ safe_route('core.superTypes.list', request()->all()) }}">
+                <input type="hidden" name="backurl" value="{{ safe_route('core.superTypes.list', request()->all()) }}">
                 <input type="hidden" name="entity_type" value="{{ request('et') }}">
 
                 <div class="row padding-x pt-lg-5 justify-content-center">
@@ -38,44 +35,47 @@
                             <div class="col-12 col-lg-6">
                                 <div class="input-group">
                                     <input class="ltr" type="text" name="name_en"
-                                           value="{{ $superType->name_en ?? '' }}">
+                                        value="{{ $superType->name_en ?? '' }}">
                                     <label>نام انگلیسی تایپ</label>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
                                 <div class="input-group">
                                     <label style="min-width: auto">ایکون</label>
-                                    <select name="icon_class" class="select2_template_icon"></select>
+                                    <select name="icon_class" class="select2-template" data-template="with-icon"
+                                        data-ajax-url="{{ safe_route('platform.icon.getForSelect') }}">
+
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-6">
                                 <div class="input-group">
                                     <label>رنگ</label>
                                     <input type="color" style="padding: 0 !important" name="color"
-                                           value="{{ $superType->payload['color'] ?? '' }}">
+                                        value="{{ $superType->payload['color'] ?? '' }}">
                                 </div>
                             </div>
                         </div>
                         <div class="col-12">
-                                <textarea name="description"
-                                          placeholder="توضیحات">{!! $superType->description ?? '' !!}</textarea>
+                            <textarea name="description" placeholder="توضیحات">{!! $superType->description ?? '' !!}</textarea>
                         </div>
                         <p class="mt-3">داده های اضافی</p>
                         @php($i = 0)
                         @isset($superType->payload)
-                            @foreach(collect($superType->payload)->except(['color', 'icon']) as $key => $value)
+                            @foreach (collect($superType->payload)->except(['color', 'icon']) as $key => $value)
                                 <div class="col-12 metadata mt-3">
                                     <div class="row">
                                         <div class="col-12 col-sm-5">
                                             <div class="input">
-                                                <input type="text" class="key" name="keys[{{ $i }}]" value="{{ $key }}">
+                                                <input type="text" class="key" name="keys[{{ $i }}]"
+                                                    value="{{ $key }}">
                                                 <label>کلید</label>
                                             </div>
                                         </div>
                                         <div class="col-12 col-sm-5">
                                             <div class="input">
                                                 <input type="text" class="value" name="values[{{ $i }}]"
-                                                       value="{{ $value }}">
+                                                    value="{{ $value }}">
                                                 <label>مقدار</label>
                                             </div>
                                         </div>
@@ -93,13 +93,15 @@
                             <div class="row">
                                 <div class="col-12 col-sm-5">
                                     <div class="input">
-                                        <input type="text" class="key" name="keys[{{ $i }}]" value="">
+                                        <input type="text" class="key" name="keys[{{ $i }}]"
+                                            value="">
                                         <label>کلید</label>
                                     </div>
                                 </div>
                                 <div class="col-12 col-sm-5">
                                     <div class="input">
-                                        <input type="text" class="value" name="values[{{ $i }}]" value="">
+                                        <input type="text" class="value" name="values[{{ $i }}]"
+                                            value="">
                                         <label>مقدار</label>
                                     </div>
                                 </div>
@@ -126,9 +128,9 @@
 @endsection
 
 @section('footer')
-    <script src="{{ Vite::asset('resources/assets/js/configs/just-validate.js')}}" type="module"></script>
+    <script src="{{ Vite::asset('resources/assets/js/configs/just-validate.js') }}" type="module"></script>
     <script type="module">
-        $(document).on('click', '.add-meta', function (e) {
+        $(document).on('click', '.add-meta', function(e) {
             e.preventDefault();
 
             let lastOption = $('form .metadata:last'),
@@ -145,29 +147,10 @@
             lastOption.after(html)
         });
 
-        $(document).on('click', '.delete-meta', function (e) {
+        $(document).on('click', '.delete-meta', function(e) {
             e.preventDefault();
 
             $(this).parent().parent().parent().remove();
-        });
-
-        $(document).ready(function () {
-            var data_template_icon = {!! json_encode($icons) !!};
-            $('.select2_template_icon').select2({
-                selected: function (data) {
-                    console.log(data)
-                },
-                data: data_template_icon,
-                escapeMarkup: function (markup) {
-                    return markup;
-                },
-                templateResult: function (data) {
-                    return data.result;
-                },
-                templateSelection: function (data) {
-                    return data.selection;
-                }
-            });
         });
     </script>
 @endsection

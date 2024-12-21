@@ -22,7 +22,7 @@
         </div>
         <div class="editor-box">
           <VueCkeditor
-            v-show="showEditor"
+            v-if="showEditor"
             :entity-id="productId"
             entity-type="lms_products"
             @update:description="updateDescription"

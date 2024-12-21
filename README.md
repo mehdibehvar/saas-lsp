@@ -5,41 +5,40 @@
 
 # Table of content
 
-- [***قوانین دادخواه***](#CTO-laws)
-
+- [Table of content](#table-of-content)
 - [Up and Running](#up-and-running)
-
-- [Install docker](#install-docker)
-
-- [Install docker-compose](#install-docker-compose)
-
-- [Run the project](#run-the-project)
-
-- [Down the project](#down-the-project)
-
-- [Run the artisan commands](#run-the-artisan-commands)
-
+  - [Requirements](#requirements)
+  - [Install docker](#install-docker)
+  - [Install docker compose](#install-docker-compose)
+  - [Install project](#install-project)
+    - [Run the project](#run-the-project)
+    - [Down the project](#down-the-project)
+    - [Run the artisan commands](#run-the-artisan-commands)
 - [Signatures](#signatures)
-
-- [Enum](#enum)
-
-- [Controller](#controller)
-
-- [Exception](#exception)
-
-- [Entity filter](#entity-filter)
-
-- [Ajax](#ajax)
-
-- [Vue js](#vue-js)
-
-- [Utilities](#utilities)
-
-- [BaseResourceTransformer](#BaseResourceTransformer)
-
-- [<a href="https://7learn2022.iran.liara.run/api/documentation#/default" target="_blank">API documentation</a>]()
-
-- [Switcher](#switcher)
+  - [Enum](#enum)
+    - [Declaring cases](#declaring-cases)
+      - [Spacing](#spacing)
+      - [Naming](#naming)
+    - [toPersian()](#topersian)
+    - [PersianList()](#persianlist)
+  - [Controller](#controller)
+  - [Exception](#exception)
+  - [Validation](#validation)
+  - [Entity filter](#entity-filter)
+  - [Js Standard (JSS)](#js-standard-jss)
+    - [1: data-jsc="ajax-form" for onsubmit event.](#1-data-jscajax-form-for-onsubmit-event)
+    - [2: data-jsc="ajax-form-onChange" for onchange event.](#2-data-jscajax-form-onchange-for-onchange-event)
+    - [2: data-jsc="ajax-request" for onclick event.](#2-data-jscajax-request-for-onclick-event)
+    - [NOTE:](#note)
+  - [Vue js](#vue-js)
+  - [Utilities](#utilities)
+  - [BaseResourceTransformer](#baseresourcetransformer)
+    - [Url parser](#url-parser)
+    - [CKEditor](#ckeditor)
+    - [Switcher](#switcher)
+  - [CTO-laws - قوانین دادخواه](#cto-laws---قوانین-دادخواه)
+  - [code-checkers](#code-checkers)
+  - [Cron job commands](#cron-job-commands)
 
 # Up and Running
 
@@ -563,9 +562,6 @@ For example see /ckeditor page.
 
 <!--Mini CKEditor-->
 <textarea name="content" class="mini-editor"></textarea>
-
-<!--Include dependencies-->
-@include('Script::ckeditor')
 
 ```
 

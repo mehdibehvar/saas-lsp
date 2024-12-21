@@ -93,8 +93,11 @@
                 <div class="col-xxl-6 col-lg-6 col-md-6 mt-2">
                     <div class="input-group">
                         <label>نویسنده</label>
-                        <select name="author_id" class="select2_user_avatar"
-                                data-selected="{{ $post->author_id }}"></select>
+                        <select data-placeholder="نویسنده" name="author_id" class="select2-template select2-sm-solid"
+                        data-template="simple-users"
+                        data-ajax_url="{{ safe_route('core.user.getForSelect') }}"
+                        >
+                    </select>
                     </div>
                 </div>
 

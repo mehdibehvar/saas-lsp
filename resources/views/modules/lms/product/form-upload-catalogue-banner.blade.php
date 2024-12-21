@@ -244,7 +244,3 @@
     </div>
 
 @endsection
-
-@section('footer')
-    @include('Script::ckeditor')
-@endsection

@@ -9,7 +9,10 @@
     <div class="dash-content">
         <section>
             <div class="header row">
-                @include('Component::search-box', ['parent_class' => 'col-lg-3 col-sm-1 col-2 text-start','input_class' => ''])
+                @include('Component::search-box', [
+                    'parent_class' => 'col-lg-3 col-sm-1 col-2 text-start',
+                    'input_class' => '',
+                ])
                 <div class="col-xl-2 col-lg-3 col-md-2 col-sm-3 col-6">
                     <a href="/" class="btn-success sm w-100 float-start">
                         <i class="si-plus-r icon"></i>
@@ -30,7 +33,7 @@
                 </div>
             </div>
             <div class="content">
-                @for($i=1;$i<=9;$i++)
+                @for ($i = 1; $i <= 9; $i++)
                     @relativeInclude('partials._work-calendar-item')
                 @endfor
             </div>
@@ -41,6 +44,6 @@
     @relativeInclude('partials._modal-add-work-calendar')
 @endsection
 @section('footer')
-    @include('Script::ckeditor')
+
     @include('Script::date-picker')
 @endsection

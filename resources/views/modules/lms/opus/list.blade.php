@@ -13,10 +13,12 @@
                     <form class="row g-1" action="{{ request()->url() }}" method="get">
                         <div class="col-sm-4">
                             <input class="sm" type="text" name="s" placeholder="جستجو کنید..."
-                                   value="{{ request()->get('s') }}">
+                                value="{{ request()->get('s') }}">
                         </div>
                         <div class="col-sm-3 col-5">
-                            <select class="sm w-100" name="pi" id="product_search"></select>
+                            <select id="product_search" name="pi" class="select2-standard" data-class="sm"
+                                data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" placeholder="انتخاب دوره">
+                            </select>
                         </div>
                         <div class="col-2 d-flex justify-content-md-start justify-content-end">
                             <button class="sm si-filter-2"></button>
@@ -25,7 +27,7 @@
                 </div>
             </div>
             <div class="content padding-x">
-                @foreach($opuses as $opus)
+                @foreach ($opuses as $opus)
                     @relativeInclude('partials._opus-item')
                 @endforeach
                 <div class="row row-fix-m">
@@ -40,39 +42,4 @@
 @section('modals')
     @include('Component::action-modal')
 
-@endsection
-@section('footer')
-    <script type="module">
-        $(document).ready(function () {
-            $('#product_search').select2({
-                selectionCssClass: "sm w-100",
-                containerCssClass: "sm w-100",
-                placeholder: 'انتخاب دوره',
-                ajax: {
-                    url: '<?php echo safe_route('lms.product.search'); ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            product_search_keyword: params.term,
-                            without_chapters: true,
-                            per_page: 20,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.map(item => {
-                            if (item.item_type == 'product') {
-                                return {
-                                    id: item.id,
-                                    text: 'دوره: ' + item.title,
-                                };
-                            }
-                        });
-                        return {
-                            results: results,
-                        };
-                    },
-                }
-            });
-        });
-    </script>
 @endsection

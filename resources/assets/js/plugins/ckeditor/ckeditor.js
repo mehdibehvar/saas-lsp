@@ -1,5 +1,5 @@
 // ckeditor.js
-import { editor, editorConfig, miniEditorConfig, textEditorConfig } from "./init-ckeditor";
+import { editor, editorConfig, initCkeditorScript, initMiniCkeditorScript, miniEditorConfig, textEditorConfig } from "./init-ckeditor";
 
 const ckeditorInstances = window.ckeditorInstances || {};
 
@@ -9,18 +9,6 @@ const configureEditor = (elm, config, minHeight) => {
     if (editorName && ckeditorInstances[editorName]) {
         return;
     }
-
-    if (editorConfig.fileUploadAdapter !== undefined) {
-        if (elm.getAttribute('data-et') !== undefined) {
-            editorConfig.fileUploadAdapter.entity_type = elm.getAttribute('data-et');
-            editorConfig.fileUploadAdapter.entity_id = elm.getAttribute('data-ei');
-        } else if (elm.getAttribute('data-unique_id') !== undefined) {
-            editorConfig.fileUploadAdapter.unique_id = elm.getAttribute('data-unique_id');
-        }else{
-            throw Error("form data not valid")
-        }
-    }
-
     editor.create(elm, config)
         .then(editor => {
             editor.editing.view.change(writer => {
@@ -48,6 +36,12 @@ const configureEditor = (elm, config, minHeight) => {
                 window.ckeditorInstances = ckeditorInstances; // Update the global object
             }
             window.editor = editor;
+            const data={unique_id:elm.getAttribute('data-unique_id'),entity_id:elm.getAttribute('data-ei'),entity_type:elm.getAttribute('data-et')}
+            if (elm.getAttribute('class')==='mini-editor') {
+                initMiniCkeditorScript(editor,data);
+            } else if(elm.getAttribute('class')==='editor') {
+                initCkeditorScript(editor,data);
+            }
         })
         .catch(error => {
             console.error(error.stack);
@@ -65,11 +59,4 @@ export const initCkeditor = () => initializeEditors('.editor', editorConfig, '35
 export const initCkeditorMini = () => initializeEditors('.mini-editor', miniEditorConfig, '150px');
 export const initCkeditorText = () => initializeEditors('.text-editor', textEditorConfig, '150px');
 
-if (!window.ckEditorInitialized) {
-    document.addEventListener("DOMContentLoaded", () => {
-        initCkeditor();
-        initCkeditorMini();
-        initCkeditorText();
-    });
-    window.ckEditorInitialized = true;
-}
+
