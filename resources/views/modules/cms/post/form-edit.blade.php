@@ -205,7 +205,7 @@
                                 </label>
                             @endforeach
                         </div>
-                        <div class="row bg-primary-3 mx-0 p-2 {{$transformer['post']->type->value == \App\Modules\CMS\Enums\PostType::Terminology->value?'d-block':'d-none'}}"
+                        <div class="row bg-primary-3 mx-0 p-2 {{ in_array($transformer['post']->type->value, [\App\Modules\CMS\Enums\PostType::Terminology->value, \App\Modules\CMS\Enums\PostType::Encyclopedia->value]) ? 'd-block' : 'd-none' }}"
                              id="terminology_options">
                             <div class="col-12 mb-2">
                                 <input type="text" class="form-control ltr" placeholder="English term"
