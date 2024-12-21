@@ -12,6 +12,7 @@ import { initAccountingEdit } from '../pages/accounting-edit';
 import { initDrawerSection } from './dashboard/drawer-section';
 import { initAddFeature } from './utilities/feature-add';
 import { initUpdateLiveForm } from './utilities/update-form/update-live-form';
+import { initPages } from './init-pages';
 
 export const callInitializers = async () => {
     // Check if CKEditor is initialized
@@ -41,7 +42,8 @@ export const callInitializers = async () => {
             initAccountingEdit(),
             initDrawerSection(),
             initAddFeature(),
-            initUpdateLiveForm()
+            initUpdateLiveForm(),
+            initPages()
         ]);
     } catch (error) {
         console.error("Error during initialization:", error);

@@ -1,5 +1,5 @@
-$(function () {
-  $('.article-type').change(function () {
+export const initEditCmsPost = () => {
+  $('.article-type').length && $('.article-type').on('change', function () {
     const type = $(this).val();
     const terminologyOptionEl = $('#terminology_options');
     if (type === 'terminology' || type === 'encyclopedia') {
@@ -10,4 +10,4 @@ $(function () {
       terminologyOptionEl.addClass('d-none');
     }
   });
-});
+};
