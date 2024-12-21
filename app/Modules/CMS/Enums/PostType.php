@@ -2,6 +2,8 @@
 
 namespace App\Modules\CMS\Enums;
 
+use App\Modules\CMS\Entities\Post;
+
 enum PostType: string
 {
     case Post = 'post';
@@ -10,6 +12,7 @@ enum PostType: string
     case Podcast = 'podcast';
     case Gallery = 'gallery';
     case Terminology = 'terminology';
+    case Encyclopedia = 'encyclopedia';
 
     public function toPersian(): string
     {
@@ -19,7 +22,8 @@ enum PostType: string
             PostType::Video => 'ویدیو',
             PostType::Podcast => 'پادکست',
             PostType::Gallery => 'گالری',
-            PostType::Terminology => 'واژگان'
+            PostType::Terminology => 'واژه‌ نامه',
+            PostType::Encyclopedia => 'دانش‌ نامه'
         };
     }
 
@@ -31,7 +35,8 @@ enum PostType: string
             PostType::Video => 'si-video-camera',
             PostType::Podcast => 'si-mic',
             PostType::Gallery => 'si-image-2',
-            PostType::Terminology => 'si-elements-2-r'
+            PostType::Terminology => 'si-elements-2-r',
+            PostType::Encyclopedia => 'si-book-open'
         };
     }
 
