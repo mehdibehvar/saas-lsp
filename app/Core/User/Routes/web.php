@@ -46,6 +46,7 @@ Route::prefix('core/user')
 
         Route::get('get-for-select', [UserController::class, 'getForSelect'])
             ->can('getForSelect', User::class)
+            ->withoutMiddleware('throttle')
             ->name('getForSelect')
         ;
 
