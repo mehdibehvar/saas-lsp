@@ -110,6 +110,7 @@
     "sass-loader": "^13.3.2",
     "select2": "^4.1.0-rc.0",
     "simplebar": "^6.2.5",
+    "sortablejs": "^1.15.6",
     "swiper": "^11.0.3",
     "vee-validate": "^4.13.0",
     "video.js": "^8.6.1",

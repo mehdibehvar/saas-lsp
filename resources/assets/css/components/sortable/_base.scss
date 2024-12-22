@@ -1,0 +1,9 @@
+#sortable-items {
+    .sortable-item {
+      cursor: move;
+      &.sortable-ghost {
+        opacity: 0.4;
+        background: var(--primary-10);
+      }
+    }
+  }
