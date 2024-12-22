@@ -37,6 +37,13 @@ class ResponseBuilder
     private array|object $data = [];
 
     /**
+     * extraData.
+     *
+     * @var array
+     */
+    private array|object $extraData = [];
+
+    /**
      * __construct.
      *
      * @param Request $request
@@ -104,6 +111,13 @@ class ResponseBuilder
         return $this;
     }
 
+    public function pushExtraData(array $extraData): self
+    {
+        $this->extraData = $extraData;
+
+        return $this;
+    }
+
     /**
      * setGoToAction.
      *
@@ -144,7 +158,7 @@ class ResponseBuilder
             $this->setStatusCode(Response::HTTP_UNPROCESSABLE_ENTITY); // status code is 422
         }
 
-        $this->response->setData($this->data);
+        $this->response->setData($this->data + $this->extraData);
 
         return $this->response;
     }

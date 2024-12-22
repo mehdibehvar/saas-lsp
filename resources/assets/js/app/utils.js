@@ -144,10 +144,12 @@ const closeAllFooters = () => {
 };
 
 const closeAllSubFooters = (_this) => {
-  const closesetListRow = _this.closest('.list-row');
-  closesetListRow.removeClass('active');
-  closesetListRow.find('.sub-footer').hide().removeClass('active');
-  _this.removeClass('active');
+  const closesetListRows = _this.closest('.footer').find('.list-row');
+  for(const closesetListRow of closesetListRows) {
+    $(closesetListRow).removeClass('active');
+    $(closesetListRow).find('.sub-footer').hide().removeClass('active');
+    $(closesetListRow).find('[data-jsc^=sub-footer]').removeClass('active');
+  }
 };
 
 const closeAllDropdown = () => {

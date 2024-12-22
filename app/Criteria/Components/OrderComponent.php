@@ -41,19 +41,23 @@ class OrderComponent implements CriteriaComponentInterface
         }
         $orderBySplit = explode(';', $orderBy);
         if (\count($orderBySplit) <= 1) {
-            $this->parserFieldsOrderBy($model, $orderBySplit[0], $sortedBy);
+            return $this->parserFieldsOrderBy($model, $orderBySplit[0], $sortedBy, 1);
         }
 
+        /*
+         *
+         * select count(*) as aggregate from `salesflow_carts` left join `salesflow_payments` as `salesflow_payments1` on `salesflow_carts`.`id` = `salesflow_payments`.`id` where (exists (select * from `salesflow_payments` where `salesflow_carts`.`id` = `salesflow_payments`.`cart_id` and `salesflow_payments`.`due_date` > 2024-12-21 18:15:59)) and `salesflow_carts`.`deleted_at` is null
+         * */
         $sortedBySplit = explode(';', $sortedBy);
         foreach ($orderBySplit as $orderBySplitItemKey => $orderBySplitItem) {
             $sortedBy = $sortedBySplit[$orderBySplitItemKey] ?? $sortedBySplit[0];
-            $model    = $this->parserFieldsOrderBy($model, $orderBySplitItem, $sortedBy);
+            $model    = $this->parserFieldsOrderBy($model, $orderBySplitItem, $sortedBy, $orderBySplitItemKey + 1);
         }
 
         return $model;
     }
 
-    protected function parserFieldsOrderBy(Builder|Model $model, string $orderBy, string $sortedBy)
+    protected function parserFieldsOrderBy(Builder|Model $model, string $orderBy, string $sortedBy, int $index)
     {
         $split = explode('|', $orderBy);
         if (\count($split) <= 1) {
@@ -69,34 +73,18 @@ class OrderComponent implements CriteriaComponentInterface
         $table      = $model->getModel()->getTable();
         $sortTable  = $split[0];
         $sortColumn = $split[1];
+        $localKey = $model->getModel()->getQualifiedKeyName();
 
-        $split    = explode(':', $sortTable);
-        $localKey = '.id';
-
-        /*
-             * If you do not define which column to use as a joining column on current table, it will
-             * use a singular of a join table appended with _id
-             *
-             * ex.
-             * products -> product_id
-             */
-        $prefix  = str($sortTable)->singular()->value();
-        $keyName = $table . '.' . $prefix . '_id';
-
-        if (\count($split) > 1) {
-            $sortTable = $split[0];
-
-            $commaExp = explode(',', $split[1]);
-            $keyName  = $table . '.' . $split[1];
-            if (\count($commaExp) > 1) {
-                $keyName  = $table . '.' . $commaExp[0];
-                $localKey = '.' . $commaExp[1];
-            }
+        if (method_exists($model->getModel(), $sortTable)) {
+            $relatedModel =$model->getModel()->{$sortTable}()->getRelated();
+            $foreignTable = $relatedModel->getTable();
+            $alisForeignTable = $foreignTable.$index;
+            $foreignKey = $relatedModel->getKeyName();
         }
 
         return $model
-            ->leftJoin($sortTable, $keyName, '=', $sortTable . $localKey)
-            ->orderBy($sortColumn, $sortedBy)
+            ->leftJoin($foreignTable.' as '.$alisForeignTable, $localKey, '=', $alisForeignTable.'.'.$foreignKey)
+            ->orderBy($alisForeignTable.'.'.$sortColumn, $sortedBy)
             ->addSelect($table . '.*')
         ;
     }

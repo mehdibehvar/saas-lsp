@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin;
 
+use App\Criteria\RequestCriteria;
 use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
@@ -27,6 +28,7 @@ use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\CartStoreRequest;
 use App\Modules\SalesFlow\Receivable\Services\CartService;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\SuggestedItems;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -38,6 +40,37 @@ class CartController extends BaseAdminAPIController
         private readonly CartTransformer $cartTransformer
     ) {
         parent::__construct($this->cartRepository, $this->cartTransformer);
+    }
+
+    public function index(Request $request): JsonResponse
+    {
+        $this->repository->pushCriteria(new RequestCriteria($this->transformer, $request));
+
+        $collection = $this->repository->paginate($request->get('per_page'));
+
+        $all = $this->repository->newQuery()
+            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
+            ->count();
+        $today = $this->repository->newQuery()
+            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
+            ->whereHas('payments', function ($query) {
+                $query->where('due_date', '<', now()->endOfDay());
+            })
+            ->count();
+        $behind = $this->repository->newQuery()
+            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
+            ->whereHas('payments', function ($query) {
+                $query->where('due_date', '<', now()->startOfDay());
+            })
+            ->count();
+        $new = $this->repository->newQuery()
+            ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
+            ->where('created_at', '>', now()->subDay())
+            ->count();
+
+        return $this->response
+            ->pushExtraData(compact('all', 'today', 'behind', 'new'))
+            ->success($this->transformer->transformMany($collection)->toArray());
     }
 
     public function suggestedItems(

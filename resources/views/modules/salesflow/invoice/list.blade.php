@@ -15,7 +15,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">امروز</span>
                             <div class="xs badge-primary bg-primary-30 rounded me-2" style="width: 24px;height:24px">
-                                0
+                                {{ $data->today }}
                             </div>
                         </div>
                     </a>
@@ -24,7 +24,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">عقب افتاده</span>
                             <div class="xs badge-primary bg-primary-30 rounded me-2" style="width: 24px;height:24px">
-                                0
+                                {{ $data->behind }}
                             </div>
                         </div>
                     </a>
@@ -33,7 +33,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">جدید</span>
                             <div class="xs badge-primary bg-primary-30 rounded me-2" style="width: 24px;height:24px">
-                                0
+                                {{ $data->new }}
                             </div>
                         </div>
                     </a>
@@ -42,7 +42,7 @@
                         <div class="d-flex gap-2">
                             <span class="title">همه</span>
                             <div class="xs badge-primary bg-primary-30 rounded me-2" style="width: 24px;height:24px">
-                                0
+                                {{ $data->all }}
                             </div>
                         </div>
                     </a>

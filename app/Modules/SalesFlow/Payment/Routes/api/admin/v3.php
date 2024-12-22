@@ -16,6 +16,7 @@ Route::prefix('gateway')->name('gateway.')->middleware('auth:api')->group(functi
 Route::prefix('payment')->name('payment.')->middleware('auth:api')->group(function () {
     Route::get('/', [PaymentController::class, 'index'])->name('index');
     Route::get('/key-val-list/{field}', [PaymentController::class, 'keyValList'])->name('keyValList');
+    Route::post('{id}/add-comment', [PaymentController::class, 'addComment'])->name('add-comment');
     Route::get('/{id}/{field?}', [PaymentController::class, 'show'])->name('show');
     Route::patch('/{id}', [PaymentController::class, 'signal'])->name('signal');
     Route::post('/', [PaymentController::class, 'store'])->name('store');

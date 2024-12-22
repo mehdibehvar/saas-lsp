@@ -97,6 +97,7 @@ class DateTimeTransformer extends BaseTransformer
                 'diff_in_day'    => $jalaliDate->diffDays(),
                 'diff_for_human' => $jalaliDate->formatDifference(),
                 'human'          => $jalaliDate->format('%d %B %Y'),
+                'hour'           => $jalaliDate->format('H:i'),
                 'timezone'       => $jalaliDate->timezone,
             ],
         ];

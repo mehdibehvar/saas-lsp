@@ -18,24 +18,17 @@ class V3RoutesAdaptor
         string $controller,
         string $controllerMethod,
         string $viewPath,
-        array $v3Params = []
+        callable $v3Params = null
     ): \Illuminate\Routing\Route
     {
         return Route::{$method}($url, function () use ($v3Params, $controller, $controllerMethod, $viewPath) {
             return self::handleRequest($controller, $controllerMethod, $viewPath);
-        })->middleware(self::getMiddleware($v3Params));
+        })->middleware(self::getMiddleware($v3Params() ?? []));
     }
 
     private static function handleRequest(string $controller, string $controllerMethod, string $viewPath): View|Factory
     {
-        // Resolve the controller and call the specified method
         $responseData = resolve($controller)->{$controllerMethod}(request());
-
-        // Defensive coding: check if result is available
-        if (empty($responseData->getData()->result)) {
-            // TODO: what need to do?
-            // return response()->json(['error' => 'No data found'], 404);
-        }
         
         $data = $responseData->getData();
         if(isset($data->meta) && isset($data->meta->pagination)) {

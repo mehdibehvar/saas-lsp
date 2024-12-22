@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Criteria\Components;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -44,6 +45,8 @@ class ConditionComponent implements CriteriaComponentInterface
     {
         $searchData = [];
 
+        $search = $this->checkDateTimeFormat($search);
+
         if (stripos($search, ':')) {
             $fields = explode(';', $search);
 
@@ -60,13 +63,30 @@ class ConditionComponent implements CriteriaComponentInterface
         return $searchData;
     }
 
+    function checkDateTimeFormat($filters): string
+    {
+        $datePattern = '/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/';
+
+        preg_match_all($datePattern, $filters, $matches);
+
+        foreach ($matches[0] as $match) {
+            $filters = str_replace($match, 'datetime-'.strtotime($match), $filters);
+        }
+
+        return $filters;
+    }
+
     private function applySearchConditions($model, array $fieldsSearchable)
     {
         $search       = $this->request->get(config('repository.criteria.params.search', 'search'));
         $searchFields = $this->request->get(config('repository.criteria.params.searchFields', 'searchFields'));
         $searchJoin   = $this->request->get(config('repository.criteria.params.searchJoin', 'searchJoin'));
 
+        $searchFields = html_entity_decode($searchFields, ENT_QUOTES | ENT_HTML5);
+
         $searchFields = \is_array($searchFields) || null === $searchFields ? $searchFields : explode(';', $searchFields);
+        $searchFields = array_filter($searchFields);
+
         $searchData   = $this->parserSearchData($search);
         $fields       = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
 
@@ -120,6 +140,10 @@ class ConditionComponent implements CriteriaComponentInterface
             if (\count($value) < 2) {
                 $value = null;
             }
+        }
+
+        if (is_string($value) && str($value)->contains('datetime-')) {
+            $value = date('Y-m-d H:i:s', (int) str($value)->remove('datetime-')->value());
         }
 
         return $value;

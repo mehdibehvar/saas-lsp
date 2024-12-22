@@ -23,14 +23,16 @@ use App\Repositories\BaseRepository;
 class CartRepository extends BaseRepository
 {
     protected $fieldSearchable = [
-        'id'            => '=',
-        'user_id'       => '=',
-        'items_count'   => 'like',
-        'status'        => 'in',
-        'type'          => 'in',
-        'source_device' => 'in',
-        'ip'            => 'like',
-        'user.mobile'   => 'like'
+        'id'                => '=',
+        'user_id'           => '=',
+        'items_count'       => 'like',
+        'status'            => 'in',
+        'type'              => 'in',
+        'source_device'     => 'in',
+        'ip'                => 'like',
+        'user.mobile'       => 'like',
+        'payments.due_date' => '=',
+        'created_at'        => '=',
     ];
 
     public function model()

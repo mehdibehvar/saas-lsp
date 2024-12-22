@@ -28,13 +28,36 @@ Route::prefix('salesflow/invoice')
             \App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController::class,
             'index',
             'modules.salesflow.invoice.list',
-            [
-                'search' => 'type:2,3',
-                'searchFields' => 'type:in',
-                'searchJoin' => 'and',
-                'includes' => 'user,coupon,items.entity,payments',
-                'withCount' => 'items'
-            ]
+            function () {
+                $filters = [
+                    'search' => 'type:2,3;',
+                    'searchFields' => 'type:in;',
+                    'searchJoin' => 'and',
+                    'includes' => 'creator,user,coupon,items.entity,payments.comments',
+                    'withCount' => 'items',
+                    'orderBy' => 'created_at',
+                    'sortedBy' => 'desc'
+                ];
+
+                if (request()->filled('date')) {
+                    $filter = request('date');
+                    if ($filter === 'today') {
+                        $filters['orderBy'] = 'payments|due_date';
+                        $filters['search'] .= 'payments.due_date:'.now()->endOfDay()->toDateTimeLocalString();
+                        $filters['searchFields'] .= 'payments.due_date:<';
+                    } elseif ($filter === 'behind') {
+                        $filters['orderBy'] = 'payments|due_date';
+                        $filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString();
+                        $filters['searchFields'] .= 'payments.due_date:<';
+                    } elseif ($filter === 'new') {
+                        $filters['orderBy'] = 'created_at';
+                        $filters['search'] .= 'created_at:'.now()->subDay()->toDateTimeLocalString();
+                        $filters['searchFields'] .= 'created_at:>';
+                    }
+                }
+
+                return $filters;
+            }
         )
-        ->name('list');
+            ->name('list');
     });
