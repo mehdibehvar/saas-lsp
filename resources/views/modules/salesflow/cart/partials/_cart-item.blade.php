@@ -32,7 +32,7 @@
             <span class="fs-14 d-block {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
             <span class="fs-12 text-secondary-50"
                   data-tooltip="{{ nice_remaining_time($cart->created_at) }}">
-                {{ nice_date($cart->created_at, '%d %B Y h:i') }}
+                {{ nice_date($cart->created_at, 'H:i Y-m-d') }}
             </span>
         </span>
         {{--        <a href="{{ safe_route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
