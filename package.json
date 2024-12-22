@@ -71,7 +71,7 @@
     "@typescript-eslint/parser": "^7.16.0",
     "@vitejs/plugin-vue": "^4.5.0",
     "@vueup/vue-quill": "^1.2.0",
-    "apexcharts": "^3.44.0",
+    "apexcharts": "^4.0.0",
     "chokidar-cli": "^3.0.0",
     "ckeditor5": "41.2.1",
     "ckeditor5-video-uploader": "^1.1.1",

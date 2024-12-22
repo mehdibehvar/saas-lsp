@@ -21,8 +21,6 @@ use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 use App\Services\AccessVerifier\Contracts\BaseVerifier;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 
 class UserAccessVerifier extends BaseVerifier
 {
@@ -76,29 +74,11 @@ class UserAccessVerifier extends BaseVerifier
     {
         if (setting('user_have_access_to_panel', false)
             && $this->isRequestIn($request, $this->userAccessRoutes)
-            && $this->isCurrentUserAnSimpleUser()
+            && EmployeePositionUtility::isCurrentUserAnSimpleUser()
         ) {
             return AccessResponse::allow();
         }
 
         return $this->next($request);
-    }
-
-    private function isCurrentUserAnSimpleUser(): bool
-    {
-        $user               = Auth::user();
-        $isUserAnSimpleUser = Cache::get("user_{$user->id}_is_simple_user");
-        if (null !== $isUserAnSimpleUser) {
-            return $isUserAnSimpleUser;
-        }
-
-        $isUserAnSimpleUser = EmployeePositionUtility::isUserAnSimpleUser($user);
-        $isUserAnSimpleUser && Cache::put(
-            "user_{$user->id}_is_simple_user",
-            true,
-            now()->addHour()
-        );
-
-        return $isUserAnSimpleUser;
     }
 }

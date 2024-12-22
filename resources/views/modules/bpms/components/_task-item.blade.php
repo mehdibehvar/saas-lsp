@@ -34,8 +34,17 @@
     @endif
 
     <div class="content">
-        @if(!is_null($task->description))
+        @if(! empty($task->description))
             <p class="paragraph">{!! str_replace(PHP_EOL, '<br />', $task->description) !!}</p>
+        @endif
+        @if(! empty($task->mobile))
+            <div class="sm ltr mb-1">
+                <i class="si-copy-r cursor-pointer" style="vertical-align:middle"
+                   data-jsc="copy" data-value="{{ $task->mobile }}"></i>
+                <span class="truncate text-secondary-50 fw-300 fs-13 ms-1">
+                    <span>{{ $task->mobile }}</span>
+                </span>
+            </div>
         @endif
         <div class="d-flex align-items-center justify-content-between gap-2">
             <div class="board-badge bg-secondary-7 text-secondary-85">
@@ -63,7 +72,7 @@
                     <img src="{{ Vite::image('icons/pin.svg') }}" alt="Pinned" class="position-relative"
                          style="width: 12px;margin-bottom: -8px;margin-left: -8px;z-index: 999;">
                 @endif
-                <img class="avatar xs" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
+                <img class="avatar xs ms-1" src="{{ $task->owner->avatar_url }}" alt="{{ $task->owner->display_name }}">
                 <span>{{ $task->owner->display_name }}</span>
             </span>
         @else

@@ -6,7 +6,10 @@
         <div class="list-col sm fs-14">{{ $payment->gateway->name_fa ?? '_' }}</div>
         <div class="list-col sm fs-14 fa-number">{{ $payment->ref_id ?? '_' }}</div>
         <div class="list-col sm fs-13 fa-number">{{ number_format($payment->amount) }} تومان</div>
-        <div class="list-col sm fs-13 {{ $payment->status->toClass() }}">{{ $payment->status->toPersian() }}</div>
+        <div class="list-col sm fs-13">
+            <span class="{{ $payment->status->toClass() }}">{{ $payment->status->toPersian() }}</span>
+            <span class="small">{{ nice_date($payment->verified_at, 'H:i Y-m-d') }}</span>
+        </div>
         <div class="list-col sm fs-14 fa-number">{{ $payment->ip }}</div>
         <div class="d-flex align-items-center">
             <span data-jsc="footer.footinfo" class="row-icon btn-circle sm si-info"></span>
