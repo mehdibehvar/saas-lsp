@@ -3,6 +3,7 @@
 namespace App\Core\Comment\DTOs;
 
 use App\Core\Comment\Enums\CommentStatus;
+use App\Models\Contracts\BaseModelContract;
 
 class CommentDTO
 {
@@ -20,15 +21,14 @@ class CommentDTO
     public function __construct(
         string $authorEmail,
         string $authorName,
-        string $entityType,
-        int $entityId,
+        BaseModelContract $entity,
         string $content,
         CommentStatus $status
     ) {
         $this->authorEmail = $authorEmail;
         $this->authorName = $authorName;
-        $this->entityType = $entityType;
-        $this->entityId = $entityId;
+        $this->entityType = $entity->getMorphClass();
+        $this->entityId = $entity->id;
         $this->content = $content;
         $this->status = $status;
     }

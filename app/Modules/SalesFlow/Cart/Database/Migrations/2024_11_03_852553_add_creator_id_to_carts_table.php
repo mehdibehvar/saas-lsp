@@ -30,7 +30,6 @@ return new class extends Migration {
             $table->foreign('creator_id', 'salesflow_carts_creator_foreign')
                 ->on('users')
                 ->references('id')
-                ->nullOnDelete()
             ;
         });
     }

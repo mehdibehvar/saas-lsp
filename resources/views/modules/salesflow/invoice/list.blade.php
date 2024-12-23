@@ -19,12 +19,12 @@
                             </div>
                         </div>
                     </a>
-                    <a href="{{ safe_route('salesflow.invoice.list', ['date' => 'behind']) }}"
-                       class="item {{ request('date') === 'behind' ? 'active' : '' }}">
+                    <a href="{{ safe_route('salesflow.invoice.list', ['date' => 'delayed']) }}"
+                       class="item {{ request('date') === 'delayed' ? 'active' : '' }}">
                         <div class="d-flex gap-2">
                             <span class="title">عقب افتاده</span>
                             <div class="xs badge-primary bg-primary-30 rounded me-2" style="width: 24px;height:24px">
-                                {{ $data->behind }}
+                                {{ $data->delayed }}
                             </div>
                         </div>
                     </a>

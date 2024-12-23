@@ -2,44 +2,31 @@
 
 namespace App\Modules\SalesFlow\Payment\Services;
 
-use App\Core\Comment\DTOs\CommentDTO;
-use App\Core\Comment\Enums\CommentStatus;
-use App\Core\Comment\Services\CommentService;
-use App\Modules\SalesFlow\Payment\DTOs\PaymentAddCommentDTO;
-use Illuminate\Support\Facades\DB;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
+use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
+use App\Modules\SalesFlow\Payment\Entities\Payment;
+use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
+use App\Modules\SalesFlow\Payment\Repositories\PaymentRepository;
 
 class PaymentService
 {
-    public function addComment(PaymentAddCommentDTO $DTO)
+    public function __construct(
+        private PaymentRepository $repository,
+        private CartRepository $cartRepository,
+    ) {
+    }
+
+    public function update(int $id, bool $status): Payment
     {
-        DB::beginTransaction();
-        try {
-            $dto = new CommentDTO(
-                $DTO->currentUser->email,
-                $DTO->currentUser->full_name,
-                $DTO->payment->getMorphClass(),
-                $DTO->payment->id,
-                $DTO->comment,
-                CommentStatus::Approved,
-            );
-            $dto->authorId = $DTO->currentUser->id;
-            $commentService = resolve(CommentService::class);
+        // TODO add another logic for update payment
+        $payment = $this->repository->update([
+            'status' => $status ? PaymentStatus::PAID : PaymentStatus::UNPAID
+        ], $id);
 
-            $comment = $commentService->create(
-                $dto
-            );
+        $this->cartRepository->update([
+            'type' => $status ? CartType::INVOICE : $payment->cart->type
+        ], $payment->cart_id);
 
-            if ($DTO->uniqueId){
-                $commentService->addMedia($comment, $DTO->uniqueId);
-            }
-
-            DB::commit();
-        } catch (\Exception $exception) {
-            DB::rollBack();
-
-            throw $exception;
-        }
-
-        return $comment;
+        return $payment;
     }
 }

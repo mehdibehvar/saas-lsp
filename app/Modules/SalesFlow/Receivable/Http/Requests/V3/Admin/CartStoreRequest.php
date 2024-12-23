@@ -39,11 +39,6 @@ class CartStoreRequest extends BaseRequest
             'entities'                => 'required|array',
             'entities.*.entity_type'  => "required|string|in:{$productTable}",
             'entities.*.entity_id'    => 'required|numeric|exists:' . $productTable . ',id',
-            'installments'            => 'nullable|required_if:is_installment,1|array',
-            'installments.*.step'     => 'required|numeric',
-            'installments.*.date'     => 'required|string|date|after:today',
-            'installments.*.amount'   => 'required|numeric|min:0',
-            'is_sure'                 => 'required|boolean|in:1',
         ];
     }
 
@@ -69,7 +64,18 @@ class CartStoreRequest extends BaseRequest
         ];
     }
 
-    public function withValidator($validator){
+    public function withValidator($validator)
+    {
+        if (CartType::tryFrom($this->type) === CartType::PROFORMA) {
+            $rules = [
+                'installments'            => 'nullable|required_if:is_installment,1|array',
+                'installments.*.step'     => 'required|numeric',
+                'installments.*.date'     => 'required|string|date|after:today',
+                'installments.*.amount'   => 'required|numeric|min:0',
+                'is_sure'                 => 'required|boolean|in:1',
+            ];
+        }
 
+        $validator->addRules($rules);
     }
 }

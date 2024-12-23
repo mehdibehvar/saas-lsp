@@ -34,7 +34,6 @@ use App\Models\BaseModel;
 use App\Models\Relations\CustomHasMany;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Faculty\Enums\FacultyType;
-use App\Modules\LMS\Product\Database\Factories\ProductFactory;
 use App\Modules\LMS\Product\Enums\ProductAccessType;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Enums\ProductStatus;
@@ -587,11 +586,10 @@ class Product extends BaseModel implements HasCoreMedia
         ;
     }
 
-    // TODO please don't use this relation anywhere, use against currentUserEnrollment
+    //TODO please don't use this relation anywhere, use against currentUserEnrollment
     public function log(): MorphOne
     {
         Log::channel('sentry_and_default')->error('product log relation', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
-
         return $this->morphOne(Enrollment::class, 'entity')
             ->where('user_id', Auth::id())
         ;
@@ -664,8 +662,8 @@ class Product extends BaseModel implements HasCoreMedia
     public function getMediaDefaultReplacements(): array
     {
         return [
-            MediaCollectionEnum::BANNER->value              => MediaDefaultsEnum::LMS_PRODUCT->value,
-            MediaCollectionEnum::ICON->value                => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::BANNER->value => MediaDefaultsEnum::LMS_PRODUCT->value,
+            MediaCollectionEnum::ICON->value => MediaDefaultsEnum::LMS_PRODUCT->value,
             MediaCollectionEnum::ICON_MULTIPLE_COLOR->value => MediaDefaultsEnum::LMS_PRODUCT->value,
         ];
     }

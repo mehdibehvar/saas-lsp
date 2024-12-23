@@ -23,7 +23,7 @@ use App\Modules\SalesFlow\Cart\Enums\CartStatus;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Receivable\DTOs\ProformaDTO;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class ProformaMapper
 {
@@ -31,7 +31,7 @@ class ProformaMapper
      * @throws \App\Modules\SalesFlow\Receivable\Exceptions\ProformaException
      */
     public static function requestMap(
-        Request $request,
+        Collection $request,
         User $creator,
     ): ProformaDTO {
         return new ProformaDTO(
@@ -42,7 +42,6 @@ class ProformaMapper
             expiresAt: Carbon::parse($request->get('expires_at')),
             totalPrice: (int) $request->get('total_price'),
             finalPrice: (int) $request->get('final_price'),
-            userIp: 'None',
             installments: $request->get('installments') ?? [],
             discountPercentage: (int) $request->get('discount_percentage'),
         );

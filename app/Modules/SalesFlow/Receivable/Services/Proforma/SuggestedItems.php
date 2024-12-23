@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 /*
  * This file is part of the LSP API and Panels projects
@@ -17,14 +17,17 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
-use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
-use App\Models\Contracts\BaseModelContract;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Http\Transformers\V3\Admin\ProductTransformer;
+use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Repositories\CartItemRepository;
+use App\Modules\SalesFlow\Receivable\Services\Proforma\Types\SuggestedItem;
+use App\Services\Tax;
+use App\Transformers\PriceTransformer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
@@ -33,104 +36,122 @@ class SuggestedItems
     public function __construct(
         private readonly UserRepository $userRepository,
         private readonly TaskRepository $taskRepository,
+        private readonly CartItemRepository $cartItemRepository,
+        private readonly ProductTransformer $productTransformer,
+        private readonly PriceTransformer $priceTransformer,
+        private readonly Tax $tax,
     ) {
     }
 
-    public function prepareData(string $mobile): ProformaTransformer
+    public function prepareData(string $mobile): ?SuggestedItem
     {
         /** @var null|User $user */
         $user = $this->userRepository
             ->withCount('enrollments')
             ->where('mobile', '=', $mobile)
-            ->first()
-        ;
+            ->first();
 
-        if (!empty($user)) {
-            return $this->getDataFromUser($user);
-        }
-
-        return $this->getDataFromTask($mobile);
+        return $user ? $this->getDataFromUser($user) : $this->getDataFromTask($mobile);
     }
 
-    private function getDataFromUser(User $user): ProformaTransformer
+    private function getDataFromUser(User $user): SuggestedItem
     {
-        $products = collect();
+        $lmsProduct = (new Product())->getMorphClass();
 
-        $user->currentCart()
-            ?->items
-            ->each(function ($cartItem) use ($products): void {
-                $this->addItem($products, $cartItem->entity);
-            })
-        ;
+        $cartItems = $this->fetchCartItems($user, $lmsProduct);
+        $tasks = $this->fetchTasksForUser($user, $lmsProduct);
 
-        $user->tasks()
-            ->whereHas('state', function (Builder $query): void {
-                $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
-            })
-            ->get()
-            ->each(function ($task) use ($products): void {
-                $this->addItem($products, $task->entity);
-            })
-        ;
+        $products = $this->transformEntities(collect([...$cartItems, ...$tasks]));
 
-        return $this->buildResponse($user, $products);
-    }
-
-    private function getDataFromTask(string $mobile): ProformaTransformer
-    {
-        $tasks = $this->taskRepository
-            ->where('mobile', '=', $mobile)
-            ->get()
-        ;
-
-        if ($tasks->isEmpty()) {
-            return $this->emptyResponse();
-        }
-
-        $products = collect();
-        $tasks->each(function ($task) use ($products): void {
-            $this->addItem($products, $task->entity);
-        });
-
-        return $this->buildResponse($tasks->first(), $products);
-    }
-
-    private function emptyResponse(): ProformaTransformer
-    {
-        return new ProformaTransformer([]);
-    }
-
-    private function buildResponse(
-        Task|User $entity,
-        Collection $products
-    ): ProformaTransformer {
-        $daysWithUs = $entity instanceof Task
-            ? 0
-            : $entity->created_at?->diffInDays(now()) ?? 0;
-
-        return new ProformaTransformer(
-            [
-                'enrollments_count' => $entity->enrollments_count ?? 0,
-                'full_name'         => $entity->full_name,
-                'mobile'            => $entity->mobile,
-                'days_with_us'      => $daysWithUs,
-                'products'          => (new ProductTransformer(request()))
-                    ->transformMany($products),
-                'total' => ProformaTotalTransformer::make(request(), $products),
-            ]
+        return $this->createSuggestedItemDTO(
+            $user->enrollments_count,
+            $user->full_name,
+            $user->mobile,
+            $user->created_at->diffInDays(),
+            $products
         );
     }
 
-    private function addItem(Collection $products, BaseModelContract $entity): void
+    private function getDataFromTask(string $mobile): ?SuggestedItem
     {
-        if (!$entity instanceof Product) {
-            return;
+        $lmsProduct = (new Product())->getMorphClass();
+
+        $tasks = $this->taskRepository
+            ->newQuery()
+            ->where('mobile', '=', $mobile)
+            ->where('entity_type', '=', $lmsProduct)
+            ->get();
+
+        if ($tasks->isEmpty()) {
+            return null;
         }
 
-        if (null !== $products->where('id', '=', $entity->id)->first()) {
-            return;
-        }
+        $products = $this->transformEntities($tasks);
+        $task = $tasks->first();
 
-        $products->push($entity);
+        return $this->createSuggestedItemDTO(
+            0,
+            $task->full_name,
+            $task->mobile,
+            $task->created_at->diffInDays(),
+            $products
+        );
+    }
+
+    private function fetchCartItems(User $user, string $entityType): Collection
+    {
+        return $this->cartItemRepository
+            ->where('entity_type', '=', $entityType)
+            ->whereHas('cart', function ($query) use ($user) {
+                $query
+                    ->where('user_id', $user->id)
+                    ->whereIn('status', [CartStatus::PENDING, CartStatus::DRAFT]);
+            })
+            ->with('entity')
+            ->get();
+    }
+
+    private function fetchTasksForUser(User $user, string $entityType): Collection
+    {
+        return $this->taskRepository
+            ->newQuery()
+            ->where('user_id', '=', $user->id)
+            ->where('entity_type', '=', $entityType)
+            ->whereHas('state', function (Builder $query): void {
+                $query->whereIn('position', [StatePosition::Start, StatePosition::Middle]);
+            })
+            ->with('entity')
+            ->get();
+    }
+
+    private function transformEntities(Collection $entities): Collection
+    {
+        $collect = collect();
+
+        foreach ($entities as $entity) {
+            if (! $collect->where('id', $entity->entity->id)->first()) {
+                $collect->push($this->productTransformer->transformOne($entity->entity)->toArray());
+            }
+        }
+        return $collect;
+    }
+
+    private function createSuggestedItemDTO(
+        int $enrollmentsCount,
+        string $fullName,
+        string $mobile,
+        int $daysSinceCreated,
+        Collection $products
+    ): SuggestedItem {
+
+        return new SuggestedItem(
+            $enrollmentsCount,
+            $fullName,
+            $mobile,
+            $daysSinceCreated,
+            $products,
+            $this->priceTransformer,
+            $this->tax
+        );
     }
 }

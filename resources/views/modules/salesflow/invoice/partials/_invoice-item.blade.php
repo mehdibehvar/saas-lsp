@@ -42,7 +42,7 @@
                 </div>
                 <div class="list-col lg">
                     @if(!$invoice->is_installment)
-                        <?php $payment = $payments->where('status.name', 'PAID')->first() ?>
+                            <?php $payment = $payments->where('status.name', 'PAID')->first() ?>
                         <div class="workflow-states without-icon sm fs-12">
                             <span style="--theme: #5ca6f9;padding-right: 10px;min-width: 60px;">نقدی</span>
                             <span style="--theme: #c1deff; padding-right:5px;min-width: 130px;">{{ $invoice->final_price->readable }} تومان</span>
@@ -52,7 +52,7 @@
                             <i style="margin-right: -4px;" class="si-shopping-cart fs-15"></i> | {{ $payment ? 'پرداخت در '.$payment->verified_at->jalali->human : 'پرداخت نشده' }}
                         </span>
                     @else
-                        <?php $lastPayment = $unpaidSortedPayments->last(); ?>
+                            <?php $lastPayment = $unpaidSortedPayments->last(); ?>
                         <div class="workflow-states without-icon sm fs-12">
                             <span style="--theme: #ffc107;padding-right: 10px;min-width: 60px;">اقساطی</span>
                             <span style="--theme: #f6e6b5; padding-right:5px;min-width: 130px;">{{ $invoice->final_price->readable }} تومان</span>
@@ -129,7 +129,9 @@
                         @elseif($payment->status->name === 'UNPAID' && $payment->due_date && $payment->due_date->timestamp < now()->timestamp)
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
                                 <span class="title text-danger d-none d-md-flex">تاخیر خورده</span>
-                                <span class="subtitle">{{ $payment->due_date->jalali->diff_in_day }} روز عقب افتاده</span>
+                                <span class="subtitle">
+                                    {{ $payment->due_date->jalali->diff_in_day > 0 ? "{$payment->due_date->jalali->diff_in_day} روز " : "{$payment->due_date->jalali->diff_in_hour} ساعت " }} عقب افتاده
+                                </span>
                             </span>
                         @elseif($payment->status->name === 'UNPAID')
                             <span class="title d-none d-xl-block text-center" style="min-width: 110px;">
@@ -139,13 +141,27 @@
                         <span class="row-icon btn-circle lg si-comment-plus" data-jsc="sub-footer.comment"></span>
                     </div>
                     <div class="sub-footer comment p-3" style="display: none;">
-                        <form action="{{ safe_route('salesflow.payment.api.admin.v3.payment.add-comment', $payment->id) }}"
-                              method="post" enctype="multipart/form-data" data-jsc="ajax-form" data-after-success="refresh">
+                        <form action="{{ safe_route('salesflow.payment.api.admin.v3.payment.update', $payment->id) }}"
+                              method="post" enctype="multipart/form-data" data-jsc="ajax-form"
+                              data-after-success="refresh">
                             @csrf
+                            @method('PUT')
                             <div class="row">
                                 <div class="col-12">
                                     <textarea name="comment"
                                               placeholder="نتیجه پیگیری یا کامنت خود را بنویسید..."></textarea>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="input-group">
+                                        <label>
+                                            پرداخت کاربر
+                                        </label>
+                                        <label>
+                                            <input type="checkbox" name="status" value="1">
+                                            پرداخت کاربر بررسی و تایید شد.
+                                        </label>
+                                    </div>
                                 </div>
 
                                 <div class="col-2">

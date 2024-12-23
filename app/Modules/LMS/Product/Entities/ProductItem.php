@@ -31,7 +31,6 @@ use App\Core\Quiz\Entities\Quiz;
 use App\Models\BaseModel;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Entities\EnrollmentLog;
-use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Modules\LMS\Product\Enums\ProductItemType;
 use App\Modules\LMS\Product\Exceptions\Business\ProductItemApplicationException;
 use App\Modules\LMS\QC\Entities\Note;
@@ -96,7 +95,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
             'cast'          => 'float',
         ],
         'item_count' => [
-            'relatedEntity' => self::class,
+            'relatedEntity' => ProductItem::class,
             'cast'          => 'int',
         ],
         'main_video' => [
@@ -121,7 +120,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     ];
 
     protected $appends = [
-        'is_published',
+        'is_published'
     ];
 
     protected $guarded = [];
@@ -254,7 +253,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     public function togglePublish(): void
     {
         $mainVideo = $this->main_video;
-        if (!$this->isPublished() && empty($mainVideo) && ProductItemType::Video === $this->type) {
+        if (!$this->isPublished() && empty($mainVideo) && $this->type == ProductItemType::Video) {
             throw ProductItemApplicationException::couldNotPublishProductItem();
         }
 
@@ -294,7 +293,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
 
     public function scheduleFor(string $date): void
     {
-        if (ProductItemType::Video === $this->type && empty($this->main_video)) {
+        if ($this->type == ProductItemType::Video && empty($this->main_video)) {
             throw ProductItemApplicationException::itemDoesNotHaveVideo();
         }
         $scheduleDate = Carbon::parse($date);
@@ -523,14 +522,13 @@ class ProductItem extends BaseModel implements HasCoreMedia
         return $this->belongsTo(self::class, 'parent_id');
     }
 
-    // TODO please don't use this relation anywhere. use against `currentUserEnrollmentLog`
+    //TODO please don't use this relation anywhere. use against `currentUserEnrollmentLog`
     public function log(): HasOne
     {
         Log::channel('sentry_and_default')->error('product item log relation', debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS));
-
         return $this->hasOne(EnrollmentLog::class, 'product_item_id', 'id')
             ->where('user_id', Auth::id())
-        ;
+            ;
     }
 
     public function currentUserEnrollmentLog(): HasOne
@@ -544,7 +542,7 @@ class ProductItem extends BaseModel implements HasCoreMedia
     {
         return $this->morphOne(Enrollment::class, 'entity')
             ->where('user_id', Auth::id())
-        ;
+            ;
     }
 
     public function rootItem(): BelongsTo

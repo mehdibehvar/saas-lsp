@@ -17,10 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
-use App\Core\User\DTOs\UserDTO;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
-use App\Core\User\Services\CreateUser;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\SalesFlow\Cart\DTOs\CartItemDTO;
 use App\Modules\SalesFlow\Cart\DTOs\CouponData;
@@ -29,8 +27,8 @@ use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Entities\CouponEntity;
 use App\Modules\SalesFlow\Cart\Enums\CouponType;
+use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplier;
-use App\Modules\SalesFlow\Cart\Services\AddItemToCart;
 use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
@@ -43,7 +41,7 @@ use Illuminate\Support\Collection;
 class CreateProforma
 {
     public function __construct(
-        private readonly AddItemToCart $addItemToCart,
+        private readonly CartService $cartService,
     ) {
     }
 
@@ -51,7 +49,7 @@ class CreateProforma
      * @throws ProformaException
      * @throws \App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException
      */
-    public function execute(ProformaDTO $data): Cart
+    public function create(ProformaDTO $data): Cart
     {
         if ($this->hasDuplicateEntity($data->items)) {
             throw ProformaException::existsDuplicatedEntity();
@@ -182,17 +180,11 @@ class CreateProforma
             throw ProformaException::invalidMobile();
         }
 
-        /** @var null|User $user */
-        $user = resolve(UserRepository::class)
-            ->findByMobile($mobile);
-
-        if (empty($user)) {
-            $user = (new CreateUser)->execute(
-                new UserDTO($mobile, true)
-            );
-        }
-
-        return $user;
+        return resolve(UserRepository::class)->createIfNotExist([
+            'mobile' => $mobile
+        ], [
+            'meta' => ['mobile_verified' => true]
+        ]);
     }
 
     private function hasDuplicateEntity(array $entities): bool
@@ -219,6 +211,7 @@ class CreateProforma
                 throw ProformaException::selectedEntityNotFound();
             }
             $item['entity'] = $entity;
+            $item['quantity'] = $item['quantity'] ?? 1;
             $data[] = $item;
         }
 
@@ -230,7 +223,7 @@ class CreateProforma
         $data = collect();
         foreach ($items as $item) {
             $data->push(
-                $this->addItemToCart->execute(
+                $this->cartService->addItem(
                     new CartItemDTO(
                         cart    : $proforma,
                         entity  : $item['entity'],

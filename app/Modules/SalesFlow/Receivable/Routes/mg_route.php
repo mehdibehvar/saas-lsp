@@ -43,10 +43,11 @@ Route::prefix('salesflow/invoice')
                     $filter = request('date');
                     if ($filter === 'today') {
                         $filters['orderBy'] = 'payments|due_date';
-                        $filters['search'] .= 'payments.due_date:'.now()->endOfDay()->toDateTimeLocalString();
-                        $filters['searchFields'] .= 'payments.due_date:<';
-                    } elseif ($filter === 'behind') {
+                        $filters['search'] .= 'payments.due_date:today';
+                        $filters['searchFields'] .= 'payments.due_date:between';
+                    } elseif ($filter === 'delayed') {
                         $filters['orderBy'] = 'payments|due_date';
+                        $filters['sortedBy'] = 'asc';
                         $filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString();
                         $filters['searchFields'] .= 'payments.due_date:<';
                     } elseif ($filter === 'new') {

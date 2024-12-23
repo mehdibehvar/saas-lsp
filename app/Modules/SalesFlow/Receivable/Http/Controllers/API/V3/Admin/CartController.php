@@ -22,16 +22,13 @@ use App\Http\Controllers\BaseAdminAPIController;
 use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Cart\Repositories\CartRepository;
-use App\Modules\SalesFlow\Receivable\Exceptions\ProformaException;
-use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\SuggestedItemsRequest;
+use App\Modules\SalesFlow\Cart\Services\CartService;
 use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\CartStoreRequest;
-use App\Modules\SalesFlow\Receivable\Services\CartService;
+use App\Modules\SalesFlow\Receivable\Http\Requests\V3\Admin\SuggestedItemsRequest;
 use App\Modules\SalesFlow\Receivable\Services\Proforma\SuggestedItems;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class CartController extends BaseAdminAPIController
 {
@@ -54,10 +51,10 @@ class CartController extends BaseAdminAPIController
         $today = $this->repository->newQuery()
             ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
             ->whereHas('payments', function ($query) {
-                $query->where('due_date', '<', now()->endOfDay());
+                $query->whereBetween('due_date', [now()->startOfDay(), now()->endOfDay()]);
             })
             ->count();
-        $behind = $this->repository->newQuery()
+        $delayed = $this->repository->newQuery()
             ->whereIn('type', [CartType::PROFORMA, CartType::INVOICE])
             ->whereHas('payments', function ($query) {
                 $query->where('due_date', '<', now()->startOfDay());
@@ -69,7 +66,12 @@ class CartController extends BaseAdminAPIController
             ->count();
 
         return $this->response
-            ->pushExtraData(compact('all', 'today', 'behind', 'new'))
+            ->pushExtraData([
+                'all' => $all,
+                'today' => $today,
+                'delayed' => $delayed,
+                'new' => $new,
+            ])
             ->success($this->transformer->transformMany($collection)->toArray());
     }
 
@@ -86,27 +88,11 @@ class CartController extends BaseAdminAPIController
         );
     }
 
-    public function store(CartStoreRequest $request): JsonResponse {
-        $creator = Auth::user();
-        DB::beginTransaction();
-        try {
-            $cartService = CartService::strategy(CartType::tryFrom($request->type));
+    public function store(CartStoreRequest $request): JsonResponse
+    {
+        $cartService = new CartService();
 
-            $mapper = CartService::mapper(CartType::tryFrom($request->type));
-
-            $cart = $cartService->execute($mapper::requestMap($request, $creator));
-
-            DB::commit();
-        } catch (ProformaException $exception) {
-            DB::rollBack();
-
-            return $this->response->failed($exception->getMessage());
-        } catch (\Throwable $exception) {
-            DB::rollBack();
-            Log::error($exception->getMessage(), compact('exception'));
-
-            return $this->response->failed('اطلاعات پیش فاکتور شما صحیح نمی باشد.');
-        }
+        $cart = $cartService->create(Auth::user(), $request->validated());
 
         return $this->response->success(
             $this->transformer->transformOne($cart)->toArray()
