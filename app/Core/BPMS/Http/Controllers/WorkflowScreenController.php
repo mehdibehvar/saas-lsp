@@ -23,6 +23,7 @@ use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\StatePosition;
 use App\Core\BPMS\Enums\TaskDateRange;
 use App\Core\BPMS\Enums\TaskPriority;
+use App\Core\BPMS\Enums\TaskScopeFilter;
 use App\Core\BPMS\Http\Requests\WorkflowScreenRequest;
 use App\Core\BPMS\Http\Responses\WorkflowScreenResponse;
 use App\Core\BPMS\Mappers\SearchParamMapper;
@@ -83,8 +84,6 @@ class WorkflowScreenController
         TaskRepository $taskRepository
     ) {
         $user             = Auth::user();
-        $taskPriority     = TaskPriority::cases();
-        $allDateRanges    = TaskDateRange::all();
         $params           = SearchParamMapper::requestMap($user, $request);
         $relatedWorkflows = $workflowRepository
             ->relatedWorkflows($workflow->type, $params)
@@ -119,13 +118,14 @@ class WorkflowScreenController
             workflow: $workflow,
             params: $params,
             relatedWorkflows: $relatedWorkflows,
-            allDateRanges: $allDateRanges,
+            allDateRanges: TaskDateRange::all(),
             separatedTasks: $separatedTasks,
-            taskPriority: $taskPriority,
+            taskPriority: TaskPriority::cases(),
             owner: $owner,
             tCWaitingForDispatch: $tCWaitingForDispatch,
             delayedTasksCount: $delayedTasksCount,
-            emergencyTasksCount: $emergencyTasksCount
+            emergencyTasksCount: $emergencyTasksCount,
+            taskScopes: TaskScopeFilter::cases(),
         );
     }
 }

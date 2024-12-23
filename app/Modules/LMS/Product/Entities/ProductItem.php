@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\LMS\Product\Entities;
 
+use App\Modules\LMS\Product\Database\Factories\ProductItemFactory;
 use App\Core\Attachment\Enums\AttachmentType;
 use App\Core\Attachment\Traits\HasAttachment;
 use App\Core\General\Utilities\Lang;

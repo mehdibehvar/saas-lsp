@@ -23,6 +23,7 @@ use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyFailureReasonTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyRelatedEntityTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OnlyWorkflowTypeTasks;
 use App\Core\BPMS\Services\TaskSearch\Handlers\OwnerTasks;
+use App\Core\BPMS\Services\TaskSearch\Handlers\ScopeFilter;
 use App\Core\BPMS\Services\TaskSearch\Handlers\SearchText;
 
 enum HandlerMap: string
@@ -35,6 +36,8 @@ enum HandlerMap: string
     case OnlyFailureReasonTasks = 'only_failure_reason_tasks';
     case Owner                  = 'owner';
 
+    case ScopeFilter = 'scope_filter';
+
     public function getClass()
     {
         return match ($this) {
@@ -45,6 +48,7 @@ enum HandlerMap: string
             self::OnlyWorkflowTypeTasks  => OnlyWorkflowTypeTasks::class,
             self::OnlyFailureReasonTasks => OnlyFailureReasonTasks::class,
             self::Owner                  => OwnerTasks::class,
+            self::ScopeFilter            => ScopeFilter::class,
         };
     }
 }

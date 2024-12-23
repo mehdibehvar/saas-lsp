@@ -49,7 +49,7 @@
     </div>
     <div class="content bg-primary-13 p-2 pt-3">
         <div class="row align-items-center gx-2">
-            <div class="col-lg-9">
+            <div class="col-lg-8">
                 <div class="row gx-2">
                     <div class="flex-grow-1 row gx-2">
                         <div class="col-1">
@@ -138,7 +138,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 d-flex gap-2 justify-content-end">
+            <div class="col-lg-4 d-flex gap-2 justify-content-end">
                 @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                     <div class="col-lg-2 col-md-3 d-md-none ms-auto">
                         <a class="sm btn btn-outline-danger w-100"
@@ -148,6 +148,21 @@
                         </a>
                     </div>
                 @endif
+
+                <div class="col-lg-5">
+                    <form action="{{ url()->current() }}"
+                          data-jsc="submit-onChange">
+                        @foreach(request()->except('scope') as $name => $value)
+                            <input type="hidden" name="{{ $name }}" value="{{ $value }}">
+                        @endforeach
+                        <select name="scope" class="select2">
+                            @foreach($taskScopes as $scope)
+                                <option {{ request()->get('scope') === $scope->value ? 'selected' : '' }}
+                                        value="{{ $scope->value }}">{{ $scope->toPersian() }}</option>
+                            @endforeach
+                        </select>
+                    </form>
+                </div>
 
                 @if($canImportTasks)
                     <button class="sm btn-white icon" data-tooltip="ایجاد تسک دسته‌جمعی از فایل اکسل"
