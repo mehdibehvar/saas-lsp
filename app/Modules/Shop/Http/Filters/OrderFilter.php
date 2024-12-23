@@ -32,7 +32,7 @@ class OrderFilter extends EntityFilter
     public function search(string $searchKey = null): static
     {
         $this->query->where(static function (Builder $query) use ($searchKey): void {
-            $query->where('id', 'LIKE', "%{$searchKey}%")
+            $query->where('id', '=', $searchKey)
                 ->orWhere('code', 'LIKE', "%{$searchKey}%")
                 ->orWhereHas('user', static function (Builder $query) use ($searchKey): void {
                     $query->where('mobile', 'like', "%{$searchKey}%")
