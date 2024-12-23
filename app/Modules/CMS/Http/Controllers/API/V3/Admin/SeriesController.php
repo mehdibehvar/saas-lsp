@@ -20,13 +20,15 @@ namespace App\Modules\CMS\Http\Controllers\API\V3\Admin;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
 use App\Http\Controllers\BaseAdminAPIController;
+use App\Modules\CMS\Entities\PostsSeries;
 use App\Modules\CMS\Http\Requests\V3\Admin\AddPostToSeriesRequest;
-use App\Modules\CMS\Http\Requests\V3\Admin\UpdateSeriesOrderRequest;
+use App\Modules\CMS\Http\Requests\V3\Admin\RemovePostFromSeriesRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\SeriesStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\SeriesUpdateRequest;
+use App\Modules\CMS\Http\Requests\V3\Admin\UpdateSeriesOrderRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\SeriesTransformer;
+use App\Modules\CMS\Repositories\PostsSeriesRepository;
 use App\Modules\CMS\Repositories\SeriesRepository;
-use App\Modules\CMS\Entities\PostsSeries;
 use Illuminate\Http\JsonResponse;
 
 class SeriesController extends BaseAdminAPIController
@@ -41,7 +43,8 @@ class SeriesController extends BaseAdminAPIController
     public function __construct(
         SeriesRepository $repository,
         SeriesTransformer $transformer,
-        private readonly MediaService $mediaService
+        private readonly MediaService $mediaService,
+        private readonly PostsSeriesRepository $postsSeriesRepository,
     ) {
         parent::__construct($repository, $transformer);
     }
@@ -121,26 +124,80 @@ class SeriesController extends BaseAdminAPIController
     /**
      * Add a post to a series.
      *
-     * This endpoint handles adding a post to a specified series.
-     * It validates the request, checks for the existence of both the post and series,
-     * and creates a relationship between them.
+     * This endpoint handles adding a post to a series. It validates the request,
+     * checks if the post is already in the series, and creates a new PostsSeries
+     * record.
      *
      * @param AddPostToSeriesRequest $request The validated request containing post and series IDs
      *
      * @return JsonResponse Returns success or error response
+     *
+     * @author Behnam Moradi
      */
     public function addPost(AddPostToSeriesRequest $request): JsonResponse
     {
         $validated = $request->validated();
 
-        $postSeries = new PostsSeries();
-        $postSeries->post_id = $validated['post_id'];
-        $postSeries->series_id = $validated['series_id'];
-        $postSeries->save();
+        // Check if the post is already in the series
+        $isInSeries = $this->postsSeriesRepository->findWhere([
+            'post_id'   => $validated['post_id'],
+            'series_id' => $validated['series_id'],
+        ]);
 
-        return $this->response->success(['Post added to series successfully.']);
+        if ($isInSeries->count() > 0) {
+            return $this->response->failed('پست قبلاً به این سری اضافه شده است.', 409);
+        }
+
+        // Retrieve the last order number using existing repository methods
+        $orderNumber = $this->postsSeriesRepository->findWhere([
+            'series_id' => $validated['series_id'],
+        ])->max('order') + 1;
+
+        // Add the post to the series
+        $this->postsSeriesRepository->create([
+            'post_id'   => $validated['post_id'],
+            'series_id' => $validated['series_id'],
+            'order'     => $orderNumber,
+        ]);
+
+        return $this->response->success(['پست با موفقیت به سری اضافه شد.']);
     }
-    
+
+    /**
+     * Remove a post from a series.
+     *
+     * This endpoint handles removing a post from a series. It validates the request,
+     * checks if the post is in the series, deletes the PostsSeries record, and
+     * adjusts the order of subsequent posts.
+     *
+     * @param RemovePostFromSeriesRequest $request The validated request containing post and series IDs
+     *
+     * @return JsonResponse Returns success or error response
+     *
+     * @author Behnam Moradi
+     */
+    public function removePost(RemovePostFromSeriesRequest $request): JsonResponse
+    {
+        $validated = $request->validated();
+
+        // Check if the post is already in the series
+        $postSeries = $this->postsSeriesRepository->findWhere([
+            'post_id'   => $validated['post_id'],
+            'series_id' => $validated['series_id'],
+        ])->first();
+
+        if (0 === $postSeries->count()) {
+            return $this->response->failed('پست قبلا از سری حذف شده است.', 409);
+        }
+        // Remove the post from the series
+        $this->postsSeriesRepository->delete($postSeries->id);
+
+        // Decrement the order of subsequent posts
+        $this->postsSeriesRepository->decrementOrderAbove($validated['series_id'], $postSeries->order);
+
+        return $this->response->success(['پست با موفقیت از سری حذف شد.']);
+    }
+
     /**
      * Update the order of a series.
      *
@@ -151,23 +208,39 @@ class SeriesController extends BaseAdminAPIController
      * @param UpdateSeriesOrderRequest $request The validated request containing post and series IDs and order
      *
      * @return JsonResponse Returns success or error response
+     *
+     * @author Behnam Moradi
      */
     public function updateOrder(UpdateSeriesOrderRequest $request): JsonResponse
     {
         $validated = $request->validated();
 
-        $postSeries = PostsSeries::where('post_id', $validated['post_id'])
-            ->where('series_id', $validated['series_id'])
-            ->first();
+        $postSeries = $this->postsSeriesRepository->findWhere([
+            'post_id'   => $validated['post_id'],
+            'series_id' => $validated['series_id'],
+        ]);
 
-        if (!$postSeries) {
-            return $this->response->failed('Post or series not found', 404);
+        if (0 === $postSeries->count()) {
+            return $this->response->failed('پست یا سری وجود ندارد.', 404);
         }
 
-        $postSeries->order = $validated['order'];
-        $postSeries->save();
+        $currentOrder = $postSeries->order;
+        $newOrder     = $validated['order'];
 
-        return $this->response->success(['Order updated successfully.']);
+        if ($currentOrder !== $newOrder) {
+            if ($currentOrder < $newOrder) {
+                // Decrease order of posts between currentOrder and newOrder
+                $this->postsSeriesRepository->decreaseOrderBetween($currentOrder, $newOrder, $validated['series_id']);
+            } else {
+                // Increase order of posts between newOrder and currentOrder
+                $this->postsSeriesRepository->increaseOrderBetween($newOrder, $currentOrder, $validated['series_id']);
+            }
+        }
+
+        $this->postsSeriesRepository->update([
+            'order' => $newOrder,
+        ], $postSeries->id);
+
+        return $this->response->success(['سری با موفقیت به روز رسانی شد.']);
     }
-
 }

@@ -52,11 +52,12 @@ class SeriesController extends Controller
 
         return view('modules.cms.series.list', compact('series', 'statuses', 'types'));
     }
-    
+
     public function items(Series $series): View
     {
         $posts = $series->posts()->paginate();
-        dd($posts);
-        return view('modules.cms.series.items', compact('series'));
+
+        // dd($posts);
+        return view('modules.cms.series.items', compact('series', 'posts'));
     }
 }

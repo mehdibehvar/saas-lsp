@@ -33,6 +33,7 @@ Route::prefix('cms/post')->name('cms.post.')->group(static function (): void {
     Route::put('{post}/featured', [PostUpdateController::class, 'featuredPost'])->name('featured');
     Route::put('{post}/partial-update', [PostUpdateController::class, 'partialUpdate'])->name('partial.update');
     Route::put('{post}/move-to-trash', [PostUpdateController::class, 'moveToTrash'])->name('move-to-trash');
+    Route::get('get-for-select', [PostController::class, 'getForSelect'])->name('getForSelect');
 });
 
 Route::prefix('cms/hook')->name('cms.hook.')->group(static function (): void {
@@ -104,7 +105,7 @@ Route::prefix('cms/series')->name('cms.series.')->group(static function (): void
      *  - series: Series model instance (auto-resolved)
      */
     Route::get('{series}/items', [SeriesController::class, 'items'])->name('items');
-    
+
     /*
      * Create new series
      * POST /cms/series/create

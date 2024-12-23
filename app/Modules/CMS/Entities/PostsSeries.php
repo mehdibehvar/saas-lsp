@@ -30,8 +30,6 @@ class PostsSeries extends BaseModel
      */
     protected $guarded = [
         'id',
-        'post_id',
-        'series_id',
         'created_at',
         'updated_at',
     ];
