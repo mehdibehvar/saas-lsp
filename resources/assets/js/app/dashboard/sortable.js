@@ -24,7 +24,7 @@ const handleSort = async (evt) => {
       log.error(error);
     }
   }else{
-    console.log('data-route is not defined');
+    console.error('data-route is not defined',evt.from);
   }
 };
 export const initSortable = () => {
