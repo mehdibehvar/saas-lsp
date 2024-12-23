@@ -179,7 +179,7 @@ class Topic extends BaseModel implements HasCoreMedia
 
     public function reply(User $replier, string $content, ?Attachment $attachment = null, ?string $uniqueId = null): Reply
     {
-        $reply = Reply::new ($this, $replier, $content, $attachment);
+        $reply = Reply::new($this, $replier, $content, $attachment);
         if ($uniqueId) {
             $mediaService = resolve(MediaService::class);
             $mediaService->assignToModel(new AssignMediaToModelDTO(
@@ -264,16 +264,11 @@ class Topic extends BaseModel implements HasCoreMedia
 
     protected static function newFactory()
     {
-        return TopicFactory::new ();
+        return TopicFactory::new();
     }
 
     public function getOwnerId(): ?int
     {
         return $this->creator_id;
     }
-
-//    public function getModuleName(): string
-//    {
-//        return 'support';
-//    }
 }
