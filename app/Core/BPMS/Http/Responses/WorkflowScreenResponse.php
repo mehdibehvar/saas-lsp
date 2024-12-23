@@ -38,6 +38,7 @@ class WorkflowScreenResponse
         int $tCWaitingForDispatch,
         int $delayedTasksCount,
         int $emergencyTasksCount,
+        array $taskScopes,
     ) {
         return WebResponse::view(
             'modules.bpms.screen.index',
@@ -52,6 +53,7 @@ class WorkflowScreenResponse
                     'tCWaitingForDispatch',
                     'delayedTasksCount',
                     'emergencyTasksCount',
+                    'taskScopes',
                 ),
                 [
                     'currentUser'                 => $params->currentUser,
