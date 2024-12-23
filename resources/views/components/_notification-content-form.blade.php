@@ -15,6 +15,7 @@
     <div class="row channels-notifications">
         <div class="col-12">
             <div class="row">
+            @php($uniqueId = create_unique_id())
                 <div
                     class="col-lg-6 col-12 email mt-3 mb-3 {{ isset($notification) && in_array('email', $notification->channels) ? '' : 'd-none' }}">
                     <div class="input-group">
