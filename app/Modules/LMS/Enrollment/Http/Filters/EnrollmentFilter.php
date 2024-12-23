@@ -21,6 +21,7 @@ use App\Core\General\Contracts\EntityFilter;
 use App\Core\User\Entities\User;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
 use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
+use Illuminate\Database\Eloquent\Builder;
 
 class EnrollmentFilter extends EntityFilter
 {
@@ -50,11 +51,14 @@ class EnrollmentFilter extends EntityFilter
             'user_id',
             User::query()
                 ->select('id')
-                ->where('display_name', 'LIKE', "%{$keyword}%")
-                ->orWhere('id', "{$keyword}")
-                ->orWhere('email', 'LIKE', "%{$keyword}%")
-                ->orWhere('mobile', 'LIKE', "%{$keyword}%")
-                ->orWhere('real_name', 'LIKE', "%{$keyword}%")
+                ->where(function (Builder $query) use ($keyword) {
+                    $query->where('display_name', 'LIKE', "%{$keyword}%")
+                        ->orWhere('id', "{$keyword}")
+                        ->orWhere('email', 'LIKE', "%{$keyword}%")
+                        ->orWhere('mobile', 'LIKE', "%{$keyword}%")
+                        ->orWhere('real_name', 'LIKE', "%{$keyword}%")
+                    ;
+                })
                 ->get()
                 ?->pluck('id')
                 ->toArray()
