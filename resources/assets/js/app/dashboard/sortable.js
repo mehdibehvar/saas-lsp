@@ -13,7 +13,8 @@ const handleSort = async (evt) => {
     try {
       const response = await post(route, {
         id: itemEl.dataset.id,
-        order: evt.newIndex,
+        newIndex: evt.newIndex,
+        oldIndex: evt.oldIndex,
       });
       if (response.status === true) {
         toastSuccessMessage(response);
@@ -28,10 +29,13 @@ const handleSort = async (evt) => {
   }
 };
 export const initSortable = () => {
-  var el = document.getElementById('sortable-items');
-  if (el) {
-    var sortable = new Sortable.create(el, {
-      onEnd: (evt) => handleSort(evt),
+  const sortableElements = $('.sortable-items');
+  if (sortableElements) {
+    sortableElements.each((i, el) => {
+      new Sortable.create(el, {
+        onEnd: (evt) => handleSort(evt),
+      });
     });
+    return; 
   }
 };
