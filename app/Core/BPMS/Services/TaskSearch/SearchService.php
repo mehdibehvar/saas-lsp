@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\TaskSearch;
 
 use App\Core\Access\Enums\RoleLevel;
+use App\Core\BPMS\Utilities\TaskScopeFilterUtility;
 use Illuminate\Database\Eloquent\Builder;
 
 class SearchService
@@ -125,6 +126,8 @@ class SearchService
         if (null === $params->scope) {
             return $query;
         }
+
+        TaskScopeFilterUtility::setCookie($params->scope);
 
         return $this->factory->createHandler(HandlerMap::ScopeFilter)
             ->query($query, $params->scope);

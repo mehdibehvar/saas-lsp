@@ -31,6 +31,7 @@ use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\BPMS\Repositories\WorkflowRepository;
 use App\Core\BPMS\Services\TaskSearch\SearchService;
 use App\Core\BPMS\Services\TaskSeparator\TaskSeparator;
+use App\Core\BPMS\Utilities\TaskScopeFilterUtility;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Builder;
@@ -126,6 +127,7 @@ class WorkflowScreenController
             delayedTasksCount: $delayedTasksCount,
             emergencyTasksCount: $emergencyTasksCount,
             taskScopes: TaskScopeFilter::cases(),
+            taskScopeValue: TaskScopeFilterUtility::getValue($request)
         );
     }
 }

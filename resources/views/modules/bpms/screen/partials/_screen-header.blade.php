@@ -128,7 +128,7 @@
                         @endif
                         @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                             <div class="col-lg-2 col-md-3 d-none d-md-flex">
-                                <a class="sm btn btn-outline-danger w-100"
+                                <a class="sm btn btn-outline-danger w-100 remove-filters"
                                    href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
                                     <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
                                     <i class="si-cross-r"></i>
@@ -157,7 +157,7 @@
                         @endforeach
                         <select name="scope" class="select2">
                             @foreach($taskScopes as $scope)
-                                <option {{ request()->get('scope') === $scope->value ? 'selected' : '' }}
+                                <option {{ $taskScopeValue === $scope ? 'selected' : '' }}
                                         value="{{ $scope->value }}">{{ $scope->toPersian() }}</option>
                             @endforeach
                         </select>
