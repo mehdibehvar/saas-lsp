@@ -203,9 +203,12 @@ class RegisterTaskPaymentInfo implements ShouldQueue
         }
 
         DB::beginTransaction();
-        $ownerFollowups = $task->followups->whereNotNull('created_by');
+        $ownerFollowups = $task->followups
+            ->whereNotNull('created_by')
+            ->whereIn('type', FollowupType::getCriticalFollowupTypes())
+        ;
 
-        if (0 === $ownerFollowups->count()) {
+        if ($ownerFollowups->isEmpty()) {
             $this->referTaskToSystem->refer(
                 $task,
                 trans('bpms::task-payment-info.single_task_no_followup_description'),
