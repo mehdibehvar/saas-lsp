@@ -53,6 +53,15 @@ enum FollowupType: string
         };
     }
 
+    public static function getCriticalFollowupTypes(): array
+    {
+        return [
+            FollowupType::Followup,
+            FollowupType::Coupon,
+            FollowupType::Notice
+        ];
+    }
+
     public function isFollowup(): bool
     {
         return self::Followup === $this;
