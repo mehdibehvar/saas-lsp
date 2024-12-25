@@ -49,10 +49,13 @@
                             data-label=".ckeditor-term-count-label-text" data-term-max="500" data-term-type="words"
                             placeholder="توضیحات کوتاه را وارد کنید">{{ old('short_description') ?? '' }}</textarea>
                     </div>
+                    @if (isset($workflow))
                     <div class="col-12">
                         <label class="my-3 fw-700"> توضیحات کامل </label>
-                        <textarea class="editor" name="description" placeholder="توضیحات کامل را وارد کنید">{{ old('note') ?? '' }}</textarea>
+            
+                            <textarea class="editor"  data-et="{{ $workflow->getMorphClass()}}" data-ei="{{ $workflow->id }}" name="description" placeholder="توضیحات کامل را وارد کنید">{{ old('note') ?? '' }}</textarea>
                     </div>
+                    @endif
                     <div class="col-12 mb-4">
                         <div class="input-group ltr gap-0">
                             <button class="btn si-copy-r copy-toast" data-jsc="copy"

@@ -35,7 +35,7 @@ class CartController
                     'entity' => fn ($query) => $query->withTrashed(),
                     'coupon' => fn ($query) => $query->withTrashed(),
                 ]),
-                'user',
+                'user' => fn ($query) => $query->withCount(['enrollments', 'shopOrders']),
                 'payments',
                 'payments.gateway',
             ])

@@ -164,8 +164,8 @@ class Reply extends BaseModel implements HasCoreMedia
         );
     }
 
-//    public function getModuleName(): string
-//    {
-//        return 'support';
-//    }
+    public function getOwnerId(): ?int
+    {
+        return $this->replier_id;
+    }
 }

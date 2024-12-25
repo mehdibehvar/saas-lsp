@@ -32,26 +32,28 @@
             <span class="fs-14 d-block {{ $cart->status->toClass() }}">{{ $cart->status->toPersian() }}</span>
             <span class="fs-12 text-secondary-50"
                   data-tooltip="{{ nice_remaining_time($cart->created_at) }}">
-                {{ nice_date($cart->created_at, '%d %B Y h:i') }}
+                {{ nice_date($cart->created_at, 'H:i Y-m-d') }}
             </span>
         </span>
         {{--        <a href="{{ safe_route('salesflow.payment.request', $cart->id) }}" class="row-icon btn-circle sm si-book-open"></a>--}}
-        @if($item->entity_type === 'shop_products')
-            <a href="{{ safe_route('shop.order.list', ['s' => $cart->user->email]) }}"
+        @if($cart->payments->count() > 0)
+            <span data-jsc=footer.payments
+                  class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"
+                  data-tooltip="جزئیات درگاه"></span>
+        @else
+            <span class="row-icon btn-circle" style="cursor:default"></span>
+        @endif
+        @if($item->entity_type === 'shop_products' && $cart->user->shop_orders_count > 0)
+            <a href="{{ safe_route('shop.order.list', ['s' => $cart->user->id]) }}"
            class="row-icon btn-circle sm si-video-library" data-tooltip="تمام محصولات خریداری شده کاربر"
            target="_blank"></a>
-        @elseif($item->entity_type === 'lms_products')
-            <a href="{{ safe_route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
+        @elseif($cart->user->enrollments_count > 0)
+            <a href="{{ safe_route('lms.enrollment.list', ['s' => $cart->user->id]) }}"
            class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
            target="_blank"></a>
         @else
-            <a href="{{ safe_route('lms.enrollment.list', ['s' => $cart->user->email]) }}"
-           class="row-icon btn-circle sm si-video-library" data-tooltip="تمام دوره‌های خریداری شده کاربر"
-           target="_blank"></a>
+            <span class="row-icon btn-circle" style="cursor:default"></span>
         @endif
-        <span {{ $cart->payments->count() > 0 ? 'data-jsc=footer.payments' : '' }}
-              class="row-icon btn-circle sm si-credit-card {{ $cart->payments->count() == 0 ? 'text-secondary-30' : '' }}"
-              data-tooltip="جزئیات درگاه"></span>
         <span data-jsc="footer.items" class="row-icon btn-circle sm si-info" data-tooltip="جزئیات سفارش"></span>
     </div>
     <div class="footer items" style="display: none;">

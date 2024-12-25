@@ -107,5 +107,19 @@
                 </div>
             </div>
         </div>
+        <div class="row padding">
+            <div class="col-lg-12">
+                <label class="fw-600">
+                   : استفاده از سلکت ۲ با تمپلیت استاندارد و سایز sm
+                </label>
+            </div>
+            <div class="col-lg-6">
+                    <div class="col-sm-3 col-5">
+                        <select id="product_search" name="pi" data-placeholder="انتخاب دوره" class="select2-standard" data-class="sm"
+                        data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"  >
+                    </select>
+                    </div>
+            </div>
+        </div>
     </div>
 </section>

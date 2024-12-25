@@ -28,8 +28,3 @@
         </div>
     </div>
 </div>
-<style>
-    button.spinner-left {
-        --spinner-color: var(--btn-color-hover);
-    }
-</style>

@@ -5,12 +5,12 @@ namespace App\Modules\HR\Shared\Services;
 use App\Core\Access\Entities\Role;
 use App\Core\Media\DTOs\AssignMediaToModelDTO;
 use App\Core\Media\Services\Contracts\MediaService;
-use App\Core\Platform\Entities\Platform;
 use App\Core\Platform\Enums\PlatformType;
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\DTOs\EmployeeDTO;
 use App\Modules\HR\Shared\Entities\Employee;
 use App\Modules\HR\Shared\Entities\Position;
+use App\Modules\HR\Shared\Utilities\EmployeePositionUtility;
 
 class EmployeeService
 {
@@ -20,6 +20,7 @@ class EmployeeService
 
     public function save(EmployeeDTO $employeeDTO): void
     {
+        EmployeePositionUtility::clearSimpleUserCache($this->user->id);
         $employee = Employee::findByUserId($this->user->id);
 
         if (! $employee) {
@@ -32,6 +33,7 @@ class EmployeeService
 
     public function assignPermissions(int $mainPositionId, array $otherPositionsId = []): bool
     {
+        EmployeePositionUtility::clearSimpleUserCache($this->user->id);
         $mainPositionRoles = $this->getMainPositionRoles($mainPositionId);
         $otherPositionsRoles = $this->getOtherPositionsRoles($otherPositionsId);
         $rolesIDs = $this->mergeMainPositionAndOtherPositionsRoles($mainPositionRoles, $otherPositionsRoles);

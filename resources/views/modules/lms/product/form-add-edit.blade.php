@@ -407,5 +407,4 @@
 @endsection
 @section('footer')
     @include('Script::date-picker')
-    @include('Script::lms.lms-add-faculty')
 @endsection

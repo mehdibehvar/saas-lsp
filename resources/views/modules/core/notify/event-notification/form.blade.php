@@ -21,11 +21,6 @@
             @relativeInclude('partials._notification-form')
         </section>
     </div>
-    <style>
-        .card-checked input.hide::after {
-            left: 20px;
-        }
-    </style>
 @endsection
 
 @section('modals')

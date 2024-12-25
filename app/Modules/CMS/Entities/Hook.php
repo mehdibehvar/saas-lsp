@@ -29,7 +29,7 @@ use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\Term\Entities\HasTerm;
 use App\Models\BaseModel;
 use App\Models\Traits\AppendsAttributesToArray;
-use App\Modules\CMS\Database\factories\HooksFactory;
+use App\Modules\CMS\Database\Factories\HooksFactory;
 use App\Modules\CMS\Enums\HookStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,13 +42,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Hook extends BaseModel implements HasCoreMedia
 {
+    use AppendsAttributesToArray;
     use DatesInFa;
     use HasAttachment;
     use HasFactory;
     use HasTerm;
-    use SoftDeletes;
     use InteractsWithCoreMedia;
-    use AppendsAttributesToArray;
+    use SoftDeletes;
 
     protected $guarded = [];
 
@@ -95,17 +95,17 @@ class Hook extends BaseModel implements HasCoreMedia
 
     public function getFormShortCodeAttribute(): string
     {
-        return sprintf('[hook type=form id=%s][/hook]', $this->id);
+        return \sprintf('[hook type=form id=%s][/hook]', $this->id);
     }
 
     public function getInlineShortCodeAttribute(): string
     {
-        return sprintf('[hook type=inline id=%s][/hook]', $this->id);
+        return \sprintf('[hook type=inline id=%s][/hook]', $this->id);
     }
 
     public function getButtonShortCodeAttribute(): string
     {
-        return sprintf('[hook type=button id=%s][/hook]', $this->id);
+        return \sprintf('[hook type=button id=%s][/hook]', $this->id);
     }
 
     public function addView(int $value): self
@@ -164,6 +164,11 @@ class Hook extends BaseModel implements HasCoreMedia
         ;
     }
 
+    public function getModuleName(): string
+    {
+        return 'cms';
+    }
+
     protected function getFileAttribute(): array
     {
         return MediaTransformUtility::handle($this, MediaCollectionEnum::ATTACHMENT);
@@ -177,10 +182,5 @@ class Hook extends BaseModel implements HasCoreMedia
     protected static function newFactory()
     {
         return HooksFactory::new();
-    }
-
-    public function getModuleName(): string
-    {
-        return 'cms';
     }
 }

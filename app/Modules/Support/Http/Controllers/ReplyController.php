@@ -29,6 +29,7 @@ use App\Modules\Support\Exceptions\ReplyVerificationException;
 use App\Modules\Support\Validators\ReplyValidator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ReplyController
 {
@@ -41,8 +42,16 @@ class ReplyController
         //        $fileData = json_decode($replyValidator->get('attachment'), true);
         //        $attachment = Attachment::createOrUpdate($fileData, 'پاسخ به تاپیک');
         //        $reply = $topic->reply($replier, $replyValidator->get('content'), $attachment);
-        $reply = $topic->reply($replier, $replyValidator->get('content'), null, $replyValidator->get('unique_id'));
 
+        DB::beginTransaction();
+        try {
+            $reply = $topic->reply($replier, $replyValidator->get('content'), null, $replyValidator->get('unique_id'));
+            DB::commit();
+        } catch (\Exception $exception) {
+            DB::rollBack();
+
+            throw $exception;
+        }
         return JsonResponse::success('پاسخ با موفقیت ثبت شد.', compact('reply'));
     }
 

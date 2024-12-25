@@ -1,17 +1,124 @@
+<script setup>
+import FilterBox from './components/filters/FilterBox.vue';
+import Loading from 'vue-loading-overlay';
+import { get } from '@assets/js/app/utilities/httpClient/httpClient';
+import { defineAsyncComponent, computed,defineComponent, onMounted, ref } from 'vue';
+
+const isLoading = ref(true);
+const result = ref(null);
+const options = ref([]);
+const props = defineProps({
+  url: String,
+});
+defineComponent({
+  components: {
+    Loading,
+  },
+});
+///will be loaded asynchronously only when needed, optimizing your application’s performance and reducing initial load times.
+const asyncComponents = {
+  chart: defineAsyncComponent(() => import('./components/Chart.vue')),
+  filter: defineAsyncComponent(() => import('./components/Filter.vue')),
+  text: defineAsyncComponent(() => import('./components/Text.vue')),
+  list: defineAsyncComponent(() => import('./components/List.vue')),
+  table: defineAsyncComponent(() => import('./components/Table.vue')),
+  card: defineAsyncComponent(() => import('./components/Card.vue')),
+  banner: defineAsyncComponent(() => import('./components/Banner.vue')),
+  timeline: defineAsyncComponent(() => import('./components/Timeline.vue')),
+  filterBox: defineAsyncComponent(() => import('./components/filters/FilterBox.vue')),
+};
+
+const currentComponent = computed(
+  () => (type) => asyncComponents[type]
+);
+
+const updated = () => {
+  $('.fa-number').each(function (index, elm) {
+    $(elm).text(toFaNumber($(elm).text()));
+  });
+};
+const fetchData = async (url) => {
+  const searchParams = new URLSearchParams(window.location.search).toString();
+  let newUrl = url;
+  if (url.includes('?')) {
+    url = url + '&' + searchParams;
+  } else {
+    url = url + '?' + searchParams;
+  }
+  try {
+    isLoading.value = true;
+    const response = await get(newUrl);
+
+    if (response.success === true) {
+      result.value = response.data;
+      
+      isLoading.value = false;
+    } else {
+      isLoading.value = false;
+    }
+  } catch (error) {
+    isLoading.value = false;
+    console.error(error);
+  }
+};
+const setOptions = (data, index) => {
+  if (data.has_tab) {
+    if (index === undefined) {      
+      options.value = data.tabs;
+    } else {
+      options.value.splice(index, 1, ...data.tabs);
+    }
+  } else {
+    options.value = data;
+  }
+};
+const loadMethodData = async (index, tab) => {
+  if (tab.load) {
+    return;
+  }
+  await updateData(props.url + '/' + tab.method, index);
+};
+const filters = async (filters) => {
+  console.log(filters);
+
+  let methodsLoaded = options.value
+    .filter((d) => d.load === true)
+    .map(function (el, idx) {
+      return 'methods_loaded[' + idx + ']=' + el.method;
+    })
+    .join('&');
+
+  let queryParam = Object.keys(filters)
+    .map((key) => key + '=' + filters[key])
+    .join('&');
+  let newFilterUrl = props.url + '?' + queryParam + '&' + methodsLoaded;
+
+  await fetchData(newFilterUrl);
+  setOptions(result.value);
+};
+const updateData = async (url, index) => {
+  await fetchData(url);
+  setOptions(result.value, index);
+};
+onMounted(async () => {
+  await fetchData(props.url);
+  if (result.value) setOptions(result.value);
+  updated();
+});
+</script>
 <template>
   <div>
-    <v-loading
-      v-if="isLoading"
-      v-model:active="isLoading"
-      :class="'text-center'"
-      :can-cancel="false"
-      :is-full-page="true"
-      :background-color="'#fff'"
-      :color="'#1a77f3'"
-    />
-
-    <template v-if="result">
-      <section data-jsc="tabs" v-if="result.has_tab">
+    <div v-if="isLoading" class="d-flex justify-content-center">
+      <Loading
+        :active="true"
+        :can-cancel="false"
+        :is-full-page="false"
+        :backgroundColor="'var(--primary)'"
+        :color="'var(--primary)'"
+      />
+    </div>
+    <div v-else>
+      <section data-jsc="tabs" v-if="result?.has_tab">
         <div
           class="header p-0 card-info sticky-header overflow-inherit justify-content-between"
         >
@@ -32,13 +139,24 @@
               }}</span>
             </div>
             <div v-for="button in result.buttons">
-              <a v-if="button.type === 'href'" :href="button.url" :class="'btn-'+button.color"
-                 class="sm px-4 mx-1 fa-number">
+              <a
+                v-if="button.type === 'href'"
+                :href="button.url"
+                :class="'btn-' + button.color"
+                class="sm px-4 mx-1 fa-number"
+              >
                 {{ button.title }}
               </a>
-              <a v-else data-jsc="ajax-request" data-method="GET" :class="'btn-'+button.color"
-                 class="sm px-4 mx-1 fa-number"
-                 :data-ajax='`{"route": "`+button.url+`"}`'>
+              <a
+                v-else
+                data-jsc="ajax-request"
+                data-method="GET"
+                :class="'btn-' + button.color"
+                class="sm px-4 mx-1 fa-number"
+                :data-ajax="
+                  `{&quot;route&quot;: &quot;` + button.url + `&quot;}`
+                "
+              >
                 {{ button.title }}
               </a>
             </div>
@@ -46,132 +164,20 @@
           </div>
         </div>
         <div
+        v-if="options.length > 0"
           class="tab-content"
           v-for="(tab, index) in options"
           :class="[index === 0 ? 'active' : '']"
         >
           <component
-            :is="tab.type"
+            :is="currentComponent(tab.type)"
             :data="tab.data"
             :index="index"
             @update-data="updateData"
           ></component>
         </div>
       </section>
-      <component v-else :is="options.type" :data="options.data"></component>
-    </template>
+      <component v-else :is="currentComponent(options.type)" :data="options.data"></component>
+    </div>
   </div>
 </template>
-
-<script>
-import Filter from "./components/Filter.vue";
-import Text from "./components/Text.vue";
-import List from "./components/List.vue";
-import Table from "./components/Table.vue";
-import Chart from "./components/Chart.vue";
-import Card from "./components/Card.vue";
-import Banner from "./components/Banner.vue";
-import Timeline from "./components/Timeline.vue";
-import FilterBox from "./components/filters/FilterBox.vue";
-import Loading from "vue-loading-overlay";
-
-export default {
-  name: 'WidgetManager',
-  components: {
-    'v-loading': Loading,
-    Filter,
-    Text,
-    Chart,
-    Table,
-    Card,
-    Banner,
-    Timeline,
-    List,
-    FilterBox,
-  },
-  props: {
-    url: String,
-  },
-  data: function () {
-    return {
-      result: null,
-      options: null,
-      isLoading: true,
-    };
-  },
-  async mounted() {
-    let result = await this.callAjax(this.url);
-    if (result) {
-      this.render(result);
-    }
-  },
-  updated() {
-    $('.fa-number').each(function (index, elm) {
-      $(elm).text(toFaNumber($(elm).text()));
-    });
-  },
-  methods: {
-    async callAjax(url) {
-      const searchParams = new URLSearchParams(
-        window.location.search,
-      ).toString();
-      if (url.includes('?')) {
-        url = url + '&' + searchParams;
-      } else {
-        url = url + '?' + searchParams;
-      }
-      return await axios
-        .get(url)
-        .then((response) => {
-          this.isLoading = false;
-          if (response.status === 200) {
-            return response.data.data;
-          }
-        })
-        .catch((error) => {
-          this.isLoading = false;
-        });
-    },
-    render(result, index) {
-      this.result = result;
-      if (result.has_tab) {
-        if (index === undefined) {
-          this.options = result.tabs;
-        } else {
-          this.options.splice(index, 1, ...result.tabs);
-        }
-      } else {
-        this.options = result;
-      }
-    },
-    async loadMethodData(index, tab) {
-      if (tab.load) {
-        return;
-      }
-      await this.updateData(this.url + '/' + tab.method, index);
-    },
-    async filters(filters) {
-      let methodsLoaded = this.options
-        .filter((d) => d.load === true)
-        .map(function (el, idx) {
-          return 'methods_loaded[' + idx + ']=' + el.method;
-        })
-        .join('&');
-
-      let queryParam = Object.keys(filters)
-        .map((key) => key + '=' + filters[key])
-        .join('&');
-      let url = this.url + '?' + queryParam + '&' + methodsLoaded;
-
-      let result = await this.callAjax(url);
-      this.render(result);
-    },
-    async updateData(url, index) {
-      let result = await this.callAjax(url);
-      this.render(result, index);
-    },
-  },
-};
-</script>
-
-<style scoped></style>

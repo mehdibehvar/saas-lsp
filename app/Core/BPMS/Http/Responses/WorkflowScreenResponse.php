@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Http\Responses;
 
 use App\Core\Access\Enums\RoleLevel;
 use App\Core\BPMS\Entities\Workflow;
+use App\Core\BPMS\Enums\TaskScopeFilter;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\User\Entities\User;
@@ -38,6 +39,8 @@ class WorkflowScreenResponse
         int $tCWaitingForDispatch,
         int $delayedTasksCount,
         int $emergencyTasksCount,
+        array $taskScopes,
+        TaskScopeFilter $taskScopeValue,
     ) {
         return WebResponse::view(
             'modules.bpms.screen.index',
@@ -52,6 +55,8 @@ class WorkflowScreenResponse
                     'tCWaitingForDispatch',
                     'delayedTasksCount',
                     'emergencyTasksCount',
+                    'taskScopes',
+                    'taskScopeValue',
                 ),
                 [
                     'currentUser'                 => $params->currentUser,

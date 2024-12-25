@@ -19,11 +19,14 @@ namespace App\Modules\HR\Shared\Utilities;
 
 use App\Core\User\Entities\User;
 use App\Modules\HR\Shared\Entities\Employee;
-use App\Modules\HR\Shared\Enums\EmployeeStatus;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class EmployeePositionUtility
 {
+    private const SIMPLE_USER_KEY = 'user_%d_is_simple_user';
+
     public static function isUserAnSimpleUser(?User $user): bool
     {
         if (null === $user) {
@@ -57,5 +60,30 @@ class EmployeePositionUtility
             ->where('user_id', $user->id)
             ->exists()
         ;
+    }
+
+    public static function isCurrentUserAnSimpleUser(): bool
+    {
+        $user               = Auth::user();
+        $key = self::generateKey((int) $user->id);
+        $isUserAnSimpleUser = Cache::get($key);
+        if (null !== $isUserAnSimpleUser) {
+            return $isUserAnSimpleUser;
+        }
+
+        $isUserAnSimpleUser = EmployeePositionUtility::isUserAnSimpleUser($user);
+        $isUserAnSimpleUser && Cache::put($key, true, now()->addHour());
+
+        return $isUserAnSimpleUser;
+    }
+
+    public static function clearSimpleUserCache(int $userId): void
+    {
+        Cache::forget(self::generateKey($userId));
+    }
+
+    private static function generateKey(int $userId): string
+    {
+        return sprintf(self::SIMPLE_USER_KEY, $userId);
     }
 }

@@ -17,7 +17,7 @@
         <div class="list-col sm ">
             <span
                 class="title fs-14 {{ $document->is_temporary ? 'text-danger' : 'text-success' }}">{{ $document->is_temporary ? 'موقت' : 'دائمی' }}</span>
-            <span class="subtitle fa-number">{{ nice_date($document->created_at) }}</span>
+            <span class="subtitle fa-number">{{ nice_date($document->created_at, 'H:i Y-m-d') }}</span>
 
         </div>
         <div class="d-flex align-items-center">

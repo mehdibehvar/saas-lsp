@@ -3,11 +3,11 @@
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-        safe_route('core.quiz.list') => 'کوئیزها',
-        'آزمون ساز',
-        ])
-    @endcomponent
-@endsection
+            safe_route('core.quiz.list') => 'کوئیزها',
+            'آزمون ساز',
+            ])
+        @endcomponent
+    @endsection
 @section('content')
     <div class="dash-content">
         <section>
@@ -20,15 +20,15 @@
                 </div>
 
                 <div class="d-inline-flex mx-3">
-                    <div class="title">{{ $questions_count }} سوال <span
-                                class="text-secondary-50">(مجموع نمرات {{ $questions_sum_max_point }})</span>
+                    <div class="title">{{ $questions_count }} سوال <span class="text-secondary-50">(مجموع نمرات
+                            {{ $questions_sum_max_point }})</span>
                     </div>
                     <div class="mx-3">
                         <div class="me-auto ltr me-md-0 dropdown btn-outline-secondary sm" data-jsc="dropdown">
                             <span>افزودن سوال</span>
                             <i class="si-comment-2-question-r"></i>
                             <div class="menu rtl">
-                                @foreach($question_type_items as $type)
+                                @foreach ($question_type_items as $type)
                                     <a href="#" data-jsc="modal#{{ $type->value }}">{{ $type->toPersian() }}</a>
                                 @endforeach
                             </div>
@@ -38,7 +38,7 @@
             </div>
             <div class="content tab-content active">
                 <div class="row padding-x pt-lg-3 justify-content-center">
-                    @if(!$quiz->is_wrapper)
+                    @if (!$quiz->is_wrapper)
                         <div class="col-12">
                             @relativeInclude('partials._quiz-form')
                         </div>
@@ -55,7 +55,7 @@
 
 @section('modals')
     @include('Component::action-modal')
-    @foreach($question_type_items as $type)
+    @foreach ($question_type_items as $type)
         <div class="modal stable lg" id="{{ $type->value }}">
             @relativeInclude('question.partials._question-form', ['question' => null, 'type' => $type, 'isModal' => true])
         </div>
@@ -63,13 +63,11 @@
 @endsection
 
 @section('footer')
-    @include('Script::ckeditor')
+
     <style>
         .ck-editor__editable {
             min-height: 155px;
         }
     </style>
-    <script src="{{ Vite::asset('resources/assets/js/pages/quiz-form.js') }}" type="module">
-
-    </script>
+    <script src="{{ Vite::asset('resources/assets/js/pages/quiz-form.js') }}" type="module"></script>
 @endsection

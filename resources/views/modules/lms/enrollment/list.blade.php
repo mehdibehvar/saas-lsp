@@ -20,7 +20,9 @@
                             <input type="text" name="min_progress" class="sm" placeholder="حداقل بیشرفت" value="{{ request()->get('min_progress') }}">
                         </div>
                         <div class="col-sm-3 col-5">
-                            <select class="sm w-100" name="product" id="product_search"></select>
+                            <select id="product_search" name="pi" data-placeholder="انتخاب دوره" class="select2-standard" data-class="sm"
+                            data-ajax_url="{{ safe_route('getAvailableForPurchase') }}"  >
+                           </select>
                         </div>
 
                         <div class="col-2 d-flex justify-content-md-start justify-content-end">
@@ -61,103 +63,4 @@
     {{--    @relativeInclude('partials._modal-add-header-registration')--}}
     @relativeInclude('partials._modal-refund-link')
     @relativeInclude('partials._modal-add-free-registration')
-@endsection
-@section('footer')
-    <script type="module">
-        $(document).ready(function () {
-            $('#product_search').select2({
-                selectionCssClass: "sm w-100",
-                containerCssClass: "sm w-100",
-                placeholder: 'انتخاب دوره',
-                ajax: {
-                    url: '<?php echo safe_route('lms.product.search'); ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            product_search_keyword: params.term,
-                            without_chapters: true,
-                            per_page: 20,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.map(item => {
-                            if (item.item_type == 'product') {
-                                return {
-                                    id: item.id,
-                                    text: 'دوره: ' + item.title,
-                                };
-                            }
-                        });
-                        return {
-                            results: results,
-                        };
-                    },
-                }
-            });
-
-            $('#product_chapter_lists').select2({
-                ajax: {
-                    url: '<?php echo safe_route('lms.product.search'); ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            product_search_keyword: params.term,
-                            without_chapters: true,
-                            per_page: 20,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.map(item => {
-                            if (item.item_type == 'product') {
-                                return {
-                                    id: item.id + '-' + item.item_type,
-                                    text: 'دوره: ' + item.title,
-                                };
-                            } else {
-                                return {
-                                    id: item.id + '-' + item.item_type,
-                                    text: 'سرفصل: ' + item.title,
-                                };
-                            }
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-
-            $('#src_product_id, #target_product_id').select2({
-                ajax: {
-                    url: '<?php echo safe_route('lms.product.search'); ?>',
-                    dataType: 'json',
-                    data: function (params) {
-                        return {
-                            product_search_keyword: params.term,
-                            without_chapters: true,
-                            per_page: 20,
-                        };
-                    },
-                    processResults: function (data) {
-                        let results = data.data.map(item => {
-                            if (item.item_type == 'product') {
-                                return {
-                                    id: item.id + '-' + item.item_type,
-                                    text: 'دوره: ' + item.title,
-                                };
-                            } else {
-                                return {
-                                    id: item.id + '-' + item.item_type,
-                                    text: 'سرفصل: ' + item.title,
-                                };
-                            }
-                        });
-                        return {
-                            results: results,
-                        };
-                    }
-                }
-            });
-        });
-    </script>
 @endsection

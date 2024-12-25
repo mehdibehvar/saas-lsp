@@ -1,39 +1,38 @@
 @extends('layouts.base')
-@section('title', 'پاسخنامه '.$answersheet->user->display_name)
+@section('title', 'پاسخنامه ' . $answersheet->user->display_name)
 @section('breadcrumb')
     @component('Component::breadcrumbs')
         @slot('items', [
-            safe_route('core.quiz.answersheet.list')=>'لیست پاسخنامه',
-            'پاسخنامه '
-        ])
-    @endcomponent
-@endsection
+            safe_route('core.quiz.answersheet.list') => 'لیست پاسخنامه',
+            'پاسخنامه ',
+            ])
+        @endcomponent
+    @endsection
 @section('content')
     <div class="dash-content">
         <section>
             <div class="header p-0 card-info sticky-header">
                 <div class="item active">
                     <div class="text">
-                        <span class="title">{{ 'پاسخنامه ('.$answersheet->quiz->productItem->product->title . ' > ' .$answersheet->quiz->productItem->title.')'}}</span>
+                        <span
+                            class="title">{{ 'پاسخنامه (' . $answersheet->quiz->productItem->product->title . ' > ' . $answersheet->quiz->productItem->title . ')' }}</span>
                     </div>
                 </div>
             </div>
             <div class="content padding-x">
-                @foreach($answersheet->quiz->questions as $index => $question)
+                @foreach ($answersheet->quiz->questions as $index => $question)
                     @relativeInclude('partials._answer-item', ['answer' => $question->answer])
                     <hr class="line-separator">
                 @endforeach
 
                 <h4>تصحیح/ثبت نظر</h4>
-                <form action="{{safe_route('core.quiz.answersheet.update',$answersheet->id)}}" method="post"
-                      data-jsc="ajax-form" data-after-success="refresh">
+                <form action="{{ safe_route('core.quiz.answersheet.update', $answersheet->id) }}" method="post"
+                    data-jsc="ajax-form" data-after-success="refresh">
                     @csrf
                     <div class="row">
                         <div class="col-12">
                             <label for="">توضیحات تکمیلی شما به دانشجو در خصوص این تمرین</label>
-                            <textarea name="note" class="editor"
-                                      data-unique_id="{{ $answersheet->id }}"
-                                      placeholder="متن سوال">{!! $answersheet->note ?? '' !!}</textarea>
+                            <textarea name="note" class="editor" data-unique_id="{{ $answersheet->id }}" placeholder="متن سوال">{!! $answersheet->note ?? '' !!}</textarea>
                         </div>
 
                         <div class="col-12 d-flex justify-content-end">
@@ -60,12 +59,12 @@
                             </div>
                             <span class="title lg d-flex flex-column">
                                 <span>{{ $answersheet->user->full_name }}</span>
-                                @if($answersheet->user->mobile)
+                                @if ($answersheet->user->mobile)
                                     <a href="tel:{{ $answersheet->user->mobile }}"
-                                       class="subtitle pt-1 fs-16">{{ to_persian($answersheet->user->mobile) }}</a>
+                                        class="subtitle pt-1 fs-16">{{ to_persian($answersheet->user->mobile) }}</a>
                                 @else
                                     <a href="tel:{{ $answersheet->user->email }}"
-                                       class="subtitle pt-1 fs-16">{{ $answersheet->user->email }}</a>
+                                        class="subtitle pt-1 fs-16">{{ $answersheet->user->email }}</a>
                                 @endif
                             </span>
                         </div>
@@ -79,12 +78,13 @@
                         <span>
                             <i class="si-list-ordered-r"></i>
                             تعداد سوالات
-                            <span class="info">{{$answersheet->quiz->questions->count()}}</span>
+                            <span class="info">{{ $answersheet->quiz->questions->count() }}</span>
                         </span>
                         <span>
                             <i class="si-award-r"></i>
                             وضعیت
-                            <span class="info {{$answersheet->status_class}}">{{$answersheet->status_in_persian}}</span>
+                            <span
+                                class="info {{ $answersheet->status_class }}">{{ $answersheet->status_in_persian }}</span>
                         </span>
                         <span class="d-flex justify-content-between">
                             <span>
@@ -97,7 +97,7 @@
                         </span>
                         <span class="d-flex justify-content-between">
                             <span>
-                                <i class="si-calendar-note-r"></i>                            تاریخ پایان
+                                <i class="si-calendar-note-r"></i> تاریخ پایان
                             </span>
                             <span class="d-block info text-secondary">
                                 <span class="d-block">{{ nice_date($answersheet->ends_at) }}</span>
@@ -109,8 +109,4 @@
             </section>
         </section>
     </div>
-@endsection
-
-@section('footer')
-    @include('Script::ckeditor')
 @endsection

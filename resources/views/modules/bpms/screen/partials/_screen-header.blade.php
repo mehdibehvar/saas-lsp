@@ -49,7 +49,7 @@
     </div>
     <div class="content bg-primary-13 p-2 pt-3">
         <div class="row align-items-center gx-2">
-            <div class="col-lg-9">
+            <div class="col-lg-8">
                 <div class="row gx-2">
                     <div class="flex-grow-1 row gx-2">
                         <div class="col-1">
@@ -128,7 +128,7 @@
                         @endif
                         @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                             <div class="col-lg-2 col-md-3 d-none d-md-flex">
-                                <a class="sm btn btn-outline-danger w-100"
+                                <a class="sm btn btn-outline-danger w-100 remove-filters"
                                    href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}">
                                     <span class="pi-align-left fa-number">{{ $filterCount }} فیلتر</span>
                                     <i class="si-cross-r"></i>
@@ -138,7 +138,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-3 d-flex gap-2 justify-content-end">
+            <div class="col-lg-4 d-flex gap-2 justify-content-end">
                 @if (($filterCount = count(array_filter(request()->except(['menu'])))) > 0)
                     <div class="col-lg-2 col-md-3 d-md-none ms-auto">
                         <a class="sm btn btn-outline-danger w-100"
@@ -148,6 +148,21 @@
                         </a>
                     </div>
                 @endif
+
+                <div class="col-lg-5">
+                    <form action="{{ url()->current() }}"
+                          data-jsc="submit-onChange">
+                        @foreach(request()->except('scope') as $name => $value)
+                            <input type="hidden" name="{{ $name }}" value="{{ $value }}">
+                        @endforeach
+                        <select name="scope" class="select2">
+                            @foreach($taskScopes as $scope)
+                                <option {{ $taskScopeValue === $scope ? 'selected' : '' }}
+                                        value="{{ $scope->value }}">{{ $scope->toPersian() }}</option>
+                            @endforeach
+                        </select>
+                    </form>
+                </div>
 
                 @if($canImportTasks)
                     <button class="sm btn-white icon" data-tooltip="ایجاد تسک دسته‌جمعی از فایل اکسل"
@@ -171,26 +186,3 @@
         </div>
     </div>
 </section>
-
-<style>
-    .distribution-btn {
-        padding: 12px 20px;
-        border-radius: 100px;
-        background-color: var(--warning);
-        background-image: radial-gradient(93% 87% at 87% 89%, rgba(0, 0, 0, 0.23) 0%, transparent 86.18%), radial-gradient(66% 87% at 26% 20%, rgba(255, 255, 255, 0.41) 0%, rgba(255, 255, 255, 0) 69.79%, rgba(255, 255, 255, 0) 100%);
-        font-weight: bold;
-        border: 0;
-        font-size: 14px;
-        -webkit-user-select: none;
-        touch-action: manipulation;
-        cursor: pointer;
-    }
-
-    .distribution-btn .int {
-        font-size: 20px;
-    }
-
-    .distribution-btn i, .distribution-btn span {
-        vertical-align: middle;
-    }
-</style>

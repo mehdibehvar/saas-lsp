@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\BPMS\Services\TaskSearch;
 
 use App\Core\Access\Enums\RoleLevel;
+use App\Core\BPMS\Utilities\TaskScopeFilterUtility;
 use Illuminate\Database\Eloquent\Builder;
 
 class SearchService
@@ -38,6 +39,7 @@ class SearchService
         $query = $this->handleRelatedEntity($params, $query);
         $query = $this->handleTaskType($params, $query);
         $query = $this->handleFailureReason($params, $query);
+        $query = $this->handleTaskScope($params, $query);
 
         return $this->handleOwner($params, $query);
     }
@@ -107,12 +109,27 @@ class SearchService
 
     private function handleOwner(CRMSearchParams $params, Builder $query): Builder
     {
-        if (null !== $params->owner && $params->showAny && has_min_access(RoleLevel::Supervisor, 'bpms')) {
+        if (null !== $params->owner
+            && $params->showAny
+            && has_min_access(RoleLevel::Supervisor, 'bpms')
+        ) {
             $query = $this->factory->createHandler(HandlerMap::Owner)
                 ->query($query, $params->owner)
             ;
         }
 
         return $query;
+    }
+
+    private function handleTaskScope(CRMSearchParams $params, Builder $query): Builder
+    {
+        if (null === $params->scope) {
+            return $query;
+        }
+
+        TaskScopeFilterUtility::setCookie($params->scope);
+
+        return $this->factory->createHandler(HandlerMap::ScopeFilter)
+            ->query($query, $params->scope);
     }
 }

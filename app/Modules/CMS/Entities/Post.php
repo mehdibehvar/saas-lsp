@@ -33,7 +33,7 @@ use App\Core\Media\Utilities\MediaTransformUtility;
 use App\Core\Term\Entities\HasTerm;
 use App\Core\User\Entities\User;
 use App\Models\BaseModel;
-use App\Modules\CMS\Database\factories\PostFactory;
+use App\Modules\CMS\Database\Factories\PostFactory;
 use App\Modules\CMS\Enums\PostStatus;
 use App\Modules\CMS\Enums\PostType;
 use Carbon\Carbon;
@@ -216,6 +216,18 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
         );
     }
 
+    public function getMediaDefaultReplacements(): array
+    {
+        return [
+            MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::POST->value,
+        ];
+    }
+
+    public function getOwnerId(): ?int
+    {
+        return $this->creator_id;
+    }
+
     protected static function newFactory(): PostFactory
     {
         return PostFactory::new();
@@ -328,17 +340,5 @@ class Post extends BaseModel implements ReactableInterface, HasCoreMedia
                 AttachmentType::ATTACHMENT,
             ])->toBase()->get()->groupBy('type')
         );
-    }
-
-    public function getMediaDefaultReplacements(): array
-    {
-        return [
-            MediaCollectionEnum::IMAGE->value => MediaDefaultsEnum::POST->value,
-        ];
-    }
-
-    public function getOwnerId(): ?int
-    {
-        return $this->creator_id;
     }
 }

@@ -15,6 +15,5 @@
     </div>
 @endsection
 @section('footer')
-    @include('Script::init-ckeditor')
     @include('Script::date-picker')
 @endsection

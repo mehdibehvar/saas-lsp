@@ -66,12 +66,12 @@
                                         </div>
                                     </div>
                                     <!--                                    <div class="col-xl-6">
-                                            <div class="input-group">
-                                                <label>حداکثر زمان پاسخدهی (دقیقه)</label>
-                                                <input type="number" name="max_answer_time"
-                                                       value="{{ $survey->max_answer_time }}">
-                                            </div>
-                                        </div>-->
+                                                <div class="input-group">
+                                                    <label>حداکثر زمان پاسخدهی (دقیقه)</label>
+                                                    <input type="number" name="max_answer_time"
+                                                           value="{{ $survey->max_answer_time }}">
+                                                </div>
+                                            </div>-->
                                 @elseif($survey->type == \App\Modules\Survey\Enums\SurveyType::SmartForm->toInt())
                                     <div class="col-xl-6">
                                         <div class="input-group">
@@ -187,6 +187,6 @@
     @relativeInclude('partials._modal-form-add-text')
 @endsection
 @section('footer')
-    @include('Script::ckeditor')
+
     @include('Script::date-picker')
 @endsection

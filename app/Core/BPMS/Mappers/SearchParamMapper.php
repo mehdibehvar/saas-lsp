@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Mappers;
 
 use App\Core\BPMS\Enums\WorkflowType;
 use App\Core\BPMS\Services\TaskSearch\CRMSearchParams;
+use App\Core\BPMS\Utilities\TaskScopeFilterUtility;
 use App\Core\General\Utilities\OrNull;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
@@ -38,6 +39,7 @@ class SearchParamMapper
         $params->owner         = OrNull::intOrNull($request->get('owner'));
         $type                  = $request->get('type');
         $params->type          = null !== $type ? WorkflowType::from($type) : null;
+        $params->scope         = TaskScopeFilterUtility::getValue($request);
 
         return $params;
     }

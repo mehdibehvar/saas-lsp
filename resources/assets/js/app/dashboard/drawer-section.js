@@ -1,6 +1,6 @@
 import { removeClass } from '../class-helpers';
 
-document.addEventListener('DOMContentLoaded', function () {
+export const initDrawerSection = () => {
   var drawerSection = document.querySelector('.drawer-section');
   var drawerSectionBtn = document.querySelector('.drawer-section-btn');
 
@@ -39,4 +39,4 @@ document.addEventListener('DOMContentLoaded', function () {
   function isClickInsideElement(event, element) {
     return element.contains(event.target);
   }
-});
+};

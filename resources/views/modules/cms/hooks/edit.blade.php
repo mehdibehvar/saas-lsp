@@ -161,15 +161,10 @@
                     <div class="content collapse-content padding-x padding-bottom">
                         <div class="row">
                             <div class="col-12">
-                                <v-uploader
-                                 :simple-uploader="true"
-                                 :show-download-btn="true"
-                                 thumb-class="full-width"
-                                 :has-preview="true"
-                                 collection-name="banner"
-                                 clear-media="0"
-                                 entity-type="{{ $transformer['hook']->getMorphClass() }}"
-                                 entity-id="{{ $transformer['hook']->id }}">
+                                <v-uploader :simple-uploader="true" :show-download-btn="true" thumb-class="full-width"
+                                    :has-preview="true" collection-name="banner" clear-media="0"
+                                    entity-type="{{ $transformer['hook']->getMorphClass() }}"
+                                    entity-id="{{ $transformer['hook']->id }}">
                                 </v-uploader>
                             </div>
                         </div>
@@ -240,6 +235,6 @@
     </form>
 @endsection
 @section('footer')
-    @include('Script::ckeditor')
+
     @include('Script::date-picker')
 @endsection
