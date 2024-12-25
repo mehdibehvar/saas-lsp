@@ -39,18 +39,21 @@ import { toastErrorMessages } from '../v3-errorHandler.js';
 
   export const handleRequest = async (tag, url, method,json,tagParent,tagCount) => {
     startLoading(tagParent, 'spinner-right');
+    tag.querySelector('button').disabled = true;
+
+    let count = 0;
     const response = await request(method, url, json);
     if (response.status === true || response.success || response.status === 200) {
-      endLoading(tagParent, 'spinner-right');
-      tagCount.style.display = 'inline-block';
-      tagCount.textContent = response.data.result.count;
-      if (response.data.result.count === 0) {
-        tag.querySelector('button').disabled = true;
-      }
+      count = response.data.result.count;
     } else {
-      endLoading(tagParent, 'spinner-right');
-      tagCount.style.display = 'inline-block';
       toastErrorMessages(response);
+    }
+
+    endLoading(tagParent, 'spinner-right');
+    tagCount.style.display = 'inline-block';
+    tagCount.textContent = count;
+    if (count > 0) {
+      tag.querySelector('button').disabled = false;
     }
   };
   
