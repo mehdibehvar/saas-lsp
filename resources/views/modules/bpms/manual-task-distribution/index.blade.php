@@ -66,5 +66,4 @@
 
 @push('scripts')
     @include('Script::date-picker')
-    <script type="module" src="{{ Vite::asset('resources/assets/js/pages/crm-manual-task/main.js') }}"></script>
 @endpush

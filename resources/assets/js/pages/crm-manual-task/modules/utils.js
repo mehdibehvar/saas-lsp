@@ -1,46 +1,3 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const selectAllCheckbox = document.getElementById('select-all-tr-checkbox');
-  const table = document.querySelector('table.striped.primary');
-  const showTasksByPeriodButton = document.getElementById(
-    'show-tasks-by-period',
-  );
-  const tasksByPeriodResult = document.getElementById('tasks-by-period-result');
-
-  if (selectAllCheckbox) {
-    selectAllCheckbox.addEventListener('click', () => {
-      toggleCheckboxes(selectAllCheckbox, table);
-      showTasksByPeriod(table);
-      checkSelectedRows(table);
-    });
-  }
-
-  const checkboxes = table.querySelectorAll('.tr-checkbox');
-  checkboxes.forEach((checkbox) => {
-    checkbox.addEventListener('change', () => {
-      updateSelectedCount(table);
-      updateSelectAllCheckbox(table);
-      showTasksByPeriod(table);
-      checkSelectedRows(table);
-    });
-  });
-
-  if (showTasksByPeriodButton) {
-    showTasksByPeriodButton.addEventListener('click', () => {
-      showTasksByPeriod(table);
-      if (tasksByPeriodResult.classList.contains('d-none')) {
-        tasksByPeriodResult.classList.remove('d-none');
-      } else {
-        tasksByPeriodResult.classList.add('d-none');
-      }
-    });
-  }
-
-  // به‌روزرسانی تعداد سطرها در بارگذاری اولیه صفحه
-  updateRowCount(table);
-  checkSelectedRows(table);
-  updateTotalSelectedCount(table); // به‌روزرسانی تعداد کل چک‌باکس‌های انتخاب‌شده در بارگذاری اولیه صفحه
-});
-
 export function toggleCheckboxes(source, table) {
   const rows = table.querySelectorAll('tbody tr:not(.no-results)');
   rows.forEach((row) => {
@@ -171,12 +128,12 @@ export function searchTable(query, table) {
   updateTotalSelectedCount(table); // به‌روزرسانی تعداد کل چک‌باکس‌های انتخاب‌شده
 }
 
-function highlightText(text, query) {
+export function highlightText(text, query) {
   const regex = new RegExp(`(${query})`, 'gi');
   return text.replace(regex, '<mark>$1</mark>');
 }
 
-function showTasksByPeriod(table) {
+export function showTasksByPeriod(table) {
   const rows = table.querySelectorAll('tbody tr');
   const periodCounts = {};
 
@@ -236,7 +193,7 @@ function showTasksByPeriod(table) {
   }
 }
 
-function updateRowCount(table) {
+export function updateRowCount(table) {
   const rows = table.querySelectorAll('tbody tr:not(.no-results)');
   const visibleRows = Array.from(rows).filter(
     (row) => row.style.display !== 'none',
@@ -245,7 +202,7 @@ function updateRowCount(table) {
   rowCountElement.innerText = visibleRows.length;
 }
 
-function checkSelectedRows(table) {
+export function checkSelectedRows(table) {
   const checkboxes = table.querySelectorAll('.tr-checkbox');
   const formTaskDisable = document.getElementById('form-task-disable');
   const isAnyRowSelected = Array.from(checkboxes).some(
