@@ -5,7 +5,6 @@ import { toFaNumber } from '../app/number-formatters.js';
 import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
-import stickyActionDisplay from '../app/dashboard/stickyAction-display.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -235,8 +234,6 @@ export const crmTasknitializeHandlers = () => {
       'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     window.location.href = this.href;
   });
-
-  stickyActionDisplay();
 };
 
 const afterLoadTaskModal = (data) => {
