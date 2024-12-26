@@ -31,7 +31,7 @@ class SearchService
     public function execute(Builder $query, CRMSearchParams $params): Builder
     {
         if ($params->hasBeenSearched()) {
-            return $this->handleSearch($query, $params);
+            $query = $this->handleSearch($query, $params);
         }
 
         $query = $this->handleDateRange($params, $query);

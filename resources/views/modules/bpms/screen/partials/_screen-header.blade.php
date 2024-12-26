@@ -64,7 +64,7 @@
                                         <select data-ajax_url="{{ safe_route('getAvailableForPurchase') }}" data-class="sm"
                                                 class="related_to select2-standard" data-placeholder="انتخاب محصول">
                                             @if (!empty($relatedEntity))
-                                                <option value="{{ $relatedEntity->id }}" selected
+                                                <option value="{{ $relatedEntity->tableName  . ',' . $relatedEntity->id }}" selected
                                                 >{{ $relatedEntity->title ?? ($relatedEntity->name_fa ?? ($relatedEntity->title_fa ?? null)) }}</option>
                                             @endif
                                         </select>
@@ -86,7 +86,8 @@
                                                    class="datepicker w-100 w-md-50 sm ltr text-center"
                                                    placeholder="تا تاریخ">
                                         </div>
-                                        <input class="sm mb-3" type="text" name="s" placeholder="جستجو کنید ...">
+                                        <input class="sm mb-3" type="text" name="s"
+                                               placeholder="جستجو کنید ..." value="{{ request('s') }}">
                                         <div class="d-flex gap-1">
                                             <button type="submit" class="btn-primary sm w-50">اعمال فیلتر</button>
                                             <a href="{{ safe_route('bpms.workflow.screen', $workflow->id) }}"
