@@ -1,4 +1,4 @@
-$(function () {
+export default function stickyActionDisplay() {
   $('.sticky-action .action-btn').on('click', function () {
     $(this.parentNode).toggleClass('show');
   });
@@ -11,4 +11,4 @@ $(function () {
       $('.sticky-action').removeClass('show');
     }
   });
-});
+}
