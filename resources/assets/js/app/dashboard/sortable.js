@@ -1,7 +1,5 @@
 import Sortable from 'sortablejs';
 import { post } from '@assets/js/app/utilities/httpClient/httpClient';
-import { toastSuccessMessage } from '../utilities/v3-successHandler';
-import { toastErrorMessages } from '../utilities/v3-errorHandler';
 const handleSort = async (evt) => {
   const itemEl = evt.item; // dragged HTMLElement
   evt.to; // target list
@@ -16,11 +14,6 @@ const handleSort = async (evt) => {
         newIndex: evt.newIndex,
         oldIndex: evt.oldIndex,
       });
-      if (response.status === true) {
-        toastSuccessMessage(response);
-      } else {
-        toastErrorMessages(response);
-      }
     } catch (error) {
       log.error(error);
     }

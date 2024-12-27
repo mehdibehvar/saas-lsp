@@ -128,7 +128,6 @@ const onUploadProgress = (progressEvent) => {
 const handleUpdateAttachmentsList = async (response) => {
   uploadPercent.value = 0;
   previewUrl.value = thumbnailUrl;
-  vtoast.success('آپلود شد');
   attachments.value = [...attachments.value, response];
   uploadedFile.value = response;
 };
@@ -173,7 +172,7 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
         'Content-Type': 'multipart/form-data',
       },
       onUploadProgress,
-    });
+    },{showMessage:true,successMessage:"آپلود شد"})
 
     if (res.status === true || res.success === true || res.status === 200) {
       if (refreshAfterUpload) {
@@ -188,7 +187,6 @@ const uploadMedia = async (refreshAfterUpload, formData, uploadUrl) => {
       isLoading.value = false;
       preViewLoading.value = false;
       uploadPercent.value = 0;
-      toastResponseMsg(res);
       file.value = null;
       fileInput.value.value = '';
       fileChoosed.value = false;

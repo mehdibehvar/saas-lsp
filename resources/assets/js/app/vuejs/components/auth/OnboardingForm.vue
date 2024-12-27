@@ -10,8 +10,6 @@ import AutoComplete from 'primevue/autocomplete';
 import { useOnboardingManagment } from './useOnboardingManagment.js';
 import { URLS } from './useAuth.js';
 import InputGroup from './common/InputGroup.vue';
-import { toastErrorMessages } from '../../../utilities/v3-errorHandler.js';
-import { toastSuccessMessage } from '../../../utilities/v3-successHandler.js';
 
 defineComponent({
   components: {
@@ -49,6 +47,7 @@ const cities = ref([]);
 const citiesList = ref([]);
 const excludedFields = [
   'avatar',
+  'avatar_url',
   'birth_date',
   'gender',
   'mobile',
@@ -77,10 +76,9 @@ const resetFileInput = () => {
 const handleSubmitForm = async (values, actions) => {
   try {
     startLoading(submitBtnRef.value);
-    const response = await put(authApi.ONBOARDING, values);
+    const response = await put(authApi.ONBOARDING,values);
     if (response.status === true) {
       endLoading(submitBtnRef.value);
-      toastSuccessMessage(response);
       const redirectPath = response.result?.redirect_path || URLS.APP_URL;
       window.location.href = `${redirectPath}`;
     } else {
@@ -89,8 +87,6 @@ const handleSubmitForm = async (values, actions) => {
         response.errors.forEach((error) => {
           actions.setFieldError(error.field, error.message);
         });
-      } else {
-        toastErrorMessages(response);
       }
     }
   } catch (error) {
@@ -104,12 +100,10 @@ const sendToken = async (uniqueKey) => {
     if (response.status === true) {
       endLoading(confirmEmailBtn.value);
       endLoading(confirmMobileBtn.value);
-      toast('کد ارسال شد');
       goToCard('otpCard', unique_key);
     } else {
       endLoading(confirmEmailBtn.value);
       endLoading(confirmMobileBtn.value);
-      toastErrorMessages(response);
     }
   } catch (error) {
     console.log(error);
@@ -245,7 +239,7 @@ watch(
           </AutoComplete>
           <field name="city" type="hidden" v-model="cityCode" />
         </div>
-        <div class="need-confirm-container" v-if="field.name === 'avatar'">
+        <div class="need-confirm-container" v-if="field.name === 'avatar_url'">
           <div class="input-group avatar-input">
             <label class="btn position-relative justify-content-start">
               <i class="icon si-cloud-upload-r upload-icon mt-0"></i>
@@ -337,10 +331,6 @@ watch(
             </button>
           </div>
         </div>
-        <!-- <div v-if="field.name === 'password'" class="input lg">
-                    <Field autocomplete="new-password" :name="field.name" v-model="password" type="password" class="ltr en-number" />
-                    <label>{{ field.configs.label }}</label>
-                </div> -->
         <InputGroup
           v-if="field.name === 'password'"
           :showforgetButton="false"

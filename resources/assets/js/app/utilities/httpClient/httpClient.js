@@ -1,43 +1,57 @@
+import { toastErrorMessages } from '../v3-errorHandler';
+import { toastSuccessMessage } from '../v3-successHandler';
 import { axiosInstance } from './http.interceptor';
+const handleResponse = (response, showMessage, successMessage) => {
+  if (successMessage) {
+    toast(successMessage,'success',5000,'',40);
+  } else if (showMessage && response.data.status === true) {
+    toastSuccessMessage(response.data);
+  }
+  return response.data;
+};
 
-export const post = async (url, data, configs) => {
+const handleError = (error, showMessage, errorMessage) => {
+  if (errorMessage) {
+    toast(errorMessage,'danger',5000,'',40);
+  }else if (showMessage) {
+    toastErrorMessages(error);
+  }
+  return error;
+};
+
+export const post = async (url, data, configs={},options = { showMessage: true }) => {
   try {
     const response = await axiosInstance.post(url, data, configs);
-    const result = response.data;
-
-    return result;
+    return handleResponse(response, options.showMessage, options.successMessage);
   } catch (error) {
-    return error;
+      return handleError(error, options.showMessage, options.errorMessage);
   }
 };
 
-export const get = async (url, data, configs) => {
+export const get = async (url, data,  configs={},options = { showMessage:false }) => {
   try {
     const response = await axiosInstance.get(url, data, configs);
-    const result = response.data;
-    return result;
+    return handleResponse(response, options.showMessage);
   } catch (error) {
-    return error;
+    return handleError(error, options.showMessage);
   }
 };
 
-export const put = async (url, data, configs) => {
+export const put = async (url, data, configs={},options = { showMessage: true }) => {
   try {
     const response = await axiosInstance.put(url, data, configs);
-    const result = response.data;
-    return result;
+    return handleResponse(response, options.showMessage, options.successMessage);
   } catch (error) {
-    return error;
+    return handleError(error, options.showMessage, options.errorMessage);
   }
 };
 
-export const del = async (url, data, configs) => {
+export const del = async (url, data,  configs={},options = { showMessage: true }) => {
   try {
     const response = await axiosInstance.delete(url, data, configs);
-    const result = response.data;
-    return result;
+    return handleResponse(response, options.showMessage, options.successMessage);
   } catch (error) {
-    return error;
+    return handleError(error, options.showMessage, options.errorMessage);
   }
 };
 
