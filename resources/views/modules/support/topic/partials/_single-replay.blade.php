@@ -10,7 +10,7 @@
                 </div>
             @endif
         </div>
-        <div class="content">
+        <div class="content t-tags">
             {!! $topic->content !!}
         </div>
         <div class="row justify-content-between align-items-end">
