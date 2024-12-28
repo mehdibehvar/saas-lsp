@@ -5,6 +5,7 @@
           data-after-success="replace" data-target="#globally-search-result">
         @csrf
         <input type="hidden" name="type" value="{{ $type }}">
+        <input type="hidden" name="showAny" value="1">
         <div class="input-group sm solid">
             <input class="bg-primary-30 sm" type="text" name="s"
                    placeholder="برای جستجو تایپ کن ..." value="{{ $searchKey ?? '' }}">
