@@ -26,10 +26,12 @@ return [
     'default_registration_fields'          => [
         'mobile',
         'password',
+        'display_name'
     ],
     'default_required_registration_fields' => [
         'mobile',
         'password',
+        'display_name'
     ],
     'available_verification_fields'        => [
         'national_code' => 'کد ملی',
