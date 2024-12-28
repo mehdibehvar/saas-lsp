@@ -42,7 +42,7 @@ class PostsSeriesRepository extends BaseRepository
      *
      * @param int $startOrder The start order
      * @param int $endOrder   The end order
-     * @param int $seriesId   The series ID
+     * @param int $seriesId   The post series ID
      *
      * @author Behnam Moradi
      */
@@ -82,7 +82,7 @@ class PostsSeriesRepository extends BaseRepository
      * This method decrements the order of all posts that have an order greater
      * than the specified order in a series.
      *
-     * @param int $seriesId The series ID
+     * @param int $seriesId The post series ID
      * @param int $order    The order above which posts will be decremented
      *
      * @author Behnam Moradi

@@ -17,20 +17,16 @@ declare(strict_types = 1);
 
 namespace App\Modules\CMS\Http\Requests\V3\Admin;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Http\Requests\BaseRequest;
 
-class RemovePostFromSeriesRequest extends FormRequest
+class PostsSeriesUpdateRequest extends BaseRequest
 {
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array
-     */
     public function rules()
     {
         return [
-            'post_id'   => 'required|exists:cms_posts_series,post_id',
-            'series_id' => 'required|exists:cms_posts_series,series_id',
+            'id'       => 'required|exists:cms_posts_series,id',
+            'newIndex' => 'required|integer',
+            'oldIndex' => 'required|integer',
         ];
     }
 }

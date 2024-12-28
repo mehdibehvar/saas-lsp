@@ -1,11 +1,18 @@
-<div class="nestable">
+<div class="nestable sortable-item"
+data-id="{{ $post->pivot->id }}"
+data-order="{{ $post->pivot->order }}"
+data-route="{{ safe_route('cms.api.admin.v3.posts-series.update', ['id' => $post->pivot->id]) }}">
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
+                <div class="list-col full text-secondary">
+                    <i class="icon si-arrows-move-2-r fs-28"></i>
+                </div>
                 <div class="list-col flex-grow-1 full">
                     <div class="title fw-700">
+                        <span class="item-order text-primary p-2 fs-20">{{ $post->pivot->order }}</span>
                         <span>
-                            <div class="md">{{ $post->title }}</div>
+                            <span class="md">{{ $post->title }}</span>
                             <small class="subtitle">{{ $post->slug }}</small>
                         </span>
                     </div>
@@ -37,7 +44,7 @@
                       data-tooltip="ویرایش"></a>
                 <a href="" class="row-icon ha-show btn-circle sm si-minus-circle-r" data-tooltip="حذف از سری"
                    data-jsc="modal#action-modal"
-                   data-modal='{"action":"{{ safe_route('cms.api.admin.v3.series.removePost', ['post_id' => $post->id, 'series_id' => $series->id]) }}","header":"حذف مقاله از سری", "message":"آیا مطمئن هستید می‌خواهید مقاله {{ $post->title }} را از سری حذف کنید؟","btn":"حذف","method":"delete"}'>
+                   data-modal='{"action":"{{ safe_route('cms.api.admin.v3.posts-series.delete', ['id' => $post->pivot->id]) }}","header":"حذف مقاله از سری", "message":"آیا مطمئن هستید می‌خواهید مقاله {{ $post->title }} را از سری حذف کنید؟","btn":"حذف","method":"delete"}'>
                 </a>
             </div>
         </div>

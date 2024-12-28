@@ -18,6 +18,7 @@ declare(strict_types = 1);
 use App\Modules\CMS\Http\Controllers\API\V3\Client\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\HookDownloadController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\PostController;
+use App\Modules\CMS\Http\Controllers\API\V3\Client\PostsSeriesController;
 use App\Modules\CMS\Http\Controllers\API\V3\Client\SeriesController;
 use Illuminate\Support\Facades\Route;
 
@@ -46,4 +47,11 @@ Route::prefix('series')->name('series.')->group(static function (): void {
     Route::get('/', [SeriesController::class, 'index'])->name('index');
     Route::get('/{id}/{field?}', [SeriesController::class, 'show'])->name('show');
     Route::patch('/{id}', [SeriesController::class, 'signal'])->name('signal')->middleware('auth:api');
+});
+
+Route::prefix('posts-series')->name('posts-series.')->group(static function (): void {
+    Route::get('/', [PostsSeriesController::class, 'index'])->name('index');
+    Route::get('/simple', [PostsSeriesController::class, 'simpleIndex'])->name('simpleIndex');
+    Route::get('/{id}/{field?}', [PostsSeriesController::class, 'show'])->name('show');
+    Route::patch('/{id}', [PostsSeriesController::class, 'signal'])->name('signal')->middleware('auth:api');
 });
