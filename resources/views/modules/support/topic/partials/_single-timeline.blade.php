@@ -12,7 +12,7 @@
                 </div>
             </div>
         @endif
-        <div class="content">
+        <div class="content t-tags">
             {!! $reply->content !!}
 {{--            @if($reply->attachment_url)--}}
             @if(isset($reply->attachment['url']))

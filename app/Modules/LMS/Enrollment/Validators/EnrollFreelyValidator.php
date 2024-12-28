@@ -8,7 +8,6 @@ use App\Modules\LMS\Enrollment\Enums\EnrollmentType;
 use App\Modules\LMS\Product\Entities\Product;
 use App\Modules\LMS\Product\Entities\ProductItem;
 use App\Modules\LMS\Product\Services\UserProductService;
-use function PHPUnit\Framework\matches;
 
 class EnrollFreelyValidator extends EntityValidator
 {
@@ -28,21 +27,21 @@ class EnrollFreelyValidator extends EntityValidator
 
     public function hasCustomError(): bool
     {
-        [$entityId, $type] = explode('-', $this->requestData['product_id']);
+        [$type, $entityId] = explode(',', $this->requestData['product_id']);
         $entityType = match ($type) {
-            'product' => Product::class,
-            'product_item', 'session' => ProductItem::class,
+            'lms_products' => Product::class,
+            'lms_product_items', 'session' => ProductItem::class,
         };
 
         $this->enrollmentType = match ($type) {
-            'product' => EnrollmentType::Product,
-            'product_item' => EnrollmentType::Chapter,
+            'lms_products' => EnrollmentType::Product,
+            'lms_product_items' => EnrollmentType::Chapter,
             'session' => EnrollmentType::Session,
         };
 
-        if ($entityType == Product::class) {
+        if ($entityType === Product::class) {
             $this->entity = Product::find($entityId);
-        } elseif ($entityType == ProductItem::class) {
+        } elseif ($entityType === ProductItem::class) {
             $this->entity = ProductItem::find($entityId);
         }
         $userProductService = new UserProductService();
