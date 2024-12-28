@@ -17,86 +17,61 @@ declare(strict_types = 1);
 
 namespace App\Criteria\Components;
 
-use App\Transformers\BaseTransformer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\Request;
 use Prettus\Repository\Contracts\RepositoryInterface;
 
 class OrderComponent implements CriteriaComponentInterface
 {
     public function __construct(
-        private BaseTransformer $transformer,
-        private Request $request
+        private string $orderBy,
+        private string $sortedBy,
     ) {
     }
 
     public function execute(Builder|Model $model, RepositoryInterface $repository): Builder|Model
     {
-        $orderBy  = $this->request->get(config('repository.criteria.params.orderBy', 'orderBy'));
-        $sortedBy = $this->request->get(config('repository.criteria.params.sortedBy', 'sortedBy')) ?? 'asc';
-
-        if (empty($orderBy)) {
+        if (empty($this->orderBy)) {
             return $model;
         }
-        $orderBySplit = explode(';', $orderBy);
+        $orderBySplit = explode(';', $this->orderBy);
         if (\count($orderBySplit) <= 1) {
-            $this->parserFieldsOrderBy($model, $orderBySplit[0], $sortedBy);
+            return $this->parserFieldsOrderBy($model, $orderBySplit[0], $this->sortedBy, 1);
         }
 
-        $sortedBySplit = explode(';', $sortedBy);
+        $sortedBySplit = explode(';', $this->sortedBy);
         foreach ($orderBySplit as $orderBySplitItemKey => $orderBySplitItem) {
-            $sortedBy = $sortedBySplit[$orderBySplitItemKey] ?? $sortedBySplit[0];
-            $model    = $this->parserFieldsOrderBy($model, $orderBySplitItem, $sortedBy);
+            $this->sortedBy = $sortedBySplit[$orderBySplitItemKey] ?? $sortedBySplit[0];
+            $model          = $this->parserFieldsOrderBy($model, $orderBySplitItem, $this->sortedBy, $orderBySplitItemKey + 1);
         }
 
         return $model;
     }
 
-    protected function parserFieldsOrderBy(Builder|Model $model, string $orderBy, string $sortedBy)
+    protected function parserFieldsOrderBy(Builder|Model $model, string $orderBy, string $sortedBy, int $index)
     {
         $split = explode('|', $orderBy);
         if (\count($split) <= 1) {
             return $model->orderBy($orderBy, $sortedBy);
         }
-        /*
-         * ex.
-         * products|description -> join products on current_table.product_id = products.id order by description
-         *
-         * products:custom_id|products.description -> join products on current_table.custom_id = products.id order
-         * by products.description (in case both tables have same column name)
-         */
+
         $table      = $model->getModel()->getTable();
-        $sortTable  = $split[0];
+        $relation   = $split[0];
         $sortColumn = $split[1];
+        $localKey   = $model->getModel()->getQualifiedKeyName();
 
-        $split    = explode(':', $sortTable);
-        $localKey = '.id';
-
-        /*
-             * If you do not define which column to use as a joining column on current table, it will
-             * use a singular of a join table appended with _id
-             *
-             * ex.
-             * products -> product_id
-             */
-        $prefix  = str($sortTable)->singular()->value();
-        $keyName = $table . '.' . $prefix . '_id';
-
-        if (\count($split) > 1) {
-            $sortTable = $split[0];
-
-            $commaExp = explode(',', $split[1]);
-            $keyName  = $table . '.' . $split[1];
-            if (\count($commaExp) > 1) {
-                $keyName  = $table . '.' . $commaExp[0];
-                $localKey = '.' . $commaExp[1];
-            }
+        if (! method_exists($model->getModel(), $relation)) {
+            throw new \Exception("current model doesn't have {$relation} relation.");
         }
 
+        $relatedModel = $model->getModel()->{$relation}()->getRelated();
+        $foreignTable = $relatedModel->getTable();
+        $alisForeignTable = $foreignTable.$index;
+        $foreignKey = $relatedModel->getKeyName();
+
         return $model
-            ->leftJoin($sortTable, $keyName, '=', $sortTable . $localKey)
-            ->orderBy($sortColumn, $sortedBy)
+            ->leftJoin($foreignTable.' as '.$alisForeignTable, $localKey, '=', $alisForeignTable.'.'.$foreignKey)
+            ->orderBy($alisForeignTable.'.'.$sortColumn, $sortedBy)
             ->addSelect($table . '.*')
         ;
     }

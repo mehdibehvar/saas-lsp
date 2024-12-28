@@ -197,6 +197,13 @@ class BaseTransformer extends TransformerAbstract
         return $this->defaultWithCounts;
     }
 
+    public function setDefaultExclude(array $defaultExclude): self
+    {
+        $this->excludes = $defaultExclude;
+
+        return $this;
+    }
+
     public function pushKeyValue(string $key, mixed $value, ?self $transformer = null): self
     {
         if (($value instanceof Model || $value instanceof \Illuminate\Database\Eloquent\Collection) && !$transformer) {

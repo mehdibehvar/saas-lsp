@@ -41,8 +41,8 @@ class RequestCriteria implements CriteriaInterface
             $this->components[] = CriteriaComponentFactory::createConditionComponent($this->request);
         }
         $this->components[] = CriteriaComponentFactory::createWithComponent($this->transformer, $this->request);
-        $this->components[] = CriteriaComponentFactory::createOrderComponent($this->transformer, $this->request);
-        $this->components[] = CriteriaComponentFactory::createFilterComponent($this->transformer, $this->request);
+        $this->components[] = CriteriaComponentFactory::createOrderComponent($this->request);
+        $this->components[] = CriteriaComponentFactory::createFilterComponent($this->request);
 
         foreach ($this->components as $component) {
             $model = $component->execute($model, $repository);

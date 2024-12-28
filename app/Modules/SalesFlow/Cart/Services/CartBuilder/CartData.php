@@ -17,11 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Services\CartBuilder;
 
-use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
-use App\Modules\SalesFlow\Cart\Entities\Cart;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Gate;
 
 class CartData
 {
@@ -115,12 +112,5 @@ class CartData
     public function getCouponLabel(): ?string
     {
         return $this->couponLabel;
-    }
-
-    public function applyCartPolicy(): AccessResponse
-    {
-        $policy = $this->isHidden() ? 'addHidden' : 'add';
-
-        return Gate::inspect($policy, [Cart::class, $this->getEntity()]);
     }
 }

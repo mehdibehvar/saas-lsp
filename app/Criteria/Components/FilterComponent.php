@@ -17,7 +17,6 @@ declare(strict_types = 1);
 
 namespace App\Criteria\Components;
 
-use App\Transformers\BaseTransformer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -26,7 +25,6 @@ use Prettus\Repository\Contracts\RepositoryInterface;
 class FilterComponent implements CriteriaComponentInterface
 {
     public function __construct(
-        private BaseTransformer $transformer,
         private Request $request
     ) {
     }

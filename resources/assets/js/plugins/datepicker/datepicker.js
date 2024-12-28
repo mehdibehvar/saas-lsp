@@ -1,6 +1,7 @@
 import './core-datepicker';
 
 export function initDatepicker() {
+    
     jQuery(".datepicker").persianDatepicker({
         formatDate: "YYYY-0M-0D",
         cellWidth: 40,

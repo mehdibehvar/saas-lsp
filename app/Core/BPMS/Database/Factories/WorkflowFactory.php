@@ -19,6 +19,7 @@ namespace App\Core\BPMS\Database\Factories;
 
 use App\Core\BPMS\Entities\Workflow;
 use App\Core\BPMS\Enums\WorkflowType;
+use App\Core\User\Entities\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class WorkflowFactory extends Factory
@@ -30,11 +31,13 @@ class WorkflowFactory extends Factory
         $fakerFa = \Faker\Factory::create('fa_IR');
 
         return [
-            'type'            => $this->faker->randomElement(WorkflowType::cases())->value,
-            'name_en'         => $this->faker->slug(),
-            'name_fa'         => $fakerFa->realText(random_int(25, 45)),
-            'max_duration'    => random_int(1, 9) * 60 * 60,
-            'welcome_message' => $this->faker->realText(random_int(25, 45)),
+            'created_by'       => User::factory(),
+            'workflow_manager' => User::factory(),
+            'type'             => $this->faker->randomElement(WorkflowType::cases())->value,
+            'name_en'          => $this->faker->slug(),
+            'name_fa'          => $fakerFa->realText(random_int(25, 45)),
+            'max_duration'     => random_int(1, 9) * 60 * 60,
+            'welcome_message'  => $this->faker->realText(random_int(25, 45)),
         ];
     }
 }

@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Criteria\Components;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -40,33 +41,18 @@ class ConditionComponent implements CriteriaComponentInterface
         return $model;
     }
 
-    protected function parserSearchData($search): array
-    {
-        $searchData = [];
-
-        if (stripos($search, ':')) {
-            $fields = explode(';', $search);
-
-            foreach ($fields as $row) {
-                try {
-                    list($field, $value) = explode(':', $row);
-                    $searchData[$field]  = $value;
-                } catch (\Exception $e) {
-                    // Surround offset error
-                }
-            }
-        }
-
-        return $searchData;
-    }
-
-    private function applySearchConditions($model, array $fieldsSearchable)
+    private function applySearchConditions(Builder|Model $model, array $fieldsSearchable)
     {
         $search       = $this->request->get(config('repository.criteria.params.search', 'search'));
         $searchFields = $this->request->get(config('repository.criteria.params.searchFields', 'searchFields'));
         $searchJoin   = $this->request->get(config('repository.criteria.params.searchJoin', 'searchJoin'));
 
-        $searchFields = \is_array($searchFields) || null === $searchFields ? $searchFields : explode(';', $searchFields);
+        if (null !== $searchFields) {
+            $searchFields = \is_string($searchFields) ? html_entity_decode($searchFields, ENT_QUOTES | ENT_HTML5) : $searchFields;
+            $searchFields = \is_array($searchFields) ? $searchFields : explode(';', $searchFields);
+            $searchFields = array_filter($searchFields);
+        }
+
         $searchData   = $this->parserSearchData($search);
         $fields       = ParserFieldSearch::parse($fieldsSearchable, $searchFields, array_keys($searchData));
 
@@ -92,7 +78,7 @@ class ConditionComponent implements CriteriaComponentInterface
         }
     }
 
-    private function getSearchValue(string $field, string $condition, $search, $searchData): mixed
+    private function getSearchValue(string $field, string $condition, ?string $search, array $searchData): mixed
     {
         if (isset($searchData[$field])) {
             return $this->formatSearchValue($field, $condition, $searchData[$field]);
@@ -104,7 +90,7 @@ class ConditionComponent implements CriteriaComponentInterface
         return null;
     }
 
-    private function formatSearchValue($field, $condition, $value): mixed
+    private function formatSearchValue(string $field, string $condition, mixed $value): mixed
     {
         if (\in_array($condition, ['like', 'ilike'], true)) {
             return "%{$value}%";
@@ -116,10 +102,18 @@ class ConditionComponent implements CriteriaComponentInterface
             }
         }
         if ('between' === $condition && $value) {
-            $value = explode(',', $value);
+            if ($value === 'today') {
+                $value = [now()->startOfDay(), now()->endOfDay()];
+            } else {
+                $value = explode(',', $value);
+            }
             if (\count($value) < 2) {
                 $value = null;
             }
+        }
+
+        if (is_string($value) && str($value)->contains('datetime-')) {
+            $value = date('Y-m-d H:i:s', (int) str($value)->remove('datetime-')->value());
         }
 
         return $value;
@@ -187,5 +181,40 @@ class ConditionComponent implements CriteriaComponentInterface
         }
 
         $query->{$method}($modelTableName . '.' . $field, $condition, $value);
+    }
+
+    private function parserSearchData(?string $search): array
+    {
+        $searchData = [];
+
+        $search = $this->checkDateTimeFormat($search);
+
+        if (stripos($search, ':')) {
+            $fields = explode(';', $search);
+
+            foreach ($fields as $row) {
+                try {
+                    list($field, $value) = explode(':', $row);
+                    $searchData[$field]  = $value;
+                } catch (\Exception $e) {
+                    // Surround offset error
+                }
+            }
+        }
+
+        return $searchData;
+    }
+
+    private function checkDateTimeFormat(?string $search): string
+    {
+        $datePattern = '/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/';
+
+        preg_match_all($datePattern, $search, $matches);
+
+        foreach ($matches[0] as $match) {
+            $search = str_replace($match, 'datetime-'.strtotime($match), $search);
+        }
+
+        return $search;
     }
 }

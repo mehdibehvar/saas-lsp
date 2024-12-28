@@ -111,7 +111,9 @@ class TaskModalController
                 'nextTask',
             )
         );
+        $mobile = $task->mobile;
 
-        return JsonResponse::success('', compact('html'));
+        return JsonResponse::success('', compact('html', 'mobile'));
+
     }
 }

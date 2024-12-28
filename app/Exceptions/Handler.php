@@ -194,25 +194,28 @@ class Handler extends ExceptionHandler
         Throwable $exception,
         array $debugInfo
     ) {
-        if ($request->ajax() || $request->is('api/*')) {
-            if (app()->runningInConsole()) {
+        if (app()->runningInConsole()) {
+            Integration::captureUnhandledException($exception);
+        } else {
+            dispatch(function () use ($exception): void {
                 Integration::captureUnhandledException($exception);
-            } else {
-                dispatch(function () use ($exception): void {
-                    Integration::captureUnhandledException($exception);
-                })->afterResponse();
-            }
+            })->afterResponse();
+        }
 
+        if ($request->ajax() || $request->is('api/*')) {
             $defaultMessage = sprintf(
                 config('app.default_message_error', '%s'),
                 Response::$statusTexts[Response::HTTP_INTERNAL_SERVER_ERROR]
             );
 
             if ($this->isApiV3($request)) {
-                return resolve(ResponseBuilder::class)->failed($defaultMessage);
+                return resolve(ResponseBuilder::class)
+                    ->setResult($debugInfo)
+                    ->failed($defaultMessage);
             }
             return JsonResponse::error($defaultMessage, $debugInfo);
         }
+
         return parent::render($request, $exception);
     }
 

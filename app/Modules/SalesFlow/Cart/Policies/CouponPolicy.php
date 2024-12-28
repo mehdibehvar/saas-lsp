@@ -22,34 +22,16 @@ use App\Core\User\Contracts\Policy;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
 use App\Modules\SalesFlow\Cart\Entities\Coupon;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCampaignCoupon;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCartBelongsToUser;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCouponApplicable;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCouponAvailable;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCouponEntitiesApplicable;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCouponNotExpired;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckCouponUserLimit;
-use App\Modules\SalesFlow\Cart\Policies\ApplyCoupon\Checkers\CheckMinCartPrice;
+use App\Modules\SalesFlow\Cart\Services\ApplyCouponConditions\CheckApplyCoupon;
 use Illuminate\Database\Eloquent\Builder;
 
 class CouponPolicy extends Policy
 {
     protected string $module = 'salesflow';
 
-    public function apply(User $user, Coupon $coupon, Cart $cart)
+    public function apply(User $user, Coupon $coupon, Cart $cart): AccessResponse
     {
-        $cartBelongsToUser = new CheckCartBelongsToUser();
-        $cartBelongsToUser
-            ->setNext(new CheckCouponNotExpired())
-            ->setNext(new CheckCouponAvailable())
-            ->setNext(new CheckCouponUserLimit())
-            ->setNext(new CheckMinCartPrice())
-            ->setNext(new CheckCouponApplicable())
-            ->setNext(new CheckCouponEntitiesApplicable())
-            ->setNext(new CheckCampaignCoupon())
-        ;
-
-        return $cartBelongsToUser->check($user, $coupon, $cart);
+        return CheckApplyCoupon::check($user, $coupon, $cart);
     }
 
     public function unapply(User $user, Coupon $coupon, Cart $cart)

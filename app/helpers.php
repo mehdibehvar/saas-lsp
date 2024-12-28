@@ -732,3 +732,83 @@ if (! function_exists('file_size_human_readable')) {
         return ByteConverter::toReadable($size)->toReadableText();
     }
 }
+
+if (! function_exists('convertNumberToPersianWord')) {
+        function convertNumberToPersianWord($number, $ordinal = false): string
+        {
+            // لیست معادل اعداد در فارسی
+            $numbers = [
+                0 => "صفر",
+                1 => "یک",
+                2 => "دو",
+                3 => "سه",
+                4 => "چهار",
+                5 => "پنج",
+                6 => "شش",
+                7 => "هفت",
+                8 => "هشت",
+                9 => "نه",
+                10 => "ده",
+                11 => "یازده",
+                12 => "دوازده",
+                13 => "سیزده",
+                14 => "چهارده",
+                15 => "پانزده",
+                16 => "شانزده",
+                17 => "هفده",
+                18 => "هجده",
+                19 => "نوزده",
+                20 => "بیست",
+                30 => "سی",
+                40 => "چهل",
+                50 => "پنجاه",
+                60 => "شصت",
+                70 => "هفتاد",
+                80 => "هشتاد",
+                90 => "نود",
+            ];
+
+            // لیست معادل‌های ترتیبی
+            $ordinals = [
+                1 => "اول",
+                2 => "دوم",
+                3 => "سوم",
+                4 => "چهارم",
+                5 => "پنجم",
+                6 => "ششم",
+                7 => "هفتم",
+                8 => "هشتم",
+                9 => "نهم",
+                10 => "دهم",
+                20 => "بیستم",
+                30 => "سی‌ام",
+                40 => "چهلم",
+                50 => "پنجاهم",
+                60 => "شصتم",
+                70 => "هفتادم",
+                80 => "هشتادم",
+                90 => "نودم",
+            ];
+
+            // اگر عدد کمتر از 20 است
+            if ($number < 20) {
+                return $ordinal ? ($ordinals[$number] ?? $numbers[$number]."م") : $numbers[$number];
+            }
+
+            // اگر عدد مضرب 10 باشد
+            if ($number % 10 === 0) {
+                return $ordinal ? ($ordinals[$number] ?? $numbers[$number]."م") : $numbers[$number];
+            }
+
+            // برای اعداد ترکیبی (مثلاً 21، 45 و ...)
+            $tens = intval($number / 10) * 10; // بخش دهگان
+            $ones = $number % 10; // بخش یکان
+            $word = $numbers[$tens]." و ".$numbers[$ones];
+
+            if ($ordinal) {
+                return $word."م";
+            }
+
+            return $word;
+        }
+    }

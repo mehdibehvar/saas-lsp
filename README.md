@@ -15,6 +15,7 @@
     - [Down the project](#down-the-project)
     - [Run the artisan commands](#run-the-artisan-commands)
 - [Signatures](#signatures)
+<<<<<<< HEAD
   - [Enum](#enum)
     - [Declaring cases](#declaring-cases)
       - [Spacing](#spacing)
@@ -39,6 +40,7 @@
   - [CTO-laws - قوانین دادخواه](#cto-laws---قوانین-دادخواه)
   - [code-checkers](#code-checkers)
   - [Cron job commands](#cron-job-commands)
+- [mg_route](#mg_route)
 
 # Up and Running
 
@@ -574,6 +576,49 @@ Then you can use the switcher in ```core/switcher/index``` route. </br>
 
 Notice: Remember to clear cache after changing the switcher file.
 
+## mg_route
+رپری برای روت‌های ورژن 3 نوشته شده که برای نمایش صفحات وب قابل استفاده است
+برای مثال در منو وصول مطالبات روت ورژن 3 که برای api نوشته شده کال میشود و دیتای ان به صفحه‌ای که به رپر داده شده پاس داده می‌شود
+نمونه کد:
+```php
+	V3RoutesAdaptor::createRoute(
+		'GET',
+		'list',
+		\App\Modules\SalesFlow\Receivable\Http\Controllers\API\V3\Admin\CartController::class,
+		'index',
+		'modules.salesflow.invoice.list',
+		function () {
+			$filters = [
+				'search' => 'type:2,3;',
+				'searchFields' => 'type:in;',
+				'searchJoin' => 'and',
+				'includes' => 'creator,user,coupon,items.entity,payments.comments',
+				'withCount' => 'items',
+				'orderBy' => 'created_at',
+				'sortedBy' => 'desc'
+			];
+
+			if (request()->filled('date')) {
+				$filter = request('date');
+				if ($filter === 'today') {
+					$filters['orderBy'] = 'payments|due_date';
+					$filters['search'] .= 'payments.due_date:'.now()->endOfDay()->toDateTimeLocalString();
+					$filters['searchFields'] .= 'payments.due_date:<';
+				} elseif ($filter === 'behind') {
+					$filters['orderBy'] = 'payments|due_date';
+					$filters['search'] .= 'payments.due_date:'.now()->startOfDay()->toDateTimeLocalString();
+					$filters['searchFields'] .= 'payments.due_date:<';
+				} elseif ($filter === 'new') {
+					$filters['orderBy'] = 'created_at';
+					$filters['search'] .= 'created_at:'.now()->subDay()->toDateTimeLocalString();
+					$filters['searchFields'] .= 'created_at:>';
+				}
+			}
+
+			return $filters;
+		}
+	)->name('list');
+```
 
 ## CTO-laws - قوانین دادخواه 
 

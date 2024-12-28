@@ -143,6 +143,15 @@ const closeAllFooters = () => {
   $('.list-row [data-jsc^=footer]').removeClass('active');
 };
 
+const closeAllSubFooters = (_this) => {
+  const closesetListRows = _this.closest('.footer').find('.list-row');
+  for(const closesetListRow of closesetListRows) {
+    $(closesetListRow).removeClass('active');
+    $(closesetListRow).find('.sub-footer').hide().removeClass('active');
+    $(closesetListRow).find('[data-jsc^=sub-footer]').removeClass('active');
+  }
+};
+
 const closeAllDropdown = () => {
   $('.dropdown').removeClass('show');
 };
@@ -166,6 +175,7 @@ export const Utils = {
   closeAllModals,
   closeNotStableModals,
   closeAllFooters,
+  closeAllSubFooters,
   closeAllDropdown,
   getCsrfToken,
   redirectTo,

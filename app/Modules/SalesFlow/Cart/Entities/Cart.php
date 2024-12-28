@@ -22,6 +22,7 @@ use App\Models\BaseModel;
 use App\Modules\SalesFlow\Cart\Database\Factories\CartFactory;
 use App\Modules\SalesFlow\Cart\Enums\CartSourceDevice;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
@@ -35,14 +36,18 @@ use Illuminate\Support\Carbon;
  * @property int              $id
  * @property int              $user_id
  * @property int              $coupon_id
+ * @property int              $creator_id
  * @property int              $total_price
  * @property int              $final_price
  * @property int              $items_count
  * @property int              $try_pay_count
  * @property string           $ip
  * @property CartStatus       $status
+ * @property CartType         $type
  * @property bool             $hidden
+ * @property bool             $is_installment
  * @property CartSourceDevice $source_device
+ * @property Carbon           $expires_at
  * @property Carbon           $created_at
  * @property Carbon           $updated_at
  *
@@ -51,6 +56,7 @@ use Illuminate\Support\Carbon;
  *
  * Relations
  * @property User                  $user
+ * @property User                  $creator
  * @property Coupon                $coupon
  * @property CartItem[]|Collection $items
  * @property HasMany               $payments
@@ -65,10 +71,14 @@ class Cart extends BaseModel
     protected $guarded = ['id'];
 
     protected $casts = [
-        'status'        => CartStatus::class,
-        'source_device' => CartSourceDevice::class,
-        'hidden'        => 'boolean',
+        'status'         => CartStatus::class,
+        'type'           => CartType::class,
+        'source_device'  => CartSourceDevice::class,
+        'hidden'         => 'boolean',
+        'is_installment' => 'boolean',
     ];
+
+    protected $dates = ['expires_at'];
 
     public function discountAmount(): Attribute
     {
@@ -82,6 +92,11 @@ class Cart extends BaseModel
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id');
     }
 
     public function coupon(): BelongsTo

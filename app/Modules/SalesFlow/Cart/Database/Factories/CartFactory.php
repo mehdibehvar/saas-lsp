@@ -19,20 +19,36 @@ namespace App\Modules\SalesFlow\Cart\Database\Factories;
 
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
+use App\Modules\SalesFlow\Cart\Entities\Coupon;
 use App\Modules\SalesFlow\Cart\Enums\CartStatus;
+use App\Modules\SalesFlow\Cart\Enums\CartType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CartFactory extends Factory
 {
     protected $model = Cart::class;
 
-    public function definition()
+    public function definition(): array
     {
         return [
-            'user_id'   => User::query()->inRandomOrder()->first()->getKey(),
-            'coupon_id' => null,
+            'user_id'   => User::factory(),
+            'coupon_id' => Coupon::factory(),
             'ip'        => $this->faker->ipv4,
             'status'    => $this->faker->randomElement(CartStatus::cases())->value,
         ];
+    }
+
+    public function pending(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => CartStatus::PENDING,
+        ]);
+    }
+
+    public function proforma(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => CartType::PROFORMA,
+        ]);
     }
 }

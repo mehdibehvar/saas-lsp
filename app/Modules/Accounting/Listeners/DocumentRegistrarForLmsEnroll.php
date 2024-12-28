@@ -32,6 +32,7 @@ use App\Modules\SalesFlow\Payment\Entities\Gateway;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
 use App\Modules\SalesFlow\Payment\Enums\PaymentStatus;
 use App\Modules\SalesFlow\Payment\Utilities\GatewayConfigs;
+use App\Services\Tax;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -61,8 +62,7 @@ class DocumentRegistrarForLmsEnroll
         $document = $this->registerDocument($amount);
 
         // Value added tax percentage
-        $vat           = $this->getVat();
-        $amountVat     = $this->getAmountVat($amount, $vat);
+        $amountVat     = (new Tax())->getAmountVat($amount);
         $price         = $amount - $amountVat;
         $feePercentage = GatewayConfigs::getFeePercentage($this->getGateway());
         if ($feePercentage > 0) {
@@ -90,7 +90,7 @@ class DocumentRegistrarForLmsEnroll
             type: DocumentType::Sale,
             amount: $amount
         );
-        $data->description1 = sprintf('سند پرداخت %s', $this->item->entity_title);
+        $data->description1 = \sprintf('سند پرداخت %s', $this->item->entity_title);
         $document           = DocumentMapper::entityMap(new AccountingDocument(), $data);
         $document->save();
 
