@@ -49,6 +49,7 @@ final class BPMSWorkflowStoreFormAPITest extends APITestBase implements APITestI
             'mobile'      => $this->faker('fa_IR')->mobileNumber,
             'entity_type' => $lmsProduct->getMorphClass(),
             'entity_id'   => $lmsProduct->id,
+            'source_title' => 'فرم فرایند در سایت',
         ];
 
         // Act
