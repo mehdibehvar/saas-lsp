@@ -1,5 +1,4 @@
 import { Utils } from './utils';
-import { unmountApp } from './vuejs/themes/second-vue-app';
 
 $(function () {
   $(document).on('click', 'body', function (e) {
@@ -7,7 +6,6 @@ $(function () {
 
     // stable
     if ($(e.target).is('.modal')) {
-      unmountApp();
       Utils.closeNotStableModals();
     }
   });
