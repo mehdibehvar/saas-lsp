@@ -8,6 +8,7 @@ import { initDrawerSection } from './dashboard/drawer-section';
 import { initAddFeature } from './utilities/feature-add';
 import { initUpdateLiveForm } from './utilities/update-form/update-live-form';
 import { initPages } from './init-pages';
+import { initSortable } from './dashboard/sortable';
 
 export const callInitializers = async () => {
     // Check if CKEditor is initialized
@@ -28,6 +29,7 @@ export const callInitializers = async () => {
         await Promise.all([
             initAllSelect2(),
             initDatepicker(),
+            initSortable(),
             handleLogout(),
             initializeListRowDropdown(),
             initDrawerSection(),
