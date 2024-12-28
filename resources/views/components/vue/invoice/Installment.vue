@@ -103,7 +103,7 @@ watch(() => props.expiresAt, (newValue) => {
                         <td>پرداخت نقدی</td>
                         <td>
                             <div>
-                                <date-picker format="YYYY/MM/DD" display-format="jYYYY/jMM/jDD" v-model="startDate" disabled>
+                                <date-picker format="YYYY-MM-DD" display-format="jYYYY/jMM/jDD" v-model="startDate" disabled>
                                 </date-picker>
                             </div>
                         </td>
@@ -133,7 +133,7 @@ watch(() => props.expiresAt, (newValue) => {
                         <td>
                             <div>
                                 <date-picker placeholder="تاریخ سر رسید قسط" name="inst_expires_at" 
-                                    display-format="jYYYY/jMM/jDD" format="YYYY/MM/DD" v-model="installment.date">
+                                    display-format="jYYYY/jMM/jDD" format="YYYY-MM-DD" v-model="installment.date">
                                 </date-picker>
                             </div>
                         </td>
