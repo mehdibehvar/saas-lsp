@@ -65,7 +65,7 @@ class SuggestedItems
 
         return $this->createSuggestedItemDTO(
             $user->enrollments_count,
-            $user->full_name,
+            $user->full_name ?? 'کاربر',
             $user->mobile,
             $user->created_at->diffInDays(),
             $products

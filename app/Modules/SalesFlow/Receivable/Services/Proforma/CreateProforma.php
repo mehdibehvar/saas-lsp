@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Receivable\Services\Proforma;
 
+use App\Core\BPMS\Repositories\TaskRepository;
 use App\Core\User\Entities\User;
 use App\Core\User\Repositories\UserRepository;
 use App\Modules\LMS\Enrollment\Entities\Enrollment;
@@ -180,11 +181,27 @@ class CreateProforma
             throw ProformaException::invalidMobile();
         }
 
-        return resolve(UserRepository::class)->createIfNotExist([
-            'mobile' => $mobile
-        ], [
-            'meta' => ['mobile_verified' => true]
-        ]);
+        $userRepository = resolve(UserRepository::class);
+
+        $user = $userRepository->findByMobile($mobile);
+        if (!$user) {
+            $task = resolve(TaskRepository::class)
+                ->where('mobile', $mobile)
+                ->first();
+
+            $fullName = null;
+            if ($task) {
+                $fullName = $task->full_name;
+            }
+            $user = $userRepository->create([
+                'mobile' => $mobile,
+                'display_name' => $fullName,
+                'real_name' => $fullName,
+                'meta' => ['mobile_verified' => true]
+            ]);
+        }
+
+        return $user;
     }
 
     private function hasDuplicateEntity(array $entities): bool
