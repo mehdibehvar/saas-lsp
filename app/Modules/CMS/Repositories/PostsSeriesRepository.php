@@ -46,13 +46,19 @@ class PostsSeriesRepository extends BaseRepository
      *
      * @author Behnam Moradi
      */
-    public function decreaseOrderBetween(int $startOrder, int $endOrder, int $seriesId): void
+    public function decreaseOrderBetween(int $startOrder, int $endOrder, int $seriesId): bool
     {
         // Decrease the order of posts between startOrder and endOrder
-        $this->model->where('series_id', $seriesId)
+        $result = $this->model->where('series_id', $seriesId)
             ->whereBetween('order', [$startOrder + 1, $endOrder])
             ->decrement('order')
         ;
+
+        if ($result) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -67,13 +73,18 @@ class PostsSeriesRepository extends BaseRepository
      *
      * @author Behnam Moradi
      */
-    public function increaseOrderBetween(int $startOrder, int $endOrder, int $seriesId): void
+    public function increaseOrderBetween(int $startOrder, int $endOrder, int $seriesId): bool
     {
         // Increase the order of posts between startOrder and endOrder
-        $this->model->where('series_id', $seriesId)
+        $result = $this->model->where('series_id', $seriesId)
             ->whereBetween('order', [$startOrder, $endOrder - 1])
             ->increment('order')
         ;
+        if ($result) {
+            return true;
+        }
+
+        return false;
     }
 
     /**
@@ -87,12 +98,17 @@ class PostsSeriesRepository extends BaseRepository
      *
      * @author Behnam Moradi
      */
-    public function decrementOrderAbove(int $seriesId, int $order): void
+    public function decrementOrderAbove(int $seriesId, int $order): bool
     {
-        $this->model->where('series_id', $seriesId)
+        $result = $this->model->where('series_id', $seriesId)
             ->where('order', '>', $order)
             ->decrement('order')
         ;
+        if ($result) {
+            return true;
+        }
+
+        return false;
     }
 
     // Additional repository methods specific to PostsSeries can be added here

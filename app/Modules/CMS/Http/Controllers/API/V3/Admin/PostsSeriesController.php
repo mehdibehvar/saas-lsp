@@ -22,6 +22,7 @@ use App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesStoreRequest;
 use App\Modules\CMS\Http\Requests\V3\Admin\PostsSeriesUpdateRequest;
 use App\Modules\CMS\Http\Transformers\V3\Admin\PostsSeriesTransformer;
 use App\Modules\CMS\Repositories\PostsSeriesRepository;
+use App\Modules\CMS\Services\OrderAdjustmentService;
 use Illuminate\Http\JsonResponse;
 
 class PostsSeriesController extends BaseAdminAPIController
@@ -29,16 +30,21 @@ class PostsSeriesController extends BaseAdminAPIController
     /**
      * Initialize the PostsSeries controller with required dependencies.
      *
-     * @param PostsSeriesRepository  $repository  Repository for series operations
-     * @param PostsSeriesTransformer $transformer Transformer for series data
+     * @param PostsSeriesRepository  $repository             Repository for series operations
+     * @param PostsSeriesTransformer $transformer            Transformer for series data
+     * @param OrderAdjustmentService $orderAdjustmentService Service for adjusting order
      *
      * @author Behnam Moradi
      */
+    protected $orderAdjustmentService;
+
     public function __construct(
         PostsSeriesRepository $repository,
         PostsSeriesTransformer $transformer,
+        OrderAdjustmentService $orderAdjustmentService
     ) {
         parent::__construct($repository, $transformer);
+        $this->orderAdjustmentService = $orderAdjustmentService;
     }
 
     /**
@@ -99,24 +105,18 @@ class PostsSeriesController extends BaseAdminAPIController
     public function update(int $id, PostsSeriesUpdateRequest $request): JsonResponse
     {
         $validated = $request->validated();
-        // dd($id);
+
         $postSeries = $this->repository->findOrFail($id);
 
-        $currentOrder = $postSeries->order;
-        $newOrder     = $validated['newIndex'];
+        $orderChanged = $this->orderAdjustmentService->adjustOrder($postSeries, $validated['newIndex']);
 
-        if ($currentOrder !== $newOrder) {
-            if ($currentOrder < $newOrder) {
-                // Decrease order of posts between currentOrder and newOrder
-                $this->repository->decreaseOrderBetween($currentOrder, $newOrder, $postSeries->series_id);
-            } else {
-                // Increase order of posts between newOrder and currentOrder
-                $this->repository->increaseOrderBetween($newOrder, $currentOrder, $postSeries->series_id);
-            }
+        if (!$orderChanged) {
+            return $this->response->failed('خطا در تغییر ترتیب مقالات.', 500);
         }
 
+        // Update the order
         $this->repository->update([
-            'order' => $newOrder,
+            'order' => $validated['newIndex'],
         ], $postSeries->id);
 
         return $this->response->success([], 'ترتیب مقالات با موفقیت تغییر کرد.');
@@ -126,8 +126,7 @@ class PostsSeriesController extends BaseAdminAPIController
      * Remove a post from a series.
      *
      * This endpoint handles removing a post from a series. It validates the request,
-     * checks if the post is in the series, deletes the PostsSeries record, and
-     * adjusts the order of subsequent posts.
+     * checks if the post is in the series, deletes the PostsSeries record.
      *
      * @return JsonResponse Returns success or error response
      *
@@ -135,12 +134,6 @@ class PostsSeriesController extends BaseAdminAPIController
      */
     public function delete(int $id): JsonResponse
     {
-        // Check if the post is already in the series
-        $model = $this->repository->findOrFail($id);
-
-        // Decrement the order of subsequent posts
-        $this->repository->decrementOrderAbove($model->series_id, $model->order);
-
         // Remove the post from the series
         $this->repository->delete($id);
 

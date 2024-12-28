@@ -5,7 +5,7 @@ data-route="{{ safe_route('cms.api.admin.v3.posts-series.update', ['id' => $post
     <div class="list-row sm grid">
         <div class="content">
             <div class="scrollable">
-                <div class="list-col full text-secondary">
+                <div class="list-col full text-secondary-50">
                     <i class="icon si-arrows-move-2-r fs-28"></i>
                 </div>
                 <div class="list-col flex-grow-1 full">

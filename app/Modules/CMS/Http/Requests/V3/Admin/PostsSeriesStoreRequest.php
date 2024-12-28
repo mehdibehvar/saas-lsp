@@ -28,4 +28,14 @@ class PostsSeriesStoreRequest extends BaseRequest
             'series_id' => 'required|exists:cms_series,id',
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'post_id.required'   => 'پست مورد نظر را انتخاب کنید.',
+            'post_id.exists'     => 'پست مورد نظر وجود ندارد.',
+            'series_id.required' => 'سری مورد نظر را انتخاب کنید.',
+            'series_id.exists'   => 'سری مورد نظر وجود ندارد.',
+        ];
+    }
 }

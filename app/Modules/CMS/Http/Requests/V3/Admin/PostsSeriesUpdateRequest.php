@@ -29,4 +29,16 @@ class PostsSeriesUpdateRequest extends BaseRequest
             'oldIndex' => 'required|integer',
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'id.required' => 'ایدی باید وارد شود.',
+            'id.exists'   => 'ایدی وارد شده وجود ندارد.',
+            'newIndex.required' => 'ایندکس جدید باید وارد شود.',
+            'newIndex.integer'  => 'ایندکس جدید باید عدد باشد.',
+            'oldIndex.required' => 'ایندکس قدیمی باید وارد شود.',
+            'oldIndex.integer'  => 'ایندکس قدیمی باید عدد باشد.',
+        ];
+    }
 }

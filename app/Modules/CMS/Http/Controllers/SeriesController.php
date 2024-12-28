@@ -56,8 +56,6 @@ class SeriesController extends Controller
     public function items(Series $series): View
     {
         $posts = $series->posts()->paginate();
-
-        // dd($posts);
         return view('modules.cms.series.items', compact('series', 'posts'));
     }
 }
