@@ -18,10 +18,12 @@ declare(strict_types = 1);
 namespace App\Modules\Gamification\Unit\Http\Controllers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Modules\Gamification\Unit\Entities\Unit;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Unit\Http\Filters\UnitAssignmentConditionFilter;
@@ -37,7 +39,7 @@ class UnitAssignmentConditionsController
             ->orderByDesc('created_at')
             ->paginate($request->get('p', config('pagination.default_per_page')))
         ;
-        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
+        $events = EventUtility::getEvents(BusinessEvent::class);
 
         return WebResponse::view(
             'modules.gamification.unit.assignment-conditions',
@@ -47,17 +49,17 @@ class UnitAssignmentConditionsController
 
     public function edit(Unit $unit, UnitAssignmentCondition $unitAssignmentCondition)
     {
-        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
+        $events = EventUtility::getEvents(BusinessEvent::class);
         $event  = $unitAssignmentCondition->event;
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventUtility::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
-        $conditions = BusinessEventUtil::getConditions($event);
-        $columns    = $event->payload['columns'] ?? [];
+        $conditions = ActionConditions::getEventConditions($event);
+        $targetUsers= TargetUsers::getEventTargetUsers($event);
 
         return WebResponse::view(
             'modules.gamification.unit.edit-assignment-conditions',
-            compact('unit', 'event', 'events', 'conditions', 'columns', 'unitAssignmentCondition')
+            compact('unit', 'event', 'events', 'conditions', 'targetUsers', 'unitAssignmentCondition')
         );
     }
 
@@ -67,7 +69,7 @@ class UnitAssignmentConditionsController
         $data      = $validator->only(['event', 'user_id_column', 'count', 'priority', 'conditions']);
 
         $event = Event::query()->find($data['event']);
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventUtility::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -76,10 +78,10 @@ class UnitAssignmentConditionsController
         $unitAssignmentCondition->user_id_column = $data['user_id_column'] ?? null;
         $unitAssignmentCondition->count          = $data['count']          ?? null;
         $unitAssignmentCondition->priority       = $data['priority']       ?? null;
-        if ($antiAction = BusinessEventUtil::getAntiAction($event)) {
+        if ($antiAction = ActionConditions::getEventFallbackAction($event)) {
             $unitAssignmentCondition->condition = $antiAction;
         } else {
-            $unitAssignmentCondition->condition = BusinessEventUtil::getConditionProperties($event, $request->all());
+            $unitAssignmentCondition->condition = ActionConditions::getEventProperties($event, $request);
         }
         $unitAssignmentCondition->save();
 
@@ -96,18 +98,18 @@ class UnitAssignmentConditionsController
     // TODO: refactor method updateForm.
     public function updateForm(Unit $unit, Request $request)
     {
-        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
+        $events = EventUtility::getEvents(BusinessEvent::class);
 
         $event = Event::query()->find($request->get('event'));
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventUtility::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
-        $conditions = BusinessEventUtil::getConditions($event);
-        $columns    = $event->payload['columns'] ?? [];
+        $conditions = ActionConditions::getEventConditions($event);
+        $targetUsers= TargetUsers::getEventTargetUsers($event);
         $html       = WebResponse::viewRender(
             'modules.gamification.unit.partials._assignment-condition-form',
-            compact('unit', 'event', 'events', 'columns', 'conditions')
+            compact('unit', 'event', 'events', 'targetUsers', 'conditions')
         );
 
         return JsonResponse::success('', ['html' => $html]);

@@ -7,7 +7,7 @@ use App\Core\BPMS\Entities\Task;
 use App\Core\BPMS\Entities\WorkflowState;
 use App\Core\BPMS\Events\ChangedTaskWorkflowState;
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventUtility;
 use App\Models\BaseModel;
 
 class ChangeStateTask implements Action
@@ -18,8 +18,8 @@ class ChangeStateTask implements Action
             return;
         }
 
-        $eventEntity = BusinessEventUtil::getEntity($event);
-        $actor = BusinessEventUtil::getActor($event);
+        $eventEntity = EventUtility::getEntity($event);
+        $actor = EventUtility::getActor($event);
         /** @var null|Task $task */
         $task = Task::query()
             ->where('workflow_id', '=', $actionEntity->workflow_id)

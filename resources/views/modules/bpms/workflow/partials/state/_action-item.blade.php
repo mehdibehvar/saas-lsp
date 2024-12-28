@@ -32,7 +32,7 @@
         @endif
 
         @php
-            $actionConditions = \App\Core\Platform\Event\Utilities\BusinessEventUtil::getConditions($autoAction->event);
+            $actionConditions = \App\Core\General\Services\BusinessEvent\ActionConditions::getEventConditions($autoAction->event);
         @endphp
         <div class="footer edit-action">
             <div class="mt-3">

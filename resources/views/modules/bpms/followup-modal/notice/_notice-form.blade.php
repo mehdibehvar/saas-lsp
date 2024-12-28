@@ -71,11 +71,11 @@
         </div>
         <div class="col-12 vars ltr">
             @foreach($customVariableKeys as $keys)
-                <button data-jsc="copy" data-value="#{{ $keys }}#"
+                <button data-jsc="copy" data-value="{{ $keys }}"
                         class="{{ !$loop->first ? 'ms-1' : '' }} d-inline-block t-subtitle mb-2 px-2"
                         data-tooltip="برای کپی کلیک کنید"
                         type="button">
-                    #{{ $keys }}#
+                    {{ $keys }}
                 </button>
             @endforeach
         </div>

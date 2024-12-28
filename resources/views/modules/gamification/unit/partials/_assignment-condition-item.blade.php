@@ -6,12 +6,14 @@
                 <span class="subtitle">{{ $assignmentCondition->event->name_en }}</span>
             </div>
         </div>
-        @if(\App\Core\Platform\Event\Utilities\BusinessEventUtil::isAntiAction($assignmentCondition->event))
+        @php($antiAction = \App\Core\General\Services\BusinessEvent\ActionConditions::getEventFallbackAction($assignmentCondition->event))
+        @if(null !== $antiAction)
             <div
-                class="list-col xl">{{ \App\Core\Platform\Event\Utilities\BusinessEventUtil::getLabelAntiAction($assignmentCondition->event) }}</div>
+                class="list-col xl">{{ $antiAction->label }}</div>
         @else
+            @php($targetUserItem = \App\Core\General\Services\BusinessEvent\TargetUsers::findUserItem($assignmentCondition->event, $assignmentCondition->user_id_column))
             <div
-                class="list-col lg">{{ \App\Core\Platform\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($assignmentCondition->event, $assignmentCondition->user_id_column) }}</div>
+                class="list-col lg">{{ $targetUserItem->label }}</div>
             <div class="list-col sm">{{ $assignmentCondition->count }}</div>
             <div class="list-col sm">{{ $assignmentCondition->priority }}</div>
         @endif

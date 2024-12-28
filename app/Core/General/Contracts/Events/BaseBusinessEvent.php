@@ -17,13 +17,33 @@ declare(strict_types = 1);
 
 namespace App\Core\General\Contracts\Events;
 
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
+use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 
 abstract class BaseBusinessEvent implements BusinessEvent
 {
-    public static function conditions(): array
+    public static function actionConditions(): ConditionsContract
     {
-        return [];
+        return new ActionConditions();
+    }
+
+    public static function targetUsers(): AvailableUsersContract
+    {
+        return (new TargetUsers())
+            ->addTargetUserItem(
+                'users.id',
+                new TargetUserItem(
+                    'کاربر اقدام کننده',
+                    static function (self $event) {
+                        return $event->user ?? null;
+                    }
+                ),
+            )
+        ;
     }
 
     public static function customVariables(): array
@@ -34,17 +54,17 @@ abstract class BaseBusinessEvent implements BusinessEvent
     public static function actorVariables(): array
     {
         return [
-            'actor.id' => static function (self $event) {
-                return BusinessEventUtil::getActor($event)?->id;
+            '#actor.id#' => static function (self $event) {
+                return EventUtility::getActor($event)?->id;
             },
-            'actor.display_name' => static function (self $event) {
-                return BusinessEventUtil::getActor($event)?->full_name;
+            '#actor.display_name#' => static function (self $event) {
+                return EventUtility::getActor($event)?->full_name;
             },
-            'actor.email' => static function (self $event) {
-                return BusinessEventUtil::getActor($event)?->email;
+            '#actor.email#' => static function (self $event) {
+                return EventUtility::getActor($event)?->email;
             },
-            'actor.mobile' => static function (self $event) {
-                return BusinessEventUtil::getActor($event)?->mobile;
+            '#actor.mobile#' => static function (self $event) {
+                return EventUtility::getActor($event)?->mobile;
             },
         ];
     }

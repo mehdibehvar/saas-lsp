@@ -17,7 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Quiz\Events;
 
+use App\Core\General\Contracts\Events\TargetUsers as AvailableUsersContract;
 use App\Core\General\Contracts\Events\BaseBusinessEvent;
+use App\Core\General\Services\BusinessEvent\TargetUserItem;
 use App\Core\Quiz\Entities\Answersheet;
 use App\Core\User\Entities\User;
 
@@ -42,15 +44,30 @@ class AnswersheetCorrected extends BaseBusinessEvent
     public static function customVariables(): array
     {
         return [
-            'answersheet.score' => static function (self $event) {
+            '#answersheet.score#' => static function (self $event) {
                 return $event->answersheet->point;
             },
-            'answersheet.status' => static function (self $event) {
+            '#answersheet.status#' => static function (self $event) {
                 return $event->answersheet->status->toPersian();
             },
-            'course.title' => static function (self $event) {
+            '#course.title#' => static function (self $event) {
                 return $event->answersheet->quiz->productItem->title;
             },
         ];
+    }
+
+    public static function targetUsers(): AvailableUsersContract
+    {
+        return parent::targetUsers()
+            ->addTargetUserItem(
+                'quiz_answersheets.corrected_by',
+                new TargetUserItem(
+                    'تصحیح کننده',
+                    static function (self $event) {
+                        return $event->corrector;
+                    }
+                ),
+            )
+        ;
     }
 }

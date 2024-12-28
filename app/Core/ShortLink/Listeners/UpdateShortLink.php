@@ -18,7 +18,7 @@ declare(strict_types = 1);
 namespace App\Core\ShortLink\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventUtility;
 use App\Core\ShortLink\Entities\AddShortLinkToEntity;
 use App\Core\ShortLink\Entities\ShortLink;
 use App\Core\ShortLink\Services\LinkShortener\DTOs\LinkData;
@@ -50,7 +50,7 @@ class UpdateShortLink implements ShouldQueue
 
         $this->validateEvent($event);
 
-        $entity    = BusinessEventUtil::getEntity($event);
+        $entity    = EventUtility::getEntity($event);
         if (! $entity) {
             Log::error('UpdateShortLink', [$event]);
 

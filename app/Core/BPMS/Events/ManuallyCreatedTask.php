@@ -11,9 +11,11 @@ use App\Core\User\Entities\User;
 
 class ManuallyCreatedTask extends BaseBusinessEvent implements BroadcastEvent
 {
+    use TaskAvailableUsers;
+
     public function __construct(
         public Task $task,
-        public User $creator,
+        public User $user,
         public ?string $description = null,
         public FollowupType $followupType = FollowupType::Followup,
     ) {

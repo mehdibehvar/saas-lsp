@@ -23,6 +23,8 @@ use App\Modules\LMS\Enrollment\Entities\Enrollment;
 
 class EnrollmentRegistered extends BaseBusinessEvent
 {
+    use EnrollmentAvailableUsers;
+
     public function __construct(
         public Enrollment $enrollment,
         public User       $user,
@@ -44,10 +46,10 @@ class EnrollmentRegistered extends BaseBusinessEvent
     public static function customVariables(): array
     {
         return [
-            'enrollment.is_gift' => static function (self $event) {
+            '#enrollment.is_gift#' => static function (self $event) {
                 return $event->isGift ? 'بله' : 'خیر';
             },
-            'course.title' => static function (self $event) {
+            '#course.title#' => static function (self $event) {
                 return $event->enrollment?->entity->title ?? '';
             },
         ];

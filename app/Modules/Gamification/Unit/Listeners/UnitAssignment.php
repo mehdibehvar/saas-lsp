@@ -2,9 +2,11 @@
 
 namespace App\Modules\Gamification\Unit\Listeners;
 
-use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Unit\Entities\UnitAssignmentCondition;
 use App\Modules\Gamification\Unit\Entities\UserUnit;
@@ -23,16 +25,17 @@ class UnitAssignment implements ShouldQueue
 
     public function handle(BusinessEvent $gamificationEvent): void
     {
-        $currentEvent = BusinessEventUtil::getEvent(get_class($gamificationEvent));
+        $currentEvent = EventUtility::getEvent(get_class($gamificationEvent));
         if (!$currentEvent) {
             return;
         }
 
-        if (!BusinessEventUtil::validateEntityVarName($gamificationEvent)) {
+        if (!EventUtility::validateEntityVarName($gamificationEvent)) {
             return;
         }
 
-        if (BusinessEventUtil::isAntiAction($gamificationEvent)) {
+        $antiAction = ActionConditions::getEventFallbackAction($gamificationEvent);
+        if (null !== $antiAction) {
             $this->retrievingUnitFromTheUser($gamificationEvent);
             return;
         }
@@ -40,27 +43,47 @@ class UnitAssignment implements ShouldQueue
         $assignmentConditions = $this->getAssignmentConditionsForCurrentEvent($currentEvent);
 
         foreach ($assignmentConditions as $assignmentCondition) {
-            $targetUser = BusinessEventUtil::getTargetUser($gamificationEvent, $currentEvent, $assignmentCondition->user_id_column);
-            if (!$targetUser) {
+            $targetUsers = TargetUsers::resolveTargetUsers(
+                $gamificationEvent,
+                $assignmentCondition->user_id_column
+            );
+
+            if ($targetUsers->isEmpty()) {
                 continue;
             }
 
-            if ($this->unitAlreadyGivenToTheUser($gamificationEvent, $currentEvent, $assignmentCondition, $targetUser)) {
+            if (! ActionConditions::checkEventConditions($gamificationEvent, $assignmentCondition->condition)) {
                 continue;
             }
 
-            if (!BusinessEventUtil::areRequireConditionTrue($gamificationEvent, $assignmentCondition->condition)) {
-                continue;
-            }
+            foreach ($targetUsers as $targetUser) {
+                if ($this->unitAlreadyGivenToTheUser(
+                    $gamificationEvent,
+                    $currentEvent,
+                    $assignmentCondition,
+                    $targetUser
+                )) {
+                    continue;
+                }
 
-            $this->giveUnitToTheUser($gamificationEvent, $currentEvent, $assignmentCondition, $targetUser);
+                $this->giveUnitToTheUser(
+                    $gamificationEvent,
+                    $currentEvent,
+                    $assignmentCondition,
+                    $targetUser
+                );
+            }
         }
     }
 
-    private function unitAlreadyGivenToTheUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): bool
-    {
+    private function unitAlreadyGivenToTheUser(
+        BusinessEvent           $gamificationEvent,
+        Event                   $currentEvent,
+        UnitAssignmentCondition $assignmentCondition,
+        User                    $targetUser
+    ): bool {
         $entityVarName = $gamificationEvent::entityVarName();
-        $user = BusinessEventUtil::getActor($gamificationEvent);
+        $user = EventUtility::getActor($gamificationEvent);
 
         return UserUnit::query()
             ->where('event_id', '=', $currentEvent->id)
@@ -72,10 +95,14 @@ class UnitAssignment implements ShouldQueue
             ->exists();
     }
 
-    private function giveUnitToTheUser(BusinessEvent $gamificationEvent, Event $currentEvent, UnitAssignmentCondition $assignmentCondition, User $targetUser): void
-    {
+    private function giveUnitToTheUser(
+        BusinessEvent           $gamificationEvent,
+        Event                   $currentEvent,
+        UnitAssignmentCondition $assignmentCondition,
+        User                    $targetUser
+    ): void {
         $entityVarName = $gamificationEvent::entityVarName();
-        $user = BusinessEventUtil::getActor($gamificationEvent);
+        $user = EventUtility::getActor($gamificationEvent);
 
         $userUnit = new UserUnit;
         $userUnit->event_id = $currentEvent->id;
@@ -109,7 +136,8 @@ class UnitAssignment implements ShouldQueue
     private function retrievingUnitFromTheUser(BusinessEvent $gamificationEvent): bool
     {
         $gamificationEventClass = class_basename($gamificationEvent);
-        if (!class_exists(($antiAction = BusinessEventUtil::getAntiAction($gamificationEvent)))) {
+        $antiAction = ActionConditions::getEventFallbackAction($gamificationEvent);
+        if (null === $antiAction) {
             Log::error(
                 "UnitAssignment handler tried to retrieving unit but failed because the antiAction is invalid. \n
                 antiAction value is:$antiAction on Event $gamificationEventClass",
@@ -118,7 +146,7 @@ class UnitAssignment implements ShouldQueue
 
             return false;
         }
-        $antiEvent = BusinessEventUtil::getEvent($antiAction);
+        $antiEvent = EventUtility::getEvent($antiAction->event);
         $entityVarName = $gamificationEvent::entityVarName();
 
         return (bool)UserUnit::query()

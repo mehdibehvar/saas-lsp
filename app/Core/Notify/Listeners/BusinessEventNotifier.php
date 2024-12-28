@@ -18,11 +18,12 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Listeners;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Repositories\EventNotificationRepository;
 use App\Core\Notify\Services\EventNotification\EventNotificationService;
-use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -40,19 +41,18 @@ class BusinessEventNotifier implements ShouldQueue
 
     public function handle(BusinessEvent $businessEvent): void
     {
-        $currentEvent = BusinessEventUtil::getEvent(\get_class($businessEvent));
-        if (null === $currentEvent || !BusinessEventUtil::validateEntityVarName($businessEvent)) {
+        $currentEvent = EventUtility::getEvent(\get_class($businessEvent));
+        if (null === $currentEvent || !EventUtility::validateEntityVarName($businessEvent)) {
             return;
         }
 
-        $eventEntity        = BusinessEventUtil::getEntity($businessEvent);
+        $eventEntity        = EventUtility::getEntity($businessEvent);
         $eventNotifications = $this->repository->getNotifications($currentEvent, $eventEntity);
 
         foreach ($eventNotifications as $eventNotification) {
             $this->handleEventNotification(
                 businessEvent: $businessEvent,
                 eventNotification: $eventNotification,
-                currentEvent: $currentEvent,
             );
         }
     }
@@ -60,32 +60,27 @@ class BusinessEventNotifier implements ShouldQueue
     private function handleEventNotification(
         BusinessEvent $businessEvent,
         EventNotification $eventNotification,
-        Event $currentEvent,
     ): void {
-        $targetUser = BusinessEventUtil::getTargetUser(
-            businessEvent: $businessEvent,
-            currentEvent : $currentEvent,
-            userIdColumn : $eventNotification->user_id_column
+        $targetUsers = TargetUsers::resolveTargetUsers(
+            $businessEvent,
+            $eventNotification->user_id_column
         );
 
-        if (null === $targetUser) {
+        if ($targetUsers->isEmpty()) {
             return;
         }
 
-        if (!$this->checkEventConditions($businessEvent, $eventNotification)) {
-            return;
-        }
-
-        $this->manager->sendNotification($eventNotification, $businessEvent, $targetUser);
-    }
-
-    private function checkEventConditions(
-        BusinessEvent $businessEvent,
-        EventNotification $eventNotification
-    ): bool {
-        return BusinessEventUtil::areRequireConditionTrue(
+        if (! ActionConditions::checkEventConditions(
             $businessEvent,
             $eventNotification->condition
+        )) {
+            return;
+        }
+
+        $this->manager->sendNotifications(
+            $eventNotification,
+            $businessEvent,
+            $targetUsers
         );
     }
 }

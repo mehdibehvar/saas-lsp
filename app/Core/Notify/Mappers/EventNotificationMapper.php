@@ -17,11 +17,11 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Mappers;
 
+use App\Core\General\Services\BusinessEvent\ActionConditions;
 use App\Core\Notify\DTOs\EventNotificationDTO;
 use App\Core\Notify\Entities\EventNotification;
 use App\Core\Notify\Entities\Notification;
 use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
 
@@ -54,15 +54,15 @@ class EventNotificationMapper
         $request = $request instanceof Request ? $request : new Request($request);
 
         $data = new EventNotificationDTO(
-            creatorId: $creator->id,
-            eventId: $event->id,
+            creatorId:      $creator->id,
+            eventId:        $event->id,
             notificationId: $notification->id,
-            userIdColumn: $request->get('user_id_column'),
-            isActive: !empty($request->get('is_active')),
-            entityType: $request->get('entity_type'),
-            entityId: $request->get('entity_id'),
-            conditions: BusinessEventUtil::getConditionProperties($event, $request->all()),
-            payload: $request->get('payload'),
+            userIdColumn:   $request->get('user_id_column'),
+            isActive:       !empty($request->get('is_active')),
+            entityType:     $request->get('entity_type'),
+            entityId:       $request->get('entity_id'),
+            conditions:     ActionConditions::getEventProperties($event, $request),
+            payload:        $request->get('payload'),
         );
         $data->name = $name;
 

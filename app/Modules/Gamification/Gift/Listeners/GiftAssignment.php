@@ -2,9 +2,10 @@
 
 namespace App\Modules\Gamification\Gift\Listeners;
 
-use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
+use App\Core\Platform\Event\Entities\Event;
 use App\Core\User\Entities\User;
 use App\Modules\Gamification\Gift\Entities\GiftUnlockCondition;
 use App\Modules\Gamification\Gift\Entities\UserGift;
@@ -28,22 +29,26 @@ class GiftAssignment implements ShouldQueue
         }
 
         $unlockConditions = $this->getUnlockConditionsForCurrentEvent($currentEvent);
-
         foreach ($unlockConditions as $unlockCondition) {
-            $targetUser = BusinessEventUtil::getTargetUser($gamificationEvent, $currentEvent, $unlockCondition->user_id_column);
-            if (! $targetUser) {
+            $targetUsers = TargetUsers::resolveTargetUsers(
+                $gamificationEvent,
+                $unlockCondition->user_id_column
+            );
+            if ($targetUsers->isEmpty()) {
                 continue;
             }
 
-            if ($this->giftAlreadyGivenToTheUser($unlockCondition, $targetUser)) {
+            if (! ActionConditions::checkEventConditions($gamificationEvent, $unlockCondition->condition)) {
                 continue;
             }
 
-            if (! BusinessEventUtil::areRequireConditionTrue($gamificationEvent, $unlockCondition->condition)) {
-                continue;
-            }
+            foreach ($targetUsers as $targetUser) {
+                if ($this->giftAlreadyGivenToTheUser($unlockCondition, $targetUser)) {
+                    continue;
+                }
 
-            $this->giveGiftToTheUser($unlockCondition, $targetUser);
+                $this->giveGiftToTheUser($unlockCondition, $targetUser);
+            }
         }
     }
 

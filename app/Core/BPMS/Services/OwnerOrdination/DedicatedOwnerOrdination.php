@@ -154,7 +154,7 @@ class DedicatedOwnerOrdination
         foreach ($ownerEntities as $data) {
             event(
                 new DedicatedOwnerAssigned(
-                    actor     : $data->actor,
+                    user     : $data->actor,
                     workflowId: $data->workflowId,
                     entity    : $data->entity,
                     ownerIds  : $data->ownerIds

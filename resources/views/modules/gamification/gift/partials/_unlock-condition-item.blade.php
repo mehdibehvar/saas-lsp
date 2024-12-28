@@ -6,8 +6,9 @@
                 <span class="subtitle">{{ $unlockCondition->event->name_en }}</span>
             </div>
         </div>
+        @php($targetUserItem = \App\Core\General\Services\BusinessEvent\TargetUsers::findUserItem($unlockCondition->event, $unlockCondition->user_id_column))
         <div
-            class="list-col lg">{{ \App\Core\Platform\Event\Utilities\BusinessEventUtil::getCommentUserIdColumn($unlockCondition->event, $unlockCondition->user_id_column) }}</div>
+            class="list-col lg">{{ $targetUserItem->label }}</div>
         <div class="list-col">{{ $unlockCondition->title }}</div>
         <div class="list-col sm">{{ $unlockCondition->priority }}</div>
         <div class="d-flex align-items-center">

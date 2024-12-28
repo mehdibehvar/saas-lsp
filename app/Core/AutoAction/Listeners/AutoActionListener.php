@@ -4,7 +4,8 @@ namespace App\Core\AutoAction\Listeners;
 
 use App\Core\AutoAction\Entities\AutoAction;
 use App\Core\General\Contracts\Events\BusinessEvent;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventUtility;
 use Illuminate\Foundation\Bus\Dispatchable;
 
 class AutoActionListener
@@ -13,7 +14,7 @@ class AutoActionListener
 
     public function handle(BusinessEvent $event)
     {
-        $currentEvent = BusinessEventUtil::getEvent(get_class($event));
+        $currentEvent = EventUtility::getEvent(get_class($event));
         if (!$currentEvent) {
             return;
         }
@@ -27,7 +28,7 @@ class AutoActionListener
 
         /** @var AutoAction $autoAction*/
         foreach ($autoActions as $autoAction) {
-            if (!BusinessEventUtil::areRequireConditionTrue($event, $autoAction->condition)) {
+            if (!ActionConditions::checkEventConditions($event, $autoAction->condition)) {
                 continue;
             }
 

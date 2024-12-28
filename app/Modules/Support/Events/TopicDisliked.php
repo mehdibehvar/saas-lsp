@@ -17,10 +17,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Support\Events;
 
+use App\Core\General\Contracts\Events\ActionConditions as ConditionsContract;
+use App\Core\General\Services\BusinessEvent\FallbackAction;
 use App\Core\User\Entities\User;
 use App\Modules\Support\Entities\Topic;
 
-class TopicDisliked extends SupportEvent
+final class TopicDisliked extends SupportEvent
 {
     public function __construct(
         public Topic $topic,
@@ -38,11 +40,15 @@ class TopicDisliked extends SupportEvent
         return 'topic';
     }
 
-    public static function conditions(): array
+    public static function actionConditions(): ConditionsContract
     {
-        return [
-            'antiAction' => TopicLiked::class,
-            'label' => 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
-        ];
+        return parent::actionConditions()
+            ->setFallbackAction(
+                new FallbackAction(
+                    label: 'درصورت دیسلایک واحد های اختصاص داده شده مرتبط حذف خواهد شد.',
+                    event: TopicLiked::class
+                )
+            )
+        ;
     }
 }

@@ -22,7 +22,7 @@ use App\Core\BPMS\Enums\FollowupType;
 use App\Core\BPMS\Events\TaskUpdated;
 use App\Core\BPMS\Services\CreateFollowup;
 use App\Core\BPMS\Utilities\TaskUtility;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\EventUtility;
 
 class RegisterChangesTaskFollowup
 {
@@ -33,7 +33,7 @@ class RegisterChangesTaskFollowup
 
     public function handle(TaskUpdated $event): void
     {
-        $actor = BusinessEventUtil::getActor($event);
+        $actor = EventUtility::getActor($event);
         if ($event->beforeUpdate->toArray() === $event->task->toArray()) {
             return;
         }

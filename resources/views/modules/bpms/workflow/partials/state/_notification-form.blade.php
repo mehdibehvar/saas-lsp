@@ -18,9 +18,9 @@
             <label>ارسال به کدام کاربر</label>
             <select name="user_id_column" id="user_id_column">
                 <option value="">انتخاب کنید</option>
-                @foreach($columns as $column => $comment)
+                @foreach($targetUsers as $column => $targetUserItem)
                     <option {{ isset($eventNotification) && $eventNotification->user_id_column == $column ? 'selected' : '' }}
-                            value="{{ $column }}">{{ ! empty($comment) ? $comment : $column }}</option>
+                            value="{{ $column }}">{{ $targetUserItem->label }}</option>
                 @endforeach
             </select>
         </div>

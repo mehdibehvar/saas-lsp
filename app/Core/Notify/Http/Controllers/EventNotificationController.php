@@ -18,6 +18,10 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Http\Controllers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventUtility;
+use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Core\General\Services\ResponseFactory\JsonResponse;
 use App\Core\General\Services\ResponseFactory\WebResponse;
 use App\Core\Notify\Entities\EventNotification;
@@ -35,7 +39,6 @@ use App\Core\Notify\Services\EventNotification\CreateEventNotification;
 use App\Core\Notify\Services\EventNotification\EventNotificationService;
 use App\Core\Notify\Services\EventNotification\UpdateEventNotification;
 use App\Core\Platform\Event\Entities\Event;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use App\Transformers\EnumTransformer;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -62,7 +65,7 @@ class EventNotificationController extends Controller
 
     public function add()
     {
-        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
+        $events = EventUtility::getEvents(BusinessEvent::class);
 
         return WebResponse::view(
             'modules.core.notify.event-notification.form',
@@ -72,14 +75,14 @@ class EventNotificationController extends Controller
 
     public function edit(EventNotification $eventNotification, Request $request)
     {
-        $events = BusinessEventUtil::getEvents(BusinessEvent::class);
+        $events = EventUtility::getEvents(BusinessEvent::class);
         $event  = $eventNotification->event;
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventUtility::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
-        $columns              = $event->payload['columns'] ?? [];
-        $conditions           = BusinessEventUtil::getConditions($event);
-        $customVariableKeys   = BusinessEventUtil::getCustomVariableKeys($event);
+        $targetUsers          =  TargetUsers::getEventTargetUsers($event);
+        $conditions           = ActionConditions::getEventConditions($event);
+        $customVariableKeys   = EventVariableUtility::getVariableKeys($event);
         $notificationChannels = (new EnumTransformer($request))
             ->transformMany(NotificationChannel::activeChannels())
             ->toArray()
@@ -95,7 +98,7 @@ class EventNotificationController extends Controller
                 'events',
                 'eventNotification',
                 'event',
-                'columns',
+                'targetUsers',
                 'conditions',
                 'customVariableKeys',
                 'notificationChannels',
@@ -111,7 +114,7 @@ class EventNotificationController extends Controller
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventUtility::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -137,7 +140,7 @@ class EventNotificationController extends Controller
     ) {
         /** @var Event $event */
         $event = Event::query()->find($request->get('event'));
-        if (!BusinessEventUtil::eventIsValid($event)) {
+        if (!EventUtility::eventIsValid($event)) {
             return JsonResponse::forbidden('رویداد مورد نظر یافت نشد.');
         }
 
@@ -168,7 +171,7 @@ class EventNotificationController extends Controller
         try {
             $event               = Event::query()->find((int) $request->get('event'));
             $eventData           = $eventTransformer->transform($event);
-            $eventData['events'] = BusinessEventUtil::getEvents(BusinessEvent::class);
+            $eventData['events'] = EventUtility::getEvents(BusinessEvent::class);
             $html                = WebResponse::viewRender(
                 'modules.core.notify.event-notification.partials._notification-form',
                 $eventData
@@ -190,7 +193,7 @@ class EventNotificationController extends Controller
         foreach ($allData as $eventNotifyName => $data) {
             /** @var Event $event */
             $event = Event::query()->find($data['event']);
-            if (!BusinessEventUtil::eventIsValid($event)) {
+            if (!EventUtility::eventIsValid($event)) {
                 continue;
             }
 

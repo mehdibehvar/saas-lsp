@@ -9,9 +9,12 @@ use App\Core\User\Entities\User;
 class CommentApproved extends BaseBusinessEvent
 {
     use CommentCustomVariables;
+    use CommentAvailableUsers;
 
-    public function __construct(public Comment $comment, public User $user)
-    {
+    public function __construct(
+        public Comment $comment,
+        public User    $user
+    ) {
     }
 
     public static function toPersian(): string

@@ -36,7 +36,7 @@ class RegisterFollowupOfManualCreatedTask
 
         $followupDTO            = new FollowupDTO($event->task, $event->followupType);
         $followupDTO->result    = $event->description;
-        $followupDTO->creatorId = $event->creator->id;
+        $followupDTO->creatorId = $event->user->id;
         $followupDTO->stateId   = $event->task->state_id;
         $this->createFollowup->execute($followupDTO);
     }

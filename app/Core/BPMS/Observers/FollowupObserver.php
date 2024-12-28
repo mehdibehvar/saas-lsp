@@ -22,6 +22,6 @@ class FollowupObserver
         }
         $task->save();
 
-        event(new FollowupCreated($followup));
+        event(new FollowupCreated($followup, $task, $followup->creator));
     }
 }

@@ -32,6 +32,7 @@ use App\Core\Notify\Services\Notification\NotificationCreator;
 use App\Core\Notify\Utilities\Recipient;
 use App\Core\User\Entities\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class EventNotificationService
 {
@@ -52,10 +53,10 @@ class EventNotificationService
         return $this->notificationCreator->handle($notificationData);
     }
 
-    public function sendNotification(
+    public function sendNotifications(
         EventNotification $eventNotification,
         BusinessEvent $businessEvent,
-        User $user,
+        Collection $targetUsers,
         int $delayInMinute = 0,
     ): void {
         $notificationContent = NotificationContentMapper::DTOMap(
@@ -63,7 +64,7 @@ class EventNotificationService
             $businessEvent
         );
 
-        $recipients       = $this->getRecipients($notificationContent, $user);
+        $recipients       = $this->getRecipients($notificationContent, $targetUsers);
         $notificationData = new NotificationData(
             content   : $notificationContent,
             recipients: $recipients,
@@ -88,17 +89,20 @@ class EventNotificationService
         }
     }
 
-    private function getRecipients(NotificationContent $content, ?User $user): array
+    private function getRecipients(NotificationContent $content, Collection $targetUsers): array
     {
-        if (null === $user) {
+        if ($targetUsers->isEmpty()) {
             return [];
         }
 
-        return [
-            new NotificationRecipientDto(
+        $recipients = [];
+        foreach ($targetUsers as $targetUser) {
+            $recipients[] = new NotificationRecipientDto(
                 $content,
-                Recipient::getRecipientDataFromUser($user)
-            ),
-        ];
+                Recipient::getRecipientDataFromUser($targetUser)
+            );
+        }
+
+        return $recipients;
     }
 }

@@ -92,7 +92,7 @@ class Reply extends BaseModel implements HasCoreMedia
         $this->is_verified = 1;
         $this->save();
 
-        event(new TopicVerified($this, $this->replier));
+        event(new TopicVerified($this->topic, $this, $this->replier));
 
         return $this;
     }

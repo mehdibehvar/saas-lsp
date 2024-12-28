@@ -25,6 +25,7 @@ use Illuminate\Foundation\Events\Dispatchable;
 class CourseCompleted extends BaseBusinessEvent
 {
     use Dispatchable;
+    use EnrollmentAvailableUsers;
 
     public function __construct(
         public Enrollment $enrollment,
@@ -45,7 +46,7 @@ class CourseCompleted extends BaseBusinessEvent
     public static function customVariables(): array
     {
         return [
-            'course.title' => static function (self $event) {
+            '#course.title#' => static function (self $event) {
                 return $event->enrollment->entity->title;
             },
         ];

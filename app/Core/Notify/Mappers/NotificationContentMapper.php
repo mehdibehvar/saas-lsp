@@ -18,9 +18,9 @@ declare(strict_types = 1);
 namespace App\Core\Notify\Mappers;
 
 use App\Core\General\Contracts\Events\BusinessEvent;
+use App\Core\General\Services\BusinessEvent\EventVariableUtility;
 use App\Core\Notify\DTOs\NotificationContent;
 use App\Core\Notify\Entities\Notification;
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
 use Illuminate\Http\Request;
 
 class NotificationContentMapper
@@ -44,13 +44,13 @@ class NotificationContentMapper
         BusinessEvent $event
     ): NotificationContent {
         return (new NotificationContent($notification->channels, $notification->title))
-            ->setSubject(BusinessEventUtil::applyCustomVariables($event, $notification->subject))
-            ->setMailTheme(BusinessEventUtil::applyCustomVariables($event, $notification->mail_theme))
-            ->setMailContent(BusinessEventUtil::applyCustomVariables($event, $notification->email_content))
-            ->setSmsContent(BusinessEventUtil::applyCustomVariables($event, $notification->sms_content))
-            ->setAppContent(BusinessEventUtil::applyCustomVariables($event, $notification->app_content))
+            ->setSubject(EventVariableUtility::applyVariables($event, $notification->subject))
+            ->setMailTheme(EventVariableUtility::applyVariables($event, $notification->mail_theme))
+            ->setMailContent(EventVariableUtility::applyVariables($event, $notification->email_content))
+            ->setSmsContent(EventVariableUtility::applyVariables($event, $notification->sms_content))
+            ->setAppContent(EventVariableUtility::applyVariables($event, $notification->app_content))
             ->setTelegramContent(
-                BusinessEventUtil::applyCustomVariables($event, $notification->telegram_content)
+                EventVariableUtility::applyVariables($event, $notification->telegram_content)
             )
             ->setNotificationId($notification->id)
         ;

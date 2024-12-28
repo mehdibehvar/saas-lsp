@@ -17,7 +17,9 @@ declare(strict_types = 1);
 
 namespace App\Core\Notify\Http\Transformers;
 
-use App\Core\Platform\Event\Utilities\BusinessEventUtil;
+use App\Core\General\Services\BusinessEvent\ActionConditions;
+use App\Core\General\Services\BusinessEvent\EventVariableUtility;
+use App\Core\General\Services\BusinessEvent\TargetUsers;
 use App\Transformers\BaseTransformer;
 
 class EventTransformer extends BaseTransformer
@@ -33,9 +35,9 @@ class EventTransformer extends BaseTransformer
     {
         return [
             'event'              => $event,
-            'columns'            => $event->payload['columns'] ?? [],
-            'conditions'         => BusinessEventUtil::getConditions($event),
-            'customVariableKeys' => BusinessEventUtil::getCustomVariableKeys($event),
+            'targetUsers'        => TargetUsers::getEventTargetUsers($event),
+            'conditions'         => ActionConditions::getEventConditions($event),
+            'customVariableKeys' => EventVariableUtility::getVariableKeys($event),
         ];
     }
 }

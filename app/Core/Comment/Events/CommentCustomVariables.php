@@ -9,19 +9,19 @@ trait CommentCustomVariables
     public static function customVariables(): array
     {
         return [
-            'comment.author.name' => function (self $event) {
+            '#comment.author.name#' => function (self $event) {
                 return $event->creator->display_name ?? $event->comment->author_name;
             },
-            'comment.author.email' => function (self $event) {
+            '#comment.author.email#' => function (self $event) {
                 return $event->creator->email ?? $event->comment->author_email;
             },
-            'comment.content' => function (self $event) {
+            '#comment.content#' => function (self $event) {
                 return $event->comment->content;
             },
-            'comment.ip' => function (self $event) {
+            '#comment.ip#' => function (self $event) {
                 return $event->comment->ip;
             },
-            'comment.status' => function (self $event) {
+            '#comment.status#' => function (self $event) {
                 return CommentStatus::tryFrom($event->comment->status)->toPersian();
             },
         ];
