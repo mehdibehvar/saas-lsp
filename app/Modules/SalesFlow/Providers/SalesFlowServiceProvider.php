@@ -17,8 +17,8 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Providers;
 
-use App\Modules\SalesFlow\Cart\Commands\RegisterTaskAbandonedCart;
 use App\Modules\SalesFlow\Cart\Commands\CouponGenerator;
+use App\Modules\SalesFlow\Cart\Commands\RegisterTaskAbandonedCart;
 use App\Modules\SalesFlow\Cart\Commands\UpdateFinalPriceOfCartItems;
 use App\Modules\SalesFlow\Payment\Commands\ActivateSnapGateway;
 use App\Modules\SalesFlow\Payment\Commands\CheckSnapPayments;
@@ -36,6 +36,7 @@ class SalesFlowServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Cart/Database/Migrations'));
         $this->loadMigrationsFrom(module_path($this->moduleName, 'Payment/Database/Migrations'));
+        $this->loadMigrationsFrom(module_path($this->moduleName, 'Receivable/Database/Migrations'));
 
         $this->mergeConfigFrom(module_path($this->moduleName, 'Payment/Config/config.php'), 'payment');
         $this->mergeConfigFrom(module_path($this->moduleName, 'Cart/Config/coupon.php'), 'coupon');

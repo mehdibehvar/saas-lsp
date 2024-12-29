@@ -31,13 +31,13 @@ class SearchService
     public function execute(Builder $query, CRMSearchParams $params): Builder
     {
         if ($params->hasBeenSearched()) {
-            return $this->handleSearch($query, $params);
+            $query = $this->handleSearch($query, $params);
         }
 
         $query = $this->handleDateRange($params, $query);
         $query = $this->handleAccessLevel($params, $query);
         $query = $this->handleRelatedEntity($params, $query);
-        $query = $this->handleTaskType($params, $query);
+        $query = $this->handleWorkflowType($params, $query);
         $query = $this->handleFailureReason($params, $query);
         $query = $this->handleTaskScope($params, $query);
 
@@ -85,11 +85,11 @@ class SearchService
         return $query;
     }
 
-    private function handleTaskType(CRMSearchParams $params, Builder $query): Builder
+    private function handleWorkflowType(CRMSearchParams $params, Builder $query): Builder
     {
         if (null !== $params->type) {
             $query = $this->factory->createHandler(HandlerMap::OnlyWorkflowTypeTasks)
-                ->query($query, $params->currentUser)
+                ->query($query, $params->type)
             ;
         }
 

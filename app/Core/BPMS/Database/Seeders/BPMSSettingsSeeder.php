@@ -24,7 +24,7 @@ class BPMSSettingsSeeder extends Seeder
             ], [
                 'title' => 'ایمیل در فورم ایجاد تسک باشد؟',
                 'type' => SettingType::Select,
-                'options' => ['0' => 'خیر', '1' => 'بله'],
+                'options' => json_encode(['0' => 'خیر', '1' => 'بله'], JSON_UNESCAPED_UNICODE),
                 'value' => '0',
                 'description' => null,
             ]);

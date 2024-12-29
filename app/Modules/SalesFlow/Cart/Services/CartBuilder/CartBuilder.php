@@ -17,6 +17,7 @@ declare(strict_types = 1);
 
 namespace App\Modules\SalesFlow\Cart\Services\CartBuilder;
 
+use App\Core\General\Services\ResponseFactory\AccessResponse;
 use App\Core\User\Entities\User;
 use App\Modules\SalesFlow\Cart\Entities\Additive;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -33,6 +34,7 @@ use App\Modules\SalesFlow\Cart\Services\CouponApplier\CouponApplierException;
 use App\Modules\SalesFlow\Cart\Utilities\CartItemPriceUtility;
 use App\Modules\SalesFlow\Utilities\RequestUserAgent;
 use App\Modules\Shop\Entities\Product;
+use Illuminate\Support\Facades\Gate;
 use Prettus\Validator\Exceptions\ValidatorException;
 
 class CartBuilder
@@ -62,7 +64,7 @@ class CartBuilder
     }
 
     /**
-     * @throws CartBuilderExceptions|\Prettus\Validator\Exceptions\ValidatorException
+     * @throws CartBuilderExceptions|ValidatorException
      */
     private function findOrCreateCart(): Cart
     {
@@ -71,10 +73,12 @@ class CartBuilder
             if (!$this->cartData->isHidden()) {
                 return $cart;
             }
-            $this->cartRepository->update(['status' => CartStatus::CANCELED], $cart->id);
+            $this->cartRepository->update([
+                'status' => CartStatus::CANCELED,
+            ], $cart->id);
         }
 
-        $response = $this->cartData->applyCartPolicy();
+        $response = $this->applyCartPolicy();
         if ($response->denied()) {
             throw CartBuilderExceptions::policyException($response->message());
         }
@@ -163,13 +167,10 @@ class CartBuilder
 
     private function getPrice(): float
     {
-        $entity  = $this->cartData->getEntity();
-        $variant = $this->cartData->getVariant();
-        if ($entity instanceof Product && null !== $variant) {
-            return $variant->price_percent ?? $variant->getAttribute('price');
-        }
-
-        return $entity->getAttribute('price') ?? $entity->payload['price'];
+        return CartItemPriceUtility::getPriceEntity(
+            $this->cartData->getEntity(),
+            $this->cartData->getVariant()
+        );
     }
 
     private function storeAdditive(int $cartItemId): void
@@ -197,5 +198,12 @@ class CartBuilder
         }
 
         (new CouponApplier($cart, $couponLabel, $user))->apply();
+    }
+
+    private function applyCartPolicy(): AccessResponse
+    {
+        $policy = $this->cartData->isHidden() ? 'addHidden' : 'add';
+
+        return Gate::inspect($policy, [Cart::class, $this->cartData->getEntity()]);
     }
 }

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\HookController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\HookDownloadController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\PostController;
+use App\Modules\CMS\Http\Controllers\API\V3\Admin\PostsSeriesController;
 use App\Modules\CMS\Http\Controllers\API\V3\Admin\SeriesController;
 use Illuminate\Support\Facades\Route;
 
@@ -59,4 +60,14 @@ Route::prefix('series')->name('series.')->middleware('auth:api')->group(static f
     Route::post('/', [SeriesController::class, 'store'])->name('store');
     Route::put('/{id}', [SeriesController::class, 'update'])->name('update');
     Route::delete('/{id}', [SeriesController::class, 'delete'])->name('delete');
+});
+
+Route::prefix('posts-series')->name('posts-series.')->middleware('auth:api')->group(static function (): void {
+    Route::get('/', [PostsSeriesController::class, 'index'])->name('index');
+    Route::get('/key-val-list/{field}', [PostsSeriesController::class, 'keyValList'])->name('keyValList');
+    Route::get('/{id}/{field?}', [PostsSeriesController::class, 'show'])->name('show');
+    Route::patch('/{id}', [PostsSeriesController::class, 'signal'])->name('signal');
+    Route::post('/', [PostsSeriesController::class, 'store'])->name('store');
+    Route::post('/{id}', [PostsSeriesController::class, 'update'])->name('update');
+    Route::delete('/{id}', [PostsSeriesController::class, 'delete'])->name('delete');
 });

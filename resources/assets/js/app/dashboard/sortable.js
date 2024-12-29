@@ -2,25 +2,49 @@ import Sortable from 'sortablejs';
 import { post } from '@assets/js/app/utilities/httpClient/httpClient';
 const handleSort = async (evt) => {
   const itemEl = evt.item; // dragged HTMLElement
-  evt.to; // target list
-  evt.from; // previous list
-  evt.oldIndex; // element's old index within old parent
-  evt.newIndex; // element's new index within new parent
-  const route = evt.from.dataset.route;
+  const route = itemEl.dataset.route;
+
   if (route) {
     try {
+      // Get the new index based on dataset.order
+      const newIndex = Array.from(evt.to.children).indexOf(itemEl) + 1;
+
       const response = await post(route, {
         id: itemEl.dataset.id,
-        newIndex: evt.newIndex,
-        oldIndex: evt.oldIndex,
+        newIndex: newIndex,
+        oldIndex: parseInt(itemEl.dataset.order, 10),
       });
+
+
+      // Update the dataset.order for the moved item
+      itemEl.dataset.order = newIndex;
+
+      // Update the displayed order in the span with class item-order
+      const orderSpan = itemEl.querySelector('.item-order');
+      if (orderSpan) {
+        orderSpan.textContent = newIndex;
+      }
+
+      // Adjust the order of all items between the old and new positions
+      const startIndex = Math.min(evt.oldIndex, newIndex - 1);
+      const endIndex = Math.max(evt.oldIndex, newIndex - 1);
+      for (let i = startIndex; i <= endIndex; i++) {
+        const sibling = evt.to.children[i];
+        sibling.dataset.order = i + 1;
+        const siblingOrderSpan = sibling.querySelector('.item-order');
+        if (siblingOrderSpan) {
+          siblingOrderSpan.textContent = i + 1;
+        }
+      }
+
     } catch (error) {
-      log.error(error);
+      console.error(error);
     }
-  }else{
-    console.error('data-route is not defined',evt.from);
+  } else {
+    console.error('data-route is not defined', evt.from);
   }
 };
+
 export const initSortable = () => {
   const sortableElements = $('.sortable-items');
   if (sortableElements) {

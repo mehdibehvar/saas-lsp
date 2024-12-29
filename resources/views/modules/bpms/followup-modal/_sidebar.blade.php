@@ -40,6 +40,11 @@
         <i class="si-clipboard-text-r"></i>
         <span class="title">پرونده کاربر</span>
     </li>
+
+    <li id="proforma-invoice-tab" class="item {{ isset($currentTab) && $currentTab == 'invoice' ? 'active' : '' }}">
+        <i class="si-invoice-r"></i>
+        <span class="title">صدور پیش فاکتور</span>
+    </li>
     <li class="item {{ isset($currentTab) && $currentTab == 'open-tasks' ? 'active' : '' }}">
         <i class="si-book-open-r"></i>
         <span class="title">تسک های باز</span>

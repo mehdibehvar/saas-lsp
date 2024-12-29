@@ -3,6 +3,7 @@
 namespace App\Modules\SalesFlow\Payment\Http\Transformers\V3\Admin;
 
 use App\Core\BPMS\Http\Transformers\V3\Admin\TaskTransformer;
+use App\Core\Comment\Http\Transformers\V3\Admin\CommentTransformer;
 use App\Modules\Accounting\Http\Transformers\V3\Admin\AccountingDocumentTransformer;
 use App\Modules\SalesFlow\Cart\Http\Transformers\V3\Admin\CartTransformer;
 use App\Modules\SalesFlow\Payment\Entities\Payment;
@@ -17,37 +18,8 @@ class PaymentTransformer extends BaseTransformer
 		'gateway',
 		'documents',
 		'tasks',
+        'comments',
 	];
-
-    /** You can un-comment fields that want never present:
-     protected array $hiddenFieldsInTransformMany = [
-		'id',
-		'cart_id',
-		'gateway_id',
-		'amount',
-		'source_device',
-		'ip',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $hiddenFieldsInTransformOne = [
-		'id',
-		'cart_id',
-		'gateway_id',
-		'amount',
-		'source_device',
-		'ip',
-	];*/
-
-    /** You can un-comment fields that want never present:
-    protected array $blackListFields = [
-		'id',
-		'cart_id',
-		'gateway_id',
-		'amount',
-		'source_device',
-		'ip',
-	];*/
 
     public function includeCart(Payment $payment): Item
     {
@@ -77,4 +49,10 @@ class PaymentTransformer extends BaseTransformer
         return $this->collection($tasks, new TaskTransformer($this->request), 'tasks');
     }
 
+    public function includeComments(Payment $payment): Collection
+    {
+        $comments = $payment->comments;
+
+        return $this->collection($comments, new CommentTransformer($this->request), 'comments');
+    }
 }

@@ -1,73 +1,132 @@
 import { initTable } from './modules/table.js';
+import {
+  checkSelectedRows,
+  showTasksByPeriod,
+  toggleCheckboxes,
+  updateRowCount,
+  updateSelectAllCheckbox,
+  updateSelectedCount,
+  updateTotalSelectedCount,
+} from './modules/utils';
 
 function updateTaskIds(_this) {
-    let tasksInput = $('input[type=hidden][name=task_ids]'),
-        inputs = _this.closest('#task-table').find('input[name=tasks]:visible');
+  let tasksInput = $('input[type=hidden][name=task_ids]'),
+    inputs = _this.closest('#task-table').find('input[name=tasks]:visible');
 
-    if (_this.prop('checked')) {
-        let values = $.map(inputs, function (elm) {
-            return elm.value;
-        });
-        tasksInput.val(values.join(','));
-    } else {
-        tasksInput.val('');
-    }
+  if (_this.prop('checked')) {
+    let values = $.map(inputs, function (elm) {
+      return elm.value;
+    });
+    tasksInput.val(values.join(','));
+  } else {
+    tasksInput.val('');
+  }
 }
 
 function beforeDispatch(response) {
-    let form = response.tag;
+  let form = response.tag;
 
-    form.find('button[type=submit]')
-        .addClass('spinner-left success')
-        .attr('disabled', 'disabled')
-        .text('در حال توزیع ...');
-    form.find('button[type=submit] > i')
-        .remove();
+  form
+    .find('button[type=submit]')
+    .addClass('spinner-left success')
+    .attr('disabled', 'disabled')
+    .text('در حال توزیع ...');
+  form.find('button[type=submit] > i').remove();
 }
 
 function afterFailedDispatch(response) {
-    let form = response.tag;
+  let form = response.tag;
 
-    form.find('button[type=submit]')
-        .removeClass('spinner-left').removeClass('success')
-        .attr('disabled', false)
-        .text('توزیع');
+  form
+    .find('button[type=submit]')
+    .removeClass('spinner-left')
+    .removeClass('success')
+    .attr('disabled', false)
+    .text('توزیع');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+const updateSidebarState = () => {
+  const selectAllCheckbox = document.getElementById('select-all-tr-checkbox');
+  const table = document.querySelector('table.striped.primary');
+  const showTasksByPeriodButton = document.getElementById(
+    'show-tasks-by-period',
+  );
+  const tasksByPeriodResult = document.getElementById('tasks-by-period-result');
+
+  if (selectAllCheckbox) {
+    selectAllCheckbox.addEventListener('click', () => {
+      toggleCheckboxes(selectAllCheckbox, table);
+      showTasksByPeriod(table);
+      checkSelectedRows(table);
+    });
+  }
+
+  const checkboxes = table.querySelectorAll('.tr-checkbox');
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener('change', () => {
+      updateSelectedCount(table);
+      updateSelectAllCheckbox(table);
+      showTasksByPeriod(table);
+      checkSelectedRows(table);
+    });
+  });
+
+  if (showTasksByPeriodButton) {
+    showTasksByPeriodButton.addEventListener('click', () => {
+      showTasksByPeriod(table);
+      if (tasksByPeriodResult.classList.contains('d-none')) {
+        tasksByPeriodResult.classList.remove('d-none');
+      } else {
+        tasksByPeriodResult.classList.add('d-none');
+      }
+    });
+  }
+
+  updateRowCount(table);
+  checkSelectedRows(table);
+  updateTotalSelectedCount(table);
+};
+
+export const initializeManualPage = () => {
   initTable();
 
-  $(document).on('change', 'input[name=tasks]', function () {
-    let _this = $(this),
-      value = _this.val(),
-      tasksInput = $('input[type=hidden][name=task_ids]'),
-      taskIds = tasksInput.val()?.split(',');
-    taskIds = taskIds.filter((n) => n);
+  $('input[name=tasks]').length > 0 &&
+    $(document).on('change', 'input[name=tasks]', function () {
+      let _this = $(this),
+        value = _this.val(),
+        tasksInput = $('input[type=hidden][name=task_ids]'),
+        taskIds = tasksInput.val()?.split(',');
+      taskIds = taskIds.filter((n) => n);
 
-    if (_this.prop('checked')) {
-      taskIds.push(value);
-    } else {
-      let index = taskIds.indexOf(value);
-      if (index !== -1) {
-        taskIds.splice(index, 1);
+      if (_this.prop('checked')) {
+        taskIds.push(value);
+      } else {
+        let index = taskIds.indexOf(value);
+        if (index !== -1) {
+          taskIds.splice(index, 1);
+        }
       }
-    }
 
-    tasksInput.val(taskIds.join(','));
-  });
+      tasksInput.val(taskIds.join(','));
+    });
 
-  $(document).on('change', '#select-all-tr-checkbox', function () {
+  $('#select-all-tr-checkbox').length > 0 &&
+    $(document).on('change', '#select-all-tr-checkbox', function () {
       updateTaskIds($(this));
-  });
+    });
 
-  $(document).on('keyup', '#tr-search-input', function () {
+  $('#tr-search-input').length > 0 &&
+    $(document).on('keyup', '#tr-search-input', function () {
       updateTaskIds($('#task-table tr:first-of-type input[name=tasks]'));
-  });
+    });
 
-  $(document).on('click', '.alert .close', function () {
+  $('.alert .close').length > 0 &&
+    $(document).on('click', '.alert .close', function () {
       $(this).closest('.alert').remove();
-  });
-});
+    });
+
+  updateSidebarState();
+};
 
 window.beforeDispatch = beforeDispatch;
 window.afterFailedDispatch = afterFailedDispatch;

@@ -18,6 +18,7 @@ declare(strict_types = 1);
 namespace App\Modules\SalesFlow\Payment\Entities;
 
 use App\Core\BPMS\Entities\Task;
+use App\Core\Comment\Entities\Comment;
 use App\Models\BaseModel;
 use App\Modules\Accounting\Entities\AccountingDocument;
 use App\Modules\SalesFlow\Cart\Entities\Cart;
@@ -30,6 +31,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -51,6 +53,8 @@ use Illuminate\Support\Collection;
  * @property int                 $try_count
  * @property string              $ip
  * @property string              $redirect_url
+ * @property string              $is_installment
+ * @property Carbon              $due_date
  * @property Carbon              $verified_at
  * @property Carbon              $created_at
  * @property Carbon              $updated_at
@@ -63,6 +67,7 @@ use Illuminate\Support\Collection;
  * @property Gateway                        $gateway
  * @property Collection<AccountingDocument> $documents
  * @property Collection<Task>               $tasks
+ * @property Collection<Comment>            $comments
  */
 class Payment extends BaseModel
 {
@@ -79,9 +84,10 @@ class Payment extends BaseModel
         'params'            => 'array',
         'gateway_responses' => 'array',
         'error_messages'    => 'array',
+        'is_installment'    => 'boolean',
     ];
 
-    protected $dates = ['verified_at'];
+    protected $dates = ['verified_at', 'due_date'];
 
     public function cart(): BelongsTo
     {
@@ -101,6 +107,11 @@ class Payment extends BaseModel
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'payment_id');
+    }
+
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, 'entity');
     }
 
     public function documentRecordCount(): Attribute

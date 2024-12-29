@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\ResponseBuilder;
+use App\Repositories\BaseRepository;
 use App\Transformers\BaseTransformer;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Prettus\Repository\Eloquent\BaseRepository;
 
 class BaseController extends Controller
 {

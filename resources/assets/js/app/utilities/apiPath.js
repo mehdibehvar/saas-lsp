@@ -20,3 +20,8 @@ export const uploadApi = (apiName, parameters) => {
 export const marketingApi={
     GET_CAMPAIGN_SHORT_LINKS: (id) => route('marketing.campaign.api.admin.v3.campaign.short-links', {id: id})
 }
+ export const salesflowApi={
+  GETPROFORMAFORMDATA:(mobile)=> route('salesflow.receivable.api.admin.v3.cart.suggested-items',{mobile:mobile}),
+  GETPROFORMAIndex:route('salesflow.receivable.api.admin.v3.cart.index'),
+  CREATEINVOICE:route('salesflow.receivable.api.admin.v3.cart.store'),
+}

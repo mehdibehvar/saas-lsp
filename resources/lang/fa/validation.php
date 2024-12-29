@@ -577,5 +577,7 @@ return [
         'attachment'            => 'فایل ضمیمه',
         'next_followup_date'    => 'زمان پیگیری بعدی',
         'full_name'    => 'نام',
+        'expires_at' => 'تاریخ انقضا',
+        'today' => 'امروز',
     ],
 ];

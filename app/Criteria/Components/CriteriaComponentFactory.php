@@ -34,17 +34,13 @@ class CriteriaComponentFactory
         return new WithComponent($transformer, $request);
     }
 
-    public static function createOrderComponent(
-        BaseTransformer $transformer,
-        Request $request
-    ): CriteriaComponentInterface {
-        return new OrderComponent($transformer, $request);
+    public static function createOrderComponent(Request $request): CriteriaComponentInterface {
+        $orderBy  = $request->get(config('repository.criteria.params.orderBy', 'orderBy')) ?? '';
+        $sortedBy = $request->get(config('repository.criteria.params.sortedBy', 'sortedBy')) ?? 'asc';
+        return new OrderComponent($orderBy, $sortedBy);
     }
 
-    public static function createFilterComponent(
-        BaseTransformer $transformer,
-        Request $request
-    ): CriteriaComponentInterface {
-        return new FilterComponent($transformer, $request);
+    public static function createFilterComponent(Request $request): CriteriaComponentInterface {
+        return new FilterComponent($request);
     }
 }

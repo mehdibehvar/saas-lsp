@@ -5,8 +5,7 @@ import { toFaNumber } from '../app/number-formatters.js';
 import { request } from '../app/utilities/httpClient/httpClient';
 import InfiniteScroll from '../app/utils/infinite-scroll';
 import { v3handleError } from '../app/utilities/v3-errorHandler.js';
-import {deleteTokenCookies} from "../app/utilities/logout";
-import {setCookie} from "../app/cookie";
+import { mountApp, unmountApp } from '../app/vuejs/themes/second-vue-app.js';
 
 const TOOLTIP_SHOW_TASKS = 'نمایش همه تسک‌ها';
 const TOOLTIP_HIDE_TASKS = 'بستن همه تسک‌ها';
@@ -27,13 +26,15 @@ const CREATE_TASK_EMAIL_INPUT = '#create_task form input[name=email]';
 const CREATE_TASK_OWNER_INPUT = '#create_task form select[name=owner]';
 const CREATE_TASK_NAME_INPUT = '#create_task form input[name=full_name]';
 const CREATE_TASK_ENTITY_INPUT = '#create_task form select.related_to';
-const CREATE_TASK_ENTITY_TYPE_INPUT = '#create_task form input[name=entity_type]';
+const CREATE_TASK_ENTITY_TYPE_INPUT =
+  '#create_task form input[name=entity_type]';
 const CREATE_TASK_ENTITY_ID_INPUT = '#create_task form input[name=entity_id]';
 const TASK_ASSIGNMENT_ROUTE =
   '#create_task form input[name=validate_task_assignment_route]';
 const BOARD_LIST_CARDS = '.board-list-cards .simplebar-content-wrapper';
 const REMOVE_FILTER_BTN = 'a.remove-filters';
 
+let currentTaskMobile;
 const initializeSelect2 = () => {
   select2Template();
   select2Standard();
@@ -123,6 +124,9 @@ export const crmTasknitializeHandlers = () => {
     parent
       .find('.tab-contents > .tab-content:eq(' + ($(this).index() - 1) + ')')
       .addClass('active');
+    if ($(this).attr('id') === 'proforma-invoice-tab') {
+      mountApp(currentTaskMobile);
+    }
   });
 
   $(document).on('change', SELECTOR_SHOW_ALL_TASK, function () {
@@ -204,7 +208,11 @@ export const crmTasknitializeHandlers = () => {
       }
 
       const response = await request('post', route, data, {});
-      if (response.status === true || response.success || response.status === 200) {
+      if (
+        response.status === true ||
+        response.success ||
+        response.status === 200
+      ) {
         $('#response-message').html('');
         form.find('button[type=submit]').attr('disabled', false);
       } else {
@@ -225,14 +233,21 @@ export const crmTasknitializeHandlers = () => {
   });
 
   $(document).on('click', REMOVE_FILTER_BTN, function (e) {
-      e.preventDefault();
+    e.preventDefault();
 
-      document.cookie = "crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-      window.location.href = this.href;
-  })
+    document.cookie =
+      'crm_scope_filter=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+    window.location.href = this.href;
+  });
+  $('#task-details').on('click', function (e) {
+    if (e.target.id === 'task-details') {
+      unmountApp();
+    }
+  });
 };
 
 const afterLoadTaskModal = (data) => {
+  currentTaskMobile = data.response.mobile;
   const target = data.tag.data('target');
   $(target).html(data.response.html);
   if ($(target).is(':hidden')) {
