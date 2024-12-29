@@ -96,7 +96,7 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on('click', SELECTOR_TASK_ITEM, function () {
     const target = $(this).data('target');
-    $(target).addClass('show').show();
+    $(target).addClass('show').show();    
   });
 
   $(document).on('click', SELECTOR_COUPON_FORM, function (e) {
@@ -143,6 +143,11 @@ export const crmTasknitializeHandlers = () => {
 
   $(document).on('click', SELECTOR_LEVELS_MENU, function () {
     const target = $(this).data('target');
+    $('.cursor-pointer').each(function () {
+      $(this).removeClass('active');
+    });
+    $(this).addClass('active');
+
     $('.all-progress .progress-level').addClass('d-none');
     $('.all-progress .' + target).removeClass('d-none');
   });
@@ -257,6 +262,10 @@ const afterLoadTaskModal = (data) => {
   initializeSelect2();
   $('form.coupon-form.new input[name=label]').each(function (index, elm) {
     $(elm).val(generateCouponCode($(elm).data('name')));
+  });
+  
+  $('.open-task').find('.task-item').on('click', function (e) {
+    unmountApp();
   });
 };
 
