@@ -64,13 +64,16 @@ class SearchService
 
     private function handleAccessLevel(CRMSearchParams $params, Builder $query): Builder
     {
-        if (!$params->showAny || !has_min_access(RoleLevel::Supervisor, 'bpms')) {
-            $query = $this->factory->createHandler(HandlerMap::OnlyCurrentOwnerTasks)
-                ->query($query, $params->currentUser)
-            ;
+        if ($params->searchType->isGlobally()) {
+            return $query;
         }
 
-        return $query;
+        if ($params->showAny && has_min_access(RoleLevel::Supervisor, 'bpms')) {
+            return $query;
+        }
+
+        return $this->factory->createHandler(HandlerMap::OnlyCurrentOwnerTasks)
+            ->query($query, $params->currentUser);
     }
 
     private function handleRelatedEntity(CRMSearchParams $params, Builder $query): Builder
